@@ -52,7 +52,6 @@ public:
   CaraWifiManager ();
   virtual ~CaraWifiManager ();
 
-
 private:
   void DoInitialize (void) override;
   WifiRemoteStation * DoCreateStation (void) const override;

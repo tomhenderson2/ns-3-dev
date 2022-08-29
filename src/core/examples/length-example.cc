@@ -39,21 +39,21 @@ using namespace ns3;
  */
 void Constructors ()
 {
-    double input = 5;
-    Length::Quantity quantity (input, Length::Unit::Meter);
+  double input = 5;
+  Length::Quantity quantity (input, Length::Unit::Meter);
 
-    std::cout << "\nConstructors:"
-              << "\nLength (" << input << ", Unit::Meter) = " << Length (input, Length::Unit::Meter)
-              << "\nLength (" << input << ", \"m\") = " << Length (input, "m")
-              << "\nLength (" << input << ", \"meter\") = " << Length (input, "meter")
-              << "\nLength (Quantity(" << input << ", Unit::Meter)) = " << Length (quantity)
-              << "\nLength (\"5m\") = " << Length ("5m")
-              << "\nLength (\"5 m\") = " << Length ("5 m")
-              << "\nLength (\"5meter\") = " << Length ("5meter")
-              << "\nLength (\"5 meter\") = " << Length ("5 meter")
-              << "\nLength (\"5meters\") = " << Length ("5meters")
-              << "\nLength (\"5 meters\") = " << Length ("5 meters")
-              << std::endl;
+  std::cout << "\nConstructors:"
+            << "\nLength (" << input << ", Unit::Meter) = " << Length (input, Length::Unit::Meter)
+            << "\nLength (" << input << ", \"m\") = " << Length (input, "m")
+            << "\nLength (" << input << ", \"meter\") = " << Length (input, "meter")
+            << "\nLength (Quantity(" << input << ", Unit::Meter)) = " << Length (quantity)
+            << "\nLength (\"5m\") = " << Length ("5m")
+            << "\nLength (\"5 m\") = " << Length ("5 m")
+            << "\nLength (\"5meter\") = " << Length ("5meter")
+            << "\nLength (\"5 meter\") = " << Length ("5 meter")
+            << "\nLength (\"5meters\") = " << Length ("5meters")
+            << "\nLength (\"5 meters\") = " << Length ("5 meters")
+            << std::endl;
 }
 
 /**

@@ -25,12 +25,10 @@
 namespace ns3 {
 
 QosBlockedDestinations::QosBlockedDestinations ()
-{
-}
+{}
 
 QosBlockedDestinations::~QosBlockedDestinations ()
-{
-}
+{}
 
 bool
 QosBlockedDestinations::IsBlocked (Mac48Address dest, uint8_t tid) const

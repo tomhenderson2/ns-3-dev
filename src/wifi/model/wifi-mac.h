@@ -175,13 +175,13 @@ public:
    */
   virtual Ptr<WifiMacQueue> GetTxopQueue (AcIndex ac) const;
 
-   /**
-   * This method is invoked by a subclass to specify what type of
-   * station it is implementing. This is something that the channel
-   * access functions need to know.
-   *
-   * \param type the type of station.
-   */
+  /**
+  * This method is invoked by a subclass to specify what type of
+  * station it is implementing. This is something that the channel
+  * access functions need to know.
+  *
+  * \param type the type of station.
+  */
   void SetTypeOfStation (TypeOfStation type);
   /**
    * Return the type of station.
@@ -190,9 +190,9 @@ public:
    */
   TypeOfStation GetTypeOfStation (void) const;
 
- /**
-   * \param ssid the current SSID of this MAC layer.
-   */
+  /**
+    * \param ssid the current SSID of this MAC layer.
+    */
   void SetSsid (Ssid ssid);
   /**
    * \brief Sets the interface in promiscuous mode.
@@ -272,7 +272,7 @@ public:
   /**
    * \param phys the physical layers attached to this MAC.
    */
-  virtual void SetWifiPhys (const std::vector<Ptr<WifiPhy>>& phys);
+  virtual void SetWifiPhys (const std::vector<Ptr<WifiPhy> >& phys);
   /**
    * \param linkId the index (starting at 0) of the PHY object to retrieve
    * \return the physical layer attached to this MAC
@@ -290,7 +290,7 @@ public:
   /**
    * \param stationManagers the station managers attached to this MAC.
    */
-  void SetWifiRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager>>& stationManagers);
+  void SetWifiRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager> >& stationManagers);
   /**
    * \param linkId the ID (starting at 0) of the link of the RemoteStationManager object to retrieve
    * \return the remote station manager operating on the given link
@@ -482,7 +482,6 @@ public:
    */
   uint16_t GetMaxAmsduSize (AcIndex ac) const;
 
-
 protected:
   void DoInitialize () override;
   void DoDispose () override;
@@ -619,7 +618,6 @@ protected:
   Callback<void> m_linkUp;       //!< Callback when a link is up
   Callback<void> m_linkDown;     //!< Callback when a link is down
 
-
 private:
   /**
    * \param dcf the DCF to be configured
@@ -748,7 +746,7 @@ private:
   TypeOfStation m_typeOfStation; //!< the type of station
 
   Ptr<WifiNetDevice> m_device;                    //!< Pointer to the device
-  std::vector<std::unique_ptr<LinkEntity>> m_links; //!< vector of Link objects
+  std::vector<std::unique_ptr<LinkEntity> > m_links; //!< vector of Link objects
 
   Mac48Address m_address; //!< MAC address of this station
   Ssid m_ssid;            //!< Service Set ID (SSID)
@@ -757,7 +755,7 @@ private:
   /** This type defines a mapping between an Access Category index,
   and a pointer to the corresponding channel access function.
   Access Categories are sorted in decreasing order of priority. */
-  typedef std::map<AcIndex, Ptr<QosTxop>, std::greater<AcIndex>> EdcaQueues;
+  typedef std::map<AcIndex, Ptr<QosTxop>, std::greater<AcIndex> > EdcaQueues;
 
   /** This is a map from Access Category index to the corresponding
   channel access function */
@@ -825,7 +823,7 @@ private:
   typedef void (* DroppedMpduCallback)(WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
 
   /// TracedCallback for MPDU drop events typedef
-  typedef TracedCallback<WifiMacDropReason, Ptr<const WifiMacQueueItem>> DroppedMpduTracedCallback;
+  typedef TracedCallback<WifiMacDropReason, Ptr<const WifiMacQueueItem> > DroppedMpduTracedCallback;
 
   /**
    * This trace indicates that an MPDU was dropped for the given reason.
@@ -833,7 +831,7 @@ private:
   DroppedMpduTracedCallback m_droppedMpduCallback;
 
   /// TracedCallback for acked/nacked MPDUs typedef
-  typedef TracedCallback<Ptr<const WifiMacQueueItem>> MpduTracedCallback;
+  typedef TracedCallback<Ptr<const WifiMacQueueItem> > MpduTracedCallback;
 
   MpduTracedCallback m_ackedMpduCallback;  ///< ack'ed MPDU callback
   MpduTracedCallback m_nackedMpduCallback; ///< nack'ed MPDU callback

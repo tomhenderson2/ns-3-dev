@@ -27,12 +27,10 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("UanTxMode");
 
 UanTxMode::UanTxMode ()
-{
-}
+{}
 
 UanTxMode::~UanTxMode ()
-{
-}
+{}
 
 
 UanTxMode::ModulationType
@@ -106,9 +104,7 @@ operator>> (std::istream & is, UanTxMode &mode)
 
 UanTxModeFactory::UanTxModeFactory ()
   : m_nextUid (0)
-{
-
-}
+{}
 UanTxModeFactory::~UanTxModeFactory ()
 {
   m_modes.clear ();
@@ -220,8 +216,7 @@ UanTxModeFactory::GetFactory (void)
 }
 
 UanModesList::UanModesList (void)
-{
-}
+{}
 
 UanModesList::~UanModesList (void)
 {

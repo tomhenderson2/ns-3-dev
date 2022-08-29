@@ -79,6 +79,7 @@ public:
 
 protected:
   virtual void DoDispose (void);
+
 private:
   /**
    * Receive a packet from tge Loopback NetDevice.

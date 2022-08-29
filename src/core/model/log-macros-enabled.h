@@ -44,13 +44,13 @@
  */
 #define NS_LOG_APPEND_TIME_PREFIX_IMPL                      \
   do {                                                      \
-    ns3::TimePrinter printer = ns3::LogGetTimePrinter ();   \
-    if (printer != 0)                                       \
-      {                                                     \
-        (*printer)(std::clog);                              \
-        std::clog << " ";                                   \
-      }                                                     \
-  } while (false)
+      ns3::TimePrinter printer = ns3::LogGetTimePrinter ();   \
+      if (printer != 0)                                       \
+        {                                                     \
+          (*printer)(std::clog);                              \
+          std::clog << " ";                                   \
+        }                                                     \
+    } while (false)
 
 /**
  * \ingroup logging
@@ -62,13 +62,13 @@
  */
 #define NS_LOG_APPEND_NODE_PREFIX_IMPL                      \
   do {                                                      \
-    ns3::NodePrinter printer = ns3::LogGetNodePrinter ();   \
-    if (printer != 0)                                       \
-      {                                                     \
-        (*printer)(std::clog);                              \
-        std::clog << " ";                                   \
-      }                                                     \
-  } while (false)
+      ns3::NodePrinter printer = ns3::LogGetNodePrinter ();   \
+      if (printer != 0)                                       \
+        {                                                     \
+          (*printer)(std::clog);                              \
+          std::clog << " ";                                   \
+        }                                                     \
+    } while (false)
 
 
 

@@ -153,7 +153,7 @@ public:
    *
    * \return The MPI Communicator.
    */
-  static MPI_Comm GetCommunicator();
+  static MPI_Comm GetCommunicator ();
 
 private:
 

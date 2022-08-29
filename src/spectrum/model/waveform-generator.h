@@ -129,7 +129,6 @@ public:
    */
   virtual void Stop ();
 
-
 private:
   virtual void DoDispose (void);
 

@@ -31,22 +31,20 @@ GbrQosInformation::GbrQosInformation ()
     gbrUl (0),
     mbrDl (0),
     mbrUl (0)
-{
-}
+{}
 
 AllocationRetentionPriority::AllocationRetentionPriority ()
   : priorityLevel (0),
     preemptionCapability (false),
     preemptionVulnerability (false)
-{
-}
+{}
 
 TypeId
 EpsBearer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpsBearer")
     .SetParent<ObjectBase> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<EpsBearer> ()
     .AddAttribute ("Release", "Change from 11 to 15 if you need bearer definition as per Release 15."
                    " Reference document: TS 23.203. The change does not impact other LTE code than "
@@ -95,22 +93,22 @@ EpsBearer::EpsBearer (const EpsBearer &o) : ObjectBase (o)
 }
 
 void
-EpsBearer::SetRelease(uint8_t release)
+EpsBearer::SetRelease (uint8_t release)
 {
   switch (release)
     {
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-      m_requirements = GetRequirementsRel11 ();
-      break;
-    case 15:
-      m_requirements = GetRequirementsRel15 ();
-      break;
-    default:
-      NS_FATAL_ERROR ("Not recognized release " << static_cast<uint32_t> (release) <<
-                      " please use a value between 8 and 11, or 15");
+      case 8:
+      case 9:
+      case 10:
+      case 11:
+        m_requirements = GetRequirementsRel11 ();
+        break;
+      case 15:
+        m_requirements = GetRequirementsRel15 ();
+        break;
+      default:
+        NS_FATAL_ERROR ("Not recognized release " << static_cast<uint32_t> (release) <<
+                        " please use a value between 8 and 11, or 15");
     }
   m_release = release;
 }

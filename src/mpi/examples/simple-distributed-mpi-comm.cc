@@ -95,8 +95,8 @@ const int NOT_NS_COLOR = NS_COLOR + 1;
 void
 ReportRank (int color, MPI_Comm splitComm)
 {
-  int otherId=0;
-  int otherSize=1;
+  int otherId = 0;
+  int otherSize = 1;
 
   MPI_Comm_rank (splitComm, &otherId);
   MPI_Comm_size (splitComm, &otherSize);
@@ -111,8 +111,8 @@ ReportRank (int color, MPI_Comm splitComm)
     }
 
   RANK0COUTAPPEND ( "in MPI_COMM_WORLD: " << SinkTracer::GetWorldRank () << ":" << SinkTracer::GetWorldSize ()
-                    << ", in splitComm: "    << otherId   << ":" << otherSize
-                    << std::endl);
+                                          << ", in splitComm: "    << otherId   << ":" << otherSize
+                                          << std::endl);
 
 }  // ReportRank()
 
@@ -127,7 +127,7 @@ main (int argc, char *argv[])
   bool testing = false;
 
   // Parse command line
-  CommandLine cmd(__FILE__);
+  CommandLine cmd (__FILE__);
   cmd.AddValue ("nix", "Enable the use of nix-vector or global routing", nix);
   cmd.AddValue ("nullmsg", "Enable the use of null-message synchronization (instead of granted time window)", nullmsg);
   cmd.AddValue ("tracing", "Enable pcap tracing", tracing);
@@ -139,7 +139,7 @@ main (int argc, char *argv[])
   // Defer reporting the configuration until we know the communicator
 
   // Distributed simulation setup; by default use granted time window algorithm.
-  if(nullmsg)
+  if (nullmsg)
     {
       GlobalValue::Bind ("SimulatorImplementationType",
                          StringValue ("ns3::NullMessageSimulatorImpl"));
@@ -155,7 +155,7 @@ main (int argc, char *argv[])
   if (init)
     {
       // Initialize MPI directly
-      MPI_Init(&argc, &argv);
+      MPI_Init (&argc, &argv);
     }
   else
     {
@@ -227,7 +227,7 @@ main (int argc, char *argv[])
     }
 
 
-  if(init)
+  if (init)
     {
       MpiInterface::Enable (splitComm);
     }
@@ -249,7 +249,7 @@ main (int argc, char *argv[])
       ReportRank (color, splitComm);
     }
 
-  if(verbose)
+  if (verbose)
     {
       // Circulate a token to have each rank report in turn
       int token;
@@ -286,7 +286,7 @@ main (int argc, char *argv[])
 
       MpiInterface::Disable ();
 
-      if(init)
+      if (init)
         {
           MPI_Finalize ();
         }
@@ -436,14 +436,14 @@ main (int argc, char *argv[])
     {
       if (systemId == 0)
         {
-          routerLink.EnablePcap("router-left", routerDevices, true);
-          leafLink.EnablePcap("leaf-left", leftLeafDevices, true);
+          routerLink.EnablePcap ("router-left", routerDevices, true);
+          leafLink.EnablePcap ("leaf-left", leftLeafDevices, true);
         }
 
       if (systemId == 1)
         {
-          routerLink.EnablePcap("router-right", routerDevices, true);
-          leafLink.EnablePcap("leaf-right", rightLeafDevices, true);
+          routerLink.EnablePcap ("router-right", routerDevices, true);
+          leafLink.EnablePcap ("leaf-right", rightLeafDevices, true);
         }
     }
 
@@ -461,7 +461,7 @@ main (int argc, char *argv[])
           NS_ASSERT_MSG (sink, "Couldn't get PacketSink application.");
           if (testing)
             {
-              sink->TraceConnectWithoutContext ("RxWithAddresses",  MakeCallback(&SinkTracer::SinkTrace));
+              sink->TraceConnectWithoutContext ("RxWithAddresses",  MakeCallback (&SinkTracer::SinkTrace));
             }
           sinkApp.Add (apps);
         }

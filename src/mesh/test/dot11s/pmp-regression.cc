@@ -42,8 +42,7 @@ const char * const PREFIX = "pmp-regression-test";
 PeerManagementProtocolRegressionTest::PeerManagementProtocolRegressionTest () : TestCase ("PMP regression test"),
                                                                                 m_nodes (0),
                                                                                 m_time (Seconds (1))
-{
-}
+{}
 
 PeerManagementProtocolRegressionTest::~PeerManagementProtocolRegressionTest ()
 {

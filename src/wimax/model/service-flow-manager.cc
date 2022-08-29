@@ -50,7 +50,7 @@ TypeId ServiceFlowManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ServiceFlowManager")
     .SetParent<Object> ()
-    .SetGroupName("Wimax");
+    .SetGroupName ("Wimax");
   return tid;
 }
 
@@ -60,8 +60,7 @@ ServiceFlowManager::ServiceFlowManager ()
 }
 
 ServiceFlowManager::~ServiceFlowManager (void)
-{
-}
+{}
 
 void
 ServiceFlowManager::DoDispose (void)

@@ -54,13 +54,11 @@ private:
 
 MobilityTraceTestCase::MobilityTraceTestCase ()
   :
-  TestCase ("Mobility Trace Test Case")
-{
-}
+    TestCase ("Mobility Trace Test Case")
+{}
 
 MobilityTraceTestCase::~MobilityTraceTestCase ()
-{
-}
+{}
 
 void
 MobilityTraceTestCase::DoRun (void)

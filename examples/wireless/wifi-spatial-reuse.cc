@@ -180,18 +180,18 @@ main (int argc, char *argv[])
   spectrumPhy.SetErrorRateModel ("ns3::YansErrorRateModel");
   switch (channelBandwidth)
     {
-    case 20:
-      spectrumPhy.Set ("ChannelSettings", StringValue ("{36, 20, BAND_5GHZ, 0}"));
-      break;
-    case 40:
-      spectrumPhy.Set ("ChannelSettings", StringValue ("{62, 40, BAND_5GHZ, 0}"));
-      break;
-    case 80:
-      spectrumPhy.Set ("ChannelSettings", StringValue ("{171, 80, BAND_5GHZ, 0}"));
-      break;
-    default:
-      NS_ABORT_MSG ("Unrecognized channel bandwidth: " << channelBandwidth);
-      break;
+      case 20:
+        spectrumPhy.Set ("ChannelSettings", StringValue ("{36, 20, BAND_5GHZ, 0}"));
+        break;
+      case 40:
+        spectrumPhy.Set ("ChannelSettings", StringValue ("{62, 40, BAND_5GHZ, 0}"));
+        break;
+      case 80:
+        spectrumPhy.Set ("ChannelSettings", StringValue ("{171, 80, BAND_5GHZ, 0}"));
+        break;
+      default:
+        NS_ABORT_MSG ("Unrecognized channel bandwidth: " << channelBandwidth);
+        break;
     }
   spectrumPhy.SetPreambleDetectionModel ("ns3::ThresholdPreambleDetectionModel",
                                          "MinimumRssi", DoubleValue (minimumRssi));

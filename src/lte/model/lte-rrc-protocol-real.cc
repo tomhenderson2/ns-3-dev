@@ -43,7 +43,7 @@ NS_OBJECT_ENSURE_REGISTERED (LteUeRrcProtocolReal);
 
 LteUeRrcProtocolReal::LteUeRrcProtocolReal ()
   :  m_ueRrcSapProvider (0),
-    m_enbRrcSapProvider (0)
+     m_enbRrcSapProvider (0)
 {
   m_ueRrcSapUser = new MemberLteUeRrcSapUser<LteUeRrcProtocolReal> (this);
   m_completeSetupParameters.srb0SapUser = new LteRlcSpecificLteRlcSapUser<LteUeRrcProtocolReal> (this);
@@ -51,8 +51,7 @@ LteUeRrcProtocolReal::LteUeRrcProtocolReal ()
 }
 
 LteUeRrcProtocolReal::~LteUeRrcProtocolReal ()
-{
-}
+{}
 
 void
 LteUeRrcProtocolReal::DoDispose ()
@@ -69,7 +68,7 @@ LteUeRrcProtocolReal::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteUeRrcProtocolReal")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteUeRrcProtocolReal> ()
   ;
   return tid;
@@ -196,7 +195,7 @@ LteUeRrcProtocolReal::DoSendMeasurementReport (LteRrcSap::MeasurementReport msg)
 void
 LteUeRrcProtocolReal::DoSendIdealUeContextRemoveRequest (uint16_t rnti)
 {
-  NS_LOG_FUNCTION(this<<rnti);
+  NS_LOG_FUNCTION (this << rnti);
   uint16_t cellId = m_rrc->GetCellId ();
   // re-initialize the RNTI and get the EnbLteRrcSapProvider for the
   // eNB we are currently attached to or attempting random access to
@@ -204,11 +203,11 @@ LteUeRrcProtocolReal::DoSendIdealUeContextRemoveRequest (uint16_t rnti)
   m_rnti = m_rrc->GetRnti ();
 
   NS_LOG_DEBUG ("RNTI " << rnti
-                << " sending UE context remove request to cell id " << cellId);
+                        << " sending UE context remove request to cell id " << cellId);
   NS_ABORT_MSG_IF (m_rnti != rnti, "RNTI mismatch");
 
   SetEnbRrcSapProvider (); //the provider has to be reset since the cell might
-                          // have changed due to handover
+                           // have changed due to handover
   //ideally informing eNB
   Simulator::Schedule (RRC_REAL_MSG_DELAY, &LteEnbRrcSapProvider::RecvIdealUeContextRemoveRequest,
                        m_enbRrcSapProvider, rnti);
@@ -317,30 +316,30 @@ LteUeRrcProtocolReal::DoReceivePdcpPdu (Ptr<Packet> p)
   // Deserialize packet and call member recv function with appropriate structure
   switch ( rrcDlCcchMessage.GetMessageType () )
     {
-    case 0:
-      // RrcConnectionReestablishment
-      p->RemoveHeader (rrcConnectionReestablishmentHeader);
-      rrcConnectionReestablishmentMsg = rrcConnectionReestablishmentHeader.GetMessage ();
-      m_ueRrcSapProvider->RecvRrcConnectionReestablishment (rrcConnectionReestablishmentMsg);
-      break;
-    case 1:
-      // RrcConnectionReestablishmentReject
-      p->RemoveHeader (rrcConnectionReestablishmentRejectHeader);
-      rrcConnectionReestablishmentRejectMsg = rrcConnectionReestablishmentRejectHeader.GetMessage ();
-      // m_ueRrcSapProvider->RecvRrcConnectionReestablishmentReject (rrcConnectionReestablishmentRejectMsg);
-      break;
-    case 2:
-      // RrcConnectionReject
-      p->RemoveHeader (rrcConnectionRejectHeader);
-      rrcConnectionRejectMsg = rrcConnectionRejectHeader.GetMessage ();
-      m_ueRrcSapProvider->RecvRrcConnectionReject (rrcConnectionRejectMsg);
-      break;
-    case 3:
-      // RrcConnectionSetup
-      p->RemoveHeader (rrcConnectionSetupHeader);
-      rrcConnectionSetupMsg = rrcConnectionSetupHeader.GetMessage ();
-      m_ueRrcSapProvider->RecvRrcConnectionSetup (rrcConnectionSetupMsg);
-      break;
+      case 0:
+        // RrcConnectionReestablishment
+        p->RemoveHeader (rrcConnectionReestablishmentHeader);
+        rrcConnectionReestablishmentMsg = rrcConnectionReestablishmentHeader.GetMessage ();
+        m_ueRrcSapProvider->RecvRrcConnectionReestablishment (rrcConnectionReestablishmentMsg);
+        break;
+      case 1:
+        // RrcConnectionReestablishmentReject
+        p->RemoveHeader (rrcConnectionReestablishmentRejectHeader);
+        rrcConnectionReestablishmentRejectMsg = rrcConnectionReestablishmentRejectHeader.GetMessage ();
+        // m_ueRrcSapProvider->RecvRrcConnectionReestablishmentReject (rrcConnectionReestablishmentRejectMsg);
+        break;
+      case 2:
+        // RrcConnectionReject
+        p->RemoveHeader (rrcConnectionRejectHeader);
+        rrcConnectionRejectMsg = rrcConnectionRejectHeader.GetMessage ();
+        m_ueRrcSapProvider->RecvRrcConnectionReject (rrcConnectionRejectMsg);
+        break;
+      case 3:
+        // RrcConnectionSetup
+        p->RemoveHeader (rrcConnectionSetupHeader);
+        rrcConnectionSetupMsg = rrcConnectionSetupHeader.GetMessage ();
+        m_ueRrcSapProvider->RecvRrcConnectionSetup (rrcConnectionSetupMsg);
+        break;
     }
 }
 
@@ -362,16 +361,16 @@ LteUeRrcProtocolReal::DoReceivePdcpSdu (LtePdcpSapUser::ReceivePdcpSduParameters
   // Deserialize packet and call member recv function with appropriate structure
   switch ( rrcDlDcchMessage.GetMessageType () )
     {
-    case 4:
-      params.pdcpSdu->RemoveHeader (rrcConnectionReconfigurationHeader);
-      rrcConnectionReconfigurationMsg = rrcConnectionReconfigurationHeader.GetMessage ();
-      m_ueRrcSapProvider->RecvRrcConnectionReconfiguration (rrcConnectionReconfigurationMsg);
-      break;
-    case 5:
-      params.pdcpSdu->RemoveHeader (rrcConnectionReleaseHeader);
-      rrcConnectionReleaseMsg = rrcConnectionReleaseHeader.GetMessage ();
-      //m_ueRrcSapProvider->RecvRrcConnectionRelease (rrcConnectionReleaseMsg);
-      break;
+      case 4:
+        params.pdcpSdu->RemoveHeader (rrcConnectionReconfigurationHeader);
+        rrcConnectionReconfigurationMsg = rrcConnectionReconfigurationHeader.GetMessage ();
+        m_ueRrcSapProvider->RecvRrcConnectionReconfiguration (rrcConnectionReconfigurationMsg);
+        break;
+      case 5:
+        params.pdcpSdu->RemoveHeader (rrcConnectionReleaseHeader);
+        rrcConnectionReleaseMsg = rrcConnectionReleaseHeader.GetMessage ();
+        //m_ueRrcSapProvider->RecvRrcConnectionRelease (rrcConnectionReleaseMsg);
+        break;
     }
 }
 
@@ -395,7 +394,7 @@ LteEnbRrcProtocolReal::DoDispose ()
   NS_LOG_FUNCTION (this);
   delete m_enbRrcSapUser;
   for (std::map<uint16_t, LteEnbRrcSapProvider::CompleteSetupUeParameters>::iterator
-         it = m_completeSetupUeParametersMap.begin ();
+       it = m_completeSetupUeParametersMap.begin ();
        it != m_completeSetupUeParametersMap.end ();
        ++it)
     {
@@ -410,7 +409,7 @@ LteEnbRrcProtocolReal::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteEnbRrcProtocolReal")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteEnbRrcProtocolReal> ()
   ;
   return tid;
@@ -686,18 +685,18 @@ LteEnbRrcProtocolReal::DoReceivePdcpPdu (uint16_t rnti, Ptr<Packet> p)
   // Deserialize packet and call member recv function with appropriate structure
   switch ( rrcUlCcchMessage.GetMessageType () )
     {
-    case 0:
-      p->RemoveHeader (rrcConnectionReestablishmentRequestHeader);
-      LteRrcSap::RrcConnectionReestablishmentRequest rrcConnectionReestablishmentRequestMsg;
-      rrcConnectionReestablishmentRequestMsg = rrcConnectionReestablishmentRequestHeader.GetMessage ();
-      m_enbRrcSapProvider->RecvRrcConnectionReestablishmentRequest (rnti,rrcConnectionReestablishmentRequestMsg);
-      break;
-    case 1:
-      p->RemoveHeader (rrcConnectionRequestHeader);
-      LteRrcSap::RrcConnectionRequest rrcConnectionRequestMsg;
-      rrcConnectionRequestMsg = rrcConnectionRequestHeader.GetMessage ();
-      m_enbRrcSapProvider->RecvRrcConnectionRequest (rnti,rrcConnectionRequestMsg);
-      break;
+      case 0:
+        p->RemoveHeader (rrcConnectionReestablishmentRequestHeader);
+        LteRrcSap::RrcConnectionReestablishmentRequest rrcConnectionReestablishmentRequestMsg;
+        rrcConnectionReestablishmentRequestMsg = rrcConnectionReestablishmentRequestHeader.GetMessage ();
+        m_enbRrcSapProvider->RecvRrcConnectionReestablishmentRequest (rnti,rrcConnectionReestablishmentRequestMsg);
+        break;
+      case 1:
+        p->RemoveHeader (rrcConnectionRequestHeader);
+        LteRrcSap::RrcConnectionRequest rrcConnectionRequestMsg;
+        rrcConnectionRequestMsg = rrcConnectionRequestHeader.GetMessage ();
+        m_enbRrcSapProvider->RecvRrcConnectionRequest (rnti,rrcConnectionRequestMsg);
+        break;
     }
 }
 
@@ -723,26 +722,26 @@ LteEnbRrcProtocolReal::DoReceivePdcpSdu (LtePdcpSapUser::ReceivePdcpSduParameter
   // Deserialize packet and call member recv function with appropriate structure
   switch ( rrcUlDcchMessage.GetMessageType () )
     {
-    case 1:
-      params.pdcpSdu->RemoveHeader (measurementReportHeader);
-      measurementReportMsg = measurementReportHeader.GetMessage ();
-      m_enbRrcSapProvider->RecvMeasurementReport (params.rnti,measurementReportMsg);
-      break;
-    case 2:
-      params.pdcpSdu->RemoveHeader (rrcConnectionReconfigurationCompleteHeader);
-      rrcConnectionReconfigurationCompleteMsg = rrcConnectionReconfigurationCompleteHeader.GetMessage ();
-      m_enbRrcSapProvider->RecvRrcConnectionReconfigurationCompleted (params.rnti,rrcConnectionReconfigurationCompleteMsg);
-      break;
-    case 3:
-      params.pdcpSdu->RemoveHeader (rrcConnectionReestablishmentCompleteHeader);
-      rrcConnectionReestablishmentCompleteMsg = rrcConnectionReestablishmentCompleteHeader.GetMessage ();
-      m_enbRrcSapProvider->RecvRrcConnectionReestablishmentComplete (params.rnti,rrcConnectionReestablishmentCompleteMsg);
-      break;
-    case 4:
-      params.pdcpSdu->RemoveHeader (rrcConnectionSetupCompleteHeader);
-      rrcConnectionSetupCompletedMsg = rrcConnectionSetupCompleteHeader.GetMessage ();
-      m_enbRrcSapProvider->RecvRrcConnectionSetupCompleted (params.rnti, rrcConnectionSetupCompletedMsg);
-      break;
+      case 1:
+        params.pdcpSdu->RemoveHeader (measurementReportHeader);
+        measurementReportMsg = measurementReportHeader.GetMessage ();
+        m_enbRrcSapProvider->RecvMeasurementReport (params.rnti,measurementReportMsg);
+        break;
+      case 2:
+        params.pdcpSdu->RemoveHeader (rrcConnectionReconfigurationCompleteHeader);
+        rrcConnectionReconfigurationCompleteMsg = rrcConnectionReconfigurationCompleteHeader.GetMessage ();
+        m_enbRrcSapProvider->RecvRrcConnectionReconfigurationCompleted (params.rnti,rrcConnectionReconfigurationCompleteMsg);
+        break;
+      case 3:
+        params.pdcpSdu->RemoveHeader (rrcConnectionReestablishmentCompleteHeader);
+        rrcConnectionReestablishmentCompleteMsg = rrcConnectionReestablishmentCompleteHeader.GetMessage ();
+        m_enbRrcSapProvider->RecvRrcConnectionReestablishmentComplete (params.rnti,rrcConnectionReestablishmentCompleteMsg);
+        break;
+      case 4:
+        params.pdcpSdu->RemoveHeader (rrcConnectionSetupCompleteHeader);
+        rrcConnectionSetupCompletedMsg = rrcConnectionSetupCompleteHeader.GetMessage ();
+        m_enbRrcSapProvider->RecvRrcConnectionSetupCompleted (params.rnti, rrcConnectionSetupCompletedMsg);
+        break;
     }
 }
 
@@ -790,12 +789,10 @@ LteEnbRrcProtocolReal::DoDecodeHandoverCommand (Ptr<Packet> p)
 RealProtocolRlcSapUser::RealProtocolRlcSapUser (LteEnbRrcProtocolReal* pdcp, uint16_t rnti)
   : m_pdcp (pdcp),
     m_rnti (rnti)
-{
-}
+{}
 
 RealProtocolRlcSapUser::RealProtocolRlcSapUser ()
-{
-}
+{}
 
 void
 RealProtocolRlcSapUser::ReceivePdcpPdu (Ptr<Packet> p)

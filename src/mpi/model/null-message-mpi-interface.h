@@ -48,7 +48,8 @@ class Packet;
  * \brief Interface between ns-3 and MPI for the Null Message
  * distributed simulation implementation.
  */
-class NullMessageMpiInterface : public ParallelCommunicationInterface, Object
+class NullMessageMpiInterface : public ParallelCommunicationInterface,
+                                       Object
 {
 public:
   /**
@@ -69,7 +70,7 @@ public:
   virtual void Enable (MPI_Comm communicator);
   virtual void Disable ();
   virtual void SendPacket (Ptr<Packet> p, const Time &rxTime, uint32_t node, uint32_t dev);
-  virtual MPI_Comm GetCommunicator();
+  virtual MPI_Comm GetCommunicator ();
 
 private:
 

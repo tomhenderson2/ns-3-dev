@@ -140,7 +140,6 @@ public:
   */
   int64_t AssignStreams (Ptr<YansWifiChannel> c, int64_t stream);
 
-
 private:
   std::vector<ObjectFactory> m_propagationLoss; ///< vector of propagation loss models
   ObjectFactory m_propagationDelay; ///< propagation delay model
@@ -187,7 +186,7 @@ private:
    *
    * This method implements the pure virtual method defined in \ref ns3::WifiPhyHelper.
    */
-  std::vector<Ptr<WifiPhy>> Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const override;
+  std::vector<Ptr<WifiPhy> > Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const override;
 
   Ptr<YansWifiChannel> m_channel; ///< YANS wifi channel
 };

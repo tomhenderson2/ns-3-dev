@@ -107,8 +107,8 @@ int main (int argc, char *argv[])
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
 
-  lteHelper->EnableRlcTraces();
-  lteHelper->EnableMacTraces();
+  lteHelper->EnableRlcTraces ();
+  lteHelper->EnableMacTraces ();
 
   // Attach a UE to a eNB
   lteHelper->Attach (ueDevs, enbDevs.Get (0));

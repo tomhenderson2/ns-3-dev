@@ -62,11 +62,11 @@ public:
   /**
    * typedef for a callback to invoke when an MPDU is dropped.
    */
-  typedef Callback <void, WifiMacDropReason, Ptr<const WifiMacQueueItem>> DroppedMpdu;
+  typedef Callback <void, WifiMacDropReason, Ptr<const WifiMacQueueItem> > DroppedMpdu;
   /**
    * typedef for a callback to invoke when an MPDU is successfully acknowledged.
    */
-  typedef Callback <void, Ptr<const WifiMacQueueItem>> AckedMpdu;
+  typedef Callback <void, Ptr<const WifiMacQueueItem> > AckedMpdu;
 
   /**
    * Request the FrameExchangeManager to start a frame exchange sequence.
@@ -378,7 +378,7 @@ protected:
    * \return the updated TX duration
    */
   virtual Time GetTxDuration (uint32_t ppduPayloadSize, Mac48Address receiver,
-                                 const WifiTxParameters& txParams) const;
+                              const WifiTxParameters& txParams) const;
 
   /**
    * Update the TX duration field of the given TX parameters after that the PSDU

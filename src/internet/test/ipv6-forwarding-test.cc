@@ -81,8 +81,7 @@ public:
 
 Ipv6ForwardingTest::Ipv6ForwardingTest ()
   : TestCase ("IPv6 forwarding")
-{
-}
+{}
 
 void Ipv6ForwardingTest::ReceivePkt (Ptr<Socket> socket)
 {
@@ -199,7 +198,7 @@ Ipv6ForwardingTest::DoRun (void)
   m_receivedPacket = 0;
 
   ipv6 = fwNode->GetObject<Ipv6> ();
-  ipv6->SetAttribute("IpForward", BooleanValue (true));
+  ipv6->SetAttribute ("IpForward", BooleanValue (true));
   SendData (txSocket, "2001:1::2");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 123, "IPv6 Forwarding on");
 

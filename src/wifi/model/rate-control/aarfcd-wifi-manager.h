@@ -52,7 +52,6 @@ public:
   AarfcdWifiManager ();
   virtual ~AarfcdWifiManager ();
 
-
 private:
   void DoInitialize (void) override;
   WifiRemoteStation * DoCreateStation (void) const override;

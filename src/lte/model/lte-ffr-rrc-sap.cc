@@ -27,13 +27,11 @@ namespace ns3 {
 
 
 LteFfrRrcSapProvider::~LteFfrRrcSapProvider ()
-{
-}
+{}
 
 
 LteFfrRrcSapUser::~LteFfrRrcSapUser ()
-{
-}
+{}
 
 
 } // namespace ns3

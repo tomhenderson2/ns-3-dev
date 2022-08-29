@@ -102,8 +102,9 @@ XmlConfigSave::Default (void)
 {
   class XmlDefaultIterator : public AttributeDefaultIterator
   {
-public:
-    XmlDefaultIterator (xmlTextWriterPtr writer) {
+  public:
+    XmlDefaultIterator (xmlTextWriterPtr writer)
+    {
       m_writer = writer;
     }
     void
@@ -112,11 +113,13 @@ public:
       m_saveDeprecated = saveDeprecated;
     }
 
-private:
-    virtual void StartVisitTypeId (std::string name) {
+  private:
+    virtual void StartVisitTypeId (std::string name)
+    {
       m_typeid = name;
     }
-    virtual void DoVisitAttribute (std::string name, std::string defaultValue) {
+    virtual void DoVisitAttribute (std::string name, std::string defaultValue)
+    {
       TypeId tid = TypeId::LookupByName (m_typeid);
       ns3::TypeId::SupportLevel supportLevel = TypeId::SupportLevel::SUPPORTED;
       for (std::size_t i = 0; i < tid.GetAttributeN (); i++)
@@ -142,7 +145,7 @@ private:
           return;
         }
 
-        int rc;
+      int rc;
       rc = xmlTextWriterStartElement (m_writer, BAD_CAST "default");
       if (rc < 0)
         {
@@ -181,9 +184,10 @@ XmlConfigSave::Attributes (void)
 {
   class XmlTextAttributeIterator : public AttributeIterator
   {
-public:
+  public:
     XmlTextAttributeIterator (xmlTextWriterPtr writer)
-      : m_writer (writer) {}
+      : m_writer (writer)
+    {}
     void
     SetSaveDeprecated (bool saveDeprecated)
     {
@@ -191,7 +195,8 @@ public:
     }
 
   private:
-    virtual void DoVisitAttribute (Ptr<Object> object, std::string name) {
+    virtual void DoVisitAttribute (Ptr<Object> object, std::string name)
+    {
       TypeId tid = object->GetInstanceTypeId ();
       ns3::TypeId::SupportLevel supportLevel = TypeId::SupportLevel::SUPPORTED;
       for (std::size_t i = 0; i < tid.GetAttributeN (); i++)
@@ -328,7 +333,7 @@ XmlConfigLoad::Default (void)
             {
               NS_FATAL_ERROR ("Error getting attribute 'value'");
             }
-          NS_LOG_DEBUG ("default="<<(char*)name<<", value=" <<value);
+          NS_LOG_DEBUG ("default=" << (char*)name << ", value=" << value);
           Config::SetDefault ((char*)name, StringValue ((char*)value));
           xmlFree (name);
           xmlFree (value);
@@ -366,7 +371,7 @@ XmlConfigLoad::Global (void)
             {
               NS_FATAL_ERROR ("Error getting attribute 'value'");
             }
-          NS_LOG_DEBUG ("global="<<(char*)name<<", value=" <<value);
+          NS_LOG_DEBUG ("global=" << (char*)name << ", value=" << value);
           Config::SetGlobal ((char*)name, StringValue ((char*)value));
           xmlFree (name);
           xmlFree (value);
@@ -404,7 +409,7 @@ XmlConfigLoad::Attributes (void)
             {
               NS_FATAL_ERROR ("Error getting attribute 'value'");
             }
-          NS_LOG_DEBUG ("path="<<(char*)path << ", value=" << (char*)value);
+          NS_LOG_DEBUG ("path=" << (char*)path << ", value=" << (char*)value);
           Config::Set ((char*)path, StringValue ((char*)value));
           xmlFree (path);
           xmlFree (value);

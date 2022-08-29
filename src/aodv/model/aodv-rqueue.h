@@ -64,8 +64,7 @@ public:
       m_ucb (ucb),
       m_ecb (ecb),
       m_expire (exp + Simulator::Now ())
-  {
-  }
+  {}
 
   /**
    * \brief Compare queue entries
@@ -189,8 +188,7 @@ public:
   RequestQueue (uint32_t maxLen, Time routeToQueueTimeout)
     : m_maxLen (maxLen),
       m_queueTimeout (routeToQueueTimeout)
-  {
-  }
+  {}
   /**
    * Push entry in queue, if there is no entry with the same packet and destination address in queue.
    * \param entry the queue entry

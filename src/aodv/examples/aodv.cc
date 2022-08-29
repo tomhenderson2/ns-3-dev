@@ -105,7 +105,9 @@ int main (int argc, char **argv)
 {
   AodvExample test;
   if (!test.Configure (argc, argv))
-    NS_FATAL_ERROR ("Configuration failed. Aborted.");
+    {
+      NS_FATAL_ERROR ("Configuration failed. Aborted.");
+    }
 
   test.Run ();
   test.Report (std::cout);
@@ -119,8 +121,7 @@ AodvExample::AodvExample () :
   totalTime (100),
   pcap (true),
   printRoutes (true)
-{
-}
+{}
 
 bool
 AodvExample::Configure (int argc, char **argv)
@@ -159,8 +160,7 @@ AodvExample::Run ()
 
 void
 AodvExample::Report (std::ostream &)
-{
-}
+{}
 
 void
 AodvExample::CreateNodes ()
@@ -235,8 +235,8 @@ AodvExample::InstallApplications ()
   p.Stop (Seconds (totalTime) - Seconds (0.001));
 
   // move node away
-  Ptr<Node> node = nodes.Get (size/2);
+  Ptr<Node> node = nodes.Get (size / 2);
   Ptr<MobilityModel> mob = node->GetObject<MobilityModel> ();
-  Simulator::Schedule (Seconds (totalTime/3), &MobilityModel::SetPosition, mob, Vector (1e5, 1e5, 1e5));
+  Simulator::Schedule (Seconds (totalTime / 3), &MobilityModel::SetPosition, mob, Vector (1e5, 1e5, 1e5));
 }
 

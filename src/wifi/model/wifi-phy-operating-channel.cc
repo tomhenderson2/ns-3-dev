@@ -292,7 +292,7 @@ WifiPhyOperatingChannel::Set (uint8_t number, uint16_t frequency, uint16_t width
 
   if (channelIt != m_frequencyChannels.end ()
       && FindFirst (number, frequency, width, standard, band, std::next (channelIt))
-         == m_frequencyChannels.end ())
+      == m_frequencyChannels.end ())
     {
       // a unique channel matches the specified criteria
       m_channelIt = channelIt;
@@ -471,7 +471,7 @@ uint16_t
 WifiPhyOperatingChannel::GetPrimaryChannelCenterFrequency (uint16_t primaryChannelWidth) const
 {
   uint16_t freq = GetFrequency () - GetWidth () / 2.
-                  + (GetPrimaryChannelIndex (primaryChannelWidth) + 0.5) * primaryChannelWidth;
+    + (GetPrimaryChannelIndex (primaryChannelWidth) + 0.5) * primaryChannelWidth;
 
   NS_LOG_FUNCTION (this << primaryChannelWidth << freq);
   return freq;

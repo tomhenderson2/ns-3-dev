@@ -33,7 +33,7 @@ PacketSocketFactory::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PacketSocketFactory")
     .SetParent<SocketFactory> ()
-    .SetGroupName("Network");
+    .SetGroupName ("Network");
   return tid;
 }
 

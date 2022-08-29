@@ -237,13 +237,11 @@ WifiMode::IsHigherDataRate (WifiMode mode) const
 
 WifiMode::WifiMode ()
   : m_uid (0)
-{
-}
+{}
 
 WifiMode::WifiMode (uint32_t uid)
   : m_uid (uid)
-{
-}
+{}
 
 WifiMode::WifiMode (std::string name)
 {
@@ -253,8 +251,7 @@ WifiMode::WifiMode (std::string name)
 ATTRIBUTE_HELPER_CPP (WifiMode);
 
 WifiModeFactory::WifiModeFactory ()
-{
-}
+{}
 
 WifiMode
 WifiModeFactory::CreateWifiMode (std::string uniqueName,

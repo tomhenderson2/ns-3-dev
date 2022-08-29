@@ -107,7 +107,6 @@ public:
    */
   uint8_t AddBearer (uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer);
 
-
 private:
   // S1-AP SAP MME forwarded methods
 

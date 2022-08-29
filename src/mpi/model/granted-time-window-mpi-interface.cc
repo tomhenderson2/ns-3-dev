@@ -89,7 +89,7 @@ std::list<SentBuffer> GrantedTimeWindowMpiInterface::g_pendingTx;
 MPI_Request* GrantedTimeWindowMpiInterface::g_requests;
 char**       GrantedTimeWindowMpiInterface::g_pRxBuffers;
 MPI_Comm     GrantedTimeWindowMpiInterface::g_communicator = MPI_COMM_WORLD;
-bool         GrantedTimeWindowMpiInterface::g_freeCommunicator = false;;
+bool         GrantedTimeWindowMpiInterface::g_freeCommunicator = false;
 
 TypeId
 GrantedTimeWindowMpiInterface::GetTypeId (void)
@@ -151,7 +151,7 @@ GrantedTimeWindowMpiInterface::IsEnabled ()
 }
 
 MPI_Comm
-GrantedTimeWindowMpiInterface::GetCommunicator()
+GrantedTimeWindowMpiInterface::GetCommunicator ()
 {
   NS_ASSERT (g_enabled);
   return g_communicator;

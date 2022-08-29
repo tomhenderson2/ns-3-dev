@@ -256,8 +256,7 @@ OpenFlowSwitchNetDevice::IsLinkUp (void) const
 
 void
 OpenFlowSwitchNetDevice::AddLinkChangeCallback (Callback<void> callback)
-{
-}
+{}
 
 bool
 OpenFlowSwitchNetDevice::IsBroadcast (void) const
@@ -683,10 +682,14 @@ OpenFlowSwitchNetDevice::ReceiveFromDevice (Ptr<NetDevice> netdev, Ptr<const Pac
         std::ostringstream str;
         str << "Flow [";
         for (int i = 0; i < 6; i++)
-          str << (i!=0 ? ":" : "") << std::hex << f->key.flow.dl_src[i]/16 << f->key.flow.dl_src[i]%16;
+          {
+            str << (i != 0 ? ":" : "") << std::hex << f->key.flow.dl_src[i] / 16 << f->key.flow.dl_src[i] % 16;
+          }
         str << " -> ";
         for (int i = 0; i < 6; i++)
-          str << (i!=0 ? ":" : "") << std::hex << f->key.flow.dl_dst[i]/16 << f->key.flow.dl_dst[i]%16;
+          {
+            str << (i != 0 ? ":" : "") << std::hex << f->key.flow.dl_dst[i] / 16 << f->key.flow.dl_dst[i] % 16;
+          }
         str <<  "] expired.";
 
         NS_LOG_INFO (str.str ());
@@ -1156,7 +1159,7 @@ OpenFlowSwitchNetDevice::ReceivePacketOut (const void *msg)
     }
 
   sw_flow_key key;
-  flow_extract (buffer, ntohs(opo->in_port), &key.flow); // ntohs(opo->in_port)
+  flow_extract (buffer, ntohs (opo->in_port), &key.flow); // ntohs(opo->in_port)
 
   uint16_t v_code = ofi::ValidateActions (&key, opo->actions, actions_len);
   if (v_code != ACT_VALIDATION_OK)
@@ -1299,7 +1302,7 @@ OpenFlowSwitchNetDevice::AddFlow (const ofp_flow_mod *ofm)
         {
           sw_flow_key key;
           flow_used (flow, buffer);
-          flow_extract (buffer, ntohs(ofm->match.in_port), &key.flow); // ntohs(ofm->match.in_port);
+          flow_extract (buffer, ntohs (ofm->match.in_port), &key.flow); // ntohs(ofm->match.in_port);
           ofi::ExecuteActions (this, ofm->buffer_id, buffer, &key, ofm->actions, actions_len, false);
           ofpbuf_delete (buffer);
         }
@@ -1340,7 +1343,7 @@ OpenFlowSwitchNetDevice::ModFlow (const ofp_flow_mod *ofm)
       if (buffer)
         {
           sw_flow_key skb_key;
-          flow_extract (buffer, ntohs(ofm->match.in_port), &skb_key.flow); // ntohs(ofm->match.in_port);
+          flow_extract (buffer, ntohs (ofm->match.in_port), &skb_key.flow); // ntohs(ofm->match.in_port);
           ofi::ExecuteActions (this, ofm->buffer_id, buffer, &skb_key, ofm->actions, actions_len, false);
           ofpbuf_delete (buffer);
         }
@@ -1510,42 +1513,42 @@ OpenFlowSwitchNetDevice::ForwardControlInput (const void *msg, size_t length)
   // Figure out how to handle it.
   switch (oh->type)
     {
-    case OFPT_FEATURES_REQUEST:
-      error = length < sizeof(ofp_header) ? -EFAULT : ReceiveFeaturesRequest (msg);
-      break;
-    case OFPT_GET_CONFIG_REQUEST:
-      error = length < sizeof(ofp_header) ? -EFAULT : ReceiveGetConfigRequest (msg);
-      break;
-    case OFPT_SET_CONFIG:
-      error = length < sizeof(ofp_switch_config) ? -EFAULT : ReceiveSetConfig (msg);
-      break;
-    case OFPT_PACKET_OUT:
-      error = length < sizeof(ofp_packet_out) ? -EFAULT : ReceivePacketOut (msg);
-      break;
-    case OFPT_FLOW_MOD:
-      error = length < sizeof(ofp_flow_mod) ? -EFAULT : ReceiveFlow (msg);
-      break;
-    case OFPT_PORT_MOD:
-      error = length < sizeof(ofp_port_mod) ? -EFAULT : ReceivePortMod (msg);
-      break;
-    case OFPT_STATS_REQUEST:
-      error = length < sizeof(ofp_stats_request) ? -EFAULT : ReceiveStatsRequest (msg);
-      break;
-    case OFPT_ECHO_REQUEST:
-      error = length < sizeof(ofp_header) ? -EFAULT : ReceiveEchoRequest (msg);
-      break;
-    case OFPT_ECHO_REPLY:
-      error = length < sizeof(ofp_header) ? -EFAULT : ReceiveEchoReply (msg);
-      break;
-    case OFPT_VPORT_MOD:
-      error = length < sizeof(ofp_vport_mod) ? -EFAULT : ReceiveVPortMod (msg);
-      break;
-    case OFPT_VPORT_TABLE_FEATURES_REQUEST:
-      error = length < sizeof(ofp_header) ? -EFAULT : ReceiveVPortTableFeaturesRequest (msg);
-      break;
-    default:
-      SendErrorMsg ((ofp_error_type)OFPET_BAD_REQUEST, (ofp_bad_request_code)OFPBRC_BAD_TYPE, msg, length);
-      error = -EINVAL;
+      case OFPT_FEATURES_REQUEST:
+        error = length < sizeof(ofp_header) ? -EFAULT : ReceiveFeaturesRequest (msg);
+        break;
+      case OFPT_GET_CONFIG_REQUEST:
+        error = length < sizeof(ofp_header) ? -EFAULT : ReceiveGetConfigRequest (msg);
+        break;
+      case OFPT_SET_CONFIG:
+        error = length < sizeof(ofp_switch_config) ? -EFAULT : ReceiveSetConfig (msg);
+        break;
+      case OFPT_PACKET_OUT:
+        error = length < sizeof(ofp_packet_out) ? -EFAULT : ReceivePacketOut (msg);
+        break;
+      case OFPT_FLOW_MOD:
+        error = length < sizeof(ofp_flow_mod) ? -EFAULT : ReceiveFlow (msg);
+        break;
+      case OFPT_PORT_MOD:
+        error = length < sizeof(ofp_port_mod) ? -EFAULT : ReceivePortMod (msg);
+        break;
+      case OFPT_STATS_REQUEST:
+        error = length < sizeof(ofp_stats_request) ? -EFAULT : ReceiveStatsRequest (msg);
+        break;
+      case OFPT_ECHO_REQUEST:
+        error = length < sizeof(ofp_header) ? -EFAULT : ReceiveEchoRequest (msg);
+        break;
+      case OFPT_ECHO_REPLY:
+        error = length < sizeof(ofp_header) ? -EFAULT : ReceiveEchoReply (msg);
+        break;
+      case OFPT_VPORT_MOD:
+        error = length < sizeof(ofp_vport_mod) ? -EFAULT : ReceiveVPortMod (msg);
+        break;
+      case OFPT_VPORT_TABLE_FEATURES_REQUEST:
+        error = length < sizeof(ofp_header) ? -EFAULT : ReceiveVPortTableFeaturesRequest (msg);
+        break;
+      default:
+        SendErrorMsg ((ofp_error_type)OFPET_BAD_REQUEST, (ofp_bad_request_code)OFPBRC_BAD_TYPE, msg, length);
+        error = -EINVAL;
     }
 
   if (msg != 0)

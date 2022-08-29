@@ -120,8 +120,7 @@ public:
 
 Ipv4RawSocketImplTest::Ipv4RawSocketImplTest ()
   : TestCase ("IPv4 Raw socket implementation")
-{
-}
+{}
 
 void Ipv4RawSocketImplTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
 {

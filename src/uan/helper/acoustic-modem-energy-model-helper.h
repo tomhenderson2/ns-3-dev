@@ -63,7 +63,6 @@ public:
   void SetDepletionCallback (
     AcousticModemEnergyModel::AcousticModemEnergyDepletionCallback callback);
 
-
 private:
   /**
    * Implements DeviceEnergyModel::Install.

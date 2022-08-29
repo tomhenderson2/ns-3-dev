@@ -57,8 +57,8 @@ main (int argc, char *argv[])
   uint32_t nSpokes = 8;
   std::string animFile = "star-animation.xml";
   uint8_t useIpv6 = 0;
-  Ipv6Address ipv6AddressBase = Ipv6Address("2001::");
-  Ipv6Prefix ipv6AddressPrefix = Ipv6Prefix(64);
+  Ipv6Address ipv6AddressBase = Ipv6Address ("2001::");
+  Ipv6Prefix ipv6AddressPrefix = Ipv6Prefix (64);
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nSpokes", "Number of spoke nodes to place in the star", nSpokes);
@@ -120,11 +120,11 @@ main (int argc, char *argv[])
       AddressValue remoteAddress;
       if (useIpv6 == 0)
         {
-          remoteAddress = AddressValue(InetSocketAddress (star.GetHubIpv4Address (i), port));
+          remoteAddress = AddressValue (InetSocketAddress (star.GetHubIpv4Address (i), port));
         }
       else
         {
-          remoteAddress = AddressValue(Inet6SocketAddress (star.GetHubIpv6Address (i), port));
+          remoteAddress = AddressValue (Inet6SocketAddress (star.GetHubIpv6Address (i), port));
         }
       onOffHelper.SetAttribute ("Remote", remoteAddress);
       spokeApps.Add (onOffHelper.Install (star.GetSpokeNode (i)));

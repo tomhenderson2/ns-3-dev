@@ -396,19 +396,19 @@ int
 UdpSocketImpl::Connect (const Address & address)
 {
   NS_LOG_FUNCTION (this << address);
-  if (InetSocketAddress::IsMatchingType(address) == true)
+  if (InetSocketAddress::IsMatchingType (address) == true)
     {
       InetSocketAddress transport = InetSocketAddress::ConvertFrom (address);
-      m_defaultAddress = Address(transport.GetIpv4 ());
+      m_defaultAddress = Address (transport.GetIpv4 ());
       m_defaultPort = transport.GetPort ();
       SetIpTos (transport.GetTos ());
       m_connected = true;
       NotifyConnectionSucceeded ();
     }
-  else if (Inet6SocketAddress::IsMatchingType(address) == true)
+  else if (Inet6SocketAddress::IsMatchingType (address) == true)
     {
       Inet6SocketAddress transport = Inet6SocketAddress::ConvertFrom (address);
-      m_defaultAddress = Address(transport.GetIpv6 ());
+      m_defaultAddress = Address (transport.GetIpv6 ());
       m_defaultPort = transport.GetPort ();
       m_connected = true;
       NotifyConnectionSucceeded ();
@@ -447,7 +447,7 @@ int
 UdpSocketImpl::DoSend (Ptr<Packet> p)
 {
   NS_LOG_FUNCTION (this << p);
-  if ((m_endPoint == 0) && (Ipv4Address::IsMatchingType(m_defaultAddress) == true))
+  if ((m_endPoint == 0) && (Ipv4Address::IsMatchingType (m_defaultAddress) == true))
     {
       if (Bind () == -1)
         {
@@ -456,7 +456,7 @@ UdpSocketImpl::DoSend (Ptr<Packet> p)
         }
       NS_ASSERT (m_endPoint != 0);
     }
-  else if ((m_endPoint6 == 0) && (Ipv6Address::IsMatchingType(m_defaultAddress) == true))
+  else if ((m_endPoint6 == 0) && (Ipv6Address::IsMatchingType (m_defaultAddress) == true))
     {
       if (Bind6 () == -1)
         {
@@ -585,12 +585,16 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv4Address dest, uint16_t port, uint8_t
           Ipv4InterfaceAddress iaddr = ipv4->GetAddress (i, 0);
           Ipv4Address addri = iaddr.GetLocal ();
           if (addri == Ipv4Address ("127.0.0.1"))
-            continue;
+            {
+              continue;
+            }
           // Check if interface-bound socket
           if (m_boundnetdevice)
             {
               if (ipv4->GetNetDevice (i) != m_boundnetdevice)
-                continue;
+                {
+                  continue;
+                }
             }
           NS_LOG_LOGIC ("Sending one copy from " << addri << " to " << dest);
           m_udp->Send (p->Copy (), addri, dest,
@@ -669,7 +673,7 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv6Address dest, uint16_t port)
 
   if (dest.IsIpv4MappedAddress ())
     {
-        return (DoSendTo(p, dest.GetIpv4MappedAddress (), port, 0));
+      return (DoSendTo (p, dest.GetIpv4MappedAddress (), port, 0));
     }
   if (m_boundnetdevice)
     {
@@ -1130,8 +1134,8 @@ UdpSocketImpl::ForwardIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
 
 void
 UdpSocketImpl::ForwardIcmp6 (Ipv6Address icmpSource, uint8_t icmpTtl,
-                            uint8_t icmpType, uint8_t icmpCode,
-                            uint32_t icmpInfo)
+                             uint8_t icmpType, uint8_t icmpCode,
+                             uint32_t icmpInfo)
 {
   NS_LOG_FUNCTION (this << icmpSource << (uint32_t)icmpTtl << (uint32_t)icmpType <<
                    (uint32_t)icmpCode << icmpInfo);

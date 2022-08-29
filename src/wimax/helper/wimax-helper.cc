@@ -42,12 +42,10 @@ NS_LOG_COMPONENT_DEFINE ("WimaxHelper");
 
 WimaxHelper::WimaxHelper (void)
   : m_channel (0)
-{
-}
+{}
 
 WimaxHelper::~WimaxHelper (void)
-{
-}
+{}
 
 void WimaxHelper::EnableAsciiForConnection (Ptr<OutputStreamWrapper> os,
                                             uint32_t nodeid,
@@ -76,16 +74,16 @@ Ptr<WimaxPhy> WimaxHelper::CreatePhy (PhyType phyType)
   Ptr<WimaxPhy> phy;
   switch (phyType)
     {
-    case SIMPLE_PHY_TYPE_OFDM:
-      phy = CreateObject<SimpleOfdmWimaxPhy> ();
-      if (!m_channel)
-        {
-          m_channel = CreateObject<SimpleOfdmWimaxChannel> (SimpleOfdmWimaxChannel::COST231_PROPAGATION);
-        }
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid physical type");
-      break;
+      case SIMPLE_PHY_TYPE_OFDM:
+        phy = CreateObject<SimpleOfdmWimaxPhy> ();
+        if (!m_channel)
+          {
+            m_channel = CreateObject<SimpleOfdmWimaxChannel> (SimpleOfdmWimaxChannel::COST231_PROPAGATION);
+          }
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid physical type");
+        break;
     }
 
   return phy;
@@ -106,19 +104,19 @@ Ptr<WimaxPhy> WimaxHelper::CreatePhy (PhyType phyType, char * SNRTraceFilePath, 
   Ptr<SimpleOfdmWimaxPhy> sphy;
   switch (phyType)
     {
-    case SIMPLE_PHY_TYPE_OFDM:
-      sphy = CreateObject<SimpleOfdmWimaxPhy> ();
-      phy = sphy;
-      sphy->SetSNRToBlockErrorRateTracesPath (SNRTraceFilePath);
-      sphy->ActivateLoss (activateLoss);
-      if (!m_channel)
-        {
-          m_channel = CreateObject<SimpleOfdmWimaxChannel> (SimpleOfdmWimaxChannel::COST231_PROPAGATION);
-        }
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid physical type");
-      break;
+      case SIMPLE_PHY_TYPE_OFDM:
+        sphy = CreateObject<SimpleOfdmWimaxPhy> ();
+        phy = sphy;
+        sphy->SetSNRToBlockErrorRateTracesPath (SNRTraceFilePath);
+        sphy->ActivateLoss (activateLoss);
+        if (!m_channel)
+          {
+            m_channel = CreateObject<SimpleOfdmWimaxChannel> (SimpleOfdmWimaxChannel::COST231_PROPAGATION);
+          }
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid physical type");
+        break;
     }
 
   return phy;
@@ -129,12 +127,12 @@ Ptr<WimaxPhy> WimaxHelper::CreatePhyWithoutChannel (PhyType phyType)
   Ptr<WimaxPhy> phy;
   switch (phyType)
     {
-    case SIMPLE_PHY_TYPE_OFDM:
-      phy = CreateObject<SimpleOfdmWimaxPhy> ();
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid physical type");
-      break;
+      case SIMPLE_PHY_TYPE_OFDM:
+        phy = CreateObject<SimpleOfdmWimaxPhy> ();
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid physical type");
+        break;
     }
 
   return phy;
@@ -146,15 +144,15 @@ Ptr<WimaxPhy> WimaxHelper::CreatePhyWithoutChannel (PhyType phyType, char * SNRT
   Ptr<SimpleOfdmWimaxPhy> sphy;
   switch (phyType)
     {
-    case SIMPLE_PHY_TYPE_OFDM:
-      sphy = CreateObject<SimpleOfdmWimaxPhy> ();
-      phy = sphy;
-      sphy->SetSNRToBlockErrorRateTracesPath (SNRTraceFilePath);
-      sphy->ActivateLoss (activateLoss);
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid physical type");
-      break;
+      case SIMPLE_PHY_TYPE_OFDM:
+        sphy = CreateObject<SimpleOfdmWimaxPhy> ();
+        phy = sphy;
+        sphy->SetSNRToBlockErrorRateTracesPath (SNRTraceFilePath);
+        sphy->ActivateLoss (activateLoss);
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid physical type");
+        break;
     }
 
   return phy;
@@ -165,18 +163,18 @@ Ptr<UplinkScheduler> WimaxHelper::CreateUplinkScheduler (SchedulerType scheduler
   Ptr<UplinkScheduler> uplinkScheduler;
   switch (schedulerType)
     {
-    case SCHED_TYPE_SIMPLE:
-      uplinkScheduler = CreateObject<UplinkSchedulerSimple> ();
-      break;
-    case SCHED_TYPE_RTPS:
-      uplinkScheduler = CreateObject<UplinkSchedulerRtps> ();
-      break;
-    case SCHED_TYPE_MBQOS:
-      uplinkScheduler = CreateObject<UplinkSchedulerMBQoS> (Seconds (0.25));
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid scheduling type");
-      break;
+      case SCHED_TYPE_SIMPLE:
+        uplinkScheduler = CreateObject<UplinkSchedulerSimple> ();
+        break;
+      case SCHED_TYPE_RTPS:
+        uplinkScheduler = CreateObject<UplinkSchedulerRtps> ();
+        break;
+      case SCHED_TYPE_MBQOS:
+        uplinkScheduler = CreateObject<UplinkSchedulerMBQoS> (Seconds (0.25));
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid scheduling type");
+        break;
     }
   return uplinkScheduler;
 }
@@ -186,18 +184,18 @@ Ptr<BSScheduler> WimaxHelper::CreateBSScheduler (SchedulerType schedulerType)
   Ptr<BSScheduler> bsScheduler;
   switch (schedulerType)
     {
-    case SCHED_TYPE_SIMPLE:
-      bsScheduler = CreateObject<BSSchedulerSimple> ();
-      break;
-    case SCHED_TYPE_RTPS:
-      bsScheduler = CreateObject<BSSchedulerRtps> ();
-      break;
-    case SCHED_TYPE_MBQOS:
-      bsScheduler = CreateObject<BSSchedulerSimple> ();
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid scheduling type");
-      break;
+      case SCHED_TYPE_SIMPLE:
+        bsScheduler = CreateObject<BSSchedulerSimple> ();
+        break;
+      case SCHED_TYPE_RTPS:
+        bsScheduler = CreateObject<BSSchedulerRtps> ();
+        break;
+      case SCHED_TYPE_MBQOS:
+        bsScheduler = CreateObject<BSSchedulerSimple> ();
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid scheduling type");
+        break;
     }
   return bsScheduler;
 }

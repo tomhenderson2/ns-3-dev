@@ -81,6 +81,7 @@ private:
   void RemoveArrival (UanPacketArrival arrival);
   /** Handle end of transmission event. */
   void EndTx (void);
+
 protected:
   virtual void DoDispose ();
 

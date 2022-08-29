@@ -100,8 +100,7 @@ LteUplinkPowerControlTestCase::LteUplinkPowerControlTestCase (std::string name)
 }
 
 LteUplinkPowerControlTestCase::~LteUplinkPowerControlTestCase ()
-{
-}
+{}
 
 void
 LteUplinkPowerControlTestCase::TeleportUe (uint32_t x, uint32_t y,
@@ -175,8 +174,7 @@ LteUplinkPowerControlTestCase::SrsTxPowerTrace (uint16_t cellId, uint16_t rnti, 
 
 void
 LteUplinkPowerControlTestCase::DoRun (void)
-{
-}
+{}
 
 
 LteUplinkOpenLoopPowerControlTestCase::LteUplinkOpenLoopPowerControlTestCase (std::string name)
@@ -186,8 +184,7 @@ LteUplinkOpenLoopPowerControlTestCase::LteUplinkOpenLoopPowerControlTestCase (st
 }
 
 LteUplinkOpenLoopPowerControlTestCase::~LteUplinkOpenLoopPowerControlTestCase ()
-{
-}
+{}
 
 void
 LteUplinkOpenLoopPowerControlTestCase::DoRun (void)
@@ -245,7 +242,7 @@ LteUplinkOpenLoopPowerControlTestCase::DoRun (void)
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
 
-  Ptr<LteUePhy> uePhy = DynamicCast<LteUePhy>( ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy () );
+  Ptr<LteUePhy> uePhy = DynamicCast<LteUePhy> ( ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy () );
   m_ueUpc = uePhy->GetUplinkPowerControl ();
 
   m_ueUpc->TraceConnectWithoutContext ("ReportPuschTxPower",
@@ -299,8 +296,7 @@ LteUplinkClosedLoopPowerControlAbsoluteModeTestCase::LteUplinkClosedLoopPowerCon
 }
 
 LteUplinkClosedLoopPowerControlAbsoluteModeTestCase::~LteUplinkClosedLoopPowerControlAbsoluteModeTestCase ()
-{
-}
+{}
 
 void
 LteUplinkClosedLoopPowerControlAbsoluteModeTestCase::DoRun (void)
@@ -359,7 +355,7 @@ LteUplinkClosedLoopPowerControlAbsoluteModeTestCase::DoRun (void)
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
 
-  Ptr<LteUePhy> uePhy = DynamicCast<LteUePhy>( ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy () );
+  Ptr<LteUePhy> uePhy = DynamicCast<LteUePhy> ( ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy () );
   m_ueUpc = uePhy->GetUplinkPowerControl ();
 
   m_ueUpc->TraceConnectWithoutContext ("ReportPuschTxPower",
@@ -379,7 +375,7 @@ LteUplinkClosedLoopPowerControlAbsoluteModeTestCase::DoRun (void)
 
   PointerValue tmp;
   enbDevs.Get (0)->GetAttribute ("LteFfrAlgorithm", tmp);
-  m_ffrSimple = DynamicCast<LteFfrSimple>(tmp.GetObject ());
+  m_ffrSimple = DynamicCast<LteFfrSimple> (tmp.GetObject ());
   m_accumulatedMode = false;
 
   //Changing TPC value
@@ -412,8 +408,7 @@ LteUplinkClosedLoopPowerControlAccumulatedModeTestCase::LteUplinkClosedLoopPower
 }
 
 LteUplinkClosedLoopPowerControlAccumulatedModeTestCase::~LteUplinkClosedLoopPowerControlAccumulatedModeTestCase ()
-{
-}
+{}
 
 void
 LteUplinkClosedLoopPowerControlAccumulatedModeTestCase::DoRun (void)
@@ -472,7 +467,7 @@ LteUplinkClosedLoopPowerControlAccumulatedModeTestCase::DoRun (void)
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
 
-  Ptr<LteUePhy> uePhy = DynamicCast<LteUePhy>( ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy () );
+  Ptr<LteUePhy> uePhy = DynamicCast<LteUePhy> ( ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy () );
   m_ueUpc = uePhy->GetUplinkPowerControl ();
 
   m_ueUpc->TraceConnectWithoutContext ("ReportPuschTxPower",
@@ -492,7 +487,7 @@ LteUplinkClosedLoopPowerControlAccumulatedModeTestCase::DoRun (void)
 
   PointerValue tmp;
   enbDevs.Get (0)->GetAttribute ("LteFfrAlgorithm", tmp);
-  m_ffrSimple = DynamicCast<LteFfrSimple>(tmp.GetObject ());
+  m_ffrSimple = DynamicCast<LteFfrSimple> (tmp.GetObject ());
   m_accumulatedMode = true;
 
   //Changing TPC value

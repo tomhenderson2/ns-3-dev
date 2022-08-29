@@ -524,7 +524,6 @@ public:
    */
   typedef void (* TracedCallback)(Ptr<SpectrumValue> value);
 
-
 private:
   /**
    * Add a SpectrumValue (element to element addition)

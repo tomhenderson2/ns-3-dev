@@ -44,7 +44,7 @@ TypeId Ping6::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ping6")
     .SetParent<Application>()
-    .SetGroupName("Internet-Apps")
+    .SetGroupName ("Internet-Apps")
     .AddConstructor<Ping6>()
     .AddAttribute ("MaxPackets",
                    "The maximum number of packets the application will send",
@@ -187,21 +187,21 @@ void Ping6::Send ()
               break;
             }
         }
-     }
+    }
   else
     {
       src = m_localAddress;
     }
 
   uint32_t size = m_size;
-  if (m_size<4)
+  if (m_size < 4)
     {
       NS_LOG_WARN ("ICMPv6 echo request payload size must be >= 4");
       size = 4;
     }
 
   uint8_t* data = new uint8_t[size];
-  memset(data, 0, size);
+  memset (data, 0, size);
   data[0] = 0xDE;
   data[1] = 0xAD;
   data[2] = 0xBE;
@@ -250,7 +250,7 @@ void Ping6::HandleRead (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);
 
-  Ptr<Packet> packet=0;
+  Ptr<Packet> packet = 0;
   Address from;
   while ((packet = socket->RecvFrom (from)))
     {
@@ -269,37 +269,37 @@ void Ping6::HandleRead (Ptr<Socket> socket)
 
           switch (type)
             {
-            case Icmpv6Header::ICMPV6_ECHO_REPLY:
-              packet->RemoveHeader (reply);
+              case Icmpv6Header::ICMPV6_ECHO_REPLY:
+                packet->RemoveHeader (reply);
 
-              NS_LOG_INFO ("Received Echo Reply size  = " << std::dec << packet->GetSize () <<
-                           " bytes from " << address.GetIpv6 () <<
-                           " id =  " << (uint16_t)reply.GetId () <<
-                           " seq = " << (uint16_t)reply.GetSeq () <<
-                           " Hop Count = " << (uint16_t) (64 - hdr.GetHopLimit ()));
+                NS_LOG_INFO ("Received Echo Reply size  = " << std::dec << packet->GetSize () <<
+                             " bytes from " << address.GetIpv6 () <<
+                             " id =  " << (uint16_t)reply.GetId () <<
+                             " seq = " << (uint16_t)reply.GetSeq () <<
+                             " Hop Count = " << (uint16_t) (64 - hdr.GetHopLimit ()));
 
-              if (m_ifIndex)
-                {
-                  m_ipv6Protocol->ReachabilityHint (m_ifIndex, address.GetIpv6 ());
-                }
-              else
-                {
-                  m_ipv6Protocol->ReachabilityHint (m_ipInterfaceIndex, address.GetIpv6 ());
-                }
+                if (m_ifIndex)
+                  {
+                    m_ipv6Protocol->ReachabilityHint (m_ifIndex, address.GetIpv6 ());
+                  }
+                else
+                  {
+                    m_ipv6Protocol->ReachabilityHint (m_ipInterfaceIndex, address.GetIpv6 ());
+                  }
 
-              break;
-            case Icmpv6Header::ICMPV6_ERROR_DESTINATION_UNREACHABLE:
-              packet->RemoveHeader (destUnreach);
+                break;
+              case Icmpv6Header::ICMPV6_ERROR_DESTINATION_UNREACHABLE:
+                packet->RemoveHeader (destUnreach);
 
-              NS_LOG_INFO ("Received Destination Unreachable from " << address.GetIpv6 ());
-              break;
-            case Icmpv6Header::ICMPV6_ERROR_TIME_EXCEEDED:
-              packet->RemoveHeader (timeExceeded);
+                NS_LOG_INFO ("Received Destination Unreachable from " << address.GetIpv6 ());
+                break;
+              case Icmpv6Header::ICMPV6_ERROR_TIME_EXCEEDED:
+                packet->RemoveHeader (timeExceeded);
 
-              NS_LOG_INFO ("Received Time Exceeded from " << address.GetIpv6 ());
-              break;
-            default:
-              break;
+                NS_LOG_INFO ("Received Time Exceeded from " << address.GetIpv6 ());
+                break;
+              default:
+                break;
             }
         }
     }

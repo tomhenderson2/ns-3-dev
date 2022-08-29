@@ -51,6 +51,7 @@ public:
    * \param conf Test configuration.
    * */
   SackPermittedTestCase (SackPermittedTestCase::Configuration conf);
+
 protected:
   virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
@@ -73,21 +74,21 @@ SackPermittedTestCase::CreateReceiverSocket (Ptr<Node> node)
 
   switch (m_configuration)
     {
-    case DISABLED:
-      socket->SetAttribute ("Sack", BooleanValue (false));
-      break;
+      case DISABLED:
+        socket->SetAttribute ("Sack", BooleanValue (false));
+        break;
 
-    case ENABLED_RECEIVER:
-      socket->SetAttribute ("Sack", BooleanValue (true));
-      break;
+      case ENABLED_RECEIVER:
+        socket->SetAttribute ("Sack", BooleanValue (true));
+        break;
 
-    case ENABLED_SENDER:
-      socket->SetAttribute ("Sack", BooleanValue (false));
-      break;
+      case ENABLED_SENDER:
+        socket->SetAttribute ("Sack", BooleanValue (false));
+        break;
 
-    case ENABLED:
-      socket->SetAttribute ("Sack", BooleanValue (true));
-      break;
+      case ENABLED:
+        socket->SetAttribute ("Sack", BooleanValue (true));
+        break;
     }
 
   return socket;
@@ -100,21 +101,21 @@ SackPermittedTestCase::CreateSenderSocket (Ptr<Node> node)
 
   switch (m_configuration)
     {
-    case DISABLED:
-      socket->SetAttribute ("Sack", BooleanValue (false));
-      break;
+      case DISABLED:
+        socket->SetAttribute ("Sack", BooleanValue (false));
+        break;
 
-    case ENABLED_RECEIVER:
-      socket->SetAttribute ("Sack", BooleanValue (false));
-      break;
+      case ENABLED_RECEIVER:
+        socket->SetAttribute ("Sack", BooleanValue (false));
+        break;
 
-    case ENABLED_SENDER:
-      socket->SetAttribute ("Sack", BooleanValue (true));
-      break;
+      case ENABLED_SENDER:
+        socket->SetAttribute ("Sack", BooleanValue (true));
+        break;
 
-    case ENABLED:
-      socket->SetAttribute ("Sack", BooleanValue (true));
-      break;
+      case ENABLED:
+        socket->SetAttribute ("Sack", BooleanValue (true));
+        break;
     }
 
   return socket;

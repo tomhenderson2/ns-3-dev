@@ -81,16 +81,12 @@ operator>> (std::istream &is, UanPdp &pdp)
 Tap::Tap ()
   : m_amplitude (0.0),
     m_delay (Seconds (0))
-{
-
-}
+{}
 
 Tap::Tap (Time delay, std::complex<double> amp)
   : m_amplitude (amp),
     m_delay (delay)
-{
-
-}
+{}
 
 std::complex<double>
 Tap::GetAmp (void) const
@@ -106,15 +102,12 @@ Tap::GetDelay (void) const
 
 
 UanPdp::UanPdp ()
-{
-
-}
+{}
 
 UanPdp::UanPdp (std::vector<Tap> taps, Time resolution)
   : m_taps (taps),
     m_resolution (resolution)
-{
-}
+{}
 
 UanPdp::UanPdp (std::vector<std::complex<double> > amps, Time resolution)
   : m_resolution (resolution)
@@ -204,7 +197,10 @@ UanPdp::SumTapsFromMaxC (Time delay, Time duration) const
       NS_ASSERT_MSG (GetNTaps () == 1, "Attempted to sum taps over time interval in "
                      "UanPdp with resolution 0 and multiple taps");
 
-      if (delay.IsZero ()) return m_taps[0].GetAmp ();
+      if (delay.IsZero ())
+        {
+          return m_taps[0].GetAmp ();
+        }
       return std::complex<double> (0.0, 0.0);
     }
 
@@ -237,7 +233,10 @@ UanPdp::SumTapsFromMaxNc (Time delay, Time duration) const
       NS_ASSERT_MSG (GetNTaps () == 1, "Attempted to sum taps over time interval in "
                      "UanPdp with resolution 0 and multiple taps");
 
-      if (delay.IsZero ()) return std::abs (m_taps[0].GetAmp ());
+      if (delay.IsZero ())
+        {
+          return std::abs (m_taps[0].GetAmp ());
+        }
       return 0;
     }
 
@@ -370,8 +369,7 @@ TypeId UanPropModel::GetTypeId (void)
 
 void
 UanPropModel::Clear (void)
-{
-}
+{}
 
 void
 UanPropModel::DoDispose (void)

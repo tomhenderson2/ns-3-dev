@@ -231,32 +231,30 @@ static const int TransportBlockSizeTable [110][27] = {
 
 
 LteAmc::LteAmc ()
-{
-}
+{}
 
 
 LteAmc::~LteAmc ()
-{
-}
+{}
 
 TypeId
 LteAmc::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteAmc")
-  .SetParent<Object> ()
-  .SetGroupName("Lte")
-  .AddConstructor<LteAmc> ()
-  .AddAttribute ("Ber",
-                 "The requested BER in assigning MCS (default is 0.00005).",
-                 DoubleValue (0.00005),
-                 MakeDoubleAccessor (&LteAmc::m_ber),
-                 MakeDoubleChecker<double> ())
-  .AddAttribute ("AmcModel",
-                "AMC model used to assign CQI",
-                 EnumValue (LteAmc::MiErrorModel),
-                 MakeEnumAccessor (&LteAmc::m_amcModel),
-                 MakeEnumChecker (LteAmc::MiErrorModel, "Vienna",
-                                  LteAmc::PiroEW2010, "PiroEW2010"));
+    .SetParent<Object> ()
+    .SetGroupName ("Lte")
+    .AddConstructor<LteAmc> ()
+    .AddAttribute ("Ber",
+                   "The requested BER in assigning MCS (default is 0.00005).",
+                   DoubleValue (0.00005),
+                   MakeDoubleAccessor (&LteAmc::m_ber),
+                   MakeDoubleChecker<double> ())
+    .AddAttribute ("AmcModel",
+                   "AMC model used to assign CQI",
+                   EnumValue (LteAmc::MiErrorModel),
+                   MakeEnumAccessor (&LteAmc::m_amcModel),
+                   MakeEnumChecker (LteAmc::MiErrorModel, "Vienna",
+                                    LteAmc::PiroEW2010, "PiroEW2010"));
   return tid;
 }
 
@@ -359,10 +357,10 @@ LteAmc::CreateCqiFeedbacks (const SpectrumValue& sinr, uint8_t rbgSize)
               int cqi_ = GetCqiFromSpectralEfficiency (s);
 
               NS_LOG_LOGIC (" PRB =" << cqi.size ()
-                                    << ", sinr = " << sinr_
-                                    << " (=" << 10 * std::log10 (sinr_) << " dB)"
-                                    << ", spectral efficiency =" << s
-                                    << ", CQI = " << cqi_ << ", BER = " << m_ber);
+                                     << ", sinr = " << sinr_
+                                     << " (=" << 10 * std::log10 (sinr_) << " dB)"
+                                     << ", spectral efficiency =" << s
+                                     << ", CQI = " << cqi_ << ", BER = " << m_ber);
 
               cqi.push_back (cqi_);
             }
@@ -375,56 +373,56 @@ LteAmc::CreateCqiFeedbacks (const SpectrumValue& sinr, uint8_t rbgSize)
       std::vector <int> rbgMap;
       int rbId = 0;
       for (it = sinr.ConstValuesBegin (); it != sinr.ConstValuesEnd (); it++)
-      {
-        rbgMap.push_back (rbId++);
-        if ((rbId % rbgSize == 0)||((it+1)==sinr.ConstValuesEnd ()))
-         {
-            uint8_t mcs = 0;
-            TbStats_t tbStats;
-            while (mcs <= 28)
-              {
-                HarqProcessInfoList_t harqInfoList;
-                tbStats = LteMiErrorModel::GetTbDecodificationStats (sinr, rbgMap, (uint16_t)GetDlTbSizeFromMcs (mcs, rbgSize) / 8, mcs, harqInfoList);
-                if (tbStats.tbler > 0.1)
-                  {
-                    break;
-                  }
-                mcs++;
-
-              }
-            if (mcs > 0)
-              {
-                mcs--;
-              }
-            NS_LOG_DEBUG (this << "\t RBG " << rbId << " MCS " << (uint16_t)mcs << " TBLER " << tbStats.tbler);
-            int rbgCqi = 0;
-            if ((tbStats.tbler > 0.1)&&(mcs==0))
-              {
-                rbgCqi = 0; // any MCS can guarantee the 10 % of BER
-              }
-            else if (mcs == 28)
-              {
-                rbgCqi = 15; // all MCSs can guarantee the 10 % of BER
-              }
-            else
-              {
-                double s = SpectralEfficiencyForMcs[mcs];
-                rbgCqi = 0;
-                while ((rbgCqi < 15) && (SpectralEfficiencyForCqi[rbgCqi + 1] < s))
+        {
+          rbgMap.push_back (rbId++);
+          if ((rbId % rbgSize == 0)||((it + 1) == sinr.ConstValuesEnd ()))
+            {
+              uint8_t mcs = 0;
+              TbStats_t tbStats;
+              while (mcs <= 28)
                 {
-                  ++rbgCqi;
-                }
-              }
-            NS_LOG_DEBUG (this << "\t MCS " << (uint16_t)mcs << "-> CQI " << rbgCqi);
-            // fill the cqi vector (per RB basis)
-            for (uint8_t j = 0; j < rbgSize; j++)
-              {
-                cqi.push_back (rbgCqi);
-              }
-            rbgMap.clear ();
-         }
+                  HarqProcessInfoList_t harqInfoList;
+                  tbStats = LteMiErrorModel::GetTbDecodificationStats (sinr, rbgMap, (uint16_t)GetDlTbSizeFromMcs (mcs, rbgSize) / 8, mcs, harqInfoList);
+                  if (tbStats.tbler > 0.1)
+                    {
+                      break;
+                    }
+                  mcs++;
 
-      }
+                }
+              if (mcs > 0)
+                {
+                  mcs--;
+                }
+              NS_LOG_DEBUG (this << "\t RBG " << rbId << " MCS " << (uint16_t)mcs << " TBLER " << tbStats.tbler);
+              int rbgCqi = 0;
+              if ((tbStats.tbler > 0.1)&&(mcs == 0))
+                {
+                  rbgCqi = 0; // any MCS can guarantee the 10 % of BER
+                }
+              else if (mcs == 28)
+                {
+                  rbgCqi = 15; // all MCSs can guarantee the 10 % of BER
+                }
+              else
+                {
+                  double s = SpectralEfficiencyForMcs[mcs];
+                  rbgCqi = 0;
+                  while ((rbgCqi < 15) && (SpectralEfficiencyForCqi[rbgCqi + 1] < s))
+                    {
+                      ++rbgCqi;
+                    }
+                }
+              NS_LOG_DEBUG (this << "\t MCS " << (uint16_t)mcs << "-> CQI " << rbgCqi);
+              // fill the cqi vector (per RB basis)
+              for (uint8_t j = 0; j < rbgSize; j++)
+                {
+                  cqi.push_back (rbgCqi);
+                }
+              rbgMap.clear ();
+            }
+
+        }
 
     }
 

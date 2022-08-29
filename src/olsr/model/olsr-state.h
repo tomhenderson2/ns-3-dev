@@ -49,8 +49,7 @@ protected:
 
 public:
   OlsrState ()
-  {
-  }
+  {}
 
   // MPR selector
 

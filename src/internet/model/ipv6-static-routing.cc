@@ -90,7 +90,7 @@ Ipv6StaticRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Uni
   *os << std::resetiosflags (std::ios::adjustfield) << std::setiosflags (std::ios::left);
 
   *os << "Node: " << m_ipv6->GetObject<Node> ()->GetId ()
-      << ", Time: " << Now().As (unit)
+      << ", Time: " << Now ().As (unit)
       << ", Local time: " << m_ipv6->GetObject<Node> ()->GetLocalTime ().As (unit)
       << ", Ipv6StaticRouting table" << std::endl;
 
@@ -139,7 +139,7 @@ Ipv6StaticRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Uni
 void Ipv6StaticRouting::AddHostRouteTo (Ipv6Address dst, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse, uint32_t metric)
 {
   NS_LOG_FUNCTION (this << dst << nextHop << interface << prefixToUse << metric);
-  if (nextHop.IsLinkLocal())
+  if (nextHop.IsLinkLocal ())
     {
       NS_LOG_WARN ("Ipv6StaticRouting::AddHostRouteTo - Next hop should be link-local");
     }
@@ -169,7 +169,7 @@ void Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix netwo
 void Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse, uint32_t metric)
 {
   NS_LOG_FUNCTION (this << network << networkPrefix << nextHop << interface << prefixToUse << metric);
-  if (nextHop.IsLinkLocal())
+  if (nextHop.IsLinkLocal ())
     {
       NS_LOG_WARN ("Ipv6StaticRouting::AddNetworkRouteTo - Next hop should be link-local");
     }
@@ -306,12 +306,12 @@ bool Ipv6StaticRouting::LookupRoute (const Ipv6RoutingTableEntry &route, uint32_
     {
       Ipv6RoutingTableEntry* rtentry = j->first;
 
-      if (rtentry->GetDest () == route.GetDest () &&
-          rtentry->GetDestNetworkPrefix () == route.GetDestNetworkPrefix () &&
-          rtentry->GetGateway () == route.GetGateway () &&
-          rtentry->GetInterface () == route.GetInterface () &&
-          rtentry->GetPrefixToUse () == route.GetPrefixToUse () &&
-          j->second == metric)
+      if (rtentry->GetDest () == route.GetDest ()
+          && rtentry->GetDestNetworkPrefix () == route.GetDestNetworkPrefix ()
+          && rtentry->GetGateway () == route.GetGateway ()
+          && rtentry->GetInterface () == route.GetInterface ()
+          && rtentry->GetPrefixToUse () == route.GetPrefixToUse ()
+          && j->second == metric)
         {
           return true;
         }

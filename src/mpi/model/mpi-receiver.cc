@@ -38,8 +38,7 @@ MpiReceiver::GetTypeId (void)
 }
 
 MpiReceiver::~MpiReceiver ()
-{
-}
+{}
 
 void
 MpiReceiver::SetReceiveCallback (Callback<void, Ptr<Packet> > callback)
@@ -55,7 +54,7 @@ MpiReceiver::Receive (Ptr<Packet> p)
 }
 
 void
-MpiReceiver::DoDispose(void)
+MpiReceiver::DoDispose (void)
 {
   m_rxCallback = MakeNullCallback<void, Ptr<Packet> >();
 }

@@ -63,6 +63,7 @@ class Ipv4PacketInfoTagTest : public TestCase
 {
 public:
   Ipv4PacketInfoTagTest ();
+
 private:
   virtual void DoRun (void);
 
@@ -81,8 +82,7 @@ private:
 
 Ipv4PacketInfoTagTest::Ipv4PacketInfoTagTest ()
   : TestCase ("Ipv4PacketInfoTagTest")
-{
-}
+{}
 
 void
 Ipv4PacketInfoTagTest::RxCb (Ptr<Socket> socket)
@@ -204,6 +204,7 @@ class Ipv4PacketInfoTagTestSuite : public TestSuite
 {
 public:
   Ipv4PacketInfoTagTestSuite ();
+
 private:
 };
 

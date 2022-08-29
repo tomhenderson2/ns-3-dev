@@ -113,13 +113,11 @@ private:
 template <class C>
 LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider (C* pdcp)
   : m_pdcp (pdcp)
-{
-}
+{}
 
 template <class C>
 LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider ()
-{
-}
+{}
 
 template <class C>
 void LtePdcpSpecificLtePdcpSapProvider<C>::TransmitPdcpSdu (TransmitPdcpSduParameters params)
@@ -151,13 +149,11 @@ private:
 template <class C>
 LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser (C* rrc)
   : m_rrc (rrc)
-{
-}
+{}
 
 template <class C>
 LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser ()
-{
-}
+{}
 
 template <class C>
 void LtePdcpSpecificLtePdcpSapUser<C>::ReceivePdcpSdu (ReceivePdcpSduParameters params)

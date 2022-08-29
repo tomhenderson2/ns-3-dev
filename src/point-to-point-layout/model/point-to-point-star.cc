@@ -49,8 +49,7 @@ PointToPointStarHelper::PointToPointStarHelper (uint32_t numSpokes,
 }
 
 PointToPointStarHelper::~PointToPointStarHelper ()
-{
-}
+{}
 
 Ptr<Node>
 PointToPointStarHelper::GetHub () const
@@ -164,20 +163,20 @@ PointToPointStarHelper::BoundingBox (double ulx, double uly,
       hubLoc = CreateObject<ConstantPositionMobilityModel> ();
       hub->AggregateObject (hubLoc);
     }
-  Vector hubVec (ulx + xDist/2.0, uly + yDist/2.0, 0);
+  Vector hubVec (ulx + xDist / 2.0, uly + yDist / 2.0, 0);
   hubLoc->SetPosition (hubVec);
 
   double spokeDist;
   if (xDist > yDist)
     {
-      spokeDist = yDist/4.0;
+      spokeDist = yDist / 4.0;
     }
   else
     {
-      spokeDist = xDist/4.0;
+      spokeDist = xDist / 4.0;
     }
 
-  double theta = 2*M_PI/m_spokes.GetN ();
+  double theta = 2 * M_PI / m_spokes.GetN ();
   for (uint32_t i = 0; i < m_spokes.GetN (); ++i)
     {
       Ptr<Node> spokeNode = m_spokes.Get (i);

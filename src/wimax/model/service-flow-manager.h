@@ -122,6 +122,7 @@ public:
                            uint16_t DstPort,
                            uint8_t Proto,
                            ServiceFlow::Direction dir) const;
+
 private:
   std::vector<ServiceFlow*> * m_serviceFlows; ///< the service flows
 };

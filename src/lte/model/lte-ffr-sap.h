@@ -172,6 +172,7 @@ public:
   virtual void ReportUlCqiInfo ( std::map <uint16_t, std::vector <double> > ulCqiMap );
   virtual uint8_t GetTpc (uint16_t rnti);
   virtual uint16_t GetMinContinuousUlBandwidth ();
+
 private:
   C* m_owner; ///< the owner class
 
@@ -181,8 +182,7 @@ private:
 template <class C>
 MemberLteFfrSapProvider<C>::MemberLteFfrSapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 
 template <class C>
@@ -275,8 +275,7 @@ private:
 template <class C>
 MemberLteFfrSapUser<C>::MemberLteFfrSapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 } // end of namespace ns3
 

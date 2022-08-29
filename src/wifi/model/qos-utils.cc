@@ -29,7 +29,7 @@
 namespace ns3 {
 
 std::size_t
-WifiAddressTidHash::operator()(const WifiAddressTidPair& addressTidPair) const
+WifiAddressTidHash::operator() (const WifiAddressTidPair& addressTidPair) const
 {
   uint8_t buffer[7];
   addressTidPair.first.CopyTo (buffer);
@@ -40,7 +40,7 @@ WifiAddressTidHash::operator()(const WifiAddressTidPair& addressTidPair) const
 }
 
 std::size_t
-WifiAddressHash::operator()(const Mac48Address& address) const
+WifiAddressHash::operator() (const Mac48Address& address) const
 {
   uint8_t buffer[6];
   address.CopyTo (buffer);
@@ -52,8 +52,7 @@ WifiAddressHash::operator()(const Mac48Address& address) const
 WifiAc::WifiAc (uint8_t lowTid, uint8_t highTid)
   : m_lowTid (lowTid),
     m_highTid (highTid)
-{
-}
+{}
 
 uint8_t
 WifiAc::GetLowTid (void) const
@@ -118,9 +117,9 @@ bool operator<= (enum AcIndex left, enum AcIndex right)
 }
 
 const std::map<AcIndex, WifiAc> wifiAcList = { {AC_BE, {0, 3}},
-                                               {AC_BK, {1, 2}},
-                                               {AC_VI, {4, 5}},
-                                               {AC_VO, {6, 7}} };
+  {AC_BK, {1, 2}},
+  {AC_VI, {4, 5}},
+  {AC_VO, {6, 7}} };
 
 AcIndex
 QosUtilsMapTidToAc (uint8_t tid)
@@ -128,22 +127,22 @@ QosUtilsMapTidToAc (uint8_t tid)
   NS_ASSERT_MSG (tid < 8, "Tid " << +tid << " out of range");
   switch (tid)
     {
-    case 0:
-    case 3:
-      return AC_BE;
-      break;
-    case 1:
-    case 2:
-      return AC_BK;
-      break;
-    case 4:
-    case 5:
-      return AC_VI;
-      break;
-    case 6:
-    case 7:
-      return AC_VO;
-      break;
+      case 0:
+      case 3:
+        return AC_BE;
+        break;
+      case 1:
+      case 2:
+        return AC_BK;
+        break;
+      case 4:
+      case 5:
+        return AC_VI;
+        break;
+      case 6:
+      case 7:
+        return AC_VO;
+        break;
     }
   return AC_UNDEF;
 }
@@ -213,28 +212,28 @@ GetTid (Ptr<const Packet> packet, const WifiMacHeader hdr)
         {
           switch (actionHdr.GetAction ().blockAck)
             {
-            case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
-              {
-                MgtAddBaRequestHeader reqHdr;
-                pkt->RemoveHeader (reqHdr);
-                return reqHdr.GetTid ();
-              }
-            case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
-              {
-                MgtAddBaResponseHeader respHdr;
-                pkt->RemoveHeader (respHdr);
-                return respHdr.GetTid ();
-              }
-            case WifiActionHeader::BLOCK_ACK_DELBA:
-              {
-                MgtDelBaHeader delHdr;
-                pkt->RemoveHeader (delHdr);
-                return delHdr.GetTid ();
-              }
-            default:
-              {
-                NS_FATAL_ERROR ("Cannot extract Traffic ID from this BA action frame");
-              }
+              case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
+                {
+                  MgtAddBaRequestHeader reqHdr;
+                  pkt->RemoveHeader (reqHdr);
+                  return reqHdr.GetTid ();
+                }
+              case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
+                {
+                  MgtAddBaResponseHeader respHdr;
+                  pkt->RemoveHeader (respHdr);
+                  return respHdr.GetTid ();
+                }
+              case WifiActionHeader::BLOCK_ACK_DELBA:
+                {
+                  MgtDelBaHeader delHdr;
+                  pkt->RemoveHeader (delHdr);
+                  return delHdr.GetTid ();
+                }
+              default:
+                {
+                  NS_FATAL_ERROR ("Cannot extract Traffic ID from this BA action frame");
+                }
             }
         }
       else

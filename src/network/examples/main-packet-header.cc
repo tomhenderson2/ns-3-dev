@@ -39,6 +39,7 @@ public:
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
   virtual uint32_t GetSerializedSize (void) const;
+
 private:
   uint16_t m_data;  //!< Header data
 };
@@ -49,8 +50,7 @@ MyHeader::MyHeader ()
   // implicit or explicit, but never private.
 }
 MyHeader::~MyHeader ()
-{
-}
+{}
 
 TypeId
 MyHeader::GetTypeId (void)

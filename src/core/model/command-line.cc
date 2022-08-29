@@ -63,7 +63,7 @@ Encode (const std::string & source)
   std::string buffer;
   buffer.reserve (1.1 * source.size ());
 
-  for(size_t pos = 0; pos != source.size (); ++pos)
+  for (size_t pos = 0; pos != source.size (); ++pos)
     {
       /* *NS_CHECK_STYLE_OFF* */
       switch (source[pos])
@@ -397,7 +397,7 @@ CommandLine::GetVersion () const
   return Version::LongVersion ();
 #else
   return std::string{"Build version support is not enabled, reconfigure with "
-         "--enable-build-version flag"};
+                     "--enable-build-version flag"};
 #endif
 }
 
@@ -447,21 +447,21 @@ CommandLine::PrintDoxygenUsage (void) const
     }
 
   auto listOptions = [&os](Items items, std::string pre)
-  {
-    os << "<dl>\n";
-    for (const auto i : items)
-      {
-        os << "  <dt>" << pre << i->m_name << " </dt>\n"
-           << "    <dd>" << Encode (i->m_help);
+    {
+      os << "<dl>\n";
+      for (const auto i : items)
+        {
+          os << "  <dt>" << pre << i->m_name << " </dt>\n"
+             << "    <dd>" << Encode (i->m_help);
 
-        if ( i->HasDefault ())
-          {
-            os << " [" << Encode (i->GetDefault ()) << "]";
-          }
-        os << " </dd>\n";
-      }
-    os << "</dl>\n";
-  };
+          if ( i->HasDefault ())
+            {
+              os << " [" << Encode (i->GetDefault ()) << "]";
+            }
+          os << " </dd>\n";
+        }
+      os << "</dl>\n";
+    };
 
   if (!m_options.empty ())
     {
@@ -494,7 +494,7 @@ CommandLine::PrintGlobals (std::ostream &os) const
   // Sort output
   std::vector<std::string> globals;
 
-  for (auto i = GlobalValue::Begin(); i != GlobalValue::End(); ++i)
+  for (auto i = GlobalValue::Begin (); i != GlobalValue::End (); ++i)
     {
       std::stringstream ss;
       ss << "    --" << (*i)->GetName () << "=[";
@@ -521,7 +521,7 @@ CommandLine::PrintAttributeList (std::ostream &os, const TypeId tid, std::string
     {
       return;
     }
-  os << header.str() << "\n";
+  os << header.str () << "\n";
   // To sort output
   std::vector<std::string> attributes;
 
@@ -555,7 +555,7 @@ CommandLine::PrintAttributes (std::ostream &os, const std::string &type) const
   std::stringstream header;
   header << "Attributes for TypeId " << tid.GetName ();
   PrintAttributeList (os, tid, header);
-  header.str("");
+  header.str ("");
 
   //Parent Attributes
   if (tid.GetParent () != tid)
@@ -565,7 +565,7 @@ CommandLine::PrintAttributes (std::ostream &os, const std::string &type) const
         {
           header << "Attributes defined in parent class " << tmp.GetName ();
           PrintAttributeList (os, tmp, header);
-          header.str("");
+          header.str ("");
           tmp = tmp.GetParent ();
         }
     }

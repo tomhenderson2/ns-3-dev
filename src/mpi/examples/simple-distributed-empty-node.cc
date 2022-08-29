@@ -101,7 +101,7 @@ main (int argc, char *argv[])
   cmd.Parse (argc, argv);
 
   // Distributed simulation setup; by default use granted time window algorithm.
-  if(nullmsg)
+  if (nullmsg)
     {
       GlobalValue::Bind ("SimulatorImplementationType",
                          StringValue ("ns3::NullMessageSimulatorImpl"));
@@ -256,14 +256,14 @@ main (int argc, char *argv[])
     {
       if (systemId == 0)
         {
-          routerLink.EnablePcap("router-left", routerDevices, true);
-          leafLink.EnablePcap("leaf-left", leftLeafDevices, true);
+          routerLink.EnablePcap ("router-left", routerDevices, true);
+          leafLink.EnablePcap ("leaf-left", leftLeafDevices, true);
         }
 
       if (systemId == rightHalfSystemId)
         {
-          routerLink.EnablePcap("router-right", routerDevices, true);
-          leafLink.EnablePcap("leaf-right", rightLeafDevices, true);
+          routerLink.EnablePcap ("router-right", routerDevices, true);
+          leafLink.EnablePcap ("leaf-right", rightLeafDevices, true);
         }
     }
 

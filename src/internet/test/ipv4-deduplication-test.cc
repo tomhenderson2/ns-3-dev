@@ -139,9 +139,12 @@ class Ipv4DeduplicationTest : public TestCase
   /**
    * Enum of test types
    */
-  enum MODE {ENABLED = 0,
-             DISABLED,
-             DEGENERATE};  // enabled, but expiration time too low
+  enum MODE
+  {
+    ENABLED = 0,
+    DISABLED,
+    DEGENERATE
+  };                       // enabled, but expiration time too low
   MODE m_mode; //!< Test type
   Time m_expire; //!< Expiration delay for duplicate cache entries
   std::map<std::string, uint32_t> m_packetCountMap; //!< map of received packets (node name, counter)
@@ -181,8 +184,8 @@ Ipv4DeduplicationTest::DELAY = MilliSeconds (1);
 
 Ipv4DeduplicationTest::Ipv4DeduplicationTest (bool enable, Time expire)
   : TestCase (MakeName (enable, expire))
-  , m_mode (ENABLED)
-  , m_expire (expire)
+    , m_mode (ENABLED)
+    , m_expire (expire)
 {
   if (!enable)
     {
@@ -223,7 +226,7 @@ Ipv4DeduplicationTest::DropPkt (const Ipv4Header &ipHeader,
       case DEGENERATE:
         // reason can be either
         break;
-    };
+    }
   auto node = ipv4->GetNetDevice (interface)->GetNode ();
   std::string name = Names::FindName (node);
   m_dropCountMap.insert ({name, 0});
@@ -246,7 +249,7 @@ Ipv4DeduplicationTest::DoSendPacket (Ptr<Socket> socket, Ptr<Packet> packet, std
 void
 Ipv4DeduplicationTest::SendData (Ptr<Socket> socket, std::string to)
 {
-  DoSendData(socket, to);
+  DoSendData (socket, to);
 }
 
 void
@@ -325,7 +328,7 @@ Ipv4DeduplicationTest::DoRun (void)
   // add static routes for each node / device
   auto diter = devices.Begin ();
   for (auto end = nodes.End (),
-           iter = nodes.Begin (); iter != end; ++iter)
+       iter = nodes.Begin (); iter != end; ++iter)
     {
       // route for forwarding
       staticRouting.AddMulticastRoute (*iter, Ipv4Address::GetAny (), targetAddr.c_str (), *diter, NetDeviceContainer (*diter));
@@ -366,7 +369,7 @@ Ipv4DeduplicationTest::DoRun (void)
   // Create the UDP sockets
   std::list<Ptr<Socket> > sockets;
   for (auto end = nodes.End (),
-           iter = nodes.Begin (); iter != end; ++iter)
+       iter = nodes.Begin (); iter != end; ++iter)
     {
       auto SocketFactory = (*iter)->GetObject<UdpSocketFactory> ();
       auto socket = SocketFactory->CreateSocket ();
@@ -397,7 +400,7 @@ Ipv4DeduplicationTest::DoRun (void)
   Simulator::Destroy ();
 
   for (auto end = nodes.End (),
-           iter = nodes.Begin (); iter != end; ++iter)
+       iter = nodes.Begin (); iter != end; ++iter)
     {
       std::string name = Names::FindName (*iter);
       CheckPackets (name);
@@ -420,78 +423,78 @@ Ipv4DeduplicationTest::DoRun (void)
 void
 Ipv4DeduplicationTest::CheckPackets (const std::string &name)
 {
-    // a priori determined packet receptions based on initial TTL of 4, disabled de-dup
-    std::map <std::string, uint32_t> packets = {
-      {"A", 14}, {"B", 16}, {"C", 16}, {"D", 16}, {"E", 4}
-    };
+  // a priori determined packet receptions based on initial TTL of 4, disabled de-dup
+  std::map <std::string, uint32_t> packets = {
+    {"A", 14}, {"B", 16}, {"C", 16}, {"D", 16}, {"E", 4}
+  };
 
-    // a priori determined packet receptions based on
-    std:: map <std::string, uint32_t> packetsDuped = {
-      {"A", 0}, {"B", 1}, {"C", 1}, {"D", 1}, {"E", 1}
-    };
-    // a priori determined packet receptions based on initial TTL of 4, degenerate de-dup
-    // There are TTL (4) rounds of packets.  Each round a node will register a
-    // received packet if another connected node transmits.  A misses the 1st round
-    // since it is the only one transmitting.  D is not connected to A in 1st round
-    // either.  E only hears a packet in the 3rd and 4th rounds.
-    std::map <std::string, uint32_t> degenerates = {
-      {"A", 3}, {"B", 4}, {"C", 4}, {"D", 3}, {"E", 2}
-    };
+  // a priori determined packet receptions based on
+  std:: map <std::string, uint32_t> packetsDuped = {
+    {"A", 0}, {"B", 1}, {"C", 1}, {"D", 1}, {"E", 1}
+  };
+  // a priori determined packet receptions based on initial TTL of 4, degenerate de-dup
+  // There are TTL (4) rounds of packets.  Each round a node will register a
+  // received packet if another connected node transmits.  A misses the 1st round
+  // since it is the only one transmitting.  D is not connected to A in 1st round
+  // either.  E only hears a packet in the 3rd and 4th rounds.
+  std::map <std::string, uint32_t> degenerates = {
+    {"A", 3}, {"B", 4}, {"C", 4}, {"D", 3}, {"E", 2}
+  };
 
-    switch (m_mode)
-      {
-        case ENABLED:
-          NS_TEST_ASSERT_MSG_EQ (m_packetCountMap[name], packetsDuped[name], "Wrong number of packets received for node " << name);
-          break;
-        case DISABLED:
-          NS_TEST_EXPECT_MSG_EQ (m_packetCountMap[name],  packets[name], "Wrong number of packets received for node " << name);
-          break;
-        case DEGENERATE:
-          NS_TEST_EXPECT_MSG_EQ (m_packetCountMap[name],  degenerates[name], "Wrong number of packets received for node " << name);
-          break;
-      };
+  switch (m_mode)
+    {
+      case ENABLED:
+        NS_TEST_ASSERT_MSG_EQ (m_packetCountMap[name], packetsDuped[name], "Wrong number of packets received for node " << name);
+        break;
+      case DISABLED:
+        NS_TEST_EXPECT_MSG_EQ (m_packetCountMap[name],  packets[name], "Wrong number of packets received for node " << name);
+        break;
+      case DEGENERATE:
+        NS_TEST_EXPECT_MSG_EQ (m_packetCountMap[name],  degenerates[name], "Wrong number of packets received for node " << name);
+        break;
+    }
 }
 
 void
 Ipv4DeduplicationTest::CheckDrops (const std::string &name)
 {
-    std::map <std::string, uint32_t> drops;
-    switch (m_mode)
-      {
-        case ENABLED:
-          // a priori determined packet drops based on initial TTL of 4, enabled de-dup;
-          // A hears from B & C -- > 2 drops
-          // D hears from B, C, AND E
-          // B (C) hears from A, C (B), D,
-          drops = {{"A", 2}, {"B", 2}, {"C", 2}, {"D", 2}, {"E", 0}};
-          break;
-        case DISABLED:
-          // a priori determined packet drops based on initial TTL of 4, disabled de-dup
-          drops = {{"A", 10}, {"B", 9}, {"C", 9}, {"D", 12}, {"E", 2}};
-          break;
-        case DEGENERATE:
-          // a priori determined packet drops based on initial TTL of 4, degenerate de-dup
-          // There are TTL (4) rounds of transmissions.  Since all transmitters are
-          // synchronized, multiple packets are received each round when there are
-          // multiple transmitters.  Only 1 packet per round is delivered, others are
-          // dropped.  So this can be computed via "disabled" procedure described
-          // in check packets, but with only a 1 for each node in each round when packets
-          // are received.  Drops are the sum of receptions using these indicator receive vectors
-          // subtracting 1 for each node (for the delivered packet) and adding 1
-          // at all nodes for TTL expiry.
-          drops = {{"A", 4}, {"B", 5}, {"C", 5}, {"D", 5}, {"E", 1}};
-          break;
-      }
+  std::map <std::string, uint32_t> drops;
+  switch (m_mode)
+    {
+      case ENABLED:
+        // a priori determined packet drops based on initial TTL of 4, enabled de-dup;
+        // A hears from B & C -- > 2 drops
+        // D hears from B, C, AND E
+        // B (C) hears from A, C (B), D,
+        drops = {{"A", 2}, {"B", 2}, {"C", 2}, {"D", 2}, {"E", 0}};
+        break;
+      case DISABLED:
+        // a priori determined packet drops based on initial TTL of 4, disabled de-dup
+        drops = {{"A", 10}, {"B", 9}, {"C", 9}, {"D", 12}, {"E", 2}};
+        break;
+      case DEGENERATE:
+        // a priori determined packet drops based on initial TTL of 4, degenerate de-dup
+        // There are TTL (4) rounds of transmissions.  Since all transmitters are
+        // synchronized, multiple packets are received each round when there are
+        // multiple transmitters.  Only 1 packet per round is delivered, others are
+        // dropped.  So this can be computed via "disabled" procedure described
+        // in check packets, but with only a 1 for each node in each round when packets
+        // are received.  Drops are the sum of receptions using these indicator receive vectors
+        // subtracting 1 for each node (for the delivered packet) and adding 1
+        // at all nodes for TTL expiry.
+        drops = {{"A", 4}, {"B", 5}, {"C", 5}, {"D", 5}, {"E", 1}};
+        break;
+    }
 
-    if (drops[name])
-      {
-        NS_TEST_ASSERT_MSG_NE ((m_dropCountMap.find (name) == m_dropCountMap.end ()), true, "No drops for node " << name);
-        NS_TEST_EXPECT_MSG_EQ (m_dropCountMap[name], drops[name], "Wrong number of drops for node " << name);
-      }
-    else
-      {
-        NS_TEST_EXPECT_MSG_EQ ((m_dropCountMap.find (name) == m_dropCountMap.end ()), true, "Non-0 drops for node " << name);
-      }
+  if (drops[name])
+    {
+      NS_TEST_ASSERT_MSG_NE ((m_dropCountMap.find (name) == m_dropCountMap.end ()), true, "No drops for node " << name);
+      NS_TEST_EXPECT_MSG_EQ (m_dropCountMap[name], drops[name], "Wrong number of drops for node " << name);
+    }
+  else
+    {
+      NS_TEST_EXPECT_MSG_EQ ((m_dropCountMap.find (name) == m_dropCountMap.end ()), true, "Non-0 drops for node " << name);
+    }
 }
 
 /**
@@ -504,6 +507,7 @@ class Ipv4DeduplicationTestSuite : public TestSuite
 {
 public:
   Ipv4DeduplicationTestSuite ();
+
 private:
 };
 
@@ -547,21 +551,22 @@ static Ipv4DeduplicationTestSuite g_ipv4DeduplicationTestSuite; //!< Static vari
  */
 class Ipv4DeduplicationPerformanceTest : public TestCase
 {
-  public:
-    Ipv4DeduplicationPerformanceTest (void);
-    virtual void DoRun (void);
-  private:
-    std::vector <Ptr<Socket> > m_sockets; //!< sockets in use
-    std::vector <uint8_t> m_txPackets;  //!< transmitted packets for each socket
-    uint8_t m_target; //!< number of packets to transmit on each socket
+public:
+  Ipv4DeduplicationPerformanceTest (void);
+  virtual void DoRun (void);
 
-    /**
-     * Send data
-     * \param socket output socket
-     * \param to destination address
-     * \param socketIndex index of the socket
-     */
-    void DoSendData (Ptr<Socket> socket, Address to, uint8_t socketIndex);
+private:
+  std::vector <Ptr<Socket> > m_sockets;   //!< sockets in use
+  std::vector <uint8_t> m_txPackets;    //!< transmitted packets for each socket
+  uint8_t m_target;   //!< number of packets to transmit on each socket
+
+  /**
+   * Send data
+   * \param socket output socket
+   * \param to destination address
+   * \param socketIndex index of the socket
+   */
+  void DoSendData (Ptr<Socket> socket, Address to, uint8_t socketIndex);
 };
 
 Ipv4DeduplicationPerformanceTest::Ipv4DeduplicationPerformanceTest ()
@@ -633,10 +638,10 @@ Ipv4DeduplicationPerformanceTest::DoRun (void)
       m_txPackets.push_back (0);
     }
 
-  for (uint8_t i = 0; i<nodes.GetN (); i++)
+  for (uint8_t i = 0; i < nodes.GetN (); i++)
     {
       Simulator::ScheduleWithContext (m_sockets[i]->GetNode ()->GetId (),
-                                      Seconds (4+jitter->GetValue ()),
+                                      Seconds (4 + jitter->GetValue ()),
                                       &Ipv4DeduplicationPerformanceTest::DoSendData, this, m_sockets[i], to, i);
     }
 

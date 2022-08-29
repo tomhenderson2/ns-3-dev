@@ -123,7 +123,7 @@ VirtualNetDevice::SetMtu (const uint16_t mtu)
 }
 
 
-VirtualNetDevice::~VirtualNetDevice()
+VirtualNetDevice::~VirtualNetDevice ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -212,8 +212,7 @@ VirtualNetDevice::IsLinkUp (void) const
 
 void
 VirtualNetDevice::AddLinkChangeCallback (Callback<void> callback)
-{
-}
+{}
 
 bool
 VirtualNetDevice::IsBroadcast (void) const

@@ -131,6 +131,7 @@ public:
   void ScheduleScanningRestart (Time interval,
                                 SubscriberStationNetDevice::EventType eventType,
                                 bool deleteUlParameters, EventId &eventId);
+
 private:
   /// type conversion operator
   SSLinkManager (const SSLinkManager &);

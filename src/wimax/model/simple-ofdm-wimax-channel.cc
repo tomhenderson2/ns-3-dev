@@ -58,7 +58,7 @@ SimpleOfdmWimaxChannel::GetTypeId (void)
     .SetParent<WimaxChannel> ()
     .SetGroupName ("Wimax")
     .AddConstructor<SimpleOfdmWimaxChannel> ()
-    ;
+  ;
   return tid;
 }
 
@@ -66,23 +66,23 @@ SimpleOfdmWimaxChannel::SimpleOfdmWimaxChannel (PropModel propModel)
 {
   switch (propModel)
     {
-    case RANDOM_PROPAGATION:
-      m_loss = CreateObject<RandomPropagationLossModel> ();
-      break;
+      case RANDOM_PROPAGATION:
+        m_loss = CreateObject<RandomPropagationLossModel> ();
+        break;
 
-    case FRIIS_PROPAGATION:
-      m_loss = CreateObject<FriisPropagationLossModel> ();
-      break;
-    case LOG_DISTANCE_PROPAGATION:
-      m_loss = CreateObject<LogDistancePropagationLossModel> ();
-      break;
+      case FRIIS_PROPAGATION:
+        m_loss = CreateObject<FriisPropagationLossModel> ();
+        break;
+      case LOG_DISTANCE_PROPAGATION:
+        m_loss = CreateObject<LogDistancePropagationLossModel> ();
+        break;
 
-    case COST231_PROPAGATION:
-      m_loss = CreateObject<Cost231PropagationLossModel> ();
-      break;
+      case COST231_PROPAGATION:
+        m_loss = CreateObject<Cost231PropagationLossModel> ();
+        break;
 
-    default:
-      m_loss = 0;
+      default:
+        m_loss = 0;
     }
 
 }
@@ -93,23 +93,23 @@ SimpleOfdmWimaxChannel::SetPropagationModel (PropModel propModel)
 
   switch (propModel)
     {
-    case RANDOM_PROPAGATION:
-      m_loss = CreateObject<RandomPropagationLossModel> ();
-      break;
+      case RANDOM_PROPAGATION:
+        m_loss = CreateObject<RandomPropagationLossModel> ();
+        break;
 
-    case FRIIS_PROPAGATION:
-      m_loss = CreateObject<FriisPropagationLossModel> ();
-      break;
-    case LOG_DISTANCE_PROPAGATION:
-      m_loss = CreateObject<LogDistancePropagationLossModel> ();
-      break;
+      case FRIIS_PROPAGATION:
+        m_loss = CreateObject<FriisPropagationLossModel> ();
+        break;
+      case LOG_DISTANCE_PROPAGATION:
+        m_loss = CreateObject<LogDistancePropagationLossModel> ();
+        break;
 
-    case COST231_PROPAGATION:
-      m_loss = CreateObject<Cost231PropagationLossModel> ();
-      break;
+      case COST231_PROPAGATION:
+        m_loss = CreateObject<Cost231PropagationLossModel> ();
+        break;
 
-    default:
-      m_loss = 0;
+      default:
+        m_loss = 0;
     }
 
 }
@@ -171,7 +171,7 @@ SimpleOfdmWimaxChannel::Send (Time BlockTime,
           if (receiverMobility && senderMobility && m_loss)
             {
               distance = senderMobility->GetDistanceFrom (receiverMobility);
-              delay =  Seconds (distance/300000000.0);
+              delay =  Seconds (distance / 300000000.0);
               rxPowerDbm = m_loss->CalcRxPower (txPowerDbm, senderMobility, receiverMobility);
             }
 

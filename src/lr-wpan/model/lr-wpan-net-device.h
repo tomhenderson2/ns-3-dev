@@ -65,7 +65,8 @@ public:
    *
    * See \RFC{4944} and \RFC{6282}.
    */
-  enum PseudoMacAddressMode_e {
+  enum PseudoMacAddressMode_e
+  {
     RFC4944,  //!< YYYY:0000:XXXX (with U/L bit set to local)
     RFC6282   //!< 0200:0000:XXXX
   };

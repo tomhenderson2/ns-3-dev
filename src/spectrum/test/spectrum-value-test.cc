@@ -71,12 +71,10 @@ SpectrumValueTestCase::SpectrumValueTestCase (SpectrumValue a, SpectrumValue b, 
   : TestCase (name),
     m_a (a),
     m_b (b)
-{
-}
+{}
 
 SpectrumValueTestCase::~SpectrumValueTestCase ()
-{
-}
+{}
 
 
 bool

@@ -89,7 +89,7 @@ private:
    * \brief Get the node list object
    * \returns the node list
    */
-  static Ptr<NodeListPriv> *DoGet (void);
+  static Ptr<NodeListPriv> * DoGet (void);
 
   /**
    * \brief Delete the nodes list object
@@ -111,7 +111,7 @@ NodeListPriv::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NodeListPriv")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddAttribute ("NodeList", "The list of all nodes created during the simulation.",
                    ObjectVectorValue (),
                    MakeObjectVectorAccessor (&NodeListPriv::m_nodes),

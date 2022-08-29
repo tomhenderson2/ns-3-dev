@@ -37,7 +37,7 @@ V4Ping::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::V4Ping")
     .SetParent<Application> ()
-    .SetGroupName("Internet-Apps")
+    .SetGroupName ("Internet-Apps")
     .AddConstructor<V4Ping> ()
     .AddAttribute ("Remote",
                    "The address of the machine we want to ping.",
@@ -61,7 +61,6 @@ V4Ping::GetTypeId (void)
                      "The rtt calculated by the ping.",
                      MakeTraceSourceAccessor (&V4Ping::m_traceRtt),
                      "ns3::Time::TracedCallback");
-  ;
   return tid;
 }
 
@@ -146,8 +145,8 @@ V4Ping::Receive (Ptr<Socket> socket)
                   Read32 ((const uint8_t *) &buf[0], nodeId);
                   Read32 ((const uint8_t *) &buf[1], appId);
 
-                  if (nodeId == GetNode ()->GetId () &&
-                      appId == GetApplicationId ())
+                  if (nodeId == GetNode ()->GetId ()
+                      && appId == GetApplicationId ())
                     {
                       Time sendTime = i->second;
                       NS_ASSERT (Simulator::Now () >= sendTime);
@@ -212,7 +211,10 @@ V4Ping::Send ()
   // be too surprised when you see that this is a little endian convention.
   //
   uint8_t* data = new uint8_t[m_size];
-  for (uint32_t i = 0; i < m_size; ++i) data[i] = 0;
+  for (uint32_t i = 0; i < m_size; ++i)
+    {
+      data[i] = 0;
+    }
   NS_ASSERT (m_size >= 16);
 
   uint32_t tmp = GetNode ()->GetId ();
@@ -287,9 +289,11 @@ V4Ping::StopApplication (void)
          << "time " << (Simulator::Now () - m_started).As (Time::MS) << "\n";
 
       if (m_avgRtt.Count () > 0)
-        os << "rtt min/avg/max/mdev = " << m_avgRtt.Min () << "/" << m_avgRtt.Avg () << "/"
-           << m_avgRtt.Max () << "/" << m_avgRtt.Stddev ()
-           << " ms\n";
+        {
+          os << "rtt min/avg/max/mdev = " << m_avgRtt.Min () << "/" << m_avgRtt.Avg () << "/"
+             << m_avgRtt.Max () << "/" << m_avgRtt.Stddev ()
+             << " ms\n";
+        }
       std::cout << os.str ();
     }
 }

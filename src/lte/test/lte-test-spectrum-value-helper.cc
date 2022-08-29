@@ -68,8 +68,7 @@ LteSpectrumModelTestCase::LteSpectrumModelTestCase (const char* str, uint16_t ea
 }
 
 LteSpectrumModelTestCase::~LteSpectrumModelTestCase ()
-{
-}
+{}
 
 void
 LteSpectrumModelTestCase::DoRun (void)
@@ -113,15 +112,14 @@ private:
 
 LteNoisePsdTestCase::LteNoisePsdTestCase (const char* str, uint16_t earfcn, uint8_t bw, double noiseFigureDb, SpectrumValue& expected)
   :   TestCase (str),
-    m_actual (LteSpectrumValueHelper::CreateNoisePowerSpectralDensity (earfcn, bw, noiseFigureDb)),
-    m_expected (Create<SpectrumValue> (expected))
+      m_actual (LteSpectrumValueHelper::CreateNoisePowerSpectralDensity (earfcn, bw, noiseFigureDb)),
+      m_expected (Create<SpectrumValue> (expected))
 {
   NS_LOG_FUNCTION (this << str << earfcn << bw << noiseFigureDb);
 }
 
 LteNoisePsdTestCase::~LteNoisePsdTestCase ()
-{
-}
+{}
 
 void
 LteNoisePsdTestCase::DoRun (void)
@@ -167,15 +165,14 @@ private:
 
 LteTxPsdTestCase::LteTxPsdTestCase (const char* str, uint16_t earfcn, uint8_t bw, double txPowerDbm, std::vector<int> activeRbs, SpectrumValue& expected)
   :   TestCase (str),
-    m_actual (LteSpectrumValueHelper::CreateTxPowerSpectralDensity (earfcn, bw, txPowerDbm, activeRbs)),
-    m_expected (Create<SpectrumValue> (expected))
+      m_actual (LteSpectrumValueHelper::CreateTxPowerSpectralDensity (earfcn, bw, txPowerDbm, activeRbs)),
+      m_expected (Create<SpectrumValue> (expected))
 {
   NS_LOG_FUNCTION (this << str << earfcn << bw << txPowerDbm);
 }
 
 LteTxPsdTestCase::~LteTxPsdTestCase ()
-{
-}
+{}
 
 void
 LteTxPsdTestCase::DoRun (void)

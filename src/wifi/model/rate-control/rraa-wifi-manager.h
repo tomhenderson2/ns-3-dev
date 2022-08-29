@@ -31,11 +31,11 @@ struct RraaWifiRemoteStation;
 
 /// WifiRraaThresholds structure
 struct WifiRraaThresholds
-  {
-    double m_ori; ///< Opportunistic Rate Increase threshold
-    double m_mtl; ///< Maximum Tolerable Loss threshold
-    uint32_t m_ewnd; ///< Evaluation Window
-  };
+{
+  double m_ori;   ///< Opportunistic Rate Increase threshold
+  double m_mtl;   ///< Maximum Tolerable Loss threshold
+  uint32_t m_ewnd;   ///< Evaluation Window
+};
 
 /**
  * List of thresholds for each mode.
@@ -69,7 +69,6 @@ public:
 
   void SetupPhy (const Ptr<WifiPhy> phy) override;
   void SetupMac (const Ptr<WifiMac> mac) override;
-
 
 private:
   void DoInitialize (void) override;

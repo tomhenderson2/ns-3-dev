@@ -86,16 +86,15 @@ TcpRateLinuxBasicTest::TcpRateLinuxBasicTest (uint32_t cWnd, SequenceNumber32 ta
                                               SequenceNumber32 nextTx,
                                               uint32_t testCase, std::string testName)
   : TestCase (testName),
-  m_cWnd (cWnd),
-  m_inFlight (0),
-  m_segmentSize (1),
-  m_delivered (0),
-  m_deliveredTime (Seconds (0)),
-  m_tailSeq (tailSeq),
-  m_nextTx (nextTx),
-  m_testCase (testCase)
-{
-}
+    m_cWnd (cWnd),
+    m_inFlight (0),
+    m_segmentSize (1),
+    m_delivered (0),
+    m_deliveredTime (Seconds (0)),
+    m_tailSeq (tailSeq),
+    m_nextTx (nextTx),
+    m_testCase (testCase)
+{}
 
 void
 TcpRateLinuxBasicTest::DoRun ()
@@ -176,8 +175,7 @@ public:
   static TypeId GetTypeId (void);
 
   MimicCongControl ()
-  {
-  }
+  {}
 
   virtual bool HasCongControl () const
   {
@@ -293,10 +291,9 @@ private:
 TcpRateLinuxWithSocketsTest::TcpRateLinuxWithSocketsTest (const std::string &desc, bool sackEnabled,
                                                           std::vector<uint32_t> &toDrop)
   : TcpGeneralTest (desc),
-  m_sackEnabled (sackEnabled),
-  m_toDrop (toDrop)
-{
-}
+    m_sackEnabled (sackEnabled),
+    m_toDrop (toDrop)
+{}
 
 Ptr<TcpSocketMsgBase>
 TcpRateLinuxWithSocketsTest::CreateSenderSocket (Ptr<Node> node)
@@ -400,8 +397,7 @@ TcpRateLinuxWithSocketsTest::RateSampleUpdatedTrace (const TcpRateLinux::TcpRate
 
 void
 TcpRateLinuxWithSocketsTest::FinalChecks ()
-{
-}
+{}
 
 /**
  * \ingroup internet-tests
@@ -452,7 +448,7 @@ private:
 TcpRateLinuxWithBufferTest::TcpRateLinuxWithBufferTest (uint32_t segmentSize,
                                                         std::string testString)
   : TestCase (testString),
-  m_segmentSize (segmentSize)
+    m_segmentSize (segmentSize)
 {
   m_rateOps  = CreateObject <TcpRateLinux> ();
   m_rateOps->TraceConnectWithoutContext ("TcpRateUpdated",
@@ -547,8 +543,7 @@ TcpRateLinuxWithBufferTest::TestWithSackBlocks ()
 
 void
 TcpRateLinuxWithBufferTest::DoTeardown ()
-{
-}
+{}
 
 
 /**

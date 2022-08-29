@@ -382,7 +382,7 @@ TcpL4Protocol::PacketReceived (Ptr<Packet> packet, TcpHeader &incomingTcpHeader,
   NS_LOG_LOGIC ("TcpL4Protocol " << this
                                  << " receiving seq " << incomingTcpHeader.GetSequenceNumber ()
                                  << " ack " << incomingTcpHeader.GetAckNumber ()
-                                 << " flags "<< TcpHeader::FlagsToString (incomingTcpHeader.GetFlags ())
+                                 << " flags " << TcpHeader::FlagsToString (incomingTcpHeader.GetFlags ())
                                  << " data size " << packet->GetSize ());
 
   if (!incomingTcpHeader.IsChecksumOk ())
@@ -476,9 +476,9 @@ TcpL4Protocol::Receive (Ptr<Packet> packet,
       NS_LOG_LOGIC ("TcpL4Protocol " << this << " received a packet but"
                     " no endpoints matched." <<
                     " destination IP: " << incomingIpHeader.GetDestination () <<
-                    " destination port: "<< incomingTcpHeader.GetDestinationPort () <<
+                    " destination port: " << incomingTcpHeader.GetDestinationPort () <<
                     " source IP: " << incomingIpHeader.GetSource () <<
-                    " source port: "<< incomingTcpHeader.GetSourcePort ());
+                    " source port: " << incomingTcpHeader.GetSourcePort ());
 
       NoEndPointsFound (incomingTcpHeader, incomingIpHeader.GetSource (),
                         incomingIpHeader.GetDestination ());
@@ -532,9 +532,9 @@ TcpL4Protocol::Receive (Ptr<Packet> packet,
       NS_LOG_LOGIC ("TcpL4Protocol " << this << " received a packet but"
                     " no endpoints matched." <<
                     " destination IP: " << incomingIpHeader.GetDestination () <<
-                    " destination port: "<< incomingTcpHeader.GetDestinationPort () <<
+                    " destination port: " << incomingTcpHeader.GetDestinationPort () <<
                     " source IP: " << incomingIpHeader.GetSource () <<
-                    " source port: "<< incomingTcpHeader.GetSourcePort ());
+                    " source port: " << incomingTcpHeader.GetSourcePort ());
 
       NoEndPointsFound (incomingTcpHeader, incomingIpHeader.GetSource (),
                         incomingIpHeader.GetDestination ());

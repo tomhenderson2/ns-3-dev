@@ -198,7 +198,7 @@ public:
    * \see Ipv4RoutingTableEntry
    * \see Ipv4GlobalRouting::RemoveRoute
    */
-  Ipv4RoutingTableEntry *GetRoute (uint32_t i) const;
+  Ipv4RoutingTableEntry * GetRoute (uint32_t i) const;
 
   /**
    * \brief Remove a route from the global unicast routing table.

@@ -116,7 +116,7 @@ Ipv4PacketInfoTag::Serialize (TagBuffer i) const
 void
 Ipv4PacketInfoTag::Deserialize (TagBuffer i)
 {
-  NS_LOG_FUNCTION (this<< &i);
+  NS_LOG_FUNCTION (this << &i);
   uint8_t buf[4];
   i.Read (buf, 4);
   m_addr = Ipv4Address::Deserialize (buf);

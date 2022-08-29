@@ -128,7 +128,7 @@ NullMessageSimulatorImpl::Destroy ()
         }
     }
 
-  RemoteChannelBundleManager::Destroy();
+  RemoteChannelBundleManager::Destroy ();
   MpiInterface::Destroy ();
 }
 
@@ -270,7 +270,7 @@ NullMessageSimulatorImpl::ScheduleNullMessageEvent (Ptr<RemoteChannelBundle> bun
   Time delay (m_schedulerTune * bundle->GetDelay ().GetTimeStep ());
 
   bundle->SetEventId (Simulator::Schedule (delay, &NullMessageSimulatorImpl::NullMessageEventHandler,
-                                           this, PeekPointer(bundle)));
+                                           this, PeekPointer (bundle)));
 }
 
 void
@@ -283,7 +283,7 @@ NullMessageSimulatorImpl::RescheduleNullMessageEvent (Ptr<RemoteChannelBundle> b
   Time delay (m_schedulerTune * bundle->GetDelay ().GetTimeStep ());
 
   bundle->SetEventId (Simulator::Schedule (delay, &NullMessageSimulatorImpl::NullMessageEventHandler,
-                                           this, PeekPointer(bundle)));
+                                           this, PeekPointer (bundle)));
 }
 
 void
@@ -417,7 +417,7 @@ NullMessageSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &del
 {
   NS_LOG_FUNCTION (this << context << delay.GetTimeStep () << m_currentTs << event);
 
-  Time tAbsolute(m_currentTs + delay.GetTimeStep ());
+  Time tAbsolute (m_currentTs + delay.GetTimeStep ());
 
   NS_ASSERT (tAbsolute.IsPositive ());
   NS_ASSERT (tAbsolute >= TimeStep (m_currentTs));
@@ -573,7 +573,7 @@ Time NullMessageSimulatorImpl::CalculateGuaranteeTime (uint32_t nodeSysId)
   return Min (NullMessageSimulatorImpl::GetInstance ()->Next (), GetSafeTime ()) + bundle->GetDelay ();
 }
 
-void NullMessageSimulatorImpl::NullMessageEventHandler(RemoteChannelBundle* bundle)
+void NullMessageSimulatorImpl::NullMessageEventHandler (RemoteChannelBundle* bundle)
 {
   NS_LOG_FUNCTION (this << bundle);
 

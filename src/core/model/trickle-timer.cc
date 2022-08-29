@@ -31,7 +31,7 @@ TrickleTimer::TrickleTimer ()
   : m_impl (0),
     m_timerExpiration (),
     m_intervalExpiration (),
-    m_currentInterval (Time(0)),
+    m_currentInterval (Time (0)),
     m_counter (0),
     m_uniRand (CreateObject<UniformRandomVariable> ())
 {
@@ -47,7 +47,7 @@ TrickleTimer::TrickleTimer (Time minInterval, uint8_t doublings, uint16_t redund
   : m_impl (0),
     m_timerExpiration (),
     m_intervalExpiration (),
-    m_currentInterval (Time(0)),
+    m_currentInterval (Time (0)),
     m_counter (0),
     m_uniRand (CreateObject<UniformRandomVariable> ())
 {
@@ -123,7 +123,7 @@ TrickleTimer::GetDoublings (void) const
   while (ticks != 1)
     {
       ticks >>= 1;
-      doublings ++;
+      doublings++;
     }
 
   return doublings;
@@ -195,7 +195,7 @@ void
 TrickleTimer::ConsistentEvent ()
 {
   NS_LOG_FUNCTION (this);
-  m_counter ++;
+  m_counter++;
 }
 
 void
@@ -239,7 +239,7 @@ TrickleTimer::Stop ()
 }
 
 void
-TrickleTimer::TimerExpire(void)
+TrickleTimer::TimerExpire (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -250,7 +250,7 @@ TrickleTimer::TimerExpire(void)
 }
 
 void
-TrickleTimer::IntervalExpire(void)
+TrickleTimer::IntervalExpire (void)
 {
   NS_LOG_FUNCTION (this);
 

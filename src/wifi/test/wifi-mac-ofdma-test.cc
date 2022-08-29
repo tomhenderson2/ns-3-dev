@@ -1,4 +1,4 @@
- /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
+/* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
  * Copyright (c) 2020 Universita' degli Studi di Napoli Federico II
  *
@@ -142,8 +142,8 @@ TestMultiUserScheduler::SelectTxFormat (void)
       txVector.SetGuardInterval (m_trigger.GetGuardInterval ());
 
       uint32_t ampduSize = (ulTriggerType == TriggerFrameType::BSRP_TRIGGER)
-                           ? GetMaxSizeOfQosNullAmpdu (m_trigger)
-                           : 3500;  // allows aggregation of 2 MPDUs in TB PPDUs
+        ? GetMaxSizeOfQosNullAmpdu (m_trigger)
+        : 3500;                     // allows aggregation of 2 MPDUs in TB PPDUs
 
       Time duration = WifiPhy::CalculateTxDuration (ampduSize, txVector,
                                                     m_apMac->GetWifiPhy ()->GetPhyBand (),
@@ -173,11 +173,11 @@ TestMultiUserScheduler::SelectTxFormat (void)
       if (!m_heFem->TryAddMpdu (item, m_txParams, m_availableTime)
           || (m_availableTime != Time::Min ()
               && m_txParams.m_protection->protectionTime
-                 + m_txParams.m_txDuration     // TF tx time
-                 + m_apMac->GetWifiPhy ()->GetSifs ()
-                 + duration
-                 + m_txParams.m_acknowledgment->acknowledgmentTime
-                 > m_availableTime ))
+              + m_txParams.m_txDuration        // TF tx time
+              + m_apMac->GetWifiPhy ()->GetSifs ()
+              + duration
+              + m_txParams.m_acknowledgment->acknowledgmentTime
+              > m_availableTime ))
         {
           NS_LOG_DEBUG ("Remaining TXOP duration is not enough for BSRP TF exchange");
           return SU_TX;
@@ -216,7 +216,7 @@ TestMultiUserScheduler::SelectTxFormat (void)
               return SU_TX;
             }
 
-          std::vector<Ptr<WifiMacQueueItem>> mpduList;
+          std::vector<Ptr<WifiMacQueueItem> > mpduList;
           mpduList = m_heFem->GetMpduAggregator ()->GetNextAmpdu (mpdu, m_txParams, m_availableTime);
 
           if (mpduList.size () > 1)
@@ -426,12 +426,10 @@ OfdmaAckSequenceTest::OfdmaAckSequenceTest (uint16_t width, WifiAcknowledgment::
     m_flushed (0),
     m_edcaDisabledStartTime (Seconds (0)),
     m_cwValues (std::vector<uint32_t> (m_nStations, 2))  // 2 is an invalid CW value
-{
-}
+{}
 
 OfdmaAckSequenceTest::~OfdmaAckSequenceTest ()
-{
-}
+{}
 
 void
 OfdmaAckSequenceTest::L7Receive (std::string context, Ptr<const Packet> p, const Address &addr)
@@ -469,10 +467,10 @@ OfdmaAckSequenceTest::Transmit (std::string context, WifiConstPsduMap psduMap, W
       for (const auto& psduPair : psduMap)
         {
           NS_LOG_INFO ("Sending " << psduPair.second->GetHeader (0).GetTypeString ()
-                        << " #MPDUs " << psduPair.second->GetNMpdus ()
-                        << " txDuration " << txDuration
-                        << " duration/ID " << psduPair.second->GetHeader (0).GetDuration ()
-                        << " #TX PSDUs = " << m_txPsdus.size ());
+                                  << " #MPDUs " << psduPair.second->GetNMpdus ()
+                                  << " txDuration " << txDuration
+                                  << " duration/ID " << psduPair.second->GetHeader (0).GetDuration ()
+                                  << " #TX PSDUs = " << m_txPsdus.size ());
         }
     }
 
@@ -768,7 +766,7 @@ OfdmaAckSequenceTest::CheckResults (Time sifs, Time slotTime, uint8_t aifsn)
       else
         {
           NS_TEST_EXPECT_MSG_EQ (m_txPsdus[11].endTx + psdu.second->GetDuration (), navEnd,
-                                  "Duration/ID must be the same for all PSDUs");
+                                 "Duration/ID must be the same for all PSDUs");
         }
     }
   NS_TEST_EXPECT_MSG_GT (navEnd, m_txPsdus[11].endTx, "Duration/ID of the DL MU PPDU cannot be zero");
@@ -1290,9 +1288,9 @@ WifiMacOfdmaTestSuite::WifiMacOfdmaTestSuite ()
 {
   using MuEdcaParams = std::initializer_list<OfdmaAckSequenceTest::MuEdcaParameterSet>;
 
-  for (auto& muEdcaParameterSet : MuEdcaParams {{0, 0, 0, 0}         /* no MU EDCA */,
-                                                {0, 127, 2047, 100}  /* EDCA disabled */,
-                                                {10, 127, 2047, 100} /* worse parameters */})
+  for (auto& muEdcaParameterSet : MuEdcaParams {{0, 0, 0, 0} /* no MU EDCA */,
+         {0, 127, 2047, 100} /* EDCA disabled */,
+         {10, 127, 2047, 100} /* worse parameters */})
     {
       AddTestCase (new OfdmaAckSequenceTest (20, WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE, 10000, 5440, 15, muEdcaParameterSet), TestCase::QUICK);
       AddTestCase (new OfdmaAckSequenceTest (20, WifiAcknowledgment::DL_MU_AGGREGATE_TF, 10000, 5440, 15, muEdcaParameterSet), TestCase::QUICK);

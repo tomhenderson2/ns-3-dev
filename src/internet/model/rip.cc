@@ -50,8 +50,7 @@ Rip::Rip ()
 }
 
 Rip::~Rip ()
-{
-}
+{}
 
 TypeId
 Rip::GetTypeId (void)
@@ -61,27 +60,27 @@ Rip::GetTypeId (void)
     .SetGroupName ("Internet")
     .AddConstructor<Rip> ()
     .AddAttribute ("UnsolicitedRoutingUpdate", "The time between two Unsolicited Routing Updates.",
-                   TimeValue (Seconds(30)),
+                   TimeValue (Seconds (30)),
                    MakeTimeAccessor (&Rip::m_unsolicitedUpdate),
                    MakeTimeChecker ())
     .AddAttribute ("StartupDelay", "Maximum random delay for protocol startup (send route requests).",
-                   TimeValue (Seconds(1)),
+                   TimeValue (Seconds (1)),
                    MakeTimeAccessor (&Rip::m_startupDelay),
                    MakeTimeChecker ())
     .AddAttribute ("TimeoutDelay", "The delay to invalidate a route.",
-                   TimeValue (Seconds(180)),
+                   TimeValue (Seconds (180)),
                    MakeTimeAccessor (&Rip::m_timeoutDelay),
                    MakeTimeChecker ())
     .AddAttribute ("GarbageCollectionDelay", "The delay to delete an expired route.",
-                   TimeValue (Seconds(120)),
+                   TimeValue (Seconds (120)),
                    MakeTimeAccessor (&Rip::m_garbageCollectionDelay),
                    MakeTimeChecker ())
     .AddAttribute ("MinTriggeredCooldown", "Min cooldown delay after a Triggered Update.",
-                   TimeValue (Seconds(1)),
+                   TimeValue (Seconds (1)),
                    MakeTimeAccessor (&Rip::m_minTriggeredUpdateDelay),
                    MakeTimeChecker ())
     .AddAttribute ("MaxTriggeredCooldown", "Max cooldown delay after a Triggered Update.",
-                   TimeValue (Seconds(5)),
+                   TimeValue (Seconds (5)),
                    MakeTimeAccessor (&Rip::m_maxTriggeredUpdateDelay),
                    MakeTimeChecker ())
     .AddAttribute ("SplitHorizon", "Split Horizon strategy.",
@@ -94,7 +93,7 @@ Rip::GetTypeId (void)
                    UintegerValue (16),
                    MakeUintegerAccessor (&Rip::m_linkDown),
                    MakeUintegerChecker<uint32_t> ())
-    ;
+  ;
   return tid;
 }
 
@@ -114,11 +113,11 @@ void Rip::DoInitialize ()
 
   m_initialized = true;
 
-  Time delay = m_unsolicitedUpdate + Seconds (m_rng->GetValue (0, 0.5*m_unsolicitedUpdate.GetSeconds ()) );
+  Time delay = m_unsolicitedUpdate + Seconds (m_rng->GetValue (0, 0.5 * m_unsolicitedUpdate.GetSeconds ()) );
   m_nextUnsolicitedUpdate = Simulator::Schedule (delay, &Rip::SendUnsolicitedRouteUpdate, this);
 
 
-  for (uint32_t i = 0 ; i < m_ipv4->GetNInterfaces (); i++)
+  for (uint32_t i = 0; i < m_ipv4->GetNInterfaces (); i++)
     {
       Ptr<LoopbackNetDevice> check = DynamicCast<LoopbackNetDevice> (m_ipv4->GetNetDevice (i));
       if (check)
@@ -136,7 +135,7 @@ void Rip::DoInitialize ()
       for (uint32_t j = 0; j < m_ipv4->GetNAddresses (i); j++)
         {
           Ipv4InterfaceAddress address = m_ipv4->GetAddress (i, j);
-          if (address.GetScope() != Ipv4InterfaceAddress::HOST && activeInterface == true)
+          if (address.GetScope () != Ipv4InterfaceAddress::HOST && activeInterface == true)
             {
               NS_LOG_LOGIC ("RIP: adding socket to " << address.GetLocal ());
               TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
@@ -153,7 +152,7 @@ void Rip::DoInitialize ()
 
               m_unicastSocketList[socket] = i;
             }
-          else if (m_ipv4->GetAddress (i, j).GetScope() == Ipv4InterfaceAddress::GLOBAL)
+          else if (m_ipv4->GetAddress (i, j).GetScope () == Ipv4InterfaceAddress::GLOBAL)
             {
               addedGlobal = true;
             }
@@ -217,8 +216,8 @@ Ptr<Ipv4Route> Rip::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<Ne
 }
 
 bool Rip::RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const NetDevice> idev,
-                        UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                        LocalDeliverCallback lcb, ErrorCallback ecb)
+                      UnicastForwardCallback ucb, MulticastForwardCallback mcb,
+                      LocalDeliverCallback lcb, ErrorCallback ecb)
 {
   NS_LOG_FUNCTION (this << p << header << header.GetSource () << header.GetDestination () << idev);
 
@@ -228,7 +227,7 @@ bool Rip::RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const N
   uint32_t iif = m_ipv4->GetInterfaceForDevice (idev);
   Ipv4Address dst = header.GetDestination ();
 
-    if (m_ipv4->IsDestinationAddress (header.GetDestination (), iif))
+  if (m_ipv4->IsDestinationAddress (header.GetDestination (), iif))
     {
       if (!lcb.IsNull ())
         {
@@ -247,11 +246,11 @@ bool Rip::RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const N
         }
     }
 
-    if (dst.IsMulticast ())
-      {
-        NS_LOG_LOGIC ("Multicast route not supported by RIP");
-        return false; // Let other routing protocols try to handle this
-      }
+  if (dst.IsMulticast ())
+    {
+      NS_LOG_LOGIC ("Multicast route not supported by RIP");
+      return false;   // Let other routing protocols try to handle this
+    }
 
   if (header.GetDestination ().IsBroadcast ())
     {
@@ -339,7 +338,7 @@ void Rip::NotifyInterfaceUp (uint32_t i)
     {
       Ipv4InterfaceAddress address = m_ipv4->GetAddress (i, j);
 
-      if (address.GetScope() != Ipv4InterfaceAddress::HOST && sendSocketFound == false && activeInterface == true)
+      if (address.GetScope () != Ipv4InterfaceAddress::HOST && sendSocketFound == false && activeInterface == true)
         {
           NS_LOG_LOGIC ("RIP: adding sending socket to " << address.GetLocal ());
           TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
@@ -352,7 +351,7 @@ void Rip::NotifyInterfaceUp (uint32_t i)
           socket->SetIpRecvTtl (true);
           socket->SetRecvPktInfo (true);
           m_unicastSocketList[socket] = i;
-       }
+        }
       if (address.GetScope () == Ipv4InterfaceAddress::GLOBAL)
         {
           SendTriggeredRouteUpdate ();
@@ -438,7 +437,7 @@ void Rip::NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address)
       return;
     }
 
-  if (address.GetScope() != Ipv4InterfaceAddress::GLOBAL)
+  if (address.GetScope () != Ipv4InterfaceAddress::GLOBAL)
     {
       return;
     }
@@ -499,7 +498,7 @@ void Rip::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) c
   *os << std::resetiosflags (std::ios::adjustfield) << std::setiosflags (std::ios::left);
 
   *os << "Node: " << m_ipv4->GetObject<Node> ()->GetId ()
-      << ", Time: " << Now().As (unit)
+      << ", Time: " << Now ().As (unit)
       << ", Local time: " << m_ipv4->GetObject<Node> ()->GetLocalTime ().As (unit)
       << ", IPv4 RIP table" << std::endl;
 
@@ -509,7 +508,7 @@ void Rip::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) c
       for (RoutesCI it = m_routes.begin (); it != m_routes.end (); it++)
         {
           RipRoutingTableEntry* route = it->first;
-          RipRoutingTableEntry::Status_e status = route->GetRouteStatus();
+          RipRoutingTableEntry::Status_e status = route->GetRouteStatus ();
 
           if (status == RipRoutingTableEntry::RIP_VALID)
             {
@@ -800,9 +799,9 @@ void Rip::HandleRequests (RipHeader requestHdr, Ipv4Address senderAddress, uint1
   // check if it's a request for the full table from a neighbor
   if (rtes.size () == 1)
     {
-      if (rtes.begin ()->GetPrefix () == Ipv4Address::GetAny () &&
-          rtes.begin ()->GetSubnetMask ().GetPrefixLength () == 0 &&
-          rtes.begin ()->GetRouteMetric () == m_linkDown)
+      if (rtes.begin ()->GetPrefix () == Ipv4Address::GetAny ()
+          && rtes.begin ()->GetSubnetMask ().GetPrefixLength () == 0
+          && rtes.begin ()->GetRouteMetric () == m_linkDown)
         {
           // Output whole thing. Use Split Horizon
           if (m_interfaceExclusions.find (incomingInterface) == m_interfaceExclusions.end ())
@@ -825,7 +824,7 @@ void Rip::HandleRequests (RipHeader requestHdr, Ipv4Address senderAddress, uint1
               Ptr<Packet> p = Create<Packet> ();
               SocketIpTtlTag tag;
               p->RemovePacketTag (tag);
-              if (senderAddress == Ipv4Address(RIP_ALL_NODE))
+              if (senderAddress == Ipv4Address (RIP_ALL_NODE))
                 {
                   tag.SetTtl (1);
                 }
@@ -842,15 +841,15 @@ void Rip::HandleRequests (RipHeader requestHdr, Ipv4Address senderAddress, uint1
                 {
                   bool splitHorizoning = (rtIter->first->GetInterface () == incomingInterface);
 
-                  Ipv4InterfaceAddress rtDestAddr = Ipv4InterfaceAddress(rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkMask ());
+                  Ipv4InterfaceAddress rtDestAddr = Ipv4InterfaceAddress (rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkMask ());
 
                   bool isGlobal = (rtDestAddr.GetScope () == Ipv4InterfaceAddress::GLOBAL);
-                  bool isDefaultRoute = ((rtIter->first->GetDestNetwork () == Ipv4Address::GetAny ()) &&
-                      (rtIter->first->GetDestNetworkMask () == Ipv4Mask::GetZero ()) &&
-                      (rtIter->first->GetInterface () != incomingInterface));
+                  bool isDefaultRoute = ((rtIter->first->GetDestNetwork () == Ipv4Address::GetAny ())
+                                         && (rtIter->first->GetDestNetworkMask () == Ipv4Mask::GetZero ())
+                                         && (rtIter->first->GetInterface () != incomingInterface));
 
-                  if ((isGlobal || isDefaultRoute) &&
-                      (rtIter->first->GetRouteStatus () == RipRoutingTableEntry::RIP_VALID) )
+                  if ((isGlobal || isDefaultRoute)
+                      && (rtIter->first->GetRouteStatus () == RipRoutingTableEntry::RIP_VALID) )
                     {
                       RipRte rte;
                       rte.SetPrefix (rtIter->first->GetDestNetwork ());
@@ -864,8 +863,8 @@ void Rip::HandleRequests (RipHeader requestHdr, Ipv4Address senderAddress, uint1
                           rte.SetRouteMetric (rtIter->first->GetRouteMetric ());
                         }
                       rte.SetRouteTag (rtIter->first->GetRouteTag ());
-                      if ((m_splitHorizonStrategy != SPLIT_HORIZON) ||
-                          (m_splitHorizonStrategy == SPLIT_HORIZON && !splitHorizoning))
+                      if ((m_splitHorizonStrategy != SPLIT_HORIZON)
+                          || (m_splitHorizonStrategy == SPLIT_HORIZON && !splitHorizoning))
                         {
                           hdr.AddRte (rte);
                         }
@@ -895,7 +894,7 @@ void Rip::HandleRequests (RipHeader requestHdr, Ipv4Address senderAddress, uint1
       Ptr<Packet> p = Create<Packet> ();
       SocketIpTtlTag tag;
       p->RemovePacketTag (tag);
-      if (senderAddress == Ipv4Address(RIP_ALL_NODE))
+      if (senderAddress == Ipv4Address (RIP_ALL_NODE))
         {
           tag.SetTtl (1);
         }
@@ -909,15 +908,15 @@ void Rip::HandleRequests (RipHeader requestHdr, Ipv4Address senderAddress, uint1
       hdr.SetCommand (RipHeader::RESPONSE);
 
       for (std::list<RipRte>::iterator iter = rtes.begin ();
-          iter != rtes.end (); iter++)
+           iter != rtes.end (); iter++)
         {
           bool found = false;
           for (RoutesI rtIter = m_routes.begin (); rtIter != m_routes.end (); rtIter++)
             {
 
               Ipv4InterfaceAddress rtDestAddr = Ipv4InterfaceAddress (rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkMask ());
-              if ((rtDestAddr.GetScope () == Ipv4InterfaceAddress::GLOBAL) &&
-                  (rtIter->first->GetRouteStatus () == RipRoutingTableEntry::RIP_VALID))
+              if ((rtDestAddr.GetScope () == Ipv4InterfaceAddress::GLOBAL)
+                  && (rtIter->first->GetRouteStatus () == RipRoutingTableEntry::RIP_VALID))
                 {
                   Ipv4Address requestedAddress = iter->GetPrefix ();
                   requestedAddress.CombineMask (iter->GetSubnetMask ());
@@ -962,16 +961,16 @@ void Rip::HandleResponses (RipHeader hdr, Ipv4Address senderAddress, uint32_t in
 
   // validate the RTEs before processing
   for (std::list<RipRte>::iterator iter = rtes.begin ();
-      iter != rtes.end (); iter++)
+       iter != rtes.end (); iter++)
     {
       if (iter->GetRouteMetric () == 0 || iter->GetRouteMetric () > m_linkDown)
         {
           NS_LOG_LOGIC ("Ignoring an update message with malformed metric: " << int (iter->GetRouteMetric ()));
           return;
         }
-      if (iter->GetPrefix ().IsLocalhost () ||
-          iter->GetPrefix ().IsBroadcast () ||
-          iter->GetPrefix ().IsMulticast ())
+      if (iter->GetPrefix ().IsLocalhost ()
+          || iter->GetPrefix ().IsBroadcast ()
+          || iter->GetPrefix ().IsMulticast ())
         {
           NS_LOG_LOGIC ("Ignoring an update message with wrong prefixes: " << iter->GetPrefix ());
           return;
@@ -981,7 +980,7 @@ void Rip::HandleResponses (RipHeader hdr, Ipv4Address senderAddress, uint32_t in
   bool changed = false;
 
   for (std::list<RipRte>::iterator iter = rtes.begin ();
-      iter != rtes.end (); iter++)
+       iter != rtes.end (); iter++)
     {
       Ipv4Mask rtePrefixMask = iter->GetSubnetMask ();
       Ipv4Address rteAddr = iter->GetPrefix ().CombineMask (rtePrefixMask);
@@ -1003,8 +1002,8 @@ void Rip::HandleResponses (RipHeader hdr, Ipv4Address senderAddress, uint32_t in
       bool found = false;
       for (it = m_routes.begin (); it != m_routes.end (); it++)
         {
-          if (it->first->GetDestNetwork () == rteAddr &&
-              it->first->GetDestNetworkMask () == rtePrefixMask)
+          if (it->first->GetDestNetwork () == rteAddr
+              && it->first->GetDestNetworkMask () == rtePrefixMask)
             {
               found = true;
               if (rteMetric < it->first->GetRouteMetric ())
@@ -1032,7 +1031,7 @@ void Rip::HandleResponses (RipHeader hdr, Ipv4Address senderAddress, uint32_t in
                     }
                   else
                     {
-                      if (Simulator::GetDelayLeft (it->second) < m_timeoutDelay/2)
+                      if (Simulator::GetDelayLeft (it->second) < m_timeoutDelay / 2)
                         {
                           RipRoutingTableEntry* route = new RipRoutingTableEntry (rteAddr, rtePrefixMask, senderAddress, incomingInterface);
                           route->SetRouteMetric (rteMetric);
@@ -1112,14 +1111,14 @@ void Rip::DoSendRouteUpdate (bool periodic)
           for (RoutesI rtIter = m_routes.begin (); rtIter != m_routes.end (); rtIter++)
             {
               bool splitHorizoning = (rtIter->first->GetInterface () == interface);
-              Ipv4InterfaceAddress rtDestAddr = Ipv4InterfaceAddress(rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkMask ());
+              Ipv4InterfaceAddress rtDestAddr = Ipv4InterfaceAddress (rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkMask ());
 
               NS_LOG_DEBUG ("Processing RT " << rtDestAddr << " " << int(rtIter->first->IsRouteChanged ()));
 
               bool isGlobal = (rtDestAddr.GetScope () == Ipv4InterfaceAddress::GLOBAL);
-              bool isDefaultRoute = ((rtIter->first->GetDestNetwork () == Ipv4Address::GetAny ()) &&
-                  (rtIter->first->GetDestNetworkMask () == Ipv4Mask::GetZero ()) &&
-                  (rtIter->first->GetInterface () != interface));
+              bool isDefaultRoute = ((rtIter->first->GetDestNetwork () == Ipv4Address::GetAny ())
+                                     && (rtIter->first->GetDestNetworkMask () == Ipv4Mask::GetZero ())
+                                     && (rtIter->first->GetInterface () != interface));
 
               bool sameNetwork = false;
               for (uint32_t index = 0; index < m_ipv4->GetNAddresses (interface); index++)
@@ -1131,9 +1130,9 @@ void Rip::DoSendRouteUpdate (bool periodic)
                     }
                 }
 
-              if ((isGlobal || isDefaultRoute) &&
-                  (periodic || rtIter->first->IsRouteChanged ()) &&
-                  !sameNetwork)
+              if ((isGlobal || isDefaultRoute)
+                  && (periodic || rtIter->first->IsRouteChanged ())
+                  && !sameNetwork)
                 {
                   RipRte rte;
                   rte.SetPrefix (rtIter->first->GetDestNetwork ());
@@ -1183,7 +1182,7 @@ void Rip::SendTriggeredRouteUpdate ()
 {
   NS_LOG_FUNCTION (this);
 
-  if (m_nextTriggeredUpdate.IsRunning())
+  if (m_nextTriggeredUpdate.IsRunning ())
     {
       NS_LOG_LOGIC ("Skipping Triggered Update due to cooldown");
       return;
@@ -1213,14 +1212,14 @@ void Rip::SendUnsolicitedRouteUpdate ()
 {
   NS_LOG_FUNCTION (this);
 
-  if (m_nextTriggeredUpdate.IsRunning())
+  if (m_nextTriggeredUpdate.IsRunning ())
     {
       m_nextTriggeredUpdate.Cancel ();
     }
 
   DoSendRouteUpdate (true);
 
-  Time delay = m_unsolicitedUpdate + Seconds (m_rng->GetValue (0, 0.5*m_unsolicitedUpdate.GetSeconds ()) );
+  Time delay = m_unsolicitedUpdate + Seconds (m_rng->GetValue (0, 0.5 * m_unsolicitedUpdate.GetSeconds ()) );
   m_nextUnsolicitedUpdate = Simulator::Schedule (delay, &Rip::SendUnsolicitedRouteUpdate, this);
 }
 
@@ -1305,24 +1304,20 @@ void Rip::AddDefaultRouteTo (Ipv4Address nextHop, uint32_t interface)
 
 RipRoutingTableEntry::RipRoutingTableEntry ()
   : m_tag (0), m_metric (0), m_status (RIP_INVALID), m_changed (false)
-{
-}
+{}
 
 RipRoutingTableEntry::RipRoutingTableEntry (Ipv4Address network, Ipv4Mask networkPrefix, Ipv4Address nextHop, uint32_t interface)
   : Ipv4RoutingTableEntry ( Ipv4RoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, nextHop, interface) ),
     m_tag (0), m_metric (0), m_status (RIP_INVALID), m_changed (false)
-{
-}
+{}
 
 RipRoutingTableEntry::RipRoutingTableEntry (Ipv4Address network, Ipv4Mask networkPrefix, uint32_t interface)
   : Ipv4RoutingTableEntry ( Ipv4RoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, interface) ),
     m_tag (0), m_metric (0), m_status (RIP_INVALID), m_changed (false)
-{
-}
+{}
 
 RipRoutingTableEntry::~RipRoutingTableEntry ()
-{
-}
+{}
 
 
 void RipRoutingTableEntry::SetRouteTag (uint16_t routeTag)
@@ -1380,7 +1375,7 @@ bool RipRoutingTableEntry::IsRouteChanged (void) const
 
 std::ostream & operator << (std::ostream& os, const RipRoutingTableEntry& rte)
 {
-  os << static_cast<const Ipv4RoutingTableEntry &>(rte);
+  os << static_cast<const Ipv4RoutingTableEntry &> (rte);
   os << ", metric: " << int (rte.GetRouteMetric ()) << ", tag: " << int (rte.GetRouteTag ());
 
   return os;

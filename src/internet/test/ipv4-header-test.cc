@@ -100,8 +100,7 @@ public:
 
 Ipv4HeaderTest::Ipv4HeaderTest ()
   : TestCase ("IPv4 Header Test")
-{
-}
+{}
 
 void Ipv4HeaderTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
 {

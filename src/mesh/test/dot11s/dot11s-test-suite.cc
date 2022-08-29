@@ -45,8 +45,7 @@ struct MeshHeaderTest : public TestCase
 {
   MeshHeaderTest () :
     TestCase ("Dot11sMeshHeader roundtrip serialization")
-  {
-  }
+  {}
   void DoRun ();
 };
 
@@ -225,8 +224,7 @@ struct PeerLinkFrameStartTest : public TestCase
 {
   PeerLinkFrameStartTest () :
     TestCase ("PeerLinkFrames (open, confirm, close) unit tests")
-  {
-  }
+  {}
   virtual void DoRun ();
 };
 

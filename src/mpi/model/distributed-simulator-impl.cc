@@ -47,8 +47,7 @@ NS_LOG_COMPONENT_DEFINE ("DistributedSimulatorImpl");
 NS_OBJECT_ENSURE_REGISTERED (DistributedSimulatorImpl);
 
 LbtsMessage::~LbtsMessage ()
-{
-}
+{}
 
 Time
 LbtsMessage::GetSmallestTime ()
@@ -84,7 +83,7 @@ LbtsMessage::IsFinished ()
  * user supplied time via BoundLookAhead and the
  * minimum latency network between ranks.
  */
-Time DistributedSimulatorImpl::m_lookAhead = Time::Max();
+Time DistributedSimulatorImpl::m_lookAhead = Time::Max ();
 
 TypeId
 DistributedSimulatorImpl::GetTypeId (void)
@@ -276,7 +275,7 @@ DistributedSimulatorImpl::BoundLookAhead (const Time lookAhead)
   if (lookAhead > Time (0))
     {
       NS_LOG_FUNCTION (this << lookAhead);
-      m_lookAhead = Min(m_lookAhead, lookAhead);
+      m_lookAhead = Min (m_lookAhead, lookAhead);
     }
   else
     {

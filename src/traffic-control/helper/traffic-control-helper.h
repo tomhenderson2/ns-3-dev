@@ -46,7 +46,8 @@ public:
    */
   QueueDiscFactory (ObjectFactory factory);
 
-  virtual ~QueueDiscFactory () {}
+  virtual ~QueueDiscFactory ()
+  {}
 
   // Delete default constructor to avoid misuse
   QueueDiscFactory () = delete;
@@ -120,7 +121,8 @@ public:
    * objects.
    */
   TrafficControlHelper ();
-  virtual ~TrafficControlHelper () {}
+  virtual ~TrafficControlHelper ()
+  {}
 
   /**
    * \param nTxQueues the number of Tx queue disc classes
@@ -143,7 +145,7 @@ public:
    * \return the handle of the root queue disc (zero)
    */
   template <typename... Args>
-  uint16_t SetRootQueueDisc (const std::string& type, Args&&... args);
+  uint16_t SetRootQueueDisc (const std::string& type, Args&& ... args);
 
   /**
    * Helper function used to add the given number of internal queues (of the given
@@ -156,7 +158,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void AddInternalQueues (uint16_t handle, uint16_t count, std::string type, Args&&... args);
+  void AddInternalQueues (uint16_t handle, uint16_t count, std::string type, Args&& ... args);
 
   /**
    * Helper function used to add a packet filter (of the given type and with
@@ -168,7 +170,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void AddPacketFilter (uint16_t handle, const std::string& type, Args&&... args);
+  void AddPacketFilter (uint16_t handle, const std::string& type, Args&& ... args);
 
   /**
    * Container type for Class IDs
@@ -187,7 +189,7 @@ public:
    * \return the list of class IDs
    */
   template <typename... Args>
-  ClassIdList AddQueueDiscClasses (uint16_t handle, uint16_t count, const std::string& type, Args&&... args);
+  ClassIdList AddQueueDiscClasses (uint16_t handle, uint16_t count, const std::string& type, Args&& ... args);
 
   /**
    * Helper function used to attach a child queue disc (of the given type and with
@@ -202,7 +204,7 @@ public:
    * \return the handle of the created child queue disc
    */
   template <typename... Args>
-  uint16_t AddChildQueueDisc (uint16_t handle, uint16_t classId, const std::string& type, Args&&... args);
+  uint16_t AddChildQueueDisc (uint16_t handle, uint16_t classId, const std::string& type, Args&& ... args);
 
   /**
    * Container type for Handlers
@@ -223,7 +225,7 @@ public:
    */
   template <typename... Args>
   HandleList AddChildQueueDiscs (uint16_t handle, const ClassIdList &classes,
-                                 const std::string& type, Args&&... args);
+                                 const std::string& type, Args&& ... args);
 
   /**
    * Helper function used to add a queue limits object to the transmission
@@ -234,7 +236,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetQueueLimits (std::string type, Args&&... args);
+  void SetQueueLimits (std::string type, Args&& ... args);
 
   /**
    * \param c set of devices
@@ -367,7 +369,7 @@ namespace ns3 {
 
 template <typename... Args>
 uint16_t
-TrafficControlHelper::SetRootQueueDisc (const std::string& type, Args&&... args)
+TrafficControlHelper::SetRootQueueDisc (const std::string& type, Args&& ... args)
 {
   return DoSetRootQueueDisc (ObjectFactory (type, args...));
 }
@@ -375,7 +377,7 @@ TrafficControlHelper::SetRootQueueDisc (const std::string& type, Args&&... args)
 template <typename... Args>
 void
 TrafficControlHelper::AddInternalQueues (uint16_t handle, uint16_t count,
-                                         std::string type, Args&&... args)
+                                         std::string type, Args&& ... args)
 {
   QueueBase::AppendItemTypeIfNotPresent (type, "QueueDiscItem");
   DoAddInternalQueues (handle, count, ObjectFactory (type, args...));
@@ -383,7 +385,7 @@ TrafficControlHelper::AddInternalQueues (uint16_t handle, uint16_t count,
 
 template <typename... Args>
 void
-TrafficControlHelper::AddPacketFilter (uint16_t handle, const std::string& type, Args&&... args)
+TrafficControlHelper::AddPacketFilter (uint16_t handle, const std::string& type, Args&& ... args)
 {
   DoAddPacketFilter (handle, ObjectFactory (type, args...));
 }
@@ -391,7 +393,7 @@ TrafficControlHelper::AddPacketFilter (uint16_t handle, const std::string& type,
 template <typename... Args>
 TrafficControlHelper::ClassIdList
 TrafficControlHelper::AddQueueDiscClasses (uint16_t handle, uint16_t count,
-                                           const std::string& type, Args&&... args)
+                                           const std::string& type, Args&& ... args)
 {
   return DoAddQueueDiscClasses (handle, count, ObjectFactory (type, args...));
 }
@@ -399,7 +401,7 @@ TrafficControlHelper::AddQueueDiscClasses (uint16_t handle, uint16_t count,
 template <typename... Args>
 uint16_t
 TrafficControlHelper::AddChildQueueDisc (uint16_t handle, uint16_t classId,
-                                         const std::string& type, Args&&... args)
+                                         const std::string& type, Args&& ... args)
 {
   return DoAddChildQueueDisc (handle, classId, ObjectFactory (type, args...));
 }
@@ -407,14 +409,14 @@ TrafficControlHelper::AddChildQueueDisc (uint16_t handle, uint16_t classId,
 template <typename... Args>
 TrafficControlHelper::HandleList
 TrafficControlHelper::AddChildQueueDiscs (uint16_t handle, const ClassIdList &classes,
-                                          const std::string& type, Args&&... args)
+                                          const std::string& type, Args&& ... args)
 {
   return DoAddChildQueueDiscs (handle, classes, ObjectFactory (type, args...));
 }
 
 template <typename... Args>
 void
-TrafficControlHelper::SetQueueLimits (std::string type, Args&&... args)
+TrafficControlHelper::SetQueueLimits (std::string type, Args&& ... args)
 {
   m_queueLimitsFactory.SetTypeId (type);
   m_queueLimitsFactory.Set (args...);

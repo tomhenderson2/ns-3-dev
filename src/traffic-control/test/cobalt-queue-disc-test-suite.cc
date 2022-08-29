@@ -67,17 +67,14 @@ private:
 CobaltQueueDiscTestItem::CobaltQueueDiscTestItem (Ptr<Packet> p, const Address & addr,uint16_t protocol, bool ecnCapable)
   : QueueDiscItem (p, addr, ecnCapable),
     m_ecnCapablePacket (ecnCapable)
-{
-}
+{}
 
 CobaltQueueDiscTestItem::~CobaltQueueDiscTestItem ()
-{
-}
+{}
 
 void
 CobaltQueueDiscTestItem::AddHeader (void)
-{
-}
+{}
 
 bool
 CobaltQueueDiscTestItem::Mark (void)
@@ -252,8 +249,7 @@ public:
 
 CobaltQueueDiscDropTest::CobaltQueueDiscDropTest ()
   : TestCase ("Drop tests verification for both packets and bytes mode")
-{
-}
+{}
 
 void
 CobaltQueueDiscDropTest::RunDropTest (QueueSizeUnit mode)
@@ -534,7 +530,7 @@ CobaltQueueDiscMarkTest::Dequeue (Ptr<CobaltQueueDisc> queue, uint32_t modeSize,
               nPacketsBeforeFirstDrop = initialQSize;
             }
         }
-       if (testCase == 2)
+      if (testCase == 2)
         {
           if (initialMarkCount == 0 && currentTime > queue->GetTarget ())
             {
@@ -545,8 +541,8 @@ CobaltQueueDiscMarkTest::Dequeue (Ptr<CobaltQueueDisc> queue, uint32_t modeSize,
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "There should be 1 packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentMarkCount, 0, "We are not in dropping state."
-                                        "Sojourn time has just gone above target from below."
-                                        "Hence, there should be no marked packets");
+                                         "Sojourn time has just gone above target from below."
+                                         "Hence, there should be no marked packets");
                 }
               else if (currentTime >= queue->GetInterval ())
                 {
@@ -554,9 +550,9 @@ CobaltQueueDiscMarkTest::Dequeue (Ptr<CobaltQueueDisc> queue, uint32_t modeSize,
                   currentDropCount = queue->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP);
                   currentMarkCount = queue->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize,
-                                        "Sojourn time has been above target for at least interval."
-                                        "We enter the dropping state and perform initial packet marking"
-                                        "So there should be only 1 more packet dequeued.");
+                                         "Sojourn time has been above target for at least interval."
+                                         "We enter the dropping state and perform initial packet marking"
+                                         "So there should be only 1 more packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentMarkCount, 1, "There should be 1 marked packet");
                 }
@@ -568,23 +564,23 @@ CobaltQueueDiscMarkTest::Dequeue (Ptr<CobaltQueueDisc> queue, uint32_t modeSize,
                   currentDropCount = queue->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP);
                   currentMarkCount = queue->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "We are in dropping state."
-                                        "Sojourn is still above target."
-                                        "There should be only 1 more packet dequeued");
+                                         "Sojourn is still above target."
+                                         "There should be only 1 more packet dequeued");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentMarkCount, 2, "There should be 2 marked packet as."
-                                                              "current dropnext is equal to current time.");
+                                         "current dropnext is equal to current time.");
                 }
               else if (currentTime.GetNanoSeconds () > initialDropNext)
                 {
                   currentDropCount = queue->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP);
                   currentMarkCount = queue->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "We are in dropping state."
-                                        "It's time for packet to be marked"
-                                        "So there should be only 1 more packet dequeued");
+                                         "It's time for packet to be marked"
+                                         "So there should be only 1 more packet dequeued");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentMarkCount, 3, "There should be 3 marked packet");
                   NS_TEST_EXPECT_MSG_EQ (nPacketsBeforeFirstDrop, nPacketsBeforeFirstMark, "Number of packets in the queue before drop should be equal"
-                                        "to number of packets in the queue before first mark as the behavior until packet N should be the same.");
+                                         "to number of packets in the queue before first mark as the behavior until packet N should be the same.");
                 }
             }
         }
@@ -599,17 +595,17 @@ CobaltQueueDiscMarkTest::Dequeue (Ptr<CobaltQueueDisc> queue, uint32_t modeSize,
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "There should be 1 packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentMarkCount, 0, "We are not in dropping state."
-                                        "Sojourn time has just gone above target from below."
-                                        "Hence, there should be no marked packets");
+                                         "Sojourn time has just gone above target from below."
+                                         "Hence, there should be no marked packets");
                 }
               else if (currentTime >= queue->GetInterval ())
                 {
                   currentDropCount = queue->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP);
                   currentMarkCount = queue->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize,
-                                        "Sojourn time has been above target for at least interval."
-                                        "We enter the dropping state and perform initial packet marking"
-                                        "So there should be only 1 more packet dequeued.");
+                                         "Sojourn time has been above target for at least interval."
+                                         "We enter the dropping state and perform initial packet marking"
+                                         "So there should be only 1 more packet dequeued.");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentMarkCount, 1, "There should be 1 marked packet");
                 }
@@ -621,19 +617,19 @@ CobaltQueueDiscMarkTest::Dequeue (Ptr<CobaltQueueDisc> queue, uint32_t modeSize,
                   currentDropCount = queue->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP);
                   currentMarkCount = queue->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - modeSize, "We are in dropping state."
-                                        "Sojourn is still above target."
-                                        "So there should be only 1 more packet dequeued");
+                                         "Sojourn is still above target."
+                                         "So there should be only 1 more packet dequeued");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, 0, "There should not be any packet drops");
                   NS_TEST_EXPECT_MSG_EQ (currentMarkCount, 2, "There should be 2 marked packet"
-                                                              "as dropnext is equal to current time");
+                                         "as dropnext is equal to current time");
                 }
               else if (currentTime.GetNanoSeconds () > initialDropNext)
                 {
                   currentDropCount = queue->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP);
                   currentMarkCount = queue->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK);
                   NS_TEST_EXPECT_MSG_EQ (queue->GetCurrentSize ().GetValue (), initialQSize - (m_dropNextCount + 1) * modeSize, "We are in dropping state."
-                                        "It's time for packet to be dropped as packets are not ecnCapable"
-                                        "The number of packets dequeued equals to the number of times m_dropNext is updated plus initial dequeue");
+                                         "It's time for packet to be dropped as packets are not ecnCapable"
+                                         "The number of packets dequeued equals to the number of times m_dropNext is updated plus initial dequeue");
                   NS_TEST_EXPECT_MSG_EQ (currentDropCount, m_dropNextCount, "The number of drops equals to the number of times m_dropNext is updated");
                   NS_TEST_EXPECT_MSG_EQ (currentMarkCount, 2, "There should still be only 2 marked packet");
                 }
@@ -700,8 +696,7 @@ CobaltQueueDiscCeThresholdTest::CobaltQueueDiscCeThresholdTest (QueueSizeUnit mo
 }
 
 CobaltQueueDiscCeThresholdTest::~CobaltQueueDiscCeThresholdTest ()
-{
-}
+{}
 
 void
 CobaltQueueDiscCeThresholdTest::Enqueue (Ptr<CobaltQueueDisc> queue, uint32_t size, uint32_t nPkt)
@@ -730,17 +725,17 @@ CobaltQueueDiscCeThresholdTest::Dequeue (Ptr<CobaltQueueDisc> queue,  uint32_t m
   if (Simulator::Now () > MilliSeconds (11) && Simulator::Now () < MilliSeconds (28))
     {
       NS_TEST_EXPECT_MSG_EQ (queue->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 1, "There should be only 1 packet"
-                                                                 "mark, the delay between the enqueueing of the packets decreased after the"
-                                                                 "1st mark (packet enqueued at 11ms) and increased for the packet enqueued after 20.6ms."
-                                                                 "Queue delay remains below or equal to 1ms for the packet enqueued before 28ms");
+                             "mark, the delay between the enqueueing of the packets decreased after the"
+                             "1st mark (packet enqueued at 11ms) and increased for the packet enqueued after 20.6ms."
+                             "Queue delay remains below or equal to 1ms for the packet enqueued before 28ms");
     }
   if (Simulator::Now () > MilliSeconds (31) )
     {
       NS_TEST_EXPECT_MSG_EQ (queue->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 3, "There should be 3 packet"
-                                                                 "marks, the delay between the enqueueing of the packets decreased after 1st mark"
-                                                                 "(packet enqueued at 11ms) and increased for the packet enqueued after 20.6ms."
-                                                                 "Queue delay remains below 1ms for the packets enqueued before 28ms and increases"
-                                                                 "for the packets enqueued after 28ms.");
+                             "marks, the delay between the enqueueing of the packets decreased after 1st mark"
+                             "(packet enqueued at 11ms) and increased for the packet enqueued after 20.6ms."
+                             "Queue delay remains below 1ms for the packets enqueued before 28ms and increases"
+                             "for the packets enqueued after 28ms.");
     }
 }
 
@@ -787,7 +782,7 @@ CobaltQueueDiscCeThresholdTest::DoRun (void)
 
   // First mark occured for the packet enqueued at 11ms, ideally TCP would decrease sending rate
   // which can be simulated by increasing interval between subsequent enqueues, so packets are now enqueued with a delay 1.2ms.
-  Time waitUntilFirstMark = MilliSeconds(11);
+  Time waitUntilFirstMark = MilliSeconds (11);
   Simulator::Schedule (waitUntilFirstMark, &CobaltQueueDiscCeThresholdTest::EnqueueWithDelay, this, queue, pktSize, 9, MicroSeconds (1200));
 
   // Keep dequeueing with the same delay
@@ -795,7 +790,7 @@ CobaltQueueDiscCeThresholdTest::DoRun (void)
 
   // Queue delay becomes 0.2ms for the packet enqueued at 20.6ms, time to decrease interval between subsequent enqueues,
   // as ideally TCP would again start increasing sending rate
-  Time waitUntilDecreasingEnqueueDelay = waitUntilFirstMark + MilliSeconds(9);
+  Time waitUntilDecreasingEnqueueDelay = waitUntilFirstMark + MilliSeconds (9);
   Simulator::Schedule (waitUntilDecreasingEnqueueDelay, &CobaltQueueDiscCeThresholdTest::EnqueueWithDelay, this, queue, pktSize, 10, MilliSeconds (1));
 
   // Keep dequeueing with the same delay
@@ -860,8 +855,7 @@ CobaltQueueDiscEnhancedBlueTest::CobaltQueueDiscEnhancedBlueTest (QueueSizeUnit 
 }
 
 CobaltQueueDiscEnhancedBlueTest::~CobaltQueueDiscEnhancedBlueTest ()
-{
-}
+{}
 
 void
 CobaltQueueDiscEnhancedBlueTest::DoRun (void)
@@ -891,8 +885,8 @@ CobaltQueueDiscEnhancedBlueTest::DoRun (void)
 
   // The Pdrop value should increase, from it's default value of zero
   NS_TEST_ASSERT_MSG_EQ (queue->GetPdrop (), 0.234375, "Pdrop should be increased by 1/256 for every packet whose sojourn time is above 400ms."
-                        " From the 41st dequeue until the last one, sojourn time is above 400ms, so 60 packets have sojourn time above 400ms"
-                        "hence Pdrop should be increased 60*(1/256) which is 0.234375");
+                         " From the 41st dequeue until the last one, sojourn time is above 400ms, so 60 packets have sojourn time above 400ms"
+                         "hence Pdrop should be increased 60*(1/256) which is 0.234375");
   NS_TEST_ASSERT_MSG_EQ (st.GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 49, "There should a fixed number of drops (49 here)");
   Simulator::Destroy ();
 

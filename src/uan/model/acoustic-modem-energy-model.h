@@ -191,7 +191,6 @@ public:
    */
   virtual void HandleEnergyChanged (void);
 
-
 private:
   void DoDispose (void);
 

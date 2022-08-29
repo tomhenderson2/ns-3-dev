@@ -58,7 +58,7 @@ LteFrNoOpAlgorithm::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::LteFrNoOpAlgorithm")
     .SetParent<LteFfrAlgorithm> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteFrNoOpAlgorithm> ()
   ;
   return tid;
@@ -115,7 +115,7 @@ LteFrNoOpAlgorithm::DoGetAvailableDlRbg ()
   NS_LOG_FUNCTION (this);
   std::vector <bool> rbgMap;
   int rbgSize = GetRbgSize (m_dlBandwidth);
-  rbgMap.resize (m_dlBandwidth/rbgSize, false);
+  rbgMap.resize (m_dlBandwidth / rbgSize, false);
   return rbgMap;
 }
 

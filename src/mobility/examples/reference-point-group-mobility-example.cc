@@ -71,9 +71,15 @@ std::ofstream g_timeSeries;
 void
 PrintPosition (Ptr<Node> node)
 {
-  if (!node) return;
+  if (!node)
+    {
+      return;
+    }
   Ptr<MobilityModel> model = node->GetObject<MobilityModel> ();
-  if (!model) return;
+  if (!model)
+    {
+      return;
+    }
   NS_LOG_LOGIC ("Node: " << node->GetId () << " Position: " << model->GetPosition ());
   g_timeSeries << Simulator::Now ().GetSeconds () << " " << node->GetId () << " " << model->GetPosition () << std::endl;
 
@@ -194,8 +200,8 @@ main (int argc, char *argv[])
 
       // Next, configure the member mobility model
       group.SetMemberMobilityModel ("ns3::RandomWalk2dMobilityModel",
-        "Bounds", RectangleValue (Rectangle (-5, 5, -5, 5)),
-        "Speed", StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
+                                    "Bounds", RectangleValue (Rectangle (-5, 5, -5, 5)),
+                                    "Speed", StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
 
       // Again, we could call 'SetMemberPositionAllocator' and provide a
       // position allocator here for the member nodes, but none is provided

@@ -45,9 +45,9 @@ TypeId BSSchedulerSimple::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BSSchedulerSimple")
     .SetParent<BSScheduler> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddConstructor<BSSchedulerSimple> ()
-    ;
+  ;
   return tid;
 }
 

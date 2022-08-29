@@ -412,7 +412,7 @@ QosTxop::PeekNextMpdu (uint8_t tid, Mac48Address recipient, Ptr<const WifiMacQue
       // peek the next sequence number and check if it is within the transmit window
       // in case of QoS data frame
       uint16_t sequence = (hdr.IsRetry () ? hdr.GetSequenceNumber ()
-                                          : m_txMiddle->PeekNextSequenceNumberFor (&hdr));
+                           : m_txMiddle->PeekNextSequenceNumberFor (&hdr));
       if (hdr.IsQosData ())
         {
           Mac48Address recipient = hdr.GetAddr1 ();

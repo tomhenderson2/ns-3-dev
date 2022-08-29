@@ -40,7 +40,8 @@ namespace ns3 {
  * the form of an estimate and a sample variation.  Subclasses can implement
  * different algorithms to provide values for the estimate and variation.
  */
-class RttEstimator : public Object {
+class RttEstimator : public Object
+{
 public:
   /**
    * \brief Get the type ID.
@@ -48,14 +49,14 @@ public:
    */
   static TypeId GetTypeId (void);
 
-  RttEstimator();
+  RttEstimator ();
   /**
    * \brief Copy constructor
    * \param r the object to copy
    */
   RttEstimator (const RttEstimator& r);
 
-  virtual ~RttEstimator();
+  virtual ~RttEstimator ();
 
   virtual TypeId GetInstanceTypeId (void) const;
 
@@ -120,7 +121,8 @@ protected:
  * in RFC 6298.
  *
  */
-class RttMeanDeviation : public RttEstimator {
+class RttMeanDeviation : public RttEstimator
+{
 public:
   /**
    * \brief Get the type ID.

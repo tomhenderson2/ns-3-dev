@@ -36,8 +36,7 @@ UdpHeader::UdpHeader ()
     m_checksum (0),
     m_calcChecksum (false),
     m_goodChecksum (true)
-{
-}
+{}
 UdpHeader::~UdpHeader ()
 {
   m_sourcePort = 0xfffe;

@@ -179,7 +179,10 @@ public:
    * \brief Says if a FIN bit has been received
    * \return true if we received a FIN bit
    */
-  bool GotFin () const { return m_gotFin; }
+  bool GotFin () const
+  {
+    return m_gotFin;
+  }
 
 private:
   /**

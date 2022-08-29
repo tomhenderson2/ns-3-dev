@@ -33,6 +33,7 @@ class NetworkAllocatorHelperTestCase : public TestCase
 {
 public:
   NetworkAllocatorHelperTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -40,8 +41,7 @@ private:
 
 NetworkAllocatorHelperTestCase::NetworkAllocatorHelperTestCase ()
   : TestCase ("Make sure the network allocator part is working on some common network prefixes.")
-{
-}
+{}
 
 void
 NetworkAllocatorHelperTestCase::DoTeardown (void)
@@ -85,6 +85,7 @@ class AddressAllocatorHelperTestCase : public TestCase
 {
 public:
   AddressAllocatorHelperTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -92,8 +93,7 @@ private:
 
 AddressAllocatorHelperTestCase::AddressAllocatorHelperTestCase ()
   : TestCase ("Make sure the address allocator part is working")
-{
-}
+{}
 
 void
 AddressAllocatorHelperTestCase::DoTeardown (void)
@@ -144,8 +144,7 @@ public:
 
 ResetAllocatorHelperTestCase::ResetAllocatorHelperTestCase ()
   : TestCase ("Make sure the reset to base behavior is working")
-{
-}
+{}
 
 void
 ResetAllocatorHelperTestCase::DoRun (void)
@@ -216,12 +215,10 @@ private:
 
 IpAddressHelperTestCasev4::IpAddressHelperTestCasev4 ()
   : TestCase ("IpAddressHelper Ipv4 test case (similar to IPv6)")
-{
-}
+{}
 
 IpAddressHelperTestCasev4::~IpAddressHelperTestCasev4 ()
-{
-}
+{}
 
 void
 IpAddressHelperTestCasev4::DoRun (void)
@@ -289,6 +286,7 @@ class Ipv4AddressHelperTestSuite : public TestSuite
 {
 public:
   Ipv4AddressHelperTestSuite ();
+
 private:
 };
 

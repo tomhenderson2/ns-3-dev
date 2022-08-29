@@ -65,9 +65,9 @@ TvSpectrumTransmitter::~TvSpectrumTransmitter ()
 }
 
 TypeId
-TvSpectrumTransmitter::GetTypeId(void)
+TvSpectrumTransmitter::GetTypeId (void)
 {
-  static TypeId tid = TypeId("ns3::TvSpectrumTransmitter")
+  static TypeId tid = TypeId ("ns3::TvSpectrumTransmitter")
     .SetParent<SpectrumPhy> ()
     .SetGroupName ("Spectrum")
     .AddConstructor<TvSpectrumTransmitter> ()
@@ -201,8 +201,7 @@ struct TvSpectrumModelId
 TvSpectrumModelId::TvSpectrumModelId (double stFreq, double bwidth)
   : startFrequency (stFreq),
     bandwidth (bwidth)
-{
-}
+{}
 
 /**
  * Minus-than operator
@@ -214,8 +213,8 @@ TvSpectrumModelId::TvSpectrumModelId (double stFreq, double bwidth)
 bool
 operator < (const TvSpectrumModelId& a, const TvSpectrumModelId& b)
 {
-  return ( (a.startFrequency < b.startFrequency) ||
-           ( (a.startFrequency == b.startFrequency) && (a.bandwidth < b.bandwidth) ) );
+  return ( (a.startFrequency < b.startFrequency)
+           || ( (a.startFrequency == b.startFrequency) && (a.bandwidth < b.bandwidth) ) );
 }
 
 /// Stores created spectrum models
@@ -252,7 +251,7 @@ TvSpectrumTransmitter::CreateTvPsd ()
       Bands bands;
       double halfSubBand = 0.5 * (m_channelBandwidth / 100);
       for (double fl = m_startFrequency - halfSubBand; fl <= (m_startFrequency -
-           halfSubBand) + m_channelBandwidth; fl += m_channelBandwidth / 100)
+                                                              halfSubBand) + m_channelBandwidth; fl += m_channelBandwidth / 100)
         {
           BandInfo bi;
           bi.fl = fl;

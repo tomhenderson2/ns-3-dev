@@ -52,21 +52,21 @@ public:
    * \return the transmission time
    */
   Time GetTxTime (void) const;
+
 private:
   Time m_creationTime; //!< The time stored in the tag
 };
 
 DelayJitterEstimationTimestampTag::DelayJitterEstimationTimestampTag ()
   : m_creationTime (Simulator::Now ())
-{
-}
+{}
 
 TypeId
 DelayJitterEstimationTimestampTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("anon::DelayJitterEstimationTimestampTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<DelayJitterEstimationTimestampTag> ()
     .AddAttribute ("CreationTime",
                    "The time at which the timestamp was created",
@@ -111,8 +111,7 @@ DelayJitterEstimationTimestampTag::GetTxTime (void) const
 DelayJitterEstimation::DelayJitterEstimation ()
   : m_jitter (Time (0)),
     m_transit (Time (0))
-{
-}
+{}
 void
 DelayJitterEstimation::PrepareTx (Ptr<const Packet> packet)
 {

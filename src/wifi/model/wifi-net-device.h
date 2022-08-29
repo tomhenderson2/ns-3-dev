@@ -93,7 +93,7 @@ public:
   /**
    * \param phys the PHY layers to use (for 11be multi-link devices only)
    */
-  void SetPhys (const std::vector<Ptr<WifiPhy>>& phys);
+  void SetPhys (const std::vector<Ptr<WifiPhy> >& phys);
   /**
    * \param manager the manager to use.
    */
@@ -101,7 +101,7 @@ public:
   /**
    * \param managers the managers to use (for 11be multi-link devices only)
    */
-  void SetRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager>>& managers);
+  void SetRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager> >& managers);
   /**
    * \returns the MAC we are currently using.
    */
@@ -120,7 +120,7 @@ public:
   /**
    * \returns a const reference to the vector of PHY objects
    */
-  virtual const std::vector<Ptr<WifiPhy>>& GetPhys (void) const;
+  virtual const std::vector<Ptr<WifiPhy> >& GetPhys (void) const;
   /**
    * \returns the number of PHY objects
    */
@@ -141,7 +141,7 @@ public:
   /**
    * \returns a const reference to the vector of remote station managers
    */
-  virtual const std::vector<Ptr<WifiRemoteStationManager>>& GetRemoteStationManagers (void) const;
+  virtual const std::vector<Ptr<WifiRemoteStationManager> >& GetRemoteStationManagers (void) const;
   /**
    * \returns the number of remote station managers
    */
@@ -205,7 +205,6 @@ public:
   void SetPromiscReceiveCallback (PromiscReceiveCallback cb) override;
   bool SupportsSendFrom (void) const override;
 
-
 protected:
   void DoDispose (void) override;
   void DoInitialize (void) override;
@@ -218,7 +217,6 @@ protected:
    * \param to the destination address
    */
   void ForwardUp (Ptr<const Packet> packet, Mac48Address from, Mac48Address to);
-
 
 private:
   /**
@@ -237,9 +235,9 @@ private:
   void CompleteConfig (void);
 
   Ptr<Node> m_node; //!< the node
-  std::vector<Ptr<WifiPhy>> m_phys; //!< the phy objects
+  std::vector<Ptr<WifiPhy> > m_phys; //!< the phy objects
   Ptr<WifiMac> m_mac; //!< the MAC
-  std::vector<Ptr<WifiRemoteStationManager>> m_stationManagers; //!< the station managers
+  std::vector<Ptr<WifiRemoteStationManager> > m_stationManagers; //!< the station managers
   Ptr<HtConfiguration> m_htConfiguration; //!< the HtConfiguration
   Ptr<VhtConfiguration> m_vhtConfiguration; //!< the VhtConfiguration
   Ptr<HeConfiguration> m_heConfiguration; //!< the HeConfiguration

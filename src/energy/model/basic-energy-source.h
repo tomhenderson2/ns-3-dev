@@ -106,7 +106,6 @@ public:
    */
   Time GetEnergyUpdateInterval (void) const;
 
-
 private:
   /// Defined in ns3::Object
   void DoInitialize (void);

@@ -41,8 +41,7 @@ MobilityHelper::MobilityHelper ()
   m_mobility.SetTypeId ("ns3::ConstantPositionMobilityModel");
 }
 MobilityHelper::~MobilityHelper ()
-{
-}
+{}
 void
 MobilityHelper::SetPositionAllocator (Ptr<PositionAllocator> allocator)
 {
@@ -136,12 +135,12 @@ MobilityHelper::Install (Ptr<Node> node) const
       model = m_mobility.Create ()->GetObject<MobilityModel> ();
       if (!model)
         {
-          NS_FATAL_ERROR ("The requested mobility model is not a mobility model: \""<<
-                          m_mobility.GetTypeId ().GetName ()<<"\"");
+          NS_FATAL_ERROR ("The requested mobility model is not a mobility model: \"" <<
+                          m_mobility.GetTypeId ().GetName () << "\"");
         }
       if (m_mobilityStack.empty ())
         {
-          NS_LOG_DEBUG ("node="<<object<<", mob="<<model);
+          NS_LOG_DEBUG ("node=" << object << ", mob=" << model);
           object->AggregateObject (model);
         }
       else
@@ -152,7 +151,7 @@ MobilityHelper::Install (Ptr<Node> node) const
             CreateObjectWithAttributes<HierarchicalMobilityModel> ("Child", PointerValue (model),
                                                                    "Parent", PointerValue (parent));
           object->AggregateObject (hierarchical);
-          NS_LOG_DEBUG ("node="<<object<<", mob="<<hierarchical);
+          NS_LOG_DEBUG ("node=" << object << ", mob=" << hierarchical);
         }
     }
   Vector position = m_position->GetNext ();
@@ -281,7 +280,7 @@ MobilityHelper::GetDistanceSquaredBetween (Ptr<Node> n1, Ptr<Node> n2)
   Ptr<MobilityModel> txPosition = n2->GetObject<MobilityModel> ();
   NS_ASSERT (txPosition);
 
-  double dist = rxPosition -> GetDistanceFrom (txPosition);
+  double dist = rxPosition->GetDistanceFrom (txPosition);
   distSq = dist * dist;
 
   return distSq;

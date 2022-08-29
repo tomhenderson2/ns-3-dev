@@ -229,7 +229,7 @@ TcpSsThreshRtoTest::ConfigureEnvironment ()
 {
   TcpGeneralTest::ConfigureEnvironment ();
   SetAppPktCount (100);
-  SetAppPktInterval (MicroSeconds(100));
+  SetAppPktInterval (MicroSeconds (100));
   SetPropagationDelay (MilliSeconds (1));
 }
 
@@ -238,7 +238,7 @@ TcpSsThreshRtoTest::CreateSenderSocket (Ptr<Node> node)
 {
   Ptr<TcpSocketMsgBase> socket = TcpGeneralTest::CreateSenderSocket (node);
   socket->SetAttribute ("MinRto", TimeValue (m_minRtoTime));
-  NS_LOG_DEBUG("TcpSsThreshRtoTest create sender socket");
+  NS_LOG_DEBUG ("TcpSsThreshRtoTest create sender socket");
 
   return socket;
 }
@@ -246,7 +246,7 @@ TcpSsThreshRtoTest::CreateSenderSocket (Ptr<Node> node)
 Ptr<ErrorModel>
 TcpSsThreshRtoTest::CreateReceiverErrorModel ()
 {
-  NS_LOG_DEBUG("TcpSsThreshRtoTest create errorModel");
+  NS_LOG_DEBUG ("TcpSsThreshRtoTest create errorModel");
 
   Ptr<TcpSeqErrorModel> errorModel = CreateObject<TcpSeqErrorModel> ();
 
@@ -291,7 +291,7 @@ TcpSsThreshRtoTest::BeforeRTOExpired (const Ptr<const TcpSocketState> tcb, Socke
   if (who == SENDER)
     {
       m_bytesInFlightBeforeRto = m_bytesInFlight;
-      NS_LOG_DEBUG("BytesInFlight before RTO Expired " << m_bytesInFlight);
+      NS_LOG_DEBUG ("BytesInFlight before RTO Expired " << m_bytesInFlight);
     }
 }
 
@@ -299,7 +299,7 @@ void
 TcpSsThreshRtoTest::AfterRTOExpired (const Ptr<const TcpSocketState> tcb, SocketWho who)
 {
   NS_LOG_DEBUG ("After RTO for " << who);
-  Ptr<TcpSocketMsgBase> senderSocket = GetSenderSocket();
+  Ptr<TcpSocketMsgBase> senderSocket = GetSenderSocket ();
 
   // compute the ssThresh according to RFC 5681, using the
   uint32_t ssThresh = std::max (m_bytesInFlightBeforeRto / 2, 2 * tcb->m_segmentSize);
@@ -457,8 +457,7 @@ TcpTimeRtoTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
         }
     }
   else if (who == RECEIVER)
-    {
-    }
+    {}
 }
 
 void
@@ -525,14 +524,14 @@ public:
 
         // With RTO of 0.5 seconds, BytesInFlight winds down to zero before RTO
         AddTestCase (new TcpSsThreshRtoTest (
-                        t, seqToDrop, Seconds (0.5),
-                        t.GetName () + " RTO ssthresh testing, set to 2*MSL"),
+                       t, seqToDrop, Seconds (0.5),
+                       t.GetName () + " RTO ssthresh testing, set to 2*MSL"),
                      TestCase::QUICK);
 
         // With RTO of 0.005 seconds, FlightSize/2 > 2*SMSS
         AddTestCase (new TcpSsThreshRtoTest (
-                        t, seqToDrop, Seconds (0.005),
-                        t.GetName () + " RTO ssthresh testing, set to half of BytesInFlight"),
+                       t, seqToDrop, Seconds (0.005),
+                       t.GetName () + " RTO ssthresh testing, set to half of BytesInFlight"),
                      TestCase::QUICK);
 
         AddTestCase (new TcpTimeRtoTest (t, t.GetName () + " RTO timing testing"), TestCase::QUICK);

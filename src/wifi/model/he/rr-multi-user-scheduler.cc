@@ -236,8 +236,8 @@ RrMultiUserScheduler::GetTxVectorForUlMu (Func canbeSolicited)
       WifiTxVector suTxVector = GetWifiRemoteStationManager ()->GetDataTxVector (hdr, m_allowedWidth);
       txVector.SetHeMuUserInfo (staIt->aid,
                                 {HeRu::RuSpec (), // assigned later by FinalizeTxVector
-                                suTxVector.GetMode (),
-                                suTxVector.GetNss ()});
+                                 suTxVector.GetMode (),
+                                 suTxVector.GetNss ()});
       m_candidates.push_back ({staIt, nullptr});
 
       // move to the next station in the list
@@ -415,10 +415,10 @@ RrMultiUserScheduler::TrySendingBasicTf (void)
       NS_ASSERT (m_txParams.m_txDuration != Time::Min ());
 
       maxDuration = Min (maxDuration, m_availableTime
-                                      - m_txParams.m_protection->protectionTime
-                                      - m_txParams.m_txDuration
-                                      - m_apMac->GetWifiPhy ()->GetSifs ()
-                                      - m_txParams.m_acknowledgment->acknowledgmentTime);
+                         - m_txParams.m_protection->protectionTime
+                         - m_txParams.m_txDuration
+                         - m_apMac->GetWifiPhy ()->GetSifs ()
+                         - m_txParams.m_acknowledgment->acknowledgmentTime);
       if (maxDuration.IsNegative ())
         {
           NS_LOG_DEBUG ("Remaining TXOP duration is not enough for UL MU exchange");
@@ -467,8 +467,8 @@ RrMultiUserScheduler::TrySendingBasicTf (void)
   // maxDuration is the time to grant to the stations. Finalize the Trigger Frame
   uint16_t ulLength;
   std::tie (ulLength, maxDuration) = HePhy::ConvertHeTbPpduDurationToLSigLength (maxDuration,
-                                                                                  txVector,
-                                                                                  m_apMac->GetWifiPhy ()->GetPhyBand ());
+                                                                                 txVector,
+                                                                                 m_apMac->GetWifiPhy ()->GetPhyBand ());
   NS_LOG_DEBUG ("TB PPDU duration: " << maxDuration.As (Time::MS));
   m_trigger.SetUlLength (ulLength);
   // set Preferred AC to the AC that gained channel access
@@ -614,8 +614,8 @@ RrMultiUserScheduler::TrySendingDlMuPpdu (void)
 
                   m_txParams.m_txVector.SetHeMuUserInfo (staIt->aid,
                                                          {{currRuType, 1, false},
-                                                          suTxVector.GetMode (),
-                                                          suTxVector.GetNss ()});
+                                                           suTxVector.GetMode (),
+                                                           suTxVector.GetNss ()});
 
                   if (!m_heFem->TryAddMpdu (mpdu, m_txParams, actualAvailableTime))
                     {
@@ -626,7 +626,7 @@ RrMultiUserScheduler::TrySendingDlMuPpdu (void)
                     {
                       // the frame meets the constraints
                       NS_LOG_DEBUG ("Adding candidate STA (MAC=" << staIt->address << ", AID="
-                                    << staIt->aid << ") TID=" << +tid);
+                                                                 << staIt->aid << ") TID=" << +tid);
                       m_candidates.push_back ({staIt, mpdu});
                       break;    // terminate the for loop
                     }
@@ -727,9 +727,9 @@ RrMultiUserScheduler::UpdateCredits (std::list<MasterInfo>& staList, Time txDura
   // Transmitting stations have to pay a number of credits equal to the TX duration
   // (in microseconds) times the allocated bandwidth share.
   double debitsPerMhz = txDuration.ToDouble (Time::US)
-                        / std::accumulate (ruMap.begin (), ruMap.end (), 0,
-                                           [](uint16_t sum, auto pair)
-                                           { return sum + pair.second * HeRu::GetBandwidth (pair.first); });
+    / std::accumulate (ruMap.begin (), ruMap.end (), 0,
+                       [](uint16_t sum, auto pair)
+                       { return sum + pair.second * HeRu::GetBandwidth (pair.first); });
 
   // assign credits to all stations
   for (auto& sta : staList)
@@ -780,7 +780,7 @@ RrMultiUserScheduler::ComputeDlMuInfo (void)
 
       [[maybe_unused]] bool ret = m_heFem->TryAddMpdu (mpdu, dlMuInfo.txParams, actualAvailableTime);
       NS_ASSERT_MSG (ret, "Weird that an MPDU does not meet constraints when "
-                          "transmitted over a larger RU");
+                     "transmitted over a larger RU");
     }
 
   // We have to complete the PSDUs to send
@@ -814,7 +814,7 @@ RrMultiUserScheduler::ComputeDlMuInfo (void)
         }
 
       // Now, let's try A-MPDU aggregation if possible
-      std::vector<Ptr<WifiMacQueueItem>> mpduList = m_heFem->GetMpduAggregator ()->GetNextAmpdu (item, dlMuInfo.txParams, m_availableTime);
+      std::vector<Ptr<WifiMacQueueItem> > mpduList = m_heFem->GetMpduAggregator ()->GetNextAmpdu (item, dlMuInfo.txParams, m_availableTime);
 
       if (mpduList.size () > 1)
         {

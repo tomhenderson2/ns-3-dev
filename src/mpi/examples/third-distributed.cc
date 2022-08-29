@@ -96,7 +96,7 @@ main (int argc, char *argv[])
   uint32_t systemCount = 1;
 
   // Distributed simulation setup; by default use granted time window algorithm.
-  if(nullmsg)
+  if (nullmsg)
     {
       GlobalValue::Bind ("SimulatorImplementationType",
                          StringValue ("ns3::NullMessageSimulatorImpl"));

@@ -856,7 +856,7 @@ RadiotapHeader::SetHeFields (uint16_t data1, uint16_t data2, uint16_t data3, uin
 }
 
 void
-RadiotapHeader::SetHeMuFields (uint16_t flags1, uint16_t flags2, const std::array<uint8_t, 4> &/*ruChannel1*/, const std::array<uint8_t, 4> &/*ruChannel2*/)
+RadiotapHeader::SetHeMuFields (uint16_t flags1, uint16_t flags2, const std::array<uint8_t, 4> & /*ruChannel1*/, const std::array<uint8_t, 4> & /*ruChannel2*/)
 {
   NS_LOG_FUNCTION (this << flags1 << flags2);
   m_heMuFlags1 = flags1;

@@ -823,18 +823,17 @@ EventImpl * MakeEvent (T function)
 {
   class EventImplFunctional : public EventImpl
   {
-public:
+  public:
     EventImplFunctional (T function)
       : m_function (function)
-    {
-    }
+    {}
     virtual ~EventImplFunctional ()
-    {
-    }
-private:
+    {}
+
+  private:
     virtual void Notify (void)
     {
-      m_function();
+      m_function ();
     }
     T m_function;
   } *ev = new EventImplFunctional (function);

@@ -53,7 +53,7 @@ Node::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Node")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<Node> ()
     .AddAttribute ("DeviceList", "The list of devices associated to this Node.",
                    ObjectVectorValue (),
@@ -77,7 +77,7 @@ Node::GetTypeId (void)
   return tid;
 }
 
-Node::Node()
+Node::Node ()
   : m_id (0),
     m_sid (0)
 {
@@ -85,7 +85,7 @@ Node::Node()
   Construct ();
 }
 
-Node::Node(uint32_t sid)
+Node::Node (uint32_t sid)
   : m_id (0),
     m_sid (sid)
 {
@@ -315,11 +315,11 @@ Node::ReceiveFromDevice (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16
   for (ProtocolHandlerList::iterator i = m_handlers.begin ();
        i != m_handlers.end (); i++)
     {
-      if (!i->device ||
-          (i->device == device))
+      if (!i->device
+          || (i->device == device))
         {
-          if (i->protocol == 0 ||
-              i->protocol == protocol)
+          if (i->protocol == 0
+              || i->protocol == protocol)
             {
               if (promiscuous == i->promiscuous)
                 {
@@ -354,7 +354,7 @@ Node::UnregisterDeviceAdditionListener (DeviceAdditionListener listener)
         {
           m_deviceAdditionListeners.erase (i);
           break;
-         }
+        }
     }
 }
 
@@ -365,7 +365,7 @@ Node::NotifyDeviceAdded (Ptr<NetDevice> device)
   for (DeviceAdditionListenerList::iterator i = m_deviceAdditionListeners.begin ();
        i != m_deviceAdditionListeners.end (); i++)
     {
-      (*i) (device);
+      (*i)(device);
     }
 }
 

@@ -1489,72 +1489,72 @@ public:
   {}
 
 private:
-    /// Class with Length attribute
-    class TestObject : public Object
-    {
-    public:
-        /**
-         * \brief Get the type ID.
-         * \return The object TypeId.
-         */
-        static TypeId GetTypeId ();
+  /// Class with Length attribute
+  class TestObject : public Object
+  {
+  public:
+    /**
+     * \brief Get the type ID.
+     * \return The object TypeId.
+     */
+    static TypeId GetTypeId ();
 
-        TestObject ()
-            :   m_length ()
-        {}
+    TestObject ()
+      :   m_length ()
+    {}
 
-        virtual ~TestObject ()
-        {}
+    virtual ~TestObject ()
+    {}
 
-    private:
-        Length m_length; //!< Length object
-    };
+  private:
+    Length m_length;     //!< Length object
+  };
 
 private:
-    /**
-     * Test that a LengthValue can be constructed from a Length instance
-     */
-    void TestAttributeConstructor ();
+  /**
+   * Test that a LengthValue can be constructed from a Length instance
+   */
+  void TestAttributeConstructor ();
 
-    /**
-     * Test that a LengthValue can be serialized to a string
-     */
-    void TestAttributeSerialization ();
+  /**
+   * Test that a LengthValue can be serialized to a string
+   */
+  void TestAttributeSerialization ();
 
-    /**
-     * Test that a LengthValue can be deserialized from a string
-     */
-    void TestAttributeDeserialization ();
+  /**
+   * Test that a LengthValue can be deserialized from a string
+   */
+  void TestAttributeDeserialization ();
 
-    /**
-     * Test that a LengthValue works as an attribute
-     */
-    void TestObjectAttribute ();
+  /**
+   * Test that a LengthValue works as an attribute
+   */
+  void TestObjectAttribute ();
 
-    /**
-     * Test that a StringValue is converted to LengthValue
-     */
-    void TestSetAttributeUsingStringValue ();
+  /**
+   * Test that a StringValue is converted to LengthValue
+   */
+  void TestSetAttributeUsingStringValue ();
 
-    // Inherited function
-    virtual void DoRun ();
+  // Inherited function
+  virtual void DoRun ();
 };
 
 TypeId
 LengthValueTestCase::TestObject::GetTypeId ()
 {
-    static TypeId tid = TypeId ("LengthValueTestCase::TestObject")
-        .SetParent<Object> ()
-        .SetGroupName ("Test")
-        .AddConstructor<TestObject> ()
-        .AddAttribute ("Length",
-                        "Length value",
-                        LengthValue (),
-                        MakeLengthAccessor (&TestObject::m_length),
-                        MakeLengthChecker ())
-        ;
+  static TypeId tid = TypeId ("LengthValueTestCase::TestObject")
+    .SetParent<Object> ()
+    .SetGroupName ("Test")
+    .AddConstructor<TestObject> ()
+    .AddAttribute ("Length",
+                   "Length value",
+                   LengthValue (),
+                   MakeLengthAccessor (&TestObject::m_length),
+                   MakeLengthChecker ())
+  ;
 
-    return tid;
+  return tid;
 }
 
 void
@@ -1601,44 +1601,44 @@ LengthValueTestCase::TestAttributeDeserialization ()
 void
 LengthValueTestCase::TestObjectAttribute ()
 {
-    Length expected (5, Unit::Kilometer);
-    Ptr<TestObject> obj = CreateObject<TestObject> ();
+  Length expected (5, Unit::Kilometer);
+  Ptr<TestObject> obj = CreateObject<TestObject> ();
 
-    obj->SetAttribute ("Length", LengthValue (expected));
+  obj->SetAttribute ("Length", LengthValue (expected));
 
-    LengthValue val;
-    obj->GetAttribute ("Length", val);
+  LengthValue val;
+  obj->GetAttribute ("Length", val);
 
-    NS_TEST_ASSERT_MSG_EQ (val.Get (), expected,
-                            "Length attribute does not have expected value");
+  NS_TEST_ASSERT_MSG_EQ (val.Get (), expected,
+                         "Length attribute does not have expected value");
 }
 
 void
 LengthValueTestCase::TestSetAttributeUsingStringValue ()
 {
-    Length expected (5, Unit::Kilometer);
-    Ptr<TestObject> obj = CreateObject<TestObject> ();
+  Length expected (5, Unit::Kilometer);
+  Ptr<TestObject> obj = CreateObject<TestObject> ();
 
-    std::stringstream stream;
-    stream << expected.As (Unit::Kilometer);
+  std::stringstream stream;
+  stream << expected.As (Unit::Kilometer);
 
-    obj->SetAttribute ("Length", StringValue (stream.str()));
+  obj->SetAttribute ("Length", StringValue (stream.str ()));
 
-    LengthValue val;
-    obj->GetAttribute ("Length", val);
+  LengthValue val;
+  obj->GetAttribute ("Length", val);
 
-    NS_TEST_ASSERT_MSG_EQ (val.Get (), expected,
-                            "Length attribute does not have expected value");
+  NS_TEST_ASSERT_MSG_EQ (val.Get (), expected,
+                         "Length attribute does not have expected value");
 }
 
 void
 LengthValueTestCase::DoRun ()
 {
-    TestAttributeConstructor ();
-    TestAttributeSerialization ();
-    TestAttributeDeserialization ();
-    TestObjectAttribute ();
-    TestSetAttributeUsingStringValue ();
+  TestAttributeConstructor ();
+  TestAttributeSerialization ();
+  TestAttributeDeserialization ();
+  TestObjectAttribute ();
+  TestSetAttributeUsingStringValue ();
 }
 
 /**

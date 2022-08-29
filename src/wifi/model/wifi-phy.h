@@ -1159,7 +1159,6 @@ protected:
    */
   std::map<WifiModulationClass, Ptr<PhyEntity> > m_phyEntities;
 
-
 private:
   /**
    * Configure WifiPhy with appropriate channel frequency and

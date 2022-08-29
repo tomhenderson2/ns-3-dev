@@ -48,9 +48,7 @@ Reservation::Reservation ()
     m_frameNo (0),
     m_retryNo (0),
     m_transmitted (false)
-{
-
-}
+{}
 
 Reservation::Reservation (std::list<std::pair <Ptr<Packet>, Mac8Address > > &list, uint8_t frameNo, uint32_t maxPkts)
   : m_frameNo (frameNo),
@@ -170,8 +168,7 @@ UanMacRc::UanMacRc ()
 }
 
 UanMacRc::~UanMacRc ()
-{
-}
+{}
 
 void
 UanMacRc::Clear ()
@@ -293,19 +290,19 @@ UanMacRc::Enqueue (Ptr<Packet> packet, uint16_t protocolNumber, const Address &d
 
   switch (m_state)
     {
-    case UNASSOCIATED:
-      Associate ();
-      return true;
-    case IDLE:
-      if (!m_rtsEvent.IsRunning ())
-        {
-          SendRts ();
-        }
-      return true;
-    case GWPSENT:
-    case RTSSENT:
-    case DATATX:
-      return true;
+      case UNASSOCIATED:
+        Associate ();
+        return true;
+      case IDLE:
+        if (!m_rtsEvent.IsRunning ())
+          {
+            SendRts ();
+          }
+        return true;
+      case GWPSENT:
+      case RTSSENT:
+      case DATATX:
+        return true;
     }
 
   return true;
@@ -336,84 +333,84 @@ UanMacRc::ReceiveOkFromPhy (Ptr<Packet> pkt, [[maybe_unused]] double sinr, UanTx
 
   switch (ch.GetType ())
     {
-    case TYPE_DATA:
+      case TYPE_DATA:
 
-      if (ch.GetDest () == Mac8Address::ConvertFrom (GetAddress ()))
+        if (ch.GetDest () == Mac8Address::ConvertFrom (GetAddress ()))
+          {
+            NS_LOG_DEBUG (Now ().As (Time::S) << " Node " << Mac8Address::ConvertFrom (GetAddress ()) <<
+                          " UanMacRc Receiving DATA packet from PHY");
+            UanHeaderRcData dh;
+            pkt->RemoveHeader (dh);
+            m_forwardUpCb (pkt, ch.GetProtocolNumber (), ch.GetSrc ());
+          }
+        break;
+      case TYPE_RTS:
+        // Currently don't respond to RTS packets at non-gateway nodes
+        // (Code assumes single network neighberhood)
+        break;
+      case TYPE_CTS:
         {
-          NS_LOG_DEBUG (Now ().As (Time::S) << " Node " << Mac8Address::ConvertFrom (GetAddress ()) <<
-                        " UanMacRc Receiving DATA packet from PHY");
-          UanHeaderRcData dh;
-          pkt->RemoveHeader (dh);
-          m_forwardUpCb (pkt, ch.GetProtocolNumber (), ch.GetSrc ());
+          uint32_t ctsBytes = ch.GetSerializedSize () + pkt->GetSize ();
+          m_assocAddr = ch.GetSrc ();
+          UanHeaderRcCtsGlobal ctsg;
+          pkt->RemoveHeader (ctsg);
+          m_currentRate = ctsg.GetRateNum ();
+          m_retryRate = m_minRetryRate + m_retryStep * ctsg.GetRetryRate ();
+
+          UanHeaderRcRts rhtmp;
+
+          Time winDelay = ctsg.GetWindowTime ();
+
+          if (winDelay > Time (0))
+            {
+              m_rtsBlocked = false;
+              Simulator::Schedule (winDelay, &UanMacRc::BlockRtsing, this);
+            }
+          else
+            {
+              NS_FATAL_ERROR (Now ().As (Time::S) << " Node " <<
+                              Mac8Address::ConvertFrom (GetAddress ()) << " Received window period < 0");
+            }
+
+          UanHeaderRcCts ctsh;
+          ctsh.SetAddress (Mac8Address::GetBroadcast ());
+          while (pkt->GetSize () > 0)
+            {
+              pkt->RemoveHeader (ctsh);
+              if (ctsh.GetAddress () == Mac8Address::ConvertFrom (GetAddress ()))
+                {
+                  if (m_state == GWPSENT)
+                    {
+                      m_assocAddr = ch.GetSrc ();
+                      ScheduleData (ctsh, ctsg, ctsBytes);
+                    }
+                  else if (m_state == RTSSENT)
+                    {
+                      ScheduleData (ctsh, ctsg, ctsBytes);
+                    }
+                  else
+                    {
+                      NS_LOG_DEBUG (Now ().As (Time::S) << " Node " <<
+                                    Mac8Address::ConvertFrom (GetAddress ()) <<
+                                    " received CTS while state != RTSSENT or GWPING");
+                    }
+                }
+            }
         }
-      break;
-    case TYPE_RTS:
-      // Currently don't respond to RTS packets at non-gateway nodes
-      // (Code assumes single network neighberhood)
-      break;
-    case TYPE_CTS:
-      {
-        uint32_t ctsBytes = ch.GetSerializedSize () + pkt->GetSize ();
-        m_assocAddr = ch.GetSrc ();
-        UanHeaderRcCtsGlobal ctsg;
-        pkt->RemoveHeader (ctsg);
-        m_currentRate = ctsg.GetRateNum ();
-        m_retryRate = m_minRetryRate + m_retryStep*ctsg.GetRetryRate ();
-
-        UanHeaderRcRts rhtmp;
-
-        Time winDelay = ctsg.GetWindowTime ();
-
-        if (winDelay > Time (0))
+        break;
+      case TYPE_GWPING:
+        // Do not respond to GWPINGS at non-gateway nodes
+        break;
+      case TYPE_ACK:
+        m_rtsBlocked = true;
+        if (ch.GetDest () != Mac8Address::ConvertFrom (GetAddress ()))
           {
-            m_rtsBlocked = false;
-            Simulator::Schedule (winDelay, &UanMacRc::BlockRtsing, this);
+            return;
           }
-        else
-          {
-            NS_FATAL_ERROR (Now ().As (Time::S) << " Node " <<
-                            Mac8Address::ConvertFrom (GetAddress ()) << " Received window period < 0");
-          }
-
-        UanHeaderRcCts ctsh;
-        ctsh.SetAddress (Mac8Address::GetBroadcast ());
-        while (pkt->GetSize () > 0)
-          {
-            pkt->RemoveHeader (ctsh);
-            if (ctsh.GetAddress () == Mac8Address::ConvertFrom (GetAddress ()))
-              {
-                if (m_state == GWPSENT)
-                  {
-                    m_assocAddr = ch.GetSrc ();
-                    ScheduleData (ctsh, ctsg, ctsBytes);
-                  }
-                else if (m_state == RTSSENT)
-                  {
-                    ScheduleData (ctsh, ctsg, ctsBytes);
-                  }
-                else
-                  {
-                    NS_LOG_DEBUG (Now ().As (Time::S) << " Node " <<
-                                  Mac8Address::ConvertFrom (GetAddress ()) <<
-                                  " received CTS while state != RTSSENT or GWPING");
-                  }
-              }
-          }
-      }
-      break;
-    case TYPE_GWPING:
-      // Do not respond to GWPINGS at non-gateway nodes
-      break;
-    case TYPE_ACK:
-      m_rtsBlocked = true;
-      if (ch.GetDest () != Mac8Address::ConvertFrom (GetAddress ()))
-        {
-          return;
-        }
-      ProcessAck (pkt);
-      break;
-    default:
-      NS_FATAL_ERROR ("Unknown packet type " << ch.GetType () << " received at node " << GetAddress ());
+        ProcessAck (pkt);
+        break;
+      default:
+        NS_FATAL_ERROR ("Unknown packet type " << ch.GetType () << " received at node " << GetAddress ());
     }
 
 }
@@ -517,24 +514,24 @@ UanMacRc::SendPacket (Ptr<Packet> pkt, uint32_t rate)
   std::string type;
   switch (ch.GetType ())
     {
-    case TYPE_DATA:
-      type = "DATA";
-      break;
-    case TYPE_RTS:
-      type = "RTS";
-      break;
-    case TYPE_CTS:
-      type = "CTS";
-      break;
-    case TYPE_ACK:
-      type = "ACK";
-      break;
-    case TYPE_GWPING:
-      type = "GWPING";
-      break;
-    default:
-      type = "UNKNOWN";
-      break;
+      case TYPE_DATA:
+        type = "DATA";
+        break;
+      case TYPE_RTS:
+        type = "RTS";
+        break;
+      case TYPE_CTS:
+        type = "CTS";
+        break;
+      case TYPE_ACK:
+        type = "ACK";
+        break;
+      case TYPE_GWPING:
+        type = "GWPING";
+        break;
+      default:
+        type = "UNKNOWN";
+        break;
     }
   NS_LOG_DEBUG (Now ().As (Time::S) <<
                 " Node " << Mac8Address::ConvertFrom (GetAddress ()) <<
@@ -629,7 +626,7 @@ UanMacRc::Associate (void)
     {
       Ptr<Packet> pkt = Create<Packet> (0);
       pkt->AddHeader (CreateRtsHeader (res));
-      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()), Mac8Address::GetBroadcast (), static_cast<uint8_t>(TYPE_GWPING), 0));
+      pkt->AddHeader (UanHeaderCommon (Mac8Address::ConvertFrom (GetAddress ()), Mac8Address::GetBroadcast (), static_cast<uint8_t> (TYPE_GWPING), 0));
       NS_LOG_DEBUG (Now ().As (Time::S) << " Sending first GWPING " << *pkt);
       SendPacket (pkt,m_currentRate + m_numRates);
     }

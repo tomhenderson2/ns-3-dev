@@ -148,8 +148,7 @@ class UanPhyListener
 public:
   /** Default destructor */
   virtual ~UanPhyListener ()
-  {
-  }
+  {}
   /** Called when UanPhy begins receiving packet. */
   virtual void NotifyRxStart (void) = 0;
   /** Called when UanPhy finishes receiving packet without error. */

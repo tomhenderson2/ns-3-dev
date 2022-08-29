@@ -31,8 +31,7 @@ NS_OBJECT_ENSURE_REGISTERED (LtePdcpHeader);
 LtePdcpHeader::LtePdcpHeader ()
   : m_dcBit (0xff),
     m_sequenceNumber (0xfffa)
-{
-}
+{}
 
 LtePdcpHeader::~LtePdcpHeader ()
 {
@@ -70,7 +69,7 @@ LtePdcpHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LtePdcpHeader")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LtePdcpHeader> ()
   ;
   return tid;
@@ -117,4 +116,4 @@ uint32_t LtePdcpHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-}; // namespace ns3
+}  // namespace ns3

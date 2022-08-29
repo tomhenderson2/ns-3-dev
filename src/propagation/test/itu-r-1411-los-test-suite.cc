@@ -79,12 +79,10 @@ ItuR1411LosPropagationLossModelTestCase::ItuR1411LosPropagationLossModelTestCase
     m_hb (hb),
     m_hm (hm),
     m_lossRef (refValue)
-{
-}
+{}
 
 ItuR1411LosPropagationLossModelTestCase::~ItuR1411LosPropagationLossModelTestCase ()
-{
-}
+{}
 
 
 

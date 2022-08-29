@@ -43,11 +43,11 @@ main (int argc, char *argv[])
   bool ueIndoor = false;
   CommandLine cmd (__FILE__);
 
-  cmd.AddValue("hEnb", "Height of the eNB", hEnb);
-  cmd.AddValue("hUe", "Height of UE", hUe);
-  cmd.AddValue("enbIndoor", "Boolean for eNB Indoor/Outdoor selection",               enbIndoor);
-  cmd.AddValue("ueIndoor", "Boolean for UE Indoor/Outdoor selection",               ueIndoor);
-  cmd.Parse(argc, argv);
+  cmd.AddValue ("hEnb", "Height of the eNB", hEnb);
+  cmd.AddValue ("hUe", "Height of UE", hUe);
+  cmd.AddValue ("enbIndoor", "Boolean for eNB Indoor/Outdoor selection",               enbIndoor);
+  cmd.AddValue ("ueIndoor", "Boolean for UE Indoor/Outdoor selection",               ueIndoor);
+  cmd.Parse (argc, argv);
 
   ConfigStore inputConfig;
   inputConfig.ConfigureDefaults ();
@@ -60,9 +60,9 @@ main (int argc, char *argv[])
   std::ofstream outFile;
   outFile.open ("buildings-pathloss-profiler.out");
   if (!outFile.is_open ())
-  {
-    NS_FATAL_ERROR ("Can't open output file");
-  }
+    {
+      NS_FATAL_ERROR ("Can't open output file");
+    }
 
   Ptr<ConstantPositionMobilityModel> mmEnb = CreateObject<ConstantPositionMobilityModel> ();
   mmEnb->SetPosition (Vector (0.0, 0.0, hEnb));

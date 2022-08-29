@@ -36,12 +36,10 @@ NS_OBJECT_ENSURE_REGISTERED (UanMacAloha);
 UanMacAloha::UanMacAloha ()
   : UanMac (),
     m_cleared (false)
-{
-}
+{}
 
 UanMacAloha::~UanMacAloha ()
-{
-}
+{}
 
 void
 UanMacAloha::Clear ()
@@ -97,7 +95,9 @@ UanMacAloha::Enqueue (Ptr<Packet> packet, uint16_t protocolNumber, const Address
       return true;
     }
   else
-    return false;
+    {
+      return false;
+    }
 }
 
 void

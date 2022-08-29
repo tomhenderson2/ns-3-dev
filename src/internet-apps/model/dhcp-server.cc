@@ -133,9 +133,9 @@ void DhcpServer::StartApplication (void)
 
   for (addrIndex = 0; addrIndex < ipv4->GetNAddresses (ifIndex); addrIndex++)
     {
-      if (ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().CombineMask (m_poolMask) == m_poolAddress &&
-          ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().Get () >= m_minAddress.Get () &&
-          ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().Get () <= m_maxAddress.Get ())
+      if (ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().CombineMask (m_poolMask) == m_poolAddress
+          && ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().Get () >= m_minAddress.Get ()
+          && ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().Get () <= m_maxAddress.Get ())
         {
           // set infinite GRANTED_LEASED_TIME for my address
 
@@ -154,7 +154,7 @@ void DhcpServer::StartApplication (void)
   m_socket->SetRecvPktInfo (true);
 
   uint32_t range = m_maxAddress.Get () - m_minAddress.Get () + 1;
-  for (uint32_t searchSeq = 0; searchSeq < range; searchSeq ++)
+  for (uint32_t searchSeq = 0; searchSeq < range; searchSeq++)
     {
       Ipv4Address poolAddress = Ipv4Address (m_minAddress.Get () + searchSeq);
       if (poolAddress != myOwnAddress)

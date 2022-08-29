@@ -130,8 +130,7 @@ struct Port
             tx_bytes (0),
             tx_dropped (0),
             mpls_ttl0_dropped (0)
-  {
-  }
+  {}
 
   uint32_t config;            ///< Some subset of OFPPC_* flags.
   uint32_t state;             ///< Some subset of OFPPS_* flags.
@@ -211,6 +210,7 @@ public:
   };
 
   ofp_stats_types type; //!< Status type
+
 private:
   /**
    * Dumps the stats description
@@ -410,8 +410,7 @@ public:
    * \param buffer The message.
    */
   virtual void ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer)
-  {
-  }
+  {}
 
   /**
    * \brief Starts a callback-based, reliable, possibly multi-message reply to a request made by the controller.

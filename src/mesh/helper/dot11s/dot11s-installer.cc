@@ -43,15 +43,12 @@ Dot11sStack::GetTypeId ()
 }
 Dot11sStack::Dot11sStack () :
   m_root (Mac48Address ("ff:ff:ff:ff:ff:ff"))
-{
-}
+{}
 Dot11sStack::~Dot11sStack ()
-{
-}
+{}
 void
 Dot11sStack::DoDispose ()
-{
-}
+{}
 bool
 Dot11sStack::InstallStack (Ptr<MeshPointDevice> mp)
 {

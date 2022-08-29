@@ -45,10 +45,12 @@ namespace {
 class ATestTagBase : public Tag
 {
 public:
-  ATestTagBase () : m_error (false), m_data (0) {}
+  ATestTagBase () : m_error (false), m_data (0)
+  {}
   /// Constructor
   /// \param data Tag data
-  ATestTagBase (uint8_t data) : m_error (false), m_data (data) {}
+  ATestTagBase (uint8_t data) : m_error (false), m_data (data)
+  {}
   /**
    * Register this type.
    * \return The TypeId.
@@ -59,13 +61,14 @@ public:
       .SetParent<Tag> ()
       .SetGroupName ("Network")
       .HideFromDocumentation ()
-    // No AddConstructor because this is an abstract class.
-      ;
+      // No AddConstructor because this is an abstract class.
+    ;
     return tid;
   }
   /// Get the tag data.
   /// \return the tag data.
-  int GetData () const {
+  int GetData () const
+  {
     int result = (int)m_data;
     return result;
   }
@@ -89,7 +92,8 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void) {
+  static TypeId GetTypeId (void)
+  {
     std::ostringstream oss;
     oss << "anon::ATestTag<" << N << ">";
     static TypeId tid = TypeId (oss.str ())
@@ -100,20 +104,24 @@ public:
     ;
     return tid;
   }
-  virtual TypeId GetInstanceTypeId (void) const {
+  virtual TypeId GetInstanceTypeId (void) const
+  {
     return GetTypeId ();
   }
-  virtual uint32_t GetSerializedSize (void) const {
+  virtual uint32_t GetSerializedSize (void) const
+  {
     return N + sizeof(m_data);
   }
-  virtual void Serialize (TagBuffer buf) const {
+  virtual void Serialize (TagBuffer buf) const
+  {
     buf.WriteU8 (m_data);
     for (uint32_t i = 0; i < N; ++i)
       {
         buf.WriteU8 (N);
       }
   }
-  virtual void Deserialize (TagBuffer buf) {
+  virtual void Deserialize (TagBuffer buf)
+  {
     m_data = buf.ReadU8 ();
     for (uint32_t i = 0; i < N; ++i)
       {
@@ -124,15 +132,18 @@ public:
           }
       }
   }
-  virtual void Print (std::ostream &os) const {
+  virtual void Print (std::ostream &os) const
+  {
     os << N << "(" << m_data << ")";
   }
   ATestTag ()
-    : ATestTagBase () {}
+    : ATestTagBase ()
+  {}
   /// Constructor
   /// \param data Tag data
   ATestTag (uint8_t data)
-    : ATestTagBase (data) {}
+    : ATestTagBase (data)
+  {}
 };
 
 // Previous versions of ns-3 limited the tag size to 20 bytes or less
@@ -152,7 +163,8 @@ public:
 class ALargeTestTag : public Tag
 {
 public:
-  ALargeTestTag () {
+  ALargeTestTag ()
+  {
     for (uint8_t i = 0; i < (LARGE_TAG_BUFFER_SIZE - 1); i++)
       {
         m_data.push_back (i);
@@ -170,23 +182,27 @@ public:
       .SetGroupName ("Network")
       .HideFromDocumentation ()
       .AddConstructor<ALargeTestTag> ()
-      ;
+    ;
     return tid;
   }
-  virtual TypeId GetInstanceTypeId (void) const {
+  virtual TypeId GetInstanceTypeId (void) const
+  {
     return GetTypeId ();
   }
-  virtual uint32_t GetSerializedSize (void) const {
+  virtual uint32_t GetSerializedSize (void) const
+  {
     return (uint32_t) m_size;
   }
-  virtual void Serialize (TagBuffer buf) const {
+  virtual void Serialize (TagBuffer buf) const
+  {
     buf.WriteU8 (m_size);
     for (uint8_t i = 0; i < (m_size - 1); ++i)
       {
         buf.WriteU8 (m_data[i]);
       }
   }
-  virtual void Deserialize (TagBuffer buf) {
+  virtual void Deserialize (TagBuffer buf)
+  {
     m_size = buf.ReadU8 ();
     for (uint8_t i = 0; i < (m_size - 1); ++i)
       {
@@ -194,9 +210,11 @@ public:
         m_data.push_back (v);
       }
   }
-  virtual void Print (std::ostream &os) const {
+  virtual void Print (std::ostream &os) const
+  {
     os << "(" << (uint16_t) m_size << ")";
   }
+
 private:
   uint8_t m_size;   //!< Packet size
   std::vector<uint8_t> m_data;  //!< Tag data
@@ -213,7 +231,8 @@ private:
 class ATestHeaderBase : public Header
 {
 public:
-  ATestHeaderBase () : Header (), m_error (false) {}
+  ATestHeaderBase () : Header (), m_error (false)
+  {}
   /**
    * Register this type.
    * \return The TypeId.
@@ -225,7 +244,7 @@ public:
       .SetGroupName ("Network")
       .HideFromDocumentation ()
       // No AddConstructor because this is an abstract class.
-      ;
+    ;
     return tid;
   }
   bool m_error;   //!< Error in the Header
@@ -247,7 +266,8 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void) {
+  static TypeId GetTypeId (void)
+  {
     std::ostringstream oss;
     oss << "anon::ATestHeader<" << N << ">";
     static TypeId tid = TypeId (oss.str ())
@@ -258,19 +278,23 @@ public:
     ;
     return tid;
   }
-  virtual TypeId GetInstanceTypeId (void) const {
+  virtual TypeId GetInstanceTypeId (void) const
+  {
     return GetTypeId ();
   }
-  virtual uint32_t GetSerializedSize (void) const {
+  virtual uint32_t GetSerializedSize (void) const
+  {
     return N;
   }
-  virtual void Serialize (Buffer::Iterator iter) const {
+  virtual void Serialize (Buffer::Iterator iter) const
+  {
     for (uint32_t i = 0; i < N; ++i)
       {
         iter.WriteU8 (N);
       }
   }
-  virtual uint32_t Deserialize (Buffer::Iterator iter) {
+  virtual uint32_t Deserialize (Buffer::Iterator iter)
+  {
     for (uint32_t i = 0; i < N; ++i)
       {
         uint8_t v = iter.ReadU8 ();
@@ -281,10 +305,11 @@ public:
       }
     return N;
   }
-  virtual void Print (std::ostream &os) const {
-  }
+  virtual void Print (std::ostream &os) const
+  {}
   ATestHeader ()
-    : ATestHeaderBase () {}
+    : ATestHeaderBase ()
+  {}
 
 };
 
@@ -299,7 +324,8 @@ public:
 class ATestTrailerBase : public Trailer
 {
 public:
-  ATestTrailerBase () : Trailer (), m_error (false) {}
+  ATestTrailerBase () : Trailer (), m_error (false)
+  {}
   /**
    * Register this type.
    * \return The TypeId.
@@ -310,8 +336,8 @@ public:
       .SetParent<Trailer> ()
       .SetGroupName ("Network")
       .HideFromDocumentation ()
-    // No AddConstructor because this is an abstract class.
-      ;
+      // No AddConstructor because this is an abstract class.
+    ;
     return tid;
   }
   bool m_error;   //!< Error in the Trailer
@@ -333,7 +359,8 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-  static TypeId GetTypeId (void) {
+  static TypeId GetTypeId (void)
+  {
     std::ostringstream oss;
     oss << "anon::ATestTrailer<" << N << ">";
     static TypeId tid = TypeId (oss.str ())
@@ -344,20 +371,24 @@ public:
     ;
     return tid;
   }
-  virtual TypeId GetInstanceTypeId (void) const {
+  virtual TypeId GetInstanceTypeId (void) const
+  {
     return GetTypeId ();
   }
-  virtual uint32_t GetSerializedSize (void) const {
+  virtual uint32_t GetSerializedSize (void) const
+  {
     return N;
   }
-  virtual void Serialize (Buffer::Iterator iter) const {
+  virtual void Serialize (Buffer::Iterator iter) const
+  {
     iter.Prev (N);
     for (uint32_t i = 0; i < N; ++i)
       {
         iter.WriteU8 (N);
       }
   }
-  virtual uint32_t Deserialize (Buffer::Iterator iter) {
+  virtual uint32_t Deserialize (Buffer::Iterator iter)
+  {
     iter.Prev (N);
     for (uint32_t i = 0; i < N; ++i)
       {
@@ -369,10 +400,11 @@ public:
       }
     return N;
   }
-  virtual void Print (std::ostream &os) const {
-  }
+  virtual void Print (std::ostream &os) const
+  {}
   ATestTrailer ()
-    : ATestTrailerBase () {}
+    : ATestTrailerBase ()
+  {}
 
 };
 
@@ -393,17 +425,19 @@ struct Expected
    * \param end_ End
    */
   Expected (uint32_t n_, uint32_t start_, uint32_t end_)
-    : n (n_), start (start_), end (end_), data(0) {}
+    : n (n_), start (start_), end (end_), data (0)
+  {}
 
-    /**
-   * Constructor
-   * \param n_ Number of elements
-   * \param start_ Start
-   * \param end_ End
-   * \param data_ Data stored in tag
-   */
+  /**
+ * Constructor
+ * \param n_ Number of elements
+ * \param start_ Start
+ * \param end_ End
+ * \param data_ Data stored in tag
+ */
   Expected (uint32_t n_, uint32_t start_, uint32_t end_, uint8_t data_)
-    : n (n_), start (start_), end (end_), data(data_) {}
+    : n (n_), start (start_), end (end_), data (data_)
+  {}
 
   uint32_t n;     //!< Number of elements
   uint32_t start; //!< Start
@@ -438,6 +472,7 @@ class PacketTest : public TestCase
 public:
   PacketTest ();
   virtual void DoRun (void);
+
 private:
   /**
    * Checks the packet
@@ -457,8 +492,8 @@ private:
 
 
 PacketTest::PacketTest ()
-  : TestCase ("Packet") {
-}
+  : TestCase ("Packet")
+{}
 
 void
 PacketTest::DoCheck (Ptr<const Packet> p, uint32_t n, ...)
@@ -550,7 +585,7 @@ PacketTest::DoRun (void)
   uint8_t *buf = new uint8_t[packet->GetSize ()];
   packet->CopyData (buf, packet->GetSize ());
 
-  std::string msg = std::string (reinterpret_cast<const char *>(buf),
+  std::string msg = std::string (reinterpret_cast<const char *> (buf),
                                  packet->GetSize ());
   delete [] buf;
 
@@ -705,10 +740,10 @@ PacketTest::DoRun (void)
 
   /* Test Serialization and Deserialization of Packet with PacketTag data */
   {
-    Ptr<Packet> p1 = Create<Packet> (1000);;
-    ATestTag<10> a1(65);
-    ATestTag<11> b1(66);
-    ATestTag<12> c1(67);
+    Ptr<Packet> p1 = Create<Packet> (1000);
+    ATestTag<10> a1 (65);
+    ATestTag<11> b1 (66);
+    ATestTag<12> c1 (67);
 
     p1->AddPacketTag (a1);
     p1->AddPacketTag (b1);
@@ -726,21 +761,21 @@ PacketTest::DoRun (void)
     ATestTag<11> b2;
     ATestTag<12> c2;
 
-    NS_TEST_EXPECT_MSG_EQ (p2 -> PeekPacketTag(a2), true, "trivial");
+    NS_TEST_EXPECT_MSG_EQ (p2->PeekPacketTag (a2), true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (a2.GetData (), 65, "trivial");
-    NS_TEST_EXPECT_MSG_EQ (p2 -> PeekPacketTag(b2), true, "trivial");
+    NS_TEST_EXPECT_MSG_EQ (p2->PeekPacketTag (b2), true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (b2.GetData (), 66, "trivial");
-    NS_TEST_EXPECT_MSG_EQ (p2 -> PeekPacketTag(c2), true, "trivial");
+    NS_TEST_EXPECT_MSG_EQ (p2->PeekPacketTag (c2), true, "trivial");
     NS_TEST_EXPECT_MSG_EQ (c2.GetData (), 67, "trivial");
   }
 
   /* Test Serialization and Deserialization of Packet with ByteTag data */
   {
-    Ptr<Packet> p1 = Create<Packet> (1000);;
+    Ptr<Packet> p1 = Create<Packet> (1000);
 
-    ATestTag<10> a1(65);
-    ATestTag<11> b1(66);
-    ATestTag<12> c1(67);
+    ATestTag<10> a1 (65);
+    ATestTag<11> b1 (66);
+    ATestTag<12> c1 (67);
 
     p1->AddByteTag (a1);
     p1->AddByteTag (b1);
@@ -868,6 +903,7 @@ class PacketTagListTest : public TestCase
 public:
   PacketTagListTest ();
   virtual ~PacketTagListTest ();
+
 private:
   void DoRun (void);
   /**
@@ -912,12 +948,10 @@ private:
 
 PacketTagListTest::PacketTagListTest ()
   : TestCase ("PacketTagListTest: ")
-{
-}
+{}
 
 PacketTagListTest::~PacketTagListTest ()
-{
-}
+{}
 
 void
 PacketTagListTest::CheckRef (const PacketTagList & ref,
@@ -929,15 +963,16 @@ PacketTagListTest::CheckRef (const PacketTagList & ref,
   bool found = ref.Peek (t); // rewrites t with actual value
   NS_TEST_EXPECT_MSG_EQ (found, !miss,
                          msg << ": ref contains "
-                         << t.GetTypeId ().GetName ());
-  if (found) {
-    NS_TEST_EXPECT_MSG_EQ (t.GetData (), expect,
-                           msg << ": ref " << t.GetTypeId ().GetName ()
-                           << " = " << expect);
-  }
+                             << t.GetTypeId ().GetName ());
+  if (found)
+    {
+      NS_TEST_EXPECT_MSG_EQ (t.GetData (), expect,
+                             msg << ": ref " << t.GetTypeId ().GetName ()
+                                 << " = " << expect);
+    }
 }
 
-  // A set of tags with data value 1, to check COW
+// A set of tags with data value 1, to check COW
 #define MAKE_TEST_TAGS \
   ATestTag<1> t1 (1); \
   ATestTag<2> t2 (1); \
@@ -953,7 +988,7 @@ PacketTagListTest::CheckRefList (const PacketTagList & ptl,
                                  const char * msg,
                                  int miss /* = 0 */)
 {
-  MAKE_TEST_TAGS ;
+  MAKE_TEST_TAGS;
   CheckRef (ptl, t1, msg, miss == 1);
   CheckRef (ptl, t2, msg, miss == 2);
   CheckRef (ptl, t3, msg, miss == 3);
@@ -969,19 +1004,21 @@ PacketTagListTest::RemoveTime (const PacketTagList & ref,
                                const char * msg /* = 0 */)
 {
   const int reps = 10000;
-  std::vector< PacketTagList > ptv(reps, ref);
+  std::vector< PacketTagList > ptv (reps, ref);
   int start = clock ();
-  for (int i = 0; i < reps; ++i) {
-    ptv[i].Remove (t);
-  }
+  for (int i = 0; i < reps; ++i)
+    {
+      ptv[i].Remove (t);
+    }
   int stop = clock ();
   int delta = stop - start;
-  if (msg) {
-    std::cout << GetName () << "remove time: " << msg << ": " << std::setw (8)
-              << delta      << " ticks to remove "
-              << reps       << " times"
-              << std::endl;
-  }
+  if (msg)
+    {
+      std::cout << GetName () << "remove time: " << msg << ": " << std::setw (8)
+                << delta      << " ticks to remove "
+                << reps       << " times"
+                << std::endl;
+    }
   return delta;
 }
 
@@ -990,20 +1027,22 @@ PacketTagListTest::AddRemoveTime (const bool verbose /* = false */)
 {
   const int reps = 100000;
   PacketTagList ptl;
-  ATestTag <2> t(2);
+  ATestTag <2> t (2);
   int start = clock ();
-  for (int i = 0; i < reps; ++i) {
-    ptl.Add (t);
-    ptl.Remove (t);
-  }
+  for (int i = 0; i < reps; ++i)
+    {
+      ptl.Add (t);
+      ptl.Remove (t);
+    }
   int stop = clock ();
   int delta = stop - start;
-  if (verbose) {
-    std::cout << GetName () << "add/remove time: " << std::setw (8)
-              << delta      << " ticks to add+remove "
-              << reps       << " times"
-              << std::endl;
-  }
+  if (verbose)
+    {
+      std::cout << GetName () << "add/remove time: " << std::setw (8)
+                << delta      << " ticks to add+remove "
+                << reps       << " times"
+                << std::endl;
+    }
   return delta;
 }
 
@@ -1012,7 +1051,7 @@ PacketTagListTest::DoRun (void)
 {
   std::cout << GetName () << "begin" << std::endl;
 
-  MAKE_TEST_TAGS ;
+  MAKE_TEST_TAGS;
 
   PacketTagList ref;  // empty list
   ref.Add (t1);       // last
@@ -1032,11 +1071,13 @@ PacketTagListTest::DoRun (void)
 
   { // Copy ctor, assignment
     std::cout << GetName () << "check copy and assignment" << std::endl;
-    { PacketTagList ptl (ref);
+    {
+      PacketTagList ptl (ref);
       CheckRefList (ref, "copy ctor orig");
       CheckRefList (ptl, "copy ctor copy");
     }
-    { PacketTagList ptl = ref;
+    {
+      PacketTagList ptl = ref;
       CheckRefList (ref, "assignment orig");
       CheckRefList (ptl, "assignment copy");
     }
@@ -1044,11 +1085,11 @@ PacketTagListTest::DoRun (void)
 
   { // Removal
 #   define RemoveCheck(n)                               \
-    { PacketTagList p ## n = ref;			\
-      p ## n .Remove ( t ## n );			\
-      CheckRefList (ref,     "remove " #n " orig");	\
-      CheckRefList (p ## n, "remove " #n " copy", n);   \
-    }
+  { PacketTagList p ## n = ref;                       \
+    p ## n.Remove ( t ## n );                        \
+    CheckRefList (ref,     "remove " #n " orig");     \
+    CheckRefList (p ## n, "remove " #n " copy", n);   \
+  }
 
     { // Remove single tags from list
       std::cout << GetName () << "check removal of each tag" << std::endl;
@@ -1092,13 +1133,13 @@ PacketTagListTest::DoRun (void)
 
     std::cout << GetName () << "check replacing each tag" << std::endl;
 
-#   define ReplaceCheck(n)					\
-    t ## n .m_data = 2;						\
-    { PacketTagList p ## n = ref;				\
-      p ## n .Replace ( t ## n );				\
-      CheckRefList (ref,     "replace " #n " orig");		\
-      CheckRef     (p ## n, t ## n, "replace " #n " copy");	\
-    }
+#   define ReplaceCheck(n)                                      \
+  t ## n.m_data = 2;                                         \
+  { PacketTagList p ## n = ref;                               \
+    p ## n.Replace ( t ## n );                               \
+    CheckRefList (ref,     "replace " #n " orig");            \
+    CheckRef     (p ## n, t ## n, "replace " #n " copy");     \
+  }
 
     ReplaceCheck (1);
     ReplaceCheck (2);
@@ -1113,10 +1154,14 @@ PacketTagListTest::DoRun (void)
     std::cout << GetName () << "add+remove timing" << std::endl;
     int flm = std::numeric_limits<int>::max ();
     const int nIterations = 100;
-    for (int i = 0; i < nIterations; ++i) {
-      int now = AddRemoveTime ();
-      if (now < flm) flm = now;
-    }
+    for (int i = 0; i < nIterations; ++i)
+      {
+        int now = AddRemoveTime ();
+        if (now < flm)
+          {
+            flm = now;
+          }
+      }
     std::cout << GetName () << "min add+remove time: "
               << std::setw (8) << flm        << " ticks"
               << std::endl;
@@ -1124,28 +1169,49 @@ PacketTagListTest::DoRun (void)
     std::cout << GetName () << "remove timing" << std::endl;
     // tags numbered from 1, so add one for (unused) entry at 0
     std::vector <int> rmn (tagLast + 1, std::numeric_limits<int>::max ());
-    for (int i = 0; i < nIterations; ++i) {
-      for (int j = 1; j <= tagLast; ++j) {
-	int now = 0;
-	switch (j) {
-        case 7:  now = RemoveTime (ref, t7);  break;
-        case 6:  now = RemoveTime (ref, t6);  break;
-        case 5:  now = RemoveTime (ref, t5);  break;
-        case 4:  now = RemoveTime (ref, t4);  break;
-        case 3:  now = RemoveTime (ref, t3);  break;
-        case 2:  now = RemoveTime (ref, t2);  break;
-        case 1:  now = RemoveTime (ref, t1);  break;
-	}  // switch
+    for (int i = 0; i < nIterations; ++i)
+      {
+        for (int j = 1; j <= tagLast; ++j)
+          {
+            int now = 0;
+            switch (j)
+              {
+                case 7:
+                  now = RemoveTime (ref, t7);
+                  break;
+                case 6:
+                  now = RemoveTime (ref, t6);
+                  break;
+                case 5:
+                  now = RemoveTime (ref, t5);
+                  break;
+                case 4:
+                  now = RemoveTime (ref, t4);
+                  break;
+                case 3:
+                  now = RemoveTime (ref, t3);
+                  break;
+                case 2:
+                  now = RemoveTime (ref, t2);
+                  break;
+                case 1:
+                  now = RemoveTime (ref, t1);
+                  break;
+              } // switch
 
-	if (now < rmn[j]) rmn[j] = now;
-      } // for tag j
-    } // for iteration i
-    for (int j = tagLast; j > 0; --j) {
-      std::cout << GetName () << "min remove time: t"
-		<< j          << ": "
-		<< std::setw (8) << rmn[j]     << " ticks"
-                << std::endl;
-    }
+            if (now < rmn[j])
+              {
+                rmn[j] = now;
+              }
+          } // for tag j
+      } // for iteration i
+    for (int j = tagLast; j > 0; --j)
+      {
+        std::cout << GetName () << "min remove time: t"
+                  << j          << ": "
+                  << std::setw (8) << rmn[j]     << " ticks"
+                  << std::endl;
+      }
   }  // Timing
 
 }

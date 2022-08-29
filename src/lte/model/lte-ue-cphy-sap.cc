@@ -23,11 +23,9 @@
 namespace ns3 {
 
 LteUeCphySapProvider::~LteUeCphySapProvider ()
-{
-}
+{}
 
 LteUeCphySapUser::~LteUeCphySapUser ()
-{
-}
+{}
 
 } // namespace ns3

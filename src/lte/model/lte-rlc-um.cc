@@ -56,7 +56,7 @@ LteRlcUm::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteRlcUm")
     .SetParent<LteRlc> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteRlcUm> ()
     .AddAttribute ("MaxTxBufferSize",
                    "Maximum Size of the Transmission Buffer (in Bytes)",
@@ -68,7 +68,7 @@ LteRlcUm::GetTypeId (void)
                    TimeValue (MilliSeconds (100)),
                    MakeTimeAccessor (&LteRlcUm::m_reorderingTimerValue),
                    MakeTimeChecker ())
-    ;
+  ;
   return tid;
 }
 
@@ -101,7 +101,7 @@ LteRlcUm::DoTransmitPdcpPdu (Ptr<Packet> p)
       NS_LOG_LOGIC ("Tx Buffer: New packet added");
       m_txBuffer.push_back (TxPdu (p, Simulator::Now ()));
       m_txBufferSize += p->GetSize ();
-      NS_LOG_LOGIC ("NumOfBuffers = " << m_txBuffer.size() );
+      NS_LOG_LOGIC ("NumOfBuffers = " << m_txBuffer.size () );
       NS_LOG_LOGIC ("txBufferSize = " << m_txBufferSize);
     }
   else
@@ -170,10 +170,10 @@ LteRlcUm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
       NS_LOG_LOGIC ("WHILE ( firstSegment && firstSegment->GetSize > 0 && nextSegmentSize > 0 )");
       NS_LOG_LOGIC ("    firstSegment size = " << firstSegment->GetSize ());
       NS_LOG_LOGIC ("    nextSegmentSize   = " << nextSegmentSize);
-      if ( (firstSegment->GetSize () > nextSegmentSize) ||
-           // Segment larger than 2047 octets can only be mapped to the end of the Data field
+      if ( (firstSegment->GetSize () > nextSegmentSize)
+           ||// Segment larger than 2047 octets can only be mapped to the end of the Data field
            (firstSegment->GetSize () > 2047)
-         )
+           )
         {
           // Take the minimum size, due to the 2047-bytes 3GPP exception
           // This exception is due to the length of the LI field (just 11 bits)
@@ -212,11 +212,11 @@ LteRlcUm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
               firstSegment->AddPacketTag (oldTag);
 
               m_txBuffer.insert (m_txBuffer.begin (), TxPdu (firstSegment, firstSegmentTime));
-              m_txBufferSize += m_txBuffer.begin()->m_pdu->GetSize ();
+              m_txBufferSize += m_txBuffer.begin ()->m_pdu->GetSize ();
 
               NS_LOG_LOGIC ("    TX buffer: Give back the remaining segment");
               NS_LOG_LOGIC ("    TX buffers = " << m_txBuffer.size ());
-              NS_LOG_LOGIC ("    Front buffer size = " << m_txBuffer.begin()->m_pdu->GetSize ());
+              NS_LOG_LOGIC ("    Front buffer size = " << m_txBuffer.begin ()->m_pdu->GetSize ());
               NS_LOG_LOGIC ("    txBufferSize = " << m_txBufferSize );
             }
           else
@@ -275,8 +275,8 @@ LteRlcUm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
           NS_LOG_LOGIC ("        SDUs in TxBuffer  = " << m_txBuffer.size ());
           if (m_txBuffer.size () > 0)
             {
-              NS_LOG_LOGIC ("        First SDU buffer  = " << m_txBuffer.begin()->m_pdu);
-              NS_LOG_LOGIC ("        First SDU size    = " << m_txBuffer.begin()->m_pdu->GetSize ());
+              NS_LOG_LOGIC ("        First SDU buffer  = " << m_txBuffer.begin ()->m_pdu);
+              NS_LOG_LOGIC ("        First SDU size    = " << m_txBuffer.begin ()->m_pdu->GetSize ());
             }
           NS_LOG_LOGIC ("        Next segment size = " << nextSegmentSize);
 
@@ -304,8 +304,8 @@ LteRlcUm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
           NS_LOG_LOGIC ("        SDUs in TxBuffer  = " << m_txBuffer.size ());
           if (m_txBuffer.size () > 0)
             {
-              NS_LOG_LOGIC ("        First SDU buffer  = " << m_txBuffer.begin()->m_pdu);
-              NS_LOG_LOGIC ("        First SDU size    = " << m_txBuffer.begin()->m_pdu->GetSize ());
+              NS_LOG_LOGIC ("        First SDU buffer  = " << m_txBuffer.begin ()->m_pdu);
+              NS_LOG_LOGIC ("        First SDU size    = " << m_txBuffer.begin ()->m_pdu->GetSize ());
             }
           NS_LOG_LOGIC ("        Next segment size = " << nextSegmentSize);
           NS_LOG_LOGIC ("        Remove SDU from TxBuffer");
@@ -333,8 +333,8 @@ LteRlcUm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
   LteRlcSduStatusTag tag;
   NS_ASSERT_MSG ((*it)->PeekPacketTag (tag), "LteRlcSduStatusTag is missing");
   (*it)->PeekPacketTag (tag);
-  if ( (tag.GetStatus () == LteRlcSduStatusTag::FULL_SDU) ||
-        (tag.GetStatus () == LteRlcSduStatusTag::FIRST_SEGMENT) )
+  if ( (tag.GetStatus () == LteRlcSduStatusTag::FULL_SDU)
+       || (tag.GetStatus () == LteRlcSduStatusTag::FIRST_SEGMENT) )
     {
       framingInfo |= LteRlcHeader::FIRST_BYTE;
     }
@@ -362,8 +362,8 @@ LteRlcUm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
 
   // LAST SEGMENT (Note: There could be only one and be the first one)
   it--;
-  if ( (tag.GetStatus () == LteRlcSduStatusTag::FULL_SDU) ||
-        (tag.GetStatus () == LteRlcSduStatusTag::LAST_SEGMENT) )
+  if ( (tag.GetStatus () == LteRlcSduStatusTag::FULL_SDU)
+       || (tag.GetStatus () == LteRlcSduStatusTag::LAST_SEGMENT) )
     {
       framingInfo |= LteRlcHeader::LAST_BYTE;
     }
@@ -393,7 +393,7 @@ LteRlcUm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
 
   m_macSapProvider->TransmitPdu (params);
 
-  if (! m_txBuffer.empty ())
+  if (!m_txBuffer.empty ())
     {
       m_rbsTimer.Cancel ();
       m_rbsTimer = Simulator::Schedule (MilliSeconds (10), &LteRlcUm::ExpireRbsTimer, this);
@@ -418,7 +418,7 @@ LteRlcUm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
   bool ret = rxPduParams.p->FindFirstMatchingByteTag (rlcTag);
   NS_ASSERT_MSG (ret, "RlcTag is missing");
 
-  delay = Simulator::Now() - rlcTag.GetSenderTimestamp ();
+  delay = Simulator::Now () - rlcTag.GetSenderTimestamp ();
   m_rxPdu (m_rnti, m_lcid, rxPduParams.p->GetSize (), delay.GetNanoSeconds ());
 
   // 5.1.2.2 Receive operations
@@ -457,9 +457,9 @@ LteRlcUm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
   m_vrUh.SetModulusBase (m_vrUh - m_windowSize);
   seqNumber.SetModulusBase (m_vrUh - m_windowSize);
 
-  if ( ( (m_vrUr < seqNumber) && (seqNumber < m_vrUh) && (m_rxBuffer.count (seqNumber.GetValue ()) > 0) ) ||
-       ( ((m_vrUh - m_windowSize) <= seqNumber) && (seqNumber < m_vrUr) )
-     )
+  if ( ( (m_vrUr < seqNumber) && (seqNumber < m_vrUh) && (m_rxBuffer.count (seqNumber.GetValue ()) > 0) )
+       || ( ((m_vrUh - m_windowSize) <= seqNumber) && (seqNumber < m_vrUr) )
+       )
     {
       NS_LOG_LOGIC ("PDU discarded");
       rxPduParams.p = 0;
@@ -483,7 +483,7 @@ LteRlcUm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
   //    - if VR(UR) falls outside of the reordering window:
   //        - set VR(UR) to (VR(UH) - UM_Window_Size);
 
-  if ( ! IsInsideReorderingWindow (seqNumber))
+  if ( !IsInsideReorderingWindow (seqNumber))
     {
       NS_LOG_LOGIC ("SN is outside the reordering window");
 
@@ -492,7 +492,7 @@ LteRlcUm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 
       ReassembleOutsideWindow ();
 
-      if ( ! IsInsideReorderingWindow (m_vrUr) )
+      if ( !IsInsideReorderingWindow (m_vrUr) )
         {
           m_vrUr = m_vrUh - m_windowSize;
           NS_LOG_LOGIC ("VR(UR) is outside the reordering window");
@@ -540,8 +540,8 @@ LteRlcUm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
     {
       NS_LOG_LOGIC ("Reordering timer is running");
 
-      if ( (m_vrUx <= m_vrUr) ||
-           ((! IsInsideReorderingWindow (m_vrUx)) && (m_vrUx != m_vrUh)) )
+      if ( (m_vrUx <= m_vrUr)
+           || ((!IsInsideReorderingWindow (m_vrUx)) && (m_vrUx != m_vrUh)) )
         {
           NS_LOG_LOGIC ("Stop reordering timer");
           m_reorderingTimer.Cancel ();
@@ -552,7 +552,7 @@ LteRlcUm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
   //    - if VR(UH) > VR(UR):
   //        - start t-Reordering;
   //        - set VR(UX) to VR(UH).
-  if ( ! m_reorderingTimer.IsRunning () )
+  if ( !m_reorderingTimer.IsRunning () )
     {
       NS_LOG_LOGIC ("Reordering timer is not running");
 
@@ -561,7 +561,7 @@ LteRlcUm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
           NS_LOG_LOGIC ("VR(UH) > VR(UR)");
           NS_LOG_LOGIC ("Start reordering timer");
           m_reorderingTimer = Simulator::Schedule (m_reorderingTimerValue,
-                                                   &LteRlcUm::ExpireReorderingTimer ,this);
+                                                   &LteRlcUm::ExpireReorderingTimer,this);
           m_vrUx = m_vrUh;
           NS_LOG_LOGIC ("New VR(UX) = " << m_vrUx);
         }
@@ -650,9 +650,18 @@ LteRlcUm::ReassembleAndDeliver (Ptr<Packet> packet)
   std::list < Ptr<Packet> >::iterator it;
 
   // Current reassembling state
-  if (m_reassemblingState == WAITING_S0_FULL)       NS_LOG_LOGIC ("Reassembling State = 'WAITING_S0_FULL'");
-  else if (m_reassemblingState == WAITING_SI_SF)    NS_LOG_LOGIC ("Reassembling State = 'WAITING_SI_SF'");
-  else                                              NS_LOG_LOGIC ("Reassembling State = Unknown state");
+  if (m_reassemblingState == WAITING_S0_FULL)
+    {
+      NS_LOG_LOGIC ("Reassembling State = 'WAITING_S0_FULL'");
+    }
+  else if (m_reassemblingState == WAITING_SI_SF)
+    {
+      NS_LOG_LOGIC ("Reassembling State = 'WAITING_SI_SF'");
+    }
+  else
+    {
+      NS_LOG_LOGIC ("Reassembling State = Unknown state");
+    }
 
   // Received framing Info
   NS_LOG_LOGIC ("Framing Info = " << (uint16_t)framingInfo);
@@ -663,175 +672,175 @@ LteRlcUm::ReassembleAndDeliver (Ptr<Packet> packet)
       switch (m_reassemblingState)
         {
           case WAITING_S0_FULL:
-                  switch (framingInfo)
+            switch (framingInfo)
+              {
+                case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::LAST_BYTE):
+                  m_reassemblingState = WAITING_S0_FULL;
+
+                  /**
+                  * Deliver one or multiple PDUs
+                  */
+                  for ( it = m_sdusBuffer.begin (); it != m_sdusBuffer.end (); it++ )
                     {
-                      case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::LAST_BYTE):
-                              m_reassemblingState = WAITING_S0_FULL;
-
-                              /**
-                              * Deliver one or multiple PDUs
-                              */
-                              for ( it = m_sdusBuffer.begin () ; it != m_sdusBuffer.end () ; it++ )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (*it);
-                                }
-                              m_sdusBuffer.clear ();
-                      break;
-
-                      case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
-                              m_reassemblingState = WAITING_SI_SF;
-
-                              /**
-                              * Deliver full PDUs
-                              */
-                              while ( m_sdusBuffer.size () > 1 )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                }
-
-                              /**
-                              * Keep S0
-                              */
-                              m_keepS0 = m_sdusBuffer.front ();
-                              m_sdusBuffer.pop_front ();
-                      break;
-
-                      case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::LAST_BYTE):
-                              m_reassemblingState = WAITING_S0_FULL;
-
-                              /**
-                               * Discard SI or SN
-                               */
-                              m_sdusBuffer.pop_front ();
-
-                              /**
-                               * Deliver zero, one or multiple PDUs
-                               */
-                              while ( ! m_sdusBuffer.empty () )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                }
-                      break;
-
-                      case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
-                              if ( m_sdusBuffer.size () == 1 )
-                                {
-                                  m_reassemblingState = WAITING_S0_FULL;
-                                }
-                              else
-                                {
-                                  m_reassemblingState = WAITING_SI_SF;
-                                }
-
-                              /**
-                               * Discard SI or SN
-                               */
-                              m_sdusBuffer.pop_front ();
-
-                              if ( m_sdusBuffer.size () > 0 )
-                                {
-                                  /**
-                                   * Deliver zero, one or multiple PDUs
-                                   */
-                                  while ( m_sdusBuffer.size () > 1 )
-                                    {
-                                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                      m_sdusBuffer.pop_front ();
-                                    }
-
-                                  /**
-                                   * Keep S0
-                                   */
-                                  m_keepS0 = m_sdusBuffer.front ();
-                                  m_sdusBuffer.pop_front ();
-                                }
-                      break;
-
-                      default:
-                              /**
-                              * ERROR: Transition not possible
-                              */
-                              NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
-                      break;
+                      m_rlcSapUser->ReceivePdcpPdu (*it);
                     }
-          break;
+                  m_sdusBuffer.clear ();
+                  break;
+
+                case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
+                  m_reassemblingState = WAITING_SI_SF;
+
+                  /**
+                  * Deliver full PDUs
+                  */
+                  while ( m_sdusBuffer.size () > 1 )
+                    {
+                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
+                    }
+
+                  /**
+                  * Keep S0
+                  */
+                  m_keepS0 = m_sdusBuffer.front ();
+                  m_sdusBuffer.pop_front ();
+                  break;
+
+                case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::LAST_BYTE):
+                  m_reassemblingState = WAITING_S0_FULL;
+
+                  /**
+                   * Discard SI or SN
+                   */
+                  m_sdusBuffer.pop_front ();
+
+                  /**
+                   * Deliver zero, one or multiple PDUs
+                   */
+                  while ( !m_sdusBuffer.empty () )
+                    {
+                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
+                    }
+                  break;
+
+                case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
+                  if ( m_sdusBuffer.size () == 1 )
+                    {
+                      m_reassemblingState = WAITING_S0_FULL;
+                    }
+                  else
+                    {
+                      m_reassemblingState = WAITING_SI_SF;
+                    }
+
+                  /**
+                   * Discard SI or SN
+                   */
+                  m_sdusBuffer.pop_front ();
+
+                  if ( m_sdusBuffer.size () > 0 )
+                    {
+                      /**
+                       * Deliver zero, one or multiple PDUs
+                       */
+                      while ( m_sdusBuffer.size () > 1 )
+                        {
+                          m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                          m_sdusBuffer.pop_front ();
+                        }
+
+                      /**
+                       * Keep S0
+                       */
+                      m_keepS0 = m_sdusBuffer.front ();
+                      m_sdusBuffer.pop_front ();
+                    }
+                  break;
+
+                default:
+                  /**
+                  * ERROR: Transition not possible
+                  */
+                  NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
+                  break;
+              }
+            break;
 
           case WAITING_SI_SF:
-                  switch (framingInfo)
+            switch (framingInfo)
+              {
+                case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::LAST_BYTE):
+                  m_reassemblingState = WAITING_S0_FULL;
+
+                  /**
+                  * Deliver (Kept)S0 + SN
+                  */
+                  m_keepS0->AddAtEnd (m_sdusBuffer.front ());
+                  m_sdusBuffer.pop_front ();
+                  m_rlcSapUser->ReceivePdcpPdu (m_keepS0);
+
+                  /**
+                    * Deliver zero, one or multiple PDUs
+                    */
+                  while ( !m_sdusBuffer.empty () )
                     {
-                      case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::LAST_BYTE):
-                              m_reassemblingState = WAITING_S0_FULL;
-
-                              /**
-                              * Deliver (Kept)S0 + SN
-                              */
-                              m_keepS0->AddAtEnd (m_sdusBuffer.front ());
-                              m_sdusBuffer.pop_front ();
-                              m_rlcSapUser->ReceivePdcpPdu (m_keepS0);
-
-                              /**
-                                * Deliver zero, one or multiple PDUs
-                                */
-                              while ( ! m_sdusBuffer.empty () )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                }
-                      break;
-
-                      case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
-                              m_reassemblingState = WAITING_SI_SF;
-
-                              /**
-                              * Keep SI
-                              */
-                              if ( m_sdusBuffer.size () == 1 )
-                                {
-                                  m_keepS0->AddAtEnd (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                }
-                              else // m_sdusBuffer.size () > 1
-                                {
-                                  /**
-                                  * Deliver (Kept)S0 + SN
-                                  */
-                                  m_keepS0->AddAtEnd (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                  m_rlcSapUser->ReceivePdcpPdu (m_keepS0);
-
-                                  /**
-                                  * Deliver zero, one or multiple PDUs
-                                  */
-                                  while ( m_sdusBuffer.size () > 1 )
-                                    {
-                                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                      m_sdusBuffer.pop_front ();
-                                    }
-
-                                  /**
-                                  * Keep S0
-                                  */
-                                  m_keepS0 = m_sdusBuffer.front ();
-                                  m_sdusBuffer.pop_front ();
-                                }
-                      break;
-
-                      case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::LAST_BYTE):
-                      case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
-                      default:
-                              /**
-                                * ERROR: Transition not possible
-                                */
-                              NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
-                      break;
+                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
                     }
-          break;
+                  break;
+
+                case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
+                  m_reassemblingState = WAITING_SI_SF;
+
+                  /**
+                  * Keep SI
+                  */
+                  if ( m_sdusBuffer.size () == 1 )
+                    {
+                      m_keepS0->AddAtEnd (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
+                    }
+                  else             // m_sdusBuffer.size () > 1
+                    {
+                      /**
+                      * Deliver (Kept)S0 + SN
+                      */
+                      m_keepS0->AddAtEnd (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
+                      m_rlcSapUser->ReceivePdcpPdu (m_keepS0);
+
+                      /**
+                      * Deliver zero, one or multiple PDUs
+                      */
+                      while ( m_sdusBuffer.size () > 1 )
+                        {
+                          m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                          m_sdusBuffer.pop_front ();
+                        }
+
+                      /**
+                      * Keep S0
+                      */
+                      m_keepS0 = m_sdusBuffer.front ();
+                      m_sdusBuffer.pop_front ();
+                    }
+                  break;
+
+                case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::LAST_BYTE):
+                case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
+                default:
+                  /**
+                    * ERROR: Transition not possible
+                    */
+                  NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
+                  break;
+              }
+            break;
 
           default:
-                NS_LOG_LOGIC ("INTERNAL ERROR: Wrong reassembling state = " << (uint32_t) m_reassemblingState);
-          break;
+            NS_LOG_LOGIC ("INTERNAL ERROR: Wrong reassembling state = " << (uint32_t) m_reassemblingState);
+            break;
         }
     }
   else // Reassemble the list of SDUs (when there are losses, i.e. the received SN is not the expected one)
@@ -839,221 +848,221 @@ LteRlcUm::ReassembleAndDeliver (Ptr<Packet> packet)
       switch (m_reassemblingState)
         {
           case WAITING_S0_FULL:
-                  switch (framingInfo)
+            switch (framingInfo)
+              {
+                case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::LAST_BYTE):
+                  m_reassemblingState = WAITING_S0_FULL;
+
+                  /**
+                   * Deliver one or multiple PDUs
+                   */
+                  for ( it = m_sdusBuffer.begin (); it != m_sdusBuffer.end (); it++ )
                     {
-                      case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::LAST_BYTE):
-                              m_reassemblingState = WAITING_S0_FULL;
-
-                              /**
-                               * Deliver one or multiple PDUs
-                               */
-                              for ( it = m_sdusBuffer.begin () ; it != m_sdusBuffer.end () ; it++ )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (*it);
-                                }
-                              m_sdusBuffer.clear ();
-                      break;
-
-                      case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
-                              m_reassemblingState = WAITING_SI_SF;
-
-                              /**
-                               * Deliver full PDUs
-                               */
-                              while ( m_sdusBuffer.size () > 1 )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                }
-
-                              /**
-                               * Keep S0
-                               */
-                              m_keepS0 = m_sdusBuffer.front ();
-                              m_sdusBuffer.pop_front ();
-                      break;
-
-                      case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::LAST_BYTE):
-                              m_reassemblingState = WAITING_S0_FULL;
-
-                              /**
-                               * Discard SN
-                               */
-                              m_sdusBuffer.pop_front ();
-
-                              /**
-                               * Deliver zero, one or multiple PDUs
-                               */
-                              while ( ! m_sdusBuffer.empty () )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                }
-                      break;
-
-                      case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
-                              if ( m_sdusBuffer.size () == 1 )
-                                {
-                                  m_reassemblingState = WAITING_S0_FULL;
-                                }
-                              else
-                                {
-                                  m_reassemblingState = WAITING_SI_SF;
-                                }
-
-                              /**
-                               * Discard SI or SN
-                               */
-                              m_sdusBuffer.pop_front ();
-
-                              if ( m_sdusBuffer.size () > 0 )
-                                {
-                                  /**
-                                  * Deliver zero, one or multiple PDUs
-                                  */
-                                  while ( m_sdusBuffer.size () > 1 )
-                                    {
-                                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                      m_sdusBuffer.pop_front ();
-                                    }
-
-                                  /**
-                                  * Keep S0
-                                  */
-                                  m_keepS0 = m_sdusBuffer.front ();
-                                  m_sdusBuffer.pop_front ();
-                                }
-                      break;
-
-                      default:
-                              /**
-                               * ERROR: Transition not possible
-                               */
-                              NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
-                      break;
+                      m_rlcSapUser->ReceivePdcpPdu (*it);
                     }
-          break;
+                  m_sdusBuffer.clear ();
+                  break;
+
+                case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
+                  m_reassemblingState = WAITING_SI_SF;
+
+                  /**
+                   * Deliver full PDUs
+                   */
+                  while ( m_sdusBuffer.size () > 1 )
+                    {
+                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
+                    }
+
+                  /**
+                   * Keep S0
+                   */
+                  m_keepS0 = m_sdusBuffer.front ();
+                  m_sdusBuffer.pop_front ();
+                  break;
+
+                case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::LAST_BYTE):
+                  m_reassemblingState = WAITING_S0_FULL;
+
+                  /**
+                   * Discard SN
+                   */
+                  m_sdusBuffer.pop_front ();
+
+                  /**
+                   * Deliver zero, one or multiple PDUs
+                   */
+                  while ( !m_sdusBuffer.empty () )
+                    {
+                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
+                    }
+                  break;
+
+                case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
+                  if ( m_sdusBuffer.size () == 1 )
+                    {
+                      m_reassemblingState = WAITING_S0_FULL;
+                    }
+                  else
+                    {
+                      m_reassemblingState = WAITING_SI_SF;
+                    }
+
+                  /**
+                   * Discard SI or SN
+                   */
+                  m_sdusBuffer.pop_front ();
+
+                  if ( m_sdusBuffer.size () > 0 )
+                    {
+                      /**
+                      * Deliver zero, one or multiple PDUs
+                      */
+                      while ( m_sdusBuffer.size () > 1 )
+                        {
+                          m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                          m_sdusBuffer.pop_front ();
+                        }
+
+                      /**
+                      * Keep S0
+                      */
+                      m_keepS0 = m_sdusBuffer.front ();
+                      m_sdusBuffer.pop_front ();
+                    }
+                  break;
+
+                default:
+                  /**
+                   * ERROR: Transition not possible
+                   */
+                  NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
+                  break;
+              }
+            break;
 
           case WAITING_SI_SF:
-                  switch (framingInfo)
+            switch (framingInfo)
+              {
+                case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::LAST_BYTE):
+                  m_reassemblingState = WAITING_S0_FULL;
+
+                  /**
+                   * Discard S0
+                   */
+                  m_keepS0 = 0;
+
+                  /**
+                   * Deliver one or multiple PDUs
+                   */
+                  while ( !m_sdusBuffer.empty () )
                     {
-                      case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::LAST_BYTE):
-                              m_reassemblingState = WAITING_S0_FULL;
-
-                              /**
-                               * Discard S0
-                               */
-                              m_keepS0 = 0;
-
-                              /**
-                               * Deliver one or multiple PDUs
-                               */
-                              while ( ! m_sdusBuffer.empty () )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                }
-                      break;
-
-                      case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
-                              m_reassemblingState = WAITING_SI_SF;
-
-                              /**
-                               * Discard S0
-                               */
-                              m_keepS0 = 0;
-
-                              /**
-                               * Deliver zero, one or multiple PDUs
-                               */
-                              while ( m_sdusBuffer.size () > 1 )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                }
-
-                              /**
-                               * Keep S0
-                               */
-                              m_keepS0 = m_sdusBuffer.front ();
-                              m_sdusBuffer.pop_front ();
-
-                      break;
-
-                      case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::LAST_BYTE):
-                              m_reassemblingState = WAITING_S0_FULL;
-
-                              /**
-                               * Discard S0
-                               */
-                              m_keepS0 = 0;
-
-                              /**
-                               * Discard SI or SN
-                               */
-                              m_sdusBuffer.pop_front ();
-
-                              /**
-                               * Deliver zero, one or multiple PDUs
-                               */
-                              while ( ! m_sdusBuffer.empty () )
-                                {
-                                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                  m_sdusBuffer.pop_front ();
-                                }
-                      break;
-
-                      case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
-                              if ( m_sdusBuffer.size () == 1 )
-                                {
-                                  m_reassemblingState = WAITING_S0_FULL;
-                                }
-                              else
-                                {
-                                  m_reassemblingState = WAITING_SI_SF;
-                                }
-
-                              /**
-                               * Discard S0
-                               */
-                              m_keepS0 = 0;
-
-                              /**
-                               * Discard SI or SN
-                               */
-                              m_sdusBuffer.pop_front ();
-
-                              if ( m_sdusBuffer.size () > 0 )
-                                {
-                                  /**
-                                   * Deliver zero, one or multiple PDUs
-                                   */
-                                  while ( m_sdusBuffer.size () > 1 )
-                                    {
-                                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                                      m_sdusBuffer.pop_front ();
-                                    }
-
-                                  /**
-                                   * Keep S0
-                                   */
-                                  m_keepS0 = m_sdusBuffer.front ();
-                                  m_sdusBuffer.pop_front ();
-                                }
-                      break;
-
-                      default:
-                              /**
-                                * ERROR: Transition not possible
-                                */
-                              NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
-                      break;
+                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
                     }
-          break;
+                  break;
+
+                case (LteRlcHeader::FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
+                  m_reassemblingState = WAITING_SI_SF;
+
+                  /**
+                   * Discard S0
+                   */
+                  m_keepS0 = 0;
+
+                  /**
+                   * Deliver zero, one or multiple PDUs
+                   */
+                  while ( m_sdusBuffer.size () > 1 )
+                    {
+                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
+                    }
+
+                  /**
+                   * Keep S0
+                   */
+                  m_keepS0 = m_sdusBuffer.front ();
+                  m_sdusBuffer.pop_front ();
+
+                  break;
+
+                case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::LAST_BYTE):
+                  m_reassemblingState = WAITING_S0_FULL;
+
+                  /**
+                   * Discard S0
+                   */
+                  m_keepS0 = 0;
+
+                  /**
+                   * Discard SI or SN
+                   */
+                  m_sdusBuffer.pop_front ();
+
+                  /**
+                   * Deliver zero, one or multiple PDUs
+                   */
+                  while ( !m_sdusBuffer.empty () )
+                    {
+                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                      m_sdusBuffer.pop_front ();
+                    }
+                  break;
+
+                case (LteRlcHeader::NO_FIRST_BYTE | LteRlcHeader::NO_LAST_BYTE):
+                  if ( m_sdusBuffer.size () == 1 )
+                    {
+                      m_reassemblingState = WAITING_S0_FULL;
+                    }
+                  else
+                    {
+                      m_reassemblingState = WAITING_SI_SF;
+                    }
+
+                  /**
+                   * Discard S0
+                   */
+                  m_keepS0 = 0;
+
+                  /**
+                   * Discard SI or SN
+                   */
+                  m_sdusBuffer.pop_front ();
+
+                  if ( m_sdusBuffer.size () > 0 )
+                    {
+                      /**
+                       * Deliver zero, one or multiple PDUs
+                       */
+                      while ( m_sdusBuffer.size () > 1 )
+                        {
+                          m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                          m_sdusBuffer.pop_front ();
+                        }
+
+                      /**
+                       * Keep S0
+                       */
+                      m_keepS0 = m_sdusBuffer.front ();
+                      m_sdusBuffer.pop_front ();
+                    }
+                  break;
+
+                default:
+                  /**
+                    * ERROR: Transition not possible
+                    */
+                  NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
+                  break;
+              }
+            break;
 
           default:
-                NS_LOG_LOGIC ("INTERNAL ERROR: Wrong reassembling state = " << (uint32_t) m_reassemblingState);
-          break;
+            NS_LOG_LOGIC ("INTERNAL ERROR: Wrong reassembling state = " << (uint32_t) m_reassemblingState);
+            break;
         }
     }
 
@@ -1068,7 +1077,7 @@ LteRlcUm::ReassembleOutsideWindow (void)
   std::map <uint16_t, Ptr<Packet> >::iterator it;
   it = m_rxBuffer.begin ();
 
-  while ( (it != m_rxBuffer.end ()) && ! IsInsideReorderingWindow (SequenceNumber10 (it->first)) )
+  while ( (it != m_rxBuffer.end ()) && !IsInsideReorderingWindow (SequenceNumber10 (it->first)) )
     {
       NS_LOG_LOGIC ("SN = " << it->first);
 
@@ -1123,9 +1132,9 @@ LteRlcUm::DoReportBufferStatus (void)
   Time holDelay (0);
   uint32_t queueSize = 0;
 
-  if (! m_txBuffer.empty ())
+  if (!m_txBuffer.empty ())
     {
-      holDelay = Simulator::Now () - m_txBuffer.front().m_waitingSince;
+      holDelay = Simulator::Now () - m_txBuffer.front ().m_waitingSince;
 
       queueSize = m_txBufferSize + 2 * m_txBuffer.size (); // Data in tx queue + estimated headers size
     }
@@ -1134,7 +1143,7 @@ LteRlcUm::DoReportBufferStatus (void)
   r.rnti = m_rnti;
   r.lcid = m_lcid;
   r.txQueueSize = queueSize;
-  r.txQueueHolDelay = holDelay.GetMilliSeconds () ;
+  r.txQueueHolDelay = holDelay.GetMilliSeconds ();
   r.retxQueueSize = 0;
   r.retxQueueHolDelay = 0;
   r.statusPduSize = 0;
@@ -1188,7 +1197,7 @@ LteRlcUm::ExpireRbsTimer (void)
 {
   NS_LOG_LOGIC ("RBS Timer expires");
 
-  if (! m_txBuffer.empty ())
+  if (!m_txBuffer.empty ())
     {
       DoReportBufferStatus ();
       m_rbsTimer = Simulator::Schedule (MilliSeconds (10), &LteRlcUm::ExpireRbsTimer, this);

@@ -51,7 +51,8 @@ public:
   /**
    * \brief TcpSocketState Constructor
    */
-  TcpSocketState () : Object () { }
+  TcpSocketState () : Object ()
+  { }
 
   /**
    * \brief Copy constructor.
@@ -110,36 +111,36 @@ public:
    *        is not implemented.
    */
   typedef enum
-    {
-      Off        = 0,   //!< Disable
-      On         = 1,   //!< Enable
-      AcceptOnly = 2,   //!< Enable only when the peer endpoint is ECN capable
-    } UseEcn_t;
+  {
+    Off        = 0,     //!< Disable
+    On         = 1,     //!< Enable
+    AcceptOnly = 2,     //!< Enable only when the peer endpoint is ECN capable
+  } UseEcn_t;
 
   /**
    * \brief ECN code points
    */
   typedef enum
-    {
-      NotECT   = 0,   //!< Unmarkable
-      Ect1     = 1,   //!< Markable
-      Ect0     = 2,   //!< Markable
-      CongExp  = 3,   //!< Marked
-    } EcnCodePoint_t;
+  {
+    NotECT   = 0,     //!< Unmarkable
+    Ect1     = 1,     //!< Markable
+    Ect0     = 2,     //!< Markable
+    CongExp  = 3,     //!< Marked
+  } EcnCodePoint_t;
 
   /**
    * \brief ECN Modes
    */
   typedef enum
-    {
-      ClassicEcn,  //!< ECN functionality as described in RFC 3168.
-      DctcpEcn,    //!< ECN functionality as described in RFC 8257. Note: this mode is specific to DCTCP.
-    } EcnMode_t;
+  {
+    ClassicEcn,    //!< ECN functionality as described in RFC 3168.
+    DctcpEcn,      //!< ECN functionality as described in RFC 8257. Note: this mode is specific to DCTCP.
+  } EcnMode_t;
 
-   /**
-   * \brief Definition of the Ecn state machine
-   *
-   */
+  /**
+  * \brief Definition of the Ecn state machine
+  *
+  */
   typedef enum
   {
     ECN_DISABLED = 0, /**< ECN disabled traffic                                                                          */
@@ -237,25 +238,25 @@ public:
 
 namespace TracedValueCallback {
 
-  /**
-   * \ingroup tcp
-   * TracedValue Callback signature for TcpCongState_t
-   *
-   * \param [in] oldValue original value of the traced variable
-   * \param [in] newValue new value of the traced variable
-   */
-  typedef void (* TcpCongState)(const TcpSocketState::TcpCongState_t oldValue,
-                                const TcpSocketState::TcpCongState_t newValue);
+/**
+ * \ingroup tcp
+ * TracedValue Callback signature for TcpCongState_t
+ *
+ * \param [in] oldValue original value of the traced variable
+ * \param [in] newValue new value of the traced variable
+ */
+typedef void (* TcpCongState)(const TcpSocketState::TcpCongState_t oldValue,
+                              const TcpSocketState::TcpCongState_t newValue);
 
-   /**
-   * \ingroup tcp
-   * TracedValue Callback signature for EcnState_t
-   *
-   * \param [in] oldValue original value of the traced variable
-   * \param [in] newValue new value of the traced variable
-   */
-  typedef void (* EcnState)(const TcpSocketState::EcnState_t oldValue,
-                            const TcpSocketState::EcnState_t newValue);
+/**
+* \ingroup tcp
+* TracedValue Callback signature for EcnState_t
+*
+* \param [in] oldValue original value of the traced variable
+* \param [in] newValue new value of the traced variable
+*/
+typedef void (* EcnState)(const TcpSocketState::EcnState_t oldValue,
+                          const TcpSocketState::EcnState_t newValue);
 
 }  // namespace TracedValueCallback
 

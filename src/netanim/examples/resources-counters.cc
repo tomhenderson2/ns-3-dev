@@ -31,17 +31,20 @@ using namespace ns3;
 AnimationInterface * pAnim = 0;
 
 /// RGB struture
-struct rgb {
+struct rgb
+{
   uint8_t r; ///< red
   uint8_t g; ///< green
   uint8_t b; ///< blue
 };
 
 struct rgb colors [] = {
-                        { 255, 0, 0 }, // Red
-                        { 0, 255, 0 }, // Blue
-                        { 0, 0, 255 }  // Green
-                        };
+  {
+    255, 0, 0
+  },                                   // Red
+  { 0, 255, 0 },                       // Blue
+  { 0, 0, 255 }                        // Green
+};
 
 uint32_t resourceId1;
 uint32_t resourceId2;
@@ -75,21 +78,31 @@ void modify ()
   pAnim->UpdateNodeImage (3, currentResourceId);
   size *= 1.1;
   if (size > 20)
-    size = 1;
+    {
+      size = 1;
+    }
   pAnim->UpdateNodeSize (3, 10, 10);
   if (currentResourceId == resourceId1)
-    currentResourceId = resourceId2;
+    {
+      currentResourceId = resourceId2;
+    }
   else
-    currentResourceId = resourceId1;
+    {
+      currentResourceId = resourceId1;
+    }
 
   // Every update change the color for node 4
   static uint32_t index = 0;
   index++;
   if (index == 3)
-    index = 0;
+    {
+      index = 0;
+    }
   struct rgb color = colors[index];
   for (uint32_t nodeId = 4; nodeId < 12; ++nodeId)
-    pAnim->UpdateNodeColor (nodeId, color.r, color.g, color.b);
+    {
+      pAnim->UpdateNodeColor (nodeId, color.r, color.g, color.b);
+    }
 
   // Update Node Counter for node 0 and node 5, use some random number between 0 to 1000 for value
   Ptr <UniformRandomVariable> rv = CreateObject<UniformRandomVariable> ();
@@ -101,8 +114,9 @@ void modify ()
   pAnim->UpdateNodeCounter (nodeCounterIdDouble2, 5, rv->GetValue (300.0, 400.0));
 
   if (Simulator::Now ().GetSeconds () < 10) // This is important or the simulation
-    // will run endlessly
-    Simulator::Schedule (Seconds (0.1), modify);
+    {// will run endlessly
+      Simulator::Schedule (Seconds (0.1), modify);
+    }
 
 }
 
@@ -114,7 +128,7 @@ int main (int argc, char *argv[])
   uint32_t    nLeftLeaf = 5;
   uint32_t    nRightLeaf = 5;
   uint32_t    nLeaf = 0; // If non-zero, number of both left and right
-  std::string animFile = "resources_demo.xml" ;  // Name of file for animation output
+  std::string animFile = "resources_demo.xml";   // Name of file for animation output
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nLeftLeaf", "Number of left side leaf nodes", nLeftLeaf);
@@ -192,7 +206,7 @@ int main (int argc, char *argv[])
   Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
 
   Simulator::Run ();
-  std::cout << "Animation Trace file created:" << animFile.c_str ()<< std::endl;
+  std::cout << "Animation Trace file created:" << animFile.c_str () << std::endl;
   Simulator::Destroy ();
   delete pAnim;
   return 0;

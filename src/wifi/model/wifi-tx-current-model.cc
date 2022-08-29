@@ -39,13 +39,11 @@ WifiTxCurrentModel::GetTypeId (void)
   return tid;
 }
 
-WifiTxCurrentModel::WifiTxCurrentModel()
-{
-}
+WifiTxCurrentModel::WifiTxCurrentModel ()
+{}
 
-WifiTxCurrentModel::~WifiTxCurrentModel()
-{
-}
+WifiTxCurrentModel::~WifiTxCurrentModel ()
+{}
 
 NS_OBJECT_ENSURE_REGISTERED (LinearWifiTxCurrentModel);
 
@@ -77,7 +75,7 @@ LinearWifiTxCurrentModel::LinearWifiTxCurrentModel ()
   NS_LOG_FUNCTION (this);
 }
 
-LinearWifiTxCurrentModel::~LinearWifiTxCurrentModel()
+LinearWifiTxCurrentModel::~LinearWifiTxCurrentModel ()
 {
   NS_LOG_FUNCTION (this);
 }

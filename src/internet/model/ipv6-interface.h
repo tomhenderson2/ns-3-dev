@@ -275,7 +275,6 @@ public:
    */
   Ptr<NdiscCache> GetNdiscCache () const;
 
-
 protected:
   /**
    * \brief Dispose this object.

@@ -74,9 +74,7 @@ struct SchInfo
     : channelNumber (SCH1),
       immediateAccess (false),
       extendedAccess (EXTENDED_ALTERNATING)
-  {
-
-  }
+  {}
   /**
    * Initializer
    * \param channel the channel number
@@ -87,9 +85,7 @@ struct SchInfo
     : channelNumber (channel),
       immediateAccess (immediate),
       extendedAccess (channelAccess)
-  {
-
-  }
+  {}
   /**
    * Initializer
    * \param channel the channel number
@@ -102,9 +98,7 @@ struct SchInfo
       immediateAccess (immediate),
       extendedAccess (channelAccess),
       edcaParameters (edca)
-  {
-
-  }
+  {}
 };
 
 /// ChannelAccess enumeration

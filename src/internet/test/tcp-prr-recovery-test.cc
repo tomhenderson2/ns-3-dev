@@ -94,8 +94,7 @@ PrrRecoveryTest::PrrRecoveryTest (uint32_t cWnd,
     m_deliveredBytes (deliveredBytes),
     m_bytesSent (bytesSent),
     m_reductionBound (reductionBound)
-{
-}
+{}
 
 void
 PrrRecoveryTest::DoRun ()

@@ -270,7 +270,7 @@ public:
    */
   class Quantity
   {
-public:
+  public:
     /**
      * Constructor
      *
@@ -331,7 +331,7 @@ public:
       return m_unit;
     }
 
-private:
+  private:
     double m_value;         //!< Value of the length
     Length::Unit m_unit;    //!< unit of length of the value
   };

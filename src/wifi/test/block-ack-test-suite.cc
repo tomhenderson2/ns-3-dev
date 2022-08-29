@@ -86,6 +86,7 @@ class PacketBufferingCaseA : public TestCase
 public:
   PacketBufferingCaseA ();
   virtual ~PacketBufferingCaseA ();
+
 private:
   void DoRun (void) override;
   std::list<uint16_t> m_expectedBuffer; ///< expected test buffer
@@ -102,8 +103,7 @@ PacketBufferingCaseA::PacketBufferingCaseA ()
 }
 
 PacketBufferingCaseA::~PacketBufferingCaseA ()
-{
-}
+{}
 
 void
 PacketBufferingCaseA::DoRun (void)
@@ -183,6 +183,7 @@ class PacketBufferingCaseB : public TestCase
 public:
   PacketBufferingCaseB ();
   virtual ~PacketBufferingCaseB ();
+
 private:
   void DoRun (void) override;
   std::list<uint16_t> m_expectedBuffer; ///< expected test buffer
@@ -200,8 +201,7 @@ PacketBufferingCaseB::PacketBufferingCaseB ()
 }
 
 PacketBufferingCaseB::~PacketBufferingCaseB ()
-{
-}
+{}
 
 void
 PacketBufferingCaseB::DoRun (void)
@@ -269,14 +269,14 @@ class OriginatorBlockAckWindowTest : public TestCase
 {
 public:
   OriginatorBlockAckWindowTest ();
+
 private:
   void DoRun (void) override;
 };
 
 OriginatorBlockAckWindowTest::OriginatorBlockAckWindowTest ()
   : TestCase ("Check the correctness of the originator block ack window")
-{
-}
+{}
 
 void
 OriginatorBlockAckWindowTest::DoRun (void)
@@ -564,6 +564,7 @@ class CtrlBAckResponseHeaderTest : public TestCase
 {
 public:
   CtrlBAckResponseHeaderTest ();
+
 private:
   void DoRun (void) override;
   CtrlBAckResponseHeader m_blockAckHdr; ///< block ack header
@@ -571,8 +572,7 @@ private:
 
 CtrlBAckResponseHeaderTest::CtrlBAckResponseHeaderTest ()
   : TestCase ("Check the correctness of block ack compressed bitmap")
-{
-}
+{}
 
 void
 CtrlBAckResponseHeaderTest::DoRun (void)
@@ -677,18 +677,16 @@ public:
 
 private:
   uint16_t m_ssn;                          //!< the Starting Sequence Number used to initialize WinStartB
-  std::list<Ptr<WifiMacQueueItem>> m_fwup; //!< list of MPDUs that have been forwarded up
+  std::list<Ptr<WifiMacQueueItem> > m_fwup; //!< list of MPDUs that have been forwarded up
 };
 
 BlockAckRecipientBufferTest::BlockAckRecipientBufferTest (uint16_t ssn)
   : TestCase ("Test case for Block Ack recipient reordering buffer operations"),
     m_ssn (ssn)
-{
-}
+{}
 
 BlockAckRecipientBufferTest::~BlockAckRecipientBufferTest ()
-{
-}
+{}
 
 void
 BlockAckRecipientBufferTest::ForwardUp (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
@@ -753,7 +751,7 @@ BlockAckRecipientBufferTest::DoRun (void)
 
   // Notify the reception of a duplicate MPDU (SN = SSN + 2)
   hdr.SetSequenceNumber ((m_ssn + 2) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(10), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (10), hdr));
 
   // No MPDU is forwarded up
   NS_TEST_ASSERT_MSG_EQ (m_fwup.empty (), true, "No MPDU must have been forwarded up");
@@ -881,14 +879,14 @@ class MultiStaCtrlBAckResponseHeaderTest : public TestCase
 {
 public:
   MultiStaCtrlBAckResponseHeaderTest ();
+
 private:
   virtual void DoRun (void);
 };
 
 MultiStaCtrlBAckResponseHeaderTest::MultiStaCtrlBAckResponseHeaderTest ()
   : TestCase ("Check the correctness of Multi-STA block ack")
-{
-}
+{}
 
 void
 MultiStaCtrlBAckResponseHeaderTest::DoRun (void)
@@ -919,12 +917,12 @@ MultiStaCtrlBAckResponseHeaderTest::DoRun (void)
   blockAck.SetTidInfo (tid2, 1);
   blockAck.SetStartingSequence (startSeq2, 1);
   // 1st byte of the bitmap: 01010101
-  for (uint16_t i = startSeq2; i < startSeq2 + 8; i+=2)
+  for (uint16_t i = startSeq2; i < startSeq2 + 8; i += 2)
     {
       blockAck.SetReceivedPacket (i, 1);
     }
   // 2nd byte of the bitmap: 10101010
-  for (uint16_t i = startSeq2 + 9; i < startSeq2 + 16; i+=2)
+  for (uint16_t i = startSeq2 + 9; i < startSeq2 + 16; i += 2)
     {
       blockAck.SetReceivedPacket (i, 1);
     }
@@ -946,12 +944,12 @@ MultiStaCtrlBAckResponseHeaderTest::DoRun (void)
   blockAck.SetTidInfo (tid3, 2);
   blockAck.SetStartingSequence (startSeq3, 2);
   // 1st byte of the bitmap: 01010101
-  for (uint16_t i = startSeq3; i < startSeq3 + 8; i+=2)
+  for (uint16_t i = startSeq3; i < startSeq3 + 8; i += 2)
     {
       blockAck.SetReceivedPacket (i, 2);
     }
   // 2nd byte of the bitmap: 10101010
-  for (uint16_t i = startSeq3 + 9; i < startSeq3 + 16; i+=2)
+  for (uint16_t i = startSeq3 + 9; i < startSeq3 + 16; i += 2)
     {
       blockAck.SetReceivedPacket (i, 2);
     }
@@ -989,12 +987,12 @@ MultiStaCtrlBAckResponseHeaderTest::DoRun (void)
   blockAck.SetTidInfo (tid4, 3);
   blockAck.SetStartingSequence (startSeq4, 3);
   // 1st byte of the bitmap: 01010101
-  for (uint16_t i = startSeq4; i < startSeq4 + 8; i+=2)
+  for (uint16_t i = startSeq4; i < startSeq4 + 8; i += 2)
     {
       blockAck.SetReceivedPacket (i, 3);
     }
   // 2nd byte of the bitmap: 10101010
-  for (uint16_t i = startSeq4 + 9; i < startSeq4 + 16; i+=2)
+  for (uint16_t i = startSeq4 + 9; i < startSeq4 + 16; i += 2)
     {
       blockAck.SetReceivedPacket (i, 3);
     }
@@ -1056,12 +1054,12 @@ MultiStaCtrlBAckResponseHeaderTest::DoRun (void)
   blockAck.SetTidInfo (tid5, 4);
   blockAck.SetStartingSequence (startSeq5, 4);
   // 1st byte of the bitmap: 01010101
-  for (uint16_t i = startSeq5; i < startSeq5 + 8; i+=2)
+  for (uint16_t i = startSeq5; i < startSeq5 + 8; i += 2)
     {
       blockAck.SetReceivedPacket (i, 4);
     }
   // 2nd byte of the bitmap: 10101010
-  for (uint16_t i = startSeq5 + 9; i < startSeq5 + 16; i+=2)
+  for (uint16_t i = startSeq5 + 9; i < startSeq5 + 16; i += 2)
     {
       blockAck.SetReceivedPacket (i, 4);
     }
@@ -1371,7 +1369,6 @@ public:
 
   void DoRun (void) override;
 
-
 private:
   bool m_txop; ///< true for non-null TXOP limit
   uint32_t m_received; ///< received packets
@@ -1422,12 +1419,10 @@ BlockAckAggregationDisabledTest::BlockAckAggregationDisabledTest (bool txop)
     m_txSinceBar (0),
     m_nBar (0),
     m_nBa (0)
-{
-}
+{}
 
 BlockAckAggregationDisabledTest::~BlockAckAggregationDisabledTest ()
-{
-}
+{}
 
 void
 BlockAckAggregationDisabledTest::L7Receive (std::string context, Ptr<const Packet> p, const Address &adr)

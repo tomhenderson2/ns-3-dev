@@ -234,7 +234,7 @@ TbfQueueDisc::DoDequeue (void)
       NS_LOG_LOGIC ("Required to dequeue next packet " << pktSize);
       btoks -= pktSize;
 
-      if ((btoks|ptoks) >= 0) // else packet blocked
+      if ((btoks | ptoks) >= 0) // else packet blocked
         {
           Ptr<QueueDiscItem> item = GetQueueDiscClass (0)->GetQueueDisc ()->Dequeue ();
           if (!item)
@@ -285,7 +285,7 @@ TbfQueueDisc::DoDequeue (void)
             }
           NS_ASSERT_MSG (requiredDelayTime.GetSeconds () >= 0, "Negative time");
           m_id = Simulator::Schedule (requiredDelayTime, &QueueDisc::Run, this);
-          NS_LOG_LOGIC("Waking Event Scheduled in " << requiredDelayTime.As (Time::S));
+          NS_LOG_LOGIC ("Waking Event Scheduled in " << requiredDelayTime.As (Time::S));
         }
     }
   return 0;
@@ -356,13 +356,13 @@ TbfQueueDisc::CheckConfig (void)
   if (m_burst <= m_mtu)
     {
       NS_LOG_WARN ("The size of the first bucket (" << m_burst << ") should be "
-                    << "greater than the size of the second bucket (" << m_mtu << ").");
+                                                    << "greater than the size of the second bucket (" << m_mtu << ").");
     }
 
   if (m_peakRate > DataRate ("0bps") && m_peakRate <= m_rate)
     {
       NS_LOG_WARN ("The rate for the second bucket (" << m_peakRate << ") should be "
-                    << "greater than the rate for the first bucket (" << m_rate << ").");
+                                                      << "greater than the rate for the first bucket (" << m_rate << ").");
     }
 
   return true;

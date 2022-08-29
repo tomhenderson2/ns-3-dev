@@ -59,8 +59,7 @@ ByteTagIterator::Item::Item (TypeId tid, uint32_t start, uint32_t end, TagBuffer
     m_start (start),
     m_end (end),
     m_buffer (buffer)
-{
-}
+{}
 bool
 ByteTagIterator::HasNext (void) const
 {
@@ -71,20 +70,18 @@ ByteTagIterator::Next (void)
 {
   ByteTagList::Iterator::Item i = m_current.Next ();
   return ByteTagIterator::Item (i.tid,
-                                i.start-m_current.GetOffsetStart (),
-                                i.end-m_current.GetOffsetStart (),
+                                i.start - m_current.GetOffsetStart (),
+                                i.end - m_current.GetOffsetStart (),
                                 i.buf);
 }
 ByteTagIterator::ByteTagIterator (ByteTagList::Iterator i)
   : m_current (i)
-{
-}
+{}
 
 
 PacketTagIterator::PacketTagIterator (const struct PacketTagList::TagData *head)
   : m_current (head)
-{
-}
+{}
 bool
 PacketTagIterator::HasNext (void) const
 {
@@ -101,8 +98,7 @@ PacketTagIterator::Next (void)
 
 PacketTagIterator::Item::Item (const struct PacketTagList::TagData *data)
   : m_data (data)
-{
-}
+{}
 TypeId
 PacketTagIterator::Item::GetTypeId (void) const
 {
@@ -220,8 +216,7 @@ Packet::Packet (const Buffer &buffer,  const ByteTagList &byteTagList,
     m_packetTagList (packetTagList),
     m_metadata (metadata),
     m_nixVector (0)
-{
-}
+{}
 
 Ptr<Packet>
 Packet::CreateFragment (uint32_t start, uint32_t length) const
@@ -423,11 +418,11 @@ Packet::PrintByteTags (std::ostream &os) const
 }
 
 std::string
-Packet::ToString() const
+Packet::ToString () const
 {
   std::ostringstream oss;
   Print (oss);
-  return oss.str();
+  return oss.str ();
 }
 
 void
@@ -439,56 +434,58 @@ Packet::Print (std::ostream &os) const
       PacketMetadata::Item item = i.Next ();
       if (item.isFragment)
         {
-          switch (item.type) {
-            case PacketMetadata::Item::PAYLOAD:
-              os << "Payload";
-              break;
-            case PacketMetadata::Item::HEADER:
-            case PacketMetadata::Item::TRAILER:
-              os << item.tid.GetName ();
-              break;
+          switch (item.type)
+            {
+              case PacketMetadata::Item::PAYLOAD:
+                os << "Payload";
+                break;
+              case PacketMetadata::Item::HEADER:
+              case PacketMetadata::Item::TRAILER:
+                os << item.tid.GetName ();
+                break;
             }
-          os << " Fragment [" << item.currentTrimedFromStart<<":"
+          os << " Fragment [" << item.currentTrimedFromStart << ":"
              << (item.currentTrimedFromStart + item.currentSize) << "]";
         }
       else
         {
-          switch (item.type) {
-            case PacketMetadata::Item::PAYLOAD:
-              os << "Payload (size=" << item.currentSize << ")";
-              break;
-            case PacketMetadata::Item::HEADER:
-            case PacketMetadata::Item::TRAILER:
-              os << item.tid.GetName () << " (";
-              {
-                NS_ASSERT (item.tid.HasConstructor ());
-                Callback<ObjectBase *> constructor = item.tid.GetConstructor ();
-                NS_ASSERT (!constructor.IsNull ());
-                ObjectBase *instance = constructor ();
-                NS_ASSERT (instance != 0);
-                Chunk *chunk = dynamic_cast<Chunk *> (instance);
-                NS_ASSERT (chunk != 0);
-                if (item.type == PacketMetadata::Item::HEADER)
-                  {
-                    Buffer::Iterator end = item.current;
-                    end.Next (item.currentSize); // move from start
-                    chunk->Deserialize (item.current, end);
-                  }
-                else if (item.type == PacketMetadata::Item::TRAILER)
-                  {
-                    Buffer::Iterator start = item.current;
-                    start.Prev (item.currentSize); // move from end
-                    chunk->Deserialize (start, item.current);
-                  }
-                else
-                  {
-                    chunk->Deserialize (item.current);
-                  }
-                chunk->Print (os);
-                delete chunk;
-              }
-              os << ")";
-              break;
+          switch (item.type)
+            {
+              case PacketMetadata::Item::PAYLOAD:
+                os << "Payload (size=" << item.currentSize << ")";
+                break;
+              case PacketMetadata::Item::HEADER:
+              case PacketMetadata::Item::TRAILER:
+                os << item.tid.GetName () << " (";
+                {
+                  NS_ASSERT (item.tid.HasConstructor ());
+                  Callback<ObjectBase *> constructor = item.tid.GetConstructor ();
+                  NS_ASSERT (!constructor.IsNull ());
+                  ObjectBase *instance = constructor ();
+                  NS_ASSERT (instance != 0);
+                  Chunk *chunk = dynamic_cast<Chunk *> (instance);
+                  NS_ASSERT (chunk != 0);
+                  if (item.type == PacketMetadata::Item::HEADER)
+                    {
+                      Buffer::Iterator end = item.current;
+                      end.Next (item.currentSize); // move from start
+                      chunk->Deserialize (item.current, end);
+                    }
+                  else if (item.type == PacketMetadata::Item::TRAILER)
+                    {
+                      Buffer::Iterator start = item.current;
+                      start.Prev (item.currentSize); // move from end
+                      chunk->Deserialize (start, item.current);
+                    }
+                  else
+                    {
+                      chunk->Deserialize (item.current);
+                    }
+                  chunk->Print (os);
+                  delete chunk;
+                }
+                os << ")";
+                break;
             }
         }
       if (i.HasNext ())
@@ -507,51 +504,53 @@ Packet::Print (std::ostream &os) const
       PacketMetadata::Item item = i.Next ();
       if (item.isFragment)
         {
-          switch (item.type) {
-            case PacketMetadata::Item::PAYLOAD:
-              os << "Payload";
-              break;
-            case PacketMetadata::Item::HEADER:
-            case PacketMetadata::Item::TRAILER:
-              os << item.tid.GetName ();
-              break;
+          switch (item.type)
+            {
+              case PacketMetadata::Item::PAYLOAD:
+                os << "Payload";
+                break;
+              case PacketMetadata::Item::HEADER:
+              case PacketMetadata::Item::TRAILER:
+                os << item.tid.GetName ();
+                break;
             }
-          os << " Fragment [" << item.currentTrimedFromStart<<":"
+          os << " Fragment [" << item.currentTrimedFromStart << ":"
              << (item.currentTrimedFromStart + item.currentSize) << "]";
         }
       else
         {
-          switch (item.type) {
-            case PacketMetadata::Item::PAYLOAD:
-              os << "Payload (size=" << item.currentSize << ")";
-              break;
-            case PacketMetadata::Item::HEADER:
-            case PacketMetadata::Item::TRAILER:
-              os << item.tid.GetName () << "(";
-              {
-                NS_ASSERT (item.tid.HasConstructor ());
-                Callback<ObjectBase *> constructor = item.tid.GetConstructor ();
-                NS_ASSERT (constructor.IsNull ());
-                ObjectBase *instance = constructor ();
-                NS_ASSERT (instance != 0);
-                Chunk *chunk = dynamic_cast<Chunk *> (instance);
-                NS_ASSERT (chunk != 0);
-                chunk->Deserialize (item.current);
-                for (uint32_t j = 0; j < item.tid.GetAttributeN (); j++)
-                  {
-                    std::string attrName = item.tid.GetAttributeName (j);
-                    std::string value;
-                    bool ok = chunk->GetAttribute (attrName, value);
-                    NS_ASSERT (ok);
-                    os << attrName << "=" << value;
-                    if ((j + 1) < item.tid.GetAttributeN ())
-                      {
-                        os << ",";
-                      }
-                  }
-              }
-              os << ")";
-              break;
+          switch (item.type)
+            {
+              case PacketMetadata::Item::PAYLOAD:
+                os << "Payload (size=" << item.currentSize << ")";
+                break;
+              case PacketMetadata::Item::HEADER:
+              case PacketMetadata::Item::TRAILER:
+                os << item.tid.GetName () << "(";
+                {
+                  NS_ASSERT (item.tid.HasConstructor ());
+                  Callback<ObjectBase *> constructor = item.tid.GetConstructor ();
+                  NS_ASSERT (constructor.IsNull ());
+                  ObjectBase *instance = constructor ();
+                  NS_ASSERT (instance != 0);
+                  Chunk *chunk = dynamic_cast<Chunk *> (instance);
+                  NS_ASSERT (chunk != 0);
+                  chunk->Deserialize (item.current);
+                  for (uint32_t j = 0; j < item.tid.GetAttributeN (); j++)
+                    {
+                      std::string attrName = item.tid.GetAttributeName (j);
+                      std::string value;
+                      bool ok = chunk->GetAttribute (attrName, value);
+                      NS_ASSERT (ok);
+                      os << attrName << "=" << value;
+                      if ((j + 1) < item.tid.GetAttributeN ())
+                        {
+                          os << ",";
+                        }
+                    }
+                }
+                os << ")";
+                break;
             }
         }
       if (i.HasNext ())
@@ -659,7 +658,7 @@ Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
             {
               // increment p by nixSize bytes
               // ensuring 4-byte boundary
-              p += ((nixSize+3) & (~3)) / 4;
+              p += ((nixSize + 3) & (~3)) / 4;
             }
           else
             {
@@ -703,7 +702,7 @@ Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
         {
           // increment p by byteTagSize bytes
           // ensuring 4-byte boundary
-          p += ((byteTagSize+3) & (~3)) / 4;
+          p += ((byteTagSize + 3) & (~3)) / 4;
         }
       else
         {
@@ -731,7 +730,7 @@ Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
         {
           // increment p by packetTagSize bytes
           // ensuring 4-byte boundary
-          p += ((packetTagSize+3) & (~3)) / 4;
+          p += ((packetTagSize + 3) & (~3)) / 4;
         }
       else
         {
@@ -759,7 +758,7 @@ Packet::Serialize (uint8_t* buffer, uint32_t maxSize) const
         {
           // increment p by metaSize bytes
           // ensuring 4-byte boundary
-          p += ((metaSize+3) & (~3)) / 4;
+          p += ((metaSize + 3) & (~3)) / 4;
         }
       else
         {

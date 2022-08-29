@@ -75,6 +75,7 @@ public:
    * \return the LQI value
    */
   uint8_t Get (void) const;
+
 private:
   /**
    * The current LQI value of the tag.

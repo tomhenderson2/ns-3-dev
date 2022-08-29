@@ -95,7 +95,6 @@ public:
    */
   uint8_t GetNonErpPresent (void) const;
 
-
 private:
   uint8_t m_erpInformation; ///< ERP information
 

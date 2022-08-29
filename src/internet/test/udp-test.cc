@@ -81,8 +81,7 @@ public:
 
 UdpSocketLoopbackTest::UdpSocketLoopbackTest ()
   : TestCase ("UDP loopback test")
-{
-}
+{}
 
 void UdpSocketLoopbackTest::ReceivePkt (Ptr<Socket> socket)
 {
@@ -133,8 +132,7 @@ public:
 
 Udp6SocketLoopbackTest::Udp6SocketLoopbackTest ()
   : TestCase ("UDP6 loopback test")
-{
-}
+{}
 
 void Udp6SocketLoopbackTest::ReceivePkt (Ptr<Socket> socket)
 {
@@ -237,8 +235,7 @@ public:
 
 UdpSocketImplTest::UdpSocketImplTest ()
   : TestCase ("UDP socket implementation")
-{
-}
+{}
 
 void UdpSocketImplTest::ReceivePkt (Ptr<Socket> socket)
 {
@@ -534,8 +531,7 @@ public:
 
 Udp6SocketImplTest::Udp6SocketImplTest ()
   : TestCase ("UDP6 socket implementation")
-{
-}
+{}
 
 void Udp6SocketImplTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
 {

@@ -36,20 +36,16 @@ UanHeaderRcData::UanHeaderRcData ()
   : Header (),
     m_frameNo (0),
     m_propDelay (Seconds (0))
-{
-}
+{}
 
 UanHeaderRcData::UanHeaderRcData (uint8_t frameNo, Time propDelay)
   : Header (),
     m_frameNo (frameNo),
     m_propDelay (propDelay)
-{
-
-}
+{}
 
 UanHeaderRcData::~UanHeaderRcData ()
-{
-}
+{}
 
 TypeId
 UanHeaderRcData::GetTypeId ()
@@ -135,9 +131,7 @@ UanHeaderRcRts::UanHeaderRcRts ()
     m_length (0),
     m_timeStamp (Seconds (0)),
     m_retryNo (0)
-{
-
-}
+{}
 
 UanHeaderRcRts::UanHeaderRcRts (uint8_t frameNo, uint8_t retryNo, uint8_t noFrames, uint16_t length, Time timeStamp)
   : Header (),
@@ -146,14 +140,10 @@ UanHeaderRcRts::UanHeaderRcRts (uint8_t frameNo, uint8_t retryNo, uint8_t noFram
     m_length (length),
     m_timeStamp (timeStamp),
     m_retryNo (retryNo)
-{
-
-}
+{}
 
 UanHeaderRcRts::~UanHeaderRcRts ()
-{
-
-}
+{}
 
 TypeId
 UanHeaderRcRts::GetTypeId ()
@@ -263,7 +253,7 @@ UanHeaderRcRts::Print (std::ostream &os, Time::Unit unit) const
 void
 UanHeaderRcRts::Print (std::ostream &os) const
 {
-  Print(os, Time::S);
+  Print (os, Time::S);
 }
 
 TypeId
@@ -279,9 +269,7 @@ UanHeaderRcCtsGlobal::UanHeaderRcCtsGlobal ()
   : Header (),
     m_retryRate (0),
     m_rateNum (0)
-{
-
-}
+{}
 
 UanHeaderRcCtsGlobal::UanHeaderRcCtsGlobal (Time wt, Time ts, uint16_t rate, uint16_t retryRate)
   : Header (),
@@ -289,14 +277,10 @@ UanHeaderRcCtsGlobal::UanHeaderRcCtsGlobal (Time wt, Time ts, uint16_t rate, uin
     m_winTime (wt),
     m_retryRate (retryRate),
     m_rateNum (rate)
-{
-
-}
+{}
 
 UanHeaderRcCtsGlobal::~UanHeaderRcCtsGlobal ()
-{
-
-}
+{}
 
 TypeId
 UanHeaderRcCtsGlobal::GetTypeId ()
@@ -394,7 +378,7 @@ UanHeaderRcCtsGlobal::Print (std::ostream &os, Time::Unit unit) const
 void
 UanHeaderRcCtsGlobal::Print (std::ostream &os) const
 {
-  Print(os, Time::S);
+  Print (os, Time::S);
 }
 
 TypeId
@@ -410,9 +394,7 @@ UanHeaderRcCts::UanHeaderRcCts ()
     m_retryNo (0),
     m_delay (Seconds (0)),
     m_address (Mac8Address::GetBroadcast ())
-{
-
-}
+{}
 
 UanHeaderRcCts::UanHeaderRcCts (uint8_t frameNo, uint8_t retryNo, Time ts, Time delay, Mac8Address addr)
   : Header (),
@@ -421,14 +403,10 @@ UanHeaderRcCts::UanHeaderRcCts (uint8_t frameNo, uint8_t retryNo, Time ts, Time 
     m_retryNo (retryNo),
     m_delay (delay),
     m_address (addr)
-{
-
-}
+{}
 
 UanHeaderRcCts::~UanHeaderRcCts ()
-{
-
-}
+{}
 
 TypeId
 UanHeaderRcCts::GetTypeId ()
@@ -554,8 +532,7 @@ UanHeaderRcCts::GetInstanceTypeId (void) const
 
 UanHeaderRcAck::UanHeaderRcAck ()
   : m_frameNo (0)
-{
-}
+{}
 
 UanHeaderRcAck::~UanHeaderRcAck ()
 {

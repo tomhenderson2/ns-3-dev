@@ -150,7 +150,7 @@ public:
   DeaggregatedMsdusCI end (void);
 
   /// Const iterator typedef
-  typedef std::list<Ptr<WifiMacQueueItem>>::const_iterator ConstIterator;
+  typedef std::list<Ptr<WifiMacQueueItem> >::const_iterator ConstIterator;
 
   /**
    * Return true if this item is stored in some queue, false otherwise.

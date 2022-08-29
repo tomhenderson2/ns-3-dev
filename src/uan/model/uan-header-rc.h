@@ -204,12 +204,12 @@ public:
    * \return The retry number.
    */
   uint8_t GetRetryNo (void) const;
-   /**
-   * Specialized Print with Time::Unit declared.
-   *
-   * \param os ostream.
-   * \param unit Time unit.
-   */
+  /**
+  * Specialized Print with Time::Unit declared.
+  *
+  * \param os ostream.
+  * \param unit Time unit.
+  */
   void Print (std::ostream &os, Time::Unit unit) const;
 
   // Inherrited methods

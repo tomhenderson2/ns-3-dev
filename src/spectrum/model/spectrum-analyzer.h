@@ -95,7 +95,6 @@ public:
    */
   virtual void Stop ();
 
-
 protected:
   void DoDispose ();
 

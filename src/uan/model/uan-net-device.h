@@ -165,8 +165,7 @@ public:
    * \param [in] packet The Packet.
    * \param [in] address The source address.
    */
-  typedef void (* RxTxTracedCallback)
-    (Ptr<const Packet> packet, Mac8Address address);
+  typedef void (* RxTxTracedCallback)(Ptr<const Packet> packet, Mac8Address address);
 
 private:
   /**

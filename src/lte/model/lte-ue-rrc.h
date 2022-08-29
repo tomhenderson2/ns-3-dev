@@ -135,9 +135,11 @@ public:
 
 
   // inherited from Object
+
 private:
   virtual void DoInitialize (void);
   virtual void DoDispose (void);
+
 public:
   /**
    * \brief Get the type ID.
@@ -342,8 +344,7 @@ public:
    * \param [in] imsi
    * \param [in] cellId
    */
-  typedef void (* CellSelectionTracedCallback)
-    (uint64_t imsi, uint16_t cellId);
+  typedef void (* CellSelectionTracedCallback)(uint64_t imsi, uint16_t cellId);
 
   /**
    * TracedCallback signature for imsi, cellId and rnti events.
@@ -352,8 +353,7 @@ public:
    * \param [in] cellId
    * \param [in] rnti
    */
-  typedef void (* ImsiCidRntiTracedCallback)
-    (uint64_t imsi, uint16_t cellId, uint16_t rnti);
+  typedef void (* ImsiCidRntiTracedCallback)(uint64_t imsi, uint16_t cellId, uint16_t rnti);
 
   /**
    * TracedCallback signature for MIBRecieved, Sib1Received and
@@ -364,8 +364,7 @@ public:
    * \param [in] rnti
    * \param [in] otherCid
    */
-  typedef void (* MibSibHandoverTracedCallback)
-    (uint64_t imsi, uint16_t cellId, uint16_t rnti, uint16_t otherCid);
+  typedef void (* MibSibHandoverTracedCallback)(uint64_t imsi, uint16_t cellId, uint16_t rnti, uint16_t otherCid);
 
   /**
    * TracedCallback signature for state transition events.
@@ -376,9 +375,8 @@ public:
    * \param [in] oldState
    * \param [in] newState
    */
-  typedef void (* StateTracedCallback)
-    (uint64_t imsi, uint16_t cellId, uint16_t rnti,
-     State oldState, State newState);
+  typedef void (* StateTracedCallback)(uint64_t imsi, uint16_t cellId, uint16_t rnti,
+                                       State oldState, State newState);
 
   /**
     * TracedCallback signature for secondary carrier configuration events.
@@ -386,8 +384,7 @@ public:
     * \param [in] Pointer to UE RRC
     * \param [in] List of LteRrcSap::SCellToAddMod
     */
-  typedef void (* SCarrierConfiguredTracedCallback)
-    (Ptr<LteUeRrc>, std::list<LteRrcSap::SCellToAddMod>);
+  typedef void (* SCarrierConfiguredTracedCallback)(Ptr<LteUeRrc>, std::list<LteRrcSap::SCellToAddMod>);
 
   /**
    * TracedCallback signature for in-sync and out-of-sync detection events.
@@ -399,8 +396,7 @@ public:
    * \param [in] type
    * \param [in] count
    */
-  typedef void (*PhySyncDetectionTracedCallback)
-      (uint64_t imsi, uint16_t rnti, uint16_t cellId, std::string type, uint16_t count);
+  typedef void (*PhySyncDetectionTracedCallback)(uint64_t imsi, uint16_t rnti, uint16_t cellId, std::string type, uint16_t count);
 
   /**
    * TracedCallback signature for imsi, cellId, rnti and counter for
@@ -411,9 +407,7 @@ public:
    * \param [in] rnti
    * \param [in] count
    */
-  typedef void (* ImsiCidRntiCountTracedCallback)
-  (uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t count);
-
+  typedef void (* ImsiCidRntiCountTracedCallback)(uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t count);
 
 private:
 

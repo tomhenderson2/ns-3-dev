@@ -223,7 +223,7 @@ WaveNetDevice::GetPhy (uint8_t index) const
   return m_phyEntities.at (index);
 }
 
-const std::vector<Ptr<WifiPhy>>&
+const std::vector<Ptr<WifiPhy> >&
 WaveNetDevice::GetPhys (void) const
 {
   NS_LOG_FUNCTION (this);

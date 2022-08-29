@@ -42,14 +42,14 @@ MacStatsCalculator::MacStatsCalculator ()
 MacStatsCalculator::~MacStatsCalculator ()
 {
   NS_LOG_FUNCTION (this);
-  if (m_dlOutFile.is_open())
+  if (m_dlOutFile.is_open ())
     {
-      m_dlOutFile.close();
+      m_dlOutFile.close ();
     }
 
-  if (m_ulOutFile.is_open())
+  if (m_ulOutFile.is_open ())
     {
-      m_ulOutFile.close();
+      m_ulOutFile.close ();
     }
 }
 

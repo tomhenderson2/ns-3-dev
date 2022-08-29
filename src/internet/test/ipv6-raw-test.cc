@@ -109,8 +109,7 @@ public:
 
 Ipv6RawSocketImplTest::Ipv6RawSocketImplTest ()
   : TestCase ("Ipv6 Raw socket implementation")
-{
-}
+{}
 
 void Ipv6RawSocketImplTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
 {

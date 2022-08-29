@@ -74,8 +74,7 @@ private:
 
 PointToPointTest::PointToPointTest ()
   : TestCase ("PointToPoint")
-{
-}
+{}
 
 void
 PointToPointTest::SendOnePacket (Ptr<PointToPointNetDevice> device, uint8_t const *buffer, uint32_t size)

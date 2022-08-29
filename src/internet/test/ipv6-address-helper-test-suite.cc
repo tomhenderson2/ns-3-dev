@@ -47,12 +47,10 @@ private:
 
 IpAddressHelperTestCasev6::IpAddressHelperTestCasev6 ()
   : TestCase ("IpAddressHelper Ipv6 test case")
-{
-}
+{}
 
 IpAddressHelperTestCasev6::~IpAddressHelperTestCasev6 ()
-{
-}
+{}
 
 void
 IpAddressHelperTestCasev6::DoRun (void)

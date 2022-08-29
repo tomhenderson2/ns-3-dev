@@ -61,7 +61,7 @@ public:
    */
   static TypeId GetTypeId (void);
   JakesProcess ();
-  virtual ~JakesProcess();
+  virtual ~JakesProcess ();
 
   /**
    * Get the channel complex gain
@@ -107,6 +107,7 @@ private:
     double m_phase; //!< Phase \f$\phi_n\f$ of the oscillator
     double m_omega; //!< Rotation speed of the oscillator \f$\omega_d \cos(\alpha_n)\f$
   };
+
 private:
 
   /**
@@ -125,6 +126,7 @@ private:
    * Builds the object Oscillators
    */
   void ConstructOscillators ();
+
 private:
   std::vector<Oscillator> m_oscillators; //!< Vector of oscillators
   double m_omegaDopplerMax; //!< max rotation speed Doppler frequency

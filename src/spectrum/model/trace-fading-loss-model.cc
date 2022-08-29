@@ -68,28 +68,28 @@ TraceFadingLossModel::GetTypeId (void)
                    MakeStringAccessor (&TraceFadingLossModel::SetTraceFileName),
                    MakeStringChecker ())
     .AddAttribute ("TraceLength",
-                  "The total length of the fading trace (default value 10 s.)",
-                  TimeValue (Seconds (10.0)),
-                  MakeTimeAccessor (&TraceFadingLossModel::SetTraceLength),
-                  MakeTimeChecker ())
+                   "The total length of the fading trace (default value 10 s.)",
+                   TimeValue (Seconds (10.0)),
+                   MakeTimeAccessor (&TraceFadingLossModel::SetTraceLength),
+                   MakeTimeChecker ())
     .AddAttribute ("SamplesNum",
-                  "The number of samples the trace is made of (default 10000)",
+                   "The number of samples the trace is made of (default 10000)",
                    UintegerValue (10000),
                    MakeUintegerAccessor (&TraceFadingLossModel::m_samplesNum),
                    MakeUintegerChecker<uint32_t> ())
     .AddAttribute ("WindowSize",
-                  "The size of the window for the fading trace (default value 0.5 s.)",
-                  TimeValue (Seconds (0.5)),
-                  MakeTimeAccessor (&TraceFadingLossModel::m_windowSize),
-                  MakeTimeChecker ())
+                   "The size of the window for the fading trace (default value 0.5 s.)",
+                   TimeValue (Seconds (0.5)),
+                   MakeTimeAccessor (&TraceFadingLossModel::m_windowSize),
+                   MakeTimeChecker ())
     .AddAttribute ("RbNum",
-                    "The number of RB the trace is made of (default 100)",
-                    UintegerValue (100),
+                   "The number of RB the trace is made of (default 100)",
+                   UintegerValue (100),
                    MakeUintegerAccessor (&TraceFadingLossModel::m_rbNum),
                    MakeUintegerChecker<uint8_t> ())
     .AddAttribute ("RngStreamSetSize",
-                    "The number of RNG streams reserved for the fading model. The maximum number of streams that are needed for an LTE FDD scenario is 2 * numUEs * numeNBs.",
-                    UintegerValue (200000),
+                   "The number of RNG streams reserved for the fading model. The maximum number of streams that are needed for an LTE FDD scenario is 2 * numUEs * numeNBs.",
+                   UintegerValue (200000),
                    MakeUintegerAccessor (&TraceFadingLossModel::m_streamSetSize),
                    MakeUintegerChecker<uint64_t> ())
   ;
@@ -127,7 +127,7 @@ TraceFadingLossModel::LoadTrace ()
   if (!ifTraceFile.good ())
     {
       NS_LOG_INFO (this << " File: " << m_traceFile);
-      NS_ASSERT_MSG(ifTraceFile.good (), " Fading trace file not found");
+      NS_ASSERT_MSG (ifTraceFile.good (), " Fading trace file not found");
     }
 
 //   NS_LOG_INFO (this << " length " << m_traceLength.GetSeconds ());
@@ -159,7 +159,7 @@ TraceFadingLossModel::DoCalcRxPowerSpectralDensity (
   std::map <ChannelRealizationId_t, int >::iterator itOff;
   ChannelRealizationId_t mobilityPair = std::make_pair (a,b);
   itOff = m_windowOffsetsMap.find (mobilityPair);
-  if (itOff!=m_windowOffsetsMap.end ())
+  if (itOff != m_windowOffsetsMap.end ())
     {
       if (Simulator::Now ().GetSeconds () >= m_lastWindowUpdate.GetSeconds () + m_windowSize.GetSeconds ())
         {
@@ -246,7 +246,7 @@ TraceFadingLossModel::AssignStreams (int64_t stream)
   itVar = m_startVariableMap.begin ();
   // the following loop is for eventually pre-existing ChannelRealization instances
   // note that more instances are expected to be created at run time
-  while (itVar!=m_startVariableMap.end ())
+  while (itVar != m_startVariableMap.end ())
     {
       NS_ASSERT_MSG (m_currentStream <= m_lastStream, "not enough streams, consider increasing the StreamSetSize attribute");
       (*itVar).second->SetStream (m_currentStream);

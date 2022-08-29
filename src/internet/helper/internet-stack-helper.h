@@ -83,8 +83,10 @@ class Ipv6RoutingHelper;
  *  - Ipv4 routing (a list routing object, a global routing object, and a static routing object)
  *  - Ipv6 routing (a static routing object)
  */
-class InternetStackHelper : public PcapHelperForIpv4, public PcapHelperForIpv6,
-                            public AsciiTraceHelperForIpv4, public AsciiTraceHelperForIpv6
+class InternetStackHelper : public PcapHelperForIpv4,
+                            public PcapHelperForIpv6,
+                            public AsciiTraceHelperForIpv4,
+                            public AsciiTraceHelperForIpv6
 {
 public:
   /**
@@ -96,12 +98,12 @@ public:
    * routing protocols, you need to use an adhoc ns3::Ipv4RoutingHelper,
    * such as ns3::OlsrHelper
    */
-  InternetStackHelper(void);
+  InternetStackHelper (void);
 
   /**
    * Destroy the InternetStackHelper
    */
-  virtual ~InternetStackHelper(void);
+  virtual ~InternetStackHelper (void);
 
   /**
    * \brief Copy constructor

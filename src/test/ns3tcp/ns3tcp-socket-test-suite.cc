@@ -50,7 +50,8 @@ class Ns3TcpSocketTestCaseP2P : public TestCase
 {
 public:
   Ns3TcpSocketTestCaseP2P ();
-  virtual ~Ns3TcpSocketTestCaseP2P () {}
+  virtual ~Ns3TcpSocketTestCaseP2P ()
+  {}
 
 private:
   virtual void DoRun (void);
@@ -71,8 +72,7 @@ private:
 Ns3TcpSocketTestCaseP2P::Ns3TcpSocketTestCaseP2P ()
   : TestCase ("Check that ns-3 TCP successfully transfers an application data write of various sizes (point-to-point)"),
     m_writeResults (false)
-{
-}
+{}
 
 void
 Ns3TcpSocketTestCaseP2P::SinkRx (std::string path, Ptr<const Packet> p, const Address &address)
@@ -89,7 +89,7 @@ Ns3TcpSocketTestCaseP2P::DoRun (void)
   double simStopTime = 60;  // sec
   Time sinkStopTimeObj = Seconds (sinkStopTime);
   Time writerStopTimeObj = Seconds (writerStopTime);
-  Time simStopTimeObj= Seconds (simStopTime);
+  Time simStopTimeObj = Seconds (simStopTime);
 
   Ptr<Node> n0 = CreateObject<Node> ();
   Ptr<Node> n1 = CreateObject<Node> ();
@@ -167,7 +167,8 @@ class Ns3TcpSocketTestCaseCsma : public TestCase
 {
 public:
   Ns3TcpSocketTestCaseCsma ();
-  virtual ~Ns3TcpSocketTestCaseCsma () {}
+  virtual ~Ns3TcpSocketTestCaseCsma ()
+  {}
 
 private:
   virtual void DoRun (void);
@@ -188,8 +189,7 @@ private:
 Ns3TcpSocketTestCaseCsma::Ns3TcpSocketTestCaseCsma ()
   : TestCase ("Check to see that ns-3 TCP successfully transfers an application data write of various sizes (CSMA)"),
     m_writeResults (false)
-{
-}
+{}
 
 void
 Ns3TcpSocketTestCaseCsma::SinkRx (std::string path, Ptr<const Packet> p, const Address &address)
@@ -206,7 +206,7 @@ Ns3TcpSocketTestCaseCsma::DoRun (void)
   double simStopTime = 60;  // sec
   Time sinkStopTimeObj = Seconds (sinkStopTime);
   Time writerStopTimeObj = Seconds (writerStopTime);
-  Time simStopTimeObj= Seconds (simStopTime);
+  Time simStopTimeObj = Seconds (simStopTime);
 
   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (1000));
 

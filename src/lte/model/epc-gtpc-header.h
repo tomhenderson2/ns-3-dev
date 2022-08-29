@@ -146,7 +146,6 @@ public:
     DeleteBearerResponse      = 100,
   };
 
-
 private:
   /**
    * TEID flag.
@@ -172,7 +171,6 @@ private:
    * GTP Sequence number field
    */
   uint32_t m_sequenceNumber;
-
 
 protected:
   /**
@@ -245,7 +243,7 @@ public:
    * \param [out] cause The cause
    * \return the number of deserialized bytes
    */
-   uint32_t DeserializeCause (Buffer::Iterator &i, Cause_t &cause);
+  uint32_t DeserializeCause (Buffer::Iterator &i, Cause_t &cause);
 
   /**
    * Serialize the eps Bearer Id
@@ -355,7 +353,8 @@ public:
  * \ingroup lte
  * GTP-C Create Session Request Message
  */
-class GtpcCreateSessionRequestMessage : public GtpcHeader, public GtpcIes
+class GtpcCreateSessionRequestMessage : public GtpcHeader,
+                                        public GtpcIes
 {
 public:
   GtpcCreateSessionRequestMessage ();
@@ -440,7 +439,8 @@ private:
  * \ingroup lte
  * GTP-C Create Session Response Message
  */
-class GtpcCreateSessionResponseMessage : public GtpcHeader, public GtpcIes
+class GtpcCreateSessionResponseMessage : public GtpcHeader,
+                                         public GtpcIes
 {
 public:
   GtpcCreateSessionResponseMessage ();
@@ -514,7 +514,8 @@ private:
  * \ingroup lte
  * GTP-C Modify Bearer Request Message
  */
-class GtpcModifyBearerRequestMessage : public GtpcHeader, public GtpcIes
+class GtpcModifyBearerRequestMessage : public GtpcHeader,
+                                       public GtpcIes
 {
 public:
   GtpcModifyBearerRequestMessage ();
@@ -585,7 +586,8 @@ private:
  * \ingroup lte
  * GTP-C Modify Bearer Response Message
  */
-class GtpcModifyBearerResponseMessage : public GtpcHeader, public GtpcIes
+class GtpcModifyBearerResponseMessage : public GtpcHeader,
+                                        public GtpcIes
 {
 public:
   GtpcModifyBearerResponseMessage ();
@@ -621,7 +623,8 @@ private:
  * \ingroup lte
  * GTP-C Delete Bearer Command Message
  */
-class GtpcDeleteBearerCommandMessage : public GtpcHeader, public GtpcIes
+class GtpcDeleteBearerCommandMessage : public GtpcHeader,
+                                       public GtpcIes
 {
 public:
   GtpcDeleteBearerCommandMessage ();
@@ -663,7 +666,8 @@ private:
  * \ingroup lte
  * GTP-C Delete Bearer Request Message
  */
-class GtpcDeleteBearerRequestMessage : public GtpcHeader, public GtpcIes
+class GtpcDeleteBearerRequestMessage : public GtpcHeader,
+                                       public GtpcIes
 {
 public:
   GtpcDeleteBearerRequestMessage ();
@@ -699,7 +703,8 @@ private:
  * \ingroup lte
  * GTP-C Delete Bearer Response Message
  */
-class GtpcDeleteBearerResponseMessage : public GtpcHeader, public GtpcIes
+class GtpcDeleteBearerResponseMessage : public GtpcHeader,
+                                        public GtpcIes
 {
 public:
   GtpcDeleteBearerResponseMessage ();

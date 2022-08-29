@@ -183,6 +183,7 @@ public:
 
 protected:
   virtual void DoInitialize (void);
+
 private:
   /**
    * Notify that an MPDU was dropped.

@@ -97,7 +97,7 @@ public:
    */
   class Iterator
   {
-public:
+  public:
     inline Iterator ();
     /**
      * go forward by one byte
@@ -381,7 +381,7 @@ public:
      */
     uint32_t GetRemainingSize (void) const;
 
-private:
+  private:
     /// Friend class
     friend class Buffer;
     /**
@@ -498,7 +498,7 @@ private:
    * Please, try to never ever use this method. It is really
    * evil and is present only for a few specific uses.
    */
-  uint8_t const*PeekData (void) const;
+  uint8_t const* PeekData (void) const;
 
   /**
    * \param start size to reserve
@@ -642,6 +642,7 @@ private:
    */
   Buffer (uint32_t dataSize, bool initialize);
   ~Buffer ();
+
 private:
   /**
    * This data structure is variable-sized through its last member whose size
@@ -736,13 +737,13 @@ private:
    * \param size the storage size to create
    * \returns a pointer to the created buffer storage
    */
-  static struct Buffer::Data *Create (uint32_t size);
+  static struct Buffer::Data * Create (uint32_t size);
   /**
    * \brief Allocate a buffer data storage
    * \param reqSize the storage size to create
    * \returns a pointer to the allocated buffer storage
    */
-  static struct Buffer::Data *Allocate (uint32_t reqSize);
+  static struct Buffer::Data * Allocate (uint32_t reqSize);
   /**
    * \brief Deallocate the buffer memory
    * \param data the buffer data storage
@@ -818,8 +819,7 @@ Buffer::Iterator::Iterator ()
     m_dataEnd (0),
     m_current (0),
     m_data (0)
-{
-}
+{}
 Buffer::Iterator::Iterator (Buffer const*buffer)
 {
   Construct (buffer);
@@ -878,7 +878,7 @@ Buffer::Iterator::WriteU8 (uint8_t data)
     }
   else
     {
-      m_data[m_current - (m_zeroEnd-m_zeroStart)] = data;
+      m_data[m_current - (m_zeroEnd - m_zeroStart)] = data;
       m_current++;
     }
 }
@@ -895,7 +895,7 @@ Buffer::Iterator::WriteU8 (uint8_t  data, uint32_t len)
     }
   else
     {
-      uint8_t *buffer = &m_data[m_current - (m_zeroEnd-m_zeroStart)];
+      uint8_t *buffer = &m_data[m_current - (m_zeroEnd - m_zeroStart)];
       std::memset (buffer, data, len);
       m_current += len;
     }
@@ -915,9 +915,9 @@ Buffer::Iterator::WriteHtonU16 (uint16_t data)
     {
       buffer = &m_data[m_current - (m_zeroEnd - m_zeroStart)];
     }
-  buffer[0] = (data >> 8)& 0xff;
-  buffer[1] = (data >> 0)& 0xff;
-  m_current+= 2;
+  buffer[0] = (data >> 8) & 0xff;
+  buffer[1] = (data >> 0) & 0xff;
+  m_current += 2;
 }
 
 void
@@ -935,11 +935,11 @@ Buffer::Iterator::WriteHtonU32 (uint32_t data)
     {
       buffer = &m_data[m_current - (m_zeroEnd - m_zeroStart)];
     }
-  buffer[0] = (data >> 24)& 0xff;
-  buffer[1] = (data >> 16)& 0xff;
-  buffer[2] = (data >> 8)& 0xff;
-  buffer[3] = (data >> 0)& 0xff;
-  m_current+= 4;
+  buffer[0] = (data >> 24) & 0xff;
+  buffer[1] = (data >> 16) & 0xff;
+  buffer[2] = (data >> 8) & 0xff;
+  buffer[3] = (data >> 0) & 0xff;
+  m_current += 4;
 }
 
 uint16_t
@@ -997,8 +997,8 @@ Buffer::Iterator::ReadNtohU32 (void)
 uint8_t
 Buffer::Iterator::PeekU8 (void)
 {
-  NS_ASSERT_MSG (m_current >= m_dataStart &&
-                 m_current < m_dataEnd,
+  NS_ASSERT_MSG (m_current >= m_dataStart
+                 && m_current < m_dataEnd,
                  GetReadErrorMessage ());
 
   if (m_current < m_zeroStart)
@@ -1012,7 +1012,7 @@ Buffer::Iterator::PeekU8 (void)
     }
   else
     {
-      uint8_t data = m_data[m_current - (m_zeroEnd-m_zeroStart)];
+      uint8_t data = m_data[m_current - (m_zeroEnd - m_zeroStart)];
       return data;
     }
 }
@@ -1021,7 +1021,7 @@ uint8_t
 Buffer::Iterator::ReadU8 (void)
 {
   uint8_t ret = PeekU8 ();
-  m_current ++;
+  m_current++;
   return ret;
 }
 

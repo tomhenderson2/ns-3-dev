@@ -136,14 +136,14 @@ RandomWalk2dMobilityModel::Rebound (Time delayLeft)
   Vector speed = m_helper.GetVelocity ();
   switch (m_bounds.GetClosestSide (position))
     {
-    case Rectangle::RIGHT:
-    case Rectangle::LEFT:
-      speed.x = -speed.x;
-      break;
-    case Rectangle::TOP:
-    case Rectangle::BOTTOM:
-      speed.y = -speed.y;
-      break;
+      case Rectangle::RIGHT:
+      case Rectangle::LEFT:
+        speed.x = -speed.x;
+        break;
+      case Rectangle::TOP:
+      case Rectangle::BOTTOM:
+        speed.y = -speed.y;
+        break;
     }
   m_helper.SetVelocity (speed);
   m_helper.Unpause ();

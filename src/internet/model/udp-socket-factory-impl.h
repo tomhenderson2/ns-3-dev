@@ -58,6 +58,7 @@ public:
 
 protected:
   virtual void DoDispose (void);
+
 private:
   Ptr<UdpL4Protocol> m_udp; //!< the associated UDP L4 protocol
 };

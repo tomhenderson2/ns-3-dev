@@ -42,8 +42,7 @@ WimaxMacQueue::QueueElement::QueueElement (void)
     m_fragmentation (false),
     m_fragmentNumber (0),
     m_fragmentOffset (0)
-{
-}
+{}
 
 WimaxMacQueue::QueueElement::QueueElement (Ptr<Packet> packet,
                                            const MacHeaderType &hdrType,
@@ -55,8 +54,7 @@ WimaxMacQueue::QueueElement::QueueElement (Ptr<Packet> packet,
     m_fragmentation (false),
     m_fragmentNumber (0),
     m_fragmentOffset (0)
-{
-}
+{}
 
 uint32_t
 WimaxMacQueue::QueueElement::GetSize (void) const
@@ -79,14 +77,14 @@ WimaxMacQueue::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WimaxMacQueue")
     .SetParent<Object> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
     .AddAttribute (
-      "MaxSize",
-      "Maximum size",
-      UintegerValue (1024),
-      MakeUintegerAccessor (&WimaxMacQueue::GetMaxSize,
-                            &WimaxMacQueue::SetMaxSize),
-      MakeUintegerChecker<uint32_t> ())
+    "MaxSize",
+    "Maximum size",
+    UintegerValue (1024),
+    MakeUintegerAccessor (&WimaxMacQueue::GetMaxSize,
+                          &WimaxMacQueue::SetMaxSize),
+    MakeUintegerChecker<uint32_t> ())
     .AddTraceSource ("Enqueue",
                      "Enqueue trace",
                      MakeTraceSourceAccessor (&WimaxMacQueue::m_traceEnqueue),
@@ -108,20 +106,17 @@ WimaxMacQueue::WimaxMacQueue (void)
     m_bytes (0),
     m_nrDataPackets (0),
     m_nrRequestPackets (0)
-{
-}
+{}
 
 WimaxMacQueue::WimaxMacQueue (uint32_t maxSize)
   : m_maxSize (maxSize),
     m_bytes (0),
     m_nrDataPackets (0),
     m_nrRequestPackets (0)
-{
-}
+{}
 
 WimaxMacQueue::~WimaxMacQueue (void)
-{
-}
+{}
 
 void
 WimaxMacQueue::SetMaxSize (uint32_t maxSize)
@@ -279,7 +274,7 @@ WimaxMacQueue::Dequeue (MacHeaderType::HeaderType packetType, uint32_t available
                    "\n\t\t maxFragmentSize=" << maxFragmentSize << ""
                    "\n\t\t fragmentOffset=" << fragmentOffset <<
                    "\n\t\t payloadSize=" << packet->GetSize ()
-                                            << std::endl);
+                                           << std::endl);
       Ptr<Packet> fragment = packet->CreateFragment (fragmentOffset,
                                                      maxFragmentSize);
       m_bytes -= maxFragmentSize;

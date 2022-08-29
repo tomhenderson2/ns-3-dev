@@ -36,10 +36,11 @@ class DataCollector;
  *
  * \brief Abstract Data Output Interface class
 s */
-class DataOutputInterface : public Object {
+class DataOutputInterface : public Object
+{
 public:
-  DataOutputInterface();
-  virtual ~DataOutputInterface();
+  DataOutputInterface ();
+  virtual ~DataOutputInterface ();
 
   /**
    * Register this type.
@@ -78,12 +79,14 @@ protected:
  * \brief Callback class for the DataOutput classes
  *
  */
-class DataOutputCallback {
+class DataOutputCallback
+{
 public:
   /**
    * Destructor
    */
-  virtual ~DataOutputCallback() {}
+  virtual ~DataOutputCallback ()
+  {}
 
   /**
    * Outputs the data from the specified StatisticalSummary
@@ -148,7 +151,7 @@ public:
 };
 
 // end namespace ns3
-};
+}
 
 
 #endif /* DATA_OUTPUT_INTERFACE_H */

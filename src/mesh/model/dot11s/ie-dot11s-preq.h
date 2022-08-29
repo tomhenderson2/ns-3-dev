@@ -79,6 +79,7 @@ public:
    * \returns the destination sequence number
    */
   uint32_t GetDestSeqNumber () const;
+
 private:
   bool m_do; ///< DO
   bool m_rf; ///< RF

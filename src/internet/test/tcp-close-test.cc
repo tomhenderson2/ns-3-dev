@@ -50,9 +50,13 @@ protected:
   virtual void NormalClose (SocketWho who)
   {
     if (who == SENDER)
-      m_sendClose = true;
+      {
+        m_sendClose = true;
+      }
     else
-      m_recvClose = true;
+      {
+        m_recvClose = true;
+      }
   }
 
   /**
@@ -92,11 +96,11 @@ TcpCloseWithLossTestCase::ConfigureProperties ()
   SetSegmentSize (SENDER, 700);
   GetSenderSocket ()->SetAttribute ("Timestamp", BooleanValue (false));
   GetReceiverSocket ()->SetAttribute ("Timestamp", BooleanValue (false));
-  GetSenderSocket ()->SetAttribute("Sack", BooleanValue (m_sackEnabled));
+  GetSenderSocket ()->SetAttribute ("Sack", BooleanValue (m_sackEnabled));
 }
 
 void
-TcpCloseWithLossTestCase::FinalChecks()
+TcpCloseWithLossTestCase::FinalChecks ()
 {
   NS_TEST_ASSERT_MSG_EQ (m_sendClose, true, "Sender has not closed successfully the connection");
   NS_TEST_ASSERT_MSG_EQ (m_recvClose, true, "Recv has not closed successfully the connection");
@@ -116,7 +120,7 @@ TcpCloseWithLossTestCase::CreateReceiverErrorModel ()
 void
 TcpCloseWithLossTestCase::PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> pkt)
 {
-  NS_LOG_INFO ("Dropped "<< tcpH);
+  NS_LOG_INFO ("Dropped " << tcpH);
 }
 
 void

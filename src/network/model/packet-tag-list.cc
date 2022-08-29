@@ -40,8 +40,8 @@ PacketTagList::CreateTagData (size_t dataSize)
   NS_ASSERT_MSG (dataSize
                  < std::numeric_limits<decltype(TagData::size)>::max (),
                  "Requested TagData size " << dataSize
-                 << " exceeds maximum "
-                 << std::numeric_limits<decltype(TagData::size)>::max () );
+                                           << " exceeds maximum "
+                                           << std::numeric_limits<decltype(TagData::size)>::max () );
 
   void * p = std::malloc (sizeof (TagData) + dataSize - 1);
   // The matching frees are in RemoveAll and RemoveWriter
@@ -314,11 +314,11 @@ PacketTagList::GetSerializedSize (void) const
       size += 4; // TagData -> size
 
       // TypeId hash; ensure size is multiple of 4 bytes
-      uint32_t hashSize = (sizeof (TypeId::hash_t)+3) & (~3);
+      uint32_t hashSize = (sizeof (TypeId::hash_t) + 3) & (~3);
       size += hashSize;
 
       // TagData -> data; ensure size is multiple of 4 bytes
-      uint32_t tagWordSize = (cur->size+3) & (~3);
+      uint32_t tagWordSize = (cur->size + 3) & (~3);
       size += tagWordSize;
     }
 
@@ -358,10 +358,10 @@ PacketTagList::Serialize (uint32_t* buffer, uint32_t maxSize) const
           return 0;
         }
 
-      NS_LOG_INFO("Serializing tag id " << cur->tid);
+      NS_LOG_INFO ("Serializing tag id " << cur->tid);
 
       // ensure size is multiple of 4 bytes for 4 byte boundaries
-      uint32_t hashSize = (sizeof (TypeId::hash_t)+3) & (~3);
+      uint32_t hashSize = (sizeof (TypeId::hash_t) + 3) & (~3);
       if (size + hashSize <= maxSize)
         {
           TypeId::hash_t tid = cur->tid.GetHash ();
@@ -375,7 +375,7 @@ PacketTagList::Serialize (uint32_t* buffer, uint32_t maxSize) const
         }
 
       // ensure size is multiple of 4 bytes for 4 byte boundaries
-      uint32_t tagWordSize = (cur->size+3) & (~3);
+      uint32_t tagWordSize = (cur->size + 3) & (~3);
       if (size + tagWordSize <= maxSize)
         {
           memcpy (p, cur->data, cur->size);
@@ -405,7 +405,7 @@ PacketTagList::Deserialize (const uint32_t* buffer, uint32_t size)
   uint32_t numberOfTags = *p++;
   sizeCheck -= 4;
 
-  NS_LOG_INFO("Deserializing number of tags " << numberOfTags);
+  NS_LOG_INFO ("Deserializing number of tags " << numberOfTags);
 
   struct TagData * prevTag = 0;
   for (uint32_t i = 0; i < numberOfTags; ++i)
@@ -414,14 +414,14 @@ PacketTagList::Deserialize (const uint32_t* buffer, uint32_t size)
       uint32_t tagSize = *p++;
       sizeCheck -= 4;
 
-      uint32_t hashSize = (sizeof (TypeId::hash_t)+3) & (~3);
+      uint32_t hashSize = (sizeof (TypeId::hash_t) + 3) & (~3);
       NS_ASSERT (sizeCheck >= hashSize);
       TypeId::hash_t hash;
       memcpy (&hash, p, sizeof (TypeId::hash_t));
       p += hashSize / 4;
       sizeCheck -= hashSize;
 
-      TypeId tid = TypeId::LookupByHash(hash);
+      TypeId tid = TypeId::LookupByHash (hash);
 
       NS_LOG_INFO ("Deserializing tag of type " << tid);
 
@@ -434,12 +434,12 @@ PacketTagList::Deserialize (const uint32_t* buffer, uint32_t size)
       memcpy (newTag->data, p, tagSize);
 
       // ensure 4 byte boundary
-      uint32_t tagWordSize = (tagSize+3) & (~3);
+      uint32_t tagWordSize = (tagSize + 3) & (~3);
       p += tagWordSize / 4;
       sizeCheck -= tagWordSize;
 
       // Set link list pointers.
-      if (i==0)
+      if (i == 0)
         {
           m_next = newTag;
         }

@@ -151,10 +151,10 @@ public:
     return *this;
   }
 
-   /**
-   * \brief Postfix decrement operator
-   * \returns decremented sequence number
-   */
+  /**
+  * \brief Postfix decrement operator
+  * \returns decremented sequence number
+  */
   SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> operator-- (int)
   {
     SequenceNumber<NUMERIC_TYPE, SIGNED_TYPE> retval (m_value);

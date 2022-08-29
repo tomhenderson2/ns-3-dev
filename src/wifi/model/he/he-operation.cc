@@ -34,8 +34,7 @@ HeOperation::HeOperation ()
     m_dualBeacon (0),
     m_basicHeMcsAndNssSet (0),
     m_heSupported (0)
-{
-}
+{}
 
 WifiInformationElementId
 HeOperation::ElementId () const

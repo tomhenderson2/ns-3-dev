@@ -367,7 +367,6 @@ public:
    */
   uint8_t GetTxUnequalModulation (void) const;
 
-
 private:
   uint8_t m_primaryChannel; ///< primary channel
 

@@ -128,7 +128,6 @@ public:
   static double SymbolErrorProb256Cck (double e1); /// equation (17) in Pursley's paper
 #else
 
-
 protected:
   /// WLAN perfect
   static const double WLAN_SIR_PERFECT;

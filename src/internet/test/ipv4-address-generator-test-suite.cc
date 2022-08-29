@@ -38,8 +38,7 @@ public:
 
 NetworkNumberAllocatorTestCase::NetworkNumberAllocatorTestCase ()
   : TestCase ("Make sure the network number allocator is working on some of network prefixes.")
-{
-}
+{}
 void
 NetworkNumberAllocatorTestCase::DoTeardown (void)
 {
@@ -88,6 +87,7 @@ class AddressAllocatorTestCase : public TestCase
 {
 public:
   AddressAllocatorTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -95,8 +95,7 @@ private:
 
 AddressAllocatorTestCase::AddressAllocatorTestCase ()
   : TestCase ("Sanity check on allocation of addresses")
-{
-}
+{}
 
 void
 AddressAllocatorTestCase::DoRun (void)
@@ -149,8 +148,7 @@ public:
 
 NetworkAndAddressTestCase::NetworkAndAddressTestCase ()
   : TestCase ("Make sure Network and address allocation play together.")
-{
-}
+{}
 
 void
 NetworkAndAddressTestCase::DoTeardown (void)
@@ -212,6 +210,7 @@ class ExampleAddressGeneratorTestCase : public TestCase
 {
 public:
   ExampleAddressGeneratorTestCase ();
+
 private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
@@ -219,8 +218,7 @@ private:
 
 ExampleAddressGeneratorTestCase::ExampleAddressGeneratorTestCase ()
   : TestCase ("A quick kindof-semi-almost-real example")
-{
-}
+{}
 
 void
 ExampleAddressGeneratorTestCase::DoTeardown (void)
@@ -270,6 +268,7 @@ class AddressCollisionTestCase : public TestCase
 {
 public:
   AddressCollisionTestCase ();
+
 private:
   void DoRun (void);
   void DoTeardown (void);
@@ -277,8 +276,7 @@ private:
 
 AddressCollisionTestCase::AddressCollisionTestCase ()
   : TestCase ("Make sure that the address collision logic works.")
-{
-}
+{}
 
 void
 AddressCollisionTestCase::DoTeardown (void)
@@ -342,6 +340,7 @@ class Ipv4AddressGeneratorTestSuite : public TestSuite
 {
 public:
   Ipv4AddressGeneratorTestSuite ();
+
 private:
 };
 

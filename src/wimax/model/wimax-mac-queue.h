@@ -265,6 +265,7 @@ private:
   TracedCallback<Ptr<const Packet> > m_traceEnqueue; ///< enqueue trace callback
   TracedCallback<Ptr<const Packet> > m_traceDequeue; ///< dequeue trace callback
   TracedCallback<Ptr<const Packet> > m_traceDrop; ///< drop trace callback
+
 public:
   /**
    * Get packet queue function

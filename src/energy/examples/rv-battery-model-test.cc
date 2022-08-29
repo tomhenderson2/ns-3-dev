@@ -110,8 +110,7 @@ BatteryLifetimeTest::BatteryLifetimeTest ()
 }
 
 BatteryLifetimeTest::~BatteryLifetimeTest ()
-{
-}
+{}
 
 void
 BatteryLifetimeTest::CreateLoadProfiles (void)

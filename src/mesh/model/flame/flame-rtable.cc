@@ -51,11 +51,9 @@ FlameRtable::GetTypeId ()
 }
 FlameRtable::FlameRtable () :
   m_lifetime (Seconds (120))
-{
-}
+{}
 FlameRtable::~FlameRtable ()
-{
-}
+{}
 void
 FlameRtable::DoDispose ()
 {

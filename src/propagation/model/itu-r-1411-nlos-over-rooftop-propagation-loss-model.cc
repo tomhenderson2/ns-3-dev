@@ -91,12 +91,10 @@ ItuR1411NlosOverRooftopPropagationLossModel::GetTypeId (void)
 
 ItuR1411NlosOverRooftopPropagationLossModel::ItuR1411NlosOverRooftopPropagationLossModel ()
   : PropagationLossModel ()
-{
-}
+{}
 
 ItuR1411NlosOverRooftopPropagationLossModel::~ItuR1411NlosOverRooftopPropagationLossModel ()
-{
-}
+{}
 
 double
 ItuR1411NlosOverRooftopPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
@@ -214,8 +212,8 @@ ItuR1411NlosOverRooftopPropagationLossModel::SetFrequency (double freq)
 
 double
 ItuR1411NlosOverRooftopPropagationLossModel::DoCalcRxPower (double txPowerDbm,
-						Ptr<MobilityModel> a,
-						Ptr<MobilityModel> b) const
+                                                            Ptr<MobilityModel> a,
+                                                            Ptr<MobilityModel> b) const
 {
   return (txPowerDbm - GetLoss (a, b));
 }

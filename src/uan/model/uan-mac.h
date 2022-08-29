@@ -55,7 +55,7 @@ public:
    * Register this type.
    * \return The TypeId.
    */
-   static TypeId GetTypeId (void);
+  static TypeId GetTypeId (void);
 
   /**
    * Get the MAC Address.
@@ -109,14 +109,14 @@ public:
   /** Clears all pointer references. */
   virtual void Clear (void) = 0;
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream First stream index to use.
-  * \return The number of stream indices assigned by this model.
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream First stream index to use.
+   * \return The number of stream indices assigned by this model.
+   */
   virtual int64_t AssignStreams (int64_t stream) = 0;
 
   /**
@@ -125,8 +125,7 @@ public:
    * \param [in] packet The Packet.
    * \param [in] mode The UanTxMode.
    */
-  typedef void (* PacketModeTracedCallback)
-    (Ptr<const Packet> packet, UanTxMode mode);
+  typedef void (* PacketModeTracedCallback)(Ptr<const Packet> packet, UanTxMode mode);
 
   /**
    * Get the Tx mode index (Modulation type).

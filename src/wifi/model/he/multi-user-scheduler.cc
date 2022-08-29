@@ -73,8 +73,7 @@ MultiUserScheduler::GetTypeId (void)
 }
 
 MultiUserScheduler::MultiUserScheduler ()
-{
-}
+{}
 
 MultiUserScheduler::~MultiUserScheduler ()
 {

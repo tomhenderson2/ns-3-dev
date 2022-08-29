@@ -53,7 +53,7 @@ NS_LOG_COMPONENT_DEFINE ("TcpNewRenoCongAvoidTest");
  * it checks that the increment has not passed the 1 MSS limit.
  */
 class
-TcpNewRenoCongAvoidNormalTest : public TcpGeneralTest
+  TcpNewRenoCongAvoidNormalTest : public TcpGeneralTest
 {
 public:
   /**
@@ -67,6 +67,7 @@ public:
   TcpNewRenoCongAvoidNormalTest (uint32_t segmentSize, uint32_t packetSize,
                                  uint32_t packets, const TypeId& congControl,
                                  const std::string &desc);
+
 protected:
   virtual void CWndTrace (uint32_t oldValue, uint32_t newValue);
   virtual void QueueDrop (SocketWho who);

@@ -1441,7 +1441,7 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
     }
 
   double cTheta = cNlos;
-  if (channelCondition->IsLos())
+  if (channelCondition->IsLos ())
     {
       cTheta *= (1.3086 + 0.0339 * kFactor - 0.0077 * pow (kFactor, 2) + 2e-4 * pow (kFactor, 3)); //(7.5-15)
     }
@@ -1746,15 +1746,15 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
   // 2 or 4 is added to account for additional subrays for the 1st and 2nd clusters, if there is only one cluster then would be added 2 more subrays (see creation of Husn channel matrix)
   uint8_t updatedClusterNumber = (channelParams->m_reducedClusterNumber == 1) ? channelParams->m_reducedClusterNumber + 2 : channelParams->m_reducedClusterNumber + 4;
 
-  for (uint8_t cIndex = 0; cIndex < updatedClusterNumber ; cIndex++)
+  for (uint8_t cIndex = 0; cIndex < updatedClusterNumber; cIndex++)
     {
       double alpha = 0;
       double D = 0;
       if (cIndex != 0)
-      {
-        alpha = m_uniformRvDoppler->GetValue (-1, 1);
-        D = m_uniformRvDoppler->GetValue (-m_vScatt, m_vScatt);
-      }
+        {
+          alpha = m_uniformRvDoppler->GetValue (-1, 1);
+          D = m_uniformRvDoppler->GetValue (-m_vScatt, m_vScatt);
+        }
       dopplerTermAlpha.push_back (alpha);
       dopplerTermD.push_back (D);
     }

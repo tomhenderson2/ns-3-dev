@@ -136,7 +136,6 @@ public:
    */
   void SetCid (uint16_t cid);
 
-
 private:
   /**
    * Check match source address function

@@ -66,8 +66,7 @@ class TracedCallbackTypedefTestCase : public TestCase
 public:
   TracedCallbackTypedefTestCase ();
   virtual ~TracedCallbackTypedefTestCase ()
-  {
-  }
+  {}
 
   /**
    * Number of arguments passed to callback.
@@ -280,9 +279,12 @@ class TracedCallbackTypedefTestCase::Checker : public Object
 {
   /// TracedCallback to be called.
   TracedCallback<Ts...> m_cb;
+
 public:
-  Checker  () {};
-  virtual ~Checker () {};
+  Checker  ()
+  {}
+  virtual ~Checker ()
+  {}
 
   /// Arguments of the TracedCallback.
   std::tuple<typename TypeTraits<Ts>::BaseType...> m_items;
@@ -301,7 +303,7 @@ public:
 
     std::cout << TypeName<U> (m_nItems) << " invoked ";
     m_cb.ConnectWithoutContext (cb);
-    std::apply(m_cb, m_items);
+    std::apply (m_cb, m_items);
     Cleanup ();
   }
 
@@ -323,8 +325,7 @@ public:
 
 TracedCallbackTypedefTestCase::TracedCallbackTypedefTestCase ()
   : TestCase ("Check basic TracedCallback operation")
-{
-}
+{}
 
 /**
  * \ingroup system-tests-traced
@@ -339,11 +340,11 @@ TracedCallbackTypedefTestCase::TracedCallbackTypedefTestCase ()
   if (TypeName<U> (0) == TypeName<T1> (0)) {                              \
       std::cout << # U << " matches " << # T1  << std::endl; }              \
   else                                                                  \
-    NS_TEST_ASSERT_MSG_EQ                                               \
-      (TypeName<U> (0), TypeName<T1> (0),                               \
-      "the typedef " << # U <<                                         \
-      " used to match the typedef " << # T1 <<                         \
-      " but no longer does.  Please add a new CHECK call.")
+  NS_TEST_ASSERT_MSG_EQ                                               \
+  (TypeName<U> (0), TypeName<T1> (0),                               \
+   "the typedef " << # U <<                                         \
+    " used to match the typedef " << # T1 <<                         \
+    " but no longer does.  Please add a new CHECK call.")
 
 
 /**

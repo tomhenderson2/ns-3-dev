@@ -37,7 +37,8 @@ public:
   /**
    * Enum class to specify sides of a box
    */
-  enum Side {
+  enum Side
+  {
     RIGHT,
     LEFT,
     TOP,

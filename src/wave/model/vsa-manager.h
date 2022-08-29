@@ -88,9 +88,7 @@ struct VsaInfo
       channelNumber (channel),
       repeatRate (repeat),
       sendInterval (interval)
-  {
-
-  }
+  {}
 };
 
 /**
@@ -154,6 +152,7 @@ public:
    * \param oi cancel VSA transmission specified by organization identifier
    */
   void RemoveByOrganizationIdentifier (const OrganizationIdentifier &oi);
+
 private:
   void DoDispose (void);
   void DoInitialize (void);

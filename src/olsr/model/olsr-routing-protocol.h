@@ -64,10 +64,9 @@ struct RoutingTableEntry
   uint32_t distance; //!< Distance in hops to the destination.
 
   RoutingTableEntry (void) : // default values
-    destAddr (), nextAddr (),
-    interface (0), distance (0)
-  {
-  }
+                             destAddr (), nextAddr (),
+                             interface (0), distance (0)
+  {}
 };
 
 class RoutingProtocol;
@@ -358,7 +357,6 @@ public:
   NS_DEPRECATED_3_34
   virtual Ptr<Ipv4> GetIpv4 (void) const;
   virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
-
 
 private:
   virtual void NotifyInterfaceUp (uint32_t interface);

@@ -148,12 +148,10 @@ LenaDataPhyErrorModelTestCase::LenaDataPhyErrorModelTestCase (
     m_toleranceRxPackets (toleranceRxPackets),
     m_statsStartTime (statsStartTime),
     m_rngRun (rngRun)
-{
-}
+{}
 
 LenaDataPhyErrorModelTestCase::~LenaDataPhyErrorModelTestCase ()
-{
-}
+{}
 
 void
 LenaDataPhyErrorModelTestCase::DoRun (void)
@@ -257,14 +255,14 @@ LenaDataPhyErrorModelTestCase::DoRun (void)
 
       double dlRxPackets = rlcStats->GetDlRxPackets (imsi, lcId);
       double dlTxPackets = rlcStats->GetDlTxPackets (imsi, lcId);
-      [[maybe_unused]] double dlBler =  1.0 - (dlRxPackets/dlTxPackets);
-      double expectedDlRxPackets = dlTxPackets -dlTxPackets*m_blerRef;
+      [[maybe_unused]] double dlBler =  1.0 - (dlRxPackets / dlTxPackets);
+      double expectedDlRxPackets = dlTxPackets - dlTxPackets * m_blerRef;
       NS_LOG_INFO ("\tUser " << i << " imsi " << imsi << " DOWNLINK"
-                   << " pkts rx " << dlRxPackets << " tx " << dlTxPackets
-                   << " BLER " << dlBler << " Err " << std::fabs (m_blerRef - dlBler)
-                   << " expected rx " << expectedDlRxPackets
-                   << " difference " << std::abs (expectedDlRxPackets - dlRxPackets)
-                   << " tolerance " << m_toleranceRxPackets);
+                             << " pkts rx " << dlRxPackets << " tx " << dlTxPackets
+                             << " BLER " << dlBler << " Err " << std::fabs (m_blerRef - dlBler)
+                             << " expected rx " << expectedDlRxPackets
+                             << " difference " << std::abs (expectedDlRxPackets - dlRxPackets)
+                             << " tolerance " << m_toleranceRxPackets);
 
       // sanity check for whether the tx packets reported by the stats are correct
       // we expect one packet per TTI
@@ -303,12 +301,10 @@ LenaDlCtrlPhyErrorModelTestCase::LenaDlCtrlPhyErrorModelTestCase (
     m_toleranceRxPackets (toleranceRxPackets),
     m_statsStartTime (statsStartTime),
     m_rngRun (rngRun)
-{
-}
+{}
 
 LenaDlCtrlPhyErrorModelTestCase::~LenaDlCtrlPhyErrorModelTestCase ()
-{
-}
+{}
 
 void
 LenaDlCtrlPhyErrorModelTestCase::DoRun (void)
@@ -415,14 +411,14 @@ LenaDlCtrlPhyErrorModelTestCase::DoRun (void)
       uint8_t lcId = 3;
       double dlRxPackets = rlcStats->GetDlRxPackets (imsi, lcId);
       double dlTxPackets = rlcStats->GetDlTxPackets (imsi, lcId);
-      [[maybe_unused]] double dlBler = 1.0 - (dlRxPackets/dlTxPackets);
-      double expectedDlRxPackets = dlTxPackets -dlTxPackets*m_blerRef;
+      [[maybe_unused]] double dlBler = 1.0 - (dlRxPackets / dlTxPackets);
+      double expectedDlRxPackets = dlTxPackets - dlTxPackets * m_blerRef;
       NS_LOG_INFO ("\tUser " << i << " imsi " << imsi << " DOWNLINK"
-                   << " pkts rx " << dlRxPackets << " tx " << dlTxPackets
-                   << " BLER " << dlBler << " Err " << std::fabs (m_blerRef - dlBler)
-                   << " expected rx " << expectedDlRxPackets
-                   << " difference " << std::abs (expectedDlRxPackets - dlRxPackets)
-                   << " tolerance " << m_toleranceRxPackets);
+                             << " pkts rx " << dlRxPackets << " tx " << dlTxPackets
+                             << " BLER " << dlBler << " Err " << std::fabs (m_blerRef - dlBler)
+                             << " expected rx " << expectedDlRxPackets
+                             << " difference " << std::abs (expectedDlRxPackets - dlRxPackets)
+                             << " tolerance " << m_toleranceRxPackets);
 
       // sanity check for whether the tx packets reported by the stats are correct
       // we expect one packet per TTI

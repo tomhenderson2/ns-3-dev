@@ -136,7 +136,7 @@ public:
    * of
    * \return An ArpCache::Entry with info about layer 2
    */
-  ArpCache::Entry *Lookup (Ipv4Address destination);
+  ArpCache::Entry * Lookup (Ipv4Address destination);
   /**
    * \brief Do lookup in the ARP cache against a MAC address
    * \param destination The destination MAC address to lookup
@@ -149,7 +149,7 @@ public:
    * \param to the destination address of the ARP entry.
    * \returns A pointer to a new ARP Entry.
    */
-  ArpCache::Entry *Add (Ipv4Address to);
+  ArpCache::Entry * Add (Ipv4Address to);
   /**
    * \brief Remove an entry.
    * \param entry pointer to delete it from the list
@@ -175,8 +175,9 @@ public:
   /**
    * \brief A record that that holds information about an ArpCache entry
    */
-  class Entry {
-public:
+  class Entry
+  {
+  public:
     /**
      * \brief Constructor
      * \param arp The ArpCache this entry belongs to
@@ -273,11 +274,12 @@ public:
      */
     void UpdateSeen (void);
 
-private:
+  private:
     /**
      * \brief ARP cache entry states
      */
-    enum ArpCacheEntryState_e {
+    enum ArpCacheEntryState_e
+    {
       ALIVE,
       WAIT_REPLY,
       DEAD,

@@ -85,12 +85,10 @@ Issue211Test::Issue211Test ()
     m_lastRxBytes (0),
     m_lastCheckPointTime (Seconds (0)),
     m_payloadSize (2000)
-{
-}
+{}
 
 Issue211Test::~Issue211Test ()
-{
-}
+{}
 
 void
 Issue211Test::CalcThroughput (Ptr<UdpServer> server)

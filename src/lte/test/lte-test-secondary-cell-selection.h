@@ -95,7 +95,7 @@ private:
    * \param cellId the cell ID
    */
   void InitialSecondaryCellSelectionEndOkCallback (std::string context, uint64_t imsi,
-                                          uint16_t cellId);
+                                                   uint16_t cellId);
   /**
    * \brief Connection established callback function
    * \param context the context string

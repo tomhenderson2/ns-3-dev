@@ -23,8 +23,7 @@
 namespace ns3 {
 
 FileConfig::~FileConfig ()
-{
-}
+{}
 
 void
 FileConfig::SetSaveDeprecated (bool saveDeprecated)
@@ -33,11 +32,9 @@ FileConfig::SetSaveDeprecated (bool saveDeprecated)
 }
 
 NoneFileConfig::NoneFileConfig ()
-{
-}
+{}
 NoneFileConfig::~NoneFileConfig ()
-{
-}
+{}
 void
 NoneFileConfig::SetFilename (std::string filename)
 {}

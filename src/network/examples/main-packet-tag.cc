@@ -54,6 +54,7 @@ public:
    * \return the tag value.
    */
   uint8_t GetSimpleValue (void) const;
+
 private:
   uint8_t m_simpleValue;  //!< tag value
 };

@@ -253,13 +253,11 @@ private:
 template <class C>
 MemberEpcS1apSapMme<C>::MemberEpcS1apSapMme (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberEpcS1apSapMme<C>::MemberEpcS1apSapMme ()
-{
-}
+{}
 
 template <class C>
 void MemberEpcS1apSapMme<C>::InitialUeMessage (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, uint64_t imsi, uint16_t ecgi)
@@ -332,13 +330,11 @@ private:
 template <class C>
 MemberEpcS1apSapEnb<C>::MemberEpcS1apSapEnb (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberEpcS1apSapEnb<C>::MemberEpcS1apSapEnb ()
-{
-}
+{}
 
 template <class C>
 void MemberEpcS1apSapEnb<C>::InitialContextSetupRequest (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, std::list<ErabToBeSetupItem> erabToBeSetupList)

@@ -211,21 +211,30 @@ public:
    * @{
    */
   MatchContainer::Iterator Begin (void) const;
-  MatchContainer::Iterator begin (void) const { return Begin (); }
+  MatchContainer::Iterator begin (void) const
+  {
+    return Begin ();
+  }
   /** @} */
   /**
    * \returns An iterator which points to the last item in the container
    * @{
    */
   MatchContainer::Iterator End (void) const;
-  MatchContainer::Iterator end (void) const { return End (); }
+  MatchContainer::Iterator end (void) const
+  {
+    return End ();
+  }
   /** @} */
   /**
    * \returns The number of items in the container
    * @{
    */
   std::size_t GetN (void) const;
-  std::size_t size (void) const { return GetN (); }
+  std::size_t size (void) const
+  {
+    return GetN ();
+  }
   /** @} */
   /**
    * \param [in] i Index of item to lookup ([0,n[)

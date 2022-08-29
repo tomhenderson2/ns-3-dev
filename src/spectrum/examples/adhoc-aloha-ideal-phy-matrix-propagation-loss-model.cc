@@ -187,7 +187,7 @@ int main (int argc, char** argv)
   socket.SetProtocol (1);
 
   OnOffHelper onoff ("ns3::PacketSocketFactory", Address (socket));
-  onoff.SetConstantRate (DataRate (2*phyRate));
+  onoff.SetConstantRate (DataRate (2 * phyRate));
   onoff.SetAttribute ("PacketSize", UintegerValue (pktSize));
 
   ApplicationContainer apps = onoff.Install (c.Get (0));
@@ -211,9 +211,9 @@ int main (int argc, char** argv)
       double throughputBps = (g_rxBytes * 8.0) / simDuration;
       std::cout << "throughput:       " << throughputBps << std::endl;
       std::cout << "throughput:       " << std::setw (20) << std::fixed << throughputBps << " bps" << std::endl;
-      std::cout << "phy rate  :       "   << std::setw (20) << std::fixed << phyRate*1.0 << " bps" << std::endl;
-      double rxPowerW = txPowerW / (std::pow (10.0, lossDb/10.0));
-      double capacity = 20e6*log2 (1.0 + (rxPowerW/20.0e6)/noisePsdValue);
+      std::cout << "phy rate  :       "   << std::setw (20) << std::fixed << phyRate * 1.0 << " bps" << std::endl;
+      double rxPowerW = txPowerW / (std::pow (10.0, lossDb / 10.0));
+      double capacity = 20e6 * log2 (1.0 + (rxPowerW / 20.0e6) / noisePsdValue);
       std::cout << "shannon capacity: "   << std::setw (20) << std::fixed << capacity <<  " bps" << std::endl;
 
     }

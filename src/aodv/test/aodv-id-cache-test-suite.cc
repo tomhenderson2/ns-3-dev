@@ -48,8 +48,7 @@ class IdCacheTest : public TestCase
 public:
   IdCacheTest () : TestCase ("Id Cache"),
                    cache (Seconds (10))
-  {
-  }
+  {}
   virtual void DoRun ();
 
 private:

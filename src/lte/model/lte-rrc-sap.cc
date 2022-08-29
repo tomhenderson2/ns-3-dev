@@ -23,8 +23,7 @@
 namespace ns3 {
 
 LteRrcSap::~LteRrcSap ()
-{
-}
+{}
 
 LteRrcSap::ReportConfigEutra::ReportConfigEutra ()
 {

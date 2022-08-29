@@ -56,8 +56,7 @@ Bug772ChainTest::Bug772ChainTest (const char * const prefix, const char * const 
     m_step (120),
     m_port (9),
     m_receivedPackets (0)
-{
-}
+{}
 
 Bug772ChainTest::~Bug772ChainTest ()
 {

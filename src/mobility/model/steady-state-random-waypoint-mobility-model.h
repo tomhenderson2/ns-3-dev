@@ -61,8 +61,10 @@ public:
    */
   static TypeId GetTypeId (void);
   SteadyStateRandomWaypointMobilityModel ();
+
 protected:
   virtual void DoInitialize (void);
+
 private:
   /**
    * Configure random variables based on attributes; calculate the steady

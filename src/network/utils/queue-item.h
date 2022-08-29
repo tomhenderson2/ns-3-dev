@@ -79,9 +79,9 @@ public:
    * \brief 1-byte fields of the packet whose value can be retrieved, if present
    */
   enum Uint8Values
-    {
-      IP_DSFIELD
-    };
+  {
+    IP_DSFIELD
+  };
 
   /**
    * \brief Retrieve the value of a given field from the packet, if present
@@ -130,7 +130,8 @@ std::ostream& operator<< (std::ostream& os, const QueueItem &item);
  * to additionally store the destination MAC address, the
  * L3 protocol number and the transmission queue index,
  */
-class QueueDiscItem : public QueueItem {
+class QueueDiscItem : public QueueItem
+{
 public:
   /**
    * \brief Create a queue disc item.

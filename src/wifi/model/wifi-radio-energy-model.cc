@@ -399,20 +399,20 @@ WifiRadioEnergyModel::GetStateA (int state) const
 {
   switch (state)
     {
-    case WifiPhyState::IDLE:
-      return m_idleCurrentA;
-    case WifiPhyState::CCA_BUSY:
-      return m_ccaBusyCurrentA;
-    case WifiPhyState::TX:
-      return m_txCurrentA;
-    case WifiPhyState::RX:
-      return m_rxCurrentA;
-    case WifiPhyState::SWITCHING:
-      return m_switchingCurrentA;
-    case WifiPhyState::SLEEP:
-      return m_sleepCurrentA;
-    case WifiPhyState::OFF:
-      return 0.0;
+      case WifiPhyState::IDLE:
+        return m_idleCurrentA;
+      case WifiPhyState::CCA_BUSY:
+        return m_ccaBusyCurrentA;
+      case WifiPhyState::TX:
+        return m_txCurrentA;
+      case WifiPhyState::RX:
+        return m_rxCurrentA;
+      case WifiPhyState::SWITCHING:
+        return m_switchingCurrentA;
+      case WifiPhyState::SLEEP:
+        return m_sleepCurrentA;
+      case WifiPhyState::OFF:
+        return 0.0;
     }
   NS_FATAL_ERROR ("WifiRadioEnergyModel: undefined radio state " << state);
 }
@@ -431,27 +431,27 @@ WifiRadioEnergyModel::SetWifiRadioState (const WifiPhyState state)
   std::string stateName;
   switch (state)
     {
-    case WifiPhyState::IDLE:
-      stateName = "IDLE";
-      break;
-    case WifiPhyState::CCA_BUSY:
-      stateName = "CCA_BUSY";
-      break;
-    case WifiPhyState::TX:
-      stateName = "TX";
-      break;
-    case WifiPhyState::RX:
-      stateName = "RX";
-      break;
-    case WifiPhyState::SWITCHING:
-      stateName = "SWITCHING";
-      break;
-    case WifiPhyState::SLEEP:
-      stateName = "SLEEP";
-      break;
-    case WifiPhyState::OFF:
-      stateName = "OFF";
-      break;
+      case WifiPhyState::IDLE:
+        stateName = "IDLE";
+        break;
+      case WifiPhyState::CCA_BUSY:
+        stateName = "CCA_BUSY";
+        break;
+      case WifiPhyState::TX:
+        stateName = "TX";
+        break;
+      case WifiPhyState::RX:
+        stateName = "RX";
+        break;
+      case WifiPhyState::SWITCHING:
+        stateName = "SWITCHING";
+        break;
+      case WifiPhyState::SLEEP:
+        stateName = "SLEEP";
+        break;
+      case WifiPhyState::OFF:
+        stateName = "OFF";
+        break;
     }
   NS_LOG_DEBUG ("WifiRadioEnergyModel:Switching to state: " << stateName <<
                 " at time = " << Simulator::Now ());

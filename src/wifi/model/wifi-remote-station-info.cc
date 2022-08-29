@@ -27,12 +27,10 @@ WifiRemoteStationInfo::WifiRemoteStationInfo ()
   : m_memoryTime (Seconds (1.0)),
     m_lastUpdate (Seconds (0.0)),
     m_failAvg (0.0)
-{
-}
+{}
 
 WifiRemoteStationInfo::~WifiRemoteStationInfo ()
-{
-}
+{}
 
 double
 WifiRemoteStationInfo::CalculateAveragingCoefficient ()

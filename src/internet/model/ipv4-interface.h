@@ -60,7 +60,7 @@ public:
   static TypeId GetTypeId (void);
 
   Ipv4Interface ();
-  virtual ~Ipv4Interface();
+  virtual ~Ipv4Interface ();
 
   // Delete copy constructor and assignment operator to avoid misuse
   Ipv4Interface (const Ipv4Interface &) = delete;

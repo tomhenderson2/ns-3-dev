@@ -28,7 +28,7 @@
 #include <map>
 
 namespace ns3 {
-  class LteUeCcmRrcSapProvider;
+class LteUeCcmRrcSapProvider;
 
 /**
  * \brief Component carrier manager implementation which simply does nothing.

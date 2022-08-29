@@ -89,7 +89,7 @@ private:
  */
 class LteDownlinkCtrlSinrTestCase : public TestCase
 {
-  public:
+public:
   /**
    * Constructor
    *
@@ -97,8 +97,8 @@ class LteDownlinkCtrlSinrTestCase : public TestCase
    * \param sinr the SINR
    * \param name the name of the test
    */
-    LteDownlinkCtrlSinrTestCase (Ptr<SpectrumValue> sv, Ptr<SpectrumValue> sinr, std::string name);
-    virtual ~LteDownlinkCtrlSinrTestCase ();
+  LteDownlinkCtrlSinrTestCase (Ptr<SpectrumValue> sv, Ptr<SpectrumValue> sinr, std::string name);
+  virtual ~LteDownlinkCtrlSinrTestCase ();
 
 private:
   virtual void DoRun (void);

@@ -104,6 +104,7 @@ protected:
    * position changes to notify course change listeners.
    */
   void NotifyCourseChange (void) const;
+
 private:
   /**
    * \return the current position.

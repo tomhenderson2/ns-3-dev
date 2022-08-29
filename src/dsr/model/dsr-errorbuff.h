@@ -63,8 +63,7 @@ public:
       m_nextHop (n),
       m_expire (exp + Simulator::Now ()),
       m_protocol (p)
-  {
-  }
+  {}
   /**
    * Compare send buffer entries
    * \param o another DsrErrorBuffEntry
@@ -200,8 +199,7 @@ public:
    * Default constructor
    */
   DsrErrorBuffer ()
-  {
-  }
+  {}
   /**
    * Push entry in queue, if there is no entry with the same packet and destination address in queue.
    *

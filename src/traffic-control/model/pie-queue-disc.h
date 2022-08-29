@@ -107,7 +107,7 @@ protected:
   virtual void DoDispose (void);
 
 private:
-  friend class::PieQueueDiscTestCase;         // Test code
+  friend class ::PieQueueDiscTestCase;         // Test code
   virtual bool DoEnqueue (Ptr<QueueDiscItem> item);
   virtual Ptr<QueueDiscItem> DoDequeue (void);
   virtual bool CheckConfig (void);
@@ -133,7 +133,7 @@ private:
   void CalculateP ();
 
 
-  static const uint64_t DQCOUNT_INVALID = std::numeric_limits<uint64_t>::max();  //!< Invalid dqCount value
+  static const uint64_t DQCOUNT_INVALID = std::numeric_limits<uint64_t>::max ();  //!< Invalid dqCount value
 
   // ** Variables supplied by user
   Time m_sUpdate;                               //!< Start time of the update timer
@@ -170,7 +170,7 @@ private:
   bool m_active;                                //!< Indicates whether PIE is in active state or not
 };
 
-};   // namespace ns3
+}    // namespace ns3
 
 #endif
 

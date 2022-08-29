@@ -116,7 +116,6 @@ public:
    */
   virtual bool operator== (const WifiInformationElementVector & a) const;
 
-
 protected:
   /**
    * typedef for a vector of WifiInformationElements.

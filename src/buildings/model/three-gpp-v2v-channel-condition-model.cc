@@ -168,7 +168,7 @@ ThreeGppV2vHighwayChannelConditionModel::ComputePnlos (Ptr<const MobilityModel> 
 
 Ptr<ChannelCondition>
 ThreeGppV2vHighwayChannelConditionModel::GetChCondAndFixCallback (Ptr<const MobilityModel> a,
-                                                                   Ptr<const MobilityModel> b)
+                                                                  Ptr<const MobilityModel> b)
 {
   Ptr<ChannelCondition> cond;
   if (BuildingList::Begin () != BuildingList::End ())
@@ -188,7 +188,7 @@ ThreeGppV2vHighwayChannelConditionModel::GetChCondAndFixCallback (Ptr<const Mobi
 
 Ptr<ChannelCondition>
 ThreeGppV2vHighwayChannelConditionModel::GetChCondWithBuildings (Ptr<const MobilityModel> a,
-                                                                  Ptr<const MobilityModel> b) const
+                                                                 Ptr<const MobilityModel> b) const
 {
   Ptr<ChannelCondition> cond = m_buildingsCcm->GetChannelCondition (a, b);
   return cond;
@@ -196,7 +196,7 @@ ThreeGppV2vHighwayChannelConditionModel::GetChCondWithBuildings (Ptr<const Mobil
 
 Ptr<ChannelCondition>
 ThreeGppV2vHighwayChannelConditionModel::GetChCondWithNoBuildings (Ptr<const MobilityModel> a,
-                                                                    Ptr<const MobilityModel> b) const
+                                                                   Ptr<const MobilityModel> b) const
 {
   Ptr<ChannelCondition> cond = CreateObject<ChannelCondition> ();
   cond->SetO2iCondition (ChannelCondition::O2iConditionValue::O2O);

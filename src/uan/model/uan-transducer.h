@@ -45,8 +45,7 @@ public:
 
   /** Default constructor. */
   UanPacketArrival ()
-  {
-  }
+  {}
 
   /**
    * Constructor.
@@ -63,11 +62,10 @@ public:
       m_txMode (txMode),
       m_pdp (pdp),
       m_arrTime (arrTime)
-  {
-  }
+  {}
 
   /** Destructor */
-  ~UanPacketArrival()
+  ~UanPacketArrival ()
   {
     m_packet = 0;
   }
@@ -117,6 +115,7 @@ public:
   {
     return m_pdp;
   }
+
 private:
   Ptr<Packet> m_packet;  //!< The arrived packet.
   double m_rxPowerDb;    //!< The received power, in dB.
@@ -145,7 +144,8 @@ public:
   static TypeId GetTypeId (void);
 
   /** Transducer state. */
-  enum State {
+  enum State
+  {
     TX,  //!< Transmitting.
     RX   //!< Receiving.
   };

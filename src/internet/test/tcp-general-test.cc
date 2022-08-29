@@ -225,9 +225,9 @@ TcpGeneralTest::DoRun (void)
   m_senderSocket->TraceConnectWithoutContext ("HighestSequence",
                                               MakeCallback (&TcpGeneralTest::HighestTxSeqTrace, this));
   m_senderSocket->m_rateOps->TraceConnectWithoutContext ("TcpRateUpdated",
-                                              MakeCallback (&TcpGeneralTest::RateUpdatedTrace, this));
+                                                         MakeCallback (&TcpGeneralTest::RateUpdatedTrace, this));
   m_senderSocket->m_rateOps->TraceConnectWithoutContext ("TcpRateSampleUpdated",
-                                              MakeCallback (&TcpGeneralTest::RateSampleUpdatedTrace, this));
+                                                         MakeCallback (&TcpGeneralTest::RateSampleUpdatedTrace, this));
 
 
   m_remoteAddr = InetSocketAddress (serverAddress, 4477);
@@ -882,9 +882,9 @@ TcpGeneralTest::GetRxBuffer (SocketWho who)
     }
 }
 
- Ptr<TcpTxBuffer>
- TcpGeneralTest::GetTxBuffer (SocketWho who)
- {
+Ptr<TcpTxBuffer>
+TcpGeneralTest::GetTxBuffer (SocketWho who)
+{
   if (who == SENDER)
     {
       return DynamicCast<TcpSocketMsgBase> (m_senderSocket)->m_txBuffer;
@@ -897,7 +897,7 @@ TcpGeneralTest::GetRxBuffer (SocketWho who)
     {
       NS_FATAL_ERROR ("Not defined");
     }
- }
+}
 
 
 void
@@ -973,7 +973,7 @@ TcpGeneralTest::SetUseEcn (SocketWho who, TcpSocketState::UseEcn_t useEcn)
     {
       m_senderSocket->SetUseEcn (useEcn);
     }
-   else if (who == RECEIVER)
+  else if (who == RECEIVER)
     {
       m_receiverSocket->SetUseEcn (useEcn);
     }

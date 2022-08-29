@@ -25,8 +25,7 @@ namespace ns3 {
 DsssParameterSet::DsssParameterSet ()
   : m_currentChannel (0),
     m_dsssSupported (0)
-{
-}
+{}
 
 WifiInformationElementId
 DsssParameterSet::ElementId () const

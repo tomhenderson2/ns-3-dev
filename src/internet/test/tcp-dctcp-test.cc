@@ -75,8 +75,7 @@ TcpDctcpCodePointsTest::TcpDctcpCodePointsTest (uint8_t testCase, const std::str
     m_receiverSent (0),
     m_senderReceived (0),
     m_testCase (testCase)
-{
-}
+{}
 
 void
 TcpDctcpCodePointsTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
@@ -212,14 +211,14 @@ public:
    */
   TcpDctcpCongestedRouter (const TcpDctcpCongestedRouter &other)
     : TcpSocketMsgBase (other)
-  {
-  }
+  {}
 
   /**
    * Set the test case type
    * \param testCase test case type
    */
   void SetTestCase (uint8_t testCase);
+
 protected:
   virtual uint32_t SendDataPacket (SequenceNumber32 seq, uint32_t maxSize, bool withAck);
   virtual void ReTxTimeout ();
@@ -484,9 +483,9 @@ TcpDctcpCodePointsTest::CreateSenderSocket (Ptr<Node> node)
   else if (m_testCase == 3)
     {
       Ptr<TcpDctcpCongestedRouter> socket = DynamicCast<TcpDctcpCongestedRouter> (
-          CreateSocket (node,
-                        TcpDctcpCongestedRouter::GetTypeId (),
-                        TcpDctcp::GetTypeId ()));
+        CreateSocket (node,
+                      TcpDctcpCongestedRouter::GetTypeId (),
+                      TcpDctcp::GetTypeId ()));
       socket->SetTestCase (m_testCase);
       return socket;
     }
@@ -531,8 +530,8 @@ public:
    * \param name Name of the test
    */
   TcpDctcpToLinuxReno (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh,
-                     uint32_t segmentsAcked, SequenceNumber32 highTxMark,
-                     SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name);
+                       uint32_t segmentsAcked, SequenceNumber32 highTxMark,
+                       SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name);
 
 private:
   virtual void DoRun (void);
@@ -551,8 +550,8 @@ private:
 };
 
 TcpDctcpToLinuxReno::TcpDctcpToLinuxReno (uint32_t cWnd, uint32_t segmentSize, uint32_t ssThresh,
-                                      uint32_t segmentsAcked, SequenceNumber32 highTxMark,
-                                      SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name)
+                                          uint32_t segmentsAcked, SequenceNumber32 highTxMark,
+                                          SequenceNumber32 lastAckedSeq, Time rtt, const std::string &name)
   : TestCase (name),
     m_cWnd (cWnd),
     m_segmentSize (segmentSize),
@@ -561,8 +560,7 @@ TcpDctcpToLinuxReno::TcpDctcpToLinuxReno (uint32_t cWnd, uint32_t segmentSize, u
     m_rtt (rtt),
     m_highTxMark (highTxMark),
     m_lastAckedSeq (lastAckedSeq)
-{
-}
+{}
 
 void
 TcpDctcpToLinuxReno::DoRun ()

@@ -40,7 +40,7 @@ LteTestRrc::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::LteTestRrc")
     .SetParent<Object> ()
     .AddConstructor<LteTestRrc> ()
-    ;
+  ;
 
   return tid;
 }
@@ -262,7 +262,7 @@ LteTestPdcp::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::LteTestPdcp")
     .SetParent<Object> ()
     .AddConstructor<LteTestPdcp> ()
-    ;
+  ;
 
   return tid;
 }
@@ -362,7 +362,7 @@ LteTestMac::GetTypeId (void)
   static TypeId tid = TypeId ("ns3::LteTestMac")
     .SetParent<Object> ()
     .AddConstructor<LteTestMac> ()
-    ;
+  ;
 
   return tid;
 }
@@ -502,12 +502,12 @@ LteTestMac::SendTxOpportunity (Time time, uint32_t bytes)
     }
 
   if (m_txOpportunityMode == RANDOM_MODE)
-  {
-    if (m_txOppTime != Seconds (0))
     {
-      Simulator::Schedule (m_txOppTime, &LteTestMac::SendTxOpportunity, this, m_txOppTime, m_txOppSize);
+      if (m_txOppTime != Seconds (0))
+        {
+          Simulator::Schedule (m_txOppTime, &LteTestMac::SendTxOpportunity, this, m_txOppTime, m_txOppSize);
+        }
     }
-  }
 }
 
 void
@@ -727,21 +727,15 @@ EpcTestRrc::GetS1SapUser ()
 
 void
 EpcTestRrc::DoInitialContextSetupRequest (EpcEnbS1SapUser::InitialContextSetupRequestParameters request)
-{
-
-}
+{}
 
 void
 EpcTestRrc::DoDataRadioBearerSetupRequest (EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters request)
-{
-
-}
+{}
 
 void
 EpcTestRrc::DoPathSwitchRequestAcknowledge (EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters params)
-{
-
-}
+{}
 
 
 } // namespace ns3

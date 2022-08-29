@@ -71,8 +71,7 @@ Experiment::Experiment ()
     m_gnudatfile ("uan-cw-example.gpl"),
     m_asciitracefile ("uan-cw-example.asc"),
     m_bhCfgFile ("uan-apps/dat/default.cfg")
-{
-}
+{}
 
 void
 Experiment::ResetData ()
@@ -88,7 +87,7 @@ Experiment::IncrementCw (uint32_t cw)
   NS_ASSERT (m_throughputs.size () == m_avgs);
 
   double avgThroughput = 0.0;
-  for (uint32_t i=0; i<m_avgs; i++)
+  for (uint32_t i = 0; i < m_avgs; i++)
     {
       avgThroughput += m_throughputs[i];
     }
@@ -166,7 +165,7 @@ Experiment::Run (UanHelper &uan)
         double x = urv->GetValue (0, m_boundary);
         double y = urv->GetValue (0, m_boundary);
         double newr = std::sqrt ((x - m_boundary / 2.0) * (x - m_boundary / 2.0)
-                            + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
+                                 + (y - m_boundary / 2.0) * (y - m_boundary / 2.0));
         rsum += newr;
         minr = std::min (minr, newr);
         pos->Add (Vector (x, y, m_depth));
@@ -239,20 +238,20 @@ Experiment::Run (UanHelper &uan)
     pos = 0;
     channel = 0;
     prop = 0;
-    for (uint32_t i=0; i < nc.GetN (); i++)
+    for (uint32_t i = 0; i < nc.GetN (); i++)
       {
         nc.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sink.GetN (); i++)
+    for (uint32_t i = 0; i < sink.GetN (); i++)
       {
         sink.Get (i) = 0;
       }
 
-    for (uint32_t i=0; i < devices.GetN (); i++)
+    for (uint32_t i = 0; i < devices.GetN (); i++)
       {
         devices.Get (i) = 0;
       }
-    for (uint32_t i=0; i < sinkdev.GetN (); i++)
+    for (uint32_t i = 0; i < sinkdev.GetN (); i++)
       {
         sinkdev.Get (i) = 0;
       }

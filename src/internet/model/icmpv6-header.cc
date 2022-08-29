@@ -422,12 +422,12 @@ void Icmpv6NA::Serialize (Buffer::Iterator start) const
 
   if (m_flagS)
     {
-      reserved |= (uint32_t)(1<< 30);
+      reserved |= (uint32_t)(1 << 30);
     }
 
   if (m_flagO)
     {
-      reserved |= (uint32_t)(1<< 29);
+      reserved |= (uint32_t)(1 << 29);
     }
 
   i.WriteHtonU32 (reserved);
@@ -638,17 +638,17 @@ void Icmpv6RA::Serialize (Buffer::Iterator start) const
 
   if (m_flagM)
     {
-      flags |= (uint8_t)(1<< 7);
+      flags |= (uint8_t)(1 << 7);
     }
 
   if (m_flagO)
     {
-      flags |= (uint8_t)(1<< 6);
+      flags |= (uint8_t)(1 << 6);
     }
 
   if (m_flagH)
     {
-      flags |= (uint8_t)(1<< 5);
+      flags |= (uint8_t)(1 << 5);
     }
   i.WriteU8 (flags);
   i.WriteHtonU16 (GetLifeTime ());
@@ -991,9 +991,9 @@ void Icmpv6Echo::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "( type = " << (GetType () == 128 ? "128 (Request)" : "129 (Reply)") <<
-  " Id = " << (uint32_t)GetId () <<
-  " SeqNo = " << (uint32_t)GetSeq () <<
-  " checksum = "  << (uint32_t)GetChecksum () << ")";
+    " Id = " << (uint32_t)GetId () <<
+    " SeqNo = " << (uint32_t)GetSeq () <<
+    " checksum = "  << (uint32_t)GetChecksum () << ")";
 }
 
 uint32_t Icmpv6Echo::GetSerializedSize () const
@@ -1507,7 +1507,7 @@ void Icmpv6OptionHeader::Print (std::ostream& os) const
 uint32_t Icmpv6OptionHeader::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
-  return m_len*8;
+  return m_len * 8;
 }
 
 uint32_t Icmpv6OptionHeader::Deserialize (Buffer::Iterator start)
@@ -1831,7 +1831,7 @@ Icmpv6OptionLinkLayerAddress::Icmpv6OptionLinkLayerAddress (bool source, Address
   uint8_t len = (2 + m_addr.GetLength ()) / 8;
   if ( (2 + m_addr.GetLength ()) % 8 )
     {
-      len ++;
+      len++;
     }
   SetLength (len);
 }
@@ -1862,7 +1862,7 @@ void Icmpv6OptionLinkLayerAddress::Print (std::ostream& os) const
 uint32_t Icmpv6OptionLinkLayerAddress::GetSerializedSize () const
 {
   NS_LOG_FUNCTION (this);
-  uint8_t nb = GetLength() * 8;
+  uint8_t nb = GetLength () * 8;
   return nb;
 }
 
@@ -1877,8 +1877,8 @@ void Icmpv6OptionLinkLayerAddress::Serialize (Buffer::Iterator start) const
   m_addr.CopyTo (mac);
   i.Write (mac, m_addr.GetLength ());
 
-  uint8_t len = GetLength ()*8 - (2 + m_addr.GetLength ());
-  for (uint8_t nb = 0; nb<len; nb++)
+  uint8_t len = GetLength () * 8 - (2 + m_addr.GetLength ());
+  for (uint8_t nb = 0; nb < len; nb++)
     {
       i.WriteU8 (0);
     }

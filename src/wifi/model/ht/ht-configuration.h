@@ -86,7 +86,6 @@ public:
    */
   bool Get40MHzOperationSupported (void) const;
 
-
 private:
   bool m_sgiSupported;        ///< flag whether short guard interval is supported
   bool m_ldpcSupported;       ///< flag whether LDPC coding is supported

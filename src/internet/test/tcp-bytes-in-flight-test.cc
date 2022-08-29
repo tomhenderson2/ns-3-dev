@@ -125,8 +125,7 @@ TcpBytesInFlightTest::TcpBytesInFlightTest (const std::string &desc,
     m_lastAckRecv (1),
     m_greatestSeqSent (0),
     m_toDrop (toDrop)
-{
-}
+{}
 
 void
 TcpBytesInFlightTest::ConfigureEnvironment ()
@@ -178,8 +177,7 @@ void
 TcpBytesInFlightTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
 {
   if (who == RECEIVER)
-    {
-    }
+    {}
   else if (who == SENDER)
     {
       if (h.GetAckNumber () > m_lastAckRecv)

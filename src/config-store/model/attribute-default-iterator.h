@@ -41,6 +41,7 @@ public:
    * EndVisitTypeId is called.
    */
   void Iterate (void);
+
 private:
   /**
    * \brief Begin the analysis of a TypeId

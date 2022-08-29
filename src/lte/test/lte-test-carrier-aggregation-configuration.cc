@@ -91,9 +91,9 @@ public:
    */
   CarrierAggregationConfigTestCase (uint32_t numberOfNodes, uint16_t numberOfComponentCarriers, std::vector<ConfigToCheck> configToCheck, Time simulationDuration)
     : TestCase (BuildNameString (numberOfNodes, numberOfComponentCarriers, configToCheck, simulationDuration)),
-      m_numberOfNodes(numberOfNodes),
-      m_numberOfComponentCarriers(numberOfComponentCarriers),
-      m_configToCheck(configToCheck),
+      m_numberOfNodes (numberOfNodes),
+      m_numberOfComponentCarriers (numberOfComponentCarriers),
+      m_configToCheck (configToCheck),
       m_simulationDuration (simulationDuration)
   {
     m_connectionCounter = 0.0;
@@ -165,37 +165,37 @@ CarrierAggregationConfigTestCase::EquallySpacedCcs ()
           // Make sure we stay within the same band.
           if (LteSpectrumValueHelper::GetUplinkCarrierBand (ulEarfcn) !=
               LteSpectrumValueHelper::GetUplinkCarrierBand (it.m_ulEarfcn)
-           || LteSpectrumValueHelper::GetDownlinkCarrierBand (dlEarfcn) !=
+              || LteSpectrumValueHelper::GetDownlinkCarrierBand (dlEarfcn) !=
               LteSpectrumValueHelper::GetDownlinkCarrierBand (it.m_dlEarfcn))
             {
               NS_FATAL_ERROR ("Band is not wide enough to allocate " << m_numberOfComponentCarriers << " CCs");
             }
 
-      ConfigToCheck cc;
-      cc.m_dlBandwidth = it.m_dlBandwidth;
-      cc.m_dlEarfcn = dlEarfcn;
-      cc.m_ulBandwidth = it.m_ulBandwidth;
-      cc.m_ulEarfcn = ulEarfcn;
+          ConfigToCheck cc;
+          cc.m_dlBandwidth = it.m_dlBandwidth;
+          cc.m_dlEarfcn = dlEarfcn;
+          cc.m_ulBandwidth = it.m_ulBandwidth;
+          cc.m_ulEarfcn = ulEarfcn;
 
-      ccmap.insert (std::pair<uint16_t, ConfigToCheck> (i, cc));
+          ccmap.insert (std::pair<uint16_t, ConfigToCheck> (i, cc));
 
-      NS_LOG_INFO ("UL BW: " << it.m_ulBandwidth <<
-                   ", DL BW: " << it.m_dlBandwidth <<
-                   ", UL Earfcn: " << ulEarfcn <<
-                   ", DL Earfcn: " << dlEarfcn);
+          NS_LOG_INFO ("UL BW: " << it.m_ulBandwidth <<
+                       ", DL BW: " << it.m_dlBandwidth <<
+                       ", UL Earfcn: " << ulEarfcn <<
+                       ", DL Earfcn: " << dlEarfcn);
 
-      // The spacing between the center frequencies of two contiguous CCs should be multiple of 300 kHz.
-      // Round spacing up to 300 kHz.
-      uint32_t frequencyShift = 300 * (1 + (maxBandwidthKhz - 1) / 300);
+          // The spacing between the center frequencies of two contiguous CCs should be multiple of 300 kHz.
+          // Round spacing up to 300 kHz.
+          uint32_t frequencyShift = 300 * (1 + (maxBandwidthKhz - 1) / 300);
 
-      // Unit of EARFCN corresponds to 100kHz.
-      uint32_t earfcnShift = frequencyShift / 100;
-      ulEarfcn += earfcnShift;
-      dlEarfcn += earfcnShift;
+          // Unit of EARFCN corresponds to 100kHz.
+          uint32_t earfcnShift = frequencyShift / 100;
+          ulEarfcn += earfcnShift;
+          dlEarfcn += earfcnShift;
+        }
+
+      configToCheckContainer.push_back (ccmap);
     }
-
-    configToCheckContainer.push_back (ccmap);
-  }
 
   return configToCheckContainer;
 }
@@ -215,13 +215,13 @@ CarrierAggregationConfigTestCase::Evaluate (std::string context, Ptr<LteUeRrc> u
 
   if (cellId == 1)
     {
-      configToCheckMap = m_configToCheckContainer[cellId-1];
+      configToCheckMap = m_configToCheckContainer[cellId - 1];
     }
   else
     {
-      uint16_t n1 = std::max(cellId, m_numberOfComponentCarriers);
-      uint16_t n2 = std::min(cellId, m_numberOfComponentCarriers);
-      configToCheckMap = m_configToCheckContainer[n1-n2];
+      uint16_t n1 = std::max (cellId, m_numberOfComponentCarriers);
+      uint16_t n2 = std::min (cellId, m_numberOfComponentCarriers);
+      configToCheckMap = m_configToCheckContainer[n1 - n2];
     }
 
   NS_LOG_INFO ("PCarrier - UL BW: " << static_cast<uint16_t> (ueRrc->GetUlBandwidth ()) <<
@@ -231,7 +231,7 @@ CarrierAggregationConfigTestCase::Evaluate (std::string context, Ptr<LteUeRrc> u
 
   for (auto scell: sCellToAddModList)
     {
-      NS_LOG_INFO ("SCarrier - UL BW: " << static_cast<uint16_t> (scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulBandwidth)<<
+      NS_LOG_INFO ("SCarrier - UL BW: " << static_cast<uint16_t> (scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulBandwidth) <<
                    ", DL BW: " << static_cast<uint16_t> (scell.radioResourceConfigCommonSCell.nonUlConfiguration.dlBandwidth) <<
                    ", UL Earfcn: " << scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulCarrierFreq <<
                    ", DL Earfcn: " << scell.cellIdentification.dlCarrierFreq);
@@ -327,12 +327,12 @@ CarrierAggregationConfigTestCase::DoRun ()
   m_configToCheckContainer = EquallySpacedCcs ();
 
   // Attach a UE to an eNB
-  for(uint32_t k = 0; k < m_numberOfNodes; ++k)
+  for (uint32_t k = 0; k < m_numberOfNodes; ++k)
     {
       lteHelper->Attach (ueDevs.Get (k), enbDevs.Get (k));
     }
 
-   // Activate a data radio bearer
+  // Activate a data radio bearer
   enum EpsBearer::Qci q = EpsBearer::GBR_CONV_VOICE;
   EpsBearer bearer (q);
   lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
@@ -373,7 +373,7 @@ CarrierAggregationConfigTestSuite::CarrierAggregationConfigTestSuite ()
   configToCheckTest1.m_dlBandwidth = 50;
   configToCheckTest1.m_ulBandwidth = 50;
   configToCheckTest1.m_dlEarfcn = 300;
-  configToCheckTest1.m_ulEarfcn = 300+18000;
+  configToCheckTest1.m_ulEarfcn = 300 + 18000;
   configToCheck.push_back (configToCheckTest1);
   uint32_t numberOfNodes = 1;
   uint16_t numberOfComponentCarriers = 2;
@@ -390,14 +390,14 @@ CarrierAggregationConfigTestSuite::CarrierAggregationConfigTestSuite ()
   configToCheckTest1.m_dlBandwidth = 25;
   configToCheckTest1.m_ulBandwidth = 25;
   configToCheckTest1.m_dlEarfcn = 300;
-  configToCheckTest1.m_ulEarfcn = 300+18000;
+  configToCheckTest1.m_ulEarfcn = 300 + 18000;
   configToCheck.push_back (configToCheckTest1);
 
   ConfigToCheck configToCheckTest2;
   configToCheckTest2.m_dlBandwidth = 25;
   configToCheckTest2.m_ulBandwidth = 25;
   configToCheckTest2.m_dlEarfcn = 502;
-  configToCheckTest2.m_ulEarfcn = 502+18000;
+  configToCheckTest2.m_ulEarfcn = 502 + 18000;
   configToCheck.push_back (configToCheckTest2);
   numberOfNodes = 2;
   simulationDuration = Seconds (2);

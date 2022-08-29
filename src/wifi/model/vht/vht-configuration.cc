@@ -64,10 +64,10 @@ VhtConfiguration::GetTypeId (void)
                                                                              &VhtConfiguration::GetSecondaryCcaSensitivityThresholds),
                    MakeTupleChecker<DoubleValue, DoubleValue, DoubleValue>
                      (MakeDoubleChecker<double> (),
-                      MakeDoubleChecker<double> (),
-                      MakeDoubleChecker<double> ()))
-    ;
-    return tid;
+                     MakeDoubleChecker<double> (),
+                     MakeDoubleChecker<double> ()))
+  ;
+  return tid;
 }
 
 void

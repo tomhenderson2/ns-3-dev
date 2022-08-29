@@ -214,7 +214,7 @@ main (int argc, char *argv[])
   nixRouting.PrintRoutingTableAllAt (Seconds (4), routingStream);
   // Assign address5 addresses to n2 and n3.
   // n2 gets 10.2.3.1 and n3 gets 10.2.3.2 on the same interface.
-  Simulator::Schedule(Seconds (5), &Ipv4AddressHelper::Assign, &address5, devices34);
+  Simulator::Schedule (Seconds (5), &Ipv4AddressHelper::Assign, &address5, devices34);
 
   // Trace routing tables.
   // Notice that NixCache and Ipv4RouteCache becomes empty for each node.

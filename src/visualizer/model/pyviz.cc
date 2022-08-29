@@ -46,11 +46,11 @@ PathSplit (std::string str)
   size_t cutAt;
   while ((cutAt = str.find_first_of ('/')) != str.npos)
     {
-      if(cutAt > 0)
+      if (cutAt > 0)
         {
           results.push_back (str.substr (0,cutAt));
         }
-      str = str.substr (cutAt+1);
+      str = str.substr (cutAt + 1);
     }
   if (str.length () > 0)
     {
@@ -123,8 +123,7 @@ PyVizPacketTag::Print (std::ostream &os) const
 }
 PyVizPacketTag::PyVizPacketTag ()
   : Tag ()
-{
-}
+{}
 
 
 
@@ -208,7 +207,7 @@ PyViz::RegisterWifiLikeDevice (std::string const &deviceTypeName)
   Config::Connect (sstream.str (), MakeCallback (&PyViz::TraceNetDevTxWifi, this));
 
   sstream.str ("");
-  sstream <<"/NodeList/*/DeviceList/*/$" << deviceTypeName << "/Rx";
+  sstream << "/NodeList/*/DeviceList/*/$" << deviceTypeName << "/Rx";
   Config::Connect (sstream.str (), MakeCallback (&PyViz::TraceNetDevRxWifi, this));
 }
 
@@ -255,7 +254,7 @@ void PyViz::DoPause (std::string const &message)
   m_pauseMessages.push_back (message);
   m_stop = true;
   NS_LOG_LOGIC (Simulator::Now ().As (Time::S) << ": Have "
-                                                << g_visualizer->m_pauseMessages.size () << " pause messages");
+                                               << g_visualizer->m_pauseMessages.size () << " pause messages");
 }
 
 void PyViz::Pause (std::string const &message)
@@ -268,7 +267,7 @@ std::vector<std::string>
 PyViz::GetPauseMessages () const
 {
   NS_LOG_LOGIC (Simulator::Now ().As (Time::S) << ": GetPauseMessages: have "
-                                                << g_visualizer->m_pauseMessages.size () << " pause messages");
+                                               << g_visualizer->m_pauseMessages.size () << " pause messages");
   return m_pauseMessages;
 }
 
@@ -377,9 +376,9 @@ bool PyViz::TransmissionSampleKey::operator < (PyViz::TransmissionSampleKey cons
 
 bool PyViz::TransmissionSampleKey::operator == (PyViz::TransmissionSampleKey const &other) const
 {
-  bool retval = (transmitter == other.transmitter) &&
-    (receiver == other.receiver) &&
-    (channel == other.channel);
+  bool retval = (transmitter == other.transmitter)
+    && (receiver == other.receiver)
+    && (channel == other.channel);
   return retval;
 }
 
@@ -420,49 +419,49 @@ bool PyViz::FilterPacket (Ptr<const Packet> packet, const PacketCaptureOptions &
 {
   switch (options.mode)
     {
-    case PACKET_CAPTURE_DISABLED:
-      return false;
-
-    case PACKET_CAPTURE_FILTER_HEADERS_OR:
-      {
-        PacketMetadata::ItemIterator metadataIterator = packet->BeginItem ();
-        while (metadataIterator.HasNext ())
-          {
-            PacketMetadata::Item item = metadataIterator.Next ();
-            if (options.headers.find (item.tid) != options.headers.end ())
-              {
-                return true;
-              }
-          }
+      case PACKET_CAPTURE_DISABLED:
         return false;
-      }
 
-    case PACKET_CAPTURE_FILTER_HEADERS_AND:
-      {
-        std::set<TypeId> missingHeaders (options.headers);
-        PacketMetadata::ItemIterator metadataIterator = packet->BeginItem ();
-        while (metadataIterator.HasNext ())
-          {
-            PacketMetadata::Item item = metadataIterator.Next ();
-            std::set<TypeId>::iterator missingIter = missingHeaders.find (item.tid);
-            if (missingIter != missingHeaders.end ())
-              {
-                missingHeaders.erase (missingIter);
-              }
-          }
-        if (missingHeaders.size () == 0)
-          {
-            return true;
-          }
-        else
-          {
-            return false;
-          }
-      }
+      case PACKET_CAPTURE_FILTER_HEADERS_OR:
+        {
+          PacketMetadata::ItemIterator metadataIterator = packet->BeginItem ();
+          while (metadataIterator.HasNext ())
+            {
+              PacketMetadata::Item item = metadataIterator.Next ();
+              if (options.headers.find (item.tid) != options.headers.end ())
+                {
+                  return true;
+                }
+            }
+          return false;
+        }
 
-    default:
-      NS_FATAL_ERROR ("should not be reached");
-      return false;
+      case PACKET_CAPTURE_FILTER_HEADERS_AND:
+        {
+          std::set<TypeId> missingHeaders (options.headers);
+          PacketMetadata::ItemIterator metadataIterator = packet->BeginItem ();
+          while (metadataIterator.HasNext ())
+            {
+              PacketMetadata::Item item = metadataIterator.Next ();
+              std::set<TypeId>::iterator missingIter = missingHeaders.find (item.tid);
+              if (missingIter != missingHeaders.end ())
+                {
+                  missingHeaders.erase (missingIter);
+                }
+            }
+          if (missingHeaders.size () == 0)
+            {
+              return true;
+            }
+          else
+            {
+              return false;
+            }
+        }
+
+      default:
+        NS_FATAL_ERROR ("should not be reached");
+        return false;
     }
 }
 
@@ -727,9 +726,9 @@ PyViz::TraceNetDevRxCommon (std::string const &context, Ptr<const Packet> packet
       for (std::map<TransmissionSampleKey,TransmissionSampleValue>::const_iterator iter
              = m_transmissionSamples.begin (); iter != m_transmissionSamples.end (); iter++)
         {
-          NS_LOG_DEBUG (iter->first.transmitter<<"/"<<iter->first.transmitter->GetId () << ", "
-                                               << iter->first.receiver<<"/"<<iter->first.receiver->GetId ()
-                                               << ", " << iter->first.channel << " => " << iter->second.bytes << " (@ " << &iter->second << ")");
+          NS_LOG_DEBUG (iter->first.transmitter << "/" << iter->first.transmitter->GetId () << ", "
+                                                << iter->first.receiver << "/" << iter->first.receiver->GetId ()
+                                                << ", " << iter->first.channel << " => " << iter->second.bytes << " (@ " << &iter->second << ")");
         }
     }
   NS_LOG_DEBUG ("m_transmissionSamples end.");
@@ -741,8 +740,8 @@ PyViz::TraceNetDevRxCommon (std::string const &context, Ptr<const Packet> packet
   if (iter == m_transmissionSamples.end ())
     {
       TransmissionSampleValue sample = { packet->GetSize () };
-      NS_LOG_DEBUG ("RX: from " << key.transmitter<<"/"<<key.transmitter->GetId () << " to "
-                                << key.receiver<<"/"<<key.receiver->GetId ()
+      NS_LOG_DEBUG ("RX: from " << key.transmitter << "/" << key.transmitter->GetId () << " to "
+                                << key.receiver << "/" << key.receiver->GetId ()
                                 << " channel " << channel << ": " << packet->GetSize ()
                                 << " bytes more. => new sample with " << packet->GetSize () << " bytes.");
       m_transmissionSamples[key] = sample;
@@ -750,8 +749,8 @@ PyViz::TraceNetDevRxCommon (std::string const &context, Ptr<const Packet> packet
   else
     {
       TransmissionSampleValue &sample = iter->second;
-      NS_LOG_DEBUG ("RX: from " << key.transmitter<<"/"<<key.transmitter->GetId () << " to "
-                                << key.receiver<<"/"<<key.receiver->GetId ()
+      NS_LOG_DEBUG ("RX: from " << key.transmitter << "/" << key.transmitter->GetId () << " to "
+                                << key.receiver << "/" << key.receiver->GetId ()
                                 << " channel " << channel << ": " << packet->GetSize ()
                                 << " bytes more. => sample " << &sample << " with bytes " << sample.bytes);
 
@@ -1025,7 +1024,8 @@ private:
    * Clip end bottom function
    * \param line the clip line
    */
-  void ClipEndBottom (Line &line) {
+  void ClipEndBottom (Line &line)
+  {
     line.end.x += line.dx * (m_clipMax.y - line.end.y) / line.dy;
     line.end.y = m_clipMax.y;
   }
@@ -1059,8 +1059,7 @@ public:
    */
   FastClipping (Vector2 clipMin, Vector2 clipMax)
     : m_clipMin (clipMin), m_clipMax (clipMax)
-  {
-  }
+  {}
 
 
   /**
@@ -1073,24 +1072,40 @@ public:
     uint8_t lineCode = 0;
 
     if (line.end.y < m_clipMin.y)
-      lineCode |= 8;
+      {
+        lineCode |= 8;
+      }
     else if (line.end.y > m_clipMax.y)
-      lineCode |= 4;
+      {
+        lineCode |= 4;
+      }
 
     if (line.end.x > m_clipMax.x)
-      lineCode |= 2;
+      {
+        lineCode |= 2;
+      }
     else if (line.end.x < m_clipMin.x)
-      lineCode |= 1;
+      {
+        lineCode |= 1;
+      }
 
     if (line.start.y < m_clipMin.y)
-      lineCode |= 128;
+      {
+        lineCode |= 128;
+      }
     else if (line.start.y > m_clipMax.y)
-      lineCode |= 64;
+      {
+        lineCode |= 64;
+      }
 
     if (line.start.x > m_clipMax.x)
-      lineCode |= 32;
+      {
+        lineCode |= 32;
+      }
     else if (line.start.x < m_clipMin.x)
-      lineCode |= 16;
+      {
+        lineCode |= 16;
+      }
 
     // 9 - 8 - A
     // |   |   |
@@ -1099,371 +1114,501 @@ public:
     // 5 - 4 - 6
     switch (lineCode)
       {
-      // center
-      case 0x00:
-        return true;
+        // center
+        case 0x00:
+          return true;
 
-      case 0x01:
-        ClipEndLeft (line);
-        return true;
-
-      case 0x02:
-        ClipEndRight (line);
-        return true;
-
-      case 0x04:
-        ClipEndBottom (line);
-        return true;
-
-      case 0x05:
-        ClipEndLeft (line);
-        if (line.end.y > m_clipMax.y)
-          ClipEndBottom (line);
-        return true;
-
-      case 0x06:
-        ClipEndRight (line);
-        if (line.end.y > m_clipMax.y)
-          ClipEndBottom (line);
-        return true;
-
-      case 0x08:
-        ClipEndTop (line);
-        return true;
-
-      case 0x09:
-        ClipEndLeft (line);
-        if (line.end.y < m_clipMin.y)
-          ClipEndTop (line);
-        return true;
-
-      case 0x0A:
-        ClipEndRight (line);
-        if (line.end.y < m_clipMin.y)
-          ClipEndTop (line);
-        return true;
-
-      // left
-      case 0x10:
-        ClipStartLeft (line);
-        return true;
-
-      case 0x12:
-        ClipStartLeft (line);
-        ClipEndRight (line);
-        return true;
-
-      case 0x14:
-        ClipStartLeft (line);
-        if (line.start.y > m_clipMax.y)
-          return false;
-        ClipEndBottom (line);
-        return true;
-
-      case 0x16:
-        ClipStartLeft (line);
-        if (line.start.y > m_clipMax.y)
-          return false;
-        ClipEndBottom (line);
-        if (line.end.x > m_clipMax.x)
-          ClipEndRight (line);
-        return true;
-
-      case 0x18:
-        ClipStartLeft (line);
-        if (line.start.y < m_clipMin.y)
-          return false;
-        ClipEndTop (line);
-        return true;
-
-      case 0x1A:
-        ClipStartLeft (line);
-        if (line.start.y < m_clipMin.y)
-          return false;
-        ClipEndTop (line);
-        if (line.end.x > m_clipMax.x)
-          ClipEndRight (line);
-        return true;
-
-      // right
-      case 0x20:
-        ClipStartRight (line);
-        return true;
-
-      case 0x21:
-        ClipStartRight (line);
-        ClipEndLeft (line);
-        return true;
-
-      case 0x24:
-        ClipStartRight (line);
-        if (line.start.y > m_clipMax.y)
-          return false;
-        ClipEndBottom (line);
-        return true;
-
-      case 0x25:
-        ClipStartRight (line);
-        if (line.start.y > m_clipMax.y)
-          return false;
-        ClipEndBottom (line);
-        if (line.end.x < m_clipMin.x)
+        case 0x01:
           ClipEndLeft (line);
-        return true;
+          return true;
 
-      case 0x28:
-        ClipStartRight (line);
-        if (line.start.y < m_clipMin.y)
-          return false;
-        ClipEndTop (line);
-        return true;
+        case 0x02:
+          ClipEndRight (line);
+          return true;
 
-      case 0x29:
-        ClipStartRight (line);
-        if (line.start.y < m_clipMin.y)
-          return false;
-        ClipEndTop (line);
-        if (line.end.x < m_clipMin.x)
+        case 0x04:
+          ClipEndBottom (line);
+          return true;
+
+        case 0x05:
           ClipEndLeft (line);
-        return true;
+          if (line.end.y > m_clipMax.y)
+            {
+              ClipEndBottom (line);
+            }
+          return true;
 
-      // bottom
-      case 0x40:
-        ClipStartBottom (line);
-        return true;
+        case 0x06:
+          ClipEndRight (line);
+          if (line.end.y > m_clipMax.y)
+            {
+              ClipEndBottom (line);
+            }
+          return true;
 
-      case 0x41:
-        ClipStartBottom (line);
-        if (line.start.x < m_clipMin.x)
-          return false;
-        ClipEndLeft (line);
-        if (line.end.y > m_clipMax.y)
+        case 0x08:
+          ClipEndTop (line);
+          return true;
+
+        case 0x09:
+          ClipEndLeft (line);
+          if (line.end.y < m_clipMin.y)
+            {
+              ClipEndTop (line);
+            }
+          return true;
+
+        case 0x0A:
+          ClipEndRight (line);
+          if (line.end.y < m_clipMin.y)
+            {
+              ClipEndTop (line);
+            }
+          return true;
+
+        // left
+        case 0x10:
+          ClipStartLeft (line);
+          return true;
+
+        case 0x12:
+          ClipStartLeft (line);
+          ClipEndRight (line);
+          return true;
+
+        case 0x14:
+          ClipStartLeft (line);
+          if (line.start.y > m_clipMax.y)
+            {
+              return false;
+            }
           ClipEndBottom (line);
-        return true;
+          return true;
 
-      case 0x42:
-        ClipStartBottom (line);
-        if (line.start.x > m_clipMax.x)
-          return false;
-        ClipEndRight (line);
-        return true;
-
-      case 0x48:
-        ClipStartBottom (line);
-        ClipEndTop (line);
-        return true;
-
-      case 0x49:
-        ClipStartBottom (line);
-        if (line.start.x < m_clipMin.x)
-          return false;
-        ClipEndLeft (line);
-        if (line.end.y < m_clipMin.y)
-          ClipEndTop (line);
-        return true;
-
-      case 0x4A:
-        ClipStartBottom (line);
-        if (line.start.x > m_clipMax.x)
-          return false;
-        ClipEndRight (line);
-        if (line.end.y < m_clipMin.y)
-          ClipEndTop (line);
-        return true;
-
-      // bottom-left
-      case 0x50:
-        ClipStartLeft (line);
-        if (line.start.y > m_clipMax.y)
-          ClipStartBottom (line);
-        return true;
-
-      case 0x52:
-        ClipEndRight (line);
-        if (line.end.y > m_clipMax.y)
-          return false;
-        ClipStartBottom (line);
-        if (line.start.x < m_clipMin.x)
+        case 0x16:
           ClipStartLeft (line);
-        return true;
+          if (line.start.y > m_clipMax.y)
+            {
+              return false;
+            }
+          ClipEndBottom (line);
+          if (line.end.x > m_clipMax.x)
+            {
+              ClipEndRight (line);
+            }
+          return true;
 
-      case 0x58:
-        ClipEndTop (line);
-        if (line.end.x < m_clipMin.x)
-          return false;
-        ClipStartBottom (line);
-        if (line.start.x < m_clipMin.x)
+        case 0x18:
           ClipStartLeft (line);
-        return true;
-
-      case 0x5A:
-        ClipStartLeft (line);
-        if (line.start.y < m_clipMin.y)
-          return false;
-        ClipEndRight (line);
-        if (line.end.y > m_clipMax.y)
-          return false;
-        if (line.start.y > m_clipMax.y)
-          ClipStartBottom (line);
-        if (line.end.y < m_clipMin.y)
+          if (line.start.y < m_clipMin.y)
+            {
+              return false;
+            }
           ClipEndTop (line);
-        return true;
+          return true;
 
-      // bottom-right
-      case 0x60:
-        ClipStartRight (line);
-        if (line.start.y > m_clipMax.y)
-          ClipStartBottom (line);
-        return true;
+        case 0x1A:
+          ClipStartLeft (line);
+          if (line.start.y < m_clipMin.y)
+            {
+              return false;
+            }
+          ClipEndTop (line);
+          if (line.end.x > m_clipMax.x)
+            {
+              ClipEndRight (line);
+            }
+          return true;
 
-      case 0x61:
-        ClipEndLeft (line);
-        if (line.end.y > m_clipMax.y)
-          return false;
-        ClipStartBottom (line);
-        if (line.start.x > m_clipMax.x)
+        // right
+        case 0x20:
           ClipStartRight (line);
-        return true;
+          return true;
 
-      case 0x68:
-        ClipEndTop (line);
-        if (line.end.x > m_clipMax.x)
-          return false;
-        ClipStartRight (line);
-        if (line.start.y > m_clipMax.y)
-          ClipStartBottom (line);
-        return true;
-
-      case 0x69:
-        ClipEndLeft (line);
-        if (line.end.y > m_clipMax.y)
-          return false;
-        ClipStartRight (line);
-        if (line.start.y < m_clipMin.y)
-          return false;
-        if (line.end.y < m_clipMin.y)
-          ClipEndTop (line);
-        if (line.start.y > m_clipMax.y)
-          ClipStartBottom (line);
-        return true;
-
-      // top
-      case 0x80:
-        ClipStartTop (line);
-        return true;
-
-      case 0x81:
-        ClipStartTop (line);
-        if (line.start.x < m_clipMin.x)
-          return false;
-        ClipEndLeft (line);
-        return true;
-
-      case 0x82:
-        ClipStartTop (line);
-        if (line.start.x > m_clipMax.x)
-          return false;
-        ClipEndRight (line);
-        return true;
-
-      case 0x84:
-        ClipStartTop (line);
-        ClipEndBottom (line);
-        return true;
-
-      case 0x85:
-        ClipStartTop (line);
-        if (line.start.x < m_clipMin.x)
-          return false;
-        ClipEndLeft (line);
-        if (line.end.y > m_clipMax.y)
-          ClipEndBottom (line);
-        return true;
-
-      case 0x86:
-        ClipStartTop (line);
-        if (line.start.x > m_clipMax.x)
-          return false;
-        ClipEndRight (line);
-        if (line.end.y > m_clipMax.y)
-          ClipEndBottom (line);
-        return true;
-
-      // top-left
-      case 0x90:
-        ClipStartLeft (line);
-        if (line.start.y < m_clipMin.y)
-          ClipStartTop (line);
-        return true;
-
-      case 0x92:
-        ClipEndRight (line);
-        if (line.end.y < m_clipMin.y)
-          return false;
-        ClipStartTop (line);
-        if (line.start.x < m_clipMin.x)
-          ClipStartLeft (line);
-        return true;
-
-      case 0x94:
-        ClipEndBottom (line);
-        if (line.end.x < m_clipMin.x)
-          return false;
-        ClipStartLeft (line);
-        if (line.start.y < m_clipMin.y)
-          ClipStartTop (line);
-        return true;
-
-      case 0x96:
-        ClipStartLeft (line);
-        if (line.start.y > m_clipMax.y)
-          return false;
-        ClipEndRight (line);
-        if (line.end.y < m_clipMin.y)
-          return false;
-        if (line.start.y < m_clipMin.y)
-          ClipStartTop (line);
-        if (line.end.y > m_clipMax.y)
-          ClipEndBottom (line);
-        return true;
-
-      // top-right
-      case 0xA0:
-        ClipStartRight (line);
-        if (line.start.y < m_clipMin.y)
-          ClipStartTop (line);
-        return true;
-
-      case 0xA1:
-        ClipEndLeft (line);
-        if (line.end.y < m_clipMin.y)
-          return false;
-        ClipStartTop (line);
-        if (line.start.x > m_clipMax.x)
+        case 0x21:
           ClipStartRight (line);
-        return true;
+          ClipEndLeft (line);
+          return true;
 
-      case 0xA4:
-        ClipEndBottom (line);
-        if (line.end.x > m_clipMax.x)
-          return false;
-        ClipStartRight (line);
-        if (line.start.y < m_clipMin.y)
-          ClipStartTop (line);
-        return true;
-
-      case 0xA5:
-        ClipEndLeft (line);
-        if (line.end.y < m_clipMin.y)
-          return false;
-        ClipStartRight (line);
-        if (line.start.y > m_clipMax.y)
-          return false;
-        if (line.end.y > m_clipMax.y)
+        case 0x24:
+          ClipStartRight (line);
+          if (line.start.y > m_clipMax.y)
+            {
+              return false;
+            }
           ClipEndBottom (line);
-        if (line.start.y < m_clipMin.y)
+          return true;
+
+        case 0x25:
+          ClipStartRight (line);
+          if (line.start.y > m_clipMax.y)
+            {
+              return false;
+            }
+          ClipEndBottom (line);
+          if (line.end.x < m_clipMin.x)
+            {
+              ClipEndLeft (line);
+            }
+          return true;
+
+        case 0x28:
+          ClipStartRight (line);
+          if (line.start.y < m_clipMin.y)
+            {
+              return false;
+            }
+          ClipEndTop (line);
+          return true;
+
+        case 0x29:
+          ClipStartRight (line);
+          if (line.start.y < m_clipMin.y)
+            {
+              return false;
+            }
+          ClipEndTop (line);
+          if (line.end.x < m_clipMin.x)
+            {
+              ClipEndLeft (line);
+            }
+          return true;
+
+        // bottom
+        case 0x40:
+          ClipStartBottom (line);
+          return true;
+
+        case 0x41:
+          ClipStartBottom (line);
+          if (line.start.x < m_clipMin.x)
+            {
+              return false;
+            }
+          ClipEndLeft (line);
+          if (line.end.y > m_clipMax.y)
+            {
+              ClipEndBottom (line);
+            }
+          return true;
+
+        case 0x42:
+          ClipStartBottom (line);
+          if (line.start.x > m_clipMax.x)
+            {
+              return false;
+            }
+          ClipEndRight (line);
+          return true;
+
+        case 0x48:
+          ClipStartBottom (line);
+          ClipEndTop (line);
+          return true;
+
+        case 0x49:
+          ClipStartBottom (line);
+          if (line.start.x < m_clipMin.x)
+            {
+              return false;
+            }
+          ClipEndLeft (line);
+          if (line.end.y < m_clipMin.y)
+            {
+              ClipEndTop (line);
+            }
+          return true;
+
+        case 0x4A:
+          ClipStartBottom (line);
+          if (line.start.x > m_clipMax.x)
+            {
+              return false;
+            }
+          ClipEndRight (line);
+          if (line.end.y < m_clipMin.y)
+            {
+              ClipEndTop (line);
+            }
+          return true;
+
+        // bottom-left
+        case 0x50:
+          ClipStartLeft (line);
+          if (line.start.y > m_clipMax.y)
+            {
+              ClipStartBottom (line);
+            }
+          return true;
+
+        case 0x52:
+          ClipEndRight (line);
+          if (line.end.y > m_clipMax.y)
+            {
+              return false;
+            }
+          ClipStartBottom (line);
+          if (line.start.x < m_clipMin.x)
+            {
+              ClipStartLeft (line);
+            }
+          return true;
+
+        case 0x58:
+          ClipEndTop (line);
+          if (line.end.x < m_clipMin.x)
+            {
+              return false;
+            }
+          ClipStartBottom (line);
+          if (line.start.x < m_clipMin.x)
+            {
+              ClipStartLeft (line);
+            }
+          return true;
+
+        case 0x5A:
+          ClipStartLeft (line);
+          if (line.start.y < m_clipMin.y)
+            {
+              return false;
+            }
+          ClipEndRight (line);
+          if (line.end.y > m_clipMax.y)
+            {
+              return false;
+            }
+          if (line.start.y > m_clipMax.y)
+            {
+              ClipStartBottom (line);
+            }
+          if (line.end.y < m_clipMin.y)
+            {
+              ClipEndTop (line);
+            }
+          return true;
+
+        // bottom-right
+        case 0x60:
+          ClipStartRight (line);
+          if (line.start.y > m_clipMax.y)
+            {
+              ClipStartBottom (line);
+            }
+          return true;
+
+        case 0x61:
+          ClipEndLeft (line);
+          if (line.end.y > m_clipMax.y)
+            {
+              return false;
+            }
+          ClipStartBottom (line);
+          if (line.start.x > m_clipMax.x)
+            {
+              ClipStartRight (line);
+            }
+          return true;
+
+        case 0x68:
+          ClipEndTop (line);
+          if (line.end.x > m_clipMax.x)
+            {
+              return false;
+            }
+          ClipStartRight (line);
+          if (line.start.y > m_clipMax.y)
+            {
+              ClipStartBottom (line);
+            }
+          return true;
+
+        case 0x69:
+          ClipEndLeft (line);
+          if (line.end.y > m_clipMax.y)
+            {
+              return false;
+            }
+          ClipStartRight (line);
+          if (line.start.y < m_clipMin.y)
+            {
+              return false;
+            }
+          if (line.end.y < m_clipMin.y)
+            {
+              ClipEndTop (line);
+            }
+          if (line.start.y > m_clipMax.y)
+            {
+              ClipStartBottom (line);
+            }
+          return true;
+
+        // top
+        case 0x80:
           ClipStartTop (line);
-        return true;
+          return true;
+
+        case 0x81:
+          ClipStartTop (line);
+          if (line.start.x < m_clipMin.x)
+            {
+              return false;
+            }
+          ClipEndLeft (line);
+          return true;
+
+        case 0x82:
+          ClipStartTop (line);
+          if (line.start.x > m_clipMax.x)
+            {
+              return false;
+            }
+          ClipEndRight (line);
+          return true;
+
+        case 0x84:
+          ClipStartTop (line);
+          ClipEndBottom (line);
+          return true;
+
+        case 0x85:
+          ClipStartTop (line);
+          if (line.start.x < m_clipMin.x)
+            {
+              return false;
+            }
+          ClipEndLeft (line);
+          if (line.end.y > m_clipMax.y)
+            {
+              ClipEndBottom (line);
+            }
+          return true;
+
+        case 0x86:
+          ClipStartTop (line);
+          if (line.start.x > m_clipMax.x)
+            {
+              return false;
+            }
+          ClipEndRight (line);
+          if (line.end.y > m_clipMax.y)
+            {
+              ClipEndBottom (line);
+            }
+          return true;
+
+        // top-left
+        case 0x90:
+          ClipStartLeft (line);
+          if (line.start.y < m_clipMin.y)
+            {
+              ClipStartTop (line);
+            }
+          return true;
+
+        case 0x92:
+          ClipEndRight (line);
+          if (line.end.y < m_clipMin.y)
+            {
+              return false;
+            }
+          ClipStartTop (line);
+          if (line.start.x < m_clipMin.x)
+            {
+              ClipStartLeft (line);
+            }
+          return true;
+
+        case 0x94:
+          ClipEndBottom (line);
+          if (line.end.x < m_clipMin.x)
+            {
+              return false;
+            }
+          ClipStartLeft (line);
+          if (line.start.y < m_clipMin.y)
+            {
+              ClipStartTop (line);
+            }
+          return true;
+
+        case 0x96:
+          ClipStartLeft (line);
+          if (line.start.y > m_clipMax.y)
+            {
+              return false;
+            }
+          ClipEndRight (line);
+          if (line.end.y < m_clipMin.y)
+            {
+              return false;
+            }
+          if (line.start.y < m_clipMin.y)
+            {
+              ClipStartTop (line);
+            }
+          if (line.end.y > m_clipMax.y)
+            {
+              ClipEndBottom (line);
+            }
+          return true;
+
+        // top-right
+        case 0xA0:
+          ClipStartRight (line);
+          if (line.start.y < m_clipMin.y)
+            {
+              ClipStartTop (line);
+            }
+          return true;
+
+        case 0xA1:
+          ClipEndLeft (line);
+          if (line.end.y < m_clipMin.y)
+            {
+              return false;
+            }
+          ClipStartTop (line);
+          if (line.start.x > m_clipMax.x)
+            {
+              ClipStartRight (line);
+            }
+          return true;
+
+        case 0xA4:
+          ClipEndBottom (line);
+          if (line.end.x > m_clipMax.x)
+            {
+              return false;
+            }
+          ClipStartRight (line);
+          if (line.start.y < m_clipMin.y)
+            {
+              ClipStartTop (line);
+            }
+          return true;
+
+        case 0xA5:
+          ClipEndLeft (line);
+          if (line.end.y < m_clipMin.y)
+            {
+              return false;
+            }
+          ClipStartRight (line);
+          if (line.start.y > m_clipMax.y)
+            {
+              return false;
+            }
+          if (line.end.y > m_clipMax.y)
+            {
+              ClipEndBottom (line);
+            }
+          if (line.start.y < m_clipMin.y)
+            {
+              ClipStartTop (line);
+            }
+          return true;
       }
 
     return false;
@@ -1476,7 +1621,7 @@ PyViz::LineClipping (double boundsX1, double boundsY1, double boundsX2, double b
                      double &lineX1, double &lineY1, double &lineX2, double &lineY2)
 {
   FastClipping::Vector2 clipMin = { boundsX1, boundsY1}, clipMax = { boundsX2, boundsY2};
-  FastClipping::Line line = { { lineX1, lineY1 }, { lineX2, lineY2 }, (lineX2-lineX1), (lineY2-lineY1) };
+  FastClipping::Line line = { { lineX1, lineY1 }, { lineX2, lineY2 }, (lineX2 - lineX1), (lineY2 - lineY1) };
 
   FastClipping clipper (clipMin, clipMax);
   clipper.ClipLine (line);

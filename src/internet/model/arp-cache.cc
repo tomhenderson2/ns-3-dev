@@ -204,7 +204,7 @@ ArpCache::HandleWaitReplyTimeout (void)
         {
           if (entry->GetRetries () < m_maxRetries)
             {
-              NS_LOG_LOGIC ("node="<< m_device->GetNode ()->GetId () <<
+              NS_LOG_LOGIC ("node=" << m_device->GetNode ()->GetId () <<
                             ", ArpWaitTimeout for " << entry->GetIpv4Address () <<
                             " expired -- retransmitting arp request since retries = " <<
                             entry->GetRetries ());
@@ -214,7 +214,7 @@ ArpCache::HandleWaitReplyTimeout (void)
             }
           else
             {
-              NS_LOG_LOGIC ("node="<<m_device->GetNode ()->GetId () <<
+              NS_LOG_LOGIC ("node=" << m_device->GetNode ()->GetId () <<
                             ", wait reply for " << entry->GetIpv4Address () <<
                             " expired -- drop since max retries exceeded: " <<
                             entry->GetRetries ());
@@ -286,9 +286,9 @@ ArpCache::PrintArpCache (Ptr<OutputStreamWrapper> stream)
           *os << " DELAY\n";
         }
       else if (i->second->IsPermanent ())
-	{
-	  *os << " PERMANENT\n";
-	}
+        {
+          *os << " PERMANENT\n";
+        }
       else
         {
           *os << " STALE\n";
@@ -478,19 +478,20 @@ Time
 ArpCache::Entry::GetTimeout (void) const
 {
   NS_LOG_FUNCTION (this);
-  switch (m_state) {
-    case ArpCache::Entry::WAIT_REPLY:
-      return m_arp->GetWaitReplyTimeout ();
-    case ArpCache::Entry::DEAD:
-      return m_arp->GetDeadTimeout ();
-    case ArpCache::Entry::ALIVE:
-      return m_arp->GetAliveTimeout ();
-    case ArpCache::Entry::PERMANENT:
-      return Time::Max ();
-    default:
-      NS_ASSERT (false);
-      return Seconds (0);
-      /* NOTREACHED */
+  switch (m_state)
+    {
+      case ArpCache::Entry::WAIT_REPLY:
+        return m_arp->GetWaitReplyTimeout ();
+      case ArpCache::Entry::DEAD:
+        return m_arp->GetDeadTimeout ();
+      case ArpCache::Entry::ALIVE:
+        return m_arp->GetAliveTimeout ();
+      case ArpCache::Entry::PERMANENT:
+        return Time::Max ();
+      default:
+        NS_ASSERT (false);
+        return Seconds (0);
+        /* NOTREACHED */
     }
 }
 bool

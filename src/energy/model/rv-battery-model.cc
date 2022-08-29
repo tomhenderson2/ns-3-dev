@@ -332,10 +332,10 @@ RvBatteryModel::Discharge (double load, Time t)
     }
   else
     {
-      if  (!m_timeStamps.empty())
-      {
-        m_timeStamps[m_timeStamps.size () - 1] = t;
-      }
+      if  (!m_timeStamps.empty ())
+        {
+          m_timeStamps[m_timeStamps.size () - 1] = t;
+        }
     }
 
   m_lastSampleTime = t;

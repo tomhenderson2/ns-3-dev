@@ -36,7 +36,7 @@ Asn1Header::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Asn1Header")
     .SetParent<Header> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
   ;
   return tid;
 }
@@ -55,8 +55,7 @@ Asn1Header::Asn1Header ()
 }
 
 Asn1Header::~Asn1Header ()
-{
-}
+{}
 
 uint32_t
 Asn1Header::GetSerializedSize (void) const
@@ -304,11 +303,11 @@ void Asn1Header::SerializeEnum (int numElems, int selectedElem) const
 
 void Asn1Header::SerializeChoice (int numOptions, int selectedOption, bool isExtensionMarkerPresent) const
 {
-  if(isExtensionMarkerPresent)
-  {
-    // Never extended attributes
-    SerializeBoolean(false);
-  }
+  if (isExtensionMarkerPresent)
+    {
+      // Never extended attributes
+      SerializeBoolean (false);
+    }
 
   // Clause 23.4 ITU-T X.691
   if (numOptions < 2)
@@ -347,71 +346,71 @@ void Asn1Header::SerializeInteger (int n, int nmin, int nmax) const
 
   switch (requiredBits)
     {
-    case 1:
-      SerializeBitset<1> (std::bitset<1> (n));
-      break;
-    case 2:
-      SerializeBitset<2> (std::bitset<2> (n));
-      break;
-    case 3:
-      SerializeBitset<3> (std::bitset<3> (n));
-      break;
-    case 4:
-      SerializeBitset<4> (std::bitset<4> (n));
-      break;
-    case 5:
-      SerializeBitset<5> (std::bitset<5> (n));
-      break;
-    case 6:
-      SerializeBitset<6> (std::bitset<6> (n));
-      break;
-    case 7:
-      SerializeBitset<7> (std::bitset<7> (n));
-      break;
-    case 8:
-      SerializeBitset<8> (std::bitset<8> (n));
-      break;
-    case 9:
-      SerializeBitset<9> (std::bitset<9> (n));
-      break;
-    case 10:
-      SerializeBitset<10> (std::bitset<10> (n));
-      break;
-    case 11:
-      SerializeBitset<11> (std::bitset<11> (n));
-      break;
-    case 12:
-      SerializeBitset<12> (std::bitset<12> (n));
-      break;
-    case 13:
-      SerializeBitset<13> (std::bitset<13> (n));
-      break;
-    case 14:
-      SerializeBitset<14> (std::bitset<14> (n));
-      break;
-    case 15:
-      SerializeBitset<15> (std::bitset<15> (n));
-      break;
-    case 16:
-      SerializeBitset<16> (std::bitset<16> (n));
-      break;
-    case 17:
-      SerializeBitset<17> (std::bitset<17> (n));
-      break;
-    case 18:
-      SerializeBitset<18> (std::bitset<18> (n));
-      break;
-    case 19:
-      SerializeBitset<19> (std::bitset<19> (n));
-      break;
-    case 20:
-      SerializeBitset<20> (std::bitset<20> (n));
-      break;
-    default:
-      {
-        std::cout << "SerializeInteger " << requiredBits << " Out of range!!" << std::endl;
-        exit (1);
-      }
+      case 1:
+        SerializeBitset<1> (std::bitset<1> (n));
+        break;
+      case 2:
+        SerializeBitset<2> (std::bitset<2> (n));
+        break;
+      case 3:
+        SerializeBitset<3> (std::bitset<3> (n));
+        break;
+      case 4:
+        SerializeBitset<4> (std::bitset<4> (n));
+        break;
+      case 5:
+        SerializeBitset<5> (std::bitset<5> (n));
+        break;
+      case 6:
+        SerializeBitset<6> (std::bitset<6> (n));
+        break;
+      case 7:
+        SerializeBitset<7> (std::bitset<7> (n));
+        break;
+      case 8:
+        SerializeBitset<8> (std::bitset<8> (n));
+        break;
+      case 9:
+        SerializeBitset<9> (std::bitset<9> (n));
+        break;
+      case 10:
+        SerializeBitset<10> (std::bitset<10> (n));
+        break;
+      case 11:
+        SerializeBitset<11> (std::bitset<11> (n));
+        break;
+      case 12:
+        SerializeBitset<12> (std::bitset<12> (n));
+        break;
+      case 13:
+        SerializeBitset<13> (std::bitset<13> (n));
+        break;
+      case 14:
+        SerializeBitset<14> (std::bitset<14> (n));
+        break;
+      case 15:
+        SerializeBitset<15> (std::bitset<15> (n));
+        break;
+      case 16:
+        SerializeBitset<16> (std::bitset<16> (n));
+        break;
+      case 17:
+        SerializeBitset<17> (std::bitset<17> (n));
+        break;
+      case 18:
+        SerializeBitset<18> (std::bitset<18> (n));
+        break;
+      case 19:
+        SerializeBitset<19> (std::bitset<19> (n));
+        break;
+      case 20:
+        SerializeBitset<20> (std::bitset<20> (n));
+        break;
+      default:
+        {
+          std::cout << "SerializeInteger " << requiredBits << " Out of range!!" << std::endl;
+          exit (1);
+        }
     }
 }
 
@@ -580,91 +579,91 @@ Buffer::Iterator Asn1Header::DeserializeInteger (int *n, int nmin, int nmax, Buf
 
   switch (requiredBits)
     {
-    case 1:
-      bIterator = DeserializeBitset<1> (&bitsRead1,bIterator);
-      *n = (int)bitsRead1.to_ulong ();
-      break;
-    case 2:
-      bIterator = DeserializeBitset<2> (&bitsRead2,bIterator);
-      *n = (int)bitsRead2.to_ulong ();
-      break;
-    case 3:
-      bIterator = DeserializeBitset<3> (&bitsRead3,bIterator);
-      *n = (int)bitsRead3.to_ulong ();
-      break;
-    case 4:
-      bIterator = DeserializeBitset<4> (&bitsRead4,bIterator);
-      *n = (int)bitsRead4.to_ulong ();
-      break;
-    case 5:
-      bIterator = DeserializeBitset<5> (&bitsRead5,bIterator);
-      *n = (int)bitsRead5.to_ulong ();
-      break;
-    case 6:
-      bIterator = DeserializeBitset<6> (&bitsRead6,bIterator);
-      *n = (int)bitsRead6.to_ulong ();
-      break;
-    case 7:
-      bIterator = DeserializeBitset<7> (&bitsRead7,bIterator);
-      *n = (int)bitsRead7.to_ulong ();
-      break;
-    case 8:
-      bIterator = DeserializeBitset<8> (&bitsRead8,bIterator);
-      *n = (int)bitsRead8.to_ulong ();
-      break;
-    case 9:
-      bIterator = DeserializeBitset<9> (&bitsRead9,bIterator);
-      *n = (int)bitsRead9.to_ulong ();
-      break;
-    case 10:
-      bIterator = DeserializeBitset<10> (&bitsRead10,bIterator);
-      *n = (int)bitsRead10.to_ulong ();
-      break;
-    case 11:
-      bIterator = DeserializeBitset<11> (&bitsRead11,bIterator);
-      *n = (int)bitsRead11.to_ulong ();
-      break;
-    case 12:
-      bIterator = DeserializeBitset<12> (&bitsRead12,bIterator);
-      *n = (int)bitsRead12.to_ulong ();
-      break;
-    case 13:
-      bIterator = DeserializeBitset<13> (&bitsRead13,bIterator);
-      *n = (int)bitsRead13.to_ulong ();
-      break;
-    case 14:
-      bIterator = DeserializeBitset<14> (&bitsRead14,bIterator);
-      *n = (int)bitsRead14.to_ulong ();
-      break;
-    case 15:
-      bIterator = DeserializeBitset<15> (&bitsRead15,bIterator);
-      *n = (int)bitsRead15.to_ulong ();
-      break;
-    case 16:
-      bIterator = DeserializeBitset<16> (&bitsRead16,bIterator);
-      *n = (int)bitsRead16.to_ulong ();
-      break;
-    case 17:
-      bIterator = DeserializeBitset<17> (&bitsRead17,bIterator);
-      *n = (int)bitsRead17.to_ulong ();
-      break;
-    case 18:
-      bIterator = DeserializeBitset<18> (&bitsRead18,bIterator);
-      *n = (int)bitsRead18.to_ulong ();
-      break;
-    case 19:
-      bIterator = DeserializeBitset<19> (&bitsRead19,bIterator);
-      *n = (int)bitsRead19.to_ulong ();
-      break;
-    case 20:
-      bIterator = DeserializeBitset<20> (&bitsRead20,bIterator);
-      *n = (int)bitsRead20.to_ulong ();
-      break;
-    default:
-      {
-        std::cout << "SerializeInteger Out of range!!" << std::endl;
-        exit (1);
-      }
+      case 1:
+        bIterator = DeserializeBitset<1> (&bitsRead1,bIterator);
+        *n = (int)bitsRead1.to_ulong ();
+        break;
+      case 2:
+        bIterator = DeserializeBitset<2> (&bitsRead2,bIterator);
+        *n = (int)bitsRead2.to_ulong ();
+        break;
+      case 3:
+        bIterator = DeserializeBitset<3> (&bitsRead3,bIterator);
+        *n = (int)bitsRead3.to_ulong ();
+        break;
+      case 4:
+        bIterator = DeserializeBitset<4> (&bitsRead4,bIterator);
+        *n = (int)bitsRead4.to_ulong ();
+        break;
+      case 5:
+        bIterator = DeserializeBitset<5> (&bitsRead5,bIterator);
+        *n = (int)bitsRead5.to_ulong ();
+        break;
+      case 6:
+        bIterator = DeserializeBitset<6> (&bitsRead6,bIterator);
+        *n = (int)bitsRead6.to_ulong ();
+        break;
+      case 7:
+        bIterator = DeserializeBitset<7> (&bitsRead7,bIterator);
+        *n = (int)bitsRead7.to_ulong ();
+        break;
+      case 8:
+        bIterator = DeserializeBitset<8> (&bitsRead8,bIterator);
+        *n = (int)bitsRead8.to_ulong ();
+        break;
+      case 9:
+        bIterator = DeserializeBitset<9> (&bitsRead9,bIterator);
+        *n = (int)bitsRead9.to_ulong ();
+        break;
+      case 10:
+        bIterator = DeserializeBitset<10> (&bitsRead10,bIterator);
+        *n = (int)bitsRead10.to_ulong ();
+        break;
+      case 11:
+        bIterator = DeserializeBitset<11> (&bitsRead11,bIterator);
+        *n = (int)bitsRead11.to_ulong ();
+        break;
+      case 12:
+        bIterator = DeserializeBitset<12> (&bitsRead12,bIterator);
+        *n = (int)bitsRead12.to_ulong ();
+        break;
+      case 13:
+        bIterator = DeserializeBitset<13> (&bitsRead13,bIterator);
+        *n = (int)bitsRead13.to_ulong ();
+        break;
+      case 14:
+        bIterator = DeserializeBitset<14> (&bitsRead14,bIterator);
+        *n = (int)bitsRead14.to_ulong ();
+        break;
+      case 15:
+        bIterator = DeserializeBitset<15> (&bitsRead15,bIterator);
+        *n = (int)bitsRead15.to_ulong ();
+        break;
+      case 16:
+        bIterator = DeserializeBitset<16> (&bitsRead16,bIterator);
+        *n = (int)bitsRead16.to_ulong ();
+        break;
+      case 17:
+        bIterator = DeserializeBitset<17> (&bitsRead17,bIterator);
+        *n = (int)bitsRead17.to_ulong ();
+        break;
+      case 18:
+        bIterator = DeserializeBitset<18> (&bitsRead18,bIterator);
+        *n = (int)bitsRead18.to_ulong ();
+        break;
+      case 19:
+        bIterator = DeserializeBitset<19> (&bitsRead19,bIterator);
+        *n = (int)bitsRead19.to_ulong ();
+        break;
+      case 20:
+        bIterator = DeserializeBitset<20> (&bitsRead20,bIterator);
+        *n = (int)bitsRead20.to_ulong ();
+        break;
+      default:
+        {
+          std::cout << "SerializeInteger Out of range!!" << std::endl;
+          exit (1);
+        }
     }
 
   *n += nmin;
@@ -675,10 +674,10 @@ Buffer::Iterator Asn1Header::DeserializeInteger (int *n, int nmin, int nmax, Buf
 Buffer::Iterator Asn1Header::DeserializeChoice (int numOptions, bool isExtensionMarkerPresent, int *selectedOption, Buffer::Iterator bIterator)
 {
   if (isExtensionMarkerPresent)
-  {
-    bool marker;
-    bIterator = DeserializeBoolean (&marker,bIterator);
-  }
+    {
+      bool marker;
+      bIterator = DeserializeBoolean (&marker,bIterator);
+    }
   return DeserializeInteger (selectedOption,0,numOptions - 1,bIterator);
 }
 

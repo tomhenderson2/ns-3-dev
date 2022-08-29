@@ -87,8 +87,7 @@ TcpBicIncrementTest::TcpBicIncrementTest (uint32_t cWnd,
     m_ssThresh (ssThresh),
     m_segmentsAcked (segmentsAcked),
     m_lastMaxCwnd (lastMaxCwnd)
-{
-}
+{}
 
 void
 TcpBicIncrementTest::DoRun ()
@@ -236,8 +235,7 @@ TcpBicDecrementTest::TcpBicDecrementTest (uint32_t cWnd,
     m_segmentSize (segmentSize),
     m_fastConvergence (fastConvergence),
     m_lastMaxCwnd (lastMaxCwnd)
-{
-}
+{}
 
 void
 TcpBicDecrementTest::DoRun ()

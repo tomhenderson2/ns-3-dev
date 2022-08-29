@@ -49,12 +49,10 @@ public:
 
 Ipv4L3ProtocolTestCase::Ipv4L3ProtocolTestCase () :
   TestCase ("Verify the IPv4 layer 3 protocol")
-{
-}
+{}
 
 Ipv4L3ProtocolTestCase::~Ipv4L3ProtocolTestCase ()
-{
-}
+{}
 void
 Ipv4L3ProtocolTestCase::DoRun (void)
 {
@@ -112,7 +110,7 @@ Ipv4L3ProtocolTestCase::DoRun (void)
 
   /* Test Ipv4Address::RemoveAddress(i, address) */
   bool result = ipv4->RemoveAddress (index, Ipv4Address
-("192.168.0.2"));
+                                       ("192.168.0.2"));
   NS_TEST_ASSERT_MSG_EQ (true, result, "Unable to remove Address??");
   num = interface->GetNAddresses ();
   NS_TEST_ASSERT_MSG_EQ (num, 1, "Should find 1 addresses??");

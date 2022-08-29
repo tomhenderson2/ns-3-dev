@@ -81,8 +81,7 @@ private:
 
 AbstractAnimationInterfaceTestCase::AbstractAnimationInterfaceTestCase (std::string name) :
   TestCase (name), m_anim (NULL), m_traceFileName ("netanim-test.xml")
-{
-}
+{}
 
 AbstractAnimationInterfaceTestCase::~AbstractAnimationInterfaceTestCase ()
 {
@@ -137,15 +136,14 @@ private:
 
 AnimationInterfaceTestCase::AnimationInterfaceTestCase () :
   AbstractAnimationInterfaceTestCase ("Verify AnimationInterface")
-{
-}
+{}
 
 void
 AnimationInterfaceTestCase::PrepareNetwork (void)
 {
   m_nodes.Create (2);
-  AnimationInterface::SetConstantPosition (m_nodes.Get (0), 0 , 10);
-  AnimationInterface::SetConstantPosition (m_nodes.Get (1), 1 , 10);
+  AnimationInterface::SetConstantPosition (m_nodes.Get (0), 0, 10);
+  AnimationInterface::SetConstantPosition (m_nodes.Get (1), 1, 10);
 
   PointToPointHelper pointToPoint;
   pointToPoint.SetDeviceAttribute ("DataRate", StringValue ("5Mbps"));
@@ -214,8 +212,7 @@ private:
 AnimationRemainingEnergyTestCase::AnimationRemainingEnergyTestCase () :
   AbstractAnimationInterfaceTestCase ("Verify Remaining energy tracing"),
   m_initialEnergy (100)
-{
-}
+{}
 
 void
 AnimationRemainingEnergyTestCase::PrepareNetwork (void)
@@ -229,7 +226,7 @@ AnimationRemainingEnergyTestCase::PrepareNetwork (void)
   m_energyModel->SetCurrentA (20);
 
   m_nodes.Create (1);
-  AnimationInterface::SetConstantPosition (m_nodes.Get (0), 0 , 10);
+  AnimationInterface::SetConstantPosition (m_nodes.Get (0), 0, 10);
 
   // aggregate energy source to node
   m_nodes.Get (0)->AggregateObject (m_energySource);
@@ -244,9 +241,9 @@ AnimationRemainingEnergyTestCase::CheckLogic (void)
 
   NS_TEST_ASSERT_MSG_EQ ((remainingEnergy < m_initialEnergy), true, "Energy hasn't depleted!");
   NS_TEST_ASSERT_MSG_EQ_TOL (m_anim->GetNodeEnergyFraction (m_nodes.Get (0)),
-                            remainingEnergy / m_initialEnergy,
-                            1.0e-13,
-                            "Wrong remaining energy value was traced");
+                             remainingEnergy / m_initialEnergy,
+                             1.0e-13,
+                             "Wrong remaining energy value was traced");
 }
 
 /**

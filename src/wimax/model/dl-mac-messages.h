@@ -91,6 +91,7 @@ public:
    * \returns the updated iterator
    */
   Buffer::Iterator Read (Buffer::Iterator start);
+
 private:
   /**
    * Write item
@@ -204,6 +205,7 @@ public:
    * \returns the size
    */
   uint16_t GetSize (void) const;
+
 private:
   /**
    * Write item
@@ -323,6 +325,7 @@ public:
    * \returns the iterator
    */
   Buffer::Iterator Read (Buffer::Iterator start);
+
 private:
   uint8_t m_type; ///< type
   uint8_t m_length; ///< length
@@ -415,6 +418,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005
   uint8_t m_configurationChangeCount; ///< configuration change count
@@ -509,6 +513,7 @@ public:
    * \returns the updated iterator
    */
   Buffer::Iterator Read (Buffer::Iterator start);
+
 private:
   Cid m_cid; ///< CID
   uint8_t m_diuc; ///< DIUC
@@ -591,6 +596,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_dcdCount; ///< DCD count
   Mac48Address m_baseStationId; ///< base station ID

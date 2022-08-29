@@ -198,9 +198,9 @@ Ipv4StaticRouting::RemoveMulticastRoute (Ipv4Address origin,
        i++)
     {
       Ipv4MulticastRoutingTableEntry *route = *i;
-      if (origin == route->GetOrigin () &&
-          group == route->GetGroup () &&
-          inputInterface == route->GetInputInterface ())
+      if (origin == route->GetOrigin ()
+          && group == route->GetGroup ()
+          && inputInterface == route->GetInputInterface ())
         {
           delete *i;
           m_multicastRoutes.erase (i);
@@ -236,11 +236,11 @@ Ipv4StaticRouting::LookupRoute (const Ipv4RoutingTableEntry &route, uint32_t met
     {
       Ipv4RoutingTableEntry* rtentry = j->first;
 
-      if (rtentry->GetDest () == route.GetDest () &&
-          rtentry->GetDestNetworkMask () == route.GetDestNetworkMask () &&
-          rtentry->GetGateway () == route.GetGateway () &&
-          rtentry->GetInterface () == route.GetInterface () &&
-          j->second == metric)
+      if (rtentry->GetDest () == route.GetDest ()
+          && rtentry->GetDestNetworkMask () == route.GetDestNetworkMask ()
+          && rtentry->GetGateway () == route.GetGateway ()
+          && rtentry->GetInterface () == route.GetInterface ()
+          && j->second == metric)
         {
           return true;
         }
@@ -273,8 +273,8 @@ Ipv4StaticRouting::LookupStatic (Ipv4Address dest, Ptr<NetDevice> oif)
        i != m_networkRoutes.end ();
        i++)
     {
-      Ipv4RoutingTableEntry *j=i->first;
-      uint32_t metric =i->second;
+      Ipv4RoutingTableEntry *j = i->first;
+      uint32_t metric = i->second;
       Ipv4Mask mask = (j)->GetDestNetworkMask ();
       uint16_t masklen = mask.GetPrefixLength ();
       Ipv4Address entry = (j)->GetDestNetwork ();
@@ -359,8 +359,8 @@ Ipv4StaticRouting::LookupStatic (
         }
       if (group == route->GetGroup ())
         {
-          if (interface == Ipv4::IF_ANY ||
-              interface == route->GetInputInterface ())
+          if (interface == Ipv4::IF_ANY
+              || interface == route->GetInputInterface ())
             {
               NS_LOG_LOGIC ("Found multicast route" << *i);
               mrtentry = Create<Ipv4MulticastRoute> ();
@@ -488,7 +488,7 @@ Ipv4StaticRouting::RemoveRoute (uint32_t index)
 Ptr<Ipv4Route>
 Ipv4StaticRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr)
 {
-  NS_LOG_FUNCTION (this << p<< header << oif << sockerr);
+  NS_LOG_FUNCTION (this << p << header << oif << sockerr);
   Ipv4Address destination = header.GetDestination ();
   Ptr<Ipv4Route> rtentry = 0;
 
@@ -623,9 +623,9 @@ Ipv4StaticRouting::NotifyInterfaceUp (uint32_t i)
   // Linux box)
   for (uint32_t j = 0; j < m_ipv4->GetNAddresses (i); j++)
     {
-      if (m_ipv4->GetAddress (i,j).GetLocal () != Ipv4Address () &&
-          m_ipv4->GetAddress (i,j).GetMask () != Ipv4Mask () &&
-          m_ipv4->GetAddress (i,j).GetMask () != Ipv4Mask::GetOnes ())
+      if (m_ipv4->GetAddress (i,j).GetLocal () != Ipv4Address ()
+          && m_ipv4->GetAddress (i,j).GetMask () != Ipv4Mask ()
+          && m_ipv4->GetAddress (i,j).GetMask () != Ipv4Mask::GetOnes ())
         {
           AddNetworkRouteTo (m_ipv4->GetAddress (i,j).GetLocal ().CombineMask (m_ipv4->GetAddress (i,j).GetMask ()),
                              m_ipv4->GetAddress (i,j).GetMask (), i);
@@ -663,8 +663,8 @@ Ipv4StaticRouting::NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress ad
 
   Ipv4Address networkAddress = address.GetLocal ().CombineMask (address.GetMask ());
   Ipv4Mask networkMask = address.GetMask ();
-  if (address.GetLocal () != Ipv4Address () &&
-      address.GetMask () != Ipv4Mask ())
+  if (address.GetLocal () != Ipv4Address ()
+      && address.GetMask () != Ipv4Mask ())
     {
       AddNetworkRouteTo (networkAddress,
                          networkMask, interface);
@@ -730,7 +730,7 @@ Ipv4StaticRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Uni
   *os << std::resetiosflags (std::ios::adjustfield) << std::setiosflags (std::ios::left);
 
   *os << "Node: " << m_ipv4->GetObject<Node> ()->GetId ()
-      << ", Time: " << Now().As (unit)
+      << ", Time: " << Now ().As (unit)
       << ", Local time: " << m_ipv4->GetObject<Node> ()->GetLocalTime ().As (unit)
       << ", Ipv4StaticRouting table" << std::endl;
 

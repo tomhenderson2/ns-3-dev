@@ -255,7 +255,6 @@ public:
                                      double maxAltitude,
                                      double maxRadius);
 
-
 private:
   Ptr<SpectrumChannel> m_channel; //!< Pointer to spectrum channel object
 

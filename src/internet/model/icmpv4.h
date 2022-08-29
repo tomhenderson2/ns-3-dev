@@ -44,7 +44,8 @@ public:
   /**
    * ICMP type code.
    */
-  enum Type_e {
+  enum Type_e
+  {
     ICMPV4_ECHO_REPLY = 0,
     ICMPV4_DEST_UNREACH = 3,
     ICMPV4_ECHO = 8,
@@ -157,6 +158,7 @@ public:
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
   virtual void Print (std::ostream &os) const;
+
 private:
   uint16_t m_identifier; //!< identifier
   uint16_t m_sequence;   //!< sequence number
@@ -175,7 +177,8 @@ public:
   /**
    * ICMP error code : Destination Unreachable
    */
-  enum ErrorDestinationUnreachable_e {
+  enum ErrorDestinationUnreachable_e
+  {
     ICMPV4_NET_UNREACHABLE = 0,
     ICMPV4_HOST_UNREACHABLE = 1,
     ICMPV4_PROTOCOL_UNREACHABLE = 2,
@@ -231,6 +234,7 @@ private:
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
   virtual void Print (std::ostream &os) const;
+
 private:
   uint16_t m_nextHopMtu; //!< next hop MTU
   Ipv4Header m_header;   //!< carried IPv4 header

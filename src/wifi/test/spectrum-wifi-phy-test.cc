@@ -107,15 +107,13 @@ private:
 
 SpectrumWifiPhyBasicTest::SpectrumWifiPhyBasicTest ()
   : SpectrumWifiPhyBasicTest ("SpectrumWifiPhy test case receives one packet")
-{
-}
+{}
 
 SpectrumWifiPhyBasicTest::SpectrumWifiPhyBasicTest (std::string name)
   : TestCase (name),
     m_count (0),
     m_uid (0)
-{
-}
+{}
 
 // Make a Wi-Fi signal to inject directly to the StartRx() method
 Ptr<SpectrumSignalParameters>
@@ -167,8 +165,7 @@ SpectrumWifiPhyBasicTest::SpectrumWifiPhyRxFailure (Ptr<WifiPsdu> psdu)
 }
 
 SpectrumWifiPhyBasicTest::~SpectrumWifiPhyBasicTest ()
-{
-}
+{}
 
 // Create necessary objects, and inject signals.  Test that the expected
 // number of packet receptions occur.
@@ -229,11 +226,9 @@ public:
       m_notifyRxEndOk (0),
       m_notifyRxEndError (0),
       m_notifyMaybeCcaBusyStart (0)
-  {
-  }
+  {}
   virtual ~TestPhyListener ()
-  {
-  }
+  {}
   void NotifyRxStart (Time duration) override
   {
     NS_LOG_FUNCTION (this << duration);
@@ -260,20 +255,15 @@ public:
     ++m_notifyMaybeCcaBusyStart;
   }
   void NotifySwitchingStart (Time duration) override
-  {
-  }
+  {}
   void NotifySleep (void) override
-  {
-  }
+  {}
   void NotifyOff (void) override
-  {
-  }
+  {}
   void NotifyWakeup (void) override
-  {
-  }
+  {}
   void NotifyOn (void) override
-  {
-  }
+  {}
   uint32_t m_notifyRxStart; ///< notify receive start
   uint32_t m_notifyRxEndOk; ///< notify receive end OK
   uint32_t m_notifyRxEndError; ///< notify receive end error
@@ -291,6 +281,7 @@ class SpectrumWifiPhyListenerTest : public SpectrumWifiPhyBasicTest
 public:
   SpectrumWifiPhyListenerTest ();
   virtual ~SpectrumWifiPhyListenerTest ();
+
 private:
   void DoSetup (void) override;
   void DoRun (void) override;
@@ -299,12 +290,10 @@ private:
 
 SpectrumWifiPhyListenerTest::SpectrumWifiPhyListenerTest ()
   : SpectrumWifiPhyBasicTest ("SpectrumWifiPhy test operation of WifiPhyListener")
-{
-}
+{}
 
 SpectrumWifiPhyListenerTest::~SpectrumWifiPhyListenerTest ()
-{
-}
+{}
 
 void
 SpectrumWifiPhyListenerTest::DoSetup (void)
@@ -383,13 +372,11 @@ SpectrumWifiPhyFilterTest::SpectrumWifiPhyFilterTest ()
   : TestCase ("SpectrumWifiPhy test RX filters"),
     m_txChannelWidth (20),
     m_rxChannelWidth (20)
-{
-}
+{}
 
 SpectrumWifiPhyFilterTest::SpectrumWifiPhyFilterTest (std::string name)
   : TestCase (name)
-{
-}
+{}
 
 void
 SpectrumWifiPhyFilterTest::SendPpdu (void)
@@ -520,19 +507,19 @@ SpectrumWifiPhyFilterTest::RunOne (void)
   uint16_t txFrequency;
   switch (m_txChannelWidth)
     {
-    case 20:
-    default:
-      txFrequency = 5180;
-      break;
-    case 40:
-      txFrequency = 5190;
-      break;
-    case 80:
-      txFrequency = 5210;
-      break;
-    case 160:
-      txFrequency = 5250;
-      break;
+      case 20:
+      default:
+        txFrequency = 5180;
+        break;
+      case 40:
+        txFrequency = 5190;
+        break;
+      case 80:
+        txFrequency = 5210;
+        break;
+      case 160:
+        txFrequency = 5250;
+        break;
     }
   auto txChannelNum = std::get<0> (*WifiPhyOperatingChannel::FindFirst (0, txFrequency, m_txChannelWidth,
                                                                         WIFI_STANDARD_80211ax,
@@ -543,19 +530,19 @@ SpectrumWifiPhyFilterTest::RunOne (void)
   uint16_t rxFrequency;
   switch (m_rxChannelWidth)
     {
-    case 20:
-    default:
-      rxFrequency = 5180;
-      break;
-    case 40:
-      rxFrequency = 5190;
-      break;
-    case 80:
-      rxFrequency = 5210;
-      break;
-    case 160:
-      rxFrequency = 5250;
-      break;
+      case 20:
+      default:
+        rxFrequency = 5180;
+        break;
+      case 40:
+        rxFrequency = 5190;
+        break;
+      case 80:
+        rxFrequency = 5210;
+        break;
+      case 160:
+        rxFrequency = 5250;
+        break;
     }
   auto rxChannelNum = std::get<0> (*WifiPhyOperatingChannel::FindFirst (0, rxFrequency, m_rxChannelWidth,
                                                                         WIFI_STANDARD_80211ax,

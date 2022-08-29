@@ -100,9 +100,9 @@ UniqueTypeIdTestCase::DoRun (void)
           std::cout << "       ";
         }
       std::cout << "  0x"     << std::setfill ('0') << std::hex << std::setw (8)
-           << tid.GetHash () << std::dec << std::setfill (' ')
-           << "    "     << tid.GetName ()
-           << std::endl;
+                << tid.GetHash () << std::dec << std::setfill (' ')
+                << "    "     << tid.GetName ()
+                << std::endl;
 
       NS_TEST_ASSERT_MSG_EQ (tid.GetUid (),
                              TypeId::LookupByName (tid.GetName ()).GetUid (),
@@ -163,9 +163,9 @@ CollisionTestCase::DoRun (void)
   std::string t1Name = "daemon";
   std::string t2Name = "unerring";
   std::cout << suite << "creating colliding types "
-       << "'" << t1Name << "', '" << t2Name << "'"
-       << " in alphabetical order:"
-       << std::endl;
+            << "'" << t1Name << "', '" << t2Name << "'"
+            << " in alphabetical order:"
+            << std::endl;
   TypeId t1 (t1Name);
   TypeId t2 (t2Name);
 
@@ -184,9 +184,9 @@ CollisionTestCase::DoRun (void)
   std::string t3Name = "trigonon";
   std::string t4Name = "seriation";
   std::cout << suite << "creating colliding types "
-       << "'" << t3Name << "', '" << t4Name << "'"
-       << " in reverse alphabetical order:"
-       << std::endl;
+            << "'" << t3Name << "', '" << t4Name << "'"
+            << " in reverse alphabetical order:"
+            << std::endl;
   TypeId t3 (t3Name.c_str ());
   TypeId t4 (t4Name.c_str ());
 
@@ -226,8 +226,7 @@ private:
 public:
   DeprecatedAttribute ()
     : m_attr (0)
-  {
-  }
+  {}
   virtual ~DeprecatedAttribute ()
   {}
 
@@ -326,14 +325,14 @@ DeprecatedAttributeTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (tid.LookupAttributeByName ("attribute", &ainfo), true,
                          "lookup new attribute");
   std::cerr << suite << "lookup new attribute:"
-       << (ainfo.supportLevel == TypeId::SUPPORTED ? "supported" : "error")
-       << std::endl;
+            << (ainfo.supportLevel == TypeId::SUPPORTED ? "supported" : "error")
+            << std::endl;
 
   NS_TEST_ASSERT_MSG_EQ (tid.LookupAttributeByName ("oldAttribute", &ainfo), true,
                          "lookup old attribute");
   std::cerr << suite << "lookup old attribute:"
-       << (ainfo.supportLevel == TypeId::DEPRECATED ? "deprecated" : "error")
-       << std::endl;
+            << (ainfo.supportLevel == TypeId::DEPRECATED ? "deprecated" : "error")
+            << std::endl;
 
 
   struct TypeId::TraceSourceInformation tinfo;
@@ -426,8 +425,8 @@ LookupTimeTestCase::DoSetup (void)
   uint32_t nids = TypeId::GetRegisteredN ();
 
   std::cout << suite << "Lookup time: reps: " << REPETITIONS
-       << ", num TypeId's: " << nids
-       << std::endl;
+            << ", num TypeId's: " << nids
+            << std::endl;
 
 }
 
@@ -441,10 +440,10 @@ LookupTimeTestCase::Report (const std::string how,
   double per = 1E6 * double(delta) / (reps * double(CLOCKS_PER_SEC));
 
   std::cout << suite << "Lookup time: by " << how << ": "
-       << "ticks: " << delta
-       << "\tper: "   << per
-       << " microsec/lookup"
-       << std::endl;
+            << "ticks: " << delta
+            << "\tper: "   << per
+            << " microsec/lookup"
+            << std::endl;
 }
 
 

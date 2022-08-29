@@ -96,7 +96,7 @@ struct DestinationPoint
     m_finalPosition (Vector (0,0,0)),
     m_travelStartTime (0),
     m_targetArrivalTime (0)
-  {};
+  {}
 };
 
 
@@ -225,7 +225,10 @@ Ns2MobilityHelper::Ns2MobilityHelper (std::string filename)
   : m_filename (filename)
 {
   std::ifstream file (m_filename.c_str (), std::ios::in);
-  if (!(file.is_open ())) NS_FATAL_ERROR("Could not open trace file " << m_filename.c_str() << " for reading, aborting here \n");
+  if (!(file.is_open ()))
+    {
+      NS_FATAL_ERROR ("Could not open trace file " << m_filename.c_str () << " for reading, aborting here \n");
+    }
 }
 
 Ptr<ConstantVelocityMobilityModel>
@@ -421,13 +424,13 @@ Ns2MobilityHelper::ConfigNodesMovements (const ObjectStore &store) const
                 {
                   if (last_pos[iNodeId].m_targetArrivalTime > at)
                     {
-                      NS_LOG_LOGIC ("Did not reach a destination! stoptime = " << last_pos[iNodeId].m_targetArrivalTime << ", at = "<<  at);
+                      NS_LOG_LOGIC ("Did not reach a destination! stoptime = " << last_pos[iNodeId].m_targetArrivalTime << ", at = " <<  at);
                       double actuallytraveled = at - last_pos[iNodeId].m_travelStartTime;
                       Vector reached = Vector (
-                          last_pos[iNodeId].m_startPosition.x + last_pos[iNodeId].m_speed.x * actuallytraveled,
-                          last_pos[iNodeId].m_startPosition.y + last_pos[iNodeId].m_speed.y * actuallytraveled,
-                          0
-                          );
+                        last_pos[iNodeId].m_startPosition.x + last_pos[iNodeId].m_speed.x * actuallytraveled,
+                        last_pos[iNodeId].m_startPosition.y + last_pos[iNodeId].m_speed.y * actuallytraveled,
+                        0
+                        );
                       NS_LOG_LOGIC ("Final point = " << last_pos[iNodeId].m_finalPosition << ", actually reached = " << reached);
                       last_pos[iNodeId].m_stopEvent.Cancel ();
                       last_pos[iNodeId].m_finalPosition = reached;
@@ -675,17 +678,17 @@ GetNodeIdInt (ParseResult pr)
   int result = -1;
   switch (pr.tokens.size ())
     {
-    case 4:   // line like $node_(0) set X_ 11
-      result = pr.ivals[0];
-      break;
-    case 7:   // line like $ns_ at 4 "$node_(0) set X_ 28"
-      result = pr.ivals[3];
-      break;
-    case 8:   // line like $ns_ at 1 "$node_(0) setdest 2 3 4"
-      result = pr.ivals[3];
-      break;
-    default:
-      result = -1;
+      case 4: // line like $node_(0) set X_ 11
+        result = pr.ivals[0];
+        break;
+      case 7: // line like $ns_ at 4 "$node_(0) set X_ 28"
+        result = pr.ivals[3];
+        break;
+      case 8: // line like $ns_ at 1 "$node_(0) setdest 2 3 4"
+        result = pr.ivals[3];
+        break;
+      default:
+        result = -1;
     }
   return result;
 }
@@ -696,17 +699,17 @@ GetNodeIdString (ParseResult pr)
 {
   switch (pr.tokens.size ())
     {
-    case 4:   // line like $node_(0) set X_ 11
-      return pr.svals[0];
-      break;
-    case 7:   // line like $ns_ at 4 "$node_(0) set X_ 28"
-      return pr.svals[3];
-      break;
-    case 8:   // line like $ns_ at 1 "$node_(0) setdest 2 3 4"
-      return pr.svals[3];
-      break;
-    default:
-      return "";
+      case 4: // line like $node_(0) set X_ 11
+        return pr.svals[0];
+        break;
+      case 7: // line like $ns_ at 4 "$node_(0) set X_ 28"
+        return pr.svals[3];
+        break;
+      case 8: // line like $ns_ at 1 "$node_(0) setdest 2 3 4"
+        return pr.svals[3];
+        break;
+      default:
+        return "";
     }
 }
 

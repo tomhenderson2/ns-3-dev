@@ -34,8 +34,7 @@ WifiTxTimer::WifiTxTimer ()
     m_reason (NOT_RUNNING),
     m_impl (nullptr),
     m_end (Seconds (0))
-{
-}
+{}
 
 WifiTxTimer::~WifiTxTimer ()
 {
@@ -51,7 +50,7 @@ WifiTxTimer::Reschedule (const Time& delay)
   if (m_timeoutEvent.IsRunning ())
     {
       NS_LOG_DEBUG ("Rescheduling " << GetReasonString (m_reason) << " timeout in "
-                    << delay.As (Time::US));
+                                    << delay.As (Time::US));
       Time end = Simulator::Now () + delay;
       // If timer expiration is postponed, we have to do nothing but updating
       // the timer expiration, because Expire() will reschedule itself to be
@@ -94,25 +93,25 @@ std::string
 WifiTxTimer::GetReasonString (Reason reason) const
 {
 #define FOO(x) \
-case WAIT_ ## x: \
-  return # x; \
-  break;
+  case WAIT_ ## x: \
+    return # x; \
+    break;
 
   switch (reason)
     {
-    case NOT_RUNNING:
-      return "NOT_RUNNING";
-      break;
-    FOO (CTS);
-    FOO (NORMAL_ACK);
-    FOO (BLOCK_ACK);
-    FOO (NORMAL_ACK_AFTER_DL_MU_PPDU);
-    FOO (BLOCK_ACKS_IN_TB_PPDU);
-    FOO (TB_PPDU_AFTER_BASIC_TF);
-    FOO (QOS_NULL_AFTER_BSRP_TF);
-    FOO (BLOCK_ACK_AFTER_TB_PPDU);
-    default:
-      NS_ABORT_MSG ("Unknown reason");
+      case NOT_RUNNING:
+        return "NOT_RUNNING";
+        break;
+        FOO (CTS);
+        FOO (NORMAL_ACK);
+        FOO (BLOCK_ACK);
+        FOO (NORMAL_ACK_AFTER_DL_MU_PPDU);
+        FOO (BLOCK_ACKS_IN_TB_PPDU);
+        FOO (TB_PPDU_AFTER_BASIC_TF);
+        FOO (QOS_NULL_AFTER_BSRP_TF);
+        FOO (BLOCK_ACK_AFTER_TB_PPDU);
+      default:
+        NS_ABORT_MSG ("Unknown reason");
     }
 #undef FOO
 }

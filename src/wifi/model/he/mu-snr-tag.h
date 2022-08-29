@@ -78,7 +78,6 @@ public:
    */
   double Get (uint16_t staId) const;
 
-
 private:
   std::map<uint16_t, double> m_snrMap;     //!< Map containing (STA-ID, SNR) pairs
 };

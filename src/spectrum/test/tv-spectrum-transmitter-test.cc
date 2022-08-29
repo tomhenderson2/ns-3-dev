@@ -54,9 +54,9 @@ public:
    * \param tvType TV type.
    */
   TvSpectrumTransmitterTestCase (double startFrequency,
-                            double channelBandwidth,
-                            double basePsd,
-                            TvSpectrumTransmitter::TvType tvType);
+                                 double channelBandwidth,
+                                 double basePsd,
+                                 TvSpectrumTransmitter::TvType tvType);
   virtual ~TvSpectrumTransmitterTestCase ();
 
 private:
@@ -92,24 +92,22 @@ TvSpectrumTransmitterTestCase::Name (TvSpectrumTransmitter::TvType tvType,
       << "start frequency = " << startFrequency << " Hz, "
       << "channel bandwidth = " << channelBandwidth << " Hz, "
       << "base PSD = " << basePsd << " dBm per Hz";
-  return oss.str();
+  return oss.str ();
 }
 
 TvSpectrumTransmitterTestCase::TvSpectrumTransmitterTestCase (double startFrequency,
-						    double channelBandwidth,
-						    double basePsd,
-						    TvSpectrumTransmitter::TvType tvType)
+                                                              double channelBandwidth,
+                                                              double basePsd,
+                                                              TvSpectrumTransmitter::TvType tvType)
   : TestCase (Name (tvType, startFrequency, channelBandwidth, basePsd)),
     m_startFrequency (startFrequency),
     m_channelBandwidth (channelBandwidth),
     m_basePsd (basePsd),
     m_tvType (tvType)
-{
-}
+{}
 
 TvSpectrumTransmitterTestCase::~TvSpectrumTransmitterTestCase ()
-{
-}
+{}
 
 void
 TvSpectrumTransmitterTestCase::DoRun (void)

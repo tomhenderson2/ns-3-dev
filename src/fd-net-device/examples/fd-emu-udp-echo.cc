@@ -114,7 +114,7 @@ main (int argc, char *argv[])
 
   if (clientMode && serverMode)
     {
-      NS_FATAL_ERROR("Error, both client and server options cannot be enabled.");
+      NS_FATAL_ERROR ("Error, both client and server options cannot be enabled.");
     }
   //
   // need at least two nodes

@@ -32,19 +32,17 @@ NS_OBJECT_ENSURE_REGISTERED (AntennaModel);
 
 
 AntennaModel::AntennaModel ()
-{
-}
+{}
 
 AntennaModel::~AntennaModel ()
-{
-}
+{}
 
 TypeId
 AntennaModel::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::AntennaModel")
     .SetParent<Object> ()
-    .SetGroupName("Antenna")
+    .SetGroupName ("Antenna")
   ;
   return tid;
 }

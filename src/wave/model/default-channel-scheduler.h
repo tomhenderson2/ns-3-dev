@@ -66,6 +66,7 @@ public:
    * \param cchi if true, switch to next channel
    */
   void NotifyGuardSlotStart (Time duration, bool cchi);
+
 private:
   virtual void DoInitialize (void);
   virtual void DoDispose (void);

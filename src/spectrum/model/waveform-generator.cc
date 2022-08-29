@@ -36,19 +36,15 @@ NS_OBJECT_ENSURE_REGISTERED (WaveformGenerator);
 
 WaveformGenerator::WaveformGenerator ()
   : m_mobility (0),
-  m_netDevice (0),
-  m_channel (0),
-  m_txPowerSpectralDensity (0),
-  m_startTime (Seconds (0))
-{
-
-}
+    m_netDevice (0),
+    m_channel (0),
+    m_txPowerSpectralDensity (0),
+    m_startTime (Seconds (0))
+{}
 
 
 WaveformGenerator::~WaveformGenerator ()
-{
-
-}
+{}
 
 
 void

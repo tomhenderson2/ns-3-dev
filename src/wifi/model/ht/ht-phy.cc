@@ -459,8 +459,8 @@ WifiMode
 HtPhy::GetHtMcs (uint8_t index)
 {
 #define CASE(x) \
-case x: \
-  return GetHtMcs ## x (); \
+  case x: \
+    return GetHtMcs ## x (); \
 
   switch (index)
     {
@@ -504,12 +504,12 @@ case x: \
 }
 
 #define GET_HT_MCS(x) \
-WifiMode \
-HtPhy::GetHtMcs ## x (void) \
-{ \
-  static WifiMode mcs = CreateHtMcs (x); \
-  return mcs; \
-}; \
+  WifiMode \
+  HtPhy::GetHtMcs ## x (void) \
+  { \
+    static WifiMode mcs = CreateHtMcs (x); \
+    return mcs; \
+  }; \
 
 GET_HT_MCS (0)
 GET_HT_MCS (1)
@@ -801,9 +801,9 @@ HtPhy::GetCcaIndication (const Ptr<const WifiPpdu> ppdu)
     {
       const uint16_t primaryWidth = 20;
       uint16_t p20MinFreq =
-          m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) - (primaryWidth / 2);
+        m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) - (primaryWidth / 2);
       uint16_t p20MaxFreq =
-          m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) + (primaryWidth / 2);
+        m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) + (primaryWidth / 2);
       if (ppdu->DoesOverlapChannel (p20MinFreq, p20MaxFreq))
         {
           /*
@@ -816,16 +816,16 @@ HtPhy::GetCcaIndication (const Ptr<const WifiPpdu> ppdu)
 
   const uint16_t secondaryWidth = 20;
   uint16_t s20MinFreq =
-      m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) - (secondaryWidth / 2);
+    m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) - (secondaryWidth / 2);
   uint16_t s20MaxFreq =
-      m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) + (secondaryWidth / 2);
+    m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) + (secondaryWidth / 2);
   if (!ppdu || ppdu->DoesOverlapChannel (s20MinFreq, s20MaxFreq))
     {
       ccaThresholdDbm = GetCcaThreshold (ppdu, WIFI_CHANLIST_SECONDARY);
       delayUntilCcaEnd = GetDelayUntilCcaEnd (ccaThresholdDbm, GetSecondaryBand (20));
       if (delayUntilCcaEnd.IsStrictlyPositive ())
         {
-           return std::make_pair (delayUntilCcaEnd, WIFI_CHANLIST_SECONDARY);
+          return std::make_pair (delayUntilCcaEnd, WIFI_CHANLIST_SECONDARY);
         }
     }
 

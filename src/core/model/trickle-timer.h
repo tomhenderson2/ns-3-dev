@@ -218,7 +218,7 @@ public:
    * \param [in] args arguments
    */
   template <typename... Ts>
-  void SetArguments (Ts&&... args);
+  void SetArguments (Ts&& ... args);
   /**@}*/
 
 private:
@@ -280,14 +280,14 @@ TrickleTimer::SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr)
 
 template <typename... Ts>
 void
-TrickleTimer::SetArguments (Ts&&... args)
+TrickleTimer::SetArguments (Ts&& ... args)
 {
   if (m_impl == 0)
     {
       NS_FATAL_ERROR ("You cannot set the arguments of a TrickleTimer before setting its function.");
       return;
     }
-  m_impl->SetArgs (std::forward<Ts>(args)...);
+  m_impl->SetArgs (std::forward<Ts> (args)...);
 }
 
 } // namespace ns3

@@ -258,12 +258,10 @@ YansWavePhyHelper::EnableAsciiInternal (
 
 /********************************** WaveHelper ******************************************/
 WaveHelper::WaveHelper ()
-{
-}
+{}
 
 WaveHelper::~WaveHelper ()
-{
-}
+{}
 
 WaveHelper
 WaveHelper::Default (void)
@@ -382,7 +380,7 @@ WaveHelper::Install (const WifiPhyHelper &phyHelper,  const WifiMacHelper &macHe
 
       for (uint32_t j = 0; j != m_physNumber; ++j)
         {
-          std::vector<Ptr<WifiPhy>> phys = phyHelper.Create (node, device);
+          std::vector<Ptr<WifiPhy> > phys = phyHelper.Create (node, device);
           NS_ABORT_IF (phys.size () != 1);
           phys[0]->ConfigureStandard (WIFI_STANDARD_80211p);
           phys[0]->SetOperatingChannel (WifiPhy::ChannelTuple {ChannelManager::GetCch (), 0,

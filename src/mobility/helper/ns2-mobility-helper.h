@@ -103,14 +103,16 @@ public:
    */
   template <typename T>
   void Install (T begin, T end) const;
+
 private:
   /**
    * \brief a class to hold input objects internally
    */
   class ObjectStore
   {
-public:
-    virtual ~ObjectStore () {}
+  public:
+    virtual ~ObjectStore ()
+    {}
     /**
      * Return ith object in store
      * \param i index
@@ -143,12 +145,13 @@ Ns2MobilityHelper::Install (T begin, T end) const
 {
   class MyObjectStore : public ObjectStore
   {
-public:
+  public:
     MyObjectStore (T begin, T end)
       : m_begin (begin),
         m_end (end)
     {}
-    virtual Ptr<Object> Get (uint32_t i) const {
+    virtual Ptr<Object> Get (uint32_t i) const
+    {
       T iterator = m_begin;
       iterator += i;
       if (iterator >= m_end)
@@ -157,7 +160,8 @@ public:
         }
       return *iterator;
     }
-private:
+
+  private:
     T m_begin;
     T m_end;
   };

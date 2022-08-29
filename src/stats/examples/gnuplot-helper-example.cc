@@ -48,6 +48,7 @@ public:
    */
   static TypeId GetTypeId (void);
   Emitter ();
+
 private:
   void DoInitialize (void);
   /// Counts how many time this function is called.

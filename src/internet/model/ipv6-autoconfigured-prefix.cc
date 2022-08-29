@@ -33,7 +33,7 @@ uint32_t Ipv6AutoconfiguredPrefix::m_prefixId = 0;
 
 Ipv6AutoconfiguredPrefix::Ipv6AutoconfiguredPrefix (Ptr<Node> node, uint32_t interface, Ipv6Address prefix, Ipv6Prefix mask, uint32_t preferredLifeTime, uint32_t validLifeTime, Ipv6Address router)
 {
-  if (preferredLifeTime+validLifeTime == 0)
+  if (preferredLifeTime + validLifeTime == 0)
     {
       NS_LOG_WARN ("Ipv6AutoconfiguredPrefix: Preferred and Valid Lifetimes are zero, the address will be removed immediately.");
     }
@@ -51,8 +51,7 @@ Ipv6AutoconfiguredPrefix::Ipv6AutoconfiguredPrefix (Ptr<Node> node, uint32_t int
 }
 
 Ipv6AutoconfiguredPrefix::~Ipv6AutoconfiguredPrefix ()
-{
-}
+{}
 
 void Ipv6AutoconfiguredPrefix::SetDefaultGatewayRouter (Ipv6Address router)
 {
@@ -77,7 +76,7 @@ uint32_t Ipv6AutoconfiguredPrefix::GetInterface () const
 void Ipv6AutoconfiguredPrefix::SetPreferredLifeTime (uint32_t t)
 {
   m_preferredLifeTime = t;
-  if (m_preferredLifeTime+m_validLifeTime == 0)
+  if (m_preferredLifeTime + m_validLifeTime == 0)
     {
       NS_LOG_WARN ("Ipv6AutoconfiguredPrefix: Preferred and Valid Lifetimes are zero, the address will be removed immediately.");
     }
@@ -91,7 +90,7 @@ uint32_t Ipv6AutoconfiguredPrefix::GetPreferredLifeTime () const
 void Ipv6AutoconfiguredPrefix::SetValidLifeTime (uint32_t t)
 {
   m_validLifeTime = t;
-  if (m_preferredLifeTime+m_validLifeTime == 0)
+  if (m_preferredLifeTime + m_validLifeTime == 0)
     {
       NS_LOG_WARN ("Ipv6AutoconfiguredPrefix: Preferred and Valid Lifetimes are zero, the address will be removed immediately.");
     }
@@ -152,7 +151,7 @@ void Ipv6AutoconfiguredPrefix::StartValidTimer ()
 
 void Ipv6AutoconfiguredPrefix::StopPreferredTimer ()
 {
-  if (m_preferredTimer.IsRunning())
+  if (m_preferredTimer.IsRunning ())
     {
       NS_LOG_INFO ("Stop PreferredTimer for " << m_prefix);
       m_preferredTimer.Cancel ();
@@ -161,7 +160,7 @@ void Ipv6AutoconfiguredPrefix::StopPreferredTimer ()
 
 void Ipv6AutoconfiguredPrefix::StopValidTimer ()
 {
-  if (m_validTimer.IsRunning())
+  if (m_validTimer.IsRunning ())
     {
       NS_LOG_INFO ("Stop ValidTimer for " << m_prefix);
       m_validTimer.Cancel ();

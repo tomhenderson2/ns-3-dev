@@ -121,15 +121,11 @@ private:
 
 IcmpEchoReplyTestCase::IcmpEchoReplyTestCase ()
   : TestCase ("ICMP:EchoReply test case")
-{
-
-}
+{}
 
 
 IcmpEchoReplyTestCase::~IcmpEchoReplyTestCase ()
-{
-
-}
+{}
 
 
 void
@@ -253,15 +249,11 @@ private:
 
 IcmpTimeExceedTestCase::IcmpTimeExceedTestCase ()
   : TestCase ("ICMP:TimeExceedReply test case")
-{
-
-}
+{}
 
 
 IcmpTimeExceedTestCase::~IcmpTimeExceedTestCase ()
-{
-
-}
+{}
 
 
 void
@@ -397,15 +389,11 @@ private:
 
 IcmpV6EchoReplyTestCase::IcmpV6EchoReplyTestCase ()
   : TestCase ("ICMPV6:EchoReply test case")
-{
-
-}
+{}
 
 
 IcmpV6EchoReplyTestCase::~IcmpV6EchoReplyTestCase ()
-{
-
-}
+{}
 
 
 void
@@ -538,15 +526,11 @@ private:
 
 IcmpV6TimeExceedTestCase::IcmpV6TimeExceedTestCase ()
   : TestCase ("ICMPV6:TimeExceed test case")
-{
-
-}
+{}
 
 
 IcmpV6TimeExceedTestCase::~IcmpV6TimeExceedTestCase ()
-{
-
-}
+{}
 
 
 void

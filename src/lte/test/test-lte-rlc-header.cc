@@ -124,8 +124,8 @@ public:
    * \param hex string
    */
   RlcAmStatusPduTestCase (SequenceNumber10 ackSn,
-			  std::list<SequenceNumber10> nackSnList,
-			  std::string hex);
+                          std::list<SequenceNumber10> nackSnList,
+                          std::string hex);
 
 protected:
   virtual void DoRun (void);
@@ -138,8 +138,8 @@ protected:
 
 
 RlcAmStatusPduTestCase::RlcAmStatusPduTestCase (SequenceNumber10 ackSn,
-						std::list<SequenceNumber10> nackSnList ,
-						std::string hex)
+                                                std::list<SequenceNumber10> nackSnList,
+                                                std::string hex)
   : TestCase (hex),
     m_ackSn (ackSn),
     m_nackSnList (nackSnList),
@@ -198,7 +198,7 @@ class LteRlcHeaderTestSuite : public TestSuite
 {
 public:
   LteRlcHeaderTestSuite ();
-} staticLteRlcHeaderTestSuiteInstance ; ///< the test suite
+} staticLteRlcHeaderTestSuiteInstance;  ///< the test suite
 
 LteRlcHeaderTestSuite::LteRlcHeaderTestSuite ()
   : TestSuite ("lte-rlc-header", UNIT)

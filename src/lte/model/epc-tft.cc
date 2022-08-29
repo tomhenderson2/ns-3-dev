@@ -40,17 +40,17 @@ NS_LOG_COMPONENT_DEFINE ("EpcTft");
 std::ostream& operator<< (std::ostream& os, EpcTft::Direction& d)
 {
   switch (d)
-  {
-    case EpcTft::DOWNLINK:
-      os << "DOWNLINK";
-      break;
-    case EpcTft::UPLINK:
-      os << "UPLINK";
-      break;
-    default:
-      os << "BIDIRECTIONAL";
-      break;
-  }
+    {
+      case EpcTft::DOWNLINK:
+        os << "DOWNLINK";
+        break;
+      case EpcTft::UPLINK:
+        os << "UPLINK";
+        break;
+      default:
+        os << "BIDIRECTIONAL";
+        break;
+    }
   return os;
 }
 
@@ -65,34 +65,34 @@ std::ostream& operator<< (std::ostream& os, EpcTft::Direction& d)
 std::ostream& operator<< (std::ostream& os, EpcTft::PacketFilter& f)
 {
   os << " direction: " << f.direction
-      << " remoteAddress: "  << f.remoteAddress
-      << " remoteMask: "  << f.remoteMask
-      << " remoteIpv6Address: "  << f.remoteIpv6Address
-      << " remoteIpv6Prefix: "  << f.remoteIpv6Prefix
-      << " localAddress: "  << f.localAddress
-      << " localMask: "  << f.localMask
-      << " localIpv6Address: "  << f.localIpv6Address
-      << " localIpv6Prefix: "  << f.localIpv6Prefix
-      << " remotePortStart: "   << f.remotePortStart
-      << " remotePortEnd: "   << f.remotePortEnd
-      << " localPortStart: "   << f.localPortStart
-      << " localPortEnd: "   << f.localPortEnd
-      << " typeOfService: 0x" << std::hex << (uint16_t) f.typeOfService << std::dec
-      << " typeOfServiceMask: 0x" << std::hex << (uint16_t) f.typeOfServiceMask << std::dec;
+     << " remoteAddress: "  << f.remoteAddress
+     << " remoteMask: "  << f.remoteMask
+     << " remoteIpv6Address: "  << f.remoteIpv6Address
+     << " remoteIpv6Prefix: "  << f.remoteIpv6Prefix
+     << " localAddress: "  << f.localAddress
+     << " localMask: "  << f.localMask
+     << " localIpv6Address: "  << f.localIpv6Address
+     << " localIpv6Prefix: "  << f.localIpv6Prefix
+     << " remotePortStart: "   << f.remotePortStart
+     << " remotePortEnd: "   << f.remotePortEnd
+     << " localPortStart: "   << f.localPortStart
+     << " localPortEnd: "   << f.localPortEnd
+     << " typeOfService: 0x" << std::hex << (uint16_t) f.typeOfService << std::dec
+     << " typeOfServiceMask: 0x" << std::hex << (uint16_t) f.typeOfServiceMask << std::dec;
   return os;
 }
 
 EpcTft::PacketFilter::PacketFilter ()
-: precedence (255),
-  direction (BIDIRECTIONAL),
-  remoteMask ("0.0.0.0"),
-  localMask ("0.0.0.0"),
-  remotePortStart (0),
-  remotePortEnd (65535),
-  localPortStart (0),
-  localPortEnd (65535),
-  typeOfService (0),
-  typeOfServiceMask (0)
+  : precedence (255),
+    direction (BIDIRECTIONAL),
+    remoteMask ("0.0.0.0"),
+    localMask ("0.0.0.0"),
+    remotePortStart (0),
+    remotePortEnd (65535),
+    localPortStart (0),
+    localPortEnd (65535),
+    typeOfService (0),
+    typeOfServiceMask (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -231,7 +231,7 @@ EpcTft::Default ()
 
 
 EpcTft::EpcTft ()
-: m_numFilters (0)
+  : m_numFilters (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -244,10 +244,9 @@ EpcTft::Add (PacketFilter f)
 
   std::list<PacketFilter>::iterator it;
   for (it = m_filters.begin ();
-      (it != m_filters.end ()) && (it->precedence <= f.precedence);
-      ++it)
-    {
-    }
+       (it != m_filters.end ()) && (it->precedence <= f.precedence);
+       ++it)
+    {}
   m_filters.insert (it, f);
   ++m_numFilters;
   return (m_numFilters - 1);
@@ -263,8 +262,8 @@ EpcTft::Matches (Direction direction,
 {
   NS_LOG_FUNCTION (this << direction << remoteAddress << localAddress << std::dec << remotePort << localPort << (uint16_t) typeOfService);
   for (std::list<PacketFilter>::iterator it = m_filters.begin ();
-      it != m_filters.end ();
-      ++it)
+       it != m_filters.end ();
+       ++it)
     {
       if (it->Matches (direction, remoteAddress, localAddress, remotePort, localPort, typeOfService))
         {
@@ -284,8 +283,8 @@ EpcTft::Matches (Direction direction,
 {
   NS_LOG_FUNCTION (this << direction << remoteAddress << localAddress << std::dec << remotePort << localPort << (uint16_t) typeOfService);
   for (std::list<PacketFilter>::iterator it = m_filters.begin ();
-      it != m_filters.end ();
-      ++it)
+       it != m_filters.end ();
+       ++it)
     {
       if (it->Matches (direction, remoteAddress, localAddress, remotePort, localPort, typeOfService))
         {
@@ -300,6 +299,6 @@ EpcTft::GetPacketFilters () const
 {
   NS_LOG_FUNCTION (this);
   return m_filters;
-};
+}
 
 } // namespace ns3

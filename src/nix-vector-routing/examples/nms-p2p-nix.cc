@@ -77,13 +77,17 @@ public:
     p (new T*[x]), m_xMax (x)
   {
     for (size_t i = 0; i < m_xMax; i++)
-      p[i] = new T[y];
+      {
+        p[i] = new T[y];
+      }
   }
 
   ~Array2D (void)
   {
     for (size_t i = 0; i < m_xMax; i++)
-      delete[] p[i];
+      {
+        delete[] p[i];
+      }
     delete[] p;
     p = 0;
   }
@@ -97,6 +101,7 @@ public:
   {
     return p[i];
   }
+
 private:
   T** p;  //!< Stored elements
   const size_t m_xMax;  //!< maximum number of rows
@@ -119,7 +124,9 @@ public:
   Array3D (const size_t x, const size_t y, const size_t z) : p (new Array2D<T>*[x]), m_xMax (x)
   {
     for (size_t i = 0; i < m_xMax; i++)
-      p[i] = new Array2D<T> (y, z);
+      {
+        p[i] = new Array2D<T> (y, z);
+      }
   }
 
   ~Array3D (void)
@@ -142,6 +149,7 @@ public:
   {
     return *(p[i]);
   }
+
 private:
   Array2D<T>** p;  //!< Stored elements
   const size_t m_xMax;  //!< maximum number of rows
@@ -169,30 +177,30 @@ main (int argc, char *argv[])
   if (useIpv6 && !nix)
     {
       std::cout << "This script can work in IPv6 only by using NIX"
-           << std::endl;
+                << std::endl;
       return 1;
     }
   if (nCN < 2)
     {
       std::cout << "Number of total CNs (" << nCN << ") lower than minimum of 2"
-           << std::endl;
+                << std::endl;
       return 1;
     }
 
   std::cout << "Number of CNs: " << nCN << ", LAN nodes: " << nLANClients << std::endl;
 
-  Array2D<NodeContainer> nodes_net0(nCN, 3);
-  Array2D<NodeContainer> nodes_net1(nCN, 6);
+  Array2D<NodeContainer> nodes_net0 (nCN, 3);
+  Array2D<NodeContainer> nodes_net1 (nCN, 6);
   NodeContainer* nodes_netLR = new NodeContainer[nCN];
-  Array2D<NodeContainer> nodes_net2(nCN, 14);
-  Array3D<NodeContainer> nodes_net2LAN(nCN, 7, nLANClients);
-  Array2D<NodeContainer> nodes_net3(nCN, 9);
-  Array3D<NodeContainer> nodes_net3LAN(nCN, 5, nLANClients);
+  Array2D<NodeContainer> nodes_net2 (nCN, 14);
+  Array3D<NodeContainer> nodes_net2LAN (nCN, 7, nLANClients);
+  Array2D<NodeContainer> nodes_net3 (nCN, 9);
+  Array3D<NodeContainer> nodes_net3LAN (nCN, 5, nLANClients);
 
   PointToPointHelper p2p_2gb200ms, p2p_1gb5ms, p2p_100mb1ms;
   InternetStackHelper stack;
-  Array3D<Address> ifs2LanRemoteAddress(nCN, 7, nLANClients);
-  Array3D<Address> ifs3LanRemoteAddress(nCN, 5, nLANClients);
+  Array3D<Address> ifs2LanRemoteAddress (nCN, 7, nLANClients);
+  Array3D<Address> ifs3LanRemoteAddress (nCN, 5, nLANClients);
 
   Ipv4AddressHelper addressHelperv4;
   Ipv6AddressHelper addressHelperv6;
@@ -304,7 +312,7 @@ main (int argc, char *argv[])
         {
           ndc2[i] = p2p_1gb5ms.Install (nodes_net2[z][i]);
         }
-      Array2D<NetDeviceContainer> ndc2LAN(7, nLANClients);
+      Array2D<NetDeviceContainer> ndc2LAN (7, nLANClients);
       for (int i = 0; i < 7; ++i)
         {
           oss.str ("");
@@ -322,7 +330,7 @@ main (int argc, char *argv[])
             {
               nodes_net2LAN[z][i][j].Create (1);
               stack.Install (nodes_net2LAN[z][i][j]);
-              nodes_net2LAN[z][i][j].Add (nodes_net2[z][i+7].Get (0));
+              nodes_net2LAN[z][i][j].Add (nodes_net2[z][i + 7].Get (0));
               ndc2LAN[i][j] = p2p_100mb1ms.Install (nodes_net2LAN[z][i][j]);
               if (!useIpv6)
                 {
@@ -355,7 +363,7 @@ main (int argc, char *argv[])
         {
           ndc3[i] = p2p_1gb5ms.Install (nodes_net3[z][i]);
         }
-      Array2D<NetDeviceContainer> ndc3LAN(5, nLANClients);
+      Array2D<NetDeviceContainer> ndc3LAN (5, nLANClients);
       for (int i = 0; i < 5; ++i)
         {
           oss.str ("");
@@ -374,7 +382,7 @@ main (int argc, char *argv[])
             {
               nodes_net3LAN[z][i][j].Create (1);
               stack.Install (nodes_net3LAN[z][i][j]);
-              nodes_net3LAN[z][i][j].Add (nodes_net3[z][i+4].Get (0));
+              nodes_net3LAN[z][i][j].Add (nodes_net3[z][i + 4].Get (0));
               ndc3LAN[i][j] = p2p_100mb1ms.Install (nodes_net3LAN[z][i][j]);
               if (!useIpv6)
                 {
@@ -574,13 +582,13 @@ main (int argc, char *argv[])
     {
       std::cout << "Forming Ring Topology..." << std::endl;
       NodeContainer* nodes_ring = new NodeContainer[nCN];
-      for (int z = 0; z < nCN-1; ++z)
+      for (int z = 0; z < nCN - 1; ++z)
         {
           nodes_ring[z].Add (nodes_net0[z][0].Get (0));
-          nodes_ring[z].Add (nodes_net0[z+1][0].Get (0));
+          nodes_ring[z].Add (nodes_net0[z + 1][0].Get (0));
         }
-      nodes_ring[nCN-1].Add (nodes_net0[nCN-1][0].Get (0));
-      nodes_ring[nCN-1].Add (nodes_net0[0][0].Get (0));
+      nodes_ring[nCN - 1].Add (nodes_net0[nCN - 1][0].Get (0));
+      nodes_ring[nCN - 1].Add (nodes_net0[0][0].Get (0));
       NetDeviceContainer* ndc_ring = new NetDeviceContainer[nCN];
       for (int z = 0; z < nCN; ++z)
         {
@@ -642,7 +650,7 @@ main (int argc, char *argv[])
               // Sinks
               PacketSinkHelper sinkHelper ("ns3::TcpSocketFactory", sinkAddress);
               ApplicationContainer sinkApp = sinkHelper.Install (
-                  nodes_net2LAN[z][i][j].Get (0));
+                nodes_net2LAN[z][i][j].Get (0));
               sinkApp.Start (Seconds (0.0));
               // Sources
               r1 = 2 + (int)(4 * urng->GetValue ());
@@ -664,7 +672,7 @@ main (int argc, char *argv[])
               // Sinks
               PacketSinkHelper sinkHelper ("ns3::TcpSocketFactory", sinkAddress);
               ApplicationContainer sinkApp = sinkHelper.Install (
-                  nodes_net3LAN[z][i][j].Get (0));
+                nodes_net3LAN[z][i][j].Get (0));
               sinkApp.Start (Seconds (0.0));
               // Sources
               r1 = 2 + (int)(4 * urng->GetValue ());
@@ -708,8 +716,8 @@ main (int argc, char *argv[])
   std::cout << "Simulator finished." << std::endl;
   Simulator::Destroy ();
 
-  auto d1 = std::chrono::duration_cast<std::chrono::seconds>(t1 - t0);
-  auto d2 = std::chrono::duration_cast<std::chrono::seconds>(t2 - t1);
+  auto d1 = std::chrono::duration_cast<std::chrono::seconds> (t1 - t0);
+  auto d2 = std::chrono::duration_cast<std::chrono::seconds> (t2 - t1);
 
   std::cout << "-----" << std::endl
             << "Runtime Stats:" << std::endl;

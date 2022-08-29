@@ -211,6 +211,7 @@ public:
    * \return the number of stream indices assigned by this model
    */
   int64_t AssignStreams (int64_t stream);
+
 private:
   /**
    * Frame receive handler

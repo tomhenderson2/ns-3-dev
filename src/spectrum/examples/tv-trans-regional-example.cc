@@ -45,8 +45,8 @@ int main (int argc, char** argv)
   cmd.Parse (argc, argv);
 
   /* random seed and run number; adjust these to change random draws */
-  RngSeedManager::SetSeed(1);
-  RngSeedManager::SetRun(3);
+  RngSeedManager::SetSeed (1);
+  RngSeedManager::SetRun (3);
 
   /* nodes and positions */
   NodeContainer spectrumAnalyzerNodes;
@@ -78,12 +78,12 @@ int main (int argc, char** argv)
   tvTransHelper.SetAttribute ("Antenna", StringValue ("ns3::IsotropicAntennaModel"));
 
   tvTransHelper.AssignStreams (300);
-  tvTransHelper.CreateRegionalTvTransmitters(TvSpectrumTransmitterHelper::REGION_EUROPE,
-                                             TvSpectrumTransmitterHelper::DENSITY_MEDIUM,
-                                             48.86,
-                                             2.35,
-                                             0,
-                                             250000);
+  tvTransHelper.CreateRegionalTvTransmitters (TvSpectrumTransmitterHelper::REGION_EUROPE,
+                                              TvSpectrumTransmitterHelper::DENSITY_MEDIUM,
+                                              48.86,
+                                              2.35,
+                                              0,
+                                              250000);
 
   /* frequency range for spectrum analyzer */
   std::vector<double> freqs;

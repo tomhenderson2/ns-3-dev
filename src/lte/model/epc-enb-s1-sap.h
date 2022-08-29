@@ -190,13 +190,11 @@ private:
 template <class C>
 MemberEpcEnbS1SapProvider<C>::MemberEpcEnbS1SapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberEpcEnbS1SapProvider<C>::MemberEpcEnbS1SapProvider ()
-{
-}
+{}
 
 
 template <class C>
@@ -252,13 +250,11 @@ private:
 template <class C>
 MemberEpcEnbS1SapUser<C>::MemberEpcEnbS1SapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 MemberEpcEnbS1SapUser<C>::MemberEpcEnbS1SapUser ()
-{
-}
+{}
 
 template <class C>
 void MemberEpcEnbS1SapUser<C>::InitialContextSetupRequest (InitialContextSetupRequestParameters params)

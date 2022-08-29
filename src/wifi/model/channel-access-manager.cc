@@ -46,11 +46,9 @@ public:
    */
   PhyListener (ns3::ChannelAccessManager *cam)
     : m_cam (cam)
-  {
-  }
+  {}
   virtual ~PhyListener ()
-  {
-  }
+  {}
   void NotifyRxStart (Time duration)
   {
     m_cam->NotifyRxStartNow (duration);
@@ -252,8 +250,8 @@ ChannelAccessManager::IsBusy (void) const
   return (m_lastRx.end > now)       // RX
          || (m_lastTxEnd > now)     // TX
          || (m_lastNavEnd > now)    // NAV busy
-  // an EDCA TXOP is obtained based solely on activity of the primary channel
-  // (Sec. 10.23.2.5 of IEEE 802.11-2020)
+         // an EDCA TXOP is obtained based solely on activity of the primary channel
+         // (Sec. 10.23.2.5 of IEEE 802.11-2020)
          || (m_lastBusyEnd.at (WIFI_CHANLIST_PRIMARY) > now);  // CCA busy
 }
 
@@ -302,7 +300,7 @@ ChannelAccessManager::NeedBackoffUponAccess (Ptr<Txop> txop)
           // to correctly align the backoff start time at the next slot boundary
           // (performed by the next call to ChannelAccessManager::RequestAccess())
           Time delay = (txop->IsQosTxop () ? Seconds (0)
-                                           : GetSifs () + txop->GetAifsn (m_linkId) * GetSlot ());
+                        : GetSifs () + txop->GetAifsn (m_linkId) * GetSlot ());
           txop->UpdateBackoffSlotsNow (0, Simulator::Now () + delay, m_linkId);
         }
       else
@@ -401,9 +399,9 @@ ChannelAccessManager::DoGrantDcfAccess (void)
           // the latter can transmit PPDUs of the appropriate width (see Section 10.23.2.5
           // of IEEE 802.11-2020).
           auto interval = (m_phy->GetPhyBand () == WIFI_PHY_BAND_2_4GHZ)
-                          ? GetSifs () + 2 * GetSlot () : m_phy->GetPifs ();
+            ? GetSifs () + 2 * GetSlot () : m_phy->GetPifs ();
           auto width = (m_phy->GetOperatingChannel ().IsOfdm () && m_phy->GetChannelWidth () > 20)
-                       ? GetLargestIdlePrimaryChannel (interval, now) : m_phy->GetChannelWidth ();
+            ? GetLargestIdlePrimaryChannel (interval, now) : m_phy->GetChannelWidth ();
           if (m_feManager->StartTransmission (txop, width))
             {
               for (auto& collidingTxop : internalCollisionTxops)
@@ -437,7 +435,7 @@ Time
 ChannelAccessManager::GetAccessGrantStart (bool ignoreNav) const
 {
   NS_LOG_FUNCTION (this);
-  const Time& sifs = GetSifs();
+  const Time& sifs = GetSifs ();
   Time rxAccessStart = m_lastRx.end + sifs;
   if ((m_lastRx.end <= Simulator::Now ()) && !m_lastRxReceivedOk)
     {
@@ -598,7 +596,7 @@ ChannelAccessManager::GetLargestIdlePrimaryChannel (Time interval, Time end)
   // are listed in WifiChannelListType
   for (const auto& lastIdle : m_lastIdle)
     {
-      if (lastIdle.second.start <= end -interval && lastIdle.second.end >= end)
+      if (lastIdle.second.start <= end - interval && lastIdle.second.end >= end)
         {
           // channel idle, update width
           width = (width == 0) ? 20 : (2 * width);
@@ -619,7 +617,7 @@ ChannelAccessManager::DisableEdcaFor (Ptr<Txop> qosTxop, Time duration)
   UpdateBackoff ();
   Time resume = Simulator::Now () + duration;
   NS_LOG_DEBUG ("Backoff will resume at time " << resume << " with "
-                << qosTxop->GetBackoffSlots (m_linkId) << " remaining slot(s)");
+                                               << qosTxop->GetBackoffSlots (m_linkId) << " remaining slot(s)");
   qosTxop->UpdateBackoffSlotsNow (0, resume, m_linkId);
   DoRestartAccessTimeoutIfNeeded ();
 }
@@ -895,8 +893,8 @@ ChannelAccessManager::UpdateLastIdlePeriod (void)
           NS_ASSERT (lastIdleIt != m_lastIdle.end ());
           lastIdleIt->second = {std::max (idleStart, busyEnd.second), now};
           NS_LOG_DEBUG ("New idle period (" << lastIdleIt->second.start.As (Time::S)
-                        << ", " << lastIdleIt->second.end.As (Time::S)
-                        << ") on channel " << lastIdleIt->first);
+                                            << ", " << lastIdleIt->second.end.As (Time::S)
+                                            << ") on channel " << lastIdleIt->first);
         }
     }
 }

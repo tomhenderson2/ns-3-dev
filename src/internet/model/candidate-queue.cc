@@ -39,10 +39,16 @@ operator<< (std::ostream& os, const SPFVertex::VertexType& t)
 {
   switch (t)
     {
-    case SPFVertex::VertexRouter:  os << "router"; break;
-    case SPFVertex::VertexNetwork: os << "network"; break;
-    default:                       os << "unknown"; break;
-    };
+      case SPFVertex::VertexRouter:
+        os << "router";
+        break;
+      case SPFVertex::VertexNetwork:
+        os << "network";
+        break;
+      default:
+        os << "unknown";
+        break;
+    }
   return os;
 }
 
@@ -57,21 +63,21 @@ operator<< (std::ostream& os, const CandidateQueue& q)
   for (CIter_t iter = list.begin (); iter != list.end (); iter++)
     {
       os << "<"
-      << (*iter)->GetVertexId () << ", "
-      << (*iter)->GetDistanceFromRoot () << ", "
-      << (*iter)->GetVertexType () << ">" << std::endl;
+         << (*iter)->GetVertexId () << ", "
+         << (*iter)->GetDistanceFromRoot () << ", "
+         << (*iter)->GetVertexType () << ">" << std::endl;
     }
   os << "*** CandidateQueue End ***";
   return os;
 }
 
-CandidateQueue::CandidateQueue()
+CandidateQueue::CandidateQueue ()
   : m_candidates ()
 {
   NS_LOG_FUNCTION (this);
 }
 
-CandidateQueue::~CandidateQueue()
+CandidateQueue::~CandidateQueue ()
 {
   NS_LOG_FUNCTION (this);
   Clear ();
@@ -95,9 +101,9 @@ CandidateQueue::Push (SPFVertex *vNew)
   NS_LOG_FUNCTION (this << vNew);
 
   CandidateList_t::iterator i = std::upper_bound (
-      m_candidates.begin (), m_candidates.end (), vNew,
-      &CandidateQueue::CompareSPFVertex
-      );
+    m_candidates.begin (), m_candidates.end (), vNew,
+    &CandidateQueue::CompareSPFVertex
+    );
   m_candidates.insert (i, vNew);
 }
 

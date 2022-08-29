@@ -99,13 +99,13 @@ public:
    * \param seqnum  the sequence number
    */
   void AddReactivePath (
-      Mac48Address destination,
-      Mac48Address retransmitter,
-      uint32_t interface,
-      uint32_t metric,
-      Time  lifetime,
-      uint32_t seqnum
-  );
+    Mac48Address destination,
+    Mac48Address retransmitter,
+    uint32_t interface,
+    uint32_t metric,
+    Time  lifetime,
+    uint32_t seqnum
+    );
   /**
    * Add a proactive path
    * \param metric  the metric
@@ -116,20 +116,20 @@ public:
    * \param seqnum  the sequence number
    */
   void AddProactivePath (
-      uint32_t metric,
-      Mac48Address root,
-      Mac48Address retransmitter,
-      uint32_t interface,
-      Time  lifetime,
-      uint32_t seqnum
-  );
-   /**
-    * Add a precursor
-   * \param destination the destination address
-    * \param precursorInterface the precursor interface
-    * \param precursorAddress the address of the precursor
-    * \param lifetime the lifetime
-    */
+    uint32_t metric,
+    Mac48Address root,
+    Mac48Address retransmitter,
+    uint32_t interface,
+    Time  lifetime,
+    uint32_t seqnum
+    );
+  /**
+   * Add a precursor
+  * \param destination the destination address
+   * \param precursorInterface the precursor interface
+   * \param precursorAddress the address of the precursor
+   * \param lifetime the lifetime
+   */
   void AddPrecursor (Mac48Address destination, uint32_t precursorInterface, Mac48Address precursorAddress, Time lifetime);
 
   /**

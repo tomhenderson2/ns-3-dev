@@ -50,7 +50,7 @@ Ipv4PacketFilter::Ipv4PacketFilter ()
   NS_LOG_FUNCTION (this);
 }
 
-Ipv4PacketFilter::~Ipv4PacketFilter()
+Ipv4PacketFilter::~Ipv4PacketFilter ()
 {
   NS_LOG_FUNCTION (this);
 }

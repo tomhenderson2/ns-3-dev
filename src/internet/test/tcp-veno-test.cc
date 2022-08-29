@@ -129,8 +129,7 @@ TcpVenoTest::TcpVenoTest (uint32_t cWnd,
     m_segmentsAcked (segmentsAcked),
     m_numRtt (numRtt),
     m_inc (true)
-{
-}
+{}
 
 void
 TcpVenoTest::DoRun ()

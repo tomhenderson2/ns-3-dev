@@ -120,9 +120,9 @@ public:
    * \param availableTime the time available for the frame exchange
    * \return the resulting A-MPDU, if aggregation is possible.
    */
-  std::vector<Ptr<WifiMacQueueItem>> GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu,
-                                                   WifiTxParameters& txParams,
-                                                   Time availableTime) const;
+  std::vector<Ptr<WifiMacQueueItem> > GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu,
+                                                    WifiTxParameters& txParams,
+                                                    Time availableTime) const;
 
   /**
    * Set the MAC layer to use.

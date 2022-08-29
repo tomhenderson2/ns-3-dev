@@ -164,6 +164,7 @@ public:
    * \param pa the PA
    */
   void ChangePdschConfigDedicated (uint16_t rnti, uint8_t pa);
+
 private:
   virtual void DoRun (void);
   bool m_useIdealRrc; ///< use ideal RRC?

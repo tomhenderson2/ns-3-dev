@@ -670,7 +670,6 @@ public:
    */
   Ptr<SpectrumChannel> GetDownlinkSpectrumChannel (void) const;
 
-
 protected:
   // inherited from Object
   virtual void DoInitialize (void);

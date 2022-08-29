@@ -102,6 +102,7 @@ public:
    * \returns the burst profile for SS
    */
   uint8_t GetBurstProfileToRequest (void);
+
 private:
   Ptr<WimaxNetDevice> m_device; ///< the device
 };

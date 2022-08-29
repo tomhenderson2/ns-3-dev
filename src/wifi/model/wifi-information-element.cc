@@ -23,13 +23,11 @@
 namespace ns3 {
 
 WifiInformationElement::~WifiInformationElement ()
-{
-}
+{}
 
 void
 WifiInformationElement::Print (std::ostream &os) const
-{
-}
+{}
 
 uint16_t
 WifiInformationElement::GetSerializedSize () const
@@ -93,23 +91,23 @@ WifiInformationElement::DeserializeIfPresent (Buffer::Iterator i)
 
   uint8_t length = i.ReadU8 ();
   if (ElementId () == IE_EXTENSION)
-  {
-    uint8_t elementIdExt = i.ReadU8 ();
-    //If the element here isn't the one we're after then we immediately
-    //return the iterator we were passed indicating that we haven't
-    //taken anything from the buffer.
-    if (elementIdExt != ElementIdExt ())
-      {
-        return start;
-      }
-    DeserializeInformationField (i, length - 1);
-    i.Next (length - 1);
-  }
+    {
+      uint8_t elementIdExt = i.ReadU8 ();
+      //If the element here isn't the one we're after then we immediately
+      //return the iterator we were passed indicating that we haven't
+      //taken anything from the buffer.
+      if (elementIdExt != ElementIdExt ())
+        {
+          return start;
+        }
+      DeserializeInformationField (i, length - 1);
+      i.Next (length - 1);
+    }
   else
-  {
-    DeserializeInformationField (i, length);
-    i.Next (length);
-  }
+    {
+      DeserializeInformationField (i, length);
+      i.Next (length);
+    }
   return i;
 }
 

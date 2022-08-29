@@ -181,7 +181,7 @@ TcpTxBuffer::Add (Ptr<Packet> p)
 {
   NS_LOG_FUNCTION (this << p);
   NS_LOG_LOGIC ("Try to append " << p->GetSize () << " bytes to window starting at "
-                                << m_firstByteSeq << ", availSize=" << Available ());
+                                 << m_firstByteSeq << ", availSize=" << Available ());
   if (p->GetSize () <= Available ())
     {
       if (p->GetSize () > 0)
@@ -316,7 +316,7 @@ TcpTxBuffer::GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32 &s
 
   // Avoid to merge different packet for this retransmission if flags are
   // different.
-  for (; it != m_sentList.end(); ++it)
+  for (; it != m_sentList.end (); ++it)
     {
       if ((*it)->m_startSeq == seq)
         {
@@ -325,19 +325,19 @@ TcpTxBuffer::GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32 &s
           if (next != m_sentList.end ())
             {
               // Next is not sacked and have the same value for m_lost ... there is the possibility to merge
-              if ((! (*next)->m_sacked) && ((*it)->m_lost == (*next)->m_lost))
+              if ((!(*next)->m_sacked) && ((*it)->m_lost == (*next)->m_lost))
                 {
-                  s = std::min(s, (*it)->m_packet->GetSize () + (*next)->m_packet->GetSize ());
+                  s = std::min (s, (*it)->m_packet->GetSize () + (*next)->m_packet->GetSize ());
                 }
               else
                 {
                   // Next is sacked... better to retransmit only the first segment
-                  s = std::min(s, (*it)->m_packet->GetSize ());
+                  s = std::min (s, (*it)->m_packet->GetSize ());
                 }
             }
           else
             {
-              s = std::min(s, (*it)->m_packet->GetSize ());
+              s = std::min (s, (*it)->m_packet->GetSize ());
             }
           break;
         }
@@ -345,7 +345,7 @@ TcpTxBuffer::GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32 &s
 
   TcpTxItem *item = GetPacketFromList (m_sentList, m_firstByteSeq, s, seq, &listEdited);
 
-  if (! item->m_retrans)
+  if (!item->m_retrans)
     {
       m_retrans += item->m_packet->GetSize ();
       item->m_retrans = true;
@@ -652,14 +652,14 @@ TcpTxBuffer::IsRetransmittedDataAcked (const SequenceNumber32& ack) const
 {
   NS_LOG_FUNCTION (this);
   for (const auto &it : m_sentList)
-     {
-       TcpTxItem *item = it;
-       Ptr<Packet> p = item->m_packet;
-       if (item->m_startSeq + p->GetSize () == ack && !item->m_sacked && item->m_retrans)
-         {
-           return true;
-         }
-     }
+    {
+      TcpTxItem *item = it;
+      Ptr<Packet> p = item->m_packet;
+      if (item->m_startSeq + p->GetSize () == ack && !item->m_sacked && item->m_retrans)
+        {
+          return true;
+        }
+    }
   return false;
 }
 
@@ -831,7 +831,7 @@ TcpTxBuffer::Update (const TcpOptionSack::SackList &list,
                   m_sackedOut += (*item_it)->m_packet->GetSize ();
                   bytesSacked += (*item_it)->m_packet->GetSize ();
 
-                  if (m_highestSack.first == m_sentList.end()
+                  if (m_highestSack.first == m_sentList.end ()
                       || m_highestSack.second <= beginOfCurrentPacket + pktSize)
                     {
                       m_highestSack = std::make_pair (item_it, beginOfCurrentPacket);
@@ -864,14 +864,14 @@ TcpTxBuffer::Update (const TcpOptionSack::SackList &list,
 
   if (bytesSacked > 0)
     {
-      NS_ASSERT_MSG (m_highestSack.first != m_sentList.end(), "Buffer status: " << *this);
+      NS_ASSERT_MSG (m_highestSack.first != m_sentList.end (), "Buffer status: " << *this);
       UpdateLostCount ();
     }
 
   NS_ASSERT ((*(m_sentList.begin ()))->m_sacked == false);
   NS_ASSERT_MSG (m_sentSize >= m_sackedOut + m_lostOut, *this);
   //NS_ASSERT (list.size () == 0 || modified);   // Assert for duplicated SACK or
-                                                 // impossiblity to map the option into the sent blocks
+  // impossiblity to map the option into the sent blocks
   ConsistencyCheck ();
   return bytesSacked;
 }
@@ -893,7 +893,7 @@ TcpTxBuffer::UpdateLostCount ()
                    ", will start from item " << *(*m_highestSack.first));
     }
 
-  for (auto it = m_highestSack.first; it != m_sentList.begin(); --it)
+  for (auto it = m_highestSack.first; it != m_sentList.begin (); --it)
     {
       TcpTxItem *item = *it;
       if (item->m_sacked)
@@ -997,7 +997,7 @@ TcpTxBuffer::NextSeg (SequenceNumber32 *seq, SequenceNumber32 *seqHigh, bool isR
         {
           if (item->m_lost)
             {
-              NS_LOG_INFO("IsLost, returning" << beginOfCurrentPkt);
+              NS_LOG_INFO ("IsLost, returning" << beginOfCurrentPkt);
               *seq = beginOfCurrentPkt;
               *seqHigh = *seq + m_segmentSize;
               return true;
@@ -1110,7 +1110,7 @@ TcpTxBuffer::BytesInFlightRFC () const
   for (it = m_sentList.begin (); it != m_sentList.end (); ++it)
     {
       item = *it;
-      totalSize += item->m_packet->GetSize();
+      totalSize += item->m_packet->GetSize ();
       if (!item->m_sacked)
         {
           bool isLost = IsLostRFC (beginOfCurrentPkt, it);
@@ -1144,14 +1144,14 @@ TcpTxBuffer::BytesInFlightRFC () const
       beginOfCurrentPkt += item->m_packet->GetSize ();
     }
 
-  NS_ASSERT_MSG(lostOut == m_lostOut, "Lost counted: " << lostOut << " " <<
-                m_lostOut << "\n" << *this);
-  NS_ASSERT_MSG(retrans == m_retrans, "Retrans Counted: " << retrans << " " <<
-                m_retrans << "\n" << *this);
-  NS_ASSERT_MSG(sackedOut == m_sackedOut, "Sacked counted: " << sackedOut <<
-                " " << m_sackedOut << *this);
-  NS_ASSERT_MSG(totalSize == m_sentSize,
-                "Sent size counted: " << totalSize << " " << m_sentSize << *this);
+  NS_ASSERT_MSG (lostOut == m_lostOut, "Lost counted: " << lostOut << " " <<
+                 m_lostOut << "\n" << *this);
+  NS_ASSERT_MSG (retrans == m_retrans, "Retrans Counted: " << retrans << " " <<
+                 m_retrans << "\n" << *this);
+  NS_ASSERT_MSG (sackedOut == m_sackedOut, "Sacked counted: " << sackedOut <<
+                 " " << m_sackedOut << *this);
+  NS_ASSERT_MSG (totalSize == m_sentSize,
+                 "Sent size counted: " << totalSize << " " << m_sentSize << *this);
 
   return size;
 }
@@ -1188,7 +1188,7 @@ TcpTxBuffer::IsLostRFC (const SequenceNumber32 &seq, const PacketList::const_ite
                        " found to be SACKed while checking for " << seq);
           ++count;
           bytes += current->GetSize ();
-          if ((count >= m_dupAckThresh) || (bytes > (m_dupAckThresh-1) * m_segmentSize))
+          if ((count >= m_dupAckThresh) || (bytes > (m_dupAckThresh - 1) * m_segmentSize))
             {
               NS_LOG_INFO ("seq=" << seq << " is lost because of 3 sacked blocks ahead");
               return true;
@@ -1198,7 +1198,9 @@ TcpTxBuffer::IsLostRFC (const SequenceNumber32 &seq, const PacketList::const_ite
       if (beginOfCurrentPacket >= m_highestSack.second)
         {
           if (item->m_lost && !item->m_retrans)
-            return true;
+            {
+              return true;
+            }
 
           NS_LOG_INFO ("seq=" << seq << " is not lost because there are no sacked segment ahead");
           return false;
@@ -1373,9 +1375,9 @@ TcpTxBuffer::MarkHeadAsLost ()
           m_retrans -= m_sentList.front ()->m_packet->GetSize ();
         }
 
-      if (! m_sentList.front()->m_lost)
+      if (!m_sentList.front ()->m_lost)
         {
-          m_sentList.front()->m_lost = true;
+          m_sentList.front ()->m_lost = true;
           m_lostOut += m_sentList.front ()->m_packet->GetSize ();
         }
     }

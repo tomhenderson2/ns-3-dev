@@ -64,7 +64,7 @@ void FdReader::Start (int fd, Callback<void, uint8_t *, ssize_t> readCallback)
   NS_LOG_FUNCTION (this << fd << &readCallback);
   int tmp;
 
-  NS_ASSERT_MSG (!m_readThread.joinable(), "read thread already exists");
+  NS_ASSERT_MSG (!m_readThread.joinable (), "read thread already exists");
 
   // create a pipe for inter-thread event notification
   tmp = pipe (m_evpipe);

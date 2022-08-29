@@ -25,8 +25,7 @@
 namespace ns3 {
 
 Ipv4InterfaceContainer::Ipv4InterfaceContainer ()
-{
-}
+{}
 
 void
 Ipv4InterfaceContainer::Add (const Ipv4InterfaceContainer& other)

@@ -132,8 +132,7 @@ private:
 template <class C>
 MemberLteCcmMacSapProvider<C>::MemberLteCcmMacSapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 void MemberLteCcmMacSapProvider<C>::ReportMacCeToScheduler (MacCeListElement_s bsr)
@@ -167,7 +166,6 @@ public:
   virtual void ReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
   virtual void NotifyHarqDeliveryFailure ();
 
-
 private:
   C* m_owner; ///< the owner class
 };
@@ -175,8 +173,7 @@ private:
 template <class C>
 MemberLteCcmMacSapUser<C>::MemberLteCcmMacSapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 void MemberLteCcmMacSapUser<C>::UlReceiveMacCe (MacCeListElement_s bsr, uint8_t componentCarrierId)

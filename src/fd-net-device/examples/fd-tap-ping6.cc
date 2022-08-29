@@ -126,7 +126,7 @@ main (int argc, char *argv[])
   NetDeviceContainer fdevs = helper.Install (r);
   Ptr<NetDevice> device = fdevs.Get (0);
   Ptr<FdNetDevice> fdevice = device->GetObject<FdNetDevice> ();
-  fdevice-> SetIsMulticast (true);
+  fdevice->SetIsMulticast (true);
   Ipv6InterfaceContainer i2 = ipv6.Assign (fdevs);
   i2.SetForwarding (0, true);
   i2.SetDefaultRouteInAllNodes (0);

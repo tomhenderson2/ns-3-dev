@@ -254,7 +254,7 @@ PhyEntity::GetPhyHeaderSnrPer (WifiPpduField field, Ptr<Event> event) const
 {
   uint16_t measurementChannelWidth = GetMeasurementChannelWidth (event->GetPpdu ());
   return m_wifiPhy->m_interference->CalculatePhyHeaderSnrPer (event, measurementChannelWidth, GetPrimaryBand (measurementChannelWidth),
-                                                             field);
+                                                              field);
 }
 
 void
@@ -368,8 +368,8 @@ PhyEntity::StartReceivePreamble (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannel
   //The total RX power corresponds to the maximum over all the bands
   auto it = std::max_element (rxPowersW.begin (), rxPowersW.end (),
                               [] (const std::pair<WifiSpectrumBand, double> &p1, const std::pair<WifiSpectrumBand, double> &p2) {
-                                return p1.second < p2.second;
-                              });
+      return p1.second < p2.second;
+    });
   NS_LOG_FUNCTION (this << ppdu << it->second);
 
   Ptr<Event> event = DoGetEvent (ppdu, rxPowersW);
@@ -706,7 +706,7 @@ PhyEntity::GetReceptionStatus (Ptr<const WifiPsdu> psdu, Ptr<Event> event, uint1
   NS_LOG_FUNCTION (this << *psdu << *event << staId << relativeMpduStart << mpduDuration);
   const auto & channelWidthAndBand = GetChannelWidthAndBand (event->GetTxVector (), staId);
   SnrPer snrPer = m_wifiPhy->m_interference->CalculatePayloadSnrPer (event, channelWidthAndBand.first, channelWidthAndBand.second, staId,
-                                                                    std::make_pair (relativeMpduStart, relativeMpduStart + mpduDuration));
+                                                                     std::make_pair (relativeMpduStart, relativeMpduStart + mpduDuration));
 
   WifiMode mode = event->GetTxVector ().GetMode (staId);
   NS_LOG_DEBUG ("rate=" << (mode.GetDataRate (event->GetTxVector (), staId)) <<

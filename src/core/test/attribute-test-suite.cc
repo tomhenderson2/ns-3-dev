@@ -291,8 +291,7 @@ public:
   }
 
   AttributeObjectTest (void)
-  {
-  }
+  {}
 
   virtual ~AttributeObjectTest (void)
   {}
@@ -500,7 +499,8 @@ template <typename T>
 AttributeTestCase<T>::~AttributeTestCase ()
 {}
 
-template <typename T> bool
+template <typename T>
+bool
 AttributeTestCase<T>::CheckGetCodePaths (
   Ptr<Object> p,
   std::string attributeName,
@@ -528,7 +528,8 @@ AttributeTestCase<T>::CheckGetCodePaths (
 // ===========================================================================
 // The actual Attribute type test cases are specialized for each Attribute type
 // ===========================================================================
-template <> void
+template <>
+void
 AttributeTestCase<BooleanValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -551,7 +552,7 @@ AttributeTestCase<BooleanValue>::DoRun (void)
   std::string expected ("Attribute 'TestDeprecated' is deprecated: DEPRECATED test working.\n");
   // Temporarily redirect std::cerr to a stringstream
   std::stringstream buffer;
-  std::streambuf *oldBuffer = std::cerr.rdbuf (buffer.rdbuf());
+  std::streambuf *oldBuffer = std::cerr.rdbuf (buffer.rdbuf ());
   // Cause the deprecation warning to be sent to the stringstream
   Config::SetDefault ("ns3::AttributeObjectTest::TestDeprecated", BooleanValue (true));
 
@@ -620,7 +621,8 @@ AttributeTestCase<BooleanValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, true, "Attribute not set properly by SetAttributeFailSafe() (getter/setter) via StringValue");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<IntegerValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -730,7 +732,8 @@ AttributeTestCase<IntegerValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, true, "Error in SetAttributeFailSafe() but value changes");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<UintegerValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -801,7 +804,8 @@ AttributeTestCase<UintegerValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, false, "Unexpectedly could SetAttributeFailSafe() via StringValue to -1");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<DoubleValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -827,7 +831,8 @@ AttributeTestCase<DoubleValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, true, "Attribute not set properly by SetAttributeFailSafe() via DoubleValue");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<EnumValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;
@@ -898,7 +903,8 @@ AttributeTestCase<EnumValue>::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ok, true, "Error in SetAttributeFailSafe() but value changes");
 }
 
-template <> void
+template <>
+void
 AttributeTestCase<TimeValue>::DoRun (void)
 {
   Ptr<AttributeObjectTest> p;

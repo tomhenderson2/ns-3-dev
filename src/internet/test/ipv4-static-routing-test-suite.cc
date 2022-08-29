@@ -78,12 +78,10 @@ private:
 // Add some help text to this case to describe what it is intended to test
 Ipv4StaticRoutingSlash32TestCase::Ipv4StaticRoutingSlash32TestCase ()
   : TestCase ("Slash 32 static routing example")
-{
-}
+{}
 
 Ipv4StaticRoutingSlash32TestCase::~Ipv4StaticRoutingSlash32TestCase ()
-{
-}
+{}
 
 void
 Ipv4StaticRoutingSlash32TestCase::ReceivePkt (Ptr<Socket> socket)

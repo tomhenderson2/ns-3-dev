@@ -70,6 +70,7 @@ public:
    * \param treestore the GtkTreeStore.
    */
   void Build (GtkTreeStore *treestore);
+
 private:
   /**
    * \brief This method will add a ModelTypeid to the GtkTreeIterator

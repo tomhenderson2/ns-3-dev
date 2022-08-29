@@ -91,7 +91,6 @@ public:
    */
   double GetObssPdLevel (void) const;
 
-
 protected:
   void DoDispose (void) override;
 

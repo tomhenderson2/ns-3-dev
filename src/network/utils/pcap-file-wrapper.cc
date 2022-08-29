@@ -34,7 +34,7 @@ PcapFileWrapper::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PcapFileWrapper")
     .SetParent<Object> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<PcapFileWrapper> ()
     .AddAttribute ("CaptureSize",
                    "Maximum length of captured packets (cf. pcap snaplen)",
@@ -45,7 +45,7 @@ PcapFileWrapper::GetTypeId (void)
                    "Whether packet timestamps in the PCAP file are nanoseconds or microseconds(default).",
                    BooleanValue (false),
                    MakeBooleanAccessor (&PcapFileWrapper::m_nanosecMode),
-                   MakeBooleanChecker())
+                   MakeBooleanChecker ())
   ;
   return tid;
 }
@@ -119,7 +119,7 @@ void
 PcapFileWrapper::Write (Time t, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (this << t << p);
-  if (m_file.IsNanoSecMode())
+  if (m_file.IsNanoSecMode ())
     {
       uint64_t current = t.GetNanoSeconds ();
       uint64_t s       = current / 1000000000;
@@ -139,7 +139,7 @@ void
 PcapFileWrapper::Write (Time t, const Header &header, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (this << t << &header << p);
-  if (m_file.IsNanoSecMode())
+  if (m_file.IsNanoSecMode ())
     {
       uint64_t current = t.GetNanoSeconds ();
       uint64_t s       = current / 1000000000;
@@ -159,7 +159,7 @@ void
 PcapFileWrapper::Write (Time t, uint8_t const *buffer, uint32_t length)
 {
   NS_LOG_FUNCTION (this << t << &buffer << length);
-  if (m_file.IsNanoSecMode())
+  if (m_file.IsNanoSecMode ())
     {
       uint64_t current = t.GetNanoSeconds ();
       uint64_t s       = current / 1000000000;
@@ -188,18 +188,18 @@ PcapFileWrapper::Read (Time &t)
 
   m_file.Read (datbuf,65536,tsSec,tsUsec,inclLen,origLen,readLen);
 
-  if (m_file.Fail())
+  if (m_file.Fail ())
     {
       return 0;
     }
 
-  if (m_file.IsNanoSecMode())
+  if (m_file.IsNanoSecMode ())
     {
-      t = NanoSeconds(tsSec*1000000000ULL+tsUsec);
+      t = NanoSeconds (tsSec * 1000000000ULL + tsUsec);
     }
   else
     {
-      t = MicroSeconds(tsSec*1000000ULL+tsUsec);
+      t = MicroSeconds (tsSec * 1000000ULL + tsUsec);
     }
 
   return Create<Packet> (datbuf,origLen);

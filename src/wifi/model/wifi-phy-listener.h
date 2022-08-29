@@ -38,8 +38,7 @@ public:
   ****************************************************************/
 
   virtual ~WifiPhyListener ()
-  {
-  }
+  {}
 
   /**
    * \param duration the expected duration of the packet reception.

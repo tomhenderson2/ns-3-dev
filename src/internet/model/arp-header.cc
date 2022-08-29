@@ -128,7 +128,7 @@ ArpHeader::Print (std::ostream &os) const
          << "source mac: " << m_macSource << " "
          << "source ipv4: " << m_ipv4Source << " "
          << "dest mac: " << m_macDest << " "
-         << "dest ipv4: " <<m_ipv4Dest
+         << "dest ipv4: " << m_ipv4Dest
       ;
     }
 }

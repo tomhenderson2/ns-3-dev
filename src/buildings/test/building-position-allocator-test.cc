@@ -65,8 +65,7 @@ Room::Room (uint32_t xx, uint32_t yy, uint32_t zz)
   : x (xx),
     y (yy),
     z (zz)
-{
-}
+{}
 
 bool
 operator < (const Room& a, const Room& b)
@@ -96,8 +95,7 @@ private:
 
 RandomRoomPositionAllocatorTestCase::RandomRoomPositionAllocatorTestCase ()
   : TestCase ("RandomRoom, 12 rooms, 24 nodes")
-{
-}
+{}
 
 void
 RandomRoomPositionAllocatorTestCase::DoRun ()
@@ -180,8 +178,7 @@ private:
 
 SameRoomPositionAllocatorTestCase::SameRoomPositionAllocatorTestCase ()
   : TestCase ("SameRoom 48 nodes")
-{
-}
+{}
 
 void
 SameRoomPositionAllocatorTestCase::DoRun ()

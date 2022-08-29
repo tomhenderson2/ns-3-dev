@@ -82,8 +82,7 @@ ExtendedCapabilities::ExtendedCapabilities ()
     m_maxNumberOfMsdusInAmsdu (0),
     m_htSupported (0),
     m_vhtSupported (0)
-{
-}
+{}
 
 WifiInformationElementId
 ExtendedCapabilities::ElementId () const

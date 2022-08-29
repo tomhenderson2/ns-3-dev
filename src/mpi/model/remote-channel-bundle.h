@@ -68,8 +68,7 @@ public:
 
   /** Destructor. */
   ~RemoteChannelBundle ()
-  {
-  }
+  {}
 
   /**
    * Add a channel to this bundle.
@@ -131,7 +130,7 @@ public:
    * Message will be delivered at current simulation time + the time
    * passed in.
    */
-  void Send(Time time);
+  void Send (Time time);
 
   /**
    * Output for debugging purposes.

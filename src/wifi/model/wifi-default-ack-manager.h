@@ -79,6 +79,7 @@ protected:
    */
   bool IsResponseNeeded (Ptr<const WifiMacQueueItem> mpdu,
                          const WifiTxParameters& txParams) const;
+
 private:
   /**
    * Compute the information about the acknowledgment of the current multi-user frame

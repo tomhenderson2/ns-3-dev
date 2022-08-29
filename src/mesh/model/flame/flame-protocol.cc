@@ -49,7 +49,7 @@ FlameTag::GetTypeId ()
     .SetParent<Tag> ()
     .SetGroupName ("Mesh")
     .AddConstructor<FlameTag> ()
-    ;
+  ;
   return tid;
 }
 
@@ -135,11 +135,9 @@ FlameProtocol::GetTypeId ()
 FlameProtocol::FlameProtocol () :
   m_address (Mac48Address ()), m_broadcastInterval (Seconds (5)), m_lastBroadcast (Seconds (0)),
   m_maxCost (32), m_myLastSeqno (1), m_rtable (CreateObject<FlameRtable> ())
-{
-}
+{}
 FlameProtocol::~FlameProtocol ()
-{
-}
+{}
 void
 FlameProtocol::DoDispose ()
 {
@@ -352,25 +350,24 @@ FlameProtocol::HandleDataFrame (uint16_t seqno, Mac48Address source, const Flame
 //Statistics:
 FlameProtocol::Statistics::Statistics () :
   txUnicast (0), txBroadcast (0), txBytes (0), droppedTtl (0), totalDropped (0)
-{
-}
+{}
 void
 FlameProtocol::Statistics::Print (std::ostream & os) const
 {
   os << "<Statistics "
-  "txUnicast=\"" << txUnicast << "\" "
-  "txBroadcast=\"" << txBroadcast << "\" "
-  "txBytes=\"" << txBytes << "\" "
-  "droppedTtl=\"" << droppedTtl << "\" "
-  "totalDropped=\"" << totalDropped << "\"/>" << std::endl;
+    "txUnicast=\"" << txUnicast << "\" "
+    "txBroadcast=\"" << txBroadcast << "\" "
+    "txBytes=\"" << txBytes << "\" "
+    "droppedTtl=\"" << droppedTtl << "\" "
+    "totalDropped=\"" << totalDropped << "\"/>" << std::endl;
 }
 void
 FlameProtocol::Report (std::ostream & os) const
 {
   os << "<Flame "
-  "address=\"" << m_address << "\"" << std::endl <<
-  "broadcastInterval=\"" << m_broadcastInterval.GetSeconds () << "\"" << std::endl <<
-  "maxCost=\"" << (uint16_t) m_maxCost << "\">" << std::endl;
+    "address=\"" << m_address << "\"" << std::endl <<
+    "broadcastInterval=\"" << m_broadcastInterval.GetSeconds () << "\"" << std::endl <<
+    "maxCost=\"" << (uint16_t) m_maxCost << "\">" << std::endl;
   m_stats.Print (os);
   for (FlamePluginMap::const_iterator plugin = m_interfaces.begin (); plugin != m_interfaces.end (); plugin++)
     {

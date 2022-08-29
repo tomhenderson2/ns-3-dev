@@ -52,7 +52,7 @@ main (int argc, char *argv[])
   double roomLength = 500;
   uint32_t nRooms = 2;
   // Create one eNodeB per room + one 3 sector eNodeB (i.e. 3 eNodeB) + one regular eNodeB
-  uint32_t nEnb = nRooms*nRooms + 4;
+  uint32_t nEnb = nRooms * nRooms + 4;
   uint32_t nUe = 1;
 
   Ptr < LteHelper > lteHelper = CreateObject<LteHelper> ();
@@ -65,7 +65,7 @@ main (int argc, char *argv[])
   NodeContainer threeSectorNodes;
   vector < NodeContainer > ueNodes;
 
-  oneSectorNodes.Create (nEnb-3);
+  oneSectorNodes.Create (nEnb - 3);
   threeSectorNodes.Create (3);
 
   enbNodes.Add (oneSectorNodes);
@@ -113,7 +113,7 @@ main (int argc, char *argv[])
   Vector v (500, 3000, nodeHeight);
   positionAlloc->Add (v);
   enbPosition.push_back (v);
-  mobility.Install (ueNodes.at(plantedEnb));
+  mobility.Install (ueNodes.at (plantedEnb));
   plantedEnb++;
 
   // Add the 3-sector site
@@ -122,7 +122,7 @@ main (int argc, char *argv[])
       Vector v (500, 2000, nodeHeight);
       positionAlloc->Add (v);
       enbPosition.push_back (v);
-      mobility.Install (ueNodes.at(plantedEnb));
+      mobility.Install (ueNodes.at (plantedEnb));
     }
 
 
@@ -133,25 +133,25 @@ main (int argc, char *argv[])
   for (uint32_t i = 0; i < nEnb; i++)
     {
       Ptr<UniformRandomVariable> posX = CreateObject<UniformRandomVariable> ();
-      posX->SetAttribute ("Min", DoubleValue (enbPosition.at(i).x - roomLength * 0));
-      posX->SetAttribute ("Max", DoubleValue (enbPosition.at(i).x + roomLength * 0));
+      posX->SetAttribute ("Min", DoubleValue (enbPosition.at (i).x - roomLength * 0));
+      posX->SetAttribute ("Max", DoubleValue (enbPosition.at (i).x + roomLength * 0));
       Ptr<UniformRandomVariable> posY = CreateObject<UniformRandomVariable> ();
-      posY->SetAttribute ("Min", DoubleValue (enbPosition.at(i).y - roomLength * 0));
-      posY->SetAttribute ("Max", DoubleValue (enbPosition.at(i).y + roomLength * 0));
+      posY->SetAttribute ("Min", DoubleValue (enbPosition.at (i).y - roomLength * 0));
+      posY->SetAttribute ("Max", DoubleValue (enbPosition.at (i).y + roomLength * 0));
       positionAlloc = CreateObject<ListPositionAllocator> ();
       for (uint32_t j = 0; j < nUe; j++)
         {
           if ( i == nEnb - 3 )
             {
-              positionAlloc->Add (Vector (enbPosition.at(i).x + 10, enbPosition.at(i).y, nodeHeight));
+              positionAlloc->Add (Vector (enbPosition.at (i).x + 10, enbPosition.at (i).y, nodeHeight));
             }
           else if ( i == nEnb - 2 )
             {
-              positionAlloc->Add (Vector (enbPosition.at(i).x - std::sqrt (10), enbPosition.at(i).y + std::sqrt (10), nodeHeight));
+              positionAlloc->Add (Vector (enbPosition.at (i).x - std::sqrt (10), enbPosition.at (i).y + std::sqrt (10), nodeHeight));
             }
           else if ( i == nEnb - 1 )
             {
-              positionAlloc->Add (Vector (enbPosition.at(i).x - std::sqrt (10), enbPosition.at(i).y - std::sqrt (10), nodeHeight));
+              positionAlloc->Add (Vector (enbPosition.at (i).x - std::sqrt (10), enbPosition.at (i).y - std::sqrt (10), nodeHeight));
             }
           else
             {
@@ -159,8 +159,8 @@ main (int argc, char *argv[])
             }
           mobility.SetPositionAllocator (positionAlloc);
         }
-      mobility.Install (ueNodes.at(i));
-      BuildingsHelper::Install (ueNodes.at(i));
+      mobility.Install (ueNodes.at (i));
+      BuildingsHelper::Install (ueNodes.at (i));
     }
 
   // Create Devices and install them in the Nodes (eNB and UE)
@@ -183,20 +183,20 @@ main (int argc, char *argv[])
   enbDevs.Add ( lteHelper->InstallEnbDevice (threeSectorNodes.Get (0)));
 
   lteHelper->SetEnbAntennaModelType ("ns3::CosineAntennaModel");
-  lteHelper->SetEnbAntennaModelAttribute ("Orientation", DoubleValue (360/3));
+  lteHelper->SetEnbAntennaModelAttribute ("Orientation", DoubleValue (360 / 3));
   lteHelper->SetEnbAntennaModelAttribute ("HorizontalBeamwidth", DoubleValue (100));
   lteHelper->SetEnbAntennaModelAttribute ("MaxGain", DoubleValue (0.0));
   enbDevs.Add ( lteHelper->InstallEnbDevice (threeSectorNodes.Get (1)));
 
   lteHelper->SetEnbAntennaModelType ("ns3::CosineAntennaModel");
-  lteHelper->SetEnbAntennaModelAttribute ("Orientation", DoubleValue (2*360/3));
+  lteHelper->SetEnbAntennaModelAttribute ("Orientation", DoubleValue (2 * 360 / 3));
   lteHelper->SetEnbAntennaModelAttribute ("HorizontalBeamwidth", DoubleValue (100));
   lteHelper->SetEnbAntennaModelAttribute ("MaxGain", DoubleValue (0.0));
   enbDevs.Add ( lteHelper->InstallEnbDevice (threeSectorNodes.Get (2)));
 
   for (uint32_t i = 0; i < nEnb; i++)
     {
-      NetDeviceContainer ueDev = lteHelper->InstallUeDevice (ueNodes.at(i));
+      NetDeviceContainer ueDev = lteHelper->InstallUeDevice (ueNodes.at (i));
       ueDevs.push_back (ueDev);
       lteHelper->Attach (ueDev, enbDevs.Get (i));
       enum EpsBearer::Qci q = EpsBearer::GBR_CONV_VOICE;

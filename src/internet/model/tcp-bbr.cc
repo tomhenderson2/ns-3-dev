@@ -507,8 +507,8 @@ TcpBbr::UpdateAckAggregation (Ptr<TcpSocketState> tcb, const TcpRateOps::TcpRate
   epochProp = Simulator::Now ().GetSeconds () - m_ackEpochTime.GetSeconds ();
   expectedAcked = m_maxBwFilter.GetBest ().GetBitRate () * epochProp / 8;
 
-  if (m_ackEpochAcked <= expectedAcked ||
-      (m_ackEpochAcked + rs.m_ackedSacked >= m_ackEpochAckedResetThresh))
+  if (m_ackEpochAcked <= expectedAcked
+      || (m_ackEpochAcked + rs.m_ackedSacked >= m_ackEpochAckedResetThresh))
     {
       m_ackEpochAcked = 0;
       m_ackEpochTime = Simulator::Now ();
@@ -570,7 +570,7 @@ TcpBbr::SetCwnd (Ptr<TcpSocketState> tcb, const TcpRateOps::TcpRateSample &rs)
         }
     }
 
-    UpdateTargetCwnd (tcb);
+  UpdateTargetCwnd (tcb);
 
   if (m_isPipeFilled)
     {
@@ -717,7 +717,7 @@ TcpBbr::CongestionStateSet (Ptr<TcpSocketState> tcb,
       InitFullPipe ();
       EnterStartup ();
       InitPacingRate (tcb);
-      m_ackEpochTime = Simulator::Now();
+      m_ackEpochTime = Simulator::Now ();
       m_extraAckedWinRtt = 0;
       m_extraAckedIdx = 0;
       m_ackEpochAcked = 0;

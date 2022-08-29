@@ -91,8 +91,8 @@ public:
  * European Space Agency, Jul 8, 2019.
  * <https://gssc.esa.int/navipedia/index.php/Ellipsoidal_and_Cartesian_Coordinates_Conversion>
  */
-static Vector CartesianToGeographicCoordinates (Vector pos,
-                                                EarthSpheroidType sphType);
+  static Vector CartesianToGeographicCoordinates (Vector pos,
+                                                  EarthSpheroidType sphType);
 
   /**
    * Generates uniformly distributed random points (in ECEF Cartesian

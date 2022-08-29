@@ -37,8 +37,7 @@ struct FlameHeaderTest : public TestCase
 {
   FlameHeaderTest () :
     TestCase ("FlameHeader roundtrip serialization")
-  {
-  }
+  {}
   void DoRun ();
 };
 
@@ -100,8 +99,7 @@ FlameRtableTest::FlameRtableTest () :
   iface (8010),
   cost (10),
   seqnum (1)
-{
-}
+{}
 
 void
 FlameRtableTest::TestLookup ()

@@ -64,12 +64,10 @@ TypeId DsrOptionHeader::GetInstanceTypeId () const
 DsrOptionHeader::DsrOptionHeader ()
   : m_type (0),
     m_length (0)
-{
-}
+{}
 
 DsrOptionHeader::~DsrOptionHeader ()
-{
-}
+{}
 
 void DsrOptionHeader::SetType (uint8_t type)
 {
@@ -156,8 +154,7 @@ DsrOptionPad1Header::DsrOptionPad1Header ()
 }
 
 DsrOptionPad1Header::~DsrOptionPad1Header ()
-{
-}
+{}
 
 void DsrOptionPad1Header::Print (std::ostream &os) const
 {
@@ -210,8 +207,7 @@ DsrOptionPadnHeader::DsrOptionPadnHeader (uint32_t pad)
 }
 
 DsrOptionPadnHeader::~DsrOptionPadnHeader ()
-{
-}
+{}
 
 void DsrOptionPadnHeader::Print (std::ostream &os) const
 {
@@ -271,8 +267,7 @@ DsrOptionRreqHeader::DsrOptionRreqHeader ()
 }
 
 DsrOptionRreqHeader::~DsrOptionRreqHeader ()
-{
-}
+{}
 
 void DsrOptionRreqHeader::SetNumberAddress (uint8_t n)
 {
@@ -419,8 +414,7 @@ DsrOptionRrepHeader::DsrOptionRrepHeader ()
 }
 
 DsrOptionRrepHeader::~DsrOptionRrepHeader ()
-{
-}
+{}
 
 void DsrOptionRrepHeader::SetNumberAddress (uint8_t n)
 {
@@ -542,8 +536,7 @@ DsrOptionSRHeader::DsrOptionSRHeader ()
 }
 
 DsrOptionSRHeader::~DsrOptionSRHeader ()
-{
-}
+{}
 
 void DsrOptionSRHeader::SetSegmentsLeft (uint8_t segmentsLeft)
 {
@@ -686,8 +679,7 @@ DsrOptionRerrHeader::DsrOptionRerrHeader ()
 }
 
 DsrOptionRerrHeader::~DsrOptionRerrHeader ()
-{
-}
+{}
 
 void DsrOptionRerrHeader::SetErrorType (uint8_t errorType)
 {
@@ -808,8 +800,7 @@ DsrOptionRerrUnreachHeader::DsrOptionRerrUnreachHeader ()
 }
 
 DsrOptionRerrUnreachHeader::~DsrOptionRerrUnreachHeader ()
-{
-}
+{}
 
 void DsrOptionRerrUnreachHeader::SetSalvage (uint8_t salvage)
 {
@@ -936,8 +927,7 @@ DsrOptionRerrUnsupportHeader::DsrOptionRerrUnsupportHeader ()
 }
 
 DsrOptionRerrUnsupportHeader::~DsrOptionRerrUnsupportHeader ()
-{
-}
+{}
 
 void DsrOptionRerrUnsupportHeader::SetSalvage (uint8_t salvage)
 {
@@ -1054,8 +1044,7 @@ DsrOptionAckReqHeader::DsrOptionAckReqHeader ()
 }
 
 DsrOptionAckReqHeader::~DsrOptionAckReqHeader ()
-{
-}
+{}
 
 void DsrOptionAckReqHeader::SetAckId (uint16_t identification)
 {
@@ -1129,8 +1118,7 @@ DsrOptionAckHeader::DsrOptionAckHeader ()
 }
 
 DsrOptionAckHeader::~DsrOptionAckHeader ()
-{
-}
+{}
 
 void DsrOptionAckHeader::SetAckId (uint16_t identification)
 {

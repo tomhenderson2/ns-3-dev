@@ -71,7 +71,7 @@ int main (int argc, char *argv[])
           double psNist = nist->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (psNist < 0.0 || psNist > 1.0)
             {
-              std::cout<<psNist<<std::endl;
+              std::cout << psNist << std::endl;
               //error
               exit (1);
             }

@@ -82,8 +82,7 @@ AcousticModemEnergyModel::AcousticModemEnergyModel ()
 }
 
 AcousticModemEnergyModel::~AcousticModemEnergyModel ()
-{
-}
+{}
 
 void
 AcousticModemEnergyModel::SetNode (Ptr<Node> node)
@@ -215,23 +214,23 @@ AcousticModemEnergyModel::ChangeState (int newState)
 
   switch (m_currentState)
     {
-    case UanPhy::TX:
-      energyToDecrease = duration.GetSeconds () * m_txPowerW;
-      break;
-    case UanPhy::RX:
-      energyToDecrease = duration.GetSeconds () * m_rxPowerW;
-      break;
-    case UanPhy::IDLE:
-      energyToDecrease = duration.GetSeconds () * m_idlePowerW;
-      break;
-    case UanPhy::SLEEP:
-      energyToDecrease = duration.GetSeconds () * m_sleepPowerW;
-      break;
-    case UanPhy::DISABLED:
-      energyToDecrease = 0;
-      break;
-    default:
-      NS_FATAL_ERROR ("AcousticModemEnergyModel:Undefined radio state!");
+      case UanPhy::TX:
+        energyToDecrease = duration.GetSeconds () * m_txPowerW;
+        break;
+      case UanPhy::RX:
+        energyToDecrease = duration.GetSeconds () * m_rxPowerW;
+        break;
+      case UanPhy::IDLE:
+        energyToDecrease = duration.GetSeconds () * m_idlePowerW;
+        break;
+      case UanPhy::SLEEP:
+        energyToDecrease = duration.GetSeconds () * m_sleepPowerW;
+        break;
+      case UanPhy::DISABLED:
+        energyToDecrease = 0;
+        break;
+      default:
+        NS_FATAL_ERROR ("AcousticModemEnergyModel:Undefined radio state!");
     }
 
   // update total energy consumption
@@ -268,7 +267,7 @@ AcousticModemEnergyModel::HandleEnergyDepletion (void)
   // invoke the phy energy depletion handler
   Ptr<UanNetDevice> dev = m_node->GetDevice (0)->GetObject<UanNetDevice> ();
   dev->GetPhy ()->EnergyDepletionHandler ();
-  SetMicroModemState(UanPhy::DISABLED);
+  SetMicroModemState (UanPhy::DISABLED);
 }
 
 void
@@ -285,7 +284,7 @@ AcousticModemEnergyModel::HandleEnergyRecharged (void)
   // invoke the phy energy recharge handler
   Ptr<UanNetDevice> dev = m_node->GetDevice (0)->GetObject<UanNetDevice> ();
   dev->GetPhy ()->EnergyRechargeHandler ();
-  SetMicroModemState(UanPhy::IDLE);
+  SetMicroModemState (UanPhy::IDLE);
 }
 
 void
@@ -319,23 +318,23 @@ AcousticModemEnergyModel::DoGetCurrentA (void) const
   double stateCurrent = 0.0;
   switch (m_currentState)
     {
-    case UanPhy::TX:
-      stateCurrent = m_txPowerW / supplyVoltage;
-      break;
-    case UanPhy::RX:
-      stateCurrent = m_rxPowerW / supplyVoltage;
-      break;
-    case UanPhy::IDLE:
-      stateCurrent = m_idlePowerW / supplyVoltage;
-      break;
-    case UanPhy::SLEEP:
-      stateCurrent = m_sleepPowerW / supplyVoltage;
-      break;
-    case UanPhy::DISABLED:
-      stateCurrent = 0.0;
-      break;
-    default:
-      NS_FATAL_ERROR ("AcousticModemEnergyModel:Undefined radio state!");
+      case UanPhy::TX:
+        stateCurrent = m_txPowerW / supplyVoltage;
+        break;
+      case UanPhy::RX:
+        stateCurrent = m_rxPowerW / supplyVoltage;
+        break;
+      case UanPhy::IDLE:
+        stateCurrent = m_idlePowerW / supplyVoltage;
+        break;
+      case UanPhy::SLEEP:
+        stateCurrent = m_sleepPowerW / supplyVoltage;
+        break;
+      case UanPhy::DISABLED:
+        stateCurrent = 0.0;
+        break;
+      default:
+        NS_FATAL_ERROR ("AcousticModemEnergyModel:Undefined radio state!");
     }
 
   return stateCurrent;
@@ -358,21 +357,21 @@ AcousticModemEnergyModel::SetMicroModemState (const int state)
       std::string stateName;
       switch (state)
         {
-        case UanPhy::TX:
-          stateName = "TX";
-          break;
-        case UanPhy::RX:
-          stateName = "RX";
-          break;
-        case UanPhy::IDLE:
-          stateName = "IDLE";
-          break;
-        case UanPhy::SLEEP:
-          stateName = "SLEEP";
-          break;
-        case UanPhy::DISABLED:
-          stateName = "DISABLED";
-          break;
+          case UanPhy::TX:
+            stateName = "TX";
+            break;
+          case UanPhy::RX:
+            stateName = "RX";
+            break;
+          case UanPhy::IDLE:
+            stateName = "IDLE";
+            break;
+          case UanPhy::SLEEP:
+            stateName = "SLEEP";
+            break;
+          case UanPhy::DISABLED:
+            stateName = "DISABLED";
+            break;
         }
       NS_LOG_DEBUG ("AcousticModemEnergyModel:Switching to state: " << stateName <<
                     " at time = " << Simulator::Now ());

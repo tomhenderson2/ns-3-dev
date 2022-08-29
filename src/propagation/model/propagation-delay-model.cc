@@ -38,8 +38,7 @@ PropagationDelayModel::GetTypeId (void)
 }
 
 PropagationDelayModel::~PropagationDelayModel ()
-{
-}
+{}
 
 int64_t
 PropagationDelayModel::AssignStreams (int64_t stream)
@@ -68,11 +67,9 @@ RandomPropagationDelayModel::GetTypeId (void)
 }
 
 RandomPropagationDelayModel::RandomPropagationDelayModel ()
-{
-}
+{}
 RandomPropagationDelayModel::~RandomPropagationDelayModel ()
-{
-}
+{}
 Time
 RandomPropagationDelayModel::GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
 {
@@ -104,8 +101,7 @@ ConstantSpeedPropagationDelayModel::GetTypeId (void)
 }
 
 ConstantSpeedPropagationDelayModel::ConstantSpeedPropagationDelayModel ()
-{
-}
+{}
 Time
 ConstantSpeedPropagationDelayModel::GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
 {

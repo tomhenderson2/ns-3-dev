@@ -88,8 +88,8 @@ main (int argc, char *argv[])
   NetDeviceContainer dRtr2dDstRtr = p2p.Install (nRtr2nDstRtr);
   NetDeviceContainer dDstRtrdDst = p2p.Install (nDstRtrnDst);
 
-  Ptr<NetDevice> SrcToRtr1=dSrcdRtr1.Get (0);
-  Ptr<NetDevice> SrcToRtr2=dSrcdRtr2.Get (0);
+  Ptr<NetDevice> SrcToRtr1 = dSrcdRtr1.Get (0);
+  Ptr<NetDevice> SrcToRtr2 = dSrcdRtr2.Get (0);
 
   // Later, we add IP addresses.
   Ipv4AddressHelper ipv4;
@@ -161,7 +161,7 @@ main (int argc, char *argv[])
   Simulator::Schedule (Seconds (2.0),&BindSock, srcSocket, SrcToRtr2);
   Simulator::Schedule (Seconds (2.1),&SendStuff, srcSocket, dstaddr, dstport);
   // Fourth again as normal (goes via Rtr1)
-  Simulator::Schedule (Seconds (3.0),&BindSock, srcSocket, Ptr<NetDevice>(0));
+  Simulator::Schedule (Seconds (3.0),&BindSock, srcSocket, Ptr<NetDevice> (0));
   Simulator::Schedule (Seconds (3.1),&SendStuff, srcSocket, dstaddr, dstport);
   // If you uncomment what's below, it results in ASSERT failing since you can't
   // bind to a socket not existing on a node

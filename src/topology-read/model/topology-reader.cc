@@ -109,8 +109,7 @@ TopologyReader::Link::Link ( Ptr<Node> fromPtr, const std::string &fromName, Ptr
 }
 
 TopologyReader::Link::Link ()
-{
-}
+{}
 
 
 Ptr<Node> TopologyReader::Link::GetFromNode (void) const

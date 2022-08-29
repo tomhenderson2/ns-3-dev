@@ -47,7 +47,8 @@ static int32_t g_hash;
  *
  * Simple test packet filter able to classify IPv4 packets.
  */
-class Ipv4FqCobaltTestPacketFilter : public Ipv4PacketFilter {
+class Ipv4FqCobaltTestPacketFilter : public Ipv4PacketFilter
+{
 public:
   /**
    * \brief Get the type ID.
@@ -86,12 +87,10 @@ Ipv4FqCobaltTestPacketFilter::GetTypeId (void)
 }
 
 Ipv4FqCobaltTestPacketFilter::Ipv4FqCobaltTestPacketFilter ()
-{
-}
+{}
 
 Ipv4FqCobaltTestPacketFilter::~Ipv4FqCobaltTestPacketFilter ()
-{
-}
+{}
 
 int32_t
 Ipv4FqCobaltTestPacketFilter::DoClassify (Ptr<QueueDiscItem> item) const
@@ -122,12 +121,10 @@ private:
 
 FqCobaltQueueDiscNoSuitableFilter::FqCobaltQueueDiscNoSuitableFilter ()
   : TestCase ("Test packets that are not classified by any filter")
-{
-}
+{}
 
 FqCobaltQueueDiscNoSuitableFilter::~FqCobaltQueueDiscNoSuitableFilter ()
-{
-}
+{}
 
 void
 FqCobaltQueueDiscNoSuitableFilter::DoRun (void)
@@ -181,12 +178,10 @@ private:
 
 FqCobaltQueueDiscIPFlowsSeparationAndPacketLimit::FqCobaltQueueDiscIPFlowsSeparationAndPacketLimit ()
   : TestCase ("Test IP flows separation and packet limit")
-{
-}
+{}
 
 FqCobaltQueueDiscIPFlowsSeparationAndPacketLimit::~FqCobaltQueueDiscIPFlowsSeparationAndPacketLimit ()
-{
-}
+{}
 
 void
 FqCobaltQueueDiscIPFlowsSeparationAndPacketLimit::AddPacket (Ptr<FqCobaltQueueDisc> queue, Ipv4Header hdr)
@@ -257,12 +252,10 @@ private:
 
 FqCobaltQueueDiscDeficit::FqCobaltQueueDiscDeficit ()
   : TestCase ("Test credits and flows status")
-{
-}
+{}
 
 FqCobaltQueueDiscDeficit::~FqCobaltQueueDiscDeficit ()
-{
-}
+{}
 
 void
 FqCobaltQueueDiscDeficit::AddPacket (Ptr<FqCobaltQueueDisc> queue, Ipv4Header hdr)
@@ -407,12 +400,10 @@ private:
 
 FqCobaltQueueDiscTCPFlowsSeparation::FqCobaltQueueDiscTCPFlowsSeparation ()
   : TestCase ("Test TCP flows separation")
-{
-}
+{}
 
 FqCobaltQueueDiscTCPFlowsSeparation::~FqCobaltQueueDiscTCPFlowsSeparation ()
-{
-}
+{}
 
 void
 FqCobaltQueueDiscTCPFlowsSeparation::AddPacket (Ptr<FqCobaltQueueDisc> queue, Ipv4Header ipHdr, TcpHeader tcpHdr)
@@ -501,12 +492,10 @@ private:
 
 FqCobaltQueueDiscUDPFlowsSeparation::FqCobaltQueueDiscUDPFlowsSeparation ()
   : TestCase ("Test UDP flows separation")
-{
-}
+{}
 
 FqCobaltQueueDiscUDPFlowsSeparation::~FqCobaltQueueDiscUDPFlowsSeparation ()
-{
-}
+{}
 
 void
 FqCobaltQueueDiscUDPFlowsSeparation::AddPacket (Ptr<FqCobaltQueueDisc> queue, Ipv4Header ipHdr, UdpHeader udpHdr)
@@ -636,8 +625,7 @@ FqCobaltQueueDiscEcnMarking::FqCobaltQueueDiscEcnMarking ()
 }
 
 FqCobaltQueueDiscEcnMarking::~FqCobaltQueueDiscEcnMarking ()
-{
-}
+{}
 
 void
 FqCobaltQueueDiscEcnMarking::AddPacket (Ptr<FqCobaltQueueDisc> queue, Ipv4Header hdr, uint32_t nPkt, uint32_t nPktEnqueued, uint32_t nQueueFlows)
@@ -695,7 +683,7 @@ FqCobaltQueueDiscEcnMarking::DoRun (void)
 
   // Test case 1, CeThreshold disabled
   Ptr<FqCobaltQueueDisc> queueDisc = CreateObjectWithAttributes<FqCobaltQueueDisc> ("MaxSize", StringValue ("10240p"), "UseEcn", BooleanValue (true),
-    "Perturbation", UintegerValue (0), "BlueThreshold", TimeValue (Time::Max ()));
+                                                                                    "Perturbation", UintegerValue (0), "BlueThreshold", TimeValue (Time::Max ()));
 
   queueDisc->SetQuantum (1514);
   queueDisc->Initialize ();
@@ -736,34 +724,34 @@ FqCobaltQueueDiscEcnMarking::DoRun (void)
   Ptr<CobaltQueueDisc> q3 = queueDisc->GetQueueDiscClass (3)->GetQueueDisc ()->GetObject <CobaltQueueDisc> ();
   Ptr<CobaltQueueDisc> q4 = queueDisc->GetQueueDiscClass (4)->GetQueueDisc ()->GetObject <CobaltQueueDisc> ();
 
- // As packets in flow queues are ECN capable
+  // As packets in flow queues are ECN capable
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 19, "There should be 19 marked packets."
-                        "As there is no CoDel minBytes parameter so all the packets apart from the first one gets marked. As q3 and q4 have"
-                        "NotEct packets and the queue delay is much higher than 5ms so the queue gets empty pretty quickly so more"
-                        "packets from q0 can be dequeued.");
+                         "As there is no CoDel minBytes parameter so all the packets apart from the first one gets marked. As q3 and q4 have"
+                         "NotEct packets and the queue delay is much higher than 5ms so the queue gets empty pretty quickly so more"
+                         "packets from q0 can be dequeued.");
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 16, "There should be 16 marked packets"
-                        "As there is no CoDel minBytes parameter so all the packets apart from the first one until no more packets are dequeued"
-                        "are marked.");
+                         "As there is no CoDel minBytes parameter so all the packets apart from the first one until no more packets are dequeued"
+                         "are marked.");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 12, "There should be 12 marked packets"
-                        "Each packet size is 120 bytes and the quantum is 1500 bytes so in the first turn (1514/120 = 12.61) 13 packets are"
-                        "dequeued and apart from the first one, all the packets are marked.");
+                         "Each packet size is 120 bytes and the quantum is 1500 bytes so in the first turn (1514/120 = 12.61) 13 packets are"
+                         "dequeued and apart from the first one, all the packets are marked.");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
 
   // As packets in flow queues are not ECN capable
   NS_TEST_EXPECT_MSG_EQ (q3->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), m_dropNextCount, "The number of drops should"
-                        "be equal to the number of times m_dropNext is updated");
+                         "be equal to the number of times m_dropNext is updated");
   NS_TEST_EXPECT_MSG_EQ (q3->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 0, "There should not be any marked packets");
   NS_TEST_EXPECT_MSG_EQ (q4->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), m_dropNextCount, "The number of drops should"
-                        "be equal to the number of times m_dropNext is updated");
+                         "be equal to the number of times m_dropNext is updated");
   NS_TEST_EXPECT_MSG_EQ (q4->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 0, "There should not be any marked packets");
 
   Simulator::Destroy ();
 
   // Test case 2, CeThreshold set to 2ms
   queueDisc = CreateObjectWithAttributes<FqCobaltQueueDisc> ("MaxSize", StringValue ("10240p"), "UseEcn", BooleanValue (true),
-                                                                                   "CeThreshold", TimeValue (MilliSeconds (2)));
+                                                             "CeThreshold", TimeValue (MilliSeconds (2)));
   queueDisc->SetQuantum (1514);
   queueDisc->Initialize ();
 
@@ -802,29 +790,29 @@ FqCobaltQueueDiscEcnMarking::DoRun (void)
   // As packets in flow queues are ECN capable
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 0, "There should not be any marked packets"
-                        "with quantum of 1514, 13 packets of size 120 bytes can be dequeued. sojourn time of 13th packet is 1.3ms which is"
-                        "less than CE threshold");
+                         "with quantum of 1514, 13 packets of size 120 bytes can be dequeued. sojourn time of 13th packet is 1.3ms which is"
+                         "less than CE threshold");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 6, "There should be 6 marked packets"
-                        "with quantum of 1514, 13 packets of size 120 bytes can be dequeued. sojourn time of 8th packet is 2.1ms which is greater"
-                        "than CE threshold and subsequent packet also have sojourn time more 8th packet hence remaining packet are marked.");
+                         "with quantum of 1514, 13 packets of size 120 bytes can be dequeued. sojourn time of 8th packet is 2.1ms which is greater"
+                         "than CE threshold and subsequent packet also have sojourn time more 8th packet hence remaining packet are marked.");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 13, "There should be 13 marked packets"
-                        "with quantum of 1514, 13 packets of size 120 bytes can be dequeued and all of them have sojourn time more than CE threshold");
+                         "with quantum of 1514, 13 packets of size 120 bytes can be dequeued and all of them have sojourn time more than CE threshold");
 
   // As packets in flow queues are not ECN capable
   NS_TEST_EXPECT_MSG_EQ (q3->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 0, "There should not be any marked packets");
   NS_TEST_EXPECT_MSG_EQ (q3->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q4->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 0, "There should not be any marked packets");
   NS_TEST_EXPECT_MSG_EQ (q4->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 1, "There should 1 dropped packet. As the queue"
-                        "delay for the first dequeue is greater than the target (5ms), Cobalt overloads the m_dropNext field as an activity timeout"
-                        "and dropNext is to set to the current Time value so on the next dequeue a packet is dropped.");
+                         "delay for the first dequeue is greater than the target (5ms), Cobalt overloads the m_dropNext field as an activity timeout"
+                         "and dropNext is to set to the current Time value so on the next dequeue a packet is dropped.");
 
   Simulator::Destroy ();
 
   // Test case 3, CeThreshold set to 2ms with higher queue delay. This test is mainly to check that the packets are not getting marked twice.
   queueDisc = CreateObjectWithAttributes<FqCobaltQueueDisc> ("MaxSize", StringValue ("10240p"), "UseEcn", BooleanValue (true),
-    "CeThreshold", TimeValue (MilliSeconds (2)), "BlueThreshold", TimeValue (Time::Max()));
+                                                             "CeThreshold", TimeValue (MilliSeconds (2)), "BlueThreshold", TimeValue (Time::Max ()));
   queueDisc->SetQuantum (1514);
   queueDisc->Initialize ();
 
@@ -867,23 +855,23 @@ FqCobaltQueueDiscEcnMarking::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK) +
                          q0->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 20 - q0->GetNPackets (), "Number of CE threshold"
-                        " exceeded marks plus Number of Target exceeded marks should be equal to total number of packets dequeued");
+                         " exceeded marks plus Number of Target exceeded marks should be equal to total number of packets dequeued");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK) +
                          q1->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 20 - q1->GetNPackets (), "Number of CE threshold"
-                        " exceeded marks plus Number of Target exceeded marks should be equal to total number of packets dequeued");
+                         " exceeded marks plus Number of Target exceeded marks should be equal to total number of packets dequeued");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q2->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK) +
                          q2->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 20 - q2->GetNPackets (), "Number of CE threshold"
-                        " exceeded marks plus Number of Target exceeded marks should be equal to total number of packets dequeued");
+                         " exceeded marks plus Number of Target exceeded marks should be equal to total number of packets dequeued");
 
   // As packets in flow queues are not ECN capable
   NS_TEST_EXPECT_MSG_EQ (q3->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 0, "There should not be any marked packets");
   NS_TEST_EXPECT_MSG_EQ (q3->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), m_dropNextCount, "The number of drops should"
-                        "be equal to the number of times m_dropNext is updated");
+                         "be equal to the number of times m_dropNext is updated");
   NS_TEST_EXPECT_MSG_EQ (q4->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 0, "There should not be any marked packets");
   NS_TEST_EXPECT_MSG_EQ (q4->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), m_dropNextCount, "The number of drops should"
-                        "be equal to the number of times m_dropNext is updated");
+                         "be equal to the number of times m_dropNext is updated");
 
   Simulator::Destroy ();
 }
@@ -917,6 +905,7 @@ class FqCobaltQueueDiscSetLinearProbing : public TestCase
 public:
   FqCobaltQueueDiscSetLinearProbing ();
   virtual ~FqCobaltQueueDiscSetLinearProbing ();
+
 private:
   virtual void DoRun (void);
   /**
@@ -928,13 +917,11 @@ private:
 };
 
 FqCobaltQueueDiscSetLinearProbing::FqCobaltQueueDiscSetLinearProbing ()
-    : TestCase ("Test credits and flows status")
-{
-}
+  : TestCase ("Test credits and flows status")
+{}
 
 FqCobaltQueueDiscSetLinearProbing::~FqCobaltQueueDiscSetLinearProbing ()
-{
-}
+{}
 
 void
 FqCobaltQueueDiscSetLinearProbing::AddPacket (Ptr<FqCobaltQueueDisc> queue, Ipv4Header hdr)
@@ -1068,12 +1055,10 @@ private:
 
 FqCobaltQueueDiscL4sMode::FqCobaltQueueDiscL4sMode ()
   : TestCase ("Test L4S mode")
-{
-}
+{}
 
 FqCobaltQueueDiscL4sMode::~FqCobaltQueueDiscL4sMode ()
-{
-}
+{}
 
 void
 FqCobaltQueueDiscL4sMode::AddPacket (Ptr<FqCobaltQueueDisc> queue, Ipv4Header hdr, uint32_t nPkt)
@@ -1123,8 +1108,8 @@ FqCobaltQueueDiscL4sMode::DoRun (void)
 
   // Test case 1, Without hash collisions
   Ptr<FqCobaltQueueDisc> queueDisc = CreateObjectWithAttributes<FqCobaltQueueDisc> ("MaxSize", StringValue ("10240p"), "UseEcn", BooleanValue (true),
-                                                                                  "Perturbation", UintegerValue (0), "UseL4s", BooleanValue (true),
-                                                                                  "CeThreshold", TimeValue (MilliSeconds (2)));
+                                                                                    "Perturbation", UintegerValue (0), "UseL4s", BooleanValue (true),
+                                                                                    "CeThreshold", TimeValue (MilliSeconds (2)));
 
   queueDisc->SetQuantum (1514);
   queueDisc->Initialize ();
@@ -1154,23 +1139,23 @@ FqCobaltQueueDiscL4sMode::DoRun (void)
   Ptr<CobaltQueueDisc> q1 = queueDisc->GetQueueDiscClass (1)->GetQueueDisc ()->GetObject <CobaltQueueDisc> ();
 
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 66, "There should be 66 marked packets"
-                        "4th packet is enqueued at 2ms and dequeued at 4ms hence the delay of 2ms which not greater than CE threshold"
-                        "5th packet is enqueued at 2.5ms and dequeued at 5ms hence the delay of 2.5ms and subsequent packet also do have delay"
-                        "greater than CE threshold so all the packets after 4th packet are marked");
+                         "4th packet is enqueued at 2ms and dequeued at 4ms hence the delay of 2ms which not greater than CE threshold"
+                         "5th packet is enqueued at 2.5ms and dequeued at 5ms hence the delay of 2.5ms and subsequent packet also do have delay"
+                         "greater than CE threshold so all the packets after 4th packet are marked");
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 0, "There should not be any marked packets");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 2, "There should be 2 marked packets. Packets are dequeued"
-                        "from q0 first, which leads to delay greater than 5ms for the first dequeue from q1. Because of inactivity (started with high queue delay)"
-                        "Cobalt keeps drop_next as now and the next packet is marked. With second dequeue count increases to 2, drop_next becomes now plus around"
-                        "70ms which is less than the running time(140), and as the queue delay is persistantly higher than 5ms, second packet is marked.");
+                         "from q0 first, which leads to delay greater than 5ms for the first dequeue from q1. Because of inactivity (started with high queue delay)"
+                         "Cobalt keeps drop_next as now and the next packet is marked. With second dequeue count increases to 2, drop_next becomes now plus around"
+                         "70ms which is less than the running time(140), and as the queue delay is persistantly higher than 5ms, second packet is marked.");
   NS_TEST_EXPECT_MSG_EQ (q1->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
 
   Simulator::Destroy ();
 
   // Test case 2, With hash collisions
   queueDisc = CreateObjectWithAttributes<FqCobaltQueueDisc> ("MaxSize", StringValue ("10240p"), "UseEcn", BooleanValue (true),
-                                                                                  "Perturbation", UintegerValue (0), "UseL4s", BooleanValue (true),
-                                                                                  "CeThreshold", TimeValue (MilliSeconds (2)));
+                                                             "Perturbation", UintegerValue (0), "UseL4s", BooleanValue (true),
+                                                             "CeThreshold", TimeValue (MilliSeconds (2)));
 
   queueDisc->SetQuantum (1514);
   queueDisc->Initialize ();
@@ -1198,9 +1183,9 @@ FqCobaltQueueDiscL4sMode::DoRun (void)
   q0 = queueDisc->GetQueueDiscClass (0)->GetQueueDisc ()->GetObject <CobaltQueueDisc> ();
 
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNMarkedPackets (CobaltQueueDisc::CE_THRESHOLD_EXCEEDED_MARK), 68, "There should be 68 marked packets"
-                        "2nd ECT1 packet is enqueued at 1.5ms and dequeued at 3ms hence the delay of 1.5ms which not greater than CE threshold"
-                        "3rd packet is enqueued at 2.5ms and dequeued at 5ms hence the delay of 2.5ms and subsequent packet also do have delay"
-                        "greater than CE threshold so all the packets after 2nd packet are marked");
+                         "2nd ECT1 packet is enqueued at 1.5ms and dequeued at 3ms hence the delay of 1.5ms which not greater than CE threshold"
+                         "3rd packet is enqueued at 2.5ms and dequeued at 5ms hence the delay of 2.5ms and subsequent packet also do have delay"
+                         "greater than CE threshold so all the packets after 2nd packet are marked");
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNDroppedPackets (CobaltQueueDisc::TARGET_EXCEEDED_DROP), 0, "There should not be any dropped packets");
   NS_TEST_EXPECT_MSG_EQ (q0->GetStats ().GetNMarkedPackets (CobaltQueueDisc::FORCED_MARK), 1, "There should be 1 marked packets");
 

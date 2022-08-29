@@ -261,11 +261,11 @@ main (int argc, char *argv[])
   Simulator::Stop (Seconds (10.0));
   Simulator::Run ();
 
-  for (DeviceEnergyModelContainer::Iterator iter = deviceModels.Begin (); iter != deviceModels.End (); iter ++)
+  for (DeviceEnergyModelContainer::Iterator iter = deviceModels.Begin (); iter != deviceModels.End (); iter++)
     {
       double energyConsumed = (*iter)->GetTotalEnergyConsumption ();
       NS_LOG_UNCOND ("End of simulation (" << Simulator::Now ().GetSeconds ()
-                     << "s) Total energy consumed by radio = " << energyConsumed << "J");
+                                           << "s) Total energy consumed by radio = " << energyConsumed << "J");
       NS_ASSERT (energyConsumed <= 0.1);
     }
 

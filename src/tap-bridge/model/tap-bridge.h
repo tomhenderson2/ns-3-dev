@@ -117,7 +117,8 @@ public:
    * Enumeration of the operating modes supported in the class.
    *
    */
-  enum Mode {
+  enum Mode
+  {
     ILLEGAL,         /**< mode not set */
     CONFIGURE_LOCAL, /**< ns-3 creates and configures tap device */
     USE_LOCAL,       /**< ns-3 uses a pre-created tap, without configuring it */

@@ -143,7 +143,7 @@ LteEnbNetDevice::LteEnbNetDevice ()
   : m_isConstructed (false),
     m_isConfigured (false),
     m_anr (0),
-    m_componentCarrierManager(0)
+    m_componentCarrierManager (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -169,7 +169,7 @@ LteEnbNetDevice::DoDispose ()
       m_anr->Dispose ();
       m_anr = 0;
     }
-  m_componentCarrierManager->Dispose();
+  m_componentCarrierManager->Dispose ();
   m_componentCarrierManager = 0;
   // ComponentCarrierEnb::DoDispose() will call DoDispose
   // of its PHY, MAC, FFR and scheduler instance
@@ -203,7 +203,7 @@ LteEnbNetDevice::GetMac (uint8_t index) const
 }
 
 Ptr<LteEnbPhy>
-LteEnbNetDevice::GetPhy(uint8_t index) const
+LteEnbNetDevice::GetPhy (uint8_t index) const
 {
   return DynamicCast<ComponentCarrierEnb> (m_ccMap.at (index))->GetPhy ();
 }
@@ -217,7 +217,7 @@ LteEnbNetDevice::GetRrc () const
 Ptr<LteEnbComponentCarrierManager>
 LteEnbNetDevice::GetComponentCarrierManager () const
 {
-  return  m_componentCarrierManager;
+  return m_componentCarrierManager;
 }
 
 uint16_t
@@ -256,18 +256,18 @@ LteEnbNetDevice::SetUlBandwidth (uint16_t bw)
   NS_LOG_FUNCTION (this << bw);
   switch (bw)
     {
-    case 6:
-    case 15:
-    case 25:
-    case 50:
-    case 75:
-    case 100:
-      m_ulBandwidth = bw;
-      break;
+      case 6:
+      case 15:
+      case 25:
+      case 50:
+      case 75:
+      case 100:
+        m_ulBandwidth = bw;
+        break;
 
-    default:
-      NS_FATAL_ERROR ("invalid bandwidth value " << bw);
-      break;
+      default:
+        NS_FATAL_ERROR ("invalid bandwidth value " << bw);
+        break;
     }
 }
 
@@ -283,18 +283,18 @@ LteEnbNetDevice::SetDlBandwidth (uint16_t bw)
   NS_LOG_FUNCTION (this << uint16_t (bw));
   switch (bw)
     {
-    case 6:
-    case 15:
-    case 25:
-    case 50:
-    case 75:
-    case 100:
-      m_dlBandwidth = bw;
-      break;
+      case 6:
+      case 15:
+      case 25:
+      case 50:
+      case 75:
+      case 100:
+        m_dlBandwidth = bw;
+        break;
 
-    default:
-      NS_FATAL_ERROR ("invalid bandwidth value " << bw);
-      break;
+      default:
+        NS_FATAL_ERROR ("invalid bandwidth value " << bw);
+        break;
     }
 }
 
@@ -373,10 +373,10 @@ LteEnbNetDevice::DoInitialize (void)
   UpdateConfig ();
   for (auto it = m_ccMap.begin (); it != m_ccMap.end (); ++it)
     {
-       it->second->Initialize ();
+      it->second->Initialize ();
     }
   m_rrc->Initialize ();
-  m_componentCarrierManager->Initialize();
+  m_componentCarrierManager->Initialize ();
   m_handoverAlgorithm->Initialize ();
 
   if (m_anr)

@@ -107,7 +107,6 @@ public:
    */
   void SetNoisePowerSpectralDensity (Ptr<const SpectrumValue> noisePsd);
 
-
 protected:
   void DoDispose ();
 

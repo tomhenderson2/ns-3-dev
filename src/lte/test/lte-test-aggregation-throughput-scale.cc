@@ -158,7 +158,7 @@ LteAggregationThroughputScaleTestCase::DoRun ()
       throughputs.push_back (GetThroughput (i) / i);
       NS_TEST_ASSERT_MSG_EQ (m_expectedCellId, m_actualCellId, "UE has attached to an unexpected cell");
     }
-  double average = std::accumulate(begin (throughputs), end (throughputs), 0.0) / throughputs.size ();
+  double average = std::accumulate (begin (throughputs), end (throughputs), 0.0) / throughputs.size ();
   for (double throughput: throughputs)
     {
       NS_TEST_ASSERT_MSG_EQ_TOL (throughput, average, average * 0.01, "Throughput does not scale with number of component carriers");

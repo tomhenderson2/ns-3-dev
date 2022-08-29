@@ -52,7 +52,8 @@ public:
    */
   static TypeId GetTypeId (void);
   /** An enum representing the different working modes of this module. */
-  enum Mode  {
+  enum Mode
+  {
     MODE_DISTANCE,
     MODE_TIME
   };

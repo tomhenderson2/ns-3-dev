@@ -46,12 +46,10 @@ GtpcHeader::GtpcHeader ()
     m_messageLength (4),
     m_teid (0),
     m_sequenceNumber (0)
-{
-}
+{}
 
 GtpcHeader::~GtpcHeader ()
-{
-}
+{}
 
 TypeId
 GtpcHeader::GetInstanceTypeId (void) const
@@ -115,7 +113,7 @@ GtpcHeader::PreDeserialize (Buffer::Iterator &i)
       m_teid = i.ReadNtohU32 ();
     }
   m_sequenceNumber = i.ReadU8 () << 16 | i.ReadU8 () << 8 | i.ReadU8 ();
-  i.ReadU8();
+  i.ReadU8 ();
 
   return GtpcHeader::GetSerializedSize ();
 }
@@ -497,8 +495,7 @@ GtpcCreateSessionRequestMessage::GtpcCreateSessionRequestMessage ()
 }
 
 GtpcCreateSessionRequestMessage::~GtpcCreateSessionRequestMessage ()
-{
-}
+{}
 
 TypeId
 GtpcCreateSessionRequestMessage::GetInstanceTypeId (void) const
@@ -513,8 +510,8 @@ GtpcCreateSessionRequestMessage::GetMessageSize (void) const
   for (auto &bc : m_bearerContextsToBeCreated)
     {
       serializedSize += serializedSizeBearerContextHeader + serializedSizeEbi
-                     + GetSerializedSizeBearerTft (bc.tft->GetPacketFilters ())
-                     + serializedSizeFteid + serializedSizeBearerQos;
+        + GetSerializedSizeBearerTft (bc.tft->GetPacketFilters ())
+        + serializedSizeFteid + serializedSizeBearerQos;
     }
 
   return serializedSize;
@@ -655,8 +652,7 @@ GtpcCreateSessionResponseMessage::GtpcCreateSessionResponseMessage ()
 }
 
 GtpcCreateSessionResponseMessage::~GtpcCreateSessionResponseMessage ()
-{
-}
+{}
 
 TypeId
 GtpcCreateSessionResponseMessage::GetInstanceTypeId (void) const
@@ -671,8 +667,8 @@ GtpcCreateSessionResponseMessage::GetMessageSize (void) const
   for (auto &bc : m_bearerContextsCreated)
     {
       serializedSize += serializedSizeBearerContextHeader + serializedSizeEbi
-                     + GetSerializedSizeBearerTft (bc.tft->GetPacketFilters ())
-                     + serializedSizeFteid + serializedSizeBearerQos;
+        + GetSerializedSizeBearerTft (bc.tft->GetPacketFilters ())
+        + serializedSizeFteid + serializedSizeBearerQos;
     }
 
   return serializedSize;
@@ -740,7 +736,7 @@ GtpcCreateSessionResponseMessage::Deserialize (Buffer::Iterator start)
 void
 GtpcCreateSessionResponseMessage::Print (std::ostream &os) const
 {
-  os << " cause " << m_cause << " FTEID " << m_senderCpFteid.addr << "," << m_senderCpFteid.teid ;
+  os << " cause " << m_cause << " FTEID " << m_senderCpFteid.addr << "," << m_senderCpFteid.teid;
 }
 
 GtpcCreateSessionResponseMessage::Cause_t
@@ -800,8 +796,7 @@ GtpcModifyBearerRequestMessage::GtpcModifyBearerRequestMessage ()
 }
 
 GtpcModifyBearerRequestMessage::~GtpcModifyBearerRequestMessage ()
-{
-}
+{}
 
 TypeId
 GtpcModifyBearerRequestMessage::GetInstanceTypeId (void) const
@@ -813,9 +808,9 @@ uint32_t
 GtpcModifyBearerRequestMessage::GetMessageSize (void) const
 {
   uint32_t serializedSize = serializedSizeImsi + serializedSizeUliEcgi
-                          + m_bearerContextsToBeModified.size ()
-                            * (serializedSizeBearerContextHeader
-                               + serializedSizeEbi + serializedSizeFteid);
+    + m_bearerContextsToBeModified.size ()
+    * (serializedSizeBearerContextHeader
+       + serializedSizeEbi + serializedSizeFteid);
   return serializedSize;
 }
 
@@ -930,8 +925,7 @@ GtpcModifyBearerResponseMessage::GtpcModifyBearerResponseMessage ()
 }
 
 GtpcModifyBearerResponseMessage::~GtpcModifyBearerResponseMessage ()
-{
-}
+{}
 
 TypeId
 GtpcModifyBearerResponseMessage::GetInstanceTypeId (void) const
@@ -974,7 +968,7 @@ GtpcModifyBearerResponseMessage::Deserialize (Buffer::Iterator start)
 void
 GtpcModifyBearerResponseMessage::Print (std::ostream &os) const
 {
-   os << " cause " << (uint16_t)m_cause;
+  os << " cause " << (uint16_t)m_cause;
 }
 
 GtpcModifyBearerResponseMessage::Cause_t
@@ -1008,8 +1002,7 @@ GtpcDeleteBearerCommandMessage::GtpcDeleteBearerCommandMessage ()
 }
 
 GtpcDeleteBearerCommandMessage::~GtpcDeleteBearerCommandMessage ()
-{
-}
+{}
 
 TypeId
 GtpcDeleteBearerCommandMessage::GetInstanceTypeId (void) const
@@ -1021,7 +1014,7 @@ uint32_t
 GtpcDeleteBearerCommandMessage::GetMessageSize (void) const
 {
   uint32_t serializedSize = m_bearerContexts.size ()
-                            * (serializedSizeBearerContextHeader + serializedSizeEbi);
+    * (serializedSizeBearerContextHeader + serializedSizeEbi);
   return serializedSize;
 }
 
@@ -1106,8 +1099,7 @@ GtpcDeleteBearerRequestMessage::GtpcDeleteBearerRequestMessage ()
 }
 
 GtpcDeleteBearerRequestMessage::~GtpcDeleteBearerRequestMessage ()
-{
-}
+{}
 
 TypeId
 GtpcDeleteBearerRequestMessage::GetInstanceTypeId (void) const
@@ -1198,8 +1190,7 @@ GtpcDeleteBearerResponseMessage::GtpcDeleteBearerResponseMessage ()
 }
 
 GtpcDeleteBearerResponseMessage::~GtpcDeleteBearerResponseMessage ()
-{
-}
+{}
 
 TypeId
 GtpcDeleteBearerResponseMessage::GetInstanceTypeId (void) const

@@ -48,7 +48,6 @@ public:
   virtual ~TxDurationTest ();
   void DoRun (void) override;
 
-
 private:
   /**
    * Check if the payload tx duration returned by InterferenceHelper
@@ -94,8 +93,8 @@ private:
    * @return true if values correspond, false otherwise
    */
   static bool CheckMuTxDuration (std::list<uint32_t> sizes, std::list<HeMuUserInfo> userInfos,
-                                   uint16_t channelWidth, uint16_t guardInterval, WifiPreamble preamble,
-                                   Time knownDuration);
+                                 uint16_t channelWidth, uint16_t guardInterval, WifiPreamble preamble,
+                                 Time knownDuration);
 
   /**
    * Calculate the overall Tx duration returned by WifiPhy for list of sizes.
@@ -117,12 +116,10 @@ private:
 
 TxDurationTest::TxDurationTest ()
   : TestCase ("Wifi TX Duration")
-{
-}
+{}
 
 TxDurationTest::~TxDurationTest ()
-{
-}
+{}
 
 bool
 TxDurationTest::CheckPayloadDuration (uint32_t size, WifiMode payloadMode, uint16_t channelWidth, uint16_t guardInterval, WifiPreamble preamble, Time knownDuration)
@@ -525,15 +522,15 @@ TxDurationTest::DoRun (void)
   retval = retval
     && CheckMuTxDuration (std::list<uint32_t> {1536, 1536},
                           std::list<HeMuUserInfo> { {{HeRu::RU_242_TONE, 1, true}, HePhy::GetHeMcs0 (), 1},
-                                                    {{HeRu::RU_242_TONE, 2, true}, HePhy::GetHeMcs0 (), 1} },
+                            {{HeRu::RU_242_TONE, 2, true}, HePhy::GetHeMcs0 (), 1} },
                           40, 800, WIFI_PREAMBLE_HE_MU, NanoSeconds (1493600)) //equivalent to HE_SU for 20 MHz with 2 extra HE-SIG-B (i.e. 8 us)
     && CheckMuTxDuration (std::list<uint32_t> {1536, 1536},
                           std::list<HeMuUserInfo> { {{HeRu::RU_242_TONE, 1, true}, HePhy::GetHeMcs1 (), 1},
-                                                    {{HeRu::RU_242_TONE, 2, true}, HePhy::GetHeMcs0 (), 1} },
+                            {{HeRu::RU_242_TONE, 2, true}, HePhy::GetHeMcs0 (), 1} },
                           40, 800, WIFI_PREAMBLE_HE_MU, NanoSeconds (1493600)) //shouldn't change if first PSDU is shorter
     && CheckMuTxDuration (std::list<uint32_t> {1536, 76},
                           std::list<HeMuUserInfo> { {{HeRu::RU_242_TONE, 1, true}, HePhy::GetHeMcs0 (), 1},
-                                                    {{HeRu::RU_242_TONE, 2, true}, HePhy::GetHeMcs0 (), 1} },
+                            {{HeRu::RU_242_TONE, 2, true}, HePhy::GetHeMcs0 (), 1} },
                           40, 800, WIFI_PREAMBLE_HE_MU, NanoSeconds (1493600));
 
   NS_TEST_EXPECT_MSG_EQ (retval, true, "an 802.11ax MU duration failed");
@@ -542,15 +539,15 @@ TxDurationTest::DoRun (void)
   retval = retval
     && CheckMuTxDuration (std::list<uint32_t> {1536, 1536},
                           std::list<HeMuUserInfo> { {{HeRu::RU_242_TONE, 1, true}, EhtPhy::GetEhtMcs0 (), 1},
-                                                    {{HeRu::RU_242_TONE, 2, true}, EhtPhy::GetEhtMcs0 (), 1} },
+                            {{HeRu::RU_242_TONE, 2, true}, EhtPhy::GetEhtMcs0 (), 1} },
                           40, 800, WIFI_PREAMBLE_EHT_MU, NanoSeconds (1493600)) //equivalent to 802.11ax MU
     && CheckMuTxDuration (std::list<uint32_t> {1536, 1536},
                           std::list<HeMuUserInfo> { {{HeRu::RU_242_TONE, 1, true}, EhtPhy::GetEhtMcs1 (), 1},
-                                                    {{HeRu::RU_242_TONE, 2, true}, EhtPhy::GetEhtMcs0 (), 1} },
+                            {{HeRu::RU_242_TONE, 2, true}, EhtPhy::GetEhtMcs0 (), 1} },
                           40, 800, WIFI_PREAMBLE_EHT_MU, NanoSeconds (1493600)) //shouldn't change if first PSDU is shorter
     && CheckMuTxDuration (std::list<uint32_t> {1536, 76},
                           std::list<HeMuUserInfo> { {{HeRu::RU_242_TONE, 1, true}, EhtPhy::GetEhtMcs0 (), 1},
-                                                    {{HeRu::RU_242_TONE, 2, true}, EhtPhy::GetEhtMcs0 (), 1} },
+                            {{HeRu::RU_242_TONE, 2, true}, EhtPhy::GetEhtMcs0 (), 1} },
                           40, 800, WIFI_PREAMBLE_EHT_MU, NanoSeconds (1493600));
 
   NS_TEST_EXPECT_MSG_EQ (retval, true, "an 802.11be MU duration failed");
@@ -585,12 +582,10 @@ private:
 
 HeSigBDurationTest::HeSigBDurationTest ()
   : TestCase ("Check HE-SIG-B duration computation")
-{
-}
+{}
 
 HeSigBDurationTest::~HeSigBDurationTest ()
-{
-}
+{}
 
 WifiTxVector
 HeSigBDurationTest::BuildTxVector (uint16_t bw, std::list <HeMuUserInfo> userInfos)
@@ -614,7 +609,7 @@ HeSigBDurationTest::BuildTxVector (uint16_t bw, std::list <HeMuUserInfo> userInf
 void
 HeSigBDurationTest::DoRun (void)
 {
-  const auto & hePhy = WifiPhy::GetStaticPhyEntity(WIFI_MOD_CLASS_HE);
+  const auto & hePhy = WifiPhy::GetStaticPhyEntity (WIFI_MOD_CLASS_HE);
 
   //20 MHz band
   std::list<HeMuUserInfo> userInfos;
@@ -681,7 +676,6 @@ public:
   virtual ~PhyHeaderSectionsTest ();
   void DoRun (void) override;
 
-
 private:
   /**
    * Check if map of PHY header sections returned by a given PHY entity
@@ -696,12 +690,10 @@ private:
 
 PhyHeaderSectionsTest::PhyHeaderSectionsTest ()
   : TestCase ("PHY header sections consistency")
-{
-}
+{}
 
 PhyHeaderSectionsTest::~PhyHeaderSectionsTest ()
-{
-}
+{}
 
 void
 PhyHeaderSectionsTest::CheckPhyHeaderSections (PhyEntity::PhyHeaderSections obtained,
@@ -711,7 +703,7 @@ PhyHeaderSectionsTest::CheckPhyHeaderSections (PhyEntity::PhyHeaderSections obta
 
   auto itObtained = obtained.begin ();
   auto itExpected = expected.begin ();
-  for (;itObtained != obtained.end () || itExpected != expected.end ();)
+  for (; itObtained != obtained.end () || itExpected != expected.end ();)
     {
       WifiPpduField field = itObtained->first;
       auto window = itObtained->second.first;
@@ -750,11 +742,11 @@ PhyHeaderSectionsTest::DoRun (void)
   txVector.SetPreambleType (WIFI_PREAMBLE_LONG);
   nonHtMode = DsssPhy::GetDsssRate1Mbps ();
   sections = { { WIFI_PPDU_FIELD_PREAMBLE, { { ppduStart,
-                                               ppduStart + MicroSeconds (144) },
-                                             nonHtMode } },
-               { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (144),
-                                                    ppduStart + MicroSeconds (192) },
-                                                  nonHtMode } } };
+      ppduStart + MicroSeconds (144) },
+      nonHtMode } },
+    { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (144),
+        ppduStart + MicroSeconds (192) },
+        nonHtMode } } };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
   // -> long PPDU format if data rate is 1 Mbps (even if preamble is tagged short)
@@ -766,11 +758,11 @@ PhyHeaderSectionsTest::DoRun (void)
   nonHtMode = DsssPhy::GetDsssRate2Mbps ();
   txVector.SetPreambleType (WIFI_PREAMBLE_SHORT);
   sections = { { WIFI_PPDU_FIELD_PREAMBLE, { { ppduStart,
-                                               ppduStart + MicroSeconds (72) },
-                                             nonHtMode } },
-               { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (72),
-                                                    ppduStart + MicroSeconds (96) },
-                                                  nonHtMode } } };
+      ppduStart + MicroSeconds (72) },
+      nonHtMode } },
+    { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (72),
+        ppduStart + MicroSeconds (96) },
+        nonHtMode } } };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
 
@@ -793,11 +785,11 @@ PhyHeaderSectionsTest::DoRun (void)
       txVector.SetMode (OfdmPhy::GetOfdmRate (12000000 / ratio, bw));
       nonHtMode = OfdmPhy::GetOfdmRate (6000000 / ratio, bw);
       sections = { { WIFI_PPDU_FIELD_PREAMBLE, { { ppduStart,
-                                                   ppduStart + MicroSeconds (16 * ratio) },
-                                                 nonHtMode } },
-                   { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16 * ratio),
-                                                        ppduStart + MicroSeconds (20 * ratio) },
-                                                      nonHtMode } } };
+          ppduStart + MicroSeconds (16 * ratio) },
+          nonHtMode } },
+        { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16 * ratio),
+            ppduStart + MicroSeconds (20 * ratio) },
+            nonHtMode } } };
       CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
     }
 
@@ -809,11 +801,11 @@ PhyHeaderSectionsTest::DoRun (void)
   txVector.SetMode (ErpOfdmPhy::GetErpOfdmRate (54000000));
   nonHtMode = ErpOfdmPhy::GetErpOfdmRate6Mbps ();
   sections = { { WIFI_PPDU_FIELD_PREAMBLE, { { ppduStart,
-                                               ppduStart + MicroSeconds (16) },
-                                             nonHtMode } },
-               { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16),
-                                                    ppduStart + MicroSeconds (20) },
-                                                  nonHtMode } } };
+      ppduStart + MicroSeconds (16) },
+      nonHtMode } },
+    { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16),
+        ppduStart + MicroSeconds (20) },
+        nonHtMode } } };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
 
@@ -830,17 +822,17 @@ PhyHeaderSectionsTest::DoRun (void)
   txVector.SetNss (2);
   txVector.SetNess (0);
   sections = { { WIFI_PPDU_FIELD_PREAMBLE, { { ppduStart,
-                                               ppduStart + MicroSeconds (16) },
-                                             nonHtMode } },
-               { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16),
-                                                    ppduStart + MicroSeconds (20) },
-                                                  nonHtMode } },
-               { WIFI_PPDU_FIELD_HT_SIG, { { ppduStart + MicroSeconds (20),
-                                             ppduStart + MicroSeconds (28) },
-                                           htSigMode } },
-               { WIFI_PPDU_FIELD_TRAINING, { { ppduStart + MicroSeconds (28),
-                                               ppduStart + MicroSeconds (40) }, // 1 HT-STF + 2 HT-LTFs
-                                             htSigMode } } };
+      ppduStart + MicroSeconds (16) },
+      nonHtMode } },
+    { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16),
+        ppduStart + MicroSeconds (20) },
+        nonHtMode } },
+    { WIFI_PPDU_FIELD_HT_SIG, { { ppduStart + MicroSeconds (20),
+        ppduStart + MicroSeconds (28) },
+        htSigMode } },
+    { WIFI_PPDU_FIELD_TRAINING, { { ppduStart + MicroSeconds (28),
+        ppduStart + MicroSeconds (40) },                                        // 1 HT-STF + 2 HT-LTFs
+        htSigMode } } };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
   txVector.SetChannelWidth (20); //shouldn't have any impact
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
@@ -849,8 +841,8 @@ PhyHeaderSectionsTest::DoRun (void)
   txVector.SetNss (3);
   txVector.SetNess (1);
   sections[WIFI_PPDU_FIELD_TRAINING] = { { ppduStart + MicroSeconds (28),
-                                           ppduStart + MicroSeconds (52) }, // 1 HT-STF + 5 HT-LTFs (4 data + 1 extension)
-                                         htSigMode };
+    ppduStart + MicroSeconds (52) },                                        // 1 HT-STF + 5 HT-LTFs (4 data + 1 extension)
+    htSigMode };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
 
@@ -867,35 +859,35 @@ PhyHeaderSectionsTest::DoRun (void)
   txVector.SetPreambleType (WIFI_PREAMBLE_VHT_SU);
   txVector.SetNss (5);
   sections = { { WIFI_PPDU_FIELD_PREAMBLE, { { ppduStart,
-                                               ppduStart + MicroSeconds (16) },
-                                             nonHtMode } },
-               { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16),
-                                                    ppduStart + MicroSeconds (20) },
-                                                  nonHtMode } },
-               { WIFI_PPDU_FIELD_SIG_A, { { ppduStart + MicroSeconds (20),
-                                            ppduStart + MicroSeconds (28) },
-                                          sigAMode } },
-               { WIFI_PPDU_FIELD_TRAINING, { { ppduStart + MicroSeconds (28),
-                                               ppduStart + MicroSeconds (56) }, // 1 VHT-STF + 6 VHT-LTFs
-                                             sigAMode } } };
+      ppduStart + MicroSeconds (16) },
+      nonHtMode } },
+    { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16),
+        ppduStart + MicroSeconds (20) },
+        nonHtMode } },
+    { WIFI_PPDU_FIELD_SIG_A, { { ppduStart + MicroSeconds (20),
+        ppduStart + MicroSeconds (28) },
+        sigAMode } },
+    { WIFI_PPDU_FIELD_TRAINING, { { ppduStart + MicroSeconds (28),
+        ppduStart + MicroSeconds (56) },                                        // 1 VHT-STF + 6 VHT-LTFs
+        sigAMode } } };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
   // -> VHT SU format for 7 SS
   txVector.SetNss (7);
   sections[WIFI_PPDU_FIELD_TRAINING] = { { ppduStart + MicroSeconds (28),
-                                           ppduStart + MicroSeconds (64) }, // 1 VHT-STF + 8 VHT-LTFs
-                                         sigAMode };
+    ppduStart + MicroSeconds (64) },                                        // 1 VHT-STF + 8 VHT-LTFs
+    sigAMode };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
   // -> VHT MU format for 3 SS
   txVector.SetPreambleType (WIFI_PREAMBLE_VHT_MU);
   txVector.SetNss (3);
   sections[WIFI_PPDU_FIELD_TRAINING] = { { ppduStart + MicroSeconds (28),
-                                           ppduStart + MicroSeconds (48) }, // 1 VHT-STF + 4 VHT-LTFs
-                                         sigAMode };
+    ppduStart + MicroSeconds (48) },                                        // 1 VHT-STF + 4 VHT-LTFs
+    sigAMode };
   sections[WIFI_PPDU_FIELD_SIG_B] = { { ppduStart + MicroSeconds (48),
-                                        ppduStart + MicroSeconds (52) },
-                                       sigBMode };
+    ppduStart + MicroSeconds (52) },
+    sigBMode };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
   txVector.SetChannelWidth (80); //shouldn't have any impact
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
@@ -908,34 +900,34 @@ PhyHeaderSectionsTest::DoRun (void)
   txVector.SetNss (2); //HE-LTF duration assumed to be always 8 us for the time being (see note in HePhy::GetTrainingDuration)
   txVector.SetMode (HePhy::GetHeMcs9 ());
   std::map<uint16_t, HeMuUserInfo> userInfoMap = { { 1, { {HeRu::RU_106_TONE, 1, true}, HePhy::GetHeMcs4 (), 2 } },
-                                                   { 2, { {HeRu::RU_106_TONE, 1, true}, HePhy::GetHeMcs9 (), 1 } } };
+    { 2, { {HeRu::RU_106_TONE, 1, true}, HePhy::GetHeMcs9 (), 1 } } };
   sigAMode = HePhy::GetVhtMcs0 ();
   sigBMode = HePhy::GetVhtMcs4 (); //because of first user info map
 
   // -> HE SU format
   txVector.SetPreambleType (WIFI_PREAMBLE_HE_SU);
   sections = { { WIFI_PPDU_FIELD_PREAMBLE, { { ppduStart,
-                                               ppduStart + MicroSeconds (16) },
-                                             nonHtMode } },
-               { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16),
-                                                    ppduStart + MicroSeconds (24) }, // L-SIG + RL-SIG
-                                                  nonHtMode } },
-               { WIFI_PPDU_FIELD_SIG_A, { { ppduStart + MicroSeconds (24),
-                                            ppduStart + MicroSeconds (32) },
-                                          sigAMode } },
-               { WIFI_PPDU_FIELD_TRAINING, { { ppduStart + MicroSeconds (32),
-                                               ppduStart + MicroSeconds (52) }, // 1 HE-STF (@ 4 us) + 2 HE-LTFs (@ 8 us)
-                                             sigAMode } } };
+      ppduStart + MicroSeconds (16) },
+      nonHtMode } },
+    { WIFI_PPDU_FIELD_NON_HT_HEADER, { { ppduStart + MicroSeconds (16),
+        ppduStart + MicroSeconds (24) },                                             // L-SIG + RL-SIG
+        nonHtMode } },
+    { WIFI_PPDU_FIELD_SIG_A, { { ppduStart + MicroSeconds (24),
+        ppduStart + MicroSeconds (32) },
+        sigAMode } },
+    { WIFI_PPDU_FIELD_TRAINING, { { ppduStart + MicroSeconds (32),
+        ppduStart + MicroSeconds (52) },                                        // 1 HE-STF (@ 4 us) + 2 HE-LTFs (@ 8 us)
+        sigAMode } } };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
   // -> HE ER SU format
   txVector.SetPreambleType (WIFI_PREAMBLE_HE_ER_SU);
   sections[WIFI_PPDU_FIELD_SIG_A] = { { ppduStart + MicroSeconds (24),
-                                        ppduStart + MicroSeconds (40) }, // 16 us HE-SIG-A
-                                      sigAMode };
+    ppduStart + MicroSeconds (40) },                                     // 16 us HE-SIG-A
+    sigAMode };
   sections[WIFI_PPDU_FIELD_TRAINING] = { { ppduStart + MicroSeconds (40),
-                                           ppduStart + MicroSeconds (60) }, // 1 HE-STF (@ 4 us) + 2 HE-LTFs (@ 8 us)
-                                         sigAMode };
+    ppduStart + MicroSeconds (60) },                                        // 1 HE-STF (@ 4 us) + 2 HE-LTFs (@ 8 us)
+    sigAMode };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
   // -> HE TB format
@@ -943,24 +935,24 @@ PhyHeaderSectionsTest::DoRun (void)
   txVector.SetHeMuUserInfo (1, userInfoMap.at (1));
   txVector.SetHeMuUserInfo (2, userInfoMap.at (2));
   sections[WIFI_PPDU_FIELD_SIG_A] = { { ppduStart + MicroSeconds (24),
-                                        ppduStart + MicroSeconds (32) },
-                                      sigAMode };
+    ppduStart + MicroSeconds (32) },
+    sigAMode };
   sections[WIFI_PPDU_FIELD_TRAINING] = { { ppduStart + MicroSeconds (32),
-                                           ppduStart + MicroSeconds (56) }, // 1 HE-STF (@ 8 us) + 2 HE-LTFs (@ 8 us)
-                                         sigAMode };
+    ppduStart + MicroSeconds (56) },                                        // 1 HE-STF (@ 8 us) + 2 HE-LTFs (@ 8 us)
+    sigAMode };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
   // -> HE MU format
   txVector.SetPreambleType (WIFI_PREAMBLE_HE_MU);
   sections[WIFI_PPDU_FIELD_SIG_A] = { { ppduStart + MicroSeconds (24),
-                                        ppduStart + MicroSeconds (32) },
-                                      sigAMode };
+    ppduStart + MicroSeconds (32) },
+    sigAMode };
   sections[WIFI_PPDU_FIELD_SIG_B] = { { ppduStart + MicroSeconds (32),
-                                        ppduStart + MicroSeconds (36) }, // only one symbol
-                                       sigBMode };
+    ppduStart + MicroSeconds (36) },                                     // only one symbol
+    sigBMode };
   sections[WIFI_PPDU_FIELD_TRAINING] = { { ppduStart + MicroSeconds (36),
-                                           ppduStart + MicroSeconds (56) }, // 1 HE-STF (@ 4 us) + 2 HE-LTFs (@ 8 us)
-                                         sigBMode };
+    ppduStart + MicroSeconds (56) },                                        // 1 HE-STF (@ 4 us) + 2 HE-LTFs (@ 8 us)
+    sigBMode };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
   txVector.SetChannelWidth (160); //shouldn't have any impact
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
@@ -974,7 +966,7 @@ PhyHeaderSectionsTest::DoRun (void)
   txVector.SetNss (2); //EHT-LTF duration assumed to be always 8 us for the time being (see note in HePhy::GetTrainingDuration)
   txVector.SetMode (EhtPhy::GetEhtMcs9 ());
   userInfoMap = { { 1, { {HeRu::RU_106_TONE, 1, true}, EhtPhy::GetEhtMcs4 (), 2 } },
-                  { 2, { {HeRu::RU_106_TONE, 1, true}, EhtPhy::GetEhtMcs9 (), 1 } } };
+    { 2, { {HeRu::RU_106_TONE, 1, true}, EhtPhy::GetEhtMcs9 (), 1 } } };
   WifiMode uSigMode = EhtPhy::GetVhtMcs0 ();
   WifiMode ehtSigMode = EhtPhy::GetVhtMcs4 (); //because of first user info map
 
@@ -983,24 +975,24 @@ PhyHeaderSectionsTest::DoRun (void)
   txVector.SetHeMuUserInfo (1, userInfoMap.at (1));
   txVector.SetHeMuUserInfo (2, userInfoMap.at (2));
   sections[WIFI_PPDU_FIELD_U_SIG] = { { ppduStart + MicroSeconds (24),
-                                        ppduStart + MicroSeconds (32) },
-                                      uSigMode };
+    ppduStart + MicroSeconds (32) },
+    uSigMode };
   sections[WIFI_PPDU_FIELD_TRAINING] = { { ppduStart + MicroSeconds (32),
-                                           ppduStart + MicroSeconds (56) }, // 1 EHT-STF (@ 8 us) + 2 EHT-LTFs (@ 8 us)
-                                         uSigMode };
+    ppduStart + MicroSeconds (56) },                                        // 1 EHT-STF (@ 8 us) + 2 EHT-LTFs (@ 8 us)
+    uSigMode };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
 
   // -> EHT MU format
   txVector.SetPreambleType (WIFI_PREAMBLE_EHT_MU);
   sections[WIFI_PPDU_FIELD_U_SIG] = { { ppduStart + MicroSeconds (24),
-                                        ppduStart + MicroSeconds (32) },
-                                      uSigMode };
+    ppduStart + MicroSeconds (32) },
+    uSigMode };
   sections[WIFI_PPDU_FIELD_EHT_SIG] = { { ppduStart + MicroSeconds (32),
-                                        ppduStart + MicroSeconds (36) }, // only one symbol
-                                       ehtSigMode };
+    ppduStart + MicroSeconds (36) },                                     // only one symbol
+    ehtSigMode };
   sections[WIFI_PPDU_FIELD_TRAINING] = { { ppduStart + MicroSeconds (36),
-                                           ppduStart + MicroSeconds (56) }, // 1 HE-STF (@ 4 us) + 2 HE-LTFs (@ 8 us)
-                                         ehtSigMode };
+    ppduStart + MicroSeconds (56) },                                        // 1 HE-STF (@ 4 us) + 2 HE-LTFs (@ 8 us)
+    ehtSigMode };
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);
   txVector.SetChannelWidth (160); //shouldn't have any impact
   CheckPhyHeaderSections (phyEntity->GetPhyHeaderSections (txVector, ppduStart), sections);

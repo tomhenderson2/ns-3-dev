@@ -677,6 +677,7 @@ public:
    * \return \c true on the first call
    */
   static bool StaticInit ();
+
 private:
   /**
    * \cond HIDE_FROM_DOXYGEN
@@ -955,8 +956,8 @@ template<class T>
 typename std::enable_if<std::is_integral<T>::value, Time>::type
 operator * (const Time& lhs, T rhs)
 {
-  static_assert(!std::is_same<T, bool>::value,
-                "Multiplying a Time by a boolean is not supported");
+  static_assert (!std::is_same<T, bool>::value,
+                 "Multiplying a Time by a boolean is not supported");
 
   return Time (lhs.m_data * rhs);
 }
@@ -966,7 +967,7 @@ template<class T>
 typename std::enable_if<std::is_floating_point<T>::value, Time>::type
 operator * (const Time& lhs, T rhs)
 {
-  return lhs * int64x64_t(rhs);
+  return lhs * int64x64_t (rhs);
 }
 
 /**
@@ -1042,10 +1043,10 @@ template<class T>
 typename std::enable_if<std::is_integral<T>::value, Time>::type
 operator / (const Time& lhs, T rhs)
 {
-  static_assert(!std::is_same<T, bool>::value,
-                "Dividing a Time by a boolean is not supported");
+  static_assert (!std::is_same<T, bool>::value,
+                 "Dividing a Time by a boolean is not supported");
 
-  return Time(lhs.m_data / rhs);
+  return Time (lhs.m_data / rhs);
 }
 
 // Leave undocumented
@@ -1053,7 +1054,7 @@ template<class T>
 typename std::enable_if<std::is_floating_point<T>::value, Time>::type
 operator / (const Time& lhs, T rhs)
 {
-  return lhs / int64x64_t(rhs);
+  return lhs / int64x64_t (rhs);
 }
 
 

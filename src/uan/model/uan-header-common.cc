@@ -30,13 +30,12 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (UanHeaderCommon);
 
 UanHeaderCommon::UanHeaderCommon ()
-{
-}
+{}
 
 UanHeaderCommon::UanHeaderCommon (const Mac8Address src, const Mac8Address dest, uint8_t type, uint8_t protocolNumber)
   : Header (),
-  m_dest (dest),
-  m_src (src)
+    m_dest (dest),
+    m_src (src)
 {
   SetProtocolNumber (protocolNumber);
   m_uanProtocolBits.m_type = type;
@@ -59,8 +58,7 @@ UanHeaderCommon::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 UanHeaderCommon::~UanHeaderCommon ()
-{
-}
+{}
 
 
 void
@@ -84,15 +82,25 @@ void
 UanHeaderCommon::SetProtocolNumber (uint16_t protocolNumber)
 {
   if (protocolNumber == 0)
-    m_uanProtocolBits.m_protocolNumber = 0;
+    {
+      m_uanProtocolBits.m_protocolNumber = 0;
+    }
   else if (protocolNumber == IPV4_PROT_NUMBER)
-    m_uanProtocolBits.m_protocolNumber = 1;
+    {
+      m_uanProtocolBits.m_protocolNumber = 1;
+    }
   else if (protocolNumber == ARP_PROT_NUMBER)
-    m_uanProtocolBits.m_protocolNumber = 2;
+    {
+      m_uanProtocolBits.m_protocolNumber = 2;
+    }
   else if (protocolNumber == IPV6_PROT_NUMBER)
-    m_uanProtocolBits.m_protocolNumber = 3;
+    {
+      m_uanProtocolBits.m_protocolNumber = 3;
+    }
   else
-    NS_ASSERT_MSG (false, "UanHeaderCommon::SetProtocolNumber(): Protocol not supported");
+    {
+      NS_ASSERT_MSG (false, "UanHeaderCommon::SetProtocolNumber(): Protocol not supported");
+    }
 }
 
 Mac8Address
@@ -115,11 +123,17 @@ uint16_t
 UanHeaderCommon::GetProtocolNumber (void) const
 {
   if (m_uanProtocolBits.m_protocolNumber == 1)
-    return IPV4_PROT_NUMBER;
+    {
+      return IPV4_PROT_NUMBER;
+    }
   if (m_uanProtocolBits.m_protocolNumber == 2)
-    return ARP_PROT_NUMBER;
+    {
+      return ARP_PROT_NUMBER;
+    }
   if (m_uanProtocolBits.m_protocolNumber == 3)
-    return IPV6_PROT_NUMBER;
+    {
+      return IPV6_PROT_NUMBER;
+    }
   return 0;
 }
 

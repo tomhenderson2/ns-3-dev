@@ -62,12 +62,10 @@ protected:
 };
 
 DataRateTestCase::DataRateTestCase (std::string name) : TestCase (name)
-{
-}
+{}
 
 DataRateTestCase::~DataRateTestCase ()
-{
-}
+{}
 
 void
 DataRateTestCase::CheckTimesEqual (Time actual, Time correct, const std::string msg)
@@ -109,9 +107,8 @@ private:
 };
 
 DataRateTestCase1::DataRateTestCase1 ()
-    : DataRateTestCase ("Test rounding of conversion from DataRate to time")
-{
-}
+  : DataRateTestCase ("Test rounding of conversion from DataRate to time")
+{}
 
 void
 DataRateTestCase1::SingleTest (std::string rate, size_t nBits, Time correctTime)
@@ -198,9 +195,8 @@ private:
 };
 
 DataRateTestCase2::DataRateTestCase2 ()
-    : DataRateTestCase ("Test arithmatic on DateRate")
-{
-}
+  : DataRateTestCase ("Test arithmatic on DateRate")
+{}
 
 void
 DataRateTestCase2::AdditionTest (std::string rate1, std::string rate2, std::string rate3)
@@ -209,10 +205,10 @@ DataRateTestCase2::AdditionTest (std::string rate1, std::string rate2, std::stri
   DataRate dr2 (rate2);
   DataRate dr3 (rate3);
 
-  CheckDataRateEqual(dr1 + dr2, dr3, "DataRate Addition returned incorrect value");
+  CheckDataRateEqual (dr1 + dr2, dr3, "DataRate Addition returned incorrect value");
 
   dr1 += dr2;
-  CheckDataRateEqual(dr1, dr3, "DataRate Addition returned incorrect value");
+  CheckDataRateEqual (dr1, dr3, "DataRate Addition returned incorrect value");
 }
 
 void
@@ -222,10 +218,10 @@ DataRateTestCase2::SubtractionTest (std::string rate1, std::string rate2, std::s
   DataRate dr2 (rate2);
   DataRate dr3 (rate3);
 
-  CheckDataRateEqual(dr1 - dr2, dr3, "DataRate Subtraction returned incorrect value");
+  CheckDataRateEqual (dr1 - dr2, dr3, "DataRate Subtraction returned incorrect value");
 
   dr1 -= dr2;
-  CheckDataRateEqual(dr1, dr3, "DataRate Subtraction returned incorrect value");
+  CheckDataRateEqual (dr1, dr3, "DataRate Subtraction returned incorrect value");
 }
 
 void
@@ -234,10 +230,10 @@ DataRateTestCase2::MultiplicationIntTest (std::string rate1, uint64_t factor, st
   DataRate dr1 (rate1);
   DataRate dr2 (rate2);
 
-  CheckDataRateEqual(dr1 * factor, dr2, "DataRate Multiplication with Int returned incorrect value");
+  CheckDataRateEqual (dr1 * factor, dr2, "DataRate Multiplication with Int returned incorrect value");
 
   dr1 *= factor;
-  CheckDataRateEqual(dr1, dr2, "DataRate Multiplication with Int returned incorrect value");
+  CheckDataRateEqual (dr1, dr2, "DataRate Multiplication with Int returned incorrect value");
 }
 
 void
@@ -246,23 +242,23 @@ DataRateTestCase2::MultiplicationDoubleTest (std::string rate1, double factor, s
   DataRate dr1 (rate1);
   DataRate dr2 (rate2);
 
-  CheckDataRateEqual(dr1 * factor, dr2, "DataRate Multiplication with Double returned incorrect value");
+  CheckDataRateEqual (dr1 * factor, dr2, "DataRate Multiplication with Double returned incorrect value");
 
   dr1 *= factor;
-  CheckDataRateEqual(dr1, dr2, "DataRate Multiplication with Double returned incorrect value");
+  CheckDataRateEqual (dr1, dr2, "DataRate Multiplication with Double returned incorrect value");
 }
 
 void
 DataRateTestCase2::DoRun ()
 {
-  AdditionTest("1Mb/s", "3Mb/s", "4Mb/s");
-  AdditionTest("1Gb/s", "1b/s", "1000000001b/s");
-  SubtractionTest("1Mb/s", "1b/s", "999999b/s");
-  SubtractionTest("2Gb/s", "2Gb/s", "0Gb/s");
-  MultiplicationIntTest("5Gb/s", 2, "10Gb/s");
-  MultiplicationIntTest("4Mb/s", 1000, "4Gb/s");
-  MultiplicationDoubleTest("1Gb/s", 0.001, "1Mb/s");
-  MultiplicationDoubleTest("6Gb/s", 1.0/7.0, "857142857.14b/s");
+  AdditionTest ("1Mb/s", "3Mb/s", "4Mb/s");
+  AdditionTest ("1Gb/s", "1b/s", "1000000001b/s");
+  SubtractionTest ("1Mb/s", "1b/s", "999999b/s");
+  SubtractionTest ("2Gb/s", "2Gb/s", "0Gb/s");
+  MultiplicationIntTest ("5Gb/s", 2, "10Gb/s");
+  MultiplicationIntTest ("4Mb/s", 1000, "4Gb/s");
+  MultiplicationDoubleTest ("1Gb/s", 0.001, "1Mb/s");
+  MultiplicationDoubleTest ("6Gb/s", 1.0 / 7.0, "857142857.14b/s");
 }
 
 /**

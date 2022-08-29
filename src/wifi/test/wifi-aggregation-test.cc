@@ -81,8 +81,7 @@ private:
 AmpduAggregationTest::AmpduAggregationTest ()
   : TestCase ("Check the correctness of MPDU aggregation operations"),
     m_discarded (false)
-{
-}
+{}
 
 void
 AmpduAggregationTest::MpduDiscarded (WifiMacDropReason, Ptr<const WifiMacQueueItem>)
@@ -337,8 +336,7 @@ private:
 
 TwoLevelAggregationTest::TwoLevelAggregationTest ()
   : TestCase ("Check the correctness of two-level aggregation operations")
-{
-}
+{}
 
 void
 TwoLevelAggregationTest::DoRun (void)
@@ -572,8 +570,7 @@ private:
 
 HeAggregationTest::HeAggregationTest ()
   : TestCase ("Check the correctness of 802.11ax aggregation operations")
-{
-}
+{}
 
 void
 HeAggregationTest::DoRunSubTest (uint16_t bufferSize)
@@ -687,7 +684,7 @@ HeAggregationTest::DoRunSubTest (uint16_t bufferSize)
       hdr.SetQosTid (0);
 
       m_mac->GetBEQueue ()->GetWifiMacQueue ()->Enqueue (Create<WifiMacQueueItem> (pkt, hdr));
-  }
+    }
 
   Ptr<const WifiMacQueueItem> peeked = m_mac->GetBEQueue ()->PeekNextMpdu ();
   WifiTxParameters txParams;
@@ -701,7 +698,7 @@ HeAggregationTest::DoRunSubTest (uint16_t bufferSize)
   NS_TEST_EXPECT_MSG_EQ (mpduList.empty (), false, "MPDU aggregation failed");
   NS_TEST_EXPECT_MSG_EQ (mpduList.size (), bufferSize, "A-MPDU should countain " << bufferSize << " MPDUs");
   uint16_t expectedRemainingPacketsInQueue = 300 - bufferSize;
-  NS_TEST_EXPECT_MSG_EQ (m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), expectedRemainingPacketsInQueue, "queue should contain 300 - "<< bufferSize << " = "<< expectedRemainingPacketsInQueue << " packets");
+  NS_TEST_EXPECT_MSG_EQ (m_mac->GetBEQueue ()->GetWifiMacQueue ()->GetNPackets (), expectedRemainingPacketsInQueue, "queue should contain 300 - " << bufferSize << " = " << expectedRemainingPacketsInQueue << " packets");
 
   Simulator::Destroy ();
 
@@ -750,9 +747,8 @@ public:
 
   void DoRun (void) override;
 
-
 private:
-  std::list<Ptr<const Packet>> m_packetList; ///< List of packets passed to the MAC
+  std::list<Ptr<const Packet> > m_packetList; ///< List of packets passed to the MAC
   std::vector<std::size_t> m_nMpdus;         ///< Number of MPDUs in PSDUs passed to the PHY
   std::vector<std::size_t> m_nMsdus;         ///< Number of MSDUs in MPDUs passed to the PHY
 
@@ -777,12 +773,10 @@ private:
 
 PreservePacketsInAmpdus::PreservePacketsInAmpdus ()
   : TestCase ("Test case to check that the Wifi Mac forwards up the same packets received at sender side.")
-{
-}
+{}
 
 PreservePacketsInAmpdus::~PreservePacketsInAmpdus ()
-{
-}
+{}
 
 void
 PreservePacketsInAmpdus::NotifyMacTransmit (Ptr<const Packet> packet)
@@ -898,11 +892,11 @@ PreservePacketsInAmpdus::DoRun (void)
   server->SetStopTime (Seconds (4.0));
 
   sta_device->GetMac ()->TraceConnectWithoutContext ("MacTx",
-    MakeCallback (&PreservePacketsInAmpdus::NotifyMacTransmit, this));
+                                                     MakeCallback (&PreservePacketsInAmpdus::NotifyMacTransmit, this));
   sta_device->GetPhy ()->TraceConnectWithoutContext ("PhyTxPsduBegin",
-    MakeCallback (&PreservePacketsInAmpdus::NotifyPsduForwardedDown, this));
+                                                     MakeCallback (&PreservePacketsInAmpdus::NotifyPsduForwardedDown, this));
   ap_device->GetMac ()->TraceConnectWithoutContext ("MacRx",
-    MakeCallback (&PreservePacketsInAmpdus::NotifyMacForwardUp, this));
+                                                    MakeCallback (&PreservePacketsInAmpdus::NotifyMacForwardUp, this));
 
   Simulator::Stop (Seconds (5));
   Simulator::Run ();

@@ -334,8 +334,8 @@ WifiMode
 VhtPhy::GetVhtMcs (uint8_t index)
 {
 #define CASE(x) \
-case x: \
-  return GetVhtMcs ## x (); \
+  case x: \
+    return GetVhtMcs ## x (); \
 
   switch (index)
     {
@@ -357,12 +357,12 @@ case x: \
 }
 
 #define GET_VHT_MCS(x) \
-WifiMode \
-VhtPhy::GetVhtMcs ## x (void) \
-{ \
-  static WifiMode mcs = CreateVhtMcs (x); \
-  return mcs; \
-}; \
+  WifiMode \
+  VhtPhy::GetVhtMcs ## x (void) \
+  { \
+    static WifiMode mcs = CreateVhtMcs (x); \
+    return mcs; \
+  }; \
 
 GET_VHT_MCS (0)
 GET_VHT_MCS (1)
@@ -543,14 +543,14 @@ VhtPhy::GetCcaThreshold (const Ptr<const WifiPpdu> ppdu, WifiChannelListType cha
               return m_wifiPhy->GetCcaSensitivityThreshold ();
             }
           case WIFI_CHANLIST_SECONDARY:
-              NS_ASSERT_MSG (ppduBw == 20, "Invalid channel width " << ppduBw);
-              break;
+            NS_ASSERT_MSG (ppduBw == 20, "Invalid channel width " << ppduBw);
+            break;
           case WIFI_CHANLIST_SECONDARY40:
-              NS_ASSERT_MSG (ppduBw <= 40, "Invalid channel width " << ppduBw);
-              break;
+            NS_ASSERT_MSG (ppduBw <= 40, "Invalid channel width " << ppduBw);
+            break;
           case WIFI_CHANLIST_SECONDARY80:
-              NS_ASSERT_MSG (ppduBw <= 80, "Invalid channel width " << ppduBw);
-              break;
+            NS_ASSERT_MSG (ppduBw <= 80, "Invalid channel width " << ppduBw);
+            break;
           default:
             NS_ASSERT_MSG (false, "Invalid channel list type");
         }
@@ -590,9 +590,9 @@ VhtPhy::GetCcaIndication (const Ptr<const WifiPpdu> ppdu)
     {
       const uint16_t primaryWidth = 20;
       uint16_t p20MinFreq =
-          m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) - (primaryWidth / 2);
+        m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) - (primaryWidth / 2);
       uint16_t p20MaxFreq =
-          m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) + (primaryWidth / 2);
+        m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) + (primaryWidth / 2);
       if (ppdu->DoesOverlapChannel (p20MinFreq, p20MaxFreq))
         {
           /*
@@ -610,9 +610,9 @@ VhtPhy::GetCcaIndication (const Ptr<const WifiPpdu> ppdu)
         {
           uint16_t secondaryWidth = secondaryChannel.first;
           uint16_t secondaryMinFreq =
-              m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) - (secondaryWidth / 2);
+            m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) - (secondaryWidth / 2);
           uint16_t secondaryMaxFreq =
-              m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) + (secondaryWidth / 2);
+            m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) + (secondaryWidth / 2);
           if ((m_wifiPhy->GetChannelWidth () > secondaryWidth) && ppdu->DoesOverlapChannel (secondaryMinFreq, secondaryMaxFreq))
             {
               secondaryWidthsToCheck.push_back (secondaryWidth);

@@ -251,6 +251,7 @@ public:
    * \param val the service flows allocated flag
    */
   void SetAreServiceFlowsAllocated (bool val);
+
 private:
   /// Initialize
   void Initialize (void);

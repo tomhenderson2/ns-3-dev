@@ -52,8 +52,7 @@ TcpLinuxReno::TcpLinuxReno (const TcpLinuxReno& sock)
 }
 
 TcpLinuxReno::~TcpLinuxReno (void)
-{
-}
+{}
 
 uint32_t
 TcpLinuxReno::SlowStart (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)

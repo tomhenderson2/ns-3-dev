@@ -96,7 +96,6 @@ public:
    */
   virtual int64_t AssignStreams (int64_t stream);
 
-
 private:
   /**
    * A pure virtual method that must be implemented in the subclass.

@@ -151,7 +151,6 @@ public:
    */
   virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
 
-
 protected:
 
   // inherited from Object
@@ -168,7 +167,8 @@ protected:
   /**
    * \brief Structure to represent UE info
    */
-  struct UeInfo {
+  struct UeInfo
+  {
     std::map<uint8_t, LteMacSapUser*> m_ueAttached; //!< Map from LCID to SAP of the RLC instance.
     std::map<uint8_t, LteEnbCmacSapProvider::LcInfo> m_rlcLcInstantiated; //!< Logical channel configuration per flow Id (rnti, lcid).
     uint8_t m_enabledComponentCarrier; //!< The number of enabled component carriers.

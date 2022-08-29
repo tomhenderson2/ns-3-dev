@@ -74,7 +74,7 @@ Ipv4ListRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit 
 {
   NS_LOG_FUNCTION (this << stream);
   *stream->GetStream () << "Node: " << m_ipv4->GetObject<Node> ()->GetId ()
-                        << ", Time: " << Now().As (unit)
+                        << ", Time: " << Now ().As (unit)
                         << ", Local time: " << m_ipv4->GetObject<Node> ()->GetLocalTime ().As (unit)
                         << ", Ipv4ListRouting table" << std::endl;
   for (Ipv4RoutingProtocolList::const_iterator i = m_routingProtocols.begin ();
@@ -142,7 +142,7 @@ Ipv4ListRouting::RouteInput (Ptr<const Packet> p, const Ipv4Header &header, Ptr<
   retVal = m_ipv4->IsDestinationAddress (header.GetDestination (), iif);
   if (retVal == true)
     {
-      NS_LOG_LOGIC ("Address "<< header.GetDestination () << " is a match for local delivery");
+      NS_LOG_LOGIC ("Address " << header.GetDestination () << " is a match for local delivery");
       if (header.GetDestination ().IsMulticast ())
         {
           Ptr<Packet> packetCopy = p->Copy ();

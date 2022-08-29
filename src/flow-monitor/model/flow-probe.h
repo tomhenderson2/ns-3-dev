@@ -58,7 +58,8 @@ public:
   /// Structure to hold the statistics of a flow
   struct FlowStats
   {
-    FlowStats () : delayFromFirstProbeSum (Seconds (0)), bytes (0), packets (0) {}
+    FlowStats () : delayFromFirstProbeSum (Seconds (0)), bytes (0), packets (0)
+    {}
 
     /// packetsDropped[reasonCode] => number of dropped packets
     std::vector<uint32_t> packetsDropped;

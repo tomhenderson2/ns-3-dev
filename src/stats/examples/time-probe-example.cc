@@ -59,6 +59,7 @@ public:
    */
   static TypeId GetTypeId (void);
   Emitter ();
+
 private:
   void DoInitialize (void);
   /// Generate data.

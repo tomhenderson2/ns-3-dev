@@ -1266,7 +1266,7 @@ Int64x64DoubleTestCase::Check (const long double dec,
   if (frac && (frac < MIN_MANT))
     {
       under = true;
-      value = dec + std::max(frac * MIN_LOW, MIN_MANT);
+      value = dec + std::max (frac * MIN_LOW, MIN_MANT);
       expect = int64x64_t (intPart, lo * MIN_LOW);
     }
 

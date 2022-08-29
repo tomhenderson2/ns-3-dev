@@ -26,8 +26,7 @@ namespace ns3 {
 
 UdpSocketFactoryImpl::UdpSocketFactoryImpl ()
   : m_udp (0)
-{
-}
+{}
 UdpSocketFactoryImpl::~UdpSocketFactoryImpl ()
 {
   NS_ASSERT (!m_udp);

@@ -102,7 +102,6 @@ public:
 
   void DoRun (void) override;
 
-
 private:
   /// Run one function
   void RunOne (void);
@@ -125,8 +124,7 @@ private:
 
 WifiTest::WifiTest ()
   : TestCase ("Wifi")
-{
-}
+{}
 
 void
 WifiTest::SendOnePacket (Ptr<WifiNetDevice> dev)
@@ -235,8 +233,7 @@ class QosUtilsIsOldPacketTest : public TestCase
 {
 public:
   QosUtilsIsOldPacketTest () : TestCase ("QosUtilsIsOldPacket")
-  {
-  }
+  {}
   void DoRun (void) override
   {
     //startingSeq=0, seqNum=2047
@@ -269,7 +266,6 @@ public:
 
   void DoRun (void) override;
 
-
 private:
   /**
    * Create one function
@@ -296,8 +292,7 @@ private:
 
 InterferenceHelperSequenceTest::InterferenceHelperSequenceTest ()
   : TestCase ("InterferenceHelperSequence")
-{
-}
+{}
 
 void
 InterferenceHelperSequenceTest::SendOnePacket (Ptr<WifiNetDevice> dev)
@@ -453,7 +448,6 @@ public:
 
   void DoRun (void) override;
 
-
 private:
   /**
    * Send one packet function
@@ -479,8 +473,7 @@ private:
 
 DcfImmediateAccessBroadcastTestCase::DcfImmediateAccessBroadcastTestCase ()
   : TestCase ("Test case for DCF immediate access with broadcast frames")
-{
-}
+{}
 
 void
 DcfImmediateAccessBroadcastTestCase::NotifyPhyTxBegin (Ptr<const Packet> p, double txPowerW)
@@ -609,7 +602,6 @@ public:
 
   void DoRun (void) override;
 
-
 private:
   uint32_t m_received; ///< received
 
@@ -626,12 +618,10 @@ private:
 Bug730TestCase::Bug730TestCase ()
   : TestCase ("Test case for Bug 730"),
     m_received (0)
-{
-}
+{}
 
 Bug730TestCase::~Bug730TestCase ()
-{
-}
+{}
 
 void
 Bug730TestCase::Receive (std::string context, Ptr<const Packet> p, const Address &adr)
@@ -746,7 +736,6 @@ public:
 
   void DoRun (void) override;
 
-
 private:
   uint32_t m_received; ///< received packets
   uint32_t m_fragments; ///< transmitted fragments
@@ -772,12 +761,10 @@ QosFragmentationTestCase::QosFragmentationTestCase ()
   : TestCase ("Test case for fragmentation with QoS stations"),
     m_received (0),
     m_fragments (0)
-{
-}
+{}
 
 QosFragmentationTestCase::~QosFragmentationTestCase ()
-{
-}
+{}
 
 void
 QosFragmentationTestCase::Receive (std::string context, Ptr<const Packet> p, const Address &adr)
@@ -904,7 +891,6 @@ public:
 
   void DoRun (void) override;
 
-
 private:
   /**
    * Get yans wifi phy function
@@ -917,8 +903,7 @@ private:
 
 SetChannelFrequencyTest::SetChannelFrequencyTest ()
   : TestCase ("Test case for setting WifiPhy channel and frequency")
-{
-}
+{}
 
 Ptr<YansWifiPhy>
 SetChannelFrequencyTest::GetYansWifiPhyPtr (const NetDeviceContainer &nc) const
@@ -1110,8 +1095,8 @@ SetChannelFrequencyTest::DoRun ()
     phySta = GetYansWifiPhyPtr (staDevice);
     // Post-install reconfiguration to channel number 40
     std::ostringstream path;
-    path << "/NodeList/*/DeviceList/" << staDevice.Get(0)->GetIfIndex () << "/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings";
-    Config::Set (path.str(), StringValue ("{40, 0, BAND_5GHZ, 0}"));
+    path << "/NodeList/*/DeviceList/" << staDevice.Get (0)->GetIfIndex () << "/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings";
+    Config::Set (path.str (), StringValue ("{40, 0, BAND_5GHZ, 0}"));
     NS_TEST_ASSERT_MSG_EQ (phySta->GetChannelNumber (), 40, "802.11 5GHz configuration");
     NS_TEST_ASSERT_MSG_EQ (phySta->GetChannelWidth (), 20, "802.11 5GHz configuration");
     NS_TEST_ASSERT_MSG_EQ (phySta->GetFrequency (), 5200, "802.11 5GHz configuration");
@@ -1126,8 +1111,8 @@ SetChannelFrequencyTest::DoRun ()
     phySta = GetYansWifiPhyPtr (staDevice);
     // Post-install reconfiguration to a 40 MHz channel
     std::ostringstream path;
-    path << "/NodeList/*/DeviceList/" << staDevice.Get(0)->GetIfIndex () << "/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings";
-    Config::Set (path.str(), StringValue ("{46, 0, BAND_5GHZ, 0}"));
+    path << "/NodeList/*/DeviceList/" << staDevice.Get (0)->GetIfIndex () << "/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings";
+    Config::Set (path.str (), StringValue ("{46, 0, BAND_5GHZ, 0}"));
     // Although channel 44 is configured originally for 20 MHz, we
     // allow it to be used for 40 MHz here
     NS_TEST_ASSERT_MSG_EQ (phySta->GetChannelNumber (), 46, "802.11 5GHz configuration");
@@ -1146,8 +1131,8 @@ SetChannelFrequencyTest::DoRun ()
     return;
     // Post-install reconfiguration to a 40 MHz channel
     std::ostringstream path;
-    path << "/NodeList/*/DeviceList/" << staDevice.Get(0)->GetIfIndex () << "/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings";
-    Config::Set (path.str(), StringValue ("{4, 40, BAND_2_4GHZ, 0}"));
+    path << "/NodeList/*/DeviceList/" << staDevice.Get (0)->GetIfIndex () << "/$ns3::WifiNetDevice/Phy/$ns3::YansWifiPhy/ChannelSettings";
+    Config::Set (path.str (), StringValue ("{4, 40, BAND_2_4GHZ, 0}"));
     // Although channel 44 is configured originally for 20 MHz, we
     // allow it to be used for 40 MHz here
     NS_TEST_ASSERT_MSG_EQ (phySta->GetChannelNumber (), 4, "802.11 5GHz configuration");
@@ -1335,7 +1320,6 @@ public:
 
   void DoRun (void) override;
 
-
 private:
   uint32_t m_countInternalCollisions; ///< count internal collisions
 
@@ -1350,12 +1334,10 @@ private:
 Bug2222TestCase::Bug2222TestCase ()
   : TestCase ("Test case for Bug 2222"),
     m_countInternalCollisions (0)
-{
-}
+{}
 
 Bug2222TestCase::~Bug2222TestCase ()
-{
-}
+{}
 
 void
 Bug2222TestCase::TxDataFailedTrace (std::string context, Mac48Address adr)
@@ -1499,12 +1481,10 @@ private:
 Bug2843TestCase::Bug2843TestCase ()
   : TestCase ("Test case for Bug 2843"),
     m_channelWidth (20)
-{
-}
+{}
 
 Bug2843TestCase::~Bug2843TestCase ()
-{
-}
+{}
 
 void
 Bug2843TestCase::StoreDistinctTuple (std::string context,  Ptr<SpectrumSignalParameters> txParams)
@@ -1674,12 +1654,10 @@ Bug2831TestCase::Bug2831TestCase ()
     m_assocRespCount (0),
     m_countOperationalChannelWidth20 (0),
     m_countOperationalChannelWidth40 (0)
-{
-}
+{}
 
 Bug2831TestCase::~Bug2831TestCase ()
-{
-}
+{}
 
 void
 Bug2831TestCase::ChangeSupportedChannelWidth ()
@@ -1876,12 +1854,10 @@ private:
 
 StaWifiMacScanningTestCase::StaWifiMacScanningTestCase ()
   : TestCase ("Test case for StaWifiMac scanning capability")
-{
-}
+{}
 
 StaWifiMacScanningTestCase::~StaWifiMacScanningTestCase ()
-{
-}
+{}
 
 void
 StaWifiMacScanningTestCase::AssocCallback (std::string context, Mac48Address bssid)
@@ -2100,33 +2076,31 @@ Bug2470TestCase::Bug2470TestCase ()
     m_addbaRejectedCount (0),
     m_addbaNoReplyCount (0),
     m_addbaResetCount (0)
-{
-}
+{}
 
 Bug2470TestCase::~Bug2470TestCase ()
-{
-}
+{}
 
 void
 Bug2470TestCase::AddbaStateChangedCallback (std::string context, Time t, Mac48Address recipient, uint8_t tid, OriginatorBlockAckAgreement::State state)
 {
   switch (state)
     {
-    case OriginatorBlockAckAgreement::ESTABLISHED:
-      m_addbaEstablishedCount++;
-      break;
-    case OriginatorBlockAckAgreement::PENDING:
-      m_addbaPendingCount++;
-      break;
-    case OriginatorBlockAckAgreement::REJECTED:
-      m_addbaRejectedCount++;
-      break;
-    case OriginatorBlockAckAgreement::NO_REPLY:
-      m_addbaNoReplyCount++;
-      break;
-    case OriginatorBlockAckAgreement::RESET:
-      m_addbaResetCount++;
-      break;
+      case OriginatorBlockAckAgreement::ESTABLISHED:
+        m_addbaEstablishedCount++;
+        break;
+      case OriginatorBlockAckAgreement::PENDING:
+        m_addbaPendingCount++;
+        break;
+      case OriginatorBlockAckAgreement::REJECTED:
+        m_addbaRejectedCount++;
+        break;
+      case OriginatorBlockAckAgreement::NO_REPLY:
+        m_addbaNoReplyCount++;
+        break;
+      case OriginatorBlockAckAgreement::RESET:
+        m_addbaResetCount++;
+        break;
     }
 }
 
@@ -2345,7 +2319,7 @@ private:
    * \param sourceDevice pointer to the source NetDevice
    * \param destination address of the destination device
    */
-   void SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination);
+  void SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination);
   /**
    * Transmit final data failed function
    * \param context the context
@@ -2363,12 +2337,10 @@ Issue40TestCase::Issue40TestCase ()
     m_rxCount (0),
     m_txCount (0),
     m_txMacFinalDataFailedCount (0)
-{
-}
+{}
 
 Issue40TestCase::~Issue40TestCase ()
-{
-}
+{}
 
 void
 Issue40TestCase::RxSuccessCallback (std::string context, Ptr<const Packet> p)
@@ -2438,15 +2410,15 @@ Issue40TestCase::RunOne (bool useAmpdu)
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (wifiApNode);
 
-  mobility.SetMobilityModel("ns3::WaypointMobilityModel");
+  mobility.SetMobilityModel ("ns3::WaypointMobilityModel");
   mobility.Install (wifiStaNode);
 
   Config::Connect ("/NodeList/*/DeviceList/*/RemoteStationManager/MacTxFinalDataFailed", MakeCallback (&Issue40TestCase::TxFinalDataFailedCallback, this));
   Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::WifiMac/MacRx", MakeCallback (&Issue40TestCase::RxSuccessCallback, this));
 
-  Ptr<WaypointMobilityModel> staWaypointMobility = DynamicCast<WaypointMobilityModel>(wifiStaNode.Get(0)->GetObject<MobilityModel>());
-  staWaypointMobility->AddWaypoint (Waypoint (Seconds(1.0), Vector (10.0, 0.0, 0.0)));
-  staWaypointMobility->AddWaypoint (Waypoint (Seconds(1.5), Vector (50.0, 0.0, 0.0)));
+  Ptr<WaypointMobilityModel> staWaypointMobility = DynamicCast<WaypointMobilityModel> (wifiStaNode.Get (0)->GetObject<MobilityModel>());
+  staWaypointMobility->AddWaypoint (Waypoint (Seconds (1.0), Vector (10.0, 0.0, 0.0)));
+  staWaypointMobility->AddWaypoint (Waypoint (Seconds (1.5), Vector (50.0, 0.0, 0.0)));
 
   if (useAmpdu)
     {
@@ -2455,7 +2427,7 @@ Issue40TestCase::RunOne (bool useAmpdu)
       PointerValue ptr;
       ap_device->GetMac ()->GetAttribute ("BE_Txop", ptr);
       ptr.Get<QosTxop> ()->SetAttribute ("UseExplicitBarAfterMissedBlockAck", BooleanValue (false));
-  }
+    }
 
   // Transmit a first data packet before the station moves: it should be sent with a high modulation and successfully received
   Simulator::Schedule (Seconds (0.5), &Issue40TestCase::SendPackets, this, useAmpdu ? 2 : 1, apDevice.Get (0), staDevice.Get (0)->GetAddress ());
@@ -2518,7 +2490,7 @@ private:
    * \param destination address of the destination device
    * \param priority the priority of the packets to send
    */
-   void SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination, uint8_t priority);
+  void SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination, uint8_t priority);
 
   /**
    * Callback that indicates a PSDU is being transmitted
@@ -2532,12 +2504,10 @@ private:
 
 Issue169TestCase::Issue169TestCase ()
   : TestCase ("Test case for issue #169")
-{
-}
+{}
 
 Issue169TestCase::~Issue169TestCase ()
-{
-}
+{}
 
 void
 Issue169TestCase::SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, Address& destination, uint8_t priority)
@@ -2555,7 +2525,7 @@ Issue169TestCase::SendPackets (uint8_t numPackets, Ptr<NetDevice> sourceDevice, 
 void
 Issue169TestCase::TxCallback (std::string context, WifiConstPsduMap psdus, WifiTxVector txVector, double txPowerW)
 {
-  if (psdus.begin()->second->GetSize () >= 1000)
+  if (psdus.begin ()->second->GetSize () >= 1000)
     {
       NS_TEST_ASSERT_MSG_EQ (txVector.GetMode ().GetModulationClass (), WifiModulationClass::WIFI_MOD_CLASS_VHT, "Ideal rate manager selected incorrect modulation class");
     }
@@ -2652,7 +2622,7 @@ private:
    * \param sourceDevice pointer to the source NetDevice
    * \param destination address of the destination device
    */
-   void SendPacket (Ptr<NetDevice> sourceDevice, Address& destination);
+  void SendPacket (Ptr<NetDevice> sourceDevice, Address& destination);
 
   /**
    * Callback that indicates a PSDU is being transmitted
@@ -2674,12 +2644,10 @@ private:
 
 IdealRateManagerChannelWidthTest::IdealRateManagerChannelWidthTest ()
   : TestCase ("Test case for use of channel bonding with Ideal rate manager")
-{
-}
+{}
 
 IdealRateManagerChannelWidthTest::~IdealRateManagerChannelWidthTest ()
-{
-}
+{}
 
 void
 IdealRateManagerChannelWidthTest::ChangeChannelWidth (uint16_t channelWidth)
@@ -2812,7 +2780,7 @@ private:
    * \param sourceDevice pointer to the source NetDevice
    * \param destination address of the destination device
    */
-   void SendPacket (Ptr<NetDevice> sourceDevice, Address& destination);
+  void SendPacket (Ptr<NetDevice> sourceDevice, Address& destination);
 
   /**
    * Callback that indicates a PSDU is being transmitted
@@ -2839,12 +2807,10 @@ private:
 
 IdealRateManagerMimoTest::IdealRateManagerMimoTest ()
   : TestCase ("Test case for use of imbalanced MIMO settings with Ideal rate manager")
-{
-}
+{}
 
 IdealRateManagerMimoTest::~IdealRateManagerMimoTest ()
-{
-}
+{}
 
 void
 IdealRateManagerMimoTest::SetApMimoSettings (uint8_t antennas, uint8_t maxStreams)
@@ -3092,8 +3058,7 @@ private:
 
 HeRuMcsDataRateTestCase::HeRuMcsDataRateTestCase ()
   : TestCase ("Check data rates for different RU types.")
-{
-}
+{}
 
 bool
 HeRuMcsDataRateTestCase::CheckDataRate (HeRu::RuType ruType, std::string mcs, uint8_t nss, uint16_t guardInterval, uint16_t expectedDataRate)
@@ -3123,29 +3088,29 @@ HeRuMcsDataRateTestCase::DoRun (void)
 
   //26-tone RU, browse over all MCSs, GIs and Nss's (up to 4, current max)
   retval = retval
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs0", 1,  800,   9)
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs1", 1, 1600,  17)
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs2", 1, 3200,  23)
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs3", 1, 3200,  30)
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs4", 2, 1600, 100)
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs5", 3, 1600, 200)
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs6", 4, 1600, 300)
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs7", 4, 3200, 300)
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs8", 4, 1600, 400)
-      && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs9", 4, 3200, 400)
-      && CheckDataRate (HeRu::RU_26_TONE, "HeMcs10", 4, 1600, 500)
-      && CheckDataRate (HeRu::RU_26_TONE, "HeMcs11", 4, 3200, 500);
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs0", 1,  800,   9)
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs1", 1, 1600,  17)
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs2", 1, 3200,  23)
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs3", 1, 3200,  30)
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs4", 2, 1600, 100)
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs5", 3, 1600, 200)
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs6", 4, 1600, 300)
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs7", 4, 3200, 300)
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs8", 4, 1600, 400)
+    && CheckDataRate (HeRu::RU_26_TONE,  "HeMcs9", 4, 3200, 400)
+    && CheckDataRate (HeRu::RU_26_TONE, "HeMcs10", 4, 1600, 500)
+    && CheckDataRate (HeRu::RU_26_TONE, "HeMcs11", 4, 3200, 500);
 
   NS_TEST_EXPECT_MSG_EQ (retval, true, "26-tone RU  data rate verification for different MCSs, GIs, and Nss's failed");
 
   //Check other RU sizes
   retval = retval
-      && CheckDataRate (   HeRu::RU_52_TONE, "HeMcs2", 1, 1600,   50)
-      && CheckDataRate (  HeRu::RU_106_TONE, "HeMcs9", 1,  800,  500)
-      && CheckDataRate (  HeRu::RU_242_TONE, "HeMcs5", 1, 1600,  650)
-      && CheckDataRate (  HeRu::RU_484_TONE, "HeMcs3", 1, 1600,  650)
-      && CheckDataRate (  HeRu::RU_996_TONE, "HeMcs5", 1, 3200, 2450)
-      && CheckDataRate (HeRu::RU_2x996_TONE, "HeMcs3", 1, 3200, 2450);
+    && CheckDataRate (   HeRu::RU_52_TONE, "HeMcs2", 1, 1600,   50)
+    && CheckDataRate (  HeRu::RU_106_TONE, "HeMcs9", 1,  800,  500)
+    && CheckDataRate (  HeRu::RU_242_TONE, "HeMcs5", 1, 1600,  650)
+    && CheckDataRate (  HeRu::RU_484_TONE, "HeMcs3", 1, 1600,  650)
+    && CheckDataRate (  HeRu::RU_996_TONE, "HeMcs5", 1, 3200, 2450)
+    && CheckDataRate (HeRu::RU_2x996_TONE, "HeMcs3", 1, 3200, 2450);
 
   NS_TEST_EXPECT_MSG_EQ (retval, true, "Data rate verification for RUs above 52-tone RU (included) failed");
 }

@@ -76,16 +76,14 @@ static BoxLineIntersectionTestSuite boxLineIntersectionTestSuite; //!< boxLineIn
 
 BoxLineIntersectionTestCase::BoxLineIntersectionTestCase (uint16_t indexPos1, uint16_t indexPos2, Box box, bool intersect)
   : TestCase (BuildNameString (indexPos1, indexPos2, box, intersect)),
-  m_indexPos1 (indexPos1),
-  m_indexPos2 (indexPos2),
-  m_box (box),
-  m_intersect (intersect)
-{
-}
+    m_indexPos1 (indexPos1),
+    m_indexPos2 (indexPos2),
+    m_box (box),
+    m_intersect (intersect)
+{}
 
 BoxLineIntersectionTestCase::~BoxLineIntersectionTestCase ()
-{
-}
+{}
 
 std::string
 BoxLineIntersectionTestCase::BuildNameString (uint16_t indexPos1, uint16_t indexPos2, Box box, bool intersect)
@@ -120,27 +118,27 @@ BoxLineIntersectionTestCase::CreatePosition (uint16_t index, double boxHeight)
 
   switch (index)
     {
-    case 1:
-      pos = Vector (934.0, 852.0, 1.5);
-      break;
-    case 2:
-      pos = Vector (931.0,861.0, 1.5);
-      break;
-    case 3:
-      pos = Vector (484.0, 298.0, 1.5);
-      break;
-    case 4:
-      pos = Vector (1000.0, 850.0, 1.5);
-      break;
-    case 5:
-      pos = Vector (850.0, 850.0, 1.5);
-      break;
-    case 6:
-      pos = Vector (934.0, 852.0, boxHeight + 14.0);
-      break;
-    default:
-      NS_FATAL_ERROR ("Unknown position index");
-      break;
+      case 1:
+        pos = Vector (934.0, 852.0, 1.5);
+        break;
+      case 2:
+        pos = Vector (931.0,861.0, 1.5);
+        break;
+      case 3:
+        pos = Vector (484.0, 298.0, 1.5);
+        break;
+      case 4:
+        pos = Vector (1000.0, 850.0, 1.5);
+        break;
+      case 5:
+        pos = Vector (850.0, 850.0, 1.5);
+        break;
+      case 6:
+        pos = Vector (934.0, 852.0, boxHeight + 14.0);
+        break;
+      default:
+        NS_FATAL_ERROR ("Unknown position index");
+        break;
     }
 
   return pos;

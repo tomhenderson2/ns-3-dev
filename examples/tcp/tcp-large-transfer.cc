@@ -79,7 +79,7 @@ int main (int argc, char *argv[])
   cmd.Parse (argc, argv);
 
   // initialize the tx buffer.
-  for(uint32_t i = 0; i < writeSize; ++i)
+  for (uint32_t i = 0; i < writeSize; ++i)
     {
       char m = toascii (97 + i % 26);
       data[i] = m;
@@ -205,7 +205,7 @@ void WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t txSpace)
       toWrite = std::min (toWrite, left);
       toWrite = std::min (toWrite, localSocket->GetTxAvailable ());
       int amountSent = localSocket->Send (&data[dataOffset], toWrite, 0);
-      if(amountSent < 0)
+      if (amountSent < 0)
         {
           // we will be called again when new tx space becomes available.
           return;

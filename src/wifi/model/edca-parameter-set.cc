@@ -31,8 +31,7 @@ EdcaParameterSet::EdcaParameterSet ()
     m_acVI (0),
     m_acVO (0),
     m_qosSupported (0)
-{
-}
+{}
 
 WifiInformationElementId
 EdcaParameterSet::ElementId () const

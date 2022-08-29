@@ -34,7 +34,7 @@ namespace ns3 {
 */
 class SrsCqiRntiVsp : public VendorSpecificValue
 {
-  public:
+public:
   /**
    * \brief SRS CQI RNTI VSP
    *
@@ -50,13 +50,13 @@ class SrsCqiRntiVsp : public VendorSpecificValue
    */
   uint16_t GetRnti ();
 
-  private:
+private:
   uint16_t m_rnti; ///< the rnti
 };
 
 
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif /* LTE_VENDOR_SPECIFIC_PARAMETERS */
 

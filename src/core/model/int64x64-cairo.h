@@ -249,7 +249,7 @@ public:
     const bool negative = _cairo_int128_negative (_v);
     const cairo_int128_t value = negative ? _cairo_int128_negate (_v) : _v;
     int64_t retval = value.hi;
-    retval = negative ? - retval : retval;
+    retval = negative ? -retval : retval;
     return retval;
   }
 
@@ -266,7 +266,7 @@ public:
     cairo_uint128_t half {1ULL << 63, 0};  // lo, hi
     value = _cairo_uint128_add (value, half);
     int64_t retval = value.hi;
-    retval = negative ? - retval : retval;
+    retval = negative ? -retval : retval;
     return retval;
   }
 
@@ -346,17 +346,20 @@ private:
    *  \param [in] lhs Left hand argument
    *  \return The result of the operator.
    */
-  friend inline int64x64_t   operator +  (const int64x64_t & lhs) { return lhs; };
+  friend inline int64x64_t   operator +  (const int64x64_t & lhs)
+  {
+    return lhs;
+  }
   friend inline int64x64_t   operator -  (const int64x64_t & lhs)
-    {
-      int64x64_t tmp = lhs;
-      tmp._v = _cairo_int128_negate (tmp._v);
-      return tmp;
-    };
+  {
+    int64x64_t tmp = lhs;
+    tmp._v = _cairo_int128_negate (tmp._v);
+    return tmp;
+  }
   friend inline int64x64_t   operator !  (const int64x64_t & lhs)
-    {
-      return (lhs == int64x64_t ()) ? int64x64_t (1, 0) : int64x64_t ();
-    };
+  {
+    return (lhs == int64x64_t ()) ? int64x64_t (1, 0) : int64x64_t ();
+  }
   /** @} */
 
   /**

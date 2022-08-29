@@ -89,7 +89,7 @@ private:
    * Get the Singleton instance of BuildingListPriv (or create one)
    * \return the BuildingListPriv instance
    */
-  static Ptr<BuildingListPriv> *DoGet (void);
+  static Ptr<BuildingListPriv> * DoGet (void);
   /**
    * Dispose the Singleton instance of BuildingListPriv.
    *
@@ -147,8 +147,7 @@ BuildingListPriv::BuildingListPriv ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 BuildingListPriv::~BuildingListPriv ()
-{
-}
+{}
 void
 BuildingListPriv::DoDispose (void)
 {

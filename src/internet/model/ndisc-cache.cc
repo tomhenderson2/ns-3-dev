@@ -606,26 +606,26 @@ void NdiscCache::Entry::Print (std::ostream &os) const
 {
   os << m_ipv6Address << " lladdr " << m_macAddress << " state ";
   switch (m_state)
-  {
-    case INCOMPLETE:
-      os << "INCOMPLETE";
-      break;
-    case REACHABLE:
-      os << "REACHABLE";
-      break;
-    case STALE:
-      os << "STALE";
-      break;
-    case DELAY:
-      os << "DELAY";
-      break;
-    case PROBE:
-      os << "PROBE";
-      break;
-    case PERMANENT:
-      os << "PERMANENT";
-      break;
-  }
+    {
+      case INCOMPLETE:
+        os << "INCOMPLETE";
+        break;
+      case REACHABLE:
+        os << "REACHABLE";
+        break;
+      case STALE:
+        os << "STALE";
+        break;
+      case DELAY:
+        os << "DELAY";
+        break;
+      case PROBE:
+        os << "PROBE";
+        break;
+      case PERMANENT:
+        os << "PERMANENT";
+        break;
+    }
 }
 
 std::ostream& operator << (std::ostream& os, NdiscCache::Entry const& entry)

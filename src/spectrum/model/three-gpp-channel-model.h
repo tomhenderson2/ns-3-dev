@@ -278,11 +278,11 @@ protected:
    */
 
   virtual Ptr<ChannelMatrix> GetNewChannel (Ptr<const ThreeGppChannelParams> channelParams,
-                                    Ptr<const ParamsTable> table3gpp,
-                                    const Ptr<const MobilityModel> sMob,
-                                    const Ptr<const MobilityModel> uMob,
-                                    Ptr<const PhasedArrayModel> sAntenna,
-                                    Ptr<const PhasedArrayModel> uAntenna) const;
+                                            Ptr<const ParamsTable> table3gpp,
+                                            const Ptr<const MobilityModel> sMob,
+                                            const Ptr<const MobilityModel> uMob,
+                                            Ptr<const PhasedArrayModel> sAntenna,
+                                            Ptr<const PhasedArrayModel> uAntenna) const;
   /**
    * Applies the blockage model A described in 3GPP TR 38.901
    * \param channelParams the channel parameters structure

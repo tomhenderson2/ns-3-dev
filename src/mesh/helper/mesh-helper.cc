@@ -38,8 +38,7 @@ MeshHelper::MeshHelper () :
   m_spreadChannelPolicy (ZERO_CHANNEL),
   m_stack (0),
   m_standard (WIFI_STANDARD_80211a)
-{
-}
+{}
 MeshHelper::~MeshHelper ()
 {
   m_stack = 0;
@@ -182,7 +181,7 @@ MeshHelper::CreateInterface (const WifiPhyHelper &phyHelper, Ptr<Node> node, uin
   // this is a const method, but we need to force the correct QoS setting
   ObjectFactory macObjectFactory = m_mac;
   macObjectFactory.Set ("QosSupported", BooleanValue (true));  // a mesh station is a QoS station
-  std::vector<Ptr<WifiPhy>> phys = phyHelper.Create (node, device);
+  std::vector<Ptr<WifiPhy> > phys = phyHelper.Create (node, device);
   NS_ABORT_IF (phys.size () != 1);
   node->AddDevice (device);
   phys[0]->ConfigureStandard (m_standard);

@@ -79,8 +79,7 @@ ChainRegressionTest::ChainRegressionTest (const char * const prefix, Time t, uin
     m_step (120),
     m_arpAliveTimeout (arpAliveTimeout),
     m_seq (0)
-{
-}
+{}
 
 ChainRegressionTest::~ChainRegressionTest ()
 {

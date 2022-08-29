@@ -82,8 +82,7 @@ public:
    */
   SimpleRefCount (const SimpleRefCount & o [[maybe_unused]])
     : m_count (1)
-  {
-  }
+  {}
   /**
    * Assignment operator
    * \param [in] o The object to copy

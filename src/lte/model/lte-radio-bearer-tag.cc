@@ -32,7 +32,7 @@ LteRadioBearerTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteRadioBearerTag")
     .SetParent<Tag> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteRadioBearerTag> ()
     .AddAttribute ("rnti", "The rnti that indicates the UE to which packet belongs",
                    UintegerValue (0),
@@ -56,20 +56,17 @@ LteRadioBearerTag::LteRadioBearerTag ()
   : m_rnti (0),
     m_lcid (0),
     m_layer (0)
-{
-}
+{}
 LteRadioBearerTag::LteRadioBearerTag (uint16_t rnti, uint8_t lcid)
   : m_rnti (rnti),
     m_lcid (lcid)
-{
-}
+{}
 
 LteRadioBearerTag::LteRadioBearerTag (uint16_t rnti, uint8_t lcid, uint8_t layer)
-: m_rnti (rnti),
-  m_lcid (lcid),
-  m_layer (layer)
-{
-}
+  : m_rnti (rnti),
+    m_lcid (lcid),
+    m_layer (layer)
+{}
 
 void
 LteRadioBearerTag::SetRnti (uint16_t rnti)

@@ -100,12 +100,10 @@ private:
 
 WriteModeCreateTestCase::WriteModeCreateTestCase ()
   : TestCase ("Check to see that PcapFile::Open with mode std::ios::out works")
-{
-}
+{}
 
 WriteModeCreateTestCase::~WriteModeCreateTestCase ()
-{
-}
+{}
 
 void
 WriteModeCreateTestCase::DoSetup (void)
@@ -218,12 +216,10 @@ private:
 
 ReadModeCreateTestCase::ReadModeCreateTestCase ()
   : TestCase ("Check to see that PcapFile::Open with mode std::ios::in works")
-{
-}
+{}
 
 ReadModeCreateTestCase::~ReadModeCreateTestCase ()
-{
-}
+{}
 
 void
 ReadModeCreateTestCase::DoSetup (void)
@@ -327,12 +323,10 @@ private:
 
 AppendModeCreateTestCase::AppendModeCreateTestCase ()
   : TestCase ("Check to see that PcapFile::Open with mode std::ios::app works")
-{
-}
+{}
 
 AppendModeCreateTestCase::~AppendModeCreateTestCase ()
-{
-}
+{}
 
 void
 AppendModeCreateTestCase::DoSetup (void)
@@ -440,12 +434,10 @@ private:
 
 FileHeaderTestCase::FileHeaderTestCase ()
   : TestCase ("Check to see that PcapFileHeader is managed correctly")
-{
-}
+{}
 
 FileHeaderTestCase::~FileHeaderTestCase ()
-{
-}
+{}
 
 void
 FileHeaderTestCase::DoSetup (void)
@@ -511,7 +503,8 @@ FileHeaderTestCase::DoRun (void)
   // So, determine the endian-ness of the running system, and if we're on
   // a big-endian machine, swap all of the results below before checking.
   //
-  union {
+  union
+  {
     uint32_t a;
     uint8_t  b[4];
   } u;
@@ -521,37 +514,58 @@ FileHeaderTestCase::DoRun (void)
 
   size_t result = std::fread (&val32, sizeof(val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() magic number");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    {
+      val32 = Swap (val32);
+    }
   NS_TEST_ASSERT_MSG_EQ (val32, 0xa1b2c3d4, "Magic number written incorrectly");
 
   result = std::fread (&val16, sizeof(val16), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() version major");
-  if (bigEndian) val16 = Swap (val16);
+  if (bigEndian)
+    {
+      val16 = Swap (val16);
+    }
   NS_TEST_ASSERT_MSG_EQ (val16, 2, "Version major written incorrectly");
 
   result = std::fread (&val16, sizeof(val16), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() version minor");
-  if (bigEndian) val16 = Swap (val16);
+  if (bigEndian)
+    {
+      val16 = Swap (val16);
+    }
   NS_TEST_ASSERT_MSG_EQ (val16, 4, "Version minor written incorrectly");
 
   result = std::fread (&val32, sizeof(val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() time zone correction");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    {
+      val32 = Swap (val32);
+    }
   NS_TEST_ASSERT_MSG_EQ (val32, 7, "Version minor written incorrectly");
 
   result = std::fread (&val32, sizeof(val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() sig figs");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    {
+      val32 = Swap (val32);
+    }
   NS_TEST_ASSERT_MSG_EQ (val32, 0, "Sig figs written incorrectly");
 
   result = std::fread (&val32, sizeof(val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() snap length");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    {
+      val32 = Swap (val32);
+    }
   NS_TEST_ASSERT_MSG_EQ (val32, 5678, "Snap length written incorrectly");
 
   result = std::fread (&val32, sizeof(val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() data link type");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    {
+      val32 = Swap (val32);
+    }
   NS_TEST_ASSERT_MSG_EQ (val32, 1234, "Data length type written incorrectly");
 
   std::fclose (p);
@@ -684,12 +698,10 @@ private:
 
 RecordHeaderTestCase::RecordHeaderTestCase ()
   : TestCase ("Check to see that PcapRecordHeader is managed correctly")
-{
-}
+{}
 
 RecordHeaderTestCase::~RecordHeaderTestCase ()
-{
-}
+{}
 
 void
 RecordHeaderTestCase::DoSetup (void)
@@ -787,7 +799,8 @@ RecordHeaderTestCase::DoRun (void)
   // So, determine the endian-ness of the running system, and if we're on
   // a big-endian machine, swap all of the results below before checking.
   //
-  union {
+  union
+  {
     uint32_t a;
     uint8_t  b[4];
   } u;
@@ -797,22 +810,34 @@ RecordHeaderTestCase::DoRun (void)
 
   size_t result = std::fread (&val32, sizeof(val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() seconds timestamp");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    {
+      val32 = Swap (val32);
+    }
   NS_TEST_ASSERT_MSG_EQ (val32, 1234, "Seconds timestamp written incorrectly");
 
   result = std::fread (&val32, sizeof(val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() microseconds timestamp");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    {
+      val32 = Swap (val32);
+    }
   NS_TEST_ASSERT_MSG_EQ (val32, 5678, "Microseconds timestamp written incorrectly");
 
   result = std::fread (&val32, sizeof(val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() included length");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    {
+      val32 = Swap (val32);
+    }
   NS_TEST_ASSERT_MSG_EQ (val32, 43, "Included length written incorrectly");
 
   result = std::fread (&val32, sizeof(val32), 1, p);
   NS_TEST_ASSERT_MSG_EQ (result, 1, "Unable to fread() actual length");
-  if (bigEndian) val32 = Swap (val32);
+  if (bigEndian)
+    {
+      val32 = Swap (val32);
+    }
   NS_TEST_ASSERT_MSG_EQ (val32, 128, "Actual length written incorrectly");
 
   //
@@ -993,22 +1018,18 @@ private:
 
 ReadFileTestCase::ReadFileTestCase ()
   : TestCase ("Check to see that PcapFile can read out a known good pcap file")
-{
-}
+{}
 
 ReadFileTestCase::~ReadFileTestCase ()
-{
-}
+{}
 
 void
 ReadFileTestCase::DoSetup (void)
-{
-}
+{}
 
 void
 ReadFileTestCase::DoTeardown (void)
-{
-}
+{}
 
 static const uint32_t N_KNOWN_PACKETS = 6;
 static const uint32_t N_PACKET_BYTES = 16;
@@ -1016,7 +1037,8 @@ static const uint32_t N_PACKET_BYTES = 16;
 /**
  * PCAP Packet structure
  */
-typedef struct PACKET_ENTRY {
+typedef struct PACKET_ENTRY
+{
   uint32_t tsSec;   //!< Time (seconds part)
   uint32_t tsUsec;  //!< Time (micro seconds part)
   uint32_t inclLen; //!< Length of the entry in the PCAP
@@ -1103,8 +1125,7 @@ private:
 
 DiffTestCase::DiffTestCase ()
   : TestCase ("Check that PcapFile::Diff works as expected")
-{
-}
+{}
 
 void
 DiffTestCase::DoRun (void)

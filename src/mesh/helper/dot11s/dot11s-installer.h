@@ -75,6 +75,7 @@ public:
    * \param mp The Ptr<MeshPointDevice> to use when setting up the PMP.
    */
   void ResetStats (const Ptr<MeshPointDevice> mp);
+
 private:
   Mac48Address m_root; ///< root
 };

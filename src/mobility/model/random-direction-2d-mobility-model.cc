@@ -119,18 +119,18 @@ RandomDirection2dMobilityModel::ResetDirectionAndSpeed (void)
   Vector position = m_helper.GetCurrentPosition ();
   switch (m_bounds.GetClosestSide (position))
     {
-    case Rectangle::RIGHT:
-      direction += M_PI / 2;
-      break;
-    case Rectangle::LEFT:
-      direction += -M_PI / 2;
-      break;
-    case Rectangle::TOP:
-      direction += M_PI;
-      break;
-    case Rectangle::BOTTOM:
-      direction += 0.0;
-      break;
+      case Rectangle::RIGHT:
+        direction += M_PI / 2;
+        break;
+      case Rectangle::LEFT:
+        direction += -M_PI / 2;
+        break;
+      case Rectangle::TOP:
+        direction += M_PI;
+        break;
+      case Rectangle::BOTTOM:
+        direction += 0.0;
+        break;
     }
   SetDirectionAndSpeed (direction);
 }

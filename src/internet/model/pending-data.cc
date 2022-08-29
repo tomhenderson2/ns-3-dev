@@ -55,7 +55,7 @@ PendingData::PendingData (uint32_t s, uint8_t* d, uint32_t msg, uint32_t resp)
     }
 }
 
-PendingData::PendingData(const std::string& s)
+PendingData::PendingData (const std::string& s)
   : size (s.length () + 1), data (0),
     msgSize (0), responseSize (0)
 {
@@ -63,14 +63,14 @@ PendingData::PendingData(const std::string& s)
   data.push_back (Create<Packet> ((uint8_t*)s.c_str (), size));
 }
 
-PendingData::PendingData(const PendingData& c)
+PendingData::PendingData (const PendingData& c)
   : size (c.Size ()), data (c.data),
     msgSize (c.msgSize), responseSize (c.responseSize)
 {
   NS_LOG_FUNCTION (this << c.Size ());
 }
 
-PendingData::~PendingData()
+PendingData::~PendingData ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -79,7 +79,7 @@ PendingData* PendingData::Copy () const
 {
   NS_LOG_FUNCTION (this);
   return new PendingData (*this);
-};
+}
 
 PendingData* PendingData::CopyS (uint32_t s)
 { // Copy, but with new size (assumes no associated data);
@@ -125,7 +125,10 @@ uint32_t PendingData::SizeFromOffset (uint32_t offset)
 { // Find out how much data is available from offset
   NS_LOG_FUNCTION (this << offset);
   /// \todo should this return zero, or error out?
-  if (offset > size) return 0;     // No data at requested offset
+  if (offset > size)
+    {
+      return 0;                    // No data at requested offset
+    }
   return size - offset;            // Available data after offset
 }
 
@@ -156,9 +159,9 @@ Ptr<Packet> PendingData::CopyFromOffset (uint32_t s, uint32_t o)
       std::vector<Ptr<Packet> >::size_type end = 0;
       Ptr<Packet> outPacket;
       Ptr<Packet> endFragment;
-      for (std::vector<Ptr<Packet> >::size_type i=0; i<data.size (); ++i)
+      for (std::vector<Ptr<Packet> >::size_type i = 0; i < data.size (); ++i)
         {
-          count+=data[i]->GetSize ();
+          count += data[i]->GetSize ();
           if (!beginFound)
             {
               if (count > o)
@@ -193,7 +196,7 @@ Ptr<Packet> PendingData::CopyFromOffset (uint32_t s, uint32_t o)
                 }
             }
         }
-      for (std::vector<Ptr<Packet> >::size_type i=begin+1; i<end; ++i)
+      for (std::vector<Ptr<Packet> >::size_type i = begin + 1; i < end; ++i)
         {
           outPacket->AddAtEnd (data[i]);
         }

@@ -32,30 +32,28 @@ TypeId ConstantAccelerationMobilityModel::GetTypeId (void)
 }
 
 ConstantAccelerationMobilityModel::ConstantAccelerationMobilityModel ()
-{
-}
+{}
 
 ConstantAccelerationMobilityModel::~ConstantAccelerationMobilityModel ()
-{
-}
+{}
 
 inline Vector
 ConstantAccelerationMobilityModel::DoGetVelocity (void) const
 {
   double t = (Simulator::Now () - m_baseTime).GetSeconds ();
-  return Vector (m_baseVelocity.x + m_acceleration.x*t,
-                 m_baseVelocity.y + m_acceleration.y*t,
-                 m_baseVelocity.z + m_acceleration.z*t);
+  return Vector (m_baseVelocity.x + m_acceleration.x * t,
+                 m_baseVelocity.y + m_acceleration.y * t,
+                 m_baseVelocity.z + m_acceleration.z * t);
 }
 
 inline Vector
 ConstantAccelerationMobilityModel::DoGetPosition (void) const
 {
   double t = (Simulator::Now () - m_baseTime).GetSeconds ();
-  double half_t_square = t*t*0.5;
-  return Vector (m_basePosition.x + m_baseVelocity.x*t + m_acceleration.x*half_t_square,
-                 m_basePosition.y + m_baseVelocity.y*t + m_acceleration.y*half_t_square,
-                 m_basePosition.z + m_baseVelocity.z*t + m_acceleration.z*half_t_square);
+  double half_t_square = t * t * 0.5;
+  return Vector (m_basePosition.x + m_baseVelocity.x * t + m_acceleration.x * half_t_square,
+                 m_basePosition.y + m_baseVelocity.y * t + m_acceleration.y * half_t_square,
+                 m_basePosition.z + m_baseVelocity.z * t + m_acceleration.z * half_t_square);
 }
 
 void

@@ -107,7 +107,8 @@ public:
   /**
    * \brief Enumeration listing the possible ARP types
    */
-  enum ArpType_e {
+  enum ArpType_e
+  {
     ARP_TYPE_REQUEST = 1,
     ARP_TYPE_REPLY   = 2
   };

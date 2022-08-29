@@ -86,6 +86,7 @@ public:
    * \param value newly-created L4 protocol
    */
   void Set (std::string name, const AttributeValue &value);
+
 private:
   ObjectFactory m_agentFactory; ///< DSR factory
 };

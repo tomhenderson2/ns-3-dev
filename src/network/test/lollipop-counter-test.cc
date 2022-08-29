@@ -44,8 +44,7 @@ public:
 
 LollipopCounterTest::LollipopCounterTest ()
   : TestCase ("Lollipop Counter implementation")
-{
-}
+{}
 
 void
 LollipopCounterTest::DoRun (void)
@@ -162,6 +161,7 @@ class LolipopCounterTestSuite : public TestSuite
 {
 public:
   LolipopCounterTestSuite ();
+
 private:
 };
 

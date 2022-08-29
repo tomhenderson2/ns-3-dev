@@ -52,17 +52,17 @@ public:
    * \brief The reason why the timer was started
    */
   enum Reason : uint8_t
-    {
-      NOT_RUNNING = 0,
-      WAIT_CTS,
-      WAIT_NORMAL_ACK,
-      WAIT_BLOCK_ACK,
-      WAIT_NORMAL_ACK_AFTER_DL_MU_PPDU,
-      WAIT_BLOCK_ACKS_IN_TB_PPDU,
-      WAIT_TB_PPDU_AFTER_BASIC_TF,
-      WAIT_QOS_NULL_AFTER_BSRP_TF,
-      WAIT_BLOCK_ACK_AFTER_TB_PPDU,
-    };
+  {
+    NOT_RUNNING = 0,
+    WAIT_CTS,
+    WAIT_NORMAL_ACK,
+    WAIT_BLOCK_ACK,
+    WAIT_NORMAL_ACK_AFTER_DL_MU_PPDU,
+    WAIT_BLOCK_ACKS_IN_TB_PPDU,
+    WAIT_TB_PPDU_AFTER_BASIC_TF,
+    WAIT_QOS_NULL_AFTER_BSRP_TF,
+    WAIT_BLOCK_ACK_AFTER_TB_PPDU,
+  };
 
   /** Default constructor */
   WifiTxTimer ();

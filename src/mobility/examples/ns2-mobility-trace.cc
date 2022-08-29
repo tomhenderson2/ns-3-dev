@@ -94,14 +94,14 @@ int main (int argc, char *argv[])
   if (traceFile.empty () || nodeNum <= 0 || duration <= 0 || logFile.empty ())
     {
       std::cout << "Usage of " << argv[0] << " :\n\n"
-      "./ns3 run \"ns2-mobility-trace"
-      " --traceFile=src/mobility/examples/default.ns_movements"
-      " --nodeNum=2 --duration=100.0 --logFile=ns2-mob.log\" \n\n"
-      "NOTE: ns2-traces-file could be an absolute or relative path. You could use the file default.ns_movements\n"
-      "      included in the same directory of this example file.\n\n"
-      "NOTE 2: Number of nodes present in the trace file must match with the command line argument and must\n"
-      "        be a positive number. Note that you must know it before to be able to load it.\n\n"
-      "NOTE 3: Duration must be a positive number. Note that you must know it before to be able to load it.\n\n";
+        "./ns3 run \"ns2-mobility-trace"
+        " --traceFile=src/mobility/examples/default.ns_movements"
+        " --nodeNum=2 --duration=100.0 --logFile=ns2-mob.log\" \n\n"
+        "NOTE: ns2-traces-file could be an absolute or relative path. You could use the file default.ns_movements\n"
+        "      included in the same directory of this example file.\n\n"
+        "NOTE 2: Number of nodes present in the trace file must match with the command line argument and must\n"
+        "        be a positive number. Note that you must know it before to be able to load it.\n\n"
+        "NOTE 3: Duration must be a positive number. Note that you must know it before to be able to load it.\n\n";
 
       return 0;
     }

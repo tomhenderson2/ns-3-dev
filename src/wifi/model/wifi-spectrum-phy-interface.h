@@ -62,7 +62,6 @@ public:
   Ptr<Object> GetAntenna () const override;
   void StartRx (Ptr<SpectrumSignalParameters> params) override;
 
-
 private:
   void DoDispose (void) override;
 

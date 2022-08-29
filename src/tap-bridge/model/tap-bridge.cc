@@ -155,7 +155,7 @@ TapBridge::TapBridge ()
   Start (m_tStart);
 }
 
-TapBridge::~TapBridge()
+TapBridge::~TapBridge ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -511,7 +511,7 @@ TapBridge::CreateTap (void)
                     " " << ossMode.str () <<
                     " " << ossPath.str () <<
                     " " << ossVerbose.str ()
-                   );
+                    );
 
       //
       // Execute the socket creation process image.
@@ -633,8 +633,8 @@ TapBridge::CreateTap (void)
       struct cmsghdr *cmsg;
       for (cmsg = CMSG_FIRSTHDR (&msg); cmsg != NULL; cmsg = CMSG_NXTHDR (&msg, cmsg))
         {
-          if (cmsg->cmsg_level == SOL_SOCKET &&
-              cmsg->cmsg_type == SCM_RIGHTS)
+          if (cmsg->cmsg_level == SOL_SOCKET
+              && cmsg->cmsg_type == SCM_RIGHTS)
             {
               //
               // This is the type of message we want.  Check to see if the magic

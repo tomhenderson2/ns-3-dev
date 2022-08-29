@@ -55,8 +55,7 @@ HybridBuildingsPropagationLossModel::HybridBuildingsPropagationLossModel ()
 }
 
 HybridBuildingsPropagationLossModel::~HybridBuildingsPropagationLossModel ()
-{
-}
+{}
 
 TypeId
 HybridBuildingsPropagationLossModel::GetTypeId (void)
@@ -102,7 +101,7 @@ HybridBuildingsPropagationLossModel::GetTypeId (void)
                    MakeDoubleAccessor (&HybridBuildingsPropagationLossModel::SetRooftopHeight),
                    MakeDoubleChecker<double> (0.0, 90.0))
 
-    ;
+  ;
 
   return tid;
 }
@@ -150,7 +149,7 @@ HybridBuildingsPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<Mobility
   // get the MobilityBuildingInfo pointers
   Ptr<MobilityBuildingInfo> a1 = a->GetObject<MobilityBuildingInfo> ();
   Ptr<MobilityBuildingInfo> b1 = b->GetObject<MobilityBuildingInfo> ();
-  NS_ASSERT_MSG (a1 && b1 , "HybridBuildingsPropagationLossModel only works with MobilityBuildingInfo");
+  NS_ASSERT_MSG (a1 && b1, "HybridBuildingsPropagationLossModel only works with MobilityBuildingInfo");
 
   double loss = 0.0;
   bool isAIndoor = a1->IsIndoor ();

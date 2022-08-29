@@ -77,12 +77,10 @@ private:
 
 RadvdTestCase::RadvdTestCase ()
   : TestCase ("Radvd test case ")
-{
-}
+{}
 
 RadvdTestCase::~RadvdTestCase ()
-{
-}
+{}
 
 void
 RadvdTestCase::CheckAddresses (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<NetDevice> r1Dev, Ptr<NetDevice> n1Dev)
@@ -143,7 +141,7 @@ RadvdTestCase::CheckRouting (Ptr<NetDevice> n0Dev, Ptr<NetDevice> r0Dev, Ptr<Net
 void
 RadvdTestCase::DoRun (void)
 {
-   // Create nodes
+  // Create nodes
   Ptr<Node> n0 = CreateObject<Node> ();
   Ptr<Node> r = CreateObject<Node> ();
   Ptr<Node> n1 = CreateObject<Node> ();
@@ -196,13 +194,13 @@ RadvdTestCase::DoRun (void)
 
   /* R interface (n0 - R) */
   /* n0 will receive unsolicited (periodic) RA */
-  radvdHelper.AddAnnouncedPrefix (iic1.GetInterfaceIndex (1), Ipv6Address("2001:1::0"), 64);
+  radvdHelper.AddAnnouncedPrefix (iic1.GetInterfaceIndex (1), Ipv6Address ("2001:1::0"), 64);
   Ptr<RadvdPrefix> prefix = *(radvdHelper.GetRadvdInterface (iic1.GetInterfaceIndex (1))->GetPrefixes ().begin ());
   prefix->SetOnLinkFlag (false);
 
   /* R interface (R - n1) */
   /* n1 will have to use RS, as RA are not sent automatically */
-  radvdHelper.AddAnnouncedPrefix(iic2.GetInterfaceIndex (1), Ipv6Address("2001:2::0"), 64);
+  radvdHelper.AddAnnouncedPrefix (iic2.GetInterfaceIndex (1), Ipv6Address ("2001:2::0"), 64);
   radvdHelper.GetRadvdInterface (iic2.GetInterfaceIndex (1))->SetSendAdvert (false);
 
   ApplicationContainer radvdApps = radvdHelper.Install (r);

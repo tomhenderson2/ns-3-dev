@@ -52,8 +52,8 @@ Txop::GetTypeId (void)
                    "in case of 11be multi-link devices).",
                    TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
                    UintegerValue (15),
-                   MakeUintegerAccessor ((void (Txop::*) (uint32_t)) &Txop::SetMinCw,
-                                         (uint32_t (Txop::*) (void) const) &Txop::GetMinCw),
+                   MakeUintegerAccessor ((void (Txop::*)(uint32_t)) & Txop::SetMinCw,
+                                         (uint32_t (Txop::*)(void) const) & Txop::GetMinCw),
                    MakeUintegerChecker<uint32_t> ())
     .AddAttribute ("MinCws",
                    "The minimum values of the contention window for all the links",
@@ -66,8 +66,8 @@ Txop::GetTypeId (void)
                    "in case of 11be multi-link devices).",
                    TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
                    UintegerValue (1023),
-                   MakeUintegerAccessor ((void (Txop::*) (uint32_t)) &Txop::SetMaxCw,
-                                         (uint32_t (Txop::*) (void) const) &Txop::GetMaxCw),
+                   MakeUintegerAccessor ((void (Txop::*)(uint32_t)) & Txop::SetMaxCw,
+                                         (uint32_t (Txop::*)(void) const) & Txop::GetMaxCw),
                    MakeUintegerChecker<uint32_t> ())
     .AddAttribute ("MaxCws",
                    "The maximum values of the contention window for all the links",
@@ -80,8 +80,8 @@ Txop::GetTypeId (void)
                    "in case of 11be multi-link devices).",
                    TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
                    UintegerValue (2),
-                   MakeUintegerAccessor ((void (Txop::*) (uint8_t)) &Txop::SetAifsn,
-                                         (uint8_t (Txop::*) (void) const) &Txop::GetAifsn),
+                   MakeUintegerAccessor ((void (Txop::*)(uint8_t)) & Txop::SetAifsn,
+                                         (uint8_t (Txop::*)(void) const) & Txop::GetAifsn),
                    MakeUintegerChecker<uint8_t> ())
     .AddAttribute ("Aifsns",
                    "The values of AIFSN for all the links",
@@ -94,8 +94,8 @@ Txop::GetTypeId (void)
                    "(just for the first link, in case of 11be multi-link devices).",
                    TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
                    TimeValue (MilliSeconds (0)),
-                   MakeTimeAccessor ((void (Txop::*) (Time)) &Txop::SetTxopLimit,
-                                     (Time (Txop::*) (void) const) &Txop::GetTxopLimit),
+                   MakeTimeAccessor ((void (Txop::*)(Time)) & Txop::SetTxopLimit,
+                                     (Time (Txop::*)(void) const) & Txop::GetTxopLimit),
                    MakeTimeChecker ())
     .AddAttribute ("TxopLimits",
                    "The values of TXOP limit for all the links",
@@ -122,8 +122,7 @@ Txop::GetTypeId (void)
 
 Txop::Txop ()
   : Txop (CreateObject<WifiMacQueue> (AC_BE_NQOS))
-{
-}
+{}
 
 Txop::Txop (Ptr<WifiMacQueue> queue)
   : m_queue (queue)

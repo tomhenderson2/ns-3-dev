@@ -25,12 +25,10 @@
 namespace ns3 {
 
 UlJob::UlJob (void) : m_deadline (Seconds (0)), m_size (0)
-{
-}
+{}
 
 UlJob::~UlJob (void)
-{
-}
+{}
 
 SSRecord*
 UlJob::GetSsRecord (void)
@@ -144,8 +142,7 @@ bool operator == (const UlJob &a, const UlJob &b)
 }
 
 PriorityUlJob::PriorityUlJob (void)
-{
-}
+{}
 
 int
 PriorityUlJob::GetPriority (void)

@@ -31,8 +31,7 @@ NS_OBJECT_ENSURE_REGISTERED (RipRte);
 
 RipRte::RipRte ()
   : m_tag (0), m_prefix ("127.0.0.1"), m_subnetMask ("0.0.0.0"), m_nextHop ("0.0.0.0"), m_metric (16)
-{
-}
+{}
 
 TypeId RipRte::GetTypeId (void)
 {
@@ -156,8 +155,7 @@ NS_OBJECT_ENSURE_REGISTERED (RipHeader);
 
 RipHeader::RipHeader ()
   : m_command (0)
-{
-}
+{}
 
 TypeId RipHeader::GetTypeId (void)
 {
@@ -177,7 +175,7 @@ void RipHeader::Print (std::ostream & os) const
 {
   os << "command " << int(m_command);
   for (std::list<RipRte>::const_iterator iter = m_rteList.begin ();
-      iter != m_rteList.end (); iter ++)
+       iter != m_rteList.end (); iter++)
     {
       os << " | ";
       iter->Print (os);
@@ -199,10 +197,10 @@ void RipHeader::Serialize (Buffer::Iterator start) const
   i.WriteU16 (0);
 
   for (std::list<RipRte>::const_iterator iter = m_rteList.begin ();
-      iter != m_rteList.end (); iter ++)
+       iter != m_rteList.end (); iter++)
     {
       iter->Serialize (i);
-      i.Next(iter->GetSerializedSize ());
+      i.Next (iter->GetSerializedSize ());
     }
 }
 
@@ -233,8 +231,8 @@ uint32_t RipHeader::Deserialize (Buffer::Iterator start)
       return 0;
     }
 
-  uint8_t rteNumber = i.GetRemainingSize ()/20;
-  for (uint8_t n=0; n<rteNumber; n++)
+  uint8_t rteNumber = i.GetRemainingSize () / 20;
+  for (uint8_t n = 0; n < rteNumber; n++)
     {
       RipRte rte;
       i.Next (rte.Deserialize (i));

@@ -31,12 +31,12 @@ NS_LOG_COMPONENT_DEFINE ("PacketDataCalculators");
 
 //--------------------------------------------------------------
 //----------------------------------------------
-PacketCounterCalculator::PacketCounterCalculator()
+PacketCounterCalculator::PacketCounterCalculator ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-PacketCounterCalculator::~PacketCounterCalculator()
+PacketCounterCalculator::~PacketCounterCalculator ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -48,7 +48,7 @@ PacketCounterCalculator::GetTypeId (void)
     .SetParent<CounterCalculator<uint32_t> > ()
     .SetGroupName ("Network")
     .AddConstructor<PacketCounterCalculator> ()
-    ;
+  ;
   return tid;
 }
 void
@@ -87,12 +87,12 @@ PacketCounterCalculator::FrameUpdate (std::string path,
 
 //--------------------------------------------------------------
 //----------------------------------------------
-PacketSizeMinMaxAvgTotalCalculator::PacketSizeMinMaxAvgTotalCalculator()
+PacketSizeMinMaxAvgTotalCalculator::PacketSizeMinMaxAvgTotalCalculator ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-PacketSizeMinMaxAvgTotalCalculator::~PacketSizeMinMaxAvgTotalCalculator()
+PacketSizeMinMaxAvgTotalCalculator::~PacketSizeMinMaxAvgTotalCalculator ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -104,7 +104,7 @@ PacketSizeMinMaxAvgTotalCalculator::GetTypeId (void)
     .SetParent<MinMaxAvgTotalCalculator<uint32_t> > ()
     .SetGroupName ("Network")
     .AddConstructor<PacketSizeMinMaxAvgTotalCalculator> ()
-    ;
+  ;
   return tid;
 }
 void

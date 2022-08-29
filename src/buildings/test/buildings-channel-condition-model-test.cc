@@ -72,12 +72,10 @@ private:
 
 BuildingsChannelConditionModelTestCase::BuildingsChannelConditionModelTestCase ()
   : TestCase ("Test case for the BuildingsChannelConditionModel"), m_testVectors ()
-{
-}
+{}
 
 BuildingsChannelConditionModelTestCase::~BuildingsChannelConditionModelTestCase ()
-{
-}
+{}
 
 void
 BuildingsChannelConditionModelTestCase::DoRun (void)

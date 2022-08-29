@@ -59,7 +59,7 @@ LlcSnapHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LlcSnapHeader")
     .SetParent<Header> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<LlcSnapHeader> ()
   ;
   return tid;
@@ -93,7 +93,7 @@ LlcSnapHeader::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
-  i.Next (5+1);
+  i.Next (5 + 1);
   m_etherType = i.ReadNtohU16 ();
   return GetSerializedSize ();
 }

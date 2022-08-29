@@ -28,8 +28,7 @@ VhtOperation::VhtOperation ()
     m_channelCenterFrequencySegment1 (0),
     m_basicVhtMcsAndNssSet (0),
     m_vhtSupported (0)
-{
-}
+{}
 
 WifiInformationElementId
 VhtOperation::ElementId () const

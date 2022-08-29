@@ -50,7 +50,7 @@ public:
   int64_t AssignStreams (int64_t stream) override;
 
 private:
-  WifiRemoteStation *DoCreateStation () const override;
+  WifiRemoteStation * DoCreateStation () const override;
   void DoReportRxOk (WifiRemoteStation *station,
                      double rxSnr, WifiMode txMode) override;
   void DoReportRtsFailed (WifiRemoteStation *station) override;

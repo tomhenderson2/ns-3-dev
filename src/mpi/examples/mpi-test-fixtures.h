@@ -41,7 +41,8 @@
 
 namespace ns3 {
 
-template <typename T> class Ptr;
+template <typename T>
+class Ptr;
 class Address;
 class Packet;
 
@@ -56,14 +57,14 @@ class Packet;
  */
 #define RANK0COUT(x)                                                                   \
   do                                                                                   \
-    if (SinkTracer::GetWorldRank () == 0)                                              \
-      {                                                                                \
-        std::cout << "TEST : ";                                                        \
-        std::ios_base::fmtflags f( std::cout.flags() );                                \
-        std::cout << std::setfill('0') << std::setw(5) << SinkTracer::GetLineCount (); \
-        std::cout.flags( f );                                                          \
-        std::cout << " : " << x;                                                       \
-      }                                                                                \
+  if (SinkTracer::GetWorldRank () == 0)                                              \
+    {                                                                                \
+      std::cout << "TEST : ";                                                        \
+      std::ios_base::fmtflags f ( std::cout.flags () );                                \
+      std::cout << std::setfill ('0') << std::setw (5) << SinkTracer::GetLineCount (); \
+      std::cout.flags ( f );                                                          \
+      std::cout << " : " << x;                                                       \
+    }                                                                                \
   while (false)
 
 /**
@@ -76,10 +77,10 @@ class Packet;
  */
 #define RANK0COUTAPPEND(x)                      \
   do                                            \
-    if (SinkTracer::GetWorldRank () == 0)       \
-      {                                         \
-        std::cout << x ;                        \
-      }                                         \
+  if (SinkTracer::GetWorldRank () == 0)       \
+    {                                         \
+      std::cout << x;                        \
+    }                                         \
   while (false)
 
 /**

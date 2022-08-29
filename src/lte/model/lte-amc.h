@@ -48,24 +48,24 @@ public:
   static TypeId GetTypeId (void);
 
   LteAmc ();
-  virtual ~LteAmc();
+  virtual ~LteAmc ();
 
   /// Types of AMC model.
   enum AmcModel
-    {
-      /**
-       * \details
-       * An AMC model based on Piro, G.; Grieco, L.A; Boggia, G.; Camarda, P.,
-       * "A two-level scheduling algorithm for QoS support in the downlink of
-       * LTE cellular networks," _Wireless Conference (EW), 2010 European_,
-       * pp.246,253, 12-15 April 2010.
-       */
-      PiroEW2010,
-      /**
-       * An AMC model based on 10% of BER according to LteMiErrorModel.
-       */
-      MiErrorModel
-    };
+  {
+    /**
+     * \details
+     * An AMC model based on Piro, G.; Grieco, L.A; Boggia, G.; Camarda, P.,
+     * "A two-level scheduling algorithm for QoS support in the downlink of
+     * LTE cellular networks," _Wireless Conference (EW), 2010 European_,
+     * pp.246,253, 12-15 April 2010.
+     */
+    PiroEW2010,
+    /**
+     * An AMC model based on 10% of BER according to LteMiErrorModel.
+     */
+    MiErrorModel
+  };
 
   /**
    * \brief Get the Modulation and Coding Scheme for
@@ -106,7 +106,7 @@ public:
    * \return a vector of CQI feedbacks
    */
   std::vector<int> CreateCqiFeedbacks (const SpectrumValue& sinr,
-                                                  uint8_t rbgSize = 0);
+                                       uint8_t rbgSize = 0);
 
   /**
    * \brief Get a proper CQI for the spectral efficiency value.

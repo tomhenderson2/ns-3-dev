@@ -159,8 +159,7 @@ public:
    *
    * \param [in] packet The data packet sent from the internet.
    */
-  typedef void (* RxTracedCallback)
-    (Ptr<Packet> packet);
+  typedef void (* RxTracedCallback)(Ptr<Packet> packet);
 
 private:
 

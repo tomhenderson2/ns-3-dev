@@ -35,8 +35,7 @@ Ipv6EndPoint::Ipv6EndPoint (Ipv6Address addr, uint16_t port)
     m_peerAddr (Ipv6Address::GetAny ()),
     m_peerPort (0),
     m_rxEnabled (true)
-{
-}
+{}
 
 Ipv6EndPoint::~Ipv6EndPoint ()
 {

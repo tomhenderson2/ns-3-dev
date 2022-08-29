@@ -452,7 +452,7 @@ template <typename Item, typename Container>
 TypeId
 Queue<Item, Container>::GetTypeId (void)
 {
-  std::string name = GetTemplateClassName<Queue<Item, Container>> ();
+  std::string name = GetTemplateClassName<Queue<Item, Container> > ();
   auto startPos = name.find ('<') + 1;
   auto endPos = name.find_first_of (",>", startPos);
   std::string tcbName = "ns3::" + name.substr (startPos, endPos - startPos) + "::TracedCallback";
@@ -482,13 +482,11 @@ Queue<Item, Container>::GetTypeId (void)
 template <typename Item, typename Container>
 Queue<Item, Container>::Queue ()
   : NS_LOG_TEMPLATE_DEFINE ("Queue")
-{
-}
+{}
 
 template <typename Item, typename Container>
 Queue<Item, Container>::~Queue ()
-{
-}
+{}
 
 template <typename Item, typename Container>
 const Container&

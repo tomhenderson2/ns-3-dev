@@ -30,12 +30,10 @@ namespace ns3 {
 WifiProtection::WifiProtection (Method m)
   : method (m),
     protectionTime (Time::Min ())   // uninitialized
-{
-}
+{}
 
 WifiProtection::~WifiProtection ()
-{
-}
+{}
 
 
 /*
@@ -67,8 +65,7 @@ WifiNoProtection::Print (std::ostream &os) const
 
 WifiRtsCtsProtection::WifiRtsCtsProtection ()
   : WifiProtection (RTS_CTS)
-{
-}
+{}
 
 std::unique_ptr<WifiProtection>
 WifiRtsCtsProtection::Copy (void) const
@@ -89,8 +86,7 @@ WifiRtsCtsProtection::Print (std::ostream &os) const
 
 WifiCtsToSelfProtection::WifiCtsToSelfProtection ()
   : WifiProtection (CTS_TO_SELF)
-{
-}
+{}
 
 std::unique_ptr<WifiProtection>
 WifiCtsToSelfProtection::Copy (void) const

@@ -131,7 +131,7 @@ main (int argc, char *argv[])
   uint16_t port = 9;   // Discard port (RFC 863)
 
   OnOffHelper onoff1 ("ns3::UdpSocketFactory",
-                     InetSocketAddress (i34.GetAddress (1), port));
+                      InetSocketAddress (i34.GetAddress (1), port));
   onoff1.SetConstantRate (DataRate ("448kb/s"));
 
   ApplicationContainer onOffApp1 = onoff1.Install (c.Get (0));
@@ -140,7 +140,7 @@ main (int argc, char *argv[])
 
   // Create a similar flow from n3 to n1, starting at time 1.1 seconds
   OnOffHelper onoff2 ("ns3::UdpSocketFactory",
-                     InetSocketAddress (i12.GetAddress (0), port));
+                      InetSocketAddress (i12.GetAddress (0), port));
   onoff2.SetConstantRate (DataRate ("448kb/s"));
 
   ApplicationContainer onOffApp2 = onoff2.Install (c.Get (3));

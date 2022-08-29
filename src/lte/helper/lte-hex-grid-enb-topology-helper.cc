@@ -58,7 +58,7 @@ TypeId LteHexGridEnbTopologyHelper::GetTypeId (void)
                    MakeDoubleChecker<double> ())
     .AddAttribute ("SectorOffset",
                    "The offset [m] in the position for the node of each sector with respect "
-		   "to the center of the three-sector site",
+                   "to the center of the three-sector site",
                    DoubleValue (0.5),
                    MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_offset),
                    MakeDoubleChecker<double> ())
@@ -104,60 +104,60 @@ LteHexGridEnbTopologyHelper::SetPositionAndInstallEnbDevice (NodeContainer c)
   NS_LOG_FUNCTION (this);
   NetDeviceContainer enbDevs;
   const double xydfactor = std::sqrt (0.75);
-  double yd = xydfactor*m_d;
+  double yd = xydfactor * m_d;
   for (uint32_t n = 0; n < c.GetN (); ++n)
     {
       uint32_t currentSite = n / 3;
       uint32_t biRowIndex = (currentSite / (m_gridWidth + m_gridWidth + 1));
       uint32_t biRowRemainder = currentSite % (m_gridWidth + m_gridWidth + 1);
-      uint32_t rowIndex = biRowIndex*2;
+      uint32_t rowIndex = biRowIndex * 2;
       uint32_t colIndex = biRowRemainder;
       if (biRowRemainder >= m_gridWidth)
-	{
-	  ++rowIndex;
-	  colIndex -= m_gridWidth;
-	}
+        {
+          ++rowIndex;
+          colIndex -= m_gridWidth;
+        }
       NS_LOG_LOGIC ("node " << n << " site " << currentSite
-		    << " rowIndex " << rowIndex
-		    << " colIndex " << colIndex
-		    << " biRowIndex " << biRowIndex
-		    << " biRowRemainder " << biRowRemainder);
+                            << " rowIndex " << rowIndex
+                            << " colIndex " << colIndex
+                            << " biRowIndex " << biRowIndex
+                            << " biRowRemainder " << biRowRemainder);
       double y = m_yMin + yd * rowIndex;
       double x;
       double antennaOrientation;
       if ((rowIndex % 2) == 0)
-	{
-	  x = m_xMin + m_d * colIndex;
-	}
+        {
+          x = m_xMin + m_d * colIndex;
+        }
       else // row is odd
-	{
-	  x = m_xMin -(0.5*m_d) + m_d * colIndex;
-	}
+        {
+          x = m_xMin - (0.5 * m_d) + m_d * colIndex;
+        }
 
-      switch (n%3)
-	{
-	case 0:
-	  antennaOrientation = 0;
-	  x += m_offset;
-	  m_lteHelper->SetFfrAlgorithmAttribute("FrCellTypeId", UintegerValue (1));
-	  break;
+      switch (n % 3)
+        {
+          case 0:
+            antennaOrientation = 0;
+            x += m_offset;
+            m_lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (1));
+            break;
 
-	case 1:
-	  antennaOrientation = 120;
-	  x -= m_offset/2.0;
-	  y += m_offset*xydfactor;
-	  m_lteHelper->SetFfrAlgorithmAttribute("FrCellTypeId", UintegerValue (2));
-	  break;
+          case 1:
+            antennaOrientation = 120;
+            x -= m_offset / 2.0;
+            y += m_offset * xydfactor;
+            m_lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (2));
+            break;
 
-	case 2:
-	  antennaOrientation = -120;
-	  x -= m_offset/2.0;
-	  y -= m_offset*xydfactor;
-	  m_lteHelper->SetFfrAlgorithmAttribute("FrCellTypeId", UintegerValue (3));
-	  break;
+          case 2:
+            antennaOrientation = -120;
+            x -= m_offset / 2.0;
+            y -= m_offset * xydfactor;
+            m_lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (3));
+            break;
 
-          // no default, n%3 = 0, 1, 2
-	}
+            // no default, n%3 = 0, 1, 2
+        }
       Ptr<Node> node = c.Get (n);
       Ptr<MobilityModel> mm = node->GetObject<MobilityModel> ();
       Vector pos (x, y, m_siteHeight);

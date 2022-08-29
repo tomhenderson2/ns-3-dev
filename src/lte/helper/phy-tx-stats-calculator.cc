@@ -42,14 +42,14 @@ PhyTxStatsCalculator::PhyTxStatsCalculator ()
 PhyTxStatsCalculator::~PhyTxStatsCalculator ()
 {
   NS_LOG_FUNCTION (this);
-  if (m_dlTxOutFile.is_open())
+  if (m_dlTxOutFile.is_open ())
     {
-      m_dlTxOutFile.close();
+      m_dlTxOutFile.close ();
     }
 
-  if (m_ulTxOutFile.is_open())
+  if (m_ulTxOutFile.is_open ())
     {
-      m_ulTxOutFile.close();
+      m_ulTxOutFile.close ();
     }
 }
 TypeId

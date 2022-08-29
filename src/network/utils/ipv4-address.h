@@ -38,7 +38,8 @@ class Ipv4Mask;
  *
  * \see attribute_Ipv4Address
  */
-class Ipv4Address {
+class Ipv4Address
+{
 public:
   Ipv4Address ();
   /**
@@ -253,7 +254,8 @@ private:
  *
  * \see attribute_Ipv4Mask
  */
-class Ipv4Mask {
+class Ipv4Mask
+{
 public:
   /**
    * Will initialize to a garbage value (0x66666666)
@@ -333,7 +335,6 @@ public:
    */
   friend bool operator != (Ipv4Mask const &a, Ipv4Mask const &b);
 
-
 private:
   uint32_t m_mask; //!< IP mask
 };
@@ -394,7 +395,8 @@ inline bool operator < (const Ipv4Address &a, const Ipv4Address &b)
  *
  * \brief Class providing an hash for IPv4 addresses
  */
-class Ipv4AddressHash {
+class Ipv4AddressHash
+{
 public:
   /**
    * \brief Returns the hash of an IPv4 address.

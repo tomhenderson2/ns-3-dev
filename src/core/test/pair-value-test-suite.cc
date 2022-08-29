@@ -67,7 +67,7 @@ public:
   static
   TypeId GetTypeId ();
 
-  friend std::ostream &operator <<(std::ostream &os, const PairObject &obj);
+  friend std::ostream &operator << (std::ostream &os, const PairObject &obj);
 
 private:
   std::pair <std::string, std::string> m_stringPair;  //!< A string pair.
@@ -75,21 +75,17 @@ private:
 };
 
 PairObject::PairObject ()
-{
-
-}
+{}
 
 PairObject::~PairObject ()
-{
-
-}
+{}
 
 TypeId
 PairObject::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::PairObject")
     .SetParent<Object> ()
-    .SetGroupName("Test")
+    .SetGroupName ("Test")
     .AddConstructor<PairObject> ()
     .AddAttribute ("StringPair", "Pair: string, string",
                    PairValue <StringValue, StringValue> (),
@@ -100,7 +96,7 @@ PairObject::GetTypeId ()
                    PairValue <DoubleValue, IntegerValue> (),
                    MakePairAccessor <DoubleValue, IntegerValue> (&PairObject::m_doubleIntPair),
                    MakePairChecker<DoubleValue, IntegerValue> (MakeDoubleChecker<double> (), MakeIntegerChecker<int> ()))
-    ;
+  ;
   return tid;
 }
 
@@ -128,7 +124,8 @@ class PairValueTestCase : public TestCase
 {
 public:
   PairValueTestCase ();
-  virtual ~PairValueTestCase () {}
+  virtual ~PairValueTestCase ()
+  {}
 
 private:
   virtual void DoRun ();
@@ -136,14 +133,12 @@ private:
 
 PairValueTestCase::PairValueTestCase ()
   : TestCase ("test instantiation, initialization, access")
-{
-
-}
+{}
 
 void
 PairValueTestCase::DoRun ()
 {
- {
+  {
     std::pair<const int, double> ref = {1, 2.4};
 
     PairValue<IntegerValue, DoubleValue> ac (ref);
@@ -203,8 +198,8 @@ PairValueSettingsTestCase::DoRun ()
  */
 class PairValueTestSuite : public TestSuite
 {
-  public:
-    PairValueTestSuite ();
+public:
+  PairValueTestSuite ();
 };
 
 PairValueTestSuite::PairValueTestSuite ()

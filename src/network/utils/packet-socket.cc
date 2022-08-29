@@ -40,7 +40,7 @@ PacketSocket::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PacketSocket")
     .SetParent<Socket> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<PacketSocket> ()
     .AddTraceSource ("Drop", "Drop packet due to receive buffer overflow",
                      MakeTraceSourceAccessor (&PacketSocket::m_dropTrace),
@@ -119,7 +119,7 @@ int
 PacketSocket::Bind6 (void)
 {
   NS_LOG_FUNCTION (this);
-  return(Bind());
+  return(Bind ());
 }
 
 int
@@ -139,8 +139,8 @@ int
 PacketSocket::DoBind (const PacketSocketAddress &address)
 {
   NS_LOG_FUNCTION (this << address);
-  if (m_state == STATE_BOUND ||
-      m_state == STATE_CONNECTED)
+  if (m_state == STATE_BOUND
+      || m_state == STATE_CONNECTED)
     {
       m_errno = ERROR_INVAL;
       return -1;
@@ -260,8 +260,8 @@ int
 PacketSocket::Send (Ptr<Packet> p, uint32_t flags)
 {
   NS_LOG_FUNCTION (this << p << flags);
-  if (m_state == STATE_OPEN ||
-      m_state == STATE_BOUND)
+  if (m_state == STATE_OPEN
+      || m_state == STATE_BOUND)
     {
       m_errno = ERROR_NOTCONN;
       return -1;
@@ -533,11 +533,10 @@ PacketSocket::GetAllowBroadcast () const
  ***************************************************************/
 
 PacketSocketTag::PacketSocketTag ()
-{
-}
+{}
 
 void
-PacketSocketTag::SetPacketType(NetDevice::PacketType t)
+PacketSocketTag::SetPacketType (NetDevice::PacketType t)
 {
   m_packetType = t;
 }
@@ -549,7 +548,7 @@ PacketSocketTag::GetPacketType (void) const
 }
 
 void
-PacketSocketTag::SetDestAddress(Address a)
+PacketSocketTag::SetDestAddress (Address a)
 {
   m_destAddr = a;
 }
@@ -567,7 +566,7 @@ PacketSocketTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PacketSocketTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<PacketSocketTag> ()
   ;
   return tid;
@@ -580,7 +579,7 @@ PacketSocketTag::GetInstanceTypeId (void) const
 uint32_t
 PacketSocketTag::GetSerializedSize (void) const
 {
-  return  1 + m_destAddr.GetSerializedSize();
+  return 1 + m_destAddr.GetSerializedSize ();
 }
 void
 PacketSocketTag::Serialize (TagBuffer i) const
@@ -605,13 +604,12 @@ PacketSocketTag::Print (std::ostream &os) const
  ***************************************************************/
 
 DeviceNameTag::DeviceNameTag ()
-{
-}
+{}
 
 void
 DeviceNameTag::SetDeviceName (std::string n)
 {
-  if ( n.substr(0,5) == "ns3::" )
+  if ( n.substr (0,5) == "ns3::" )
     {
       n = n.substr (5);
     }
@@ -631,7 +629,7 @@ DeviceNameTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DeviceNameTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<DeviceNameTag> ();
   return tid;
 }
@@ -643,22 +641,22 @@ DeviceNameTag::GetInstanceTypeId (void) const
 uint32_t
 DeviceNameTag::GetSerializedSize (void) const
 {
-  uint32_t s = 1 + m_deviceName.size();  // +1 for name length field
+  uint32_t s = 1 + m_deviceName.size ();  // +1 for name length field
   return s;
 }
 void
 DeviceNameTag::Serialize (TagBuffer i) const
 {
-  const char *n = m_deviceName.c_str();
+  const char *n = m_deviceName.c_str ();
   uint8_t l = (uint8_t) m_deviceName.size ();
 
   i.WriteU8 (l);
-  i.Write ( (uint8_t*) n , (uint32_t) l);
+  i.Write ( (uint8_t*) n, (uint32_t) l);
 }
 void
 DeviceNameTag::Deserialize (TagBuffer i)
 {
-  uint8_t l = i.ReadU8();
+  uint8_t l = i.ReadU8 ();
   char buf[256];
 
   i.Read ( (uint8_t* ) buf, (uint32_t) l);

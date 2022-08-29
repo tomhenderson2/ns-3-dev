@@ -39,7 +39,7 @@ ParabolicAntennaModel::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::ParabolicAntennaModel")
     .SetParent<AntennaModel> ()
-    .SetGroupName("Antenna")
+    .SetGroupName ("Antenna")
     .AddConstructor<ParabolicAntennaModel> ()
     .AddAttribute ("Beamwidth",
                    "The 3dB beamwidth (degrees)",
@@ -98,11 +98,11 @@ ParabolicAntennaModel::GetGainDb (Angles a)
   // make sure phi is in (-pi, pi]
   while (phi <= -M_PI)
     {
-      phi += M_PI+M_PI;
+      phi += M_PI + M_PI;
     }
   while (phi > M_PI)
     {
-      phi -= M_PI+M_PI;
+      phi -= M_PI + M_PI;
     }
 
   NS_LOG_LOGIC ("phi = " << phi );

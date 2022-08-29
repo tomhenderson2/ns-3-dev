@@ -80,16 +80,16 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     double rbTxPower = powerTx;
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_6);
-    powerTxMap.insert (std::pair<int,double>(0, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (0, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double>(2, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (2, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB0);
-    powerTxMap.insert (std::pair<int,double>(3, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (3, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double>(5, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (5, rbTxPower));
 
     SpectrumValue spectrumValue_txpowdB30nrb6run1earfcn500 (LteSpectrumValueHelper::GetSpectrumModel (500, 6));
     spectrumValue_txpowdB30nrb6run1earfcn500[0] = 2.325820769916e-07;
@@ -120,13 +120,13 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     double rbTxPower = powerTx;
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double>(2, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (2, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB0);
-    powerTxMap.insert (std::pair<int,double>(3, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (3, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double>(5, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (5, rbTxPower));
 
     SpectrumValue spectrumValue_txpowdB30nrb6run1earfcn500 (LteSpectrumValueHelper::GetSpectrumModel (500, 6));
     spectrumValue_txpowdB30nrb6run1earfcn500[0] = 9.259259259259e-07;
@@ -166,35 +166,35 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     std::map<int, double> powerTxMap;
     double rbTxPower = powerTx;
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double>(0, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (0, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_4dot77);
-    powerTxMap.insert (std::pair<int,double>(1, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (1, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_6);
-    powerTxMap.insert (std::pair<int,double>(2, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (2, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB1);
-    powerTxMap.insert (std::pair<int,double>(3, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (3, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double>(7, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (7, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double>(8, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (8, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double>(9, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (9, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_1dot77);
-    powerTxMap.insert (std::pair<int,double>(11, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (11, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double>(13, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (13, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double>(14, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (14, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB0);
-    powerTxMap.insert (std::pair<int,double>(18, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (18, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double>(19, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (19, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double>(20, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (20, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_4dot77);
-    powerTxMap.insert (std::pair<int,double>(21, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (21, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB3);
-    powerTxMap.insert (std::pair<int,double>(24, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (24, rbTxPower));
 
 
     SpectrumValue spectrumValue_txpowdB30nrb25run1earfcn500 (LteSpectrumValueHelper::GetSpectrumModel (500, bw));
@@ -255,25 +255,25 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     std::map<int, double> powerTxMap;
     double rbTxPower = powerTx;
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double>(0, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (0, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_6);
-    powerTxMap.insert (std::pair<int,double>(2, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (2, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB1);
-    powerTxMap.insert (std::pair<int,double>(3, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (3, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double>(7, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (7, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double>(8, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (8, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double>(13, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (13, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double>(14, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (14, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB0);
-    powerTxMap.insert (std::pair<int,double>(18, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (18, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double>(19, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (19, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB3);
-    powerTxMap.insert (std::pair<int,double>(24, rbTxPower));
+    powerTxMap.insert (std::pair<int,double> (24, rbTxPower));
 
 
     SpectrumValue spectrumValue_txpowdB30nrb25run1earfcn500 (LteSpectrumValueHelper::GetSpectrumModel (500, bw));
@@ -367,8 +367,7 @@ LteDownlinkPowerControlSpectrumValueTestCase::LteDownlinkPowerControlSpectrumVal
 }
 
 LteDownlinkPowerControlSpectrumValueTestCase::~LteDownlinkPowerControlSpectrumValueTestCase ()
-{
-}
+{}
 
 void
 LteDownlinkPowerControlSpectrumValueTestCase::DoRun (void)
@@ -389,8 +388,7 @@ LteDownlinkPowerControlTestCase::LteDownlinkPowerControlTestCase (bool changePow
 }
 
 LteDownlinkPowerControlTestCase::~LteDownlinkPowerControlTestCase ()
-{
-}
+{}
 
 void
 LteDownlinkPowerControlTestCase::DoRun (void)
@@ -429,7 +427,7 @@ LteDownlinkPowerControlTestCase::DoRun (void)
 
   PointerValue tmp;
   enbDevs.Get (0)->GetAttribute ("LteFfrAlgorithm", tmp);
-  Ptr<LteFfrSimple> simpleFfrAlgorithm = DynamicCast<LteFfrSimple>(tmp.GetObject ());
+  Ptr<LteFfrSimple> simpleFfrAlgorithm = DynamicCast<LteFfrSimple> (tmp.GetObject ());
   simpleFfrAlgorithm->ChangePdschConfigDedicated (m_changePdschConfigDedicated);
   simpleFfrAlgorithm->SetPdschConfigDedicated (m_pdschConfigDedicated);
 
@@ -458,7 +456,7 @@ LteDownlinkPowerControlTestCase::DoRun (void)
 
   double dataPower = 10.0 * std::log10 (dlDataPowerReceivedCatcher.GetValue ()->operator[] (0));
   double ctrlPower = 10.0 * std::log10 (dlCtrlPowerReceivedCatcher.GetValue ()->operator[] (0));
-  double powerDiff = (-1.0)*ctrlPower + dataPower;
+  double powerDiff = (-1.0) * ctrlPower + dataPower;
 
   NS_LOG_DEBUG ("DataPower: " << dataPower);
   NS_LOG_DEBUG ("CtrlPower: " << ctrlPower);
@@ -499,13 +497,10 @@ LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::LteDownlinkPowerCon
     m_changePdschConfigDedicatedTriggered (false),
     m_connectionReconfigurationUeReceived (false),
     m_connectionReconfigurationEnbCompleted (false)
-{
-
-}
+{}
 
 LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::~LteDownlinkPowerControlRrcConnectionReconfigurationTestCase ()
-{
-}
+{}
 
 void
 LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::ConnectionReconfigurationEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
@@ -571,7 +566,7 @@ LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::DoRun (void)
 
   PointerValue tmp;
   enbDevs.Get (0)->GetAttribute ("LteFfrAlgorithm", tmp);
-  Ptr<LteFfrSimple> simpleFfrAlgorithm = DynamicCast<LteFfrSimple>(tmp.GetObject ());
+  Ptr<LteFfrSimple> simpleFfrAlgorithm = DynamicCast<LteFfrSimple> (tmp.GetObject ());
   LteRrcSap::PdschConfigDedicated pdschConfigDedicated;
   pdschConfigDedicated.pa = LteRrcSap::PdschConfigDedicated::dB_6;
   simpleFfrAlgorithm->ChangePdschConfigDedicated (true);

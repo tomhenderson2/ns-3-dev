@@ -30,8 +30,7 @@ Ipv6PacketInfoTag::Ipv6PacketInfoTag ()
     m_ifindex (0),
     m_hoplimit (0),
     m_tclass (0)
-{
-}
+{}
 
 void
 Ipv6PacketInfoTag::SetAddress (Ipv6Address addr)

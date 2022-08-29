@@ -86,14 +86,14 @@ main (int argc, char *argv[])
       Ipv4AddressHelper ipv4;
       ipv4.SetBase ("10.1.1.0", "255.255.255.0");
       Ipv4InterfaceContainer i = ipv4.Assign (d);
-      serverAddress = Address(i.GetAddress (1));
+      serverAddress = Address (i.GetAddress (1));
     }
   else
     {
       Ipv6AddressHelper ipv6;
       ipv6.SetBase ("2001:0000:f00d:cafe::", Ipv6Prefix (64));
       Ipv6InterfaceContainer i6 = ipv6.Assign (d);
-      serverAddress = Address(i6.GetAddress (1,1));
+      serverAddress = Address (i6.GetAddress (1,1));
     }
 
   NS_LOG_INFO ("Create Applications.");

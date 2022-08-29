@@ -75,9 +75,15 @@ std::ofstream g_timeSeries;
 void
 PrintPosition (Ptr<Node> node)
 {
-  if (!node) return;
+  if (!node)
+    {
+      return;
+    }
   Ptr<MobilityModel> model = node->GetObject<MobilityModel> ();
-  if (!model) return;
+  if (!model)
+    {
+      return;
+    }
   NS_LOG_LOGIC ("Node: " << node->GetId () << " Position: " << model->GetPosition ());
   g_timeSeries << Simulator::Now ().GetSeconds () << " " << node->GetId () << " " << model->GetPosition () << std::endl;
 
@@ -221,8 +227,8 @@ main (int argc, char *argv[])
       // are using the WaypointMobilityModel, which requires us to add
       // waypoints directly on the object, we will just pass in the pointer.
       group.SetReferenceMobilityModel ("ns3::RandomWalk2dOutdoorMobilityModel",
-        "Bounds", RectangleValue (Rectangle (0, 100, 0, 50)),
-        "Tolerance", DoubleValue (2));
+                                       "Bounds", RectangleValue (Rectangle (0, 100, 0, 50)),
+                                       "Tolerance", DoubleValue (2));
       Ptr<ListPositionAllocator> listPosition = CreateObject<ListPositionAllocator> ();
       listPosition->Add (Vector (10, 10, 0));
       group.SetReferencePositionAllocator (listPosition);

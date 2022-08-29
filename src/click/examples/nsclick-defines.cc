@@ -54,7 +54,7 @@ main (int argc, char *argv[])
   ClickInternetStackHelper clickinternet;
   clickinternet.SetClickFile (n, clickConfigFolder + "/nsclick-defines.click");
   clickinternet.SetRoutingTableElement (n, "rt");
-  clickinternet.SetDefines(n, defines);
+  clickinternet.SetDefines (n, defines);
   clickinternet.Install (n);
 
 //

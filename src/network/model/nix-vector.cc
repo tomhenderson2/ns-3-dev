@@ -48,8 +48,7 @@ NixVector::NixVector (const NixVector &o)
     m_used (o.m_used),
     m_totalBitSize (o.m_totalBitSize),
     m_epoch (o.m_epoch)
-{
-}
+{}
 
 NixVector &
 NixVector::operator = (const NixVector &o)
@@ -156,7 +155,7 @@ NixVector::ExtractNeighborIndex (uint32_t numberOfBits)
   if (numberOfBits > totalRemainingBits)
     {
       NS_FATAL_ERROR ("You've tried to extract too many bits of the Nix-vector, " << this << ". NumberBits: "
-                      << numberOfBits << " Remaining: " << totalRemainingBits);
+                                                                                  << numberOfBits << " Remaining: " << totalRemainingBits);
     }
 
   if (numberOfBits <= 0)
@@ -168,18 +167,18 @@ NixVector::ExtractNeighborIndex (uint32_t numberOfBits)
   // vector we need to extract which depends
   // on the number of used bits and the total
   // number of bits
-  vectorIndex = ((totalRemainingBits-1) / 32);
+  vectorIndex = ((totalRemainingBits - 1) / 32);
 
   // Next, determine if this extraction will
   // span multiple vector entries
   if (vectorIndex > 0) // we could span more than one
     {
-      if ((numberOfBits-1) > ((totalRemainingBits-1) % 32)) // we do span more than one
+      if ((numberOfBits - 1) > ((totalRemainingBits - 1) % 32)) // we do span more than one
         {
           extractedBits = m_nixVector.at (vectorIndex) << (32 - (totalRemainingBits % 32));
           extractedBits = extractedBits >> ((32 - (totalRemainingBits % 32))
                                             - (numberOfBits - (totalRemainingBits % 32)));
-          extractedBits |= (m_nixVector.at (vectorIndex-1)
+          extractedBits |= (m_nixVector.at (vectorIndex - 1)
                             >> (32 - (numberOfBits - (totalRemainingBits % 32))));
           m_used += numberOfBits;
           return extractedBits;
@@ -259,8 +258,8 @@ NixVector::Deserialize (const uint32_t* buffer, uint32_t size)
       nixVectorLenth += (m_totalBitSize % 32) ? 1 : 0;
 
       NS_ASSERT_MSG (size >= 16 + nixVectorLenth, "NixVector serialized length should have been "
-                                                      << 16 + nixVectorLenth
-                                                      << " but buffer is shorter");
+                     << 16 + nixVectorLenth
+                     << " but buffer is shorter");
       if (size < 16 + nixVectorLenth * 4)
         {
           // return zero if an entire nix-vector was
@@ -352,7 +351,7 @@ void
 NixVector::PrintDec2BinNix (uint32_t decimalNum, uint32_t bitCount, std::ostream &os) const
 {
   NS_LOG_FUNCTION (this << decimalNum << bitCount << &os);
-  if(decimalNum == 0)
+  if (decimalNum == 0)
     {
       for (; bitCount > 0; bitCount--)
         {
@@ -360,7 +359,7 @@ NixVector::PrintDec2BinNix (uint32_t decimalNum, uint32_t bitCount, std::ostream
         }
       return;
     }
-  if(decimalNum == 1)
+  if (decimalNum == 1)
     {
       for (; bitCount > 1; bitCount--)
         {
@@ -370,7 +369,7 @@ NixVector::PrintDec2BinNix (uint32_t decimalNum, uint32_t bitCount, std::ostream
     }
   else
     {
-      PrintDec2BinNix (decimalNum / 2,bitCount-1, os);
+      PrintDec2BinNix (decimalNum / 2,bitCount - 1, os);
       os << decimalNum % 2;
     }
 }

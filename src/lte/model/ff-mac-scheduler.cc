@@ -32,7 +32,7 @@ NS_OBJECT_ENSURE_REGISTERED (FfMacScheduler);
 
 
 FfMacScheduler::FfMacScheduler ()
-: m_ulCqiFilter (SRS_UL_CQI)
+  : m_ulCqiFilter (SRS_UL_CQI)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -54,14 +54,14 @@ FfMacScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FfMacScheduler")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddAttribute ("UlCqiFilter",
                    "The filter to apply on UL CQIs received",
                    EnumValue (FfMacScheduler::SRS_UL_CQI),
                    MakeEnumAccessor (&FfMacScheduler::m_ulCqiFilter),
                    MakeEnumChecker (FfMacScheduler::SRS_UL_CQI, "SRS_UL_CQI",
                                     FfMacScheduler::PUSCH_UL_CQI, "PUSCH_UL_CQI"))
-    ;
+  ;
   return tid;
 }
 

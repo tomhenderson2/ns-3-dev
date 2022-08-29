@@ -216,7 +216,7 @@ public:
   /**
    * \returns pointer to head of tag list
    */
-  const struct PacketTagList::TagData *Head (void) const;
+  const struct PacketTagList::TagData * Head (void) const;
   /**
    * Returns number of bytes required for packet serialization.
    *
@@ -264,9 +264,8 @@ private:
    *          pointing to \pname{cur}.
    * \returns True if operation successful, false otherwise
    */
-  typedef bool (PacketTagList::*COWWriter)
-    (Tag       & tag, bool         preMerge,
-    struct TagData * cur, struct TagData ** prevNext);
+  typedef bool (PacketTagList::*COWWriter)(Tag       & tag, bool         preMerge,
+                                           struct TagData * cur, struct TagData ** prevNext);
   /**
    * Traverse the list implementing copy-on-write, using \pname{Writer}.
    *
@@ -318,8 +317,7 @@ namespace ns3 {
 
 PacketTagList::PacketTagList ()
   : m_next ()
-{
-}
+{}
 
 PacketTagList::PacketTagList (PacketTagList const &o)
   : m_next (o.m_next)

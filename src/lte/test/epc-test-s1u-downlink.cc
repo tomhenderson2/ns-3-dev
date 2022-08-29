@@ -72,8 +72,7 @@ struct UeDlTestData
 UeDlTestData::UeDlTestData (uint32_t n, uint32_t s)
   : numPkts (n),
     pktSize (s)
-{
-}
+{}
 
 /**
  * \ingroup lte-test
@@ -116,12 +115,10 @@ private:
 EpcS1uDlTestCase::EpcS1uDlTestCase (std::string name, std::vector<EnbDlTestData> v)
   : TestCase (name),
     m_enbDlTestData (v)
-{
-}
+{}
 
 EpcS1uDlTestCase::~EpcS1uDlTestCase ()
-{
-}
+{}
 void
 EpcS1uDlTestCase::DoRun ()
 {

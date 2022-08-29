@@ -80,8 +80,8 @@ ErrorChannel::SetDuplicateMode (bool mode)
 
 void
 ErrorChannel::Send (Ptr<Packet> p, uint16_t protocol,
-                          Mac48Address to, Mac48Address from,
-                          Ptr<SimpleNetDevice> sender)
+                    Mac48Address to, Mac48Address from,
+                    Ptr<SimpleNetDevice> sender)
 {
   NS_LOG_FUNCTION (p << protocol << to << from << sender);
   for (std::vector<Ptr<SimpleNetDevice> >::const_iterator i = m_devices.begin (); i != m_devices.end (); ++i)

@@ -93,83 +93,83 @@ ServiceFlow::ServiceFlow (Tlv tlv)
     {
       switch ((*iter)->GetType ())
         {
-        case SfVectorTlvValue::SFID:
-          {
-            m_sfid = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::CID:
-          {
-            uint16_t cid = ((U16TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            m_connection = CreateObject<WimaxConnection> (cid, Cid::TRANSPORT);
-            break;
-          }
-        case SfVectorTlvValue::QoS_Parameter_Set_Type:
-          {
-            m_qosParamSetType = ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Traffic_Priority:
-          {
-            m_trafficPriority = ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Maximum_Sustained_Traffic_Rate:
-          {
-            m_maxSustainedTrafficRate = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Maximum_Traffic_Burst:
-          {
-            m_maxTrafficBurst = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Minimum_Reserved_Traffic_Rate:
-          {
-            m_minReservedTrafficRate = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Minimum_Tolerable_Traffic_Rate:
-          {
-            m_minTolerableTrafficRate = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Service_Flow_Scheduling_Type:
-          {
-            m_schedulingType = (ServiceFlow::SchedulingType)((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Request_Transmission_Policy:
-          {
-            m_requestTransmissionPolicy = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Tolerated_Jitter:
-          {
-            m_toleratedJitter = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Maximum_Latency:
-          {
-            m_maximumLatency = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::Fixed_length_versus_Variable_length_SDU_Indicator:
-          {
-            m_fixedversusVariableSduIndicator = ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case SfVectorTlvValue::CS_Specification:
-          {
-            m_csSpecification = (enum CsSpecification)(((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ());
-            break;
-          }
+          case SfVectorTlvValue::SFID:
+            {
+              m_sfid = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::CID:
+            {
+              uint16_t cid = ((U16TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              m_connection = CreateObject<WimaxConnection> (cid, Cid::TRANSPORT);
+              break;
+            }
+          case SfVectorTlvValue::QoS_Parameter_Set_Type:
+            {
+              m_qosParamSetType = ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Traffic_Priority:
+            {
+              m_trafficPriority = ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Maximum_Sustained_Traffic_Rate:
+            {
+              m_maxSustainedTrafficRate = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Maximum_Traffic_Burst:
+            {
+              m_maxTrafficBurst = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Minimum_Reserved_Traffic_Rate:
+            {
+              m_minReservedTrafficRate = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Minimum_Tolerable_Traffic_Rate:
+            {
+              m_minTolerableTrafficRate = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Service_Flow_Scheduling_Type:
+            {
+              m_schedulingType = (ServiceFlow::SchedulingType)((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Request_Transmission_Policy:
+            {
+              m_requestTransmissionPolicy = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Tolerated_Jitter:
+            {
+              m_toleratedJitter = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Maximum_Latency:
+            {
+              m_maximumLatency = ((U32TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::Fixed_length_versus_Variable_length_SDU_Indicator:
+            {
+              m_fixedversusVariableSduIndicator = ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case SfVectorTlvValue::CS_Specification:
+            {
+              m_csSpecification = (enum CsSpecification)(((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ());
+              break;
+            }
 
-        case SfVectorTlvValue::IPV4_CS_Parameters:
-          {
-            m_convergenceSublayerParam = CsParameters (*(*iter));
-            break;
-          }
+          case SfVectorTlvValue::IPV4_CS_Parameters:
+            {
+              m_convergenceSublayerParam = CsParameters (*(*iter));
+              break;
+            }
 
         }
     }
@@ -311,8 +311,7 @@ ServiceFlow::CleanUpQueue (void)
 
 void
 ServiceFlow::PrintQoSParameters (void) const
-{
-}
+{}
 // ==============================================================================
 
 
@@ -782,20 +781,20 @@ ServiceFlow::GetSchedulingTypeStr (void) const
 {
   switch (m_schedulingType)
     {
-    case SF_TYPE_UGS:
-      return (char*) "UGS";
-      break;
-    case SF_TYPE_RTPS:
-      return (char*) "rtPS";
-      break;
-    case SF_TYPE_NRTPS:
-      return (char*) "nrtPS";
-      break;
-    case SF_TYPE_BE:
-      return (char*) "BE";
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid scheduling type");
+      case SF_TYPE_UGS:
+        return (char*) "UGS";
+        break;
+      case SF_TYPE_RTPS:
+        return (char*) "rtPS";
+        break;
+      case SF_TYPE_NRTPS:
+        return (char*) "nrtPS";
+        break;
+      case SF_TYPE_BE:
+        return (char*) "BE";
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid scheduling type");
     }
   return 0;
 }

@@ -77,8 +77,7 @@ private:
 
 UeMemberLteUeCmacSapProvider::UeMemberLteUeCmacSapProvider (LteUeMac* mac)
   : m_mac (mac)
-{
-}
+{}
 
 void
 UeMemberLteUeCmacSapProvider::ConfigureRach (RachConfig rc)
@@ -86,23 +85,23 @@ UeMemberLteUeCmacSapProvider::ConfigureRach (RachConfig rc)
   m_mac->DoConfigureRach (rc);
 }
 
-  void
+void
 UeMemberLteUeCmacSapProvider::StartContentionBasedRandomAccessProcedure ()
 {
   m_mac->DoStartContentionBasedRandomAccessProcedure ();
 }
 
- void
+void
 UeMemberLteUeCmacSapProvider::StartNonContentionBasedRandomAccessProcedure (uint16_t rnti, uint8_t preambleId, uint8_t prachMask)
 {
   m_mac->DoStartNonContentionBasedRandomAccessProcedure (rnti, preambleId, prachMask);
 }
 
- void
- UeMemberLteUeCmacSapProvider::SetRnti (uint16_t rnti)
- {
-   m_mac->DoSetRnti (rnti);
- }
+void
+UeMemberLteUeCmacSapProvider::SetRnti (uint16_t rnti)
+{
+  m_mac->DoSetRnti (rnti);
+}
 
 void
 UeMemberLteUeCmacSapProvider::AddLc (uint8_t lcId, LogicalChannelConfig lcConfig, LteMacSapUser* msu)
@@ -129,10 +128,10 @@ UeMemberLteUeCmacSapProvider::NotifyConnectionSuccessful ()
 }
 
 void
- UeMemberLteUeCmacSapProvider::SetImsi (uint64_t imsi)
- {
-   m_mac->DoSetImsi (imsi);
- }
+UeMemberLteUeCmacSapProvider::SetImsi (uint64_t imsi)
+{
+  m_mac->DoSetImsi (imsi);
+}
 
 
 /// UeMemberLteMacSapProvider class
@@ -157,8 +156,7 @@ private:
 
 UeMemberLteMacSapProvider::UeMemberLteMacSapProvider (LteUeMac* mac)
   : m_mac (mac)
-{
-}
+{}
 
 void
 UeMemberLteMacSapProvider::TransmitPdu (TransmitPduParameters params)
@@ -198,9 +196,7 @@ private:
 };
 
 UeMemberLteUePhySapUser::UeMemberLteUePhySapUser (LteUeMac* mac) : m_mac (mac)
-{
-
-}
+{}
 
 void
 UeMemberLteUePhySapUser::ReceivePhyPdu (Ptr<Packet> p)
@@ -234,14 +230,14 @@ LteUeMac::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteUeMac")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteUeMac> ()
     .AddTraceSource ("RaResponseTimeout",
                      "trace fired upon RA response timeout",
                      MakeTraceSourceAccessor (&LteUeMac::m_raResponseTimeoutTrace),
                      "ns3::LteUeMac::RaResponseTimeoutTracedCallback")
 
-    ;
+  ;
   return tid;
 }
 
@@ -450,8 +446,8 @@ LteUeMac::SendRaPreamble (bool contention)
 void
 LteUeMac::StartWaitingForRaResponse ()
 {
-   NS_LOG_FUNCTION (this);
-   m_waitingForRaResponse = true;
+  NS_LOG_FUNCTION (this);
+  m_waitingForRaResponse = true;
 }
 
 void
@@ -591,7 +587,7 @@ LteUeMac::DoRemoveLc (uint8_t lcId)
   NS_LOG_FUNCTION (this << " lcId" << lcId);
   NS_ASSERT_MSG (m_lcInfoMap.find (lcId) != m_lcInfoMap.end (), "could not find LCID " << lcId);
   m_lcInfoMap.erase (lcId);
-  m_ulBsrReceived.erase(lcId); //empty BSR buffer for this lcId
+  m_ulBsrReceived.erase (lcId); //empty BSR buffer for this lcId
 }
 
 void

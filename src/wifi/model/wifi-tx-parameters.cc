@@ -33,8 +33,7 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("WifiTxParameters");
 
 WifiTxParameters::WifiTxParameters ()
-{
-}
+{}
 
 WifiTxParameters::WifiTxParameters (const WifiTxParameters& txParams)
 {
@@ -106,7 +105,7 @@ WifiTxParameters::AddMpdu (Ptr<const WifiMacQueueItem> mpdu)
   if (infoIt == m_info.end ())
     {
       // this is an MPDU starting a new PSDU
-      std::map<uint8_t, std::set<uint16_t>> seqNumbers;
+      std::map<uint8_t, std::set<uint16_t> > seqNumbers;
       if (hdr.IsQosData ())
         {
           seqNumbers[hdr.GetQosTid ()] = {hdr.GetSequenceNumber ()};

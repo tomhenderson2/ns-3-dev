@@ -43,19 +43,17 @@ TypeId BandwidthManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BandwidthManager")
     .SetParent<Object> ()
-    .SetGroupName("Wimax");
+    .SetGroupName ("Wimax");
   return tid;
 }
 
 BandwidthManager::BandwidthManager (Ptr<WimaxNetDevice> device)
   : m_device (device),
     m_nrBwReqsSent (0)
-{
-}
+{}
 
 BandwidthManager::~BandwidthManager (void)
-{
-}
+{}
 
 void
 BandwidthManager::DoDispose (void)
@@ -80,44 +78,44 @@ BandwidthManager::CalculateAllocationSize (const SSRecord *ssRecord, const Servi
 
   switch (serviceFlow->GetSchedulingType ())
     {
-    case ServiceFlow::SF_TYPE_UGS:
-      {
-        if ((currentTime - serviceFlow->GetRecord ()->GetGrantTimeStamp ()).GetMilliSeconds ()
-            >= serviceFlow->GetUnsolicitedGrantInterval ())
-          {
-            allocationSize = serviceFlow->GetRecord ()->GetGrantSize ();
-            serviceFlow->GetRecord ()->SetGrantTimeStamp (currentTime);
-          }
-      }
-      break;
-    case ServiceFlow::SF_TYPE_RTPS:
-      {
-        if ((currentTime - serviceFlow->GetRecord ()->GetGrantTimeStamp ()).GetMilliSeconds ()
-            >= serviceFlow->GetUnsolicitedPollingInterval ())
-          {
-            allocationSize = bs->GetBwReqOppSize ();
-            serviceFlow->GetRecord ()->SetGrantTimeStamp (currentTime);
-          }
-      }
-      break;
-    case ServiceFlow::SF_TYPE_NRTPS:
-      {
-        /* nrtPS shall be serviced only if sufficient bandwidth is available after servicing
-         UGS and rtPS scheduling types, hence no specific service interval is used */
+      case ServiceFlow::SF_TYPE_UGS:
+        {
+          if ((currentTime - serviceFlow->GetRecord ()->GetGrantTimeStamp ()).GetMilliSeconds ()
+              >= serviceFlow->GetUnsolicitedGrantInterval ())
+            {
+              allocationSize = serviceFlow->GetRecord ()->GetGrantSize ();
+              serviceFlow->GetRecord ()->SetGrantTimeStamp (currentTime);
+            }
+        }
+        break;
+      case ServiceFlow::SF_TYPE_RTPS:
+        {
+          if ((currentTime - serviceFlow->GetRecord ()->GetGrantTimeStamp ()).GetMilliSeconds ()
+              >= serviceFlow->GetUnsolicitedPollingInterval ())
+            {
+              allocationSize = bs->GetBwReqOppSize ();
+              serviceFlow->GetRecord ()->SetGrantTimeStamp (currentTime);
+            }
+        }
+        break;
+      case ServiceFlow::SF_TYPE_NRTPS:
+        {
+          /* nrtPS shall be serviced only if sufficient bandwidth is available after servicing
+           UGS and rtPS scheduling types, hence no specific service interval is used */
 
-        allocationSize = bs->GetBwReqOppSize ();
-      }
-      break;
-    case ServiceFlow::SF_TYPE_BE:
-      {
-        /* BE shall be serviced only if sufficient bandwidth is available after servicing
-         the rest of three scheduling types, hence no specific service interval is used */
+          allocationSize = bs->GetBwReqOppSize ();
+        }
+        break;
+      case ServiceFlow::SF_TYPE_BE:
+        {
+          /* BE shall be serviced only if sufficient bandwidth is available after servicing
+           the rest of three scheduling types, hence no specific service interval is used */
 
-        allocationSize = bs->GetBwReqOppSize ();
-      }
-      break;
-    default:
-      NS_FATAL_ERROR ("Invalid scheduling type");
+          allocationSize = bs->GetBwReqOppSize ();
+        }
+        break;
+      default:
+        NS_FATAL_ERROR ("Invalid scheduling type");
     }
 
   return allocationSize;

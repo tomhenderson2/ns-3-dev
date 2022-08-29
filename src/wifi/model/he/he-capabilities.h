@@ -220,7 +220,6 @@ public:
    */
   uint32_t GetMaxAmpduLength (void) const;
 
-
 private:
   // MAC Capabilities Info fields
   // IEEE 802.11ax-2021 9.4.2.248.2 HE MAC Capabilities Information field

@@ -47,7 +47,7 @@ class AttributeChecker;
  * @tparam A AttributeValue type to be contained.
  * @tparam C Possibly templated container class returned by Get.
  */
-template <class A, template<class...> class C=std::list>
+template <class A, template<class...> class C = std::list>
 class AttributeContainerValue : public AttributeValue
 {
 public:
@@ -226,7 +226,7 @@ MakeAttributeContainerChecker (const AttributeContainerValue<A, C> &value);
  * \param[in] itemchecker AttributeChecker used for each item in the container.
  * \return AttributeContainerChecker.
  */
-template <class A, template <class...> class C=std::list>
+template <class A, template <class...> class C = std::list>
 Ptr<const AttributeChecker>
 MakeAttributeContainerChecker (Ptr<const AttributeChecker> itemchecker);
 
@@ -236,7 +236,7 @@ MakeAttributeContainerChecker (Ptr<const AttributeChecker> itemchecker);
  * @tparam C Container type returned by Get.
  * \return AttributeContainerChecker.
  */
-template <class A, template <class...> class C=std::list>
+template <class A, template <class...> class C = std::list>
 Ptr<AttributeChecker> MakeAttributeContainerChecker (void);
 
 /**
@@ -249,7 +249,7 @@ Ptr<AttributeChecker> MakeAttributeContainerChecker (void);
  *            or the get or set method.
  * \return AttributeContainerAccessor.
  */
-template <typename A, template <typename...> class C=std::list, typename T1>
+template <typename A, template <typename...> class C = std::list, typename T1>
 Ptr<const AttributeAccessor> MakeAttributeContainerAccessor (T1 a1);
 
 /**
@@ -265,7 +265,7 @@ Ptr<const AttributeAccessor> MakeAttributeContainerAccessor (T1 a1);
  *            or the get or set method.
  * \return AttributeContainerAccessor.
  */
-template <typename A, template <typename...> class C=std::list, typename T1, typename T2>
+template <typename A, template <typename...> class C = std::list, typename T1, typename T2>
 Ptr<const AttributeAccessor> MakeAttributeContainerAccessor (T1 a1, T2 a2);
 
 } // namespace ns3
@@ -370,17 +370,13 @@ MakeAttributeContainerChecker (void)
 template <class A, template <class...> class C>
 AttributeContainerValue<A, C>::AttributeContainerValue (char sep)
   : m_sep (sep)
-{
-
-}
+{}
 
 template <class A, template <class...> class C>
 template <class CONTAINER>
 AttributeContainerValue<A, C>::AttributeContainerValue (const CONTAINER &c)
   : AttributeContainerValue<A, C> (c.begin (), c.end ())
-{
-
-}
+{}
 
 template <class A, template <class...> class C>
 template <class ITER>
@@ -411,16 +407,25 @@ bool
 AttributeContainerValue<A, C>::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker)
 {
   auto acchecker = DynamicCast<const AttributeContainerChecker> (checker);
-  if (!acchecker) return false;
+  if (!acchecker)
+    {
+      return false;
+    }
 
   std::istringstream iss (value); // copies value
   while (std::getline (iss, value, m_sep))
     {
       auto avalue = acchecker->GetItemChecker ()->CreateValidValue (StringValue (value));
-      if (!avalue) return false;
+      if (!avalue)
+        {
+          return false;
+        }
 
       auto attr = DynamicCast <A> (avalue);
-      if (!attr) return false;
+      if (!attr)
+        {
+          return false;
+        }
 
       // TODO(jared): make insertion more generic?
       m_container.push_back (attr);
@@ -436,7 +441,10 @@ AttributeContainerValue<A, C>::SerializeToString (Ptr<const AttributeChecker> ch
   bool first = true;
   for (auto attr: *this)
     {
-      if (!first) oss << m_sep;
+      if (!first)
+        {
+          oss << m_sep;
+        }
       oss << attr->SerializeToString (checker);
       first = false;
     }
@@ -449,7 +457,9 @@ AttributeContainerValue<A, C>::Get (void) const
 {
   result_type c;
   for (const value_type& a: *this)
-    c.insert (c.end (), a->Get ());
+    {
+      c.insert (c.end (), a->Get ());
+    }
   return c;
 }
 

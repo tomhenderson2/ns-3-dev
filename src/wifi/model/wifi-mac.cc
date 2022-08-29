@@ -588,7 +588,7 @@ WifiMac::ConfigureContentionWindow (uint32_t cwMin, uint32_t cwMax)
     }
 
   //Now we configure the EDCA functions
-  for (auto it = m_edca.begin (); it!= m_edca.end (); ++it)
+  for (auto it = m_edca.begin (); it != m_edca.end (); ++it)
     {
       ConfigureDcf (it->second, cwMin, cwMax, isDsssOnly, it->first);
     }
@@ -609,46 +609,46 @@ WifiMac::ConfigureDcf (Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax,
   /* see IEEE 802.11-2020 Table 9-155 "Default EDCA Parameter Set element parameter values" */
   switch (ac)
     {
-    case AC_VO:
-      cwMinValue = (cwmin + 1) / 4 - 1;
-      cwMaxValue = (cwmin + 1) / 2 - 1;
-      aifsnValue = 2;
-      txopLimitDsss = MicroSeconds (3264);
-      txopLimitNoDsss = MicroSeconds (2080);
-      break;
-    case AC_VI:
-      cwMinValue = (cwmin + 1) / 2 - 1;
-      cwMaxValue = cwmin;
-      aifsnValue = 2;
-      txopLimitDsss = MicroSeconds (6016);
-      txopLimitNoDsss = MicroSeconds (4096);
-      break;
-    case AC_BE:
-      cwMinValue = cwmin;
-      cwMaxValue = cwmax;
-      aifsnValue = 3;
-      txopLimitDsss = MicroSeconds (0);  // TODO should be MicroSeconds (3264)
-      txopLimitNoDsss = MicroSeconds (0);  // TODO should be MicroSeconds (2528)
-      break;
-    case AC_BK:
-      cwMinValue = cwmin;
-      cwMaxValue = cwmax;
-      aifsnValue = 7;
-      txopLimitDsss = MicroSeconds (0);  // TODO should be MicroSeconds (3264)
-      txopLimitNoDsss = MicroSeconds (0);  // TODO should be MicroSeconds (2528)
-      break;
-    case AC_BE_NQOS:
-      cwMinValue = cwmin;
-      cwMaxValue = cwmax;
-      aifsnValue = 2;
-      txopLimitDsss = txopLimitNoDsss = MicroSeconds (0);
-      break;
-    case AC_BEACON:
-      // done by ApWifiMac
-      break;
-    case AC_UNDEF:
-      NS_FATAL_ERROR ("I don't know what to do with this");
-      break;
+      case AC_VO:
+        cwMinValue = (cwmin + 1) / 4 - 1;
+        cwMaxValue = (cwmin + 1) / 2 - 1;
+        aifsnValue = 2;
+        txopLimitDsss = MicroSeconds (3264);
+        txopLimitNoDsss = MicroSeconds (2080);
+        break;
+      case AC_VI:
+        cwMinValue = (cwmin + 1) / 2 - 1;
+        cwMaxValue = cwmin;
+        aifsnValue = 2;
+        txopLimitDsss = MicroSeconds (6016);
+        txopLimitNoDsss = MicroSeconds (4096);
+        break;
+      case AC_BE:
+        cwMinValue = cwmin;
+        cwMaxValue = cwmax;
+        aifsnValue = 3;
+        txopLimitDsss = MicroSeconds (0); // TODO should be MicroSeconds (3264)
+        txopLimitNoDsss = MicroSeconds (0); // TODO should be MicroSeconds (2528)
+        break;
+      case AC_BK:
+        cwMinValue = cwmin;
+        cwMaxValue = cwmax;
+        aifsnValue = 7;
+        txopLimitDsss = MicroSeconds (0); // TODO should be MicroSeconds (3264)
+        txopLimitNoDsss = MicroSeconds (0); // TODO should be MicroSeconds (2528)
+        break;
+      case AC_BE_NQOS:
+        cwMinValue = cwmin;
+        cwMaxValue = cwmax;
+        aifsnValue = 2;
+        txopLimitDsss = txopLimitNoDsss = MicroSeconds (0);
+        break;
+      case AC_BEACON:
+        // done by ApWifiMac
+        break;
+      case AC_UNDEF:
+        NS_FATAL_ERROR ("I don't know what to do with this");
+        break;
     }
 
   std::vector<uint32_t> cwValues (m_links.size ());
@@ -702,7 +702,7 @@ WifiMac::ConfigureStandard (WifiStandard standard)
           m_txop->SetWifiMac (this);
           link->channelAccessManager->Add (m_txop);
         }
-      for (auto it = m_edca.begin (); it!= m_edca.end (); ++it)
+      for (auto it = m_edca.begin (); it != m_edca.end (); ++it)
         {
           it->second->SetWifiMac (this);
           link->channelAccessManager->Add (it->second);
@@ -797,7 +797,7 @@ WifiMac::SetWifiRemoteStationManager (const Ptr<WifiRemoteStationManager> statio
 }
 
 void
-WifiMac::SetWifiRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager>>& stationManagers)
+WifiMac::SetWifiRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager> >& stationManagers)
 {
   NS_LOG_FUNCTION (this);
 
@@ -859,7 +859,7 @@ WifiMac::GetLinkIdByAddress (const Mac48Address& address) const
 }
 
 void
-WifiMac::SetWifiPhys (const std::vector<Ptr<WifiPhy>>& phys)
+WifiMac::SetWifiPhys (const std::vector<Ptr<WifiPhy> >& phys)
 {
   NS_LOG_FUNCTION (this);
   ResetWifiPhys ();
@@ -1070,82 +1070,82 @@ WifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
 
       switch (actionHdr.GetCategory ())
         {
-        case WifiActionHeader::BLOCK_ACK:
+          case WifiActionHeader::BLOCK_ACK:
 
-          switch (actionHdr.GetAction ().blockAck)
-            {
-            case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
+            switch (actionHdr.GetAction ().blockAck)
               {
-                MgtAddBaRequestHeader reqHdr;
-                packet->RemoveHeader (reqHdr);
-
-                //We've received an ADDBA Request. Our policy here is
-                //to automatically accept it, so we get the ADDBA
-                //Response on it's way immediately.
-                NS_ASSERT (link.feManager);
-                auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
-                if (htFem)
+                case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
                   {
-                    htFem->SendAddBaResponse (&reqHdr, from);
-                  }
-                //This frame is now completely dealt with, so we're done.
-                return;
-              }
-            case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
-              {
-                MgtAddBaResponseHeader respHdr;
-                packet->RemoveHeader (respHdr);
+                    MgtAddBaRequestHeader reqHdr;
+                    packet->RemoveHeader (reqHdr);
 
-                //We've received an ADDBA Response. We assume that it
-                //indicates success after an ADDBA Request we have
-                //sent (we could, in principle, check this, but it
-                //seems a waste given the level of the current model)
-                //and act by locally establishing the agreement on
-                //the appropriate queue.
-                GetQosTxop (respHdr.GetTid ())->GotAddBaResponse (&respHdr, from);
-                auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
-                if (htFem)
-                  {
-                    GetQosTxop (respHdr.GetTid ())->GetBaManager ()->SetBlockAckInactivityCallback (MakeCallback (&HtFrameExchangeManager::SendDelbaFrame, htFem));
-                  }
-                //This frame is now completely dealt with, so we're done.
-                return;
-              }
-            case WifiActionHeader::BLOCK_ACK_DELBA:
-              {
-                MgtDelBaHeader delBaHdr;
-                packet->RemoveHeader (delBaHdr);
-
-                if (delBaHdr.IsByOriginator ())
-                  {
-                    //This DELBA frame was sent by the originator, so
-                    //this means that an ingoing established
-                    //agreement exists in HtFrameExchangeManager and we need to
-                    //destroy it.
+                    //We've received an ADDBA Request. Our policy here is
+                    //to automatically accept it, so we get the ADDBA
+                    //Response on it's way immediately.
                     NS_ASSERT (link.feManager);
                     auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
                     if (htFem)
                       {
-                        htFem->DestroyBlockAckAgreement (from, delBaHdr.GetTid ());
+                        htFem->SendAddBaResponse (&reqHdr, from);
                       }
+                    //This frame is now completely dealt with, so we're done.
+                    return;
                   }
-                else
+                case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
                   {
-                    //We must have been the originator. We need to
-                    //tell the correct queue that the agreement has
-                    //been torn down
-                    GetQosTxop (delBaHdr.GetTid ())->GotDelBaFrame (&delBaHdr, from);
+                    MgtAddBaResponseHeader respHdr;
+                    packet->RemoveHeader (respHdr);
+
+                    //We've received an ADDBA Response. We assume that it
+                    //indicates success after an ADDBA Request we have
+                    //sent (we could, in principle, check this, but it
+                    //seems a waste given the level of the current model)
+                    //and act by locally establishing the agreement on
+                    //the appropriate queue.
+                    GetQosTxop (respHdr.GetTid ())->GotAddBaResponse (&respHdr, from);
+                    auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
+                    if (htFem)
+                      {
+                        GetQosTxop (respHdr.GetTid ())->GetBaManager ()->SetBlockAckInactivityCallback (MakeCallback (&HtFrameExchangeManager::SendDelbaFrame, htFem));
+                      }
+                    //This frame is now completely dealt with, so we're done.
+                    return;
                   }
-                //This frame is now completely dealt with, so we're done.
-                return;
+                case WifiActionHeader::BLOCK_ACK_DELBA:
+                  {
+                    MgtDelBaHeader delBaHdr;
+                    packet->RemoveHeader (delBaHdr);
+
+                    if (delBaHdr.IsByOriginator ())
+                      {
+                        //This DELBA frame was sent by the originator, so
+                        //this means that an ingoing established
+                        //agreement exists in HtFrameExchangeManager and we need to
+                        //destroy it.
+                        NS_ASSERT (link.feManager);
+                        auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
+                        if (htFem)
+                          {
+                            htFem->DestroyBlockAckAgreement (from, delBaHdr.GetTid ());
+                          }
+                      }
+                    else
+                      {
+                        //We must have been the originator. We need to
+                        //tell the correct queue that the agreement has
+                        //been torn down
+                        GetQosTxop (delBaHdr.GetTid ())->GotDelBaFrame (&delBaHdr, from);
+                      }
+                    //This frame is now completely dealt with, so we're done.
+                    return;
+                  }
+                default:
+                  NS_FATAL_ERROR ("Unsupported Action field in Block Ack Action frame");
+                  return;
               }
-            default:
-              NS_FATAL_ERROR ("Unsupported Action field in Block Ack Action frame");
-              return;
-            }
-        default:
-          NS_FATAL_ERROR ("Unsupported Action frame received");
-          return;
+          default:
+            NS_FATAL_ERROR ("Unsupported Action frame received");
+            return;
         }
     }
   NS_FATAL_ERROR ("Don't know how to handle frame (type=" << hdr->GetType ());

@@ -89,7 +89,7 @@ Ipv4Route::GetOutputDevice (void) const
 
 std::ostream& operator<< (std::ostream& os, Ipv4Route const& route)
 {
-  os << "source=" << route.GetSource () << " dest="<< route.GetDestination () <<" gw=" << route.GetGateway ();
+  os << "source=" << route.GetSource () << " dest=" << route.GetDestination () << " gw=" << route.GetGateway ();
   return os;
 }
 

@@ -177,9 +177,9 @@ TableBasedErrorRateModel::DoGetChunkSuccessRate (WifiMode mode, const WifiTxVect
   auto errorTable = (ldpc ? AwgnErrorTableLdpc1458 : (size < m_threshold ? AwgnErrorTableBcc32 : AwgnErrorTableBcc1458));
   const auto& itVector = errorTable[mcs];
   auto itTable = std::find_if (itVector.cbegin (), itVector.cend (),
-      [&roundedSnr](const std::pair<double, double>& element) {
-          return element.first == roundedSnr;
-      });
+                               [&roundedSnr](const std::pair<double, double>& element) {
+      return element.first == roundedSnr;
+    });
   double minSnr = itVector.cbegin ()->first;
   double maxSnr = (--itVector.cend ())->first;
   double per;

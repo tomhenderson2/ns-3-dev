@@ -128,9 +128,9 @@ Ipv4InterfaceAddress::GetScope (void) const
 bool Ipv4InterfaceAddress::IsInSameSubnet (const Ipv4Address b) const
 {
   Ipv4Address aAddr = m_local;
-  aAddr = aAddr.CombineMask(m_mask);
+  aAddr = aAddr.CombineMask (m_mask);
   Ipv4Address bAddr = b;
-  bAddr = bAddr.CombineMask(m_mask);
+  bAddr = bAddr.CombineMask (m_mask);
 
   return (aAddr == bAddr);
 }
@@ -159,8 +159,8 @@ Ipv4InterfaceAddress::SetPrimary (void)
 std::ostream& operator<< (std::ostream& os, const Ipv4InterfaceAddress &addr)
 {
   os << "m_local=" << addr.GetLocal () << "; m_mask=" <<
-  addr.GetMask () << "; m_broadcast=" << addr.GetBroadcast () << "; m_scope=" << addr.GetScope () <<
-  "; m_secondary=" << addr.IsSecondary ();
+    addr.GetMask () << "; m_broadcast=" << addr.GetBroadcast () << "; m_scope=" << addr.GetScope () <<
+    "; m_secondary=" << addr.IsSecondary ();
   return os;
 }
 

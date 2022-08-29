@@ -126,6 +126,7 @@ public:
    * \returns the test status
    */
   int Run ();
+
 private:
   int       m_xSize; ///< X size
   int       m_ySize; ///< Y size
@@ -148,6 +149,7 @@ private:
   Ipv4InterfaceContainer interfaces;
   /// MeshHelper. Report is not static methods
   MeshHelper mesh;
+
 private:
   /// Create nodes and setup their mobility
   void CreateNodes ();
@@ -172,8 +174,7 @@ MeshTest::MeshTest () :
   m_ascii (false),
   m_stack ("ns3::Dot11sStack"),
   m_root ("ff:ff:ff:ff:ff:ff")
-{
-}
+{}
 void
 MeshTest::Configure (int argc, char *argv[])
 {
@@ -207,7 +208,7 @@ MeshTest::CreateNodes ()
   /*
    * Create m_ySize*m_xSize stations to form a grid topology
    */
-  nodes.Create (m_ySize*m_xSize);
+  nodes.Create (m_ySize * m_xSize);
   // Configure YansWifiChannel
   YansWifiPhyHelper wifiPhy;
   YansWifiChannelHelper wifiChannel = YansWifiChannelHelper::Default ();
@@ -255,7 +256,9 @@ MeshTest::CreateNodes ()
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (nodes);
   if (m_pcap)
-    wifiPhy.EnablePcapAll (std::string ("mp"));
+    {
+      wifiPhy.EnablePcapAll (std::string ("mp"));
+    }
   if (m_ascii)
     {
       AsciiTraceHelper ascii;
@@ -281,7 +284,7 @@ MeshTest::InstallApplication ()
   serverApps.Start (Seconds (1.0));
   serverApps.Stop (Seconds (m_totalTime + 1));
   UdpEchoClientHelper echoClient (interfaces.GetAddress (sinkNodeId), portNumber);
-  echoClient.SetAttribute ("MaxPackets", UintegerValue ((uint32_t)(m_totalTime*(1/m_packetInterval))));
+  echoClient.SetAttribute ("MaxPackets", UintegerValue ((uint32_t)(m_totalTime * (1 / m_packetInterval))));
   echoClient.SetAttribute ("Interval", TimeValue (Seconds (m_packetInterval)));
   echoClient.SetAttribute ("PacketSize", UintegerValue (m_packetSize));
   ApplicationContainer clientApps = echoClient.Install (nodes.Get (0));

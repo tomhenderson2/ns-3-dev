@@ -59,12 +59,10 @@ X2IfaceInfo::operator= (const X2IfaceInfo& value)
 X2CellInfo::X2CellInfo (std::vector<uint16_t> localCellIds, std::vector<uint16_t> remoteCellIds) :
   m_localCellIds {localCellIds},
   m_remoteCellIds {remoteCellIds}
-{
-}
+{}
 
 X2CellInfo::~X2CellInfo (void)
-{
-}
+{}
 
 X2CellInfo&
 X2CellInfo::operator= (const X2CellInfo& value)
@@ -108,7 +106,7 @@ EpcX2::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2")
     .SetParent<Object> ()
-    .SetGroupName("Lte");
+    .SetGroupName ("Lte");
   return tid;
 }
 
@@ -296,25 +294,25 @@ EpcX2::RecvFromX2cSocket (Ptr<Socket> socket)
         {
           NS_LOG_LOGIC ("Recv X2 message: SN STATUS TRANSFER");
 
-            EpcX2SnStatusTransferHeader x2SnStatusXferHeader;
-            packet->RemoveHeader (x2SnStatusXferHeader);
+          EpcX2SnStatusTransferHeader x2SnStatusXferHeader;
+          packet->RemoveHeader (x2SnStatusXferHeader);
 
-            NS_LOG_INFO ("X2 SnStatusTransfer header: " << x2SnStatusXferHeader);
+          NS_LOG_INFO ("X2 SnStatusTransfer header: " << x2SnStatusXferHeader);
 
-            EpcX2SapUser::SnStatusTransferParams params;
-            params.oldEnbUeX2apId = x2SnStatusXferHeader.GetOldEnbUeX2apId ();
-            params.newEnbUeX2apId = x2SnStatusXferHeader.GetNewEnbUeX2apId ();
-            params.sourceCellId   = cellsInfo->m_remoteCellIds.at (0);
-            params.targetCellId   = cellsInfo->m_localCellIds.at (0);
-            params.erabsSubjectToStatusTransferList = x2SnStatusXferHeader.GetErabsSubjectToStatusTransferList ();
+          EpcX2SapUser::SnStatusTransferParams params;
+          params.oldEnbUeX2apId = x2SnStatusXferHeader.GetOldEnbUeX2apId ();
+          params.newEnbUeX2apId = x2SnStatusXferHeader.GetNewEnbUeX2apId ();
+          params.sourceCellId   = cellsInfo->m_remoteCellIds.at (0);
+          params.targetCellId   = cellsInfo->m_localCellIds.at (0);
+          params.erabsSubjectToStatusTransferList = x2SnStatusXferHeader.GetErabsSubjectToStatusTransferList ();
 
-            NS_LOG_LOGIC ("oldEnbUeX2apId = " << params.oldEnbUeX2apId);
-            NS_LOG_LOGIC ("newEnbUeX2apId = " << params.newEnbUeX2apId);
-            NS_LOG_LOGIC ("sourceCellId = " << params.sourceCellId);
-            NS_LOG_LOGIC ("targetCellId = " << params.targetCellId);
-            NS_LOG_LOGIC ("erabsList size = " << params.erabsSubjectToStatusTransferList.size ());
+          NS_LOG_LOGIC ("oldEnbUeX2apId = " << params.oldEnbUeX2apId);
+          NS_LOG_LOGIC ("newEnbUeX2apId = " << params.newEnbUeX2apId);
+          NS_LOG_LOGIC ("sourceCellId = " << params.sourceCellId);
+          NS_LOG_LOGIC ("targetCellId = " << params.targetCellId);
+          NS_LOG_LOGIC ("erabsList size = " << params.erabsSubjectToStatusTransferList.size ());
 
-            m_x2SapUser->RecvSnStatusTransfer (params);
+          m_x2SapUser->RecvSnStatusTransfer (params);
         }
     }
   else if (procedureCode == EpcX2Header::UeContextRelease)

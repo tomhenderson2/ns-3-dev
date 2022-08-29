@@ -48,15 +48,13 @@ RemoteChannelBundle::RemoteChannelBundle ()
   : m_remoteSystemId (UINT32_MAX),
     m_guaranteeTime (0),
     m_delay (Time::Max ())
-{
-}
+{}
 
 RemoteChannelBundle::RemoteChannelBundle (const uint32_t remoteSystemId)
   : m_remoteSystemId (remoteSystemId),
     m_guaranteeTime (0),
     m_delay (Time::Max ())
-{
-}
+{}
 
 void
 RemoteChannelBundle::AddChannel (Ptr<Channel> channel, Time delay)
@@ -110,7 +108,7 @@ RemoteChannelBundle::GetSize (void) const
 }
 
 void
-RemoteChannelBundle::Send(Time time)
+RemoteChannelBundle::Send (Time time)
 {
   NullMessageMpiInterface::SendNullMessage (time, this);
 }

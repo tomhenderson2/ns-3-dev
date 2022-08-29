@@ -51,12 +51,10 @@ TypeId Ipv6::GetTypeId (void)
 }
 
 Ipv6::Ipv6 ()
-{
-}
+{}
 
 Ipv6::~Ipv6 ()
-{
-}
+{}
 
 } /* namespace ns3 */
 

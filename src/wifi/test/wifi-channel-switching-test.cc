@@ -119,12 +119,10 @@ WifiChannelSwitchingTest::WifiChannelSwitchingTest ()
     m_txCount (0),
     m_rxBytes (0),
     m_payloadSize (2000)
-{
-}
+{}
 
 WifiChannelSwitchingTest::~WifiChannelSwitchingTest ()
-{
-}
+{}
 
 void
 WifiChannelSwitchingTest::Associated (Mac48Address bssid)

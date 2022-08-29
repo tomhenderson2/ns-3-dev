@@ -62,7 +62,6 @@ class OriginatorBlockAckAgreement : public BlockAckAgreement
   /// allow OriginatorBlockAckWindowTest class access
   friend class ::OriginatorBlockAckWindowTest;
 
-
 public:
   /**
    * Constructor
@@ -193,7 +192,6 @@ public:
    * \param mpdu the discarded MPDU
    */
   void NotifyDiscardedMpdu (Ptr<const WifiMacQueueItem> mpdu);
-
 
 private:
   /**

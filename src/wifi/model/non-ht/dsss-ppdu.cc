@@ -41,8 +41,7 @@ DsssPpdu::DsssPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector,
 }
 
 DsssPpdu::~DsssPpdu ()
-{
-}
+{}
 
 WifiTxVector
 DsssPpdu::DoGetTxVector (void) const
@@ -72,12 +71,10 @@ DsssPpdu::Copy (void) const
 DsssPpdu::DsssSigHeader::DsssSigHeader ()
   : m_rate (0b00001010),
     m_length (0)
-{
-}
+{}
 
 DsssPpdu::DsssSigHeader::~DsssSigHeader ()
-{
-}
+{}
 
 TypeId
 DsssPpdu::DsssSigHeader::GetTypeId (void)

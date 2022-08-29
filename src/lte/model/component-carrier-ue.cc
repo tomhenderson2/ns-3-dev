@@ -81,7 +81,7 @@ ComponentCarrierUe::DoInitialize (void)
 {
   NS_LOG_FUNCTION (this);
   m_phy->Initialize ();
-  m_mac->Initialize();
+  m_mac->Initialize ();
 }
 
 void

@@ -86,7 +86,7 @@ public:
                          MaxFilter<DataRate>,
                          uint32_t,
                          uint32_t>
-  MaxBandwidthFilter_t; //!< Definition of max bandwidth filter.
+    MaxBandwidthFilter_t; //!< Definition of max bandwidth filter.
 
   /**
    * \brief Literal names of BBR mode for use in log messages
@@ -338,14 +338,14 @@ protected:
   * \brief Find Cwnd increment based on ack aggregation.
   * \return uint32_t aggregate cwnd.
   */
-  uint32_t AckAggregationCwnd();
+  uint32_t AckAggregationCwnd ();
 
   /**
   * \brief Estimates max degree of aggregation.
   * \param tcb the socket state.
   * \param rs rate sample.
   */
-  void UpdateAckAggregation(Ptr<TcpSocketState> tcb, const TcpRateOps::TcpRateSample &rs);
+  void UpdateAckAggregation (Ptr<TcpSocketState> tcb, const TcpRateOps::TcpRateSample &rs);
 
 private:
   BbrMode_t   m_state        {BbrMode_t::BBR_STARTUP};           //!< Current state of BBR state machine
@@ -387,7 +387,7 @@ private:
   uint32_t    m_extraAckedWinRttLength      {5};                 //!< Window length of extra acked window
   uint32_t    m_ackEpochAckedResetThresh    {1 << 17};           //!< Max allowed val for m_ackEpochAcked, after which sampling epoch is reset
   uint32_t    m_extraAckedIdx               {0};                 //!< Current index in extra acked array
-  Time        m_ackEpochTime                {Seconds(0)};        //!< Starting of ACK sampling epoch time
+  Time        m_ackEpochTime                {Seconds (0)};        //!< Starting of ACK sampling epoch time
   uint32_t    m_ackEpochAcked               {0};                 //!< Bytes ACked in sampling epoch
   bool        m_hasSeenRtt                  {false};             //!< Have we seen RTT sample yet?
 };

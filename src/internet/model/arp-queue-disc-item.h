@@ -33,7 +33,8 @@ namespace ns3 {
  * Header and payload are kept separate to allow the queue disc to hash the
  * fields of the header, which is added to the packet when the packet is dequeued.
  */
-class ArpQueueDiscItem : public QueueDiscItem {
+class ArpQueueDiscItem : public QueueDiscItem
+{
 public:
   /**
    * \brief Create an ARP queue disc item containing an ARP packet.

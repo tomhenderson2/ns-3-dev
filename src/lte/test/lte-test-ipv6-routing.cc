@@ -110,12 +110,10 @@ private:
 
 LteIpv6RoutingTestCase::LteIpv6RoutingTestCase ()
   : TestCase ("Test IPv6 Routing at LTE")
-{
-}
+{}
 
 LteIpv6RoutingTestCase::~LteIpv6RoutingTestCase ()
-{
-}
+{}
 
 void LteIpv6RoutingTestCase::SentAtClient (Ptr<const Packet> p, Ptr<Ipv6> ipv6, uint32_t interface)
 {

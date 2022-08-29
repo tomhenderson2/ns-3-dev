@@ -78,8 +78,7 @@ TcpRttEstimationTest::TcpRttEstimationTest (const std::string &desc, bool enable
     m_highestTxSeq (0),
     m_pktCount (pktCount),
     m_dataCount (0)
-{
-}
+{}
 
 void
 TcpRttEstimationTest::ConfigureEnvironment ()
@@ -218,9 +217,7 @@ TcpRttEstimationWithLossTest::TcpRttEstimationWithLossTest (const std::string &d
                                                             std::vector<uint32_t> toDrop)
   : TcpRttEstimationTest (desc, enableTs, pktCount),
     m_toDrop (toDrop)
-{
-
-}
+{}
 
 Ptr<ErrorModel>
 TcpRttEstimationWithLossTest::CreateReceiverErrorModel ()

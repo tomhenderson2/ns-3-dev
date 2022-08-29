@@ -67,6 +67,7 @@ public:
    * \returns the calculated metric in units of 0.01 TU
    */
   uint32_t CalculateMetric (Mac48Address peerAddress, Ptr<MeshWifiInterfaceMac> mac);
+
 private:
   /**
    * Set number of bytes in test frame (a constant 1024 in the standard)

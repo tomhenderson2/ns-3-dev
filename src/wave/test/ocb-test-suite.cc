@@ -85,6 +85,7 @@ class OcbWifiMacTestCase : public TestCase
 public:
   OcbWifiMacTestCase (void);
   virtual ~OcbWifiMacTestCase (void);
+
 private:
   virtual void DoRun (void);
 
@@ -167,12 +168,10 @@ private:
 
 OcbWifiMacTestCase::OcbWifiMacTestCase (void)
   : TestCase ("Association time: Ap+Sta mode vs Adhoc mode vs Ocb mode")
-{
-}
+{}
 
 OcbWifiMacTestCase::~OcbWifiMacTestCase (void)
-{
-}
+{}
 
 // mobility is like walk on line with velocity 5 m/s
 // We prefer to update 0.5m every 0.1s rather than 5m every 1s
@@ -433,7 +432,7 @@ OcbWifiMacTestCase::DoRun ()
   Simulator::Stop (Seconds (71.0));
   Simulator::Run ();
   Simulator::Destroy ();
-  NS_TEST_ASSERT_MSG_EQ (macassoc_time.GetNanoSeconds(), 0, "In Ocb mode, there is no associate state machine" );
+  NS_TEST_ASSERT_MSG_EQ (macassoc_time.GetNanoSeconds (), 0, "In Ocb mode, there is no associate state machine" );
   NS_TEST_ASSERT_MSG_LT (phytx_time, phyrx_time, "before mobile node receives frames from far static node, it can send data packet directly" );
   NS_TEST_ASSERT_MSG_EQ (macassoc_pos.x, 0.0, "");
   NS_TEST_ASSERT_MSG_GT ((phytx_pos.x - phyrx_pos.x), 0.0, "");

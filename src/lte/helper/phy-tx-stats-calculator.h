@@ -114,7 +114,7 @@ public:
    * \param params
    */
   static void DlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats,
-                                  std::string path, PhyTransmissionStatParameters params);
+                                         std::string path, PhyTransmissionStatParameters params);
 
   /**
    * trace sink
@@ -124,7 +124,7 @@ public:
    * \param params
    */
   static void UlPhyTransmissionCallback (Ptr<PhyTxStatsCalculator> phyTxStats,
-                                  std::string path, PhyTransmissionStatParameters params);
+                                         std::string path, PhyTransmissionStatParameters params);
 
 private:
   /**

@@ -96,6 +96,7 @@ public:
    * \return true if one of the managed connection has at least one packet to send, false otherwise
    */
   bool HasPackets (void) const;
+
 private:
   std::vector<Ptr<WimaxConnection> > m_basicConnections; ///< basic connections
   std::vector<Ptr<WimaxConnection> > m_primaryConnections; ///< primary connections

@@ -37,8 +37,7 @@ NS_OBJECT_ENSURE_REGISTERED (TypeHeader);
 TypeHeader::TypeHeader (MessageType t)
   : m_type (t),
     m_valid (true)
-{
-}
+{}
 
 TypeId
 TypeHeader::GetTypeId ()
@@ -77,16 +76,16 @@ TypeHeader::Deserialize (Buffer::Iterator start)
   m_valid = true;
   switch (type)
     {
-    case AODVTYPE_RREQ:
-    case AODVTYPE_RREP:
-    case AODVTYPE_RERR:
-    case AODVTYPE_RREP_ACK:
-      {
-        m_type = (MessageType) type;
-        break;
-      }
-    default:
-      m_valid = false;
+      case AODVTYPE_RREQ:
+      case AODVTYPE_RREP:
+      case AODVTYPE_RERR:
+      case AODVTYPE_RREP_ACK:
+        {
+          m_type = (MessageType) type;
+          break;
+        }
+      default:
+        m_valid = false;
     }
   uint32_t dist = i.GetDistanceFrom (start);
   NS_ASSERT (dist == GetSerializedSize ());
@@ -98,28 +97,28 @@ TypeHeader::Print (std::ostream &os) const
 {
   switch (m_type)
     {
-    case AODVTYPE_RREQ:
-      {
-        os << "RREQ";
-        break;
-      }
-    case AODVTYPE_RREP:
-      {
-        os << "RREP";
-        break;
-      }
-    case AODVTYPE_RERR:
-      {
-        os << "RERR";
-        break;
-      }
-    case AODVTYPE_RREP_ACK:
-      {
-        os << "RREP_ACK";
-        break;
-      }
-    default:
-      os << "UNKNOWN_TYPE";
+      case AODVTYPE_RREQ:
+        {
+          os << "RREQ";
+          break;
+        }
+      case AODVTYPE_RREP:
+        {
+          os << "RREP";
+          break;
+        }
+      case AODVTYPE_RERR:
+        {
+          os << "RERR";
+          break;
+        }
+      case AODVTYPE_RREP_ACK:
+        {
+          os << "RREP_ACK";
+          break;
+        }
+      default:
+        os << "UNKNOWN_TYPE";
     }
 }
 
@@ -149,8 +148,7 @@ RreqHeader::RreqHeader (uint8_t flags, uint8_t reserved, uint8_t hopCount, uint3
     m_dstSeqNo (dstSeqNo),
     m_origin (origin),
     m_originSeqNo (originSeqNo)
-{
-}
+{}
 
 NS_OBJECT_ENSURE_REGISTERED (RreqHeader);
 
@@ -452,8 +450,7 @@ operator<< (std::ostream & os, RrepHeader const & h)
 
 RrepAckHeader::RrepAckHeader ()
   : m_reserved (0)
-{
-}
+{}
 
 NS_OBJECT_ENSURE_REGISTERED (RrepAckHeader);
 
@@ -498,8 +495,7 @@ RrepAckHeader::Deserialize (Buffer::Iterator start )
 
 void
 RrepAckHeader::Print (std::ostream &os ) const
-{
-}
+{}
 
 bool
 RrepAckHeader::operator== (RrepAckHeader const & o ) const
@@ -520,8 +516,7 @@ operator<< (std::ostream & os, RrepAckHeader const & h )
 RerrHeader::RerrHeader ()
   : m_flag (0),
     m_reserved (0)
-{
-}
+{}
 
 NS_OBJECT_ENSURE_REGISTERED (RerrHeader);
 

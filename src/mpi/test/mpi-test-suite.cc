@@ -47,7 +47,8 @@ public:
                const std::string args = "");
 
   /** Destructor */
-  virtual ~MpiTestCase (void) {};
+  virtual ~MpiTestCase (void)
+  {}
 
   /**
    * Produce the `--command-template` argument which will invoke
@@ -78,8 +79,7 @@ MpiTestCase::MpiTestCase (const std::string name,
                           const std::string args /* = "" */)
   : ExampleAsTestCase (name, program, dataDir, args),
     m_ranks (ranks)
-{
-}
+{}
 
 std::string
 MpiTestCase::GetCommandTemplate (void) const
@@ -114,7 +114,7 @@ public:
                 const std::string dataDir,
                 const int ranks,
                 const std::string args = "",
-                    const TestDuration duration=QUICK)
+                const TestDuration duration = QUICK)
     : TestSuite (name, EXAMPLE)
   {
     AddTestCase (new MpiTestCase (name, program, dataDir, ranks, args), duration);

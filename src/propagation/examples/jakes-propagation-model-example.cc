@@ -35,6 +35,7 @@ class JakesPropagationExample
 public:
   JakesPropagationExample ();
   ~JakesPropagationExample ();
+
 private:
   Ptr<PropagationLossModel> m_loss; //!< loss
   Ptr<MobilityModel> m_firstMobility; //!< first Mobility
@@ -60,8 +61,7 @@ JakesPropagationExample::JakesPropagationExample () :
 }
 
 JakesPropagationExample::~JakesPropagationExample ()
-{
-}
+{}
 
 void JakesPropagationExample::Next ()
 {

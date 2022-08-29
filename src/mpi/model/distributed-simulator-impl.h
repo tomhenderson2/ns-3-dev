@@ -48,8 +48,7 @@ public:
       m_rxCount (0),
       m_myId (0),
       m_isFinished (false)
-  {
-  }
+  {}
 
   /**
    * \param rxc received count
@@ -64,8 +63,7 @@ public:
       m_myId (id),
       m_smallestTime (t),
       m_isFinished (isFinished)
-  {
-  }
+  {}
 
   ~LbtsMessage ();
 

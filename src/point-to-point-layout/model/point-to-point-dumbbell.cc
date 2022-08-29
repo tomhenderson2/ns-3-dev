@@ -69,8 +69,7 @@ PointToPointDumbbellHelper::PointToPointDumbbellHelper (uint32_t nLeftLeaf,
 }
 
 PointToPointDumbbellHelper::~PointToPointDumbbellHelper ()
-{
-}
+{}
 
 Ptr<Node> PointToPointDumbbellHelper::GetLeft () const
 { // Get the left side bottleneck router
@@ -240,7 +239,7 @@ void PointToPointDumbbellHelper::BoundingBox (double ulx, double uly, // Upper l
       loc = CreateObject<ConstantPositionMobilityModel> ();
       lr->AggregateObject (loc);
     }
-  Vector lrl (ulx + xAdder, uly + yDist/2.0, 0);
+  Vector lrl (ulx + xAdder, uly + yDist / 2.0, 0);
   loc->SetPosition (lrl);
 
   // Place the right router
@@ -251,7 +250,7 @@ void PointToPointDumbbellHelper::BoundingBox (double ulx, double uly, // Upper l
       loc = CreateObject<ConstantPositionMobilityModel> ();
       rr->AggregateObject (loc);
     }
-  Vector rrl (ulx + xAdder * 2, uly + yDist/2.0, 0); // Right router location
+  Vector rrl (ulx + xAdder * 2, uly + yDist / 2.0, 0); // Right router location
   loc->SetPosition (rrl);
 
   // Place the left leaf nodes

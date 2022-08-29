@@ -108,6 +108,7 @@ public:
 
 protected:
   virtual void DoDispose (void);
+
 private:
   // inherited from Application base class.
   virtual void StartApplication (void);    // Called at time specified by Start

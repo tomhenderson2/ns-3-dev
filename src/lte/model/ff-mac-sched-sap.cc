@@ -24,11 +24,9 @@ namespace ns3 {
 
 
 FfMacSchedSapProvider::~FfMacSchedSapProvider ()
-{
-}
+{}
 
 FfMacSchedSapUser::~FfMacSchedSapUser ()
-{
-}
+{}
 
 } // namespace ns3

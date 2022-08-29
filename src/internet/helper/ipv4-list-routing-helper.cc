@@ -23,11 +23,10 @@
 
 namespace ns3 {
 
-Ipv4ListRoutingHelper::Ipv4ListRoutingHelper()
-{
-}
+Ipv4ListRoutingHelper::Ipv4ListRoutingHelper ()
+{}
 
-Ipv4ListRoutingHelper::~Ipv4ListRoutingHelper()
+Ipv4ListRoutingHelper::~Ipv4ListRoutingHelper ()
 {
   for (std::list<std::pair<const Ipv4RoutingHelper *, int16_t> >::iterator i = m_list.begin ();
        i != m_list.end (); ++i)

@@ -25,8 +25,7 @@ namespace ns3 {
 ErpInformation::ErpInformation ()
   : m_erpInformation (0),
     m_erpSupported (0)
-{
-}
+{}
 
 WifiInformationElementId
 ErpInformation::ElementId () const

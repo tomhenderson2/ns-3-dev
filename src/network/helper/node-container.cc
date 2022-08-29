@@ -35,8 +35,7 @@ NodeContainer::GetGlobal ()
 }
 
 NodeContainer::NodeContainer ()
-{
-}
+{}
 
 NodeContainer::NodeContainer (Ptr<Node> node)
 {

@@ -164,7 +164,8 @@ class UanMacRc : public UanMac
 {
 public:
   /** Packet types. */
-  enum {
+  enum
+  {
     TYPE_DATA,    //!< Data.
     TYPE_GWPING,  //!< Gateway ping.
     TYPE_RTS,     //!< RTS.
@@ -195,12 +196,12 @@ public:
    * \param [in] packet The Packet being received.
    * \param [in] proto The protocol number.
    */
-  typedef void (* QueueTracedCallback)
-    (Ptr<const Packet> packet, uint32_t proto);
+  typedef void (* QueueTracedCallback)(Ptr<const Packet> packet, uint32_t proto);
 
 private:
   /** MAC state. */
-  enum State {
+  enum State
+  {
     UNASSOCIATED,  //!< Initial state.
     GWPSENT,       //!< Associated with gateway.
     IDLE,          //!< Finished scheduling packet sends.

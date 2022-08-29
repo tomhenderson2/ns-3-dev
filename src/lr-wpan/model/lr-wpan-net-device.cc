@@ -266,7 +266,7 @@ LrWpanNetDevice::SetAddress (Address address)
       Mac48Address addr = Mac48Address::ConvertFrom (address);
       addr.CopyTo (buf);
       Mac16Address addr16;
-      addr16.CopyFrom (buf+4);
+      addr16.CopyFrom (buf + 4);
       m_mac->SetShortAddress (addr16);
       uint16_t panId;
       panId = buf[0];
@@ -405,7 +405,7 @@ LrWpanNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protoco
     {
       uint8_t buf[6];
       dest.CopyTo (buf);
-      dst16.CopyFrom (buf+4);
+      dst16.CopyFrom (buf + 4);
     }
   else
     {
@@ -519,7 +519,7 @@ LrWpanNetDevice::BuildPseudoMacAddress (uint16_t panId, Mac16Address shortAddr) 
     }
   buf[2] = 0;
   buf[3] = 0;
-  shortAddr.CopyTo (buf+4);
+  shortAddr.CopyTo (buf + 4);
 
   Mac48Address pseudoAddress;
   pseudoAddress.CopyFrom (buf);

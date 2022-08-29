@@ -40,7 +40,8 @@ public:
    * Construct a SimpleNetDeviceHelper.
    */
   SimpleNetDeviceHelper ();
-  virtual ~SimpleNetDeviceHelper () {}
+  virtual ~SimpleNetDeviceHelper ()
+  {}
 
   /**
    * Each net device must have a queue to pass packets through.

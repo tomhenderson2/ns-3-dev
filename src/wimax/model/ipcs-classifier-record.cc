@@ -44,8 +44,7 @@ IpcsClassifierRecord::IpcsClassifierRecord (void)
 }
 
 IpcsClassifierRecord::~IpcsClassifierRecord (void)
-{
-}
+{}
 
 IpcsClassifierRecord::IpcsClassifierRecord (Tlv tlv)
 {
@@ -61,66 +60,66 @@ IpcsClassifierRecord::IpcsClassifierRecord (Tlv tlv)
     {
       switch ((*iter)->GetType ())
         {
-        case ClassificationRuleVectorTlvValue::Priority:
-          {
-            m_priority = ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
-        case ClassificationRuleVectorTlvValue::ToS:
-          {
-            NS_FATAL_ERROR ("ToS Not implemented-- please implement and contribute a patch");
-            break;
-          }
-        case ClassificationRuleVectorTlvValue::Protocol:
-          {
-            ProtocolTlvValue * list = (ProtocolTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<uint8_t>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
-              {
-                AddProtocol (*iter2);
-              }
-            break;
-          }
-        case ClassificationRuleVectorTlvValue::IP_src:
-          {
-            Ipv4AddressTlvValue * list = (Ipv4AddressTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<Ipv4AddressTlvValue::ipv4Addr>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
-              {
-                AddSrcAddr ((*iter2).Address, (*iter2).Mask);
-              }
-            break;
-          }
-        case ClassificationRuleVectorTlvValue::IP_dst:
-          {
-            Ipv4AddressTlvValue * list = (Ipv4AddressTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<Ipv4AddressTlvValue::ipv4Addr>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
-              {
-                AddDstAddr ((*iter2).Address, (*iter2).Mask);
-              }
-            break;
-          }
-        case ClassificationRuleVectorTlvValue::Port_src:
-          {
-            PortRangeTlvValue * list = (PortRangeTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<PortRangeTlvValue::PortRange>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
-              {
-                AddSrcPortRange ((*iter2).PortLow, (*iter2).PortHigh);
-              }
-            break;
-          }
-        case ClassificationRuleVectorTlvValue::Port_dst:
-          {
-            PortRangeTlvValue * list = (PortRangeTlvValue *)(*iter)->PeekValue ();
-            for (std::vector<PortRangeTlvValue::PortRange>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
-              {
-                AddDstPortRange ((*iter2).PortLow, (*iter2).PortHigh);
-              }
-            break;
-          }
-        case ClassificationRuleVectorTlvValue::Index:
-          {
-            m_index = ((U16TlvValue*)((*iter)->PeekValue ()))->GetValue ();
-            break;
-          }
+          case ClassificationRuleVectorTlvValue::Priority:
+            {
+              m_priority = ((U8TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
+          case ClassificationRuleVectorTlvValue::ToS:
+            {
+              NS_FATAL_ERROR ("ToS Not implemented-- please implement and contribute a patch");
+              break;
+            }
+          case ClassificationRuleVectorTlvValue::Protocol:
+            {
+              ProtocolTlvValue * list = (ProtocolTlvValue *)(*iter)->PeekValue ();
+              for (std::vector<uint8_t>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+                {
+                  AddProtocol (*iter2);
+                }
+              break;
+            }
+          case ClassificationRuleVectorTlvValue::IP_src:
+            {
+              Ipv4AddressTlvValue * list = (Ipv4AddressTlvValue *)(*iter)->PeekValue ();
+              for (std::vector<Ipv4AddressTlvValue::ipv4Addr>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+                {
+                  AddSrcAddr ((*iter2).Address, (*iter2).Mask);
+                }
+              break;
+            }
+          case ClassificationRuleVectorTlvValue::IP_dst:
+            {
+              Ipv4AddressTlvValue * list = (Ipv4AddressTlvValue *)(*iter)->PeekValue ();
+              for (std::vector<Ipv4AddressTlvValue::ipv4Addr>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+                {
+                  AddDstAddr ((*iter2).Address, (*iter2).Mask);
+                }
+              break;
+            }
+          case ClassificationRuleVectorTlvValue::Port_src:
+            {
+              PortRangeTlvValue * list = (PortRangeTlvValue *)(*iter)->PeekValue ();
+              for (std::vector<PortRangeTlvValue::PortRange>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+                {
+                  AddSrcPortRange ((*iter2).PortLow, (*iter2).PortHigh);
+                }
+              break;
+            }
+          case ClassificationRuleVectorTlvValue::Port_dst:
+            {
+              PortRangeTlvValue * list = (PortRangeTlvValue *)(*iter)->PeekValue ();
+              for (std::vector<PortRangeTlvValue::PortRange>::const_iterator iter2 = list->Begin (); iter2 != list->End (); ++iter2)
+                {
+                  AddDstPortRange ((*iter2).PortLow, (*iter2).PortHigh);
+                }
+              break;
+            }
+          case ClassificationRuleVectorTlvValue::Index:
+            {
+              m_index = ((U16TlvValue*)((*iter)->PeekValue ()))->GetValue ();
+              break;
+            }
         }
     }
 }

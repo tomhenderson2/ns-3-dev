@@ -46,7 +46,7 @@ PacketSink::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PacketSink")
     .SetParent<Application> ()
-    .SetGroupName("Applications")
+    .SetGroupName ("Applications")
     .AddConstructor<PacketSink> ()
     .AddAttribute ("Local",
                    "The Address on which to Bind the rx socket.",
@@ -85,7 +85,7 @@ PacketSink::PacketSink ()
   m_totalRx = 0;
 }
 
-PacketSink::~PacketSink()
+PacketSink::~PacketSink ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -175,7 +175,7 @@ void PacketSink::StartApplication ()    // Called at time specified by Start
 void PacketSink::StopApplication ()     // Called at time specified by Stop
 {
   NS_LOG_FUNCTION (this);
-  while(!m_socketList.empty ()) //these are accepted sockets, close them
+  while (!m_socketList.empty ()) //these are accepted sockets, close them
     {
       Ptr<Socket> acceptedSocket = m_socketList.front ();
       m_socketList.pop_front ();
@@ -204,24 +204,24 @@ void PacketSink::HandleRead (Ptr<Socket> socket)
       if (InetSocketAddress::IsMatchingType (from))
         {
           NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S)
-                       << " packet sink received "
-                       <<  packet->GetSize () << " bytes from "
-                       << InetSocketAddress::ConvertFrom(from).GetIpv4 ()
-                       << " port " << InetSocketAddress::ConvertFrom (from).GetPort ()
-                       << " total Rx " << m_totalRx << " bytes");
+                                  << " packet sink received "
+                                  <<  packet->GetSize () << " bytes from "
+                                  << InetSocketAddress::ConvertFrom (from).GetIpv4 ()
+                                  << " port " << InetSocketAddress::ConvertFrom (from).GetPort ()
+                                  << " total Rx " << m_totalRx << " bytes");
         }
       else if (Inet6SocketAddress::IsMatchingType (from))
         {
           NS_LOG_INFO ("At time " << Simulator::Now ().As (Time::S)
-                       << " packet sink received "
-                       <<  packet->GetSize () << " bytes from "
-                       << Inet6SocketAddress::ConvertFrom(from).GetIpv6 ()
-                       << " port " << Inet6SocketAddress::ConvertFrom (from).GetPort ()
-                       << " total Rx " << m_totalRx << " bytes");
+                                  << " packet sink received "
+                                  <<  packet->GetSize () << " bytes from "
+                                  << Inet6SocketAddress::ConvertFrom (from).GetIpv6 ()
+                                  << " port " << Inet6SocketAddress::ConvertFrom (from).GetPort ()
+                                  << " total Rx " << m_totalRx << " bytes");
         }
 
-      if (!m_rxTrace.IsEmpty () || !m_rxTraceWithAddresses.IsEmpty () ||
-          (!m_rxTraceWithSeqTsSize.IsEmpty () && m_enableSeqTsSizeHeader))
+      if (!m_rxTrace.IsEmpty () || !m_rxTraceWithAddresses.IsEmpty ()
+          || (!m_rxTraceWithSeqTsSize.IsEmpty () && m_enableSeqTsSizeHeader))
         {
           Ipv4PacketInfoTag interfaceInfo;
           Ipv6PacketInfoTag interface6Info;

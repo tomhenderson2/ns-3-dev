@@ -23,8 +23,7 @@
 namespace ns3 {
 
 StatusCode::StatusCode ()
-{
-}
+{}
 
 void
 StatusCode::SetSuccess (void)

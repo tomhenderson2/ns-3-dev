@@ -62,7 +62,6 @@ public:
    */
   void AddStaticDhcpEntry (Address chaddr, Ipv4Address addr);
 
-
 protected:
   virtual void DoDispose (void);
 

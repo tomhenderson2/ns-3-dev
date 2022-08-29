@@ -38,7 +38,8 @@ class Packet;
  *
  * \brief class for managing I/O between applications and TCP
  */
-class PendingData {
+class PendingData
+{
 public:
   PendingData ();
   /**
@@ -66,7 +67,10 @@ public:
    * Returns the size of the pending data
    * \returns size of pending data
    */
-  uint32_t Size () const { return size; }
+  uint32_t Size () const
+  {
+    return size;
+  }
 
   /**
    * \brief Remove all associated data
@@ -171,6 +175,7 @@ public:
    * \returns copy of pending data
    */
   PendingData*   CopySD (uint32_t s, uint8_t* d);
+
 public:
   uint32_t size;        //!< Number of data bytes
   std::vector<Ptr<Packet> > data;         //!< Corresponding data (may be null)

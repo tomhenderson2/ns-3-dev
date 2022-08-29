@@ -76,48 +76,48 @@ HwmpProtocol::GetTypeId ()
                     )
     .AddAttribute ( "Dot11MeshHWMPnetDiameterTraversalTime",
                     "Time we suppose the packet to go from one edge of the network to another",
-                    TimeValue (MicroSeconds (1024*100)),
+                    TimeValue (MicroSeconds (1024 * 100)),
                     MakeTimeAccessor (
                       &HwmpProtocol::m_dot11MeshHWMPnetDiameterTraversalTime),
                     MakeTimeChecker ()
                     )
     .AddAttribute ( "Dot11MeshHWMPpreqMinInterval",
                     "Minimal interval between to successive PREQs",
-                    TimeValue (MicroSeconds (1024*100)),
+                    TimeValue (MicroSeconds (1024 * 100)),
                     MakeTimeAccessor (
                       &HwmpProtocol::m_dot11MeshHWMPpreqMinInterval),
                     MakeTimeChecker ()
                     )
     .AddAttribute ( "Dot11MeshHWMPperrMinInterval",
                     "Minimal interval between to successive PREQs",
-                    TimeValue (MicroSeconds (1024*100)),
+                    TimeValue (MicroSeconds (1024 * 100)),
                     MakeTimeAccessor (&HwmpProtocol::m_dot11MeshHWMPperrMinInterval),
                     MakeTimeChecker ()
                     )
     .AddAttribute ( "Dot11MeshHWMPactiveRootTimeout",
                     "Lifetime of proactive routing information",
-                    TimeValue (MicroSeconds (1024*5000)),
+                    TimeValue (MicroSeconds (1024 * 5000)),
                     MakeTimeAccessor (
                       &HwmpProtocol::m_dot11MeshHWMPactiveRootTimeout),
                     MakeTimeChecker ()
                     )
     .AddAttribute ( "Dot11MeshHWMPactivePathTimeout",
                     "Lifetime of reactive routing information",
-                    TimeValue (MicroSeconds (1024*5000)),
+                    TimeValue (MicroSeconds (1024 * 5000)),
                     MakeTimeAccessor (
                       &HwmpProtocol::m_dot11MeshHWMPactivePathTimeout),
                     MakeTimeChecker ()
                     )
     .AddAttribute ( "Dot11MeshHWMPpathToRootInterval",
                     "Interval between two successive proactive PREQs",
-                    TimeValue (MicroSeconds (1024*2000)),
+                    TimeValue (MicroSeconds (1024 * 2000)),
                     MakeTimeAccessor (
                       &HwmpProtocol::m_dot11MeshHWMPpathToRootInterval),
                     MakeTimeChecker ()
                     )
     .AddAttribute ( "Dot11MeshHWMPrannInterval",
                     "Lifetime of proactive routing information",
-                    TimeValue (MicroSeconds (1024*5000)),
+                    TimeValue (MicroSeconds (1024 * 5000)),
                     MakeTimeAccessor (
                       &HwmpProtocol::m_dot11MeshHWMPrannInterval),
                     MakeTimeChecker ()
@@ -187,13 +187,13 @@ HwmpProtocol::HwmpProtocol () :
   m_randomStart (Seconds (0.1)),
   m_maxQueueSize (255),
   m_dot11MeshHWMPmaxPREQretries (3),
-  m_dot11MeshHWMPnetDiameterTraversalTime (MicroSeconds (1024*100)),
-  m_dot11MeshHWMPpreqMinInterval (MicroSeconds (1024*100)),
-  m_dot11MeshHWMPperrMinInterval (MicroSeconds (1024*100)),
-  m_dot11MeshHWMPactiveRootTimeout (MicroSeconds (1024*5000)),
-  m_dot11MeshHWMPactivePathTimeout (MicroSeconds (1024*5000)),
-  m_dot11MeshHWMPpathToRootInterval (MicroSeconds (1024*2000)),
-  m_dot11MeshHWMPrannInterval (MicroSeconds (1024*5000)),
+  m_dot11MeshHWMPnetDiameterTraversalTime (MicroSeconds (1024 * 100)),
+  m_dot11MeshHWMPpreqMinInterval (MicroSeconds (1024 * 100)),
+  m_dot11MeshHWMPperrMinInterval (MicroSeconds (1024 * 100)),
+  m_dot11MeshHWMPactiveRootTimeout (MicroSeconds (1024 * 5000)),
+  m_dot11MeshHWMPactivePathTimeout (MicroSeconds (1024 * 5000)),
+  m_dot11MeshHWMPpathToRootInterval (MicroSeconds (1024 * 2000)),
+  m_dot11MeshHWMPrannInterval (MicroSeconds (1024 * 5000)),
   m_isRoot (false),
   m_maxTtl (32),
   m_unicastPerrThreshold (32),
@@ -343,7 +343,7 @@ HwmpProtocol::ForwardUnicast (uint32_t  sourceIface, const Mac48Address source, 
   NS_LOG_FUNCTION (this << sourceIface << source << destination << packet << protocolType << ttl);
   NS_ASSERT (destination != Mac48Address::GetBroadcast ());
   HwmpRtable::LookupResult result = m_rtable->LookupReactive (destination);
-  NS_LOG_DEBUG ("Requested src = "<<source<<", dst = "<<destination<<", I am "<<GetAddress ()<<", RA = "<<result.retransmitter);
+  NS_LOG_DEBUG ("Requested src = " << source << ", dst = " << destination << ", I am " << GetAddress () << ", RA = " << result.retransmitter);
   if (result.retransmitter == Mac48Address::GetBroadcast ())
     {
       result = m_rtable->LookupProactive ();
@@ -428,7 +428,7 @@ HwmpProtocol::ReceivePreq (IePreq preq, Mac48Address from, uint32_t interface, M
   preq.IncrementMetric (metric);
   //acceptance cretirea:
   std::map<Mac48Address, std::pair<uint32_t, uint32_t> >::const_iterator i = m_hwmpSeqnoMetricDatabase.find (
-      preq.GetOriginatorAddress ());
+    preq.GetOriginatorAddress ());
   bool freshInfo (true);
   if (i != m_hwmpSeqnoMetricDatabase.end ())
     {
@@ -451,11 +451,11 @@ HwmpProtocol::ReceivePreq (IePreq preq, Mac48Address from, uint32_t interface, M
   std::vector<Ptr<DestinationAddressUnit> > destinations = preq.GetDestinationList ();
   //Add reactive path to originator:
   if (
-    (freshInfo) ||
-    (
-      (m_rtable->LookupReactive (preq.GetOriginatorAddress ()).retransmitter == Mac48Address::GetBroadcast ()) ||
-      (m_rtable->LookupReactive (preq.GetOriginatorAddress ()).metric > preq.GetMetric ())
-    )
+    (freshInfo)
+    || (
+      (m_rtable->LookupReactive (preq.GetOriginatorAddress ()).retransmitter == Mac48Address::GetBroadcast ())
+      || (m_rtable->LookupReactive (preq.GetOriginatorAddress ()).metric > preq.GetMetric ())
+      )
     )
     {
       m_rtable->AddReactivePath (
@@ -479,8 +479,8 @@ HwmpProtocol::ReceivePreq (IePreq preq, Mac48Address from, uint32_t interface, M
       ReactivePathResolved (preq.GetOriginatorAddress ());
     }
   if (
-    (m_rtable->LookupReactive (fromMp).retransmitter == Mac48Address::GetBroadcast ()) ||
-    (m_rtable->LookupReactive (fromMp).metric > metric)
+    (m_rtable->LookupReactive (fromMp).retransmitter == Mac48Address::GetBroadcast ())
+    || (m_rtable->LookupReactive (fromMp).metric > metric)
     )
     {
       m_rtable->AddReactivePath (
@@ -516,8 +516,8 @@ HwmpProtocol::ReceivePreq (IePreq preq, Mac48Address from, uint32_t interface, M
           //Add proactive path only if it is the better then existed
           //before
           if (
-            ((m_rtable->LookupProactive ()).retransmitter == Mac48Address::GetBroadcast ()) ||
-            ((m_rtable->LookupProactive ()).metric > preq.GetMetric ())
+            ((m_rtable->LookupProactive ()).retransmitter == Mac48Address::GetBroadcast ())
+            || ((m_rtable->LookupProactive ()).metric > preq.GetMetric ())
             )
             {
               m_rtable->AddProactivePath (
@@ -624,7 +624,7 @@ HwmpProtocol::ReceivePrep (IePrep prep, Mac48Address from, uint32_t interface, M
   prep.IncrementMetric (metric);
   //acceptance cretirea:
   std::map<Mac48Address, std::pair<uint32_t, uint32_t> >::const_iterator i = m_hwmpSeqnoMetricDatabase.find (
-      prep.GetOriginatorAddress ());
+    prep.GetOriginatorAddress ());
   bool freshInfo (true);
   uint32_t sequence = prep.GetDestinationSeqNumber ();
   if (i != m_hwmpSeqnoMetricDatabase.end ())
@@ -646,11 +646,11 @@ HwmpProtocol::ReceivePrep (IePrep prep, Mac48Address from, uint32_t interface, M
   //Add a reactive path only if seqno is fresher or it improves the
   //metric
   if (
-    (freshInfo) ||
-    (
-      ((m_rtable->LookupReactive (prep.GetOriginatorAddress ())).retransmitter == Mac48Address::GetBroadcast ()) ||
-      ((m_rtable->LookupReactive (prep.GetOriginatorAddress ())).metric > prep.GetMetric ())
-    )
+    (freshInfo)
+    || (
+      ((m_rtable->LookupReactive (prep.GetOriginatorAddress ())).retransmitter == Mac48Address::GetBroadcast ())
+      || ((m_rtable->LookupReactive (prep.GetOriginatorAddress ())).metric > prep.GetMetric ())
+      )
     )
     {
       m_rtable->AddReactivePath (
@@ -680,8 +680,8 @@ HwmpProtocol::ReceivePrep (IePrep prep, Mac48Address from, uint32_t interface, M
       ReactivePathResolved (prep.GetOriginatorAddress ());
     }
   if (
-    ((m_rtable->LookupReactive (fromMp)).retransmitter == Mac48Address::GetBroadcast ()) ||
-    ((m_rtable->LookupReactive (fromMp)).metric > metric)
+    ((m_rtable->LookupReactive (fromMp)).retransmitter == Mac48Address::GetBroadcast ())
+    || ((m_rtable->LookupReactive (fromMp)).metric > metric)
     )
     {
       m_rtable->AddReactivePath (
@@ -705,7 +705,7 @@ HwmpProtocol::ReceivePrep (IePrep prep, Mac48Address from, uint32_t interface, M
     }
   if (prep.GetDestinationAddress () == GetAddress ())
     {
-      NS_LOG_DEBUG ("I am "<<GetAddress ()<<", resolved "<<prep.GetOriginatorAddress ());
+      NS_LOG_DEBUG ("I am " << GetAddress () << ", resolved " << prep.GetOriginatorAddress ());
       return;
     }
   if (result.retransmitter == Mac48Address::GetBroadcast ())
@@ -724,16 +724,16 @@ HwmpProtocol::ReceivePerr (std::vector<FailedDestination> destinations, Mac48Add
 {
   NS_LOG_FUNCTION (this << from << interface << fromMp);
   //Acceptance cretirea:
-  NS_LOG_DEBUG ("I am "<<GetAddress ()<<", received PERR from "<<from);
+  NS_LOG_DEBUG ("I am " << GetAddress () << ", received PERR from " << from);
   std::vector<FailedDestination> retval;
   HwmpRtable::LookupResult result;
   for (unsigned int i = 0; i < destinations.size (); i++)
     {
       result = m_rtable->LookupReactiveExpired (destinations[i].destination);
       if (!(
-            (result.retransmitter != from) ||
-            (result.ifIndex != interface) ||
-            ((int32_t)(result.seqnum - destinations[i].seqnum) > 0)
+            (result.retransmitter != from)
+            || (result.ifIndex != interface)
+            || ((int32_t)(result.seqnum - destinations[i].seqnum) > 0)
             ))
         {
           retval.push_back (destinations[i]);
@@ -938,7 +938,7 @@ HwmpProtocol::GetPerrReceivers (std::vector<FailedDestination> failedDest)
   //Check if we have duplicates in retval and precursors:
   for (unsigned int i = 0; i < retval.size (); i++)
     {
-      for (unsigned int j = i+1; j < retval.size (); j++)
+      for (unsigned int j = i + 1; j < retval.size (); j++)
         {
           if (retval[i].second == retval[j].second)
             {
@@ -1087,8 +1087,8 @@ HwmpProtocol::ShouldSendPreq (Mac48Address dst)
   if (i == m_preqTimeouts.end ())
     {
       m_preqTimeouts[dst].preqTimeout = Simulator::Schedule (
-          Time (m_dot11MeshHWMPnetDiameterTraversalTime * 2),
-          &HwmpProtocol::RetryPathDiscovery, this, dst, 1);
+        Time (m_dot11MeshHWMPnetDiameterTraversalTime * 2),
+        &HwmpProtocol::RetryPathDiscovery, this, dst, 1);
       m_preqTimeouts[dst].whenScheduled = Simulator::Now ();
       return true;
     }
@@ -1134,8 +1134,8 @@ HwmpProtocol::RetryPathDiscovery (Mac48Address dst, uint8_t numOfRetry)
       i->second->RequestDestination (dst, originator_seqno, dst_seqno);
     }
   m_preqTimeouts[dst].preqTimeout = Simulator::Schedule (
-      Time ((2 * (numOfRetry + 1)) *  m_dot11MeshHWMPnetDiameterTraversalTime),
-      &HwmpProtocol::RetryPathDiscovery, this, dst, numOfRetry);
+    Time ((2 * (numOfRetry + 1)) *  m_dot11MeshHWMPnetDiameterTraversalTime),
+    &HwmpProtocol::RetryPathDiscovery, this, dst, numOfRetry);
 }
 //Proactive PREQ routines:
 void
@@ -1159,7 +1159,7 @@ HwmpProtocol::SendProactivePreq ()
   //By default: must answer
   preq.SetHopcount (0);
   preq.SetTTL (m_maxTtl);
-  preq.SetLifetime (m_dot11MeshHWMPactiveRootTimeout.GetMicroSeconds () /1024);
+  preq.SetLifetime (m_dot11MeshHWMPactiveRootTimeout.GetMicroSeconds () / 1024);
   //\attention: do not forget to set originator address, sequence
   //number and preq ID in HWMP-MAC plugin
   preq.AddDestinationAddressElement (true, true, Mac48Address::GetBroadcast (), 0);
@@ -1235,42 +1235,41 @@ HwmpProtocol::Statistics::Statistics () :
   initiatedPreq (0),
   initiatedPrep (0),
   initiatedPerr (0)
-{
-}
+{}
 void HwmpProtocol::Statistics::Print (std::ostream & os) const
 {
   os << "<Statistics "
-  "txUnicast=\"" << txUnicast << "\" "
-  "txBroadcast=\"" << txBroadcast << "\" "
-  "txBytes=\"" << txBytes << "\" "
-  "droppedTtl=\"" << droppedTtl << "\" "
-  "totalQueued=\"" << totalQueued << "\" "
-  "totalDropped=\"" << totalDropped << "\" "
-  "initiatedPreq=\"" << initiatedPreq << "\" "
-  "initiatedPrep=\"" << initiatedPrep << "\" "
-  "initiatedPerr=\"" << initiatedPerr << "\"/>" << std::endl;
+    "txUnicast=\"" << txUnicast << "\" "
+    "txBroadcast=\"" << txBroadcast << "\" "
+    "txBytes=\"" << txBytes << "\" "
+    "droppedTtl=\"" << droppedTtl << "\" "
+    "totalQueued=\"" << totalQueued << "\" "
+    "totalDropped=\"" << totalDropped << "\" "
+    "initiatedPreq=\"" << initiatedPreq << "\" "
+    "initiatedPrep=\"" << initiatedPrep << "\" "
+    "initiatedPerr=\"" << initiatedPerr << "\"/>" << std::endl;
 }
 void
 HwmpProtocol::Report (std::ostream & os) const
 {
   os << "<Hwmp "
-  "address=\"" << m_address << "\"" << std::endl <<
-  "maxQueueSize=\"" << m_maxQueueSize << "\"" << std::endl <<
-  "Dot11MeshHWMPmaxPREQretries=\"" << (uint16_t)m_dot11MeshHWMPmaxPREQretries << "\"" << std::endl <<
-  "Dot11MeshHWMPnetDiameterTraversalTime=\"" << m_dot11MeshHWMPnetDiameterTraversalTime.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPpreqMinInterval=\"" << m_dot11MeshHWMPpreqMinInterval.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPperrMinInterval=\"" << m_dot11MeshHWMPperrMinInterval.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPactiveRootTimeout=\"" << m_dot11MeshHWMPactiveRootTimeout.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPactivePathTimeout=\"" << m_dot11MeshHWMPactivePathTimeout.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPpathToRootInterval=\"" << m_dot11MeshHWMPpathToRootInterval.GetSeconds () << "\"" << std::endl <<
-  "Dot11MeshHWMPrannInterval=\"" << m_dot11MeshHWMPrannInterval.GetSeconds () << "\"" << std::endl <<
-  "isRoot=\"" << m_isRoot << "\"" << std::endl <<
-  "maxTtl=\"" << (uint16_t)m_maxTtl << "\"" << std::endl <<
-  "unicastPerrThreshold=\"" << (uint16_t)m_unicastPerrThreshold << "\"" << std::endl <<
-  "unicastPreqThreshold=\"" << (uint16_t)m_unicastPreqThreshold << "\"" << std::endl <<
-  "unicastDataThreshold=\"" << (uint16_t)m_unicastDataThreshold << "\"" << std::endl <<
-  "doFlag=\"" << m_doFlag << "\"" << std::endl <<
-  "rfFlag=\"" << m_rfFlag << "\">" << std::endl;
+    "address=\"" << m_address << "\"" << std::endl <<
+    "maxQueueSize=\"" << m_maxQueueSize << "\"" << std::endl <<
+    "Dot11MeshHWMPmaxPREQretries=\"" << (uint16_t)m_dot11MeshHWMPmaxPREQretries << "\"" << std::endl <<
+    "Dot11MeshHWMPnetDiameterTraversalTime=\"" << m_dot11MeshHWMPnetDiameterTraversalTime.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPpreqMinInterval=\"" << m_dot11MeshHWMPpreqMinInterval.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPperrMinInterval=\"" << m_dot11MeshHWMPperrMinInterval.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPactiveRootTimeout=\"" << m_dot11MeshHWMPactiveRootTimeout.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPactivePathTimeout=\"" << m_dot11MeshHWMPactivePathTimeout.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPpathToRootInterval=\"" << m_dot11MeshHWMPpathToRootInterval.GetSeconds () << "\"" << std::endl <<
+    "Dot11MeshHWMPrannInterval=\"" << m_dot11MeshHWMPrannInterval.GetSeconds () << "\"" << std::endl <<
+    "isRoot=\"" << m_isRoot << "\"" << std::endl <<
+    "maxTtl=\"" << (uint16_t)m_maxTtl << "\"" << std::endl <<
+    "unicastPerrThreshold=\"" << (uint16_t)m_unicastPerrThreshold << "\"" << std::endl <<
+    "unicastPreqThreshold=\"" << (uint16_t)m_unicastPreqThreshold << "\"" << std::endl <<
+    "unicastDataThreshold=\"" << (uint16_t)m_unicastDataThreshold << "\"" << std::endl <<
+    "doFlag=\"" << m_doFlag << "\"" << std::endl <<
+    "rfFlag=\"" << m_rfFlag << "\">" << std::endl;
   m_stats.Print (os);
   for (HwmpProtocolMacMap::const_iterator plugin = m_interfaces.begin (); plugin != m_interfaces.end (); plugin++)
     {
@@ -1307,7 +1306,6 @@ HwmpProtocol::QueuedPacket::QueuedPacket () :
   pkt (0),
   protocol (0),
   inInterface (0)
-{
-}
+{}
 } // namespace dot11s
 } // namespace ns3

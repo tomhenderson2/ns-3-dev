@@ -105,8 +105,8 @@ ItuR1238PropagationLossModel::GetLoss (Ptr<MobilityModel> a1, Ptr<MobilityModel>
 
 double
 ItuR1238PropagationLossModel::DoCalcRxPower (double txPowerDbm,
-						Ptr<MobilityModel> a,
-						Ptr<MobilityModel> b) const
+                                             Ptr<MobilityModel> a,
+                                             Ptr<MobilityModel> b) const
 {
   return (txPowerDbm - GetLoss (a, b));
 }

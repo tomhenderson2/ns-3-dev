@@ -118,7 +118,7 @@ EthernetHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EthernetHeader")
     .SetParent<Header> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<EthernetHeader> ()
   ;
   return tid;
@@ -148,11 +148,11 @@ EthernetHeader::GetSerializedSize (void) const
   NS_LOG_FUNCTION (this);
   if (m_enPreambleSfd)
     {
-      return PREAMBLE_SIZE + LENGTH_SIZE + 2*MAC_ADDR_SIZE;
+      return PREAMBLE_SIZE + LENGTH_SIZE + 2 * MAC_ADDR_SIZE;
     }
   else
     {
-      return LENGTH_SIZE + 2*MAC_ADDR_SIZE;
+      return LENGTH_SIZE + 2 * MAC_ADDR_SIZE;
     }
 }
 

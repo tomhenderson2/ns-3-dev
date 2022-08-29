@@ -96,7 +96,6 @@ public:
    */
   int64_t AssignStreams (int64_t stream);
 
-
 private:
   /**
    * A vector of pointers to YansWifiPhy.

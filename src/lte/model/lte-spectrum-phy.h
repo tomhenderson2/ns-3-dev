@@ -50,7 +50,7 @@ struct TbId_t
   uint16_t m_rnti; ///< RNTI
   uint8_t m_layer; ///< layer
 
-  public:
+public:
   TbId_t ();
   /**
    * Constructor
@@ -437,14 +437,14 @@ public:
   /// allow LteUePhy class friend access
   friend class LteUePhy;
 
- /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.
-  *
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this model
-  */
+  /**
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 private:

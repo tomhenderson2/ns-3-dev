@@ -74,19 +74,19 @@ int main (int argc, char *argv[])
                       QueueSizeValue (QueueSize (QueueSizeUnit::PACKETS, maxPackets)));
 
   if (!modeBytes)
-  {
-    Config::SetDefault ("ns3::RedQueueDisc::MaxSize",
-                        QueueSizeValue (QueueSize (QueueSizeUnit::PACKETS, queueDiscLimitPackets)));
-    Config::SetDefault ("ns3::PfifoFastQueueDisc::MaxSize",
-                        QueueSizeValue (QueueSize (QueueSizeUnit::PACKETS, queueDiscLimitPackets)));
-  }
+    {
+      Config::SetDefault ("ns3::RedQueueDisc::MaxSize",
+                          QueueSizeValue (QueueSize (QueueSizeUnit::PACKETS, queueDiscLimitPackets)));
+      Config::SetDefault ("ns3::PfifoFastQueueDisc::MaxSize",
+                          QueueSizeValue (QueueSize (QueueSizeUnit::PACKETS, queueDiscLimitPackets)));
+    }
   else
-  {
-    Config::SetDefault ("ns3::RedQueueDisc::MaxSize",
-                        QueueSizeValue (QueueSize (QueueSizeUnit::BYTES, queueDiscLimitPackets * pktSize)));
-    minTh *= pktSize;
-    maxTh *= pktSize;
-  }
+    {
+      Config::SetDefault ("ns3::RedQueueDisc::MaxSize",
+                          QueueSizeValue (QueueSize (QueueSizeUnit::BYTES, queueDiscLimitPackets * pktSize)));
+      minTh *= pktSize;
+      maxTh *= pktSize;
+    }
 
   Config::SetDefault ("ns3::RedQueueDisc::MinTh", DoubleValue (minTh));
   Config::SetDefault ("ns3::RedQueueDisc::MaxTh", DoubleValue (maxTh));
@@ -110,11 +110,11 @@ int main (int argc, char *argv[])
   InternetStackHelper stack;
   for (uint32_t i = 0; i < d.LeftCount (); ++i)
     {
-     stack.Install (d.GetLeft (i));
+      stack.Install (d.GetLeft (i));
     }
   for (uint32_t i = 0; i < d.RightCount (); ++i)
     {
-     stack.Install (d.GetRight (i));
+      stack.Install (d.GetRight (i));
     }
 
   if (queueDiscType == "PfifoFast")
@@ -177,7 +177,7 @@ int main (int argc, char *argv[])
   NS_LOG_UNCOND ("----------------------------\nQueueDisc Type:"
                  << queueDiscType
                  << "\nGoodput Bytes/sec:"
-                 << totalRxBytesCounter/Simulator::Now ().GetSeconds ());
+                 << totalRxBytesCounter / Simulator::Now ().GetSeconds ());
   NS_LOG_UNCOND ("----------------------------");
 
 

@@ -217,7 +217,6 @@ public:
    */
   void Open (std::string const& name);
 
-
 private:
   /// Write status function
   void WriteStats ();

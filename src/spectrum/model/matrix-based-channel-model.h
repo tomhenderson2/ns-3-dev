@@ -81,7 +81,7 @@ public:
       uint32_t sAntennaId, uAntennaId;
       std::tie (sAntennaId, uAntennaId) = m_antennaPair;
       NS_ASSERT_MSG ((sAntennaId == aAntennaId && uAntennaId == bAntennaId) || (sAntennaId == bAntennaId && uAntennaId == aAntennaId),
-                      "This channel matrix does not represent the channel among the antenna arrays for which are provided IDs.");
+                     "This channel matrix does not represent the channel among the antenna arrays for which are provided IDs.");
       return (sAntennaId == bAntennaId && uAntennaId == aAntennaId);
     }
   };
@@ -147,7 +147,7 @@ public:
    */
   static uint64_t GetKey (uint32_t a, uint32_t b)
   {
-   return (uint64_t) std::min (a, b) << 32 | std::max (a, b);
+    return (uint64_t) std::min (a, b) << 32 | std::max (a, b);
   }
 
   static const uint8_t AOA_INDEX = 0; //!< index of the AOA value in the m_angle array
@@ -157,6 +157,6 @@ public:
 
 };
 
-}; // namespace ns3
+}  // namespace ns3
 
 #endif // MATRIX_BASED_CHANNEL_H

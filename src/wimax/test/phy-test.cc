@@ -62,12 +62,10 @@ private:
 
 Ns3WimaxSimpleOFDMTestCase::Ns3WimaxSimpleOFDMTestCase ()
   : TestCase ("Test the Phy model with different frame durations")
-{
-}
+{}
 
 Ns3WimaxSimpleOFDMTestCase::~Ns3WimaxSimpleOFDMTestCase ()
-{
-}
+{}
 
 bool
 Ns3WimaxSimpleOFDMTestCase::DoRunOnce (double FrameDuration)
@@ -144,12 +142,10 @@ private:
 
 Ns3WimaxSNRtoBLERTestCase::Ns3WimaxSNRtoBLERTestCase ()
   : TestCase ("Test the SNR to block error rate module")
-{
-}
+{}
 
 Ns3WimaxSNRtoBLERTestCase::~Ns3WimaxSNRtoBLERTestCase ()
-{
-}
+{}
 
 bool Ns3WimaxSNRtoBLERTestCase::DoRunOnce (uint8_t modulationType)
 {

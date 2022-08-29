@@ -30,22 +30,22 @@
 
 
 namespace ns3 {
-  class LteUeCmacSapProvider;
-  class LteMacSapUser;
+class LteUeCmacSapProvider;
+class LteMacSapUser;
 
-  /**
- * \brief Service Access Point (SAP) offered by the UE component carrier manager
- *  to the UE RRC.
- *
- * This is the *Component Carrier Management SAP Provider*, i.e., the part of the SAP
- * that contains the component carrier manager methods called by the Ue RRC
- * instance.
- */
+/**
+* \brief Service Access Point (SAP) offered by the UE component carrier manager
+*  to the UE RRC.
+*
+* This is the *Component Carrier Management SAP Provider*, i.e., the part of the SAP
+* that contains the component carrier manager methods called by the Ue RRC
+* instance.
+*/
 class LteUeCcmRrcSapProvider
 {
 
 /// allow  LteMacSapUser class friend access
-friend class LteMacSapUser;
+  friend class LteMacSapUser;
 
 public:
 
@@ -127,8 +127,7 @@ private:
 template <class C>
 MemberLteUeCcmRrcSapProvider<C>::MemberLteUeCcmRrcSapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 std::vector<uint16_t> MemberLteUeCcmRrcSapProvider<C>::RemoveLc (uint8_t lcid)
@@ -192,30 +191,29 @@ public:
 
 }; // end of class LteUeCcmRrcSapUser
 
-  /// MemberLteUeCcmRrcSapUser class
-  template <class C>
-  class MemberLteUeCcmRrcSapUser : public LteUeCcmRrcSapUser
-  {
-  public:
-    /**
-     * Constructor
-     *
-     * \param owner the owner class
-     */
-    MemberLteUeCcmRrcSapUser (C* owner);
-    //inherited from LteUeCcmRrcSapUser
-    virtual void ComponentCarrierEnabling (std::vector<uint8_t> componentCarrierList);
-    virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
+/// MemberLteUeCcmRrcSapUser class
+template <class C>
+class MemberLteUeCcmRrcSapUser : public LteUeCcmRrcSapUser
+{
+public:
+  /**
+   * Constructor
+   *
+   * \param owner the owner class
+   */
+  MemberLteUeCcmRrcSapUser (C* owner);
+  //inherited from LteUeCcmRrcSapUser
+  virtual void ComponentCarrierEnabling (std::vector<uint8_t> componentCarrierList);
+  virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
 
-  private:
+private:
   C* m_owner; ///< the owner class
 };
 
 template <class C>
 MemberLteUeCcmRrcSapUser<C>::MemberLteUeCcmRrcSapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 template <class C>
 void MemberLteUeCcmRrcSapUser<C>::ComponentCarrierEnabling (std::vector<uint8_t> componentCarrierList)

@@ -37,8 +37,7 @@ SpectrumChannel::SpectrumChannel ()
 }
 
 SpectrumChannel::~SpectrumChannel ()
-{
-}
+{}
 
 void
 SpectrumChannel::DoDispose ()

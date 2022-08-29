@@ -66,7 +66,7 @@ public:
    * in the requested MAC.
    */
   template <typename... Args>
-  void SetType (std::string type, Args&&... args);
+  void SetType (std::string type, Args&& ... args);
 
   /**
    * Helper function used to set the Protection Manager.
@@ -76,7 +76,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetProtectionManager (std::string type, Args&&... args);
+  void SetProtectionManager (std::string type, Args&& ... args);
 
   /**
    * Helper function used to set the Acknowledgment Manager.
@@ -86,7 +86,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetAckManager (std::string type, Args&&... args);
+  void SetAckManager (std::string type, Args&& ... args);
 
   /**
    * Helper function used to set the Multi User Scheduler that can be aggregated
@@ -97,7 +97,7 @@ public:
    * \param args A sequence of name-value pairs of the attributes to set.
    */
   template <typename... Args>
-  void SetMultiUserScheduler (std::string type, Args&&... args);
+  void SetMultiUserScheduler (std::string type, Args&& ... args);
 
   /**
    * \param device the device within which the MAC object will reside
@@ -107,7 +107,6 @@ public:
    * This allows the ns3::WifiHelper class to create MAC objects from ns3::WifiHelper::Install.
    */
   virtual Ptr<WifiMac> Create (Ptr<WifiNetDevice> device, WifiStandard standard) const;
-
 
 protected:
   ObjectFactory m_mac;                ///< MAC object factory
@@ -127,7 +126,7 @@ namespace ns3 {
 
 template <typename... Args>
 void
-WifiMacHelper::SetType (std::string type, Args&&... args)
+WifiMacHelper::SetType (std::string type, Args&& ... args)
 {
   m_mac.SetTypeId (type);
   m_mac.Set (args...);
@@ -135,7 +134,7 @@ WifiMacHelper::SetType (std::string type, Args&&... args)
 
 template <typename... Args>
 void
-WifiMacHelper::SetProtectionManager (std::string type, Args&&... args)
+WifiMacHelper::SetProtectionManager (std::string type, Args&& ... args)
 {
   m_protectionManager.SetTypeId (type);
   m_protectionManager.Set (args...);
@@ -143,7 +142,7 @@ WifiMacHelper::SetProtectionManager (std::string type, Args&&... args)
 
 template <typename... Args>
 void
-WifiMacHelper::SetAckManager (std::string type, Args&&... args)
+WifiMacHelper::SetAckManager (std::string type, Args&& ... args)
 {
   m_ackManager.SetTypeId (type);
   m_ackManager.Set (args...);
@@ -151,7 +150,7 @@ WifiMacHelper::SetAckManager (std::string type, Args&&... args)
 
 template <typename... Args>
 void
-WifiMacHelper::SetMultiUserScheduler (std::string type, Args&&... args)
+WifiMacHelper::SetMultiUserScheduler (std::string type, Args&& ... args)
 {
   m_muScheduler.SetTypeId (type);
   m_muScheduler.Set (args...);

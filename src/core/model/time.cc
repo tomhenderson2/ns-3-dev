@@ -41,45 +41,45 @@ NS_LOG_COMPONENT_DEFINE_MASK ("Time", ns3::LOG_PREFIX_TIME);
 /** Unnamed namespace */
 namespace {
 
-  /** Scaling coefficients, exponents, and look up table for unit. */
-  /** @{ */
-  /** Scaling exponent, relative to smallest unit. */
-  //                                      Y,   D,  H, MIN,  S, MS, US, NS, PS, FS
-  const int8_t  UNIT_POWER[Time::LAST] = {     17,  17, 17,  16, 15, 12,  9,  6,  3,  0 };
-  /** Scaling coefficient, relative to smallest unit. */
-  const int32_t UNIT_COEFF[Time::LAST] = { 315360, 864, 36,   6,  1,  1,  1,  1,  1,  1 };
+/** Scaling coefficients, exponents, and look up table for unit. */
+/** @{ */
+/** Scaling exponent, relative to smallest unit. */
+//                                      Y,   D,  H, MIN,  S, MS, US, NS, PS, FS
+const int8_t  UNIT_POWER[Time::LAST] = {     17,  17, 17,  16, 15, 12,  9,  6,  3,  0 };
+/** Scaling coefficient, relative to smallest unit. */
+const int32_t UNIT_COEFF[Time::LAST] = { 315360, 864, 36,   6,  1,  1,  1,  1,  1,  1 };
 
 
-  /**
-   * Scale a unit to the smallest unit.
-   * \param u The unit to scale
-   * \returns The value of \pname{u} in terms of the smallest defined unit.
-   */
-  long double
-  Scale (Time::Unit u)
-  {
-    return UNIT_COEFF[u] * std::pow (10L, UNIT_POWER[u]);
-  }
+/**
+ * Scale a unit to the smallest unit.
+ * \param u The unit to scale
+ * \returns The value of \pname{u} in terms of the smallest defined unit.
+ */
+long double
+Scale (Time::Unit u)
+{
+  return UNIT_COEFF[u] * std::pow (10L, UNIT_POWER[u]);
+}
 
-  /**
-   * Initializer for \c UNIT_VALUE
-   * \returns The array of scale factors between units.
-   */
-  long double *
-  InitUnitValue (void)
-  {
-    static long double values[Time::LAST];
-    for (auto u = static_cast<int> (Time::Y); u != static_cast<int> (Time::LAST); ++u)
-      {
-        values [u] = Scale (static_cast<Time::Unit> (u));
-      }
-    return values;
-  }
+/**
+ * Initializer for \c UNIT_VALUE
+ * \returns The array of scale factors between units.
+ */
+long double *
+InitUnitValue (void)
+{
+  static long double values[Time::LAST];
+  for (auto u = static_cast<int> (Time::Y); u != static_cast<int> (Time::LAST); ++u)
+    {
+      values [u] = Scale (static_cast<Time::Unit> (u));
+    }
+  return values;
+}
 
-  /** Value of each unit, in terms of the smallest defined unit. */
-  const long double * UNIT_VALUE = InitUnitValue ();
+/** Value of each unit, in terms of the smallest defined unit. */
+const long double * UNIT_VALUE = InitUnitValue ();
 
-  /** @} */
+/** @} */
 
 }  // unnamed namespace
 
@@ -469,12 +469,12 @@ operator << (std::ostream & os, const TimeWithUnit & timeU)
     case Time::FS:   label = "fs";   break;
       // *NS_CHECK_STYLE_ON*
 
-    case Time::LAST:
-    case Time::AUTO:
-    default:
-      NS_ABORT_MSG ("can't be reached");
-      label = "unreachable";
-      break;
+      case Time::LAST:
+      case Time::AUTO:
+      default:
+        NS_ABORT_MSG ("can't be reached");
+        label = "unreachable";
+        break;
     }
 
   double v = timeU.m_time.ToDouble (unit);

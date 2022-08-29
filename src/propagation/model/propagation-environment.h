@@ -34,9 +34,9 @@ namespace ns3 {
  *
  */
 enum EnvironmentType
-  {
-    UrbanEnvironment, SubUrbanEnvironment, OpenAreasEnvironment
-  };
+{
+  UrbanEnvironment, SubUrbanEnvironment, OpenAreasEnvironment
+};
 
 
 /**
@@ -46,9 +46,9 @@ enum EnvironmentType
  *
  */
 enum CitySize
-  {
-    SmallCity, MediumCity, LargeCity
-  };
+{
+  SmallCity, MediumCity, LargeCity
+};
 
 
 } // namespace ns3

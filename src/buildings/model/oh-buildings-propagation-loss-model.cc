@@ -45,18 +45,17 @@ OhBuildingsPropagationLossModel::OhBuildingsPropagationLossModel ()
 }
 
 OhBuildingsPropagationLossModel::~OhBuildingsPropagationLossModel ()
-{
-}
+{}
 
 TypeId
 OhBuildingsPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::OhBuildingsPropagationLossModel")
 
-  .SetParent<BuildingsPropagationLossModel> ()
-  .SetGroupName ("Buildings")
+    .SetParent<BuildingsPropagationLossModel> ()
+    .SetGroupName ("Buildings")
 
-  .AddConstructor<OhBuildingsPropagationLossModel> ();
+    .AddConstructor<OhBuildingsPropagationLossModel> ();
 
   return tid;
 }

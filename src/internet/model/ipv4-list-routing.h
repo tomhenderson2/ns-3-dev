@@ -94,6 +94,7 @@ public:
 protected:
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
+
 private:
   /**
    * \brief Container identifying an IPv4 Routing Protocol entry in the list.

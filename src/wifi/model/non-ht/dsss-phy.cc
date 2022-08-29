@@ -68,7 +68,7 @@ static const std::array<uint64_t, 4> s_dsssRatesBpsList = {1000000,  2000000, 55
 const std::array<uint64_t, 4>& GetDsssRatesBpsList (void)
 {
   return s_dsssRatesBpsList;
-};
+}
 
 DsssPhy::DsssPhy ()
 {
@@ -285,12 +285,12 @@ DsssPhy::GetDsssRate (uint64_t rate)
 }
 
 #define GET_DSSS_MODE(x, m) \
-WifiMode \
-DsssPhy::Get ## x (void) \
-{ \
-  static WifiMode mode = CreateDsssMode (#x, WIFI_MOD_CLASS_ ## m); \
-  return mode; \
-}; \
+  WifiMode \
+  DsssPhy::Get ## x (void) \
+  { \
+    static WifiMode mode = CreateDsssMode (#x, WIFI_MOD_CLASS_ ## m); \
+    return mode; \
+  }; \
 
 // Clause 15 rates (DSSS)
 GET_DSSS_MODE (DsssRate1Mbps,   DSSS)

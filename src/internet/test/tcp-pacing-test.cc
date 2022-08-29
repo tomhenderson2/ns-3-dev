@@ -88,7 +88,7 @@ NS_LOG_COMPONENT_DEFINE ("TcpPacingTestSuite");
  *
  */
 class
-TcpPacingTest : public TcpGeneralTest
+  TcpPacingTest : public TcpGeneralTest
 {
 public:
   /**

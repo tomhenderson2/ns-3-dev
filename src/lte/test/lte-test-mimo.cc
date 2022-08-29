@@ -71,10 +71,10 @@ LenaTestMimoSuite::LenaTestMimoSuite ()
   estThrDl.push_back (119100); // interval 1 : estimated throughput for TxMode 1
   estThrDl.push_back (183600); // interval 2 : estimated throughput for TxMode 2
   estThrDl.push_back (193400); // interval 3 : estimated throughput for TxMode 3
-  AddTestCase (new LenaMimoTestCase(300, estThrDl, "ns3::RrFfMacScheduler", true), TestCase::QUICK);
-  AddTestCase (new LenaMimoTestCase(300, estThrDl, "ns3::PfFfMacScheduler", true), TestCase::QUICK);
-  AddTestCase (new LenaMimoTestCase(300, estThrDl, "ns3::RrFfMacScheduler", false), TestCase::QUICK);
-  AddTestCase (new LenaMimoTestCase(300, estThrDl, "ns3::PfFfMacScheduler", false), TestCase::QUICK);
+  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::RrFfMacScheduler", true), TestCase::QUICK);
+  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::PfFfMacScheduler", true), TestCase::QUICK);
+  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::RrFfMacScheduler", false), TestCase::QUICK);
+  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::PfFfMacScheduler", false), TestCase::QUICK);
 
 }
 
@@ -102,12 +102,10 @@ LenaMimoTestCase::LenaMimoTestCase (uint16_t dist, std::vector<uint32_t> estThrD
     m_estThrDl (estThrDl),
     m_schedulerType (schedulerType),
     m_useIdealRrc (useIdealRrc)
-{
-}
+{}
 
 LenaMimoTestCase::~LenaMimoTestCase ()
-{
-}
+{}
 
 void
 LenaMimoTestCase::DoRun (void)
@@ -199,7 +197,7 @@ LenaMimoTestCase::DoRun (void)
   Ptr<LteEnbNetDevice> enbNetDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
 
   PointerValue ptrval;
-  enbNetDev->GetCcMap()[0]->GetAttribute ("FfMacScheduler", ptrval);
+  enbNetDev->GetCcMap ()[0]->GetAttribute ("FfMacScheduler", ptrval);
   Ptr<PfFfMacScheduler> pfsched;
   Ptr<RrFfMacScheduler> rrsched;
   if (m_schedulerType.compare ("ns3::RrFfMacScheduler") == 0)
@@ -234,14 +232,14 @@ LenaMimoTestCase::DoRun (void)
 
   NS_LOG_INFO (m_schedulerType << " MIMO test:");
   double sampleTime = 0.199999; // at 0.2 RlcStats are reset
-  for (uint8_t j = 0; j < m_estThrDl.size (); j ++)
+  for (uint8_t j = 0; j < m_estThrDl.size (); j++)
     {
       NS_LOG_INFO ("\t test with user at distance " << m_dist << " time " << sampleTime);
       // get the imsi
       uint64_t imsi = ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetImsi ();
       uint8_t lcId = 3;
       Time t = Seconds (sampleTime);
-      Simulator::Schedule(t, &LenaMimoTestCase::GetRlcBufferSample, this, rlcStats, imsi, lcId);
+      Simulator::Schedule (t, &LenaMimoTestCase::GetRlcBufferSample, this, rlcStats, imsi, lcId);
       sampleTime += 0.2;
     }
   Simulator::Stop (Seconds (simulationTime));
@@ -249,11 +247,11 @@ LenaMimoTestCase::DoRun (void)
   Simulator::Destroy ();
 
   NS_LOG_INFO ("Check consistency");
-    for (uint8_t i = 0; i < m_estThrDl.size (); i++)
-      {
-        NS_LOG_INFO ("interval " << i + 1 << ": bytes rxed " << (double)m_dlDataRxed.at (i) << " ref " << m_estThrDl.at (i));
-        NS_TEST_ASSERT_MSG_EQ_TOL ((double)m_dlDataRxed.at (i) , m_estThrDl.at (i), m_estThrDl.at (i) * tolerance, " Unfair Throughput!");
-      }
+  for (uint8_t i = 0; i < m_estThrDl.size (); i++)
+    {
+      NS_LOG_INFO ("interval " << i + 1 << ": bytes rxed " << (double)m_dlDataRxed.at (i) << " ref " << m_estThrDl.at (i));
+      NS_TEST_ASSERT_MSG_EQ_TOL ((double)m_dlDataRxed.at (i), m_estThrDl.at (i), m_estThrDl.at (i) * tolerance, " Unfair Throughput!");
+    }
 
 }
 

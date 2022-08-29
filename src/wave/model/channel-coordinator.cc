@@ -28,8 +28,7 @@ NS_LOG_COMPONENT_DEFINE ("ChannelCoordinator");
  ****************************************************************/
 
 ChannelCoordinationListener::~ChannelCoordinationListener (void)
-{
-}
+{}
 
 /****************************************************************/
 

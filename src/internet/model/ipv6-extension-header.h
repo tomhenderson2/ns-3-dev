@@ -219,7 +219,8 @@ private:
  *
  * \brief Header of IPv6 Extension "Hop by Hop"
  */
-class Ipv6ExtensionHopByHopHeader : public Ipv6ExtensionHeader, public OptionField
+class Ipv6ExtensionHopByHopHeader : public Ipv6ExtensionHeader,
+                                    public OptionField
 {
 public:
   /**
@@ -275,7 +276,8 @@ public:
  *
  * \brief Header of IPv6 Extension Destination
  */
-class Ipv6ExtensionDestinationHeader : public Ipv6ExtensionHeader, public OptionField
+class Ipv6ExtensionDestinationHeader : public Ipv6ExtensionHeader,
+                                       public OptionField
 {
 public:
   /**

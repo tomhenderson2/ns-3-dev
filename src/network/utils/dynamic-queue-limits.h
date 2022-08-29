@@ -60,7 +60,8 @@ namespace ns3 {
  *
  */
 
-class DynamicQueueLimits : public QueueLimits {
+class DynamicQueueLimits : public QueueLimits
+{
 public:
   /**
    * \brief Get the type ID.

@@ -71,7 +71,7 @@ uint16_t Inet6SocketAddress::GetPort (void) const
 void Inet6SocketAddress::SetPort (uint16_t port)
 {
   NS_LOG_FUNCTION (this << port);
-  m_port=port;
+  m_port = port;
 }
 
 Ipv6Address Inet6SocketAddress::GetIpv6 (void) const
@@ -83,7 +83,7 @@ Ipv6Address Inet6SocketAddress::GetIpv6 (void) const
 void Inet6SocketAddress::SetIpv6 (Ipv6Address ipv6)
 {
   NS_LOG_FUNCTION (this << ipv6);
-  m_ipv6=ipv6;
+  m_ipv6 = ipv6;
 }
 
 bool Inet6SocketAddress::IsMatchingType (const Address &addr)
@@ -102,8 +102,8 @@ Address Inet6SocketAddress::ConvertTo (void) const
   NS_LOG_FUNCTION (this);
   uint8_t buf[18];
   m_ipv6.Serialize (buf);
-  buf[16]=m_port & 0xff;
-  buf[17]=(m_port >> 8) &0xff;
+  buf[16] = m_port & 0xff;
+  buf[17] = (m_port >> 8) & 0xff;
   return Address (GetType (), buf, 18);
 }
 
@@ -113,15 +113,15 @@ Inet6SocketAddress Inet6SocketAddress::ConvertFrom (const Address &addr)
   NS_ASSERT (addr.CheckCompatible (GetType (), 18));
   uint8_t buf[18];
   addr.CopyTo (buf);
-  Ipv6Address ipv6=Ipv6Address::Deserialize (buf);
-  uint16_t port= buf[16] | (buf[17] << 8);
+  Ipv6Address ipv6 = Ipv6Address::Deserialize (buf);
+  uint16_t port = buf[16] | (buf[17] << 8);
   return Inet6SocketAddress (ipv6, port);
 }
 
 uint8_t Inet6SocketAddress::GetType (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  static uint8_t type=Address::Register ();
+  static uint8_t type = Address::Register ();
   return type;
 }
 

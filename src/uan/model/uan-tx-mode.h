@@ -47,7 +47,8 @@ public:
   /**
    * Modulation type.
    */
-  typedef enum {
+  typedef enum
+  {
     PSK,   //!< Phase shift keying.
     QAM,   //!< Quadrature amplitude modulation.
     FSK,   //!< Frequency shift keying.
@@ -283,7 +284,6 @@ public:
    * \return Number of modes.
    */
   uint32_t GetNModes (void) const;
-
 
 private:
   /** The vector of modes in this list. */

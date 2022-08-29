@@ -61,7 +61,8 @@ struct RxSignalInfo;
  */
 struct WifiRemoteStation
 {
-  virtual ~WifiRemoteStation () {};
+  virtual ~WifiRemoteStation ()
+  {}
   WifiRemoteStationState *m_state;                 //!< Remote station state
   std::pair<double, Time> m_rssiAndUpdateTimePair; //!< RSSI (in dBm) of the most recent packet received from the remote station along with update time
 };
@@ -968,7 +969,6 @@ public:
    */
   Ptr<WifiMac> GetMac (void) const;
 
-
 protected:
   virtual void DoDispose (void);
   /**
@@ -1127,7 +1127,6 @@ protected:
    * \return the number of Ness the station has
    */
   uint8_t GetNess (const WifiRemoteStation *station) const;
-
 
 private:
   /**

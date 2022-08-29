@@ -49,7 +49,7 @@
 
 #ifndef NS_UNUSED
 # define NS_UNUSED(x) \
-  _Pragma ("GCC warning \"NS_UNUSED is deprecated, use [[maybe_unused]] directly\"") \
+  _Pragma("GCC warning \"NS_UNUSED is deprecated, use [[maybe_unused]] directly\"") \
   ((void)(x))
 #endif
 

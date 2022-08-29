@@ -67,12 +67,10 @@ Ipv4L3ClickProtocol::GetTypeId (void)
 
 Ipv4L3ClickProtocol::Ipv4L3ClickProtocol ()
   : m_identification (0)
-{
-}
+{}
 
 Ipv4L3ClickProtocol::~Ipv4L3ClickProtocol ()
-{
-}
+{}
 
 void
 Ipv4L3ClickProtocol::DoDispose (void)
@@ -437,7 +435,7 @@ Ipv4L3ClickProtocol::RemoveAddress (uint32_t i, Ipv4Address address)
 {
   NS_LOG_FUNCTION (this << i << address);
 
-  if (address == Ipv4Address::GetLoopback())
+  if (address == Ipv4Address::GetLoopback ())
     {
       NS_LOG_WARN ("Cannot remove loopback address.");
       return false;
@@ -789,7 +787,7 @@ Ipv4L3ClickProtocol::Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint1
   if (protocol == Ipv4L3ClickProtocol::PROT_NUMBER && m_sockets.size () > 0)
     {
       Ptr<Packet> packetForRawSocket = p->Copy ();
-      int32_t interface = GetInterfaceForDevice(device);
+      int32_t interface = GetInterfaceForDevice (device);
       NS_ASSERT_MSG (interface != -1, "Received a packet from an interface that is not known to IPv4");
       Ptr<Ipv4Interface> ipv4Interface = m_interfaces[interface];
       if (!ipv4Interface->IsUp ())
@@ -846,33 +844,33 @@ Ipv4L3ClickProtocol::LocalDeliver (Ptr<const Packet> packet, Ipv4Header const&ip
         protocol->Receive (p, ip, GetInterface (iif));
       switch (status)
         {
-        case IpL4Protocol::RX_OK:
-        // fall through
-        case IpL4Protocol::RX_ENDPOINT_CLOSED:
-        // fall through
-        case IpL4Protocol::RX_CSUM_FAILED:
-          break;
-        case IpL4Protocol::RX_ENDPOINT_UNREACH:
-          if (ip.GetDestination ().IsBroadcast () == true
-              || ip.GetDestination ().IsMulticast () == true)
-            {
-              break; // Do not reply to broadcast or multicast
-            }
-          // Another case to suppress ICMP is a subnet-directed broadcast
-          bool subnetDirected = false;
-          for (uint32_t i = 0; i < GetNAddresses (iif); i++)
-            {
-              Ipv4InterfaceAddress addr = GetAddress (iif, i);
-              if (addr.GetLocal ().CombineMask (addr.GetMask ()) == ip.GetDestination ().CombineMask (addr.GetMask ())
-                  && ip.GetDestination ().IsSubnetDirectedBroadcast (addr.GetMask ()))
-                {
-                  subnetDirected = true;
-                }
-            }
-          if (subnetDirected == false)
-            {
-              GetIcmp ()->SendDestUnreachPort (ip, copy);
-            }
+          case IpL4Protocol::RX_OK:
+          // fall through
+          case IpL4Protocol::RX_ENDPOINT_CLOSED:
+          // fall through
+          case IpL4Protocol::RX_CSUM_FAILED:
+            break;
+          case IpL4Protocol::RX_ENDPOINT_UNREACH:
+            if (ip.GetDestination ().IsBroadcast () == true
+                || ip.GetDestination ().IsMulticast () == true)
+              {
+                break; // Do not reply to broadcast or multicast
+              }
+            // Another case to suppress ICMP is a subnet-directed broadcast
+            bool subnetDirected = false;
+            for (uint32_t i = 0; i < GetNAddresses (iif); i++)
+              {
+                Ipv4InterfaceAddress addr = GetAddress (iif, i);
+                if (addr.GetLocal ().CombineMask (addr.GetMask ()) == ip.GetDestination ().CombineMask (addr.GetMask ())
+                    && ip.GetDestination ().IsSubnetDirectedBroadcast (addr.GetMask ()))
+                  {
+                    subnetDirected = true;
+                  }
+              }
+            if (subnetDirected == false)
+              {
+                GetIcmp ()->SendDestUnreachPort (ip, copy);
+              }
         }
     }
 }

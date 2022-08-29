@@ -128,7 +128,8 @@ class TracedValueCallbackTestCase : public TestCase
 {
 public:
   TracedValueCallbackTestCase ();
-  virtual ~TracedValueCallbackTestCase () {}
+  virtual ~TracedValueCallbackTestCase ()
+  {}
 
 private:
 
@@ -144,7 +145,8 @@ private:
 
   public:
     /** Constructor. */
-    CheckTvCb (void)  : m_value (0)  { }
+    CheckTvCb (void)  : m_value (0)
+    { }
 
     /**
      * \brief Register this type.
@@ -159,7 +161,7 @@ private:
                          "A value being traced.",
                          MakeTraceSourceAccessor (&CheckTvCb<T>::m_value),
                          ("ns3::TracedValueCallback::" + TypeNameGet<T> ()))
-        ;
+      ;
       return tid;
     }  // GetTypeId ()
 
@@ -181,7 +183,7 @@ private:
       std::cout << GetTypeId () << ": "
                 << (ok ? "connected " : "failed to connect ")
                 << GetTypeId ().GetTraceSource (0).callback
-        ;
+      ;
       // The endl is in the sink function.
 
       if (!ok)
@@ -230,8 +232,7 @@ private:
 
 TracedValueCallbackTestCase::TracedValueCallbackTestCase ()
   : TestCase ("Check basic TracedValue callback operation")
-{
-}
+{}
 
 void
 TracedValueCallbackTestCase::DoRun (void)

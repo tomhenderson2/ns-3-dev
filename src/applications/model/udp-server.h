@@ -80,6 +80,7 @@ public:
    *  be a multiple of 8
    */
   void SetPacketWindowSize (uint16_t size);
+
 protected:
   virtual void DoDispose (void);
 

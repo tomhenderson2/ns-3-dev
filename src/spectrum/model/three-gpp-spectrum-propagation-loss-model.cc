@@ -63,13 +63,13 @@ ThreeGppSpectrumPropagationLossModel::GetTypeId (void)
     .SetParent<PhasedArraySpectrumPropagationLossModel> ()
     .SetGroupName ("Spectrum")
     .AddConstructor<ThreeGppSpectrumPropagationLossModel> ()
-    .AddAttribute("ChannelModel",
-                  "The channel model. It needs to implement the MatrixBasedChannelModel interface",
-                  StringValue("ns3::ThreeGppChannelModel"),
-                  MakePointerAccessor (&ThreeGppSpectrumPropagationLossModel::SetChannelModel,
-                                       &ThreeGppSpectrumPropagationLossModel::GetChannelModel),
-                                       MakePointerChecker<MatrixBasedChannelModel> ())
-    ;
+    .AddAttribute ("ChannelModel",
+                   "The channel model. It needs to implement the MatrixBasedChannelModel interface",
+                   StringValue ("ns3::ThreeGppChannelModel"),
+                   MakePointerAccessor (&ThreeGppSpectrumPropagationLossModel::SetChannelModel,
+                                        &ThreeGppSpectrumPropagationLossModel::GetChannelModel),
+                   MakePointerChecker<MatrixBasedChannelModel> ())
+  ;
   return tid;
 }
 
@@ -116,7 +116,7 @@ ThreeGppSpectrumPropagationLossModel::CalcLongTerm (Ptr<const MatrixBasedChannel
   uint16_t uAntenna = static_cast<uint16_t> (uW.size ());
 
   NS_ASSERT (uAntenna == params->m_channel.size ());
-  NS_ASSERT (sAntenna == params->m_channel.at (0).size());
+  NS_ASSERT (sAntenna == params->m_channel.at (0).size ());
 
   NS_LOG_DEBUG ("CalcLongTerm with sAntenna " << sAntenna << " uAntenna " << uAntenna);
   //store the long term part to reduce computation load
@@ -125,7 +125,7 @@ ThreeGppSpectrumPropagationLossModel::CalcLongTerm (Ptr<const MatrixBasedChannel
   uint8_t numCluster = static_cast<uint8_t> (params->m_channel[0][0].size ());
 
   NS_ASSERT (uAntenna == params->m_channel.size ());
-  NS_ASSERT (sAntenna == params->m_channel.at (0).size());
+  NS_ASSERT (sAntenna == params->m_channel.at (0).size ());
 
   for (uint8_t cIndex = 0; cIndex < numCluster; cIndex++)
     {
@@ -171,12 +171,12 @@ ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (Ptr<SpectrumValue> tx
   // If you dont understand the comment read about the difference of .at()
   // and [] operators, ...
   NS_ASSERT (numCluster <= channelParams->m_alpha.size ());
-  NS_ASSERT (numCluster <= channelParams->m_D.size());
-  NS_ASSERT (numCluster <= channelParams->m_angle[MatrixBasedChannelModel::ZOA_INDEX].size());
-  NS_ASSERT (numCluster <= channelParams->m_angle[MatrixBasedChannelModel::ZOD_INDEX].size());
-  NS_ASSERT (numCluster <= channelParams->m_angle[MatrixBasedChannelModel::AOA_INDEX].size());
-  NS_ASSERT (numCluster <= channelParams->m_angle[MatrixBasedChannelModel::AOD_INDEX].size());
-  NS_ASSERT (numCluster <= longTerm.size());
+  NS_ASSERT (numCluster <= channelParams->m_D.size ());
+  NS_ASSERT (numCluster <= channelParams->m_angle[MatrixBasedChannelModel::ZOA_INDEX].size ());
+  NS_ASSERT (numCluster <= channelParams->m_angle[MatrixBasedChannelModel::ZOD_INDEX].size ());
+  NS_ASSERT (numCluster <= channelParams->m_angle[MatrixBasedChannelModel::AOA_INDEX].size ());
+  NS_ASSERT (numCluster <= channelParams->m_angle[MatrixBasedChannelModel::AOD_INDEX].size ());
+  NS_ASSERT (numCluster <= longTerm.size ());
 
   // check if channelParams structure is generated in direction s-to-u or u-to-s
   bool isSameDirection = (channelParams->m_nodeIds == channelMatrix->m_nodeIds);
@@ -223,15 +223,15 @@ ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (Ptr<SpectrumValue> tx
 
       //cluster angle angle[direction][n], where direction = 0(aoa), 1(zoa).
       double tempDoppler = factor * ((sin (zoa [cIndex] * M_PI / 180) * cos (aoa [cIndex] * M_PI / 180) * uSpeed.x
-                                       + sin (zoa [cIndex] * M_PI / 180) * sin (aoa [cIndex] * M_PI / 180) * uSpeed.y
-                                       + cos (zoa [cIndex] * M_PI / 180) * uSpeed.z)
-                                       + (sin (zod [cIndex] * M_PI / 180) * cos (aod [cIndex] * M_PI / 180) * sSpeed.x
-                                       + sin (zod [cIndex] * M_PI / 180) * sin (aod [cIndex] * M_PI / 180) * sSpeed.y
-                                       + cos (zod [cIndex] * M_PI / 180) * sSpeed.z) + 2 * alpha * D);
+                                      + sin (zoa [cIndex] * M_PI / 180) * sin (aoa [cIndex] * M_PI / 180) * uSpeed.y
+                                      + cos (zoa [cIndex] * M_PI / 180) * uSpeed.z)
+                                     + (sin (zod [cIndex] * M_PI / 180) * cos (aod [cIndex] * M_PI / 180) * sSpeed.x
+                                        + sin (zod [cIndex] * M_PI / 180) * sin (aod [cIndex] * M_PI / 180) * sSpeed.y
+                                        + cos (zod [cIndex] * M_PI / 180) * sSpeed.z) + 2 * alpha * D);
       doppler.push_back (std::complex<double> (cos (tempDoppler), sin (tempDoppler)));
     }
 
-  NS_ASSERT (numCluster <= doppler.size());
+  NS_ASSERT (numCluster <= doppler.size ());
 
   // apply the doppler term and the propagation delay to the long term component
   // to obtain the beamforming gain
@@ -267,15 +267,15 @@ ThreeGppSpectrumPropagationLossModel::GetLongTerm (Ptr<const MatrixBasedChannelM
   // b as the u-node or viceversa
   PhasedArrayModel::ComplexVector sW, uW;
   if (!channelMatrix->IsReverse (aPhasedArrayModel->GetId (), bPhasedArrayModel->GetId ()))
-  {
-    sW = aPhasedArrayModel->GetBeamformingVector ();
-    uW = bPhasedArrayModel->GetBeamformingVector ();
-  }
+    {
+      sW = aPhasedArrayModel->GetBeamformingVector ();
+      uW = bPhasedArrayModel->GetBeamformingVector ();
+    }
   else
-  {
-    sW = bPhasedArrayModel->GetBeamformingVector ();
-    uW = aPhasedArrayModel->GetBeamformingVector ();
-  }
+    {
+      sW = bPhasedArrayModel->GetBeamformingVector ();
+      uW = aPhasedArrayModel->GetBeamformingVector ();
+    }
 
   bool update = false; // indicates whether the long term has to be updated
   bool notFound = false; // indicates if the long term has not been computed yet

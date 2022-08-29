@@ -102,9 +102,7 @@ V4TraceRoute::V4TraceRoute ()
 }
 
 V4TraceRoute::~V4TraceRoute ()
-{
-
-}
+{}
 
 
 void
@@ -122,9 +120,9 @@ V4TraceRoute::StartApplication (void)
 
   if (m_verbose)
     {
-      NS_LOG_UNCOND("Traceroute to " << m_remote << ", "
-                                     << m_maxTtl << " hops Max, "
-                                     << m_size << " bytes of data.");
+      NS_LOG_UNCOND ("Traceroute to " << m_remote << ", "
+                                      << m_maxTtl << " hops Max, "
+                                      << m_size << " bytes of data.");
     }
 
   if (m_printStream)
@@ -174,7 +172,7 @@ V4TraceRoute::StopApplication (void)
 
   if (m_verbose)
     {
-	  NS_LOG_UNCOND("\nTrace Complete");
+      NS_LOG_UNCOND ("\nTrace Complete");
     }
 
   if (m_printStream)
@@ -268,7 +266,7 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
                 {
                   if (m_verbose)
                     {
-                      NS_LOG_UNCOND(m_ttl << " " << m_routeIpv4.str () << " " << m_osRoute.str ());
+                      NS_LOG_UNCOND (m_ttl << " " << m_routeIpv4.str () << " " << m_osRoute.str ());
                     }
 
                   if (m_printStream)
@@ -329,7 +327,7 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
 
                       if (m_probeCount == m_maxProbes)
                         {
-                          NS_LOG_UNCOND(m_ttl << " " << m_routeIpv4.str () << " " << m_osRoute.str ());
+                          NS_LOG_UNCOND (m_ttl << " " << m_routeIpv4.str () << " " << m_osRoute.str ());
                           if (m_printStream)
                             {
                               *m_printStream->GetStream () << m_ttl << " "
@@ -452,7 +450,7 @@ V4TraceRoute::HandleWaitReplyTimeout (void)
     {
       if (m_verbose)
         {
-          NS_LOG_UNCOND(m_ttl << " " << m_routeIpv4.str () << " " << m_osRoute.str ());
+          NS_LOG_UNCOND (m_ttl << " " << m_routeIpv4.str () << " " << m_osRoute.str ());
         }
 
       if (m_printStream)

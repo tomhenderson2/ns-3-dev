@@ -53,7 +53,10 @@ public:
    *
    * \returns the management beacon header
    */
-  MgtBeaconHeader BeaconHeader () const { return m_header; }
+  MgtBeaconHeader BeaconHeader () const
+  {
+    return m_header;
+  }
   /**
    * Add information element
    *

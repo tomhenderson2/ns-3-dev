@@ -33,7 +33,10 @@ extern const double NaN; //!< Stored representation of NaN
  * \param x
  * \return whether x is NaN
  */
-inline bool isNaN (double x) { return x != x; }
+inline bool isNaN (double x)
+{
+  return x != x;
+}
 
 class DataOutputCallback;
 
@@ -43,14 +46,14 @@ class DataOutputCallback;
  * \brief Abstract class for calculating statistical data
  *
  */
-class StatisticalSummary {
+class StatisticalSummary
+{
 public:
   /**
    * Destructor
    */
   virtual ~StatisticalSummary ()
-  {
-  }
+  {}
   /**
    * Returns the number of observations.
    * \return Number of observations
@@ -108,10 +111,11 @@ public:
  * \brief Calculates data during a simulation
  *
  */
-class DataCalculator : public Object {
+class DataCalculator : public Object
+{
 public:
-  DataCalculator();
-  virtual ~DataCalculator();
+  DataCalculator ();
+  virtual ~DataCalculator ();
 
   /**
    * Register this type.
@@ -188,7 +192,7 @@ private:
 
 
 // end namespace ns3
-};
+}
 
 
 #endif /* DATA_CALCULATOR_H */

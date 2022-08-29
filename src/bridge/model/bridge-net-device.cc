@@ -42,7 +42,7 @@ BridgeNetDevice::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BridgeNetDevice")
     .SetParent<NetDevice> ()
-    .SetGroupName("Bridge")
+    .SetGroupName ("Bridge")
     .AddConstructor<BridgeNetDevice> ()
     .AddAttribute ("Mtu", "The MAC-level Maximum Transmission Unit",
                    UintegerValue (1500),
@@ -72,7 +72,7 @@ BridgeNetDevice::BridgeNetDevice ()
   m_channel = CreateObject<BridgeChannel> ();
 }
 
-BridgeNetDevice::~BridgeNetDevice()
+BridgeNetDevice::~BridgeNetDevice ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -108,31 +108,31 @@ BridgeNetDevice::ReceiveFromDevice (Ptr<NetDevice> incomingPort, Ptr<const Packe
 
   switch (packetType)
     {
-    case PACKET_HOST:
-      if (dst48 == m_address)
-        {
-          Learn (src48, incomingPort);
-          m_rxCallback (this, packet, protocol, src);
-        }
-      break;
+      case PACKET_HOST:
+        if (dst48 == m_address)
+          {
+            Learn (src48, incomingPort);
+            m_rxCallback (this, packet, protocol, src);
+          }
+        break;
 
-    case PACKET_BROADCAST:
-    case PACKET_MULTICAST:
-      m_rxCallback (this, packet, protocol, src);
-      ForwardBroadcast (incomingPort, packet, protocol, src48, dst48);
-      break;
+      case PACKET_BROADCAST:
+      case PACKET_MULTICAST:
+        m_rxCallback (this, packet, protocol, src);
+        ForwardBroadcast (incomingPort, packet, protocol, src48, dst48);
+        break;
 
-    case PACKET_OTHERHOST:
-      if (dst48 == m_address)
-        {
-          Learn (src48, incomingPort);
-          m_rxCallback (this, packet, protocol, src);
-        }
-      else
-        {
-          ForwardUnicast (incomingPort, packet, protocol, src48, dst48);
-        }
-      break;
+      case PACKET_OTHERHOST:
+        if (dst48 == m_address)
+          {
+            Learn (src48, incomingPort);
+            m_rxCallback (this, packet, protocol, src);
+          }
+        else
+          {
+            ForwardUnicast (incomingPort, packet, protocol, src48, dst48);
+          }
+        break;
     }
 }
 
@@ -142,7 +142,7 @@ BridgeNetDevice::ForwardUnicast (Ptr<NetDevice> incomingPort, Ptr<const Packet> 
 {
   NS_LOG_FUNCTION_NOARGS ();
   NS_LOG_DEBUG ("LearningBridgeForward (incomingPort=" << incomingPort->GetInstanceTypeId ().GetName ()
-                                                       << ", packet=" << packet << ", protocol="<<protocol
+                                                       << ", packet=" << packet << ", protocol=" << protocol
                                                        << ", src=" << src << ", dst=" << dst << ")");
 
   Learn (src, incomingPort);
@@ -177,7 +177,7 @@ BridgeNetDevice::ForwardBroadcast (Ptr<NetDevice> incomingPort, Ptr<const Packet
 {
   NS_LOG_FUNCTION_NOARGS ();
   NS_LOG_DEBUG ("LearningBridgeForward (incomingPort=" << incomingPort->GetInstanceTypeId ().GetName ()
-                                                       << ", packet=" << packet << ", protocol="<<protocol
+                                                       << ", packet=" << packet << ", protocol=" << protocol
                                                        << ", src=" << src << ", dst=" << dst << ")");
   Learn (src, incomingPort);
 

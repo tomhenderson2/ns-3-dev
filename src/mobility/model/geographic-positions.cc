@@ -83,7 +83,7 @@ GeographicPositions::GeographicToCartesianCoordinates (double latitude,
     }
 
   double Rn = a / (sqrt (1 - pow (e, 2) * pow (sin (latitudeRadians), 2))); // radius of
-                                                                           // curvature
+                                                                            // curvature
   double x = (Rn + altitude) * cos (latitudeRadians) * cos (longitudeRadians);
   double y = (Rn + altitude) * cos (latitudeRadians) * sin (longitudeRadians);
   double z = ((1 - pow (e, 2)) * Rn + altitude) * sin (latitudeRadians);
@@ -147,7 +147,10 @@ GeographicPositions::CartesianToGeographicCoordinates (Vector pos, EarthSpheroid
       lla.x = -180 - lla.x;
       lla.y += lla.y < 0 ? 180 : -180;
     }
-  if (lla.y == 180.0) lla.y = -180;
+  if (lla.y == 180.0)
+    {
+      lla.y = -180;
+    }
 
   // make sure lat/lon in the right range to double check canonicalization
   // and conversion routine
@@ -190,7 +193,7 @@ GeographicPositions::RandCartesianPointsAroundGeographicPoint (double originLati
 
   double originLatitudeRadians = originLatitude * DEG2RAD;
   double originLongitudeRadians = originLongitude * DEG2RAD;
-  double originColatitude = (M_PI_2) - originLatitudeRadians;
+  double originColatitude = (M_PI_2) -originLatitudeRadians;
 
   double a = maxDistFromOrigin / EARTH_RADIUS; // maximum alpha allowed
                                                // (arc length formula)
@@ -208,25 +211,27 @@ GeographicPositions::RandCartesianPointsAroundGeographicPoint (double originLati
       // random angle in latitude slice (wrt Prime Meridian), radians
       double phi = uniRand->GetValue (0, M_PI * 2);
       // random angle from Center of Earth (wrt North Pole), radians
-      double alpha = acos((EARTH_RADIUS - d) / EARTH_RADIUS);
+      double alpha = acos ((EARTH_RADIUS - d) / EARTH_RADIUS);
 
       // shift coordinate system from North Pole referred to origin point referred
       // reference: http://en.wikibooks.org/wiki/General_Astronomy/Coordinate_Systems
       double theta = M_PI_2 - alpha;   // angle of elevation of new point wrt
                                        // origin point (latitude in coordinate
                                        // system referred to origin point)
-      double randPointLatitude = asin(sin(theta)*cos(originColatitude) +
-                                 cos(theta)*sin(originColatitude)*sin(phi));
-                                 // declination
-      double intermedLong = asin((sin(randPointLatitude)*cos(originColatitude) -
-                            sin(theta)) / (cos(randPointLatitude)*sin(originColatitude)));
-                            // right ascension
+      double randPointLatitude = asin (sin (theta) * cos (originColatitude) +
+                                       cos (theta) * sin (originColatitude) * sin (phi));
+      // declination
+      double intermedLong = asin ((sin (randPointLatitude) * cos (originColatitude) -
+                                   sin (theta)) / (cos (randPointLatitude) * sin (originColatitude)));
+      // right ascension
       intermedLong = intermedLong + M_PI_2; // shift to longitude 0
 
       //flip / mirror point if it has phi in quadrant II or III (wasn't
       //resolved correctly by arcsin) across longitude 0
       if (phi > (M_PI_2) && phi <= (3 * M_PI_2))
-        intermedLong = -intermedLong;
+        {
+          intermedLong = -intermedLong;
+        }
 
       // shift longitude to be referenced to origin
       double randPointLongitude = intermedLong + originLongitudeRadians;
@@ -235,15 +240,15 @@ GeographicPositions::RandCartesianPointsAroundGeographicPoint (double originLati
       double randAltitude = uniRand->GetValue (0, maxAltitude);
 
       Vector pointPosition = GeographicPositions::GeographicToCartesianCoordinates
-                             (randPointLatitude * RAD2DEG,
-                              randPointLongitude * RAD2DEG,
-                              randAltitude,
-                              SPHERE);
-                              // convert coordinates
-                              // from geographic to cartesian
+          (randPointLatitude * RAD2DEG,
+          randPointLongitude * RAD2DEG,
+          randAltitude,
+          SPHERE);
+      // convert coordinates
+      // from geographic to cartesian
 
       generatedPoints.push_back (pointPosition); //add generated coordinate
-                                                      //points to list
+      //points to list
     }
   return generatedPoints;
 }

@@ -73,6 +73,7 @@ protected:
   void CongStateTrace (const TcpSocketState::TcpCongState_t oldValue,
                        const TcpSocketState::TcpCongState_t newValue);
   Ptr<ErrorModel> CreateReceiverErrorModel ();
+
 private:
   uint32_t m_firstLoss;             //!< First segment loss
   uint32_t m_secondLoss;            //!< Second segment loss

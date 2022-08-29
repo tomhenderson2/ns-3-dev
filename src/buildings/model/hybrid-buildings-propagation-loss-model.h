@@ -104,7 +104,6 @@ public:
    */
   virtual double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
-
 private:
   /**
    * Compute the path loss using either OkumuraHataPropagationLossModel

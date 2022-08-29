@@ -134,10 +134,10 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
               if (!isLastFragment)
                 {
                   std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey =
-                      std::make_tuple (ipv4Header.GetSource ().Get (),
-                                       ipv4Header.GetDestination ().Get (),
-                                       protocol,
-                                       ipv4Header.GetIdentification ());
+                    std::make_tuple (ipv4Header.GetSource ().Get (),
+                                     ipv4Header.GetDestination ().Get (),
+                                     protocol,
+                                     ipv4Header.GetIdentification ());
 
                   m_classifiedIpv4Fragments[fragmentKey] = std::make_pair (localPort, remotePort);
                 }
@@ -160,10 +160,10 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
               if (!isLastFragment)
                 {
                   std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey =
-                      std::make_tuple (ipv4Header.GetSource ().Get (),
-                                       ipv4Header.GetDestination ().Get (),
-                                       protocol,
-                                       ipv4Header.GetIdentification ());
+                    std::make_tuple (ipv4Header.GetSource ().Get (),
+                                     ipv4Header.GetDestination ().Get (),
+                                     protocol,
+                                     ipv4Header.GetIdentification ());
 
                   m_classifiedIpv4Fragments[fragmentKey] = std::make_pair (localPort, remotePort);
                 }
@@ -178,14 +178,14 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
           // Not first fragment, so port info is not available but
           // port info should already be known (if there is not fragment reordering)
           std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey =
-              std::make_tuple (ipv4Header.GetSource ().Get (),
-                               ipv4Header.GetDestination ().Get (),
-                               protocol,
-                               ipv4Header.GetIdentification ());
+            std::make_tuple (ipv4Header.GetSource ().Get (),
+                             ipv4Header.GetDestination ().Get (),
+                             protocol,
+                             ipv4Header.GetIdentification ());
 
           std::map< std::tuple<uint32_t, uint32_t, uint8_t, uint16_t>,
                     std::pair<uint32_t, uint32_t> >::iterator it =
-              m_classifiedIpv4Fragments.find (fragmentKey);
+            m_classifiedIpv4Fragments.find (fragmentKey);
 
           if (it != m_classifiedIpv4Fragments.end ())
             {
@@ -261,11 +261,11 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
   if (protocolNumber == Ipv4L3Protocol::PROT_NUMBER)
     {
       NS_LOG_INFO ("Classifying packet:"
-          << " localAddr="  << localAddressIpv4
-          << " remoteAddr=" << remoteAddressIpv4
-          << " localPort="  << localPort
-          << " remotePort=" << remotePort
-          << " tos=0x" << (uint16_t) tos );
+                   << " localAddr="  << localAddressIpv4
+                   << " remoteAddr=" << remoteAddressIpv4
+                   << " localPort="  << localPort
+                   << " remotePort=" << remotePort
+                   << " tos=0x" << (uint16_t) tos );
 
       // now it is possible to classify the packet!
       // we use a reverse iterator since filter priority is not implemented properly.
@@ -288,11 +288,11 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
   else if (protocolNumber == Ipv6L3Protocol::PROT_NUMBER)
     {
       NS_LOG_INFO ("Classifying packet:"
-          << " localAddr="  << localAddressIpv6
-          << " remoteAddr=" << remoteAddressIpv6
-          << " localPort="  << localPort
-          << " remotePort=" << remotePort
-          << " tos=0x" << (uint16_t) tos );
+                   << " localAddr="  << localAddressIpv6
+                   << " remoteAddr=" << remoteAddressIpv6
+                   << " localPort="  << localPort
+                   << " remotePort=" << remotePort
+                   << " tos=0x" << (uint16_t) tos );
 
       // now it is possible to classify the packet!
       // we use a reverse iterator since filter priority is not implemented properly.

@@ -362,7 +362,6 @@ public:
   virtual void SchedUlMacCtrlInfoReq (const struct SchedUlMacCtrlInfoReqParameters& params);
   virtual void SchedUlCqiInfoReq (const struct SchedUlCqiInfoReqParameters& params);
 
-
 private:
   MemberSchedSapProvider ();
   C* m_scheduler; ///< the scheduler class
@@ -371,15 +370,13 @@ private:
 
 template <class C>
 MemberSchedSapProvider<C>::MemberSchedSapProvider ()
-{
-}
+{}
 
 
 template <class C>
 MemberSchedSapProvider<C>::MemberSchedSapProvider (C* scheduler)
   : m_scheduler (scheduler)
-{
-}
+{}
 
 template <class C>
 void

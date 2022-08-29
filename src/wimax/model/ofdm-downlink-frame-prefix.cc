@@ -30,12 +30,10 @@ DlFramePrefixIe::DlFramePrefixIe ()
     m_preamblePresent (0),
     m_length (0),
     m_startTime (0)
-{
-}
+{}
 
 DlFramePrefixIe::~DlFramePrefixIe ()
-{
-}
+{}
 
 void
 DlFramePrefixIe::SetRateId (uint8_t rateId)
@@ -132,12 +130,10 @@ OfdmDownlinkFramePrefix::OfdmDownlinkFramePrefix ()
     m_frameNumber (0),
     m_configurationChangeCount (0),
     m_hcs (0)
-{
-}
+{}
 
 OfdmDownlinkFramePrefix::~OfdmDownlinkFramePrefix ()
-{
-}
+{}
 
 /* static */
 TypeId
@@ -147,7 +143,7 @@ OfdmDownlinkFramePrefix::GetTypeId (void)
     .SetParent<Header> ()
     .SetGroupName ("Wimax")
     // No AddConstructor because this is an abstract class.
-    ;
+  ;
   return tid;
 }
 

@@ -51,10 +51,9 @@ WifiPsdu::WifiPsdu (Ptr<WifiMacQueueItem> mpdu, bool isSingle)
 
 WifiPsdu::WifiPsdu (Ptr<const WifiMacQueueItem> mpdu, bool isSingle)
   : WifiPsdu (Create<WifiMacQueueItem> (*mpdu), isSingle)
-{
-}
+{}
 
-WifiPsdu::WifiPsdu (std::vector<Ptr<WifiMacQueueItem>> mpduList)
+WifiPsdu::WifiPsdu (std::vector<Ptr<WifiMacQueueItem> > mpduList)
   : m_isSingle (mpduList.size () == 1),
     m_mpduList (mpduList)
 {
@@ -68,8 +67,7 @@ WifiPsdu::WifiPsdu (std::vector<Ptr<WifiMacQueueItem>> mpduList)
 }
 
 WifiPsdu::~WifiPsdu ()
-{
-}
+{}
 
 bool
 WifiPsdu::IsSingle (void) const
@@ -193,7 +191,8 @@ WifiPsdu::GetAckPolicyForTid (uint8_t tid) const
           found = true;
         }
       it++;
-    } while (!found && it != m_mpduList.end ());
+    }
+  while (!found && it != m_mpduList.end ());
 
   NS_ABORT_MSG_IF (!found, "No QoS Data frame in the PSDU");
 
@@ -321,25 +320,25 @@ WifiPsdu::GetNMpdus (void) const
   return m_mpduList.size ();
 }
 
-std::vector<Ptr<WifiMacQueueItem>>::const_iterator
+std::vector<Ptr<WifiMacQueueItem> >::const_iterator
 WifiPsdu::begin (void) const
 {
   return m_mpduList.begin ();
 }
 
-std::vector<Ptr<WifiMacQueueItem>>::iterator
+std::vector<Ptr<WifiMacQueueItem> >::iterator
 WifiPsdu::begin (void)
 {
   return m_mpduList.begin ();
 }
 
-std::vector<Ptr<WifiMacQueueItem>>::const_iterator
+std::vector<Ptr<WifiMacQueueItem> >::const_iterator
 WifiPsdu::end (void) const
 {
   return m_mpduList.end ();
 }
 
-std::vector<Ptr<WifiMacQueueItem>>::iterator
+std::vector<Ptr<WifiMacQueueItem> >::iterator
 WifiPsdu::end (void)
 {
   return m_mpduList.end ();
@@ -356,7 +355,7 @@ WifiPsdu::Print (std::ostream& os) const
         {
           os << " (" << *mpdu << ")";
         }
-      }
+    }
   else
     {
       os << ", " << ((m_isSingle) ? "S-MPDU" : "normal MPDU")

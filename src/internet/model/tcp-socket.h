@@ -62,7 +62,8 @@ public:
    * \brief Names of the 11 TCP states
    *
    */
-  typedef enum {
+  typedef enum
+  {
     CLOSED = 0,   /**< Socket is finished                                     */
     LISTEN,       /**< Listening for a connection                             */
     SYN_SENT,     /**< Sent a connection request, waiting for ack             */

@@ -31,8 +31,7 @@ LiIonEnergySourceHelper::LiIonEnergySourceHelper ()
 }
 
 LiIonEnergySourceHelper::~LiIonEnergySourceHelper ()
-{
-}
+{}
 
 void
 LiIonEnergySourceHelper::Set (std::string name, const AttributeValue &v)

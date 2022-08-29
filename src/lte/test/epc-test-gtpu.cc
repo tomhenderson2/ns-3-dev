@@ -54,8 +54,7 @@ EpsGtpuHeaderTestCase::EpsGtpuHeaderTestCase ()
 }
 
 EpsGtpuHeaderTestCase::~EpsGtpuHeaderTestCase ()
-{
-}
+{}
 
 void
 EpsGtpuHeaderTestCase::DoRun (void)

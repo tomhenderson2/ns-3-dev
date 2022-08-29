@@ -181,7 +181,7 @@ main (int argc, char *argv[])
 
   // pcap traces
   for (auto end = nodes.End (),
-           iter = nodes.Begin (); iter != end; ++iter)
+       iter = nodes.Begin (); iter != end; ++iter)
     {
       internet.EnablePcapIpv4 ("smf-trace", (*iter)->GetId (), 1, false);
     }
@@ -191,7 +191,7 @@ main (int argc, char *argv[])
 
   std::cout << "Node A sent " << 10 * 1024 << " bytes" << std::endl;
   for (auto end = sinks.End (),
-           iter = sinks.Begin (); iter != end; ++iter)
+       iter = sinks.Begin (); iter != end; ++iter)
     {
       auto node = (*iter)->GetNode ();
       auto sink = (*iter)->GetObject <PacketSink> ();

@@ -287,6 +287,7 @@ public:
    * \param sfm the service flow manager
    */
   void SetServiceFlowManager (Ptr<BsServiceFlowManager> sfm);
+
 private:
   virtual void DoDispose (void);
   /**

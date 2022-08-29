@@ -56,24 +56,24 @@ inline std::ostream& operator<< (std::ostream& os, WifiStandard standard)
 {
   switch (standard)
     {
-    case WIFI_STANDARD_80211a:
-      return (os << "802.11a");
-    case WIFI_STANDARD_80211b:
-      return (os << "802.11b");
-    case WIFI_STANDARD_80211g:
-      return (os << "802.11g");
-    case WIFI_STANDARD_80211p:
-      return (os << "802.11p");
-    case WIFI_STANDARD_80211n:
-      return (os << "802.11n");
-    case WIFI_STANDARD_80211ac:
-      return (os << "802.11ac");
-    case WIFI_STANDARD_80211ax:
-      return (os << "802.11ax");
-    case WIFI_STANDARD_80211be:
-      return (os << "802.11be");
-    default:
-      return (os << "UNSPECIFIED");
+      case WIFI_STANDARD_80211a:
+        return (os << "802.11a");
+      case WIFI_STANDARD_80211b:
+        return (os << "802.11b");
+      case WIFI_STANDARD_80211g:
+        return (os << "802.11g");
+      case WIFI_STANDARD_80211p:
+        return (os << "802.11p");
+      case WIFI_STANDARD_80211n:
+        return (os << "802.11n");
+      case WIFI_STANDARD_80211ac:
+        return (os << "802.11ac");
+      case WIFI_STANDARD_80211ax:
+        return (os << "802.11ax");
+      case WIFI_STANDARD_80211be:
+        return (os << "802.11be");
+      default:
+        return (os << "UNSPECIFIED");
     }
 }
 
@@ -81,7 +81,7 @@ inline std::ostream& operator<< (std::ostream& os, WifiStandard standard)
 /**
  * \brief map a given standard configured by the user to the allowed PHY bands
  */
-const std::map<WifiStandard, std::list<WifiPhyBand>> wifiStandards =
+const std::map<WifiStandard, std::list<WifiPhyBand> > wifiStandards =
 {
   { WIFI_STANDARD_80211a, { WIFI_PHY_BAND_5GHZ } },
   { WIFI_STANDARD_80211b, { WIFI_PHY_BAND_2_4GHZ } },
@@ -163,17 +163,17 @@ inline uint16_t GetDefaultChannelWidth (WifiStandard standard, WifiPhyBand band)
 {
   switch (standard)
     {
-    case WIFI_STANDARD_80211b:
-      return 22;
-    case WIFI_STANDARD_80211p:
-      return 10;
-    case WIFI_STANDARD_80211ac:
-      return 80;
-    case WIFI_STANDARD_80211ax:
-    case WIFI_STANDARD_80211be:
-      return (band == WIFI_PHY_BAND_2_4GHZ ? 20 : 80);
-    default:
-      return 20;
+      case WIFI_STANDARD_80211b:
+        return 22;
+      case WIFI_STANDARD_80211p:
+        return 10;
+      case WIFI_STANDARD_80211ac:
+        return 80;
+      case WIFI_STANDARD_80211ax:
+      case WIFI_STANDARD_80211be:
+        return (band == WIFI_PHY_BAND_2_4GHZ ? 20 : 80);
+      default:
+        return 20;
     }
 }
 
@@ -187,14 +187,14 @@ inline WifiPhyBand GetDefaultPhyBand (WifiStandard standard)
 {
   switch (standard)
     {
-    case WIFI_STANDARD_80211p:
-    case WIFI_STANDARD_80211a:
-    case WIFI_STANDARD_80211ac:
-    case WIFI_STANDARD_80211ax:
-    case WIFI_STANDARD_80211be:
-      return WIFI_PHY_BAND_5GHZ;
-    default:
-      return WIFI_PHY_BAND_2_4GHZ;
+      case WIFI_STANDARD_80211p:
+      case WIFI_STANDARD_80211a:
+      case WIFI_STANDARD_80211ac:
+      case WIFI_STANDARD_80211ax:
+      case WIFI_STANDARD_80211be:
+        return WIFI_PHY_BAND_5GHZ;
+      default:
+        return WIFI_PHY_BAND_2_4GHZ;
     }
 }
 

@@ -63,8 +63,7 @@ RoutingTableEntry::RoutingTableEntry (Ptr<NetDevice> dev, Ipv4Address dst, bool 
 }
 
 RoutingTableEntry::~RoutingTableEntry ()
-{
-}
+{}
 
 bool
 RoutingTableEntry::InsertPrecursor (Ipv4Address id)
@@ -185,30 +184,30 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /* = 
   gw << m_ipv4Route->GetGateway ();
   iface << m_iface.GetLocal ();
   expire << std::setprecision (2) << (m_lifeTime - Simulator::Now ()).As (unit);
-  *os << std::setw (16) << dest.str();
-  *os << std::setw (16) << gw.str();
-  *os << std::setw (16) << iface.str();
+  *os << std::setw (16) << dest.str ();
+  *os << std::setw (16) << gw.str ();
+  *os << std::setw (16) << iface.str ();
   *os << std::setw (16);
   switch (m_flag)
     {
-    case VALID:
-      {
-        *os << "UP";
-        break;
-      }
-    case INVALID:
-      {
-        *os << "DOWN";
-        break;
-      }
-    case IN_SEARCH:
-      {
-        *os << "IN_SEARCH";
-        break;
-      }
+      case VALID:
+        {
+          *os << "UP";
+          break;
+        }
+      case INVALID:
+        {
+          *os << "DOWN";
+          break;
+        }
+      case IN_SEARCH:
+        {
+          *os << "IN_SEARCH";
+          break;
+        }
     }
 
-  *os << std::setw (16) << expire.str();
+  *os << std::setw (16) << expire.str ();
   *os << m_hops << std::endl;
   // Restore the previous ostream state
   (*os).copyfmt (oldState);
@@ -220,8 +219,7 @@ RoutingTableEntry::Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit /* = 
 
 RoutingTable::RoutingTable (Time t)
   : m_badLinkLifetime (t)
-{
-}
+{}
 
 bool
 RoutingTable::LookupRoute (Ipv4Address id, RoutingTableEntry & rt)

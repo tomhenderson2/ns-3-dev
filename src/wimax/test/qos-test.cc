@@ -58,12 +58,10 @@ private:
 
 Ns3WimaxSchedulingTestCase::Ns3WimaxSchedulingTestCase ()
   : TestCase ("Test the 2 different schedulers")
-{
-}
+{}
 
 Ns3WimaxSchedulingTestCase::~Ns3WimaxSchedulingTestCase ()
-{
-}
+{}
 
 bool
 Ns3WimaxSchedulingTestCase::DoRunOnce (WimaxHelper::SchedulerType scheduler)
@@ -187,12 +185,10 @@ private:
 
 Ns3WimaxSFTypeTestCase::Ns3WimaxSFTypeTestCase ()
   : TestCase ("Test the service flow scheduling types")
-{
-}
+{}
 
 Ns3WimaxSFTypeTestCase::~Ns3WimaxSFTypeTestCase ()
-{
-}
+{}
 
 bool
 Ns3WimaxSFTypeTestCase::DoRunOnce (ServiceFlow::SchedulingType schedulingType)

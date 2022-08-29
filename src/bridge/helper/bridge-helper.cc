@@ -58,7 +58,7 @@ BridgeHelper::Install (Ptr<Node> node, NetDeviceContainer c)
 
   for (NetDeviceContainer::Iterator i = c.Begin (); i != c.End (); ++i)
     {
-      NS_LOG_LOGIC ("**** Add BridgePort "<< *i);
+      NS_LOG_LOGIC ("**** Add BridgePort " << *i);
       dev->AddBridgePort (*i);
     }
   return devs;

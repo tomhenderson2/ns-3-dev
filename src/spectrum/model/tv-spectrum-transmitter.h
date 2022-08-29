@@ -123,7 +123,6 @@ public:
    */
   virtual void Stop ();
 
-
 private:
   Ptr<MobilityModel> m_mobility; //!< Pointer to mobility model object
   Ptr<AntennaModel> m_antenna; //!< Pointer to antenna model object

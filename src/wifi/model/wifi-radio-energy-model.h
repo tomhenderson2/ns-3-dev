@@ -76,7 +76,6 @@ public:
   void NotifyWakeup (void) override;
   void NotifyOn (void) override;
 
-
 private:
   /**
    * A helper function that makes scheduling m_changeStateCallback possible.
@@ -332,7 +331,6 @@ public:
    * \returns Pointer to the PHY listener.
    */
   WifiRadioEnergyModelPhyListener * GetPhyListener (void);
-
 
 private:
   void DoDispose (void);

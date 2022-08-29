@@ -38,8 +38,7 @@ WifiTxVector::WifiTxVector ()
     m_bssColor (0),
     m_length (0),
     m_modeInitialized (false)
-{
-}
+{}
 
 WifiTxVector::WifiTxVector (WifiMode mode,
                             uint8_t powerLevel,
@@ -68,8 +67,7 @@ WifiTxVector::WifiTxVector (WifiMode mode,
     m_bssColor (bssColor),
     m_length (length),
     m_modeInitialized (true)
-{
-}
+{}
 
 WifiTxVector::WifiTxVector (const WifiTxVector& txVector)
   : m_mode (txVector.m_mode),

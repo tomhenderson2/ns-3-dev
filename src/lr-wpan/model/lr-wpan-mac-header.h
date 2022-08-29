@@ -397,7 +397,6 @@ public:
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
-
 private:
   /* Frame Control 2 Octets */
   /* Frame Control field - see 7.2.1.1 */
@@ -429,11 +428,11 @@ private:
   /* Security Control fields - See 7.6.2.2 */
   uint8_t m_secctrlSecLevel;            //!< Auxiliary security header - Security Control field - Bit 0-2
   uint8_t m_secctrlKeyIdMode;           //!< Auxiliary security header - Security Control field - Bit 3-4 will indicate size of Key Id
-                                        // = 0 - Key is determined implicitly
-                                        //       from originator and recipient
-                                        // = 1 - 1 Octet Key Index
-                                        // = 2 - 1 Octet Key Index and 4 oct Key src
-                                        // = 3 - 1 Octet Key Index and 8 oct Key src
+  // = 0 - Key is determined implicitly
+  //       from originator and recipient
+  // = 1 - 1 Octet Key Index
+  // = 2 - 1 Octet Key Index and 4 oct Key src
+  // = 3 - 1 Octet Key Index and 8 oct Key src
 
   uint8_t m_secctrlReserved;            //!< Auxiliary security header - Security Control field - Bit 5-7
 
@@ -447,6 +446,6 @@ private:
 
 }; //LrWpanMacHeader
 
-}; // namespace ns-3
+}  // namespace ns-3
 
 #endif /* LR_WPAN_MAC_HEADER_H */

@@ -298,12 +298,12 @@ int main (int argc, char *argv[])
   // Flow monitor
   Ptr<FlowMonitor> flowMonitor;
   FlowMonitorHelper flowHelper;
-  flowMonitor = flowHelper.InstallAll();
+  flowMonitor = flowHelper.InstallAll ();
 
   Simulator::Stop (Seconds (stopTime));
   Simulator::Run ();
 
-  flowMonitor->SerializeToXmlFile(queueDiscType + "-flowMonitor.xml", true, true);
+  flowMonitor->SerializeToXmlFile (queueDiscType + "-flowMonitor.xml", true, true);
 
   Simulator::Destroy ();
   return 0;

@@ -120,7 +120,7 @@ MeshPointDevice::ReceiveFromDevice (Ptr<NetDevice> incomingPort, Ptr<const Packe
           m_rxStats.broadcastDataBytes += packet->GetSize ();
           Time forwardingDelay = GetForwardingDelay ();
           NS_LOG_DEBUG ("Forwarding broadcast from " << src48 << " to " << dst48
-            << " with delay " << forwardingDelay.As (Time::US));
+                                                     << " with delay " << forwardingDelay.As (Time::US));
           Simulator::Schedule (forwardingDelay, &MeshPointDevice::Forward, this, incomingPort, packet, protocol, src48, dst48);
         }
       return;
@@ -141,7 +141,7 @@ MeshPointDevice::ReceiveFromDevice (Ptr<NetDevice> incomingPort, Ptr<const Packe
       Time forwardingDelay = GetForwardingDelay ();
       Simulator::Schedule (forwardingDelay, &MeshPointDevice::Forward, this, incomingPort, packet->Copy (), protocol, src48, dst48);
       NS_LOG_DEBUG ("Forwarding unicast from " << src48 << " to " << dst48
-        << " with delay " << forwardingDelay.As (Time::US));
+                                               << " with delay " << forwardingDelay.As (Time::US));
     }
 }
 
@@ -153,7 +153,7 @@ MeshPointDevice::Forward (Ptr<NetDevice> inport, Ptr<const Packet> packet, uint1
   // pass through routing protocol
   NS_LOG_DEBUG ("Forwarding from " << src << " to " << dst << " at " << m_address);
   bool result = m_routingProtocol->RequestRoute (inport->GetIfIndex (), src, dst, packet, protocol, MakeCallback (
-                                     &MeshPointDevice::DoSend, this));
+                                                   &MeshPointDevice::DoSend, this));
   if (result == false)
     {
       NS_LOG_DEBUG ("Request to forward packet " << packet << " to destination " << dst << " failed; dropping packet");
@@ -476,19 +476,19 @@ MeshPointDevice::Report (std::ostream & os) const
 {
   NS_LOG_FUNCTION (this);
   os << "<Statistics" << std::endl <<
-  "txUnicastData=\"" << m_txStats.unicastData << "\"" << std::endl <<
-  "txUnicastDataBytes=\"" << m_txStats.unicastDataBytes << "\"" << std::endl <<
-  "txBroadcastData=\"" << m_txStats.broadcastData << "\"" << std::endl <<
-  "txBroadcastDataBytes=\"" << m_txStats.broadcastDataBytes << "\"" << std::endl <<
-  "rxUnicastData=\"" << m_rxStats.unicastData << "\"" << std::endl <<
-  "rxUnicastDataBytes=\"" << m_rxStats.unicastDataBytes << "\"" << std::endl <<
-  "rxBroadcastData=\"" << m_rxStats.broadcastData << "\"" << std::endl <<
-  "rxBroadcastDataBytes=\"" << m_rxStats.broadcastDataBytes << "\"" << std::endl <<
-  "fwdUnicastData=\"" << m_fwdStats.unicastData << "\"" << std::endl <<
-  "fwdUnicastDataBytes=\"" << m_fwdStats.unicastDataBytes << "\"" << std::endl <<
-  "fwdBroadcastData=\"" << m_fwdStats.broadcastData << "\"" << std::endl <<
-  "fwdBroadcastDataBytes=\"" << m_fwdStats.broadcastDataBytes << "\"" << std::endl <<
-  "/>" << std::endl;
+    "txUnicastData=\"" << m_txStats.unicastData << "\"" << std::endl <<
+    "txUnicastDataBytes=\"" << m_txStats.unicastDataBytes << "\"" << std::endl <<
+    "txBroadcastData=\"" << m_txStats.broadcastData << "\"" << std::endl <<
+    "txBroadcastDataBytes=\"" << m_txStats.broadcastDataBytes << "\"" << std::endl <<
+    "rxUnicastData=\"" << m_rxStats.unicastData << "\"" << std::endl <<
+    "rxUnicastDataBytes=\"" << m_rxStats.unicastDataBytes << "\"" << std::endl <<
+    "rxBroadcastData=\"" << m_rxStats.broadcastData << "\"" << std::endl <<
+    "rxBroadcastDataBytes=\"" << m_rxStats.broadcastDataBytes << "\"" << std::endl <<
+    "fwdUnicastData=\"" << m_fwdStats.unicastData << "\"" << std::endl <<
+    "fwdUnicastDataBytes=\"" << m_fwdStats.unicastDataBytes << "\"" << std::endl <<
+    "fwdBroadcastData=\"" << m_fwdStats.broadcastData << "\"" << std::endl <<
+    "fwdBroadcastDataBytes=\"" << m_fwdStats.broadcastDataBytes << "\"" << std::endl <<
+    "/>" << std::endl;
 }
 
 void
@@ -511,7 +511,7 @@ MeshPointDevice::AssignStreams (int64_t stream)
 Time
 MeshPointDevice::GetForwardingDelay () const
 {
-    return MicroSeconds (m_forwardingRandomVariable->GetInteger ());
+  return MicroSeconds (m_forwardingRandomVariable->GetInteger ());
 }
 
 } // namespace ns3

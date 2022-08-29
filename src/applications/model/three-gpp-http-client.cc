@@ -45,12 +45,12 @@ NS_OBJECT_ENSURE_REGISTERED (ThreeGppHttpClient);
 
 ThreeGppHttpClient::ThreeGppHttpClient ()
   : m_state (NOT_STARTED),
-  m_socket (0),
-  m_objectBytesToBeReceived (0),
-  m_objectClientTs (MilliSeconds (0)),
-  m_objectServerTs (MilliSeconds (0)),
-  m_embeddedObjectsToBeRequested (0),
-  m_httpVariables (CreateObject<ThreeGppHttpVariables> ())
+    m_socket (0),
+    m_objectBytesToBeReceived (0),
+    m_objectClientTs (MilliSeconds (0)),
+    m_objectServerTs (MilliSeconds (0)),
+    m_embeddedObjectsToBeRequested (0),
+    m_httpVariables (CreateObject<ThreeGppHttpVariables> ())
 {
   NS_LOG_FUNCTION (this);
 }
@@ -161,31 +161,31 @@ ThreeGppHttpClient::GetStateString (ThreeGppHttpClient::State_t state)
 {
   switch (state)
     {
-    case NOT_STARTED:
-      return "NOT_STARTED";
-      break;
-    case CONNECTING:
-      return "CONNECTING";
-      break;
-    case EXPECTING_MAIN_OBJECT:
-      return "EXPECTING_MAIN_OBJECT";
-      break;
-    case PARSING_MAIN_OBJECT:
-      return "PARSING_MAIN_OBJECT";
-      break;
-    case EXPECTING_EMBEDDED_OBJECT:
-      return "EXPECTING_EMBEDDED_OBJECT";
-      break;
-    case READING:
-      return "READING";
-      break;
-    case STOPPED:
-      return "STOPPED";
-      break;
-    default:
-      NS_FATAL_ERROR ("Unknown state");
-      return "FATAL_ERROR";
-      break;
+      case NOT_STARTED:
+        return "NOT_STARTED";
+        break;
+      case CONNECTING:
+        return "CONNECTING";
+        break;
+      case EXPECTING_MAIN_OBJECT:
+        return "EXPECTING_MAIN_OBJECT";
+        break;
+      case PARSING_MAIN_OBJECT:
+        return "PARSING_MAIN_OBJECT";
+        break;
+      case EXPECTING_EMBEDDED_OBJECT:
+        return "EXPECTING_EMBEDDED_OBJECT";
+        break;
+      case READING:
+        return "READING";
+        break;
+      case STOPPED:
+        return "STOPPED";
+        break;
+      default:
+        NS_FATAL_ERROR ("Unknown state");
+        return "FATAL_ERROR";
+        break;
     }
 }
 
@@ -249,7 +249,7 @@ ThreeGppHttpClient::ConnectionSucceededCallback (Ptr<Socket> socket)
                                              this));
       NS_ASSERT (m_embeddedObjectsToBeRequested == 0);
       m_eventRequestMainObject = Simulator::ScheduleNow (
-          &ThreeGppHttpClient::RequestMainObject, this);
+        &ThreeGppHttpClient::RequestMainObject, this);
     }
   else
     {
@@ -351,16 +351,16 @@ ThreeGppHttpClient::ReceivedDataCallback (Ptr<Socket> socket)
 
       switch (m_state)
         {
-        case EXPECTING_MAIN_OBJECT:
-          ReceiveMainObject (packet, from);
-          break;
-        case EXPECTING_EMBEDDED_OBJECT:
-          ReceiveEmbeddedObject (packet, from);
-          break;
-        default:
-          NS_FATAL_ERROR ("Invalid state " << GetStateString ()
-                                           << " for ReceivedData().");
-          break;
+          case EXPECTING_MAIN_OBJECT:
+            ReceiveMainObject (packet, from);
+            break;
+          case EXPECTING_EMBEDDED_OBJECT:
+            ReceiveEmbeddedObject (packet, from);
+            break;
+          default:
+            NS_FATAL_ERROR ("Invalid state " << GetStateString ()
+                                             << " for ReceivedData().");
+            break;
         }
 
     } // end of `while ((packet = socket->RecvFrom (from)))`
@@ -649,7 +649,7 @@ ThreeGppHttpClient::ReceiveEmbeddedObject (Ptr<Packet> packet, const Address &fr
                                 << " more embedded object(s) to be requested.");
               // Immediately request another using the existing connection.
               m_eventRequestEmbeddedObject = Simulator::ScheduleNow (
-                  &ThreeGppHttpClient::RequestEmbeddedObject, this);
+                &ThreeGppHttpClient::RequestEmbeddedObject, this);
             }
           else
             {
@@ -741,7 +741,7 @@ ThreeGppHttpClient::EnterParsingTime ()
                         << " will complete in "
                         << parsingTime.As (Time::S) << ".");
       m_eventParseMainObject = Simulator::Schedule (
-          parsingTime, &ThreeGppHttpClient::ParseMainObject, this);
+        parsingTime, &ThreeGppHttpClient::ParseMainObject, this);
       SwitchToState (PARSING_MAIN_OBJECT);
     }
   else
@@ -771,7 +771,7 @@ ThreeGppHttpClient::ParseMainObject ()
            * existing connection.
            */
           m_eventRequestEmbeddedObject = Simulator::ScheduleNow (
-              &ThreeGppHttpClient::RequestEmbeddedObject, this);
+            &ThreeGppHttpClient::RequestEmbeddedObject, this);
         }
       else
         {
@@ -806,7 +806,7 @@ ThreeGppHttpClient::EnterReadingTime ()
 
       // Schedule a request of another main object once the reading time expires.
       m_eventRequestMainObject = Simulator::Schedule (
-          readingTime, &ThreeGppHttpClient::RequestMainObject, this);
+        readingTime, &ThreeGppHttpClient::RequestMainObject, this);
       SwitchToState (READING);
     }
   else

@@ -106,7 +106,6 @@ public:
    */
   void UpdateRxPowerW (const RxPowerWattPerChannelBand& rxPower);
 
-
 private:
   Ptr<const WifiPpdu> m_ppdu;           //!< PPDU
   WifiTxVector m_txVector;              //!< TXVECTOR
@@ -225,7 +224,7 @@ public:
    * \return struct of SNR and PER (with PER being evaluated over the provided time window)
    */
   struct PhyEntity::SnrPer CalculatePayloadSnrPer (Ptr<Event> event, uint16_t channelWidth, WifiSpectrumBand band,
-                                                            uint16_t staId, std::pair<Time, Time> relativeMpduStartStop) const;
+                                                   uint16_t staId, std::pair<Time, Time> relativeMpduStartStop) const;
   /**
    * Calculate the SNIR for the event (starting from now until the event end).
    *
@@ -249,7 +248,7 @@ public:
    * \return struct of SNR and PER
    */
   struct PhyEntity::SnrPer CalculatePhyHeaderSnrPer (Ptr<Event> event, uint16_t channelWidth, WifiSpectrumBand band,
-                                                              WifiPpduField header) const;
+                                                     WifiPpduField header) const;
 
   /**
    * Notify that RX has started.

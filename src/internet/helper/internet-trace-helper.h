@@ -40,12 +40,14 @@ public:
   /**
    * @brief Construct a PcapHelperForIpv4.
    */
-  PcapHelperForIpv4 () {}
+  PcapHelperForIpv4 ()
+  {}
 
   /**
    * @brief Destroy a PcapHelperForIpv4.
    */
-  virtual ~PcapHelperForIpv4 () {}
+  virtual ~PcapHelperForIpv4 ()
+  {}
 
   /**
    * @brief Enable pcap output the indicated Ipv4 and interface pair.
@@ -133,12 +135,14 @@ public:
   /**
    * @brief Construct an AsciiTraceHelperForIpv4.
    */
-  AsciiTraceHelperForIpv4 () {}
+  AsciiTraceHelperForIpv4 ()
+  {}
 
   /**
    * @brief Destroy an AsciiTraceHelperForIpv4
    */
-  virtual ~AsciiTraceHelperForIpv4 () {}
+  virtual ~AsciiTraceHelperForIpv4 ()
+  {}
 
   /**
    * @brief Enable ascii trace output on the indicated Ipv4 and interface pair.
@@ -400,12 +404,14 @@ public:
   /**
    * @brief Construct a PcapHelperForIpv6.
    */
-  PcapHelperForIpv6 () {}
+  PcapHelperForIpv6 ()
+  {}
 
   /**
    * @brief Destroy a PcapHelperForIpv6
    */
-  virtual ~PcapHelperForIpv6 () {}
+  virtual ~PcapHelperForIpv6 ()
+  {}
 
   /**
    * @brief Enable pcap output the indicated Ipv6 and interface pair.
@@ -492,12 +498,14 @@ public:
   /**
    * @brief Construct an AsciiTraceHelperForIpv6.
    */
-  AsciiTraceHelperForIpv6 () {}
+  AsciiTraceHelperForIpv6 ()
+  {}
 
   /**
    * @brief Destroy an AsciiTraceHelperForIpv6
    */
-  virtual ~AsciiTraceHelperForIpv6 () {}
+  virtual ~AsciiTraceHelperForIpv6 ()
+  {}
 
   /**
    * @brief Enable ascii trace output on the indicated Ipv6 and interface pair.

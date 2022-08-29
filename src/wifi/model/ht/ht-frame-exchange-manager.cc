@@ -365,8 +365,8 @@ HtFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca, Time availableTim
       // as the starting sequence number for the BA agreement, otherwise use the
       // next available sequence number
       uint16_t startingSeq = (hdr.IsRetry () ? hdr.GetSequenceNumber ()
-                                             : m_txMiddle->GetNextSeqNumberByTidAndAddress (hdr.GetQosTid (),
-                                                                                            hdr.GetAddr1 ()));
+                              : m_txMiddle->GetNextSeqNumberByTidAndAddress (hdr.GetQosTid (),
+                                                                             hdr.GetAddr1 ()));
       SendAddBaRequest (hdr.GetAddr1 (), hdr.GetQosTid (), startingSeq,
                         edca->GetBlockAckInactivityTimeout (), true);
       return true;
@@ -460,8 +460,8 @@ HtFrameExchangeManager::SendDataFrame (Ptr<const WifiMacQueueItem> peekedItem,
     }
 
   // try A-MPDU aggregation
-  std::vector<Ptr<WifiMacQueueItem>> mpduList = m_mpduAggregator->GetNextAmpdu (mpdu, txParams,
-                                                                                availableTime);
+  std::vector<Ptr<WifiMacQueueItem> > mpduList = m_mpduAggregator->GetNextAmpdu (mpdu, txParams,
+                                                                                 availableTime);
   NS_ASSERT (txParams.m_acknowledgment);
 
   if (mpduList.size () > 1)
@@ -502,8 +502,8 @@ HtFrameExchangeManager::CalculateAcknowledgmentTime (WifiAcknowledgment* acknowl
     {
       WifiBarBlockAck* barBlockAcknowledgment = static_cast<WifiBarBlockAck*> (acknowledgment);
       Time barTxDuration = m_phy->CalculateTxDuration (GetBlockAckRequestSize (barBlockAcknowledgment->barType),
-                                                      barBlockAcknowledgment->blockAckReqTxVector,
-                                                      m_phy->GetPhyBand ());
+                                                       barBlockAcknowledgment->blockAckReqTxVector,
+                                                       m_phy->GetPhyBand ());
       Time baTxDuration = m_phy->CalculateTxDuration (GetBlockAckSize (barBlockAcknowledgment->baType),
                                                       barBlockAcknowledgment->blockAckTxVector,
                                                       m_phy->GetPhyBand ());
@@ -804,9 +804,9 @@ HtFrameExchangeManager::SendPsdu (void)
       WifiBlockAck* blockAcknowledgment = static_cast<WifiBlockAck*> (m_txParams.m_acknowledgment.get ());
 
       Time timeout = txDuration
-                    + m_phy->GetSifs ()
-                    + m_phy->GetSlot ()
-                    + m_phy->CalculatePhyPreambleAndHeaderDuration (blockAcknowledgment->blockAckTxVector);
+        + m_phy->GetSifs ()
+        + m_phy->GetSlot ()
+        + m_phy->CalculatePhyPreambleAndHeaderDuration (blockAcknowledgment->blockAckTxVector);
       NS_ASSERT (!m_txTimer.IsRunning ());
       m_txTimer.Set (WifiTxTimer::WAIT_BLOCK_ACK, timeout, &HtFrameExchangeManager::BlockAckTimeout,
                      this, m_psdu, m_txParams.m_txVector);
@@ -1240,7 +1240,7 @@ HtFrameExchangeManager::SendBlockAck (const RecipientBlockAckAgreement& agreemen
   // time, in microseconds between the end of the PPDU carrying the frame that
   // elicited the response and the end of the PPDU carrying the BlockAck frame.
   Time baDurationId = durationId - m_phy->GetSifs ()
-                      - m_phy->CalculateTxDuration (psdu, blockAckTxVector, m_phy->GetPhyBand ());
+    - m_phy->CalculateTxDuration (psdu, blockAckTxVector, m_phy->GetPhyBand ());
   // The TXOP holder may exceed the TXOP limit in some situations (Sec. 10.22.2.8 of 802.11-2016)
   if (baDurationId.IsStrictlyNegative ())
     {
@@ -1375,7 +1375,7 @@ HtFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
         {
           // a Block Ack agreement has been established
           NS_LOG_DEBUG ("Received from=" << hdr.GetAddr2 ()
-                        << " (" << *mpdu << ")");
+                                         << " (" << *mpdu << ")");
 
           agreementIt->second.NotifyReceivedMpdu (mpdu);
 

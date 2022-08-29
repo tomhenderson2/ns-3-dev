@@ -36,7 +36,8 @@ namespace ns3 {
  * will also change the network in the other instances.
  *
  */
-class Ipv4AddressGenerator {
+class Ipv4AddressGenerator
+{
 public:
   /**
    * \brief Initialise the base network, mask and address for the generator

@@ -71,7 +71,7 @@ public:
    */
   class Iterator
   {
-public:
+  public:
     /**
      * \brief An item specifies an individual tag within a byte buffer
      *
@@ -89,7 +89,8 @@ public:
       /// Constructs an item with the given TagBuffer
       /// \param buf The Tag Buffer
       Item (TagBuffer buf);
-private:
+
+    private:
       /// Friend class
       friend class ByteTagList;
       /// Friend class
@@ -116,7 +117,8 @@ private:
      * \returns offset to the start of this ByteTagList
      */
     uint32_t GetOffsetStart (void) const;
-private:
+
+  private:
     /// Friend class
     friend class ByteTagList;
 
@@ -267,7 +269,7 @@ private:
    * \param size the memory to allocate
    * \returns the ByteTagListData structure
    */
-  struct ByteTagListData *Allocate (uint32_t size);
+  struct ByteTagListData * Allocate (uint32_t size);
 
   /**
    * \brief Deallocates a ByteTagListData

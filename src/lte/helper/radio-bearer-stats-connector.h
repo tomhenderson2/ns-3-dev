@@ -153,7 +153,6 @@ public:
    */
   void DisconnectTracesUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti);
 
-
 private:
   /**
    * Creates UE Manager path and stores it in m_ueManagerPathByCellIdRnti

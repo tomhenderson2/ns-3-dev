@@ -35,8 +35,7 @@ NS_LOG_COMPONENT_DEFINE ("WifiMacQueueItem");
 
 WifiMacQueueItem::WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader & header)
   : WifiMacQueueItem (p, header, Simulator::Now ())
-{
-}
+{}
 
 WifiMacQueueItem::WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader & header, Time tstamp)
   : m_packet (p),
@@ -52,8 +51,7 @@ WifiMacQueueItem::WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader & h
 }
 
 WifiMacQueueItem::~WifiMacQueueItem ()
-{
-}
+{}
 
 Ptr<WifiMacQueueItem>
 WifiMacQueueItem::GetItem (void) const
@@ -170,11 +168,11 @@ WifiMacQueueItem::DoAggregate (Ptr<const WifiMacQueueItem> msdu)
    *   1  |   1    | Addr3 | Addr4
    */
   hdr.SetDestinationAddr (msdu->GetHeader ().IsToDs () ? msdu->GetHeader ().GetAddr3 ()
-                                                       : msdu->GetHeader ().GetAddr1 ());
+                          : msdu->GetHeader ().GetAddr1 ());
   hdr.SetSourceAddr (!msdu->GetHeader ().IsFromDs () ? msdu->GetHeader ().GetAddr2 ()
-                                                     : (!msdu->GetHeader ().IsToDs ()
-                                                        ? msdu->GetHeader ().GetAddr3 ()
-                                                        : msdu->GetHeader ().GetAddr4 ()));
+                     : (!msdu->GetHeader ().IsToDs ()
+                        ? msdu->GetHeader ().GetAddr3 ()
+                        : msdu->GetHeader ().GetAddr4 ()));
   hdr.SetLength (static_cast<uint16_t> (msdu->GetPacket ()->GetSize ()));
 
   m_msduList.push_back ({msdu->GetPacket (), hdr});

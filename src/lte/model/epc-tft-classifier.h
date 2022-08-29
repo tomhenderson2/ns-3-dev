@@ -91,7 +91,7 @@ protected:
 
   std::map < std::tuple<uint32_t, uint32_t, uint8_t, uint16_t>,
              std::pair<uint32_t, uint32_t> >
-      m_classifiedIpv4Fragments; ///< Map with already classified IPv4 Fragments
+  m_classifiedIpv4Fragments;     ///< Map with already classified IPv4 Fragments
                                  ///< An entry is added when the port info is available, i.e.
                                  ///<   first fragment, UDP/TCP protocols and enough payload data
                                  ///< An entry is used if port info is not available, i.e.

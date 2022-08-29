@@ -110,7 +110,7 @@ ConfigStore::ConfigStore ()
     {
       if (m_mode == ConfigStore::SAVE || m_mode == ConfigStore::LOAD)
         {
-	  NS_ABORT_MSG ("ConfigStore tried to read or write an XML file but XML is not supported.");
+          NS_ABORT_MSG ("ConfigStore tried to read or write an XML file but XML is not supported.");
         }
       else
         {
@@ -138,8 +138,8 @@ ConfigStore::ConfigStore ()
   m_file->SetSaveDeprecated (m_saveDeprecated);
 
   NS_LOG_FUNCTION (this << ": format: " << m_fileFormat
-                << ", mode: " << m_mode
-                << ", file name: " << m_filename);
+                        << ", mode: " << m_mode
+                        << ", file name: " << m_filename);
 }
 
 ConfigStore::~ConfigStore ()
@@ -194,10 +194,17 @@ operator << (std::ostream & os, ConfigStore::Mode & mode)
 {
   switch (mode)
     {
-    case ConfigStore::LOAD:      os << "LOAD";      break;
-    case ConfigStore::SAVE:      os << "SAVE";      break;
-    case ConfigStore::NONE:      os << "NONE";      break;
-    default:                     os << "UNKNOWN";
+      case ConfigStore::LOAD:
+        os << "LOAD";
+        break;
+      case ConfigStore::SAVE:
+        os << "SAVE";
+        break;
+      case ConfigStore::NONE:
+        os << "NONE";
+        break;
+      default:
+        os << "UNKNOWN";
     }
   return os;
 }
@@ -207,8 +214,12 @@ operator << (std::ostream & os, ConfigStore::FileFormat & format)
 {
   switch (format)
     {
-    case ConfigStore::XML:       os << "XML";       break;
-    case ConfigStore::RAW_TEXT:  os << "RAW_TEXT";  break;
+      case ConfigStore::XML:
+        os << "XML";
+        break;
+      case ConfigStore::RAW_TEXT:
+        os << "RAW_TEXT";
+        break;
     }
   return os;
 }

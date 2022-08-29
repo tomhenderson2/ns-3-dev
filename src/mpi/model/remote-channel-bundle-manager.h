@@ -36,13 +36,13 @@ namespace ns3 {
 
 class RemoteChannelBundle;
 
-  /**
- * \ingroup mpi
- *
- * \brief Singleton for managing the RemoteChannelBundles for each process.
- *
- * Manages collective tasks associated with the bundle collection.
- */
+/**
+* \ingroup mpi
+*
+* \brief Singleton for managing the RemoteChannelBundles for each process.
+*
+* Manages collective tasks associated with the bundle collection.
+*/
 class RemoteChannelBundleManager
 {
 
@@ -92,15 +92,13 @@ private:
    * Private ctor to prevent creation outside of singleton pattern.
    */
   RemoteChannelBundleManager ()
-  {
-  }
+  {}
 
   /**
    * Private dtor to prevent destruction outside of singleton pattern.
    */
   ~RemoteChannelBundleManager ()
-  {
-  }
+  {}
 
   /**
    * Container for all remote channel bundles for this task.

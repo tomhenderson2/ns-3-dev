@@ -66,7 +66,7 @@ main (int argc, char *argv[])
   cmd.Parse (argc, argv);
 
   std::string factory;
-  if (tcpMode==1)
+  if (tcpMode == 1)
     {
       factory = "ns3::TcpSocketFactory";
     }
@@ -79,7 +79,7 @@ main (int argc, char *argv[])
 
   uint16_t sinkPort = 8000;
   uint32_t packetSize = 10000; // bytes
-  std::string dataRate("10Mb/s");
+  std::string dataRate ("10Mb/s");
 
   NS_LOG_INFO ("Create Node");
   NodeContainer nodes;
@@ -105,7 +105,7 @@ main (int argc, char *argv[])
 
   NS_LOG_INFO ("Add Internet Stack");
   InternetStackHelper internetStackHelper;
-  internetStackHelper.SetIpv4StackInstall(true);
+  internetStackHelper.SetIpv4StackInstall (true);
   internetStackHelper.Install (nodes);
 
   NS_LOG_INFO ("Create IPv4 Interface");

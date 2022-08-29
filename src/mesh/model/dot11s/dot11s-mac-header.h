@@ -116,6 +116,7 @@ public:
   virtual uint32_t GetSerializedSize () const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   uint8_t m_meshFlags; ///< mesh flags
   uint8_t m_meshTtl; ///< mesh TTL

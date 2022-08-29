@@ -260,7 +260,7 @@ public:
    *
    * \returns \c true if the underlying pointer is non-NULL.
    */
-  explicit operator bool() const;
+  explicit operator bool () const;
 
 };
 
@@ -282,7 +282,7 @@ public:
  */
 template <typename T,
           typename... Ts>
-Ptr<T> Create (Ts&&... args);
+Ptr<T> Create (Ts&& ... args);
 
 /** @}*/
 
@@ -472,7 +472,7 @@ namespace ns3 {
  ************************************************/
 
 template <typename T, typename... Ts>
-Ptr<T> Create (Ts&&... args)
+Ptr<T> Create (Ts&& ... args)
 {
   return Ptr<T> (new T (std::forward<Ts> (args)...), false);
 }
@@ -689,8 +689,8 @@ Ptr<T>::Ptr (Ptr const&o)
   T* ptr = PeekPointer (o);
   if (ptr != 0)
     {
-       m_ptr = ptr;
-       Acquire ();
+      m_ptr = ptr;
+      Acquire ();
     }
 }
 template <typename T>
@@ -771,7 +771,7 @@ Ptr<T>::operator Tester * () const // NS_DEPRECATED_3_37
 }
 
 template <typename T>
-Ptr<T>::operator bool() const
+Ptr<T>::operator bool () const
 {
   return m_ptr != 0;
 }
@@ -799,7 +799,7 @@ Ptr<T>::operator bool() const
  */
 template<class T>
 struct
-std::hash<ns3::Ptr<T>>
+std::hash<ns3::Ptr<T> >
 {
   /**
    * The functor.

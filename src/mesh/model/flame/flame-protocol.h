@@ -65,7 +65,8 @@ public:
    * \param a receiver MAC address
    */
   FlameTag (Mac48Address a = Mac48Address ()) :
-    receiver (a){}
+    receiver (a)
+  {}
 
   /**
    * \brief Get the type ID.
@@ -151,6 +152,7 @@ public:
   void Report (std::ostream & os) const;
   /// Reset statistics function
   void ResetStats ();
+
 private:
   /// LLC protocol number reserved by flame
   static const uint16_t FLAME_PROTOCOL = 0x4040;

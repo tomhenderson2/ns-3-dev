@@ -26,13 +26,11 @@ ATTRIBUTE_HELPER_CPP (Waypoint);
 Waypoint::Waypoint (const Time &waypointTime, const Vector &waypointPosition)
   : time (waypointTime),
     position (waypointPosition)
-{
-}
+{}
 Waypoint::Waypoint ()
   : time (Seconds (0.0)),
     position (0,0,0)
-{
-}
+{}
 
 /**
  * \brief Stream insertion operator.

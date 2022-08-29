@@ -81,9 +81,9 @@ private:
    *
    * This method implements the pure virtual method defined in \ref ns3::WifiPhyHelper.
    */
-  std::vector<Ptr<WifiPhy>> Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const override;
+  std::vector<Ptr<WifiPhy> > Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const override;
 
-  std::vector<Ptr<SpectrumChannel>> m_channels; ///< the channels
+  std::vector<Ptr<SpectrumChannel> > m_channels; ///< the channels
 };
 
 } //namespace ns3

@@ -41,7 +41,7 @@ MockNetDevice::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MockNetDevice")
     .SetParent<NetDevice> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<MockNetDevice> ()
     .AddAttribute ("PointToPointMode",
                    "The device is configured in Point to Point mode",
@@ -63,7 +63,7 @@ MockNetDevice::MockNetDevice ()
 
 void
 MockNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol,
-                          Address to, Address from, NetDevice::PacketType packetType)
+                        Address to, Address from, NetDevice::PacketType packetType)
 {
   NS_LOG_FUNCTION (this << packet << protocol << to << from);
 

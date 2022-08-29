@@ -59,7 +59,7 @@ WifiNetDevice::GetTypeId (void)
                    "Use the Channel attribute of WifiPhy")
     .AddAttribute ("Phy", "The PHY layer attached to this device.",
                    PointerValue (),
-                   MakePointerAccessor ((Ptr<WifiPhy> (WifiNetDevice::*) (void) const) &WifiNetDevice::GetPhy,
+                   MakePointerAccessor ((Ptr<WifiPhy> (WifiNetDevice::*) (void) const) & WifiNetDevice::GetPhy,
                                         &WifiNetDevice::SetPhy),
                    MakePointerChecker<WifiPhy> ())
     .AddAttribute ("Phys", "The PHY layers attached to this device (11be multi-link devices only).",
@@ -75,7 +75,7 @@ WifiNetDevice::GetTypeId (void)
     .AddAttribute ("RemoteStationManager", "The station manager attached to this device.",
                    PointerValue (),
                    MakePointerAccessor (&WifiNetDevice::SetRemoteStationManager,
-                                        (Ptr<WifiRemoteStationManager> (WifiNetDevice::*) (void) const) &WifiNetDevice::GetRemoteStationManager),
+                                        (Ptr<WifiRemoteStationManager> (WifiNetDevice::*) (void) const) & WifiNetDevice::GetRemoteStationManager),
                    MakePointerChecker<WifiRemoteStationManager> ())
     .AddAttribute ("RemoteStationManagers",
                    "The remote station managers attached to this device (11be multi-link devices only).",
@@ -251,7 +251,7 @@ WifiNetDevice::SetPhy (const Ptr<WifiPhy> phy)
 }
 
 void
-WifiNetDevice::SetPhys (const std::vector<Ptr<WifiPhy>>& phys)
+WifiNetDevice::SetPhys (const std::vector<Ptr<WifiPhy> >& phys)
 {
   NS_ABORT_MSG_IF (phys.size () > 1 && !m_ehtConfiguration,
                    "Multiple PHYs only allowed for 11be multi-link devices");
@@ -269,7 +269,7 @@ WifiNetDevice::SetRemoteStationManager (const Ptr<WifiRemoteStationManager> mana
 }
 
 void
-WifiNetDevice::SetRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager>>& managers)
+WifiNetDevice::SetRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager> >& managers)
 {
   NS_ABORT_MSG_IF (managers.size () > 1 && !m_ehtConfiguration,
                    "Multiple remote station managers only allowed for 11be multi-link devices");
@@ -296,7 +296,7 @@ WifiNetDevice::GetPhy (uint8_t i) const
   return GetPhys ().at (i);
 }
 
-const std::vector<Ptr<WifiPhy>>&
+const std::vector<Ptr<WifiPhy> >&
 WifiNetDevice::GetPhys (void) const
 {
   return m_phys;
@@ -321,7 +321,7 @@ WifiNetDevice::GetRemoteStationManager (uint8_t linkId) const
   return GetRemoteStationManagers ().at (linkId);
 }
 
-const std::vector<Ptr<WifiRemoteStationManager>>&
+const std::vector<Ptr<WifiRemoteStationManager> >&
 WifiNetDevice::GetRemoteStationManagers (void) const
 {
   return m_stationManagers;

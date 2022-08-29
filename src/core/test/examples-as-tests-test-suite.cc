@@ -51,12 +51,12 @@ public:
   /**
    * Default constructor
    */
-  CommandLineExampleTestCase();
+  CommandLineExampleTestCase ();
 
   /**
    * Destructor
    */
-  virtual ~CommandLineExampleTestCase();
+  virtual ~CommandLineExampleTestCase ();
 
   /**
   * Override this function to filter the version string from
@@ -70,9 +70,9 @@ public:
 };
 
 CommandLineExampleTestCase::CommandLineExampleTestCase ()
-    :   ExampleAsTestCase ("core-example-command-line",
-                           "command-line-example",
-                           NS_TEST_SOURCEDIR)
+  :   ExampleAsTestCase ("core-example-command-line",
+                         "command-line-example",
+                         NS_TEST_SOURCEDIR)
 {}
 
 CommandLineExampleTestCase::~CommandLineExampleTestCase ()
@@ -82,7 +82,7 @@ std::string
 CommandLineExampleTestCase::GetPostProcessingCommand (void) const
 {
   //Delete the line that starts with Program Version:
-  return std::string(R"__(| sed -e "/^Program Version:.*$/d")__");
+  return std::string (R"__(| sed -e "/^Program Version:.*$/d")__");
 }
 
 /**

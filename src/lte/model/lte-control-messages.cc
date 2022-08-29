@@ -31,13 +31,11 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("LteControlMessage");
 
 LteControlMessage::LteControlMessage (void)
-{
-}
+{}
 
 
 LteControlMessage::~LteControlMessage (void)
-{
-}
+{}
 
 
 void
@@ -64,9 +62,7 @@ DlDciLteControlMessage::DlDciLteControlMessage (void)
 
 
 DlDciLteControlMessage::~DlDciLteControlMessage (void)
-{
-
-}
+{}
 
 void
 DlDciLteControlMessage::SetDci (DlDciListElement_s dci)
@@ -93,9 +89,7 @@ UlDciLteControlMessage::UlDciLteControlMessage (void)
 
 
 UlDciLteControlMessage::~UlDciLteControlMessage (void)
-{
-
-}
+{}
 
 void
 UlDciLteControlMessage::SetDci (UlDciListElement_s dci)
@@ -122,9 +116,7 @@ DlCqiLteControlMessage::DlCqiLteControlMessage (void)
 
 
 DlCqiLteControlMessage::~DlCqiLteControlMessage (void)
-{
-
-}
+{}
 
 void
 DlCqiLteControlMessage::SetDlCqi (CqiListElement_s dlcqi)
@@ -152,9 +144,7 @@ BsrLteControlMessage::BsrLteControlMessage (void)
 
 
 BsrLteControlMessage::~BsrLteControlMessage (void)
-{
-
-}
+{}
 
 void
 BsrLteControlMessage::SetBsr (MacCeListElement_s bsr)
@@ -291,9 +281,7 @@ DlHarqFeedbackLteControlMessage::DlHarqFeedbackLteControlMessage (void)
 
 
 DlHarqFeedbackLteControlMessage::~DlHarqFeedbackLteControlMessage (void)
-{
-
-}
+{}
 
 void
 DlHarqFeedbackLteControlMessage::SetDlHarqFeedback (DlInfoListElement_s m)

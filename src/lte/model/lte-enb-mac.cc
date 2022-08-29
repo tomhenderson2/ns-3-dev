@@ -77,7 +77,6 @@ public:
   virtual RachConfig GetRachConfig ();
   virtual AllocateNcRaPreambleReturnValue AllocateNcRaPreamble (uint16_t rnti);
 
-
 private:
   LteEnbMac* m_mac; ///< the MAC
 };
@@ -85,8 +84,7 @@ private:
 
 EnbMacMemberLteEnbCmacSapProvider::EnbMacMemberLteEnbCmacSapProvider (LteEnbMac* mac)
   : m_mac (mac)
-{
-}
+{}
 
 void
 EnbMacMemberLteEnbCmacSapProvider::ConfigureMac (uint16_t ulBandwidth, uint16_t dlBandwidth)
@@ -157,6 +155,7 @@ public:
 
   virtual void SchedDlConfigInd (const struct SchedDlConfigIndParameters& params);
   virtual void SchedUlConfigInd (const struct SchedUlConfigIndParameters& params);
+
 private:
   LteEnbMac* m_mac; ///< the MAC
 };
@@ -164,8 +163,7 @@ private:
 
 EnbMacMemberFfMacSchedSapUser::EnbMacMemberFfMacSchedSapUser (LteEnbMac* mac)
   : m_mac (mac)
-{
-}
+{}
 
 
 void
@@ -209,8 +207,7 @@ private:
 
 EnbMacMemberFfMacCschedSapUser::EnbMacMemberFfMacCschedSapUser (LteEnbMac* mac)
   : m_mac (mac)
-{
-}
+{}
 
 void
 EnbMacMemberFfMacCschedSapUser::CschedCellConfigCnf (const struct CschedCellConfigCnfParameters& params)
@@ -281,8 +278,7 @@ private:
 };
 
 EnbMacMemberLteEnbPhySapUser::EnbMacMemberLteEnbPhySapUser (LteEnbMac* mac) : m_mac (mac)
-{
-}
+{}
 
 
 void
@@ -338,7 +334,7 @@ LteEnbMac::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteEnbMac")
     .SetParent<Object> ()
-    .SetGroupName("Lte")
+    .SetGroupName ("Lte")
     .AddConstructor<LteEnbMac> ()
     .AddAttribute ("NumberOfRaPreambles",
                    "how many random access preambles are available for the contention based RACH process",
@@ -379,8 +375,8 @@ LteEnbMac::GetTypeId (void)
 }
 
 
-LteEnbMac::LteEnbMac ():
-m_ccmMacSapUser (0)
+LteEnbMac::LteEnbMac () :
+  m_ccmMacSapUser (0)
 {
   NS_LOG_FUNCTION (this);
   m_macSapProvider = new EnbMacMemberLteMacSapProvider<LteEnbMac> (this);
@@ -602,7 +598,7 @@ LteEnbMac::DoSubframeIndication (uint32_t frameNo, uint32_t subframeNo)
         }
       m_schedSapProvider->SchedUlCqiInfoReq (m_ulCqiReceived.at (i));
     }
-    m_ulCqiReceived.clear ();
+  m_ulCqiReceived.clear ();
 
   // Send BSR reports to the scheduler
   if (m_ulCeReceived.size () > 0)
@@ -634,7 +630,7 @@ LteEnbMac::DoSubframeIndication (uint32_t frameNo, uint32_t subframeNo)
   // Forward DL HARQ feebacks collected during last TTI
   if (m_ulInfoListReceived.size () > 0)
     {
-     ulparams.m_ulInfoList = m_ulInfoListReceived;
+      ulparams.m_ulInfoList = m_ulInfoListReceived;
       // empty local buffer
       m_ulInfoListReceived.clear ();
     }
@@ -808,7 +804,7 @@ LteEnbMac::DoAddUe (uint16_t rnti)
   NS_LOG_FUNCTION (this << " rnti=" << rnti);
   std::map<uint8_t, LteMacSapUser*> empty;
   std::pair <std::map <uint16_t, std::map<uint8_t, LteMacSapUser*> >::iterator, bool>
-    ret = m_rlcAttached.insert (std::pair <uint16_t,  std::map<uint8_t, LteMacSapUser*> >
+  ret = m_rlcAttached.insert (std::pair <uint16_t,  std::map<uint8_t, LteMacSapUser*> >
                                 (rnti, empty));
   NS_ASSERT_MSG (ret.second, "element already present, RNTI already existed");
 
@@ -1117,7 +1113,7 @@ LteEnbMac::DoSchedDlConfigInd (FfMacSchedSapUser::SchedDlConfigIndParameters ind
                   std::map <uint16_t, std::map<uint8_t, LteMacSapUser*> >::iterator rntiIt = m_rlcAttached.find (rnti);
                   NS_ASSERT_MSG (rntiIt != m_rlcAttached.end (), "could not find RNTI" << rnti);
                   std::map<uint8_t, LteMacSapUser*>::iterator lcidIt = rntiIt->second.find (lcid);
-                  NS_ASSERT_MSG (lcidIt != rntiIt->second.end (), "could not find LCID" << (uint32_t)lcid<<" carrier id:"<<(uint16_t)m_componentCarrierId);
+                  NS_ASSERT_MSG (lcidIt != rntiIt->second.end (), "could not find LCID" << (uint32_t)lcid << " carrier id:" << (uint16_t)m_componentCarrierId);
                   NS_LOG_DEBUG (this << " rnti= " << rnti << " lcid= " << (uint32_t) lcid << " layer= " << k);
                   txOpParams.bytes = ind.m_buildDataList.at (i).m_rlcPduList.at (j).at (k).m_size;
                   txOpParams.layer = k;
@@ -1160,12 +1156,12 @@ LteEnbMac::DoSchedDlConfigInd (FfMacSchedSapUser::SchedDlConfigIndParameters ind
           dlSchedulingCallbackInfo.frameNo = m_frameNo;
           dlSchedulingCallbackInfo.subframeNo = m_subframeNo;
           dlSchedulingCallbackInfo.rnti = ind.m_buildDataList.at (i).m_dci.m_rnti;
-          dlSchedulingCallbackInfo.mcsTb1=ind.m_buildDataList.at (i).m_dci.m_mcs.at (0);
+          dlSchedulingCallbackInfo.mcsTb1 = ind.m_buildDataList.at (i).m_dci.m_mcs.at (0);
           dlSchedulingCallbackInfo.sizeTb1 = ind.m_buildDataList.at (i).m_dci.m_tbsSize.at (0);
           dlSchedulingCallbackInfo.mcsTb2 = 0;
           dlSchedulingCallbackInfo.sizeTb2 = 0;
           dlSchedulingCallbackInfo.componentCarrierId = m_componentCarrierId;
-          m_dlScheduling(dlSchedulingCallbackInfo);
+          m_dlScheduling (dlSchedulingCallbackInfo);
         }
       // Two TBs used
       else if (ind.m_buildDataList.at (i).m_dci.m_tbsSize.size () == 2)
@@ -1174,12 +1170,12 @@ LteEnbMac::DoSchedDlConfigInd (FfMacSchedSapUser::SchedDlConfigIndParameters ind
           dlSchedulingCallbackInfo.frameNo = m_frameNo;
           dlSchedulingCallbackInfo.subframeNo = m_subframeNo;
           dlSchedulingCallbackInfo.rnti = ind.m_buildDataList.at (i).m_dci.m_rnti;
-          dlSchedulingCallbackInfo.mcsTb1=ind.m_buildDataList.at (i).m_dci.m_mcs.at (0);
+          dlSchedulingCallbackInfo.mcsTb1 = ind.m_buildDataList.at (i).m_dci.m_mcs.at (0);
           dlSchedulingCallbackInfo.sizeTb1 = ind.m_buildDataList.at (i).m_dci.m_tbsSize.at (0);
           dlSchedulingCallbackInfo.mcsTb2 = ind.m_buildDataList.at (i).m_dci.m_mcs.at (1);
           dlSchedulingCallbackInfo.sizeTb2 = ind.m_buildDataList.at (i).m_dci.m_tbsSize.at (1);
           dlSchedulingCallbackInfo.componentCarrierId = m_componentCarrierId;
-          m_dlScheduling(dlSchedulingCallbackInfo);
+          m_dlScheduling (dlSchedulingCallbackInfo);
         }
       else
         {

@@ -77,13 +77,11 @@ public:
 protected:
   /** Constructor. */
   Singleton<T> ()
-  {
-  }
+  {}
 
   /** Destructor. */
   virtual ~Singleton<T> ()
-  {
-  }
+  {}
 };
 
 } // namespace ns3

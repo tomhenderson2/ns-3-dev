@@ -178,11 +178,11 @@ int main (int argc, char *argv[])
           StringValue ctrlRate;
           if (frequency == 2.4)
             {
-                ctrlRate = StringValue ("ErpOfdmRate24Mbps");
+              ctrlRate = StringValue ("ErpOfdmRate24Mbps");
             }
           else
             {
-                ctrlRate = StringValue ("OfdmRate24Mbps");
+              ctrlRate = StringValue ("OfdmRate24Mbps");
             }
           wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
                                         "DataMode", StringValue (modes[i]),

@@ -85,6 +85,7 @@ public:
    * \return the helpers SpectrumModel
    */
   Ptr<const SpectrumModel> GetSpectrumModel (void) const;
+
 private:
   // Disable implicit copy constructors
   /**

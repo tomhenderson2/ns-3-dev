@@ -108,8 +108,7 @@ class ChannelAccessManagerStub : public ChannelAccessManager
 {
 public:
   ChannelAccessManagerStub ()
-  {
-  }
+  {}
   /**
    * Set the Short Interframe Space (SIFS).
    *
@@ -176,8 +175,7 @@ public:
    */
   FrameExchangeManagerStub (ChannelAccessManagerTest<TxopType> *test)
     : m_test (test)
-  {
-  }
+  {}
   /**
    * Request the FrameExchangeManager to start a frame exchange sequence.
    *
@@ -194,7 +192,7 @@ public:
   /// \copydoc ns3::FrameExchangeManager::NotifyInternalCollision
   void NotifyInternalCollision (Ptr<Txop> txop) override
   {
-    m_test->NotifyInternalCollision (DynamicCast<TxopTest<TxopType>> (txop));
+    m_test->NotifyInternalCollision (DynamicCast<TxopTest<TxopType> > (txop));
   }
   /// \copydoc ns3::FrameExchangeManager::NotifySwitchingStartNow
   void NotifySwitchingStartNow (Time duration) override
@@ -228,7 +226,7 @@ public:
    * Notify internal collision function
    * \param state the Txop
    */
-  void NotifyInternalCollision (Ptr<TxopTest<TxopType>> state);
+  void NotifyInternalCollision (Ptr<TxopTest<TxopType> > state);
   /**
    * Generate backoff function
    * \param i the index of the Txop
@@ -238,7 +236,6 @@ public:
    * Notify channel switching function
    */
   void NotifyChannelSwitching (void);
-
 
 private:
   /**
@@ -364,7 +361,7 @@ private:
    * \param expectedGrantTime the expected grant time
    * \param state TxopTest
    */
-  void DoAccessRequest (uint64_t txTime, uint64_t expectedGrantTime, Ptr<TxopTest<TxopType>> state);
+  void DoAccessRequest (uint64_t txTime, uint64_t expectedGrantTime, Ptr<TxopTest<TxopType> > state);
   /**
    * Add CCA busy event function
    * \param at the event time
@@ -388,9 +385,9 @@ private:
    */
   void AddRxStartEvt (uint64_t at, uint64_t duration);
 
-  typedef std::vector<Ptr<TxopTest<TxopType>>> TxopTests; //!< the TXOP tests typedef
+  typedef std::vector<Ptr<TxopTest<TxopType> > > TxopTests; //!< the TXOP tests typedef
 
-  Ptr<FrameExchangeManagerStub<TxopType>> m_feManager; //!< the Frame Exchange Manager stubbed
+  Ptr<FrameExchangeManagerStub<TxopType> > m_feManager; //!< the Frame Exchange Manager stubbed
   Ptr<ChannelAccessManagerStub> m_ChannelAccessManager; //!< the channel access manager
   Ptr<WifiPhy> m_phy; //!< the PHY object
   TxopTests m_txop; //!< the vector of Txop test instances
@@ -408,8 +405,7 @@ template <typename TxopType>
 TxopTest<TxopType>::TxopTest (ChannelAccessManagerTest<TxopType> *test, uint32_t i)
   : m_test (test),
     m_i (i)
-{
-}
+{}
 
 template <typename TxopType>
 void
@@ -444,26 +440,23 @@ TxopTest<TxopType>::HasFramesToTransmit (void)
 template <typename TxopType>
 void
 TxopTest<TxopType>::NotifySleep (uint8_t linkId)
-{
-}
+{}
 
 template <typename TxopType>
 void
 TxopTest<TxopType>::NotifyWakeUp (uint8_t linkId)
-{
-}
+{}
 
 template <typename TxopType>
 ChannelAccessManagerTest<TxopType>::ChannelAccessManagerTest ()
   : TestCase ("ChannelAccessManager")
-{
-}
+{}
 
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::NotifyAccessGranted (uint32_t i)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[i];
+  Ptr<TxopTest<TxopType> > state = m_txop[i];
   NS_TEST_EXPECT_MSG_EQ (state->m_expectedGrants.empty (), false, "Have expected grants");
   if (!state->m_expectedGrants.empty ())
     {
@@ -486,7 +479,7 @@ ChannelAccessManagerTest<TxopType>::AddTxEvt (uint64_t at, uint64_t duration)
 
 template <typename TxopType>
 void
-ChannelAccessManagerTest<TxopType>::NotifyInternalCollision (Ptr<TxopTest<TxopType>> state)
+ChannelAccessManagerTest<TxopType>::NotifyInternalCollision (Ptr<TxopTest<TxopType> > state)
 {
   NS_TEST_EXPECT_MSG_EQ (state->m_expectedInternalCollision.empty (), false, "Have expected internal collisions");
   if (!state->m_expectedInternalCollision.empty ())
@@ -502,7 +495,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::GenerateBackoff (uint32_t i)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[i];
+  Ptr<TxopTest<TxopType> > state = m_txop[i];
   NS_TEST_EXPECT_MSG_EQ (state->m_expectedBackoff.empty (), false, "Have expected backoffs");
   if (!state->m_expectedBackoff.empty ())
     {
@@ -533,7 +526,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::ExpectInternalCollision (uint64_t time, uint32_t nSlots, uint32_t from)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[from];
+  Ptr<TxopTest<TxopType> > state = m_txop[from];
   struct TxopTest<TxopType>::ExpectedBackoff col;
   col.at = time;
   col.nSlots = nSlots;
@@ -544,7 +537,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::ExpectBackoff (uint64_t time, uint32_t nSlots, uint32_t from)
 {
-  Ptr<TxopTest<TxopType>> state = m_txop[from];
+  Ptr<TxopTest<TxopType> > state = m_txop[from];
   struct TxopTest<TxopType>::ExpectedBackoff backoff;
   backoff.at = time;
   backoff.nSlots = nSlots;
@@ -571,7 +564,7 @@ void
 ChannelAccessManagerTest<TxopType>::StartTest (uint64_t slotTime, uint64_t sifs, uint64_t eifsNoDifsNoSifs, uint32_t ackTimeoutValue, uint16_t chWidth)
 {
   m_ChannelAccessManager = CreateObject<ChannelAccessManagerStub> ();
-  m_feManager = CreateObject<FrameExchangeManagerStub<TxopType>> (this);
+  m_feManager = CreateObject<FrameExchangeManagerStub<TxopType> > (this);
   m_ChannelAccessManager->SetupFrameExchangeManager (m_feManager);
   m_ChannelAccessManager->SetSlot (MicroSeconds (slotTime));
   m_ChannelAccessManager->SetSifs (MicroSeconds (sifs));
@@ -592,7 +585,7 @@ template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::AddTxop (uint32_t aifsn)
 {
-  Ptr<TxopTest<TxopType>> txop = CreateObject<TxopTest<TxopType>> (this, m_txop.size ());
+  Ptr<TxopTest<TxopType> > txop = CreateObject<TxopTest<TxopType> > (this, m_txop.size ());
   m_txop.push_back (txop);
   m_ChannelAccessManager->Add (txop);
   // the following causes the creation of a link for the txop object
@@ -610,7 +603,7 @@ ChannelAccessManagerTest<TxopType>::EndTest (void)
 
   for (typename TxopTests::const_iterator i = m_txop.begin (); i != m_txop.end (); i++)
     {
-      Ptr<TxopTest<TxopType>> state = *i;
+      Ptr<TxopTest<TxopType> > state = *i;
       NS_TEST_EXPECT_MSG_EQ (state->m_expectedGrants.empty (), true, "Have no expected grants");
       NS_TEST_EXPECT_MSG_EQ (state->m_expectedInternalCollision.empty (), true, "Have no internal collisions");
       NS_TEST_EXPECT_MSG_EQ (state->m_expectedBackoff.empty (), true, "Have no expected backoffs");
@@ -702,7 +695,7 @@ ChannelAccessManagerTest<TxopType>::AddAckTimeoutReset (uint64_t at)
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::AddAccessRequest (uint64_t at, uint64_t txTime,
-                                            uint64_t expectedGrantTime, uint32_t from)
+                                                      uint64_t expectedGrantTime, uint32_t from)
 {
   AddAccessRequestWithSuccessfullAck (at, txTime, expectedGrantTime, 0, from);
 }
@@ -710,7 +703,7 @@ ChannelAccessManagerTest<TxopType>::AddAccessRequest (uint64_t at, uint64_t txTi
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::AddAccessRequestWithAckTimeout (uint64_t at, uint64_t txTime,
-                                                          uint64_t expectedGrantTime, uint32_t from)
+                                                                    uint64_t expectedGrantTime, uint32_t from)
 {
   Simulator::Schedule (MicroSeconds (at) - Now (),
                        &ChannelAccessManagerTest::DoAccessRequest, this,
@@ -720,7 +713,7 @@ ChannelAccessManagerTest<TxopType>::AddAccessRequestWithAckTimeout (uint64_t at,
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::AddAccessRequestWithSuccessfullAck (uint64_t at, uint64_t txTime,
-                                                              uint64_t expectedGrantTime, uint32_t ackDelay, uint32_t from)
+                                                                        uint64_t expectedGrantTime, uint32_t ackDelay, uint32_t from)
 {
   NS_ASSERT (ackDelay < m_ackTimeoutValue);
   Simulator::Schedule (MicroSeconds (at) - Now (),
@@ -732,7 +725,7 @@ ChannelAccessManagerTest<TxopType>::AddAccessRequestWithSuccessfullAck (uint64_t
 template <typename TxopType>
 void
 ChannelAccessManagerTest<TxopType>::DoAccessRequest (uint64_t txTime, uint64_t expectedGrantTime,
-                                                     Ptr<TxopTest<TxopType>> state)
+                                                     Ptr<TxopTest<TxopType> > state)
 {
   if (m_ChannelAccessManager->NeedBackoffUponAccess (state))
     {
@@ -1272,8 +1265,7 @@ private:
 
 LargestIdlePrimaryChannelTest::LargestIdlePrimaryChannelTest ()
   : TestCase ("Check calculation of the largest idle primary channel")
-{
-}
+{}
 
 void
 LargestIdlePrimaryChannelTest::RunOne (uint16_t chWidth, WifiChannelListType busyChannel)
@@ -1308,34 +1300,34 @@ LargestIdlePrimaryChannelTest::RunOne (uint16_t chWidth, WifiChannelListType bus
   // primary channel contiguous to the busy secondary channel, if the busy channel
   // is a secondary channel, or there is no idle channel, otherwise.
   uint16_t idleWidth = (busyChannel == WifiChannelListType::WIFI_CHANLIST_PRIMARY)
-                       ? 0 : ((1 << (busyChannel - 1)) * 20);
+    ? 0 : ((1 << (busyChannel - 1)) * 20);
 
   Time checkTime1 = start + ccaBusyStartDelay + ccaBusyDuration / 2;
   Simulator::Schedule (checkTime1 - start,
-                       [=]()
-                       {
-                         Time interval1 = (ccaBusyStartDelay + ccaBusyDuration) / 2;
-                         NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval1, checkTime1),
-                                                idleWidth,
-                                                "Incorrect width of the idle channel in an interval "
-                                                << "ending within CCA_BUSY (channel width: " << chWidth
-                                                << " MHz, busy channel: " << busyChannel << ")");
-                       });
+                       [ = ]()
+  {
+    Time interval1 = (ccaBusyStartDelay + ccaBusyDuration) / 2;
+    NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval1, checkTime1),
+                           idleWidth,
+                           "Incorrect width of the idle channel in an interval "
+                           << "ending within CCA_BUSY (channel width: " << chWidth
+                           << " MHz, busy channel: " << busyChannel << ")");
+  });
 
   // During any interval starting within CCA_BUSY period, the idle channel is the
   // same as the previous case
   Time ccaBusyRxInterval = MilliSeconds (1);
   Time checkTime2 = start + ccaBusyStartDelay + ccaBusyDuration + ccaBusyRxInterval / 2;
   Simulator::Schedule (checkTime2 - start,
-                       [=]()
-                       {
-                         Time interval2 = (ccaBusyDuration + ccaBusyRxInterval) / 2;
-                         NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval2, checkTime2),
-                                                idleWidth,
-                                                "Incorrect width of the idle channel in an interval "
-                                                << "starting within CCA_BUSY (channel width: " << chWidth
-                                                << " MHz, busy channel: " << busyChannel << ")");
-                       });
+                       [ = ]()
+  {
+    Time interval2 = (ccaBusyDuration + ccaBusyRxInterval) / 2;
+    NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval2, checkTime2),
+                           idleWidth,
+                           "Incorrect width of the idle channel in an interval "
+                           << "starting within CCA_BUSY (channel width: " << chWidth
+                           << " MHz, busy channel: " << busyChannel << ")");
+  });
 
   // Notify RX start
   Time rxDuration = MilliSeconds (1);
@@ -1346,60 +1338,60 @@ LargestIdlePrimaryChannelTest::RunOne (uint16_t chWidth, WifiChannelListType bus
   // preceding RX start and overlapping the CCA_BUSY period.
   Time checkTime3 = start + ccaBusyStartDelay + ccaBusyDuration + ccaBusyRxInterval + rxDuration;
   Simulator::Schedule (checkTime3 - start,
-                       [=]()
-                       {
-                         Time interval3 = ccaBusyDuration / 2 + ccaBusyRxInterval;
-                         Time end3 = checkTime3 - rxDuration;
-                         NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval3, end3),
-                                                idleWidth,
-                                                "Incorrect width of the idle channel in an interval "
-                                                << "preceding RX start and overlapping CCA_BUSY "
-                                                << "(channel width: " << chWidth
-                                                << " MHz, busy channel: " << busyChannel << ")");
-                       });
+                       [ = ]()
+  {
+    Time interval3 = ccaBusyDuration / 2 + ccaBusyRxInterval;
+    Time end3 = checkTime3 - rxDuration;
+    NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval3, end3),
+                           idleWidth,
+                           "Incorrect width of the idle channel in an interval "
+                           << "preceding RX start and overlapping CCA_BUSY "
+                           << "(channel width: " << chWidth
+                           << " MHz, busy channel: " << busyChannel << ")");
+  });
 
   // At RX end, we check the status of the channel during the interval following
   // the CCA_BUSY period and preceding RX start. The entire operating channel is idle.
   Time checkTime4 = checkTime3;
   Simulator::Schedule (checkTime4 - start,
-                       [=]()
-                       {
-                         Time interval4 = ccaBusyRxInterval;
-                         Time end4 = checkTime4 - rxDuration;
-                         NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval4, end4),
-                                                chWidth,
-                                                "Incorrect width of the idle channel in the interval "
-                                                << "following CCA_BUSY and preceding RX start (channel "
-                                                << "width: " << chWidth << " MHz, busy channel: "
-                                                << busyChannel << ")");
-                       });
+                       [ = ]()
+  {
+    Time interval4 = ccaBusyRxInterval;
+    Time end4 = checkTime4 - rxDuration;
+    NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval4, end4),
+                           chWidth,
+                           "Incorrect width of the idle channel in the interval "
+                           << "following CCA_BUSY and preceding RX start (channel "
+                           << "width: " << chWidth << " MHz, busy channel: "
+                           << busyChannel << ")");
+  });
 
   // After RX end, the entire operating channel is idle if the interval does not
   // overlap the RX period
   Time interval5 = MilliSeconds (1);
   Time checkTime5 = checkTime4 + interval5;
   Simulator::Schedule (checkTime5 - start,
-                       [=]()
-                       {
-                         NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval5, checkTime5),
-                                                chWidth,
-                                                "Incorrect width of the idle channel in an interval "
-                                                << "following RX end (channel width: " << chWidth
-                                                << " MHz, busy channel: " << busyChannel << ")");
-                       });
+                       [ = ]()
+  {
+    NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval5, checkTime5),
+                           chWidth,
+                           "Incorrect width of the idle channel in an interval "
+                           << "following RX end (channel width: " << chWidth
+                           << " MHz, busy channel: " << busyChannel << ")");
+  });
 
   // After RX end, no channel is idle if the interval overlaps the RX period
   Time checkTime6 = checkTime5;
   Simulator::Schedule (checkTime6 - start,
-                       [=]()
-                       {
-                         Time interval6 = interval5 + rxDuration / 2;
-                         NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval6, checkTime6),
-                                                0,
-                                                "Incorrect width of the idle channel in an interval "
-                                                << "overlapping RX (channel width: " << chWidth
-                                                << " MHz, busy channel: " << busyChannel << ")");
-                       });
+                       [ = ]()
+  {
+    Time interval6 = interval5 + rxDuration / 2;
+    NS_TEST_EXPECT_MSG_EQ (m_cam->GetLargestIdlePrimaryChannel (interval6, checkTime6),
+                           0,
+                           "Incorrect width of the idle channel in an interval "
+                           << "overlapping RX (channel width: " << chWidth
+                           << " MHz, busy channel: " << busyChannel << ")");
+  });
 }
 
 
@@ -1418,25 +1410,25 @@ LargestIdlePrimaryChannelTest::DoRun ()
       for (const auto busyChannel : busyChannels)
         {
           Simulator::Schedule (Seconds (delay),
-                              [this, chWidth, busyChannel]()
-                              {
-                                // reset PHY
-                                if (m_phy)
-                                  {
-                                    m_cam->RemovePhyListener (m_phy);
-                                    m_phy->Dispose ();
-                                  }
-                                // create a new PHY operating on a channel of the current width
-                                m_phy = CreateObject<SpectrumWifiPhy> ();
-                                m_phy->SetOperatingChannel (WifiPhy::ChannelTuple {0, chWidth,
-                                                                                    WIFI_PHY_BAND_5GHZ, 0});
-                                m_phy->ConfigureStandard (WIFI_STANDARD_80211ax);
-                                // call SetupPhyListener to initialize the ChannelAccessManager
-                                // last busy structs
-                                m_cam->SetupPhyListener (m_phy);
-                                // run the tests
-                                RunOne (chWidth, busyChannel);
-                              });
+                               [this, chWidth, busyChannel]()
+      {
+        // reset PHY
+        if (m_phy)
+        {
+          m_cam->RemovePhyListener (m_phy);
+          m_phy->Dispose ();
+        }
+        // create a new PHY operating on a channel of the current width
+        m_phy = CreateObject<SpectrumWifiPhy> ();
+        m_phy->SetOperatingChannel (WifiPhy::ChannelTuple {0, chWidth,
+                                                           WIFI_PHY_BAND_5GHZ, 0});
+        m_phy->ConfigureStandard (WIFI_STANDARD_80211ax);
+        // call SetupPhyListener to initialize the ChannelAccessManager
+        // last busy structs
+        m_cam->SetupPhyListener (m_phy);
+        // run the tests
+        RunOne (chWidth, busyChannel);
+      });
           delay++;
         }
       channel++;

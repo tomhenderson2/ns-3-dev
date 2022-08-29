@@ -172,7 +172,6 @@ public:
    */
   static std::size_t GetDistance (uint16_t seqNumber, uint16_t startingSeqNumber);
 
-
 protected:
   Mac48Address m_peer;       //!< Peer address
   uint8_t m_amsduSupported;  //!< Flag whether MSDU aggregation is supported

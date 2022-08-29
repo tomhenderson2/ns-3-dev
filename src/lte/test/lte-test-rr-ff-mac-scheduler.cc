@@ -170,12 +170,10 @@ LenaRrFfMacSchedulerTestCase::LenaRrFfMacSchedulerTestCase (uint16_t nUser, doub
     m_thrRefDl (thrRefDl),
     m_thrRefUl (thrRefUl),
     m_errorModelEnabled (errorModelEnabled)
-{
-}
+{}
 
 LenaRrFfMacSchedulerTestCase::~LenaRrFfMacSchedulerTestCase ()
-{
-}
+{}
 
 void
 LenaRrFfMacSchedulerTestCase::DoRun (void)

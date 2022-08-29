@@ -56,7 +56,6 @@ public:
   Buffer::Iterator Serialize (Buffer::Iterator start) const;
   uint16_t GetSerializedSize () const;
 
-
 private:
   //TODO: add fields
 

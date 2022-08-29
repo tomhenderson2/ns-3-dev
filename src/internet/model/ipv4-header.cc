@@ -41,9 +41,8 @@ Ipv4Header::Ipv4Header ()
     m_fragmentOffset (0),
     m_checksum (0),
     m_goodChecksum (true),
-    m_headerSize(5*4)
-{
-}
+    m_headerSize (5 * 4)
+{}
 
 void
 Ipv4Header::EnableChecksum (void)
@@ -159,7 +158,7 @@ Ipv4Header::DscpTypeToString (DscpType dscp) const
         return "CS7";
       default:
         return "Unrecognized DSCP";
-    };
+    }
 }
 
 
@@ -187,7 +186,7 @@ Ipv4Header::EcnTypeToString (EcnType ecn) const
         return "CE";
       default:
         return "Unknown ECN";
-    };
+    }
 }
 
 uint8_t
@@ -247,9 +246,9 @@ Ipv4Header::GetFragmentOffset (void) const
 {
   NS_LOG_FUNCTION (this);
   // -fstrict-overflow sensitive, see bug 1868
-  if ( m_fragmentOffset + m_payloadSize > 65535 - 5*4 )
+  if ( m_fragmentOffset + m_payloadSize > 65535 - 5 * 4 )
     {
-      NS_LOG_WARN("Fragment will exceed the maximum packet size once reassembled");
+      NS_LOG_WARN ("Fragment will exceed the maximum packet size once reassembled");
     }
 
   return m_fragmentOffset;
@@ -341,8 +340,8 @@ Ipv4Header::Print (std::ostream &os) const
     {
       flags = "none";
     }
-  else if ((m_flags & MORE_FRAGMENTS) &&
-           (m_flags & DONT_FRAGMENT))
+  else if ((m_flags & MORE_FRAGMENTS)
+           && (m_flags & DONT_FRAGMENT))
     {
       flags = "MF|DF";
     }
@@ -376,7 +375,7 @@ Ipv4Header::GetSerializedSize (void) const
 {
   NS_LOG_FUNCTION (this);
   //return 5 * 4;
-	return m_headerSize;
+  return m_headerSize;
 }
 
 void
@@ -388,17 +387,17 @@ Ipv4Header::Serialize (Buffer::Iterator start) const
   uint8_t verIhl = (4 << 4) | (5);
   i.WriteU8 (verIhl);
   i.WriteU8 (m_tos);
-  i.WriteHtonU16 (m_payloadSize + 5*4);
+  i.WriteHtonU16 (m_payloadSize + 5 * 4);
   i.WriteHtonU16 (m_identification);
   uint32_t fragmentOffset = m_fragmentOffset / 8;
   uint8_t flagsFrag = (fragmentOffset >> 8) & 0x1f;
   if (m_flags & DONT_FRAGMENT)
     {
-      flagsFrag |= (1<<6);
+      flagsFrag |= (1 << 6);
     }
   if (m_flags & MORE_FRAGMENTS)
     {
-      flagsFrag |= (1<<5);
+      flagsFrag |= (1 << 5);
     }
   i.WriteU8 (flagsFrag);
   uint8_t frag = fragmentOffset & 0xff;
@@ -413,7 +412,7 @@ Ipv4Header::Serialize (Buffer::Iterator start) const
     {
       i = start;
       uint16_t checksum = i.CalculateIpChecksum (20);
-      NS_LOG_LOGIC ("checksum=" <<checksum);
+      NS_LOG_LOGIC ("checksum=" << checksum);
       i = start;
       i.Next (10);
       i.WriteU16 (checksum);
@@ -441,11 +440,11 @@ Ipv4Header::Deserialize (Buffer::Iterator start)
   m_identification = i.ReadNtohU16 ();
   uint8_t flags = i.ReadU8 ();
   m_flags = 0;
-  if (flags & (1<<6))
+  if (flags & (1 << 6))
     {
       m_flags |= DONT_FRAGMENT;
     }
-  if (flags & (1<<5))
+  if (flags & (1 << 5))
     {
       m_flags |= MORE_FRAGMENTS;
     }
@@ -466,7 +465,7 @@ Ipv4Header::Deserialize (Buffer::Iterator start)
     {
       i = start;
       uint16_t checksum = i.CalculateIpChecksum (headerSize);
-      NS_LOG_LOGIC ("checksum=" <<checksum);
+      NS_LOG_LOGIC ("checksum=" << checksum);
 
       m_goodChecksum = (checksum == 0);
     }

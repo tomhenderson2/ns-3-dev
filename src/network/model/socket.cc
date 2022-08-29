@@ -38,7 +38,7 @@ Socket::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Socket")
     .SetParent<Object> ()
-    .SetGroupName("Network");
+    .SetGroupName ("Network");
   return tid;
 }
 
@@ -160,7 +160,7 @@ Socket::SendTo (const uint8_t* buf, uint32_t size, uint32_t flags,
 {
   NS_LOG_FUNCTION (this << &buf << size << flags << &toAddress);
   Ptr<Packet> p;
-  if(buf)
+  if (buf)
     {
       p = Create<Packet> (buf, size);
     }
@@ -405,30 +405,30 @@ Socket::IpTos2Priority (uint8_t ipTos)
   ipTos &= 0x1e;
   switch (ipTos >> 1)
     {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-      prio = NS3_PRIO_BESTEFFORT;
-      break;
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-      prio = NS3_PRIO_BULK;
-      break;
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-      prio = NS3_PRIO_INTERACTIVE;
-      break;
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-      prio = NS3_PRIO_INTERACTIVE_BULK;
-      break;
+      case 0:
+      case 1:
+      case 2:
+      case 3:
+        prio = NS3_PRIO_BESTEFFORT;
+        break;
+      case 4:
+      case 5:
+      case 6:
+      case 7:
+        prio = NS3_PRIO_BULK;
+        break;
+      case 8:
+      case 9:
+      case 10:
+      case 11:
+        prio = NS3_PRIO_INTERACTIVE;
+        break;
+      case 12:
+      case 13:
+      case 14:
+      case 15:
+        prio = NS3_PRIO_INTERACTIVE_BULK;
+        break;
     }
   return prio;
 }
@@ -562,14 +562,14 @@ Socket::IsIpv6RecvHopLimit (void) const
 void
 Socket::Ipv6JoinGroup (Ipv6Address address, Ipv6MulticastFilterMode filterMode, std::vector<Ipv6Address> sourceAddresses)
 {
-  NS_LOG_FUNCTION (this<<address<<&filterMode<<&sourceAddresses);
+  NS_LOG_FUNCTION (this << address << &filterMode << &sourceAddresses);
   NS_ASSERT_MSG (false,"Ipv6JoinGroup not implemented on this socket");
 }
 
 void
 Socket::Ipv6JoinGroup (Ipv6Address address)
 {
-  NS_LOG_FUNCTION (this<<address);
+  NS_LOG_FUNCTION (this << address);
 
   // Join Group. Note that joining a group with no sources means joining without source restrictions.
   std::vector<Ipv6Address> sourceAddresses;
@@ -580,7 +580,7 @@ void
 Socket::Ipv6LeaveGroup (void)
 {
   NS_LOG_FUNCTION (this);
-  if(m_ipv6MulticastGroupAddress.IsAny () )
+  if (m_ipv6MulticastGroupAddress.IsAny () )
     {
       NS_LOG_INFO (" The socket was not bound to any group.");
       return;
@@ -621,7 +621,7 @@ SocketIpTtlTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketIpTtlTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SocketIpTtlTag> ()
   ;
   return tid;
@@ -658,8 +658,7 @@ SocketIpTtlTag::Print (std::ostream &os) const
 }
 
 SocketIpv6HopLimitTag::SocketIpv6HopLimitTag ()
-{
-}
+{}
 
 void
 SocketIpv6HopLimitTag::SetHopLimit (uint8_t hopLimit)
@@ -680,7 +679,7 @@ SocketIpv6HopLimitTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketIpv6HopLimitTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SocketIpv6HopLimitTag> ()
   ;
   return tid;
@@ -742,7 +741,7 @@ SocketSetDontFragmentTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketSetDontFragmentTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SocketSetDontFragmentTag> ();
   return tid;
 }
@@ -778,8 +777,7 @@ SocketSetDontFragmentTag::Print (std::ostream &os) const
 
 
 SocketIpTosTag::SocketIpTosTag ()
-{
-}
+{}
 
 void
 SocketIpTosTag::SetTos (uint8_t ipTos)
@@ -798,9 +796,9 @@ SocketIpTosTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketIpTosTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SocketIpTosTag> ()
-    ;
+  ;
   return tid;
 }
 
@@ -825,7 +823,7 @@ SocketIpTosTag::Serialize (TagBuffer i) const
 void
 SocketIpTosTag::Deserialize (TagBuffer i)
 {
-  m_ipTos = i.ReadU8();
+  m_ipTos = i.ReadU8 ();
 }
 void
 SocketIpTosTag::Print (std::ostream &os) const
@@ -835,8 +833,7 @@ SocketIpTosTag::Print (std::ostream &os) const
 
 
 SocketPriorityTag::SocketPriorityTag ()
-{
-}
+{}
 
 void
 SocketPriorityTag::SetPriority (uint8_t priority)
@@ -855,9 +852,9 @@ SocketPriorityTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketPriorityTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SocketPriorityTag> ()
-    ;
+  ;
   return tid;
 }
 
@@ -882,7 +879,7 @@ SocketPriorityTag::Serialize (TagBuffer i) const
 void
 SocketPriorityTag::Deserialize (TagBuffer i)
 {
-  m_priority = i.ReadU8();
+  m_priority = i.ReadU8 ();
 }
 
 void
@@ -893,8 +890,7 @@ SocketPriorityTag::Print (std::ostream &os) const
 
 
 SocketIpv6TclassTag::SocketIpv6TclassTag ()
-{
-}
+{}
 
 void
 SocketIpv6TclassTag::SetTclass (uint8_t tclass)
@@ -913,9 +909,9 @@ SocketIpv6TclassTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SocketIpv6TclassTag")
     .SetParent<Tag> ()
-    .SetGroupName("Network")
+    .SetGroupName ("Network")
     .AddConstructor<SocketIpv6TclassTag> ()
-    ;
+  ;
   return tid;
 }
 
@@ -940,7 +936,7 @@ SocketIpv6TclassTag::Serialize (TagBuffer i) const
 void
 SocketIpv6TclassTag::Deserialize (TagBuffer i)
 {
-  m_ipv6Tclass = i.ReadU8();
+  m_ipv6Tclass = i.ReadU8 ();
 }
 void
 SocketIpv6TclassTag::Print (std::ostream &os) const

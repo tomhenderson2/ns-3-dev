@@ -81,8 +81,7 @@ Experiment::Experiment ()
     m_simTime (Seconds (5000)),
     m_gnuplotfile ("uan-rc-example.gpl"),
     m_bytesTotal (0)
-{
-}
+{}
 
 void
 Experiment::ReceivePacket (Ptr<Socket> socket)
@@ -104,13 +103,17 @@ Experiment::CreateMode (uint32_t kass,
   std::ostringstream buf;
   buf << name << " " << kass;
 
-  uint32_t rate = m_totalRate/(m_numRates+1)* (kass);
-  uint32_t bw = kass * m_totalRate / (m_numRates+1);
+  uint32_t rate = m_totalRate / (m_numRates + 1) * (kass);
+  uint32_t bw = kass * m_totalRate / (m_numRates + 1);
   uint32_t fcmode;
-  if(upperblock)
-    fcmode = (m_totalRate - bw)/2 + fc;
+  if (upperblock)
+    {
+      fcmode = (m_totalRate - bw) / 2 + fc;
+    }
   else
-    fcmode = (uint32_t)((-((double) m_totalRate ) + (double) bw)/2.0 + (double) fc);
+    {
+      fcmode = (uint32_t)((-((double) m_totalRate ) + (double) bw) / 2.0 + (double) fc);
+    }
 
 
   uint32_t phyrate = m_totalRate;
@@ -133,11 +136,11 @@ Experiment::CreateDualModes (uint32_t fc)
 {
 
 
-  for (uint32_t i=1; i < m_numRates+1; i++)
+  for (uint32_t i = 1; i < m_numRates + 1; i++)
     {
       m_controlModes.AppendMode (CreateMode (i, fc, false, "control "));
     }
-  for (uint32_t i=m_numRates; i > 0; i--)
+  for (uint32_t i = m_numRates; i > 0; i--)
     {
       m_dataModes.AppendMode (CreateMode (i, fc, true, "data "));
     }
@@ -149,13 +152,13 @@ Experiment::Run (uint32_t param)
 
   UanHelper uan;
 
-  m_bytesTotal=0;
+  m_bytesTotal = 0;
 
   uint32_t nNodes;
   uint32_t a;
-  if(m_doNode)
+  if (m_doNode)
     {
-      a=0;
+      a = 0;
       nNodes = param;
     }
   else
@@ -197,13 +200,13 @@ Experiment::Run (uint32_t param)
   Ptr<UniformRandomVariable> utheta = CreateObject<UniformRandomVariable> ();
   pos->Add (Vector (m_maxRange, m_maxRange, depth));
 
-  for (uint32_t i=0; i<nNodes; i++)
+  for (uint32_t i = 0; i < nNodes; i++)
     {
-      double theta = utheta->GetValue (0, 2.0*M_PI);
+      double theta = utheta->GetValue (0, 2.0 * M_PI);
       double r = urv->GetValue (0,m_maxRange);
 
-      double x = m_maxRange + r*std::cos (theta);
-      double y = m_maxRange + r*std::sin (theta);
+      double x = m_maxRange + r * std::cos (theta);
+      double y = m_maxRange + r * std::sin (theta);
 
       pos->Add (Vector (x, y, depth));
 
@@ -277,15 +280,13 @@ main (int argc, char *argv[])
 
   exp.CreateDualModes (12000);
 
-  ;
-
   Gnuplot2dDataset ds;
-  for (uint32_t param=exp.m_simMin; param<=exp.m_simMax; param += exp.m_simStep)
+  for (uint32_t param = exp.m_simMin; param <= exp.m_simMax; param += exp.m_simStep)
     {
       uint32_t bytesRx = exp.Run (param);
       NS_LOG_DEBUG ("param=" << param << ":  Received " << bytesRx << " bytes at sink");
 
-      double util = bytesRx*8.0/(exp.m_simTime.GetSeconds ()*exp.m_totalRate);
+      double util = bytesRx * 8.0 / (exp.m_simTime.GetSeconds () * exp.m_totalRate);
 
       ds.Add (param, util);
 

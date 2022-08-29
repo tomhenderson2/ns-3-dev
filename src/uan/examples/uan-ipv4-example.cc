@@ -103,8 +103,7 @@ private:
 
 
 UanExperiment::UanExperiment ()
-{
-}
+{}
 
 void
 UanExperiment::SetupPositions ()
@@ -165,7 +164,7 @@ UanExperiment::PrintReceivedPacket (Ptr<Socket> socket)
       uint8_t energyReading;
       packet->CopyData (&energyReading, 1);
 
-      if(InetSocketAddress::IsMatchingType (srcAddress))
+      if (InetSocketAddress::IsMatchingType (srcAddress))
         {
           NS_LOG_UNCOND ( "Time: " << Simulator::Now ().GetHours () << "h" << " | Node: " <<
                           InetSocketAddress::ConvertFrom (srcAddress).GetIpv4 () << " | Energy: " <<
@@ -181,7 +180,7 @@ UanExperiment::SetupApplications ()
   while (node != m_nodes.End ())
     {
       m_sockets[*node] = Socket::CreateSocket (*node, TypeId::LookupByName ("ns3::UdpSocketFactory"));
-      if((*node)->GetObject<Ipv4> ())
+      if ((*node)->GetObject<Ipv4> ())
         {
           InetSocketAddress ipv4_local = InetSocketAddress (Ipv4Address::GetAny (), 9);
           m_sockets[*node]->Bind (ipv4_local);

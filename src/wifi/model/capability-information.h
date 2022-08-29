@@ -132,7 +132,6 @@ public:
    */
   Buffer::Iterator Deserialize (Buffer::Iterator start);
 
-
 private:
   /**
    * Check if bit n is set to 1.

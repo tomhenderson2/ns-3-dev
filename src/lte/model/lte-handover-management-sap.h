@@ -137,8 +137,7 @@ private:
 template <class C>
 MemberLteHandoverManagementSapProvider<C>::MemberLteHandoverManagementSapProvider (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 
 template <class C>
@@ -182,8 +181,7 @@ private:
 template <class C>
 MemberLteHandoverManagementSapUser<C>::MemberLteHandoverManagementSapUser (C* owner)
   : m_owner (owner)
-{
-}
+{}
 
 
 template <class C>

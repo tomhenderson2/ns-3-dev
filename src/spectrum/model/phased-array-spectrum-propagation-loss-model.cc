@@ -31,12 +31,10 @@ NS_OBJECT_ENSURE_REGISTERED (PhasedArraySpectrumPropagationLossModel);
 
 PhasedArraySpectrumPropagationLossModel::PhasedArraySpectrumPropagationLossModel ()
   : m_next (0)
-{
-}
+{}
 
 PhasedArraySpectrumPropagationLossModel::~PhasedArraySpectrumPropagationLossModel ()
-{
-}
+{}
 
 void
 PhasedArraySpectrumPropagationLossModel::DoDispose ()

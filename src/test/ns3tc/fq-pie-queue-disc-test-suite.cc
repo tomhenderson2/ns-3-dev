@@ -605,7 +605,7 @@ private:
    * \param queue The queue disc.
    * \param hdr The IPv4 header.
    */
-   void AddPacket (Ptr<FqPieQueueDisc> queue, Ipv4Header hdr);
+  void AddPacket (Ptr<FqPieQueueDisc> queue, Ipv4Header hdr);
 };
 
 FqPieQueueDiscSetLinearProbing::FqPieQueueDiscSetLinearProbing ()
@@ -799,8 +799,8 @@ FqPieQueueDiscL4sMode::DoRun (void)
 
   // Test case 1, Without hash collisions
   Ptr<FqPieQueueDisc> queueDisc = CreateObjectWithAttributes<FqPieQueueDisc> ("MaxSize", StringValue ("10240p"),
-    "UseEcn", BooleanValue (true), "Perturbation", UintegerValue (0),
-    "UseL4s", BooleanValue (true), "CeThreshold", TimeValue (MilliSeconds (2)));
+                                                                              "UseEcn", BooleanValue (true), "Perturbation", UintegerValue (0),
+                                                                              "UseL4s", BooleanValue (true), "CeThreshold", TimeValue (MilliSeconds (2)));
 
   queueDisc->SetQuantum (1514);
   queueDisc->Initialize ();
@@ -844,8 +844,8 @@ FqPieQueueDiscL4sMode::DoRun (void)
 
   // Test case 2, With hash collisions
   queueDisc = CreateObjectWithAttributes<FqPieQueueDisc> ("MaxSize", StringValue ("10240p"),
-    "UseEcn", BooleanValue (true), "Perturbation", UintegerValue (0),
-    "UseL4s", BooleanValue (true), "CeThreshold", TimeValue (MilliSeconds (2)));
+                                                          "UseEcn", BooleanValue (true), "Perturbation", UintegerValue (0),
+                                                          "UseL4s", BooleanValue (true), "CeThreshold", TimeValue (MilliSeconds (2)));
 
   queueDisc->SetQuantum (1514);
   queueDisc->Initialize ();

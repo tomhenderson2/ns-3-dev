@@ -136,7 +136,7 @@ public:
   /**
    * \param phys the physical layers attached to this MAC.
    */
-  void SetWifiPhys (const std::vector<Ptr<WifiPhy>>& phys) override;
+  void SetWifiPhys (const std::vector<Ptr<WifiPhy> >& phys) override;
 
   /**
    * Return whether we are associated with an AP.

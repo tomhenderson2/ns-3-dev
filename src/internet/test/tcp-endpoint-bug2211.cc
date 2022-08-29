@@ -76,6 +76,7 @@ public:
    */
   void HandleConnect (Ptr<Socket> socket);
   virtual void DoRun ();
+
 private:
   bool m_v6; //!< True to use IPv6.
 };
@@ -83,9 +84,9 @@ private:
 void
 TcpEndPointBug2211Test::Recv (Ptr<Socket> socket)
 {
-  if (socket->GetRxAvailable() == 536 * 2)
+  if (socket->GetRxAvailable () == 536 * 2)
     {
-      socket->Close();
+      socket->Close ();
     }
 }
 

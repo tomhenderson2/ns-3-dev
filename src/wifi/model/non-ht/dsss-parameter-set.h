@@ -61,7 +61,6 @@ public:
    */
   void SetCurrentChannel (uint8_t currentChannel);
 
-
 private:
   uint8_t m_currentChannel; ///< current channel number
 

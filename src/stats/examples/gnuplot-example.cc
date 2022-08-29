@@ -78,7 +78,7 @@ void Create2DPlotFile ()
   plot.AddDataset (dataset);
 
   // Open the plot file.
-  std::ofstream plotFile (plotFileName.c_str());
+  std::ofstream plotFile (plotFileName.c_str ());
 
   // Write the plot file.
   plot.GenerateOutput (plotFile);
@@ -152,7 +152,7 @@ void Create2DPlotWithErrorBarsFile ()
   plot.AddDataset (dataset);
 
   // Open the plot file.
-  std::ofstream plotFile (plotFileName.c_str());
+  std::ofstream plotFile (plotFileName.c_str ());
 
   // Write the plot file.
   plot.GenerateOutput (plotFile);
@@ -210,29 +210,29 @@ void Create3DPlotFile ()
   // Create the 3-D dataset.
   for (x = -5.0; x <= +5.0; x += 1.0)
     {
-    for (y = -5.0; y <= +5.0; y += 1.0)
-	{
-	  // Calculate the 3-D surface
-	  //
-	  //            2      2
-	  //     z  =  x   *  y   .
-	  //
-	  z = x * x * y * y;
+      for (y = -5.0; y <= +5.0; y += 1.0)
+        {
+          // Calculate the 3-D surface
+          //
+          //            2      2
+          //     z  =  x   *  y   .
+          //
+          z = x * x * y * y;
 
-	  // Add this point.
-	  dataset.Add (x, y, z);
-	}
+          // Add this point.
+          dataset.Add (x, y, z);
+        }
 
-    // The blank line is necessary at the end of each x value's data
-    // points for the 3-D surface grid to work.
-    dataset.AddEmptyLine ();
+      // The blank line is necessary at the end of each x value's data
+      // points for the 3-D surface grid to work.
+      dataset.AddEmptyLine ();
     }
 
   // Add the dataset to the plot.
   plot.AddDataset (dataset);
 
   // Open the plot file.
-  std::ofstream plotFile (plotFileName.c_str());
+  std::ofstream plotFile (plotFileName.c_str ());
 
   // Write the plot file.
   plot.GenerateOutput (plotFile);
@@ -247,13 +247,13 @@ void Create3DPlotFile ()
 int main (int argc, char *argv[])
 {
   // Create a 2-D plot file.
-  Create2DPlotFile();
+  Create2DPlotFile ();
 
   // Create a 2-D plot with error bars file.
-  Create2DPlotWithErrorBarsFile();
+  Create2DPlotWithErrorBarsFile ();
 
   // Create a 3-D plot file.
-  Create3DPlotFile();
+  Create3DPlotFile ();
 
   return 0;
 }

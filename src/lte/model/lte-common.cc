@@ -28,14 +28,12 @@ namespace ns3 {
 NS_LOG_COMPONENT_DEFINE ("LteCommon");
 
 LteFlowId_t::LteFlowId_t ()
-{
-}
+{}
 
 LteFlowId_t::LteFlowId_t (const uint16_t a, const uint8_t b)
   : m_rnti (a),
     m_lcId (b)
-{
-}
+{}
 
 /**
  * Equality operator
@@ -64,14 +62,12 @@ operator < (const LteFlowId_t& a, const LteFlowId_t& b)
 }
 
 ImsiLcidPair_t::ImsiLcidPair_t ()
-{
-}
+{}
 
 ImsiLcidPair_t::ImsiLcidPair_t (const uint64_t a, const uint8_t b)
   : m_imsi (a),
     m_lcId (b)
-{
-}
+{}
 
 /**
  * Equaity operator
@@ -102,8 +98,7 @@ operator < (const ImsiLcidPair_t& a, const ImsiLcidPair_t& b)
 
 
 LteUeConfig_t::LteUeConfig_t ()
-{
-}
+{}
 
 
 
@@ -214,27 +209,27 @@ TransmissionModesLayers::TxMode2LayerNum (uint8_t txMode)
   uint8_t nLayer = 0;
   switch (txMode)
     {
-    case 0: // Tx MODE 1: SISO
-      nLayer = 1;
-      break;
-    case 1: // Tx MODE 2: MIMO Tx Diversity
-      nLayer = 1;
-      break;
-    case 2: // Tx MODE 3: MIMO Spatial Multiplexity Open Loop
-      nLayer = 2;
-      break;
-    case 3: // Tx MODE 4: MIMO Spatial Multiplexity Closed Loop
-      nLayer = 2;
-      break;
-    case 4: // Tx MODE 5: MIMO Multi-User
-      nLayer = 2;
-      break;
-    case 5: // Tx MODE 6: Closer loop single layer percoding
-      nLayer = 1;
-      break;
-    case 6: // Tx MODE 7: Single antenna port 5
-      nLayer = 1;
-      break;
+      case 0: // Tx MODE 1: SISO
+        nLayer = 1;
+        break;
+      case 1: // Tx MODE 2: MIMO Tx Diversity
+        nLayer = 1;
+        break;
+      case 2: // Tx MODE 3: MIMO Spatial Multiplexity Open Loop
+        nLayer = 2;
+        break;
+      case 3: // Tx MODE 4: MIMO Spatial Multiplexity Closed Loop
+        nLayer = 2;
+        break;
+      case 4: // Tx MODE 5: MIMO Multi-User
+        nLayer = 2;
+        break;
+      case 5: // Tx MODE 6: Closer loop single layer percoding
+        nLayer = 1;
+        break;
+      case 6: // Tx MODE 7: Single antenna port 5
+        nLayer = 1;
+        break;
     }
   return (nLayer);
 }
@@ -261,14 +256,14 @@ EutranMeasurementMapping::RsrqRange2Db (uint8_t range)
 {
   // 3GPP TS 36.133 section 9.1.7 RSRQ Measurement Report Mapping
   NS_ASSERT_MSG (range <= 34, "value " << (uint16_t) range << " is out of range");
-  return ((double) range - 40.0)*0.5;
+  return ((double) range - 40.0) * 0.5;
 }
 
 uint8_t
 EutranMeasurementMapping::Db2RsrqRange (double db)
 {
   // 3GPP TS 36.133 section 9.1.7 RSRQ Measurement Report Mapping
-  double range = std::min (std::max (std::floor (db*2 + 40), 0.0), 34.0);
+  double range = std::min (std::max (std::floor (db * 2 + 40), 0.0), 34.0);
   return (uint8_t) range;
 }
 
@@ -379,5 +374,5 @@ EutranMeasurementMapping::IeValue2ActualQQualMin (int8_t qQualMinIeValue)
   return actual;
 }
 
-}; // namespace ns3
+}  // namespace ns3
 

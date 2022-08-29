@@ -45,7 +45,7 @@ NS_LOG_COMPONENT_DEFINE ("TcpLinuxRenoTest");
  * This is the Slow Start test.
  */
 class
-TcpLinuxRenoSSTest : public TcpGeneralTest
+  TcpLinuxRenoSSTest : public TcpGeneralTest
 {
 public:
   /**
@@ -203,7 +203,7 @@ TcpLinuxRenoSSTest::DoTeardown (void)
  * This is the Congestion avoidance test.
  */
 class
-TcpLinuxRenoCongAvoidTest : public TcpGeneralTest
+  TcpLinuxRenoCongAvoidTest : public TcpGeneralTest
 {
 public:
   /**

@@ -56,12 +56,10 @@ private:
 
 PfifoFastQueueDiscTosPrioritization::PfifoFastQueueDiscTosPrioritization ()
   : TestCase ("Test TOS-based prioritization")
-{
-}
+{}
 
 PfifoFastQueueDiscTosPrioritization::~PfifoFastQueueDiscTosPrioritization ()
-{
-}
+{}
 
 void
 PfifoFastQueueDiscTosPrioritization::TestTosValue (Ptr<PfifoFastQueueDisc> queue, uint8_t tos, uint32_t band)
@@ -97,7 +95,7 @@ PfifoFastQueueDiscTosPrioritization::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 0, "initialized non-zero");
   NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (2)->GetNPackets (), 0, "initialized non-zero");
 
-                                      // Service name       priority         band
+  // Service name       priority         band
   TestTosValue (queueDisc, 0x00, 1);  // Normal service  -> Best Effort (0) -> 1
   TestTosValue (queueDisc, 0x02, 1);  // MMC             -> Best Effort (0) -> 1
   TestTosValue (queueDisc, 0x04, 1);  // MR              -> Best Effort (0) -> 1
@@ -142,12 +140,10 @@ private:
 
 PfifoFastQueueDiscDscpPrioritization::PfifoFastQueueDiscDscpPrioritization ()
   : TestCase ("Test DSCP-based prioritization")
-{
-}
+{}
 
 PfifoFastQueueDiscDscpPrioritization::~PfifoFastQueueDiscDscpPrioritization ()
-{
-}
+{}
 
 void
 PfifoFastQueueDiscDscpPrioritization::TestDscpValue (Ptr<PfifoFastQueueDisc> queue, Ipv4Header::DscpType dscp, uint32_t band)
@@ -183,7 +179,7 @@ PfifoFastQueueDiscDscpPrioritization::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 0, "initialized non-zero");
   NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (2)->GetNPackets (), 0, "initialized non-zero");
 
-                                                          // priority         band
+  // priority         band
   TestDscpValue (queueDisc, Ipv4Header::DscpDefault, 1);  // Best Effort (0) -> 1
   TestDscpValue (queueDisc, Ipv4Header::DSCP_EF, 1);      // Int. Bulk (4)   -> 1
   TestDscpValue (queueDisc, Ipv4Header::DSCP_AF11, 2);    // Bulk (2)        -> 2
@@ -232,12 +228,10 @@ private:
 
 PfifoFastQueueDiscOverflow::PfifoFastQueueDiscOverflow ()
   : TestCase ("Test queue overflow")
-{
-}
+{}
 
 PfifoFastQueueDiscOverflow::~PfifoFastQueueDiscOverflow ()
-{
-}
+{}
 
 void
 PfifoFastQueueDiscOverflow::AddPacket (Ptr<PfifoFastQueueDisc> queue, Ipv4Header::DscpType dscp)
@@ -307,12 +301,10 @@ private:
 
 PfifoFastQueueDiscNoPriority::PfifoFastQueueDiscNoPriority ()
   : TestCase ("Test queue with no priority tag")
-{
-}
+{}
 
 PfifoFastQueueDiscNoPriority::~PfifoFastQueueDiscNoPriority ()
-{
-}
+{}
 
 void
 PfifoFastQueueDiscNoPriority::DoRun (void)

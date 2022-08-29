@@ -28,8 +28,7 @@ ArpQueueDiscItem::ArpQueueDiscItem (Ptr<Packet> p, const Address& addr,
   : QueueDiscItem (p, addr, protocol),
     m_header (header),
     m_headerAdded (false)
-{
-}
+{}
 
 ArpQueueDiscItem::~ArpQueueDiscItem ()
 {
@@ -106,15 +105,15 @@ ArpQueueDiscItem::Hash (uint32_t perturbation) const
   macSrc.CopyTo (buf + 8);
   macDst.CopyTo (buf + 8 + macSrc.GetLength ());
   buf[tmp] = type;
-  buf[tmp+1] = (perturbation >> 24) & 0xff;
-  buf[tmp+2] = (perturbation >> 16) & 0xff;
-  buf[tmp+3] = (perturbation >> 8) & 0xff;
-  buf[tmp+4] = perturbation & 0xff;
+  buf[tmp + 1] = (perturbation >> 24) & 0xff;
+  buf[tmp + 2] = (perturbation >> 16) & 0xff;
+  buf[tmp + 3] = (perturbation >> 8) & 0xff;
+  buf[tmp + 4] = perturbation & 0xff;
 
   // Linux calculates jhash2 (jenkins hash), we calculate murmur3 because it is
   // already available in ns-3
 
-  uint32_t hash = Hash32 ((char*) buf, tmp+5);
+  uint32_t hash = Hash32 ((char*) buf, tmp + 5);
 
   NS_LOG_DEBUG ("Hash value " << hash);
 

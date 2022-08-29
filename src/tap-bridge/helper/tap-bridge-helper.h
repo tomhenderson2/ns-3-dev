@@ -125,6 +125,7 @@ public:
    * \returns A pointer to the new TapBridge NetDevice.
    */
   Ptr<NetDevice> Install (Ptr<Node> node, Ptr<NetDevice> nd, const AttributeValue &bridgeType);
+
 private:
   ObjectFactory m_deviceFactory; //!< Object factory
 };

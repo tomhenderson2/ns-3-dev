@@ -30,8 +30,7 @@ Ipv4QueueDiscItem::Ipv4QueueDiscItem (Ptr<Packet> p, const Address& addr,
   : QueueDiscItem (p, addr, protocol),
     m_header (header),
     m_headerAdded (false)
-{
-}
+{}
 
 Ipv4QueueDiscItem::~Ipv4QueueDiscItem ()
 {
@@ -102,10 +101,10 @@ Ipv4QueueDiscItem::GetUint8Value (QueueItem::Uint8Values field, uint8_t& value) 
 
   switch (field)
     {
-    case IP_DSFIELD:
-      value = m_header.GetTos ();
-      ret = true;
-      break;
+      case IP_DSFIELD:
+        value = m_header.GetTos ();
+        ret = true;
+        break;
     }
 
   return ret;

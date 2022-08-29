@@ -47,7 +47,8 @@ public:
    *
    * For a list of Data Link Types see http://www.tcpdump.org/linktypes.html
    */
-  enum DataLinkType {
+  enum DataLinkType
+  {
     DLT_NULL = 0,
     DLT_EN10MB = 1,
     DLT_PPP = 9,
@@ -117,7 +118,8 @@ public:
    * @param traceName trace source name
    * @param file file wrapper
    */
-  template <typename T> void HookDefaultSink (Ptr<T> object, std::string traceName, Ptr<PcapFileWrapper> file);
+  template <typename T>
+  void HookDefaultSink (Ptr<T> object, std::string traceName, Ptr<PcapFileWrapper> file);
 
 private:
   /**
@@ -144,7 +146,8 @@ private:
   static void SinkWithHeader (Ptr<PcapFileWrapper> file, const Header& header, Ptr<const Packet> p);
 };
 
-template <typename T> void
+template <typename T>
+void
 PcapHelper::HookDefaultSink (Ptr<T> object, std::string tracename, Ptr<PcapFileWrapper> file)
 {
   bool result =
@@ -458,7 +461,8 @@ public:
   static void DefaultReceiveSinkWithContext (Ptr<OutputStreamWrapper> file, std::string context, Ptr<const Packet> p);
 };
 
-template <typename T> void
+template <typename T>
+void
 AsciiTraceHelper::HookDefaultEnqueueSinkWithoutContext (Ptr<T> object, std::string tracename, Ptr<OutputStreamWrapper> file)
 {
   bool result =
@@ -467,7 +471,8 @@ AsciiTraceHelper::HookDefaultEnqueueSinkWithoutContext (Ptr<T> object, std::stri
                  << tracename << "\"");
 }
 
-template <typename T> void
+template <typename T>
+void
 AsciiTraceHelper::HookDefaultEnqueueSinkWithContext (
   Ptr<T> object,
   std::string context,
@@ -480,7 +485,8 @@ AsciiTraceHelper::HookDefaultEnqueueSinkWithContext (
                  << tracename << "\"");
 }
 
-template <typename T> void
+template <typename T>
+void
 AsciiTraceHelper::HookDefaultDropSinkWithoutContext (Ptr<T> object, std::string tracename, Ptr<OutputStreamWrapper> file)
 {
   bool result =
@@ -489,7 +495,8 @@ AsciiTraceHelper::HookDefaultDropSinkWithoutContext (Ptr<T> object, std::string 
                  << tracename << "\"");
 }
 
-template <typename T> void
+template <typename T>
+void
 AsciiTraceHelper::HookDefaultDropSinkWithContext (
   Ptr<T> object,
   std::string context,
@@ -502,7 +509,8 @@ AsciiTraceHelper::HookDefaultDropSinkWithContext (
                  << tracename << "\"");
 }
 
-template <typename T> void
+template <typename T>
+void
 AsciiTraceHelper::HookDefaultDequeueSinkWithoutContext (Ptr<T> object, std::string tracename, Ptr<OutputStreamWrapper> file)
 {
   bool result =
@@ -511,7 +519,8 @@ AsciiTraceHelper::HookDefaultDequeueSinkWithoutContext (Ptr<T> object, std::stri
                  << tracename << "\"");
 }
 
-template <typename T> void
+template <typename T>
+void
 AsciiTraceHelper::HookDefaultDequeueSinkWithContext (
   Ptr<T> object,
   std::string context,
@@ -524,7 +533,8 @@ AsciiTraceHelper::HookDefaultDequeueSinkWithContext (
                  << tracename << "\"");
 }
 
-template <typename T> void
+template <typename T>
+void
 AsciiTraceHelper::HookDefaultReceiveSinkWithoutContext (Ptr<T> object, std::string tracename, Ptr<OutputStreamWrapper> file)
 {
   bool result =
@@ -533,7 +543,8 @@ AsciiTraceHelper::HookDefaultReceiveSinkWithoutContext (Ptr<T> object, std::stri
                  << tracename << "\"");
 }
 
-template <typename T> void
+template <typename T>
+void
 AsciiTraceHelper::HookDefaultReceiveSinkWithContext (
   Ptr<T> object,
   std::string context,
@@ -556,12 +567,14 @@ public:
   /**
    * @brief Construct a PcapHelperForDevice
    */
-  PcapHelperForDevice () {}
+  PcapHelperForDevice ()
+  {}
 
   /**
    * @brief Destroy a PcapHelperForDevice
    */
-  virtual ~PcapHelperForDevice () {}
+  virtual ~PcapHelperForDevice ()
+  {}
 
   /**
    * @brief Enable pcap output the indicated net device.
@@ -645,12 +658,14 @@ public:
   /**
    * @brief Construct an AsciiTraceHelperForDevice.
    */
-  AsciiTraceHelperForDevice () {}
+  AsciiTraceHelperForDevice ()
+  {}
 
   /**
    * @brief Destroy an AsciiTraceHelperForDevice.
    */
-  virtual ~AsciiTraceHelperForDevice () {}
+  virtual ~AsciiTraceHelperForDevice ()
+  {}
 
   /**
    * @brief Enable ascii trace output on the indicated net device.

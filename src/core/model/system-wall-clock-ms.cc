@@ -98,8 +98,8 @@ SystemWallClockMsPrivate::End (void)
 
   auto endTime = std::chrono::system_clock::now ();
 
-  std::chrono::duration<double> elapsed_seconds = endTime-m_startTime;
-  m_elapsedReal = std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_seconds).count();
+  std::chrono::duration<double> elapsed_seconds = endTime - m_startTime;
+  m_elapsedReal = std::chrono::duration_cast<std::chrono::milliseconds> (elapsed_seconds).count ();
 
   //
   // Nothing like this in MinGW, for example.

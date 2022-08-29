@@ -81,24 +81,26 @@ TestCarrierAggregationSuite::TestCarrierAggregationSuite ()
 
   if (CarrierAggregationTestCase::s_writeResults) // write result vectors to file
     {
-      std::cout<<"\n Running TestCarrierAggregationSuite with activated option to write results to files."
-          "Dl results will be written to "<<dlResultsFileName<<" and uplink results to "<<ulResultsFileName<<std::endl;
+      std::cout << "\n Running TestCarrierAggregationSuite with activated option to write results to files."
+        "Dl results will be written to " << dlResultsFileName << " and uplink results to " << ulResultsFileName << std::endl;
 
       bool abort = false;
 
-      if (fopen(dlResultsFileName.c_str(), "r"))
+      if (fopen (dlResultsFileName.c_str (), "r"))
         {
-          std::cout<<"\nResults file "<<dlResultsFileName<<" already exists. Move it out of the way or specify another downlink results file name."<<std::endl;
+          std::cout << "\nResults file " << dlResultsFileName << " already exists. Move it out of the way or specify another downlink results file name." << std::endl;
           abort = true;
         }
-      if (fopen(ulResultsFileName.c_str(), "r"))
+      if (fopen (ulResultsFileName.c_str (), "r"))
         {
-          std::cout<<"\nResults file "<<ulResultsFileName<<" already exists. Move it out of the way or specify another uplink results file name."<<std::endl;
+          std::cout << "\nResults file " << ulResultsFileName << " already exists. Move it out of the way or specify another uplink results file name." << std::endl;
           abort = true;
         }
 
       if (abort)
-        return;
+        {
+          return;
+        }
 
       AddTestCase (new CarrierAggregationTestCase (1,0, 100, 100, 1), TestCase::QUICK);
       AddTestCase (new CarrierAggregationTestCase (3,0, 100, 100, 1), TestCase::QUICK);
@@ -248,7 +250,7 @@ std::string
 CarrierAggregationTestCase::BuildNameString (uint16_t nUser, uint16_t dist, uint32_t dlBandwidth, uint32_t ulBandwidth, uint32_t numberOfComponentCarriers)
 {
   std::ostringstream oss;
-  oss << nUser << " UEs, distance " << dist << " m"<< " dlBandwidth "<< dlBandwidth <<" ulBandwidth "<< ulBandwidth <<" number of carriers "<<numberOfComponentCarriers;
+  oss << nUser << " UEs, distance " << dist << " m" << " dlBandwidth " << dlBandwidth << " ulBandwidth " << ulBandwidth << " number of carriers " << numberOfComponentCarriers;
   return oss.str ();
 }
 
@@ -258,15 +260,14 @@ CarrierAggregationTestCase::CarrierAggregationTestCase (uint16_t nUser, uint16_t
     m_dist (dist),
     m_dlBandwidth (dlbandwidth),
     m_ulBandwidth (ulBandwidth),
-    m_numberOfComponentCarriers(numberOfComponentCarriers)
+    m_numberOfComponentCarriers (numberOfComponentCarriers)
 {
-   m_dlThroughput = 0;
-   m_statsDuration = 0.6;
+  m_dlThroughput = 0;
+  m_statsDuration = 0.6;
 }
 
 CarrierAggregationTestCase::~CarrierAggregationTestCase ()
-{
-}
+{}
 
 void
 CarrierAggregationTestCase::DoRun (void)
@@ -360,12 +361,12 @@ CarrierAggregationTestCase::DoRun (void)
   Simulator::Stop (Seconds (statsStartTime + m_statsDuration - 0.0001));
 
   Config::Connect ("/NodeList/*/DeviceList/*/ComponentCarrierMap/*/LteEnbMac/DlScheduling",
-                    MakeBoundCallback (&LteTestDlSchedulingCallback, this));
+                   MakeBoundCallback (&LteTestDlSchedulingCallback, this));
 
   Config::Connect ("/NodeList/*/DeviceList/*/ComponentCarrierMap/*/LteEnbMac/UlScheduling",
-                    MakeBoundCallback (&LteTestUlSchedulingCallback, this));
+                   MakeBoundCallback (&LteTestUlSchedulingCallback, this));
 
-  lteHelper->EnableTraces();
+  lteHelper->EnableTraces ();
 
   Simulator::Run ();
 
@@ -380,49 +381,51 @@ CarrierAggregationTestCase::DoRun (void)
 
   bool testDownlinkShare = true;
 
-  for (std::map <uint8_t, uint32_t>::iterator itDownlink = m_ccDownlinkTraffic.begin(); itDownlink!=m_ccDownlinkTraffic.end(); itDownlink++)
-   {
+  for (std::map <uint8_t, uint32_t>::iterator itDownlink = m_ccDownlinkTraffic.begin (); itDownlink != m_ccDownlinkTraffic.end (); itDownlink++)
+    {
 
-      if (itDownlink == m_ccDownlinkTraffic.begin())
+      if (itDownlink == m_ccDownlinkTraffic.begin ())
         {
-           NS_LOG_INFO ("Downlink traffic per carrier:"<<itDownlink->second);
+          NS_LOG_INFO ("Downlink traffic per carrier:" << itDownlink->second);
         }
       else
         {
-          if (itDownlink->second != m_ccDownlinkTraffic.begin()->second)
-           {
-             testDownlinkShare = false;
-             break;
-           }
+          if (itDownlink->second != m_ccDownlinkTraffic.begin ()->second)
+            {
+              testDownlinkShare = false;
+              break;
+            }
         }
-   }
+    }
 
   bool testUplinkShare = true;
 
-  for (std::map <uint8_t, uint32_t>::iterator itUplink = m_ccUplinkTraffic.begin(); itUplink!=m_ccUplinkTraffic.end(); itUplink++)
-   {
-      if (itUplink == m_ccUplinkTraffic.begin())
-       {
-          NS_LOG_INFO ("Uplink traffic per carrier:"<<itUplink->second);
-       }
+  for (std::map <uint8_t, uint32_t>::iterator itUplink = m_ccUplinkTraffic.begin (); itUplink != m_ccUplinkTraffic.end (); itUplink++)
+    {
+      if (itUplink == m_ccUplinkTraffic.begin ())
+        {
+          NS_LOG_INFO ("Uplink traffic per carrier:" << itUplink->second);
+        }
       else
         {
-          if (itUplink->second != m_ccUplinkTraffic.begin()->second)
+          if (itUplink->second != m_ccUplinkTraffic.begin ()->second)
             {
               testUplinkShare = false;
               break;
             }
         }
-   }
+    }
 
-  NS_TEST_ASSERT_MSG_EQ (m_ccUplinkTraffic.size(), m_numberOfComponentCarriers, "Number of carriers in uplink does not correspond to number of carriers being configured in test.");
-  NS_TEST_ASSERT_MSG_EQ (m_ccDownlinkTraffic.size(), m_numberOfComponentCarriers, "Number of carriers in downlink does not correspond to number of carriers being configured in test.");
+  NS_TEST_ASSERT_MSG_EQ (m_ccUplinkTraffic.size (), m_numberOfComponentCarriers, "Number of carriers in uplink does not correspond to number of carriers being configured in test.");
+  NS_TEST_ASSERT_MSG_EQ (m_ccDownlinkTraffic.size (), m_numberOfComponentCarriers, "Number of carriers in downlink does not correspond to number of carriers being configured in test.");
 
   NS_TEST_ASSERT_MSG_EQ (testDownlinkShare, true, " Downlink traffic not split equally between carriers!");
-  NS_TEST_ASSERT_MSG_EQ (testUplinkShare, true , " Uplink traffic not split equally between carriers");
+  NS_TEST_ASSERT_MSG_EQ (testUplinkShare, true, " Uplink traffic not split equally between carriers");
 
   if (s_writeResults)
-     WriteResultToFile ();
+    {
+      WriteResultToFile ();
+    }
 
   Simulator::Destroy ();
 }
@@ -434,13 +437,13 @@ CarrierAggregationTestCase::DlScheduling (DlSchedulingCallbackInfo dlInfo)
   // need to allow for RRC connection establishment + CQI feedback reception + persistent data transmission
   if (Simulator::Now () > MilliSeconds (300))
     {
-      if (m_ccDownlinkTraffic.find(dlInfo.componentCarrierId) == m_ccDownlinkTraffic.end())
+      if (m_ccDownlinkTraffic.find (dlInfo.componentCarrierId) == m_ccDownlinkTraffic.end ())
         {
           m_ccDownlinkTraffic.insert (std::pair<uint8_t, uint32_t> (dlInfo.componentCarrierId, dlInfo.sizeTb1 + dlInfo.sizeTb2));
         }
       else
         {
-          m_ccDownlinkTraffic[dlInfo.componentCarrierId]+= (dlInfo.sizeTb1 + dlInfo.sizeTb2);
+          m_ccDownlinkTraffic[dlInfo.componentCarrierId] += (dlInfo.sizeTb1 + dlInfo.sizeTb2);
         }
 
       m_dlThroughput += dlInfo.sizeTb1 + dlInfo.sizeTb2;
@@ -449,13 +452,13 @@ CarrierAggregationTestCase::DlScheduling (DlSchedulingCallbackInfo dlInfo)
 
 void
 CarrierAggregationTestCase::UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti,
-                                       uint8_t mcs, uint16_t sizeTb, uint8_t componentCarrierId)
+                                          uint8_t mcs, uint16_t sizeTb, uint8_t componentCarrierId)
 {
   //NS_LOG_FUNCTION (frameNo << subframeNo << rnti << (uint32_t) mcs << sizeTb);
   // need to allow for RRC connection establishment + SRS transmission
   if (Simulator::Now () > MilliSeconds (300))
     {
-      if (m_ccUplinkTraffic.find(componentCarrierId) == m_ccUplinkTraffic.end())
+      if (m_ccUplinkTraffic.find (componentCarrierId) == m_ccUplinkTraffic.end ())
         {
           m_ccUplinkTraffic.insert (std::pair<uint8_t, uint32_t> (componentCarrierId, sizeTb));
         }
@@ -472,27 +475,27 @@ void
 CarrierAggregationTestCase::WriteResultToFile ()
 {
   std::ofstream dlOutFile;
-  dlOutFile.open (dlResultsFileName.c_str(), std::ofstream::out | std::ofstream::app);
+  dlOutFile.open (dlResultsFileName.c_str (), std::ofstream::out | std::ofstream::app);
   dlOutFile.setf (std::ios_base::fixed);
 
   if (!dlOutFile.is_open ())
     {
-      NS_LOG_ERROR ("Can't open file "<<dlResultsFileName);
+      NS_LOG_ERROR ("Can't open file " << dlResultsFileName);
       return;
     }
-  dlOutFile << m_nUser <<" "<<m_numberOfComponentCarriers <<" "<< ((m_dlThroughput*8)/m_statsDuration)/m_nUser<<std::endl;
+  dlOutFile << m_nUser << " " << m_numberOfComponentCarriers << " " << ((m_dlThroughput * 8) / m_statsDuration) / m_nUser << std::endl;
   dlOutFile.close ();
 
   std::ofstream ulOutFile;
-  ulOutFile.open (ulResultsFileName.c_str(), std::ofstream::out | std::ofstream::app);
+  ulOutFile.open (ulResultsFileName.c_str (), std::ofstream::out | std::ofstream::app);
   ulOutFile.setf (std::ios_base::fixed);
 
   if (!ulOutFile.is_open ())
     {
-      NS_LOG_ERROR ("Can't open file "<<ulResultsFileName);
+      NS_LOG_ERROR ("Can't open file " << ulResultsFileName);
       return;
     }
-  ulOutFile << m_nUser <<" "<<m_numberOfComponentCarriers <<" "<< ((m_ulThroughput*8)/m_statsDuration)/m_nUser<<std::endl;
+  ulOutFile << m_nUser << " " << m_numberOfComponentCarriers << " " << ((m_ulThroughput * 8) / m_statsDuration) / m_nUser << std::endl;
   ulOutFile.close ();
 }
 

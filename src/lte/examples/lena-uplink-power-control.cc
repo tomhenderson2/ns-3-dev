@@ -68,8 +68,8 @@ int main (int argc, char *argv[])
 
   // Install Mobility Model
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  positionAlloc->Add (Vector (0.0, 0.0, 0.0));   		// eNB1
-  positionAlloc->Add (Vector (d1, 0.0, 0.0));  		// UE1
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0));                  // eNB1
+  positionAlloc->Add (Vector (d1, 0.0, 0.0));           // UE1
 
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");

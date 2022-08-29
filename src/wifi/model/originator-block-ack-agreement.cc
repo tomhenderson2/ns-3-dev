@@ -31,12 +31,10 @@ NS_LOG_COMPONENT_DEFINE ("OriginatorBlockAckAgreement");
 OriginatorBlockAckAgreement::OriginatorBlockAckAgreement (Mac48Address recipient, uint8_t tid)
   : BlockAckAgreement (recipient, tid),
     m_state (PENDING)
-{
-}
+{}
 
 OriginatorBlockAckAgreement::~OriginatorBlockAckAgreement ()
-{
-}
+{}
 
 void
 OriginatorBlockAckAgreement::SetState (State state)

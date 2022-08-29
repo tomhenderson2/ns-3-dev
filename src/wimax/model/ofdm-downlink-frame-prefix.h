@@ -107,6 +107,7 @@ public:
    * \returns the updated iterator
    */
   Buffer::Iterator Read (Buffer::Iterator start);
+
 private:
   uint8_t m_rateId; ///< rate ID
   uint8_t m_diuc; ///< DIUC
@@ -207,6 +208,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
+
 private:
   Mac48Address m_baseStationId; ///< base station ID
   uint32_t m_frameNumber; ///< shall actually be only 4 LSB of the same field in OFDM DCD Channel Encodings

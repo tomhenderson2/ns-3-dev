@@ -52,11 +52,13 @@ public:
    * \returns True if no error found.
    */
   bool IsOk (void) const;
+
 protected:
   /**
    * Signal that an error has been found in deserialization.
    */
   void ReportError (void);
+
 private:
   bool m_ok; //!< True if no error is signalled.
 };
@@ -72,8 +74,7 @@ HistoryHeaderBase::GetTypeId (void)
 
 HistoryHeaderBase::HistoryHeaderBase ()
   : m_ok (true)
-{
-}
+{}
 
 bool
 HistoryHeaderBase::IsOk (void) const
@@ -115,15 +116,14 @@ public:
 template <int N>
 HistoryHeader<N>::HistoryHeader ()
   : HistoryHeaderBase ()
-{
-}
+{}
 
 template <int N>
 TypeId
 HistoryHeader<N>::GetTypeId (void)
 {
   std::ostringstream oss;
-  oss << "ns3::HistoryHeader<"<<N<<">";
+  oss << "ns3::HistoryHeader<" << N << ">";
   static TypeId tid = TypeId (oss.str ())
     .SetParent<HistoryHeaderBase> ()
     .AddConstructor<HistoryHeader<N> > ()
@@ -191,11 +191,13 @@ public:
    * \returns True if no error found.
    */
   bool IsOk (void) const;
+
 protected:
   /**
    * Signal that an error has been found in deserialization.
    */
   void ReportError (void);
+
 private:
   bool m_ok; //!< True if no error is signalled.
 };
@@ -210,8 +212,7 @@ HistoryTrailerBase::GetTypeId (void)
 }
 HistoryTrailerBase::HistoryTrailerBase ()
   : m_ok (true)
-{
-}
+{}
 bool
 HistoryTrailerBase::IsOk (void) const
 {
@@ -252,15 +253,14 @@ public:
 
 template <int N>
 HistoryTrailer<N>::HistoryTrailer ()
-{
-}
+{}
 
 template <int N>
 TypeId
 HistoryTrailer<N>::GetTypeId (void)
 {
   std::ostringstream oss;
-  oss << "ns3::HistoryTrailer<"<<N<<">";
+  oss << "ns3::HistoryTrailer<" << N << ">";
   static TypeId tid = TypeId (oss.str ())
     .SetParent<HistoryTrailerBase> ()
     .AddConstructor<HistoryTrailer<N> > ()
@@ -316,7 +316,8 @@ HistoryTrailer<N>::Deserialize (Buffer::Iterator start)
  *
  * Packet Metadata unit tests.
  */
-class PacketMetadataTest : public TestCase {
+class PacketMetadataTest : public TestCase
+{
 public:
   PacketMetadataTest ();
   virtual ~PacketMetadataTest ();
@@ -328,6 +329,7 @@ public:
    */
   void CheckHistory (Ptr<Packet> p, uint32_t n, ...);
   virtual void DoRun (void);
+
 private:
   /**
    * Adds an header to the packet
@@ -339,12 +341,10 @@ private:
 
 PacketMetadataTest::PacketMetadataTest ()
   : TestCase ("Packet metadata")
-{
-}
+{}
 
 PacketMetadataTest::~PacketMetadataTest ()
-{
-}
+{}
 
 void
 PacketMetadataTest::CheckHistory (Ptr<Packet> p, uint32_t n, ...)
@@ -581,7 +581,7 @@ PacketMetadataTest::DoRun (void)
   ADD_HEADER (p, 8);
   ADD_TRAILER (p, 8);
   ADD_TRAILER (p, 8);
-  p->RemoveAtStart (8+10+8);
+  p->RemoveAtStart (8 + 10 + 8);
   CHECK_HISTORY (p, 1, 8);
 
   p = Create<Packet> (10);
@@ -709,7 +709,7 @@ PacketMetadataTest::DoRun (void)
   ADD_HEADER (p, 8);
   ADD_TRAILER (p, 8);
   ADD_TRAILER (p, 8);
-  p->RemoveAtStart (8+10+8);
+  p->RemoveAtStart (8 + 10 + 8);
   CHECK_HISTORY (p, 1, 8);
 
   p = Create<Packet> (0);
@@ -854,7 +854,7 @@ PacketMetadataTest::DoRun (void)
   ADD_HEADER (p, 5);
   CHECK_HISTORY (p, 4, 5, 20, 10, 500);
   p1 = p->CreateFragment (0,6);
-  p2 = p->CreateFragment (6,535-6);
+  p2 = p->CreateFragment (6,535 - 6);
   p1->AddAtEnd (p2);
 
   /// \internal
@@ -867,18 +867,18 @@ PacketMetadataTest::DoRun (void)
   p2 = p->CreateFragment (5, 8);
   CHECK_HISTORY (p2, 1, 8);
 
-  ADD_HEADER (p1, 8+2+2*6);
+  ADD_HEADER (p1, 8 + 2 + 2 * 6);
   ADD_TRAILER (p1, 4);
   CHECK_HISTORY (p1, 4, 22, 2, 3, 4);
-  ADD_HEADER (p2, 8+2+2*6);
+  ADD_HEADER (p2, 8 + 2 + 2 * 6);
   ADD_TRAILER (p2, 4);
   CHECK_HISTORY (p2, 3, 22, 8, 4);
 
   REM_TRAILER (p1, 4);
-  REM_HEADER (p1, 8+2+2*6);
+  REM_HEADER (p1, 8 + 2 + 2 * 6);
   CHECK_HISTORY (p1, 2, 2, 3);
   REM_TRAILER (p2, 4);
-  REM_HEADER (p2, 8+2+2*6);
+  REM_HEADER (p2, 8 + 2 + 2 * 6);
   CHECK_HISTORY (p2, 1, 8);
 
   p3 = p1->Copy ();
@@ -894,7 +894,7 @@ PacketMetadataTest::DoRun (void)
 
   uint8_t *buf = new uint8_t[p3->GetSize ()];
   p3->CopyData (buf, p3->GetSize ());
-  std::string msg = std::string (reinterpret_cast<const char *>(buf),
+  std::string msg = std::string (reinterpret_cast<const char *> (buf),
                                  p3->GetSize ());
   delete [] buf;
   NS_TEST_EXPECT_MSG_EQ (msg, std::string ("hello world"), "Could not find original data in received packet");

@@ -268,16 +268,16 @@ TcpFastRetrTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho wh
         {
           switch (m_rcvNextExpAck.GetValue ())
             {
-            case 0:
-              m_rcvNextExpAck = SequenceNumber32 (1);
-              break;
-            case 1:
-              m_rcvNextExpAck += GetSegSize (SENDER);
-              break;
-            case 50002:
-              break;
-            default:
-              m_rcvNextExpAck += GetSegSize (SENDER) * GetDelAckCount (SENDER);
+              case 0:
+                m_rcvNextExpAck = SequenceNumber32 (1);
+                break;
+              case 1:
+                m_rcvNextExpAck += GetSegSize (SENDER);
+                break;
+              case 50002:
+                break;
+              default:
+                m_rcvNextExpAck += GetSegSize (SENDER) * GetDelAckCount (SENDER);
             }
         }
     }
@@ -303,14 +303,14 @@ TcpFastRetrTest::RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader &h
           NS_TEST_ASSERT_MSG_EQ (GetDupAckCount (SENDER), m_dupAckReceived,
                                  "Dupack count differs");
 
-          if (GetDupAckCount (SENDER) == 0 &&
-              GetDupAckCount (SENDER) < GetReTxThreshold (SENDER))
+          if (GetDupAckCount (SENDER) == 0
+              && GetDupAckCount (SENDER) < GetReTxThreshold (SENDER))
             {
               NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb), TcpSocketState::CA_OPEN,
                                      "Not in OPEN state for processing dupack");
             }
-          else if (GetDupAckCount (SENDER) > 0 &&
-                   GetDupAckCount (SENDER) < GetReTxThreshold (SENDER))
+          else if (GetDupAckCount (SENDER) > 0
+                   && GetDupAckCount (SENDER) < GetReTxThreshold (SENDER))
             {
               NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb), TcpSocketState::CA_DISORDER,
                                      "Not in DISORDER state after receiving dupacks");
@@ -385,8 +385,7 @@ TcpFastRetrTest::CongStateTrace (const TcpSocketState::TcpCongState_t oldValue,
   NS_LOG_FUNCTION (this << oldValue << newValue);
 
   if (oldValue == TcpSocketState::CA_OPEN && newValue == TcpSocketState::CA_DISORDER)
-    {
-    }
+    {}
   else if (oldValue == TcpSocketState::CA_OPEN
            && newValue == TcpSocketState::CA_RECOVERY
            && GetReTxThreshold (SENDER) > 1)

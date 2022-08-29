@@ -89,12 +89,10 @@ private:
 LrWpanErrorDistanceTestCase::LrWpanErrorDistanceTestCase ()
   : TestCase ("Test the 802.15.4 error model vs distance"),
     m_received (0)
-{
-}
+{}
 
 LrWpanErrorDistanceTestCase::~LrWpanErrorDistanceTestCase ()
-{
-}
+{}
 
 void
 LrWpanErrorDistanceTestCase::Callback (McpsDataIndicationParams params, Ptr<Packet> p)
@@ -167,12 +165,10 @@ LrWpanErrorDistanceTestCase::DoRun (void)
 // ==============================================================================
 LrWpanErrorModelTestCase::LrWpanErrorModelTestCase ()
   : TestCase ("Test the 802.15.4 error model")
-{
-}
+{}
 
 LrWpanErrorModelTestCase::~LrWpanErrorModelTestCase ()
-{
-}
+{}
 
 void
 LrWpanErrorModelTestCase::DoRun (void)

@@ -339,9 +339,18 @@ private:
    *  \param [in] lhs Left hand argument
    *  \return The result of the operator.
    */
-  friend inline int64x64_t   operator +  (const int64x64_t & lhs) { return lhs; };
-  friend inline int64x64_t   operator -  (const int64x64_t & lhs) { return int64x64_t (-lhs._v); };
-  friend inline int64x64_t   operator !  (const int64x64_t & lhs) { return int64x64_t (!lhs._v); };
+  friend inline int64x64_t   operator +  (const int64x64_t & lhs)
+  {
+    return lhs;
+  }
+  friend inline int64x64_t   operator -  (const int64x64_t & lhs)
+  {
+    return int64x64_t (-lhs._v);
+  }
+  friend inline int64x64_t   operator !  (const int64x64_t & lhs)
+  {
+    return int64x64_t (!lhs._v);
+  }
   /**@}*/
 
   long double _v;  //!< The Q64.64 value.

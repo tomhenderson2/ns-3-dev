@@ -40,7 +40,7 @@ TypeId WimaxPhy::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WimaxPhy")
     .SetParent<Object> ()
-    .SetGroupName("Wimax")
+    .SetGroupName ("Wimax")
 
     // No AddConstructor because this is an abstract class.
 
@@ -92,8 +92,7 @@ WimaxPhy::WimaxPhy (void)
 }
 
 WimaxPhy::~WimaxPhy (void)
-{
-}
+{}
 
 void
 WimaxPhy::DoDispose (void)

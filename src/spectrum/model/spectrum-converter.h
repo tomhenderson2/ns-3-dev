@@ -65,7 +65,6 @@ public:
    */
   Ptr<SpectrumValue> Convert (Ptr<const SpectrumValue> vvf) const;
 
-
 private:
   /**
    * Calculate the coefficient for value conversion between elements

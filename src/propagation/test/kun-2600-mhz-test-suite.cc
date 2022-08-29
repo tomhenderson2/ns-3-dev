@@ -76,12 +76,10 @@ Kun2600MhzPropagationLossModelTestCase::Kun2600MhzPropagationLossModelTestCase (
     m_hb (hb),
     m_hm (hm),
     m_lossRef (refValue)
-{
-}
+{}
 
 Kun2600MhzPropagationLossModelTestCase::~Kun2600MhzPropagationLossModelTestCase ()
-{
-}
+{}
 
 
 

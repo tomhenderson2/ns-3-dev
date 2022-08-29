@@ -307,8 +307,7 @@ public:
    * \param [in] rnti
    * \param [in] sinrLinear
    */
-  typedef void (* ReportUeSinrTracedCallback)
-    (uint16_t cellId, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId);
+  typedef void (* ReportUeSinrTracedCallback)(uint16_t cellId, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId);
 
   /**
    * TracedCallback signature for the linear average of SRS SINRs.
@@ -318,8 +317,7 @@ public:
    * \deprecated The non-const \c Ptr<SpectrumValue> argument is deprecated
    * and will be changed to \c Ptr<const SpectrumValue> in a future release.
    */
-  typedef void (* ReportInterferenceTracedCallback)
-    (uint16_t cellId, Ptr<SpectrumValue> spectrumValue);
+  typedef void (* ReportInterferenceTracedCallback)(uint16_t cellId, Ptr<SpectrumValue> spectrumValue);
 
 private:
 

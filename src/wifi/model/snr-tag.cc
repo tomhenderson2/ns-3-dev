@@ -52,8 +52,7 @@ SnrTag::GetInstanceTypeId (void) const
 
 SnrTag::SnrTag ()
   : m_snr (0)
-{
-}
+{}
 
 uint32_t
 SnrTag::GetSerializedSize (void) const

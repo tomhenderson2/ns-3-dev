@@ -70,13 +70,11 @@ std::ostream& operator<< (std::ostream& lhs, TxSpectrumModelInfoMap_t& rhs)
 
 TxSpectrumModelInfo::TxSpectrumModelInfo (Ptr<const SpectrumModel> txSpectrumModel)
   : m_txSpectrumModel (txSpectrumModel)
-{
-}
+{}
 
 RxSpectrumModelInfo::RxSpectrumModelInfo (Ptr<const SpectrumModel> rxSpectrumModel)
   : m_rxSpectrumModel (rxSpectrumModel)
-{
-}
+{}
 
 MultiModelSpectrumChannel::MultiModelSpectrumChannel ()
   : m_numDevices {0}
@@ -118,7 +116,7 @@ MultiModelSpectrumChannel::RemoveRx (Ptr<SpectrumPhy> phy)
        rxInfoIterator !=  m_rxSpectrumModelInfoMap.end ();
        ++rxInfoIterator)
     {
-      auto phyIt = std::find (rxInfoIterator->second.m_rxPhys.begin(), rxInfoIterator->second.m_rxPhys.end(), phy);
+      auto phyIt = std::find (rxInfoIterator->second.m_rxPhys.begin (), rxInfoIterator->second.m_rxPhys.end (), phy);
       if (phyIt != rxInfoIterator->second.m_rxPhys.end ())
         {
           rxInfoIterator->second.m_rxPhys.erase (phyIt);
@@ -283,7 +281,7 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
               if (rxNetDevice && txNetDevice)
                 {
                   // we assume that devices are attached to a node
-                  if (rxNetDevice->GetNode()->GetId() == txNetDevice->GetNode()->GetId())
+                  if (rxNetDevice->GetNode ()->GetId () == txNetDevice->GetNode ()->GetId ())
                     {
                       NS_LOG_DEBUG ("Skipping the pathloss calculation among different antennas of the same node, not supported yet by any pathloss model in ns-3.");
                       continue;
@@ -310,7 +308,7 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
                       NS_LOG_LOGIC ("txAntennaGain = " << txAntennaGain << " dB");
                       pathLossDb -= txAntennaGain;
                     }
-                  Ptr<AntennaModel> rxAntenna = DynamicCast<AntennaModel>((*rxPhyIterator)->GetAntenna ());
+                  Ptr<AntennaModel> rxAntenna = DynamicCast<AntennaModel> ((*rxPhyIterator)->GetAntenna ());
                   if (rxAntenna)
                     {
                       Angles rxAngles (txMobility->GetPosition (), receiverMobility->GetPosition ());

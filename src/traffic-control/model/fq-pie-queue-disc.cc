@@ -512,7 +512,7 @@ FqPieQueueDisc::InitializeParams (void)
 
   m_queueDiscFactory.SetTypeId ("ns3::PieQueueDisc");
   m_queueDiscFactory.Set ("MaxSize", QueueSizeValue (GetMaxSize ()));
-  m_queueDiscFactory.Set ("MeanPktSize", UintegerValue(m_meanPktSize));
+  m_queueDiscFactory.Set ("MeanPktSize", UintegerValue (m_meanPktSize));
   m_queueDiscFactory.Set ("A", DoubleValue (m_a));
   m_queueDiscFactory.Set ("B", DoubleValue (m_b));
   m_queueDiscFactory.Set ("Tupdate", TimeValue (m_tUpdate));

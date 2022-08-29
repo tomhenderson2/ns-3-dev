@@ -82,6 +82,7 @@ public:
 
 
   void DoDispose (void);
+
 private:
   /**
    * Select connection

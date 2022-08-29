@@ -43,11 +43,11 @@ struct WifiProtection
    * \brief Available protection methods
    */
   enum Method
-    {
-      NONE = 0,
-      RTS_CTS,
-      CTS_TO_SELF
-    };
+  {
+    NONE = 0,
+    RTS_CTS,
+    CTS_TO_SELF
+  };
 
   /**
    * Constructor.

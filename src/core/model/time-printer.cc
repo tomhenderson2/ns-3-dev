@@ -50,9 +50,9 @@ DefaultTimePrinter (std::ostream &os)
     case Time::FS :    os << std::setprecision (15);  break;
       // *NS_CHECK_STYLE_ON*
 
-    default:
-      // default C++ precision of 5
-      os << std::setprecision (5);
+      default:
+        // default C++ precision of 5
+        os << std::setprecision (5);
     }
   os << Simulator::Now ().As (Time::S);
 

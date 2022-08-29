@@ -39,7 +39,8 @@ namespace ns3 {
  * A structure containing parameters of a single rate and its
  * statistics.
  */
-struct RateStats {
+struct RateStats
+{
   WifiMode mode; ///< MCS
   uint16_t channelWidth; ///< channel width in MHz
   uint8_t nss; ///< Number of spatial streams
@@ -88,7 +89,7 @@ ThompsonSamplingWifiManager::GetTypeId (void)
 }
 
 ThompsonSamplingWifiManager::ThompsonSamplingWifiManager ()
-  : m_currentRate{0}
+  : m_currentRate {0}
 {
   NS_LOG_FUNCTION (this);
 
@@ -202,7 +203,7 @@ ThompsonSamplingWifiManager::DoReportDataFailed (WifiRemoteStation *st)
 
 void
 ThompsonSamplingWifiManager::DoReportRtsOk (WifiRemoteStation *st, double ctsSnr, WifiMode ctsMode,
-                                     double rtsSnr)
+                                            double rtsSnr)
 {
   NS_LOG_FUNCTION (this << st << ctsSnr << ctsMode.GetUniqueName () << rtsSnr);
 }
@@ -249,7 +250,7 @@ ThompsonSamplingWifiManager::UpdateNextMode (WifiRemoteStation *st) const
 
 void
 ThompsonSamplingWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, WifiMode ackMode,
-                                      double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss)
+                                             double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss)
 {
   NS_LOG_FUNCTION (this << st << ackSnr << ackMode.GetUniqueName () << dataSnr);
   InitializeStation (st);
@@ -261,8 +262,8 @@ ThompsonSamplingWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSn
 
 void
 ThompsonSamplingWifiManager::DoReportAmpduTxStatus (WifiRemoteStation *st, uint16_t nSuccessfulMpdus,
-                                             uint16_t nFailedMpdus, double rxSnr, double dataSnr,
-                                             uint16_t dataChannelWidth, uint8_t dataNss)
+                                                    uint16_t nFailedMpdus, double rxSnr, double dataSnr,
+                                                    uint16_t dataChannelWidth, uint8_t dataNss)
 {
   NS_LOG_FUNCTION (this << st << nSuccessfulMpdus << nFailedMpdus << rxSnr << dataSnr);
   InitializeStation (st);
@@ -294,8 +295,8 @@ ThompsonSamplingWifiManager::GetModeGuardInterval (WifiRemoteStation *st, WifiMo
     {
       return std::max (GetGuardInterval (st), GetGuardInterval ());
     }
-  else if ((mode.GetModulationClass () == WIFI_MOD_CLASS_HT) ||
-           (mode.GetModulationClass () == WIFI_MOD_CLASS_VHT))
+  else if ((mode.GetModulationClass () == WIFI_MOD_CLASS_HT)
+           || (mode.GetModulationClass () == WIFI_MOD_CLASS_VHT))
     {
       return std::max<uint16_t> (GetShortGuardIntervalSupported (st) ? 400 : 800,
                                  GetShortGuardIntervalSupported () ? 400 : 800);
@@ -335,17 +336,17 @@ ThompsonSamplingWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t 
     }
 
   return WifiTxVector (
-      mode,
-      GetDefaultTxPowerLevel (),
-      GetPreambleForTransmission (mode.GetModulationClass (),
-                                  GetShortPreambleEnabled ()),
-      GetModeGuardInterval (st, mode),
-      GetNumberOfAntennas (),
-      nss,
-      0, // NESS
-      GetChannelWidthForTransmission (mode, channelWidth),
-      GetAggregation (station),
-      false);
+    mode,
+    GetDefaultTxPowerLevel (),
+    GetPreambleForTransmission (mode.GetModulationClass (),
+                                GetShortPreambleEnabled ()),
+    GetModeGuardInterval (st, mode),
+    GetNumberOfAntennas (),
+    nss,
+    0,   // NESS
+    GetChannelWidthForTransmission (mode, channelWidth),
+    GetAggregation (station),
+    false);
 }
 
 WifiTxVector
@@ -365,15 +366,15 @@ ThompsonSamplingWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
   NS_ASSERT (nss == 1);
 
   return WifiTxVector (
-      mode, GetDefaultTxPowerLevel (),
-      GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()),
-      GetModeGuardInterval (st, mode),
-      GetNumberOfAntennas (),
-      nss,
-      0, // NESS
-      GetChannelWidthForTransmission (mode, channelWidth),
-      GetAggregation (station),
-      false);
+    mode, GetDefaultTxPowerLevel (),
+    GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()),
+    GetModeGuardInterval (st, mode),
+    GetNumberOfAntennas (),
+    nss,
+    0,   // NESS
+    GetChannelWidthForTransmission (mode, channelWidth),
+    GetAggregation (station),
+    false);
 }
 
 double
@@ -396,7 +397,7 @@ ThompsonSamplingWifiManager::Decay (WifiRemoteStation *st, size_t i) const
   if (now > stats.lastDecay)
     {
       const double coefficient =
-          std::exp (m_decay * (stats.lastDecay - now).GetSeconds ());
+        std::exp (m_decay * (stats.lastDecay - now).GetSeconds ());
 
       stats.success *= coefficient;
       stats.fails *= coefficient;

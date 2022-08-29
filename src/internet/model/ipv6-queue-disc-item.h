@@ -33,7 +33,8 @@ namespace ns3 {
  * Header and payload are kept separate to allow the queue disc to manipulate
  * the header, which is added to the packet when the packet is dequeued.
  */
-class Ipv6QueueDiscItem : public QueueDiscItem {
+class Ipv6QueueDiscItem : public QueueDiscItem
+{
 public:
   /**
    * \brief Create an IPv6 queue disc item containing an IPv6 packet.

@@ -308,8 +308,8 @@ public:
               {
                 factory.SetTypeId (schedulerType);
                 AddTestCase (
-                    new ThreadedSimulatorEventsTestCase (factory, simulatorType, threadCount),
-                    TestCase::QUICK);
+                  new ThreadedSimulatorEventsTestCase (factory, simulatorType, threadCount),
+                  TestCase::QUICK);
               }
           }
       }

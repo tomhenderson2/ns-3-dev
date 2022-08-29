@@ -114,7 +114,6 @@ public:
    */
   uint16_t GetBasicVhtMcsAndNssSet (void) const;
 
-
 private:
   //VHT Operation Information
   uint8_t m_channelWidth; ///< channel width

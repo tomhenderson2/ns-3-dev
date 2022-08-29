@@ -52,12 +52,10 @@ SsServiceFlowManager::SsServiceFlowManager (Ptr<SubscriberStationNetDevice> devi
     m_transactionIdIndex (1),
     m_dsaReqRetries (0),
     m_pendingServiceFlow (0)
-{
-}
+{}
 
 SsServiceFlowManager::~SsServiceFlowManager (void)
-{
-}
+{}
 
 /* static */
 TypeId
@@ -67,7 +65,7 @@ SsServiceFlowManager::GetTypeId (void)
     .SetParent<ServiceFlowManager> ()
     .SetGroupName ("Wimax")
     // No AddConstructor because this is an abstract class.
-    ;
+  ;
   return tid;
 }
 

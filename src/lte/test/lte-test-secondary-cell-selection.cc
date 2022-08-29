@@ -126,8 +126,8 @@ LteSecondaryCellSelectionTestCase::DoRun ()
   std::map< uint8_t, Ptr<ComponentCarrierUe> > ueCcMap = ueDev->GetCcMap ();
   for (auto it: ueCcMap)
     {
-      NS_LOG_DEBUG ("Assign DL EARFCN " << it.second->GetDlEarfcn() << " to UE " << ueDevs.Get (it.first)->GetNode ()->GetId ());
-      DynamicCast<LteUeNetDevice> (ueDevs.Get (it.first))->SetDlEarfcn (it.second->GetDlEarfcn());
+      NS_LOG_DEBUG ("Assign DL EARFCN " << it.second->GetDlEarfcn () << " to UE " << ueDevs.Get (it.first)->GetNode ()->GetId ());
+      DynamicCast<LteUeNetDevice> (ueDevs.Get (it.first))->SetDlEarfcn (it.second->GetDlEarfcn ());
     }
 
   // Enable Idle mode cell selection.

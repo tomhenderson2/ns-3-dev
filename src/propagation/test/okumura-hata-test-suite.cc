@@ -84,12 +84,10 @@ OkumuraHataPropagationLossModelTestCase::OkumuraHataPropagationLossModelTestCase
     m_env (env),
     m_city (city),
     m_lossRef (refValue)
-{
-}
+{}
 
 OkumuraHataPropagationLossModelTestCase::~OkumuraHataPropagationLossModelTestCase ()
-{
-}
+{}
 
 
 
