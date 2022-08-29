@@ -18,28 +18,25 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-
-#include <iostream>
-
-#include <ns3/core-module.h>
-#include <ns3/network-module.h>
-#include <ns3/spectrum-model-ism2400MHz-res1MHz.h>
-#include <ns3/spectrum-model-300kHz-300GHz-log.h>
-#include <ns3/wifi-spectrum-value-helper.h>
-#include <ns3/single-model-spectrum-channel.h>
-#include <ns3/waveform-generator.h>
-#include <ns3/spectrum-analyzer.h>
-#include <ns3/log.h>
-#include <string>
-#include <iomanip>
-#include <ns3/friis-spectrum-propagation-loss.h>
-#include <ns3/propagation-delay-model.h>
-#include <ns3/mobility-module.h>
-#include <ns3/spectrum-helper.h>
-#include <ns3/applications-module.h>
 #include <ns3/adhoc-aloha-noack-ideal-phy-helper.h>
+#include <ns3/applications-module.h>
+#include <ns3/core-module.h>
+#include <ns3/friis-spectrum-propagation-loss.h>
+#include <ns3/log.h>
+#include <ns3/mobility-module.h>
+#include <ns3/network-module.h>
+#include <ns3/propagation-delay-model.h>
+#include <ns3/single-model-spectrum-channel.h>
+#include <ns3/spectrum-analyzer.h>
+#include <ns3/spectrum-helper.h>
+#include <ns3/spectrum-model-300kHz-300GHz-log.h>
+#include <ns3/spectrum-model-ism2400MHz-res1MHz.h>
+#include <ns3/waveform-generator.h>
+#include <ns3/wifi-spectrum-value-helper.h>
 
+#include <iomanip>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
@@ -58,8 +55,6 @@ PhyRxEndOkTrace (std::string context, Ptr<const Packet> p)
   g_rxBytes += p->GetSize ();
 }
 
-
-
 /**
  * \ingroup spectrum
  *
@@ -71,7 +66,6 @@ PhyRxEndOkTrace (std::string context, Ptr<const Packet> p)
 class GlobalPathlossDatabase
 {
 public:
-
   /**
    * update the pathloss value
    *
@@ -80,7 +74,10 @@ public:
    * \param rxPhy the receiving PHY
    * \param lossDb the loss in dB
    */
-  void UpdatePathloss (std::string context, Ptr<const SpectrumPhy> txPhy, Ptr<const SpectrumPhy> rxPhy, double lossDb);
+  void UpdatePathloss (std::string context,
+                       Ptr<const SpectrumPhy> txPhy,
+                       Ptr<const SpectrumPhy> rxPhy,
+                       double lossDb);
 
   /**
    * print the stored pathloss values to standard output
@@ -89,7 +86,7 @@ public:
   void Print ();
 
 private:
-  std::map<uint32_t, std::map<uint32_t, double> > m_pathlossMap; //!< Path loss map
+  std::map<uint32_t, std::map<uint32_t, double>> m_pathlossMap;  //!< Path loss map
 };
 
 void
@@ -108,7 +105,7 @@ GlobalPathlossDatabase::UpdatePathloss (std::string context,
 void
 GlobalPathlossDatabase::Print ()
 {
-  for (std::map<uint32_t, std::map<uint32_t, double> >::const_iterator txit = m_pathlossMap.begin ();
+  for (std::map<uint32_t, std::map<uint32_t, double>>::const_iterator txit = m_pathlossMap.begin ();
        txit != m_pathlossMap.end ();
        ++txit)
     {
@@ -116,14 +113,14 @@ GlobalPathlossDatabase::Print ()
            rxit != txit->second.end ();
            ++rxit)
         {
-          std::cout << txit->first << " --> " << rxit->first << " : " << rxit->second << " dB" << std::endl;
+          std::cout << txit->first << " --> " << rxit->first << " : " << rxit->second << " dB"
+                    << std::endl;
         }
     }
 }
 
-
-
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
   CommandLine cmd (__FILE__);
   double lossDb = 130;
@@ -149,26 +146,25 @@ int main (int argc, char** argv)
   mobility.Install (c);
   // the actual positions are irrelevant, since we use MatrixPropagationLossModel
 
-
   SpectrumChannelHelper channelHelper;
   channelHelper.SetChannel (channelType);
   channelHelper.SetPropagationDelay ("ns3::ConstantSpeedPropagationDelayModel");
   Ptr<MatrixPropagationLossModel> propLoss = CreateObject<MatrixPropagationLossModel> ();
-  propLoss->SetLoss (c.Get (0)->GetObject<MobilityModel> (), c.Get (1)->GetObject<MobilityModel> (), lossDb, true);
+  propLoss->SetLoss (
+      c.Get (0)->GetObject<MobilityModel> (), c.Get (1)->GetObject<MobilityModel> (), lossDb, true);
   channelHelper.AddPropagationLoss (propLoss);
   Ptr<SpectrumChannel> channel = channelHelper.Create ();
-
 
   WifiSpectrumValue5MhzFactory sf;
 
   uint32_t channelNumber = 1;
-  Ptr<SpectrumValue> txPsd =  sf.CreateTxPowerSpectralDensity (txPowerW, channelNumber);
+  Ptr<SpectrumValue> txPsd = sf.CreateTxPowerSpectralDensity (txPowerW, channelNumber);
 
   // for the noise, we use the Power Spectral Density of thermal noise
   // at room temperature. The value of the PSD will be constant over the band of interest.
-  const double k = 1.381e-23; //Boltzmann's constant
-  const double T = 290; // temperature in Kelvin
-  double noisePsdValue = k * T; // watts per hertz
+  const double k = 1.381e-23;  // Boltzmann's constant
+  const double T = 290;  // temperature in Kelvin
+  double noisePsdValue = k * T;  // watts per hertz
   Ptr<SpectrumValue> noisePsd = sf.CreateConstant (noisePsdValue);
 
   AdhocAlohaNoackIdealPhyHelper deviceHelper;
@@ -210,15 +206,15 @@ int main (int argc, char** argv)
 
       double throughputBps = (g_rxBytes * 8.0) / simDuration;
       std::cout << "throughput:       " << throughputBps << std::endl;
-      std::cout << "throughput:       " << std::setw (20) << std::fixed << throughputBps << " bps" << std::endl;
-      std::cout << "phy rate  :       "   << std::setw (20) << std::fixed << phyRate * 1.0 << " bps" << std::endl;
+      std::cout << "throughput:       " << std::setw (20) << std::fixed << throughputBps << " bps"
+                << std::endl;
+      std::cout << "phy rate  :       " << std::setw (20) << std::fixed << phyRate * 1.0 << " bps"
+                << std::endl;
       double rxPowerW = txPowerW / (std::pow (10.0, lossDb / 10.0));
       double capacity = 20e6 * log2 (1.0 + (rxPowerW / 20.0e6) / noisePsdValue);
-      std::cout << "shannon capacity: "   << std::setw (20) << std::fixed << capacity <<  " bps" << std::endl;
-
+      std::cout << "shannon capacity: " << std::setw (20) << std::fixed << capacity << " bps"
+                << std::endl;
     }
-
-
 
   Simulator::Destroy ();
   return 0;

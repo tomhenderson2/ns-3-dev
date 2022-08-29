@@ -23,10 +23,12 @@
 #define BASIC_ENERGY_HARVESTER_HELPER_H
 
 #include "energy-harvester-helper.h"
+
 #include "ns3/energy-source.h"
 #include "ns3/node.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -38,16 +40,15 @@ public:
   BasicEnergyHarvesterHelper ();
   ~BasicEnergyHarvesterHelper ();
 
-  void Set (std::string name, const AttributeValue &v);
+  void Set (std::string name, const AttributeValue& v);
 
 private:
   virtual Ptr<EnergyHarvester> DoInstall (Ptr<EnergySource> source) const;
 
 private:
-  ObjectFactory m_basicEnergyHarvester; //!< Energy source factory
-
+  ObjectFactory m_basicEnergyHarvester;  //!< Energy source factory
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* defined(BASIC_ENERGY_HARVESTER_HELPER_H) */

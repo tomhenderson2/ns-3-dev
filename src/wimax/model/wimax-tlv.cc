@@ -21,7 +21,8 @@
 
 #include "wimax-tlv.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Tlv");
 
@@ -31,25 +32,24 @@ NS_LOG_COMPONENT_DEFINE ("Tlv");
 TypeId
 Tlv::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Tlv")
-    .SetParent<Header> ()
-    .SetGroupName ("Wimax")
-    .AddConstructor<Tlv> ()
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Tlv").SetParent<Header> ().SetGroupName ("Wimax").AddConstructor<Tlv> ();
   return tid;
 }
 
-TypeId Tlv::GetInstanceTypeId (void) const
+TypeId
+Tlv::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-void Tlv::Print (std::ostream &os) const
+void
+Tlv::Print (std::ostream& os) const
 {
-  os << "TLV type = " << (uint32_t) m_type << " TLV Length = " << (uint64_t) m_length;
+  os << "TLV type = " << (uint32_t)m_type << " TLV Length = " << (uint64_t)m_length;
 }
 
-Tlv::Tlv (uint8_t type, uint64_t length, const TlvValue & value)
+Tlv::Tlv (uint8_t type, uint64_t length, const TlvValue& value)
 {
   m_type = type;
   m_length = length;
@@ -72,21 +72,21 @@ Tlv::~Tlv ()
     }
 }
 
-TlvValue *
+TlvValue*
 Tlv::CopyValue (void) const
 {
   return m_value->Copy ();
 }
 
-Tlv::Tlv (const Tlv & tlv)
+Tlv::Tlv (const Tlv& tlv)
 {
   m_type = tlv.GetType ();
   m_length = tlv.GetLength ();
   m_value = tlv.CopyValue ();
 }
 
-Tlv &
-Tlv::operator = (Tlv const& o)
+Tlv&
+Tlv::operator= (const Tlv& o)
 {
   if (m_value != 0)
     {
@@ -168,43 +168,43 @@ Tlv::Deserialize (Buffer::Iterator i)
     }
   switch (m_type)
     {
-      case HMAC_TUPLE:
-        /// \todo implement Deserialize HMAC_TUPLE
-        NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
+    case HMAC_TUPLE:
+      /// \todo implement Deserialize HMAC_TUPLE
+      NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
+      break;
+    case MAC_VERSION_ENCODING:
+      /// \todo implement Deserialize MAC_VERSION_ENCODING
+      NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
+      break;
+    case CURRENT_TRANSMIT_POWER:
+      /// \todo implement Deserialize CURRENT_TRANSMIT_POWER
+      NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
+      break;
+    case DOWNLINK_SERVICE_FLOW:
+      {
+        SfVectorTlvValue val;
+        serializedSize += val.Deserialize (i, m_length);
+        m_value = val.Copy ();
         break;
-      case MAC_VERSION_ENCODING:
-        /// \todo implement Deserialize MAC_VERSION_ENCODING
-        NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
+      }
+    case UPLINK_SERVICE_FLOW:
+      {
+        SfVectorTlvValue val;
+        serializedSize += val.Deserialize (i, m_length);
+        m_value = val.Copy ();
         break;
-      case CURRENT_TRANSMIT_POWER:
-        /// \todo implement Deserialize CURRENT_TRANSMIT_POWER
-        NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
-        break;
-      case DOWNLINK_SERVICE_FLOW:
-        {
-          SfVectorTlvValue val;
-          serializedSize += val.Deserialize (i, m_length);
-          m_value = val.Copy ();
-          break;
-        }
-      case UPLINK_SERVICE_FLOW:
-        {
-          SfVectorTlvValue val;
-          serializedSize += val.Deserialize (i, m_length);
-          m_value = val.Copy ();
-          break;
-        }
-      case VENDOR_ID_EMCODING:
-        /// \todo implement Deserialize VENDOR_ID_EMCODING
-        NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
-        break;
-      case VENDOR_SPECIFIC_INFORMATION:
-        /// \todo implement Deserialize  VENDOR_SPECIFIC_INFORMATION
-        NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
-        break;
-      default:
-        NS_ASSERT_MSG (false, "Unknown tlv type.");
-        break;
+      }
+    case VENDOR_ID_EMCODING:
+      /// \todo implement Deserialize VENDOR_ID_EMCODING
+      NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
+      break;
+    case VENDOR_SPECIFIC_INFORMATION:
+      /// \todo implement Deserialize  VENDOR_SPECIFIC_INFORMATION
+      NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
+      break;
+    default:
+      NS_ASSERT_MSG (false, "Unknown tlv type.");
+      break;
     }
 
   return serializedSize;
@@ -215,22 +215,25 @@ Tlv::GetType (void) const
 {
   return m_type;
 }
+
 uint64_t
 Tlv::GetLength (void) const
 {
   return m_length;
 }
+
 TlvValue*
 Tlv::PeekValue (void)
 {
   return m_value;
 }
 
-Tlv *
+Tlv*
 Tlv::Copy (void) const
 {
   return new Tlv (m_type, m_length, *m_value);
 }
+
 // ==============================================================================
 VectorTlvValue::VectorTlvValue ()
 {
@@ -239,7 +242,8 @@ VectorTlvValue::VectorTlvValue ()
 
 VectorTlvValue::~VectorTlvValue ()
 {
-  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end (); ++iter)
+  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end ();
+       ++iter)
     {
       delete (*iter);
     }
@@ -251,7 +255,8 @@ uint32_t
 VectorTlvValue::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end (); ++iter)
+  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end ();
+       ++iter)
     {
       size += (*iter)->GetSerializedSize ();
     }
@@ -261,7 +266,8 @@ VectorTlvValue::GetSerializedSize (void) const
 void
 VectorTlvValue::Serialize (Buffer::Iterator i) const
 {
-  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end (); ++iter)
+  for (std::vector<Tlv*>::const_iterator iter = m_tlvList->begin (); iter != m_tlvList->end ();
+       ++iter)
     {
       (*iter)->Serialize (i);
       i.Next ((*iter)->GetSerializedSize ());
@@ -281,19 +287,20 @@ VectorTlvValue::End () const
 }
 
 void
-VectorTlvValue::Add (const Tlv & val)
+VectorTlvValue::Add (const Tlv& val)
 {
   m_tlvList->push_back (val.Copy ());
 }
 
 // ==============================================================================
 SfVectorTlvValue::SfVectorTlvValue ()
-{}
+{
+}
 
-SfVectorTlvValue *
+SfVectorTlvValue*
 SfVectorTlvValue::Copy (void) const
 {
-  SfVectorTlvValue * tmp = new SfVectorTlvValue ();
+  SfVectorTlvValue* tmp = new SfVectorTlvValue ();
   for (std::vector<Tlv*>::const_iterator iter = Begin (); iter != End (); ++iter)
     {
       tmp->Add (Tlv ((*iter)->GetType (), (*iter)->GetLength (), *(*iter)->PeekValue ()));
@@ -328,165 +335,165 @@ SfVectorTlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLen)
         }
       switch (type)
         {
-          case SFID:
-            {
-              U32TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (SFID, 4, val));
-              break;
-            }
-          case CID:
-            {
-              U16TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (CID, 2, val));
-              break;
-            }
-          case Service_Class_Name:
-            NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
+        case SFID:
+          {
+            U32TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (SFID, 4, val));
             break;
-          case reserved1:
-            // NOTHING
+          }
+        case CID:
+          {
+            U16TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (CID, 2, val));
             break;
-          case QoS_Parameter_Set_Type:
-            {
-              U8TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (QoS_Parameter_Set_Type, 1, val));
-              break;
-            }
-          case Traffic_Priority:
-            {
-              U8TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Traffic_Priority, 1, val));
-              break;
-            }
-          case Maximum_Sustained_Traffic_Rate:
-            {
-              U32TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Maximum_Sustained_Traffic_Rate, 4, val));
-              break;
-            }
-          case Maximum_Traffic_Burst:
-            {
-              U32TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Maximum_Traffic_Burst, 4, val));
-              break;
-            }
-          case Minimum_Reserved_Traffic_Rate:
-            {
-              U32TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Minimum_Reserved_Traffic_Rate, 4, val));
-              break;
-            }
-          case Minimum_Tolerable_Traffic_Rate:
-            {
-              U32TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Minimum_Tolerable_Traffic_Rate, 4, val));
-              break;
-            }
-          case Service_Flow_Scheduling_Type:
-            {
-              U8TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Service_Flow_Scheduling_Type, 1, val));
-              break;
-            }
-          case Request_Transmission_Policy:
-            {
-              U32TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Request_Transmission_Policy, 4, val));
-              break;
-            }
-          case Tolerated_Jitter:
-            {
-              U32TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Tolerated_Jitter, 4, val));
-              break;
-            }
-          case Maximum_Latency:
-            {
-              U32TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Maximum_Latency, 4, val));
-              break;
-            }
-          case Fixed_length_versus_Variable_length_SDU_Indicator:
-            {
-              U8TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Fixed_length_versus_Variable_length_SDU_Indicator, 1, val));
-              break;
-            }
-          case SDU_Size:
-            {
-              U8TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (SDU_Size, 1, val));
-              break;
-            }
-          case Target_SAID:
-            {
-              U16TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Target_SAID, 2, val));
-              break;
-            }
-          case ARQ_Enable:
-            {
-              U8TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (ARQ_Enable, 1, val));
-              break;
-            }
-          case ARQ_WINDOW_SIZE:
-            {
-              U16TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (ARQ_WINDOW_SIZE, 2, val));
-              break;
-            }
-          case ARQ_RETRY_TIMEOUT_Transmitter_Delay:
+          }
+        case Service_Class_Name:
+          NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
+          break;
+        case reserved1:
+          // NOTHING
+          break;
+        case QoS_Parameter_Set_Type:
+          {
+            U8TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (QoS_Parameter_Set_Type, 1, val));
             break;
-          case ARQ_RETRY_TIMEOUT_Receiver_Delay:
+          }
+        case Traffic_Priority:
+          {
+            U8TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Traffic_Priority, 1, val));
             break;
-          case ARQ_BLOCK_LIFETIME:
+          }
+        case Maximum_Sustained_Traffic_Rate:
+          {
+            U32TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Maximum_Sustained_Traffic_Rate, 4, val));
             break;
-          case ARQ_SYNC_LOSS:
+          }
+        case Maximum_Traffic_Burst:
+          {
+            U32TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Maximum_Traffic_Burst, 4, val));
             break;
-          case ARQ_DELIVER_IN_ORDER:
+          }
+        case Minimum_Reserved_Traffic_Rate:
+          {
+            U32TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Minimum_Reserved_Traffic_Rate, 4, val));
             break;
-          case ARQ_PURGE_TIMEOUT:
+          }
+        case Minimum_Tolerable_Traffic_Rate:
+          {
+            U32TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Minimum_Tolerable_Traffic_Rate, 4, val));
             break;
-          case ARQ_BLOCK_SIZE:
+          }
+        case Service_Flow_Scheduling_Type:
+          {
+            U8TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Service_Flow_Scheduling_Type, 1, val));
             break;
-          case reserved2:
+          }
+        case Request_Transmission_Policy:
+          {
+            U32TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Request_Transmission_Policy, 4, val));
             break;
-          case CS_Specification:
-            {
-              U8TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (CS_Specification, 1, val));
-              break;
-            }
-          case IPV4_CS_Parameters:
-            {
-              CsParamVectorTlvValue val;
-              uint32_t size = val.Deserialize (i, length);
-              serializedSize += size;
-              Add (Tlv (IPV4_CS_Parameters, size, val));
-              break;
-            }
-          default:
-            NS_ASSERT_MSG (false, "Unknown tlv type.");
+          }
+        case Tolerated_Jitter:
+          {
+            U32TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Tolerated_Jitter, 4, val));
             break;
+          }
+        case Maximum_Latency:
+          {
+            U32TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Maximum_Latency, 4, val));
+            break;
+          }
+        case Fixed_length_versus_Variable_length_SDU_Indicator:
+          {
+            U8TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Fixed_length_versus_Variable_length_SDU_Indicator, 1, val));
+            break;
+          }
+        case SDU_Size:
+          {
+            U8TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (SDU_Size, 1, val));
+            break;
+          }
+        case Target_SAID:
+          {
+            U16TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Target_SAID, 2, val));
+            break;
+          }
+        case ARQ_Enable:
+          {
+            U8TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (ARQ_Enable, 1, val));
+            break;
+          }
+        case ARQ_WINDOW_SIZE:
+          {
+            U16TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (ARQ_WINDOW_SIZE, 2, val));
+            break;
+          }
+        case ARQ_RETRY_TIMEOUT_Transmitter_Delay:
+          break;
+        case ARQ_RETRY_TIMEOUT_Receiver_Delay:
+          break;
+        case ARQ_BLOCK_LIFETIME:
+          break;
+        case ARQ_SYNC_LOSS:
+          break;
+        case ARQ_DELIVER_IN_ORDER:
+          break;
+        case ARQ_PURGE_TIMEOUT:
+          break;
+        case ARQ_BLOCK_SIZE:
+          break;
+        case reserved2:
+          break;
+        case CS_Specification:
+          {
+            U8TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (CS_Specification, 1, val));
+            break;
+          }
+        case IPV4_CS_Parameters:
+          {
+            CsParamVectorTlvValue val;
+            uint32_t size = val.Deserialize (i, length);
+            serializedSize += size;
+            Add (Tlv (IPV4_CS_Parameters, size, val));
+            break;
+          }
+        default:
+          NS_ASSERT_MSG (false, "Unknown tlv type.");
+          break;
         }
       i.Next (length);
     }
@@ -506,17 +513,21 @@ U8TlvValue::U8TlvValue ()
 }
 
 U8TlvValue::~U8TlvValue ()
-{}
+{
+}
+
 uint32_t
 U8TlvValue::GetSerializedSize (void) const
 {
   return 1;
 }
+
 void
 U8TlvValue::Serialize (Buffer::Iterator i) const
 {
   i.WriteU8 (m_value);
 }
+
 uint32_t
 U8TlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLen)
 {
@@ -536,12 +547,13 @@ U8TlvValue::GetValue (void) const
   return m_value;
 }
 
-U8TlvValue *
+U8TlvValue*
 U8TlvValue::Copy (void) const
 {
-  U8TlvValue * tmp = new U8TlvValue (m_value);
+  U8TlvValue* tmp = new U8TlvValue (m_value);
   return tmp;
 }
+
 // ==============================================================================
 U16TlvValue::U16TlvValue (uint16_t value)
 {
@@ -554,18 +566,21 @@ U16TlvValue::U16TlvValue ()
 }
 
 U16TlvValue::~U16TlvValue (void)
-{}
+{
+}
 
 uint32_t
 U16TlvValue::GetSerializedSize (void) const
 {
   return 2;
 }
+
 void
 U16TlvValue::Serialize (Buffer::Iterator i) const
 {
   i.WriteHtonU16 (m_value);
 }
+
 uint32_t
 U16TlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLen)
 {
@@ -585,12 +600,13 @@ U16TlvValue::GetValue (void) const
   return m_value;
 }
 
-U16TlvValue *
+U16TlvValue*
 U16TlvValue::Copy (void) const
 {
-  U16TlvValue * tmp = new U16TlvValue (m_value);
+  U16TlvValue* tmp = new U16TlvValue (m_value);
   return tmp;
 }
+
 // ==============================================================================
 U32TlvValue::U32TlvValue (uint32_t value)
 {
@@ -603,17 +619,21 @@ U32TlvValue::U32TlvValue ()
 }
 
 U32TlvValue::~U32TlvValue (void)
-{}
+{
+}
 
-uint32_t U32TlvValue::GetSerializedSize (void) const
+uint32_t
+U32TlvValue::GetSerializedSize (void) const
 {
   return 4;
 }
+
 void
 U32TlvValue::Serialize (Buffer::Iterator i) const
 {
   i.WriteHtonU32 (m_value);
 }
+
 uint32_t
 U32TlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLen)
 {
@@ -626,18 +646,20 @@ U32TlvValue::Deserialize (Buffer::Iterator i)
   m_value = i.ReadNtohU32 ();
   return 4;
 }
+
 uint32_t
 U32TlvValue::GetValue (void) const
 {
   return m_value;
 }
 
-U32TlvValue *
+U32TlvValue*
 U32TlvValue::Copy (void) const
 {
-  U32TlvValue * tmp = new U32TlvValue (m_value);
+  U32TlvValue* tmp = new U32TlvValue (m_value);
   return tmp;
 }
+
 // ==============================================================================
 uint32_t
 CsParamVectorTlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLength)
@@ -668,20 +690,20 @@ CsParamVectorTlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLength)
         }
       switch (type)
         {
-          case Classifier_DSC_Action:
-            {
-              U8TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Classifier_DSC_Action, 1, val));
-              break;
-            }
-          case Packet_Classification_Rule:
-            {
-              ClassificationRuleVectorTlvValue val;
-              serializedSize += val.Deserialize (i, length);
-              Add (Tlv (Packet_Classification_Rule, val.GetSerializedSize (), val));
-              break;
-            }
+        case Classifier_DSC_Action:
+          {
+            U8TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Classifier_DSC_Action, 1, val));
+            break;
+          }
+        case Packet_Classification_Rule:
+          {
+            ClassificationRuleVectorTlvValue val;
+            serializedSize += val.Deserialize (i, length);
+            Add (Tlv (Packet_Classification_Rule, val.GetSerializedSize (), val));
+            break;
+          }
         }
       i.Next (length);
     }
@@ -689,27 +711,30 @@ CsParamVectorTlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLength)
 }
 
 CsParamVectorTlvValue::CsParamVectorTlvValue ()
-{}
+{
+}
 
-CsParamVectorTlvValue *
+CsParamVectorTlvValue*
 CsParamVectorTlvValue::Copy (void) const
 {
-  CsParamVectorTlvValue * tmp = new CsParamVectorTlvValue ();
+  CsParamVectorTlvValue* tmp = new CsParamVectorTlvValue ();
   for (std::vector<Tlv*>::const_iterator iter = Begin (); iter != End (); ++iter)
     {
       tmp->Add (Tlv ((*iter)->GetType (), (*iter)->GetLength (), *(*iter)->PeekValue ()));
     }
   return tmp;
 }
+
 // ==============================================================================
 
 ClassificationRuleVectorTlvValue::ClassificationRuleVectorTlvValue ()
-{}
+{
+}
 
-ClassificationRuleVectorTlvValue *
+ClassificationRuleVectorTlvValue*
 ClassificationRuleVectorTlvValue::Copy (void) const
 {
-  ClassificationRuleVectorTlvValue * tmp = new ClassificationRuleVectorTlvValue ();
+  ClassificationRuleVectorTlvValue* tmp = new ClassificationRuleVectorTlvValue ();
   for (std::vector<Tlv*>::const_iterator iter = Begin (); iter != End (); ++iter)
     {
       tmp->Add (Tlv ((*iter)->GetType (), (*iter)->GetLength (), *(*iter)->PeekValue ()));
@@ -746,62 +771,62 @@ ClassificationRuleVectorTlvValue::Deserialize (Buffer::Iterator i, uint64_t valu
         }
       switch (type)
         {
-          case Priority:
-            {
-              U8TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Priority, 1, val));
-              break;
-            }
-          case ToS:
-            {
-              TosTlvValue val;
-              serializedSize += val.Deserialize (i, length);
-              Add (Tlv (ToS, val.GetSerializedSize (), val));
-              break;
-            }
-          case Protocol:
-            {
-              ProtocolTlvValue val;
-              serializedSize += val.Deserialize (i, length);
-              Add (Tlv (Protocol, val.GetSerializedSize (), val));
-              break;
-            }
-          case IP_src:
-            {
-              Ipv4AddressTlvValue val;
-              serializedSize += val.Deserialize (i, length);
-              Add (Tlv (IP_src, val.GetSerializedSize (), val));
-              break;
-            }
-          case IP_dst:
-            {
-              Ipv4AddressTlvValue val;
-              serializedSize += val.Deserialize (i, length);
-              Add (Tlv (IP_dst, val.GetSerializedSize (), val));
-              break;
-            }
-          case Port_src:
-            {
-              PortRangeTlvValue val;
-              serializedSize += val.Deserialize (i, length);
-              Add (Tlv (Port_src, val.GetSerializedSize (), val));
-              break;
-            }
-          case Port_dst:
-            {
-              PortRangeTlvValue val;
-              serializedSize += val.Deserialize (i, length);
-              Add (Tlv (Port_dst, val.GetSerializedSize (), val));
-              break;
-            }
-          case Index:
-            {
-              U16TlvValue val;
-              serializedSize += val.Deserialize (i);
-              Add (Tlv (Index, 2, val));
-              break;
-            }
+        case Priority:
+          {
+            U8TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Priority, 1, val));
+            break;
+          }
+        case ToS:
+          {
+            TosTlvValue val;
+            serializedSize += val.Deserialize (i, length);
+            Add (Tlv (ToS, val.GetSerializedSize (), val));
+            break;
+          }
+        case Protocol:
+          {
+            ProtocolTlvValue val;
+            serializedSize += val.Deserialize (i, length);
+            Add (Tlv (Protocol, val.GetSerializedSize (), val));
+            break;
+          }
+        case IP_src:
+          {
+            Ipv4AddressTlvValue val;
+            serializedSize += val.Deserialize (i, length);
+            Add (Tlv (IP_src, val.GetSerializedSize (), val));
+            break;
+          }
+        case IP_dst:
+          {
+            Ipv4AddressTlvValue val;
+            serializedSize += val.Deserialize (i, length);
+            Add (Tlv (IP_dst, val.GetSerializedSize (), val));
+            break;
+          }
+        case Port_src:
+          {
+            PortRangeTlvValue val;
+            serializedSize += val.Deserialize (i, length);
+            Add (Tlv (Port_src, val.GetSerializedSize (), val));
+            break;
+          }
+        case Port_dst:
+          {
+            PortRangeTlvValue val;
+            serializedSize += val.Deserialize (i, length);
+            Add (Tlv (Port_dst, val.GetSerializedSize (), val));
+            break;
+          }
+        case Index:
+          {
+            U16TlvValue val;
+            serializedSize += val.Deserialize (i);
+            Add (Tlv (Index, 2, val));
+            break;
+          }
         }
       i.Next (length);
     }
@@ -815,20 +840,24 @@ TosTlvValue::TosTlvValue ()
   m_high = 0;
   m_mask = 0;
 }
+
 TosTlvValue::TosTlvValue (uint8_t low, uint8_t high, uint8_t mask)
 {
   m_low = low;
   m_high = high;
   m_mask = mask;
 }
+
 TosTlvValue::~TosTlvValue ()
-{}
+{
+}
 
 uint32_t
 TosTlvValue::GetSerializedSize (void) const
 {
   return 3;
 }
+
 void
 TosTlvValue::Serialize (Buffer::Iterator i) const
 {
@@ -836,6 +865,7 @@ TosTlvValue::Serialize (Buffer::Iterator i) const
   i.WriteU8 (m_high);
   i.WriteU8 (m_mask);
 }
+
 uint32_t
 TosTlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLength)
 {
@@ -844,23 +874,26 @@ TosTlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLength)
   m_mask = i.ReadU8 ();
   return 3;
 }
+
 uint8_t
 TosTlvValue::GetLow (void) const
 {
   return m_low;
 }
+
 uint8_t
 TosTlvValue::GetHigh (void) const
 {
   return m_high;
 }
+
 uint8_t
 TosTlvValue::GetMask (void) const
 {
   return m_mask;
 }
 
-TosTlvValue *
+TosTlvValue*
 TosTlvValue::Copy (void) const
 {
   return new TosTlvValue (m_low, m_high, m_mask);
@@ -871,6 +904,7 @@ PortRangeTlvValue::PortRangeTlvValue ()
 {
   m_portRange = new std::vector<struct PortRange>;
 }
+
 PortRangeTlvValue::~PortRangeTlvValue ()
 {
   m_portRange->clear ();
@@ -880,17 +914,21 @@ PortRangeTlvValue::~PortRangeTlvValue ()
 uint32_t
 PortRangeTlvValue::GetSerializedSize (void) const
 {
-  return m_portRange->size () * 4; // a port range is defined by 2 ports, each using 2 bytes
+  return m_portRange->size () * 4;  // a port range is defined by 2 ports, each using 2 bytes
 }
+
 void
 PortRangeTlvValue::Serialize (Buffer::Iterator i) const
 {
-  for (std::vector<struct PortRange>::const_iterator iter = m_portRange->begin (); iter != m_portRange->end (); ++iter)
+  for (std::vector<struct PortRange>::const_iterator iter = m_portRange->begin ();
+       iter != m_portRange->end ();
+       ++iter)
     {
       i.WriteHtonU16 ((*iter).PortLow);
       i.WriteHtonU16 ((*iter).PortHigh);
     }
 }
+
 uint32_t
 PortRangeTlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLength)
 {
@@ -904,6 +942,7 @@ PortRangeTlvValue::Deserialize (Buffer::Iterator i, uint64_t valueLength)
     }
   return len;
 }
+
 void
 PortRangeTlvValue::Add (uint16_t portLow, uint16_t portHigh)
 {
@@ -912,6 +951,7 @@ PortRangeTlvValue::Add (uint16_t portLow, uint16_t portHigh)
   tmp.PortHigh = portHigh;
   m_portRange->push_back (tmp);
 }
+
 PortRangeTlvValue::Iterator
 PortRangeTlvValue::Begin (void) const
 {
@@ -924,11 +964,13 @@ PortRangeTlvValue::End (void) const
   return m_portRange->end ();
 }
 
-PortRangeTlvValue *
+PortRangeTlvValue*
 PortRangeTlvValue::Copy (void) const
 {
-  PortRangeTlvValue * tmp = new PortRangeTlvValue ();
-  for (std::vector<struct PortRange>::const_iterator iter = m_portRange->begin (); iter != m_portRange->end (); ++iter)
+  PortRangeTlvValue* tmp = new PortRangeTlvValue ();
+  for (std::vector<struct PortRange>::const_iterator iter = m_portRange->begin ();
+       iter != m_portRange->end ();
+       ++iter)
     {
       tmp->Add ((*iter).PortLow, (*iter).PortHigh);
     }
@@ -941,6 +983,7 @@ ProtocolTlvValue::ProtocolTlvValue ()
 {
   m_protocol = new std::vector<uint8_t>;
 }
+
 ProtocolTlvValue::~ProtocolTlvValue ()
 {
   if (m_protocol != 0)
@@ -960,7 +1003,8 @@ ProtocolTlvValue::GetSerializedSize (void) const
 void
 ProtocolTlvValue::Serialize (Buffer::Iterator i) const
 {
-  for (std::vector<uint8_t>::const_iterator iter = m_protocol->begin (); iter != m_protocol->end (); ++iter)
+  for (std::vector<uint8_t>::const_iterator iter = m_protocol->begin (); iter != m_protocol->end ();
+       ++iter)
     {
       i.WriteU8 ((*iter));
     }
@@ -1000,7 +1044,8 @@ ProtocolTlvValue*
 ProtocolTlvValue::Copy (void) const
 {
   ProtocolTlvValue* tmp = new ProtocolTlvValue ();
-  for (std::vector<uint8_t>::const_iterator iter = m_protocol->begin (); iter != m_protocol->end (); ++iter)
+  for (std::vector<uint8_t>::const_iterator iter = m_protocol->begin (); iter != m_protocol->end ();
+       ++iter)
     {
       tmp->Add ((*iter));
     }
@@ -1027,13 +1072,15 @@ Ipv4AddressTlvValue::~Ipv4AddressTlvValue ()
 uint32_t
 Ipv4AddressTlvValue::GetSerializedSize (void) const
 {
-  return m_ipv4Addr->size () * 8; // IPv4 address and mask are 4 bytes each
+  return m_ipv4Addr->size () * 8;  // IPv4 address and mask are 4 bytes each
 }
 
 void
 Ipv4AddressTlvValue::Serialize (Buffer::Iterator i) const
 {
-  for (std::vector<struct ipv4Addr>::const_iterator iter = m_ipv4Addr->begin (); iter != m_ipv4Addr->end (); ++iter)
+  for (std::vector<struct ipv4Addr>::const_iterator iter = m_ipv4Addr->begin ();
+       iter != m_ipv4Addr->end ();
+       ++iter)
     {
       i.WriteHtonU32 ((*iter).Address.Get ());
       i.WriteHtonU32 ((*iter).Mask.Get ());
@@ -1075,15 +1122,17 @@ Ipv4AddressTlvValue::End () const
   return m_ipv4Addr->end ();
 }
 
-Ipv4AddressTlvValue *
+Ipv4AddressTlvValue*
 Ipv4AddressTlvValue::Copy (void) const
 {
-  Ipv4AddressTlvValue * tmp = new Ipv4AddressTlvValue ();
-  for (std::vector<struct ipv4Addr>::const_iterator iter = m_ipv4Addr->begin (); iter != m_ipv4Addr->end (); ++iter)
+  Ipv4AddressTlvValue* tmp = new Ipv4AddressTlvValue ();
+  for (std::vector<struct ipv4Addr>::const_iterator iter = m_ipv4Addr->begin ();
+       iter != m_ipv4Addr->end ();
+       ++iter)
     {
       tmp->Add ((*iter).Address, (*iter).Mask);
     }
   return tmp;
 }
 
-}
+}  // namespace ns3

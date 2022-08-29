@@ -21,13 +21,12 @@
 #ifndef IPV6_ROUTE_H
 #define IPV6_ROUTE_H
 
+#include "ns3/ipv6-address.h"
+#include "ns3/simple-ref-count.h"
+
 #include <list>
 #include <map>
 #include <ostream>
-
-#include "ns3/simple-ref-count.h"
-
-#include "ns3/ipv6-address.h"
 
 namespace ns3
 {
@@ -129,7 +128,7 @@ private:
  * \param route the Ipv6 route
  * \returns the reference to the output stream
  */
-std::ostream& operator<< (std::ostream& os, Ipv6Route const& route);
+std::ostream& operator<< (std::ostream& os, const Ipv6Route& route);
 
 /**
  * \ingroup ipv6Routing
@@ -236,9 +235,8 @@ private:
  * \param route the Ipv6 multicast route
  * \returns the reference to the output stream
  */
-std::ostream& operator<< (std::ostream& os, Ipv6MulticastRoute const& route);
+std::ostream& operator<< (std::ostream& os, const Ipv6MulticastRoute& route);
 
 } /* namespace ns3 */
 
 #endif /* IPV6_ROUTE_H */
-

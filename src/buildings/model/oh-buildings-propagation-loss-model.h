@@ -24,7 +24,8 @@
 
 #include <ns3/buildings-propagation-loss-model.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class OkumuraHataPropagationLossModel;
 
@@ -38,7 +39,6 @@ class OkumuraHataPropagationLossModel;
  */
 class OhBuildingsPropagationLossModel : public BuildingsPropagationLossModel
 {
-
 public:
   /**
    * \brief Get the type ID.
@@ -56,11 +56,9 @@ public:
   virtual double GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const;
 
 private:
-
-  Ptr<OkumuraHataPropagationLossModel> m_okumuraHata; //!< OkumuraHata Propagation Loss Model
-
+  Ptr<OkumuraHataPropagationLossModel> m_okumuraHata;  //!< OkumuraHata Propagation Loss Model
 };
 
-}
+}  // namespace ns3
 
 #endif /* OH_BUILDINGS_PROPAGATION_LOSS_MODEL_H_ */

@@ -23,7 +23,8 @@
 
 #include "ns3/node-container.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Give ns3::PacketSocket powers to ns3::Node.
@@ -57,6 +58,6 @@ public:
   void Install (NodeContainer c) const;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PACKET_SOCKET_HELPER_H */

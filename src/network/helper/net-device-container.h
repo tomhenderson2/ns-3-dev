@@ -20,11 +20,13 @@
 #ifndef NET_DEVICE_CONTAINER_H
 #define NET_DEVICE_CONTAINER_H
 
-#include <stdint.h>
-#include <vector>
 #include "ns3/net-device.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <vector>
+
+namespace ns3
+{
 
 /**
  * \brief holds a vector of ns3::NetDevice pointers
@@ -42,7 +44,7 @@ class NetDeviceContainer
 {
 public:
   /// NetDevice container iterator
-  typedef std::vector<Ptr<NetDevice> >::const_iterator Iterator;
+  typedef std::vector<Ptr<NetDevice>>::const_iterator Iterator;
 
   /**
    * Create an empty NetDeviceContainer.
@@ -83,7 +85,7 @@ public:
    * one may provide optionally provide arguments of Ptr<NetDevice> to these
    * constructors.
    */
-  NetDeviceContainer (const NetDeviceContainer &a, const NetDeviceContainer &b);
+  NetDeviceContainer (const NetDeviceContainer& a, const NetDeviceContainer& b);
 
   /**
    * \brief Get an iterator which refers to the first NetDevice in the
@@ -196,9 +198,9 @@ public:
   void Add (std::string deviceName);
 
 private:
-  std::vector<Ptr<NetDevice> > m_devices; //!< NetDevices smart pointers
+  std::vector<Ptr<NetDevice>> m_devices;  //!< NetDevices smart pointers
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* NET_DEVICE_CONTAINER_H */

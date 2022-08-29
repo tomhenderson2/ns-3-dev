@@ -21,34 +21,41 @@
 // should show about 395 packets; there is a ping outage from time
 // 123-127 due to the mobility.
 
-#include "ns3/test.h"
-#include "ns3/olsr-helper.h"
-#include "ns3/ipv4-list-routing-helper.h"
-#include "ns3/olsr-routing-protocol.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/log.h"
-#include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
+#include "bug780-test.h"
+
 #include "ns3/boolean.h"
+#include "ns3/double.h"
+#include "ns3/icmpv4.h"
+#include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-interface-container.h"
+#include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/log.h"
+#include "ns3/olsr-helper.h"
+#include "ns3/olsr-routing-protocol.h"
 #include "ns3/rng-seed-manager.h"
 #include "ns3/simple-net-device-helper.h"
 #include "ns3/simple-net-device.h"
-#include "ns3/icmpv4.h"
-#include "bug780-test.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
-namespace olsr {
+namespace ns3
+{
+namespace olsr
+{
 
-Bug780Test::Bug780Test () :
-  TestCase ("Test OLSR bug 780"),
-  m_time (Seconds (200.0)), m_seq (0), m_recvCount (0)
-{}
+Bug780Test::Bug780Test ()
+    : TestCase ("Test OLSR bug 780"),
+      m_time (Seconds (200.0)),
+      m_seq (0),
+      m_recvCount (0)
+{
+}
 
 Bug780Test::~Bug780Test ()
-{}
+{
+}
 
 void
 Bug780Test::DoRun ()
@@ -100,7 +107,7 @@ Bug780Test::CreateNodes (void)
 
   // 3. Setup ping
   m_socket = Socket::CreateSocket (c.Get (0), TypeId::LookupByName ("ns3::Ipv4RawSocketFactory"));
-  m_socket->SetAttribute ("Protocol", UintegerValue (1)); // icmp
+  m_socket->SetAttribute ("Protocol", UintegerValue (1));  // icmp
   m_socket->SetRecvCallback (MakeCallback (&Bug780Test::Receive, this));
   InetSocketAddress src = InetSocketAddress (Ipv4Address::GetAny (), 0);
   m_socket->Bind (src);
@@ -149,10 +156,10 @@ Bug780Test::Receive (Ptr<Socket> socket)
 
       NS_ASSERT (InetSocketAddress::IsMatchingType (from));
       InetSocketAddress realFrom = InetSocketAddress::ConvertFrom (from);
-      NS_ASSERT (realFrom.GetPort () == 1); // protocol should be icmp.
+      NS_ASSERT (realFrom.GetPort () == 1);  // protocol should be icmp.
       Ipv4Header ipv4;
       p->RemoveHeader (ipv4);
-      NS_ASSERT (ipv4.GetProtocol () == 1); // protocol should be icmp.
+      NS_ASSERT (ipv4.GetProtocol () == 1);  // protocol should be icmp.
       Icmpv4Header icmp;
       p->RemoveHeader (icmp);
       if (icmp.GetType () == Icmpv4Header::ICMPV4_ECHO_REPLY)
@@ -162,6 +169,5 @@ Bug780Test::Receive (Ptr<Socket> socket)
     }
 }
 
-} // namespace olsr
-} // namespace ns3
-
+}  // namespace olsr
+}  // namespace ns3

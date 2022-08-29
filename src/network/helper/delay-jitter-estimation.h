@@ -23,7 +23,8 @@
 #include "ns3/nstime.h"
 #include "ns3/packet.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup stats
@@ -74,10 +75,10 @@ public:
   uint64_t GetLastJitter (void) const;
 
 private:
-  Time m_jitter;       //!< Jitter estimation
-  Time m_transit;      //!< Relative transit time for the previous packet
+  Time m_jitter;  //!< Jitter estimation
+  Time m_transit;  //!< Relative transit time for the previous packet
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* DELAY_JITTER_ESTIMATION_H */

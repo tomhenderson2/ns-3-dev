@@ -23,7 +23,8 @@
 
 #include "ns3/wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -57,7 +58,7 @@ public:
   uint16_t GetSerializedSize () const;
 
 private:
-  //TODO: add fields
+  // TODO: add fields
 
   /// This is used to decide if this element should be added to the frame or not
   uint8_t m_ehtSupported;
@@ -69,8 +70,8 @@ private:
  * \param ehtCapabilities the EHT capabilities
  * \returns the output stream
  */
-std::ostream &operator << (std::ostream &os, const EhtCapabilities &ehtCapabilities);
+std::ostream& operator<< (std::ostream& os, const EhtCapabilities& ehtCapabilities);
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* HE_CAPABILITY_H */

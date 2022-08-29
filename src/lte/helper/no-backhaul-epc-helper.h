@@ -24,7 +24,8 @@
 
 #include "ns3/epc-helper.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class EpcSgwApplication;
 class EpcPgwApplication;
@@ -66,11 +67,16 @@ public:
   virtual void DoDispose ();
 
   // inherited from EpcHelper
-  virtual void AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds);
+  virtual void
+  AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds);
   virtual void AddUe (Ptr<NetDevice> ueLteDevice, uint64_t imsi);
   virtual void AddX2Interface (Ptr<Node> enbNode1, Ptr<Node> enbNode2);
-  virtual void AddS1Interface (Ptr<Node> enb, Ipv4Address enbAddress, Ipv4Address sgwAddress, std::vector<uint16_t> cellIds);
-  virtual uint8_t ActivateEpsBearer (Ptr<NetDevice> ueLteDevice, uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer);
+  virtual void AddS1Interface (Ptr<Node> enb,
+                               Ipv4Address enbAddress,
+                               Ipv4Address sgwAddress,
+                               std::vector<uint16_t> cellIds);
+  virtual uint8_t
+  ActivateEpsBearer (Ptr<NetDevice> ueLteDevice, uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer);
   virtual Ptr<Node> GetSgwNode () const;
   virtual Ptr<Node> GetPgwNode () const;
   virtual Ipv4InterfaceContainer AssignUeIpv4Address (NetDeviceContainer ueDevices);
@@ -89,10 +95,12 @@ protected:
    * \param enb2LteDev LTE device of ENB2
    * \param enb2X2Address Address for ENB2
    */
-  virtual void DoAddX2Interface (const Ptr<EpcX2> &enb1X2, const Ptr<NetDevice> &enb1LteDev,
-                                 const Ipv4Address &enb1X2Address,
-                                 const Ptr<EpcX2> &enb2X2, const Ptr<NetDevice> &enb2LteDev,
-                                 const Ipv4Address &enb2X2Address) const;
+  virtual void DoAddX2Interface (const Ptr<EpcX2>& enb1X2,
+                                 const Ptr<NetDevice>& enb1LteDev,
+                                 const Ipv4Address& enb1X2Address,
+                                 const Ptr<EpcX2>& enb2X2,
+                                 const Ptr<NetDevice>& enb2LteDev,
+                                 const Ipv4Address& enb2X2Address) const;
 
   /**
    * \brief DoActivateEpsBearerForUe: Schedule ActivateEpsBearer on the UE
@@ -100,12 +108,11 @@ protected:
    * \param tft TFT
    * \param bearer Bearer
    */
-  virtual void DoActivateEpsBearerForUe (const Ptr<NetDevice> &ueDevice,
-                                         const Ptr<EpcTft> &tft,
-                                         const EpsBearer &bearer) const;
+  virtual void DoActivateEpsBearerForUe (const Ptr<NetDevice>& ueDevice,
+                                         const Ptr<EpcTft>& tft,
+                                         const EpsBearer& bearer) const;
 
 private:
-
   /**
    * helper to assign IPv4 addresses to UE devices as well as to the TUN device of the SGW/PGW
    */
@@ -168,7 +175,7 @@ private:
   /**
    * The delay to be used for the next S11 link to be created
    */
-  Time     m_s11LinkDelay;
+  Time m_s11LinkDelay;
 
   /**
    * The MTU of the next S11 link to be created
@@ -197,7 +204,7 @@ private:
   /**
    * The delay to be used for the next S5 link to be created
    */
-  Time     m_s5LinkDelay;
+  Time m_s5LinkDelay;
 
   /**
    * The MTU of the next S5 link to be created
@@ -207,7 +214,7 @@ private:
   /**
    * Map storing for each IMSI the corresponding eNB NetDevice
    */
-  std::map<uint64_t, Ptr<NetDevice> > m_imsiEnbDeviceMap;
+  std::map<uint64_t, Ptr<NetDevice>> m_imsiEnbDeviceMap;
 
   /**
    * helper to assign addresses to X2 NetDevices
@@ -222,7 +229,7 @@ private:
   /**
    * The delay to be used for the next X2 link to be created
    */
-  Time     m_x2LinkDelay;
+  Time m_x2LinkDelay;
 
   /**
    * The MTU of the next X2 link to be created. Note that,
@@ -233,15 +240,14 @@ private:
   /**
    * Enable PCAP generation for X2 link
    */
-  bool        m_x2LinkEnablePcap;
+  bool m_x2LinkEnablePcap;
 
   /**
    * Prefix for the PCAP file for the X2 link
    */
   std::string m_x2LinkPcapPrefix;
-
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // NO_BACKHAUL_EPC_HELPER_H
+#endif  // NO_BACKHAUL_EPC_HELPER_H

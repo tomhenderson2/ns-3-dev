@@ -30,7 +30,8 @@
 
 #include "tcp-congestion-ops.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class TcpSocketState;
 
@@ -136,17 +137,16 @@ public:
    *
    * \return the slow start threshold value
    */
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
   virtual Ptr<TcpCongestionOps> Fork ();
 
   /**
-    * \brief Reset Illinois parameters to default values upon a loss
-    *
-    * \param tcb internal congestion state
-    * \param newState new congestion state to which the TCP is going to switch
-    */
+   * \brief Reset Illinois parameters to default values upon a loss
+   *
+   * \param tcb internal congestion state
+   * \param newState new congestion state to which the TCP is going to switch
+   */
   virtual void CongestionStateSet (Ptr<TcpSocketState> tcb,
                                    const TcpSocketState::TcpCongState_t newState);
 
@@ -166,11 +166,9 @@ public:
    * \param segmentsAcked count of segments ACKed
    * \param rtt last RTT
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                          const Time& rtt);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
 protected:
-
 private:
   /**
    * \brief Recalculate alpha and beta every RTT
@@ -225,30 +223,29 @@ private:
    *
    * \param nextTxSequence Next sequence to transmit
    */
-  void Reset (const SequenceNumber32 &nextTxSequence);
+  void Reset (const SequenceNumber32& nextTxSequence);
 
 private:
-  Time m_sumRtt;             //!< Sum of all RTT measurements during last RTT
-  uint32_t m_cntRtt;         //!< Number of RTT measurements during last RTT
-  Time m_baseRtt;            //!< Minimum of all RTT measurements
-  Time m_maxRtt;             //!< Maximum of all RTT measurements
-  SequenceNumber32 m_endSeq; //!< Right edge of current RTT
-  bool m_rttAbove;           //!< True when da > d1
-  uint8_t m_rttLow;          //!< Number of RTTs da has stayed below d1
-  double m_alphaMin;         //!< Minimum alpha threshold
-  double m_alphaMax;         //!< Maximum alpha threshold
-  double m_alphaBase;        //!< Base value of alpha for standard AIMD
-  double m_alpha;            //!< Additive increase factor
-  double m_betaMin;          //!< Minimum beta threshold
-  double m_betaMax;          //!< Maximum beta threshold
-  double m_betaBase;         //!< Base value of beta for standard AIMD
-  double m_beta;             //!< Multiplicative decrease factor
-  uint32_t m_winThresh;      //!< Window threshold for adaptive sizing
-  uint32_t m_theta;          //!< Number of RTTs required before setting alpha to its max
-  uint32_t m_ackCnt;         //!< Number of received ACK
-
+  Time m_sumRtt;  //!< Sum of all RTT measurements during last RTT
+  uint32_t m_cntRtt;  //!< Number of RTT measurements during last RTT
+  Time m_baseRtt;  //!< Minimum of all RTT measurements
+  Time m_maxRtt;  //!< Maximum of all RTT measurements
+  SequenceNumber32 m_endSeq;  //!< Right edge of current RTT
+  bool m_rttAbove;  //!< True when da > d1
+  uint8_t m_rttLow;  //!< Number of RTTs da has stayed below d1
+  double m_alphaMin;  //!< Minimum alpha threshold
+  double m_alphaMax;  //!< Maximum alpha threshold
+  double m_alphaBase;  //!< Base value of alpha for standard AIMD
+  double m_alpha;  //!< Additive increase factor
+  double m_betaMin;  //!< Minimum beta threshold
+  double m_betaMax;  //!< Maximum beta threshold
+  double m_betaBase;  //!< Base value of beta for standard AIMD
+  double m_beta;  //!< Multiplicative decrease factor
+  uint32_t m_winThresh;  //!< Window threshold for adaptive sizing
+  uint32_t m_theta;  //!< Number of RTTs required before setting alpha to its max
+  uint32_t m_ackCnt;  //!< Number of received ACK
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // TCPILLINOIS_H
+#endif  // TCPILLINOIS_H

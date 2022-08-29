@@ -18,12 +18,14 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/boolean.h"
-#include "ns3/uinteger.h"
 #include "ht-configuration.h"
 
-namespace ns3 {
+#include "ns3/boolean.h"
+#include "ns3/log.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("HtConfiguration");
 
@@ -42,29 +44,29 @@ HtConfiguration::~HtConfiguration ()
 TypeId
 HtConfiguration::GetTypeId (void)
 {
-  static ns3::TypeId tid = ns3::TypeId ("ns3::HtConfiguration")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<HtConfiguration> ()
-    .AddAttribute ("ShortGuardIntervalSupported",
-                   "Whether or not short guard interval is supported.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&HtConfiguration::GetShortGuardIntervalSupported,
-                                        &HtConfiguration::SetShortGuardIntervalSupported),
-                   MakeBooleanChecker ())
-    .AddAttribute ("LdpcSupported",
-                   "Whether or not LDPC coding is supported.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&HtConfiguration::GetLdpcSupported,
-                                        &HtConfiguration::SetLdpcSupported),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Support40MHzOperation",
-                   "Whether or not 40 MHz operation is to be supported.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&HtConfiguration::Get40MHzOperationSupported,
-                                        &HtConfiguration::Set40MHzOperationSupported),
-                   MakeBooleanChecker ())
-  ;
+  static ns3::TypeId tid
+      = ns3::TypeId ("ns3::HtConfiguration")
+            .SetParent<Object> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<HtConfiguration> ()
+            .AddAttribute ("ShortGuardIntervalSupported",
+                           "Whether or not short guard interval is supported.",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&HtConfiguration::GetShortGuardIntervalSupported,
+                                                &HtConfiguration::SetShortGuardIntervalSupported),
+                           MakeBooleanChecker ())
+            .AddAttribute ("LdpcSupported",
+                           "Whether or not LDPC coding is supported.",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&HtConfiguration::GetLdpcSupported,
+                                                &HtConfiguration::SetLdpcSupported),
+                           MakeBooleanChecker ())
+            .AddAttribute ("Support40MHzOperation",
+                           "Whether or not 40 MHz operation is to be supported.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&HtConfiguration::Get40MHzOperationSupported,
+                                                &HtConfiguration::Set40MHzOperationSupported),
+                           MakeBooleanChecker ());
   return tid;
 }
 
@@ -107,4 +109,4 @@ HtConfiguration::Get40MHzOperationSupported (void) const
   return m_40MHzSupported;
 }
 
-} //namespace ns3
+}  // namespace ns3

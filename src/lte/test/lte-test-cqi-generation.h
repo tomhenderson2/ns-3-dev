@@ -61,8 +61,10 @@ public:
    * \param dlMcs DL MCS
    * \param ulMcs UL MCS
    */
-  LteCqiGenerationTestCase (std::string name, bool usePdcchForCqiGeneration,
-                            uint16_t dlMcs, uint16_t ulMcs);
+  LteCqiGenerationTestCase (std::string name,
+                            bool usePdcchForCqiGeneration,
+                            uint16_t dlMcs,
+                            uint16_t ulMcs);
   virtual ~LteCqiGenerationTestCase ();
 
   /**
@@ -79,16 +81,15 @@ public:
    * \param mcs the MCS
    * \param sizeTb size
    */
-  void UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti,
-                     uint8_t mcs, uint16_t sizeTb);
+  void
+  UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti, uint8_t mcs, uint16_t sizeTb);
 
 private:
   virtual void DoRun (void);
 
-  bool m_usePdschForCqiGeneration; ///< use PDCCH for CQI generation
-  uint16_t m_dlMcs; ///< the DL MCS
-  uint16_t m_ulMcs; ///< the UL MCS
-
+  bool m_usePdschForCqiGeneration;  ///< use PDCCH for CQI generation
+  uint16_t m_dlMcs;  ///< the DL MCS
+  uint16_t m_ulMcs;  ///< the UL MCS
 };
 
 /**
@@ -111,8 +112,8 @@ public:
    * \param dlMcs DL MCS
    * \param ulMcs UL MCS
    */
-  LteCqiGenerationDlPowerControlTestCase (std::string name, uint8_t cell0Pa, uint8_t cell1Pa,
-                                          uint16_t dlMcs, uint16_t ulMcs);
+  LteCqiGenerationDlPowerControlTestCase (
+      std::string name, uint8_t cell0Pa, uint8_t cell1Pa, uint16_t dlMcs, uint16_t ulMcs);
   virtual ~LteCqiGenerationDlPowerControlTestCase ();
 
   /**
@@ -129,18 +130,17 @@ public:
    * \param mcs the MCS
    * \param sizeTb size
    */
-  void UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti,
-                     uint8_t mcs, uint16_t sizeTb);
+  void
+  UlScheduling (uint32_t frameNo, uint32_t subframeNo, uint16_t rnti, uint8_t mcs, uint16_t sizeTb);
 
 private:
   virtual void DoRun (void);
 
-  uint8_t m_cell0Pa; ///< cell #0 PA
-  uint8_t m_cell1Pa; ///< cell #1 PA
+  uint8_t m_cell0Pa;  ///< cell #0 PA
+  uint8_t m_cell1Pa;  ///< cell #1 PA
 
-  uint16_t m_dlMcs; ///< the DL MCS
-  uint16_t m_ulMcs; ///< the UL MCS
-
+  uint16_t m_dlMcs;  ///< the DL MCS
+  uint16_t m_ulMcs;  ///< the UL MCS
 };
 
 #endif /* LTE_TEST_CQI_GENERATION_H */

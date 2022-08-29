@@ -17,11 +17,11 @@
  *
  */
 
-#include "ns3/test.h"
 #include "ns3/log.h"
+#include "ns3/tcp-bic.h"
 #include "ns3/tcp-congestion-ops.h"
 #include "ns3/tcp-socket-base.h"
-#include "ns3/tcp-bic.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -50,7 +50,7 @@ public:
                        uint32_t ssThresh,
                        uint32_t segmentsAcked,
                        uint32_t lastMaxCwnd,
-                       const std::string &name);
+                       const std::string& name);
 
 private:
   virtual void DoRun (void);
@@ -67,11 +67,11 @@ private:
    */
   void ExecuteTest (void);
 
-  uint32_t m_cWnd;        //!< Congestion window.
-  uint32_t m_segmentSize; //!< Segment size.
-  uint32_t m_ssThresh;    //!< Slow Start Threshold.
-  uint32_t m_segmentsAcked; //!< Number of segments acked.
-  uint32_t m_lastMaxCwnd;   //!< Last max Cwnd.
+  uint32_t m_cWnd;  //!< Congestion window.
+  uint32_t m_segmentSize;  //!< Segment size.
+  uint32_t m_ssThresh;  //!< Slow Start Threshold.
+  uint32_t m_segmentsAcked;  //!< Number of segments acked.
+  uint32_t m_lastMaxCwnd;  //!< Last max Cwnd.
   Ptr<TcpSocketState> m_state;  //!< TCP socket state.
 };
 
@@ -80,14 +80,15 @@ TcpBicIncrementTest::TcpBicIncrementTest (uint32_t cWnd,
                                           uint32_t ssThresh,
                                           uint32_t segmentsAcked,
                                           uint32_t lastMaxCwnd,
-                                          const std::string &name)
-  : TestCase (name),
-    m_cWnd (cWnd),
-    m_segmentSize (segmentSize),
-    m_ssThresh (ssThresh),
-    m_segmentsAcked (segmentsAcked),
-    m_lastMaxCwnd (lastMaxCwnd)
-{}
+                                          const std::string& name)
+    : TestCase (name),
+      m_cWnd (cWnd),
+      m_segmentSize (segmentSize),
+      m_ssThresh (ssThresh),
+      m_segmentsAcked (segmentsAcked),
+      m_lastMaxCwnd (lastMaxCwnd)
+{
+}
 
 void
 TcpBicIncrementTest::DoRun ()
@@ -112,15 +113,16 @@ TcpBicIncrementTest::ExecuteTest ()
 
   if (m_segmentsAcked > ackCnt)
     {
-      NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), segCwnd * m_segmentSize + m_segmentSize,
+      NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (),
+                             segCwnd * m_segmentSize + m_segmentSize,
                              "Bic has not increment cWnd");
       /*  NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), 27000,
                                "Bic has not increment cWnd");*/
     }
   else
     {
-      NS_TEST_ASSERT_MSG_EQ (m_state->m_cWnd.Get (), segCwnd * m_segmentSize,
-                             "Bic has modified cWnd");
+      NS_TEST_ASSERT_MSG_EQ (
+          m_state->m_cWnd.Get (), segCwnd * m_segmentSize, "Bic has modified cWnd");
     }
 }
 
@@ -128,7 +130,7 @@ uint32_t
 TcpBicIncrementTest::Update (Ptr<TcpSocketState> tcb)
 {
   uint32_t segCwnd = tcb->m_cWnd / tcb->m_segmentSize;
-  Ptr<TcpBic> cong = CreateObject <TcpBic> ();
+  Ptr<TcpBic> cong = CreateObject<TcpBic> ();
   cong->m_lastMaxCwnd = m_lastMaxCwnd;
   UintegerValue lowWindow, bsCoeff, wMax;
   UintegerValue smoothPart;
@@ -151,7 +153,7 @@ TcpBicIncrementTest::Update (Ptr<TcpSocketState> tcb)
       double midPt = (m_lastMaxCwnd - segCwnd) / bsCoeff.Get ();
       if (midPt > wMax.Get ())
         {
-          //Linear increase
+          // Linear increase
           ackCnt = segCwnd / wMax.Get ();
         }
       else if (midPt <= 1)
@@ -160,7 +162,7 @@ TcpBicIncrementTest::Update (Ptr<TcpSocketState> tcb)
         }
       else
         {
-          //Binary search increase
+          // Binary search increase
           ackCnt = segCwnd / midPt;
         }
     }
@@ -180,11 +182,9 @@ TcpBicIncrementTest::Update (Ptr<TcpSocketState> tcb)
         {
           /* linear increase */
           ackCnt = segCwnd / wMax.Get ();
-
         }
     }
   return ackCnt;
-
 }
 
 /**
@@ -208,7 +208,7 @@ public:
                        uint32_t segmentSize,
                        BooleanValue fastConvergence,
                        uint32_t lastMaxCwnd,
-                       const std::string &name);
+                       const std::string& name);
 
 private:
   virtual void DoRun (void);
@@ -218,10 +218,10 @@ private:
    */
   void ExecuteTest (void);
 
-  uint32_t m_cWnd;        //!< Congestion window.
-  uint32_t m_segmentSize; //!< Segment size.
-  BooleanValue m_fastConvergence;   //!< Fast convergence.
-  uint32_t m_lastMaxCwnd;   //!< Last max Cwnd.
+  uint32_t m_cWnd;  //!< Congestion window.
+  uint32_t m_segmentSize;  //!< Segment size.
+  BooleanValue m_fastConvergence;  //!< Fast convergence.
+  uint32_t m_lastMaxCwnd;  //!< Last max Cwnd.
   Ptr<TcpSocketState> m_state;  //!< TCP socket state.
 };
 
@@ -229,13 +229,14 @@ TcpBicDecrementTest::TcpBicDecrementTest (uint32_t cWnd,
                                           uint32_t segmentSize,
                                           BooleanValue fastConvergence,
                                           uint32_t lastMaxCwnd,
-                                          const std::string &name)
-  : TestCase (name),
-    m_cWnd (cWnd),
-    m_segmentSize (segmentSize),
-    m_fastConvergence (fastConvergence),
-    m_lastMaxCwnd (lastMaxCwnd)
-{}
+                                          const std::string& name)
+    : TestCase (name),
+      m_cWnd (cWnd),
+      m_segmentSize (segmentSize),
+      m_fastConvergence (fastConvergence),
+      m_lastMaxCwnd (lastMaxCwnd)
+{
+}
 
 void
 TcpBicDecrementTest::DoRun ()
@@ -253,7 +254,7 @@ TcpBicDecrementTest::DoRun ()
 void
 TcpBicDecrementTest::ExecuteTest ()
 {
-  Ptr<TcpBic> cong = CreateObject <TcpBic> ();
+  Ptr<TcpBic> cong = CreateObject<TcpBic> ();
   cong->m_lastMaxCwnd = m_lastMaxCwnd;
   cong->SetAttribute ("FastConvergence", m_fastConvergence);
 
@@ -271,31 +272,30 @@ TcpBicDecrementTest::ExecuteTest ()
   if (segCwnd < m_lastMaxCwnd && m_fastConvergence.Get ())
     {
       lastMaxCwnd = beta.Get () * segCwnd;
-      NS_TEST_ASSERT_MSG_EQ (retLastMaxCwnd, lastMaxCwnd,
-                             "Bic has not updated lastMaxCwnd during fast convergence");
+      NS_TEST_ASSERT_MSG_EQ (
+          retLastMaxCwnd, lastMaxCwnd, "Bic has not updated lastMaxCwnd during fast convergence");
     }
   else
     {
       lastMaxCwnd = segCwnd;
-      NS_TEST_ASSERT_MSG_EQ (retLastMaxCwnd, lastMaxCwnd,
+      NS_TEST_ASSERT_MSG_EQ (retLastMaxCwnd,
+                             lastMaxCwnd,
                              "Bic has not reset lastMaxCwnd to current cwnd (in segments)");
     }
 
-
   if (segCwnd < lowWindow.Get ())
     {
-      ssThresh = std::max (2 * m_segmentSize,  m_cWnd / 2);
-      NS_TEST_ASSERT_MSG_EQ (retSsThresh, ssThresh,
-                             "Bic has not updated ssThresh when cWnd less than lowWindow");
+      ssThresh = std::max (2 * m_segmentSize, m_cWnd / 2);
+      NS_TEST_ASSERT_MSG_EQ (
+          retSsThresh, ssThresh, "Bic has not updated ssThresh when cWnd less than lowWindow");
     }
   else
     {
       ssThresh = std::max (segCwnd * beta.Get (), 2.0) * m_segmentSize;
-      NS_TEST_ASSERT_MSG_EQ (retSsThresh, ssThresh,
-                             "Bic has not updated ssThresh when cWnd greater than lowWindow");
+      NS_TEST_ASSERT_MSG_EQ (
+          retSsThresh, ssThresh, "Bic has not updated ssThresh when cWnd greater than lowWindow");
     }
 }
-
 
 /**
  * \ingroup internet-test
@@ -306,43 +306,87 @@ TcpBicDecrementTest::ExecuteTest ()
 class TcpBicTestSuite : public TestSuite
 {
 public:
-  TcpBicTestSuite () : TestSuite ("tcp-bic-test", UNIT)
+  TcpBicTestSuite ()
+      : TestSuite ("tcp-bic-test", UNIT)
   {
-    AddTestCase (new TcpBicIncrementTest (10 * 536, 536, 9 * 536, 11, 0,
-                                          "Bic increment test: under lowCwnd & enough ACKs received"),
+    AddTestCase (
+        new TcpBicIncrementTest (10 * 536,
+                                 536,
+                                 9 * 536,
+                                 11,
+                                 0,
+                                 "Bic increment test: under lowCwnd & enough ACKs received"),
+        TestCase::QUICK);
+    AddTestCase (
+        new TcpBicIncrementTest (10 * 536,
+                                 536,
+                                 9 * 536,
+                                 8,
+                                 0,
+                                 "Bic increment test: under lowCwnd but not enough ACKs received"),
+        TestCase::QUICK);
+    AddTestCase (
+        new TcpBicIncrementTest (18 * 1446,
+                                 1446,
+                                 15 * 1446,
+                                 5,
+                                 90,
+                                 "Bic increment test: linear increase when distance exceeds S_max"),
+        TestCase::QUICK);
+    AddTestCase (
+        new TcpBicIncrementTest (18 * 1446,
+                                 1446,
+                                 15 * 1446,
+                                 24,
+                                 20,
+                                 "Bic increment test: binary search increase with smooth part"),
+        TestCase::QUICK);
+    AddTestCase (new TcpBicIncrementTest (
+                     19 * 1, 1, 17 * 1, 2, 83, "Bic increment test: binary search increase"),
                  TestCase::QUICK);
-    AddTestCase (new TcpBicIncrementTest (10 * 536, 536, 9 * 536, 8, 0,
-                                          "Bic increment test: under lowCwnd but not enough ACKs received"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpBicIncrementTest (18 * 1446, 1446, 15 * 1446, 5, 90,
-                                          "Bic increment test: linear increase when distance exceeds S_max"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpBicIncrementTest (18 * 1446, 1446, 15 * 1446, 24, 20,
-                                          "Bic increment test: binary search increase with smooth part"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpBicIncrementTest (19 * 1, 1, 17 * 1, 2, 83,
-                                          "Bic increment test: binary search increase"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpBicIncrementTest (15 * 536, 536, 9 * 536, 19, 13,
-                                          "Bic increment test: slow start AMD linear increase"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpBicIncrementTest (22 * 1000, 1000, 9 * 1000, 9, 16,
-                                          "Bic increment test: slow start but not enough ACKs received"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpBicIncrementTest (65 * 1000, 1000, 9 * 1000, 2, 16,
-                                          "Bic increment test: linear incrase but not enough ACKs received"),
-                 TestCase::QUICK);
+    AddTestCase (
+        new TcpBicIncrementTest (
+            15 * 536, 536, 9 * 536, 19, 13, "Bic increment test: slow start AMD linear increase"),
+        TestCase::QUICK);
+    AddTestCase (
+        new TcpBicIncrementTest (22 * 1000,
+                                 1000,
+                                 9 * 1000,
+                                 9,
+                                 16,
+                                 "Bic increment test: slow start but not enough ACKs received"),
+        TestCase::QUICK);
+    AddTestCase (
+        new TcpBicIncrementTest (65 * 1000,
+                                 1000,
+                                 9 * 1000,
+                                 2,
+                                 16,
+                                 "Bic increment test: linear incrase but not enough ACKs received"),
+        TestCase::QUICK);
 
-    AddTestCase (new TcpBicDecrementTest (5 * 1446, 1446, true, 10,
-                                          "Bic decrement test: fast convergence & cwnd less than lowWindow"),
+    AddTestCase (
+        new TcpBicDecrementTest (5 * 1446,
+                                 1446,
+                                 true,
+                                 10,
+                                 "Bic decrement test: fast convergence & cwnd less than lowWindow"),
+        TestCase::QUICK);
+    AddTestCase (new TcpBicDecrementTest (
+                     5 * 1446,
+                     1446,
+                     false,
+                     10,
+                     "Bic decrement test: not in fast convergence & cwnd less than lowWindow"),
                  TestCase::QUICK);
-    AddTestCase (new TcpBicDecrementTest (5 * 1446, 1446, false, 10,
-                                          "Bic decrement test: not in fast convergence & cwnd less than lowWindow"),
-                 TestCase::QUICK);
-    AddTestCase (new TcpBicDecrementTest (15 * 1446, 1446, false, 10,
-                                          "Bic decrement test: not in fast convergence & cwnd greater than lowWindow"),
+    AddTestCase (new TcpBicDecrementTest (
+                     15 * 1446,
+                     1446,
+                     false,
+                     10,
+                     "Bic decrement test: not in fast convergence & cwnd greater than lowWindow"),
                  TestCase::QUICK);
   }
 };
 
-static TcpBicTestSuite g_tcpBicTest; //!< Static variable for test initialization
+static TcpBicTestSuite g_tcpBicTest;  //!< Static variable for test initialization

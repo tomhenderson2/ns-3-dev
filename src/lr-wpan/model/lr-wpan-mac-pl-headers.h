@@ -21,15 +21,14 @@
 #ifndef LR_WPAN_MAC_PL_HEADERS_H
 #define LR_WPAN_MAC_PL_HEADERS_H
 
+#include "lr-wpan-fields.h"
+
 #include <ns3/header.h>
 #include <ns3/mac16-address.h>
 #include <ns3/mac64-address.h>
-#include "lr-wpan-fields.h"
 
-
-namespace ns3 {
-
-
+namespace ns3
+{
 
 /**
  * \ingroup lr-wpan
@@ -38,7 +37,6 @@ namespace ns3 {
  */
 class BeaconPayloadHeader : public Header
 {
-
 public:
   BeaconPayloadHeader ();
   /**
@@ -50,12 +48,12 @@ public:
   uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   /**
    * Set the superframe specification field to the beacon payload header.
    * \param sfrmField The superframe specification field
    */
-  void SetSuperframeSpecField (SuperframeField  sfrmField);
+  void SetSuperframeSpecField (SuperframeField sfrmField);
   /**
    * Set the superframe Guaranteed Time Slot (GTS) fields to the beacon payload header.
    * \param gtsFields The GTS fields.
@@ -95,9 +93,7 @@ private:
    * Pending Address Fields
    */
   PendingAddrFields m_pndAddrFields;
-
 };
-
 
 /**
  * \ingroup lr-wpan
@@ -106,7 +102,6 @@ private:
  */
 class CommandPayloadHeader : public Header
 {
-
 public:
   /**
    *  The MAC command frames.
@@ -114,26 +109,27 @@ public:
    */
   enum MacCommand
   {
-    ASSOCIATION_REQ      = 0x01,        //!< Association request (RFD true: Tx)
-    ASSOCIATION_RESP     = 0x02,        //!< Association response (RFD true: Rx)
-    DISASSOCIATION_NOTIF = 0x03,        //!< Disassociation notification (RFD true: TX, Rx)
-    DATA_REQ             = 0x04,        //!< Data Request (RFD true: Tx)
-    PANID_CONFLICT       = 0x05,        //!< Pan ID conflict notification (RFD true: Tx)
-    ORPHAN_NOTIF         = 0x06,        //!< Orphan Notification (RFD true: Tx)
-    BEACON_REQ           = 0x07,        //!< Beacon Request (RFD true: none )
-    COOR_REALIGN         = 0x08,        //!< Coordinator Realignment (RFD true: Rx)
-    GTS_REQ              = 0x09,        //!< GTS Request (RFD true: none)
-    CMD_RESERVED         = 0xff         //!< Reserved
+    ASSOCIATION_REQ = 0x01,  //!< Association request (RFD true: Tx)
+    ASSOCIATION_RESP = 0x02,  //!< Association response (RFD true: Rx)
+    DISASSOCIATION_NOTIF = 0x03,  //!< Disassociation notification (RFD true: TX, Rx)
+    DATA_REQ = 0x04,  //!< Data Request (RFD true: Tx)
+    PANID_CONFLICT = 0x05,  //!< Pan ID conflict notification (RFD true: Tx)
+    ORPHAN_NOTIF = 0x06,  //!< Orphan Notification (RFD true: Tx)
+    BEACON_REQ = 0x07,  //!< Beacon Request (RFD true: none )
+    COOR_REALIGN = 0x08,  //!< Coordinator Realignment (RFD true: Rx)
+    GTS_REQ = 0x09,  //!< GTS Request (RFD true: none)
+    CMD_RESERVED = 0xff  //!< Reserved
   };
+
   /**
    *  Association Status Field values.
    *  See IEEE 802.15.4-2011, Table 6
    */
   enum AssocStatus
   {
-    SUCCESSFUL    = 0x00,        //!< Association successful
-    FULL_CAPACITY = 0x01,        //!< PAN at capacity
-    ACCESS_DENIED = 0x02         //!< PAN access denied
+    SUCCESSFUL = 0x00,  //!< Association successful
+    FULL_CAPACITY = 0x01,  //!< PAN at capacity
+    ACCESS_DENIED = 0x02  //!< PAN access denied
   };
 
   CommandPayloadHeader (void);
@@ -151,7 +147,7 @@ public:
   uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * Set the command frame type
@@ -159,20 +155,20 @@ public:
    */
   void SetCommandFrameType (MacCommand macCmd);
   /**
-   * Set the Capability Information Field to the command payload header (Association Request Command).
-   * \param cap The capability Information field
+   * Set the Capability Information Field to the command payload header (Association Request
+   * Command). \param cap The capability Information field
    */
-  void SetCapabilityField (CapabilityField  cap);
+  void SetCapabilityField (CapabilityField cap);
   /**
    * Set the Short Address Assigned by the coordinator (Association Response Command).
    * \param shortAddr The short address assigned by the coordinator
    */
-  void SetShortAddr (Mac16Address  shortAddr);
+  void SetShortAddr (Mac16Address shortAddr);
   /**
    * Set status resulting from the association attempt (Association Response Command).
    * \param status The status resulting from the association attempt
    */
-  void SetAssociationStatus (AssocStatus  status);
+  void SetAssociationStatus (AssocStatus status);
   /**
    * Get the Short address assigned by the coordinator (Association Response Command).
    * \return The Mac16Address assigned by the coordinator
@@ -189,18 +185,18 @@ public:
    */
   MacCommand GetCommandFrameType (void) const;
   /**
-   * Get the Capability Information Field from the command payload header. (Association Request Command)
-   * \return The Capability Information Field
+   * Get the Capability Information Field from the command payload header. (Association Request
+   * Command) \return The Capability Information Field
    */
   CapabilityField GetCapabilityField (void) const;
 
 private:
-
-  MacCommand m_cmdFrameId;           //!< The command Frame Identifier
-  CapabilityField m_capabilityInfo;  //!< Capability Information Field   (Association Request Command)
-  Mac16Address m_shortAddr;          //!< Contains the short address assigned by the coordinator (Association Response Command) See IEEE 802.15.4-2011 5.3.2.2.
-  AssocStatus m_assocStatus;         //!< Association Status (Association Response Command)
-
+  MacCommand m_cmdFrameId;  //!< The command Frame Identifier
+  CapabilityField
+      m_capabilityInfo;  //!< Capability Information Field   (Association Request Command)
+  Mac16Address m_shortAddr;  //!< Contains the short address assigned by the coordinator
+                             //!< (Association Response Command) See IEEE 802.15.4-2011 5.3.2.2.
+  AssocStatus m_assocStatus;  //!< Association Status (Association Response Command)
 };
 
 }  // namespace ns3

@@ -22,13 +22,15 @@
  */
 
 #include "ns3/packet-probe.h"
-#include "ns3/object.h"
+
+#include "ns3/config.h"
 #include "ns3/log.h"
 #include "ns3/names.h"
-#include "ns3/config.h"
+#include "ns3/object.h"
 #include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PacketProbe");
 
@@ -38,18 +40,17 @@ TypeId
 PacketProbe::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::PacketProbe")
-    .SetParent<Probe> ()
-    .SetGroupName ("Network")
-    .AddConstructor<PacketProbe> ()
-    .AddTraceSource ( "Output",
-                      "The packet that serve as the output for this probe",
-                      MakeTraceSourceAccessor (&PacketProbe::m_output),
-                      "ns3::Packet::TracedCallback")
-    .AddTraceSource ( "OutputBytes",
-                      "The number of bytes in the packet",
-                      MakeTraceSourceAccessor (&PacketProbe::m_outputBytes),
-                      "ns3::Packet::SizeTracedCallback")
-  ;
+                          .SetParent<Probe> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<PacketProbe> ()
+                          .AddTraceSource ("Output",
+                                           "The packet that serve as the output for this probe",
+                                           MakeTraceSourceAccessor (&PacketProbe::m_output),
+                                           "ns3::Packet::TracedCallback")
+                          .AddTraceSource ("OutputBytes",
+                                           "The number of bytes in the packet",
+                                           MakeTraceSourceAccessor (&PacketProbe::m_outputBytes),
+                                           "ns3::Packet::SizeTracedCallback");
   return tid;
 }
 
@@ -90,7 +91,8 @@ PacketProbe::ConnectByObject (std::string traceSource, Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (this << traceSource << obj);
   NS_LOG_DEBUG ("Name of probe (if any) in names database: " << Names::FindPath (obj));
-  bool connected = obj->TraceConnectWithoutContext (traceSource, MakeCallback (&ns3::PacketProbe::TraceSink, this));
+  bool connected = obj->TraceConnectWithoutContext (
+      traceSource, MakeCallback (&ns3::PacketProbe::TraceSink, this));
   return connected;
 }
 
@@ -117,4 +119,4 @@ PacketProbe::TraceSink (Ptr<const Packet> packet)
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

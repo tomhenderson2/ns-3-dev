@@ -23,7 +23,8 @@
 
 #include "error-rate-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Model the error rate for different modulations.
@@ -62,8 +63,13 @@ public:
   YansErrorRateModel ();
 
 private:
-  double DoGetChunkSuccessRate (WifiMode mode, const WifiTxVector& txVector, double snr, uint64_t nbits,
-                                uint8_t numRxAntennas, WifiPpduField field, uint16_t staId) const override;
+  double DoGetChunkSuccessRate (WifiMode mode,
+                                const WifiTxVector& txVector,
+                                double snr,
+                                uint64_t nbits,
+                                uint8_t numRxAntennas,
+                                WifiPpduField field,
+                                uint16_t staId) const override;
   /**
    * Return BER of BPSK with the given parameters.
    *
@@ -134,9 +140,12 @@ private:
    *
    * \return double
    */
-  double GetFecBpskBer (double snr, uint64_t nbits,
-                        uint32_t signalSpread, uint64_t phyRate,
-                        uint32_t dFree, uint32_t adFree) const;
+  double GetFecBpskBer (double snr,
+                        uint64_t nbits,
+                        uint32_t signalSpread,
+                        uint64_t phyRate,
+                        uint32_t dFree,
+                        uint32_t adFree) const;
   /**
    * \param snr SNR ratio (not dB)
    * \param nbits
@@ -149,13 +158,16 @@ private:
    *
    * \return double
    */
-  double GetFecQamBer (double snr, uint64_t nbits,
+  double GetFecQamBer (double snr,
+                       uint64_t nbits,
                        uint32_t signalSpread,
                        uint64_t phyRate,
-                       uint32_t m, uint32_t dfree,
-                       uint32_t adFree, uint32_t adFreePlusOne) const;
+                       uint32_t m,
+                       uint32_t dfree,
+                       uint32_t adFree,
+                       uint32_t adFreePlusOne) const;
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* YANS_ERROR_RATE_MODEL_H */

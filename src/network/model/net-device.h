@@ -21,16 +21,19 @@
 #ifndef NET_DEVICE_H
 #define NET_DEVICE_H
 
-#include <stdint.h>
-#include "ns3/callback.h"
-#include "ns3/object.h"
-#include "ns3/ptr.h"
-#include "packet.h"
 #include "address.h"
+#include "packet.h"
+
+#include "ns3/callback.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/ipv6-address.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Node;
 class Channel;
@@ -111,7 +114,6 @@ public:
    */
   virtual uint32_t GetIfIndex (void) const = 0;
 
-
   /**
    * \return the channel this NetDevice is connected to. The value
    *         returned can be zero if the NetDevice is not yet connected
@@ -153,7 +155,7 @@ public:
   /**
    * TracedCallback signature for link changed event.
    */
-  typedef void (* LinkChangeTracedCallback) (void);
+  typedef void (*LinkChangeTracedCallback) (void);
   /**
    * \param callback the callback to invoke
    *
@@ -259,7 +261,9 @@ public:
    *
    * \return whether the Send operation succeeded
    */
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber) = 0;
+  virtual bool
+  SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+      = 0;
   /**
    * \returns the node base class which contains this network
    *          interface.
@@ -285,7 +289,6 @@ public:
    */
   virtual bool NeedsArp (void) const = 0;
 
-
   /**
    * Packet types are used as they are in Linux.  GCC name resolution on
    * typedef enum {} PacketType is broken for the foreseeable future, so
@@ -295,13 +298,13 @@ public:
    */
   enum PacketType
   {
-    PACKET_HOST = 1,   /**< Packet addressed oo us */
+    PACKET_HOST = 1, /**< Packet addressed oo us */
     NS3_PACKET_HOST = PACKET_HOST,
-    PACKET_BROADCAST,   /**< Packet addressed to all */
+    PACKET_BROADCAST, /**< Packet addressed to all */
     NS3_PACKET_BROADCAST = PACKET_BROADCAST,
-    PACKET_MULTICAST,   /**< Packet addressed to multicast group */
+    PACKET_MULTICAST, /**< Packet addressed to multicast group */
     NS3_PACKET_MULTICAST = PACKET_MULTICAST,
-    PACKET_OTHERHOST,   /**< Packet addressed to someone else */
+    PACKET_OTHERHOST, /**< Packet addressed to someone else */
     NS3_PACKET_OTHERHOST = PACKET_OTHERHOST,
   };
 
@@ -315,7 +318,8 @@ public:
    * \returns true if the callback could handle the packet successfully, false
    *          otherwise.
    */
-  typedef Callback< bool, Ptr<NetDevice>, Ptr<const Packet>, uint16_t, const Address & > ReceiveCallback;
+  typedef Callback<bool, Ptr<NetDevice>, Ptr<const Packet>, uint16_t, const Address&>
+      ReceiveCallback;
 
   /**
    * \param cb callback to invoke whenever a packet has been received and must
@@ -325,7 +329,6 @@ public:
    * received.
    */
   virtual void SetReceiveCallback (ReceiveCallback cb) = 0;
-
 
   /**
    * \param device a pointer to the net device which is calling this callback
@@ -339,8 +342,14 @@ public:
    * \returns true if the callback could handle the packet successfully, false
    *          otherwise.
    */
-  typedef Callback< bool, Ptr<NetDevice>, Ptr<const Packet>, uint16_t,
-                    const Address &, const Address &, enum PacketType > PromiscReceiveCallback;
+  typedef Callback<bool,
+                   Ptr<NetDevice>,
+                   Ptr<const Packet>,
+                   uint16_t,
+                   const Address&,
+                   const Address&,
+                   enum PacketType>
+      PromiscReceiveCallback;
 
   /**
    * \param cb callback to invoke whenever a packet has been received in promiscuous mode and must
@@ -358,9 +367,8 @@ public:
    * \return true if this interface supports a bridging mode, false otherwise.
    */
   virtual bool SupportsSendFrom (void) const = 0;
-
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* NET_DEVICE_H */

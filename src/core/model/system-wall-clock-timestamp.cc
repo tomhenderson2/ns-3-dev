@@ -26,11 +26,12 @@
  * ns3::SystemWallClockTimestamp implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 SystemWallClockTimestamp::SystemWallClockTimestamp (void)
-  : m_last (0),
-    m_diff (0)
+    : m_last (0),
+      m_diff (0)
 {
   Stamp ();
 }
@@ -38,7 +39,7 @@ SystemWallClockTimestamp::SystemWallClockTimestamp (void)
 void
 SystemWallClockTimestamp::Stamp (void)
 {
-  std::time_t seconds  = std::time (NULL);
+  std::time_t seconds = std::time (NULL);
   m_diff = seconds - m_last;
   m_last = seconds;
 }
@@ -46,7 +47,7 @@ SystemWallClockTimestamp::Stamp (void)
 std::string
 SystemWallClockTimestamp::ToString (void) const
 {
-  std::string now = std::ctime ( &m_last );
+  std::string now = std::ctime (&m_last);
   now.resize (now.length () - 1);  // trim trailing newline
   return now;
 }
@@ -63,7 +64,4 @@ SystemWallClockTimestamp::GetInterval (void) const
   return m_diff;
 }
 
-
-
 }  // namespace ns3
-

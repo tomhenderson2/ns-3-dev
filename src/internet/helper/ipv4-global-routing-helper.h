@@ -20,17 +20,18 @@
 #ifndef IPV4_GLOBAL_ROUTING_HELPER_H
 #define IPV4_GLOBAL_ROUTING_HELPER_H
 
-#include "ns3/node-container.h"
 #include "ns3/ipv4-routing-helper.h"
+#include "ns3/node-container.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup ipv4Helpers
  *
  * \brief Helper class that adds ns3::Ipv4GlobalRouting objects
  */
-class Ipv4GlobalRoutingHelper  : public Ipv4RoutingHelper
+class Ipv4GlobalRoutingHelper : public Ipv4RoutingHelper
 {
 public:
   /**
@@ -44,10 +45,10 @@ public:
    * instance (Copy Constructor).
    * \param o object to be copied
    */
-  Ipv4GlobalRoutingHelper (const Ipv4GlobalRoutingHelper &o);
+  Ipv4GlobalRoutingHelper (const Ipv4GlobalRoutingHelper& o);
 
   // Delete assignment operator to avoid misuse
-  Ipv4GlobalRoutingHelper &operator= (const Ipv4GlobalRoutingHelper &) = delete;
+  Ipv4GlobalRoutingHelper& operator= (const Ipv4GlobalRoutingHelper&) = delete;
 
   /**
    * \returns pointer to clone of this Ipv4GlobalRoutingHelper
@@ -90,6 +91,6 @@ public:
   static void RecomputeRoutingTables (void);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPV4_GLOBAL_ROUTING_HELPER_H */

@@ -20,15 +20,19 @@
  */
 
 #include "lte-ue-component-carrier-manager.h"
+
 #include <ns3/log.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteUeComponentCarrierManager");
 NS_OBJECT_ENSURE_REGISTERED (LteUeComponentCarrierManager);
 
 LteUeComponentCarrierManager::LteUeComponentCarrierManager ()
-  : m_ccmRrcSapUser (0), m_ccmRrcSapProvider (0), m_noOfComponentCarriers (0)
+    : m_ccmRrcSapUser (0),
+      m_ccmRrcSapProvider (0),
+      m_noOfComponentCarriers (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -41,9 +45,8 @@ LteUeComponentCarrierManager::~LteUeComponentCarrierManager ()
 TypeId
 LteUeComponentCarrierManager::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::LteUeComponentCarrierManager")
-    .SetParent<Object> ()
-    .SetGroupName ("Lte");
+  static TypeId tid
+      = TypeId ("ns3::LteUeComponentCarrierManager").SetParent<Object> ().SetGroupName ("Lte");
   return tid;
 }
 
@@ -67,17 +70,18 @@ LteUeComponentCarrierManager::GetLteCcmRrcSapProvider ()
   return m_ccmRrcSapProvider;
 }
 
-
 bool
-LteUeComponentCarrierManager::SetComponentCarrierMacSapProviders (uint8_t componentCarrierId, LteMacSapProvider* sap)
+LteUeComponentCarrierManager::SetComponentCarrierMacSapProviders (uint8_t componentCarrierId,
+                                                                  LteMacSapProvider* sap)
 {
   NS_LOG_FUNCTION (this);
   bool result = false;
-  std::map <uint8_t, LteMacSapProvider*>::iterator it;
+  std::map<uint8_t, LteMacSapProvider*>::iterator it;
   it = m_macSapProvidersMap.find (componentCarrierId);
   if (componentCarrierId > m_noOfComponentCarriers)
     {
-      NS_FATAL_ERROR ("Inconsistent componentCarrierId or you didn't call SetNumberOfComponentCarriers before calling this method");
+      NS_FATAL_ERROR ("Inconsistent componentCarrierId or you didn't call "
+                      "SetNumberOfComponentCarriers before calling this method");
     }
   if (it != m_macSapProvidersMap.end ())
     {
@@ -85,22 +89,22 @@ LteUeComponentCarrierManager::SetComponentCarrierMacSapProviders (uint8_t compon
     }
   else
     {
-      m_macSapProvidersMap.insert (std::pair<uint8_t, LteMacSapProvider*> (componentCarrierId, sap));
+      m_macSapProvidersMap.insert (
+          std::pair<uint8_t, LteMacSapProvider*> (componentCarrierId, sap));
       result = true;
     }
   return result;
-
 }
 
 void
 LteUeComponentCarrierManager::SetNumberOfComponentCarriers (uint8_t noOfComponentCarriers)
 {
   NS_LOG_FUNCTION (this);
-  NS_ABORT_MSG_IF (noOfComponentCarriers < MIN_NO_CC || noOfComponentCarriers > MAX_NO_CC, "Number of component carriers should be greater than 0 and less than 6");
+  NS_ABORT_MSG_IF (noOfComponentCarriers < MIN_NO_CC || noOfComponentCarriers > MAX_NO_CC,
+                   "Number of component carriers should be greater than 0 and less than 6");
   m_noOfComponentCarriers = noOfComponentCarriers;
-  //Set the number of component carriers in UE RRC
+  // Set the number of component carriers in UE RRC
   m_ccmRrcSapUser->SetNumberOfComponentCarriers (noOfComponentCarriers);
 }
 
-
-} // end of namespace ns3
+}  // end of namespace ns3

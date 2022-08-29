@@ -20,44 +20,57 @@
  */
 
 #include "mesh-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/pointer.h"
-#include "ns3/mesh-point-device.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/minstrel-wifi-manager.h"
-#include "ns3/mesh-wifi-interface-mac.h"
-#include "ns3/wifi-helper.h"
+
 #include "ns3/frame-exchange-manager.h"
-#include "ns3/wifi-default-protection-manager.h"
+#include "ns3/mesh-point-device.h"
+#include "ns3/mesh-wifi-interface-mac.h"
+#include "ns3/minstrel-wifi-manager.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
 #include "ns3/wifi-default-ack-manager.h"
+#include "ns3/wifi-default-protection-manager.h"
+#include "ns3/wifi-helper.h"
+#include "ns3/wifi-net-device.h"
 
 namespace ns3
 {
-MeshHelper::MeshHelper () :
-  m_nInterfaces (1),
-  m_spreadChannelPolicy (ZERO_CHANNEL),
-  m_stack (0),
-  m_standard (WIFI_STANDARD_80211a)
-{}
+MeshHelper::MeshHelper ()
+    : m_nInterfaces (1),
+      m_spreadChannelPolicy (ZERO_CHANNEL),
+      m_stack (0),
+      m_standard (WIFI_STANDARD_80211a)
+{
+}
+
 MeshHelper::~MeshHelper ()
 {
   m_stack = 0;
 }
+
 void
 MeshHelper::SetSpreadInterfaceChannels (enum ChannelPolicy policy)
 {
   m_spreadChannelPolicy = policy;
 }
+
 void
 MeshHelper::SetStackInstaller (std::string type,
-                               std::string n0, const AttributeValue &v0,
-                               std::string n1, const AttributeValue &v1,
-                               std::string n2, const AttributeValue &v2,
-                               std::string n3, const AttributeValue &v3,
-                               std::string n4, const AttributeValue &v4,
-                               std::string n5, const AttributeValue &v5,
-                               std::string n6, const AttributeValue &v6,
-                               std::string n7, const AttributeValue &v7)
+                               std::string n0,
+                               const AttributeValue& v0,
+                               std::string n1,
+                               const AttributeValue& v1,
+                               std::string n2,
+                               const AttributeValue& v2,
+                               std::string n3,
+                               const AttributeValue& v3,
+                               std::string n4,
+                               const AttributeValue& v4,
+                               std::string n5,
+                               const AttributeValue& v5,
+                               std::string n6,
+                               const AttributeValue& v6,
+                               std::string n7,
+                               const AttributeValue& v7)
 {
   m_stackFactory.SetTypeId (type);
   m_stackFactory.Set (n0, v0);
@@ -81,8 +94,9 @@ MeshHelper::SetNumberOfInterfaces (uint32_t nInterfaces)
 {
   m_nInterfaces = nInterfaces;
 }
+
 NetDeviceContainer
-MeshHelper::Install (const WifiPhyHelper &phyHelper, NodeContainer c) const
+MeshHelper::Install (const WifiPhyHelper& phyHelper, NodeContainer c) const
 {
   NetDeviceContainer devices;
   NS_ASSERT (m_stack);
@@ -115,6 +129,7 @@ MeshHelper::Install (const WifiPhyHelper &phyHelper, NodeContainer c) const
     }
   return devices;
 }
+
 MeshHelper
 MeshHelper::Default (void)
 {
@@ -126,14 +141,22 @@ MeshHelper::Default (void)
 }
 
 void
-MeshHelper::SetMacType (std::string n0, const AttributeValue &v0,
-                        std::string n1, const AttributeValue &v1,
-                        std::string n2, const AttributeValue &v2,
-                        std::string n3, const AttributeValue &v3,
-                        std::string n4, const AttributeValue &v4,
-                        std::string n5, const AttributeValue &v5,
-                        std::string n6, const AttributeValue &v6,
-                        std::string n7, const AttributeValue &v7)
+MeshHelper::SetMacType (std::string n0,
+                        const AttributeValue& v0,
+                        std::string n1,
+                        const AttributeValue& v1,
+                        std::string n2,
+                        const AttributeValue& v2,
+                        std::string n3,
+                        const AttributeValue& v3,
+                        std::string n4,
+                        const AttributeValue& v4,
+                        std::string n5,
+                        const AttributeValue& v5,
+                        std::string n6,
+                        const AttributeValue& v6,
+                        std::string n7,
+                        const AttributeValue& v7)
 {
   m_mac.SetTypeId ("ns3::MeshWifiInterfaceMac");
   m_mac.Set (n0, v0);
@@ -145,16 +168,25 @@ MeshHelper::SetMacType (std::string n0, const AttributeValue &v0,
   m_mac.Set (n6, v6);
   m_mac.Set (n7, v7);
 }
+
 void
 MeshHelper::SetRemoteStationManager (std::string type,
-                                     std::string n0, const AttributeValue &v0,
-                                     std::string n1, const AttributeValue &v1,
-                                     std::string n2, const AttributeValue &v2,
-                                     std::string n3, const AttributeValue &v3,
-                                     std::string n4, const AttributeValue &v4,
-                                     std::string n5, const AttributeValue &v5,
-                                     std::string n6, const AttributeValue &v6,
-                                     std::string n7, const AttributeValue &v7)
+                                     std::string n0,
+                                     const AttributeValue& v0,
+                                     std::string n1,
+                                     const AttributeValue& v1,
+                                     std::string n2,
+                                     const AttributeValue& v2,
+                                     std::string n3,
+                                     const AttributeValue& v3,
+                                     std::string n4,
+                                     const AttributeValue& v4,
+                                     std::string n5,
+                                     const AttributeValue& v5,
+                                     std::string n6,
+                                     const AttributeValue& v6,
+                                     std::string n7,
+                                     const AttributeValue& v7)
 {
   m_stationManager = ObjectFactory ();
   m_stationManager.SetTypeId (type);
@@ -167,6 +199,7 @@ MeshHelper::SetRemoteStationManager (std::string type,
   m_stationManager.Set (n6, v6);
   m_stationManager.Set (n7, v7);
 }
+
 void
 MeshHelper::SetStandard (enum WifiStandard standard)
 {
@@ -174,14 +207,16 @@ MeshHelper::SetStandard (enum WifiStandard standard)
 }
 
 Ptr<WifiNetDevice>
-MeshHelper::CreateInterface (const WifiPhyHelper &phyHelper, Ptr<Node> node, uint16_t channelId) const
+MeshHelper::CreateInterface (const WifiPhyHelper& phyHelper,
+                             Ptr<Node> node,
+                             uint16_t channelId) const
 {
   Ptr<WifiNetDevice> device = CreateObject<WifiNetDevice> ();
 
   // this is a const method, but we need to force the correct QoS setting
   ObjectFactory macObjectFactory = m_mac;
   macObjectFactory.Set ("QosSupported", BooleanValue (true));  // a mesh station is a QoS station
-  std::vector<Ptr<WifiPhy> > phys = phyHelper.Create (node, device);
+  std::vector<Ptr<WifiPhy>> phys = phyHelper.Create (node, device);
   NS_ABORT_IF (phys.size () != 1);
   node->AddDevice (device);
   phys[0]->ConfigureStandard (m_standard);
@@ -211,18 +246,20 @@ MeshHelper::CreateInterface (const WifiPhyHelper &phyHelper, Ptr<Node> node, uin
 
   return device;
 }
+
 void
 MeshHelper::Report (const ns3::Ptr<ns3::NetDevice>& device, std::ostream& os)
 {
   NS_ASSERT (m_stack);
   Ptr<MeshPointDevice> mp = device->GetObject<MeshPointDevice> ();
   NS_ASSERT (mp);
-  std::vector<Ptr<NetDevice> > ifaces = mp->GetInterfaces ();
+  std::vector<Ptr<NetDevice>> ifaces = mp->GetInterfaces ();
   os << "<MeshPointDevice time=\"" << Simulator::Now ().GetSeconds () << "\" address=\""
      << Mac48Address::ConvertFrom (mp->GetAddress ()) << "\">\n";
   m_stack->Report (mp, os);
   os << "</MeshPointDevice>\n";
 }
+
 void
 MeshHelper::ResetStats (const ns3::Ptr<ns3::NetDevice>& device)
 {
@@ -231,6 +268,7 @@ MeshHelper::ResetStats (const ns3::Ptr<ns3::NetDevice>& device)
   NS_ASSERT (mp);
   m_stack->ResetStats (mp);
 }
+
 int64_t
 MeshHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
 {
@@ -246,8 +284,8 @@ MeshHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
         {
           currentStream += mpd->AssignStreams (currentStream);
           // To access, we need the underlying WifiNetDevices
-          std::vector<Ptr<NetDevice> > ifaces = mpd->GetInterfaces ();
-          for (std::vector<Ptr<NetDevice> >::iterator i = ifaces.begin (); i != ifaces.end (); i++)
+          std::vector<Ptr<NetDevice>> ifaces = mpd->GetInterfaces ();
+          for (std::vector<Ptr<NetDevice>>::iterator i = ifaces.begin (); i != ifaces.end (); i++)
             {
               wifi = DynamicCast<WifiNetDevice> (*i);
 
@@ -312,5 +350,4 @@ MeshHelper::EnableLogComponents (void)
   LogComponentEnable ("FlameRtable", LOG_LEVEL_ALL);
 }
 
-} // namespace ns3
-
+}  // namespace ns3

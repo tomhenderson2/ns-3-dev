@@ -23,15 +23,13 @@
 
 #include <ns3/boolean.h>
 #include <ns3/double.h>
+#include <ns3/friis-spectrum-propagation-loss.h>
 #include <ns3/integer.h>
-#include <ns3/log.h>
-#include <ns3/simulator.h>
-
 #include <ns3/internet-stack-helper.h>
 #include <ns3/ipv4-address-helper.h>
 #include <ns3/ipv4-interface-container.h>
-#include <ns3/friis-spectrum-propagation-loss.h>
 #include <ns3/ipv4-static-routing-helper.h>
+#include <ns3/log.h>
 #include <ns3/lte-enb-net-device.h>
 #include <ns3/lte-helper.h>
 #include <ns3/lte-ue-net-device.h>
@@ -41,6 +39,7 @@
 #include <ns3/node-container.h>
 #include <ns3/point-to-point-epc-helper.h>
 #include <ns3/point-to-point-helper.h>
+#include <ns3/simulator.h>
 
 using namespace ns3;
 
@@ -51,36 +50,52 @@ NS_LOG_COMPONENT_DEFINE ("LtePrimaryCellChangeTest");
  */
 
 LtePrimaryCellChangeTestSuite::LtePrimaryCellChangeTestSuite ()
-  : TestSuite ("lte-primary-cell-change", SYSTEM)
+    : TestSuite ("lte-primary-cell-change", SYSTEM)
 {
   // Test that handover from eNB to eNB with one carrier works within this framework.
-  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 1, 0, 1), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 1, 0, 1), TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 1, 0, 1),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 1, 0, 1),
+               TestCase::QUICK);
 
   // Test that handover between first carriers of eNBs works.
-  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 0, 2), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 0, 2), TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 0, 2),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 0, 2),
+               TestCase::QUICK);
 
   // Test that handover from second carrier of first eNB to first carrier of second eNB works.
-  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 1, 2), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 1, 2), TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 1, 2),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 1, 2),
+               TestCase::QUICK);
 
   // Test that handover from first carrier of first eNB to first carrier of second eNB works.
-  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 0, 3), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 0, 3), TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 0, 3),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 0, 3),
+               TestCase::QUICK);
 
   // Test that handover from second carrier of first eNB to second carrier of second eNB works.
-  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 1, 3), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 1, 3), TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 1, 3),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 1, 3),
+               TestCase::QUICK);
 
   // Test intra-eNB inter-frequency handover.
-  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 0, 1), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 0, 1), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 1, 0), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 1, 0), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 4, 3, 1), TestCase::QUICK);
-  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 4, 3, 1), TestCase::QUICK);
-} // end of LtePrimaryCellChangeTestSuite::LtePrimaryCellChangeTestSuite ()
+  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 0, 1),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 0, 1),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 2, 1, 0),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 2, 1, 0),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("ideal RRC, RngRun=1", true, 1, 4, 3, 1),
+               TestCase::QUICK);
+  AddTestCase (new LtePrimaryCellChangeTestCase ("real RRC, RngRun=1", false, 1, 4, 3, 1),
+               TestCase::QUICK);
+}  // end of LtePrimaryCellChangeTestSuite::LtePrimaryCellChangeTestSuite ()
 
 static LtePrimaryCellChangeTestSuite g_ltePrimaryCellChangeTestSuite;
 
@@ -88,19 +103,21 @@ static LtePrimaryCellChangeTestSuite g_ltePrimaryCellChangeTestSuite;
  * Test Case
  */
 
-LtePrimaryCellChangeTestCase::LtePrimaryCellChangeTestCase (
-  std::string name, bool isIdealRrc, int64_t rngRun,
-  uint8_t numberOfComponentCarriers, uint8_t sourceComponentCarrier, uint8_t targetComponentCarrier)
-  : TestCase (name),
-    m_isIdealRrc {isIdealRrc},
-    m_rngRun {rngRun},
-    m_numberOfComponentCarriers {numberOfComponentCarriers},
-    m_sourceComponentCarrier {sourceComponentCarrier},
-    m_targetComponentCarrier {targetComponentCarrier}
+LtePrimaryCellChangeTestCase::LtePrimaryCellChangeTestCase (std::string name,
+                                                            bool isIdealRrc,
+                                                            int64_t rngRun,
+                                                            uint8_t numberOfComponentCarriers,
+                                                            uint8_t sourceComponentCarrier,
+                                                            uint8_t targetComponentCarrier)
+    : TestCase (name),
+      m_isIdealRrc{ isIdealRrc },
+      m_rngRun{ rngRun },
+      m_numberOfComponentCarriers{ numberOfComponentCarriers },
+      m_sourceComponentCarrier{ sourceComponentCarrier },
+      m_targetComponentCarrier{ targetComponentCarrier }
 {
   NS_LOG_FUNCTION (this << GetName ());
 }
-
 
 LtePrimaryCellChangeTestCase::~LtePrimaryCellChangeTestCase ()
 {
@@ -122,9 +139,11 @@ LtePrimaryCellChangeTestCase::DoRun ()
 
   // Create helpers.
   auto lteHelper = CreateObject<LteHelper> ();
-  lteHelper->SetAttribute ("PathlossModel", TypeIdValue (ns3::FriisSpectrumPropagationLossModel::GetTypeId ()));
+  lteHelper->SetAttribute ("PathlossModel",
+                           TypeIdValue (ns3::FriisSpectrumPropagationLossModel::GetTypeId ()));
   lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (m_isIdealRrc));
-  lteHelper->SetAttribute ("NumberOfComponentCarriers", UintegerValue (m_numberOfComponentCarriers));
+  lteHelper->SetAttribute ("NumberOfComponentCarriers",
+                           UintegerValue (m_numberOfComponentCarriers));
 
   auto epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
@@ -143,15 +162,17 @@ LtePrimaryCellChangeTestCase::DoRun ()
   auto enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   auto ueDev = DynamicCast<LteUeNetDevice> (lteHelper->InstallUeDevice (ueNode).Get (0));
 
-  auto sourceEnbDev = DynamicCast<LteEnbNetDevice> (enbDevs.Get (m_sourceComponentCarrier / m_numberOfComponentCarriers));
-  auto targetEnbDev = DynamicCast<LteEnbNetDevice> (enbDevs.Get (m_targetComponentCarrier / m_numberOfComponentCarriers));
+  auto sourceEnbDev = DynamicCast<LteEnbNetDevice> (
+      enbDevs.Get (m_sourceComponentCarrier / m_numberOfComponentCarriers));
+  auto targetEnbDev = DynamicCast<LteEnbNetDevice> (
+      enbDevs.Get (m_targetComponentCarrier / m_numberOfComponentCarriers));
 
   // Network layer.
   InternetStackHelper internet;
   internet.Install (ueNode);
   epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueDev));
 
-  std::map<uint8_t, Ptr<ComponentCarrierUe> > ueCcMap = ueDev->GetCcMap ();
+  std::map<uint8_t, Ptr<ComponentCarrierUe>> ueCcMap = ueDev->GetCcMap ();
   ueDev->SetDlEarfcn (ueCcMap.at (m_sourceComponentCarrier)->GetDlEarfcn ());
 
   // Attach UE to specified component carrier
@@ -159,13 +180,14 @@ LtePrimaryCellChangeTestCase::DoRun ()
 
   // Connect to trace sources in UEs
   Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/StateTransition",
-                   MakeCallback (&LtePrimaryCellChangeTestCase::StateTransitionCallback,
-                                 this));
-  Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
-                   MakeCallback (&LtePrimaryCellChangeTestCase::ConnectionEstablishedCallback,
-                                 this));
+                   MakeCallback (&LtePrimaryCellChangeTestCase::StateTransitionCallback, this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
+      MakeCallback (&LtePrimaryCellChangeTestCase::ConnectionEstablishedCallback, this));
 
-  uint16_t targetCellId = targetEnbDev->GetCcMap ().at (m_targetComponentCarrier % m_numberOfComponentCarriers)->GetCellId ();
+  uint16_t targetCellId = targetEnbDev->GetCcMap ()
+                              .at (m_targetComponentCarrier % m_numberOfComponentCarriers)
+                              ->GetCellId ();
 
   lteHelper->AddX2Interface (enbNodes);
   lteHelper->HandoverRequest (Seconds (1.0), ueDev, sourceEnbDev, targetCellId);
@@ -176,30 +198,35 @@ LtePrimaryCellChangeTestCase::DoRun ()
 
   uint16_t expectedCellId = targetCellId;
   uint16_t actualCellId = ueDev->GetRrc ()->GetCellId ();
-  NS_TEST_ASSERT_MSG_EQ (expectedCellId, actualCellId, "IMSI " << ueDev->GetImsi () << " has attached to an unexpected cell");
+  NS_TEST_ASSERT_MSG_EQ (expectedCellId,
+                         actualCellId,
+                         "IMSI " << ueDev->GetImsi () << " has attached to an unexpected cell");
 
   NS_TEST_ASSERT_MSG_EQ (m_lastState.at (ueDev->GetImsi ()),
                          LteUeRrc::CONNECTED_NORMALLY,
-                         "UE " << ueDev->GetImsi ()
-                               << " is not at CONNECTED_NORMALLY state");
+                         "UE " << ueDev->GetImsi () << " is not at CONNECTED_NORMALLY state");
 
   // Destroy simulator.
   Simulator::Destroy ();
-} // end of void LtePrimaryCellChangeTestCase::DoRun ()
-
+}  // end of void LtePrimaryCellChangeTestCase::DoRun ()
 
 void
-LtePrimaryCellChangeTestCase::StateTransitionCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
-  LteUeRrc::State oldState, LteUeRrc::State newState)
+LtePrimaryCellChangeTestCase::StateTransitionCallback (std::string context,
+                                                       uint64_t imsi,
+                                                       uint16_t cellId,
+                                                       uint16_t rnti,
+                                                       LteUeRrc::State oldState,
+                                                       LteUeRrc::State newState)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti << oldState << newState);
   m_lastState[imsi] = newState;
 }
 
 void
-LtePrimaryCellChangeTestCase::ConnectionEstablishedCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+LtePrimaryCellChangeTestCase::ConnectionEstablishedCallback (std::string context,
+                                                             uint64_t imsi,
+                                                             uint16_t cellId,
+                                                             uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti);
 }

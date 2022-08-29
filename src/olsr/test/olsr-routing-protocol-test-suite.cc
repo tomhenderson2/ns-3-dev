@@ -20,32 +20,30 @@
  *          Gustavo J. A. M. Carneiro <gjc@inescporto.pt>
  */
 
-#include "ns3/test.h"
-#include "ns3/olsr-routing-protocol.h"
 #include "ns3/ipv4-header.h"
+#include "ns3/olsr-routing-protocol.h"
+#include "ns3/test.h"
 
 /**
  * \ingroup olsr
  * \defgroup olsr-test olsr module tests
  */
 
-
 /********** Willingness **********/
 
 /// Willingness for forwarding packets from other nodes: never.
-#define OLSR_WILL_NEVER         0
+#define OLSR_WILL_NEVER 0
 /// Willingness for forwarding packets from other nodes: low.
-#define OLSR_WILL_LOW           1
+#define OLSR_WILL_LOW 1
 /// Willingness for forwarding packets from other nodes: medium.
-#define OLSR_WILL_DEFAULT       3
+#define OLSR_WILL_DEFAULT 3
 /// Willingness for forwarding packets from other nodes: high.
-#define OLSR_WILL_HIGH          6
+#define OLSR_WILL_HIGH 6
 /// Willingness for forwarding packets from other nodes: always.
-#define OLSR_WILL_ALWAYS        7
+#define OLSR_WILL_ALWAYS 7
 
 using namespace ns3;
 using namespace olsr;
-
 
 /**
  * \ingroup olsr-test
@@ -61,18 +59,21 @@ public:
   virtual void DoRun (void);
 };
 
-
 OlsrMprTestCase::OlsrMprTestCase ()
-  : TestCase ("Check OLSR MPR computing mechanism")
-{}
+    : TestCase ("Check OLSR MPR computing mechanism")
+{
+}
+
 OlsrMprTestCase::~OlsrMprTestCase ()
-{}
+{
+}
+
 void
 OlsrMprTestCase::DoRun ()
 {
   Ptr<RoutingProtocol> protocol = CreateObject<RoutingProtocol> ();
   protocol->m_mainAddress = Ipv4Address ("10.0.0.1");
-  OlsrState & state = protocol->m_state;
+  OlsrState& state = protocol->m_state;
 
   /*
    *  1 -- 2
@@ -113,7 +114,8 @@ OlsrMprTestCase::DoRun ()
   protocol->MprComputation ();
   MprSet mpr = state.GetMprSet ();
   NS_TEST_EXPECT_MSG_EQ (mpr.size (), 1, "An only address must be chosen.");
-  NS_TEST_EXPECT_MSG_EQ ((mpr.find ("10.0.0.2") != mpr.end ()), true, "Node 1 must select node 2 as MPR");
+  NS_TEST_EXPECT_MSG_EQ (
+      (mpr.find ("10.0.0.2") != mpr.end ()), true, "Node 1 must select node 2 as MPR");
   /*
    *  1 -- 2 -- 5
    *  |    |
@@ -130,8 +132,10 @@ OlsrMprTestCase::DoRun ()
   protocol->MprComputation ();
   mpr = state.GetMprSet ();
   NS_TEST_EXPECT_MSG_EQ (mpr.size (), 2, "An only address must be chosen.");
-  NS_TEST_EXPECT_MSG_EQ ((mpr.find ("10.0.0.2") != mpr.end ()), true, "Node 1 must select node 2 as MPR");
-  NS_TEST_EXPECT_MSG_EQ ((mpr.find ("10.0.0.3") != mpr.end ()), true, "Node 1 must select node 3 as MPR");
+  NS_TEST_EXPECT_MSG_EQ (
+      (mpr.find ("10.0.0.2") != mpr.end ()), true, "Node 1 must select node 2 as MPR");
+  NS_TEST_EXPECT_MSG_EQ (
+      (mpr.find ("10.0.0.3") != mpr.end ()), true, "Node 1 must select node 3 as MPR");
   /*
    *  7 (OLSR_WILL_ALWAYS)
    *  |
@@ -150,7 +154,8 @@ OlsrMprTestCase::DoRun ()
   protocol->MprComputation ();
   mpr = state.GetMprSet ();
   NS_TEST_EXPECT_MSG_EQ (mpr.size (), 3, "An only address must be chosen.");
-  NS_TEST_EXPECT_MSG_EQ ((mpr.find ("10.0.0.7") != mpr.end ()), true, "Node 1 must select node 7 as MPR");
+  NS_TEST_EXPECT_MSG_EQ (
+      (mpr.find ("10.0.0.7") != mpr.end ()), true, "Node 1 must select node 7 as MPR");
   /*
    *                7 <- WILL_ALWAYS
    *                |
@@ -173,7 +178,8 @@ OlsrMprTestCase::DoRun ()
   protocol->MprComputation ();
   mpr = state.GetMprSet ();
   NS_TEST_EXPECT_MSG_EQ (mpr.size (), 3, "An only address must be chosen.");
-  NS_TEST_EXPECT_MSG_EQ ((mpr.find ("10.0.0.9") == mpr.end ()), true, "Node 1 must NOT select node 8 as MPR");
+  NS_TEST_EXPECT_MSG_EQ (
+      (mpr.find ("10.0.0.9") == mpr.end ()), true, "Node 1 must NOT select node 8 as MPR");
 }
 
 /**
@@ -189,9 +195,9 @@ public:
 };
 
 OlsrProtocolTestSuite::OlsrProtocolTestSuite ()
-  : TestSuite ("routing-olsr", UNIT)
+    : TestSuite ("routing-olsr", UNIT)
 {
   AddTestCase (new OlsrMprTestCase (), TestCase::QUICK);
 }
 
-static OlsrProtocolTestSuite g_olsrProtocolTestSuite; //!< Static variable for test initialization
+static OlsrProtocolTestSuite g_olsrProtocolTestSuite;  //!< Static variable for test initialization

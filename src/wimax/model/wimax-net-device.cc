@@ -20,26 +20,30 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-#include "ns3/llc-snap-header.h"
-#include "ns3/simulator.h"
-#include "ns3/callback.h"
-#include "ns3/node.h"
-#include "ns3/packet.h"
 #include "wimax-net-device.h"
-#include "wimax-channel.h"
-#include "ns3/packet-burst.h"
-#include "burst-profile-manager.h"
-#include <list>
-#include "send-params.h"
-#include "ns3/uinteger.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/pointer.h"
-#include "ns3/enum.h"
-#include "service-flow-manager.h"
-#include "connection-manager.h"
-#include "bandwidth-manager.h"
 
-namespace ns3 {
+#include "bandwidth-manager.h"
+#include "burst-profile-manager.h"
+#include "connection-manager.h"
+#include "send-params.h"
+#include "service-flow-manager.h"
+#include "wimax-channel.h"
+
+#include "ns3/callback.h"
+#include "ns3/enum.h"
+#include "ns3/llc-snap-header.h"
+#include "ns3/node.h"
+#include "ns3/packet-burst.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/uinteger.h"
+
+#include <list>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WimaxNetDevice");
 
@@ -49,97 +53,98 @@ uint32_t WimaxNetDevice::m_nrFrames = 0;
 uint8_t WimaxNetDevice::m_direction = ~0;
 Time WimaxNetDevice::m_frameStartTime = Seconds (0);
 
-TypeId WimaxNetDevice::GetTypeId (void)
+TypeId
+WimaxNetDevice::GetTypeId (void)
 {
-  static TypeId
-    tid =
-    TypeId ("ns3::WimaxNetDevice")
+  static TypeId tid
+      = TypeId ("ns3::WimaxNetDevice")
 
-    .SetParent<NetDevice> ()
-    .SetGroupName ("Wimax")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("Wimax")
 
-    // No AddConstructor because this is an abstract class.
+            // No AddConstructor because this is an abstract class.
 
-    .AddAttribute ("Mtu", "The MAC-level Maximum Transmission Unit",
-                   UintegerValue (DEFAULT_MSDU_SIZE),
-                   MakeUintegerAccessor (&WimaxNetDevice::SetMtu,
-                                         &WimaxNetDevice::GetMtu),
-                   MakeUintegerChecker<uint16_t> (0,MAX_MSDU_SIZE))
+            .AddAttribute ("Mtu",
+                           "The MAC-level Maximum Transmission Unit",
+                           UintegerValue (DEFAULT_MSDU_SIZE),
+                           MakeUintegerAccessor (&WimaxNetDevice::SetMtu, &WimaxNetDevice::GetMtu),
+                           MakeUintegerChecker<uint16_t> (0, MAX_MSDU_SIZE))
 
-    .AddAttribute ("Phy",
-                   "The PHY layer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WimaxNetDevice::GetPhy, &WimaxNetDevice::SetPhy),
-                   MakePointerChecker<WimaxPhy> ())
+            .AddAttribute ("Phy",
+                           "The PHY layer attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&WimaxNetDevice::GetPhy, &WimaxNetDevice::SetPhy),
+                           MakePointerChecker<WimaxPhy> ())
 
-    .AddAttribute ("Channel",
-                   "The channel attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WimaxNetDevice::GetPhyChannel, &WimaxNetDevice::SetChannel),
-                   MakePointerChecker<WimaxChannel> ())
+            .AddAttribute (
+                "Channel",
+                "The channel attached to this device.",
+                PointerValue (),
+                MakePointerAccessor (&WimaxNetDevice::GetPhyChannel, &WimaxNetDevice::SetChannel),
+                MakePointerChecker<WimaxChannel> ())
 
-    .AddAttribute ("RTG",
-                   "receive/transmit transition gap.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WimaxNetDevice::GetRtg, &WimaxNetDevice::SetRtg),
-                   MakeUintegerChecker<uint16_t> (0, 120))
+            .AddAttribute ("RTG",
+                           "receive/transmit transition gap.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WimaxNetDevice::GetRtg, &WimaxNetDevice::SetRtg),
+                           MakeUintegerChecker<uint16_t> (0, 120))
 
-    .AddAttribute ("TTG",
-                   "transmit/receive transition gap.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WimaxNetDevice::GetTtg, &WimaxNetDevice::SetTtg),
-                   MakeUintegerChecker<uint16_t> (0, 120))
+            .AddAttribute ("TTG",
+                           "transmit/receive transition gap.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WimaxNetDevice::GetTtg, &WimaxNetDevice::SetTtg),
+                           MakeUintegerChecker<uint16_t> (0, 120))
 
-    .AddAttribute ("ConnectionManager",
-                   "The connection manager attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WimaxNetDevice::GetConnectionManager,
-                                        &WimaxNetDevice::SetConnectionManager),
-                   MakePointerChecker<ConnectionManager> ())
+            .AddAttribute ("ConnectionManager",
+                           "The connection manager attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&WimaxNetDevice::GetConnectionManager,
+                                                &WimaxNetDevice::SetConnectionManager),
+                           MakePointerChecker<ConnectionManager> ())
 
-    .AddAttribute ("BurstProfileManager",
-                   "The burst profile manager attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WimaxNetDevice::GetBurstProfileManager,
-                                        &WimaxNetDevice::SetBurstProfileManager),
-                   MakePointerChecker<BurstProfileManager> ())
+            .AddAttribute ("BurstProfileManager",
+                           "The burst profile manager attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&WimaxNetDevice::GetBurstProfileManager,
+                                                &WimaxNetDevice::SetBurstProfileManager),
+                           MakePointerChecker<BurstProfileManager> ())
 
-    .AddAttribute ("BandwidthManager",
-                   "The bandwidth manager attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WimaxNetDevice::GetBandwidthManager,
-                                        &WimaxNetDevice::SetBandwidthManager),
-                   MakePointerChecker<BandwidthManager> ())
+            .AddAttribute ("BandwidthManager",
+                           "The bandwidth manager attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&WimaxNetDevice::GetBandwidthManager,
+                                                &WimaxNetDevice::SetBandwidthManager),
+                           MakePointerChecker<BandwidthManager> ())
 
-    .AddAttribute ("InitialRangingConnection",
-                   "Initial ranging connection",
-                   PointerValue (),
-                   MakePointerAccessor (&WimaxNetDevice::m_initialRangingConnection),
-                   MakePointerChecker<WimaxConnection> ())
+            .AddAttribute ("InitialRangingConnection",
+                           "Initial ranging connection",
+                           PointerValue (),
+                           MakePointerAccessor (&WimaxNetDevice::m_initialRangingConnection),
+                           MakePointerChecker<WimaxConnection> ())
 
-    .AddAttribute ("BroadcastConnection",
-                   "Broadcast connection",
-                   PointerValue (),
-                   MakePointerAccessor (&WimaxNetDevice::m_broadcastConnection),
-                   MakePointerChecker<WimaxConnection> ())
+            .AddAttribute ("BroadcastConnection",
+                           "Broadcast connection",
+                           PointerValue (),
+                           MakePointerAccessor (&WimaxNetDevice::m_broadcastConnection),
+                           MakePointerChecker<WimaxConnection> ())
 
-    .AddTraceSource ("Rx",
-                     "Receive trace",
-                     MakeTraceSourceAccessor (&WimaxNetDevice::m_traceRx),
-                     "ns3::WimaxNetDevice::TxRxTracedCallback")
+            .AddTraceSource ("Rx",
+                             "Receive trace",
+                             MakeTraceSourceAccessor (&WimaxNetDevice::m_traceRx),
+                             "ns3::WimaxNetDevice::TxRxTracedCallback")
 
-    .AddTraceSource ("Tx",
-                     "Transmit trace",
-                     MakeTraceSourceAccessor (&WimaxNetDevice::m_traceTx),
-                     "ns3::WimaxNetDevice::TxRxTracedCallback");
+            .AddTraceSource ("Tx",
+                             "Transmit trace",
+                             MakeTraceSourceAccessor (&WimaxNetDevice::m_traceTx),
+                             "ns3::WimaxNetDevice::TxRxTracedCallback");
   return tid;
 }
 
 WimaxNetDevice::WimaxNetDevice (void)
-  : m_state (0),
-    m_symbolIndex (0),
-    m_ttg (0),
-    m_rtg (0)
+    : m_state (0),
+      m_symbolIndex (0),
+      m_ttg (0),
+      m_rtg (0)
 {
   InitializeChannels ();
   m_connectionManager = CreateObject<ConnectionManager> ();
@@ -151,12 +156,12 @@ WimaxNetDevice::WimaxNetDevice (void)
 }
 
 WimaxNetDevice::~WimaxNetDevice (void)
-{}
+{
+}
 
 void
 WimaxNetDevice::DoDispose (void)
 {
-
   m_phy->Dispose ();
   m_phy = 0;
   m_node = 0;
@@ -170,7 +175,6 @@ WimaxNetDevice::DoDispose (void)
 
   NetDevice::DoDispose ();
 }
-
 
 void
 WimaxNetDevice::SetTtg (uint16_t ttg)
@@ -252,9 +256,7 @@ WimaxNetDevice::GetMtu (void) const
 bool
 WimaxNetDevice::IsLinkUp (void) const
 {
-
   return m_phy && m_linkUp;
-
 }
 
 void
@@ -302,7 +304,6 @@ WimaxNetDevice::IsPointToPoint (void) const
 bool
 WimaxNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
 {
-
   Mac48Address to = Mac48Address::ConvertFrom (dest);
   LlcSnapHeader llcHdr;
   llcHdr.SetType (protocolNumber);
@@ -344,7 +345,7 @@ WimaxNetDevice::SetReceiveCallback (ReceiveCallback cb)
 }
 
 void
-WimaxNetDevice::ForwardUp (Ptr<Packet> packet, const Mac48Address &source, const Mac48Address &dest)
+WimaxNetDevice::ForwardUp (Ptr<Packet> packet, const Mac48Address& source, const Mac48Address& dest)
 {
   m_traceRx (packet, source);
   LlcSnapHeader llc;
@@ -377,7 +378,6 @@ WimaxNetDevice::SetChannel (Ptr<WimaxChannel> channel)
     {
       m_phy->Attach (channel);
     }
-
 }
 
 uint64_t
@@ -392,9 +392,9 @@ WimaxNetDevice::SetNrFrames (uint32_t nrFrames)
   m_nrFrames = nrFrames;
 }
 
-uint32_t WimaxNetDevice::GetNrFrames (void) const
+uint32_t
+WimaxNetDevice::GetNrFrames (void) const
 {
-
   return m_nrFrames;
 }
 
@@ -509,18 +509,18 @@ WimaxNetDevice::SetBandwidthManager (Ptr<BandwidthManager> bwm)
 void
 WimaxNetDevice::CreateDefaultConnections (void)
 {
-  m_initialRangingConnection = CreateObject<WimaxConnection> (Cid::InitialRanging (), Cid::INITIAL_RANGING);
+  m_initialRangingConnection
+      = CreateObject<WimaxConnection> (Cid::InitialRanging (), Cid::INITIAL_RANGING);
   m_broadcastConnection = CreateObject<WimaxConnection> (Cid::Broadcast (), Cid::BROADCAST);
 }
 
 void
 WimaxNetDevice::Receive (Ptr<const PacketBurst> burst)
 {
-
   NS_LOG_DEBUG ("WimaxNetDevice::Receive, station = " << GetMacAddress ());
 
   Ptr<PacketBurst> b = burst->Copy ();
-  for (std::list<Ptr<Packet> >::const_iterator iter = b->Begin (); iter != b->End (); ++iter)
+  for (std::list<Ptr<Packet>>::const_iterator iter = b->Begin (); iter != b->End (); ++iter)
     {
       Ptr<Packet> packet = *iter;
       DoReceive (packet);
@@ -540,9 +540,11 @@ WimaxNetDevice::SetReceiveCallback (void)
 }
 
 bool
-WimaxNetDevice::SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+WimaxNetDevice::SendFrom (Ptr<Packet> packet,
+                          const Address& source,
+                          const Address& dest,
+                          uint16_t protocolNumber)
 {
-
   Mac48Address from = Mac48Address::ConvertFrom (source);
   Mac48Address to = Mac48Address::ConvertFrom (dest);
 
@@ -581,7 +583,7 @@ WimaxNetDevice::SupportsSendFrom (void) const
 void
 WimaxNetDevice::ForwardDown (Ptr<PacketBurst> burst, WimaxPhy::ModulationType modulationType)
 {
-  SendParams * params = new OfdmSendParams (burst, modulationType, m_direction);
+  SendParams* params = new OfdmSendParams (burst, modulationType, m_direction);
   m_phy->Send (params);
   delete params;
 }
@@ -589,7 +591,6 @@ WimaxNetDevice::ForwardDown (Ptr<PacketBurst> burst, WimaxPhy::ModulationType mo
 void
 WimaxNetDevice::InitializeChannels (void)
 {
-
   // initializing vector of channels (or frequencies)
   // Values according to WirelessMAN-OFDM RF profile for 10 MHz channelization
   // Section 12.3.3.1 from IEEE 802.16-2004 standard
@@ -648,4 +649,4 @@ WimaxNetDevice::AddLinkChangeCallback (Callback<void> callback)
    */
   NS_FATAL_ERROR ("Not implemented-- please implement and contribute a patch");
 }
-} // namespace ns3
+}  // namespace ns3

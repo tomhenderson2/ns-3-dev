@@ -21,16 +21,16 @@
 #ifndef UAN_PROP_MODEL_H
 #define UAN_PROP_MODEL_H
 
-#include "ns3/object.h"
 #include "ns3/mobility-model.h"
 #include "ns3/nstime.h"
+#include "ns3/object.h"
 
-
-#include <vector>
 #include <complex>
 #include <utility>
+#include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 class UanTxMode;
 
@@ -67,10 +67,9 @@ public:
 
 private:
   std::complex<double> m_amplitude;  //!< The amplitude.
-  Time m_delay;                      //!< The time delay.
+  Time m_delay;  //!< The time delay.
 
 };  // class Tap
-
 
 /**
  * \ingroup uan
@@ -112,7 +111,7 @@ public:
    * \param arrivals  Vector of complex amplitude arrivals.
    * \param resolution Time duration between arrivals in vector.
    */
-  UanPdp (std::vector<std::complex<double > > arrivals, Time resolution);
+  UanPdp (std::vector<std::complex<double>> arrivals, Time resolution);
   /**
    * Create PDP object from real valued arrival amplitudes.
    *
@@ -170,7 +169,7 @@ public:
    * \param i Index number of tap to return (0 based).
    * \return Tap object at index i.
    */
-  const Tap &GetTap (uint32_t i) const;
+  const Tap& GetTap (uint32_t i) const;
   /**
    * Get the delay time resolution (time duration between arrivals).
    *
@@ -234,10 +233,10 @@ public:
    */
   std::complex<double> SumTapsFromMaxC (Time delay, Time duration) const;
   /**
-  * Creates a new UanPdp normalized to its non coherent sum.
-  * \see SumTapsNc
-  * \returns the new PDP
-  */
+   * Creates a new UanPdp normalized to its non coherent sum.
+   * \see SumTapsNc
+   * \returns the new PDP
+   */
   UanPdp NormalizeToSumNc (void) const;
   /**
    * Get a unit impulse PDP at time 0.
@@ -247,14 +246,13 @@ public:
   static UanPdp CreateImpulsePdp (void);
 
 private:
-  friend std::ostream &operator<< (std::ostream &os, const UanPdp &pdp);
-  friend std::istream &operator>> (std::istream &is, UanPdp &pdp);
+  friend std::ostream& operator<< (std::ostream& os, const UanPdp& pdp);
+  friend std::istream& operator>> (std::istream& is, UanPdp& pdp);
 
   std::vector<Tap> m_taps;  //!< The vector of Taps.
-  Time m_resolution;        //!< The time resolution.
+  Time m_resolution;  //!< The time resolution.
 
 };  // class UanPdp
-
 
 /**
  * \ingroup uan
@@ -265,7 +263,7 @@ private:
  * \param pdp The PDP.
  * \return The output stream.
  */
-std::ostream &operator<< (std::ostream &os, const UanPdp &pdp);
+std::ostream& operator<< (std::ostream& os, const UanPdp& pdp);
 /**
  * \ingroup uan
  *
@@ -275,8 +273,7 @@ std::ostream &operator<< (std::ostream &os, const UanPdp &pdp);
  * \param pdp The PDP variable to set.
  * \return The input stream.
  */
-std::istream &operator>> (std::istream &is, UanPdp &pdp);
-
+std::istream& operator>> (std::istream& is, UanPdp& pdp);
 
 /**
  * \ingroup uan
@@ -328,6 +325,6 @@ public:
 
 };  // class UanPropModel
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_PROP_MODEL_H */

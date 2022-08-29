@@ -21,57 +21,60 @@
  */
 
 #include "ss-link-manager.h"
-#include <stdint.h>
-#include "ns3/node.h"
-#include "ns3/packet.h"
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/pointer.h"
-#include "ns3/enum.h"
+
 #include "burst-profile-manager.h"
 #include "service-flow-manager.h"
 
-namespace ns3 {
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SSLinkManager");
 
 NS_OBJECT_ENSURE_REGISTERED (SSLinkManager);
 
-TypeId SSLinkManager::GetTypeId (void)
+TypeId
+SSLinkManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SSLinkManager")
-    .SetParent<Object> ()
-    .SetGroupName ("Wimax");
+  static TypeId tid = TypeId ("ns3::SSLinkManager").SetParent<Object> ().SetGroupName ("Wimax");
   return tid;
 }
 
 SSLinkManager::SSLinkManager (Ptr<SubscriberStationNetDevice> ss)
-  : m_ss (ss),
-    m_rangingStatus (WimaxNetDevice::RANGING_STATUS_EXPIRED),
-    m_bsEirp (65535),
-    m_eirXPIrMax (65535),
-    m_pTxIrMax (0),
-    m_initRangOppNumber (0),
-    m_contentionRangingRetries (0),
-    m_rngReqFrameNumber (0),
-    m_dlChnlNr (0),
-    m_frequency (0),
-    m_rangingIntervalFound (false),
-    m_nrRngReqsSent (0),
-    m_nrRngRspsRecvd (0),
-    m_nrInvitedPollsRecvd (0),
-    m_rangingCW (0),
-    m_rangingBO (0),
-    m_nrRangingTransOpps (0),
-    m_isBackoffSet (false),
-    m_rangingAnomalies (0)
-{}
+    : m_ss (ss),
+      m_rangingStatus (WimaxNetDevice::RANGING_STATUS_EXPIRED),
+      m_bsEirp (65535),
+      m_eirXPIrMax (65535),
+      m_pTxIrMax (0),
+      m_initRangOppNumber (0),
+      m_contentionRangingRetries (0),
+      m_rngReqFrameNumber (0),
+      m_dlChnlNr (0),
+      m_frequency (0),
+      m_rangingIntervalFound (false),
+      m_nrRngReqsSent (0),
+      m_nrRngRspsRecvd (0),
+      m_nrInvitedPollsRecvd (0),
+      m_rangingCW (0),
+      m_rangingBO (0),
+      m_nrRangingTransOpps (0),
+      m_isBackoffSet (false),
+      m_rangingAnomalies (0)
+{
+}
 
 SSLinkManager::~SSLinkManager (void)
 {
   m_ss = 0;
 }
-
 
 void
 SSLinkManager::DoDispose (void)
@@ -128,8 +131,7 @@ SSLinkManager::GetDlMapSyncTimeoutEvent (void)
 }
 
 void
-SSLinkManager::StartScanning (
-  SubscriberStationNetDevice::EventType type, bool deleteParameters)
+SSLinkManager::StartScanning (SubscriberStationNetDevice::EventType type, bool deleteParameters)
 {
   // temp parameter "type" just to check on expiry of which event the function was called
 
@@ -146,7 +148,8 @@ SSLinkManager::StartScanning (
       m_dlChnlNr++;
     }
 
-  // using max number of channel according to according to Section 8.5.1 of IEEE 802.16-2004 standard.
+  // using max number of channel according to according to Section 8.5.1 of IEEE 802.16-2004
+  // standard.
   if (m_dlChnlNr >= 200)
     {
       m_dlChnlNr = 0;
@@ -155,8 +158,8 @@ SSLinkManager::StartScanning (
   uint64_t dlChannel = m_ss->GetChannel (m_dlChnlNr);
 
   m_ss->SetState (SubscriberStationNetDevice::SS_STATE_SCANNING);
-  m_ss->GetPhy ()->StartScanning (dlChannel, m_ss->GetIntervalT20 (),
-                                  MakeCallback (&SSLinkManager::EndScanning, this));
+  m_ss->GetPhy ()->StartScanning (
+      dlChannel, m_ss->GetIntervalT20 (), MakeCallback (&SSLinkManager::EndScanning, this));
 }
 
 void
@@ -178,26 +181,26 @@ SSLinkManager::StartSynchronizing (void)
 {
   m_ss->SetState (SubscriberStationNetDevice::SS_STATE_SYNCHRONIZING);
   m_ss->SetTimer (Simulator::Schedule (m_ss->GetIntervalT21 (),
-                                       &SSLinkManager::StartScanning, this,
-                                       SubscriberStationNetDevice::EVENT_DL_MAP_SYNC_TIMEOUT, false),
+                                       &SSLinkManager::StartScanning,
+                                       this,
+                                       SubscriberStationNetDevice::EVENT_DL_MAP_SYNC_TIMEOUT,
+                                       false),
                   m_dlMapSyncTimeoutEvent);
 }
 
 void
 SSLinkManager::SendRangingRequest (uint8_t uiuc, uint16_t allocationSize)
 {
-  NS_ASSERT_MSG (
-    m_ss->GetState ()
-    == SubscriberStationNetDevice::SS_STATE_WAITING_REG_RANG_INTRVL
-    || m_ss->GetState ()
-    == SubscriberStationNetDevice::SS_STATE_WAITING_INV_RANG_INTRVL,
-    "SS: Error while sending a ranging request: the ss state should be SS_STATE_WAITING_REG_RANG_INTRVL or SS_STATE_WAITING_INV_RANG_INTRVL");
+  NS_ASSERT_MSG (m_ss->GetState () == SubscriberStationNetDevice::SS_STATE_WAITING_REG_RANG_INTRVL
+                     || m_ss->GetState ()
+                            == SubscriberStationNetDevice::SS_STATE_WAITING_INV_RANG_INTRVL,
+                 "SS: Error while sending a ranging request: the ss state should be "
+                 "SS_STATE_WAITING_REG_RANG_INTRVL or SS_STATE_WAITING_INV_RANG_INTRVL");
 
-  if (m_nrRngReqsSent == 0) // sending the first time
+  if (m_nrRngReqsSent == 0)  // sending the first time
     {
       m_pTxIrMax = CalculateMaxIRSignalStrength ();
-      m_rngreq.SetReqDlBurstProfile (
-        m_ss->GetBurstProfileManager ()->GetBurstProfileToRequest ());
+      m_rngreq.SetReqDlBurstProfile (m_ss->GetBurstProfileManager ()->GetBurstProfileToRequest ());
       m_rngreq.SetMacAddress (m_ss->GetMacAddress ());
     }
   else
@@ -213,8 +216,7 @@ SSLinkManager::SendRangingRequest (uint8_t uiuc, uint16_t allocationSize)
   Ptr<PacketBurst> burst = Create<PacketBurst> ();
 
   packet->AddHeader (m_rngreq);
-  packet->AddHeader (ManagementMessageType (
-                       ManagementMessageType::MESSAGE_TYPE_RNG_REQ));
+  packet->AddHeader (ManagementMessageType (ManagementMessageType::MESSAGE_TYPE_RNG_REQ));
 
   Ptr<WimaxConnection> connection;
 
@@ -222,7 +224,7 @@ SSLinkManager::SendRangingRequest (uint8_t uiuc, uint16_t allocationSize)
     {
       connection = m_ss->GetBasicConnection ();
     }
-  else     // have been assigned BCID, means currently adjusting parameters
+  else  // have been assigned BCID, means currently adjusting parameters
     {
       connection = m_ss->GetInitialRangingConnection ();
     }
@@ -230,16 +232,18 @@ SSLinkManager::SendRangingRequest (uint8_t uiuc, uint16_t allocationSize)
   m_ss->Enqueue (packet, MacHeaderType (), connection);
 
   m_ss->SetState (SubscriberStationNetDevice::SS_STATE_WAITING_RNG_RSP);
-  m_ss->SetTimer (Simulator::Schedule (m_ss->GetIntervalT3 (),
-                                       &SSLinkManager::StartContentionResolution, this), m_waitForRngRspEvent);
+  m_ss->SetTimer (
+      Simulator::Schedule (m_ss->GetIntervalT3 (), &SSLinkManager::StartContentionResolution, this),
+      m_waitForRngRspEvent);
   m_nrRngReqsSent++;
 
   NS_ASSERT_MSG (allocationSize
-                 == m_ss->GetCurrentUcd ().GetChannelEncodings ().GetRangReqOppSize ()
-                 / m_ss->GetPhy ()->GetPsPerSymbol (),
+                     == m_ss->GetCurrentUcd ().GetChannelEncodings ().GetRangReqOppSize ()
+                            / m_ss->GetPhy ()->GetPsPerSymbol (),
                  "SS: Error while sending a ranging request: the allocation size is not correct");
 
-  // will work even if connection is not passed (i.e. null is passed) as scheduler will automatically select the same connection
+  // will work even if connection is not passed (i.e. null is passed) as scheduler will
+  // automatically select the same connection
   m_ss->SendBurst (uiuc, allocationSize, connection);
 }
 
@@ -247,27 +251,21 @@ void
 SSLinkManager::StartContentionResolution (void)
 {
   NS_ASSERT_MSG (
-    m_ss->GetState ()
-    == SubscriberStationNetDevice::SS_STATE_WAITING_RNG_RSP
-    || m_ss->GetState ()
-    == SubscriberStationNetDevice::SS_STATE_WAITING_REG_RANG_INTRVL
-    || m_ss->GetState ()
-    == SubscriberStationNetDevice::SS_STATE_ADJUSTING_PARAMETERS,
-    "SS: Can not start connection resolution: The SS state should be SS_STATE_WAITING_RNG_RSP or SS_STATE_WAITING_REG_RANG_INTRVL or SS_STATE_ADJUSTING_PARAMETERS");
+      m_ss->GetState () == SubscriberStationNetDevice::SS_STATE_WAITING_RNG_RSP
+          || m_ss->GetState () == SubscriberStationNetDevice::SS_STATE_WAITING_REG_RANG_INTRVL
+          || m_ss->GetState () == SubscriberStationNetDevice::SS_STATE_ADJUSTING_PARAMETERS,
+      "SS: Can not start connection resolution: The SS state should be SS_STATE_WAITING_RNG_RSP or "
+      "SS_STATE_WAITING_REG_RANG_INTRVL or SS_STATE_ADJUSTING_PARAMETERS");
 
-  if (m_ss->GetState ()
-      == SubscriberStationNetDevice::SS_STATE_WAITING_RNG_RSP)
+  if (m_ss->GetState () == SubscriberStationNetDevice::SS_STATE_WAITING_RNG_RSP)
     {
-      m_ss->SetState (
-        SubscriberStationNetDevice::SS_STATE_WAITING_REG_RANG_INTRVL);
+      m_ss->SetState (SubscriberStationNetDevice::SS_STATE_WAITING_REG_RANG_INTRVL);
       IncreaseRangingRequestCW ();
       m_contentionRangingRetries++;
     }
-  else if (m_ss->GetState ()
-           == SubscriberStationNetDevice::SS_STATE_ADJUSTING_PARAMETERS)
+  else if (m_ss->GetState () == SubscriberStationNetDevice::SS_STATE_ADJUSTING_PARAMETERS)
     {
-      m_ss->SetState (
-        SubscriberStationNetDevice::SS_STATE_WAITING_REG_RANG_INTRVL);
+      m_ss->SetState (SubscriberStationNetDevice::SS_STATE_WAITING_REG_RANG_INTRVL);
     }
 
   if (m_contentionRangingRetries == m_ss->GetMaxContentionRangingRetries ())
@@ -288,11 +286,9 @@ SSLinkManager::PerformBackoff (void)
 {
   Time defferTime = Seconds (0);
   Time timeToAllocation = Seconds (0);
-  uint16_t nrPsPerRangOpp =
-    m_ss->GetCurrentUcd ().GetChannelEncodings ().GetRangReqOppSize ();
-  uint16_t oppSize =
-    m_ss->GetCurrentUcd ().GetChannelEncodings ().GetRangReqOppSize ()
-    / m_ss->GetPhy ()->GetPsPerSymbol ();
+  uint16_t nrPsPerRangOpp = m_ss->GetCurrentUcd ().GetChannelEncodings ().GetRangReqOppSize ();
+  uint16_t oppSize = m_ss->GetCurrentUcd ().GetChannelEncodings ().GetRangReqOppSize ()
+                     / m_ss->GetPhy ()->GetPsPerSymbol ();
 
   for (uint8_t deferTOs = 0; deferTOs < m_nrRangingTransOpps; deferTOs++)
     {
@@ -303,8 +299,10 @@ SSLinkManager::PerformBackoff (void)
           timeToAllocation = m_ss->GetTimeToAllocation (defferTime);
 
           Simulator::Schedule (timeToAllocation,
-                               &SSLinkManager::SendRangingRequest, this,
-                               OfdmUlBurstProfile::UIUC_INITIAL_RANGING, oppSize);
+                               &SSLinkManager::SendRangingRequest,
+                               this,
+                               OfdmUlBurstProfile::UIUC_INITIAL_RANGING,
+                               oppSize);
 
           m_rngReqFrameNumber = m_ss->GetNrFrames ();
           m_initRangOppNumber = deferTOs + 1;
@@ -319,8 +317,10 @@ SSLinkManager::PerformBackoff (void)
 void
 SSLinkManager::SelectRandomBackoff (void)
 {
-  NS_ASSERT_MSG (m_rangingCW != 0 && m_rangingBO == 0,
-                 "be sure that CW has been set and BO is not already set"); // ensuring CW has been set and BO is not already set
+  NS_ASSERT_MSG (
+      m_rangingCW != 0 && m_rangingBO == 0,
+      "be sure that CW has been set and BO is not already set");  // ensuring CW has been set and BO
+                                                                  // is not already set
 
   m_rangingBO = (rand () % m_rangingCW);
   m_isBackoffSet = true;
@@ -336,13 +336,12 @@ SSLinkManager::IncreaseRangingRequestCW (void)
 void
 SSLinkManager::ResetRangingRequestCW (void)
 {
-  m_rangingCW = (uint8_t) std::pow ((double) 2,
-                                    (double) m_ss->GetCurrentUcd ().GetRangingBackoffStart ()) - 1;
+  m_rangingCW
+      = (uint8_t)std::pow ((double)2, (double)m_ss->GetCurrentUcd ().GetRangingBackoffStart ()) - 1;
 }
 
 void
-SSLinkManager::PerformRanging (Cid cid,
-                               RngRsp rngrsp)
+SSLinkManager::PerformRanging (Cid cid, RngRsp rngrsp)
 {
   // need to distinguish initial ranging or periodic ranging
 
@@ -357,8 +356,7 @@ SSLinkManager::PerformRanging (Cid cid,
           // RNG-REQ was undecodable
           ResetRangingRequestCW ();
           AdjustRangingParameters (rngrsp);
-          m_ss->SetState (
-            SubscriberStationNetDevice::SS_STATE_ADJUSTING_PARAMETERS);
+          m_ss->SetState (SubscriberStationNetDevice::SS_STATE_ADJUSTING_PARAMETERS);
           return;
         }
 
@@ -367,11 +365,10 @@ SSLinkManager::PerformRanging (Cid cid,
           return;
         }
 
-      m_ss->SetBasicConnection (CreateObject<WimaxConnection> (rngrsp.GetBasicCid (),
-                                                               Cid::BASIC));
+      m_ss->SetBasicConnection (CreateObject<WimaxConnection> (rngrsp.GetBasicCid (), Cid::BASIC));
 
-      m_ss->SetPrimaryConnection (CreateObject<WimaxConnection> (rngrsp.GetPrimaryCid (),
-                                                                 Cid::PRIMARY));
+      m_ss->SetPrimaryConnection (
+          CreateObject<WimaxConnection> (rngrsp.GetPrimaryCid (), Cid::PRIMARY));
       m_ss->SetAreManagementConnectionsAllocated (true);
     }
   else
@@ -385,13 +382,13 @@ SSLinkManager::PerformRanging (Cid cid,
       Simulator::Cancel (m_waitForRngRspEvent);
     }
 
-  m_rangingStatus = (WimaxNetDevice::RangingStatus) rngrsp.GetRangStatus ();
+  m_rangingStatus = (WimaxNetDevice::RangingStatus)rngrsp.GetRangStatus ();
 
-  NS_ASSERT_MSG (
-    m_rangingStatus == WimaxNetDevice::RANGING_STATUS_CONTINUE
-    || m_rangingStatus == WimaxNetDevice::RANGING_STATUS_ABORT
-    || m_rangingStatus == WimaxNetDevice::RANGING_STATUS_SUCCESS,
-    "SS: Can not perform ranging: the ranging status should be RANGING_STATUS_CONTINUE or RANGING_STATUS_ABORT or RANGING_STATUS_SUCCESS");
+  NS_ASSERT_MSG (m_rangingStatus == WimaxNetDevice::RANGING_STATUS_CONTINUE
+                     || m_rangingStatus == WimaxNetDevice::RANGING_STATUS_ABORT
+                     || m_rangingStatus == WimaxNetDevice::RANGING_STATUS_SUCCESS,
+                 "SS: Can not perform ranging: the ranging status should be "
+                 "RANGING_STATUS_CONTINUE or RANGING_STATUS_ABORT or RANGING_STATUS_SUCCESS");
 
   if (m_rangingStatus == WimaxNetDevice::RANGING_STATUS_ABORT)
     {
@@ -410,7 +407,6 @@ SSLinkManager::PerformRanging (Cid cid,
 
       if (m_rangingStatus == WimaxNetDevice::RANGING_STATUS_SUCCESS)
         {
-
           m_ss->SetState (SubscriberStationNetDevice::SS_STATE_REGISTERED);
           // initiate service flows
           if (m_ss->HasServiceFlows () && !m_ss->GetAreServiceFlowsAllocated ())
@@ -422,9 +418,7 @@ SSLinkManager::PerformRanging (Cid cid,
         }
       else
         {
-
-          m_ss->SetState (
-            SubscriberStationNetDevice::SS_STATE_WAITING_INV_RANG_INTRVL);
+          m_ss->SetState (SubscriberStationNetDevice::SS_STATE_WAITING_INV_RANG_INTRVL);
           // wait for invited ranging interval assigned to its Basic CID
         }
     }
@@ -440,11 +434,11 @@ bool
 SSLinkManager::IsUlChannelUsable (void)
 {
   // don't know how to check if usable, see Figure 58.
-  return true; // temporarily assuming usable
+  return true;  // temporarily assuming usable
 }
 
 void
-SSLinkManager::AdjustRangingParameters (const RngRsp &rngrsp)
+SSLinkManager::AdjustRangingParameters (const RngRsp& rngrsp)
 {
 #if 0 /* a template for future implementation following */
   bool successful = true;
@@ -489,16 +483,18 @@ uint16_t
 SSLinkManager::GetMinTransmitPowerLevel (void)
 {
   // code to calculate minimum transmit power level of the SS, see page 189 of amendment
-  return 10; // temp
+  return 10;  // temp
 }
 
 void
 SSLinkManager::ScheduleScanningRestart (Time interval,
                                         SubscriberStationNetDevice::EventType eventType,
-                                        bool deleteUlParameters, EventId &eventId)
+                                        bool deleteUlParameters,
+                                        EventId& eventId)
 {
-  m_ss->SetTimer (Simulator::Schedule (interval, &SSLinkManager::StartScanning,
-                                       this, eventType, deleteUlParameters), eventId);
+  m_ss->SetTimer (Simulator::Schedule (
+                      interval, &SSLinkManager::StartScanning, this, eventType, deleteUlParameters),
+                  eventId);
 }
 
-} // namespace ns3
+}  // namespace ns3

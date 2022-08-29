@@ -20,13 +20,14 @@
 #ifndef MOCK_NET_DEVICE_H
 #define MOCK_NET_DEVICE_H
 
+#include "ns3/net-device.h"
+#include "ns3/traced-callback.h"
+
 #include <stdint.h>
 #include <string>
 
-#include "ns3/traced-callback.h"
-#include "ns3/net-device.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 class Node;
 
@@ -64,9 +65,14 @@ public:
    * \param protocol protocol number
    * \param to address packet should be sent to
    * \param from address packet was sent from
-   * \param packetType type of the packet (e.g., NetDevice::PACKET_HOST, NetDevice::PACKET_OTHERHOST, etc.)
+   * \param packetType type of the packet (e.g., NetDevice::PACKET_HOST,
+   * NetDevice::PACKET_OTHERHOST, etc.)
    */
-  void Receive (Ptr<Packet> packet, uint16_t protocol, Address to, Address from, NetDevice::PacketType packetType);
+  void Receive (Ptr<Packet> packet,
+                uint16_t protocol,
+                Address to,
+                Address from,
+                NetDevice::PacketType packetType);
 
   // inherited from NetDevice base class.
   virtual void SetIfIndex (const uint32_t index);
@@ -86,7 +92,10 @@ public:
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -109,17 +118,16 @@ protected:
   virtual void DoDispose (void);
 
 private:
+  NetDevice::ReceiveCallback m_rxCallback;  //!< Receive callback
+  NetDevice::PromiscReceiveCallback m_promiscCallback;  //!< Promiscuous receive callback
+  NetDevice::PromiscReceiveCallback m_sendCallback;  //!< Send callback
+  Ptr<Node> m_node;  //!< Node this netDevice is associated to
+  uint16_t m_mtu;  //!< MTU
+  uint32_t m_ifIndex;  //!< Interface index
+  Address m_address;  //!< MAC address
 
-  NetDevice::ReceiveCallback m_rxCallback; //!< Receive callback
-  NetDevice::PromiscReceiveCallback m_promiscCallback; //!< Promiscuous receive callback
-  NetDevice::PromiscReceiveCallback m_sendCallback; //!< Send callback
-  Ptr<Node> m_node; //!< Node this netDevice is associated to
-  uint16_t m_mtu;   //!< MTU
-  uint32_t m_ifIndex; //!< Interface index
-  Address m_address; //!< MAC address
-
-  bool m_linkUp; //!< Flag indicating whether or not the link is up
-  bool m_pointToPointMode; //!< Enabling this will disable Broadcast and Arp.
+  bool m_linkUp;  //!< Flag indicating whether or not the link is up
+  bool m_pointToPointMode;  //!< Enabling this will disable Broadcast and Arp.
 
   /**
    * List of callbacks to fire if the link changes state (up or down).
@@ -127,6 +135,6 @@ private:
   TracedCallback<> m_linkChangeCallbacks;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* MOCK_NET_DEVICE_H */

@@ -24,7 +24,8 @@
 #include "ns3/header.h"
 #include "ns3/nstime.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup applications
  *
@@ -66,16 +67,16 @@ public:
   static TypeId GetTypeId (void);
 
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-  uint32_t m_seq; //!< Sequence number
-  uint64_t m_ts; //!< Timestamp
+  uint32_t m_seq;  //!< Sequence number
+  uint64_t m_ts;  //!< Timestamp
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* SEQ_TS_HEADER_H */

@@ -32,13 +32,16 @@
 #ifndef DSDV_PACKET_H
 #define DSDV_PACKET_H
 
-#include <iostream>
 #include "ns3/header.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/nstime.h"
 
-namespace ns3 {
-namespace dsdv {
+#include <iostream>
+
+namespace ns3
+{
+namespace dsdv
+{
 /**
  * \ingroup dsdv
  * \brief DSDV Update Packet Format
@@ -76,7 +79,7 @@ public:
   virtual uint32_t GetSerializedSize () const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Set destination address
@@ -87,6 +90,7 @@ public:
   {
     m_dst = destination;
   }
+
   /**
    * Get destination address
    * \returns the destination IPv4 address
@@ -96,6 +100,7 @@ public:
   {
     return m_dst;
   }
+
   /**
    * Set hop count
    * \param hopCount the hop count
@@ -105,6 +110,7 @@ public:
   {
     m_hopCount = hopCount;
   }
+
   /**
    * Get hop count
    * \returns the hop count
@@ -114,6 +120,7 @@ public:
   {
     return m_hopCount;
   }
+
   /**
    * Set destination sequence number
    * \param sequenceNumber The sequence number
@@ -123,6 +130,7 @@ public:
   {
     m_dstSeqNo = sequenceNumber;
   }
+
   /**
    * Get destination sequence number
    * \returns the destination sequence number
@@ -134,16 +142,18 @@ public:
   }
 
 private:
-  Ipv4Address m_dst; ///< Destination IP Address
-  uint32_t m_hopCount; ///< Number of Hops
-  uint32_t m_dstSeqNo; ///< Destination Sequence Number
+  Ipv4Address m_dst;  ///< Destination IP Address
+  uint32_t m_hopCount;  ///< Number of Hops
+  uint32_t m_dstSeqNo;  ///< Destination Sequence Number
 };
-static inline std::ostream & operator<< (std::ostream& os, const DsdvHeader & packet)
+
+static inline std::ostream&
+operator<< (std::ostream& os, const DsdvHeader& packet)
 {
   packet.Print (os);
   return os;
 }
-}
-}
+}  // namespace dsdv
+}  // namespace ns3
 
 #endif /* DSDV_PACKET_H */

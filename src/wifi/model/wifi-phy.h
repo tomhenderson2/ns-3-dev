@@ -22,13 +22,15 @@
 #ifndef WIFI_PHY_H
 #define WIFI_PHY_H
 
-#include "ns3/error-model.h"
-#include "wifi-standards.h"
-#include "wifi-phy-state-helper.h"
 #include "phy-entity.h"
 #include "wifi-phy-operating-channel.h"
+#include "wifi-phy-state-helper.h"
+#include "wifi-standards.h"
 
-namespace ns3 {
+#include "ns3/error-model.h"
+
+namespace ns3
+{
 
 class Channel;
 class WifiNetDevice;
@@ -83,14 +85,14 @@ public:
    * Add the input listener to the list of objects to be notified of
    * PHY-level events.
    */
-  void RegisterListener (WifiPhyListener *listener);
+  void RegisterListener (WifiPhyListener* listener);
   /**
    * \param listener the listener to be unregistered
    *
    * Remove the input listener from the list of objects to be notified of
    * PHY-level events.
    */
-  void UnregisterListener (WifiPhyListener *listener);
+  void UnregisterListener (WifiPhyListener* listener);
 
   /**
    * \param callback the callback to invoke when PHY capabilities have changed.
@@ -104,7 +106,9 @@ public:
    * \param rxPowersW the receive power in W per band
    * \param rxDuration the duration of the PPDU
    */
-  void StartReceivePreamble (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBand& rxPowersW, Time rxDuration);
+  void StartReceivePreamble (Ptr<const WifiPpdu> ppdu,
+                             RxPowerWattPerChannelBand& rxPowersW,
+                             Time rxDuration);
 
   /**
    * For HE receptions only, check and possibly modify the transmit power restriction state at
@@ -121,7 +125,8 @@ public:
    * \param txVector the TXVECTOR to use to send the PSDU
    * \return a WifiConstPsduMap built from the given PSDU and the given TXVECTOR
    */
-  static WifiConstPsduMap GetWifiConstPsduMap (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector);
+  static WifiConstPsduMap GetWifiConstPsduMap (Ptr<const WifiPsdu> psdu,
+                                               const WifiTxVector& txVector);
 
   /**
    * This function is a wrapper for the Send variant that accepts a WifiConstPsduMap
@@ -130,16 +135,18 @@ public:
    * to be transmitted as a DL or UL frame.
    *
    * \param psdu the PSDU to send (in a SU PPDU)
-   * \param txVector the TXVECTOR that has TX parameters such as mode, the transmission mode to use to send
-   *        this PSDU, and txPowerLevel, a power level to use to send the whole PPDU. The real transmission
-   *        power is calculated as txPowerMin + txPowerLevel * (txPowerMax - txPowerMin) / nTxLevels
+   * \param txVector the TXVECTOR that has TX parameters such as mode, the transmission mode to use
+   * to send this PSDU, and txPowerLevel, a power level to use to send the whole PPDU. The real
+   * transmission power is calculated as txPowerMin + txPowerLevel * (txPowerMax - txPowerMin) /
+   * nTxLevels
    */
   void Send (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector);
   /**
    * \param psdus the PSDUs to send
-   * \param txVector the TXVECTOR that has tx parameters such as mode, the transmission mode to use to send
-   *        this PSDU, and txPowerLevel, a power level to use to send the whole PPDU. The real transmission
-   *        power is calculated as txPowerMin + txPowerLevel * (txPowerMax - txPowerMin) / nTxLevels
+   * \param txVector the TXVECTOR that has tx parameters such as mode, the transmission mode to use
+   * to send this PSDU, and txPowerLevel, a power level to use to send the whole PPDU. The real
+   * transmission power is calculated as txPowerMin + txPowerLevel * (txPowerMax - txPowerMin) /
+   * nTxLevels
    */
   void Send (WifiConstPsduMap psdus, const WifiTxVector& txVector);
 
@@ -223,7 +230,9 @@ public:
    *
    * \return the total amount of time this PHY will stay busy for the transmission of these bytes.
    */
-  static Time CalculateTxDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band,
+  static Time CalculateTxDuration (uint32_t size,
+                                   const WifiTxVector& txVector,
+                                   WifiPhyBand band,
                                    uint16_t staId = SU_STA_ID);
   /**
    * This function is a wrapper for the CalculateTxDuration variant that accepts a
@@ -239,7 +248,8 @@ public:
    *
    * \return the total amount of time this PHY will stay busy for the transmission of the PPDU
    */
-  static Time CalculateTxDuration (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, WifiPhyBand band);
+  static Time
+  CalculateTxDuration (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, WifiPhyBand band);
   /**
    * \param psduMap the PSDU(s) to transmit indexed by STA-ID
    * \param txVector the TXVECTOR used for the transmission of the PPDU
@@ -247,16 +257,19 @@ public:
    *
    * \return the total amount of time this PHY will stay busy for the transmission of the PPDU
    */
-  static Time CalculateTxDuration (WifiConstPsduMap psduMap, const WifiTxVector& txVector, WifiPhyBand band);
+  static Time
+  CalculateTxDuration (WifiConstPsduMap psduMap, const WifiTxVector& txVector, WifiPhyBand band);
 
   /**
    * \param txVector the transmission parameters used for this packet
    *
-   * \return the total amount of time this PHY will stay busy for the transmission of the PHY preamble and PHY header.
+   * \return the total amount of time this PHY will stay busy for the transmission of the PHY
+   * preamble and PHY header.
    */
   static Time CalculatePhyPreambleAndHeaderDuration (const WifiTxVector& txVector);
   /**
-   * \return the preamble detection duration, which is the time correlation needs to detect the start of an incoming frame.
+   * \return the preamble detection duration, which is the time correlation needs to detect the
+   * start of an incoming frame.
    */
   static Time GetPreambleDetectionDuration (void);
   /**
@@ -268,7 +281,10 @@ public:
    *
    * \return the duration of the PSDU
    */
-  static Time GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, MpduType mpdutype = NORMAL_MPDU,
+  static Time GetPayloadDuration (uint32_t size,
+                                  const WifiTxVector& txVector,
+                                  WifiPhyBand band,
+                                  MpduType mpdutype = NORMAL_MPDU,
                                   uint16_t staId = SU_STA_ID);
   /**
    * \param size the number of bytes in the packet to send
@@ -276,18 +292,23 @@ public:
    * \param band the frequency band
    * \param mpdutype the type of the MPDU as defined in WifiPhy::MpduType.
    * \param incFlag this flag is used to indicate that the variables need to be update or not
-   * This function is called a couple of times for the same packet so variables should not be increased each time.
-   * \param totalAmpduSize the total size of the previously transmitted MPDUs for the concerned A-MPDU.
-   * If incFlag is set, this parameter will be updated.
-   * \param totalAmpduNumSymbols the number of symbols previously transmitted for the MPDUs in the concerned A-MPDU,
-   * used for the computation of the number of symbols needed for the last MPDU.
+   * This function is called a couple of times for the same packet so variables should not be
+   * increased each time. \param totalAmpduSize the total size of the previously transmitted MPDUs
+   * for the concerned A-MPDU. If incFlag is set, this parameter will be updated. \param
+   * totalAmpduNumSymbols the number of symbols previously transmitted for the MPDUs in the
+   * concerned A-MPDU, used for the computation of the number of symbols needed for the last MPDU.
    * If incFlag is set, this parameter will be updated.
    * \param staId the STA-ID of the PSDU (only used for MU PPDUs)
    *
    * \return the duration of the PSDU
    */
-  static Time GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, MpduType mpdutype,
-                                  bool incFlag, uint32_t &totalAmpduSize, double &totalAmpduNumSymbols,
+  static Time GetPayloadDuration (uint32_t size,
+                                  const WifiTxVector& txVector,
+                                  WifiPhyBand band,
+                                  MpduType mpdutype,
+                                  bool incFlag,
+                                  uint32_t& totalAmpduSize,
+                                  double& totalAmpduNumSymbols,
                                   uint16_t staId);
   /**
    * \param txVector the transmission parameters used for this packet
@@ -416,15 +437,15 @@ public:
   static uint32_t GetMaxPsduSize (WifiModulationClass modulation);
 
   /**
-  * The WifiPhy::BssMembershipSelector() method is used
-  * (e.g., by a WifiRemoteStationManager) to determine the set of
-  * transmission/reception modes that this WifiPhy(-derived class)
-  * can support - a set of WifiMode objects which we call the
-  * BssMembershipSelectorSet, and which is stored inside HT PHY (and above)
-  * instances.
-  *
-  * \return the list of BSS membership selectors.
-  */
+   * The WifiPhy::BssMembershipSelector() method is used
+   * (e.g., by a WifiRemoteStationManager) to determine the set of
+   * transmission/reception modes that this WifiPhy(-derived class)
+   * can support - a set of WifiMode objects which we call the
+   * BssMembershipSelectorSet, and which is stored inside HT PHY (and above)
+   * instances.
+   *
+   * \return the list of BSS membership selectors.
+   */
   std::list<uint8_t> GetBssMembershipSelectorList (void) const;
   /**
    * \return the number of supported MCSs.
@@ -595,14 +616,13 @@ public:
    *        tuned on a given channel and still to be able to receive packets
    *        on a nearby channel.
    * \param txVector the TXVECTOR that holds RX parameters
-   * \param aMpdu the type of the packet (0 is not A-MPDU, 1 is a MPDU that is part of an A-MPDU and 2 is the last MPDU in an A-MPDU)
-   *        and the A-MPDU reference number (must be a different value for each A-MPDU but the same for each subframe within one A-MPDU)
-   * \param signalNoise signal power and noise power in dBm
-   * \param staId the STA-ID
-   * \todo WifiTxVector should be passed by const reference because
-   * of its size.
+   * \param aMpdu the type of the packet (0 is not A-MPDU, 1 is a MPDU that is part of an A-MPDU and
+   * 2 is the last MPDU in an A-MPDU) and the A-MPDU reference number (must be a different value for
+   * each A-MPDU but the same for each subframe within one A-MPDU) \param signalNoise signal power
+   * and noise power in dBm \param staId the STA-ID \todo WifiTxVector should be passed by const
+   * reference because of its size.
    */
-  typedef void (* MonitorSnifferRxCallback)(Ptr<const Packet> packet,
+  typedef void (*MonitorSnifferRxCallback) (Ptr<const Packet> packet,
                                             uint16_t channelFreqMhz,
                                             WifiTxVector txVector,
                                             MpduInfo aMpdu,
@@ -634,13 +654,12 @@ public:
    * \param channelFreqMhz the frequency in MHz at which the packet is
    *        transmitted.
    * \param txVector the TXVECTOR that holds TX parameters
-   * \param aMpdu the type of the packet (0 is not A-MPDU, 1 is a MPDU that is part of an A-MPDU and 2 is the last MPDU in an A-MPDU)
-   *        and the A-MPDU reference number (must be a different value for each A-MPDU but the same for each subframe within one A-MPDU)
-   * \param staId the STA-ID
-   * \todo WifiTxVector should be passed by const reference because
-   * of its size.
+   * \param aMpdu the type of the packet (0 is not A-MPDU, 1 is a MPDU that is part of an A-MPDU and
+   * 2 is the last MPDU in an A-MPDU) and the A-MPDU reference number (must be a different value for
+   * each A-MPDU but the same for each subframe within one A-MPDU) \param staId the STA-ID \todo
+   * WifiTxVector should be passed by const reference because of its size.
    */
-  typedef void (* MonitorSnifferTxCallback)(const Ptr<const Packet> packet,
+  typedef void (*MonitorSnifferTxCallback) (const Ptr<const Packet> packet,
                                             uint16_t channelFreqMhz,
                                             WifiTxVector txVector,
                                             MpduInfo aMpdu,
@@ -652,7 +671,7 @@ public:
    * \param packet the packet being transmitted
    * \param txPowerW the transmit power in Watts
    */
-  typedef void (* PhyTxBeginTracedCallback)(Ptr<const Packet> packet, double txPowerW);
+  typedef void (*PhyTxBeginTracedCallback) (Ptr<const Packet> packet, double txPowerW);
 
   /**
    * TracedCallback signature for PSDU transmit events.
@@ -661,7 +680,9 @@ public:
    * \param txVector the TXVECTOR holding the TX parameters
    * \param txPowerW the transmit power in Watts
    */
-  typedef void (* PsduTxBeginCallback)(WifiConstPsduMap psduMap, WifiTxVector txVector, double txPowerW);
+  typedef void (*PsduTxBeginCallback) (WifiConstPsduMap psduMap,
+                                       WifiTxVector txVector,
+                                       double txPowerW);
 
   /**
    * TracedCallback signature for PhyRxBegin trace source.
@@ -669,7 +690,8 @@ public:
    * \param packet the packet being received
    * \param rxPowersW the receive power per channel band in Watts
    */
-  typedef void (* PhyRxBeginTracedCallback) (Ptr<const Packet> packet, RxPowerWattPerChannelBand rxPowersW);
+  typedef void (*PhyRxBeginTracedCallback) (Ptr<const Packet> packet,
+                                            RxPowerWattPerChannelBand rxPowersW);
 
   /**
    * TracedCallback signature for start of PSDU reception events.
@@ -677,7 +699,7 @@ public:
    * \param txVector the TXVECTOR decoded from the PHY header
    * \param psduDuration the duration of the PSDU
    */
-  typedef void (* PhyRxPayloadBeginTracedCallback)(WifiTxVector txVector, Time psduDuration);
+  typedef void (*PhyRxPayloadBeginTracedCallback) (WifiTxVector txVector, Time psduDuration);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -832,10 +854,11 @@ public:
    */
   Ptr<MobilityModel> GetMobility (void) const;
 
-  using ChannelTuple = std::tuple<uint8_t /* channel number */,
-                                  uint16_t /* channel width */,
-                                  int /* WifiPhyBand */,
-                                  uint8_t /* primary20 index*/>;  //!< Tuple identifying an operating channel
+  using ChannelTuple
+      = std::tuple<uint8_t /* channel number */,
+                   uint16_t /* channel width */,
+                   int /* WifiPhyBand */,
+                   uint8_t /* primary20 index*/>;  //!< Tuple identifying an operating channel
 
   /**
    * If the standard for this object has not been set yet, store the given channel
@@ -977,7 +1000,6 @@ public:
    */
   void NotifyChannelAccessRequested (void);
 
-
   /**
    * \param bandWidth the width (MHz) of the band used for the OFDMA transmission. Must be
    *                  a multiple of 20 MHz
@@ -986,10 +1008,13 @@ public:
    * \param bandIndex the index (starting at 0) of the band within the operating channel
    * \return the converted subcarriers
    *
-   * This is a helper function to convert HE RU subcarriers, which are relative to the center frequency subcarrier, to the indexes used by the Spectrum model.
+   * This is a helper function to convert HE RU subcarriers, which are relative to the center
+   * frequency subcarrier, to the indexes used by the Spectrum model.
    */
-  virtual WifiSpectrumBand ConvertHeRuSubcarriers (uint16_t bandWidth, uint16_t guardBandwidth,
-                                                   HeRu::SubcarrierRange range, uint8_t bandIndex = 0) const;
+  virtual WifiSpectrumBand ConvertHeRuSubcarriers (uint16_t bandWidth,
+                                                   uint16_t guardBandwidth,
+                                                   HeRu::SubcarrierRange range,
+                                                   uint8_t bandIndex = 0) const;
 
   /**
    * Add the PHY entity to the map of __implemented__ PHY entities for the
@@ -1124,21 +1149,27 @@ protected:
    */
   void AddPhyEntity (WifiModulationClass modulation, Ptr<PhyEntity> phyEntity);
 
-  Ptr<InterferenceHelper> m_interference; //!< Pointer to a helper responsible for interference computations
+  Ptr<InterferenceHelper>
+      m_interference;  //!< Pointer to a helper responsible for interference computations
 
-  Ptr<UniformRandomVariable> m_random; //!< Provides uniform random variables.
-  Ptr<WifiPhyStateHelper> m_state;     //!< Pointer to WifiPhyStateHelper
+  Ptr<UniformRandomVariable> m_random;  //!< Provides uniform random variables.
+  Ptr<WifiPhyStateHelper> m_state;  //!< Pointer to WifiPhyStateHelper
 
-  uint32_t m_txMpduReferenceNumber;    //!< A-MPDU reference number to identify all transmitted subframes belonging to the same received A-MPDU
-  uint32_t m_rxMpduReferenceNumber;    //!< A-MPDU reference number to identify all received subframes belonging to the same received A-MPDU
+  uint32_t m_txMpduReferenceNumber;  //!< A-MPDU reference number to identify all transmitted
+                                     //!< subframes belonging to the same received A-MPDU
+  uint32_t m_rxMpduReferenceNumber;  //!< A-MPDU reference number to identify all received subframes
+                                     //!< belonging to the same received A-MPDU
 
-  EventId m_endPhyRxEvent;             //!< the end of PHY receive event
-  EventId m_endTxEvent;                //!< the end of transmit event
+  EventId m_endPhyRxEvent;  //!< the end of PHY receive event
+  EventId m_endTxEvent;  //!< the end of transmit event
 
-  Ptr<Event> m_currentEvent; //!< Hold the current event
-  std::map <std::pair<uint64_t /* UID*/, WifiPreamble>, Ptr<Event> > m_currentPreambleEvents; //!< store event associated to a PPDU (that has a unique ID and preamble combination) whose preamble is being received
+  Ptr<Event> m_currentEvent;  //!< Hold the current event
+  std::map<std::pair<uint64_t /* UID*/, WifiPreamble>, Ptr<Event>>
+      m_currentPreambleEvents;  //!< store event associated to a PPDU (that has a unique ID and
+                                //!< preamble combination) whose preamble is being received
 
-  uint64_t m_previouslyRxPpduUid;  //!< UID of the previously received PPDU, reset to UINT64_MAX upon transmission
+  uint64_t m_previouslyRxPpduUid;  //!< UID of the previously received PPDU, reset to UINT64_MAX
+                                   //!< upon transmission
 
   /**
    * This map holds the supported PHY entities.
@@ -1157,7 +1188,7 @@ protected:
    * looking for WifiMode objects for which
    * WifiMode::IsMandatory() is true.
    */
-  std::map<WifiModulationClass, Ptr<PhyEntity> > m_phyEntities;
+  std::map<WifiModulationClass, Ptr<PhyEntity>> m_phyEntities;
 
 private:
   /**
@@ -1237,7 +1268,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet>, double > m_phyTxBeginTrace;
+  TracedCallback<Ptr<const Packet>, double> m_phyTxBeginTrace;
   /**
    * The trace source fired when a PSDU map begins the transmission process on
    * the medium.
@@ -1252,7 +1283,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyTxEndTrace;
+  TracedCallback<Ptr<const Packet>> m_phyTxEndTrace;
 
   /**
    * The trace source fired when the PHY layer drops a packet as it tries
@@ -1260,7 +1291,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyTxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_phyTxDropTrace;
 
   /**
    * The trace source fired when a packet begins the reception process from
@@ -1268,7 +1299,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet>, RxPowerWattPerChannelBand > m_phyRxBeginTrace;
+  TracedCallback<Ptr<const Packet>, RxPowerWattPerChannelBand> m_phyRxBeginTrace;
 
   /**
    * The trace source fired when the reception of the PHY payload (PSDU) begins.
@@ -1292,14 +1323,14 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyRxEndTrace;
+  TracedCallback<Ptr<const Packet>> m_phyRxEndTrace;
 
   /**
    * The trace source fired when the PHY layer drops a packet it has received.
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet>, WifiPhyRxfailureReason > m_phyRxDropTrace;
+  TracedCallback<Ptr<const Packet>, WifiPhyRxfailureReason> m_phyRxDropTrace;
 
   /**
    * A trace source that emulates a Wi-Fi device in monitor mode
@@ -1313,7 +1344,13 @@ private:
    * \todo WifiTxVector and signalNoiseDbm should be passed as
    *       const references because of their sizes.
    */
-  TracedCallback<Ptr<const Packet>, uint16_t /* frequency (MHz) */, WifiTxVector, MpduInfo, SignalNoiseDbm, uint16_t /* STA-ID*/> m_phyMonitorSniffRxTrace;
+  TracedCallback<Ptr<const Packet>,
+                 uint16_t /* frequency (MHz) */,
+                 WifiTxVector,
+                 MpduInfo,
+                 SignalNoiseDbm,
+                 uint16_t /* STA-ID*/>
+      m_phyMonitorSniffRxTrace;
 
   /**
    * A trace source that emulates a Wi-Fi device in monitor mode
@@ -1327,7 +1364,12 @@ private:
    * \todo WifiTxVector should be passed by const reference because
    * of its size.
    */
-  TracedCallback<Ptr<const Packet>, uint16_t /* frequency (MHz) */, WifiTxVector, MpduInfo, uint16_t /* STA-ID*/> m_phyMonitorSniffTxTrace;
+  TracedCallback<Ptr<const Packet>,
+                 uint16_t /* frequency (MHz) */,
+                 WifiTxVector,
+                 MpduInfo,
+                 uint16_t /* STA-ID*/>
+      m_phyMonitorSniffTxTrace;
 
   /**
    * \return the map of __implemented__ PHY entities.
@@ -1336,54 +1378,59 @@ private:
    * For PHY entities supported by a given WifiPhy instance,
    * \see m_phyEntities.
    */
-  static std::map<WifiModulationClass, Ptr<PhyEntity> > & GetStaticPhyEntities (void);
+  static std::map<WifiModulationClass, Ptr<PhyEntity>>& GetStaticPhyEntities (void);
 
-  WifiStandard m_standard;                  //!< WifiStandard
-  WifiPhyBand m_band;                       //!< WifiPhyBand
-  ChannelTuple m_channelSettings;           //!< Store operating channel settings until initialization
-  WifiPhyOperatingChannel m_operatingChannel;       //!< Operating channel
+  WifiStandard m_standard;  //!< WifiStandard
+  WifiPhyBand m_band;  //!< WifiPhyBand
+  ChannelTuple m_channelSettings;  //!< Store operating channel settings until initialization
+  WifiPhyOperatingChannel m_operatingChannel;  //!< Operating channel
 
-  Time m_sifs;                              //!< Short Interframe Space (SIFS) duration
-  Time m_slot;                              //!< Slot duration
-  Time m_pifs;                              //!< PCF Interframe Space (PIFS) duration
-  Time m_ackTxTime;                         //!< estimated Ack TX time
-  Time m_blockAckTxTime;                    //!< estimated BlockAck TX time
+  Time m_sifs;  //!< Short Interframe Space (SIFS) duration
+  Time m_slot;  //!< Slot duration
+  Time m_pifs;  //!< PCF Interframe Space (PIFS) duration
+  Time m_ackTxTime;  //!< estimated Ack TX time
+  Time m_blockAckTxTime;  //!< estimated BlockAck TX time
 
-  double   m_rxSensitivityW;           //!< Receive sensitivity threshold in watts
-  double   m_ccaEdThresholdW;          //!< Clear channel assessment (CCA) energy detection (ED) threshold in watts
-  double   m_ccaSensitivityThresholdW; //!< Clear channel assessment (CCA) modulation and coding rate sensitivity threshold in watts
+  double m_rxSensitivityW;  //!< Receive sensitivity threshold in watts
+  double m_ccaEdThresholdW;  //!< Clear channel assessment (CCA) energy detection (ED) threshold in
+                             //!< watts
+  double m_ccaSensitivityThresholdW;  //!< Clear channel assessment (CCA) modulation and coding rate
+                                      //!< sensitivity threshold in watts
 
-  double   m_txGainDb;        //!< Transmission gain (dB)
-  double   m_rxGainDb;        //!< Reception gain (dB)
-  double   m_txPowerBaseDbm;  //!< Minimum transmission power (dBm)
-  double   m_txPowerEndDbm;   //!< Maximum transmission power (dBm)
-  uint8_t  m_nTxPower;        //!< Number of available transmission power levels
-  double m_powerDensityLimit; //!< the power density limit (dBm/MHz)
+  double m_txGainDb;  //!< Transmission gain (dB)
+  double m_rxGainDb;  //!< Reception gain (dB)
+  double m_txPowerBaseDbm;  //!< Minimum transmission power (dBm)
+  double m_txPowerEndDbm;  //!< Maximum transmission power (dBm)
+  uint8_t m_nTxPower;  //!< Number of available transmission power levels
+  double m_powerDensityLimit;  //!< the power density limit (dBm/MHz)
 
-  bool m_powerRestricted;        //!< Flag whether transmit power is restricted by OBSS PD SR
-  double m_txPowerMaxSiso;       //!< SISO maximum transmit power due to OBSS PD SR power restriction (dBm)
-  double m_txPowerMaxMimo;       //!< MIMO maximum transmit power due to OBSS PD SR power restriction (dBm)
-  bool m_channelAccessRequested; //!< Flag if channels access has been requested (used for OBSS_PD SR)
+  bool m_powerRestricted;  //!< Flag whether transmit power is restricted by OBSS PD SR
+  double
+      m_txPowerMaxSiso;  //!< SISO maximum transmit power due to OBSS PD SR power restriction (dBm)
+  double
+      m_txPowerMaxMimo;  //!< MIMO maximum transmit power due to OBSS PD SR power restriction (dBm)
+  bool m_channelAccessRequested;  //!< Flag if channels access has been requested (used for OBSS_PD
+                                  //!< SR)
 
-  bool m_shortPreamble;        //!< Flag if short PHY preamble is supported
+  bool m_shortPreamble;  //!< Flag if short PHY preamble is supported
   uint8_t m_numberOfAntennas;  //!< Number of transmitters
   uint8_t m_txSpatialStreams;  //!< Number of supported TX spatial streams
   uint8_t m_rxSpatialStreams;  //!< Number of supported RX spatial streams
 
-  double m_noiseFigureDb; //!< The noise figure in dB
+  double m_noiseFigureDb;  //!< The noise figure in dB
 
-  Time m_channelSwitchDelay;     //!< Time required to switch between channel
+  Time m_channelSwitchDelay;  //!< Time required to switch between channel
 
-  Ptr<WifiNetDevice> m_device;   //!< Pointer to the device
-  Ptr<MobilityModel> m_mobility; //!< Pointer to the mobility model
+  Ptr<WifiNetDevice> m_device;  //!< Pointer to the device
+  Ptr<MobilityModel> m_mobility;  //!< Pointer to the mobility model
 
-  Ptr<FrameCaptureModel> m_frameCaptureModel;           //!< Frame capture model
-  Ptr<PreambleDetectionModel> m_preambleDetectionModel; //!< Preamble detection model
-  Ptr<WifiRadioEnergyModel> m_wifiRadioEnergyModel;     //!< Wifi radio energy model
-  Ptr<ErrorModel> m_postReceptionErrorModel;            //!< Error model for receive packet events
-  Time m_timeLastPreambleDetected;                      //!< Record the time the last preamble was detected
+  Ptr<FrameCaptureModel> m_frameCaptureModel;  //!< Frame capture model
+  Ptr<PreambleDetectionModel> m_preambleDetectionModel;  //!< Preamble detection model
+  Ptr<WifiRadioEnergyModel> m_wifiRadioEnergyModel;  //!< Wifi radio energy model
+  Ptr<ErrorModel> m_postReceptionErrorModel;  //!< Error model for receive packet events
+  Time m_timeLastPreambleDetected;  //!< Record the time the last preamble was detected
 
-  Callback<void> m_capabilitiesChangedCallback; //!< Callback when PHY capabilities changed
+  Callback<void> m_capabilitiesChangedCallback;  //!< Callback when PHY capabilities changed
 };
 
 /**
@@ -1393,6 +1440,6 @@ private:
  */
 std::ostream& operator<< (std::ostream& os, RxSignalInfo rxSignalInfo);
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* WIFI_PHY_H */

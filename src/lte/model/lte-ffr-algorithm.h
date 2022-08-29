@@ -22,13 +22,15 @@
 #ifndef LTE_FFR_ALGORITHM_H
 #define LTE_FFR_ALGORITHM_H
 
-#include <ns3/object.h>
-#include <ns3/lte-rrc-sap.h>
 #include <ns3/epc-x2-sap.h>
 #include <ns3/ff-mac-sched-sap.h>
+#include <ns3/lte-rrc-sap.h>
+#include <ns3/object.h>
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class LteFfrSapUser;
 class LteFfrSapProvider;
@@ -127,7 +129,6 @@ public:
   uint8_t GetFrCellTypeId () const;
 
 protected:
-
   // inherited from Object
   virtual void DoDispose ();
 
@@ -143,7 +144,7 @@ protected:
    * \return vector of size (m_dlBandwidth/RbgSize); false indicates
    *                    that RBG is free to use, true otherwise
    */
-  virtual std::vector <bool> DoGetAvailableDlRbg () = 0;
+  virtual std::vector<bool> DoGetAvailableDlRbg () = 0;
 
   /**
    * \brief Implementation of LteFfrSapProvider::IsDlRbgAvailableForUe
@@ -159,7 +160,7 @@ protected:
    * \return vector of size m_ulBandwidth; false indicates
    *                    that RB is free to use, true otherwise
    */
-  virtual std::vector <bool> DoGetAvailableUlRbg () = 0;
+  virtual std::vector<bool> DoGetAvailableUlRbg () = 0;
 
   /**
    * \brief Implementation of LteFfrSapProvider::IsUlRbgAvailableForUe.
@@ -175,21 +176,25 @@ protected:
    * \param params
    *
    */
-  virtual void DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params) = 0;
+  virtual void
+  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
+      = 0;
 
   /**
    * \brief DoReportUlCqiInfo
    * \param params
    *
    */
-  virtual void DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params) = 0;
+  virtual void
+  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
+      = 0;
 
   /**
    * \brief DoReportUlCqiInfo
    * \param ulCqiMap
    *
    */
-  virtual void DoReportUlCqiInfo ( std::map <uint16_t, std::vector <double> > ulCqiMap ) = 0;
+  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap) = 0;
 
   /**
    * \brief DoGetTpc for UE
@@ -235,12 +240,11 @@ protected:
   virtual void DoRecvLoadInformation (EpcX2Sap::LoadInformationParams params) = 0;
 
   /**
-  * \brief Get RBG size for DL Bandwidth according to table 7.1.6.1-1 of 36.213
-  * \param dlbandwidth
-  * \return size of RBG in number of RB
-  */
+   * \brief Get RBG size for DL Bandwidth according to table 7.1.6.1-1 of 36.213
+   * \param dlbandwidth
+   * \return size of RBG in number of RB
+   */
   int GetRbgSize (int dlbandwidth);
-
 
   uint16_t m_cellId; /**< cell ID */
 
@@ -253,10 +257,8 @@ protected:
 
   bool m_needReconfiguration; /**< If true FR algorithm will be reconfigured*/
 
-}; // end of class LteFfrAlgorithm
+};  // end of class LteFfrAlgorithm
 
-
-} // end of namespace ns3
-
+}  // end of namespace ns3
 
 #endif /* LTE_FFR_ALGORITHM_H */

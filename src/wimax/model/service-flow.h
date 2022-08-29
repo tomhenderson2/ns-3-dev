@@ -22,12 +22,14 @@
 #ifndef SERVICE_FLOW_H
 #define SERVICE_FLOW_H
 
-#include <stdint.h>
-#include "wimax-phy.h"
-#include "wimax-connection.h"
 #include "cs-parameters.h"
+#include "wimax-connection.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 class ServiceFlowRecord;
 class WimaxConnection;
@@ -65,6 +67,7 @@ public:
     SF_TYPE_UGS = 6,
     SF_TYPE_ALL = 255
   };
+
   /// section 11.13.19.2 CS parameter encoding rules, page 707
   enum CsSpecification
   {
@@ -78,6 +81,7 @@ public:
     IPV4_OVER_VLAN = 106,
     IPV6_OVER_VLAN = 107
   };
+
   /// Modulation type enumeration, Table 356 and 362
   enum ModulationType
   {
@@ -126,7 +130,7 @@ public:
    *
    * \param sf service flow
    */
-  ServiceFlow (const ServiceFlow & sf);
+  ServiceFlow (const ServiceFlow& sf);
   /**
    * Constructor
    *
@@ -134,16 +138,14 @@ public:
    * \param direction the direction
    * \param connection the connection object
    */
-  ServiceFlow (uint32_t sfid,
-               enum Direction direction,
-               Ptr<WimaxConnection> connection);
+  ServiceFlow (uint32_t sfid, enum Direction direction, Ptr<WimaxConnection> connection);
   ~ServiceFlow (void);
   /**
    * assignment operator
    * \param o the service flow to assign
    * \returns the service flow
    */
-  ServiceFlow & operator = (ServiceFlow const& o);
+  ServiceFlow& operator= (const ServiceFlow& o);
 
   /// Initial values
   void InitValues (void);
@@ -200,7 +202,7 @@ public:
    * Set service flow record
    * \param record pointer to the service flow record
    */
-  void SetRecord (ServiceFlowRecord *record);
+  void SetRecord (ServiceFlowRecord* record);
   /**
    * Get service flow record
    * \returns pointer to the service flow record
@@ -550,44 +552,44 @@ public:
   void SetModulation (enum WimaxPhy::ModulationType modulationType);
 
 private:
-  uint32_t m_sfid; ///< SFID
-  std::string m_serviceClassName; ///< service class name
-  uint8_t m_qosParamSetType; ///< QOS parameter type
-  uint8_t m_trafficPriority; ///< traffic priority
-  uint32_t m_maxSustainedTrafficRate; ///< maximum sustained traffic rate
-  uint32_t m_maxTrafficBurst; ///< maximum traffic burst
-  uint32_t m_minReservedTrafficRate; ///< minimum reserved traffic rate
-  uint32_t m_minTolerableTrafficRate; ///< minimum tolerable traffic rate
-  enum ServiceFlow::SchedulingType m_schedulingType; ///< scheduling type
-  uint32_t m_requestTransmissionPolicy; ///< request transmission policy
-  uint32_t m_toleratedJitter; ///< tolerated jitter
-  uint32_t m_maximumLatency; ///< maximum latency
-  uint8_t m_fixedversusVariableSduIndicator; ///< fixed versus variable SDI indicator
-  uint8_t m_sduSize; ///< SDU size
-  uint16_t m_targetSAID; ///< traget SAID
-  uint8_t m_arqEnable; ///< ARQ enable
-  uint16_t m_arqWindowSize; ///< ARQ window size
-  uint16_t m_arqRetryTimeoutTx; ///< ARQ retry timeout transmit
-  uint16_t m_arqRetryTimeoutRx; ///< ARQ retry timeout receive
-  uint16_t m_arqBlockLifeTime; ///< ARQ block life time
-  uint16_t m_arqSyncLoss; ///< ARQ sync loss
-  uint8_t m_arqDeliverInOrder; ///< ARQ deliver in order
-  uint16_t m_arqPurgeTimeout; ///< ARQ purge timeout
-  uint16_t m_arqBlockSize; ///< ARQ block size
-  enum CsSpecification m_csSpecification; ///< CS specification
-  CsParameters m_convergenceSublayerParam; ///< convergence sublayer parameters
-  uint16_t m_unsolicitedGrantInterval; ///< unsolicited grant interval
-  uint16_t m_unsolicitedPollingInterval; ///< unsolicited polling interval
-  Direction m_direction; ///< direction
-  Type m_type; ///< type
-  Ptr<WimaxConnection> m_connection; ///< connection
-  bool m_isEnabled; ///< is enabled?
-  bool m_isMulticast; ///< is multicast?
-  enum WimaxPhy::ModulationType m_modulationType; ///< modulation type
+  uint32_t m_sfid;  ///< SFID
+  std::string m_serviceClassName;  ///< service class name
+  uint8_t m_qosParamSetType;  ///< QOS parameter type
+  uint8_t m_trafficPriority;  ///< traffic priority
+  uint32_t m_maxSustainedTrafficRate;  ///< maximum sustained traffic rate
+  uint32_t m_maxTrafficBurst;  ///< maximum traffic burst
+  uint32_t m_minReservedTrafficRate;  ///< minimum reserved traffic rate
+  uint32_t m_minTolerableTrafficRate;  ///< minimum tolerable traffic rate
+  enum ServiceFlow::SchedulingType m_schedulingType;  ///< scheduling type
+  uint32_t m_requestTransmissionPolicy;  ///< request transmission policy
+  uint32_t m_toleratedJitter;  ///< tolerated jitter
+  uint32_t m_maximumLatency;  ///< maximum latency
+  uint8_t m_fixedversusVariableSduIndicator;  ///< fixed versus variable SDI indicator
+  uint8_t m_sduSize;  ///< SDU size
+  uint16_t m_targetSAID;  ///< traget SAID
+  uint8_t m_arqEnable;  ///< ARQ enable
+  uint16_t m_arqWindowSize;  ///< ARQ window size
+  uint16_t m_arqRetryTimeoutTx;  ///< ARQ retry timeout transmit
+  uint16_t m_arqRetryTimeoutRx;  ///< ARQ retry timeout receive
+  uint16_t m_arqBlockLifeTime;  ///< ARQ block life time
+  uint16_t m_arqSyncLoss;  ///< ARQ sync loss
+  uint8_t m_arqDeliverInOrder;  ///< ARQ deliver in order
+  uint16_t m_arqPurgeTimeout;  ///< ARQ purge timeout
+  uint16_t m_arqBlockSize;  ///< ARQ block size
+  enum CsSpecification m_csSpecification;  ///< CS specification
+  CsParameters m_convergenceSublayerParam;  ///< convergence sublayer parameters
+  uint16_t m_unsolicitedGrantInterval;  ///< unsolicited grant interval
+  uint16_t m_unsolicitedPollingInterval;  ///< unsolicited polling interval
+  Direction m_direction;  ///< direction
+  Type m_type;  ///< type
+  Ptr<WimaxConnection> m_connection;  ///< connection
+  bool m_isEnabled;  ///< is enabled?
+  bool m_isMulticast;  ///< is multicast?
+  enum WimaxPhy::ModulationType m_modulationType;  ///< modulation type
   // will be used by the BS
-  ServiceFlowRecord *m_record; ///< service flow record
+  ServiceFlowRecord* m_record;  ///< service flow record
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* SERVICE_FLOW_H */

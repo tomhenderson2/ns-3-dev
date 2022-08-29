@@ -29,11 +29,14 @@
  * \brief ns3::Hash::Function::Murmur3 declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace Hash {
+namespace Hash
+{
 
-namespace Function {
+namespace Function
+{
 
 /**
  *  \ingroup hash
@@ -71,7 +74,7 @@ public:
    * \param [in] size length of the buffer, in bytes
    * \return 32-bit hash of the buffer
    */
-  uint32_t  GetHash32  (const char * buffer, const std::size_t size);
+  uint32_t GetHash32 (const char* buffer, const std::size_t size);
   /**
    * Compute 64-bit hash of a byte buffer.
    *
@@ -86,7 +89,7 @@ public:
    * \param [in] size length of the buffer, in bytes
    * \return 64-bit hash of the buffer
    */
-  uint64_t  GetHash64  (const char * buffer, const std::size_t size);
+  uint64_t GetHash64 (const char* buffer, const std::size_t size);
   /**
    * Restore initial state
    */
@@ -103,6 +106,7 @@ private:
   {
     SEED = 0x8BADF00D  // Ate bad food
   };
+
   /**
    * Cache last hash value, and total bytes hashed (needed to finalize),
    * for incremental hashing
@@ -126,4 +130,4 @@ private:
 
 }  // namespace ns3
 
-#endif  /* HASH_MURMUR3_H */
+#endif /* HASH_MURMUR3_H */

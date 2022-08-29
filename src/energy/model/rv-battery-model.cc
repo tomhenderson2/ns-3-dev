@@ -19,14 +19,17 @@
  */
 
 #include "rv-battery-model.h"
-#include "ns3/log.h"
+
 #include "ns3/assert.h"
 #include "ns3/double.h"
-#include "ns3/trace-source-accessor.h"
+#include "ns3/log.h"
 #include "ns3/simulator.h"
+#include "ns3/trace-source-accessor.h"
+
 #include <cmath>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RvBatteryModel");
 
@@ -35,60 +38,59 @@ NS_OBJECT_ENSURE_REGISTERED (RvBatteryModel);
 TypeId
 RvBatteryModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RvBatteryModel")
-    .SetParent<EnergySource> ()
-    .SetGroupName ("Energy")
-    .AddConstructor<RvBatteryModel> ()
-    .AddAttribute ("RvBatteryModelPeriodicEnergyUpdateInterval",
-                   "RV battery model sampling interval.",
-                   TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&RvBatteryModel::SetSamplingInterval,
-                                     &RvBatteryModel::GetSamplingInterval),
-                   MakeTimeChecker ())
-    .AddAttribute ("RvBatteryModelLowBatteryThreshold",
-                   "Low battery threshold.",
-                   DoubleValue (0.10), // as a fraction of the initial energy
-                   MakeDoubleAccessor (&RvBatteryModel::m_lowBatteryTh),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("RvBatteryModelOpenCircuitVoltage",
-                   "RV battery model open circuit voltage.",
-                   DoubleValue (4.1),
-                   MakeDoubleAccessor (&RvBatteryModel::SetOpenCircuitVoltage,
-                                       &RvBatteryModel::GetOpenCircuitVoltage),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("RvBatteryModelCutoffVoltage",
-                   "RV battery model cutoff voltage.",
-                   DoubleValue (3.0),
-                   MakeDoubleAccessor (&RvBatteryModel::SetCutoffVoltage,
-                                       &RvBatteryModel::GetCutoffVoltage),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("RvBatteryModelAlphaValue",
-                   "RV battery model alpha value.",
-                   DoubleValue (35220.0),
-                   MakeDoubleAccessor (&RvBatteryModel::SetAlpha,
-                                       &RvBatteryModel::GetAlpha),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("RvBatteryModelBetaValue",
-                   "RV battery model beta value.",
-                   DoubleValue (0.637),
-                   MakeDoubleAccessor (&RvBatteryModel::SetBeta,
-                                       &RvBatteryModel::GetBeta),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("RvBatteryModelNumOfTerms",
-                   "The number of terms of the infinite sum for estimating battery level.",
-                   IntegerValue (10),   // value used in paper
-                   MakeIntegerAccessor (&RvBatteryModel::SetNumOfTerms,
-                                        &RvBatteryModel::GetNumOfTerms),
-                   MakeIntegerChecker<int> ())
-    .AddTraceSource ("RvBatteryModelBatteryLevel",
-                     "RV battery model battery level.",
-                     MakeTraceSourceAccessor (&RvBatteryModel::m_batteryLevel),
-                     "ns3::TracedValueCallback::Double")
-    .AddTraceSource ("RvBatteryModelBatteryLifetime",
-                     "RV battery model battery lifetime.",
-                     MakeTraceSourceAccessor (&RvBatteryModel::m_lifetime),
-                     "ns3::TracedValueCallback::Time")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RvBatteryModel")
+            .SetParent<EnergySource> ()
+            .SetGroupName ("Energy")
+            .AddConstructor<RvBatteryModel> ()
+            .AddAttribute ("RvBatteryModelPeriodicEnergyUpdateInterval",
+                           "RV battery model sampling interval.",
+                           TimeValue (Seconds (1.0)),
+                           MakeTimeAccessor (&RvBatteryModel::SetSamplingInterval,
+                                             &RvBatteryModel::GetSamplingInterval),
+                           MakeTimeChecker ())
+            .AddAttribute ("RvBatteryModelLowBatteryThreshold",
+                           "Low battery threshold.",
+                           DoubleValue (0.10),  // as a fraction of the initial energy
+                           MakeDoubleAccessor (&RvBatteryModel::m_lowBatteryTh),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("RvBatteryModelOpenCircuitVoltage",
+                           "RV battery model open circuit voltage.",
+                           DoubleValue (4.1),
+                           MakeDoubleAccessor (&RvBatteryModel::SetOpenCircuitVoltage,
+                                               &RvBatteryModel::GetOpenCircuitVoltage),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("RvBatteryModelCutoffVoltage",
+                           "RV battery model cutoff voltage.",
+                           DoubleValue (3.0),
+                           MakeDoubleAccessor (&RvBatteryModel::SetCutoffVoltage,
+                                               &RvBatteryModel::GetCutoffVoltage),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "RvBatteryModelAlphaValue",
+                "RV battery model alpha value.",
+                DoubleValue (35220.0),
+                MakeDoubleAccessor (&RvBatteryModel::SetAlpha, &RvBatteryModel::GetAlpha),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("RvBatteryModelBetaValue",
+                           "RV battery model beta value.",
+                           DoubleValue (0.637),
+                           MakeDoubleAccessor (&RvBatteryModel::SetBeta, &RvBatteryModel::GetBeta),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("RvBatteryModelNumOfTerms",
+                           "The number of terms of the infinite sum for estimating battery level.",
+                           IntegerValue (10),  // value used in paper
+                           MakeIntegerAccessor (&RvBatteryModel::SetNumOfTerms,
+                                                &RvBatteryModel::GetNumOfTerms),
+                           MakeIntegerChecker<int> ())
+            .AddTraceSource ("RvBatteryModelBatteryLevel",
+                             "RV battery model battery level.",
+                             MakeTraceSourceAccessor (&RvBatteryModel::m_batteryLevel),
+                             "ns3::TracedValueCallback::Double")
+            .AddTraceSource ("RvBatteryModelBatteryLifetime",
+                             "RV battery model battery lifetime.",
+                             MakeTraceSourceAccessor (&RvBatteryModel::m_lifetime),
+                             "ns3::TracedValueCallback::Time");
   return tid;
 }
 
@@ -98,7 +100,7 @@ RvBatteryModel::RvBatteryModel ()
   m_lastSampleTime = Simulator::Now ();
   m_timeStamps.push_back (m_lastSampleTime);
   m_previousLoad = -1.0;
-  m_batteryLevel = 1; // fully charged
+  m_batteryLevel = 1;  // fully charged
   m_lifetime = Seconds (0.0);
 }
 
@@ -159,11 +161,11 @@ RvBatteryModel::UpdateEnergySource (void)
 
   m_currentSampleEvent.Cancel ();
 
-  double currentLoad = CalculateTotalCurrent () * 1000; // must be in mA
+  double currentLoad = CalculateTotalCurrent () * 1000;  // must be in mA
   double calculatedAlpha = Discharge (currentLoad, Simulator::Now ());
 
-  NS_LOG_DEBUG ("RvBatteryModel:Calculated alpha = " << calculatedAlpha <<
-                " time = " << Simulator::Now ().As (Time::S));
+  NS_LOG_DEBUG ("RvBatteryModel:Calculated alpha = " << calculatedAlpha << " time = "
+                                                     << Simulator::Now ().As (Time::S));
 
   // calculate battery level
   m_batteryLevel = 1 - (calculatedAlpha / m_alpha);
@@ -182,9 +184,8 @@ RvBatteryModel::UpdateEnergySource (void)
 
   m_previousLoad = currentLoad;
   m_lastSampleTime = Simulator::Now ();
-  m_currentSampleEvent = Simulator::Schedule (m_samplingInterval,
-                                              &RvBatteryModel::UpdateEnergySource,
-                                              this);
+  m_currentSampleEvent
+      = Simulator::Schedule (m_samplingInterval, &RvBatteryModel::UpdateEnergySource, this);
 }
 
 void
@@ -314,7 +315,7 @@ RvBatteryModel::HandleEnergyDrainedEvent (void)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_DEBUG ("RvBatteryModel:Energy depleted!");
-  NotifyEnergyDrained (); // notify DeviceEnergyModel objects
+  NotifyEnergyDrained ();  // notify DeviceEnergyModel objects
 }
 
 double
@@ -332,7 +333,7 @@ RvBatteryModel::Discharge (double load, Time t)
     }
   else
     {
-      if  (!m_timeStamps.empty ())
+      if (!m_timeStamps.empty ())
         {
           m_timeStamps[m_timeStamps.size () - 1] = t;
         }
@@ -341,22 +342,20 @@ RvBatteryModel::Discharge (double load, Time t)
   m_lastSampleTime = t;
 
   // calculate alpha for new t
-  NS_ASSERT (m_load.size () == m_timeStamps.size () - 1); // size must be equal
+  NS_ASSERT (m_load.size () == m_timeStamps.size () - 1);  // size must be equal
   double calculatedAlpha = 0.0;
   if (m_timeStamps.size () == 1)
     {
       // constant load
-      calculatedAlpha = m_load[0] * RvModelAFunction (t, t, Seconds (0.0),
-                                                      m_beta);
+      calculatedAlpha = m_load[0] * RvModelAFunction (t, t, Seconds (0.0), m_beta);
     }
   else
     {
       // changing load
       for (uint64_t i = 1; i < m_timeStamps.size (); i++)
         {
-          calculatedAlpha += m_load[i - 1] * RvModelAFunction (t, m_timeStamps[i],
-                                                               m_timeStamps[i - 1],
-                                                               m_beta);
+          calculatedAlpha
+              += m_load[i - 1] * RvModelAFunction (t, m_timeStamps[i], m_timeStamps[i - 1], m_beta);
         }
     }
 
@@ -382,4 +381,4 @@ RvBatteryModel::RvModelAFunction (Time t, Time sk, Time sk_1, double beta)
   return delta + 2 * sum;
 }
 
-} // namespace ns3
+}  // namespace ns3

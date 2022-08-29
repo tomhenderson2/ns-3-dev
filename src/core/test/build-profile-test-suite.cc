@@ -34,10 +34,11 @@
  * \defgroup build-profile-tests NS_BUILD_PROFILE macros test suite
  */
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace tests {
-
+namespace tests
+{
 
 /**
  * \ingroup build-profile-tests
@@ -47,16 +48,19 @@ class BuildProfileTestCase : public TestCase
 {
 public:
   BuildProfileTestCase ();
+
   virtual ~BuildProfileTestCase ()
-  {}
+  {
+  }
 
 private:
   virtual void DoRun (void);
 };
 
 BuildProfileTestCase::BuildProfileTestCase (void)
-  : TestCase ("Check build profile macros")
-{}
+    : TestCase ("Check build profile macros")
+{
+}
 
 void
 BuildProfileTestCase::DoRun (void)
@@ -83,14 +87,12 @@ BuildProfileTestCase::DoRun (void)
     {
       std::cout << "build profile executed first statement." << std::endl;
     }
-  NS_TEST_ASSERT_MSG_EQ (i, 1,
-                         "build profile failed to execute first statement");
+  NS_TEST_ASSERT_MSG_EQ (i, 1, "build profile failed to execute first statement");
   if (j == 1)
     {
       std::cout << "build profile executed second statement." << std::endl;
     }
-  NS_TEST_ASSERT_MSG_EQ (j, 1,
-                         "build profile failed to execute second statement");
+  NS_TEST_ASSERT_MSG_EQ (j, 1, "build profile failed to execute second statement");
 }
 
 /**
@@ -104,7 +106,7 @@ public:
 };
 
 BuildProfileTestSuite::BuildProfileTestSuite ()
-  : TestSuite ("build-profile")
+    : TestSuite ("build-profile")
 {
   AddTestCase (new BuildProfileTestCase);
 }
@@ -115,7 +117,6 @@ BuildProfileTestSuite::BuildProfileTestSuite ()
  */
 static BuildProfileTestSuite g_BuildProfileTestSuite;
 
-
-}    // namespace tests
+}  // namespace tests
 
 }  // namespace ns3

@@ -54,22 +54,22 @@
  */
 
 /** Network topology for tests: 13, 14 and 15
-*
-*    10Mb/s, 0ms                            10Mb/s, 2ms
-* n0--------------|                    |---------------n4
-*                 |    1.5Mbps, 100ms  |
-*                 n2------------------n3
-*    10Mb/s, 1ms  |  QueueLimit = 100  |    10Mb/s, 3ms
-* n1--------------|                    |---------------n5
-*
-*/
+ *
+ *    10Mb/s, 0ms                            10Mb/s, 2ms
+ * n0--------------|                    |---------------n4
+ *                 |    1.5Mbps, 100ms  |
+ *                 n2------------------n3
+ *    10Mb/s, 1ms  |  QueueLimit = 100  |    10Mb/s, 3ms
+ * n1--------------|                    |---------------n5
+ *
+ */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/flow-monitor-helper.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/flow-monitor-helper.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/traffic-control-module.h"
 
 using namespace ns3;
@@ -117,8 +117,10 @@ CheckQueueDiscSize (Ptr<QueueDisc> queue)
   fPlotQueueDisc << Simulator::Now ().GetSeconds () << " " << qSize << std::endl;
   fPlotQueueDisc.close ();
 
-  std::ofstream fPlotQueueDiscAvg (filePlotQueueDiscAvg.str ().c_str (), std::ios::out | std::ios::app);
-  fPlotQueueDiscAvg << Simulator::Now ().GetSeconds () << " " << avgQueueDiscSize / checkTimes << std::endl;
+  std::ofstream fPlotQueueDiscAvg (filePlotQueueDiscAvg.str ().c_str (),
+                                   std::ios::out | std::ios::app);
+  fPlotQueueDiscAvg << Simulator::Now ().GetSeconds () << " " << avgQueueDiscSize / checkTimes
+                    << std::endl;
   fPlotQueueDiscAvg.close ();
 }
 
@@ -138,7 +140,7 @@ BuildAppsTest (uint32_t test)
   /*
    * Create the OnOff applications to send TCP to the server
    * onoffhelper is a client that send data to TCP destination
-  */
+   */
   OnOffHelper clientHelper1 ("ns3::TcpSocketFactory", Address ());
   clientHelper1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
   clientHelper1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
@@ -176,7 +178,7 @@ BuildAppsTest (uint32_t test)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   LogComponentEnable ("RedQueueDisc", LOG_LEVEL_INFO);
 
@@ -201,30 +203,36 @@ main (int argc, char *argv[])
   // Configuration and command line parameter parsing
   aredTest = 1;
   // Will only save in the directory if enable opts below
-  pathOut = "."; // Current directory
+  pathOut = ".";  // Current directory
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("testNumber", "Run test 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14 or 15", aredTest);
-  cmd.AddValue ("pathOut", "Path to save results from --writeForPlot/--writePcap/--writeFlowMonitor", pathOut);
+  cmd.AddValue (
+      "testNumber", "Run test 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14 or 15", aredTest);
+  cmd.AddValue ("pathOut",
+                "Path to save results from --writeForPlot/--writePcap/--writeFlowMonitor",
+                pathOut);
   cmd.AddValue ("writeForPlot", "<0/1> to write results for plot (gnuplot)", writeForPlot);
   cmd.AddValue ("writePcap", "<0/1> to write results in pcapfile", writePcap);
-  cmd.AddValue ("writeFlowMonitor", "<0/1> to enable Flow Monitor and write their results", flowMonitor);
+  cmd.AddValue (
+      "writeFlowMonitor", "<0/1> to enable Flow Monitor and write their results", flowMonitor);
 
   cmd.Parse (argc, argv);
   if ((aredTest < 1) || (aredTest == 5) || (aredTest > 15))
     {
-      std::cout << "Invalid test number. Supported tests are 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14 or 15" << std::endl;
+      std::cout << "Invalid test number. Supported tests are 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, "
+                   "13, 14 or 15"
+                << std::endl;
       exit (1);
     }
 
   NS_LOG_INFO ("Create nodes");
   NodeContainer c;
   c.Create (6);
-  Names::Add ( "N0", c.Get (0));
-  Names::Add ( "N1", c.Get (1));
-  Names::Add ( "N2", c.Get (2));
-  Names::Add ( "N3", c.Get (3));
-  Names::Add ( "N4", c.Get (4));
-  Names::Add ( "N5", c.Get (5));
+  Names::Add ("N0", c.Get (0));
+  Names::Add ("N1", c.Get (1));
+  Names::Add ("N2", c.Get (2));
+  Names::Add ("N3", c.Get (3));
+  Names::Add ("N4", c.Get (4));
+  Names::Add ("N5", c.Get (5));
   n0n2 = NodeContainer (c.Get (0), c.Get (2));
   n1n2 = NodeContainer (c.Get (1), c.Get (2));
   n2n3 = NodeContainer (c.Get (2), c.Get (3));
@@ -249,23 +257,23 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::RedQueueDisc::MinTh", DoubleValue (5));
   Config::SetDefault ("ns3::RedQueueDisc::MaxTh", DoubleValue (15));
 
-  if (aredTest == 1) // test 1: red1
+  if (aredTest == 1)  // test 1: red1
     {
       Config::SetDefault ("ns3::RedQueueDisc::MaxSize", StringValue ("25p"));
     }
-  else if (aredTest == 2) // test 2: red1Adapt
+  else if (aredTest == 2)  // test 2: red1Adapt
     {
       Config::SetDefault ("ns3::RedQueueDisc::ARED", BooleanValue (true));
       Config::SetDefault ("ns3::RedQueueDisc::LInterm", DoubleValue (10));
       Config::SetDefault ("ns3::RedQueueDisc::MaxSize", StringValue ("25p"));
     }
-  else if (aredTest == 3) //test 3: red1ECN
+  else if (aredTest == 3)  // test 3: red1ECN
     {
       Config::SetDefault ("ns3::RedQueueDisc::MaxSize", StringValue ("25p"));
       Config::SetDefault ("ns3::TcpSocketBase::UseEcn", StringValue ("On"));
       Config::SetDefault ("ns3::RedQueueDisc::UseEcn", BooleanValue (true));
     }
-  else if (aredTest == 4) // test 4: red1AdaptECN
+  else if (aredTest == 4)  // test 4: red1AdaptECN
     {
       Config::SetDefault ("ns3::RedQueueDisc::ARED", BooleanValue (true));
       Config::SetDefault ("ns3::RedQueueDisc::LInterm", DoubleValue (10));
@@ -273,26 +281,26 @@ main (int argc, char *argv[])
       Config::SetDefault ("ns3::TcpSocketBase::UseEcn", StringValue ("On"));
       Config::SetDefault ("ns3::RedQueueDisc::UseEcn", BooleanValue (true));
     }
-  else if (aredTest == 7) // test 7: fastlinkAutowq
+  else if (aredTest == 7)  // test 7: fastlinkAutowq
     {
       Config::SetDefault ("ns3::RedQueueDisc::QW", DoubleValue (0.0));
     }
-  else if (aredTest == 8) // test 8: fastlinkAutothresh
+  else if (aredTest == 8)  // test 8: fastlinkAutothresh
     {
       Config::SetDefault ("ns3::RedQueueDisc::MinTh", DoubleValue (0));
       Config::SetDefault ("ns3::RedQueueDisc::MaxTh", DoubleValue (0));
     }
-  else if (aredTest == 9) // test 9: fastlinkAdaptive
+  else if (aredTest == 9)  // test 9: fastlinkAdaptive
     {
       Config::SetDefault ("ns3::RedQueueDisc::AdaptMaxP", BooleanValue (true));
       Config::SetDefault ("ns3::RedQueueDisc::LInterm", DoubleValue (10));
     }
-  else if (aredTest == 10) // test 10: fastlinkAllAdapt
+  else if (aredTest == 10)  // test 10: fastlinkAllAdapt
     {
       Config::SetDefault ("ns3::RedQueueDisc::ARED", BooleanValue (true));
       Config::SetDefault ("ns3::RedQueueDisc::LInterm", DoubleValue (10));
     }
-  else if (aredTest == 11) // test 11: fastlinkAllAdaptECN
+  else if (aredTest == 11)  // test 11: fastlinkAllAdaptECN
     {
       Config::SetDefault ("ns3::RedQueueDisc::ARED", BooleanValue (true));
       Config::SetDefault ("ns3::RedQueueDisc::UseHardDrop", BooleanValue (false));
@@ -300,23 +308,23 @@ main (int argc, char *argv[])
       Config::SetDefault ("ns3::TcpSocketBase::UseEcn", StringValue ("On"));
       Config::SetDefault ("ns3::RedQueueDisc::UseEcn", BooleanValue (true));
     }
-  else if (aredTest == 12) // test 12: fastlinkAllAdapt1
+  else if (aredTest == 12)  // test 12: fastlinkAllAdapt1
     {
       Config::SetDefault ("ns3::RedQueueDisc::ARED", BooleanValue (true));
       Config::SetDefault ("ns3::RedQueueDisc::LInterm", DoubleValue (10));
       Config::SetDefault ("ns3::RedQueueDisc::TargetDelay", TimeValue (Seconds (0.2)));
     }
-  else if (aredTest == 13) // test 13: longlink
+  else if (aredTest == 13)  // test 13: longlink
     {
       Config::SetDefault ("ns3::RedQueueDisc::MaxSize", StringValue ("100p"));
     }
-  else if (aredTest == 14) // test 14: longlinkAdapt
+  else if (aredTest == 14)  // test 14: longlinkAdapt
     {
       Config::SetDefault ("ns3::RedQueueDisc::ARED", BooleanValue (true));
       Config::SetDefault ("ns3::RedQueueDisc::LInterm", DoubleValue (10));
       Config::SetDefault ("ns3::RedQueueDisc::MaxSize", StringValue ("100p"));
     }
-  else if (aredTest == 15) // test 15: longlinkAdapt1
+  else if (aredTest == 15)  // test 15: longlinkAdapt1
     {
       Config::SetDefault ("ns3::RedQueueDisc::QW", DoubleValue (-1.0));
       Config::SetDefault ("ns3::RedQueueDisc::MinTh", DoubleValue (0));
@@ -335,8 +343,11 @@ main (int argc, char *argv[])
   tchPfifo.AddInternalQueues (handle, 3, "ns3::DropTailQueue", "MaxSize", StringValue ("1000p"));
 
   TrafficControlHelper tchRed;
-  tchRed.SetRootQueueDisc ("ns3::RedQueueDisc", "LinkBandwidth", StringValue (aredLinkDataRate),
-                           "LinkDelay", StringValue (aredLinkDelay));
+  tchRed.SetRootQueueDisc ("ns3::RedQueueDisc",
+                           "LinkBandwidth",
+                           StringValue (aredLinkDataRate),
+                           "LinkDelay",
+                           StringValue (aredLinkDelay));
 
   NS_LOG_INFO ("Create channels");
   PointToPointHelper p2p;
@@ -415,7 +426,8 @@ main (int argc, char *argv[])
       devn3n5 = p2p.Install (n3n5);
       tchPfifo.Install (devn3n5);
     }
-  else if (aredTest == 6 || aredTest == 7 || aredTest == 8 || aredTest == 9 || aredTest == 10 || aredTest == 11 || aredTest == 12)
+  else if (aredTest == 6 || aredTest == 7 || aredTest == 8 || aredTest == 9 || aredTest == 10
+           || aredTest == 11 || aredTest == 12)
     {
       p2p.SetQueue ("ns3::DropTailQueue");
       p2p.SetDeviceAttribute ("DataRate", StringValue ("100Mbps"));
@@ -489,8 +501,10 @@ main (int argc, char *argv[])
 
   if (writeForPlot)
     {
-      filePlotQueueDisc << pathOut << "/" << "ared-queue-disc.plotme";
-      filePlotQueueDiscAvg << pathOut << "/" << "ared-queue-disc_avg.plotme";
+      filePlotQueueDisc << pathOut << "/"
+                        << "ared-queue-disc.plotme";
+      filePlotQueueDiscAvg << pathOut << "/"
+                           << "ared-queue-disc_avg.plotme";
 
       remove (filePlotQueueDisc.str ().c_str ());
       remove (filePlotQueueDiscAvg.str ().c_str ());

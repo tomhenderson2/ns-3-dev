@@ -21,19 +21,19 @@
 #ifndef REM_SPECTRUM_PHY_H
 #define REM_SPECTRUM_PHY_H
 
-
-#include <ns3/spectrum-value.h>
 #include <ns3/mobility-model.h>
-#include <ns3/packet.h>
-#include <ns3/nstime.h>
 #include <ns3/net-device.h>
-#include <ns3/spectrum-phy.h>
+#include <ns3/nstime.h>
+#include <ns3/packet.h>
 #include <ns3/spectrum-channel.h>
-#include <string>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-value.h>
+
 #include <fstream>
+#include <string>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  *
@@ -50,7 +50,6 @@ namespace ns3 {
  */
 class RemSpectrumPhy : public SpectrumPhy
 {
-
 public:
   RemSpectrumPhy ();
   virtual ~RemSpectrumPhy ();
@@ -120,28 +119,18 @@ public:
   void SetRbId (int32_t rbId);
 
 private:
-  Ptr<MobilityModel> m_mobility; ///< the mobility model
-  Ptr<const SpectrumModel> m_rxSpectrumModel; ///< receive spectrum model
+  Ptr<MobilityModel> m_mobility;  ///< the mobility model
+  Ptr<const SpectrumModel> m_rxSpectrumModel;  ///< receive spectrum model
 
-  double m_referenceSignalPower; ///< reference signal power
-  double m_sumPower; ///< sum power
+  double m_referenceSignalPower;  ///< reference signal power
+  double m_sumPower;  ///< sum power
 
-  bool m_active; ///< is active?
+  bool m_active;  ///< is active?
 
-  bool m_useDataChannel; ///< use data channel
-  int32_t m_rbId; ///< RBID
-
+  bool m_useDataChannel;  ///< use data channel
+  int32_t m_rbId;  ///< RBID
 };
 
-
-
-
-
-
-}
-
-
-
-
+}  // namespace ns3
 
 #endif /* REM_SPECTRUM_PHY_H */

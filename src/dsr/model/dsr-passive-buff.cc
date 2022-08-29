@@ -30,35 +30,41 @@
  */
 
 #include "dsr-passive-buff.h"
+
+#include "ns3/ipv4-route.h"
+#include "ns3/log.h"
+#include "ns3/socket.h"
+
 #include <algorithm>
 #include <functional>
-#include "ns3/ipv4-route.h"
-#include "ns3/socket.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DsrPassiveBuffer");
 
-namespace dsr {
+namespace dsr
+{
 
 NS_OBJECT_ENSURE_REGISTERED (DsrPassiveBuffer);
 
-TypeId DsrPassiveBuffer::GetTypeId ()
+TypeId
+DsrPassiveBuffer::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrPassiveBuffer")
-    .SetParent<Object> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrPassiveBuffer> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrPassiveBuffer> ();
   return tid;
 }
 
 DsrPassiveBuffer::DsrPassiveBuffer ()
-{}
+{
+}
 
 DsrPassiveBuffer::~DsrPassiveBuffer ()
-{}
+{
+}
 
 uint32_t
 DsrPassiveBuffer::GetSize ()
@@ -68,32 +74,42 @@ DsrPassiveBuffer::GetSize ()
 }
 
 bool
-DsrPassiveBuffer::Enqueue (DsrPassiveBuffEntry & entry)
+DsrPassiveBuffer::Enqueue (DsrPassiveBuffEntry& entry)
 {
   Purge ();
-  for (std::vector<DsrPassiveBuffEntry>::const_iterator i = m_passiveBuffer.begin (); i
-       != m_passiveBuffer.end (); ++i)
+  for (std::vector<DsrPassiveBuffEntry>::const_iterator i = m_passiveBuffer.begin ();
+       i != m_passiveBuffer.end ();
+       ++i)
     {
-//      NS_LOG_INFO ("packet id " << i->GetPacket ()->GetUid () << " " << entry.GetPacket ()->GetUid () << " source " << i->GetSource () << " " << entry.GetSource ()
-//                                     << " dst " << i->GetDestination () << " " << entry.GetDestination () << " identification " << i->GetIdentification () << " "
-//                                     << entry.GetIdentification () << " fragment " << i->GetFragmentOffset () << " " << entry.GetFragmentOffset ()
-//                                     << " segLeft " << i->GetSegsLeft () << " " << entry.GetSegsLeft ());
+      //      NS_LOG_INFO ("packet id " << i->GetPacket ()->GetUid () << " " << entry.GetPacket
+      //      ()->GetUid () << " source " << i->GetSource () << " " << entry.GetSource ()
+      //                                     << " dst " << i->GetDestination () << " " <<
+      //                                     entry.GetDestination () << " identification " <<
+      //                                     i->GetIdentification () << " "
+      //                                     << entry.GetIdentification () << " fragment " <<
+      //                                     i->GetFragmentOffset () << " " <<
+      //                                     entry.GetFragmentOffset ()
+      //                                     << " segLeft " << i->GetSegsLeft () << " " <<
+      //                                     entry.GetSegsLeft ());
 
-      if ((i->GetPacket ()->GetUid () == entry.GetPacket ()->GetUid ()) && (i->GetSource () == entry.GetSource ()) && (i->GetNextHop () == entry.GetNextHop ())
-          && (i->GetDestination () == entry.GetDestination ()) && (i->GetIdentification () == entry.GetIdentification ()) && (i->GetFragmentOffset () == entry.GetFragmentOffset ())
+      if ((i->GetPacket ()->GetUid () == entry.GetPacket ()->GetUid ())
+          && (i->GetSource () == entry.GetSource ()) && (i->GetNextHop () == entry.GetNextHop ())
+          && (i->GetDestination () == entry.GetDestination ())
+          && (i->GetIdentification () == entry.GetIdentification ())
+          && (i->GetFragmentOffset () == entry.GetFragmentOffset ())
           && (i->GetSegsLeft () == entry.GetSegsLeft () + 1))
         {
           return false;
         }
     }
 
-  entry.SetExpireTime (m_passiveBufferTimeout);     // Initialize the send buffer timeout
+  entry.SetExpireTime (m_passiveBufferTimeout);  // Initialize the send buffer timeout
   /*
    * Drop the most aged packet when buffer reaches to max
    */
   if (m_passiveBuffer.size () >= m_maxLen)
     {
-      Drop (m_passiveBuffer.front (), "Drop the most aged packet");         // Drop the most aged packet
+      Drop (m_passiveBuffer.front (), "Drop the most aged packet");  // Drop the most aged packet
       m_passiveBuffer.erase (m_passiveBuffer.begin ());
     }
   // enqueue the entry
@@ -102,21 +118,32 @@ DsrPassiveBuffer::Enqueue (DsrPassiveBuffEntry & entry)
 }
 
 bool
-DsrPassiveBuffer::AllEqual (DsrPassiveBuffEntry & entry)
+DsrPassiveBuffer::AllEqual (DsrPassiveBuffEntry& entry)
 {
-  for (std::vector<DsrPassiveBuffEntry>::iterator i = m_passiveBuffer.begin (); i
-       != m_passiveBuffer.end (); ++i)
+  for (std::vector<DsrPassiveBuffEntry>::iterator i = m_passiveBuffer.begin ();
+       i != m_passiveBuffer.end ();
+       ++i)
     {
-//      NS_LOG_INFO ("packet id " << i->GetPacket ()->GetUid () << " " << entry.GetPacket ()->GetUid () << " source " << i->GetSource () << " " << entry.GetSource ()
-//                                     << " dst " << i->GetDestination () << " " << entry.GetDestination () << " identification " << i->GetIdentification () << " "
-//                                     << entry.GetIdentification () << " fragment " << i->GetFragmentOffset () << " " << entry.GetFragmentOffset ()
-//                                     << " segLeft " << (uint32_t) i->GetSegsLeft () << " " << (uint32_t) entry.GetSegsLeft ());
+      //      NS_LOG_INFO ("packet id " << i->GetPacket ()->GetUid () << " " << entry.GetPacket
+      //      ()->GetUid () << " source " << i->GetSource () << " " << entry.GetSource ()
+      //                                     << " dst " << i->GetDestination () << " " <<
+      //                                     entry.GetDestination () << " identification " <<
+      //                                     i->GetIdentification () << " "
+      //                                     << entry.GetIdentification () << " fragment " <<
+      //                                     i->GetFragmentOffset () << " " <<
+      //                                     entry.GetFragmentOffset ()
+      //                                     << " segLeft " << (uint32_t) i->GetSegsLeft () << " "
+      //                                     << (uint32_t) entry.GetSegsLeft ());
 
-      if ((i->GetPacket ()->GetUid () == entry.GetPacket ()->GetUid ()) && (i->GetSource () == entry.GetSource ()) && (i->GetNextHop () == entry.GetNextHop ())
-          && (i->GetDestination () == entry.GetDestination ()) && (i->GetIdentification () == entry.GetIdentification ()) && (i->GetFragmentOffset () == entry.GetFragmentOffset ())
+      if ((i->GetPacket ()->GetUid () == entry.GetPacket ()->GetUid ())
+          && (i->GetSource () == entry.GetSource ()) && (i->GetNextHop () == entry.GetNextHop ())
+          && (i->GetDestination () == entry.GetDestination ())
+          && (i->GetIdentification () == entry.GetIdentification ())
+          && (i->GetFragmentOffset () == entry.GetFragmentOffset ())
           && (i->GetSegsLeft () == entry.GetSegsLeft () + 1))
         {
-          i = m_passiveBuffer.erase (i);   // Erase the same maintain buffer entry for the received packet
+          i = m_passiveBuffer.erase (
+              i);  // Erase the same maintain buffer entry for the received packet
           return true;
         }
     }
@@ -124,13 +151,15 @@ DsrPassiveBuffer::AllEqual (DsrPassiveBuffEntry & entry)
 }
 
 bool
-DsrPassiveBuffer::Dequeue (Ipv4Address dst, DsrPassiveBuffEntry & entry)
+DsrPassiveBuffer::Dequeue (Ipv4Address dst, DsrPassiveBuffEntry& entry)
 {
   Purge ();
   /*
    * Dequeue the entry with destination address dst
    */
-  for (std::vector<DsrPassiveBuffEntry>::iterator i = m_passiveBuffer.begin (); i != m_passiveBuffer.end (); ++i)
+  for (std::vector<DsrPassiveBuffEntry>::iterator i = m_passiveBuffer.begin ();
+       i != m_passiveBuffer.end ();
+       ++i)
     {
       if (i->GetDestination () == dst)
         {
@@ -149,8 +178,9 @@ DsrPassiveBuffer::Find (Ipv4Address dst)
   /*
    * Make sure if the send buffer contains entry with certain dst
    */
-  for (std::vector<DsrPassiveBuffEntry>::const_iterator i = m_passiveBuffer.begin (); i
-       != m_passiveBuffer.end (); ++i)
+  for (std::vector<DsrPassiveBuffEntry>::const_iterator i = m_passiveBuffer.begin ();
+       i != m_passiveBuffer.end ();
+       ++i)
     {
       if (i->GetDestination () == dst)
         {
@@ -170,7 +200,7 @@ struct IsExpired
    * \return true if equal
    */
   bool
-  operator() (DsrPassiveBuffEntry const & e) const
+  operator() (const DsrPassiveBuffEntry& e) const
   {
     // NS_LOG_DEBUG("Expire time for packet in req queue: "<<e.GetExpireTime ());
     return (e.GetExpireTime () < Seconds (0));
@@ -185,8 +215,9 @@ DsrPassiveBuffer::Purge ()
    */
   NS_LOG_DEBUG ("The passive buffer size " << m_passiveBuffer.size ());
   IsExpired pred;
-  for (std::vector<DsrPassiveBuffEntry>::iterator i = m_passiveBuffer.begin (); i
-       != m_passiveBuffer.end (); ++i)
+  for (std::vector<DsrPassiveBuffEntry>::iterator i = m_passiveBuffer.begin ();
+       i != m_passiveBuffer.end ();
+       ++i)
     {
       if (pred (*i))
         {
@@ -202,17 +233,18 @@ void
 DsrPassiveBuffer::Drop (DsrPassiveBuffEntry en, std::string reason)
 {
   NS_LOG_LOGIC (reason << en.GetPacket ()->GetUid () << " " << en.GetDestination ());
-//  en.GetErrorCallback () (en.GetPacket (), en.GetDestination (),
-//     Socket::ERROR_NOROUTETOHOST);
+  //  en.GetErrorCallback () (en.GetPacket (), en.GetDestination (),
+  //     Socket::ERROR_NOROUTETOHOST);
   return;
 }
 
 void
 DsrPassiveBuffer::DropLink (DsrPassiveBuffEntry en, std::string reason)
 {
-  NS_LOG_LOGIC (reason << en.GetPacket ()->GetUid () << " " << en.GetSource () << " " << en.GetNextHop ());
-//  en.GetErrorCallback () (en.GetPacket (), en.GetDestination (),
-//     Socket::ERROR_NOROUTETOHOST);
+  NS_LOG_LOGIC (reason << en.GetPacket ()->GetUid () << " " << en.GetSource () << " "
+                       << en.GetNextHop ());
+  //  en.GetErrorCallback () (en.GetPacket (), en.GetDestination (),
+  //     Socket::ERROR_NOROUTETOHOST);
   return;
 }
 }  // namespace dsr

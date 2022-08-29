@@ -22,13 +22,13 @@
 #ifndef LTE_UE_CPHY_SAP_H
 #define LTE_UE_CPHY_SAP_H
 
-#include <stdint.h>
+#include <ns3/lte-rrc-sap.h>
 #include <ns3/ptr.h>
 
-#include <ns3/lte-rrc-sap.h>
+#include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 class LteEnbNetDevice;
 
@@ -41,7 +41,6 @@ class LteEnbNetDevice;
 class LteUeCphySapProvider
 {
 public:
-
   /**
    * destructor
    */
@@ -207,25 +206,21 @@ public:
    * \param imsi the IMSI of the UE
    */
   virtual void SetImsi (uint64_t imsi) = 0;
-
 };
-
 
 /**
  * Service Access Point (SAP) offered by the UE PHY to the UE RRC for control purposes
  *
  * This is the CPHY SAP User, i.e., the part of the SAP that contains the RRC
  * methods called by the PHY
-*/
+ */
 class LteUeCphySapUser
 {
 public:
-
   /**
    * destructor
    */
   virtual ~LteUeCphySapUser ();
-
 
   /**
    * Parameters of the ReportUeMeasurements primitive: RSRP [dBm] and RSRQ [dB]
@@ -233,7 +228,7 @@ public:
    */
   struct UeMeasurementsElement
   {
-    uint16_t m_cellId; ///< cell ID
+    uint16_t m_cellId;  ///< cell ID
     double m_rsrp;  ///< [dBm]
     double m_rsrq;  ///< [dB]
   };
@@ -241,10 +236,9 @@ public:
   /// UeMeasurementsParameters structure
   struct UeMeasurementsParameters
   {
-    std::vector <struct UeMeasurementsElement> m_ueMeasurementsList; ///< UE measurement list
-    uint8_t m_componentCarrierId; ///< component carrier ID
+    std::vector<struct UeMeasurementsElement> m_ueMeasurementsList;  ///< UE measurement list
+    uint8_t m_componentCarrierId;  ///< component carrier ID
   };
-
 
   /**
    * \brief Relay an MIB message from the PHY entity to the RRC layer.
@@ -255,8 +249,8 @@ public:
    * \param cellId the ID of the eNodeB where the message originates from
    * \param mib the Master Information Block message.
    */
-  virtual void RecvMasterInformationBlock (uint16_t cellId,
-                                           LteRrcSap::MasterInformationBlock mib) = 0;
+  virtual void RecvMasterInformationBlock (uint16_t cellId, LteRrcSap::MasterInformationBlock mib)
+      = 0;
 
   /**
    * \brief Relay an SIB1 message from the PHY entity to the RRC layer.
@@ -268,7 +262,8 @@ public:
    * \param sib1 the System Information Block Type 1 message
    */
   virtual void RecvSystemInformationBlockType1 (uint16_t cellId,
-                                                LteRrcSap::SystemInformationBlockType1 sib1) = 0;
+                                                LteRrcSap::SystemInformationBlockType1 sib1)
+      = 0;
 
   /**
    * \brief Send a report of RSRP and RSRQ values perceived from PSS by the PHY
@@ -301,11 +296,7 @@ public:
    * is not fulfilled for the number of consecutive frames.
    */
   virtual void ResetSyncIndicationCounter () = 0;
-
 };
-
-
-
 
 /**
  * Template for the implementation of the LteUeCphySapProvider as a member
@@ -345,17 +336,19 @@ public:
 
 private:
   MemberLteUeCphySapProvider ();
-  C* m_owner; ///< the owner class
+  C* m_owner;  ///< the owner class
 };
 
 template <class C>
 MemberLteUeCphySapProvider<C>::MemberLteUeCphySapProvider (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
 MemberLteUeCphySapProvider<C>::MemberLteUeCphySapProvider ()
-{}
+{
+}
 
 template <class C>
 void
@@ -463,24 +456,25 @@ MemberLteUeCphySapProvider<C>::ResetPhyAfterRlf ()
 }
 
 template <class C>
-void MemberLteUeCphySapProvider<C>::ResetRlfParams ()
+void
+MemberLteUeCphySapProvider<C>::ResetRlfParams ()
 {
   m_owner->DoResetRlfParams ();
 }
 
 template <class C>
-void MemberLteUeCphySapProvider<C>::StartInSnycDetection ()
+void
+MemberLteUeCphySapProvider<C>::StartInSnycDetection ()
 {
   m_owner->DoStartInSnycDetection ();
 }
 
 template <class C>
-void MemberLteUeCphySapProvider<C>::SetImsi (uint64_t imsi)
+void
+MemberLteUeCphySapProvider<C>::SetImsi (uint64_t imsi)
 {
   m_owner->DoSetImsi (imsi);
 }
-
-
 
 /**
  * Template for the implementation of the LteUeCphySapUser as a member
@@ -499,8 +493,7 @@ public:
   MemberLteUeCphySapUser (C* owner);
 
   // methods inherited from LteUeCphySapUser go here
-  virtual void RecvMasterInformationBlock (uint16_t cellId,
-                                           LteRrcSap::MasterInformationBlock mib);
+  virtual void RecvMasterInformationBlock (uint16_t cellId, LteRrcSap::MasterInformationBlock mib);
   virtual void RecvSystemInformationBlockType1 (uint16_t cellId,
                                                 LteRrcSap::SystemInformationBlockType1 sib1);
   virtual void ReportUeMeasurements (LteUeCphySapUser::UeMeasurementsParameters params);
@@ -510,17 +503,19 @@ public:
 
 private:
   MemberLteUeCphySapUser ();
-  C* m_owner; ///< the owner class
+  C* m_owner;  ///< the owner class
 };
 
 template <class C>
 MemberLteUeCphySapUser<C>::MemberLteUeCphySapUser (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
 MemberLteUeCphySapUser<C>::MemberLteUeCphySapUser ()
-{}
+{
+}
 
 template <class C>
 void
@@ -532,8 +527,8 @@ MemberLteUeCphySapUser<C>::RecvMasterInformationBlock (uint16_t cellId,
 
 template <class C>
 void
-MemberLteUeCphySapUser<C>::RecvSystemInformationBlockType1 (uint16_t cellId,
-                                                            LteRrcSap::SystemInformationBlockType1 sib1)
+MemberLteUeCphySapUser<C>::RecvSystemInformationBlockType1 (
+    uint16_t cellId, LteRrcSap::SystemInformationBlockType1 sib1)
 {
   m_owner->DoRecvSystemInformationBlockType1 (cellId, sib1);
 }
@@ -566,8 +561,6 @@ MemberLteUeCphySapUser<C>::ResetSyncIndicationCounter ()
   m_owner->DoResetSyncIndicationCounter ();
 }
 
+}  // namespace ns3
 
-} // namespace ns3
-
-
-#endif // LTE_UE_CPHY_SAP_H
+#endif  // LTE_UE_CPHY_SAP_H

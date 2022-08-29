@@ -21,12 +21,13 @@
 #ifndef IPV6_ROUTING_HELPER_H
 #define IPV6_ROUTING_HELPER_H
 
-#include "ns3/ptr.h"
+#include "ns3/ipv6-list-routing.h"
 #include "ns3/nstime.h"
 #include "ns3/output-stream-wrapper.h"
-#include "ns3/ipv6-list-routing.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Ipv6RoutingProtocol;
 class Node;
@@ -45,7 +46,6 @@ class Node;
 class Ipv6RoutingHelper
 {
 public:
-
   /**
    * \brief Destroy an Ipv6 Ipv6RoutingHelper.
    */
@@ -76,7 +76,9 @@ public:
    * Ipv6RoutingProtocol stored in the Ipv6 object, for all nodes at the
    * specified time; the output format is routing protocol-specific.
    */
-  static void PrintRoutingTableAllAt (Time printTime, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void PrintRoutingTableAllAt (Time printTime,
+                                      Ptr<OutputStreamWrapper> stream,
+                                      Time::Unit unit = Time::S);
 
   /**
    * \brief prints the routing tables of all nodes at regular intervals specified by user.
@@ -88,7 +90,9 @@ public:
    * Ipv6RoutingProtocol stored in the Ipv6 object, for all nodes at the
    * specified time interval; the output format is routing protocol-specific.
    */
-  static void PrintRoutingTableAllEvery (Time printInterval, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void PrintRoutingTableAllEvery (Time printInterval,
+                                         Ptr<OutputStreamWrapper> stream,
+                                         Time::Unit unit = Time::S);
 
   /**
    * \brief prints the routing tables of a node at a particular time.
@@ -101,7 +105,10 @@ public:
    * Ipv6RoutingProtocol stored in the Ipv6 object, for the selected node
    * at the specified time; the output format is routing protocol-specific.
    */
-  static void PrintRoutingTableAt (Time printTime, Ptr<Node> node, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void PrintRoutingTableAt (Time printTime,
+                                   Ptr<Node> node,
+                                   Ptr<OutputStreamWrapper> stream,
+                                   Time::Unit unit = Time::S);
 
   /**
    * \brief prints the routing tables of a node at regular intervals specified by user.
@@ -114,7 +121,10 @@ public:
    * Ipv6RoutingProtocol stored in the Ipv6 object, for the selected node
    * at the specified interval; the output format is routing protocol-specific.
    */
-  static void PrintRoutingTableEvery (Time printInterval, Ptr<Node> node, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void PrintRoutingTableEvery (Time printInterval,
+                                      Ptr<Node> node,
+                                      Ptr<OutputStreamWrapper> stream,
+                                      Time::Unit unit = Time::S);
 
   /**
    * \brief prints the neighbor cache of all nodes at a particular time.
@@ -130,7 +140,9 @@ public:
      \endverbatim
    * Note that the MAC address is printed as "type"-"size"-"actual address"
    */
-  static void PrintNeighborCacheAllAt (Time printTime, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void PrintNeighborCacheAllAt (Time printTime,
+                                       Ptr<OutputStreamWrapper> stream,
+                                       Time::Unit unit = Time::S);
 
   /**
    * \brief prints the neighbor cache of all nodes at regular intervals specified by user.
@@ -146,7 +158,9 @@ public:
      \endverbatim
    * Note that the MAC address is printed as "type"-"size"-"actual address"
    */
-  static void PrintNeighborCacheAllEvery (Time printInterval, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void PrintNeighborCacheAllEvery (Time printInterval,
+                                          Ptr<OutputStreamWrapper> stream,
+                                          Time::Unit unit = Time::S);
 
   /**
    * \brief prints the neighbor cache of a node at a particular time.
@@ -163,7 +177,10 @@ public:
      \endverbatim
    * Note that the MAC address is printed as "type"-"size"-"actual address"
    */
-  static void PrintNeighborCacheAt (Time printTime, Ptr<Node> node, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void PrintNeighborCacheAt (Time printTime,
+                                    Ptr<Node> node,
+                                    Ptr<OutputStreamWrapper> stream,
+                                    Time::Unit unit = Time::S);
 
   /**
    * \brief prints the neighbor cache of a node at regular intervals specified by user.
@@ -180,7 +197,10 @@ public:
      \endverbatim
    * Note that the MAC address is printed as "type"-"size"-"actual address"
    */
-  static void PrintNeighborCacheEvery (Time printInterval, Ptr<Node> node, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void PrintNeighborCacheEvery (Time printInterval,
+                                       Ptr<Node> node,
+                                       Ptr<OutputStreamWrapper> stream,
+                                       Time::Unit unit = Time::S);
 
   /**
    * \brief Request a specified routing protocol &lt;T&gt; from Ipv6RoutingProtocol protocol
@@ -191,7 +211,7 @@ public:
    * \param protocol Smart pointer to Ipv6RoutingProtocol object
    * \return a Smart Pointer to the requested protocol (zero if the protocol can't be found)
    */
-  template<class T>
+  template <class T>
   static Ptr<T> GetRouting (Ptr<Ipv6RoutingProtocol> protocol);
 
 private:
@@ -218,7 +238,8 @@ private:
    * Ipv6RoutingProtocol stored in the Ipv6 object, for the selected node
    * at the specified interval; the output format is routing protocol-specific.
    */
-  static void PrintEvery (Time printInterval, Ptr<Node> node, Ptr<OutputStreamWrapper> stream, Time::Unit unit);
+  static void
+  PrintEvery (Time printInterval, Ptr<Node> node, Ptr<OutputStreamWrapper> stream, Time::Unit unit);
 
   /**
    * \brief prints the neighbor cache of a node.
@@ -234,7 +255,8 @@ private:
      \endverbatim
    * Note that the MAC address is printed as "type"-"size"-"actual address"
    */
-  static void PrintNdiscCache (Ptr<Node> node, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void
+  PrintNdiscCache (Ptr<Node> node, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
 
   /**
    * \brief prints the neighbor cache of a node at regular intervals specified by user.
@@ -251,7 +273,10 @@ private:
      \endverbatim
    * Note that the MAC address is printed as "type"-"size"-"actual address"
    */
-  static void PrintNdiscCacheEvery (Time printInterval, Ptr<Node> node, Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S);
+  static void PrintNdiscCacheEvery (Time printInterval,
+                                    Ptr<Node> node,
+                                    Ptr<OutputStreamWrapper> stream,
+                                    Time::Unit unit = Time::S);
 };
 
 /**
@@ -263,8 +288,9 @@ private:
  * \param protocol Smart pointer to Ipv6RoutingProtocol object
  * \return a Smart Pointer to the requested protocol (zero if the protocol can't be found)
  */
-template<class T>
-Ptr<T> Ipv6RoutingHelper::GetRouting (Ptr<Ipv6RoutingProtocol> protocol)
+template <class T>
+Ptr<T>
+Ipv6RoutingHelper::GetRouting (Ptr<Ipv6RoutingProtocol> protocol)
 {
   Ptr<T> ret = DynamicCast<T> (protocol);
   if (!ret)
@@ -273,10 +299,11 @@ Ptr<T> Ipv6RoutingHelper::GetRouting (Ptr<Ipv6RoutingProtocol> protocol)
       Ptr<Ipv6ListRouting> lrp = DynamicCast<Ipv6ListRouting> (protocol);
       if (lrp)
         {
-          for (uint32_t i = 0; i < lrp->GetNRoutingProtocols ();  i++)
+          for (uint32_t i = 0; i < lrp->GetNRoutingProtocols (); i++)
             {
               int16_t priority;
-              ret = GetRouting<T> (lrp->GetRoutingProtocol (i, priority)); // potential recursion, if inside ListRouting is ListRouting
+              ret = GetRouting<T> (lrp->GetRoutingProtocol (
+                  i, priority));  // potential recursion, if inside ListRouting is ListRouting
               if (ret)
                 {
                   break;
@@ -288,8 +315,6 @@ Ptr<T> Ipv6RoutingHelper::GetRouting (Ptr<Ipv6RoutingProtocol> protocol)
   return ret;
 }
 
-} // namespace ns3
-
+}  // namespace ns3
 
 #endif /* IPV6_ROUTING_HELPER_H */
-

@@ -23,7 +23,8 @@
 
 #include "ns3/spectrum-propagation-loss-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup spectrum
@@ -42,9 +43,10 @@ public:
    */
   static TypeId GetTypeId ();
 
-  virtual Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                           Ptr<const MobilityModel> a,
-                                                           Ptr<const MobilityModel> b) const;
+  virtual Ptr<SpectrumValue>
+  DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
+                                Ptr<const MobilityModel> a,
+                                Ptr<const MobilityModel> b) const;
   /**
    * Set the propagation loss
    * \param lossDb the propagation loss [dB]
@@ -57,13 +59,12 @@ public:
   double GetLossDb () const;
 
 protected:
-  double m_lossDb;      //!< Propagation loss [dB]
+  double m_lossDb;  //!< Propagation loss [dB]
   double m_lossLinear;  //!< Propagation loss (linear)
 
 private:
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* CONSTANT_SPECTRUM_PROPAGATION_LOSS_MODEL_H */

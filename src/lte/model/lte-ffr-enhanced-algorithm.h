@@ -23,16 +23,18 @@
 #define LTE_FFR_ENHANCED_ALGORITHM_H
 
 #include <ns3/lte-ffr-algorithm.h>
-#include <ns3/lte-ffr-sap.h>
 #include <ns3/lte-ffr-rrc-sap.h>
+#include <ns3/lte-ffr-sap.h>
 #include <ns3/lte-rrc-sap.h>
+
 #include <map>
 
 // value for SINR outside the range defined by FF-API, used to indicate that there
 // is no CQI for this element
 #define NO_SINR -5000
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Enhanced Fractional Frequency Reuse algorithm implementation
@@ -72,13 +74,15 @@ protected:
   virtual void Reconfigure ();
 
   // FFR SAP PROVIDER IMPLEMENTATION
-  virtual std::vector <bool> DoGetAvailableDlRbg ();
+  virtual std::vector<bool> DoGetAvailableDlRbg ();
   virtual bool DoIsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector <bool> DoGetAvailableUlRbg ();
+  virtual std::vector<bool> DoGetAvailableUlRbg ();
   virtual bool DoIsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo ( std::map <uint16_t, std::vector <double> > ulCqiMap );
+  virtual void
+  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void
+  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
   virtual uint8_t DoGetTpc (uint16_t rnti);
   virtual uint16_t DoGetMinContinuousUlBandwidth ();
 
@@ -118,7 +122,8 @@ private:
    * \param ulCqiMap UL CQI map
    * \returns UL SINR
    */
-  double EstimateUlSinr (uint16_t rnti, uint16_t rb, std::map <uint16_t, std::vector <double> > ulCqiMap);
+  double
+  EstimateUlSinr (uint16_t rnti, uint16_t rb, std::map<uint16_t, std::vector<double>> ulCqiMap);
   /**
    * Get CQI from spectral efficiency
    *
@@ -128,33 +133,33 @@ private:
   int GetCqiFromSpectralEfficiency (double s);
 
   // FFR SAP
-  LteFfrSapUser* m_ffrSapUser; ///< FFR SAP user
-  LteFfrSapProvider* m_ffrSapProvider; ///< FFR SAP provider
+  LteFfrSapUser* m_ffrSapUser;  ///< FFR SAP user
+  LteFfrSapProvider* m_ffrSapProvider;  ///< FFR SAP provider
 
   // FFR RRF SAP
-  LteFfrRrcSapUser* m_ffrRrcSapUser; ///< FFR RRC SAP user
-  LteFfrRrcSapProvider* m_ffrRrcSapProvider; ///< FFR RRC SAP provider
+  LteFfrRrcSapUser* m_ffrRrcSapUser;  ///< FFR RRC SAP user
+  LteFfrRrcSapProvider* m_ffrRrcSapProvider;  ///< FFR RRC SAP provider
 
-  uint8_t m_dlSubBandOffset; ///< DL subband offset
-  uint8_t m_dlReuse3SubBandwidth; ///< DL reuse 3 subband bandwidth
-  uint8_t m_dlReuse1SubBandwidth; ///< DL reuse 1 subband bandwidth
+  uint8_t m_dlSubBandOffset;  ///< DL subband offset
+  uint8_t m_dlReuse3SubBandwidth;  ///< DL reuse 3 subband bandwidth
+  uint8_t m_dlReuse1SubBandwidth;  ///< DL reuse 1 subband bandwidth
 
-  uint8_t m_ulSubBandOffset; ///< UL subband offset
-  uint8_t m_ulReuse3SubBandwidth; ///< UL reuse 3 subbandwidth
-  uint8_t m_ulReuse1SubBandwidth; ///< UL reuse 1 subbandwidth
+  uint8_t m_ulSubBandOffset;  ///< UL subband offset
+  uint8_t m_ulReuse3SubBandwidth;  ///< UL reuse 3 subbandwidth
+  uint8_t m_ulReuse1SubBandwidth;  ///< UL reuse 1 subbandwidth
 
-  std::vector <bool> m_dlRbgMap; ///< DL RBG map
-  std::vector <bool> m_ulRbgMap; ///< UL RBG Map
+  std::vector<bool> m_dlRbgMap;  ///< DL RBG map
+  std::vector<bool> m_ulRbgMap;  ///< UL RBG Map
 
-  std::vector <bool> m_dlReuse3RbgMap; ///< DL reuse 3 RBG map
-  std::vector <bool> m_dlReuse1RbgMap; ///< DL reuse 1 RBG map
-  std::vector <bool> m_dlPrimarySegmentRbgMap; ///< DL primary segment RBG map
-  std::vector <bool> m_dlSecondarySegmentRbgMap; ///< DL secondary segment RBG map
+  std::vector<bool> m_dlReuse3RbgMap;  ///< DL reuse 3 RBG map
+  std::vector<bool> m_dlReuse1RbgMap;  ///< DL reuse 1 RBG map
+  std::vector<bool> m_dlPrimarySegmentRbgMap;  ///< DL primary segment RBG map
+  std::vector<bool> m_dlSecondarySegmentRbgMap;  ///< DL secondary segment RBG map
 
-  std::vector <bool> m_ulReuse3RbgMap; ///< UL reuse 3 RBG map
-  std::vector <bool> m_ulReuse1RbgMap; ///< UL reuse 1 RBG map
-  std::vector <bool> m_ulPrimarySegmentRbgMap; ///< UL primary segment RBG map
-  std::vector <bool> m_ulSecondarySegmentRbgMap; ///< UL secondary segment RBG map
+  std::vector<bool> m_ulReuse3RbgMap;  ///< UL reuse 3 RBG map
+  std::vector<bool> m_ulReuse1RbgMap;  ///< UL reuse 1 RBG map
+  std::vector<bool> m_ulPrimarySegmentRbgMap;  ///< UL primary segment RBG map
+  std::vector<bool> m_ulSecondarySegmentRbgMap;  ///< UL secondary segment RBG map
 
   /// UE Position enumeration
   enum UePosition
@@ -164,33 +169,32 @@ private:
     EdgeArea
   };
 
-  std::map< uint16_t, uint8_t > m_ues; ///< UEs
+  std::map<uint16_t, uint8_t> m_ues;  ///< UEs
 
-  uint8_t m_rsrqThreshold; ///< RSRQ threshold
+  uint8_t m_rsrqThreshold;  ///< RSRQ threshold
 
-  uint8_t m_centerAreaPowerOffset; ///< Center area power offset
-  uint8_t m_edgeAreaPowerOffset; ///< Edge area power offset
+  uint8_t m_centerAreaPowerOffset;  ///< Center area power offset
+  uint8_t m_edgeAreaPowerOffset;  ///< Edge area power offset
 
-  uint8_t m_centerAreaTpc; ///< Center area TPC
-  uint8_t m_edgeAreaTpc; ///< Edge are TPC
+  uint8_t m_centerAreaTpc;  ///< Center area TPC
+  uint8_t m_edgeAreaTpc;  ///< Edge are TPC
 
-
-  uint8_t m_dlCqiThreshold; ///< DL CQI threshold
+  uint8_t m_dlCqiThreshold;  ///< DL CQI threshold
   /**
    * Map of UE's DL CQI A30 received
    */
-  std::map <uint16_t,SbMeasResult_s> m_dlCqi;
-  std::map <uint16_t, std::vector<bool> > m_dlRbgAvailableforUe; ///< DL RBG available for UE
+  std::map<uint16_t, SbMeasResult_s> m_dlCqi;
+  std::map<uint16_t, std::vector<bool>> m_dlRbgAvailableforUe;  ///< DL RBG available for UE
 
-  uint8_t m_ulCqiThreshold; ///< UL CQI threshold
-  std::map <uint16_t, std::vector<int> > m_ulCqi; ///< UL CQI
-  std::map <uint16_t, std::vector<bool> > m_ulRbAvailableforUe; ///< UL RB available for UE
+  uint8_t m_ulCqiThreshold;  ///< UL CQI threshold
+  std::map<uint16_t, std::vector<int>> m_ulCqi;  ///< UL CQI
+  std::map<uint16_t, std::vector<bool>> m_ulRbAvailableforUe;  ///< UL RB available for UE
 
   /// The expected measurement identity
   uint8_t m_measId;
 
-}; // end of class LteFfrEnhancedAlgorithm
+};  // end of class LteFfrEnhancedAlgorithm
 
-} // end of namespace ns3
+}  // end of namespace ns3
 
 #endif /* LTE_FFR_ENHANCED_ALGORITHM_H */

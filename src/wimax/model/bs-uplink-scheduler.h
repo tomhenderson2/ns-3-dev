@@ -21,14 +21,17 @@
 #ifndef UPLINK_SCHEDULER_H
 #define UPLINK_SCHEDULER_H
 
-#include <stdint.h>
-#include "ul-mac-messages.h"
-#include "ns3/nstime.h"
-#include "wimax-phy.h"
 #include "service-flow-record.h"
 #include "service-flow.h"
+#include "ul-mac-messages.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include "ns3/nstime.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 class BaseStationNetDevice;
 class SSRecord;
@@ -147,10 +150,11 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  virtual void AddUplinkAllocation (OfdmUlMapIe &ulMapIe,
-                                    const uint32_t &allocationSize,
-                                    uint32_t &symbolsToAllocation,
-                                    uint32_t &availableSymbols) = 0;
+  virtual void AddUplinkAllocation (OfdmUlMapIe& ulMapIe,
+                                    const uint32_t& allocationSize,
+                                    uint32_t& symbolsToAllocation,
+                                    uint32_t& availableSymbols)
+      = 0;
   /**
    * Schedule function
    */
@@ -164,12 +168,13 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  virtual void ServiceUnsolicitedGrants (const SSRecord *ssRecord,
+  virtual void ServiceUnsolicitedGrants (const SSRecord* ssRecord,
                                          enum ServiceFlow::SchedulingType schedulingType,
-                                         OfdmUlMapIe &ulMapIe,
+                                         OfdmUlMapIe& ulMapIe,
                                          const WimaxPhy::ModulationType modulationType,
-                                         uint32_t &symbolsToAllocation,
-                                         uint32_t &availableSymbols) = 0;
+                                         uint32_t& symbolsToAllocation,
+                                         uint32_t& availableSymbols)
+      = 0;
   /**
    * Service bandwidth request function
    * \param ssRecord the SS record
@@ -179,12 +184,13 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  virtual void ServiceBandwidthRequests (const SSRecord *ssRecord,
+  virtual void ServiceBandwidthRequests (const SSRecord* ssRecord,
                                          enum ServiceFlow::SchedulingType schedulingType,
-                                         OfdmUlMapIe &ulMapIe,
+                                         OfdmUlMapIe& ulMapIe,
                                          const WimaxPhy::ModulationType modulationType,
-                                         uint32_t &symbolsToAllocation,
-                                         uint32_t &availableSymbols) = 0;
+                                         uint32_t& symbolsToAllocation,
+                                         uint32_t& availableSymbols)
+      = 0;
   /**
    * Service bandwidth request function
    * \param serviceFlow the service flow
@@ -195,29 +201,32 @@ public:
    * \param availableSymbols the available symbols
    * \returns true if successful
    */
-  virtual bool ServiceBandwidthRequests (ServiceFlow *serviceFlow,
+  virtual bool ServiceBandwidthRequests (ServiceFlow* serviceFlow,
                                          enum ServiceFlow::SchedulingType schedulingType,
-                                         OfdmUlMapIe &ulMapIe,
+                                         OfdmUlMapIe& ulMapIe,
                                          const WimaxPhy::ModulationType modulationType,
-                                         uint32_t &symbolsToAllocation,
-                                         uint32_t &availableSymbols) = 0;
+                                         uint32_t& symbolsToAllocation,
+                                         uint32_t& availableSymbols)
+      = 0;
   /**
    * Allocate initial ranging interval function
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  virtual void AllocateInitialRangingInterval (uint32_t &symbolsToAllocation, uint32_t &availableSymbols) = 0;
+  virtual void AllocateInitialRangingInterval (uint32_t& symbolsToAllocation,
+                                               uint32_t& availableSymbols)
+      = 0;
   /**
    * Setp service flow function
    * \param ssRecord the SS record
    * \param serviceFlow the service flow
    */
-  virtual void SetupServiceFlow (SSRecord *ssRecord, ServiceFlow *serviceFlow) = 0;
+  virtual void SetupServiceFlow (SSRecord* ssRecord, ServiceFlow* serviceFlow) = 0;
   /**
    * Process bandwidth request function
    * \param bwRequestHdr
    */
-  virtual void ProcessBandwidthRequest (const BandwidthRequestHeader &bwRequestHdr) = 0;
+  virtual void ProcessBandwidthRequest (const BandwidthRequestHeader& bwRequestHdr) = 0;
 
   /**
    * one time initialization function
@@ -228,19 +237,19 @@ public:
    * \brief Set requested bandwidth
    * \param sfr service flow record
    */
-  virtual void OnSetRequestedBandwidth (ServiceFlowRecord *sfr) = 0;
+  virtual void OnSetRequestedBandwidth (ServiceFlowRecord* sfr) = 0;
 
 private:
-  Ptr<BaseStationNetDevice> m_bs; ///< the base station
-  std::list<OfdmUlMapIe> m_uplinkAllocations; ///< uplink allocations
-  Time m_timeStampIrInterval; ///< timestamp IR interval
-  uint8_t m_nrIrOppsAllocated; ///< number IR opps allocated
-  bool m_isIrIntrvlAllocated; ///< is IR interval allocated
-  bool m_isInvIrIntrvlAllocated; ///< is Inv IR interval allocated
-  Time m_dcdTimeStamp; ///< DCD timestamp
-  Time m_ucdTimeStamp; ///< UCD timestamp
+  Ptr<BaseStationNetDevice> m_bs;  ///< the base station
+  std::list<OfdmUlMapIe> m_uplinkAllocations;  ///< uplink allocations
+  Time m_timeStampIrInterval;  ///< timestamp IR interval
+  uint8_t m_nrIrOppsAllocated;  ///< number IR opps allocated
+  bool m_isIrIntrvlAllocated;  ///< is IR interval allocated
+  bool m_isInvIrIntrvlAllocated;  ///< is Inv IR interval allocated
+  Time m_dcdTimeStamp;  ///< DCD timestamp
+  Time m_ucdTimeStamp;  ///< UCD timestamp
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UPLINK_SCHEDULER_H */

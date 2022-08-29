@@ -18,101 +18,62 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/config-store-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("LenaX2HandoverMeasures");
 
 void
-NotifyConnectionEstablishedUe (std::string context,
-                               uint64_t imsi,
-                               uint16_t cellid,
-                               uint16_t rnti)
+NotifyConnectionEstablishedUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
 {
-  std::cout << context
-            << " UE IMSI " << imsi
-            << ": connected to CellId " << cellid
-            << " with RNTI " << rnti
-            << std::endl;
+  std::cout << context << " UE IMSI " << imsi << ": connected to CellId " << cellid << " with RNTI "
+            << rnti << std::endl;
 }
 
 void
-NotifyHandoverStartUe (std::string context,
-                       uint64_t imsi,
-                       uint16_t cellid,
-                       uint16_t rnti,
-                       uint16_t targetCellId)
+NotifyHandoverStartUe (
+    std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti, uint16_t targetCellId)
 {
-  std::cout << context
-            << " UE IMSI " << imsi
-            << ": previously connected to CellId " << cellid
-            << " with RNTI " << rnti
-            << ", doing handover to CellId " << targetCellId
-            << std::endl;
+  std::cout << context << " UE IMSI " << imsi << ": previously connected to CellId " << cellid
+            << " with RNTI " << rnti << ", doing handover to CellId " << targetCellId << std::endl;
 }
 
 void
-NotifyHandoverEndOkUe (std::string context,
-                       uint64_t imsi,
-                       uint16_t cellid,
-                       uint16_t rnti)
+NotifyHandoverEndOkUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
 {
-  std::cout << context
-            << " UE IMSI " << imsi
-            << ": successful handover to CellId " << cellid
-            << " with RNTI " << rnti
-            << std::endl;
+  std::cout << context << " UE IMSI " << imsi << ": successful handover to CellId " << cellid
+            << " with RNTI " << rnti << std::endl;
 }
 
 void
-NotifyConnectionEstablishedEnb (std::string context,
-                                uint64_t imsi,
-                                uint16_t cellid,
-                                uint16_t rnti)
+NotifyConnectionEstablishedEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
 {
-  std::cout << context
-            << " eNB CellId " << cellid
-            << ": successful connection of UE with IMSI " << imsi
-            << " RNTI " << rnti
-            << std::endl;
+  std::cout << context << " eNB CellId " << cellid << ": successful connection of UE with IMSI "
+            << imsi << " RNTI " << rnti << std::endl;
 }
 
 void
-NotifyHandoverStartEnb (std::string context,
-                        uint64_t imsi,
-                        uint16_t cellid,
-                        uint16_t rnti,
-                        uint16_t targetCellId)
+NotifyHandoverStartEnb (
+    std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti, uint16_t targetCellId)
 {
-  std::cout << context
-            << " eNB CellId " << cellid
-            << ": start handover of UE with IMSI " << imsi
-            << " RNTI " << rnti
-            << " to CellId " << targetCellId
-            << std::endl;
+  std::cout << context << " eNB CellId " << cellid << ": start handover of UE with IMSI " << imsi
+            << " RNTI " << rnti << " to CellId " << targetCellId << std::endl;
 }
 
 void
-NotifyHandoverEndOkEnb (std::string context,
-                        uint64_t imsi,
-                        uint16_t cellid,
-                        uint16_t rnti)
+NotifyHandoverEndOkEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
 {
-  std::cout << context
-            << " eNB CellId " << cellid
-            << ": completed handover of UE with IMSI " << imsi
-            << " RNTI " << rnti
-            << std::endl;
+  std::cout << context << " eNB CellId " << cellid << ": completed handover of UE with IMSI "
+            << imsi << " RNTI " << rnti << std::endl;
 }
-
 
 /**
  * Sample simulation script for an automatic X2-based handover based on the RSRQ measures.
@@ -122,7 +83,7 @@ NotifyHandoverEndOkEnb (std::string context,
  * the 'target' eNB when it considers it is a better eNB.
  */
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   // LogLevel logLevel = (LogLevel)(LOG_PREFIX_ALL | LOG_LEVEL_ALL);
 
@@ -144,10 +105,10 @@ main (int argc, char *argv[])
   uint16_t numberOfUes = 1;
   uint16_t numberOfEnbs = 2;
   uint16_t numBearersPerUe = 0;
-  double distance = 500.0; // m
-  double yForUe = 500.0;   // m
-  double speed = 20;       // m/s
-  double simTime = (double)(numberOfEnbs + 1) * distance / speed; // 1500 m / 20 m/s = 75 secs
+  double distance = 500.0;  // m
+  double yForUe = 500.0;  // m
+  double speed = 20;  // m/s
+  double simTime = (double)(numberOfEnbs + 1) * distance / speed;  // 1500 m / 20 m/s = 75 secs
   double enbTxPowerDbm = 46.0;
 
   // change some default attributes so that they are reasonable for
@@ -165,17 +126,14 @@ main (int argc, char *argv[])
 
   cmd.Parse (argc, argv);
 
-
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
   lteHelper->SetSchedulerType ("ns3::RrFfMacScheduler");
 
   lteHelper->SetHandoverAlgorithmType ("ns3::A2A4RsrqHandoverAlgorithm");
-  lteHelper->SetHandoverAlgorithmAttribute ("ServingCellThreshold",
-                                            UintegerValue (30));
-  lteHelper->SetHandoverAlgorithmAttribute ("NeighbourCellOffset",
-                                            UintegerValue (1));
+  lteHelper->SetHandoverAlgorithmAttribute ("ServingCellThreshold", UintegerValue (30));
+  lteHelper->SetHandoverAlgorithmAttribute ("NeighbourCellOffset", UintegerValue (1));
 
   //  lteHelper->SetHandoverAlgorithmType ("ns3::A3RsrpHandoverAlgorithm");
   //  lteHelper->SetHandoverAlgorithmAttribute ("Hysteresis",
@@ -203,10 +161,10 @@ main (int argc, char *argv[])
   Ipv4InterfaceContainer internetIpIfaces = ipv4h.Assign (internetDevices);
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
 
-
   // Routing of the Internet Host (towards the LTE network)
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   // interface 0 is localhost, 1 is the p2p device
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
@@ -265,7 +223,6 @@ main (int argc, char *argv[])
       lteHelper->Attach (ueLteDevs.Get (i), enbLteDevs.Get (0));
     }
 
-
   NS_LOG_LOGIC ("setting up applications");
 
   // Install and start applications on UEs and remote host
@@ -283,7 +240,8 @@ main (int argc, char *argv[])
     {
       Ptr<Node> ue = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
 
       for (uint32_t b = 0; b < numBearersPerUe; ++b)
@@ -324,15 +282,15 @@ main (int argc, char *argv[])
           serverApps.Start (startTime);
           clientApps.Start (startTime);
 
-        } // end for b
+        }  // end for b
     }
-
 
   // Add X2 interface
   lteHelper->AddX2Interface (enbNodes);
 
   // X2-based Handover
-  //lteHelper->HandoverRequest (Seconds (0.100), ueLteDevs.Get (0), enbLteDevs.Get (0), enbLteDevs.Get (1));
+  // lteHelper->HandoverRequest (Seconds (0.100), ueLteDevs.Get (0), enbLteDevs.Get (0),
+  // enbLteDevs.Get (1));
 
   // Uncomment to enable PCAP tracing
   // p2ph.EnablePcapAll("lena-x2-handover-measures");
@@ -360,7 +318,6 @@ main (int argc, char *argv[])
   Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/HandoverEndOk",
                    MakeCallback (&NotifyHandoverEndOkUe));
 
-
   Simulator::Stop (Seconds (simTime));
   Simulator::Run ();
 
@@ -369,5 +326,4 @@ main (int argc, char *argv[])
 
   Simulator::Destroy ();
   return 0;
-
 }

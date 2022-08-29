@@ -18,14 +18,16 @@
  * Author: Hajime Tazaki (tazaki@sfc.wide.ad.jp)
  */
 
-#include <fstream>
-#include <cstdlib>
-#include <iostream>
-#include <string>
-#include <regex>
+#include "rocketfuel-topology-reader.h"
+
 #include "ns3/log.h"
 #include "ns3/node-container.h"
-#include "rocketfuel-topology-reader.h"
+
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <regex>
+#include <string>
 
 /**
  * \file
@@ -33,19 +35,20 @@
  * ns3::RocketfuelTopologyReader implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RocketfuelTopologyReader");
 
 NS_OBJECT_ENSURE_REGISTERED (RocketfuelTopologyReader);
 
-TypeId RocketfuelTopologyReader::GetTypeId (void)
+TypeId
+RocketfuelTopologyReader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RocketfuelTopologyReader")
-    .SetParent<TopologyReader> ()
-    .SetGroupName ("TopologyReader")
-    .AddConstructor<RocketfuelTopologyReader> ()
-  ;
+                          .SetParent<TopologyReader> ()
+                          .SetGroupName ("TopologyReader")
+                          .AddConstructor<RocketfuelTopologyReader> ();
   return tid;
 }
 
@@ -63,7 +66,6 @@ RocketfuelTopologyReader::~RocketfuelTopologyReader ()
 
 /* uid @loc [+] [bb] (num_neigh) [&ext] -> <nuid-1> <nuid-2> ... {-euid} ... =name[!] rn */
 
-
 /// Start of a line
 #define START "^"
 /// End of a line
@@ -74,18 +76,13 @@ RocketfuelTopologyReader::~RocketfuelTopologyReader ()
 #define MAYSPACE "[ \t]*"
 
 /// Regex expression matching a MAP line
-#define ROCKETFUEL_MAPS_LINE \
-  START "(-*[0-9]+)" SPACE "(@[?A-Za-z0-9,+-]+)" SPACE \
-  "(\\+)*" MAYSPACE "(bb)*" MAYSPACE \
-  "\\(([0-9]+)\\)" SPACE "(&[0-9]+)*" MAYSPACE \
-  "->" MAYSPACE "(<[0-9 \t<>]+>)*" MAYSPACE \
-  "(\\{-[0-9\\{\\} \t-]+\\})*" SPACE \
-  "=([A-Za-z0-9.!-]+)" SPACE "r([0-9])" \
-  MAYSPACE END
+#define ROCKETFUEL_MAPS_LINE                                                                   \
+  START "(-*[0-9]+)" SPACE "(@[?A-Za-z0-9,+-]+)" SPACE "(\\+)*" MAYSPACE "(bb)*" MAYSPACE      \
+        "\\(([0-9]+)\\)" SPACE "(&[0-9]+)*" MAYSPACE "->" MAYSPACE "(<[0-9 \t<>]+>)*" MAYSPACE \
+        "(\\{-[0-9\\{\\} \t-]+\\})*" SPACE "=([A-Za-z0-9.!-]+)" SPACE "r([0-9])" MAYSPACE END
 
 /// Regex expression matching a WEIGHT line
-#define ROCKETFUEL_WEIGHTS_LINE \
-  START "([^ \t]+)" SPACE "([^ \t]+)" SPACE "([0-9.]+)" MAYSPACE END
+#define ROCKETFUEL_WEIGHTS_LINE START "([^ \t]+)" SPACE "([^ \t]+)" SPACE "([0-9.]+)" MAYSPACE END
 
 /**
  * Build a Regex object for RocketFuel topology maps file type
@@ -110,19 +107,24 @@ static const std::regex rocketfuel_weights_regex (ROCKETFUEL_WEIGHTS_LINE, std::
  * \param radius node radius
  */
 static inline void
-PrintNodeInfo (std::string & uid, std::string & loc, bool dns, bool bb,
-               std::vector <std::string>::size_type neighListSize,
-               std::string & name, int radius)
+PrintNodeInfo (std::string& uid,
+               std::string& loc,
+               bool dns,
+               bool bb,
+               std::vector<std::string>::size_type neighListSize,
+               std::string& name,
+               int radius)
 {
   /* uid @loc [+] [bb] (num_neigh) [&ext] -> <nuid-1> <nuid-2> ... {-euid} ... =name[!] rn */
-  NS_LOG_INFO ("Load Node[" << uid << "]: location: " << loc << " dns: " << dns
-                            << " bb: " << bb << " neighbors: " << neighListSize
-                            << "(" << "%d" << ") externals: \"%s\"(%d) "
+  NS_LOG_INFO ("Load Node[" << uid << "]: location: " << loc << " dns: " << dns << " bb: " << bb
+                            << " neighbors: " << neighListSize << "("
+                            << "%d"
+                            << ") externals: \"%s\"(%d) "
                             << "name: " << name << " radius: " << radius);
 }
 
 NodeContainer
-RocketfuelTopologyReader::GenerateFromMapsFile (const std::vector<std::string> &argv)
+RocketfuelTopologyReader::GenerateFromMapsFile (const std::vector<std::string>& argv)
 {
   std::string uid;
   std::string loc;
@@ -133,7 +135,7 @@ RocketfuelTopologyReader::GenerateFromMapsFile (const std::vector<std::string> &
   int num_neigh_s = 0;
   unsigned int num_neigh = 0;
   int radius = 0;
-  std::vector <std::string> neigh_list;
+  std::vector<std::string> neigh_list;
   NodeContainer nodes;
 
   uid = argv[0];
@@ -167,16 +169,18 @@ RocketfuelTopologyReader::GenerateFromMapsFile (const std::vector<std::string> &
       // First remove < and >
       std::string temp;
       std::regex replace_regex ("[<|>]");
-      std::regex_replace (std::back_inserter (temp), argv[6].begin (), argv[6].end (), replace_regex, "");
+      std::regex_replace (
+          std::back_inserter (temp), argv[6].begin (), argv[6].end (), replace_regex, "");
 
       // Then split list
       std::regex split_regex ("[ |\t]");
-      std::sregex_token_iterator first{temp.begin (), temp.end (), split_regex, -1}, last;
-      neigh_list = std::vector<std::string>{first, last};
+      std::sregex_token_iterator first{ temp.begin (), temp.end (), split_regex, -1 }, last;
+      neigh_list = std::vector<std::string>{ first, last };
     }
   if (num_neigh != neigh_list.size ())
     {
-      NS_LOG_WARN ("Given number of neighbors = " << num_neigh << " != size of neighbors list = " << neigh_list.size ());
+      NS_LOG_WARN ("Given number of neighbors = " << num_neigh << " != size of neighbors list = "
+                                                  << neigh_list.size ());
     }
 
   /* externs */
@@ -210,7 +214,7 @@ RocketfuelTopologyReader::GenerateFromMapsFile (const std::vector<std::string> &
           m_nodesNumber++;
         }
 
-      for (auto & nuid : neigh_list)
+      for (auto& nuid : neigh_list)
         {
           if (nuid.empty ())
             {
@@ -224,14 +228,16 @@ RocketfuelTopologyReader::GenerateFromMapsFile (const std::vector<std::string> &
               nodes.Add (tmpNode);
               m_nodesNumber++;
             }
-          NS_LOG_INFO (m_linksNumber << ":" << m_nodesNumber << " From: " << uid << " to: " << nuid);
+          NS_LOG_INFO (m_linksNumber << ":" << m_nodesNumber << " From: " << uid
+                                     << " to: " << nuid);
           Link link (m_nodeMap[uid], uid, m_nodeMap[nuid], nuid);
           AddLink (link);
           m_linksNumber++;
         }
     }
 
-  NS_LOG_INFO ("Rocketfuel topology created with " << m_nodesNumber << " nodes and " << m_linksNumber << " links");
+  NS_LOG_INFO ("Rocketfuel topology created with " << m_nodesNumber << " nodes and "
+                                                   << m_linksNumber << " links");
 
   return nodes;
 }
@@ -247,7 +253,7 @@ RocketfuelTopologyReader::GenerateFromWeightsFile (const std::vector<std::string
 
   sname = argv[0];
   tname = argv[1];
-  double v [[maybe_unused]] = std::stod (argv[2], &endptr); // weight
+  double v [[maybe_unused]] = std::stod (argv[2], &endptr);  // weight
 
   if (argv[2].size () != endptr)
     {
@@ -294,7 +300,8 @@ RocketfuelTopologyReader::GenerateFromWeightsFile (const std::vector<std::string
         }
     }
 
-  NS_LOG_INFO ("Rocketfuel topology created with " << m_nodesNumber << " nodes and " << m_linksNumber << " links");
+  NS_LOG_INFO ("Rocketfuel topology created with " << m_nodesNumber << " nodes and "
+                                                   << m_linksNumber << " links");
 
   return nodes;
 }
@@ -321,7 +328,6 @@ RocketfuelTopologyReader::GetFileType (const std::string& line)
 
   return RF_UNKNOWN;
 }
-
 
 NodeContainer
 RocketfuelTopologyReader::Read (void)
@@ -412,12 +418,9 @@ RocketfuelTopologyReader::Read (void)
         }
     }
 
-
   topgen.close ();
 
   return nodes;
 }
 
 } /* namespace ns3 */
-
-

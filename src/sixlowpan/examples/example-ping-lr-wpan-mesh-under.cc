@@ -18,20 +18,22 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
+#include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/lr-wpan-module.h"
 #include "ns3/mobility-module.h"
-#include "ns3/spectrum-module.h"
 #include "ns3/propagation-module.h"
 #include "ns3/sixlowpan-module.h"
-#include "ns3/lr-wpan-module.h"
-#include "ns3/csma-module.h"
+#include "ns3/spectrum-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
   bool verbose = false;
 
@@ -61,12 +63,18 @@ int main (int argc, char** argv)
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (80),
-                                 "DeltaY", DoubleValue (80),
-                                 "GridWidth", UintegerValue (10),
-                                 "LayoutType", StringValue ("RowFirst"));
+                                 "MinX",
+                                 DoubleValue (0.0),
+                                 "MinY",
+                                 DoubleValue (0.0),
+                                 "DeltaX",
+                                 DoubleValue (80),
+                                 "DeltaY",
+                                 DoubleValue (80),
+                                 "GridWidth",
+                                 UintegerValue (10),
+                                 "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (wsnNodes);
 
@@ -136,6 +144,4 @@ int main (int argc, char** argv)
 
   Simulator::Run ();
   Simulator::Destroy ();
-
 }
-

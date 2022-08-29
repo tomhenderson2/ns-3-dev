@@ -21,21 +21,20 @@
 #include <sstream>
 
 // ns3 includes
-#include "ns3/log.h"
-#include "ns3/point-to-point-star.h"
 #include "ns3/constant-position-mobility-model.h"
-
+#include "ns3/ipv6-address-generator.h"
+#include "ns3/log.h"
 #include "ns3/node-list.h"
 #include "ns3/point-to-point-net-device.h"
+#include "ns3/point-to-point-star.h"
 #include "ns3/vector.h"
-#include "ns3/ipv6-address-generator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PointToPointStarHelper");
 
-PointToPointStarHelper::PointToPointStarHelper (uint32_t numSpokes,
-                                                PointToPointHelper p2pHelper)
+PointToPointStarHelper::PointToPointStarHelper (uint32_t numSpokes, PointToPointHelper p2pHelper)
 {
   m_hub.Create (1);
   m_spokes.Create (numSpokes);
@@ -49,7 +48,8 @@ PointToPointStarHelper::PointToPointStarHelper (uint32_t numSpokes,
 }
 
 PointToPointStarHelper::~PointToPointStarHelper ()
-{}
+{
+}
 
 Ptr<Node>
 PointToPointStarHelper::GetHub () const
@@ -133,8 +133,7 @@ PointToPointStarHelper::AssignIpv6Addresses (Ipv6Address addrBase, Ipv6Prefix pr
 }
 
 void
-PointToPointStarHelper::BoundingBox (double ulx, double uly,
-                                     double lrx, double lry)
+PointToPointStarHelper::BoundingBox (double ulx, double uly, double lrx, double lry)
 {
   double xDist;
   double yDist;
@@ -157,7 +156,7 @@ PointToPointStarHelper::BoundingBox (double ulx, double uly,
 
   // Place the hub
   Ptr<Node> hub = m_hub.Get (0);
-  Ptr<ConstantPositionMobilityModel> hubLoc =  hub->GetObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> hubLoc = hub->GetObject<ConstantPositionMobilityModel> ();
   if (!hubLoc)
     {
       hubLoc = CreateObject<ConstantPositionMobilityModel> ();
@@ -180,17 +179,18 @@ PointToPointStarHelper::BoundingBox (double ulx, double uly,
   for (uint32_t i = 0; i < m_spokes.GetN (); ++i)
     {
       Ptr<Node> spokeNode = m_spokes.Get (i);
-      Ptr<ConstantPositionMobilityModel> spokeLoc = spokeNode->GetObject<ConstantPositionMobilityModel> ();
+      Ptr<ConstantPositionMobilityModel> spokeLoc
+          = spokeNode->GetObject<ConstantPositionMobilityModel> ();
       if (!spokeLoc)
         {
           spokeLoc = CreateObject<ConstantPositionMobilityModel> ();
           spokeNode->AggregateObject (spokeLoc);
         }
-      Vector spokeVec (hubVec.x + std::cos (theta*i) * spokeDist,
-                       hubVec.y + std::sin (theta*i) * spokeDist,
+      Vector spokeVec (hubVec.x + std::cos (theta * i) * spokeDist,
+                       hubVec.y + std::sin (theta * i) * spokeDist,
                        0);
       spokeLoc->SetPosition (spokeVec);
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

@@ -20,21 +20,25 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-#include <stdint.h>
 #include "ul-mac-messages.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (Ucd);
 
 UcdChannelEncodings::UcdChannelEncodings (void)
-  : m_bwReqOppSize (0),
-    m_rangReqOppSize (0),
-    m_frequency (0)
-{}
+    : m_bwReqOppSize (0),
+      m_rangReqOppSize (0),
+      m_frequency (0)
+{
+}
 
 UcdChannelEncodings::~UcdChannelEncodings (void)
-{}
+{
+}
 
 void
 UcdChannelEncodings::SetBwReqOppSize (uint16_t bwReqOppSize)
@@ -101,16 +105,17 @@ UcdChannelEncodings::Read (Buffer::Iterator start)
 // ----------------------------------------------------------------------------------------------------------
 
 OfdmUcdChannelEncodings::OfdmUcdChannelEncodings (void)
-  : m_sbchnlReqRegionFullParams (0),
-    m_sbchnlFocContCodes (0)
-{}
+    : m_sbchnlReqRegionFullParams (0),
+      m_sbchnlFocContCodes (0)
+{
+}
 
 OfdmUcdChannelEncodings::~OfdmUcdChannelEncodings (void)
-{}
+{
+}
 
 void
-OfdmUcdChannelEncodings::SetSbchnlReqRegionFullParams (
-  uint8_t sbchnlReqRegionFullParams)
+OfdmUcdChannelEncodings::SetSbchnlReqRegionFullParams (uint8_t sbchnlReqRegionFullParams)
 {
   m_sbchnlReqRegionFullParams = sbchnlReqRegionFullParams;
 }
@@ -160,14 +165,16 @@ OfdmUcdChannelEncodings::DoRead (Buffer::Iterator start)
 // ----------------------------------------------------------------------------------------------------------
 
 OfdmUlBurstProfile::OfdmUlBurstProfile (void)
-  : m_type (0),
-    m_length (0),
-    m_uiuc (0),
-    m_fecCodeType (0)
-{}
+    : m_type (0),
+      m_length (0),
+      m_uiuc (0),
+      m_fecCodeType (0)
+{
+}
 
 OfdmUlBurstProfile::~OfdmUlBurstProfile (void)
-{}
+{
+}
 
 void
 OfdmUlBurstProfile::SetType (uint8_t type)
@@ -248,17 +255,18 @@ OfdmUlBurstProfile::Read (Buffer::Iterator start)
 // ----------------------------------------------------------------------------------------------------------
 
 Ucd::Ucd (void)
-  : m_configurationChangeCount (0),
-    m_rangingBackoffStart (0),
-    m_rangingBackoffEnd (0),
-    m_requestBackoffStart (0),
-    m_requestBackoffEnd (
-      0),
-    m_nrUlBurstProfiles (0)
-{}
+    : m_configurationChangeCount (0),
+      m_rangingBackoffStart (0),
+      m_rangingBackoffEnd (0),
+      m_requestBackoffStart (0),
+      m_requestBackoffEnd (0),
+      m_nrUlBurstProfiles (0)
+{
+}
 
 Ucd::~Ucd (void)
-{}
+{
+}
 
 void
 Ucd::SetConfigurationChangeCount (uint8_t configurationChangeCount)
@@ -366,11 +374,8 @@ Ucd::GetName (void) const
 TypeId
 Ucd::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Ucd")
-    .SetParent<Header> ()
-    .SetGroupName ("Wimax")
-    .AddConstructor<Ucd> ()
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Ucd").SetParent<Header> ().SetGroupName ("Wimax").AddConstructor<Ucd> ();
   return tid;
 }
 
@@ -381,15 +386,14 @@ Ucd::GetInstanceTypeId (void) const
 }
 
 void
-Ucd::Print (std::ostream &os) const
+Ucd::Print (std::ostream& os) const
 {
-  os << " configuration change count = "
-     << (uint32_t) m_configurationChangeCount << ", ranging backoff start = "
-     << (uint32_t) m_rangingBackoffStart << ", ranging backoff end = "
-     << (uint32_t) m_rangingBackoffEnd << ", request backoff start = "
-     << (uint32_t) m_requestBackoffStart << ", request backoff end = "
-     << (uint32_t) m_requestBackoffEnd << ", number of ul burst profiles = "
-     << m_ulBurstProfiles.size ();
+  os << " configuration change count = " << (uint32_t)m_configurationChangeCount
+     << ", ranging backoff start = " << (uint32_t)m_rangingBackoffStart
+     << ", ranging backoff end = " << (uint32_t)m_rangingBackoffEnd
+     << ", request backoff start = " << (uint32_t)m_requestBackoffStart
+     << ", request backoff end = " << (uint32_t)m_requestBackoffEnd
+     << ", number of ul burst profiles = " << m_ulBurstProfiles.size ();
 }
 
 uint32_t
@@ -397,8 +401,9 @@ Ucd::GetSerializedSize (void) const
 {
   uint32_t ulBurstProfilesSize = 0;
 
-  for (std::vector<OfdmUlBurstProfile>::const_iterator iter =
-         m_ulBurstProfiles.begin (); iter != m_ulBurstProfiles.end (); ++iter)
+  for (std::vector<OfdmUlBurstProfile>::const_iterator iter = m_ulBurstProfiles.begin ();
+       iter != m_ulBurstProfiles.end ();
+       ++iter)
     {
       OfdmUlBurstProfile burstProfile = *iter;
       ulBurstProfilesSize += burstProfile.GetSize ();
@@ -418,8 +423,9 @@ Ucd::Serialize (Buffer::Iterator start) const
   i.WriteU8 (m_requestBackoffEnd);
   i = m_channelEncodings.Write (i);
 
-  for (std::vector<OfdmUlBurstProfile>::const_iterator iter =
-         m_ulBurstProfiles.begin (); iter != m_ulBurstProfiles.end (); ++iter)
+  for (std::vector<OfdmUlBurstProfile>::const_iterator iter = m_ulBurstProfiles.begin ();
+       iter != m_ulBurstProfiles.end ();
+       ++iter)
     {
       OfdmUlBurstProfile burstProfile = *iter;
       i = burstProfile.Write (i);
@@ -450,19 +456,21 @@ Ucd::Deserialize (Buffer::Iterator start)
 // ----------------------------------------------------------------------------------------------------------
 
 OfdmUlMapIe::OfdmUlMapIe (void)
-  : m_cid (),
-    m_startTime (0),
-    m_subchannelIndex (0),
-    m_uiuc (0),
-    m_duration (0),
-    m_midambleRepetitionInterval (0)
-{}
+    : m_cid (),
+      m_startTime (0),
+      m_subchannelIndex (0),
+      m_uiuc (0),
+      m_duration (0),
+      m_midambleRepetitionInterval (0)
+{
+}
 
 OfdmUlMapIe::~OfdmUlMapIe (void)
-{}
+{
+}
 
 void
-OfdmUlMapIe::SetCid (const Cid &cid)
+OfdmUlMapIe::SetCid (const Cid& cid)
 {
   m_cid = cid;
 }
@@ -492,8 +500,7 @@ OfdmUlMapIe::SetDuration (uint16_t duration)
 }
 
 void
-OfdmUlMapIe::SetMidambleRepetitionInterval (
-  uint8_t midambleRepetitionInterval)
+OfdmUlMapIe::SetMidambleRepetitionInterval (uint8_t midambleRepetitionInterval)
 {
   m_midambleRepetitionInterval = midambleRepetitionInterval;
 }
@@ -571,13 +578,15 @@ OfdmUlMapIe::Read (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (UlMap);
 
 UlMap::UlMap (void)
-  : m_reserved (0),
-    m_ucdCount (0),
-    m_allocationStartTime (0)
-{}
+    : m_reserved (0),
+      m_ucdCount (0),
+      m_allocationStartTime (0)
+{
+}
 
 UlMap::~UlMap (void)
-{}
+{
+}
 
 void
 UlMap::SetUcdCount (uint8_t ucdCount)
@@ -624,11 +633,8 @@ UlMap::GetName (void) const
 TypeId
 UlMap::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UlMap")
-    .SetParent<Header> ()
-    .SetGroupName ("Wimax")
-    .AddConstructor<UlMap> ()
-  ;
+  static TypeId tid
+      = TypeId ("ns3::UlMap").SetParent<Header> ().SetGroupName ("Wimax").AddConstructor<UlMap> ();
   return tid;
 }
 
@@ -639,9 +645,9 @@ UlMap::GetInstanceTypeId (void) const
 }
 
 void
-UlMap::Print (std::ostream &os) const
+UlMap::Print (std::ostream& os) const
 {
-  os << " ucd count = " << (uint32_t) m_ucdCount
+  os << " ucd count = " << (uint32_t)m_ucdCount
      << ", allocation start time = " << m_allocationStartTime
      << ", number of ul-map elements = " << m_ulMapElements.size ();
 }
@@ -650,8 +656,9 @@ uint32_t
 UlMap::GetSerializedSize (void) const
 {
   uint32_t ulMapElementsSize = 0;
-  for (std::list<OfdmUlMapIe>::const_iterator iter = m_ulMapElements.begin (); iter
-       != m_ulMapElements.end (); ++iter)
+  for (std::list<OfdmUlMapIe>::const_iterator iter = m_ulMapElements.begin ();
+       iter != m_ulMapElements.end ();
+       ++iter)
     {
       OfdmUlMapIe ulMapIe = *iter;
       ulMapElementsSize += ulMapIe.GetSize ();
@@ -668,8 +675,9 @@ UlMap::Serialize (Buffer::Iterator start) const
   i.WriteU8 (m_ucdCount);
   i.WriteU32 (m_allocationStartTime);
 
-  for (std::list<OfdmUlMapIe>::const_iterator iter = m_ulMapElements.begin (); iter
-       != m_ulMapElements.end (); ++iter)
+  for (std::list<OfdmUlMapIe>::const_iterator iter = m_ulMapElements.begin ();
+       iter != m_ulMapElements.end ();
+       ++iter)
     {
       OfdmUlMapIe ulMapIe = *iter;
       i = ulMapIe.Write (i);
@@ -684,7 +692,7 @@ UlMap::Deserialize (Buffer::Iterator start)
   m_ucdCount = i.ReadU8 ();
   m_allocationStartTime = i.ReadU32 ();
 
-  m_ulMapElements.clear (); // only for printing, otherwise it shows wrong number of elements
+  m_ulMapElements.clear ();  // only for printing, otherwise it shows wrong number of elements
 
   while (true)
     {
@@ -693,7 +701,7 @@ UlMap::Deserialize (Buffer::Iterator start)
 
       AddUlMapElement (ulMapIe);
 
-      if (ulMapIe.GetUiuc () == 14) // End of Map IE
+      if (ulMapIe.GetUiuc () == 14)  // End of Map IE
         {
           break;
         }
@@ -701,4 +709,4 @@ UlMap::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-} // namespace ns3
+}  // namespace ns3

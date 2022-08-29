@@ -17,18 +17,20 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
+#include "ns3/header.h"
+#include "ns3/packet-metadata.h"
+#include "ns3/packet.h"
+#include "ns3/test.h"
+#include "ns3/trailer.h"
+
 #include <cstdarg>
 #include <iostream>
 #include <sstream>
-#include "ns3/test.h"
-#include "ns3/header.h"
-#include "ns3/trailer.h"
-#include "ns3/packet.h"
-#include "ns3/packet-metadata.h"
 
 using namespace ns3;
 
-namespace {
+namespace
+{
 
 /**
  * \ingroup network-test
@@ -60,33 +62,32 @@ protected:
   void ReportError (void);
 
 private:
-  bool m_ok; //!< True if no error is signalled.
+  bool m_ok;  //!< True if no error is signalled.
 };
 
 TypeId
 HistoryHeaderBase::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::HistoryHeaderBase")
-    .SetParent<Header> ()
-  ;
+  static TypeId tid = TypeId ("ns3::HistoryHeaderBase").SetParent<Header> ();
   return tid;
 }
 
 HistoryHeaderBase::HistoryHeaderBase ()
-  : m_ok (true)
-{}
+    : m_ok (true)
+{
+}
 
 bool
 HistoryHeaderBase::IsOk (void) const
 {
   return m_ok;
 }
+
 void
 HistoryHeaderBase::ReportError (void)
 {
   m_ok = false;
 }
-
 
 /**
  * \ingroup network-test
@@ -107,7 +108,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -115,8 +116,9 @@ public:
 
 template <int N>
 HistoryHeader<N>::HistoryHeader ()
-  : HistoryHeaderBase ()
-{}
+    : HistoryHeaderBase ()
+{
+}
 
 template <int N>
 TypeId
@@ -124,10 +126,8 @@ HistoryHeader<N>::GetTypeId (void)
 {
   std::ostringstream oss;
   oss << "ns3::HistoryHeader<" << N << ">";
-  static TypeId tid = TypeId (oss.str ())
-    .SetParent<HistoryHeaderBase> ()
-    .AddConstructor<HistoryHeader<N> > ()
-  ;
+  static TypeId tid
+      = TypeId (oss.str ()).SetParent<HistoryHeaderBase> ().AddConstructor<HistoryHeader<N>> ();
   return tid;
 }
 
@@ -137,24 +137,28 @@ HistoryHeader<N>::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
+
 template <int N>
 void
-HistoryHeader<N>::Print (std::ostream &os) const
+HistoryHeader<N>::Print (std::ostream& os) const
 {
   NS_ASSERT (false);
 }
+
 template <int N>
 uint32_t
 HistoryHeader<N>::GetSerializedSize (void) const
 {
   return N;
 }
+
 template <int N>
 void
 HistoryHeader<N>::Serialize (Buffer::Iterator start) const
 {
   start.WriteU8 (N, N);
 }
+
 template <int N>
 uint32_t
 HistoryHeader<N>::Deserialize (Buffer::Iterator start)
@@ -199,31 +203,32 @@ protected:
   void ReportError (void);
 
 private:
-  bool m_ok; //!< True if no error is signalled.
+  bool m_ok;  //!< True if no error is signalled.
 };
 
 TypeId
 HistoryTrailerBase::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::HistoryTrailerBase")
-    .SetParent<Trailer> ()
-  ;
+  static TypeId tid = TypeId ("ns3::HistoryTrailerBase").SetParent<Trailer> ();
   return tid;
 }
+
 HistoryTrailerBase::HistoryTrailerBase ()
-  : m_ok (true)
-{}
+    : m_ok (true)
+{
+}
+
 bool
 HistoryTrailerBase::IsOk (void) const
 {
   return m_ok;
 }
+
 void
 HistoryTrailerBase::ReportError (void)
 {
   m_ok = false;
 }
-
 
 /**
  * \ingroup network-test
@@ -245,7 +250,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -253,7 +258,8 @@ public:
 
 template <int N>
 HistoryTrailer<N>::HistoryTrailer ()
-{}
+{
+}
 
 template <int N>
 TypeId
@@ -261,10 +267,8 @@ HistoryTrailer<N>::GetTypeId (void)
 {
   std::ostringstream oss;
   oss << "ns3::HistoryTrailer<" << N << ">";
-  static TypeId tid = TypeId (oss.str ())
-    .SetParent<HistoryTrailerBase> ()
-    .AddConstructor<HistoryTrailer<N> > ()
-  ;
+  static TypeId tid
+      = TypeId (oss.str ()).SetParent<HistoryTrailerBase> ().AddConstructor<HistoryTrailer<N>> ();
   return tid;
 }
 
@@ -274,18 +278,21 @@ HistoryTrailer<N>::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
+
 template <int N>
 void
-HistoryTrailer<N>::Print (std::ostream &os) const
+HistoryTrailer<N>::Print (std::ostream& os) const
 {
   NS_ASSERT (false);
 }
+
 template <int N>
 uint32_t
 HistoryTrailer<N>::GetSerializedSize (void) const
 {
   return N;
 }
+
 template <int N>
 void
 HistoryTrailer<N>::Serialize (Buffer::Iterator start) const
@@ -293,6 +300,7 @@ HistoryTrailer<N>::Serialize (Buffer::Iterator start) const
   start.Prev (N);
   start.WriteU8 (N, N);
 }
+
 template <int N>
 uint32_t
 HistoryTrailer<N>::Deserialize (Buffer::Iterator start)
@@ -308,7 +316,7 @@ HistoryTrailer<N>::Deserialize (Buffer::Iterator start)
   return N;
 }
 
-}
+}  // namespace
 
 /**
  * \ingroup network-test
@@ -340,11 +348,13 @@ private:
 };
 
 PacketMetadataTest::PacketMetadataTest ()
-  : TestCase ("Packet metadata")
-{}
+    : TestCase ("Packet metadata")
+{
+}
 
 PacketMetadataTest::~PacketMetadataTest ()
-{}
+{
+}
 
 void
 PacketMetadataTest::CheckHistory (Ptr<Packet> p, uint32_t n, ...)
@@ -371,8 +381,8 @@ PacketMetadataTest::CheckHistory (Ptr<Packet> p, uint32_t n, ...)
         }
       if (item.type == PacketMetadata::Item::HEADER)
         {
-          Callback<ObjectBase *> constructor = item.tid.GetConstructor ();
-          HistoryHeaderBase *header = dynamic_cast<HistoryHeaderBase *> (constructor ());
+          Callback<ObjectBase*> constructor = item.tid.GetConstructor ();
+          HistoryHeaderBase* header = dynamic_cast<HistoryHeaderBase*> (constructor ());
           if (header == 0)
             {
               goto error;
@@ -387,8 +397,8 @@ PacketMetadataTest::CheckHistory (Ptr<Packet> p, uint32_t n, ...)
         }
       else if (item.type == PacketMetadata::Item::TRAILER)
         {
-          Callback<ObjectBase *> constructor = item.tid.GetConstructor ();
-          HistoryTrailerBase *trailer = dynamic_cast<HistoryTrailerBase *> (constructor ());
+          Callback<ObjectBase*> constructor = item.tid.GetConstructor ();
+          HistoryTrailerBase* trailer = dynamic_cast<HistoryTrailerBase*> (constructor ());
           if (trailer == 0)
             {
               goto error;
@@ -404,9 +414,7 @@ PacketMetadataTest::CheckHistory (Ptr<Packet> p, uint32_t n, ...)
       got.push_back (item.currentSize);
     }
 
-  for (std::list<int>::iterator i = got.begin (),
-       j = expected.begin ();
-       i != got.end (); i++, j++)
+  for (std::list<int>::iterator i = got.begin (), j = expected.begin (); i != got.end (); i++, j++)
     {
       NS_ASSERT (j != expected.end ());
       if (*j != *i)
@@ -418,14 +426,12 @@ PacketMetadataTest::CheckHistory (Ptr<Packet> p, uint32_t n, ...)
 error:
   std::ostringstream failure;
   failure << "PacketMetadata error. Got:\"";
-  for (std::list<int>::iterator i = got.begin ();
-       i != got.end (); i++)
+  for (std::list<int>::iterator i = got.begin (); i != got.end (); i++)
     {
       failure << *i << ", ";
     }
   failure << "\", expected: \"";
-  for (std::list<int>::iterator j = expected.begin ();
-       j != expected.end (); j++)
+  for (std::list<int>::iterator j = expected.begin (); j != expected.end (); j++)
     {
       failure << *j << ", ";
     }
@@ -433,25 +439,25 @@ error:
   NS_TEST_ASSERT_MSG_EQ (false, true, failure.str ());
 }
 
-#define ADD_HEADER(p, n)                                           \
-  {                                                                \
-    HistoryHeader<n> header;                                       \
-    p->AddHeader (header);                                         \
+#define ADD_HEADER(p, n)     \
+  {                          \
+    HistoryHeader<n> header; \
+    p->AddHeader (header);   \
   }
-#define ADD_TRAILER(p, n)                                          \
-  {                                                                \
-    HistoryTrailer<n> trailer;                                     \
-    p->AddTrailer (trailer);                                       \
+#define ADD_TRAILER(p, n)      \
+  {                            \
+    HistoryTrailer<n> trailer; \
+    p->AddTrailer (trailer);   \
   }
-#define REM_HEADER(p, n)                                           \
-  {                                                                \
-    HistoryHeader<n> header;                                       \
-    p->RemoveHeader (header);                                      \
+#define REM_HEADER(p, n)      \
+  {                           \
+    HistoryHeader<n> header;  \
+    p->RemoveHeader (header); \
   }
-#define REM_TRAILER(p, n)                                          \
-  {                                                                \
-    HistoryTrailer<n> trailer;                                     \
-    p->RemoveTrailer (trailer);                                    \
+#define REM_TRAILER(p, n)       \
+  {                             \
+    HistoryTrailer<n> trailer;  \
+    p->RemoveTrailer (trailer); \
   }
 #define CHECK_HISTORY(p, ...)                                      \
   {                                                                \
@@ -460,10 +466,9 @@ error:
     uint8_t* buffer = new uint8_t[size];                           \
     p->Serialize (buffer, size);                                   \
     Ptr<Packet> otherPacket = Create<Packet> (buffer, size, true); \
-    delete [] buffer;                                              \
+    delete[] buffer;                                               \
     CheckHistory (otherPacket, __VA_ARGS__);                       \
   }
-
 
 Ptr<Packet>
 PacketMetadataTest::DoAddHeader (Ptr<Packet> p)
@@ -484,27 +489,22 @@ PacketMetadataTest::DoRun (void)
   ADD_TRAILER (p, 100);
   CHECK_HISTORY (p, 2, 10, 100);
 
-
   p = Create<Packet> (10);
   ADD_HEADER (p, 1);
   ADD_HEADER (p, 2);
   ADD_HEADER (p, 3);
-  CHECK_HISTORY (p, 4,
-                 3, 2, 1, 10);
+  CHECK_HISTORY (p, 4, 3, 2, 1, 10);
   ADD_HEADER (p, 5);
-  CHECK_HISTORY (p, 5,
-                 5, 3, 2, 1, 10);
+  CHECK_HISTORY (p, 5, 5, 3, 2, 1, 10);
   ADD_HEADER (p, 6);
-  CHECK_HISTORY (p, 6,
-                 6, 5, 3, 2, 1, 10);
+  CHECK_HISTORY (p, 6, 6, 5, 3, 2, 1, 10);
 
   p = Create<Packet> (10);
   ADD_HEADER (p, 1);
   ADD_HEADER (p, 2);
   ADD_HEADER (p, 3);
   REM_HEADER (p, 3);
-  CHECK_HISTORY (p, 3,
-                 2, 1, 10);
+  CHECK_HISTORY (p, 3, 2, 1, 10);
 
   p = Create<Packet> (10);
   ADD_HEADER (p, 1);
@@ -512,8 +512,7 @@ PacketMetadataTest::DoRun (void)
   ADD_HEADER (p, 3);
   REM_HEADER (p, 3);
   REM_HEADER (p, 2);
-  CHECK_HISTORY (p, 2,
-                 1, 10);
+  CHECK_HISTORY (p, 2, 1, 10);
 
   p = Create<Packet> (10);
   ADD_HEADER (p, 1);
@@ -533,47 +532,33 @@ PacketMetadataTest::DoRun (void)
   REM_HEADER (p1, 2);
   REM_HEADER (p1, 1);
   CHECK_HISTORY (p1, 1, 10);
-  CHECK_HISTORY (p, 4,
-                 3, 2, 1, 10);
+  CHECK_HISTORY (p, 4, 3, 2, 1, 10);
   ADD_HEADER (p1, 1);
   ADD_HEADER (p1, 2);
-  CHECK_HISTORY (p1, 3,
-                 2, 1, 10);
-  CHECK_HISTORY (p, 4,
-                 3, 2, 1, 10);
+  CHECK_HISTORY (p1, 3, 2, 1, 10);
+  CHECK_HISTORY (p, 4, 3, 2, 1, 10);
   ADD_HEADER (p, 3);
-  CHECK_HISTORY (p, 5,
-                 3, 3, 2, 1, 10);
+  CHECK_HISTORY (p, 5, 3, 3, 2, 1, 10);
   ADD_TRAILER (p, 4);
-  CHECK_HISTORY (p, 6,
-                 3, 3, 2, 1, 10, 4);
+  CHECK_HISTORY (p, 6, 3, 3, 2, 1, 10, 4);
   ADD_TRAILER (p, 5);
-  CHECK_HISTORY (p, 7,
-                 3, 3, 2, 1, 10, 4, 5);
+  CHECK_HISTORY (p, 7, 3, 3, 2, 1, 10, 4, 5);
   REM_HEADER (p, 3);
-  CHECK_HISTORY (p, 6,
-                 3, 2, 1, 10, 4, 5);
+  CHECK_HISTORY (p, 6, 3, 2, 1, 10, 4, 5);
   REM_TRAILER (p, 5);
-  CHECK_HISTORY (p, 5,
-                 3, 2, 1, 10, 4);
+  CHECK_HISTORY (p, 5, 3, 2, 1, 10, 4);
   p1 = p->Copy ();
   REM_TRAILER (p, 4);
-  CHECK_HISTORY (p, 4,
-                 3, 2, 1, 10);
-  CHECK_HISTORY (p1, 5,
-                 3, 2, 1, 10, 4);
+  CHECK_HISTORY (p, 4, 3, 2, 1, 10);
+  CHECK_HISTORY (p1, 5, 3, 2, 1, 10, 4);
   p1->RemoveAtStart (3);
-  CHECK_HISTORY (p1, 4,
-                 2, 1, 10, 4);
+  CHECK_HISTORY (p1, 4, 2, 1, 10, 4);
   p1->RemoveAtStart (1);
-  CHECK_HISTORY (p1, 4,
-                 1, 1, 10, 4);
+  CHECK_HISTORY (p1, 4, 1, 1, 10, 4);
   p1->RemoveAtStart (1);
-  CHECK_HISTORY (p1, 3,
-                 1, 10, 4);
+  CHECK_HISTORY (p1, 3, 1, 10, 4);
   p1->RemoveAtEnd (4);
-  CHECK_HISTORY (p1, 2,
-                 1, 10);
+  CHECK_HISTORY (p1, 2, 1, 10);
   p1->RemoveAtStart (1);
   CHECK_HISTORY (p1, 1, 10);
 
@@ -676,7 +661,6 @@ PacketMetadataTest::DoRun (void)
   p1->AddAtEnd (p2);
   CHECK_HISTORY (p1, 2, 4, 1);
 
-
   p = Create<Packet> (2000);
   CHECK_HISTORY (p, 1, 2000);
 
@@ -772,7 +756,6 @@ PacketMetadataTest::DoRun (void)
   p = Create<Packet> (16383);
   p = Create<Packet> (16384);
 
-
   /// \internal
   /// See \bugid{179}
   p = Create<Packet> (40);
@@ -784,7 +767,6 @@ PacketMetadataTest::DoRun (void)
   REM_HEADER (p3, 8);
   p2->AddAtEnd (p3);
 
-
   p = Create<Packet> (1000);
   ADD_HEADER (p, 10);
   ADD_TRAILER (p, 5);
@@ -793,7 +775,6 @@ PacketMetadataTest::DoRun (void)
   REM_HEADER (p1, 20);
   REM_TRAILER (p1, 5);
   NS_TEST_EXPECT_MSG_EQ (p->GetSize (), 1015, "Correct size");
-
 
   p = Create<Packet> (1510);
   ADD_HEADER (p, 8);
@@ -853,8 +834,8 @@ PacketMetadataTest::DoRun (void)
   ADD_HEADER (p, 20);
   ADD_HEADER (p, 5);
   CHECK_HISTORY (p, 4, 5, 20, 10, 500);
-  p1 = p->CreateFragment (0,6);
-  p2 = p->CreateFragment (6,535 - 6);
+  p1 = p->CreateFragment (0, 6);
+  p2 = p->CreateFragment (6, 535 - 6);
   p1->AddAtEnd (p2);
 
   /// \internal
@@ -892,14 +873,13 @@ PacketMetadataTest::DoRun (void)
   REM_HEADER (p3, 2);
   CHECK_HISTORY (p3, 1, 11);
 
-  uint8_t *buf = new uint8_t[p3->GetSize ()];
+  uint8_t* buf = new uint8_t[p3->GetSize ()];
   p3->CopyData (buf, p3->GetSize ());
-  std::string msg = std::string (reinterpret_cast<const char *> (buf),
-                                 p3->GetSize ());
-  delete [] buf;
-  NS_TEST_EXPECT_MSG_EQ (msg, std::string ("hello world"), "Could not find original data in received packet");
+  std::string msg = std::string (reinterpret_cast<const char*> (buf), p3->GetSize ());
+  delete[] buf;
+  NS_TEST_EXPECT_MSG_EQ (
+      msg, std::string ("hello world"), "Could not find original data in received packet");
 }
-
 
 /**
  * \ingroup network-test
@@ -914,9 +894,9 @@ public:
 };
 
 PacketMetadataTestSuite::PacketMetadataTestSuite ()
-  : TestSuite ("packet-metadata", UNIT)
+    : TestSuite ("packet-metadata", UNIT)
 {
   AddTestCase (new PacketMetadataTest, TestCase::QUICK);
 }
 
-static PacketMetadataTestSuite g_packetMetadataTest; //!< Static variable for test initialization
+static PacketMetadataTestSuite g_packetMetadataTest;  //!< Static variable for test initialization

@@ -24,12 +24,14 @@
 #ifndef GNUPLOT_AGGREGATOR_H
 #define GNUPLOT_AGGREGATOR_H
 
+#include "ns3/data-collection-object.h"
+#include "ns3/gnuplot.h"
+
 #include <map>
 #include <string>
-#include "ns3/gnuplot.h"
-#include "ns3/data-collection-object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup aggregator
@@ -64,7 +66,7 @@ public:
    * generate the gnuplot named outputFileNameWithoutExtension +
    * ".sh".
    */
-  GnuplotAggregator (const std::string &outputFileNameWithoutExtension);
+  GnuplotAggregator (const std::string& outputFileNameWithoutExtension);
 
   virtual ~GnuplotAggregator ();
 
@@ -94,10 +96,7 @@ public:
    *
    * Use this method with error bar style X.
    */
-  void Write2dWithXErrorDelta (std::string context,
-                               double x,
-                               double y,
-                               double errorDelta);
+  void Write2dWithXErrorDelta (std::string context, double x, double y, double errorDelta);
 
   /**
    * \param context specifies the gnuplot 2D dataset for these values
@@ -110,10 +109,7 @@ public:
    *
    * Use this method with error bar style Y.
    */
-  void Write2dWithYErrorDelta (std::string context,
-                               double x,
-                               double y,
-                               double errorDelta);
+  void Write2dWithYErrorDelta (std::string context, double x, double y, double errorDelta);
 
   /**
    * \param context specifies the gnuplot 2D dataset for these values
@@ -127,11 +123,8 @@ public:
    *
    * Use this method with error bar style XY.
    */
-  void Write2dWithXYErrorDelta (std::string context,
-                                double x,
-                                double y,
-                                double xErrorDelta,
-                                double yErrorDelta);
+  void Write2dWithXYErrorDelta (
+      std::string context, double x, double y, double xErrorDelta, double yErrorDelta);
 
   // Methods to configure the plot
 
@@ -139,28 +132,28 @@ public:
    * \param terminal terminal setting string for output. The default terminal
    * string is "png"
    */
-  void SetTerminal (const std::string &terminal);
+  void SetTerminal (const std::string& terminal);
 
   /**
    * \param title set new plot title string to use for this plot.
    */
-  void SetTitle (const std::string &title);
+  void SetTitle (const std::string& title);
 
   /**
    * \param xLegend the legend for the x horizontal axis
    * \param yLegend the legend for the y vertical axis
    */
-  void SetLegend (const std::string &xLegend, const std::string &yLegend);
+  void SetLegend (const std::string& xLegend, const std::string& yLegend);
 
   /**
    * \param extra set extra gnuplot directive for output.
    */
-  void SetExtra (const std::string &extra);
+  void SetExtra (const std::string& extra);
 
   /**
    * \param extra append extra gnuplot directive for output.
    */
-  void AppendExtra (const std::string &extra);
+  void AppendExtra (const std::string& extra);
 
   // Methods for datasets
 
@@ -176,7 +169,7 @@ public:
    * The string in dataset should match the context for the Collector
    * it is connected to.
    */
-  void Add2dDataset (const std::string &dataset, const std::string &title);
+  void Add2dDataset (const std::string& dataset, const std::string& title);
 
   /**
    * \param extra       extra formatting
@@ -184,7 +177,7 @@ public:
    * \brief Change extra formatting style parameters for newly created
    * objects.
    */
-  static void Set2dDatasetDefaultExtra (const std::string &extra);
+  static void Set2dDatasetDefaultExtra (const std::string& extra);
 
   /**
    * \param dataset the gnuplot 2D dataset to be plotted.
@@ -195,7 +188,7 @@ public:
    * The string in dataset should match the context for the Collector
    * it is connected to.
    */
-  void Set2dDatasetExtra (const std::string &dataset, const std::string &extra);
+  void Set2dDatasetExtra (const std::string& dataset, const std::string& extra);
 
   /**
    * \param dataset the gnuplot 2D dataset to be plotted.
@@ -208,7 +201,7 @@ public:
    * The string in dataset should match the context for the Collector
    * it is connected to.
    */
-  void Write2dDatasetEmptyLine (const std::string &dataset);
+  void Write2dDatasetEmptyLine (const std::string& dataset);
 
   /**
    * \param style the style of plotting to use for newly created datasets.
@@ -226,7 +219,7 @@ public:
    * The string in dataset should match the context for the Collector
    * it is connected to.
    */
-  void Set2dDatasetStyle (const std::string &dataset, enum Gnuplot2dDataset::Style style);
+  void Set2dDatasetStyle (const std::string& dataset, enum Gnuplot2dDataset::Style style);
 
   /**
    * \param errorBars the style of errorbars to use for newly created datasets.
@@ -249,7 +242,8 @@ public:
    * The string in dataset should match the context for the Collector
    * it is connected to.
    */
-  void Set2dDatasetErrorBars (const std::string &dataset, enum Gnuplot2dDataset::ErrorBars errorBars);
+  void Set2dDatasetErrorBars (const std::string& dataset,
+                              enum Gnuplot2dDataset::ErrorBars errorBars);
 
   /**
    * \param keyLocation the location of the key in the plot.
@@ -293,9 +287,8 @@ private:
   /// Maps context strings to 2D datasets.
   std::map<std::string, Gnuplot2dDataset> m_2dDatasetMap;
 
-}; // class GnuplotAggregator
+};  // class GnuplotAggregator
 
+}  // namespace ns3
 
-} // namespace ns3
-
-#endif // GNUPLOT_AGGREGATOR_H
+#endif  // GNUPLOT_AGGREGATOR_H

@@ -38,12 +38,12 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/flow-monitor-helper.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/flow-monitor-helper.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/traffic-control-module.h"
 
 using namespace ns3;
@@ -99,7 +99,7 @@ CheckQueueSize (Ptr<QueueDisc> queue)
 void
 BuildAppsTest (uint32_t test)
 {
-  if ( (test == 1) || (test == 3) )
+  if ((test == 1) || (test == 3))
     {
       // SINK is in the right side
       uint16_t port = 50000;
@@ -116,16 +116,15 @@ BuildAppsTest (uint32_t test)
        * onoffhelper is a client that send data to TCP destination
        */
       OnOffHelper clientHelper1 ("ns3::TcpSocketFactory", Address ());
-      clientHelper1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
-      clientHelper1.SetAttribute
-        ("DataRate", DataRateValue (DataRate ("10Mb/s")));
-      clientHelper1.SetAttribute
-        ("PacketSize", UintegerValue (1000));
+      clientHelper1.SetAttribute ("OnTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper1.SetAttribute ("OffTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper1.SetAttribute ("DataRate", DataRateValue (DataRate ("10Mb/s")));
+      clientHelper1.SetAttribute ("PacketSize", UintegerValue (1000));
 
       ApplicationContainer clientApps1;
-      AddressValue remoteAddress
-        (InetSocketAddress (i3i4.GetAddress (1), port));
+      AddressValue remoteAddress (InetSocketAddress (i3i4.GetAddress (1), port));
       clientHelper1.SetAttribute ("Remote", remoteAddress);
       clientApps1.Add (clientHelper1.Install (n0n2.Get (0)));
       clientApps1.Start (Seconds (client_start_time));
@@ -133,12 +132,12 @@ BuildAppsTest (uint32_t test)
 
       // Connection two
       OnOffHelper clientHelper2 ("ns3::TcpSocketFactory", Address ());
-      clientHelper2.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper2.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
-      clientHelper2.SetAttribute
-        ("DataRate", DataRateValue (DataRate ("10Mb/s")));
-      clientHelper2.SetAttribute
-        ("PacketSize", UintegerValue (1000));
+      clientHelper2.SetAttribute ("OnTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper2.SetAttribute ("OffTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper2.SetAttribute ("DataRate", DataRateValue (DataRate ("10Mb/s")));
+      clientHelper2.SetAttribute ("PacketSize", UintegerValue (1000));
 
       ApplicationContainer clientApps2;
       clientHelper2.SetAttribute ("Remote", remoteAddress);
@@ -146,7 +145,7 @@ BuildAppsTest (uint32_t test)
       clientApps2.Start (Seconds (3.0));
       clientApps2.Stop (Seconds (client_stop_time));
     }
-  else // 4 or 5
+  else  // 4 or 5
     {
       // SINKs
       // #1
@@ -184,16 +183,15 @@ BuildAppsTest (uint32_t test)
        * onoffhelper is a client that send data to TCP destination
        */
       OnOffHelper clientHelper1 ("ns3::TcpSocketFactory", Address ());
-      clientHelper1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
-      clientHelper1.SetAttribute
-        ("DataRate", DataRateValue (DataRate ("10Mb/s")));
-      clientHelper1.SetAttribute
-        ("PacketSize", UintegerValue (1000));
+      clientHelper1.SetAttribute ("OnTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper1.SetAttribute ("OffTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper1.SetAttribute ("DataRate", DataRateValue (DataRate ("10Mb/s")));
+      clientHelper1.SetAttribute ("PacketSize", UintegerValue (1000));
 
       ApplicationContainer clientApps1;
-      AddressValue remoteAddress1
-        (InetSocketAddress (i3i4.GetAddress (1), port1));
+      AddressValue remoteAddress1 (InetSocketAddress (i3i4.GetAddress (1), port1));
       clientHelper1.SetAttribute ("Remote", remoteAddress1);
       clientApps1.Add (clientHelper1.Install (n0n2.Get (0)));
       clientApps1.Start (Seconds (client_start_time));
@@ -201,16 +199,15 @@ BuildAppsTest (uint32_t test)
 
       // Connection #2
       OnOffHelper clientHelper2 ("ns3::TcpSocketFactory", Address ());
-      clientHelper2.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper2.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
-      clientHelper2.SetAttribute
-        ("DataRate", DataRateValue (DataRate ("10Mb/s")));
-      clientHelper2.SetAttribute
-        ("PacketSize", UintegerValue (1000));
+      clientHelper2.SetAttribute ("OnTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper2.SetAttribute ("OffTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper2.SetAttribute ("DataRate", DataRateValue (DataRate ("10Mb/s")));
+      clientHelper2.SetAttribute ("PacketSize", UintegerValue (1000));
 
       ApplicationContainer clientApps2;
-      AddressValue remoteAddress2
-        (InetSocketAddress (i3i5.GetAddress (1), port2));
+      AddressValue remoteAddress2 (InetSocketAddress (i3i5.GetAddress (1), port2));
       clientHelper2.SetAttribute ("Remote", remoteAddress2);
       clientApps2.Add (clientHelper2.Install (n1n2.Get (0)));
       clientApps2.Start (Seconds (2.0));
@@ -218,16 +215,15 @@ BuildAppsTest (uint32_t test)
 
       // Connection #3
       OnOffHelper clientHelper3 ("ns3::TcpSocketFactory", Address ());
-      clientHelper3.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper3.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
-      clientHelper3.SetAttribute
-        ("DataRate", DataRateValue (DataRate ("10Mb/s")));
-      clientHelper3.SetAttribute
-        ("PacketSize", UintegerValue (1000));
+      clientHelper3.SetAttribute ("OnTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper3.SetAttribute ("OffTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper3.SetAttribute ("DataRate", DataRateValue (DataRate ("10Mb/s")));
+      clientHelper3.SetAttribute ("PacketSize", UintegerValue (1000));
 
       ApplicationContainer clientApps3;
-      AddressValue remoteAddress3
-        (InetSocketAddress (i0i2.GetAddress (0), port3));
+      AddressValue remoteAddress3 (InetSocketAddress (i0i2.GetAddress (0), port3));
       clientHelper3.SetAttribute ("Remote", remoteAddress3);
       clientApps3.Add (clientHelper3.Install (n3n4.Get (1)));
       clientApps3.Start (Seconds (3.5));
@@ -235,16 +231,15 @@ BuildAppsTest (uint32_t test)
 
       // Connection #4
       OnOffHelper clientHelper4 ("ns3::TcpSocketFactory", Address ());
-      clientHelper4.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper4.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
-      clientHelper4.SetAttribute
-        ("DataRate", DataRateValue (DataRate ("40b/s")));
-      clientHelper4.SetAttribute
-        ("PacketSize", UintegerValue (5 * 8)); // telnet
+      clientHelper4.SetAttribute ("OnTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper4.SetAttribute ("OffTime",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper4.SetAttribute ("DataRate", DataRateValue (DataRate ("40b/s")));
+      clientHelper4.SetAttribute ("PacketSize", UintegerValue (5 * 8));  // telnet
 
       ApplicationContainer clientApps4;
-      AddressValue remoteAddress4
-        (InetSocketAddress (i1i2.GetAddress (0), port4));
+      AddressValue remoteAddress4 (InetSocketAddress (i1i2.GetAddress (0), port4));
       clientHelper4.SetAttribute ("Remote", remoteAddress4);
       clientApps4.Add (clientHelper4.Install (n3n5.Get (1)));
       clientApps4.Start (Seconds (1.0));
@@ -253,7 +248,7 @@ BuildAppsTest (uint32_t test)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   LogComponentEnable ("RedQueueDisc", LOG_LEVEL_INFO);
 
@@ -278,16 +273,19 @@ main (int argc, char *argv[])
   // Configuration and command line parameter parsing
   redTest = 1;
   // Will only save in the directory if enable opts below
-  pathOut = "."; // Current directory
+  pathOut = ".";  // Current directory
   CommandLine cmd (__FILE__);
   cmd.AddValue ("testNumber", "Run test 1, 3, 4 or 5", redTest);
-  cmd.AddValue ("pathOut", "Path to save results from --writeForPlot/--writePcap/--writeFlowMonitor", pathOut);
+  cmd.AddValue ("pathOut",
+                "Path to save results from --writeForPlot/--writePcap/--writeFlowMonitor",
+                pathOut);
   cmd.AddValue ("writeForPlot", "<0/1> to write results for plot (gnuplot)", writeForPlot);
   cmd.AddValue ("writePcap", "<0/1> to write results in pcapfile", writePcap);
-  cmd.AddValue ("writeFlowMonitor", "<0/1> to enable Flow Monitor and write their results", flowMonitor);
+  cmd.AddValue (
+      "writeFlowMonitor", "<0/1> to enable Flow Monitor and write their results", flowMonitor);
 
   cmd.Parse (argc, argv);
-  if ( (redTest != 1) && (redTest != 3) && (redTest != 4) && (redTest != 5) )
+  if ((redTest != 1) && (redTest != 3) && (redTest != 4) && (redTest != 5))
     {
       NS_ABORT_MSG ("Invalid test number. Supported tests are 1, 3, 4 or 5");
     }
@@ -295,12 +293,12 @@ main (int argc, char *argv[])
   NS_LOG_INFO ("Create nodes");
   NodeContainer c;
   c.Create (6);
-  Names::Add ( "N0", c.Get (0));
-  Names::Add ( "N1", c.Get (1));
-  Names::Add ( "N2", c.Get (2));
-  Names::Add ( "N3", c.Get (3));
-  Names::Add ( "N4", c.Get (4));
-  Names::Add ( "N5", c.Get (5));
+  Names::Add ("N0", c.Get (0));
+  Names::Add ("N1", c.Get (1));
+  Names::Add ("N2", c.Get (2));
+  Names::Add ("N3", c.Get (3));
+  Names::Add ("N4", c.Get (4));
+  Names::Add ("N5", c.Get (5));
   n0n2 = NodeContainer (c.Get (0), c.Get (2));
   n1n2 = NodeContainer (c.Get (1), c.Get (2));
   n2n3 = NodeContainer (c.Get (2), c.Get (3));
@@ -325,12 +323,12 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::RedQueueDisc::MinTh", DoubleValue (5));
   Config::SetDefault ("ns3::RedQueueDisc::MaxTh", DoubleValue (15));
 
-  if (redTest == 3) // test like 1, but with bad params
+  if (redTest == 3)  // test like 1, but with bad params
     {
       Config::SetDefault ("ns3::RedQueueDisc::MaxTh", DoubleValue (10));
       Config::SetDefault ("ns3::RedQueueDisc::QW", DoubleValue (0.003));
     }
-  else if (redTest == 5) // test 5, same of test 4, but in byte mode
+  else if (redTest == 5)  // test 5, same of test 4, but in byte mode
     {
       Config::SetDefault ("ns3::RedQueueDisc::MaxSize",
                           QueueSizeValue (QueueSize (QueueSizeUnit::BYTES, 1000 * meanPktSize)));
@@ -348,8 +346,11 @@ main (int argc, char *argv[])
   tchPfifo.AddInternalQueues (handle, 3, "ns3::DropTailQueue", "MaxSize", StringValue ("1000p"));
 
   TrafficControlHelper tchRed;
-  tchRed.SetRootQueueDisc ("ns3::RedQueueDisc", "LinkBandwidth", StringValue (redLinkDataRate),
-                           "LinkDelay", StringValue (redLinkDelay));
+  tchRed.SetRootQueueDisc ("ns3::RedQueueDisc",
+                           "LinkBandwidth",
+                           StringValue (redLinkDataRate),
+                           "LinkDelay",
+                           StringValue (redLinkDelay));
 
   NS_LOG_INFO ("Create channels");
   PointToPointHelper p2p;
@@ -434,8 +435,10 @@ main (int argc, char *argv[])
 
   if (writeForPlot)
     {
-      filePlotQueue << pathOut << "/" << "red-queue.plotme";
-      filePlotQueueAvg << pathOut << "/" << "red-queue_avg.plotme";
+      filePlotQueue << pathOut << "/"
+                    << "red-queue.plotme";
+      filePlotQueueAvg << pathOut << "/"
+                       << "red-queue_avg.plotme";
 
       remove (filePlotQueue.str ().c_str ());
       remove (filePlotQueueAvg.str ().c_str ());

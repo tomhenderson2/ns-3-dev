@@ -20,59 +20,65 @@
  */
 
 #include "wimax-connection.h"
-#include "ns3/pointer.h"
-#include "ns3/enum.h"
-#include "ns3/uinteger.h"
+
 #include "service-flow.h"
 
-namespace ns3 {
+#include "ns3/enum.h"
+#include "ns3/pointer.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (WimaxConnection);
 
-TypeId WimaxConnection::GetTypeId (void)
+TypeId
+WimaxConnection::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WimaxConnection")
 
-    .SetParent<Object> ()
+                          .SetParent<Object> ()
 
-    .SetGroupName ("Wimax")
+                          .SetGroupName ("Wimax")
 
-    .AddAttribute ("Type",
-                   "Connection type",
-                   EnumValue (Cid::INITIAL_RANGING),
-                   MakeEnumAccessor (&WimaxConnection::GetType),
-                   MakeEnumChecker (Cid::BROADCAST,
-                                    "Broadcast",
-                                    Cid::INITIAL_RANGING,
-                                    "InitialRanging",
-                                    Cid::BASIC,
-                                    "Basic",
-                                    Cid::PRIMARY,
-                                    "Primary",
-                                    Cid::TRANSPORT,
-                                    "Transport",
-                                    Cid::MULTICAST,
-                                    "Multicast",
-                                    Cid::PADDING,
-                                    "Padding"))
+                          .AddAttribute ("Type",
+                                         "Connection type",
+                                         EnumValue (Cid::INITIAL_RANGING),
+                                         MakeEnumAccessor (&WimaxConnection::GetType),
+                                         MakeEnumChecker (Cid::BROADCAST,
+                                                          "Broadcast",
+                                                          Cid::INITIAL_RANGING,
+                                                          "InitialRanging",
+                                                          Cid::BASIC,
+                                                          "Basic",
+                                                          Cid::PRIMARY,
+                                                          "Primary",
+                                                          Cid::TRANSPORT,
+                                                          "Transport",
+                                                          Cid::MULTICAST,
+                                                          "Multicast",
+                                                          Cid::PADDING,
+                                                          "Padding"))
 
-    .AddAttribute ("TxQueue",
-                   "Transmit queue",
-                   PointerValue (),
-                   MakePointerAccessor (&WimaxConnection::GetQueue),
-                   MakePointerChecker<WimaxMacQueue> ());
+                          .AddAttribute ("TxQueue",
+                                         "Transmit queue",
+                                         PointerValue (),
+                                         MakePointerAccessor (&WimaxConnection::GetQueue),
+                                         MakePointerChecker<WimaxMacQueue> ());
   return tid;
 }
 
 WimaxConnection::WimaxConnection (Cid cid, enum Cid::Type type)
-  : m_cid (cid),
-    m_cidType (type),
-    m_queue (CreateObject<WimaxMacQueue> (1024)),
-    m_serviceFlow (0)
-{}
+    : m_cid (cid),
+      m_cidType (type),
+      m_queue (CreateObject<WimaxMacQueue> (1024)),
+      m_serviceFlow (0)
+{
+}
 
 WimaxConnection::~WimaxConnection (void)
-{}
+{
+}
 
 void
 WimaxConnection::DoDispose (void)
@@ -100,7 +106,7 @@ WimaxConnection::GetQueue (void) const
 }
 
 void
-WimaxConnection::SetServiceFlow (ServiceFlow *serviceFlow)
+WimaxConnection::SetServiceFlow (ServiceFlow* serviceFlow)
 {
   m_serviceFlow = serviceFlow;
 }
@@ -118,9 +124,10 @@ WimaxConnection::GetSchedulingType (void) const
 }
 
 bool
-WimaxConnection::Enqueue (Ptr<Packet> packet, const MacHeaderType &hdrType, const GenericMacHeader &hdr)
+WimaxConnection::Enqueue (Ptr<Packet> packet,
+                          const MacHeaderType& hdrType,
+                          const GenericMacHeader& hdr)
 {
-
   return m_queue->Enqueue (packet, hdrType, hdr);
 }
 
@@ -153,40 +160,40 @@ WimaxConnection::GetTypeStr (void) const
 {
   switch (m_cidType)
     {
-      case Cid::BROADCAST:
-        return "Broadcast";
-        break;
-      case Cid::INITIAL_RANGING:
-        return "Initial Ranging";
-        break;
-      case Cid::BASIC:
-        return "Basic";
-        break;
-      case Cid::PRIMARY:
-        return "Primary";
-        break;
-      case Cid::TRANSPORT:
-        return "Transport";
-        break;
-      case Cid::MULTICAST:
-        return "Multicast";
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid connection type");
+    case Cid::BROADCAST:
+      return "Broadcast";
+      break;
+    case Cid::INITIAL_RANGING:
+      return "Initial Ranging";
+      break;
+    case Cid::BASIC:
+      return "Basic";
+      break;
+    case Cid::PRIMARY:
+      return "Primary";
+      break;
+    case Cid::TRANSPORT:
+      return "Transport";
+      break;
+    case Cid::MULTICAST:
+      return "Multicast";
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid connection type");
     }
 
   return "";
 }
 
 // Defragmentation Function
-const
-WimaxConnection::FragmentsQueue WimaxConnection::GetFragmentsQueue (void) const
+const WimaxConnection::FragmentsQueue
+WimaxConnection::GetFragmentsQueue (void) const
 {
   return m_fragmentsQueue;
 }
 
 void
-WimaxConnection::FragmentEnqueue (Ptr<const Packet>  fragment)
+WimaxConnection::FragmentEnqueue (Ptr<const Packet> fragment)
 {
   m_fragmentsQueue.push_back (fragment);
 }
@@ -196,4 +203,4 @@ WimaxConnection::ClearFragmentsQueue (void)
 {
   m_fragmentsQueue.clear ();
 }
-} // namespace ns3
+}  // namespace ns3

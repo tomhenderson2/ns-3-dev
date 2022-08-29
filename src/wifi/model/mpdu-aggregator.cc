@@ -19,29 +19,32 @@
  *         Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/packet.h"
 #include "mpdu-aggregator.h"
+
 #include "ampdu-subframe-header.h"
-#include "wifi-phy.h"
-#include "wifi-tx-vector.h"
-#include "wifi-remote-station-manager.h"
+#include "ctrl-headers.h"
+#include "msdu-aggregator.h"
+#include "qos-txop.h"
 #include "wifi-mac-queue-item.h"
 #include "wifi-mac-queue.h"
-#include "msdu-aggregator.h"
-#include "wifi-net-device.h"
-#include "ns3/ht-capabilities.h"
-#include "ns3/vht-capabilities.h"
-#include "ns3/he-capabilities.h"
-#include "wifi-mac.h"
-#include "qos-txop.h"
-#include "ctrl-headers.h"
 #include "wifi-mac-trailer.h"
+#include "wifi-mac.h"
+#include "wifi-net-device.h"
+#include "wifi-phy.h"
+#include "wifi-remote-station-manager.h"
 #include "wifi-tx-parameters.h"
+#include "wifi-tx-vector.h"
+
+#include "ns3/he-capabilities.h"
+#include "ns3/ht-capabilities.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/vht-capabilities.h"
 
 NS_LOG_COMPONENT_DEFINE ("MpduAggregator");
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (MpduAggregator);
 
@@ -49,18 +52,19 @@ TypeId
 MpduAggregator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MpduAggregator")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MpduAggregator> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MpduAggregator> ();
   return tid;
 }
 
 MpduAggregator::MpduAggregator ()
-{}
+{
+}
 
 MpduAggregator::~MpduAggregator ()
-{}
+{
+}
 
 void
 MpduAggregator::DoDispose ()
@@ -102,7 +106,8 @@ MpduAggregator::Aggregate (Ptr<const WifiMacQueueItem> mpdu, Ptr<Packet> ampdu, 
   AddWifiMacTrailer (tmp);
 
   // add A-MPDU subframe header and MPDU to the A-MPDU
-  AmpduSubframeHeader hdr = GetAmpduSubframeHeader (static_cast<uint16_t> (tmp->GetSize ()), isSingle);
+  AmpduSubframeHeader hdr
+      = GetAmpduSubframeHeader (static_cast<uint16_t> (tmp->GetSize ()), isSingle);
 
   tmp->AddHeader (hdr);
   ampdu->AddAtEnd (tmp);
@@ -117,7 +122,8 @@ MpduAggregator::GetSizeIfAggregated (uint32_t mpduSize, uint32_t ampduSize)
 }
 
 uint32_t
-MpduAggregator::GetMaxAmpduSize (Mac48Address recipient, uint8_t tid,
+MpduAggregator::GetMaxAmpduSize (Mac48Address recipient,
+                                 uint8_t tid,
                                  WifiModulationClass modulation) const
 {
   NS_LOG_FUNCTION (this << recipient << +tid << modulation);
@@ -138,7 +144,8 @@ MpduAggregator::GetMaxAmpduSize (Mac48Address recipient, uint8_t tid,
 
   // Retrieve the Capabilities elements advertised by the recipient
   Ptr<const HeCapabilities> heCapabilities = stationManager->GetStationHeCapabilities (recipient);
-  Ptr<const VhtCapabilities> vhtCapabilities = stationManager->GetStationVhtCapabilities (recipient);
+  Ptr<const VhtCapabilities> vhtCapabilities
+      = stationManager->GetStationVhtCapabilities (recipient);
   Ptr<const HtCapabilities> htCapabilities = stationManager->GetStationHtCapabilities (recipient);
 
   // Determine the constraint imposed by the recipient based on the PPDU
@@ -174,7 +181,7 @@ MpduAggregator::GetMaxAmpduSize (Mac48Address recipient, uint8_t tid,
 uint8_t
 MpduAggregator::CalculatePadding (uint32_t ampduSize)
 {
-  return (4 - (ampduSize % 4 )) % 4;
+  return (4 - (ampduSize % 4)) % 4;
 }
 
 AmpduSubframeHeader
@@ -189,13 +196,14 @@ MpduAggregator::GetAmpduSubframeHeader (uint16_t mpduSize, bool isSingle)
   return hdr;
 }
 
-std::vector<Ptr<WifiMacQueueItem> >
-MpduAggregator::GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu, WifiTxParameters& txParams,
+std::vector<Ptr<WifiMacQueueItem>>
+MpduAggregator::GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu,
+                              WifiTxParameters& txParams,
                               Time availableTime) const
 {
   NS_LOG_FUNCTION (this << *mpdu << &txParams << availableTime);
 
-  std::vector<Ptr<WifiMacQueueItem> > mpduList;
+  std::vector<Ptr<WifiMacQueueItem>> mpduList;
 
   Mac48Address recipient = mpdu->GetHeader ().GetAddr1 ();
   NS_ASSERT (mpdu->GetHeader ().IsQosData () && !recipient.IsBroadcast ());
@@ -204,7 +212,7 @@ MpduAggregator::GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu, WifiTxParameters& txPa
   Ptr<QosTxop> qosTxop = m_mac->GetQosTxop (tid);
   NS_ASSERT (qosTxop);
 
-  //Have to make sure that the block ack agreement is established and A-MPDU is enabled
+  // Have to make sure that the block ack agreement is established and A-MPDU is enabled
   if (qosTxop->GetBaAgreementEstablished (recipient, tid)
       && GetMaxAmpduSize (recipient, tid, txParams.m_txVector.GetModulationClass ()) > 0)
     {
@@ -214,9 +222,10 @@ MpduAggregator::GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu, WifiTxParameters& txPa
       while (nextMpdu)
         {
           // if we are here, nextMpdu can be aggregated to the A-MPDU.
-          NS_LOG_DEBUG ("Adding packet with sequence number " << nextMpdu->GetHeader ().GetSequenceNumber ()
-                                                              << " to A-MPDU, packet size = " << nextMpdu->GetSize ()
-                                                              << ", A-MPDU size = " << txParams.GetSize (recipient));
+          NS_LOG_DEBUG ("Adding packet with sequence number "
+                        << nextMpdu->GetHeader ().GetSequenceNumber ()
+                        << " to A-MPDU, packet size = " << nextMpdu->GetSize ()
+                        << ", A-MPDU size = " << txParams.GetSize (recipient));
 
           mpduList.push_back (nextMpdu);
 
@@ -250,4 +259,4 @@ MpduAggregator::GetNextAmpdu (Ptr<WifiMacQueueItem> mpdu, WifiTxParameters& txPa
   return mpduList;
 }
 
-} //namespace ns3
+}  // namespace ns3

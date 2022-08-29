@@ -18,17 +18,18 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #include "lte-hex-grid-enb-topology-helper.h"
-#include <ns3/double.h>
-#include <ns3/log.h>
+
 #include <ns3/abort.h>
-#include <ns3/pointer.h>
+#include <ns3/double.h>
 #include <ns3/epc-helper.h>
+#include <ns3/log.h>
+#include <ns3/pointer.h>
+
 #include <iostream>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteHexGridEnbTopologyHelper");
 
@@ -44,42 +45,46 @@ LteHexGridEnbTopologyHelper::~LteHexGridEnbTopologyHelper (void)
   NS_LOG_FUNCTION (this);
 }
 
-TypeId LteHexGridEnbTopologyHelper::GetTypeId (void)
+TypeId
+LteHexGridEnbTopologyHelper::GetTypeId (void)
 {
-  static TypeId
-    tid =
-    TypeId ("ns3::LteHexGridEnbTopologyHelper")
-    .SetParent<Object> ()
-    .AddConstructor<LteHexGridEnbTopologyHelper> ()
-    .AddAttribute ("InterSiteDistance",
-                   "The distance [m] between nearby sites",
-                   DoubleValue (500),
-                   MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_d),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("SectorOffset",
-                   "The offset [m] in the position for the node of each sector with respect "
-                   "to the center of the three-sector site",
-                   DoubleValue (0.5),
-                   MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_offset),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("SiteHeight",
-                   "The height [m] of each site",
-                   DoubleValue (30),
-                   MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_siteHeight),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MinX", "The x coordinate where the hex grid starts.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_xMin),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MinY", "The y coordinate where the hex grid starts.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_yMin),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("GridWidth", "The number of sites in even rows (odd rows will have one additional site).",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteHexGridEnbTopologyHelper::m_gridWidth),
-                   MakeUintegerChecker<uint32_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteHexGridEnbTopologyHelper")
+            .SetParent<Object> ()
+            .AddConstructor<LteHexGridEnbTopologyHelper> ()
+            .AddAttribute ("InterSiteDistance",
+                           "The distance [m] between nearby sites",
+                           DoubleValue (500),
+                           MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_d),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "SectorOffset",
+                "The offset [m] in the position for the node of each sector with respect "
+                "to the center of the three-sector site",
+                DoubleValue (0.5),
+                MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_offset),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("SiteHeight",
+                           "The height [m] of each site",
+                           DoubleValue (30),
+                           MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_siteHeight),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MinX",
+                           "The x coordinate where the hex grid starts.",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_xMin),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MinY",
+                           "The y coordinate where the hex grid starts.",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&LteHexGridEnbTopologyHelper::m_yMin),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "GridWidth",
+                "The number of sites in even rows (odd rows will have one additional site).",
+                UintegerValue (1),
+                MakeUintegerAccessor (&LteHexGridEnbTopologyHelper::m_gridWidth),
+                MakeUintegerChecker<uint32_t> ());
   return tid;
 }
 
@@ -89,7 +94,6 @@ LteHexGridEnbTopologyHelper::DoDispose ()
   NS_LOG_FUNCTION (this);
   Object::DoDispose ();
 }
-
 
 void
 LteHexGridEnbTopologyHelper::SetLteHelper (Ptr<LteHelper> h)
@@ -117,10 +121,8 @@ LteHexGridEnbTopologyHelper::SetPositionAndInstallEnbDevice (NodeContainer c)
           ++rowIndex;
           colIndex -= m_gridWidth;
         }
-      NS_LOG_LOGIC ("node " << n << " site " << currentSite
-                            << " rowIndex " << rowIndex
-                            << " colIndex " << colIndex
-                            << " biRowIndex " << biRowIndex
+      NS_LOG_LOGIC ("node " << n << " site " << currentSite << " rowIndex " << rowIndex
+                            << " colIndex " << colIndex << " biRowIndex " << biRowIndex
                             << " biRowRemainder " << biRowRemainder);
       double y = m_yMin + yd * rowIndex;
       double x;
@@ -129,34 +131,34 @@ LteHexGridEnbTopologyHelper::SetPositionAndInstallEnbDevice (NodeContainer c)
         {
           x = m_xMin + m_d * colIndex;
         }
-      else // row is odd
+      else  // row is odd
         {
           x = m_xMin - (0.5 * m_d) + m_d * colIndex;
         }
 
       switch (n % 3)
         {
-          case 0:
-            antennaOrientation = 0;
-            x += m_offset;
-            m_lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (1));
-            break;
+        case 0:
+          antennaOrientation = 0;
+          x += m_offset;
+          m_lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (1));
+          break;
 
-          case 1:
-            antennaOrientation = 120;
-            x -= m_offset / 2.0;
-            y += m_offset * xydfactor;
-            m_lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (2));
-            break;
+        case 1:
+          antennaOrientation = 120;
+          x -= m_offset / 2.0;
+          y += m_offset * xydfactor;
+          m_lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (2));
+          break;
 
-          case 2:
-            antennaOrientation = -120;
-            x -= m_offset / 2.0;
-            y -= m_offset * xydfactor;
-            m_lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (3));
-            break;
+        case 2:
+          antennaOrientation = -120;
+          x -= m_offset / 2.0;
+          y -= m_offset * xydfactor;
+          m_lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (3));
+          break;
 
-            // no default, n%3 = 0, 1, 2
+          // no default, n%3 = 0, 1, 2
         }
       Ptr<Node> node = c.Get (n);
       Ptr<MobilityModel> mm = node->GetObject<MobilityModel> ();
@@ -169,5 +171,4 @@ LteHexGridEnbTopologyHelper::SetPositionAndInstallEnbDevice (NodeContainer c)
   return enbDevs;
 }
 
-} // namespace ns3
-
+}  // namespace ns3

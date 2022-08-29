@@ -26,11 +26,13 @@
 #include "ns3/lte-stats-calculator.h"
 #include "ns3/nstime.h"
 #include "ns3/uinteger.h"
-#include <string>
-#include <fstream>
 #include <ns3/lte-common.h>
 
-namespace ns3 {
+#include <fstream>
+#include <string>
+
+namespace ns3
+{
 
 /**
  * \ingroup lte
@@ -113,7 +115,8 @@ public:
    * \param params
    */
   static void DlPhyReceptionCallback (Ptr<PhyRxStatsCalculator> phyRxStats,
-                                      std::string path, PhyReceptionStatParameters params);
+                                      std::string path,
+                                      PhyReceptionStatParameters params);
 
   /**
    * trace sink
@@ -123,10 +126,10 @@ public:
    * \param params
    */
   static void UlPhyReceptionCallback (Ptr<PhyRxStatsCalculator> phyRxStats,
-                                      std::string path, PhyReceptionStatParameters params);
+                                      std::string path,
+                                      PhyReceptionStatParameters params);
 
 private:
-
   /**
    * When writing DL RX PHY statistics first time to file,
    * columns description is added. Then next lines are
@@ -154,6 +157,6 @@ private:
   std::ofstream m_ulRxOutFile;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PHY_RX_STATS_CALCULATOR_H_ */

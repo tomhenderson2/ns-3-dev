@@ -24,11 +24,12 @@
 #ifndef PENDING_DATA_H
 #define PENDING_DATA_H
 
-#include "ns3/packet.h"
 #include "pending-data.h"
+
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
 #include "ns3/sequence-number.h"
 
-#include "ns3/ptr.h"
 namespace ns3
 {
 class Packet;
@@ -54,20 +55,21 @@ public:
    * Constructor from string
    * \param s string
    */
-  PendingData (const std::string& s); // Construct from string
+  PendingData (const std::string& s);  // Construct from string
 
   /**
    * Copy constructor
    * \param o object to copy
    */
-  PendingData (const PendingData& o);   // Copy constructor
-  virtual ~PendingData ();     // Destructor
+  PendingData (const PendingData& o);  // Copy constructor
+  virtual ~PendingData ();  // Destructor
 
   /**
    * Returns the size of the pending data
    * \returns size of pending data
    */
-  uint32_t Size () const
+  uint32_t
+  Size () const
   {
     return size;
   }
@@ -82,7 +84,7 @@ public:
    * \param s the data size.
    * \param d the data to store.
    */
-  virtual void Add (uint32_t s, const uint8_t* d = 0); //
+  virtual void Add (uint32_t s, const uint8_t* d = 0);  //
   /**
    * \brief Add some data to end
    * \param p packet containing the data.
@@ -107,7 +109,8 @@ public:
    * \param seqFront sequence number of assumed first byte in the PendingData
    * \param seqOffset sequence number of offset
    */
-  virtual uint32_t SizeFromSeq (const SequenceNumber32& seqFront, const SequenceNumber32& seqOffset);
+  virtual uint32_t SizeFromSeq (const SequenceNumber32& seqFront,
+                                const SequenceNumber32& seqOffset);
   // Inquire available data from offset
   /**
    * \return number of bytes in the data buffer beyond the offset specified
@@ -123,7 +126,8 @@ public:
    * \param seqOffset higher sequence number
    * \return seqOffset-seqFront
    */
-  virtual uint32_t OffsetFromSeq (const SequenceNumber32& seqFront, const SequenceNumber32& seqOffset);
+  virtual uint32_t OffsetFromSeq (const SequenceNumber32& seqFront,
+                                  const SequenceNumber32& seqOffset);
 
   /**
    * \brief Copy data starting from a give offset
@@ -131,7 +135,7 @@ public:
    * \param o offset
    * \returns a packet containing the requested data
    */
-  virtual Ptr<Packet> CopyFromOffset  (uint32_t s, uint32_t o);  // Size, offset, ret packet
+  virtual Ptr<Packet> CopyFromOffset (uint32_t s, uint32_t o);  // Size, offset, ret packet
   /**
    * \brief Copy data starting from a give offset
    * \param s size of data to copy
@@ -141,7 +145,8 @@ public:
    * \see PendingData::OffsetFromSeq()
    * \returns a packet containing the requested data
    */
-  virtual Ptr<Packet> CopyFromSeq (uint32_t s, const SequenceNumber32& f, const SequenceNumber32& o);
+  virtual Ptr<Packet>
+  CopyFromSeq (uint32_t s, const SequenceNumber32& f, const SequenceNumber32& o);
   /**
    * Permits object to clear any pending data between seqFront and
    * seqOffset - 1).  Callers should check the return value to determine
@@ -151,13 +156,14 @@ public:
    * \param seqOffset first sequence number in buffer that should be retained
    * \return number of bytes from the front that were removed from the buffer
    */
-  virtual uint32_t RemoveToSeq (const SequenceNumber32& seqFront, const SequenceNumber32& seqOffset);
+  virtual uint32_t RemoveToSeq (const SequenceNumber32& seqFront,
+                                const SequenceNumber32& seqOffset);
 
   /**
    * \brief Create a copy of self
    * \returns copy of pending data
    */
-  PendingData*   Copy () const;
+  PendingData* Copy () const;
   /**
    * \brief Create a copy of self with new size
    *
@@ -165,7 +171,7 @@ public:
    * \param s new size
    * \returns copy of pending data
    */
-  PendingData*   CopyS (uint32_t s);         // Copy
+  PendingData* CopyS (uint32_t s);  // Copy
   /**
    * \brief Create a copy of self with new size, new data
    *
@@ -174,16 +180,16 @@ public:
    * \param d new data
    * \returns copy of pending data
    */
-  PendingData*   CopySD (uint32_t s, uint8_t* d);
+  PendingData* CopySD (uint32_t s, uint8_t* d);
 
 public:
-  uint32_t size;        //!< Number of data bytes
-  std::vector<Ptr<Packet> > data;         //!< Corresponding data (may be null)
+  uint32_t size;  //!< Number of data bytes
+  std::vector<Ptr<Packet>> data;  //!< Corresponding data (may be null)
   // The next two fields allow simulated applications to exchange some info
-  uint32_t msgSize;     //!< Total size of message
-  uint32_t responseSize; //!< Size of response requested
+  uint32_t msgSize;  //!< Total size of message
+  uint32_t responseSize;  //!< Size of response requested
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* PENDING_DATA_H */

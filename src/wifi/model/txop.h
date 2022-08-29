@@ -21,12 +21,15 @@
 #ifndef TXOP_H
 #define TXOP_H
 
-#include "ns3/traced-value.h"
 #include "wifi-mac-header.h"
+
+#include "ns3/traced-value.h"
+
 #include <memory>
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 class ChannelAccessManager;
@@ -86,7 +89,7 @@ public:
   /**
    * typedef for a callback to invoke when an MPDU is dropped.
    */
-  typedef Callback <void, WifiMacDropReason, Ptr<const WifiMacQueueItem> > DroppedMpdu;
+  typedef Callback<void, WifiMacDropReason, Ptr<const WifiMacQueueItem>> DroppedMpdu;
 
   /**
    * Enumeration for channel access status
@@ -128,7 +131,7 @@ public:
    *
    * \return the associated WifiMacQueue
    */
-  Ptr<WifiMacQueue > GetWifiMacQueue () const;
+  Ptr<WifiMacQueue> GetWifiMacQueue () const;
 
   /**
    * Set the minimum contention window size. For 11be multi-link devices,
@@ -346,7 +349,7 @@ public:
    * Store the packet in the internal queue until it
    * can be sent safely.
    */
-  virtual void Queue (Ptr<Packet> packet, const WifiMacHeader &hdr);
+  virtual void Queue (Ptr<Packet> packet, const WifiMacHeader& hdr);
 
   /**
    * Called by the FrameExchangeManager to notify that channel access has
@@ -470,18 +473,18 @@ protected:
     /// Destructor (a virtual method is needed to make this struct polymorphic)
     virtual ~LinkEntity () = default;
 
-    uint8_t id {0};                                 //!< Link ID (starting at 0)
-    uint32_t backoffSlots {0};                      //!< the number of backoff slots
-    Time backoffStart {0};                          /**< the backoffStart variable is used to keep
-                                                         track of the time at which a backoff was
-                                                         started or the time at which the backoff
-                                                         counter was last updated */
-    uint32_t cw {0};                                //!< the current contention window
-    uint32_t cwMin {0};                             //!< the minimum contention window
-    uint32_t cwMax {0};                             //!< the maximum contention window
-    uint8_t aifsn {0};                              //!< the AIFSN
-    Time txopLimit {0};                             //!< the TXOP limit time
-    ChannelAccessStatus access {NOT_REQUESTED};     //!< channel access status
+    uint8_t id{ 0 };  //!< Link ID (starting at 0)
+    uint32_t backoffSlots{ 0 };  //!< the number of backoff slots
+    Time backoffStart{ 0 }; /**< the backoffStart variable is used to keep
+                                 track of the time at which a backoff was
+                                 started or the time at which the backoff
+                                 counter was last updated */
+    uint32_t cw{ 0 };  //!< the current contention window
+    uint32_t cwMin{ 0 };  //!< the minimum contention window
+    uint32_t cwMax{ 0 };  //!< the maximum contention window
+    uint8_t aifsn{ 0 };  //!< the AIFSN
+    Time txopLimit{ 0 };  //!< the TXOP limit time
+    ChannelAccessStatus access{ NOT_REQUESTED };  //!< channel access status
   };
 
   /**
@@ -498,19 +501,19 @@ protected:
    */
   uint8_t GetNLinks (void) const;
 
-  DroppedMpdu m_droppedMpduCallback;                //!< the dropped MPDU callback
-  Ptr<WifiMacQueue> m_queue;                        //!< the wifi MAC queue
-  Ptr<MacTxMiddle> m_txMiddle;                      //!< the MacTxMiddle
-  Ptr<WifiMac> m_mac;                               //!< the wifi MAC
-  Ptr<UniformRandomVariable> m_rng;                 //!< the random stream
+  DroppedMpdu m_droppedMpduCallback;  //!< the dropped MPDU callback
+  Ptr<WifiMacQueue> m_queue;  //!< the wifi MAC queue
+  Ptr<MacTxMiddle> m_txMiddle;  //!< the MacTxMiddle
+  Ptr<WifiMac> m_mac;  //!< the wifi MAC
+  Ptr<UniformRandomVariable> m_rng;  //!< the random stream
 
   /// TracedCallback for backoff trace value typedef
   typedef TracedCallback<uint32_t /* value */, uint8_t /* linkId */> BackoffValueTracedCallback;
   /// TracedCallback for CW trace value typedef
   typedef TracedCallback<uint32_t /* value */, uint8_t /* linkId */> CwValueTracedCallback;
 
-  BackoffValueTracedCallback m_backoffTrace;    //!< backoff trace value
-  CwValueTracedCallback m_cwTrace;              //!< CW trace value
+  BackoffValueTracedCallback m_backoffTrace;  //!< backoff trace value
+  CwValueTracedCallback m_cwTrace;  //!< CW trace value
 
 private:
   /**
@@ -520,9 +523,9 @@ private:
    */
   virtual std::unique_ptr<LinkEntity> CreateLinkEntity (void) const;
 
-  std::vector<std::unique_ptr<LinkEntity> > m_links; //!< vector of LinkEntity objects
+  std::vector<std::unique_ptr<LinkEntity>> m_links;  //!< vector of LinkEntity objects
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* TXOP_H */

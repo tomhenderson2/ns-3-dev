@@ -32,21 +32,24 @@
 #ifndef DSDV_RTABLE_H
 #define DSDV_RTABLE_H
 
+#include "ns3/ipv4-route.h"
+#include "ns3/ipv4.h"
+#include "ns3/net-device.h"
+#include "ns3/output-stream-wrapper.h"
+#include "ns3/timer.h"
+
 #include <cassert>
 #include <map>
 #include <sys/types.h>
-#include "ns3/ipv4.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/timer.h"
-#include "ns3/net-device.h"
-#include "ns3/output-stream-wrapper.h"
 
-namespace ns3 {
-namespace dsdv {
+namespace ns3
+{
+namespace dsdv
+{
 enum RouteFlags
 {
-  VALID = 0,     // !< VALID
-  INVALID = 1,     // !< INVALID
+  VALID = 0,  // !< VALID
+  INVALID = 1,  // !< INVALID
 };
 
 /**
@@ -69,11 +72,18 @@ public:
    * \param SettlingTime the settling time
    * \param changedEntries flag for changed entries
    */
-  RoutingTableEntry (Ptr<NetDevice> dev = 0, Ipv4Address dst = Ipv4Address (), uint32_t seqNo = 0,
-                     Ipv4InterfaceAddress iface = Ipv4InterfaceAddress (), uint32_t hops = 0, Ipv4Address nextHop = Ipv4Address (),
-                     Time lifetime = Simulator::Now (), Time SettlingTime = Simulator::Now (), bool changedEntries = false);
+  RoutingTableEntry (Ptr<NetDevice> dev = 0,
+                     Ipv4Address dst = Ipv4Address (),
+                     uint32_t seqNo = 0,
+                     Ipv4InterfaceAddress iface = Ipv4InterfaceAddress (),
+                     uint32_t hops = 0,
+                     Ipv4Address nextHop = Ipv4Address (),
+                     Time lifetime = Simulator::Now (),
+                     Time SettlingTime = Simulator::Now (),
+                     bool changedEntries = false);
 
   ~RoutingTableEntry ();
+
   /**
    * Get destination IP address
    * \returns the destination IPv4 address
@@ -83,6 +93,7 @@ public:
   {
     return m_ipv4Route->GetDestination ();
   }
+
   /**
    * Get route
    * \returns the IPv4 route
@@ -92,6 +103,7 @@ public:
   {
     return m_ipv4Route;
   }
+
   /**
    * Set route
    * \param route the IPv4 route
@@ -101,6 +113,7 @@ public:
   {
     m_ipv4Route = route;
   }
+
   /**
    * Set next hop
    * \param nextHop the IPv4 address of the next hop
@@ -110,6 +123,7 @@ public:
   {
     m_ipv4Route->SetGateway (nextHop);
   }
+
   /**
    * Get next hop
    * \returns the IPv4 address of the next hop
@@ -119,6 +133,7 @@ public:
   {
     return m_ipv4Route->GetGateway ();
   }
+
   /**
    * Set output device
    * \param device the output device
@@ -128,6 +143,7 @@ public:
   {
     m_ipv4Route->SetOutputDevice (device);
   }
+
   /**
    * Get output device
    * \returns the output device
@@ -137,6 +153,7 @@ public:
   {
     return m_ipv4Route->GetOutputDevice ();
   }
+
   /**
    * Get interface address
    * \returns the IPv4 interface address
@@ -146,6 +163,7 @@ public:
   {
     return m_iface;
   }
+
   /**
    * Set interface address
    * \param iface the IPv4 interface address
@@ -155,6 +173,7 @@ public:
   {
     m_iface = iface;
   }
+
   /**
    * Set sequence number
    * \param sequenceNumber the sequence number
@@ -164,6 +183,7 @@ public:
   {
     m_seqNo = sequenceNumber;
   }
+
   /**
    * Get sequence number
    * \returns the sequence number
@@ -173,6 +193,7 @@ public:
   {
     return m_seqNo;
   }
+
   /**
    * Set hop
    * \param hopCount the hop count
@@ -182,6 +203,7 @@ public:
   {
     m_hops = hopCount;
   }
+
   /**
    * Get hop
    * \returns the hop count
@@ -191,6 +213,7 @@ public:
   {
     return m_hops;
   }
+
   /**
    * Set lifetime
    * \param lifeTime the lifetime value
@@ -200,6 +223,7 @@ public:
   {
     m_lifeTime = lifeTime;
   }
+
   /**
    * Get lifetime
    * \returns the lifetime value
@@ -209,6 +233,7 @@ public:
   {
     return (Simulator::Now () - m_lifeTime);
   }
+
   /**
    * Set settling time
    * \param settlingTime the settling time
@@ -218,6 +243,7 @@ public:
   {
     m_settlingTime = settlingTime;
   }
+
   /**
    * Get settling time
    * \returns the settling time
@@ -227,6 +253,7 @@ public:
   {
     return (m_settlingTime);
   }
+
   /**
    * Set route flags
    * \param flag the route flags
@@ -236,6 +263,7 @@ public:
   {
     m_flag = flag;
   }
+
   /**
    * Get route flags
    * \returns the route flags
@@ -245,6 +273,7 @@ public:
   {
     return m_flag;
   }
+
   /**
    * Set entries changed indicator
    * \param entriesChanged
@@ -254,6 +283,7 @@ public:
   {
     m_entriesChanged = entriesChanged;
   }
+
   /**
    * Get entries changed
    * \returns the entries changed flag
@@ -263,23 +293,24 @@ public:
   {
     return m_entriesChanged;
   }
+
   /**
    * \brief Compare destination address
    * \param destination destination node IP address
    * \return true if equal
    */
   bool
-  operator== (Ipv4Address const destination) const
+  operator== (const Ipv4Address destination) const
   {
     return (m_ipv4Route->GetDestination () == destination);
   }
+
   /**
    * Print routing table entry
    * \param stream the output stream
    * \param unit the Time unit
    */
-  void
-  Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
+  void Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
 
 private:
   // Fields
@@ -310,7 +341,6 @@ private:
   Time m_settlingTime;
   /// Flag to show if any of the routing table entries were changed with the routing update.
   uint32_t m_entriesChanged;
-
 };
 
 /**
@@ -327,23 +357,20 @@ public:
    * \param r routing table entry
    * \return true in success
    */
-  bool
-  AddRoute (RoutingTableEntry & r);
+  bool AddRoute (RoutingTableEntry& r);
   /**
    * Delete routing table entry with destination address dst, if it exists.
    * \param dst destination address
    * \return true on success
    */
-  bool
-  DeleteRoute (Ipv4Address dst);
+  bool DeleteRoute (Ipv4Address dst);
   /**
    * Lookup routing table entry with destination address dst
    * \param dst destination address
    * \param rt entry with destination address dst, if exists
    * \return true on success
    */
-  bool
-  LookupRoute (Ipv4Address dst, RoutingTableEntry & rt);
+  bool LookupRoute (Ipv4Address dst, RoutingTableEntry& rt);
   /**
    * Lookup routing table entry with destination address dst
    * \param id destination address
@@ -351,112 +378,106 @@ public:
    * \param forRouteInput for routing input
    * \return true on success
    */
-  bool
-  LookupRoute (Ipv4Address id, RoutingTableEntry & rt, bool forRouteInput);
+  bool LookupRoute (Ipv4Address id, RoutingTableEntry& rt, bool forRouteInput);
   /**
    * Updating the routing Table with routing table entry rt
    * \param rt routing table entry
    * \return true on success
    */
-  bool
-  Update (RoutingTableEntry & rt);
+  bool Update (RoutingTableEntry& rt);
   /**
    * Lookup list of addresses for which nxtHp is the next Hop address
    * \param nxtHp nexthop's address for which we want the list of destinations
    * \param dstList is the list that will hold all these destination addresses
    */
-  void
-  GetListOfDestinationWithNextHop (Ipv4Address nxtHp, std::map<Ipv4Address, RoutingTableEntry> & dstList);
+  void GetListOfDestinationWithNextHop (Ipv4Address nxtHp,
+                                        std::map<Ipv4Address, RoutingTableEntry>& dstList);
   /**
    * Lookup list of all addresses in the routing table
-   * \param allRoutes is the list that will hold all these addresses present in the nodes routing table
+   * \param allRoutes is the list that will hold all these addresses present in the nodes routing
+   * table
    */
-  void
-  GetListOfAllRoutes (std::map<Ipv4Address, RoutingTableEntry> & allRoutes);
+  void GetListOfAllRoutes (std::map<Ipv4Address, RoutingTableEntry>& allRoutes);
   /**
    * Delete all route from interface with address iface
    * \param iface the interface
    */
-  void
-  DeleteAllRoutesFromInterface (Ipv4InterfaceAddress iface);
+  void DeleteAllRoutesFromInterface (Ipv4InterfaceAddress iface);
+
   /// Delete all entries from routing table
   void
   Clear ()
   {
     m_ipv4AddressEntry.clear ();
   }
+
   /**
    * Delete all outdated entries if Lifetime is expired
    * \param removedAddresses is the list of addresses to purge
    */
-  void
-  Purge (std::map<Ipv4Address, RoutingTableEntry> & removedAddresses);
+  void Purge (std::map<Ipv4Address, RoutingTableEntry>& removedAddresses);
   /**
    * Print routing table
    * \param stream the output stream
    * \param unit the Time unit
    */
-  void
-  Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
+  void Print (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const;
   /**
    * Provides the number of routes present in that nodes routing table.
    * \returns the number of routes
    */
-  uint32_t
-  RoutingTableSize ();
+  uint32_t RoutingTableSize ();
   /**
-  * Add an event for a destination address so that the update to for that destination is sent
-  * after the event is completed.
-  * \param address destination address for which this event is running.
-  * \param id unique eventid that was generated.
-  * \return true on success
-  */
-  bool
-  AddIpv4Event (Ipv4Address address, EventId id);
+   * Add an event for a destination address so that the update to for that destination is sent
+   * after the event is completed.
+   * \param address destination address for which this event is running.
+   * \param id unique eventid that was generated.
+   * \return true on success
+   */
+  bool AddIpv4Event (Ipv4Address address, EventId id);
   /**
-  * Clear up the entry from the map after the event is completed
-  * \param address destination address for which this event is running.
-  * \return true on success
-  */
-  bool
-  DeleteIpv4Event (Ipv4Address address);
+   * Clear up the entry from the map after the event is completed
+   * \param address destination address for which this event is running.
+   * \return true on success
+   */
+  bool DeleteIpv4Event (Ipv4Address address);
   /**
-  * Force delete an update waiting for settling time to complete as a better update to
-  * same destination was received.
-  * \param address destination address for which this event is running.
-  * \return true on success
-  */
-  bool
-  AnyRunningEvent (Ipv4Address address);
+   * Force delete an update waiting for settling time to complete as a better update to
+   * same destination was received.
+   * \param address destination address for which this event is running.
+   * \return true on success
+   */
+  bool AnyRunningEvent (Ipv4Address address);
   /**
-  * Force delete an update waiting for settling time to complete as a better update to
-  * same destination was received.
-  * \param address destination address for which this event is running.
-  * \return true on finding out that an event is already running for that destination address.
-  */
-  bool
-  ForceDeleteIpv4Event (Ipv4Address address);
+   * Force delete an update waiting for settling time to complete as a better update to
+   * same destination was received.
+   * \param address destination address for which this event is running.
+   * \return true on finding out that an event is already running for that destination address.
+   */
+  bool ForceDeleteIpv4Event (Ipv4Address address);
   /**
-    * Get the EcentId associated with that address.
-    * \param address destination address for which this event is running.
-    * \return EventId on finding out an event is associated else return NULL.
-    */
-  EventId
-  GetEventId (Ipv4Address address);
+   * Get the EcentId associated with that address.
+   * \param address destination address for which this event is running.
+   * \return EventId on finding out an event is associated else return NULL.
+   */
+  EventId GetEventId (Ipv4Address address);
 
   /**
    * Get hold down time (time until an invalid route may be deleted)
    * \returns the hold down time
    */
-  Time Getholddowntime () const
+  Time
+  Getholddowntime () const
   {
     return m_holddownTime;
   }
+
   /**
    * Set hold down time (time until an invalid route may be deleted)
    * \param t the hold down time
    */
-  void Setholddowntime (Time t)
+  void
+  Setholddowntime (Time t)
   {
     m_holddownTime = t;
   }
@@ -469,8 +490,7 @@ private:
   std::map<Ipv4Address, EventId> m_ipv4Events;
   /// hold down time of an expired route
   Time m_holddownTime;
-
 };
-}
-}
+}  // namespace dsdv
+}  // namespace ns3
 #endif /* DSDV_RTABLE_H */

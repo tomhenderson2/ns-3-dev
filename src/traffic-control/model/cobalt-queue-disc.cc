@@ -25,93 +25,96 @@
  *                    Mohit P. Tahiliani <tahiliani@nitk.edu.in>
  */
 
-#include "ns3/log.h"
-#include "ns3/enum.h"
-#include "ns3/uinteger.h"
-#include "ns3/abort.h"
 #include "cobalt-queue-disc.h"
-#include "ns3/object-factory.h"
+
+#include "ns3/abort.h"
 #include "ns3/drop-tail-queue.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
 #include "ns3/net-device-queue-interface.h"
+#include "ns3/object-factory.h"
+#include "ns3/uinteger.h"
+
 #include <climits>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("CobaltQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (CobaltQueueDisc);
 
-TypeId CobaltQueueDisc::GetTypeId (void)
+TypeId
+CobaltQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::CobaltQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<CobaltQueueDisc> ()
-    .AddAttribute ("MaxSize",
-                   "The maximum number of packets/bytes accepted by this queue disc.",
-                   QueueSizeValue (QueueSize (QueueSizeUnit::BYTES, 1500 * DEFAULT_COBALT_LIMIT)),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-    .AddAttribute ("Interval",
-                   "The Cobalt algorithm interval",
-                   StringValue ("100ms"),
-                   MakeTimeAccessor (&CobaltQueueDisc::m_interval),
-                   MakeTimeChecker ())
-    .AddAttribute ("Target",
-                   "The Cobalt algorithm target queue delay",
-                   StringValue ("5ms"),
-                   MakeTimeAccessor (&CobaltQueueDisc::m_target),
-                   MakeTimeChecker ())
-    .AddAttribute ("UseEcn",
-                   "True to use ECN (packets are marked instead of being dropped)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&CobaltQueueDisc::m_useEcn),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Pdrop",
-                   "Marking Probability",
-                   DoubleValue (0),
-                   MakeDoubleAccessor (&CobaltQueueDisc::m_pDrop),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Increment",
-                   "Pdrop increment value",
-                   DoubleValue (1. / 256),
-                   MakeDoubleAccessor (&CobaltQueueDisc::m_increment),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Decrement",
-                   "Pdrop decrement Value",
-                   DoubleValue (1. / 4096),
-                   MakeDoubleAccessor (&CobaltQueueDisc::m_decrement),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("CeThreshold",
-                   "The CoDel CE threshold for marking packets",
-                   TimeValue (Time::Max ()),
-                   MakeTimeAccessor (&CobaltQueueDisc::m_ceThreshold),
-                   MakeTimeChecker ())
-    .AddAttribute ("UseL4s",
-                   "True to use L4S (only ECT1 packets are marked at CE threshold)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&CobaltQueueDisc::m_useL4s),
-                   MakeBooleanChecker ())
-    .AddAttribute ("BlueThreshold",
-                   "The Threshold after which Blue is enabled",
-                   TimeValue (MilliSeconds (400)),
-                   MakeTimeAccessor (&CobaltQueueDisc::m_blueThreshold),
-                   MakeTimeChecker ())
-    .AddTraceSource ("Count",
-                     "Cobalt count",
-                     MakeTraceSourceAccessor (&CobaltQueueDisc::m_count),
-                     "ns3::TracedValueCallback::Uint32")
-    .AddTraceSource ("DropState",
-                     "Dropping state",
-                     MakeTraceSourceAccessor (&CobaltQueueDisc::m_dropping),
-                     "ns3::TracedValueCallback::Bool")
-    .AddTraceSource ("DropNext",
-                     "Time until next packet drop",
-                     MakeTraceSourceAccessor (&CobaltQueueDisc::m_dropNext),
-                     "ns3::TracedValueCallback::Uint32")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::CobaltQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<CobaltQueueDisc> ()
+            .AddAttribute (
+                "MaxSize",
+                "The maximum number of packets/bytes accepted by this queue disc.",
+                QueueSizeValue (QueueSize (QueueSizeUnit::BYTES, 1500 * DEFAULT_COBALT_LIMIT)),
+                MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                MakeQueueSizeChecker ())
+            .AddAttribute ("Interval",
+                           "The Cobalt algorithm interval",
+                           StringValue ("100ms"),
+                           MakeTimeAccessor (&CobaltQueueDisc::m_interval),
+                           MakeTimeChecker ())
+            .AddAttribute ("Target",
+                           "The Cobalt algorithm target queue delay",
+                           StringValue ("5ms"),
+                           MakeTimeAccessor (&CobaltQueueDisc::m_target),
+                           MakeTimeChecker ())
+            .AddAttribute ("UseEcn",
+                           "True to use ECN (packets are marked instead of being dropped)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&CobaltQueueDisc::m_useEcn),
+                           MakeBooleanChecker ())
+            .AddAttribute ("Pdrop",
+                           "Marking Probability",
+                           DoubleValue (0),
+                           MakeDoubleAccessor (&CobaltQueueDisc::m_pDrop),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Increment",
+                           "Pdrop increment value",
+                           DoubleValue (1. / 256),
+                           MakeDoubleAccessor (&CobaltQueueDisc::m_increment),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Decrement",
+                           "Pdrop decrement Value",
+                           DoubleValue (1. / 4096),
+                           MakeDoubleAccessor (&CobaltQueueDisc::m_decrement),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("CeThreshold",
+                           "The CoDel CE threshold for marking packets",
+                           TimeValue (Time::Max ()),
+                           MakeTimeAccessor (&CobaltQueueDisc::m_ceThreshold),
+                           MakeTimeChecker ())
+            .AddAttribute ("UseL4s",
+                           "True to use L4S (only ECT1 packets are marked at CE threshold)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&CobaltQueueDisc::m_useL4s),
+                           MakeBooleanChecker ())
+            .AddAttribute ("BlueThreshold",
+                           "The Threshold after which Blue is enabled",
+                           TimeValue (MilliSeconds (400)),
+                           MakeTimeAccessor (&CobaltQueueDisc::m_blueThreshold),
+                           MakeTimeChecker ())
+            .AddTraceSource ("Count",
+                             "Cobalt count",
+                             MakeTraceSourceAccessor (&CobaltQueueDisc::m_count),
+                             "ns3::TracedValueCallback::Uint32")
+            .AddTraceSource ("DropState",
+                             "Dropping state",
+                             MakeTraceSourceAccessor (&CobaltQueueDisc::m_dropping),
+                             "ns3::TracedValueCallback::Bool")
+            .AddTraceSource ("DropNext",
+                             "Time until next packet drop",
+                             MakeTraceSourceAccessor (&CobaltQueueDisc::m_dropNext),
+                             "ns3::TracedValueCallback::Uint32");
 
   return tid;
 }
@@ -124,7 +127,8 @@ TypeId CobaltQueueDisc::GetTypeId (void)
  * \return the value of A/B
  */
 /* borrowed from the linux kernel */
-static inline uint32_t ReciprocalDivide (uint32_t A, uint32_t R)
+static inline uint32_t
+ReciprocalDivide (uint32_t A, uint32_t R)
 {
   return (uint32_t)(((uint64_t)A * R) >> 32);
 }
@@ -133,7 +137,8 @@ static inline uint32_t ReciprocalDivide (uint32_t A, uint32_t R)
  * Returns the current time translated in CoDel time representation
  * \return the current time
  */
-static int64_t CoDelGetTime (void)
+static int64_t
+CoDelGetTime (void)
 {
   Time time = Simulator::Now ();
   int64_t ns = time.GetNanoSeconds ();
@@ -142,14 +147,15 @@ static int64_t CoDelGetTime (void)
 }
 
 CobaltQueueDisc::CobaltQueueDisc ()
-  : QueueDisc ()
+    : QueueDisc ()
 {
   NS_LOG_FUNCTION (this);
   InitializeParams ();
   m_uv = CreateObject<UniformRandomVariable> ();
 }
 
-double CobaltQueueDisc::GetPdrop () const
+double
+CobaltQueueDisc::GetPdrop () const
 {
   return m_pDrop;
 }
@@ -184,7 +190,7 @@ CobaltQueueDisc::InitializeParams (void)
 bool
 CobaltQueueDisc::CoDelTimeAfter (int64_t a, int64_t b)
 {
-  return  ((int64_t)(a) - (int64_t)(b) > 0);
+  return ((int64_t)(a) - (int64_t)(b) > 0);
 }
 
 bool
@@ -221,9 +227,9 @@ void
 CobaltQueueDisc::NewtonStep (void)
 {
   NS_LOG_FUNCTION (this);
-  uint32_t invsqrt = ((uint32_t) m_recInvSqrt);
-  uint32_t invsqrt2 = ((uint64_t) invsqrt * invsqrt) >> 32;
-  uint64_t val = (3ll << 32) - ((uint64_t) m_count * invsqrt2);
+  uint32_t invsqrt = ((uint32_t)m_recInvSqrt);
+  uint32_t invsqrt2 = ((uint64_t)invsqrt * invsqrt) >> 32;
+  uint64_t val = (3ll << 32) - ((uint64_t)m_count * invsqrt2);
 
   val >>= 2; /* avoid overflow */
   val = (val * invsqrt) >> (32 - 2 + 1);
@@ -310,11 +316,9 @@ CobaltQueueDisc::CheckConfig (void)
 
   if (GetNInternalQueues () == 0)
     {
-
-      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> >
-                          ("MaxSize", QueueSizeValue (GetMaxSize ())));
+      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem>> (
+          "MaxSize", QueueSizeValue (GetMaxSize ())));
     }
-
 
   if (GetNInternalQueues () != 1)
     {
@@ -391,7 +395,8 @@ CobaltQueueDisc::DoDequeue (void)
 }
 
 // Call this when a packet had to be dropped due to queue overflow.
-void CobaltQueueDisc::CobaltQueueFull (int64_t now)
+void
+CobaltQueueDisc::CobaltQueueFull (int64_t now)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_LOGIC ("Outside IF block");
@@ -410,7 +415,8 @@ void CobaltQueueDisc::CobaltQueueFull (int64_t now)
 }
 
 // Call this when the queue was serviced but turned out to be empty.
-void CobaltQueueDisc::CobaltQueueEmpty (int64_t now)
+void
+CobaltQueueDisc::CobaltQueueEmpty (int64_t now)
 {
   NS_LOG_FUNCTION (this);
   if (m_pDrop && CoDelTimeAfter ((now - m_lastUpdateTimeBlue), Time2CoDel (m_target)))
@@ -429,7 +435,8 @@ void CobaltQueueDisc::CobaltQueueEmpty (int64_t now)
 }
 
 // Determines if Cobalt should drop the packet
-bool CobaltQueueDisc::CobaltShouldDrop (Ptr<QueueDiscItem> item, int64_t now)
+bool
+CobaltQueueDisc::CobaltShouldDrop (Ptr<QueueDiscItem> item, int64_t now)
 {
   NS_LOG_FUNCTION (this);
   bool drop = false;
@@ -449,7 +456,8 @@ bool CobaltQueueDisc::CobaltShouldDrop (Ptr<QueueDiscItem> item, int64_t now)
   if (item && m_useL4s)
     {
       uint8_t tosByte = 0;
-      if (item->GetUint8Value (QueueItem::IP_DSFIELD, tosByte) && (((tosByte & 0x3) == 1) || (tosByte & 0x3) == 3))
+      if (item->GetUint8Value (QueueItem::IP_DSFIELD, tosByte)
+          && (((tosByte & 0x3) == 1) || (tosByte & 0x3) == 3))
         {
           if ((tosByte & 0x3) == 1)
             {
@@ -459,7 +467,8 @@ bool CobaltQueueDisc::CobaltShouldDrop (Ptr<QueueDiscItem> item, int64_t now)
             {
               NS_LOG_DEBUG ("CE packet " << static_cast<uint16_t> (tosByte & 0x3));
             }
-          if (CoDelTimeAfter (sojournTime, Time2CoDel (m_ceThreshold)) && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
+          if (CoDelTimeAfter (sojournTime, Time2CoDel (m_ceThreshold))
+              && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
             {
               NS_LOG_LOGIC ("Marking due to CeThreshold " << m_ceThreshold.GetSeconds ());
             }
@@ -487,7 +496,8 @@ bool CobaltQueueDisc::CobaltShouldDrop (Ptr<QueueDiscItem> item, int64_t now)
   if (next_due && m_dropping)
     {
       /* Check for marking possibility only if BLUE decides NOT to drop. */
-      /* Check if router and packet, both have ECN enabled. Only if this is true, mark the packet. */
+      /* Check if router and packet, both have ECN enabled. Only if this is true, mark the packet.
+       */
       isMarked = (m_useEcn && Mark (item, FORCED_MARK));
       drop = !isMarked;
 
@@ -510,15 +520,18 @@ bool CobaltQueueDisc::CobaltShouldDrop (Ptr<QueueDiscItem> item, int64_t now)
     }
 
   // If CE threshold is enabled then isMarked flag is used to determine whether
-  // packet is marked and if the packet is marked then a second attempt at marking should be suppressed.
-  // If UseL4S attribute is enabled then ECT0 packets should not be marked.
-  if (!isMarked && !m_useL4s && m_useEcn && CoDelTimeAfter (sojournTime, Time2CoDel (m_ceThreshold)) && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
+  // packet is marked and if the packet is marked then a second attempt at marking should be
+  // suppressed. If UseL4S attribute is enabled then ECT0 packets should not be marked.
+  if (!isMarked && !m_useL4s && m_useEcn && CoDelTimeAfter (sojournTime, Time2CoDel (m_ceThreshold))
+      && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
     {
       NS_LOG_LOGIC ("Marking due to CeThreshold " << m_ceThreshold.GetSeconds ());
     }
 
-  // Enable Blue Enhancement if sojourn time is greater than blueThreshold and its been m_target time until the last time blue was updated
-  if (CoDelTimeAfter (sojournTime, Time2CoDel (m_blueThreshold)) && CoDelTimeAfter ((now - m_lastUpdateTimeBlue), Time2CoDel (m_target)))
+  // Enable Blue Enhancement if sojourn time is greater than blueThreshold and its been m_target
+  // time until the last time blue was updated
+  if (CoDelTimeAfter (sojournTime, Time2CoDel (m_blueThreshold))
+      && CoDelTimeAfter ((now - m_lastUpdateTimeBlue), Time2CoDel (m_target)))
     {
       m_pDrop = std::min (m_pDrop + m_increment, (double)1.0);
       m_lastUpdateTimeBlue = now;
@@ -544,4 +557,4 @@ bool CobaltQueueDisc::CobaltShouldDrop (Ptr<QueueDiscItem> item, int64_t now)
   return drop;
 }
 
-} // namespace ns3
+}  // namespace ns3

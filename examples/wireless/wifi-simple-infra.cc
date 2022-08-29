@@ -56,9 +56,15 @@
 // and the SNR Threshold to -10 dB, shows that the DsssErrorRateModel can
 // successfully decode at RSS values of -97 or -98 dBm.
 //
-// ./ns3 run "wifi-simple-infra --rss=-97 --numPackets=20 --ns3::ThresholdPreambleDetectionModel::Threshold=-10 --ns3::ThresholdPreambleDetectionModel::MinimumRssi=-101"
-// ./ns3 run "wifi-simple-infra --rss=-98 --numPackets=20 --ns3::ThresholdPreambleDetectionModel::Threshold=-10 --ns3::ThresholdPreambleDetectionModel::MinimumRssi=-101"
-// ./ns3 run "wifi-simple-infra --rss=-99 --numPackets=20 --ns3::ThresholdPreambleDetectionModel::Threshold=-10 --ns3::ThresholdPreambleDetectionModel::MinimumRssi=-101"
+// ./ns3 run "wifi-simple-infra --rss=-97 --numPackets=20
+// --ns3::ThresholdPreambleDetectionModel::Threshold=-10
+// --ns3::ThresholdPreambleDetectionModel::MinimumRssi=-101"
+// ./ns3 run "wifi-simple-infra --rss=-98 --numPackets=20
+// --ns3::ThresholdPreambleDetectionModel::Threshold=-10
+// --ns3::ThresholdPreambleDetectionModel::MinimumRssi=-101"
+// ./ns3 run "wifi-simple-infra --rss=-99 --numPackets=20
+// --ns3::ThresholdPreambleDetectionModel::Threshold=-10
+// --ns3::ThresholdPreambleDetectionModel::MinimumRssi=-101"
 
 //
 // Note that all ns-3 attributes (not just the ones exposed in the below
@@ -78,21 +84,22 @@
 #include "ns3/command-line.h"
 #include "ns3/config.h"
 #include "ns3/double.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/yans-wifi-channel.h"
-#include "ns3/mobility-model.h"
 #include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/mobility-model.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("WifiSimpleInfra");
 
-void ReceivePacket (Ptr<Socket> socket)
+void
+ReceivePacket (Ptr<Socket> socket)
 {
   while (socket->Recv ())
     {
@@ -100,15 +107,15 @@ void ReceivePacket (Ptr<Socket> socket)
     }
 }
 
-static void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
-                             uint32_t pktCount, Time pktInterval )
+static void
+GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize, uint32_t pktCount, Time pktInterval)
 {
   if (pktCount > 0)
     {
       NS_LOG_INFO ("Generating one packet of size " << pktSize);
       socket->Send (Create<Packet> (pktSize));
-      Simulator::Schedule (pktInterval, &GenerateTraffic,
-                           socket, pktSize, pktCount - 1, pktInterval);
+      Simulator::Schedule (
+          pktInterval, &GenerateTraffic, socket, pktSize, pktCount - 1, pktInterval);
     }
   else
     {
@@ -116,11 +123,12 @@ static void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string phyMode ("DsssRate1Mbps");
   double rss = -80;  // -dBm
-  uint32_t packetSize = 1000; // bytes
+  uint32_t packetSize = 1000;  // bytes
   uint32_t numPackets = 1;
   Time interval = Seconds (1.0);
   bool verbose = false;
@@ -135,8 +143,7 @@ int main (int argc, char *argv[])
   cmd.Parse (argc, argv);
 
   // Fix non-unicast data rate to be the same as that of unicast
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
-                      StringValue (phyMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   NodeContainer c;
   c.Create (2);
@@ -152,7 +159,7 @@ int main (int argc, char *argv[])
   YansWifiPhyHelper wifiPhy;
   // This is one parameter that matters when using FixedRssLossModel
   // set it to zero; otherwise, gain will be added
-  wifiPhy.Set ("RxGain", DoubleValue (0) );
+  wifiPhy.Set ("RxGain", DoubleValue (0));
   // ns-3 supports RadioTap and Prism tracing extensions for 802.11b
   wifiPhy.SetPcapDataLinkType (WifiPhyHelper::DLT_IEEE802_11_RADIO);
 
@@ -160,25 +167,25 @@ int main (int argc, char *argv[])
   wifiChannel.SetPropagationDelay ("ns3::ConstantSpeedPropagationDelayModel");
   // The below FixedRssLossModel will cause the rss to be fixed regardless
   // of the distance between the two stations, and the transmit power
-  wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel","Rss",DoubleValue (rss));
+  wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel", "Rss", DoubleValue (rss));
   wifiPhy.SetChannel (wifiChannel.Create ());
 
   // Add a mac and disable rate control
   WifiMacHelper wifiMac;
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue (phyMode),
-                                "ControlMode", StringValue (phyMode));
+                                "DataMode",
+                                StringValue (phyMode),
+                                "ControlMode",
+                                StringValue (phyMode));
 
   // Setup the rest of the MAC
   Ssid ssid = Ssid ("wifi-default");
   // setup STA
-  wifiMac.SetType ("ns3::StaWifiMac",
-                   "Ssid", SsidValue (ssid));
+  wifiMac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
   NetDeviceContainer staDevice = wifi.Install (wifiPhy, wifiMac, c.Get (0));
   NetDeviceContainer devices = staDevice;
   // setup AP
-  wifiMac.SetType ("ns3::ApWifiMac",
-                   "Ssid", SsidValue (ssid));
+  wifiMac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
   NetDeviceContainer apDevice = wifi.Install (wifiPhy, wifiMac, c.Get (1));
   devices.Add (apDevice);
 
@@ -214,11 +221,15 @@ int main (int argc, char *argv[])
   wifiPhy.EnablePcap ("wifi-simple-infra", devices);
 
   // Output what we are doing
-  std::cout << "Testing " << numPackets  << " packets sent with receiver rss " << rss << std::endl;
+  std::cout << "Testing " << numPackets << " packets sent with receiver rss " << rss << std::endl;
 
   Simulator::ScheduleWithContext (source->GetNode ()->GetId (),
-                                  Seconds (1.0), &GenerateTraffic,
-                                  source, packetSize, numPackets, interval);
+                                  Seconds (1.0),
+                                  &GenerateTraffic,
+                                  source,
+                                  packetSize,
+                                  numPackets,
+                                  interval);
 
   Simulator::Stop (Seconds (30.0));
   Simulator::Run ();

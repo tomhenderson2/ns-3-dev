@@ -19,18 +19,18 @@
 #ifndef IPV6_STATIC_ROUTING_HELPER_H
 #define IPV6_STATIC_ROUTING_HELPER_H
 
-#include "ns3/ipv6.h"
-#include "ns3/ipv6-static-routing.h"
-#include "ns3/ptr.h"
 #include "ns3/ipv6-address.h"
-#include "ns3/node.h"
-#include "ns3/net-device.h"
-
-#include "ns3/node-container.h"
-#include "ns3/net-device-container.h"
 #include "ns3/ipv6-routing-helper.h"
+#include "ns3/ipv6-static-routing.h"
+#include "ns3/ipv6.h"
+#include "ns3/net-device-container.h"
+#include "ns3/net-device.h"
+#include "ns3/node-container.h"
+#include "ns3/node.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup ipv6Helpers
@@ -53,10 +53,10 @@ public:
    * initialized instance (Copy Constructor).
    * \param o object to be copied
    */
-  Ipv6StaticRoutingHelper (const Ipv6StaticRoutingHelper &o);
+  Ipv6StaticRoutingHelper (const Ipv6StaticRoutingHelper& o);
 
   // Delete assignment operator to avoid misuse
-  Ipv6StaticRoutingHelper &operator= (const Ipv6StaticRoutingHelper &) = delete;
+  Ipv6StaticRoutingHelper& operator= (const Ipv6StaticRoutingHelper&) = delete;
 
   /**
    * \returns pointer to clone of this Ipv6StaticRoutingHelper
@@ -91,8 +91,11 @@ public:
    * \param input Input NetDevice.
    * \param output Output NetDevices.
    */
-  void AddMulticastRoute (Ptr<Node> n, Ipv6Address source, Ipv6Address group,
-                          Ptr<NetDevice> input, NetDeviceContainer output);
+  void AddMulticastRoute (Ptr<Node> n,
+                          Ipv6Address source,
+                          Ipv6Address group,
+                          Ptr<NetDevice> input,
+                          NetDeviceContainer output);
 
   /**
    * \brief Add a multicast route to a node and device using a name string
@@ -105,8 +108,11 @@ public:
    * \param input Input NetDevice.
    * \param output Output NetDevices.
    */
-  void AddMulticastRoute (std::string n, Ipv6Address source, Ipv6Address group,
-                          Ptr<NetDevice> input, NetDeviceContainer output);
+  void AddMulticastRoute (std::string n,
+                          Ipv6Address source,
+                          Ipv6Address group,
+                          Ptr<NetDevice> input,
+                          NetDeviceContainer output);
 
   /**
    * \brief Add a multicast route to a node and device using a Ptr<Node> and a
@@ -118,8 +124,11 @@ public:
    * \param inputName Input NetDevice.
    * \param output Output NetDevices.
    */
-  void AddMulticastRoute (Ptr<Node> n, Ipv6Address source, Ipv6Address group,
-                          std::string inputName, NetDeviceContainer output);
+  void AddMulticastRoute (Ptr<Node> n,
+                          Ipv6Address source,
+                          Ipv6Address group,
+                          std::string inputName,
+                          NetDeviceContainer output);
 
   /**
    * \brief Add a multicast route to a node and device using name strings
@@ -132,8 +141,11 @@ public:
    * \param inputName Input NetDevice.
    * \param output Output NetDevices.
    */
-  void AddMulticastRoute (std::string nName, Ipv6Address source, Ipv6Address group,
-                          std::string inputName, NetDeviceContainer output);
+  void AddMulticastRoute (std::string nName,
+                          Ipv6Address source,
+                          Ipv6Address group,
+                          std::string inputName,
+                          NetDeviceContainer output);
 
 #if 0
   /**
@@ -147,7 +159,6 @@ public:
 #endif
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPV6_STATIC_ROUTING_HELPER_H */
-

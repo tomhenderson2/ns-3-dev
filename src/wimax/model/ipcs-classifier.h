@@ -22,13 +22,16 @@
 #ifndef IPCS_CLASSIFIER_H
 #define IPCS_CLASSIFIER_H
 
+#include "ss-service-flow-manager.h"
+
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+
 #include <stdint.h>
 #include <vector>
-#include "ss-service-flow-manager.h"
-#include "ns3/ptr.h"
-#include "ns3/packet.h"
 
-namespace ns3 {
+namespace ns3
+{
 class SsServiceFlowManager;
 
 /**
@@ -53,8 +56,9 @@ public:
    * \param dir The direction on which the packet should be sent (UP or DOWN)
    * \return The service flow that should be used to send this packet
    */
-  ServiceFlow * Classify (Ptr<const Packet> packet, Ptr<ServiceFlowManager> sfm, ServiceFlow::Direction dir);
+  ServiceFlow*
+  Classify (Ptr<const Packet> packet, Ptr<ServiceFlowManager> sfm, ServiceFlow::Direction dir);
 };
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPCS_CLASSIFIER_H */

@@ -18,23 +18,23 @@
  * Author: Andrea Sacco <andrea.sacco85@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/simple-device-energy-model.h"
-#include "ns3/uan-net-device.h"
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "ns3/node.h"
-#include "ns3/uan-helper.h"
-#include "ns3/basic-energy-source-helper.h"
 #include "ns3/acoustic-modem-energy-model-helper.h"
 #include "ns3/acoustic-modem-energy-model.h"
+#include "ns3/basic-energy-source-helper.h"
 #include "ns3/constant-position-mobility-model.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/simple-device-energy-model.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
 #include "ns3/uan-channel.h"
-#include "ns3/uan-noise-model-default.h"
-#include "ns3/uan-prop-model-ideal.h"
 #include "ns3/uan-header-common.h"
+#include "ns3/uan-helper.h"
+#include "ns3/uan-net-device.h"
+#include "ns3/uan-noise-model-default.h"
 #include "ns3/uan-phy.h"
+#include "ns3/uan-prop-model-ideal.h"
 
 using namespace ns3;
 
@@ -44,7 +44,6 @@ NS_LOG_COMPONENT_DEFINE ("UanEnergyModelTestSuite");
  * \ingroup uan
  * \defgroup uan-test uan module tests
  */
-
 
 /**
  * \ingroup uan-test
@@ -66,7 +65,7 @@ public:
    * \param sender the address of the sender
    * \returns true if successful
    */
-  bool RxPacket (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address &sender);
+  bool RxPacket (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address& sender);
   /**
    * Send one packet function
    * \param node the node to send to
@@ -75,21 +74,22 @@ public:
 
   void DoRun (void);
 
-  double m_simTime; ///< simulation time
-  uint32_t m_bytesRx; ///< bytes received
-  uint32_t m_sentPackets; ///< number of sent packets
-  uint32_t m_packetSize; ///< packet size
-  Ptr<Node> m_node; ///< node
-  Ptr<Node> m_gateway; ///< the gateway
+  double m_simTime;  ///< simulation time
+  uint32_t m_bytesRx;  ///< bytes received
+  uint32_t m_sentPackets;  ///< number of sent packets
+  uint32_t m_packetSize;  ///< packet size
+  Ptr<Node> m_node;  ///< node
+  Ptr<Node> m_gateway;  ///< the gateway
 };
 
 AcousticModemEnergyTestCase::AcousticModemEnergyTestCase ()
-  : TestCase ("Acoustic Modem energy model test case"),
-    m_simTime (25),
-    m_bytesRx (0),
-    m_sentPackets (0),
-    m_packetSize (17)
-{}
+    : TestCase ("Acoustic Modem energy model test case"),
+      m_simTime (25),
+      m_bytesRx (0),
+      m_sentPackets (0),
+      m_packetSize (17)
+{
+}
 
 AcousticModemEnergyTestCase::~AcousticModemEnergyTestCase ()
 {
@@ -108,16 +108,14 @@ AcousticModemEnergyTestCase::SendOnePacket (Ptr<Node> node)
   // increase the sent packets number
   ++m_sentPackets;
 
-  Simulator::Schedule (Seconds (10),
-                       &AcousticModemEnergyTestCase::SendOnePacket,
-                       this,
-                       node);
+  Simulator::Schedule (Seconds (10), &AcousticModemEnergyTestCase::SendOnePacket, this, node);
 }
 
 bool
-AcousticModemEnergyTestCase::RxPacket (Ptr<NetDevice> dev, Ptr<const Packet> pkt,
+AcousticModemEnergyTestCase::RxPacket (Ptr<NetDevice> dev,
+                                       Ptr<const Packet> pkt,
                                        [[maybe_unused]] uint16_t mode,
-                                       [[maybe_unused]] const Address &sender)
+                                       [[maybe_unused]] const Address& sender)
 {
   // increase the total bytes received
   m_bytesRx += pkt->GetSize ();
@@ -144,7 +142,7 @@ AcousticModemEnergyTestCase::DoRun ()
   // compute a packet (header + payload) duration
   uint32_t datarate = devNode->GetPhy ()->GetMode (0).GetDataRateBps ();
   UanHeaderCommon hd;
-  double packetDuration = (m_packetSize + hd.GetSerializedSize ()) * 8.0 / (double) datarate;
+  double packetDuration = (m_packetSize + hd.GetSerializedSize ()) * 8.0 / (double)datarate;
 
   // energy source
   BasicEnergySourceHelper eh;
@@ -153,18 +151,16 @@ AcousticModemEnergyTestCase::DoRun ()
 
   // mobility model
   Ptr<ConstantPositionMobilityModel> mobility = CreateObject<ConstantPositionMobilityModel> ();
-  mobility->SetPosition (Vector (0,0,-500));
+  mobility->SetPosition (Vector (0, 0, -500));
   m_node->AggregateObject (mobility);
 
   // micro modem energy model
   AcousticModemEnergyModelHelper modemHelper;
   Ptr<EnergySource> source = m_node->GetObject<EnergySourceContainer> ()->Get (0);
-  DeviceEnergyModelContainer cont = modemHelper.Install (devNode,source);
+  DeviceEnergyModelContainer cont = modemHelper.Install (devNode, source);
 
   // Schedule a packet every 10 seconds
-  Simulator::ScheduleNow (&AcousticModemEnergyTestCase::SendOnePacket,
-                          this,
-                          m_node);
+  Simulator::ScheduleNow (&AcousticModemEnergyTestCase::SendOnePacket, this, m_node);
 
   // create a gateway node
   m_gateway = CreateObject<Node> ();
@@ -178,7 +174,7 @@ AcousticModemEnergyTestCase::DoRun ()
 
   // mobility model
   Ptr<ConstantPositionMobilityModel> mobility2 = CreateObject<ConstantPositionMobilityModel> ();
-  mobility2->SetPosition (Vector (0,0,0));
+  mobility2->SetPosition (Vector (0, 0, 0));
   m_gateway->AggregateObject (mobility2);
 
   // micro modem energy model
@@ -187,8 +183,7 @@ AcousticModemEnergyTestCase::DoRun ()
 
   // set the receive callback
   Ptr<NetDevice> dev = m_gateway->GetDevice (0);
-  dev->SetReceiveCallback (MakeCallback (&AcousticModemEnergyTestCase::RxPacket,
-                                         this));
+  dev->SetReceiveCallback (MakeCallback (&AcousticModemEnergyTestCase::RxPacket, this));
 
   // run the simulation
   Simulator::Stop (Seconds (m_simTime));
@@ -197,19 +192,21 @@ AcousticModemEnergyTestCase::DoRun ()
   uint32_t receivedPackets = m_bytesRx / m_packetSize;
   Ptr<EnergySource> src1 = m_gateway->GetObject<EnergySourceContainer> ()->Get (0);
   double consumed1 = src1->GetInitialEnergy () - src1->GetRemainingEnergy ();
-  double computed1 = cont2.Get (0)->GetObject<AcousticModemEnergyModel> ()->GetRxPowerW () * packetDuration * receivedPackets +
-    cont2.Get (0)->GetObject<AcousticModemEnergyModel> ()->GetIdlePowerW () * (m_simTime - packetDuration * receivedPackets);
+  double computed1 = cont2.Get (0)->GetObject<AcousticModemEnergyModel> ()->GetRxPowerW ()
+                         * packetDuration * receivedPackets
+                     + cont2.Get (0)->GetObject<AcousticModemEnergyModel> ()->GetIdlePowerW ()
+                           * (m_simTime - packetDuration * receivedPackets);
 
-  NS_TEST_ASSERT_MSG_EQ_TOL (consumed1, computed1, 1.0e-5,
-                             "Incorrect gateway consumed energy!");
+  NS_TEST_ASSERT_MSG_EQ_TOL (consumed1, computed1, 1.0e-5, "Incorrect gateway consumed energy!");
 
   Ptr<EnergySource> src2 = m_node->GetObject<EnergySourceContainer> ()->Get (0);
   double consumed2 = src2->GetInitialEnergy () - src2->GetRemainingEnergy ();
-  double computed2 = cont.Get (0)->GetObject<AcousticModemEnergyModel> ()->GetTxPowerW () * packetDuration * m_sentPackets +
-    cont.Get (0)->GetObject<AcousticModemEnergyModel> ()->GetIdlePowerW () * (m_simTime - packetDuration * m_sentPackets);
+  double computed2 = cont.Get (0)->GetObject<AcousticModemEnergyModel> ()->GetTxPowerW ()
+                         * packetDuration * m_sentPackets
+                     + cont.Get (0)->GetObject<AcousticModemEnergyModel> ()->GetIdlePowerW ()
+                           * (m_simTime - packetDuration * m_sentPackets);
 
-  NS_TEST_ASSERT_MSG_EQ_TOL (consumed2, computed2, 1.0e-5,
-                             "Incorrect node consumed energy!");
+  NS_TEST_ASSERT_MSG_EQ_TOL (consumed2, computed2, 1.0e-5, "Incorrect node consumed energy!");
 
   Simulator::Destroy ();
 }
@@ -236,18 +233,19 @@ public:
 
   void DoRun (void);
 
-  double m_simTime; ///< Simulation time
-  uint32_t m_callbackCount; ///< callback count
-  uint32_t m_packetSize; ///< packet size
-  Ptr<Node> m_node; ///< the node
+  double m_simTime;  ///< Simulation time
+  uint32_t m_callbackCount;  ///< callback count
+  uint32_t m_packetSize;  ///< packet size
+  Ptr<Node> m_node;  ///< the node
 };
 
 AcousticModemEnergyDepletionTestCase::AcousticModemEnergyDepletionTestCase ()
-  : TestCase ("Acoustic Modem energy depletion test case"),
-    m_simTime (25),
-    m_callbackCount (0),
-    m_packetSize (17)
-{}
+    : TestCase ("Acoustic Modem energy depletion test case"),
+      m_simTime (25),
+      m_callbackCount (0),
+      m_packetSize (17)
+{
+}
 
 AcousticModemEnergyDepletionTestCase::~AcousticModemEnergyDepletionTestCase ()
 {
@@ -270,10 +268,8 @@ AcousticModemEnergyDepletionTestCase::SendOnePacket (Ptr<Node> node)
   Ptr<UanNetDevice> dev = node->GetDevice (0)->GetObject<UanNetDevice> ();
   dev->Send (pkt, dev->GetBroadcast (), 0);
 
-  Simulator::Schedule (Seconds (10),
-                       &AcousticModemEnergyDepletionTestCase::SendOnePacket,
-                       this,
-                       node);
+  Simulator::Schedule (
+      Seconds (10), &AcousticModemEnergyDepletionTestCase::SendOnePacket, this, node);
 }
 
 void
@@ -299,22 +295,20 @@ AcousticModemEnergyDepletionTestCase::DoRun (void)
 
   // mobility model
   Ptr<ConstantPositionMobilityModel> mobility = CreateObject<ConstantPositionMobilityModel> ();
-  mobility->SetPosition (Vector (0,0,0));
+  mobility->SetPosition (Vector (0, 0, 0));
   m_node->AggregateObject (mobility);
 
   // micro modem energy model
   AcousticModemEnergyModelHelper modemHelper;
   Ptr<EnergySource> source = m_node->GetObject<EnergySourceContainer> ()->Get (0);
   // set the depletion callback
-  AcousticModemEnergyModel::AcousticModemEnergyDepletionCallback callback =
-    MakeCallback (&AcousticModemEnergyDepletionTestCase::DepletionHandler, this);
+  AcousticModemEnergyModel::AcousticModemEnergyDepletionCallback callback
+      = MakeCallback (&AcousticModemEnergyDepletionTestCase::DepletionHandler, this);
   modemHelper.SetDepletionCallback (callback);
-  DeviceEnergyModelContainer cont = modemHelper.Install (devNode,source);
+  DeviceEnergyModelContainer cont = modemHelper.Install (devNode, source);
 
   // try to send a packet
-  Simulator::ScheduleNow (&AcousticModemEnergyDepletionTestCase::SendOnePacket,
-                          this,
-                          m_node);
+  Simulator::ScheduleNow (&AcousticModemEnergyDepletionTestCase::SendOnePacket, this, m_node);
 
   Simulator::Stop (Seconds (m_simTime));
   Simulator::Run ();
@@ -339,7 +333,7 @@ public:
 };
 
 UanEnergyModelTestSuite::UanEnergyModelTestSuite ()
-  : TestSuite ("uan-energy-model", UNIT)
+    : TestSuite ("uan-energy-model", UNIT)
 {
   AddTestCase (new AcousticModemEnergyTestCase, TestCase::QUICK);
   AddTestCase (new AcousticModemEnergyDepletionTestCase, TestCase::QUICK);

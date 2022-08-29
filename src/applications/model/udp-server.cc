@@ -19,58 +19,62 @@
  *                      <amine.ismail@udcast.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/nstime.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/inet6-socket-address.h"
-#include "ns3/socket.h"
-#include "ns3/simulator.h"
-#include "ns3/socket-factory.h"
-#include "ns3/packet.h"
-#include "ns3/uinteger.h"
-#include "packet-loss-counter.h"
-
-#include "seq-ts-header.h"
 #include "udp-server.h"
 
-namespace ns3 {
+#include "packet-loss-counter.h"
+#include "seq-ts-header.h"
+
+#include "ns3/inet-socket-address.h"
+#include "ns3/inet6-socket-address.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/log.h"
+#include "ns3/nstime.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("UdpServer");
 
 NS_OBJECT_ENSURE_REGISTERED (UdpServer);
 
-
 TypeId
 UdpServer::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UdpServer")
-    .SetParent<Application> ()
-    .SetGroupName ("Applications")
-    .AddConstructor<UdpServer> ()
-    .AddAttribute ("Port",
-                   "Port on which we listen for incoming packets.",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&UdpServer::m_port),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("PacketWindowSize",
-                   "The size of the window used to compute the packet loss. This value should be a multiple of 8.",
-                   UintegerValue (32),
-                   MakeUintegerAccessor (&UdpServer::GetPacketWindowSize,
-                                         &UdpServer::SetPacketWindowSize),
-                   MakeUintegerChecker<uint16_t> (8,256))
-    .AddTraceSource ("Rx", "A packet has been received",
-                     MakeTraceSourceAccessor (&UdpServer::m_rxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("RxWithAddresses", "A packet has been received",
-                     MakeTraceSourceAccessor (&UdpServer::m_rxTraceWithAddresses),
-                     "ns3::Packet::TwoAddressTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::UdpServer")
+            .SetParent<Application> ()
+            .SetGroupName ("Applications")
+            .AddConstructor<UdpServer> ()
+            .AddAttribute ("Port",
+                           "Port on which we listen for incoming packets.",
+                           UintegerValue (100),
+                           MakeUintegerAccessor (&UdpServer::m_port),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("PacketWindowSize",
+                           "The size of the window used to compute the packet loss. This value "
+                           "should be a multiple of 8.",
+                           UintegerValue (32),
+                           MakeUintegerAccessor (&UdpServer::GetPacketWindowSize,
+                                                 &UdpServer::SetPacketWindowSize),
+                           MakeUintegerChecker<uint16_t> (8, 256))
+            .AddTraceSource ("Rx",
+                             "A packet has been received",
+                             MakeTraceSourceAccessor (&UdpServer::m_rxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("RxWithAddresses",
+                             "A packet has been received",
+                             MakeTraceSourceAccessor (&UdpServer::m_rxTraceWithAddresses),
+                             "ns3::Packet::TwoAddressTracedCallback");
   return tid;
 }
 
 UdpServer::UdpServer ()
-  : m_lossCounter (0)
+    : m_lossCounter (0)
 {
   NS_LOG_FUNCTION (this);
   m_received = 0;
@@ -125,8 +129,7 @@ UdpServer::StartApplication (void)
     {
       TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
       m_socket = Socket::CreateSocket (GetNode (), tid);
-      InetSocketAddress local = InetSocketAddress (Ipv4Address::GetAny (),
-                                                   m_port);
+      InetSocketAddress local = InetSocketAddress (Ipv4Address::GetAny (), m_port);
       if (m_socket->Bind (local) == -1)
         {
           NS_FATAL_ERROR ("Failed to bind socket");
@@ -139,8 +142,7 @@ UdpServer::StartApplication (void)
     {
       TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
       m_socket6 = Socket::CreateSocket (GetNode (), tid);
-      Inet6SocketAddress local = Inet6SocketAddress (Ipv6Address::GetAny (),
-                                                     m_port);
+      Inet6SocketAddress local = Inet6SocketAddress (Ipv6Address::GetAny (), m_port);
       if (m_socket6->Bind (local) == -1)
         {
           NS_FATAL_ERROR ("Failed to bind socket");
@@ -148,7 +150,6 @@ UdpServer::StartApplication (void)
     }
 
   m_socket6->SetRecvCallback (MakeCallback (&UdpServer::HandleRead, this));
-
 }
 
 void
@@ -158,7 +159,7 @@ UdpServer::StopApplication ()
 
   if (m_socket)
     {
-      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
     }
 }
 
@@ -182,23 +183,21 @@ UdpServer::HandleRead (Ptr<Socket> socket)
           uint32_t currentSequenceNumber = seqTs.GetSeq ();
           if (InetSocketAddress::IsMatchingType (from))
             {
-              NS_LOG_INFO ("TraceDelay: RX " << receivedSize <<
-                           " bytes from " << InetSocketAddress::ConvertFrom (from).GetIpv4 () <<
-                           " Sequence Number: " << currentSequenceNumber <<
-                           " Uid: " << packet->GetUid () <<
-                           " TXtime: " << seqTs.GetTs () <<
-                           " RXtime: " << Simulator::Now () <<
-                           " Delay: " << Simulator::Now () - seqTs.GetTs ());
+              NS_LOG_INFO ("TraceDelay: RX " << receivedSize << " bytes from "
+                                             << InetSocketAddress::ConvertFrom (from).GetIpv4 ()
+                                             << " Sequence Number: " << currentSequenceNumber
+                                             << " Uid: " << packet->GetUid () << " TXtime: "
+                                             << seqTs.GetTs () << " RXtime: " << Simulator::Now ()
+                                             << " Delay: " << Simulator::Now () - seqTs.GetTs ());
             }
           else if (Inet6SocketAddress::IsMatchingType (from))
             {
-              NS_LOG_INFO ("TraceDelay: RX " << receivedSize <<
-                           " bytes from " << Inet6SocketAddress::ConvertFrom (from).GetIpv6 () <<
-                           " Sequence Number: " << currentSequenceNumber <<
-                           " Uid: " << packet->GetUid () <<
-                           " TXtime: " << seqTs.GetTs () <<
-                           " RXtime: " << Simulator::Now () <<
-                           " Delay: " << Simulator::Now () - seqTs.GetTs ());
+              NS_LOG_INFO ("TraceDelay: RX " << receivedSize << " bytes from "
+                                             << Inet6SocketAddress::ConvertFrom (from).GetIpv6 ()
+                                             << " Sequence Number: " << currentSequenceNumber
+                                             << " Uid: " << packet->GetUid () << " TXtime: "
+                                             << seqTs.GetTs () << " RXtime: " << Simulator::Now ()
+                                             << " Delay: " << Simulator::Now () - seqTs.GetTs ());
             }
 
           m_lossCounter.NotifyReceived (currentSequenceNumber);
@@ -207,4 +206,4 @@ UdpServer::HandleRead (Ptr<Socket> socket)
     }
 }
 
-} // Namespace ns3
+}  // Namespace ns3

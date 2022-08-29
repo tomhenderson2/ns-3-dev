@@ -19,14 +19,15 @@
 #ifndef CHANNEL_LIST_H
 #define CHANNEL_LIST_H
 
-#include <vector>
 #include "ns3/ptr.h"
 
-namespace ns3 {
+#include <vector>
+
+namespace ns3
+{
 
 class Channel;
 class CallbackBase;
-
 
 /**
  * \ingroup network
@@ -39,7 +40,7 @@ class ChannelList
 {
 public:
   /// Channel container iterator
-  typedef std::vector< Ptr<Channel> >::const_iterator Iterator;
+  typedef std::vector<Ptr<Channel>>::const_iterator Iterator;
 
   /**
    * \param channel channel to add
@@ -70,6 +71,6 @@ public:
   static uint32_t GetNChannels (void);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* CHANNEL_LIST_H */

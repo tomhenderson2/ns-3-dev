@@ -19,20 +19,23 @@
  */
 
 #include "bs-uplink-scheduler-simple.h"
-#include "bs-net-device.h"
-#include "ns3/simulator.h"
-#include "cid.h"
-#include "burst-profile-manager.h"
-#include "ss-manager.h"
-#include "ns3/log.h"
-#include "ns3/uinteger.h"
-#include "ss-record.h"
-#include "service-flow.h"
-#include "service-flow-record.h"
-#include "bs-link-manager.h"
-#include "bandwidth-manager.h"
 
-namespace ns3 {
+#include "bandwidth-manager.h"
+#include "bs-link-manager.h"
+#include "bs-net-device.h"
+#include "burst-profile-manager.h"
+#include "cid.h"
+#include "service-flow-record.h"
+#include "service-flow.h"
+#include "ss-manager.h"
+#include "ss-record.h"
+
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("UplinkSchedulerSimple");
 
@@ -68,16 +71,16 @@ UplinkSchedulerSimple::~UplinkSchedulerSimple (void)
 
 void
 UplinkSchedulerSimple::InitOnce ()
-{}
+{
+}
 
 TypeId
 UplinkSchedulerSimple::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UplinkSchedulerSimple")
-    .SetParent<UplinkScheduler> ()
-    .SetGroupName ("Wimax")
-    .AddConstructor<UplinkSchedulerSimple> ()
-  ;
+                          .SetParent<UplinkScheduler> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<UplinkSchedulerSimple> ();
   return tid;
 }
 
@@ -88,10 +91,10 @@ UplinkSchedulerSimple::GetUplinkAllocations (void) const
 }
 
 void
-UplinkSchedulerSimple::GetChannelDescriptorsToUpdate (bool &updateDcd,
-                                                      bool &updateUcd,
-                                                      bool &sendDcd,
-                                                      bool &sendUcd)
+UplinkSchedulerSimple::GetChannelDescriptorsToUpdate (bool& updateDcd,
+                                                      bool& updateUcd,
+                                                      bool& sendDcd,
+                                                      bool& sendUcd)
 {
   /*DCD and UCD shall actually be updated when channel or burst profile definitions
    change. burst profiles are updated based on number of SSs, network conditions and etc.
@@ -153,10 +156,10 @@ UplinkSchedulerSimple::CalculateAllocationStartTime (void)
 }
 
 void
-UplinkSchedulerSimple::AddUplinkAllocation (OfdmUlMapIe &ulMapIe,
-                                            const uint32_t &allocationSize,
-                                            uint32_t &symbolsToAllocation,
-                                            uint32_t &availableSymbols)
+UplinkSchedulerSimple::AddUplinkAllocation (OfdmUlMapIe& ulMapIe,
+                                            const uint32_t& allocationSize,
+                                            uint32_t& symbolsToAllocation,
+                                            uint32_t& availableSymbols)
 {
   ulMapIe.SetDuration (allocationSize);
   ulMapIe.SetStartTime (symbolsToAllocation);
@@ -174,15 +177,16 @@ UplinkSchedulerSimple::Schedule (void)
   bool allocationForDsa = false;
 
   uint32_t symbolsToAllocation = 0;
-  uint32_t allocationSize = 0; // size in symbols
+  uint32_t allocationSize = 0;  // size in symbols
   uint32_t availableSymbols = GetBs ()->GetNrUlSymbols ();
 
   AllocateInitialRangingInterval (symbolsToAllocation, availableSymbols);
 
-  std::vector<SSRecord*> *ssRecords = GetBs ()->GetSSManager ()->GetSSRecords ();
-  for (std::vector<SSRecord*>::iterator iter = ssRecords->begin (); iter != ssRecords->end (); ++iter)
+  std::vector<SSRecord*>* ssRecords = GetBs ()->GetSSManager ()->GetSSRecords ();
+  for (std::vector<SSRecord*>::iterator iter = ssRecords->begin (); iter != ssRecords->end ();
+       ++iter)
     {
-      SSRecord *ssRecord = *iter;
+      SSRecord* ssRecord = *iter;
 
       if (ssRecord->GetIsBroadcastSS ())
         {
@@ -192,9 +196,9 @@ UplinkSchedulerSimple::Schedule (void)
       OfdmUlMapIe ulMapIe;
       ulMapIe.SetCid (cid);
 
-      if (ssRecord->GetPollForRanging () && ssRecord->GetRangingStatus () == WimaxNetDevice::RANGING_STATUS_CONTINUE)
+      if (ssRecord->GetPollForRanging ()
+          && ssRecord->GetRangingStatus () == WimaxNetDevice::RANGING_STATUS_CONTINUE)
         {
-
           // SS's ranging is not yet complete
           // allocating invited initial ranging interval
           ulMapIe.SetUiuc (OfdmUlBurstProfile::UIUC_INITIAL_RANGING);
@@ -207,7 +211,6 @@ UplinkSchedulerSimple::Schedule (void)
             }
           else
             {
-
               break;
             }
         }
@@ -216,23 +219,24 @@ UplinkSchedulerSimple::Schedule (void)
           WimaxPhy::ModulationType modulationType = ssRecord->GetModulationType ();
 
           // need to update because modulation/FEC to UIUC mapping may vary over time
-          ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (modulationType,
-                                                                                 WimaxNetDevice::DIRECTION_UPLINK));
+          ulMapIe.SetUiuc (GetBs ()->GetBurstProfileManager ()->GetBurstProfile (
+              modulationType, WimaxNetDevice::DIRECTION_UPLINK));
 
           // establish service flows for SS
           if (ssRecord->GetRangingStatus () == WimaxNetDevice::RANGING_STATUS_SUCCESS
               && !ssRecord->GetAreServiceFlowsAllocated ())
             {
-
-              // allocating grant (with arbitrary size) to allow SS to send DSA messages DSA-REQ and DSA-ACK
-              // only one DSA allocation per frame
+              // allocating grant (with arbitrary size) to allow SS to send DSA messages DSA-REQ and
+              // DSA-ACK only one DSA allocation per frame
               if (!allocationForDsa)
                 {
-                  allocationSize = GetBs ()->GetPhy ()->GetNrSymbols (sizeof(DsaReq), modulationType);
+                  allocationSize
+                      = GetBs ()->GetPhy ()->GetNrSymbols (sizeof (DsaReq), modulationType);
 
                   if (availableSymbols >= allocationSize)
                     {
-                      AddUplinkAllocation (ulMapIe, allocationSize, symbolsToAllocation, availableSymbols);
+                      AddUplinkAllocation (
+                          ulMapIe, allocationSize, symbolsToAllocation, availableSymbols);
                       allocationForDsa = true;
                     }
                   else
@@ -245,8 +249,9 @@ UplinkSchedulerSimple::Schedule (void)
             {
               // all service flows associated to SS are established now
 
-              /*allocating grants for data transmission for UGS flows (Data Grant Burst Type IEs, 6.3.7.4.3.3)
-               (grant has been referred by different names e.g. transmission opportunity, slot, uplink allocation, etc)*/
+              /*allocating grants for data transmission for UGS flows (Data Grant Burst Type
+               IEs, 6.3.7.4.3.3) (grant has been referred by different names e.g. transmission
+               opportunity, slot, uplink allocation, etc)*/
               ServiceUnsolicitedGrants (ssRecord,
                                         ServiceFlow::SF_TYPE_UGS,
                                         ulMapIe,
@@ -332,31 +337,35 @@ UplinkSchedulerSimple::Schedule (void)
 }
 
 void
-UplinkSchedulerSimple::ServiceUnsolicitedGrants (const SSRecord *ssRecord,
+UplinkSchedulerSimple::ServiceUnsolicitedGrants (const SSRecord* ssRecord,
                                                  enum ServiceFlow::SchedulingType schedulingType,
-                                                 OfdmUlMapIe &ulMapIe,
+                                                 OfdmUlMapIe& ulMapIe,
                                                  const WimaxPhy::ModulationType modulationType,
-                                                 uint32_t &symbolsToAllocation,
-                                                 uint32_t &availableSymbols)
+                                                 uint32_t& symbolsToAllocation,
+                                                 uint32_t& availableSymbols)
 {
-  uint32_t allocationSize = 0; // size in symbols
-  uint8_t uiuc = ulMapIe.GetUiuc (); // SS's burst profile
+  uint32_t allocationSize = 0;  // size in symbols
+  uint8_t uiuc = ulMapIe.GetUiuc ();  // SS's burst profile
   std::vector<ServiceFlow*> serviceFlows = ssRecord->GetServiceFlows (schedulingType);
 
-  for (std::vector<ServiceFlow*>::iterator iter = serviceFlows.begin (); iter != serviceFlows.end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = serviceFlows.begin ();
+       iter != serviceFlows.end ();
+       ++iter)
     {
-      ServiceFlow *serviceFlow = *iter;
+      ServiceFlow* serviceFlow = *iter;
 
-      /* in case of rtPS, nrtPS and BE, allocating unicast polls for bandwidth requests (Request IEs, 6.3.7.4.3.1).
-       in case of UGS, allocating grants for data transmission (Data Grant Burst Type IEs, 6.3.7.4.3.3) (grant has
-       been referred in this code by different names e.g. transmission opportunity, slot, allocation, etc) */
+      /* in case of rtPS, nrtPS and BE, allocating unicast polls for bandwidth requests (Request
+       IEs, 6.3.7.4.3.1). in case of UGS, allocating grants for data transmission (Data Grant Burst
+       Type IEs, 6.3.7.4.3.3) (grant has been referred in this code by different names e.g.
+       transmission opportunity, slot, allocation, etc) */
 
-      allocationSize = GetBs ()->GetBandwidthManager ()->CalculateAllocationSize (ssRecord, serviceFlow);
+      allocationSize
+          = GetBs ()->GetBandwidthManager ()->CalculateAllocationSize (ssRecord, serviceFlow);
       // verifying that minimum reserved traffic rate of nrtPS flow is maintained
       if (serviceFlow->GetSchedulingType () == ServiceFlow::SF_TYPE_NRTPS)
         {
           Time currentTime = Simulator::Now ();
-          ServiceFlowRecord *record = serviceFlow->GetRecord ();
+          ServiceFlowRecord* record = serviceFlow->GetRecord ();
           if (currentTime - record->GetGrantTimeStamp () > Seconds (1))
             {
               uint32_t bps = (record->GetBwSinceLastExpiry () * 8);
@@ -384,7 +393,8 @@ UplinkSchedulerSimple::ServiceUnsolicitedGrants (const SSRecord *ssRecord,
           ulMapIe.SetStartTime (symbolsToAllocation);
           if (serviceFlow->GetSchedulingType () != ServiceFlow::SF_TYPE_UGS)
             {
-              // special burst profile with most robust modulation type is used for unicast polls (Request IEs)
+              // special burst profile with most robust modulation type is used for unicast polls
+              // (Request IEs)
               ulMapIe.SetUiuc (OfdmUlBurstProfile::UIUC_REQ_REGION_FULL);
             }
         }
@@ -393,7 +403,8 @@ UplinkSchedulerSimple::ServiceUnsolicitedGrants (const SSRecord *ssRecord,
           continue;
         }
 
-      NS_LOG_DEBUG (", CID: " << serviceFlow->GetConnection ()->GetCid () << ", SFID: " << serviceFlow->GetSfid ());
+      NS_LOG_DEBUG (", CID: " << serviceFlow->GetConnection ()->GetCid ()
+                              << ", SFID: " << serviceFlow->GetSfid ());
 
       AddUplinkAllocation (ulMapIe, allocationSize, symbolsToAllocation, availableSymbols);
       ulMapIe.SetUiuc (uiuc);
@@ -401,16 +412,18 @@ UplinkSchedulerSimple::ServiceUnsolicitedGrants (const SSRecord *ssRecord,
 }
 
 void
-UplinkSchedulerSimple::ServiceBandwidthRequests (const SSRecord *ssRecord,
+UplinkSchedulerSimple::ServiceBandwidthRequests (const SSRecord* ssRecord,
                                                  enum ServiceFlow::SchedulingType schedulingType,
-                                                 OfdmUlMapIe &ulMapIe,
+                                                 OfdmUlMapIe& ulMapIe,
                                                  const WimaxPhy::ModulationType modulationType,
-                                                 uint32_t &symbolsToAllocation,
-                                                 uint32_t &availableSymbols)
+                                                 uint32_t& symbolsToAllocation,
+                                                 uint32_t& availableSymbols)
 {
   std::vector<ServiceFlow*> serviceFlows = ssRecord->GetServiceFlows (schedulingType);
 
-  for (std::vector<ServiceFlow*>::iterator iter = serviceFlows.begin (); iter != serviceFlows.end (); ++iter)
+  for (std::vector<ServiceFlow*>::iterator iter = serviceFlows.begin ();
+       iter != serviceFlows.end ();
+       ++iter)
     {
       if (!ServiceBandwidthRequests (*iter,
                                      schedulingType,
@@ -425,18 +438,18 @@ UplinkSchedulerSimple::ServiceBandwidthRequests (const SSRecord *ssRecord,
 }
 
 bool
-UplinkSchedulerSimple::ServiceBandwidthRequests (ServiceFlow *serviceFlow,
+UplinkSchedulerSimple::ServiceBandwidthRequests (ServiceFlow* serviceFlow,
                                                  enum ServiceFlow::SchedulingType schedulingType,
-                                                 OfdmUlMapIe &ulMapIe,
+                                                 OfdmUlMapIe& ulMapIe,
                                                  const WimaxPhy::ModulationType modulationType,
-                                                 uint32_t &symbolsToAllocation,
-                                                 uint32_t &availableSymbols)
+                                                 uint32_t& symbolsToAllocation,
+                                                 uint32_t& availableSymbols)
 {
   uint32_t allocSizeBytes = 0;
   uint32_t allocSizeSymbols = 0;
   uint16_t sduSize = 0;
 
-  ServiceFlowRecord *record = serviceFlow->GetRecord ();
+  ServiceFlowRecord* record = serviceFlow->GetRecord ();
   sduSize = serviceFlow->GetSduSize ();
 
   uint32_t requiredBandwidth = record->GetRequestedBandwidth () - record->GetGrantedBandwidth ();
@@ -474,15 +487,19 @@ UplinkSchedulerSimple::ServiceBandwidthRequests (ServiceFlow *serviceFlow,
 }
 
 void
-UplinkSchedulerSimple::AllocateInitialRangingInterval (uint32_t &symbolsToAllocation, uint32_t &availableSymbols)
+UplinkSchedulerSimple::AllocateInitialRangingInterval (uint32_t& symbolsToAllocation,
+                                                       uint32_t& availableSymbols)
 {
-  Time ssUlStartTime = Seconds (CalculateAllocationStartTime () * GetBs ()->GetPsDuration ().GetSeconds ());
+  Time ssUlStartTime
+      = Seconds (CalculateAllocationStartTime () * GetBs ()->GetPsDuration ().GetSeconds ());
   SetNrIrOppsAllocated (GetBs ()->GetLinkManager ()->CalculateRangingOppsToAllocate ());
   uint32_t allocationSize = GetNrIrOppsAllocated () * GetBs ()->GetRangReqOppSize ();
   Time timeSinceLastIrInterval = Simulator::Now () - GetTimeStampIrInterval ();
 
-  // adding one frame because may be the time has not elapsed now but will elapse before the next frame is sent
-  if (timeSinceLastIrInterval + GetBs ()->GetPhy ()->GetFrameDuration () > GetBs ()->GetInitialRangingInterval ()
+  // adding one frame because may be the time has not elapsed now but will elapse before the next
+  // frame is sent
+  if (timeSinceLastIrInterval + GetBs ()->GetPhy ()->GetFrameDuration ()
+          > GetBs ()->GetInitialRangingInterval ()
       && availableSymbols >= allocationSize)
     {
       SetIsIrIntrvlAllocated (true);
@@ -491,15 +508,18 @@ UplinkSchedulerSimple::AllocateInitialRangingInterval (uint32_t &symbolsToAlloca
       ulMapIeIr.SetStartTime (symbolsToAllocation);
       ulMapIeIr.SetUiuc (OfdmUlBurstProfile::UIUC_INITIAL_RANGING);
 
-      NS_LOG_DEBUG ("BS uplink scheduler, initial ranging allocation, size: " << allocationSize << " symbols"
-                                                                              << ", modulation: BPSK 1/2");
+      NS_LOG_DEBUG ("BS uplink scheduler, initial ranging allocation, size: "
+                    << allocationSize << " symbols"
+                    << ", modulation: BPSK 1/2");
 
       // marking start and end of each TO, only for debugging
       for (uint8_t i = 0; i < GetNrIrOppsAllocated (); i++)
         {
-          GetBs ()->MarkRangingOppStart (ssUlStartTime + Seconds (symbolsToAllocation
-                                                                  * GetBs ()->GetSymbolDuration ().GetSeconds ()) + Seconds (i * GetBs ()->GetRangReqOppSize ()
-                                                                                                                             * GetBs ()->GetSymbolDuration ().GetSeconds ()));
+          GetBs ()->MarkRangingOppStart (
+              ssUlStartTime
+              + Seconds (symbolsToAllocation * GetBs ()->GetSymbolDuration ().GetSeconds ())
+              + Seconds (i * GetBs ()->GetRangReqOppSize ()
+                         * GetBs ()->GetSymbolDuration ().GetSeconds ()));
         }
 
       AddUplinkAllocation (ulMapIeIr, allocationSize, symbolsToAllocation, availableSymbols);
@@ -508,80 +528,81 @@ UplinkSchedulerSimple::AllocateInitialRangingInterval (uint32_t &symbolsToAlloca
 }
 
 void
-UplinkSchedulerSimple::SetupServiceFlow (SSRecord *ssRecord, ServiceFlow *serviceFlow)
+UplinkSchedulerSimple::SetupServiceFlow (SSRecord* ssRecord, ServiceFlow* serviceFlow)
 {
   uint8_t delayNrFrames = 1;
   uint32_t bitsPerSecond = serviceFlow->GetMinReservedTrafficRate ();
   WimaxPhy::ModulationType modulation;
-  uint32_t bytesPerFrame =
-    (uint32_t ((double)(bitsPerSecond) * GetBs ()->GetPhy ()->GetFrameDuration ().GetSeconds ())) / 8;
+  uint32_t bytesPerFrame
+      = (uint32_t ((double)(bitsPerSecond)*GetBs ()->GetPhy ()->GetFrameDuration ().GetSeconds ()))
+        / 8;
   uint32_t frameDurationMSec = GetBs ()->GetPhy ()->GetFrameDuration ().GetMilliSeconds ();
 
   switch (serviceFlow->GetSchedulingType ())
     {
-      case ServiceFlow::SF_TYPE_UGS:
-        {
-          if (serviceFlow->GetIsMulticast () == true)
-            {
-              modulation = serviceFlow->GetModulation ();
-            }
-          else
-            {
-              modulation = ssRecord->GetModulationType ();
-            }
-          uint32_t grantSize = GetBs ()->GetPhy ()->GetNrSymbols (bytesPerFrame, modulation);
-          serviceFlow->GetRecord ()->SetGrantSize (grantSize);
+    case ServiceFlow::SF_TYPE_UGS:
+      {
+        if (serviceFlow->GetIsMulticast () == true)
+          {
+            modulation = serviceFlow->GetModulation ();
+          }
+        else
+          {
+            modulation = ssRecord->GetModulationType ();
+          }
+        uint32_t grantSize = GetBs ()->GetPhy ()->GetNrSymbols (bytesPerFrame, modulation);
+        serviceFlow->GetRecord ()->SetGrantSize (grantSize);
 
-          uint32_t toleratedJitter = serviceFlow->GetToleratedJitter ();
+        uint32_t toleratedJitter = serviceFlow->GetToleratedJitter ();
 
-          if (toleratedJitter > frameDurationMSec)
-            {
-              delayNrFrames = (uint8_t)(toleratedJitter / frameDurationMSec);
-            }
+        if (toleratedJitter > frameDurationMSec)
+          {
+            delayNrFrames = (uint8_t)(toleratedJitter / frameDurationMSec);
+          }
 
-          uint16_t interval = delayNrFrames * frameDurationMSec;
-          serviceFlow->SetUnsolicitedGrantInterval (interval);
-        }
-        break;
-      case ServiceFlow::SF_TYPE_RTPS:
-        {
-          if (serviceFlow->GetSduSize () > bytesPerFrame)
-            {
-              delayNrFrames = (uint8_t)(serviceFlow->GetSduSize () / bytesPerFrame);
-            }
+        uint16_t interval = delayNrFrames * frameDurationMSec;
+        serviceFlow->SetUnsolicitedGrantInterval (interval);
+      }
+      break;
+    case ServiceFlow::SF_TYPE_RTPS:
+      {
+        if (serviceFlow->GetSduSize () > bytesPerFrame)
+          {
+            delayNrFrames = (uint8_t)(serviceFlow->GetSduSize () / bytesPerFrame);
+          }
 
-          uint16_t interval = delayNrFrames * frameDurationMSec;
-          serviceFlow->SetUnsolicitedPollingInterval (interval);
-        }
-        break;
-      case ServiceFlow::SF_TYPE_NRTPS:
-        {
-          // no real-time guarantees are given to NRTPS, serviced based on available bandwidth
-        }
-        break;
-      case ServiceFlow::SF_TYPE_BE:
-        {
-          // no real-time guarantees are given to BE, serviced based on available bandwidth
-        }
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid scheduling type");
+        uint16_t interval = delayNrFrames * frameDurationMSec;
+        serviceFlow->SetUnsolicitedPollingInterval (interval);
+      }
+      break;
+    case ServiceFlow::SF_TYPE_NRTPS:
+      {
+        // no real-time guarantees are given to NRTPS, serviced based on available bandwidth
+      }
+      break;
+    case ServiceFlow::SF_TYPE_BE:
+      {
+        // no real-time guarantees are given to BE, serviced based on available bandwidth
+      }
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid scheduling type");
     }
 }
 
 void
-UplinkSchedulerSimple::ProcessBandwidthRequest (const BandwidthRequestHeader &bwRequestHdr)
+UplinkSchedulerSimple::ProcessBandwidthRequest (const BandwidthRequestHeader& bwRequestHdr)
 {
   // virtual function on UplinkScheduler
   // this is not necessary on this implementation
 }
 
 void
-UplinkSchedulerSimple::OnSetRequestedBandwidth (ServiceFlowRecord *sfr)
+UplinkSchedulerSimple::OnSetRequestedBandwidth (ServiceFlowRecord* sfr)
 {
   // m_grantedBandwidth must be reset to zero
   uint32_t grantedBandwidth = 0;
   sfr->SetGrantedBandwidth (grantedBandwidth);
 }
 
-} // namespace ns3
+}  // namespace ns3

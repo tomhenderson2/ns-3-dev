@@ -20,7 +20,8 @@
 
 #include "ssid.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 Ssid::Ssid ()
 {
@@ -34,7 +35,7 @@ Ssid::Ssid ()
 Ssid::Ssid (std::string s)
 {
   NS_ASSERT (s.size () < 32);
-  const char *ssid = s.c_str ();
+  const char* ssid = s.c_str ();
   uint8_t len = 0;
   while (*ssid != 0 && len < 32)
     {
@@ -55,9 +56,7 @@ bool
 Ssid::IsEqual (const Ssid& o) const
 {
   uint8_t i = 0;
-  while (i < 32
-         && m_ssid[i] == o.m_ssid[i]
-         && m_ssid[i] != 0)
+  while (i < 32 && m_ssid[i] == o.m_ssid[i] && m_ssid[i] != 0)
     {
       i++;
     }
@@ -78,12 +77,12 @@ Ssid::IsBroadcast (void) const
   return false;
 }
 
-char *
+char*
 Ssid::PeekString (void) const
 {
-  //It is safe to return a pointer to the buffer because it is
-  //guaranteed to be zero-terminated.
-  return (char *)m_ssid;
+  // It is safe to return a pointer to the buffer because it is
+  // guaranteed to be zero-terminated.
+  return (char*)m_ssid;
 }
 
 WifiInformationElementId
@@ -106,8 +105,7 @@ Ssid::SerializeInformationField (Buffer::Iterator start) const
 }
 
 uint8_t
-Ssid::DeserializeInformationField (Buffer::Iterator start,
-                                   uint8_t length)
+Ssid::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
 {
   m_length = length;
   NS_ASSERT (m_length <= 32);
@@ -117,15 +115,15 @@ Ssid::DeserializeInformationField (Buffer::Iterator start,
 
 ATTRIBUTE_HELPER_CPP (Ssid);
 
-std::ostream &
-operator << (std::ostream &os, const Ssid &ssid)
+std::ostream&
+operator<< (std::ostream& os, const Ssid& ssid)
 {
   os << ssid.PeekString ();
   return os;
 }
 
-std::istream &
-operator >> (std::istream &is, Ssid &ssid)
+std::istream&
+operator>> (std::istream& is, Ssid& ssid)
 {
   std::string str;
   is >> str;
@@ -133,4 +131,4 @@ operator >> (std::istream &is, Ssid &ssid)
   return is;
 }
 
-} //namespace ns3
+}  // namespace ns3

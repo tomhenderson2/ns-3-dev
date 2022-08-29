@@ -35,13 +35,15 @@
  * \defgroup fatalimpl Fatal Implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup fatalimpl
  * \brief Implementation namespace for fatal error handlers.
  */
-namespace FatalImpl {
+namespace FatalImpl
+{
 
 /**
  * \ingroup fatalimpl
@@ -93,7 +95,7 @@ void UnregisterStream (std::ostream* stream);
  */
 void FlushStreams (void);
 
-} //FatalImpl
-} //ns3
+}  // namespace FatalImpl
+}  // namespace ns3
 
 #endif

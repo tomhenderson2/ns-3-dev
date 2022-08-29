@@ -21,12 +21,13 @@
 #ifndef EPC_SGW_APPLICATION_H
 #define EPC_SGW_APPLICATION_H
 
-#include "ns3/application.h"
 #include "ns3/address.h"
-#include "ns3/socket.h"
+#include "ns3/application.h"
 #include "ns3/epc-gtpc-header.h"
+#include "ns3/socket.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup lte
@@ -48,7 +49,6 @@ namespace ns3 {
 class EpcSgwApplication : public Application
 {
 public:
-
   /**
    * \brief Get the type ID.
    * \return the object TypeId
@@ -64,12 +64,13 @@ public:
    * \param s5uSocket socket used to send/receive GTP-U packets to/from the PGW
    * \param s5cSocket socket used to send/receive GTP-C packets to/from the PGW
    */
-  EpcSgwApplication (const Ptr<Socket> s1uSocket, Ipv4Address s5Addr,
-                     const Ptr<Socket> s5uSocket, const Ptr<Socket> s5cSocket);
+  EpcSgwApplication (const Ptr<Socket> s1uSocket,
+                     Ipv4Address s5Addr,
+                     const Ptr<Socket> s5uSocket,
+                     const Ptr<Socket> s5cSocket);
 
   /** Destructor */
   virtual ~EpcSgwApplication (void);
-
 
   /**
    * Let the SGW be aware of an MME
@@ -148,7 +149,6 @@ private:
    */
   void SendToS1uSocket (Ptr<Packet> packet, Ipv4Address enbS1uAddress, uint32_t teid);
 
-
   // Process messages received from the MME
 
   /**
@@ -175,7 +175,6 @@ private:
    */
   void DoRecvDeleteBearerResponse (Ptr<Packet> packet);
 
-
   // Process messages received from the PGW
 
   /**
@@ -196,7 +195,6 @@ private:
    */
   void DoRecvDeleteBearerRequest (Ptr<Packet> packet);
 
-
   /**
    * SGW address in the S5 interface
    */
@@ -208,8 +206,8 @@ private:
   Ipv4Address m_mmeS11Addr;
 
   /**
-    * UDP socket to send/receive control messages to/from the S11 interface
-    */
+   * UDP socket to send/receive control messages to/from the S11 interface
+   */
   Ptr<Socket> m_s11Socket;
 
   /**
@@ -247,12 +245,11 @@ private:
    */
   uint32_t m_teidCount;
 
-
   /// EnbInfo structure
   struct EnbInfo
   {
-    Ipv4Address enbAddr; ///< eNB address
-    Ipv4Address sgwAddr; ///< SGW address
+    Ipv4Address enbAddr;  ///< eNB address
+    Ipv4Address sgwAddr;  ///< SGW address
   };
 
   /**
@@ -271,6 +268,6 @@ private:
   std::map<uint32_t, GtpcHeader::Fteid_t> m_mmeS11FteidBySgwS5cTeid;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // EPC_SGW_APPLICATION_H
+#endif  // EPC_SGW_APPLICATION_H

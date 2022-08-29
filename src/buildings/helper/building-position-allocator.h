@@ -21,16 +21,16 @@
 #ifndef BUILDING_POSITION_ALLOCATOR_H
 #define BUILDING_POSITION_ALLOCATOR_H
 
-#include <ns3/ptr.h>
-#include <ns3/position-allocator.h>
-#include <ns3/node-container.h>
 #include "ns3/random-variable-stream.h"
+#include <ns3/node-container.h>
+#include <ns3/position-allocator.h>
+#include <ns3/ptr.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Building;
 class UniformRandomVariable;
-
 
 /**
  * Allocate each position by randomly choosing a building from the list
@@ -61,9 +61,9 @@ public:
   int64_t AssignStreams (int64_t stream);
 
 private:
-
-  bool m_withReplacement; //!< If true, the building will be randomly selected with replacement
-  mutable std::vector< Ptr<Building> > m_buildingListWithoutReplacement; //!< List of building without replacement
+  bool m_withReplacement;  //!< If true, the building will be randomly selected with replacement
+  mutable std::vector<Ptr<Building>>
+      m_buildingListWithoutReplacement;  //!< List of building without replacement
 
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_rand;
@@ -124,11 +124,11 @@ public:
   int64_t AssignStreams (int64_t stream);
 
 private:
-  Ptr<RandomVariableStream> m_x; //!< pointer to x's random variable stream
-  Ptr<RandomVariableStream> m_y; //!< pointer to y's random variable stream
-  Ptr<RandomVariableStream> m_z; //!< pointer to z's random variable stream
+  Ptr<RandomVariableStream> m_x;  //!< pointer to x's random variable stream
+  Ptr<RandomVariableStream> m_y;  //!< pointer to y's random variable stream
+  Ptr<RandomVariableStream> m_z;  //!< pointer to z's random variable stream
 
-  uint32_t m_maxAttempts; //!< maximum number of attempts before giving up
+  uint32_t m_maxAttempts;  //!< maximum number of attempts before giving up
 };
 
 /**
@@ -162,24 +162,22 @@ public:
   int64_t AssignStreams (int64_t stream);
 
 private:
-
   /**
    * Room informations
    */
   struct RoomInfo
   {
-    Ptr<Building> b; //!< Building
+    Ptr<Building> b;  //!< Building
     uint32_t roomx;  //!< Room (x coord)
     uint32_t roomy;  //!< Room (y coord)
     uint32_t floor;  //!< Room (floor number)
   };
-  mutable std::vector<RoomInfo> m_roomListWithoutReplacement; //!< Container of rooms
+
+  mutable std::vector<RoomInfo> m_roomListWithoutReplacement;  //!< Container of rooms
 
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_rand;
 };
-
-
 
 /**
  * Walks a given NodeContainer sequentially, and for each node allocate a new
@@ -217,9 +215,8 @@ public:
   int64_t AssignStreams (int64_t);
 
 private:
-
-  NodeContainer m_nodes; //!< Nodes container
-  mutable NodeContainer::Iterator m_nodeIt; //!< Nodes iterator
+  NodeContainer m_nodes;  //!< Nodes container
+  mutable NodeContainer::Iterator m_nodeIt;  //!< Nodes iterator
 
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_rand;
@@ -232,7 +229,6 @@ private:
 class FixedRoomPositionAllocator : public PositionAllocator
 {
 public:
-
   /**
    *
    *
@@ -242,10 +238,7 @@ public:
    * \param b pointer to the chosen building
    *
    */
-  FixedRoomPositionAllocator (uint32_t x,
-                              uint32_t y,
-                              uint32_t z,
-                              Ptr<Building> b);
+  FixedRoomPositionAllocator (uint32_t x, uint32_t y, uint32_t z, Ptr<Building> b);
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
@@ -265,18 +258,16 @@ public:
   int64_t AssignStreams (int64_t);
 
 private:
+  uint32_t roomx;  //!< Index of the room on the x-axis
+  uint32_t roomy;  //!< Index of the room on the y-axis
+  uint32_t floor;  //!< Index of the room on the z-axis (i.e., floor number)
 
-  uint32_t roomx; //!< Index of the room on the x-axis
-  uint32_t roomy; //!< Index of the room on the y-axis
-  uint32_t floor; //!< Index of the room on the z-axis (i.e., floor number)
-
-  Ptr<Building> bptr; //!< Pointer to the chosen building
+  Ptr<Building> bptr;  //!< Pointer to the chosen building
 
   /// Provides uniform random variables.
   Ptr<UniformRandomVariable> m_rand;
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* BUILDING_POSITION_ALLOCATOR_H */

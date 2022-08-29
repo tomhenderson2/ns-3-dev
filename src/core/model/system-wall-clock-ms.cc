@@ -18,10 +18,11 @@
  * Author: Mathieu Lacage <mathieu.lacage.inria.fr>
  */
 
-#include <chrono>
-
 #include "system-wall-clock-ms.h"
+
 #include "log.h"
+
+#include <chrono>
 
 /**
  * \file
@@ -29,7 +30,8 @@
  * ns3::SystemWallClockMs and ns3::SystemWallClockMsPrivate implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SystemWallClockMs");
 
@@ -52,9 +54,9 @@ public:
   int64_t GetElapsedSystem (void) const;
 
 private:
-  std::chrono::system_clock::time_point m_startTime; //!< The wall clock start time.
-  int64_t m_elapsedReal;    //!< Elapsed real time, in ms.
-  int64_t m_elapsedUser;    //!< Elapsed user time, in ms.
+  std::chrono::system_clock::time_point m_startTime;  //!< The wall clock start time.
+  int64_t m_elapsedReal;  //!< Elapsed real time, in ms.
+  int64_t m_elapsedUser;  //!< Elapsed user time, in ms.
   int64_t m_elapsedSystem;  //!< Elapsed system time, in ms.
 };
 
@@ -132,7 +134,7 @@ SystemWallClockMsPrivate::GetElapsedSystem (void) const
 }
 
 SystemWallClockMs::SystemWallClockMs ()
-  : m_priv (new SystemWallClockMsPrivate ())
+    : m_priv (new SystemWallClockMsPrivate ())
 {
   NS_LOG_FUNCTION (this);
 }
@@ -179,4 +181,4 @@ SystemWallClockMs::GetElapsedSystem (void) const
   return m_priv->GetElapsedSystem ();
 }
 
-} // namespace ns3
+}  // namespace ns3

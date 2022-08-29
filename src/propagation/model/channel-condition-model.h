@@ -20,13 +20,15 @@
 #ifndef CHANNEL_CONDITION_MODEL_H
 #define CHANNEL_CONDITION_MODEL_H
 
+#include "ns3/nstime.h"
 #include "ns3/object.h"
 #include "ns3/random-variable-stream.h"
 #include "ns3/vector.h"
-#include "ns3/nstime.h"
+
 #include <unordered_map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class MobilityModel;
 
@@ -40,17 +42,16 @@ class MobilityModel;
  */
 class ChannelCondition : public Object
 {
-
 public:
   /**
    * Possible values for Line-of-Sight condition.
    */
   enum LosConditionValue
   {
-    LOS, //!< Line of Sight
-    NLOS, //!< Non Line of Sight
-    NLOSv, //!< Non Line of Sight due to a vehicle
-    LC_ND //!< Los condition not defined
+    LOS,  //!< Line of Sight
+    NLOS,  //!< Non Line of Sight
+    NLOSv,  //!< Non Line of Sight due to a vehicle
+    LC_ND  //!< Los condition not defined
   };
 
   /**
@@ -58,10 +59,10 @@ public:
    */
   enum O2iConditionValue
   {
-    O2O, //!< Outdoor to Outdoor
-    O2I, //!< Outdoor to Indoor
-    I2I, //!< Indoor to Indoor
-    O2I_ND //!< Outdoor to Indoor condition not defined
+    O2O,  //!< Outdoor to Outdoor
+    O2I,  //!< Outdoor to Indoor
+    I2I,  //!< Indoor to Indoor
+    O2I_ND  //!< Outdoor to Indoor condition not defined
   };
 
   /**
@@ -171,13 +172,16 @@ public:
    *
    * \param losCondition the LOS condition of the other channel condition instance
    * \param o2iCondition the 02I condition of the other channel condition instance
-   * \return true if the channel LOS and O2i conditions of the instance are equivalent to those passed as arguments
+   * \return true if the channel LOS and O2i conditions of the instance are equivalent to those
+   * passed as arguments
    */
   bool IsEqual (LosConditionValue losCondition, O2iConditionValue o2iCondition) const;
 
 private:
-  LosConditionValue m_losCondition; //!< contains the information about the LOS state of the channel
-  O2iConditionValue m_o2iCondition; //!< contains the information about the O2I state of the channel
+  LosConditionValue
+      m_losCondition;  //!< contains the information about the LOS state of the channel
+  O2iConditionValue
+      m_o2iCondition;  //!< contains the information about the O2I state of the channel
 
   /**
    * Prints a LosConditionValue to output
@@ -187,7 +191,6 @@ private:
    * \return a reference to the output stream
    */
   friend std::ostream& operator<< (std::ostream& os, LosConditionValue cond);
-
 };
 
 /**
@@ -219,8 +222,8 @@ public:
   virtual ~ChannelConditionModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ChannelConditionModel (const ChannelConditionModel &) = delete;
-  ChannelConditionModel &operator= (const ChannelConditionModel &) = delete;
+  ChannelConditionModel (const ChannelConditionModel&) = delete;
+  ChannelConditionModel& operator= (const ChannelConditionModel&) = delete;
 
   /**
    * Computes the condition of the channel between a and b
@@ -229,7 +232,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const = 0;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
+                                                     Ptr<const MobilityModel> b) const = 0;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -269,8 +273,8 @@ public:
   virtual ~AlwaysLosChannelConditionModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  AlwaysLosChannelConditionModel (const AlwaysLosChannelConditionModel &) = delete;
-  AlwaysLosChannelConditionModel &operator= (const AlwaysLosChannelConditionModel &) = delete;
+  AlwaysLosChannelConditionModel (const AlwaysLosChannelConditionModel&) = delete;
+  AlwaysLosChannelConditionModel& operator= (const AlwaysLosChannelConditionModel&) = delete;
 
   /**
    * Computes the condition of the channel between a and b, that will be always LoS
@@ -279,7 +283,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b, that will be always LoS
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
+                                                     Ptr<const MobilityModel> b) const override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -319,8 +324,8 @@ public:
   virtual ~NeverLosChannelConditionModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  NeverLosChannelConditionModel (const NeverLosChannelConditionModel &) = delete;
-  NeverLosChannelConditionModel &operator= (const NeverLosChannelConditionModel &) = delete;
+  NeverLosChannelConditionModel (const NeverLosChannelConditionModel&) = delete;
+  NeverLosChannelConditionModel& operator= (const NeverLosChannelConditionModel&) = delete;
 
   /**
    * Computes the condition of the channel between a and b, that will be always non-LoS
@@ -329,7 +334,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b, that will be always non-LoS
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
+                                                     Ptr<const MobilityModel> b) const override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -369,8 +375,9 @@ public:
   virtual ~NeverLosVehicleChannelConditionModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  NeverLosVehicleChannelConditionModel (const NeverLosVehicleChannelConditionModel &) = delete;
-  NeverLosVehicleChannelConditionModel &operator= (const NeverLosVehicleChannelConditionModel &) = delete;
+  NeverLosVehicleChannelConditionModel (const NeverLosVehicleChannelConditionModel&) = delete;
+  NeverLosVehicleChannelConditionModel& operator= (const NeverLosVehicleChannelConditionModel&)
+      = delete;
 
   /**
    * Computes the condition of the channel between a and b, that will be always NLOSv
@@ -379,7 +386,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b, that will be always NLOSv
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
+                                                     Ptr<const MobilityModel> b) const override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -430,7 +438,8 @@ public:
    * \param b mobility model
    * \return the condition of the channel between a and b
    */
-  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual Ptr<ChannelCondition> GetChannelCondition (Ptr<const MobilityModel> a,
+                                                     Ptr<const MobilityModel> b) const override;
 
   /**
    * If this  model uses objects of type RandomVariableStream,
@@ -458,25 +467,26 @@ protected:
   };
 
   /**
-  * \brief Computes the 2D distance between two 3D vectors
-  * \param a the first 3D vector
-  * \param b the second 3D vector
-  * \return the 2D distance between a and b
-  */
-  static double Calculate2dDistance (const Vector &a, const Vector &b);
+   * \brief Computes the 2D distance between two 3D vectors
+   * \param a the first 3D vector
+   * \param b the second 3D vector
+   * \return the 2D distance between a and b
+   */
+  static double Calculate2dDistance (const Vector& a, const Vector& b);
 
-  Ptr<UniformRandomVariable> m_uniformVar; //!< uniform random variable
+  Ptr<UniformRandomVariable> m_uniformVar;  //!< uniform random variable
 
 private:
   /**
-  * This method computes the channel condition based on a probabilistic model
-  * that is specific for the scenario of interest
-  *
-  * \param a tx mobility model
-  * \param b rx mobility model
-  * \return the channel condition
-  */
-  Ptr<ChannelCondition> ComputeChannelCondition (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const;
+   * This method computes the channel condition based on a probabilistic model
+   * that is specific for the scenario of interest
+   *
+   * \param a tx mobility model
+   * \param b rx mobility model
+   * \return the channel condition
+   */
+  Ptr<ChannelCondition> ComputeChannelCondition (Ptr<const MobilityModel> a,
+                                                 Ptr<const MobilityModel> b) const;
 
   /**
    * Compute the LOS probability.
@@ -509,12 +519,13 @@ private:
    */
   struct Item
   {
-    Ptr<ChannelCondition> m_condition; //!< the channel condition
-    Time m_generatedTime; //!< the time when the condition was generated
+    Ptr<ChannelCondition> m_condition;  //!< the channel condition
+    Time m_generatedTime;  //!< the time when the condition was generated
   };
 
-  std::unordered_map<uint32_t, Item> m_channelConditionMap; //!< map to store the channel conditions
-  Time m_updatePeriod; //!< the update period for the channel condition
+  std::unordered_map<uint32_t, Item>
+      m_channelConditionMap;  //!< map to store the channel conditions
+  Time m_updatePeriod;  //!< the update period for the channel condition
 };
 
 /**
@@ -554,7 +565,8 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos (Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 };
 
 /**
@@ -594,7 +606,8 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos (Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 };
 
 /**
@@ -634,7 +647,8 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos (Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 };
 
 /**
@@ -674,7 +688,8 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos (Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 };
 
 /**
@@ -714,9 +729,10 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos (Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 };
 
-} // end ns3 namespace
+}  // namespace ns3
 
 #endif /* CHANNEL_CONDITION_MODEL_H */

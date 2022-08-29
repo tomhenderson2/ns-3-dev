@@ -18,23 +18,27 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #include "spectrum-propagation-loss-model.h"
-#include <ns3/log.h>
+
 #include "spectrum-signal-parameters.h"
 
-namespace ns3 {
+#include <ns3/log.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SpectrumPropagationLossModel");
 
 NS_OBJECT_ENSURE_REGISTERED (SpectrumPropagationLossModel);
 
 SpectrumPropagationLossModel::SpectrumPropagationLossModel ()
-  : m_next (0)
-{}
+    : m_next (0)
+{
+}
 
 SpectrumPropagationLossModel::~SpectrumPropagationLossModel ()
-{}
+{
+}
 
 void
 SpectrumPropagationLossModel::DoDispose ()
@@ -45,24 +49,22 @@ SpectrumPropagationLossModel::DoDispose ()
 TypeId
 SpectrumPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SpectrumPropagationLossModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Spectrum")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::SpectrumPropagationLossModel").SetParent<Object> ().SetGroupName ("Spectrum");
   return tid;
 }
 
-
-void SpectrumPropagationLossModel::SetNext (Ptr<SpectrumPropagationLossModel> next)
+void
+SpectrumPropagationLossModel::SetNext (Ptr<SpectrumPropagationLossModel> next)
 {
   m_next = next;
 }
 
-
 Ptr<SpectrumValue>
-SpectrumPropagationLossModel::CalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                          Ptr<const MobilityModel> a,
-                                                          Ptr<const MobilityModel> b) const
+SpectrumPropagationLossModel::CalcRxPowerSpectralDensity (
+    Ptr<const SpectrumSignalParameters> params,
+    Ptr<const MobilityModel> a,
+    Ptr<const MobilityModel> b) const
 {
   Ptr<SpectrumValue> rxPsd = DoCalcRxPowerSpectralDensity (params, a, b);
   if (m_next)
@@ -72,4 +74,4 @@ SpectrumPropagationLossModel::CalcRxPowerSpectralDensity (Ptr<const SpectrumSign
   return rxPsd;
 }
 
-} // namespace ns3
+}  // namespace ns3

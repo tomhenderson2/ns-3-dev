@@ -27,7 +27,8 @@
 #include "ns3/object.h"
 #include "ns3/packet-filter.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup ipv6
@@ -52,6 +53,6 @@ private:
   virtual int32_t DoClassify (Ptr<QueueDiscItem> item) const = 0;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPV6_PACKET_FILTER */

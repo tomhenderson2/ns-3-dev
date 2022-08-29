@@ -21,8 +21,9 @@
 #ifndef TRACED_CALLBACK_H
 #define TRACED_CALLBACK_H
 
-#include <list>
 #include "callback.h"
+
+#include <list>
 
 /**
  * \file
@@ -30,7 +31,8 @@
  * ns3::TracedCallback declaration and template implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup tracing
@@ -48,7 +50,7 @@ namespace ns3 {
  *
  * \tparam Ts \explicit Types of the functor arguments.
  */
-template<typename... Ts>
+template <typename... Ts>
 class TracedCallback
 {
 public:
@@ -59,7 +61,7 @@ public:
    *
    * \param [in] callback Callback to add to chain.
    */
-  void ConnectWithoutContext (const CallbackBase & callback);
+  void ConnectWithoutContext (const CallbackBase& callback);
   /**
    * Append a Callback to the chain with a context.
    *
@@ -69,20 +71,20 @@ public:
    * \param [in] callback Callback to add to chain.
    * \param [in] path Context string to provide when invoking the Callback.
    */
-  void Connect (const CallbackBase & callback, std::string path);
+  void Connect (const CallbackBase& callback, std::string path);
   /**
    * Remove from the chain a Callback which was connected without a context.
    *
    * \param [in] callback Callback to remove from the chain.
    */
-  void DisconnectWithoutContext (const CallbackBase & callback);
+  void DisconnectWithoutContext (const CallbackBase& callback);
   /**
    * Remove from the chain a Callback which was connected with a context.
    *
    * \param [in] callback Callback to remove from the chain.
    * \param [in] path Context path which was used to connect the Callback.
    */
-  void Disconnect (const CallbackBase & callback, std::string path);
+  void Disconnect (const CallbackBase& callback, std::string path);
   /**
    * \brief Functor which invokes the chain of Callbacks.
    * \tparam Ts \deduced Types of the functor arguments.
@@ -103,7 +105,7 @@ public:
    */
   // Uint32Callback appears to be the only one used at the moment.
   // Feel free to add typedef's for any other POD you need.
-  typedef void (* Uint32Callback)(const uint32_t value);
+  typedef void (*Uint32Callback) (const uint32_t value);
   /**@}*/
 
 private:
@@ -112,53 +114,57 @@ private:
    *
    * \tparam Ts \deduced Types of the functor arguments.
    */
-  typedef std::list<Callback<void,Ts...> > CallbackList;
+  typedef std::list<Callback<void, Ts...>> CallbackList;
   /** The chain of Callbacks. */
   CallbackList m_callbackList;
 };
 
-} // namespace ns3
-
+}  // namespace ns3
 
 /********************************************************************
  *  Implementation of the templates declared above.
  ********************************************************************/
 
-namespace ns3 {
-
-template<typename... Ts>
-TracedCallback<Ts...>::TracedCallback ()
-  : m_callbackList ()
-{}
-template<typename... Ts>
-void
-TracedCallback<Ts...>::ConnectWithoutContext (const CallbackBase & callback)
+namespace ns3
 {
-  Callback<void,Ts...> cb;
+
+template <typename... Ts>
+TracedCallback<Ts...>::TracedCallback ()
+    : m_callbackList ()
+{
+}
+
+template <typename... Ts>
+void
+TracedCallback<Ts...>::ConnectWithoutContext (const CallbackBase& callback)
+{
+  Callback<void, Ts...> cb;
   if (!cb.Assign (callback))
     {
       NS_FATAL_ERROR_NO_MSG ();
     }
   m_callbackList.push_back (cb);
 }
-template<typename... Ts>
+
+template <typename... Ts>
 void
-TracedCallback<Ts...>::Connect (const CallbackBase & callback, std::string path)
+TracedCallback<Ts...>::Connect (const CallbackBase& callback, std::string path)
 {
-  Callback<void,std::string,Ts...> cb;
+  Callback<void, std::string, Ts...> cb;
   if (!cb.Assign (callback))
     {
       NS_FATAL_ERROR ("when connecting to " << path);
     }
-  Callback<void,Ts...> realCb = cb.Bind (path);
+  Callback<void, Ts...> realCb = cb.Bind (path);
   m_callbackList.push_back (realCb);
 }
-template<typename... Ts>
+
+template <typename... Ts>
 void
-TracedCallback<Ts...>::DisconnectWithoutContext (const CallbackBase & callback)
+TracedCallback<Ts...>::DisconnectWithoutContext (const CallbackBase& callback)
 {
-  for (typename CallbackList::iterator i = m_callbackList.begin ();
-       i != m_callbackList.end (); /* empty */)
+  for (typename CallbackList::iterator i = m_callbackList.begin (); i != m_callbackList.end ();
+       /* empty */)
     {
       if ((*i).IsEqual (callback))
         {
@@ -170,26 +176,29 @@ TracedCallback<Ts...>::DisconnectWithoutContext (const CallbackBase & callback)
         }
     }
 }
-template<typename... Ts>
+
+template <typename... Ts>
 void
-TracedCallback<Ts...>::Disconnect (const CallbackBase & callback, std::string path)
+TracedCallback<Ts...>::Disconnect (const CallbackBase& callback, std::string path)
 {
-  Callback<void,std::string,Ts...> cb;
+  Callback<void, std::string, Ts...> cb;
   if (!cb.Assign (callback))
     {
       NS_FATAL_ERROR ("when disconnecting from " << path);
     }
-  Callback<void,Ts...> realCb = cb.Bind (path);
+  Callback<void, Ts...> realCb = cb.Bind (path);
   DisconnectWithoutContext (realCb);
 }
-template<typename... Ts>
+
+template <typename... Ts>
 void
 TracedCallback<Ts...>::operator() (Ts... args) const
 {
   for (typename CallbackList::const_iterator i = m_callbackList.begin ();
-       i != m_callbackList.end (); i++)
+       i != m_callbackList.end ();
+       i++)
     {
-      (*i)(args...);
+      (*i) (args...);
     }
 }
 
@@ -200,6 +209,6 @@ TracedCallback<Ts...>::IsEmpty () const
   return m_callbackList.empty ();
 }
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TRACED_CALLBACK_H */

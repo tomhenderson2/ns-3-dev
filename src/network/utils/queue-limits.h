@@ -24,7 +24,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup network
@@ -79,6 +80,6 @@ public:
   virtual void Queued (uint32_t count) = 0;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* QUEUE_LIMITS_H */

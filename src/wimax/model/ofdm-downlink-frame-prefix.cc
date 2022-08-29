@@ -18,22 +18,27 @@
  * Author: Jahanzeb Farooq <jahanzeb.farooq@sophia.inria.fr>
  */
 
-#include <stdint.h>
 #include "ofdm-downlink-frame-prefix.h"
+
 #include "ns3/address-utils.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 DlFramePrefixIe::DlFramePrefixIe ()
-  : m_rateId (0),
-    m_diuc (0),
-    m_preamblePresent (0),
-    m_length (0),
-    m_startTime (0)
-{}
+    : m_rateId (0),
+      m_diuc (0),
+      m_preamblePresent (0),
+      m_length (0),
+      m_startTime (0)
+{
+}
 
 DlFramePrefixIe::~DlFramePrefixIe ()
-{}
+{
+}
 
 void
 DlFramePrefixIe::SetRateId (uint8_t rateId)
@@ -126,24 +131,25 @@ DlFramePrefixIe::Read (Buffer::Iterator start)
 }
 
 OfdmDownlinkFramePrefix::OfdmDownlinkFramePrefix ()
-  : m_baseStationId (Mac48Address ("00:00:00:00:00:00")),
-    m_frameNumber (0),
-    m_configurationChangeCount (0),
-    m_hcs (0)
-{}
+    : m_baseStationId (Mac48Address ("00:00:00:00:00:00")),
+      m_frameNumber (0),
+      m_configurationChangeCount (0),
+      m_hcs (0)
+{
+}
 
 OfdmDownlinkFramePrefix::~OfdmDownlinkFramePrefix ()
-{}
+{
+}
 
 /* static */
 TypeId
 OfdmDownlinkFramePrefix::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::OfdmDownlinkFramePrefix")
-    .SetParent<Header> ()
-    .SetGroupName ("Wimax")
-    // No AddConstructor because this is an abstract class.
-  ;
+  static TypeId tid
+      = TypeId ("ns3::OfdmDownlinkFramePrefix").SetParent<Header> ().SetGroupName ("Wimax")
+      // No AddConstructor because this is an abstract class.
+      ;
   return tid;
 }
 
@@ -160,15 +166,13 @@ OfdmDownlinkFramePrefix::SetFrameNumber (uint32_t frameNumber)
 }
 
 void
-OfdmDownlinkFramePrefix::SetConfigurationChangeCount (
-  uint8_t configurationChangeCount)
+OfdmDownlinkFramePrefix::SetConfigurationChangeCount (uint8_t configurationChangeCount)
 {
   m_configurationChangeCount = configurationChangeCount;
 }
 
 void
-OfdmDownlinkFramePrefix::AddDlFramePrefixElement (
-  DlFramePrefixIe dlFramePrefixElement)
+OfdmDownlinkFramePrefix::AddDlFramePrefixElement (DlFramePrefixIe dlFramePrefixElement)
 {
   m_dlFramePrefixElements.push_back (dlFramePrefixElement);
 }
@@ -216,13 +220,12 @@ OfdmDownlinkFramePrefix::GetName (void) const
 }
 
 void
-OfdmDownlinkFramePrefix::Print (std::ostream &os) const
+OfdmDownlinkFramePrefix::Print (std::ostream& os) const
 {
-  os << " base station id = " << m_baseStationId << ", frame number = "
-     << m_frameNumber << ", configuration change count = "
-     << (uint32_t) m_configurationChangeCount
-     << ", number of dl frame prefix elements = "
-     << m_dlFramePrefixElements.size () << ", hcs = " << (uint32_t) m_hcs;
+  os << " base station id = " << m_baseStationId << ", frame number = " << m_frameNumber
+     << ", configuration change count = " << (uint32_t)m_configurationChangeCount
+     << ", number of dl frame prefix elements = " << m_dlFramePrefixElements.size ()
+     << ", hcs = " << (uint32_t)m_hcs;
 }
 
 uint32_t
@@ -230,8 +233,9 @@ OfdmDownlinkFramePrefix::GetSerializedSize (void) const
 {
   int dlFramePrefixElementsSize = 0;
 
-  for (std::vector<DlFramePrefixIe>::const_iterator iter =
-         m_dlFramePrefixElements.begin (); iter != m_dlFramePrefixElements.end (); iter++)
+  for (std::vector<DlFramePrefixIe>::const_iterator iter = m_dlFramePrefixElements.begin ();
+       iter != m_dlFramePrefixElements.end ();
+       iter++)
     {
       DlFramePrefixIe dlFramePrefixElement = *iter;
       dlFramePrefixElementsSize += dlFramePrefixElement.GetSize ();
@@ -248,8 +252,9 @@ OfdmDownlinkFramePrefix::Serialize (Buffer::Iterator start) const
   i.WriteU32 (m_frameNumber);
   i.WriteU8 (m_configurationChangeCount);
 
-  for (std::vector<DlFramePrefixIe>::const_iterator iter =
-         m_dlFramePrefixElements.begin (); iter != m_dlFramePrefixElements.end (); iter++)
+  for (std::vector<DlFramePrefixIe>::const_iterator iter = m_dlFramePrefixElements.begin ();
+       iter != m_dlFramePrefixElements.end ();
+       iter++)
     {
       DlFramePrefixIe dlFramePrefixElement = *iter;
       i = dlFramePrefixElement.Write (i);
@@ -286,5 +291,4 @@ OfdmDownlinkFramePrefix::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-} // namespace ns3
-
+}  // namespace ns3

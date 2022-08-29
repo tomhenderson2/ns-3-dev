@@ -17,20 +17,18 @@
  *
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include "ns3/config.h"
-#include "ns3/test.h"
-#include "ns3/integer.h"
-#include "ns3/traced-value.h"
-#include "ns3/trace-source-accessor.h"
 #include "ns3/callback.h"
-
-#include "ns3/singleton.h"
-#include "ns3/object.h"
-#include "ns3/object-vector.h"
-#include "ns3/names.h"
-#include "ns3/pointer.h"
+#include "ns3/config.h"
+#include "ns3/integer.h"
 #include "ns3/log.h"
-
+#include "ns3/names.h"
+#include "ns3/object-vector.h"
+#include "ns3/object.h"
+#include "ns3/pointer.h"
+#include "ns3/singleton.h"
+#include "ns3/test.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/traced-value.h"
 
 #include <sstream>
 
@@ -47,10 +45,11 @@
  * \defgroup config-tests Config test suite
  */
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace tests {
-
+namespace tests
+{
 
 /**
  * \ingroup config-tests
@@ -99,52 +98,59 @@ public:
   int8_t GetB (void) const;
 
 private:
-  std::vector<Ptr<ConfigTestObject> > m_nodesA; //!< NodesA attribute target.
-  std::vector<Ptr<ConfigTestObject> > m_nodesB; //!< NodesB attribute target.
+  std::vector<Ptr<ConfigTestObject>> m_nodesA;  //!< NodesA attribute target.
+  std::vector<Ptr<ConfigTestObject>> m_nodesB;  //!< NodesB attribute target.
   Ptr<ConfigTestObject> m_nodeA;  //!< NodeA attribute target.
   Ptr<ConfigTestObject> m_nodeB;  //!< NodeB attribute target.
-  int8_t m_a;                     //!< A attribute target.
-  int8_t m_b;                     //!< B attribute target.
-  TracedValue<int16_t> m_trace;   //!< Source TraceSource target.
+  int8_t m_a;  //!< A attribute target.
+  int8_t m_b;  //!< B attribute target.
+  TracedValue<int16_t> m_trace;  //!< Source TraceSource target.
 };
 
 TypeId
 ConfigTestObject::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ConfigTestObject")
-    .SetParent<Object> ()
-    .AddAttribute ("NodesA", "",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&ConfigTestObject::m_nodesA),
-                   MakeObjectVectorChecker<ConfigTestObject> ())
-    .AddAttribute ("NodesB", "",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&ConfigTestObject::m_nodesB),
-                   MakeObjectVectorChecker<ConfigTestObject> ())
-    .AddAttribute ("NodeA", "",
-                   PointerValue (),
-                   MakePointerAccessor (&ConfigTestObject::m_nodeA),
-                   MakePointerChecker<ConfigTestObject> ())
-    .AddAttribute ("NodeB", "",
-                   PointerValue (),
-                   MakePointerAccessor (&ConfigTestObject::m_nodeB),
-                   MakePointerChecker<ConfigTestObject> ())
-    .AddAttribute ("A", "",
-                   IntegerValue (10),
-                   MakeIntegerAccessor (&ConfigTestObject::m_a),
-                   MakeIntegerChecker<int8_t> ())
-    .AddAttribute ("B", "",
-                   IntegerValue (9),
-                   MakeIntegerAccessor (&ConfigTestObject::m_b),
-                   MakeIntegerChecker<int8_t> ())
-    .AddAttribute ("Source", "XX",
-                   IntegerValue (-1),
-                   MakeIntegerAccessor (&ConfigTestObject::m_trace),
-                   MakeIntegerChecker<int16_t> ())
-    .AddTraceSource ("Source", "XX",
-                     MakeTraceSourceAccessor (&ConfigTestObject::m_trace),
-                     "ns3::TracedValueCallback::Int16")
-  ;
+                          .SetParent<Object> ()
+                          .AddAttribute ("NodesA",
+                                         "",
+                                         ObjectVectorValue (),
+                                         MakeObjectVectorAccessor (&ConfigTestObject::m_nodesA),
+                                         MakeObjectVectorChecker<ConfigTestObject> ())
+                          .AddAttribute ("NodesB",
+                                         "",
+                                         ObjectVectorValue (),
+                                         MakeObjectVectorAccessor (&ConfigTestObject::m_nodesB),
+                                         MakeObjectVectorChecker<ConfigTestObject> ())
+                          .AddAttribute ("NodeA",
+                                         "",
+                                         PointerValue (),
+                                         MakePointerAccessor (&ConfigTestObject::m_nodeA),
+                                         MakePointerChecker<ConfigTestObject> ())
+                          .AddAttribute ("NodeB",
+                                         "",
+                                         PointerValue (),
+                                         MakePointerAccessor (&ConfigTestObject::m_nodeB),
+                                         MakePointerChecker<ConfigTestObject> ())
+                          .AddAttribute ("A",
+                                         "",
+                                         IntegerValue (10),
+                                         MakeIntegerAccessor (&ConfigTestObject::m_a),
+                                         MakeIntegerChecker<int8_t> ())
+                          .AddAttribute ("B",
+                                         "",
+                                         IntegerValue (9),
+                                         MakeIntegerAccessor (&ConfigTestObject::m_b),
+                                         MakeIntegerChecker<int8_t> ())
+                          .AddAttribute ("Source",
+                                         "XX",
+                                         IntegerValue (-1),
+                                         MakeIntegerAccessor (&ConfigTestObject::m_trace),
+                                         MakeIntegerChecker<int16_t> ())
+                          .AddTraceSource ("Source",
+                                           "XX",
+                                           MakeTraceSourceAccessor (&ConfigTestObject::m_trace),
+                                           "ns3::TracedValueCallback::Int16");
   return tid;
 }
 
@@ -196,20 +202,22 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
+
   /** Constructor. */
   DerivedConfigTestObject (void)
-  {}
+  {
+  }
+
   /** Destructor */
   virtual ~DerivedConfigTestObject (void)
-  {}
+  {
+  }
 };
 
 TypeId
 DerivedConfigTestObject::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("DerivedConfigTestObject")
-    .SetParent<ConfigTestObject> ()
-  ;
+  static TypeId tid = TypeId ("DerivedConfigTestObject").SetParent<ConfigTestObject> ();
   return tid;
 }
 
@@ -225,27 +233,32 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
+
   /** Constructor. */
-  BaseConfigObject (void) : m_x (15)
-  {}
+  BaseConfigObject (void)
+      : m_x (15)
+  {
+  }
+
   /** Destructor. */
   virtual ~BaseConfigObject (void)
-  {}
+  {
+  }
 
 private:
-  int8_t m_x; //!< X attribute target.
+  int8_t m_x;  //!< X attribute target.
 };
 
 TypeId
 BaseConfigObject::GetTypeId (void)
 {
   static TypeId tid = TypeId ("BaseConfigObject")
-    .SetParent<Object> ()
-    .AddAttribute ("X", "",
-                   IntegerValue (10),
-                   MakeIntegerAccessor (&BaseConfigObject::m_x),
-                   MakeIntegerChecker<int8_t> ())
-  ;
+                          .SetParent<Object> ()
+                          .AddAttribute ("X",
+                                         "",
+                                         IntegerValue (10),
+                                         MakeIntegerAccessor (&BaseConfigObject::m_x),
+                                         MakeIntegerChecker<int8_t> ());
   return tid;
 }
 
@@ -261,23 +274,24 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
+
   /** Constructor. */
   DerivedConfigObject (void)
-  {}
+  {
+  }
+
   /** Destructor. */
   virtual ~DerivedConfigObject (void)
-  {}
+  {
+  }
 };
 
 TypeId
 DerivedConfigObject::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("DerivedConfigObject")
-    .SetParent<BaseConfigObject> ()
-  ;
+  static TypeId tid = TypeId ("DerivedConfigObject").SetParent<BaseConfigObject> ();
   return tid;
 }
-
 
 /**
  * \ingroup config-tests
@@ -288,17 +302,20 @@ class RootNamespaceConfigTestCase : public TestCase
 public:
   /** Constructor. */
   RootNamespaceConfigTestCase ();
+
   /** Destructor. */
   virtual ~RootNamespaceConfigTestCase ()
-  {}
+  {
+  }
 
 private:
   virtual void DoRun (void);
 };
 
 RootNamespaceConfigTestCase::RootNamespaceConfigTestCase ()
-  : TestCase ("Check ability to register a root namespace and use it")
-{}
+    : TestCase ("Check ability to register a root namespace and use it")
+{
+}
 
 void
 RootNamespaceConfigTestCase::DoRun (void)
@@ -349,17 +366,20 @@ class UnderRootNamespaceConfigTestCase : public TestCase
 public:
   /** Constructor. */
   UnderRootNamespaceConfigTestCase ();
+
   /** Destructor. */
   virtual ~UnderRootNamespaceConfigTestCase ()
-  {}
+  {
+  }
 
 private:
   virtual void DoRun (void);
 };
 
 UnderRootNamespaceConfigTestCase::UnderRootNamespaceConfigTestCase ()
-  : TestCase ("Check ability to register an object under the root namespace and use it")
-{}
+    : TestCase ("Check ability to register an object under the root namespace and use it")
+{
+}
 
 void
 UnderRootNamespaceConfigTestCase::DoRun (void)
@@ -388,7 +408,6 @@ UnderRootNamespaceConfigTestCase::DoRun (void)
   Config::Set ("/NodeA/A", IntegerValue (1));
   a->GetAttribute ("A", iv);
   NS_TEST_ASSERT_MSG_EQ (iv.Get (), 1, "Object Attribute \"A\" not set correctly");
-
 
   //
   // We should find the default values of "B" too.
@@ -441,7 +460,6 @@ UnderRootNamespaceConfigTestCase::DoRun (void)
   b->GetAttribute ("B", iv);
   NS_TEST_ASSERT_MSG_EQ (iv.Get (), -4, "Object Attribute \"B\" not set as expected");
 
-
   //
   // Try '*' for attributes
   //
@@ -461,17 +479,20 @@ class ObjectVectorConfigTestCase : public TestCase
 public:
   /** Constructor. */
   ObjectVectorConfigTestCase ();
+
   /** Destructor. */
   virtual ~ObjectVectorConfigTestCase ()
-  {}
+  {
+  }
 
 private:
   virtual void DoRun (void);
 };
 
 ObjectVectorConfigTestCase::ObjectVectorConfigTestCase ()
-  : TestCase ("Check ability to configure vectors of Object using regular expressions")
-{}
+    : TestCase ("Check ability to configure vectors of Object using regular expressions")
+{
+}
 
 void
 ObjectVectorConfigTestCase::DoRun (void)
@@ -618,26 +639,31 @@ class ObjectVectorTraceConfigTestCase : public TestCase
 public:
   /** Constructor. */
   ObjectVectorTraceConfigTestCase ();
+
   /** Destructor. */
   virtual ~ObjectVectorTraceConfigTestCase ()
-  {}
+  {
+  }
 
   /**
    * Trace callback without context.
    * \param oldValue The old value.
    * \param newValue The new value.
    */
-  void Trace ([[maybe_unused]] int16_t oldValue, int16_t newValue)
+  void
+  Trace ([[maybe_unused]] int16_t oldValue, int16_t newValue)
   {
     m_newValue = newValue;
   }
+
   /**
    * Trace callback with context path.
    * \param path The context path.
    * \param old The old value.
    * \param newValue The new value.
    */
-  void TraceWithPath (std::string path, [[maybe_unused]] int16_t old, int16_t newValue)
+  void
+  TraceWithPath (std::string path, [[maybe_unused]] int16_t old, int16_t newValue)
   {
     m_newValue = newValue;
     m_path = path;
@@ -646,13 +672,15 @@ public:
 private:
   virtual void DoRun (void);
 
-  int16_t m_newValue; //!< Flag to detect tracing result.
-  std::string m_path; //!< The context path.
+  int16_t m_newValue;  //!< Flag to detect tracing result.
+  std::string m_path;  //!< The context path.
 };
 
 ObjectVectorTraceConfigTestCase::ObjectVectorTraceConfigTestCase ()
-  : TestCase ("Check ability to trace connect through vectors of Object using regular expressions")
-{}
+    : TestCase (
+        "Check ability to trace connect through vectors of Object using regular expressions")
+{
+}
 
 void
 ObjectVectorTraceConfigTestCase::DoRun (void)
@@ -745,7 +773,8 @@ ObjectVectorTraceConfigTestCase::DoRun (void)
   m_path = "";
   obj0->SetAttribute ("Source", IntegerValue (-1));
   NS_TEST_ASSERT_MSG_EQ (m_newValue, -1, "Trace 0 did not fire as expected");
-  NS_TEST_ASSERT_MSG_EQ (m_path, "/NodeA/NodeB/NodesB/0/Source", "Trace 0 did not provide expected context");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_path, "/NodeA/NodeB/NodesB/0/Source", "Trace 0 did not provide expected context");
 
   //
   // If we bug the trace source referred to by index '1' above, we should see
@@ -755,7 +784,8 @@ ObjectVectorTraceConfigTestCase::DoRun (void)
   m_path = "";
   obj1->SetAttribute ("Source", IntegerValue (-2));
   NS_TEST_ASSERT_MSG_EQ (m_newValue, -2, "Trace 1 did not fire as expected");
-  NS_TEST_ASSERT_MSG_EQ (m_path, "/NodeA/NodeB/NodesB/1/Source", "Trace 1 did not provide expected context");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_path, "/NodeA/NodeB/NodesB/1/Source", "Trace 1 did not provide expected context");
 
   //
   // If we bug the trace source referred to by index '2' which is skipped above,
@@ -774,7 +804,8 @@ ObjectVectorTraceConfigTestCase::DoRun (void)
   m_path = "";
   obj3->SetAttribute ("Source", IntegerValue (-4));
   NS_TEST_ASSERT_MSG_EQ (m_newValue, -4, "Trace 3 did not fire as expected");
-  NS_TEST_ASSERT_MSG_EQ (m_path, "/NodeA/NodeB/NodesB/1/Source", "Trace 1 did not provide expected context");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_path, "/NodeA/NodeB/NodesB/1/Source", "Trace 1 did not provide expected context");
 }
 
 /**
@@ -790,18 +821,21 @@ class SearchAttributesOfParentObjectsTestCase : public TestCase
 public:
   /** Constructor. */
   SearchAttributesOfParentObjectsTestCase ();
+
   /** Destructor. */
   virtual ~SearchAttributesOfParentObjectsTestCase ()
-  {}
+  {
+  }
 
 private:
   virtual void DoRun (void);
-
 };
 
 SearchAttributesOfParentObjectsTestCase::SearchAttributesOfParentObjectsTestCase ()
-  : TestCase ("Check that attributes of base class are searchable from paths including objects of derived class")
-{}
+    : TestCase ("Check that attributes of base class are searchable from paths including objects "
+                "of derived class")
+{
+}
 
 void
 SearchAttributesOfParentObjectsTestCase::DoRun (void)
@@ -829,7 +863,6 @@ SearchAttributesOfParentObjectsTestCase::DoRun (void)
   Config::Set ("/NodeA/$DerivedConfigObject/X", IntegerValue (42));
   derived->GetAttribute ("X", iv);
   NS_TEST_ASSERT_MSG_EQ (iv.Get (), 42, "Object Attribute \"X\" not settable in derived class");
-
 }
 
 /**
@@ -844,7 +877,7 @@ public:
 };
 
 ConfigTestSuite::ConfigTestSuite ()
-  : TestSuite ("config")
+    : TestSuite ("config")
 {
   AddTestCase (new RootNamespaceConfigTestCase);
   AddTestCase (new UnderRootNamespaceConfigTestCase);
@@ -858,8 +891,6 @@ ConfigTestSuite::ConfigTestSuite ()
  */
 static ConfigTestSuite g_configTestSuite;
 
-
-}    // namespace tests
+}  // namespace tests
 
 }  // namespace ns3
-

@@ -23,7 +23,8 @@
 
 #include "ns3/mesh-stack-installer.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup flame
@@ -34,7 +35,6 @@ namespace ns3 {
 class FlameStack : public MeshStack
 {
 public:
-
   /**
    * \brief Get the type ID.
    * \return the object TypeId
@@ -78,7 +78,6 @@ public:
   void ResetStats (const Ptr<MeshPointDevice> mp);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* FLAME_INSTALLER_H */
-

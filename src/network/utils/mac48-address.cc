@@ -18,15 +18,18 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "mac48-address.h"
+
 #include "ns3/address.h"
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
+
+#include <cstring>
 #include <iomanip>
 #include <iostream>
-#include <cstring>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Mac48Address");
 
@@ -69,7 +72,8 @@ Mac48Address::Mac48Address ()
   NS_LOG_FUNCTION (this);
   std::memset (m_address, 0, 6);
 }
-Mac48Address::Mac48Address (const char *str)
+
+Mac48Address::Mac48Address (const char* str)
 {
   NS_LOG_FUNCTION (this << str);
   int i = 0;
@@ -100,12 +104,14 @@ Mac48Address::Mac48Address (const char *str)
     }
   NS_ASSERT (i == 6);
 }
+
 void
 Mac48Address::CopyFrom (const uint8_t buffer[6])
 {
   NS_LOG_FUNCTION (this << &buffer);
   std::memcpy (m_address, buffer, 6);
 }
+
 void
 Mac48Address::CopyTo (uint8_t buffer[6]) const
 {
@@ -114,23 +120,26 @@ Mac48Address::CopyTo (uint8_t buffer[6]) const
 }
 
 bool
-Mac48Address::IsMatchingType (const Address &address)
+Mac48Address::IsMatchingType (const Address& address)
 {
   NS_LOG_FUNCTION (&address);
   return address.CheckCompatible (GetType (), 6);
 }
+
 Mac48Address::operator Address () const
 {
   return ConvertTo ();
 }
+
 Address
 Mac48Address::ConvertTo (void) const
 {
   NS_LOG_FUNCTION (this);
   return Address (GetType (), m_address, 6);
 }
+
 Mac48Address
-Mac48Address::ConvertFrom (const Address &address)
+Mac48Address::ConvertFrom (const Address& address)
 {
   NS_LOG_FUNCTION (&address);
   NS_ASSERT (address.CheckCompatible (GetType (), 6));
@@ -138,6 +147,7 @@ Mac48Address::ConvertFrom (const Address &address)
   address.CopyTo (retval.m_address);
   return retval;
 }
+
 Mac48Address
 Mac48Address::Allocate (void)
 {
@@ -180,12 +190,14 @@ Mac48Address::IsBroadcast (void) const
   NS_LOG_FUNCTION (this);
   return *this == GetBroadcast ();
 }
+
 bool
 Mac48Address::IsGroup (void) const
 {
   NS_LOG_FUNCTION (this);
   return (m_address[0] & 0x01) == 0x01;
 }
+
 Mac48Address
 Mac48Address::GetBroadcast (void)
 {
@@ -193,6 +205,7 @@ Mac48Address::GetBroadcast (void)
   static Mac48Address broadcast = Mac48Address ("ff:ff:ff:ff:ff:ff");
   return broadcast;
 }
+
 Mac48Address
 Mac48Address::GetMulticastPrefix (void)
 {
@@ -200,6 +213,7 @@ Mac48Address::GetMulticastPrefix (void)
   static Mac48Address multicast = Mac48Address ("01:00:5e:00:00:00");
   return multicast;
 }
+
 Mac48Address
 Mac48Address::GetMulticast6Prefix (void)
 {
@@ -207,6 +221,7 @@ Mac48Address::GetMulticast6Prefix (void)
   static Mac48Address multicast = Mac48Address ("33:33:00:00:00:00");
   return multicast;
 }
+
 Mac48Address
 Mac48Address::GetMulticast (Ipv4Address multicastGroup)
 {
@@ -244,7 +259,9 @@ Mac48Address::GetMulticast (Ipv4Address multicastGroup)
   result.CopyFrom (etherBuffer);
   return result;
 }
-Mac48Address Mac48Address::GetMulticast (Ipv6Address addr)
+
+Mac48Address
+Mac48Address::GetMulticast (Ipv6Address addr)
 {
   NS_LOG_FUNCTION (addr);
   Mac48Address etherAddr = Mac48Address::GetMulticast6Prefix ();
@@ -266,7 +283,8 @@ Mac48Address Mac48Address::GetMulticast (Ipv6Address addr)
   return etherAddr;
 }
 
-std::ostream& operator<< (std::ostream& os, const Mac48Address & address)
+std::ostream&
+operator<< (std::ostream& os, const Mac48Address& address)
 {
   uint8_t ad[6];
   address.CopyTo (ad);
@@ -284,7 +302,8 @@ std::ostream& operator<< (std::ostream& os, const Mac48Address & address)
   return os;
 }
 
-std::istream& operator>> (std::istream& is, Mac48Address & address)
+std::istream&
+operator>> (std::istream& is, Mac48Address& address)
 {
   std::string v;
   is >> v;
@@ -311,5 +330,4 @@ std::istream& operator>> (std::istream& is, Mac48Address & address)
   return is;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

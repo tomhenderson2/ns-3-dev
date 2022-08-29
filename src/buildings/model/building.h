@@ -21,14 +21,15 @@
 #ifndef BUILDING_H
 #define BUILDING_H
 
-#include <ns3/attribute.h>
 #include <ns3/attribute-helper.h>
-#include <ns3/vector.h>
+#include <ns3/attribute.h>
 #include <ns3/box.h>
-#include <ns3/simple-ref-count.h>
 #include <ns3/object.h>
+#include <ns3/simple-ref-count.h>
+#include <ns3/vector.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup mobility
@@ -37,7 +38,6 @@ namespace ns3 {
 class Building : public Object
 {
 public:
-
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
@@ -50,14 +50,20 @@ public:
    */
   enum BuildingType_t
   {
-    Residential, Office, Commercial
+    Residential,
+    Office,
+    Commercial
   };
+
   /**
    * External building wall type enum
    */
   enum ExtWallsType_t
   {
-    Wood, ConcreteWithWindows, ConcreteWithoutWindows, StoneBlocks
+    Wood,
+    ConcreteWithWindows,
+    ConcreteWithoutWindows,
+    StoneBlocks
   };
 
   /**
@@ -71,12 +77,7 @@ public:
    * \param zMax z coordinates of up boundary.
    *
    */
-  Building (double xMin,
-            double xMax,
-            double yMin,
-            double yMax,
-            double zMin,
-            double zMax);
+  Building (double xMin, double xMax, double yMin, double yMax, double zMin, double zMax);
 
   /**
    * Create a zero-sized building located at coordinates (0.0,0.0,0.0)
@@ -216,26 +217,24 @@ public:
    * \param l2 position
    * \return true if there is a intersection, false otherwise
    */
-  bool IsIntersect (const Vector &l1, const Vector &l2) const;
+  bool IsIntersect (const Vector& l1, const Vector& l2) const;
 
 private:
-
-  Box m_buildingBounds; //!< Building boundaries
+  Box m_buildingBounds;  //!< Building boundaries
 
   /**
    * number of floors, must be greater than 0, and 1 means only one floor
    * (i.e., groundfloor)
    */
   uint16_t m_floors;
-  uint16_t m_roomsX; //!< X Room coordinate
-  uint16_t m_roomsY; //!< Y Room coordinate
+  uint16_t m_roomsX;  //!< X Room coordinate
+  uint16_t m_roomsY;  //!< Y Room coordinate
 
-  uint32_t m_buildingId; //!< Building ID number
-  BuildingType_t m_buildingType;   //!< Building type
+  uint32_t m_buildingId;  //!< Building ID number
+  BuildingType_t m_buildingType;  //!< Building type
   ExtWallsType_t m_externalWalls;  //!< External building wall type
-
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* BUILDING_H */

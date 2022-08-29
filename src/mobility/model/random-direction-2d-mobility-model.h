@@ -20,16 +20,18 @@
 #ifndef RANDOM_DIRECTION_MOBILITY_MODEL_H
 #define RANDOM_DIRECTION_MOBILITY_MODEL_H
 
+#include "constant-velocity-helper.h"
+#include "mobility-model.h"
+
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
 #include "ns3/object.h"
 #include "ns3/ptr.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
-#include "ns3/rectangle.h"
 #include "ns3/random-variable-stream.h"
-#include "mobility-model.h"
-#include "constant-velocity-helper.h"
+#include "ns3/rectangle.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup mobility
@@ -72,18 +74,18 @@ private:
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
   virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   virtual Vector DoGetVelocity (void) const;
   virtual int64_t DoAssignStreams (int64_t);
 
-  Ptr<UniformRandomVariable> m_direction; //!< rv to control direction
-  Rectangle m_bounds; //!< the 2D bounding area
-  Ptr<RandomVariableStream> m_speed; //!< a random variable to control speed
-  Ptr<RandomVariableStream> m_pause; //!< a random variable to control pause
-  EventId m_event; //!< event ID of next scheduled event
-  ConstantVelocityHelper m_helper; //!< helper for velocity computations
+  Ptr<UniformRandomVariable> m_direction;  //!< rv to control direction
+  Rectangle m_bounds;  //!< the 2D bounding area
+  Ptr<RandomVariableStream> m_speed;  //!< a random variable to control speed
+  Ptr<RandomVariableStream> m_pause;  //!< a random variable to control pause
+  EventId m_event;  //!< event ID of next scheduled event
+  ConstantVelocityHelper m_helper;  //!< helper for velocity computations
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* RANDOM_DIRECTION_MOBILITY_MODEL_H */

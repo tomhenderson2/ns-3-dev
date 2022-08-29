@@ -18,37 +18,40 @@
  * Authors: Kirill Andreev  <andreev@iitp.ru>
  */
 
-#include "ns3/mesh-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/rng-seed-manager.h"
-#include "ns3/mobility-helper.h"
+#include "hwmp-target-flags-regression.h"
+
+#include "ns3/abort.h"
 #include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/abort.h"
-#include "ns3/udp-echo-helper.h"
+#include "ns3/mesh-helper.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
 #include "ns3/pcap-test.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/udp-echo-helper.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-helper.h"
+
 #include <sstream>
-#include "hwmp-target-flags-regression.h"
 
 using namespace ns3;
 
 /// Unique PCAP file name prefix
-const char * const PREFIX = "hwmp-target-flags-regression-test";
+const char* const PREFIX = "hwmp-target-flags-regression-test";
 
-
-HwmpDoRfRegressionTest::HwmpDoRfRegressionTest () : TestCase ("HWMP target flags regression test"),
-                                                    m_nodes (0),
-                                                    m_time (Seconds (5)),
-                                                    m_sentPktsCounterA (0),
-                                                    m_sentPktsCounterB (0),
-                                                    m_sentPktsCounterC (0)
-{}
+HwmpDoRfRegressionTest::HwmpDoRfRegressionTest ()
+    : TestCase ("HWMP target flags regression test"),
+      m_nodes (0),
+      m_time (Seconds (5)),
+      m_sentPktsCounterA (0),
+      m_sentPktsCounterB (0),
+      m_sentPktsCounterC (0)
+{
+}
 
 HwmpDoRfRegressionTest::~HwmpDoRfRegressionTest ()
 {
@@ -80,12 +83,18 @@ HwmpDoRfRegressionTest::CreateNodes ()
   m_nodes->Create (4);
   MobilityHelper mobility;
   mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (100),
-                                 "DeltaY", DoubleValue (0),
-                                 "GridWidth", UintegerValue (4),
-                                 "LayoutType", StringValue ("RowFirst"));
+                                 "MinX",
+                                 DoubleValue (0.0),
+                                 "MinY",
+                                 DoubleValue (0.0),
+                                 "DeltaX",
+                                 DoubleValue (100),
+                                 "DeltaY",
+                                 DoubleValue (0),
+                                 "GridWidth",
+                                 UintegerValue (4),
+                                 "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (*m_nodes);
 }
@@ -94,38 +103,52 @@ void
 HwmpDoRfRegressionTest::InstallApplications ()
 {
   // server socket A
-  m_serverSocketA = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_serverSocketA
+      = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_serverSocketA->Bind (InetSocketAddress (Ipv4Address::GetAny (), 9));
   m_serverSocketA->SetRecvCallback (MakeCallback (&HwmpDoRfRegressionTest::HandleReadServer, this));
 
   // server socket B
-  m_serverSocketB = Socket::CreateSocket (m_nodes->Get (3), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_serverSocketB
+      = Socket::CreateSocket (m_nodes->Get (3), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_serverSocketB->Bind (InetSocketAddress (Ipv4Address::GetAny (), 10));
   m_serverSocketB->SetRecvCallback (MakeCallback (&HwmpDoRfRegressionTest::HandleReadServer, this));
 
   // client socket A
-  m_clientSocketA = Socket::CreateSocket (m_nodes->Get (1), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_clientSocketA
+      = Socket::CreateSocket (m_nodes->Get (1), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_clientSocketA->Bind ();
   m_clientSocketA->Connect (InetSocketAddress (m_interfaces.GetAddress (0), 9));
   m_clientSocketA->SetRecvCallback (MakeCallback (&HwmpDoRfRegressionTest::HandleReadClient, this));
-  Simulator::ScheduleWithContext (m_clientSocketA->GetNode ()->GetId (), Seconds (2.2),
-                                  &HwmpDoRfRegressionTest::SendDataA, this, m_clientSocketA);
+  Simulator::ScheduleWithContext (m_clientSocketA->GetNode ()->GetId (),
+                                  Seconds (2.2),
+                                  &HwmpDoRfRegressionTest::SendDataA,
+                                  this,
+                                  m_clientSocketA);
 
   // client socket B
-  m_clientSocketB = Socket::CreateSocket (m_nodes->Get (2), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_clientSocketB
+      = Socket::CreateSocket (m_nodes->Get (2), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_clientSocketB->Bind ();
   m_clientSocketB->Connect (InetSocketAddress (m_interfaces.GetAddress (0), 9));
   m_clientSocketB->SetRecvCallback (MakeCallback (&HwmpDoRfRegressionTest::HandleReadClient, this));
-  Simulator::ScheduleWithContext (m_clientSocketB->GetNode ()->GetId (), Seconds (2.0),
-                                  &HwmpDoRfRegressionTest::SendDataB, this, m_clientSocketB);
+  Simulator::ScheduleWithContext (m_clientSocketB->GetNode ()->GetId (),
+                                  Seconds (2.0),
+                                  &HwmpDoRfRegressionTest::SendDataB,
+                                  this,
+                                  m_clientSocketB);
 
   // client socket C
-  m_clientSocketB = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_clientSocketB
+      = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_clientSocketB->Bind ();
   m_clientSocketB->Connect (InetSocketAddress (m_interfaces.GetAddress (3), 10));
   m_clientSocketB->SetRecvCallback (MakeCallback (&HwmpDoRfRegressionTest::HandleReadClient, this));
-  Simulator::ScheduleWithContext (m_clientSocketB->GetNode ()->GetId (), Seconds (2.4),
-                                  &HwmpDoRfRegressionTest::SendDataC, this, m_clientSocketB);
+  Simulator::ScheduleWithContext (m_clientSocketB->GetNode ()->GetId (),
+                                  Seconds (2.4),
+                                  &HwmpDoRfRegressionTest::SendDataC,
+                                  this,
+                                  m_clientSocketB);
 }
 
 void
@@ -181,8 +204,11 @@ HwmpDoRfRegressionTest::SendDataA (Ptr<Socket> socket)
     {
       socket->Send (Create<Packet> (100));
       m_sentPktsCounterA++;
-      Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (1.0),
-                                      &HwmpDoRfRegressionTest::SendDataA, this, socket);
+      Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                      Seconds (1.0),
+                                      &HwmpDoRfRegressionTest::SendDataA,
+                                      this,
+                                      socket);
     }
 }
 
@@ -193,8 +219,11 @@ HwmpDoRfRegressionTest::SendDataB (Ptr<Socket> socket)
     {
       socket->Send (Create<Packet> (100));
       m_sentPktsCounterB++;
-      Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (1.0),
-                                      &HwmpDoRfRegressionTest::SendDataB, this, socket);
+      Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                      Seconds (1.0),
+                                      &HwmpDoRfRegressionTest::SendDataB,
+                                      this,
+                                      socket);
     }
 }
 
@@ -205,8 +234,11 @@ HwmpDoRfRegressionTest::SendDataC (Ptr<Socket> socket)
     {
       socket->Send (Create<Packet> (100));
       m_sentPktsCounterC++;
-      Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (1.0),
-                                      &HwmpDoRfRegressionTest::SendDataC, this, socket);
+      Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                      Seconds (1.0),
+                                      &HwmpDoRfRegressionTest::SendDataC,
+                                      this,
+                                      socket);
     }
 }
 
@@ -230,5 +262,6 @@ HwmpDoRfRegressionTest::HandleReadClient (Ptr<Socket> socket)
   Ptr<Packet> packet;
   Address from;
   while ((packet = socket->RecvFrom (from)))
-    {}
+    {
+    }
 }

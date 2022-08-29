@@ -18,18 +18,17 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-
 #include "ns3/log.h"
 #include "ns3/test.h"
 #include <ns3/building-position-allocator.h>
-#include <ns3/mobility-building-info.h>
-#include <ns3/constant-position-mobility-model.h>
-#include <ns3/mobility-model.h>
 #include <ns3/building.h>
 #include <ns3/buildings-helper.h>
+#include <ns3/constant-position-mobility-model.h>
+#include <ns3/mobility-building-info.h>
 #include <ns3/mobility-helper.h>
+#include <ns3/mobility-model.h>
 #include <ns3/simulator.h>
+
 #include <map>
 
 using namespace ns3;
@@ -56,25 +55,24 @@ struct Room
    * \param zz Z coord
    */
   Room (uint32_t xx, uint32_t yy, uint32_t zz);
-  uint32_t x; //!< X coord
-  uint32_t y; //!< Y coord
-  uint32_t z; //!< Z coord (floor)
+  uint32_t x;  //!< X coord
+  uint32_t y;  //!< Y coord
+  uint32_t z;  //!< Z coord (floor)
 };
 
 Room::Room (uint32_t xx, uint32_t yy, uint32_t zz)
-  : x (xx),
-    y (yy),
-    z (zz)
-{}
-
-bool
-operator < (const Room& a, const Room& b)
+    : x (xx),
+      y (yy),
+      z (zz)
 {
-  return ( (a.x < b.x)
-           || ( (a.x == b.x) && (a.y < b.y) )
-           || ( (a.x == b.x) && (a.y == b.y) && (a.z < b.z) ));
 }
 
+bool
+operator<(const Room& a, const Room& b)
+{
+  return ((a.x < b.x) || ((a.x == b.x) && (a.y < b.y))
+          || ((a.x == b.x) && (a.y == b.y) && (a.z < b.z)));
+}
 
 /**
  * \ingroup building-test
@@ -89,20 +87,17 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
-
 RandomRoomPositionAllocatorTestCase::RandomRoomPositionAllocatorTestCase ()
-  : TestCase ("RandomRoom, 12 rooms, 24 nodes")
-{}
+    : TestCase ("RandomRoom, 12 rooms, 24 nodes")
+{
+}
 
 void
 RandomRoomPositionAllocatorTestCase::DoRun ()
 {
   NS_LOG_FUNCTION (this);
-
-
 
   NS_LOG_LOGIC ("create building");
   Ptr<Building> b = CreateObject<Building> ();
@@ -128,7 +123,8 @@ RandomRoomPositionAllocatorTestCase::DoRun ()
       Ptr<MobilityModel> mm = (*it)->GetObject<MobilityModel> ();
       NS_ASSERT_MSG (mm, "no mobility model aggregated to this node");
       Ptr<MobilityBuildingInfo> bmm = mm->GetObject<MobilityBuildingInfo> ();
-      NS_ASSERT_MSG (bmm, "MobilityBuildingInfo has not been aggregated to this node mobility model");
+      NS_ASSERT_MSG (bmm,
+                     "MobilityBuildingInfo has not been aggregated to this node mobility model");
 
       NS_TEST_ASSERT_MSG_EQ (bmm->IsIndoor (), true, "node should be indoor");
       Room r (bmm->GetRoomNumberX (), bmm->GetRoomNumberY (), bmm->GetFloorNumber ());
@@ -141,7 +137,6 @@ RandomRoomPositionAllocatorTestCase::DoRun ()
       NS_TEST_ASSERT_MSG_LT (p.y, bmm->GetRoomNumberY () + 1, "wrong y value");
       NS_TEST_ASSERT_MSG_GT (p.z, bmm->GetFloorNumber (), "wrong z value");
       NS_TEST_ASSERT_MSG_LT (p.z, bmm->GetFloorNumber () + 1, "wrong z value");
-
     }
 
   for (std::map<Room, uint32_t>::iterator it = roomCounter.begin (); it != roomCounter.end (); ++it)
@@ -157,8 +152,6 @@ RandomRoomPositionAllocatorTestCase::DoRun ()
   Simulator::Destroy ();
 }
 
-
-
 /**
  * \ingroup building-test
  * \ingroup tests
@@ -172,20 +165,17 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
-
 SameRoomPositionAllocatorTestCase::SameRoomPositionAllocatorTestCase ()
-  : TestCase ("SameRoom 48 nodes")
-{}
+    : TestCase ("SameRoom 48 nodes")
+{
+}
 
 void
 SameRoomPositionAllocatorTestCase::DoRun ()
 {
   NS_LOG_FUNCTION (this);
-
-
 
   NS_LOG_LOGIC ("create building");
   Ptr<Building> b = CreateObject<Building> ();
@@ -218,7 +208,8 @@ SameRoomPositionAllocatorTestCase::DoRun ()
       Ptr<MobilityModel> mm = (*it)->GetObject<MobilityModel> ();
       NS_ASSERT_MSG (mm, "no mobility model aggregated to this node");
       Ptr<MobilityBuildingInfo> bmm = mm->GetObject<MobilityBuildingInfo> ();
-      NS_ASSERT_MSG (bmm, "MobilityBuildingInfo has not been aggregated to this node mobility model");
+      NS_ASSERT_MSG (bmm,
+                     "MobilityBuildingInfo has not been aggregated to this node mobility model");
 
       NS_TEST_ASSERT_MSG_EQ (bmm->IsIndoor (), true, "node should be indoor");
       Room r (bmm->GetRoomNumberX (), bmm->GetRoomNumberY (), bmm->GetFloorNumber ());
@@ -227,7 +218,6 @@ SameRoomPositionAllocatorTestCase::DoRun ()
 
   for (std::map<Room, uint32_t>::iterator it = roomCounter.begin (); it != roomCounter.end (); ++it)
     {
-
       NS_TEST_ASSERT_MSG_EQ (it->second, 4, "expected 4 nodes per room");
     }
 
@@ -235,7 +225,6 @@ SameRoomPositionAllocatorTestCase::DoRun ()
 
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup building-test
@@ -250,13 +239,12 @@ public:
 };
 
 BuildingPositionAllocatorTestSuite::BuildingPositionAllocatorTestSuite ()
-  : TestSuite ("building-position-allocator", UNIT)
+    : TestSuite ("building-position-allocator", UNIT)
 {
   NS_LOG_FUNCTION (this);
 
   AddTestCase (new RandomRoomPositionAllocatorTestCase, TestCase::QUICK);
   AddTestCase (new SameRoomPositionAllocatorTestCase, TestCase::QUICK);
-
 }
 
 /// Static variable for test initialization

@@ -18,20 +18,20 @@
  */
 
 #include "ns3/abort.h"
-#include "ns3/test.h"
-#include "ns3/config.h"
+#include "ns3/boolean.h"
 #include "ns3/buildings-channel-condition-model.h"
-#include "ns3/channel-condition-model.h"
-#include "ns3/three-gpp-v2v-channel-condition-model.h"
-#include "ns3/three-gpp-v2v-propagation-loss-model.h"
-#include "ns3/constant-position-mobility-model.h"
 #include "ns3/buildings-module.h"
+#include "ns3/channel-condition-model.h"
+#include "ns3/config.h"
+#include "ns3/constant-position-mobility-model.h"
+#include "ns3/core-module.h"
+#include "ns3/double.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
-#include "ns3/double.h"
+#include "ns3/test.h"
+#include "ns3/three-gpp-v2v-channel-condition-model.h"
+#include "ns3/three-gpp-v2v-propagation-loss-model.h"
 #include "ns3/uinteger.h"
-#include "ns3/boolean.h"
-#include "ns3/core-module.h"
 
 using namespace ns3;
 
@@ -71,21 +71,25 @@ private:
    */
   typedef struct
   {
-    Vector m_positionA; //!< the position of the first node
-    Vector m_positionB; //!< the position of the second node
-    ChannelCondition::LosConditionValue m_losCond; //!< the correct channel condition
-    TypeId m_typeId; //!< the type ID of the channel condition model to be used
+    Vector m_positionA;  //!< the position of the first node
+    Vector m_positionB;  //!< the position of the second node
+    ChannelCondition::LosConditionValue m_losCond;  //!< the correct channel condition
+    TypeId m_typeId;  //!< the type ID of the channel condition model to be used
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors; //!< array containg all the test vectors
+  TestVectors<TestVector> m_testVectors;  //!< array containg all the test vectors
 };
 
 ThreeGppV2vBuildingsChCondModelTestCase::ThreeGppV2vBuildingsChCondModelTestCase ()
-  : TestCase ("Test case for the ThreeGppV2vUrban and ThreeGppV2vHighway ChannelConditionModel with building"), m_testVectors ()
-{}
+    : TestCase ("Test case for the ThreeGppV2vUrban and ThreeGppV2vHighway ChannelConditionModel "
+                "with building"),
+      m_testVectors ()
+{
+}
 
 ThreeGppV2vBuildingsChCondModelTestCase::~ThreeGppV2vBuildingsChCondModelTestCase ()
-{}
+{
+}
 
 void
 ThreeGppV2vBuildingsChCondModelTestCase::DoRun (void)
@@ -94,7 +98,7 @@ ThreeGppV2vBuildingsChCondModelTestCase::DoRun (void)
   RngSeedManager::SetRun (1);
 
   TestVector testVector;
-  //Add vectors for ThreeGppV2vUrbanChannelConditionModel
+  // Add vectors for ThreeGppV2vUrbanChannelConditionModel
   testVector.m_positionA = Vector (-5.0, 5.0, 1.5);
   testVector.m_positionB = Vector (20.0, 5.0, 1.5);
   testVector.m_losCond = ChannelCondition::LosConditionValue::NLOS;
@@ -113,7 +117,7 @@ ThreeGppV2vBuildingsChCondModelTestCase::DoRun (void)
   testVector.m_typeId = ThreeGppV2vUrbanChannelConditionModel::GetTypeId ();
   m_testVectors.Add (testVector);
 
-  //Now add same vectors for ThreeGppV2vHighwayChannelConditionModel
+  // Now add same vectors for ThreeGppV2vHighwayChannelConditionModel
   testVector.m_positionA = Vector (-5.0, 5.0, 1.5);
   testVector.m_positionB = Vector (20.0, 5.0, 1.5);
   testVector.m_losCond = ChannelCondition::LosConditionValue::NLOS;
@@ -157,7 +161,8 @@ ThreeGppV2vBuildingsChCondModelTestCase::DoRun (void)
     {
       testVector = m_testVectors.Get (i);
       condModelFactory.SetTypeId (testVector.m_typeId);
-      Ptr<ChannelConditionModel> condModel = DynamicCast<ChannelConditionModel> (condModelFactory.Create ());
+      Ptr<ChannelConditionModel> condModel
+          = DynamicCast<ChannelConditionModel> (condModelFactory.Create ());
       condModel->AssignStreams (1);
 
       a->SetPosition (testVector.m_positionA);
@@ -169,8 +174,10 @@ ThreeGppV2vBuildingsChCondModelTestCase::DoRun (void)
       Ptr<ChannelCondition> cond;
       cond = condModel->GetChannelCondition (a, b);
 
-      NS_LOG_DEBUG ("Got " << cond->GetLosCondition () << " expected condition " << testVector.m_losCond);
-      NS_TEST_ASSERT_MSG_EQ (cond->GetLosCondition (), testVector.m_losCond, "Got unexpected channel condition");
+      NS_LOG_DEBUG ("Got " << cond->GetLosCondition () << " expected condition "
+                           << testVector.m_losCond);
+      NS_TEST_ASSERT_MSG_EQ (
+          cond->GetLosCondition (), testVector.m_losCond, "Got unexpected channel condition");
     }
 
   Simulator::Destroy ();
@@ -216,29 +223,32 @@ private:
    */
   typedef struct
   {
-    Vector m_positionA; //!< the position of the first node
-    Vector m_positionB; //!< the position of the second node
+    Vector m_positionA;  //!< the position of the first node
+    Vector m_positionB;  //!< the position of the second node
     double m_pLos;  //!< LOS probability
-    TypeId m_typeId; //!< the type ID of the channel condition model to be used
+    TypeId m_typeId;  //!< the type ID of the channel condition model to be used
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
-  Ptr<ThreeGppV2vUrbanChannelConditionModel> m_condModel; //!< the channel condition model
-  uint64_t m_numLos {0}; //!< the number of LOS occurrences
-  double m_tolerance; //!< tolerance
+  TestVectors<TestVector> m_testVectors;  //!< array containing all the test vectors
+  Ptr<ThreeGppV2vUrbanChannelConditionModel> m_condModel;  //!< the channel condition model
+  uint64_t m_numLos{ 0 };  //!< the number of LOS occurrences
+  double m_tolerance;  //!< tolerance
 };
 
 ThreeGppV2vUrbanLosNlosvChCondModelTestCase::ThreeGppV2vUrbanLosNlosvChCondModelTestCase ()
-  : TestCase ("Test case for the class ThreeGppV2vUrbanChannelConditionModel"),
-    m_testVectors (),
-    m_tolerance (2e-3)
-{}
+    : TestCase ("Test case for the class ThreeGppV2vUrbanChannelConditionModel"),
+      m_testVectors (),
+      m_tolerance (2e-3)
+{
+}
 
 ThreeGppV2vUrbanLosNlosvChCondModelTestCase::~ThreeGppV2vUrbanLosNlosvChCondModelTestCase ()
-{}
+{
+}
 
 void
-ThreeGppV2vUrbanLosNlosvChCondModelTestCase::EvaluateChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b)
+ThreeGppV2vUrbanLosNlosvChCondModelTestCase::EvaluateChannelCondition (Ptr<MobilityModel> a,
+                                                                       Ptr<MobilityModel> b)
 {
   Ptr<ChannelCondition> cond = m_condModel->GetChannelCondition (a, b);
   if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::LOS)
@@ -315,15 +325,24 @@ ThreeGppV2vUrbanLosNlosvChCondModelTestCase::DoRun (void)
       m_numLos = 0;
       for (uint32_t j = 0; j < numberOfReps; j++)
         {
-          Simulator::Schedule (MilliSeconds (10 * j), &ThreeGppV2vUrbanLosNlosvChCondModelTestCase::EvaluateChannelCondition, this, a, b);
+          Simulator::Schedule (
+              MilliSeconds (10 * j),
+              &ThreeGppV2vUrbanLosNlosvChCondModelTestCase::EvaluateChannelCondition,
+              this,
+              a,
+              b);
         }
 
       Simulator::Run ();
       Simulator::Destroy ();
 
       double resultPlos = double (m_numLos) / double (numberOfReps);
-      NS_LOG_DEBUG (testVector.m_typeId << "  a pos " << testVector.m_positionA << " b pos " << testVector.m_positionB << " numLos " << m_numLos << " numberOfReps " << numberOfReps << " resultPlos " << resultPlos << " ref " << testVector.m_pLos);
-      NS_TEST_EXPECT_MSG_EQ_TOL (resultPlos, testVector.m_pLos, m_tolerance, "Got unexpected LOS probability");
+      NS_LOG_DEBUG (testVector.m_typeId << "  a pos " << testVector.m_positionA << " b pos "
+                                        << testVector.m_positionB << " numLos " << m_numLos
+                                        << " numberOfReps " << numberOfReps << " resultPlos "
+                                        << resultPlos << " ref " << testVector.m_pLos);
+      NS_TEST_EXPECT_MSG_EQ_TOL (
+          resultPlos, testVector.m_pLos, m_tolerance, "Got unexpected LOS probability");
     }
 }
 
@@ -367,29 +386,32 @@ private:
    */
   typedef struct
   {
-    Vector m_positionA; //!< the position of the first node
-    Vector m_positionB; //!< the position of the second node
+    Vector m_positionA;  //!< the position of the first node
+    Vector m_positionB;  //!< the position of the second node
     double m_pLos;  //!< LOS probability
-    TypeId m_typeId; //!< the type ID of the channel condition model to be used
+    TypeId m_typeId;  //!< the type ID of the channel condition model to be used
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
-  Ptr<ThreeGppV2vHighwayChannelConditionModel> m_condModel; //!< the channel condition model
-  uint64_t m_numLos {0}; //!< the number of LOS occurrences
-  double m_tolerance; //!< tolerance
+  TestVectors<TestVector> m_testVectors;  //!< array containing all the test vectors
+  Ptr<ThreeGppV2vHighwayChannelConditionModel> m_condModel;  //!< the channel condition model
+  uint64_t m_numLos{ 0 };  //!< the number of LOS occurrences
+  double m_tolerance;  //!< tolerance
 };
 
 ThreeGppV2vHighwayLosNlosvChCondModelTestCase::ThreeGppV2vHighwayLosNlosvChCondModelTestCase ()
-  : TestCase ("Test case for the class ThreeGppV2vHighwayChannelConditionModel"),
-    m_testVectors (),
-    m_tolerance (2e-3)
-{}
+    : TestCase ("Test case for the class ThreeGppV2vHighwayChannelConditionModel"),
+      m_testVectors (),
+      m_tolerance (2e-3)
+{
+}
 
 ThreeGppV2vHighwayLosNlosvChCondModelTestCase::~ThreeGppV2vHighwayLosNlosvChCondModelTestCase ()
-{}
+{
+}
 
 void
-ThreeGppV2vHighwayLosNlosvChCondModelTestCase::EvaluateChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b)
+ThreeGppV2vHighwayLosNlosvChCondModelTestCase::EvaluateChannelCondition (Ptr<MobilityModel> a,
+                                                                         Ptr<MobilityModel> b)
 {
   Ptr<ChannelCondition> cond = m_condModel->GetChannelCondition (a, b);
   if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::LOS)
@@ -462,18 +484,26 @@ ThreeGppV2vHighwayLosNlosvChCondModelTestCase::DoRun (void)
       m_numLos = 0;
       for (uint32_t j = 0; j < numberOfReps; j++)
         {
-          Simulator::Schedule (MilliSeconds (10 * j), &ThreeGppV2vHighwayLosNlosvChCondModelTestCase::EvaluateChannelCondition, this, a, b);
+          Simulator::Schedule (
+              MilliSeconds (10 * j),
+              &ThreeGppV2vHighwayLosNlosvChCondModelTestCase::EvaluateChannelCondition,
+              this,
+              a,
+              b);
         }
 
       Simulator::Run ();
       Simulator::Destroy ();
 
       double resultPlos = static_cast<double> (m_numLos) / static_cast<double> (numberOfReps);
-      NS_LOG_DEBUG (testVector.m_typeId << "  a pos " << testVector.m_positionA << " b pos " << testVector.m_positionB << " numLos " << m_numLos << " numberOfReps " << numberOfReps << " resultPlos " << resultPlos << " ref " << testVector.m_pLos);
-      NS_TEST_EXPECT_MSG_EQ_TOL (resultPlos, testVector.m_pLos, m_tolerance, "Got unexpected LOS probability");
+      NS_LOG_DEBUG (testVector.m_typeId << "  a pos " << testVector.m_positionA << " b pos "
+                                        << testVector.m_positionB << " numLos " << m_numLos
+                                        << " numberOfReps " << numberOfReps << " resultPlos "
+                                        << resultPlos << " ref " << testVector.m_pLos);
+      NS_TEST_EXPECT_MSG_EQ_TOL (
+          resultPlos, testVector.m_pLos, m_tolerance, "Got unexpected LOS probability");
     }
 }
-
 
 /**
  * \ingroup building-test
@@ -505,11 +535,17 @@ public:
 };
 
 ThreeGppV2vChCondModelsTestSuite::ThreeGppV2vChCondModelsTestSuite ()
-  : TestSuite ("three-gpp-v2v-channel-condition-model", SYSTEM)
+    : TestSuite ("three-gpp-v2v-channel-condition-model", SYSTEM)
 {
-  AddTestCase (new ThreeGppV2vBuildingsChCondModelTestCase, TestCase::QUICK);  // test for the deterministic procedure (NLOS vs LOS/NLOSv), based on buildings
-  AddTestCase (new ThreeGppV2vUrbanLosNlosvChCondModelTestCase, TestCase::QUICK);   // test for the probabilistic procedure (LOS vs NLOSv), in V2V urban scenario
-  AddTestCase (new ThreeGppV2vHighwayLosNlosvChCondModelTestCase, TestCase::QUICK); // test for the probabilistic procedure (LOS vs NLOSv), in V2V highway scenario
+  AddTestCase (new ThreeGppV2vBuildingsChCondModelTestCase,
+               TestCase::QUICK);  // test for the deterministic procedure (NLOS vs LOS/NLOSv), based
+                                  // on buildings
+  AddTestCase (new ThreeGppV2vUrbanLosNlosvChCondModelTestCase,
+               TestCase::QUICK);  // test for the probabilistic procedure (LOS vs NLOSv), in V2V
+                                  // urban scenario
+  AddTestCase (new ThreeGppV2vHighwayLosNlosvChCondModelTestCase,
+               TestCase::QUICK);  // test for the probabilistic procedure (LOS vs NLOSv), in V2V
+                                  // highway scenario
 }
 
 /// Static variable for test initialization

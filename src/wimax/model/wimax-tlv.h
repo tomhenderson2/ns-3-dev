@@ -24,15 +24,17 @@
 
 #define WIMAX_TLV_EXTENDED_LENGTH_MASK 0x80
 
-#include "ns3/ipv4-address.h"
-#include <cstdlib>
-#include "ns3/log.h"
 #include "ns3/assert.h"
-#include "ns3/uinteger.h"
 #include "ns3/header.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/log.h"
+#include "ns3/uinteger.h"
+
+#include <cstdlib>
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wimax
@@ -44,7 +46,9 @@ class TlvValue
 {
 public:
   virtual ~TlvValue ()
-  {}
+  {
+  }
+
   /**
    * Get serialized size in bytes
    * \returns the serialized size
@@ -61,22 +65,22 @@ public:
    * \param valueLen the maximum length of the value
    * \returns the
    */
-  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLen ) = 0;
+  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLen) = 0;
   /**
    * Copy function
    * \returns the TLV value
    */
-  virtual TlvValue * Copy (void) const = 0;
+  virtual TlvValue* Copy (void) const = 0;
 
 private:
 };
 
-
 // =============================================================================
 /**
  * \ingroup wimax
- * \brief This class implements the Type-Len-Value structure channel encodings as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
+ * \brief This class implements the Type-Len-Value structure channel encodings as described by "IEEE
+ * Standard for Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband
+ * Wireless Access Systems"
  * 11. TLV encodings, page 645
  *
  */
@@ -94,6 +98,7 @@ public:
     VENDOR_ID_EMCODING = 144,
     VENDOR_SPECIFIC_INFORMATION = 143
   };
+
   /**
    * Constructor
    *
@@ -101,7 +106,7 @@ public:
    * \param length the length
    * \param value TLV value
    */
-  Tlv (uint8_t type, uint64_t length, const TlvValue & value);
+  Tlv (uint8_t type, uint64_t length, const TlvValue& value);
   Tlv (void);
   ~Tlv (void);
   /**
@@ -110,7 +115,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -138,28 +143,28 @@ public:
    * Copy TLV
    * \returns a pointer to a TLV copy
    */
-  Tlv * Copy (void) const;
+  Tlv* Copy (void) const;
   /**
    * Copy TlvValue
    * \returns the TLV value
    */
-  TlvValue * CopyValue (void) const;
+  TlvValue* CopyValue (void) const;
   /**
    * assignment operator
    * \param o the TLV to assign
    * \returns the TLV
    */
-  Tlv &operator = (Tlv const& o);
+  Tlv& operator= (const Tlv& o);
   /**
    * type conversion operator
    * \param tlv the TLV
    */
-  Tlv (const Tlv & tlv);
+  Tlv (const Tlv& tlv);
 
 private:
-  uint8_t m_type; ///< type
-  uint64_t m_length; ///< length
-  TlvValue * m_value; ///< value
+  uint8_t m_type;  ///< type
+  uint64_t m_length;  ///< length
+  TlvValue* m_value;  ///< value
 };
 
 // ==============================================================================
@@ -180,7 +185,7 @@ public:
   ~U8TlvValue (void);
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start,uint64_t valueLen);
+  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLen);
   /**
    * Deserialize from a buffer
    * \param start the iterator
@@ -196,10 +201,10 @@ public:
    * Copy
    * \returns a U8 TLV value
    */
-  U8TlvValue * Copy (void) const;
+  U8TlvValue* Copy (void) const;
 
 private:
-  uint8_t  m_value; ///< value
+  uint8_t m_value;  ///< value
 };
 
 // ==============================================================================
@@ -220,7 +225,7 @@ public:
   ~U16TlvValue (void);
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
-  virtual uint32_t Deserialize (Buffer::Iterator start,uint64_t valueLen);
+  virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLen);
   /**
    * Deserialize from a buffer
    * \param start the iterator
@@ -236,10 +241,10 @@ public:
    * Copy
    * \returns the U16 TLV value
    */
-  virtual U16TlvValue * Copy (void) const;
+  virtual U16TlvValue* Copy (void) const;
 
 private:
-  uint16_t  m_value; ///< value
+  uint16_t m_value;  ///< value
 };
 
 // ==============================================================================
@@ -277,10 +282,10 @@ public:
    * Copy
    * \returns the U32 TLV Value
    */
-  virtual U32TlvValue * Copy (void) const;
+  virtual U32TlvValue* Copy (void) const;
 
 private:
-  uint32_t  m_value; ///< value
+  uint32_t m_value;  ///< value
 };
 
 // ==============================================================================
@@ -313,15 +318,15 @@ public:
    * Add a TLV
    * \param val the TLV value
    */
-  void Add (const Tlv & val);
+  void Add (const Tlv& val);
   /**
    * Copy
    * \returns the vector TLV value
    */
-  virtual VectorTlvValue * Copy (void) const = 0;
+  virtual VectorTlvValue* Copy (void) const = 0;
 
 private:
-  std::vector<Tlv*>  * m_tlvList; ///< tlv list
+  std::vector<Tlv*>* m_tlvList;  ///< tlv list
 };
 
 // ==============================================================================
@@ -331,7 +336,6 @@ private:
  */
 class SfVectorTlvValue : public VectorTlvValue
 {
-
 public:
   /// Type enumeration
   enum Type
@@ -366,11 +370,12 @@ public:
     CS_Specification = 28,
     IPV4_CS_Parameters = 100
   };
+
   SfVectorTlvValue ();
   virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
-  virtual SfVectorTlvValue * Copy (void) const;
-
+  virtual SfVectorTlvValue* Copy (void) const;
 };
+
 // ==============================================================================
 
 /**
@@ -386,9 +391,10 @@ public:
     Classifier_DSC_Action = 1,
     Packet_Classification_Rule = 3,
   };
+
   CsParamVectorTlvValue ();
   virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
-  virtual CsParamVectorTlvValue * Copy (void) const;
+  virtual CsParamVectorTlvValue* Copy (void) const;
 
 private:
 };
@@ -414,9 +420,10 @@ public:
     Port_dst = 7,
     Index = 14,
   };
+
   ClassificationRuleVectorTlvValue ();
   virtual uint32_t Deserialize (Buffer::Iterator start, uint64_t valueLength);
-  virtual ClassificationRuleVectorTlvValue * Copy (void) const;
+  virtual ClassificationRuleVectorTlvValue* Copy (void) const;
 
 private:
 };
@@ -461,12 +468,12 @@ public:
    * Copy
    * \returns the TOS TLV value
    */
-  virtual TosTlvValue * Copy () const;
+  virtual TosTlvValue* Copy () const;
 
 private:
-  uint8_t m_low; ///< low
-  uint8_t m_high; ///< high
-  uint8_t m_mask; ///< mask
+  uint8_t m_low;  ///< low
+  uint8_t m_high;  ///< high
+  uint8_t m_mask;  ///< mask
 };
 
 // ==============================================================================
@@ -480,8 +487,8 @@ public:
   /// PortRange structure
   struct PortRange
   {
-    uint16_t PortLow; ///< low
-    uint16_t PortHigh; ///< high
+    uint16_t PortLow;  ///< low
+    uint16_t PortHigh;  ///< high
   };
   /// PortRange vector iterator typedef
   typedef std::vector<struct PortRange>::const_iterator Iterator;
@@ -510,10 +517,10 @@ public:
    * Copy
    * \returns the port range tlv value
    */
-  virtual PortRangeTlvValue * Copy (void) const;
+  virtual PortRangeTlvValue* Copy (void) const;
 
 private:
-  std::vector<struct PortRange> * m_portRange; ///< port range
+  std::vector<struct PortRange>* m_portRange;  ///< port range
 };
 
 // ==============================================================================
@@ -550,10 +557,10 @@ public:
    * Copy
    * \returns the protocol tlv value
    */
-  virtual ProtocolTlvValue * Copy (void) const;
+  virtual ProtocolTlvValue* Copy (void) const;
 
 private:
-  std::vector<uint8_t> * m_protocol; ///< protocol
+  std::vector<uint8_t>* m_protocol;  ///< protocol
 };
 
 // ==============================================================================
@@ -565,11 +572,11 @@ private:
 class Ipv4AddressTlvValue : public TlvValue
 {
 public:
-  ///ipv4Addr structure
+  /// ipv4Addr structure
   struct ipv4Addr
   {
-    Ipv4Address Address; ///< address
-    Ipv4Mask Mask; ///< mask
+    Ipv4Address Address;  ///< address
+    Ipv4Mask Mask;  ///< mask
   };
   /// IPv4 address vector iterator typedef
   typedef std::vector<struct ipv4Addr>::const_iterator Iterator;
@@ -594,12 +601,12 @@ public:
    * \returns the ending element
    */
   Iterator End () const;
-  virtual Ipv4AddressTlvValue * Copy () const;
+  virtual Ipv4AddressTlvValue* Copy () const;
 
 private:
-  std::vector<struct ipv4Addr> * m_ipv4Addr; ///< ipv4 addr
+  std::vector<struct ipv4Addr>* m_ipv4Addr;  ///< ipv4 addr
 };
 
-}
+}  // namespace ns3
 
 #endif /* WIMAX_TLV_H */

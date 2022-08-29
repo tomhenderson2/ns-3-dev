@@ -21,12 +21,15 @@
 #ifndef IPV6_END_POINT_DEMUX_H
 #define IPV6_END_POINT_DEMUX_H
 
-#include <stdint.h>
-#include <list>
-#include "ns3/ipv6-address.h"
 #include "ipv6-interface.h"
 
-namespace ns3 {
+#include "ns3/ipv6-address.h"
+
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Ipv6EndPoint;
 
@@ -41,12 +44,12 @@ public:
   /**
    * \brief Container of the IPv6 endpoints.
    */
-  typedef std::list<Ipv6EndPoint *>EndPoints;
+  typedef std::list<Ipv6EndPoint*> EndPoints;
 
   /**
    * \brief Iterator to the container of the IPv6 endpoints.
    */
-  typedef std::list<Ipv6EndPoint *>::iterator EndPointsI;
+  typedef std::list<Ipv6EndPoint*>::iterator EndPointsI;
 
   Ipv6EndPointDemux ();
   ~Ipv6EndPointDemux ();
@@ -85,7 +88,11 @@ public:
    * \param incomingInterface the incoming interface
    * \return list of IPv6EndPoints (could be 0 element)
    */
-  EndPoints Lookup (Ipv6Address dst, uint16_t dport, Ipv6Address src, uint16_t sport, Ptr<Ipv6Interface> incomingInterface);
+  EndPoints Lookup (Ipv6Address dst,
+                    uint16_t dport,
+                    Ipv6Address src,
+                    uint16_t sport,
+                    Ptr<Ipv6Interface> incomingInterface);
 
   /**
    * \brief Simple lookup for a four-tuple match.
@@ -101,14 +108,14 @@ public:
    * \brief Allocate a Ipv6EndPoint.
    * \return an empty Ipv6EndPoint instance
    */
-  Ipv6EndPoint * Allocate (void);
+  Ipv6EndPoint* Allocate (void);
 
   /**
    * \brief Allocate a Ipv6EndPoint.
    * \param address IPv6 address
    * \return an Ipv6EndPoint instance
    */
-  Ipv6EndPoint * Allocate (Ipv6Address address);
+  Ipv6EndPoint* Allocate (Ipv6Address address);
 
   /**
    * \brief Allocate a Ipv6EndPoint.
@@ -116,7 +123,7 @@ public:
    * \param port local port
    * \return an Ipv6EndPoint instance
    */
-  Ipv6EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
+  Ipv6EndPoint* Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
 
   /**
    * \brief Allocate a Ipv6EndPoint.
@@ -125,7 +132,7 @@ public:
    * \param port local port
    * \return an Ipv6EndPoint instance
    */
-  Ipv6EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, Ipv6Address address, uint16_t port);
+  Ipv6EndPoint* Allocate (Ptr<NetDevice> boundNetDevice, Ipv6Address address, uint16_t port);
 
   /**
    * \brief Allocate a Ipv6EndPoint.
@@ -136,15 +143,17 @@ public:
    * \param peerPort peer port
    * \return an Ipv6EndPoint instance
    */
-  Ipv6EndPoint * Allocate (Ptr<NetDevice> boundNetDevice,
-                           Ipv6Address localAddress, uint16_t localPort,
-                           Ipv6Address peerAddress, uint16_t peerPort);
+  Ipv6EndPoint* Allocate (Ptr<NetDevice> boundNetDevice,
+                          Ipv6Address localAddress,
+                          uint16_t localPort,
+                          Ipv6Address peerAddress,
+                          uint16_t peerPort);
 
   /**
    * \brief Remove a end point.
    * \param endPoint the end point to remove
    */
-  void DeAllocate (Ipv6EndPoint *endPoint);
+  void DeAllocate (Ipv6EndPoint* endPoint);
 
   /**
    * \brief Get the entire list of end points registered.
@@ -183,4 +192,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_END_POINT_DEMUX_H */
-

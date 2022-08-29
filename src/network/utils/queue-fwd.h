@@ -19,8 +19,9 @@
 #ifndef QUEUE_FWD_H
 #define QUEUE_FWD_H
 
-#include <list>
 #include "ns3/ptr.h"
+
+#include <list>
 
 /**
  * \file
@@ -28,13 +29,14 @@
  * Forward declaration of template class Queue.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 // Forward declaration of template class Queue specifying
 // the default value for the template template parameter Container
-template <typename Item, typename Container = std::list<Ptr<Item> > >
+template <typename Item, typename Container = std::list<Ptr<Item>>>
 class Queue;
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* QUEUE_FWD_H */

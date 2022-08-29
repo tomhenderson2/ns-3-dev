@@ -22,7 +22,8 @@
 
 #include "ns3/ipv6-address.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup address
@@ -71,8 +72,8 @@ public:
    * \param prefix The prefix of the base Ipv6Address
    * \param interfaceId The base interface ID used for initialization
    */
-  static void Init (const Ipv6Address net, const Ipv6Prefix prefix,
-                    const Ipv6Address interfaceId = "::1");
+  static void
+  Init (const Ipv6Address net, const Ipv6Prefix prefix, const Ipv6Address interfaceId = "::1");
 
   /**
    * \brief Get the next network according to the given Ipv6Prefix

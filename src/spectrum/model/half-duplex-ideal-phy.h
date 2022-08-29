@@ -21,21 +21,21 @@
 #ifndef HALF_DUPLEX_IDEAL_PHY_H
 #define HALF_DUPLEX_IDEAL_PHY_H
 
-
-#include <ns3/spectrum-value.h>
+#include <ns3/data-rate.h>
+#include <ns3/event-id.h>
+#include <ns3/generic-phy.h>
 #include <ns3/mobility-model.h>
-#include <ns3/packet.h>
-#include <ns3/nstime.h>
 #include <ns3/net-device.h>
-#include <ns3/spectrum-phy.h>
+#include <ns3/nstime.h>
+#include <ns3/packet.h>
 #include <ns3/spectrum-channel.h>
 #include <ns3/spectrum-interference.h>
-#include <ns3/data-rate.h>
-#include <ns3/generic-phy.h>
-#include <ns3/event-id.h>
+#include <ns3/spectrum-phy.h>
 #include <ns3/spectrum-signal-parameters.h>
+#include <ns3/spectrum-value.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup spectrum
@@ -77,7 +77,6 @@ namespace ns3 {
  */
 class HalfDuplexIdealPhy : public SpectrumPhy
 {
-
 public:
   HalfDuplexIdealPhy ();
   virtual ~HalfDuplexIdealPhy ();
@@ -87,9 +86,9 @@ public:
    */
   enum State
   {
-    IDLE, //!< Idle state
-    TX,   //!< Transmitting state
-    RX    //!< Receiving state
+    IDLE,  //!< Idle state
+    TX,  //!< Transmitting state
+    RX  //!< Receiving state
   };
 
   /**
@@ -108,7 +107,6 @@ public:
   Ptr<Object> GetAntenna () const;
   void StartRx (Ptr<SpectrumSignalParameters> params);
 
-
   /**
    * \brief Set the Power Spectral Density of outgoing signals in power units
    * (Watt, Pascal...) per Hz.
@@ -123,7 +121,6 @@ public:
    * @param noisePsd the Noise Power Spectral Density
    */
   void SetNoisePowerSpectralDensity (Ptr<const SpectrumValue> noisePsd);
-
 
   /**
    * Start a transmission
@@ -210,38 +207,36 @@ private:
    */
   void EndRx ();
 
-  EventId m_endRxEventId; //!< End Rx event
+  EventId m_endRxEventId;  //!< End Rx event
 
   Ptr<MobilityModel> m_mobility;  //!< Mobility model
-  Ptr<AntennaModel> m_antenna;    //!< Antenna model
-  Ptr<NetDevice> m_netDevice;     //!< NetDevice connected to theis phy
-  Ptr<SpectrumChannel> m_channel; //!< Channel
+  Ptr<AntennaModel> m_antenna;  //!< Antenna model
+  Ptr<NetDevice> m_netDevice;  //!< NetDevice connected to theis phy
+  Ptr<SpectrumChannel> m_channel;  //!< Channel
 
-  Ptr<SpectrumValue> m_txPsd;       //!< Tx power spectral density
-  Ptr<const SpectrumValue> m_rxPsd; //!< Rx power spectral density
-  Ptr<Packet> m_txPacket; //!< Tx packet
-  Ptr<Packet> m_rxPacket; //!< Rx packet
+  Ptr<SpectrumValue> m_txPsd;  //!< Tx power spectral density
+  Ptr<const SpectrumValue> m_rxPsd;  //!< Rx power spectral density
+  Ptr<Packet> m_txPacket;  //!< Tx packet
+  Ptr<Packet> m_rxPacket;  //!< Rx packet
 
   DataRate m_rate;  //!< Datarate
-  State m_state;    //!< PHY state
+  State m_state;  //!< PHY state
 
-  TracedCallback<Ptr<const Packet> > m_phyTxStartTrace; //!< Trace - Tx start
-  TracedCallback<Ptr<const Packet> > m_phyTxEndTrace;   //!< Trace - Tx end
-  TracedCallback<Ptr<const Packet> > m_phyRxStartTrace; //!< Trace - Rx start
-  TracedCallback<Ptr<const Packet> > m_phyRxAbortTrace; //!< Trace - Rx abort
-  TracedCallback<Ptr<const Packet> > m_phyRxEndOkTrace; //!< Trace - Tx end (ok)
-  TracedCallback<Ptr<const Packet> > m_phyRxEndErrorTrace;  //!< Trace - Rx end (error)
+  TracedCallback<Ptr<const Packet>> m_phyTxStartTrace;  //!< Trace - Tx start
+  TracedCallback<Ptr<const Packet>> m_phyTxEndTrace;  //!< Trace - Tx end
+  TracedCallback<Ptr<const Packet>> m_phyRxStartTrace;  //!< Trace - Rx start
+  TracedCallback<Ptr<const Packet>> m_phyRxAbortTrace;  //!< Trace - Rx abort
+  TracedCallback<Ptr<const Packet>> m_phyRxEndOkTrace;  //!< Trace - Tx end (ok)
+  TracedCallback<Ptr<const Packet>> m_phyRxEndErrorTrace;  //!< Trace - Rx end (error)
 
-  GenericPhyTxEndCallback        m_phyMacTxEndCallback;       //!< Callback - Tx end
-  GenericPhyRxStartCallback      m_phyMacRxStartCallback;     //!< Callback - Rx start
-  GenericPhyRxEndErrorCallback   m_phyMacRxEndErrorCallback;  //!< Callback - Rx error
-  GenericPhyRxEndOkCallback      m_phyMacRxEndOkCallback;     //!< Callback - Rx end
+  GenericPhyTxEndCallback m_phyMacTxEndCallback;  //!< Callback - Tx end
+  GenericPhyRxStartCallback m_phyMacRxStartCallback;  //!< Callback - Rx start
+  GenericPhyRxEndErrorCallback m_phyMacRxEndErrorCallback;  //!< Callback - Rx error
+  GenericPhyRxEndOkCallback m_phyMacRxEndOkCallback;  //!< Callback - Rx end
 
-  SpectrumInterference m_interference; //!< Received interference
-
+  SpectrumInterference m_interference;  //!< Received interference
 };
 
-}
-
+}  // namespace ns3
 
 #endif /* HALF_DUPLEX_IDEAL_PHY_H */

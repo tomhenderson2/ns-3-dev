@@ -22,7 +22,8 @@
 
 #include "ns3/socket-factory.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Socket;
 
@@ -51,6 +52,6 @@ public:
   virtual Ptr<Socket> CreateSocket (void);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PACKET_SOCKET_FACTORY_H */

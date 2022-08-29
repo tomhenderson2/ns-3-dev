@@ -32,7 +32,8 @@
  * and ns3::OfdmPhyVariant enum.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -74,13 +75,21 @@ public:
   virtual ~OfdmPhy ();
 
   WifiMode GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const override;
-  const PpduFormats & GetPpduFormats (void) const override;
+  const PpduFormats& GetPpduFormats (void) const override;
   Time GetDuration (WifiPpduField field, const WifiTxVector& txVector) const override;
-  Time GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, MpduType mpdutype,
-                           bool incFlag, uint32_t &totalAmpduSize, double &totalAmpduNumSymbols,
+  Time GetPayloadDuration (uint32_t size,
+                           const WifiTxVector& txVector,
+                           WifiPhyBand band,
+                           MpduType mpdutype,
+                           bool incFlag,
+                           uint32_t& totalAmpduSize,
+                           double& totalAmpduNumSymbols,
                            uint16_t staId) const override;
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, Time ppduDuration) override;
-  double GetCcaThreshold (const Ptr<const WifiPpdu> ppdu, WifiChannelListType channelType) const override;
+  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus,
+                           const WifiTxVector& txVector,
+                           Time ppduDuration) override;
+  double GetCcaThreshold (const Ptr<const WifiPpdu> ppdu,
+                          WifiChannelListType channelType) const override;
 
   /**
    * Initialize all OFDM modes (for all variants).
@@ -315,7 +324,8 @@ public:
 
 protected:
   PhyFieldRxStatus DoEndReceiveField (WifiPpduField field, Ptr<Event> event) override;
-  Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW, Ptr<const WifiPpdu> ppdu) const override;
+  Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW,
+                                                Ptr<const WifiPpdu> ppdu) const override;
   uint32_t GetMaxPsduSize (void) const override;
   uint16_t GetMeasurementChannelWidth (const Ptr<const WifiPpdu> ppdu) const override;
 
@@ -398,7 +408,8 @@ protected:
    *
    * \return the data bit rate of this signal in bps.
    */
-  static uint64_t CalculateDataRate (WifiCodeRate codeRate, uint16_t constellationSize, uint16_t channelWidth);
+  static uint64_t
+  CalculateDataRate (WifiCodeRate codeRate, uint16_t constellationSize, uint16_t channelWidth);
   /**
    * Calculates data rate from the supplied parameters.
    *
@@ -409,14 +420,15 @@ protected:
    *
    * \return the data bit rate of this signal in bps.
    */
-  static uint64_t CalculateDataRate (Time symbolDuration, uint16_t usableSubCarriers,
-                                     uint16_t numberOfBitsPerSubcarrier, double codingRate);
+  static uint64_t CalculateDataRate (Time symbolDuration,
+                                     uint16_t usableSubCarriers,
+                                     uint16_t numberOfBitsPerSubcarrier,
+                                     double codingRate);
 
   /**
    * \return the number of usable subcarriers for data
    */
   static uint16_t GetUsableSubcarriers (void);
-
 
   /**
    * \param channelWidth the channel width in MHz
@@ -436,11 +448,13 @@ private:
    */
   static WifiMode CreateOfdmMode (std::string uniqueName, bool isMandatory);
 
-  static const PpduFormats m_ofdmPpduFormats; //!< OFDM PPDU formats
+  static const PpduFormats m_ofdmPpduFormats;  //!< OFDM PPDU formats
 
-  static const ModulationLookupTable m_ofdmModulationLookupTable; //!< lookup table to retrieve code rate and constellation size corresponding to a unique name of modulation
-}; //class OfdmPhy
+  static const ModulationLookupTable
+      m_ofdmModulationLookupTable;  //!< lookup table to retrieve code rate and constellation size
+                                    //!< corresponding to a unique name of modulation
+};  // class OfdmPhy
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* OFDM_PHY_H */

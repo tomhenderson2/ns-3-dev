@@ -20,10 +20,11 @@
 #ifndef TCP_SOCKET_FACTORY_IMPL_H
 #define TCP_SOCKET_FACTORY_IMPL_H
 
-#include "ns3/tcp-socket-factory.h"
 #include "ns3/ptr.h"
+#include "ns3/tcp-socket-factory.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class TcpL4Protocol;
 
@@ -54,9 +55,9 @@ protected:
   virtual void DoDispose (void);
 
 private:
-  Ptr<TcpL4Protocol> m_tcp; //!< the associated TCP L4 protocol
+  Ptr<TcpL4Protocol> m_tcp;  //!< the associated TCP L4 protocol
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TCP_SOCKET_FACTORY_IMPL_H */

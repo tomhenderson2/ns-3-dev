@@ -24,7 +24,8 @@
 
 #include "ns3/queue-disc.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup traffic-control
@@ -49,9 +50,9 @@ public:
   virtual ~MqQueueDisc ();
 
   /**
-    * \brief Return the wake mode adopted by this queue disc.
-    * \return the wake mode adopted by this queue disc.
-    */
+   * \brief Return the wake mode adopted by this queue disc.
+   * \return the wake mode adopted by this queue disc.
+   */
   WakeMode GetWakeMode (void) const;
 
 private:
@@ -62,6 +63,6 @@ private:
   virtual void InitializeParams (void);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* MQ_QUEUE_DISC_H */

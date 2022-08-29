@@ -20,9 +20,11 @@
  */
 
 #include "basic-energy-harvester-helper.h"
+
 #include "ns3/energy-harvester.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 BasicEnergyHarvesterHelper::BasicEnergyHarvesterHelper ()
 {
@@ -30,10 +32,11 @@ BasicEnergyHarvesterHelper::BasicEnergyHarvesterHelper ()
 }
 
 BasicEnergyHarvesterHelper::~BasicEnergyHarvesterHelper ()
-{}
+{
+}
 
 void
-BasicEnergyHarvesterHelper::Set (std::string name, const AttributeValue &v)
+BasicEnergyHarvesterHelper::Set (std::string name, const AttributeValue& v)
 {
   m_basicEnergyHarvester.Set (name, v);
 }
@@ -55,4 +58,4 @@ BasicEnergyHarvesterHelper::DoInstall (Ptr<EnergySource> source) const
   return harvester;
 }
 
-} // namespace ns3
+}  // namespace ns3

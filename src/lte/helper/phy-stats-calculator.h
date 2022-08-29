@@ -23,12 +23,14 @@
 
 #include "ns3/lte-stats-calculator.h"
 #include "ns3/nstime.h"
-#include "ns3/uinteger.h"
 #include "ns3/spectrum-value.h"
-#include <string>
-#include <fstream>
+#include "ns3/uinteger.h"
 
-namespace ns3 {
+#include <fstream>
+#include <string>
+
+namespace ns3
+{
 
 /**
  * \ingroup lte
@@ -85,7 +87,7 @@ public:
    * Get the name of the file where the RSRP/SINR statistics will be stored.
    * @return the name of the file where the RSRP/SINR statistics will be stored
    */
-  std::string GetCurrentCellRsrpSinrFilename  (void);
+  std::string GetCurrentCellRsrpSinrFilename (void);
 
   /**
    * Set the name of the file where the UE SINR statistics will be stored.
@@ -122,7 +124,12 @@ public:
    * @param sinr SINR averaged among RBs
    * @param componentCarrierId
    */
-  void ReportCurrentCellRsrpSinr (uint16_t cellId, uint64_t imsi, uint16_t rnti, double rsrp, double sinr, uint8_t componentCarrierId);
+  void ReportCurrentCellRsrpSinr (uint16_t cellId,
+                                  uint64_t imsi,
+                                  uint16_t rnti,
+                                  double rsrp,
+                                  double sinr,
+                                  uint8_t componentCarrierId);
 
   /**
    * Notifies the stats calculator that an UE SINR report has occurred.
@@ -132,7 +139,8 @@ public:
    * @param sinrLinear measured and reported SINR value in linear
    * @param componentCarrierId
    */
-  void ReportUeSinr (uint16_t cellId, uint64_t imsi, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId);
+  void ReportUeSinr (
+      uint16_t cellId, uint64_t imsi, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId);
 
   /**
    * Notifies the stats calculator that an interference report has occurred.
@@ -153,8 +161,12 @@ public:
    * \param componentCarrierId
    */
   static void ReportCurrentCellRsrpSinrCallback (Ptr<PhyStatsCalculator> phyStats,
-                                                 std::string path, uint16_t cellId, uint16_t rnti,
-                                                 double rsrp, double sinr, uint8_t componentCarrierId);
+                                                 std::string path,
+                                                 uint16_t cellId,
+                                                 uint16_t rnti,
+                                                 double rsrp,
+                                                 double sinr,
+                                                 uint8_t componentCarrierId);
 
   /**
    * trace sink
@@ -166,8 +178,12 @@ public:
    * \param sinrLinear
    * \param componentCarrierId
    */
-  static void ReportUeSinr (Ptr<PhyStatsCalculator> phyStats, std::string path,
-                            uint16_t cellId, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId);
+  static void ReportUeSinr (Ptr<PhyStatsCalculator> phyStats,
+                            std::string path,
+                            uint16_t cellId,
+                            uint16_t rnti,
+                            double sinrLinear,
+                            uint8_t componentCarrierId);
 
   /**
    * trace sink
@@ -177,8 +193,10 @@ public:
    * \param cellId
    * \param interference
    */
-  static void ReportInterference (Ptr<PhyStatsCalculator> phyStats, std::string path,
-                                  uint16_t cellId, Ptr<SpectrumValue> interference);
+  static void ReportInterference (Ptr<PhyStatsCalculator> phyStats,
+                                  std::string path,
+                                  uint16_t cellId,
+                                  Ptr<SpectrumValue> interference);
 
 private:
   /**
@@ -236,6 +254,6 @@ private:
   std::ofstream m_interferenceOutFile;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PHY_STATS_CALCULATOR_H_ */

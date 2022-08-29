@@ -25,17 +25,19 @@
 #ifndef LTE_UE_NET_DEVICE_H
 #define LTE_UE_NET_DEVICE_H
 
-#include "ns3/lte-net-device.h"
-#include "ns3/event-id.h"
-#include "ns3/traced-callback.h"
-#include "ns3/nstime.h"
-#include "ns3/lte-phy.h"
-#include "ns3/eps-bearer.h"
 #include "ns3/component-carrier-ue.h"
-#include <vector>
-#include <map>
+#include "ns3/eps-bearer.h"
+#include "ns3/event-id.h"
+#include "ns3/lte-net-device.h"
+#include "ns3/lte-phy.h"
+#include "ns3/nstime.h"
+#include "ns3/traced-callback.h"
 
-namespace ns3 {
+#include <map>
+#include <vector>
+
+namespace ns3
+{
 
 class Packet;
 class PacketBurst;
@@ -55,7 +57,6 @@ class LteUeComponentCarrierManager;
  */
 class LteUeNetDevice : public LteNetDevice
 {
-
 public:
   /**
    * \brief Get the type ID.
@@ -66,7 +67,6 @@ public:
   LteUeNetDevice (void);
   virtual ~LteUeNetDevice (void);
   virtual void DoDispose ();
-
 
   // inherited from NetDevice
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
@@ -158,20 +158,20 @@ public:
    * \brief Set the ComponentCarrier Map for the UE
    * \param ccm the map of ComponentCarrierUe
    */
-  void SetCcMap (std::map< uint8_t, Ptr<ComponentCarrierUe> > ccm);
+  void SetCcMap (std::map<uint8_t, Ptr<ComponentCarrierUe>> ccm);
 
   /**
    * \brief Get the ComponentCarrier Map for the UE
    * \returns the map of ComponentCarrierUe
    */
-  std::map< uint8_t, Ptr<ComponentCarrierUe> >  GetCcMap (void);
+  std::map<uint8_t, Ptr<ComponentCarrierUe>> GetCcMap (void);
 
 protected:
   // inherited from Object
   virtual void DoInitialize (void);
 
 private:
-  bool m_isConstructed; ///< is constructed?
+  bool m_isConstructed;  ///< is constructed?
 
   /**
    * \brief Propagate attributes and configuration to sub-modules.
@@ -184,22 +184,22 @@ private:
    */
   void UpdateConfig ();
 
-  Ptr<LteEnbNetDevice> m_targetEnb; ///< target ENB
+  Ptr<LteEnbNetDevice> m_targetEnb;  ///< target ENB
 
-  Ptr<LteUeRrc> m_rrc; ///< the RRC
-  Ptr<EpcUeNas> m_nas; ///< the NAS
-  Ptr<LteUeComponentCarrierManager> m_componentCarrierManager; ///< the component carrier manager
+  Ptr<LteUeRrc> m_rrc;  ///< the RRC
+  Ptr<EpcUeNas> m_nas;  ///< the NAS
+  Ptr<LteUeComponentCarrierManager> m_componentCarrierManager;  ///< the component carrier manager
 
-  uint64_t m_imsi; ///< the IMSI
+  uint64_t m_imsi;  ///< the IMSI
 
   uint32_t m_dlEarfcn; /**< downlink carrier frequency */
 
-  uint32_t m_csgId; ///< the CSG ID
+  uint32_t m_csgId;  ///< the CSG ID
 
-  std::map < uint8_t, Ptr<ComponentCarrierUe> > m_ccMap; ///< CC map
+  std::map<uint8_t, Ptr<ComponentCarrierUe>> m_ccMap;  ///< CC map
 
-}; // end of class LteUeNetDevice
+};  // end of class LteUeNetDevice
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* LTE_UE_NET_DEVICE_H */

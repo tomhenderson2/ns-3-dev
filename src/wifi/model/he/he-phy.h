@@ -16,15 +16,16 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Rediet <getachew.redieteab@orange.com>
- *          Sébastien Deronne <sebastien.deronne@gmail.com> (for logic ported from wifi-phy and spectrum-wifi-phy)
+ *          Sébastien Deronne <sebastien.deronne@gmail.com> (for logic ported from wifi-phy and
+ * spectrum-wifi-phy)
  */
 
 #ifndef HE_PHY_H
 #define HE_PHY_H
 
+#include "ns3/callback.h"
 #include "ns3/vht-phy.h"
 #include "ns3/wifi-phy-band.h"
-#include "ns3/callback.h"
 
 /**
  * \file
@@ -33,7 +34,8 @@
  * and ns3::HeSigAParameters struct.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class ObssPdAlgorithm;
 
@@ -47,8 +49,8 @@ class ObssPdAlgorithm;
  */
 struct HeSigAParameters
 {
-  double rssiW;     ///< RSSI in W
-  uint8_t bssColor; ///< BSS color
+  double rssiW;  ///< RSSI in W
+  uint8_t bssColor;  ///< BSS color
 };
 
 /**
@@ -84,14 +86,14 @@ public:
   WifiMode GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const override;
   WifiMode GetSigAMode (void) const override;
   WifiMode GetSigBMode (const WifiTxVector& txVector) const override;
-  const PpduFormats & GetPpduFormats (void) const override;
+  const PpduFormats& GetPpduFormats (void) const override;
   Time GetLSigDuration (WifiPreamble preamble) const override;
   Time GetTrainingDuration (const WifiTxVector& txVector,
                             uint8_t nDataLtf,
                             uint8_t nExtensionLtf = 0) const override;
   Time GetSigADuration (WifiPreamble preamble) const override;
   Time GetSigBDuration (const WifiTxVector& txVector) const override;
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap & psdus,
+  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus,
                            const WifiTxVector& txVector,
                            Time ppduDuration) override;
   Ptr<const WifiPsdu> GetAddressedPsduInPpdu (Ptr<const WifiPpdu> ppdu) const override;
@@ -102,10 +104,15 @@ public:
   uint16_t GetStaId (const Ptr<const WifiPpdu> ppdu) const override;
   uint16_t GetMeasurementChannelWidth (const Ptr<const WifiPpdu> ppdu) const override;
   void StartTx (Ptr<const WifiPpdu> ppdu) override;
-  Time CalculateTxDuration (WifiConstPsduMap psduMap, const WifiTxVector& txVector, WifiPhyBand band) const override;
+  Time CalculateTxDuration (WifiConstPsduMap psduMap,
+                            const WifiTxVector& txVector,
+                            WifiPhyBand band) const override;
   void SwitchMaybeToCcaBusy (const Ptr<const WifiPpdu> ppdu) override;
-  double GetCcaThreshold (const Ptr<const WifiPpdu> ppdu, WifiChannelListType channelType) const override;
-  void NotifyCcaBusy (const Ptr<const WifiPpdu> ppdu, Time duration, WifiChannelListType channelType) override;
+  double GetCcaThreshold (const Ptr<const WifiPpdu> ppdu,
+                          WifiChannelListType channelType) const override;
+  void NotifyCcaBusy (const Ptr<const WifiPpdu> ppdu,
+                      Time duration,
+                      WifiChannelListType channelType) override;
 
   /**
    * \return the BSS color of this PHY.
@@ -123,9 +130,8 @@ public:
    *
    * \return the L-SIG length value and the adjusted HE TB PPDU duration.
    */
-  static std::pair<uint16_t, Time> ConvertHeTbPpduDurationToLSigLength (Time ppduDuration,
-                                                                        const WifiTxVector& txVector,
-                                                                        WifiPhyBand band);
+  static std::pair<uint16_t, Time> ConvertHeTbPpduDurationToLSigLength (
+      Time ppduDuration, const WifiTxVector& txVector, WifiPhyBand band);
   /**
    * \param length the L-SIG length value
    * \param txVector the TXVECTOR used for the transmission of this HE TB PPDU
@@ -133,7 +139,9 @@ public:
    *
    * \return the duration of the HE TB PPDU corresponding to that L-SIG length value.
    */
-  static Time ConvertLSigLengthToHeTbPpduDuration (uint16_t length, const WifiTxVector& txVector, WifiPhyBand band);
+  static Time ConvertLSigLengthToHeTbPpduDuration (uint16_t length,
+                                                   const WifiTxVector& txVector,
+                                                   WifiPhyBand band);
   /**
    * \param txVector the transmission parameters used for the HE TB PPDU
    *
@@ -343,7 +351,8 @@ public:
    *
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t
+  GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
   /**
    * Return the PHY rate corresponding to
    * the supplied TXVECTOR for the STA-ID.
@@ -361,7 +370,8 @@ public:
    * \param staId the station ID for MU (unused if SU)
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRateFromTxVector (const WifiTxVector& txVector, uint16_t staId = SU_STA_ID);
+  static uint64_t GetDataRateFromTxVector (const WifiTxVector& txVector,
+                                           uint16_t staId = SU_STA_ID);
   /**
    * Return the data rate corresponding to
    * the supplied HE MCS index, channel width,
@@ -374,7 +384,8 @@ public:
    * \param nss the number of spatial streams
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t
+  GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
   /**
    * Calculate the rate in bps of the non-HT Reference Rate corresponding
    * to the supplied HE MCS index. This function calls CalculateNonHtReferenceRate
@@ -394,30 +405,37 @@ public:
   static bool IsAllowed (const WifiTxVector& txVector);
 
 protected:
-  PhyFieldRxStatus ProcessSig (Ptr<Event> event, PhyFieldRxStatus status, WifiPpduField field) override;
+  PhyFieldRxStatus
+  ProcessSig (Ptr<Event> event, PhyFieldRxStatus status, WifiPpduField field) override;
   Ptr<Event> DoGetEvent (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBand& rxPowersW) override;
   bool IsConfigSupported (Ptr<const WifiPpdu> ppdu) const override;
   Time DoStartReceivePayload (Ptr<Event> event) override;
-  std::pair<uint16_t, WifiSpectrumBand> GetChannelWidthAndBand (const WifiTxVector& txVector, uint16_t staId) const override;
-  void RxPayloadSucceeded (Ptr<const WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                           const WifiTxVector& txVector, uint16_t staId,
+  std::pair<uint16_t, WifiSpectrumBand> GetChannelWidthAndBand (const WifiTxVector& txVector,
+                                                                uint16_t staId) const override;
+  void RxPayloadSucceeded (Ptr<const WifiPsdu> psdu,
+                           RxSignalInfo rxSignalInfo,
+                           const WifiTxVector& txVector,
+                           uint16_t staId,
                            const std::vector<bool>& statusPerMpdu) override;
-  void RxPayloadFailed (Ptr<const WifiPsdu> psdu, double snr, const WifiTxVector& txVector) override;
+  void
+  RxPayloadFailed (Ptr<const WifiPsdu> psdu, double snr, const WifiTxVector& txVector) override;
   void DoEndReceivePayload (Ptr<const WifiPpdu> ppdu) override;
   void DoResetReceive (Ptr<Event> event) override;
   void DoAbortCurrentReception (WifiPhyRxfailureReason reason) override;
   uint64_t ObtainNextUid (const WifiTxVector& txVector) override;
-  Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW, Ptr<const WifiPpdu> ppdu) const override;
+  Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW,
+                                                Ptr<const WifiPpdu> ppdu) const override;
   uint32_t GetMaxPsduSize (void) const override;
-  WifiConstPsduMap GetWifiConstPsduMap (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector) const override;
+  WifiConstPsduMap GetWifiConstPsduMap (Ptr<const WifiPsdu> psdu,
+                                        const WifiTxVector& txVector) const override;
 
   /**
    * Process SIG-A, perform amendment-specific actions, and
    * provide an updated status of the reception.
    *
    * \param event the event holding incoming PPDU's information
-   * \param status the status of the reception of the correctly received SIG-A after the configuration support check
-   * \return the updated status of the reception of the SIG-A
+   * \param status the status of the reception of the correctly received SIG-A after the
+   * configuration support check \return the updated status of the reception of the SIG-A
    */
   virtual PhyFieldRxStatus ProcessSigA (Ptr<Event> event, PhyFieldRxStatus status);
 
@@ -426,14 +444,15 @@ protected:
    * provide an updated status of the reception.
    *
    * \param event the event holding incoming PPDU's information
-   * \param status the status of the reception of the correctly received SIG-A after the configuration support check
-   * \return the updated status of the reception of the SIG-B
+   * \param status the status of the reception of the correctly received SIG-A after the
+   * configuration support check \return the updated status of the reception of the SIG-B
    */
   virtual PhyFieldRxStatus ProcessSigB (Ptr<Event> event, PhyFieldRxStatus status);
 
   /**
-   * Start receiving the PSDU (i.e. the first symbol of the PSDU has arrived) of an UL-OFDMA transmission.
-   * This function is called upon the RX event corresponding to the OFDMA part of the UL MU PPDU.
+   * Start receiving the PSDU (i.e. the first symbol of the PSDU has arrived) of an UL-OFDMA
+   * transmission. This function is called upon the RX event corresponding to the OFDMA part of the
+   * UL MU PPDU.
    *
    * \param event the event holding incoming OFDMA part of the PPDU's information
    */
@@ -466,14 +485,17 @@ protected:
    */
   static Time GetSymbolDuration (Time guardInterval);
 
-  uint64_t m_previouslyTxPpduUid;  //!< UID of the previously sent PPDU, used by AP to recognize response HE TB PPDUs
-  uint64_t m_currentHeTbPpduUid;   //!< UID of the HE TB PPDU being received
+  uint64_t m_previouslyTxPpduUid;  //!< UID of the previously sent PPDU, used by AP to recognize
+                                   //!< response HE TB PPDUs
+  uint64_t m_currentHeTbPpduUid;  //!< UID of the HE TB PPDU being received
 
-  std::map <uint16_t /* STA-ID */, EventId> m_beginOfdmaPayloadRxEvents; //!< the beginning of the OFDMA payload reception events (indexed by STA-ID)
+  std::map<uint16_t /* STA-ID */, EventId>
+      m_beginOfdmaPayloadRxEvents;  //!< the beginning of the OFDMA payload reception events
+                                    //!< (indexed by STA-ID)
 
-  EndOfHeSigACallback m_endOfHeSigACallback; //!< end of HE-SIG-A callback
-  WifiTxVector m_trigVector;                 //!< the TRIGVECTOR
-  Time m_trigVectorExpirationTime;           //!< expiration time of the TRIGVECTOR
+  EndOfHeSigACallback m_endOfHeSigACallback;  //!< end of HE-SIG-A callback
+  WifiTxVector m_trigVector;  //!< the TRIGVECTOR
+  Time m_trigVectorExpirationTime;  //!< expiration time of the TRIGVECTOR
 
 private:
   void BuildModeList (void) override;
@@ -487,7 +509,9 @@ private:
    * \param channelType the channel type for which the CCA busy state is reported.
    * \param per20MHzDurations the per-20 MHz CCA durations vector
    */
-  void NotifyCcaBusy (Time duration, WifiChannelListType channelType, const std::vector<Time>& per20MHzDurations);
+  void NotifyCcaBusy (Time duration,
+                      WifiChannelListType channelType,
+                      const std::vector<Time>& per20MHzDurations);
 
   /**
    * Compute the per-20 MHz CCA durations vector that indicates
@@ -521,16 +545,16 @@ private:
    * \param band the PHY band
    * \return a valid PPDU duration
    */
-  static Time GetValidPpduDuration (Time ppduDuration, const WifiTxVector& txVector,
-                                    WifiPhyBand band);
+  static Time
+  GetValidPpduDuration (Time ppduDuration, const WifiTxVector& txVector, WifiPhyBand band);
 
-  static const PpduFormats m_hePpduFormats; //!< HE PPDU formats
+  static const PpduFormats m_hePpduFormats;  //!< HE PPDU formats
 
-  std::size_t m_rxHeTbPpdus;                 //!< Number of successfully received HE TB PPDUS
-  Ptr<ObssPdAlgorithm> m_obssPdAlgorithm;    //!< OBSS-PD algorithm
-  std::vector<Time> m_lastPer20MHzDurations; //!< Hold the last per-20 MHz CCA durations vector
-}; //class HePhy
+  std::size_t m_rxHeTbPpdus;  //!< Number of successfully received HE TB PPDUS
+  Ptr<ObssPdAlgorithm> m_obssPdAlgorithm;  //!< OBSS-PD algorithm
+  std::vector<Time> m_lastPer20MHzDurations;  //!< Hold the last per-20 MHz CCA durations vector
+};  // class HePhy
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* HE_PHY_H */

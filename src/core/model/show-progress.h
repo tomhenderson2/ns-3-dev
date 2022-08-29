@@ -19,7 +19,6 @@
  * Author: Peter D. Barnes, Jr. <pdbarnes@llnl.gov>
  */
 
-
 #ifndef SHOW_PROGRESS_H
 #define SHOW_PROGRESS_H
 
@@ -29,16 +28,16 @@
  * ns3::ShowProgress declaration.
  */
 
-#include <iostream>
-
 #include "event-id.h"
 #include "nstime.h"
 #include "system-wall-clock-ms.h"
 #include "system-wall-clock-timestamp.h"
 #include "time-printer.h"
 
-namespace ns3 {
+#include <iostream>
 
+namespace ns3
+{
 
 /**
  * \ingroup core
@@ -100,8 +99,7 @@ public:
    * \param [in] interval The target wallclock interval to show progress.
    * \param [in] os The stream to print on.
    */
-  ShowProgress (const Time interval = Seconds (1.0),
-                std::ostream & os = std::cout);
+  ShowProgress (const Time interval = Seconds (1.0), std::ostream& os = std::cout);
 
   /** Destructor. */
   ~ShowProgress (void);
@@ -126,7 +124,7 @@ public:
    * Set the output stream to show progress on.
    * \param [in] os The output stream; defaults to std::cerr.
    */
-  void SetStream (std::ostream & os);
+  void SetStream (std::ostream& os);
 
   /**
    * Set verbose mode to print real and virtual time intervals.
@@ -136,7 +134,6 @@ public:
   void SetVerbose (bool verbose);
 
 private:
-
   /**
    * Start the elapsed wallclock timestamp and print the start time.
    * This is triggered by the constructor.
@@ -186,19 +183,19 @@ private:
 
   SystemWallClockMs m_timer;  //!< Wallclock timer
   SystemWallClockTimestamp m_stamp;  //!< Elapsed wallclock time.
-  Time m_elapsed;             //!< Total elapsed wallclock time since last update.
-  Time m_interval;            //!< The target update interval, in wallclock time
-  Time m_vtime;               //!< The virtual time interval.
-  EventId m_event;            //!< The next progress event.
-  uint64_t m_eventCount;      //!< Simulator event count
+  Time m_elapsed;  //!< Total elapsed wallclock time since last update.
+  Time m_interval;  //!< The target update interval, in wallclock time
+  Time m_vtime;  //!< The virtual time interval.
+  EventId m_event;  //!< The next progress event.
+  uint64_t m_eventCount;  //!< Simulator event count
 
-  TimePrinter m_printer;      //!< The TimePrinter to use
-  std::ostream *m_os;         //!< The output stream to use.
-  bool m_verbose;             //!< Verbose mode flag
-  uint64_t m_repCount;        //!< Number of CheckProgress events
+  TimePrinter m_printer;  //!< The TimePrinter to use
+  std::ostream* m_os;  //!< The output stream to use.
+  bool m_verbose;  //!< Verbose mode flag
+  uint64_t m_repCount;  //!< Number of CheckProgress events
 
 };  // class ShowProgress
 
 }  // namespace ns3
 
-#endif  /* SHOW_PROGRESS_H */
+#endif /* SHOW_PROGRESS_H */

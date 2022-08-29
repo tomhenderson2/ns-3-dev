@@ -18,15 +18,17 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/abort.h"
-#include "ns3/wifi-protection.h"
-#include "ns3/wifi-acknowledgment.h"
 #include "wave-frame-exchange-manager.h"
+
 #include "higher-tx-tag.h"
 
+#include "ns3/abort.h"
+#include "ns3/log.h"
+#include "ns3/wifi-acknowledgment.h"
+#include "ns3/wifi-protection.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WaveFrameExchangeManager");
 
@@ -36,10 +38,9 @@ TypeId
 WaveFrameExchangeManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WaveFrameExchangeManager")
-    .SetParent<QosFrameExchangeManager> ()
-    .AddConstructor<WaveFrameExchangeManager> ()
-    .SetGroupName ("Wave")
-  ;
+                          .SetParent<QosFrameExchangeManager> ()
+                          .AddConstructor<WaveFrameExchangeManager> ()
+                          .SetGroupName ("Wave");
   return tid;
 }
 
@@ -72,7 +73,8 @@ WaveFrameExchangeManager::GetDataTxVector (Ptr<const WifiMacQueueItem> item) con
   // will be determined by MAC layer itself.
   if (!found)
     {
-      return m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (item->GetHeader (), m_allowedWidth);
+      return m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (item->GetHeader (),
+                                                                     m_allowedWidth);
     }
 
   // if high layer has set the transmit parameters with non-adaption mode,
@@ -85,12 +87,14 @@ WaveFrameExchangeManager::GetDataTxVector (Ptr<const WifiMacQueueItem> item) con
   // if high layer has set the transmit parameters with non-adaption mode,
   // the real transmit parameters are determined by both high layer and MAC layer.
   WifiTxVector txHigher = datatag.GetTxVector ();
-  WifiTxVector txMac = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (item->GetHeader (), m_allowedWidth);
+  WifiTxVector txMac
+      = m_mac->GetWifiRemoteStationManager ()->GetDataTxVector (item->GetHeader (), m_allowedWidth);
   WifiTxVector txAdapter;
   txAdapter.SetChannelWidth (10);
   // the DataRate set by higher layer is the minimum data rate
   // which is the lower bound for the actual data rate.
-  if (txHigher.GetMode ().GetDataRate (txHigher.GetChannelWidth ()) > txMac.GetMode ().GetDataRate (txMac.GetChannelWidth ()))
+  if (txHigher.GetMode ().GetDataRate (txHigher.GetChannelWidth ())
+      > txMac.GetMode ().GetDataRate (txMac.GetChannelWidth ()))
     {
       txAdapter.SetMode (txHigher.GetMode ());
       txAdapter.SetPreambleType (txHigher.GetPreambleType ());
@@ -173,4 +177,4 @@ WaveFrameExchangeManager::DoDispose (void)
   FrameExchangeManager::DoDispose ();
 }
 
-} //namespace ns3
+}  // namespace ns3

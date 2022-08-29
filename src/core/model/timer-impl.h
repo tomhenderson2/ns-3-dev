@@ -21,10 +21,10 @@
 #ifndef TIMER_IMPL_H
 #define TIMER_IMPL_H
 
-#include "simulator.h"
-#include "type-traits.h"
 #include "fatal-error.h"
 #include "int-to-type.h"
+#include "simulator.h"
+#include "type-traits.h"
 
 /**
  * \file
@@ -33,7 +33,8 @@
  * ns3::TimerImpl declaration and implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup timer
@@ -44,7 +45,8 @@ class TimerImpl
 public:
   /** Destructor. */
   virtual ~TimerImpl ()
-  {}
+  {
+  }
 
   /**
    * Set the arguments to be used when invoking the expire function.
@@ -84,8 +86,7 @@ public:
    * \param [in] a3 the third argument
    * \param [in] a4 the fourth argument
    */
-  template <typename T1, typename T2, typename T3,
-            typename T4>
+  template <typename T1, typename T2, typename T3, typename T4>
   void SetArgs (T1 a1, T2 a2, T3 a3, T4 a4);
   /**
    * \tparam T1 \deduced Type of the first argument.
@@ -99,8 +100,7 @@ public:
    * \param [in] a4 the fourth argument
    * \param [in] a5 the fifth argument
    */
-  template <typename T1, typename T2, typename T3,
-            typename T4, typename T5>
+  template <typename T1, typename T2, typename T3, typename T4, typename T5>
   void SetArgs (T1 a1, T2 a2, T3 a3, T4 a4, T5 a5);
   /**
    * \tparam T1 \deduced Type of the first argument.
@@ -116,8 +116,7 @@ public:
    * \param [in] a5 the fifth argument
    * \param [in] a6 the sixth argument
    */
-  template <typename T1, typename T2, typename T3,
-            typename T4, typename T5, typename T6>
+  template <typename T1, typename T2, typename T3, typename T4, typename T5, typename T6>
   void SetArgs (T1 a1, T2 a2, T3 a3, T4 a4, T5 a5, T6 a6);
   /**@}*/
 
@@ -127,19 +126,19 @@ public:
    * \param [in] delay The amount of time until the timer expires.
    * \returns The scheduled EventId.
    */
-  virtual EventId Schedule (const Time &delay) = 0;
+  virtual EventId Schedule (const Time& delay) = 0;
   /** Invoke the expire function. */
   virtual void Invoke (void) = 0;
 };
 
-} // namespace ns3
-
+}  // namespace ns3
 
 /********************************************************************
  *  Implementation of TimerImpl implementation functions.
  ********************************************************************/
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup timer
@@ -158,6 +157,7 @@ struct TimerImplOne : public TimerImpl
    */
   virtual void SetArguments (T1 a1) = 0;
 };
+
 /** TimerImpl specialization class for varying numbers of arguments. */
 template <typename T1, typename T2>
 struct TimerImplTwo : public TimerImpl
@@ -168,8 +168,9 @@ struct TimerImplTwo : public TimerImpl
    * \param [in] a1 The first argument.
    * \param [in] a2 The second argument.
    */
-  virtual void SetArguments (T1 a1,T2 a2) = 0;
+  virtual void SetArguments (T1 a1, T2 a2) = 0;
 };
+
 /** TimerImpl specialization class for varying numbers of arguments. */
 template <typename T1, typename T2, typename T3>
 struct TimerImplThree : public TimerImpl
@@ -181,8 +182,9 @@ struct TimerImplThree : public TimerImpl
    * \param [in] a2 The second argument.
    * \param [in] a3 The third argument.
    */
-  virtual void SetArguments (T1 a1,T2 a2,T3 a3) = 0;
+  virtual void SetArguments (T1 a1, T2 a2, T3 a3) = 0;
 };
+
 /** TimerImpl specialization class for varying numbers of arguments. */
 template <typename T1, typename T2, typename T3, typename T4>
 struct TimerImplFour : public TimerImpl
@@ -195,8 +197,9 @@ struct TimerImplFour : public TimerImpl
    * \param [in] a3 The third argument.
    * \param [in] a4 The fourth argument.
    */
-  virtual void SetArguments (T1 a1,T2 a2,T3 a3, T4 a4) = 0;
+  virtual void SetArguments (T1 a1, T2 a2, T3 a3, T4 a4) = 0;
 };
+
 /** TimerImpl specialization class for varying numbers of arguments. */
 template <typename T1, typename T2, typename T3, typename T4, typename T5>
 struct TimerImplFive : public TimerImpl
@@ -210,8 +213,9 @@ struct TimerImplFive : public TimerImpl
    * \param [in] a4 The fourth argument.
    * \param [in] a5 The fifth argument.
    */
-  virtual void SetArguments (T1 a1,T2 a2,T3 a3, T4 a4, T5 a5) = 0;
+  virtual void SetArguments (T1 a1, T2 a2, T3 a3, T4 a4, T5 a5) = 0;
 };
+
 /** TimerImpl specialization class for varying numbers of arguments. */
 template <typename T1, typename T2, typename T3, typename T4, typename T5, typename T6>
 struct TimerImplSix : public TimerImpl
@@ -226,9 +230,8 @@ struct TimerImplSix : public TimerImpl
    * \param [in] a5 The fifth argument.
    * \param [in] a6 The sixth argument.
    */
-  virtual void SetArguments (T1 a1,T2 a2,T3 a3, T4 a4, T5 a5, T6 a6) = 0;
+  virtual void SetArguments (T1 a1, T2 a2, T3 a3, T4 a4, T5 a5, T6 a6) = 0;
 };
-
 
 /** Type and reference traits for TimerImpl arguments. */
 template <typename T>
@@ -237,7 +240,7 @@ struct TimerTraits
   /** Storage type for an argument. */
   typedef typename TypeTraits<typename TypeTraits<T>::ReferencedType>::NonConstType StoredType;
   /** Parameter type for an argument. */
-  typedef const StoredType &ParameterType;
+  typedef const StoredType& ParameterType;
 };
 
 /**
@@ -248,7 +251,7 @@ struct TimerTraits
  * \returns The TimerImpl.
  */
 template <typename FN>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (FN fn)
 {
   NS_ASSERT (TypeTraits<FN>::IsFunctionPointer);
@@ -260,24 +263,31 @@ MakeTimerImpl (FN fn)
  * \copydetails MakeTimerImpl(FN)
  */
 template <typename FN>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<0>, FN fn)
 {
   struct FnTimerImplZero : public TimerImpl
   {
     FnTimerImplZero (FN fn)
-      : m_fn (fn)
-    {}
-    virtual EventId Schedule (const Time &delay)
+        : m_fn (fn)
+    {
+    }
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_fn);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
       m_fn ();
     }
+
     FN m_fn;
-  } *function = new FnTimerImplZero (fn);
+  }* function = new FnTimerImplZero (fn);
+
   return function;
 }
 
@@ -286,7 +296,7 @@ MakeTimerImpl (IntToType<0>, FN fn)
  * \copydetails MakeTimerImpl(FN)
  */
 template <typename FN>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<1>, FN fn)
 {
   typedef typename TypeTraits<FN>::FunctionPointerTraits::Arg1Type T1;
@@ -296,23 +306,32 @@ MakeTimerImpl (IntToType<1>, FN fn)
   struct FnTimerImplOne : public TimerImplOne<T1Parameter>
   {
     FnTimerImplOne (FN fn)
-      : m_fn (fn)
-    {}
-    virtual void SetArguments (T1Parameter a1)
+        : m_fn (fn)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1)
     {
       m_a1 = a1;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_fn, m_a1);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
       m_fn (m_a1);
     }
+
     FN m_fn;
     T1Stored m_a1;
-  } *function = new FnTimerImplOne (fn);
+  }* function = new FnTimerImplOne (fn);
+
   return function;
 }
 
@@ -321,7 +340,7 @@ MakeTimerImpl (IntToType<1>, FN fn)
  * \copydetails MakeTimerImpl(FN)
  */
 template <typename FN>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<2>, FN fn)
 {
   typedef typename TypeTraits<FN>::FunctionPointerTraits::Arg1Type T1;
@@ -331,28 +350,37 @@ MakeTimerImpl (IntToType<2>, FN fn)
   typedef typename TimerTraits<T2>::ParameterType T2Parameter;
   typedef typename TimerTraits<T2>::StoredType T2Stored;
 
-  struct FnTimerImplTwo : public TimerImplTwo<T1Parameter,T2Parameter>
+  struct FnTimerImplTwo : public TimerImplTwo<T1Parameter, T2Parameter>
   {
     FnTimerImplTwo (FN fn)
-      : m_fn (fn)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2)
+        : m_fn (fn)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1, T2Parameter a2)
     {
       m_a1 = a1;
       m_a2 = a2;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_fn, m_a1, m_a2);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
       m_fn (m_a1, m_a2);
     }
+
     FN m_fn;
     T1Stored m_a1;
     T2Stored m_a2;
-  } *function = new FnTimerImplTwo (fn);
+  }* function = new FnTimerImplTwo (fn);
+
   return function;
 }
 
@@ -361,7 +389,7 @@ MakeTimerImpl (IntToType<2>, FN fn)
  * \copydetails MakeTimerImpl(FN)
  */
 template <typename FN>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<3>, FN fn)
 {
   typedef typename TypeTraits<FN>::FunctionPointerTraits::Arg1Type T1;
@@ -374,30 +402,39 @@ MakeTimerImpl (IntToType<3>, FN fn)
   typedef typename TimerTraits<T3>::ParameterType T3Parameter;
   typedef typename TimerTraits<T3>::StoredType T3Stored;
 
-  struct FnTimerImplThree : public TimerImplThree<T1Parameter,T2Parameter,T3Parameter>
+  struct FnTimerImplThree : public TimerImplThree<T1Parameter, T2Parameter, T3Parameter>
   {
     FnTimerImplThree (FN fn)
-      : m_fn (fn)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3)
+        : m_fn (fn)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3)
     {
       m_a1 = a1;
       m_a2 = a2;
       m_a3 = a3;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_fn, m_a1, m_a2, m_a3);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
       m_fn (m_a1, m_a2, m_a3);
     }
+
     FN m_fn;
     T1Stored m_a1;
     T2Stored m_a2;
     T3Stored m_a3;
-  } *function = new FnTimerImplThree (fn);
+  }* function = new FnTimerImplThree (fn);
+
   return function;
 }
 
@@ -406,7 +443,7 @@ MakeTimerImpl (IntToType<3>, FN fn)
  * \copydetails MakeTimerImpl(FN)
  */
 template <typename FN>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<4>, FN fn)
 {
   typedef typename TypeTraits<FN>::FunctionPointerTraits::Arg1Type T1;
@@ -422,32 +459,41 @@ MakeTimerImpl (IntToType<4>, FN fn)
   typedef typename TimerTraits<T4>::ParameterType T4Parameter;
   typedef typename TimerTraits<T4>::StoredType T4Stored;
 
-  struct FnTimerImplFour : public TimerImplFour<T1Parameter,T2Parameter,T3Parameter,T4Parameter>
+  struct FnTimerImplFour : public TimerImplFour<T1Parameter, T2Parameter, T3Parameter, T4Parameter>
   {
     FnTimerImplFour (FN fn)
-      : m_fn (fn)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4)
+        : m_fn (fn)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4)
     {
       m_a1 = a1;
       m_a2 = a2;
       m_a3 = a3;
       m_a4 = a4;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_fn, m_a1, m_a2, m_a3, m_a4);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
       m_fn (m_a1, m_a2, m_a3, m_a4);
     }
+
     FN m_fn;
     T1Stored m_a1;
     T2Stored m_a2;
     T3Stored m_a3;
     T4Stored m_a4;
-  } *function = new FnTimerImplFour (fn);
+  }* function = new FnTimerImplFour (fn);
+
   return function;
 }
 
@@ -456,7 +502,7 @@ MakeTimerImpl (IntToType<4>, FN fn)
  * \copydetails MakeTimerImpl(FN)
  */
 template <typename FN>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<5>, FN fn)
 {
   typedef typename TypeTraits<FN>::FunctionPointerTraits::Arg1Type T1;
@@ -475,12 +521,16 @@ MakeTimerImpl (IntToType<5>, FN fn)
   typedef typename TimerTraits<T5>::ParameterType T5Parameter;
   typedef typename TimerTraits<T5>::StoredType T5Stored;
 
-  struct FnTimerImplFive : public TimerImplFive<T1Parameter,T2Parameter,T3Parameter,T4Parameter,T5Parameter>
+  struct FnTimerImplFive
+      : public TimerImplFive<T1Parameter, T2Parameter, T3Parameter, T4Parameter, T5Parameter>
   {
     FnTimerImplFive (FN fn)
-      : m_fn (fn)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4, T5Parameter a5)
+        : m_fn (fn)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4, T5Parameter a5)
     {
       m_a1 = a1;
       m_a2 = a2;
@@ -488,21 +538,27 @@ MakeTimerImpl (IntToType<5>, FN fn)
       m_a4 = a4;
       m_a5 = a5;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_fn, m_a1, m_a2, m_a3, m_a4, m_a5);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
       m_fn (m_a1, m_a2, m_a3, m_a4, m_a5);
     }
+
     FN m_fn;
     T1Stored m_a1;
     T2Stored m_a2;
     T3Stored m_a3;
     T4Stored m_a4;
     T5Stored m_a5;
-  } *function = new FnTimerImplFive (fn);
+  }* function = new FnTimerImplFive (fn);
+
   return function;
 }
 
@@ -511,7 +567,7 @@ MakeTimerImpl (IntToType<5>, FN fn)
  * \copydetails MakeTimerImpl(FN)
  */
 template <typename FN>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<6>, FN fn)
 {
   typedef typename TypeTraits<FN>::FunctionPointerTraits::Arg1Type T1;
@@ -533,12 +589,25 @@ MakeTimerImpl (IntToType<6>, FN fn)
   typedef typename TimerTraits<T6>::ParameterType T6Parameter;
   typedef typename TimerTraits<T6>::StoredType T6Stored;
 
-  struct FnTimerImplSix : public TimerImplSix<T1Parameter,T2Parameter,T3Parameter,T4Parameter,T5Parameter,T6Parameter>
+  struct FnTimerImplSix : public TimerImplSix<T1Parameter,
+                                              T2Parameter,
+                                              T3Parameter,
+                                              T4Parameter,
+                                              T5Parameter,
+                                              T6Parameter>
   {
     FnTimerImplSix (FN fn)
-      : m_fn (fn)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4, T5Parameter a5, T6Parameter a6)
+        : m_fn (fn)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1,
+                  T2Parameter a2,
+                  T3Parameter a3,
+                  T4Parameter a4,
+                  T5Parameter a5,
+                  T6Parameter a6)
     {
       m_a1 = a1;
       m_a2 = a2;
@@ -547,14 +616,19 @@ MakeTimerImpl (IntToType<6>, FN fn)
       m_a5 = a5;
       m_a6 = a6;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_fn, m_a1, m_a2, m_a3, m_a4, m_a5, m_a6);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
       m_fn (m_a1, m_a2, m_a3, m_a4, m_a5, m_a6);
     }
+
     FN m_fn;
     T1Stored m_a1;
     T2Stored m_a2;
@@ -562,10 +636,10 @@ MakeTimerImpl (IntToType<6>, FN fn)
     T4Stored m_a4;
     T5Stored m_a5;
     T6Stored m_a6;
-  } *function = new FnTimerImplSix (fn);
+  }* function = new FnTimerImplSix (fn);
+
   return function;
 }
-
 
 /**
  * Helper for the MakeTimerImpl functions which take a class method.
@@ -579,7 +653,6 @@ MakeTimerImpl (IntToType<6>, FN fn)
 template <typename T>
 struct TimerImplMemberTraits;
 
-
 /**
  * Helper for the MakeTimerImpl functions which take a class method.
  *
@@ -590,7 +663,7 @@ struct TimerImplMemberTraits;
  * \tparam T \explicit The object type.
  */
 template <typename T>
-struct TimerImplMemberTraits<T *>
+struct TimerImplMemberTraits<T*>
 {
   /**
    * Convert a pointer type to a reference.
@@ -598,7 +671,8 @@ struct TimerImplMemberTraits<T *>
    * \param [in] p The pointer.
    * \returns A reference to the object pointed to by \c p.
    */
-  static T & GetReference (T *p)
+  static T&
+  GetReference (T* p)
   {
     return *p;
   }
@@ -615,11 +689,12 @@ struct TimerImplMemberTraits<T *>
  * \returns The TimerImpl.
  */
 template <typename MEM_PTR, typename OBJ_PTR>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   NS_ASSERT (TypeTraits<MEM_PTR>::IsPointerToMember);
-  return MakeTimerImpl (IntToType<TypeTraits<MEM_PTR>::PointerToMemberTraits::nArgs> (), memPtr, objPtr);
+  return MakeTimerImpl (
+      IntToType<TypeTraits<MEM_PTR>::PointerToMemberTraits::nArgs> (), memPtr, objPtr);
 }
 
 /**
@@ -627,26 +702,33 @@ MakeTimerImpl (MEM_PTR memPtr, OBJ_PTR objPtr)
  * \copydetails MakeTimerImpl(MEM_PTR,OBJ_PTR)
  */
 template <typename MEM_PTR, typename OBJ_PTR>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<0>, MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   struct MemFnTimerImplZero : public TimerImpl
   {
     MemFnTimerImplZero (MEM_PTR memPtr, OBJ_PTR objPtr)
-      : m_memPtr (memPtr),
-        m_objPtr (objPtr)
-    {}
-    virtual EventId Schedule (const Time &delay)
+        : m_memPtr (memPtr),
+          m_objPtr (objPtr)
+    {
+    }
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_memPtr, m_objPtr);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
-      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr)();
+      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr) ();
     }
+
     MEM_PTR m_memPtr;
     OBJ_PTR m_objPtr;
-  } *function = new MemFnTimerImplZero (memPtr, objPtr);
+  }* function = new MemFnTimerImplZero (memPtr, objPtr);
+
   return function;
 }
 
@@ -655,7 +737,7 @@ MakeTimerImpl (IntToType<0>, MEM_PTR memPtr, OBJ_PTR objPtr)
  * \copydetails MakeTimerImpl(MEM_PTR,OBJ_PTR)
  */
 template <typename MEM_PTR, typename OBJ_PTR>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<1>, MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   typedef typename TypeTraits<MEM_PTR>::PointerToMemberTraits::Arg1Type T1;
@@ -665,25 +747,34 @@ MakeTimerImpl (IntToType<1>, MEM_PTR memPtr, OBJ_PTR objPtr)
   struct MemFnTimerImplOne : public TimerImplOne<T1Parameter>
   {
     MemFnTimerImplOne (MEM_PTR memPtr, OBJ_PTR objPtr)
-      : m_memPtr (memPtr),
-        m_objPtr (objPtr)
-    {}
-    virtual void SetArguments (T1Parameter a1)
+        : m_memPtr (memPtr),
+          m_objPtr (objPtr)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1)
     {
       m_a1 = a1;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_memPtr, m_objPtr, m_a1);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
-      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr)(m_a1);
+      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr) (m_a1);
     }
+
     MEM_PTR m_memPtr;
     OBJ_PTR m_objPtr;
     T1Stored m_a1;
-  } *function = new MemFnTimerImplOne (memPtr, objPtr);
+  }* function = new MemFnTimerImplOne (memPtr, objPtr);
+
   return function;
 }
 
@@ -692,7 +783,7 @@ MakeTimerImpl (IntToType<1>, MEM_PTR memPtr, OBJ_PTR objPtr)
  * \copydetails MakeTimerImpl(MEM_PTR,OBJ_PTR)
  */
 template <typename MEM_PTR, typename OBJ_PTR>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<2>, MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   typedef typename TypeTraits<MEM_PTR>::PointerToMemberTraits::Arg1Type T1;
@@ -702,30 +793,39 @@ MakeTimerImpl (IntToType<2>, MEM_PTR memPtr, OBJ_PTR objPtr)
   typedef typename TimerTraits<T2>::ParameterType T2Parameter;
   typedef typename TimerTraits<T2>::StoredType T2Stored;
 
-  struct MemFnTimerImplTwo : public TimerImplTwo<T1Parameter,T2Parameter>
+  struct MemFnTimerImplTwo : public TimerImplTwo<T1Parameter, T2Parameter>
   {
     MemFnTimerImplTwo (MEM_PTR memPtr, OBJ_PTR objPtr)
-      : m_memPtr (memPtr),
-        m_objPtr (objPtr)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2)
+        : m_memPtr (memPtr),
+          m_objPtr (objPtr)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1, T2Parameter a2)
     {
       m_a1 = a1;
       m_a2 = a2;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_memPtr, m_objPtr, m_a1, m_a2);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
-      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr)(m_a1, m_a2);
+      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr) (m_a1, m_a2);
     }
+
     MEM_PTR m_memPtr;
     OBJ_PTR m_objPtr;
     T1Stored m_a1;
     T2Stored m_a2;
-  } *function = new MemFnTimerImplTwo (memPtr, objPtr);
+  }* function = new MemFnTimerImplTwo (memPtr, objPtr);
+
   return function;
 }
 
@@ -734,7 +834,7 @@ MakeTimerImpl (IntToType<2>, MEM_PTR memPtr, OBJ_PTR objPtr)
  * \copydetails MakeTimerImpl(MEM_PTR,OBJ_PTR)
  */
 template <typename MEM_PTR, typename OBJ_PTR>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<3>, MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   typedef typename TypeTraits<MEM_PTR>::PointerToMemberTraits::Arg1Type T1;
@@ -747,32 +847,41 @@ MakeTimerImpl (IntToType<3>, MEM_PTR memPtr, OBJ_PTR objPtr)
   typedef typename TimerTraits<T3>::ParameterType T3Parameter;
   typedef typename TimerTraits<T3>::StoredType T3Stored;
 
-  struct MemFnTimerImplThree : public TimerImplThree<T1Parameter,T2Parameter,T3Parameter>
+  struct MemFnTimerImplThree : public TimerImplThree<T1Parameter, T2Parameter, T3Parameter>
   {
     MemFnTimerImplThree (MEM_PTR memPtr, OBJ_PTR objPtr)
-      : m_memPtr (memPtr),
-        m_objPtr (objPtr)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3)
+        : m_memPtr (memPtr),
+          m_objPtr (objPtr)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3)
     {
       m_a1 = a1;
       m_a2 = a2;
       m_a3 = a3;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_memPtr, m_objPtr, m_a1, m_a2, m_a3);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
-      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr)(m_a1, m_a2, m_a3);
+      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr) (m_a1, m_a2, m_a3);
     }
+
     MEM_PTR m_memPtr;
     OBJ_PTR m_objPtr;
     T1Stored m_a1;
     T2Stored m_a2;
     T3Stored m_a3;
-  } *function = new MemFnTimerImplThree (memPtr, objPtr);
+  }* function = new MemFnTimerImplThree (memPtr, objPtr);
+
   return function;
 }
 
@@ -781,7 +890,7 @@ MakeTimerImpl (IntToType<3>, MEM_PTR memPtr, OBJ_PTR objPtr)
  * \copydetails MakeTimerImpl(MEM_PTR,OBJ_PTR)
  */
 template <typename MEM_PTR, typename OBJ_PTR>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<4>, MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   typedef typename TypeTraits<MEM_PTR>::PointerToMemberTraits::Arg1Type T1;
@@ -797,34 +906,44 @@ MakeTimerImpl (IntToType<4>, MEM_PTR memPtr, OBJ_PTR objPtr)
   typedef typename TimerTraits<T4>::ParameterType T4Parameter;
   typedef typename TimerTraits<T4>::StoredType T4Stored;
 
-  struct MemFnTimerImplFour : public TimerImplFour<T1Parameter,T2Parameter,T3Parameter,T4Parameter>
+  struct MemFnTimerImplFour
+      : public TimerImplFour<T1Parameter, T2Parameter, T3Parameter, T4Parameter>
   {
     MemFnTimerImplFour (MEM_PTR memPtr, OBJ_PTR objPtr)
-      : m_memPtr (memPtr),
-        m_objPtr (objPtr)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4)
+        : m_memPtr (memPtr),
+          m_objPtr (objPtr)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4)
     {
       m_a1 = a1;
       m_a2 = a2;
       m_a3 = a3;
       m_a4 = a4;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_memPtr, m_objPtr, m_a1, m_a2, m_a3, m_a4);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
-      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr)(m_a1, m_a2, m_a3, m_a4);
+      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr) (m_a1, m_a2, m_a3, m_a4);
     }
+
     MEM_PTR m_memPtr;
     OBJ_PTR m_objPtr;
     T1Stored m_a1;
     T2Stored m_a2;
     T3Stored m_a3;
     T4Stored m_a4;
-  } *function = new MemFnTimerImplFour (memPtr, objPtr);
+  }* function = new MemFnTimerImplFour (memPtr, objPtr);
+
   return function;
 }
 
@@ -833,7 +952,7 @@ MakeTimerImpl (IntToType<4>, MEM_PTR memPtr, OBJ_PTR objPtr)
  * \copydetails MakeTimerImpl(MEM_PTR,OBJ_PTR)
  */
 template <typename MEM_PTR, typename OBJ_PTR>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<5>, MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   typedef typename TypeTraits<MEM_PTR>::PointerToMemberTraits::Arg1Type T1;
@@ -852,13 +971,17 @@ MakeTimerImpl (IntToType<5>, MEM_PTR memPtr, OBJ_PTR objPtr)
   typedef typename TimerTraits<T5>::ParameterType T5Parameter;
   typedef typename TimerTraits<T5>::StoredType T5Stored;
 
-  struct MemFnTimerImplFive : public TimerImplFive<T1Parameter,T2Parameter,T3Parameter,T4Parameter,T5Parameter>
+  struct MemFnTimerImplFive
+      : public TimerImplFive<T1Parameter, T2Parameter, T3Parameter, T4Parameter, T5Parameter>
   {
     MemFnTimerImplFive (MEM_PTR memPtr, OBJ_PTR objPtr)
-      : m_memPtr (memPtr),
-        m_objPtr (objPtr)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4,T5Parameter a5)
+        : m_memPtr (memPtr),
+          m_objPtr (objPtr)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4, T5Parameter a5)
     {
       m_a1 = a1;
       m_a2 = a2;
@@ -866,14 +989,20 @@ MakeTimerImpl (IntToType<5>, MEM_PTR memPtr, OBJ_PTR objPtr)
       m_a4 = a4;
       m_a5 = a5;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_memPtr, m_objPtr, m_a1, m_a2, m_a3, m_a4, m_a5);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
-      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr)(m_a1, m_a2, m_a3, m_a4, m_a5);
+      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr)
+       .*m_memPtr) (m_a1, m_a2, m_a3, m_a4, m_a5);
     }
+
     MEM_PTR m_memPtr;
     OBJ_PTR m_objPtr;
     T1Stored m_a1;
@@ -881,7 +1010,8 @@ MakeTimerImpl (IntToType<5>, MEM_PTR memPtr, OBJ_PTR objPtr)
     T3Stored m_a3;
     T4Stored m_a4;
     T5Stored m_a5;
-  } *function = new MemFnTimerImplFive (memPtr, objPtr);
+  }* function = new MemFnTimerImplFive (memPtr, objPtr);
+
   return function;
 }
 
@@ -890,7 +1020,7 @@ MakeTimerImpl (IntToType<5>, MEM_PTR memPtr, OBJ_PTR objPtr)
  * \copydetails MakeTimerImpl(MEM_PTR,OBJ_PTR)
  */
 template <typename MEM_PTR, typename OBJ_PTR>
-TimerImpl *
+TimerImpl*
 MakeTimerImpl (IntToType<6>, MEM_PTR memPtr, OBJ_PTR objPtr)
 {
   typedef typename TypeTraits<MEM_PTR>::PointerToMemberTraits::Arg1Type T1;
@@ -912,13 +1042,26 @@ MakeTimerImpl (IntToType<6>, MEM_PTR memPtr, OBJ_PTR objPtr)
   typedef typename TimerTraits<T6>::ParameterType T6Parameter;
   typedef typename TimerTraits<T6>::StoredType T6Stored;
 
-  struct MemFnTimerImplSix : public TimerImplSix<T1Parameter,T2Parameter,T3Parameter,T4Parameter,T5Parameter,T6Parameter>
+  struct MemFnTimerImplSix : public TimerImplSix<T1Parameter,
+                                                 T2Parameter,
+                                                 T3Parameter,
+                                                 T4Parameter,
+                                                 T5Parameter,
+                                                 T6Parameter>
   {
     MemFnTimerImplSix (MEM_PTR memPtr, OBJ_PTR objPtr)
-      : m_memPtr (memPtr),
-        m_objPtr (objPtr)
-    {}
-    virtual void SetArguments (T1Parameter a1, T2Parameter a2, T3Parameter a3, T4Parameter a4,T5Parameter a5,T6Parameter a6)
+        : m_memPtr (memPtr),
+          m_objPtr (objPtr)
+    {
+    }
+
+    virtual void
+    SetArguments (T1Parameter a1,
+                  T2Parameter a2,
+                  T3Parameter a3,
+                  T4Parameter a4,
+                  T5Parameter a5,
+                  T6Parameter a6)
     {
       m_a1 = a1;
       m_a2 = a2;
@@ -927,14 +1070,20 @@ MakeTimerImpl (IntToType<6>, MEM_PTR memPtr, OBJ_PTR objPtr)
       m_a5 = a5;
       m_a6 = a6;
     }
-    virtual EventId Schedule (const Time &delay)
+
+    virtual EventId
+    Schedule (const Time& delay)
     {
       return Simulator::Schedule (delay, m_memPtr, m_objPtr, m_a1, m_a2, m_a3, m_a4, m_a5, m_a6);
     }
-    virtual void Invoke (void)
+
+    virtual void
+    Invoke (void)
     {
-      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr).*m_memPtr)(m_a1, m_a2, m_a3, m_a4, m_a5, m_a6);
+      (TimerImplMemberTraits<OBJ_PTR>::GetReference (m_objPtr)
+       .*m_memPtr) (m_a1, m_a2, m_a3, m_a4, m_a5, m_a6);
     }
+
     MEM_PTR m_memPtr;
     OBJ_PTR m_objPtr;
     T1Stored m_a1;
@@ -943,12 +1092,12 @@ MakeTimerImpl (IntToType<6>, MEM_PTR memPtr, OBJ_PTR objPtr)
     T4Stored m_a4;
     T5Stored m_a5;
     T6Stored m_a6;
-  } *function = new MemFnTimerImplSix (memPtr, objPtr);
+  }* function = new MemFnTimerImplSix (memPtr, objPtr);
+
   return function;
 }
 
 /**@}*/  // \ingroup timer
-
 
 /********************************************************************
  *  Implementation of TimerImpl itself.
@@ -958,10 +1107,8 @@ template <typename T1>
 void
 TimerImpl::SetArgs (T1 a1)
 {
-  typedef struct TimerImplOne<
-      typename TimerTraits<T1>::ParameterType
-      > TimerImplBase;
-  TimerImplBase *impl = dynamic_cast<TimerImplBase *> (this);
+  typedef struct TimerImplOne<typename TimerTraits<T1>::ParameterType> TimerImplBase;
+  TimerImplBase* impl = dynamic_cast<TimerImplBase*> (this);
   if (impl == 0)
     {
       NS_FATAL_ERROR ("You tried to set Timer arguments incompatible with its function.");
@@ -974,11 +1121,10 @@ template <typename T1, typename T2>
 void
 TimerImpl::SetArgs (T1 a1, T2 a2)
 {
-  typedef struct TimerImplTwo<
-      typename TimerTraits<T1>::ParameterType,
-      typename TimerTraits<T2>::ParameterType
-      > TimerImplBase;
-  TimerImplBase *impl = dynamic_cast<TimerImplBase *> (this);
+  typedef struct TimerImplTwo<typename TimerTraits<T1>::ParameterType,
+                              typename TimerTraits<T2>::ParameterType>
+      TimerImplBase;
+  TimerImplBase* impl = dynamic_cast<TimerImplBase*> (this);
   if (impl == 0)
     {
       NS_FATAL_ERROR ("You tried to set Timer arguments incompatible with its function.");
@@ -991,12 +1137,11 @@ template <typename T1, typename T2, typename T3>
 void
 TimerImpl::SetArgs (T1 a1, T2 a2, T3 a3)
 {
-  typedef struct TimerImplThree<
-      typename TimerTraits<T1>::ParameterType,
-      typename TimerTraits<T2>::ParameterType,
-      typename TimerTraits<T3>::ParameterType
-      > TimerImplBase;
-  TimerImplBase *impl = dynamic_cast<TimerImplBase *> (this);
+  typedef struct TimerImplThree<typename TimerTraits<T1>::ParameterType,
+                                typename TimerTraits<T2>::ParameterType,
+                                typename TimerTraits<T3>::ParameterType>
+      TimerImplBase;
+  TimerImplBase* impl = dynamic_cast<TimerImplBase*> (this);
   if (impl == 0)
     {
       NS_FATAL_ERROR ("You tried to set Timer arguments incompatible with its function.");
@@ -1009,13 +1154,12 @@ template <typename T1, typename T2, typename T3, typename T4>
 void
 TimerImpl::SetArgs (T1 a1, T2 a2, T3 a3, T4 a4)
 {
-  typedef struct TimerImplFour<
-      typename TimerTraits<T1>::ParameterType,
-      typename TimerTraits<T2>::ParameterType,
-      typename TimerTraits<T3>::ParameterType,
-      typename TimerTraits<T4>::ParameterType
-      > TimerImplBase;
-  TimerImplBase *impl = dynamic_cast<TimerImplBase *> (this);
+  typedef struct TimerImplFour<typename TimerTraits<T1>::ParameterType,
+                               typename TimerTraits<T2>::ParameterType,
+                               typename TimerTraits<T3>::ParameterType,
+                               typename TimerTraits<T4>::ParameterType>
+      TimerImplBase;
+  TimerImplBase* impl = dynamic_cast<TimerImplBase*> (this);
   if (impl == 0)
     {
       NS_FATAL_ERROR ("You tried to set Timer arguments incompatible with its function.");
@@ -1028,14 +1172,13 @@ template <typename T1, typename T2, typename T3, typename T4, typename T5>
 void
 TimerImpl::SetArgs (T1 a1, T2 a2, T3 a3, T4 a4, T5 a5)
 {
-  typedef struct TimerImplFive<
-      typename TimerTraits<T1>::ParameterType,
-      typename TimerTraits<T2>::ParameterType,
-      typename TimerTraits<T3>::ParameterType,
-      typename TimerTraits<T4>::ParameterType,
-      typename TimerTraits<T5>::ParameterType
-      > TimerImplBase;
-  TimerImplBase *impl = dynamic_cast<TimerImplBase *> (this);
+  typedef struct TimerImplFive<typename TimerTraits<T1>::ParameterType,
+                               typename TimerTraits<T2>::ParameterType,
+                               typename TimerTraits<T3>::ParameterType,
+                               typename TimerTraits<T4>::ParameterType,
+                               typename TimerTraits<T5>::ParameterType>
+      TimerImplBase;
+  TimerImplBase* impl = dynamic_cast<TimerImplBase*> (this);
   if (impl == 0)
     {
       NS_FATAL_ERROR ("You tried to set Timer arguments incompatible with its function.");
@@ -1048,15 +1191,14 @@ template <typename T1, typename T2, typename T3, typename T4, typename T5, typen
 void
 TimerImpl::SetArgs (T1 a1, T2 a2, T3 a3, T4 a4, T5 a5, T6 a6)
 {
-  typedef struct TimerImplSix<
-      typename TimerTraits<T1>::ParameterType,
-      typename TimerTraits<T2>::ParameterType,
-      typename TimerTraits<T3>::ParameterType,
-      typename TimerTraits<T4>::ParameterType,
-      typename TimerTraits<T5>::ParameterType,
-      typename TimerTraits<T6>::ParameterType
-      > TimerImplBase;
-  TimerImplBase *impl = dynamic_cast<TimerImplBase *> (this);
+  typedef struct TimerImplSix<typename TimerTraits<T1>::ParameterType,
+                              typename TimerTraits<T2>::ParameterType,
+                              typename TimerTraits<T3>::ParameterType,
+                              typename TimerTraits<T4>::ParameterType,
+                              typename TimerTraits<T5>::ParameterType,
+                              typename TimerTraits<T6>::ParameterType>
+      TimerImplBase;
+  TimerImplBase* impl = dynamic_cast<TimerImplBase*> (this);
   if (impl == 0)
     {
       NS_FATAL_ERROR ("You tried to set Timer arguments incompatible with its function.");
@@ -1065,6 +1207,6 @@ TimerImpl::SetArgs (T1 a1, T2 a2, T3 a3, T4 a4, T5 a5, T6 a6)
   impl->SetArguments (a1, a2, a3, a4, a5, a6);
 }
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TIMER_IMPL_H */

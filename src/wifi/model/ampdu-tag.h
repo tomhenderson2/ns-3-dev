@@ -25,7 +25,8 @@
 #include "ns3/nstime.h"
 #include "ns3/tag.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -46,7 +47,7 @@ public:
   void Serialize (TagBuffer i) const override;
   void Deserialize (TagBuffer i) override;
   uint32_t GetSerializedSize () const override;
-  void Print (std::ostream &os) const override;
+  void Print (std::ostream& os) const override;
 
   /**
    * Create a AmpduTag with the default =0 no A-MPDU
@@ -79,10 +80,10 @@ public:
   Time GetRemainingAmpduDuration (void) const;
 
 private:
-  uint8_t m_nbOfMpdus; //!< Remaining number of MPDUs in the A-MPDU
-  Time m_duration;     //!< Remaining duration of the A-MPDU
+  uint8_t m_nbOfMpdus;  //!< Remaining number of MPDUs in the A-MPDU
+  Time m_duration;  //!< Remaining duration of the A-MPDU
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* AMPDU_TAG_H */

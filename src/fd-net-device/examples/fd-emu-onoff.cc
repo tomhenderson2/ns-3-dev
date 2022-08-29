@@ -103,27 +103,27 @@
 // client host: $ ./ns3 run "fd-emu-onoff"
 //
 
-#include <iostream>
-#include <fstream>
-#include <vector>
-#include <string>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/applications-module.h"
 #include "ns3/config-store-module.h"
+#include "ns3/core-module.h"
 #include "ns3/fd-net-device-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("EmuFdNetDeviceSaturationExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   uint16_t sinkPort = 8000;
-  uint32_t packetSize = 1400; // bytes
+  uint32_t packetSize = 1400;  // bytes
   std::string dataRate ("1000Mb/s");
   bool serverMode = false;
 
@@ -139,12 +139,15 @@ main (int argc, char *argv[])
   std::string emuMode ("raw");
 #elif HAVE_NETMAP_USER_H
   std::string emuMode ("netmap");
-#else        // HAVE_DPDK_USER_H is true (otherwise this example is not compiled)
+#else  // HAVE_DPDK_USER_H is true (otherwise this example is not compiled)
   std::string emuMode ("dpdk");
 #endif
 
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("deviceName", "Device name (in raw, netmap mode) or Device address (in dpdk mode, eg: 0000:00:1f.6). Use `lspci` to find device address.", deviceName);
+  cmd.AddValue ("deviceName",
+                "Device name (in raw, netmap mode) or Device address (in dpdk mode, eg: "
+                "0000:00:1f.6). Use `lspci` to find device address.",
+                deviceName);
   cmd.AddValue ("client", "Local IP address (dotted decimal only please)", client);
   cmd.AddValue ("server", "Remote IP address (dotted decimal only please)", server);
   cmd.AddValue ("localmask", "Local mask address (dotted decimal only please)", netmask);
@@ -181,7 +184,7 @@ main (int argc, char *argv[])
     {
       remoteIp = Ipv4Address (server.c_str ());
       localIp = Ipv4Address (client.c_str ());
-      localMac =  Mac48AddressValue (macClient.c_str ());
+      localMac = Mac48AddressValue (macClient.c_str ());
     }
 
   Ipv4Mask localMask (netmask.c_str ());
@@ -284,4 +287,3 @@ main (int argc, char *argv[])
 
   return 0;
 }
-

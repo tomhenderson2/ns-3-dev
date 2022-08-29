@@ -18,17 +18,17 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/node.h"
-
-#include "ns3/lte-rlc-header.h"
-#include "ns3/lte-rlc-am-header.h"
-#include "ns3/lte-pdcp-header.h"
-
 #include "lte-test-entities.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/lte-pdcp-header.h"
+#include "ns3/lte-rlc-am-header.h"
+#include "ns3/lte-rlc-header.h"
+#include "ns3/node.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteTestEntities");
 
@@ -37,10 +37,7 @@ NS_LOG_COMPONENT_DEFINE ("LteTestEntities");
 TypeId
 LteTestRrc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteTestRrc")
-    .SetParent<Object> ()
-    .AddConstructor<LteTestRrc> ()
-  ;
+  static TypeId tid = TypeId ("ns3::LteTestRrc").SetParent<Object> ().AddConstructor<LteTestRrc> ();
 
   return tid;
 }
@@ -57,7 +54,7 @@ LteTestRrc::LteTestRrc ()
   m_rxLastTime = Time (0);
 
   m_pdcpSapUser = new LtePdcpSpecificLtePdcpSapUser<LteTestRrc> (this);
-//   Simulator::ScheduleNow (&LteTestRrc::Start, this);
+  //   Simulator::ScheduleNow (&LteTestRrc::Start, this);
 }
 
 LteTestRrc::~LteTestRrc ()
@@ -89,7 +86,6 @@ LteTestRrc::GetLtePdcpSapUser (void)
 {
   return m_pdcpSapUser;
 }
-
 
 std::string
 LteTestRrc::GetDataReceived (void)
@@ -141,7 +137,6 @@ LteTestRrc::GetRxLastTime (void)
   return m_rxLastTime;
 }
 
-
 void
 LteTestRrc::SetArrivalTime (Time arrivalTime)
 {
@@ -156,7 +151,6 @@ LteTestRrc::SetPduSize (uint32_t pduSize)
   m_pduSize = pduSize;
 }
 
-
 /**
  * PDCP SAP
  */
@@ -166,10 +160,10 @@ LteTestRrc::DoReceivePdcpSdu (LtePdcpSapUser::ReceivePdcpSduParameters params)
 {
   NS_LOG_FUNCTION (this << params.pdcpSdu->GetSize ());
   Ptr<Packet> p = params.pdcpSdu;
-//   NS_LOG_LOGIC ("PDU received = " << (*p));
+  //   NS_LOG_LOGIC ("PDU received = " << (*p));
 
   uint32_t dataLen = p->GetSize ();
-  uint8_t *buf = new uint8_t[dataLen];
+  uint8_t* buf = new uint8_t[dataLen];
 
   // Stats
   m_rxPdus++;
@@ -177,11 +171,11 @@ LteTestRrc::DoReceivePdcpSdu (LtePdcpSapUser::ReceivePdcpSduParameters params)
   m_rxLastTime = Simulator::Now ();
 
   p->CopyData (buf, dataLen);
-  m_receivedData = std::string ((char *)buf, dataLen);
+  m_receivedData = std::string ((char*)buf, dataLen);
 
-//   NS_LOG_LOGIC (m_receivedData);
+  //   NS_LOG_LOGIC (m_receivedData);
 
-  delete [] buf;
+  delete[] buf;
 }
 
 /**
@@ -216,7 +210,8 @@ LteTestRrc::Start ()
     }
   if (haveContext)
     {
-      Simulator::ScheduleWithContext (node->GetId (), Seconds (0), &LtePdcpSapProvider::TransmitPdcpSdu, m_pdcpSapProvider, p);
+      Simulator::ScheduleWithContext (
+          node->GetId (), Seconds (0), &LtePdcpSapProvider::TransmitPdcpSdu, m_pdcpSapProvider, p);
     }
   else
     {
@@ -224,7 +219,7 @@ LteTestRrc::Start ()
     }
 
   m_nextPdu = Simulator::Schedule (m_arrivalTime, &LteTestRrc::Start, this);
-//   Simulator::Run ();
+  //   Simulator::Run ();
 }
 
 void
@@ -248,7 +243,7 @@ LteTestRrc::SendData (Time at, std::string dataToSend)
   p.lcid = 222;
 
   NS_LOG_LOGIC ("Data(" << dataToSend.length () << ") = " << dataToSend.data ());
-  p.pdcpSdu = Create<Packet> ((uint8_t *) dataToSend.data (), dataToSend.length ());
+  p.pdcpSdu = Create<Packet> ((uint8_t*)dataToSend.data (), dataToSend.length ());
 
   NS_LOG_LOGIC ("Packet(" << p.pdcpSdu->GetSize () << ")");
   Simulator::Schedule (at, &LtePdcpSapProvider::TransmitPdcpSdu, m_pdcpSapProvider, p);
@@ -259,10 +254,8 @@ LteTestRrc::SendData (Time at, std::string dataToSend)
 TypeId
 LteTestPdcp::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteTestPdcp")
-    .SetParent<Object> ()
-    .AddConstructor<LteTestPdcp> ()
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteTestPdcp").SetParent<Object> ().AddConstructor<LteTestPdcp> ();
 
   return tid;
 }
@@ -298,7 +291,6 @@ LteTestPdcp::GetLteRlcSapUser (void)
   return m_rlcSapUser;
 }
 
-
 std::string
 LteTestPdcp::GetDataReceived (void)
 {
@@ -306,7 +298,6 @@ LteTestPdcp::GetDataReceived (void)
 
   return m_receivedData;
 }
-
 
 /**
  * RLC SAP
@@ -319,13 +310,13 @@ LteTestPdcp::DoReceivePdcpPdu (Ptr<Packet> p)
   NS_LOG_LOGIC ("Data = " << (*p));
 
   uint32_t dataLen = p->GetSize ();
-  uint8_t *buf = new uint8_t[dataLen];
+  uint8_t* buf = new uint8_t[dataLen];
   p->CopyData (buf, dataLen);
-  m_receivedData = std::string ((char *)buf, dataLen);
+  m_receivedData = std::string ((char*)buf, dataLen);
 
   NS_LOG_LOGIC (m_receivedData);
 
-  delete [] buf;
+  delete[] buf;
 }
 
 /**
@@ -348,7 +339,7 @@ LteTestPdcp::SendData (Time time, std::string dataToSend)
   p.lcid = 222;
 
   NS_LOG_LOGIC ("Data(" << dataToSend.length () << ") = " << dataToSend.data ());
-  p.pdcpPdu = Create<Packet> ((uint8_t *) dataToSend.data (), dataToSend.length ());
+  p.pdcpPdu = Create<Packet> ((uint8_t*)dataToSend.data (), dataToSend.length ());
 
   NS_LOG_LOGIC ("Packet(" << p.pdcpPdu->GetSize () << ")");
   Simulator::Schedule (time, &LteRlcSapProvider::TransmitPdcpPdu, m_rlcSapProvider, p);
@@ -359,10 +350,7 @@ LteTestPdcp::SendData (Time time, std::string dataToSend)
 TypeId
 LteTestMac::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteTestMac")
-    .SetParent<Object> ()
-    .AddConstructor<LteTestMac> ()
-  ;
+  static TypeId tid = TypeId ("ns3::LteTestMac").SetParent<Object> ().AddConstructor<LteTestMac> ();
 
   return tid;
 }
@@ -385,10 +373,10 @@ LteTestMac::LteTestMac ()
   m_rxPdus = 0;
   m_rxBytes = 0;
 
-//   m_cmacSapProvider = new EnbMacMemberLteEnbCmacSapProvider (this);
-//   m_schedSapUser = new EnbMacMemberFfMacSchedSapUser (this);
-//   m_cschedSapUser = new EnbMacMemberFfMacCschedSapUser (this);
-//   m_enbPhySapUser = new EnbMacMemberLteEnbPhySapUser (this);
+  //   m_cmacSapProvider = new EnbMacMemberLteEnbCmacSapProvider (this);
+  //   m_schedSapUser = new EnbMacMemberFfMacSchedSapUser (this);
+  //   m_cschedSapUser = new EnbMacMemberFfMacCschedSapUser (this);
+  //   m_enbPhySapUser = new EnbMacMemberLteEnbPhySapUser (this);
 }
 
 LteTestMac::~LteTestMac ()
@@ -401,10 +389,10 @@ LteTestMac::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
   delete m_macSapProvider;
-//   delete m_cmacSapProvider;
-//   delete m_schedSapUser;
-//   delete m_cschedSapUser;
-//   delete m_enbPhySapUser;
+  //   delete m_cmacSapProvider;
+  //   delete m_schedSapUser;
+  //   delete m_cschedSapUser;
+  //   delete m_enbPhySapUser;
 
   m_device = 0;
 }
@@ -469,7 +457,6 @@ LteTestMac::GetRxBytes (void)
   return m_rxBytes;
 }
 
-
 void
 LteTestMac::SendTxOpportunity (Time time, uint32_t bytes)
 {
@@ -494,7 +481,8 @@ LteTestMac::SendTxOpportunity (Time time, uint32_t bytes)
 
   if (haveContext)
     {
-      Simulator::ScheduleWithContext (node->GetId (), time, &LteMacSapUser::NotifyTxOpportunity, m_macSapUser, txOpParmas);
+      Simulator::ScheduleWithContext (
+          node->GetId (), time, &LteMacSapUser::NotifyTxOpportunity, m_macSapUser, txOpParmas);
     }
   else
     {
@@ -505,7 +493,8 @@ LteTestMac::SendTxOpportunity (Time time, uint32_t bytes)
     {
       if (m_txOppTime != Seconds (0))
         {
-          Simulator::Schedule (m_txOppTime, &LteTestMac::SendTxOpportunity, this, m_txOppTime, m_txOppSize);
+          Simulator::Schedule (
+              m_txOppTime, &LteTestMac::SendTxOpportunity, this, m_txOppTime, m_txOppSize);
         }
     }
 }
@@ -553,7 +542,6 @@ LteTestMac::SetTxOppSize (uint32_t txOppSize)
   m_txOppSize = txOppSize;
 }
 
-
 /**
  * MAC SAP
  */
@@ -577,8 +565,8 @@ LteTestMac::DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params)
     }
   else if (m_macLoopback)
     {
-      Simulator::Schedule (Seconds (0.1), &LteMacSapUser::ReceivePdu,
-                           m_macLoopback->m_macSapUser, rxPduParams);
+      Simulator::Schedule (
+          Seconds (0.1), &LteMacSapUser::ReceivePdu, m_macLoopback->m_macSapUser, rxPduParams);
     }
   else
     {
@@ -591,7 +579,7 @@ LteTestMac::DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params)
           params.pdu->RemoveHeader (rlcAmHeader);
           NS_LOG_LOGIC ("AM RLC header: " << rlcAmHeader);
         }
-      else // if (m_rlcHeaderType == UM_RLC_HEADER)
+      else  // if (m_rlcHeaderType == UM_RLC_HEADER)
         {
           // Remove UM RLC header
           LteRlcHeader rlcHeader;
@@ -608,12 +596,12 @@ LteTestMac::DoTransmitPdu (LteMacSapProvider::TransmitPduParameters params)
 
       // Copy data to a string
       uint32_t dataLen = params.pdu->GetSize ();
-      uint8_t *buf = new uint8_t[dataLen];
+      uint8_t* buf = new uint8_t[dataLen];
       params.pdu->CopyData (buf, dataLen);
-      m_receivedData = std::string ((char *)buf, dataLen);
+      m_receivedData = std::string ((char*)buf, dataLen);
 
       NS_LOG_LOGIC ("Data (" << dataLen << ") = " << m_receivedData);
-      delete [] buf;
+      delete[] buf;
     }
 }
 
@@ -625,15 +613,14 @@ LteTestMac::DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameter
   if (m_txOpportunityMode == AUTOMATIC_MODE)
     {
       // cancel all previously scheduled TxOpps
-      for (std::list<EventId>::iterator it = m_nextTxOppList.begin ();
-           it != m_nextTxOppList.end ();
+      for (std::list<EventId>::iterator it = m_nextTxOppList.begin (); it != m_nextTxOppList.end ();
            ++it)
         {
           it->Cancel ();
         }
       m_nextTxOppList.clear ();
 
-      int32_t size = params.statusPduSize + params.txQueueSize  + params.retxQueueSize;
+      int32_t size = params.statusPduSize + params.txQueueSize + params.retxQueueSize;
       Time time = m_txOppTime;
       LteMacSapUser::TxOpportunityParameters txOpParmas;
       txOpParmas.bytes = m_txOppSize;
@@ -644,16 +631,14 @@ LteTestMac::DoReportBufferStatus (LteMacSapProvider::ReportBufferStatusParameter
       txOpParmas.lcid = params.lcid;
       while (size > 0)
         {
-          EventId e = Simulator::Schedule (time,
-                                           &LteMacSapUser::NotifyTxOpportunity,
-                                           m_macSapUser, txOpParmas);
+          EventId e = Simulator::Schedule (
+              time, &LteMacSapUser::NotifyTxOpportunity, m_macSapUser, txOpParmas);
           m_nextTxOppList.push_back (e);
           size -= m_txOppSize;
           time += m_txOppTime;
         }
     }
 }
-
 
 bool
 LteTestMac::Receive (Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, const Address& addr)
@@ -672,28 +657,19 @@ LteTestMac::Receive (Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, 
   return true;
 }
 
-
-
-
-
-
-
-
 NS_OBJECT_ENSURE_REGISTERED (EpcTestRrc);
 
 EpcTestRrc::EpcTestRrc ()
-  : m_s1SapProvider (0)
+    : m_s1SapProvider (0)
 {
   NS_LOG_FUNCTION (this);
   m_s1SapUser = new MemberEpcEnbS1SapUser<EpcTestRrc> (this);
 }
 
-
 EpcTestRrc::~EpcTestRrc ()
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 void
 EpcTestRrc::DoDispose ()
@@ -706,18 +682,15 @@ TypeId
 EpcTestRrc::GetTypeId (void)
 {
   NS_LOG_FUNCTION ("EpcTestRrc::GetTypeId");
-  static TypeId tid = TypeId ("ns3::EpcTestRrc")
-    .SetParent<Object> ()
-    .AddConstructor<EpcTestRrc> ()
-  ;
+  static TypeId tid = TypeId ("ns3::EpcTestRrc").SetParent<Object> ().AddConstructor<EpcTestRrc> ();
   return tid;
 }
+
 void
-EpcTestRrc::SetS1SapProvider (EpcEnbS1SapProvider * s)
+EpcTestRrc::SetS1SapProvider (EpcEnbS1SapProvider* s)
 {
   m_s1SapProvider = s;
 }
-
 
 EpcEnbS1SapUser*
 EpcTestRrc::GetS1SapUser ()
@@ -726,17 +699,21 @@ EpcTestRrc::GetS1SapUser ()
 }
 
 void
-EpcTestRrc::DoInitialContextSetupRequest (EpcEnbS1SapUser::InitialContextSetupRequestParameters request)
-{}
+EpcTestRrc::DoInitialContextSetupRequest (
+    EpcEnbS1SapUser::InitialContextSetupRequestParameters request)
+{
+}
 
 void
-EpcTestRrc::DoDataRadioBearerSetupRequest (EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters request)
-{}
+EpcTestRrc::DoDataRadioBearerSetupRequest (
+    EpcEnbS1SapUser::DataRadioBearerSetupRequestParameters request)
+{
+}
 
 void
-EpcTestRrc::DoPathSwitchRequestAcknowledge (EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters params)
-{}
+EpcTestRrc::DoPathSwitchRequestAcknowledge (
+    EpcEnbS1SapUser::PathSwitchRequestAcknowledgeParameters params)
+{
+}
 
-
-} // namespace ns3
-
+}  // namespace ns3

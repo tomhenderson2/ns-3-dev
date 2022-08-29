@@ -23,9 +23,9 @@
 #ifndef OFDM_PPDU_H
 #define OFDM_PPDU_H
 
+#include "ns3/header.h"
 #include "ns3/wifi-phy-band.h"
 #include "ns3/wifi-ppdu.h"
-#include "ns3/header.h"
 
 /**
  * \file
@@ -33,7 +33,8 @@
  * Declaration of ns3::OfdmPpdu class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiPsdu;
 
@@ -47,7 +48,6 @@ class WifiPsdu;
 class OfdmPpdu : public WifiPpdu
 {
 public:
-
   /**
    * OFDM and ERP OFDM L-SIG PHY header.
    * See section 17.3.4 in IEEE 802.11-2016.
@@ -65,7 +65,7 @@ public:
     static TypeId GetTypeId (void);
 
     TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream &os) const override;
+    void Print (std::ostream& os) const override;
     uint32_t GetSerializedSize (void) const override;
     void Serialize (Buffer::Iterator start) const override;
     uint32_t Deserialize (Buffer::Iterator start) override;
@@ -98,9 +98,9 @@ public:
     uint16_t GetLength (void) const;
 
   private:
-    uint8_t m_rate;    ///< RATE field
-    uint16_t m_length; ///< LENGTH field
-  }; //class LSigHeader
+    uint8_t m_rate;  ///< RATE field
+    uint16_t m_length;  ///< LENGTH field
+  };  // class LSigHeader
 
   /**
    * Create an OFDM PPDU.
@@ -113,8 +113,11 @@ public:
    * \param instantiateLSig flag used to instantiate LSigHeader (set LSigHeader's
    *                        rate and length), should be disabled by child classes
    */
-  OfdmPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector,
-            uint16_t txCenterFreq, WifiPhyBand band, uint64_t uid,
+  OfdmPpdu (Ptr<const WifiPsdu> psdu,
+            const WifiTxVector& txVector,
+            uint16_t txCenterFreq,
+            WifiPhyBand band,
+            uint64_t uid,
             bool instantiateLSig = true);
   /**
    * Destructor for OfdmPpdu.
@@ -125,14 +128,14 @@ public:
   Ptr<WifiPpdu> Copy (void) const override;
 
 protected:
-  WifiPhyBand m_band;       //!< the WifiPhyBand used to transmit that PPDU
+  WifiPhyBand m_band;  //!< the WifiPhyBand used to transmit that PPDU
   uint16_t m_channelWidth;  //!< the channel width used to transmit that PPDU in MHz
-  LSigHeader m_lSig;        //!< the L-SIG PHY header
+  LSigHeader m_lSig;  //!< the L-SIG PHY header
 
 private:
   WifiTxVector DoGetTxVector (void) const override;
-}; //class OfdmPpdu
+};  // class OfdmPpdu
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* OFDM_PPDU_H */

@@ -21,10 +21,10 @@
 #ifndef BUG_772_H
 #define BUG_772_H
 
-#include "ns3/test.h"
-#include "ns3/nstime.h"
 #include "ns3/node-container.h"
+#include "ns3/nstime.h"
 #include "ns3/socket.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -48,12 +48,12 @@ public:
    * \param size                Number of nodes in the chain
    * \param time                Simulation time
    */
-  Bug772ChainTest (const char * const prefix, const char * const proto, Time time, uint32_t size);
+  Bug772ChainTest (const char* const prefix, const char* const proto, Time time, uint32_t size);
   ~Bug772ChainTest ();
 
 private:
   /// \internal It is important to have pointers here
-  NodeContainer * m_nodes;
+  NodeContainer* m_nodes;
 
   /// PCAP file names prefix
   const std::string m_prefix;

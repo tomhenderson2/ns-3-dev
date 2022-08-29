@@ -32,13 +32,14 @@
 #ifndef DSR_MAIN_HELPER_H
 #define DSR_MAIN_HELPER_H
 
-#include "ns3/object-factory.h"
-#include "ns3/node.h"
-#include "ns3/node-container.h"
-#include "ns3/dsr-routing.h"
 #include "ns3/dsr-helper.h"
+#include "ns3/dsr-routing.h"
+#include "ns3/node-container.h"
+#include "ns3/node.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup dsr
@@ -59,18 +60,18 @@ public:
    * (Copy Constructor).
    * \param o object to copy from
    */
-  DsrMainHelper (const DsrMainHelper &o);
+  DsrMainHelper (const DsrMainHelper& o);
   /**
    * Install routing to the nodes
    * \param dsrHelper The DSR helper class
    * \param nodes the collection of nodes
    */
-  void Install (DsrHelper &dsrHelper, NodeContainer nodes);
+  void Install (DsrHelper& dsrHelper, NodeContainer nodes);
   /**
    * Set the helper class
    * \param dsrHelper the DSR helper class
    */
-  void SetDsrHelper (DsrHelper &dsrHelper);
+  void SetDsrHelper (DsrHelper& dsrHelper);
 
 private:
   /**
@@ -83,11 +84,11 @@ private:
    * assignment and prevent the compiler from happily inserting its own.
    * \param o source object to assign
    * \return DsrHelper object
-  */
-  DsrMainHelper &operator = (const DsrMainHelper &o);
-  const DsrHelper *m_dsrHelper; ///< helper class
+   */
+  DsrMainHelper& operator= (const DsrMainHelper& o);
+  const DsrHelper* m_dsrHelper;  ///< helper class
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* DSR_MAIN_HELPER_H */

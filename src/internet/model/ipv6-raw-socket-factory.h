@@ -70,7 +70,6 @@ public:
   static TypeId GetTypeId (void);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPV6_RAW_SOCKET_FACTORY_H */
-

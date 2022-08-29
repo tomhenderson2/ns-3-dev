@@ -18,14 +18,16 @@
  * Author: Stefano Avallone <stefano.avallone@.unina.it>
  */
 
-#include "ns3/abort.h"
-#include "ns3/queue-limits.h"
 #include "ns3/net-device-queue-interface.h"
+
+#include "ns3/abort.h"
+#include "ns3/queue-item.h"
+#include "ns3/queue-limits.h"
 #include "ns3/simulator.h"
 #include "ns3/uinteger.h"
-#include "ns3/queue-item.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("NetDeviceQueueInterface");
 
@@ -33,17 +35,16 @@ TypeId
 NetDeviceQueue::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NetDeviceQueue")
-    .SetParent<Object> ()
-    .SetGroupName ("Network")
-    .AddConstructor<NetDeviceQueue> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<NetDeviceQueue> ();
   return tid;
 }
 
 NetDeviceQueue::NetDeviceQueue ()
-  : m_stoppedByDevice (false),
-    m_stoppedByQueueLimits (false),
-    NS_LOG_TEMPLATE_DEFINE ("NetDeviceQueueInterface")
+    : m_stoppedByDevice (false),
+      m_stoppedByQueueLimits (false),
+      NS_LOG_TEMPLATE_DEFINE ("NetDeviceQueueInterface")
 {
   NS_LOG_FUNCTION (this);
 }
@@ -171,29 +172,29 @@ NetDeviceQueue::GetQueueLimits ()
   return m_queueLimits;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (NetDeviceQueueInterface);
 
 TypeId
 NetDeviceQueueInterface::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::NetDeviceQueueInterface")
-    .SetParent<Object> ()
-    .SetGroupName ("Network")
-    .AddConstructor<NetDeviceQueueInterface> ()
-    .AddAttribute ("TxQueuesType",
-                   "The type of transmission queues to be used",
-                   TypeId::ATTR_CONSTRUCT,
-                   TypeIdValue (NetDeviceQueue::GetTypeId ()),
-                   MakeTypeIdAccessor (&NetDeviceQueueInterface::SetTxQueuesType),
-                   MakeTypeIdChecker ())
-    .AddAttribute ("NTxQueues", "The number of device transmission queues",
-                   TypeId::ATTR_GET | TypeId::ATTR_CONSTRUCT,
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&NetDeviceQueueInterface::SetNTxQueues,
-                                         &NetDeviceQueueInterface::GetNTxQueues),
-                   MakeUintegerChecker<uint16_t> (1, 65535))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::NetDeviceQueueInterface")
+            .SetParent<Object> ()
+            .SetGroupName ("Network")
+            .AddConstructor<NetDeviceQueueInterface> ()
+            .AddAttribute ("TxQueuesType",
+                           "The type of transmission queues to be used",
+                           TypeId::ATTR_CONSTRUCT,
+                           TypeIdValue (NetDeviceQueue::GetTypeId ()),
+                           MakeTypeIdAccessor (&NetDeviceQueueInterface::SetTxQueuesType),
+                           MakeTypeIdChecker ())
+            .AddAttribute ("NTxQueues",
+                           "The number of device transmission queues",
+                           TypeId::ATTR_GET | TypeId::ATTR_CONSTRUCT,
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&NetDeviceQueueInterface::SetNTxQueues,
+                                                 &NetDeviceQueueInterface::GetNTxQueues),
+                           MakeUintegerChecker<uint16_t> (1, 65535));
   return tid;
 }
 
@@ -250,7 +251,8 @@ NetDeviceQueueInterface::SetTxQueuesType (TypeId type)
 {
   NS_LOG_FUNCTION (this << type);
 
-  NS_ABORT_MSG_IF (!m_txQueuesVector.empty (), "Cannot call SetTxQueuesType after creating device queues");
+  NS_ABORT_MSG_IF (!m_txQueuesVector.empty (),
+                   "Cannot call SetTxQueuesType after creating device queues");
 
   m_txQueues = ObjectFactory ();
   m_txQueues.SetTypeId (type);
@@ -262,7 +264,8 @@ NetDeviceQueueInterface::SetNTxQueues (std::size_t numTxQueues)
   NS_LOG_FUNCTION (this << numTxQueues);
   NS_ASSERT (numTxQueues > 0);
 
-  NS_ABORT_MSG_IF (!m_txQueuesVector.empty (), "Cannot call SetNTxQueues after creating device queues");
+  NS_ABORT_MSG_IF (!m_txQueuesVector.empty (),
+                   "Cannot call SetNTxQueues after creating device queues");
 
   // create the netdevice queues
   for (std::size_t i = 0; i < numTxQueues; i++)
@@ -283,4 +286,4 @@ NetDeviceQueueInterface::GetSelectQueueCallback (void) const
   return m_selectQueueCallback;
 }
 
-} // namespace ns3
+}  // namespace ns3

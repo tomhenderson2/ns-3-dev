@@ -19,11 +19,13 @@
  */
 
 #include "mac8-address.h"
-#include "ns3/address.h"
-#include "ns3/simulator.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+#include "ns3/address.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Mac8Address");
 
@@ -35,11 +37,13 @@ Mac8Address::Mac8Address ()
 }
 
 Mac8Address::Mac8Address (uint8_t addr)
-  : m_address (addr)
-{}
+    : m_address (addr)
+{
+}
 
 Mac8Address::~Mac8Address ()
-{}
+{
+}
 
 uint8_t
 Mac8Address::GetType (void)
@@ -55,7 +59,7 @@ Mac8Address::ConvertTo (void) const
 }
 
 Mac8Address
-Mac8Address::ConvertFrom (const Address &address)
+Mac8Address::ConvertFrom (const Address& address)
 {
   NS_ASSERT (IsMatchingType (address));
   Mac8Address uAddr;
@@ -64,7 +68,7 @@ Mac8Address::ConvertFrom (const Address &address)
 }
 
 bool
-Mac8Address::IsMatchingType (const Address &address)
+Mac8Address::IsMatchingType (const Address& address)
 {
   return address.CheckCompatible (GetType (), 1);
 }
@@ -75,16 +79,15 @@ Mac8Address::operator Address () const
 }
 
 void
-Mac8Address::CopyFrom (const uint8_t *pBuffer)
+Mac8Address::CopyFrom (const uint8_t* pBuffer)
 {
   m_address = *pBuffer;
 }
 
 void
-Mac8Address::CopyTo (uint8_t *pBuffer) const
+Mac8Address::CopyTo (uint8_t* pBuffer) const
 {
   *pBuffer = m_address;
-
 }
 
 Mac8Address
@@ -121,31 +124,32 @@ Mac8Address::ResetAllocationIndex ()
 }
 
 bool
-operator < (const Mac8Address &a, const Mac8Address &b)
+operator<(const Mac8Address& a, const Mac8Address& b)
 {
   return a.m_address < b.m_address;
 }
 
 bool
-operator == (const Mac8Address &a, const Mac8Address &b)
+operator== (const Mac8Address& a, const Mac8Address& b)
 {
   return a.m_address == b.m_address;
 }
 
 bool
-operator != (const Mac8Address &a, const Mac8Address &b)
+operator!= (const Mac8Address& a, const Mac8Address& b)
 {
   return !(a == b);
 }
 
 std::ostream&
-operator<< (std::ostream& os, const Mac8Address & address)
+operator<< (std::ostream& os, const Mac8Address& address)
 {
-  os << (int) address.m_address;
+  os << (int)address.m_address;
   return os;
 }
+
 std::istream&
-operator>> (std::istream& is, Mac8Address & address)
+operator>> (std::istream& is, Mac8Address& address)
 {
   uint8_t x;
   is >> x;
@@ -155,4 +159,4 @@ operator>> (std::istream& is, Mac8Address & address)
   return is;
 }
 
-} // namespace ns3
+}  // namespace ns3

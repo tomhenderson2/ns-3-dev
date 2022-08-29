@@ -18,18 +18,22 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
+#include "wifi-phy-state-helper.h"
+
+#include "wifi-phy-listener.h"
+#include "wifi-phy.h"
+#include "wifi-psdu.h"
+#include "wifi-tx-vector.h"
+
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+
 #include <algorithm>
 #include <iterator>
-#include "ns3/log.h"
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "wifi-phy-state-helper.h"
-#include "wifi-tx-vector.h"
-#include "wifi-phy-listener.h"
-#include "wifi-psdu.h"
-#include "wifi-phy.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiPhyStateHelper");
 
@@ -38,42 +42,43 @@ NS_OBJECT_ENSURE_REGISTERED (WifiPhyStateHelper);
 TypeId
 WifiPhyStateHelper::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiPhyStateHelper")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<WifiPhyStateHelper> ()
-    .AddTraceSource ("State",
-                     "The state of the PHY layer",
-                     MakeTraceSourceAccessor (&WifiPhyStateHelper::m_stateLogger),
-                     "ns3::WifiPhyStateHelper::StateTracedCallback")
-    .AddTraceSource ("RxOk",
-                     "A packet has been received successfully.",
-                     MakeTraceSourceAccessor (&WifiPhyStateHelper::m_rxOkTrace),
-                     "ns3::WifiPhyStateHelper::RxOkTracedCallback")
-    .AddTraceSource ("RxError",
-                     "A packet has been received unsuccessfully.",
-                     MakeTraceSourceAccessor (&WifiPhyStateHelper::m_rxErrorTrace),
-                     "ns3::WifiPhyStateHelper::RxEndErrorTracedCallback")
-    .AddTraceSource ("Tx", "Packet transmission is starting.",
-                     MakeTraceSourceAccessor (&WifiPhyStateHelper::m_txTrace),
-                     "ns3::WifiPhyStateHelper::TxTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WifiPhyStateHelper")
+            .SetParent<Object> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<WifiPhyStateHelper> ()
+            .AddTraceSource ("State",
+                             "The state of the PHY layer",
+                             MakeTraceSourceAccessor (&WifiPhyStateHelper::m_stateLogger),
+                             "ns3::WifiPhyStateHelper::StateTracedCallback")
+            .AddTraceSource ("RxOk",
+                             "A packet has been received successfully.",
+                             MakeTraceSourceAccessor (&WifiPhyStateHelper::m_rxOkTrace),
+                             "ns3::WifiPhyStateHelper::RxOkTracedCallback")
+            .AddTraceSource ("RxError",
+                             "A packet has been received unsuccessfully.",
+                             MakeTraceSourceAccessor (&WifiPhyStateHelper::m_rxErrorTrace),
+                             "ns3::WifiPhyStateHelper::RxEndErrorTracedCallback")
+            .AddTraceSource ("Tx",
+                             "Packet transmission is starting.",
+                             MakeTraceSourceAccessor (&WifiPhyStateHelper::m_txTrace),
+                             "ns3::WifiPhyStateHelper::TxTracedCallback");
   return tid;
 }
 
 WifiPhyStateHelper::WifiPhyStateHelper ()
-  : m_sleeping (false),
-    m_isOff (false),
-    m_endTx (Seconds (0)),
-    m_endRx (Seconds (0)),
-    m_endCcaBusy (Seconds (0)),
-    m_endSwitching (Seconds (0)),
-    m_startTx (Seconds (0)),
-    m_startRx (Seconds (0)),
-    m_startCcaBusy (Seconds (0)),
-    m_startSwitching (Seconds (0)),
-    m_startSleep (Seconds (0)),
-    m_previousStateChangeTime (Seconds (0))
+    : m_sleeping (false),
+      m_isOff (false),
+      m_endTx (Seconds (0)),
+      m_endRx (Seconds (0)),
+      m_endCcaBusy (Seconds (0)),
+      m_endSwitching (Seconds (0)),
+      m_startTx (Seconds (0)),
+      m_startRx (Seconds (0)),
+      m_startCcaBusy (Seconds (0)),
+      m_startSwitching (Seconds (0)),
+      m_startSleep (Seconds (0)),
+      m_previousStateChangeTime (Seconds (0))
 {
   NS_LOG_FUNCTION (this);
 }
@@ -91,13 +96,13 @@ WifiPhyStateHelper::SetReceiveErrorCallback (RxErrorCallback callback)
 }
 
 void
-WifiPhyStateHelper::RegisterListener (WifiPhyListener *listener)
+WifiPhyStateHelper::RegisterListener (WifiPhyListener* listener)
 {
   m_listeners.push_back (listener);
 }
 
 void
-WifiPhyStateHelper::UnregisterListener (WifiPhyListener *listener)
+WifiPhyStateHelper::UnregisterListener (WifiPhyListener* listener)
 {
   auto it = find (m_listeners.begin (), m_listeners.end (), listener);
   if (it != m_listeners.end ())
@@ -155,27 +160,27 @@ WifiPhyStateHelper::GetDelayUntilIdle (void) const
 
   switch (GetState ())
     {
-      case WifiPhyState::RX:
-        retval = m_endRx - Simulator::Now ();
-        break;
-      case WifiPhyState::TX:
-        retval = m_endTx - Simulator::Now ();
-        break;
-      case WifiPhyState::CCA_BUSY:
-        retval = m_endCcaBusy - Simulator::Now ();
-        break;
-      case WifiPhyState::SWITCHING:
-        retval = m_endSwitching - Simulator::Now ();
-        break;
-      case WifiPhyState::IDLE:
-      case WifiPhyState::SLEEP:
-      case WifiPhyState::OFF:
-        retval = Seconds (0);
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid WifiPhy state.");
-        retval = Seconds (0);
-        break;
+    case WifiPhyState::RX:
+      retval = m_endRx - Simulator::Now ();
+      break;
+    case WifiPhyState::TX:
+      retval = m_endTx - Simulator::Now ();
+      break;
+    case WifiPhyState::CCA_BUSY:
+      retval = m_endCcaBusy - Simulator::Now ();
+      break;
+    case WifiPhyState::SWITCHING:
+      retval = m_endSwitching - Simulator::Now ();
+      break;
+    case WifiPhyState::IDLE:
+    case WifiPhyState::SLEEP:
+    case WifiPhyState::OFF:
+      retval = Seconds (0);
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid WifiPhy state.");
+      retval = Seconds (0);
+      break;
     }
   retval = Max (retval, Seconds (0));
   return retval;
@@ -267,7 +272,8 @@ WifiPhyStateHelper::NotifyRxEndError (void)
 }
 
 void
-WifiPhyStateHelper::NotifyCcaBusyStart (Time duration, WifiChannelListType channelType,
+WifiPhyStateHelper::NotifyCcaBusyStart (Time duration,
+                                        WifiChannelListType channelType,
                                         const std::vector<Time>& per20MhzDurations)
 {
   NS_LOG_FUNCTION (this);
@@ -335,18 +341,16 @@ WifiPhyStateHelper::LogPreviousIdleAndCcaBusyStates (void)
   WifiPhyState state = GetState ();
   if (state == WifiPhyState::CCA_BUSY)
     {
-      Time ccaStart = std::max ({m_endRx, m_endTx, m_startCcaBusy, m_endSwitching});
+      Time ccaStart = std::max ({ m_endRx, m_endTx, m_startCcaBusy, m_endSwitching });
       m_stateLogger (ccaStart, now - ccaStart, WifiPhyState::CCA_BUSY);
     }
   else if (state == WifiPhyState::IDLE)
     {
-      Time idleStart = std::max ({m_endCcaBusy, m_endRx, m_endTx, m_endSwitching});
+      Time idleStart = std::max ({ m_endCcaBusy, m_endRx, m_endTx, m_endSwitching });
       NS_ASSERT (idleStart <= now);
-      if (m_endCcaBusy > m_endRx
-          && m_endCcaBusy > m_endSwitching
-          && m_endCcaBusy > m_endTx)
+      if (m_endCcaBusy > m_endRx && m_endCcaBusy > m_endSwitching && m_endCcaBusy > m_endTx)
         {
-          Time ccaBusyStart = std::max ({m_endTx, m_endRx, m_startCcaBusy, m_endSwitching});
+          Time ccaBusyStart = std::max ({ m_endTx, m_endRx, m_startCcaBusy, m_endSwitching });
           Time ccaBusyDuration = idleStart - ccaBusyStart;
           if (ccaBusyDuration.IsStrictlyPositive ())
             {
@@ -362,35 +366,40 @@ WifiPhyStateHelper::LogPreviousIdleAndCcaBusyStates (void)
 }
 
 void
-WifiPhyStateHelper::SwitchToTx (Time txDuration, WifiConstPsduMap psdus, double txPowerDbm, const WifiTxVector& txVector)
+WifiPhyStateHelper::SwitchToTx (Time txDuration,
+                                WifiConstPsduMap psdus,
+                                double txPowerDbm,
+                                const WifiTxVector& txVector)
 {
   NS_LOG_FUNCTION (this << txDuration << psdus << txPowerDbm << txVector);
   if (!m_txTrace.IsEmpty ())
     {
-      for (auto const& psdu : psdus)
+      for (const auto& psdu : psdus)
         {
-          m_txTrace (psdu.second->GetPacket (), txVector.GetMode (psdu.first),
-                     txVector.GetPreambleType (), txVector.GetTxPowerLevel ());
+          m_txTrace (psdu.second->GetPacket (),
+                     txVector.GetMode (psdu.first),
+                     txVector.GetPreambleType (),
+                     txVector.GetTxPowerLevel ());
         }
     }
   Time now = Simulator::Now ();
   switch (GetState ())
     {
-      case WifiPhyState::RX:
-        /* The packet which is being received as well
-         * as its endRx event are cancelled by the caller.
-         */
-        m_stateLogger (m_startRx, now - m_startRx, WifiPhyState::RX);
-        m_endRx = now;
-        break;
-      case WifiPhyState::CCA_BUSY:
-        [[fallthrough]];
-      case WifiPhyState::IDLE:
-        LogPreviousIdleAndCcaBusyStates ();
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid WifiPhy state.");
-        break;
+    case WifiPhyState::RX:
+      /* The packet which is being received as well
+       * as its endRx event are cancelled by the caller.
+       */
+      m_stateLogger (m_startRx, now - m_startRx, WifiPhyState::RX);
+      m_endRx = now;
+      break;
+    case WifiPhyState::CCA_BUSY:
+      [[fallthrough]];
+    case WifiPhyState::IDLE:
+      LogPreviousIdleAndCcaBusyStates ();
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid WifiPhy state.");
+      break;
     }
   m_stateLogger (now, txDuration, WifiPhyState::TX);
   m_previousStateChangeTime = now;
@@ -407,14 +416,14 @@ WifiPhyStateHelper::SwitchToRx (Time rxDuration)
   Time now = Simulator::Now ();
   switch (GetState ())
     {
-      case WifiPhyState::IDLE:
-        [[fallthrough]];
-      case WifiPhyState::CCA_BUSY:
-        LogPreviousIdleAndCcaBusyStates ();
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid WifiPhy state " << GetState ());
-        break;
+    case WifiPhyState::IDLE:
+      [[fallthrough]];
+    case WifiPhyState::CCA_BUSY:
+      LogPreviousIdleAndCcaBusyStates ();
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid WifiPhy state " << GetState ());
+      break;
     }
   m_previousStateChangeTime = now;
   m_startRx = now;
@@ -430,21 +439,21 @@ WifiPhyStateHelper::SwitchToChannelSwitching (Time switchingDuration)
   Time now = Simulator::Now ();
   switch (GetState ())
     {
-      case WifiPhyState::RX:
-        /* The packet which is being received as well
-         * as its endRx event are cancelled by the caller.
-         */
-        m_stateLogger (m_startRx, now - m_startRx, WifiPhyState::RX);
-        m_endRx = now;
-        break;
-      case WifiPhyState::CCA_BUSY:
-        [[fallthrough]];
-      case WifiPhyState::IDLE:
-        LogPreviousIdleAndCcaBusyStates ();
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid WifiPhy state.");
-        break;
+    case WifiPhyState::RX:
+      /* The packet which is being received as well
+       * as its endRx event are cancelled by the caller.
+       */
+      m_stateLogger (m_startRx, now - m_startRx, WifiPhyState::RX);
+      m_endRx = now;
+      break;
+    case WifiPhyState::CCA_BUSY:
+      [[fallthrough]];
+    case WifiPhyState::IDLE:
+      LogPreviousIdleAndCcaBusyStates ();
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid WifiPhy state.");
+      break;
     }
 
   m_endCcaBusy = std::min (now, m_endCcaBusy);
@@ -457,7 +466,9 @@ WifiPhyStateHelper::SwitchToChannelSwitching (Time switchingDuration)
 }
 
 void
-WifiPhyStateHelper::NotifyRxMpdu (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo, const WifiTxVector& txVector)
+WifiPhyStateHelper::NotifyRxMpdu (Ptr<WifiPsdu> psdu,
+                                  RxSignalInfo rxSignalInfo,
+                                  const WifiTxVector& txVector)
 {
   NS_LOG_FUNCTION (this << *psdu << rxSignalInfo << txVector);
   if (!m_rxOkCallback.IsNull ())
@@ -467,16 +478,22 @@ WifiPhyStateHelper::NotifyRxMpdu (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
 }
 
 void
-WifiPhyStateHelper::NotifyRxPsduSucceeded (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                                           const WifiTxVector& txVector, uint16_t staId,
+WifiPhyStateHelper::NotifyRxPsduSucceeded (Ptr<WifiPsdu> psdu,
+                                           RxSignalInfo rxSignalInfo,
+                                           const WifiTxVector& txVector,
+                                           uint16_t staId,
                                            const std::vector<bool>& statusPerMpdu)
 {
-  NS_LOG_FUNCTION (this << *psdu << rxSignalInfo << txVector << staId << statusPerMpdu.size () <<
-                   std::all_of (statusPerMpdu.begin (), statusPerMpdu.end (), [](bool v) { return v; })); //returns true if all true
+  NS_LOG_FUNCTION (this << *psdu << rxSignalInfo << txVector << staId << statusPerMpdu.size ()
+                        << std::all_of (statusPerMpdu.begin (), statusPerMpdu.end (), [] (bool v) {
+                             return v;
+                           }));  // returns true if all true
   NS_ASSERT (statusPerMpdu.size () != 0);
   if (!m_rxOkTrace.IsEmpty ())
     {
-      m_rxOkTrace (psdu->GetPacket (), rxSignalInfo.snr, txVector.GetMode (staId),
+      m_rxOkTrace (psdu->GetPacket (),
+                   rxSignalInfo.snr,
+                   txVector.GetMode (staId),
                    txVector.GetPreambleType ());
     }
   if (!m_rxOkCallback.IsNull ())
@@ -529,7 +546,8 @@ WifiPhyStateHelper::DoSwitchFromRx (void)
 }
 
 void
-WifiPhyStateHelper::SwitchMaybeToCcaBusy (Time duration, WifiChannelListType channelType,
+WifiPhyStateHelper::SwitchMaybeToCcaBusy (Time duration,
+                                          WifiChannelListType channelType,
                                           const std::vector<Time>& per20MhzDurations)
 {
   NS_LOG_FUNCTION (this << duration << channelType);
@@ -540,7 +558,7 @@ WifiPhyStateHelper::SwitchMaybeToCcaBusy (Time duration, WifiChannelListType cha
   NotifyCcaBusyStart (duration, channelType, per20MhzDurations);
   if (channelType != WIFI_CHANLIST_PRIMARY)
     {
-      //WifiPhyStateHelper only updates CCA start and end durations for the primary channel
+      // WifiPhyStateHelper only updates CCA start and end durations for the primary channel
       return;
     }
   Time now = Simulator::Now ();
@@ -562,14 +580,14 @@ WifiPhyStateHelper::SwitchToSleep (void)
   Time now = Simulator::Now ();
   switch (GetState ())
     {
-      case WifiPhyState::IDLE:
-        [[fallthrough]];
-      case WifiPhyState::CCA_BUSY:
-        LogPreviousIdleAndCcaBusyStates ();
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid WifiPhy state.");
-        break;
+    case WifiPhyState::IDLE:
+      [[fallthrough]];
+    case WifiPhyState::CCA_BUSY:
+      LogPreviousIdleAndCcaBusyStates ();
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid WifiPhy state.");
+      break;
     }
   m_previousStateChangeTime = now;
   m_sleeping = true;
@@ -594,7 +612,8 @@ void
 WifiPhyStateHelper::SwitchFromRxAbort (uint16_t operatingWidth)
 {
   NS_LOG_FUNCTION (this << operatingWidth);
-  NS_ASSERT (IsStateCcaBusy ()); //abort is called (with OBSS_PD_CCA_RESET reason) before RX is set by payload start
+  NS_ASSERT (IsStateCcaBusy ());  // abort is called (with OBSS_PD_CCA_RESET reason) before RX is
+                                  // set by payload start
   NotifyRxEndOk ();
   DoSwitchFromRx ();
   m_endCcaBusy = Simulator::Now ();
@@ -614,28 +633,28 @@ WifiPhyStateHelper::SwitchToOff (void)
   Time now = Simulator::Now ();
   switch (GetState ())
     {
-      case WifiPhyState::RX:
-        /* The packet which is being received as well
-         * as its endRx event are cancelled by the caller.
-         */
-        m_stateLogger (m_startRx, now - m_startRx, WifiPhyState::RX);
-        m_endRx = now;
-        break;
-      case WifiPhyState::TX:
-        /* The packet which is being transmitted as well
-         * as its endTx event are cancelled by the caller.
-         */
-        m_stateLogger (m_startTx, now - m_startTx, WifiPhyState::TX);
-        m_endTx = now;
-        break;
-      case WifiPhyState::IDLE:
-        [[fallthrough]];
-      case WifiPhyState::CCA_BUSY:
-        LogPreviousIdleAndCcaBusyStates ();
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid WifiPhy state.");
-        break;
+    case WifiPhyState::RX:
+      /* The packet which is being received as well
+       * as its endRx event are cancelled by the caller.
+       */
+      m_stateLogger (m_startRx, now - m_startRx, WifiPhyState::RX);
+      m_endRx = now;
+      break;
+    case WifiPhyState::TX:
+      /* The packet which is being transmitted as well
+       * as its endTx event are cancelled by the caller.
+       */
+      m_stateLogger (m_startTx, now - m_startTx, WifiPhyState::TX);
+      m_endTx = now;
+      break;
+    case WifiPhyState::IDLE:
+      [[fallthrough]];
+    case WifiPhyState::CCA_BUSY:
+      LogPreviousIdleAndCcaBusyStates ();
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid WifiPhy state.");
+      break;
     }
   m_previousStateChangeTime = now;
   m_isOff = true;
@@ -654,4 +673,4 @@ WifiPhyStateHelper::SwitchFromOff (void)
   NotifyOn ();
 }
 
-} //namespace ns3
+}  // namespace ns3

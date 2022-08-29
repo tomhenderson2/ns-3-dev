@@ -26,7 +26,8 @@
  * ns3::SimulationSingleton declaration and template implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup core
@@ -45,8 +46,8 @@ class SimulationSingleton
 public:
   // Delete default constructor, copy constructor and assignment operator to avoid misuse
   SimulationSingleton<T> () = delete;
-  SimulationSingleton<T> (const SimulationSingleton<T> &) = delete;
-  SimulationSingleton<T> & operator = (const SimulationSingleton<T> &) = delete;
+  SimulationSingleton<T> (const SimulationSingleton<T>&) = delete;
+  SimulationSingleton<T>& operator= (const SimulationSingleton<T>&) = delete;
 
   /**
    * Get a pointer to the singleton instance.
@@ -56,10 +57,9 @@ public:
    *
    * \returns A pointer to the singleton instance.
    */
-  static T * Get (void);
+  static T* Get (void);
 
 private:
-
   /**
    * Get the singleton object, creating a new one if it doesn't exist yet.
    *
@@ -69,14 +69,13 @@ private:
    *
    * \returns The address of the pointer holding the static instance.
    */
-  static T ** GetObject (void);
+  static T** GetObject (void);
 
   /** Delete the static instance. */
   static void DeleteObject (void);
 };
 
-} // namespace ns3
-
+}  // namespace ns3
 
 /********************************************************************
  *  Implementation of the templates declared above.
@@ -84,21 +83,22 @@ private:
 
 #include "simulator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 template <typename T>
-T *
+T*
 SimulationSingleton<T>::Get (void)
 {
-  T ** ppobject = GetObject ();
+  T** ppobject = GetObject ();
   return *ppobject;
 }
 
 template <typename T>
-T **
+T**
 SimulationSingleton<T>::GetObject (void)
 {
-  static T *pobject = 0;
+  static T* pobject = 0;
   if (pobject == 0)
     {
       pobject = new T ();
@@ -111,12 +111,11 @@ template <typename T>
 void
 SimulationSingleton<T>::DeleteObject (void)
 {
-  T **ppobject = GetObject ();
+  T** ppobject = GetObject ();
   delete (*ppobject);
   *ppobject = 0;
 }
 
-} // namespace ns3
-
+}  // namespace ns3
 
 #endif /* SIMULATION_SINGLETON_H */

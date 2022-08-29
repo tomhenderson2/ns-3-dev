@@ -26,7 +26,8 @@
 class TcpBicIncrementTest;
 class TcpBicDecrementTest;
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup congestionOps
@@ -96,13 +97,11 @@ public:
    * Copy constructor.
    * \param sock The socket to copy from.
    */
-  TcpBic (const TcpBic &sock);
+  TcpBic (const TcpBic& sock);
 
   virtual std::string GetName () const;
-  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb,
-                               uint32_t segmentsAcked);
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
   virtual Ptr<TcpCongestionOps> Fork ();
 
@@ -127,19 +126,19 @@ private:
   friend class ::TcpBicDecrementTest;
 
   // User parameters
-  bool     m_fastConvergence;  //!< Enable or disable fast convergence algorithm
-  double   m_beta;             //!< Beta for cubic multiplicative increase
-  uint32_t m_maxIncr;          //!< Maximum window increment
-  uint32_t m_lowWnd;           //!< Lower bound on congestion window
-  uint32_t m_smoothPart;       //!< Number of RTT needed to reach Wmax from Wmax-B
+  bool m_fastConvergence;  //!< Enable or disable fast convergence algorithm
+  double m_beta;  //!< Beta for cubic multiplicative increase
+  uint32_t m_maxIncr;  //!< Maximum window increment
+  uint32_t m_lowWnd;  //!< Lower bound on congestion window
+  uint32_t m_smoothPart;  //!< Number of RTT needed to reach Wmax from Wmax-B
 
   // Bic parameters
-  uint32_t     m_cWndCnt;         //!<  cWnd integer-to-float counter
-  uint32_t     m_lastMaxCwnd;     //!<  Last maximum cWnd
-  uint32_t     m_lastCwnd;        //!<  Last cWnd
-  Time         m_epochStart;      //!<  Beginning of an epoch
-  uint8_t      m_b;               //!< Binary search coefficient
+  uint32_t m_cWndCnt;  //!<  cWnd integer-to-float counter
+  uint32_t m_lastMaxCwnd;  //!<  Last maximum cWnd
+  uint32_t m_lastCwnd;  //!<  Last cWnd
+  Time m_epochStart;  //!<  Beginning of an epoch
+  uint8_t m_b;  //!< Binary search coefficient
 };
 
-} // namespace ns3
-#endif // TCPBIC_H
+}  // namespace ns3
+#endif  // TCPBIC_H

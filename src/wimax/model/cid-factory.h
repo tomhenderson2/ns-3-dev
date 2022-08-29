@@ -20,14 +20,15 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-
 #ifndef CONNECTION_IDENTIFIER_FACTORY_H
 #define CONNECTION_IDENTIFIER_FACTORY_H
 
-#include <stdint.h>
 #include "cid.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
@@ -103,14 +104,14 @@ public:
   void FreeCid (Cid cid);
 
 private:
-  uint16_t m_m; ///< m
+  uint16_t m_m;  ///< m
 
-  uint16_t m_basicIdentifier; ///< basic identifier
-  uint16_t m_primaryIdentifier; ///< primary identifier
-  uint16_t m_transportOrSecondaryIdentifier; ///< transport or secondary identifier
-  uint16_t m_multicastPollingIdentifier; ///< multicast polling identifier
+  uint16_t m_basicIdentifier;  ///< basic identifier
+  uint16_t m_primaryIdentifier;  ///< primary identifier
+  uint16_t m_transportOrSecondaryIdentifier;  ///< transport or secondary identifier
+  uint16_t m_multicastPollingIdentifier;  ///< multicast polling identifier
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* CONNECTION_IDENTIFIER_FACTORY_H */

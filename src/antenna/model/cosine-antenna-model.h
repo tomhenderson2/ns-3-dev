@@ -21,11 +21,11 @@
 #ifndef COSINE_ANTENNA_MODEL_H
 #define COSINE_ANTENNA_MODEL_H
 
-
-#include <ns3/object.h>
 #include <ns3/antenna-model.h>
+#include <ns3/object.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup antenna
@@ -78,7 +78,6 @@ public:
   double GetOrientation (void) const;
 
 private:
-
   /**
    * Set the vertical 3 dB beamwidth (bilateral) of the cosine antenna model.
    * \param verticalBeamwidthDegrees the vertical beamwidth in degrees
@@ -111,15 +110,12 @@ private:
    */
   static double GetBeamwidthFromExponent (double exponent);
 
-  double m_verticalExponent;            //!< exponent of the vertical direction
-  double m_horizontalExponent;          //!< exponent of the horizontal direction
-  double m_orientationRadians;          //!< orientation in radians in the horizontal direction (bearing)
-  double m_maxGain;                     //!< antenna gain in dB towards the main orientation
+  double m_verticalExponent;  //!< exponent of the vertical direction
+  double m_horizontalExponent;  //!< exponent of the horizontal direction
+  double m_orientationRadians;  //!< orientation in radians in the horizontal direction (bearing)
+  double m_maxGain;  //!< antenna gain in dB towards the main orientation
 };
 
+}  // namespace ns3
 
-
-} // namespace ns3
-
-
-#endif // COSINE_ANTENNA_MODEL_H
+#endif  // COSINE_ANTENNA_MODEL_H

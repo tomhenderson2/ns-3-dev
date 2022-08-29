@@ -99,27 +99,28 @@
  *
  */
 
-#include <fstream>
-#include <iostream>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/aodv-module.h"
-#include "ns3/olsr-module.h"
+#include "ns3/applications-module.h"
+#include "ns3/config-store-module.h"
+#include "ns3/core-module.h"
 #include "ns3/dsdv-module.h"
 #include "ns3/dsr-module.h"
-#include "ns3/applications-module.h"
-#include "ns3/itu-r-1411-los-propagation-loss-model.h"
-#include "ns3/ocb-wifi-mac.h"
-#include "ns3/wifi-80211p-helper.h"
-#include "ns3/wave-mac-helper.h"
 #include "ns3/flow-monitor-module.h"
-#include "ns3/config-store-module.h"
 #include "ns3/integer.h"
+#include "ns3/internet-module.h"
+#include "ns3/itu-r-1411-los-propagation-loss-model.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/ocb-wifi-mac.h"
+#include "ns3/olsr-module.h"
 #include "ns3/wave-bsm-helper.h"
 #include "ns3/wave-helper.h"
+#include "ns3/wave-mac-helper.h"
+#include "ns3/wifi-80211p-helper.h"
 #include "ns3/yans-wifi-helper.h"
+
+#include <fstream>
+#include <iostream>
 
 using namespace ns3;
 using namespace dsr;
@@ -236,26 +237,27 @@ public:
   void SetTxPkts (uint32_t txPkts);
 
 private:
-  uint32_t m_RxBytes; ///< reeive bytes
-  uint32_t m_cumulativeRxBytes; ///< cumulative receive bytes
-  uint32_t m_RxPkts; ///< receive packets
-  uint32_t m_cumulativeRxPkts; ///< cumulative receive packets
-  uint32_t m_TxBytes; ///< transmit bytes
-  uint32_t m_cumulativeTxBytes; ///< cumulative transmit bytes
-  uint32_t m_TxPkts; ///< transmit packets
-  uint32_t m_cumulativeTxPkts; ///< cumulative transmit packets
+  uint32_t m_RxBytes;  ///< reeive bytes
+  uint32_t m_cumulativeRxBytes;  ///< cumulative receive bytes
+  uint32_t m_RxPkts;  ///< receive packets
+  uint32_t m_cumulativeRxPkts;  ///< cumulative receive packets
+  uint32_t m_TxBytes;  ///< transmit bytes
+  uint32_t m_cumulativeTxBytes;  ///< cumulative transmit bytes
+  uint32_t m_TxPkts;  ///< transmit packets
+  uint32_t m_cumulativeTxPkts;  ///< cumulative transmit packets
 };
 
 RoutingStats::RoutingStats ()
-  : m_RxBytes (0),
-    m_cumulativeRxBytes (0),
-    m_RxPkts (0),
-    m_cumulativeRxPkts (0),
-    m_TxBytes (0),
-    m_cumulativeTxBytes (0),
-    m_TxPkts (0),
-    m_cumulativeTxPkts (0)
-{}
+    : m_RxBytes (0),
+      m_cumulativeRxBytes (0),
+      m_RxPkts (0),
+      m_cumulativeRxPkts (0),
+      m_TxBytes (0),
+      m_cumulativeTxBytes (0),
+      m_TxPkts (0),
+      m_cumulativeTxPkts (0)
+{
+}
 
 uint32_t
 RoutingStats::GetRxBytes ()
@@ -398,9 +400,9 @@ public:
    * \param nSinks the number of nodes which will act as data sinks
    * \param routingTables dump routing tables at t=5 seconds (0=no;1=yes)
    */
-  void Install (NodeContainer & c,
-                NetDeviceContainer & d,
-                Ipv4InterfaceContainer & i,
+  void Install (NodeContainer& c,
+                NetDeviceContainer& d,
+                Ipv4InterfaceContainer& i,
                 double totalTime,
                 int protocol,
                 uint32_t nSinks,
@@ -417,7 +419,7 @@ public:
    * \brief Returns the RoutingStats instance
    * \return the RoutingStats instance
    */
-  RoutingStats & GetRoutingStats ();
+  RoutingStats& GetRoutingStats ();
 
   /**
    * \brief Enable/disable logging
@@ -430,23 +432,21 @@ private:
    * \brief Sets up the protocol protocol on the nodes
    * \param c node container
    */
-  void SetupRoutingProtocol (NodeContainer & c);
+  void SetupRoutingProtocol (NodeContainer& c);
 
   /**
    * \brief Assigns IPv4 addresses to net devices and their interfaces
    * \param d net device container
    * \param adhocTxInterfaces IPv4 interface container
    */
-  void AssignIpAddresses (NetDeviceContainer & d,
-                          Ipv4InterfaceContainer & adhocTxInterfaces);
+  void AssignIpAddresses (NetDeviceContainer& d, Ipv4InterfaceContainer& adhocTxInterfaces);
 
   /**
    * \brief Sets up routing messages on the nodes and their interfaces
    * \param c node container
    * \param adhocTxInterfaces IPv4 interface container
    */
-  void SetupRoutingMessages (NodeContainer & c,
-                             Ipv4InterfaceContainer & adhocTxInterfaces);
+  void SetupRoutingMessages (NodeContainer& c, Ipv4InterfaceContainer& adhocTxInterfaces);
 
   /**
    * \brief Sets up a routing packet for tranmission
@@ -462,14 +462,14 @@ private:
    */
   void ReceiveRoutingPacket (Ptr<Socket> socket);
 
-  double m_TotalSimTime;        ///< seconds
-  uint32_t m_protocol;       ///< routing protocol; 0=NONE, 1=OLSR, 2=AODV, 3=DSDV, 4=DSR
-  uint32_t m_port;           ///< port
-  uint32_t m_nSinks;              ///< number of sink nodes (< all nodes)
-  int m_routingTables;      ///< dump routing table (at t=5 sec).  0=No, 1=Yes
-  RoutingStats routingStats; ///< routing statistics
-  std::string m_protocolName; ///< protocol name
-  int m_log; ///< log
+  double m_TotalSimTime;  ///< seconds
+  uint32_t m_protocol;  ///< routing protocol; 0=NONE, 1=OLSR, 2=AODV, 3=DSDV, 4=DSR
+  uint32_t m_port;  ///< port
+  uint32_t m_nSinks;  ///< number of sink nodes (< all nodes)
+  int m_routingTables;  ///< dump routing table (at t=5 sec).  0=No, 1=Yes
+  RoutingStats routingStats;  ///< routing statistics
+  std::string m_protocolName;  ///< protocol name
+  int m_log;  ///< log
 };
 
 NS_OBJECT_ENSURE_REGISTERED (RoutingHelper);
@@ -477,28 +477,29 @@ NS_OBJECT_ENSURE_REGISTERED (RoutingHelper);
 TypeId
 RoutingHelper::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RoutingHelper")
-    .SetParent<Object> ()
-    .AddConstructor<RoutingHelper> ();
+  static TypeId tid
+      = TypeId ("ns3::RoutingHelper").SetParent<Object> ().AddConstructor<RoutingHelper> ();
   return tid;
 }
 
 RoutingHelper::RoutingHelper ()
-  : m_TotalSimTime (300.01),
-    m_protocol (0),
-    m_port (9),
-    m_nSinks (0),
-    m_routingTables (0),
-    m_log (0)
-{}
+    : m_TotalSimTime (300.01),
+      m_protocol (0),
+      m_port (9),
+      m_nSinks (0),
+      m_routingTables (0),
+      m_log (0)
+{
+}
 
 RoutingHelper::~RoutingHelper ()
-{}
+{
+}
 
 void
-RoutingHelper::Install (NodeContainer & c,
-                        NetDeviceContainer & d,
-                        Ipv4InterfaceContainer & i,
+RoutingHelper::Install (NodeContainer& c,
+                        NetDeviceContainer& d,
+                        Ipv4InterfaceContainer& i,
                         double totalTime,
                         int protocol,
                         uint32_t nSinks,
@@ -527,7 +528,7 @@ RoutingHelper::SetupRoutingPacketReceive (Ipv4Address addr, Ptr<Node> node)
 }
 
 void
-RoutingHelper::SetupRoutingProtocol (NodeContainer & c)
+RoutingHelper::SetupRoutingProtocol (NodeContainer& c)
 {
   AodvHelper aodv;
   OlsrHelper olsr;
@@ -543,40 +544,40 @@ RoutingHelper::SetupRoutingProtocol (NodeContainer & c)
 
   switch (m_protocol)
     {
-      case 0:
-        m_protocolName = "NONE";
-        break;
-      case 1:
-        if (m_routingTables != 0)
-          {
-            olsr.PrintRoutingTableAllAt (rtt, rtw);
-          }
-        list.Add (olsr, 100);
-        m_protocolName = "OLSR";
-        break;
-      case 2:
-        if (m_routingTables != 0)
-          {
-            aodv.PrintRoutingTableAllAt (rtt, rtw);
-          }
-        list.Add (aodv, 100);
-        m_protocolName = "AODV";
-        break;
-      case 3:
-        if (m_routingTables != 0)
-          {
-            dsdv.PrintRoutingTableAllAt (rtt, rtw);
-          }
-        list.Add (dsdv, 100);
-        m_protocolName = "DSDV";
-        break;
-      case 4:
-        // setup is later
-        m_protocolName = "DSR";
-        break;
-      default:
-        NS_FATAL_ERROR ("No such protocol:" << m_protocol);
-        break;
+    case 0:
+      m_protocolName = "NONE";
+      break;
+    case 1:
+      if (m_routingTables != 0)
+        {
+          olsr.PrintRoutingTableAllAt (rtt, rtw);
+        }
+      list.Add (olsr, 100);
+      m_protocolName = "OLSR";
+      break;
+    case 2:
+      if (m_routingTables != 0)
+        {
+          aodv.PrintRoutingTableAllAt (rtt, rtw);
+        }
+      list.Add (aodv, 100);
+      m_protocolName = "AODV";
+      break;
+    case 3:
+      if (m_routingTables != 0)
+        {
+          dsdv.PrintRoutingTableAllAt (rtt, rtw);
+        }
+      list.Add (dsdv, 100);
+      m_protocolName = "DSDV";
+      break;
+    case 4:
+      // setup is later
+      m_protocolName = "DSR";
+      break;
+    default:
+      NS_FATAL_ERROR ("No such protocol:" << m_protocol);
+      break;
     }
 
   if (m_protocol < 4)
@@ -597,8 +598,7 @@ RoutingHelper::SetupRoutingProtocol (NodeContainer & c)
 }
 
 void
-RoutingHelper::AssignIpAddresses (NetDeviceContainer & d,
-                                  Ipv4InterfaceContainer & adhocTxInterfaces)
+RoutingHelper::AssignIpAddresses (NetDeviceContainer& d, Ipv4InterfaceContainer& adhocTxInterfaces)
 {
   NS_LOG_INFO ("Assigning IP addresses");
   Ipv4AddressHelper addressAdhoc;
@@ -609,11 +609,10 @@ RoutingHelper::AssignIpAddresses (NetDeviceContainer & d,
 }
 
 void
-RoutingHelper::SetupRoutingMessages (NodeContainer & c,
-                                     Ipv4InterfaceContainer & adhocTxInterfaces)
+RoutingHelper::SetupRoutingMessages (NodeContainer& c, Ipv4InterfaceContainer& adhocTxInterfaces)
 {
   // Setup routing transmissions
-  OnOffHelper onoff1 ("ns3::UdpSocketFactory",Address ());
+  OnOffHelper onoff1 ("ns3::UdpSocketFactory", Address ());
   onoff1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"));
   onoff1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
 
@@ -626,14 +625,15 @@ RoutingHelper::SetupRoutingMessages (NodeContainer & c,
       // so do not set up sink
       if (m_protocol != 0)
         {
-          Ptr<Socket> sink = SetupRoutingPacketReceive (adhocTxInterfaces.GetAddress (i), c.Get (i));
+          Ptr<Socket> sink
+              = SetupRoutingPacketReceive (adhocTxInterfaces.GetAddress (i), c.Get (i));
         }
 
       AddressValue remoteAddress (InetSocketAddress (adhocTxInterfaces.GetAddress (i), m_port));
       onoff1.SetAttribute ("Remote", remoteAddress);
 
       ApplicationContainer temp = onoff1.Install (c.Get (i + m_nSinks));
-      temp.Start (Seconds (var->GetValue (1.0,2.0)));
+      temp.Start (Seconds (var->GetValue (1.0, 2.0)));
       temp.Stop (Seconds (m_TotalSimTime));
     }
 }
@@ -677,7 +677,8 @@ RoutingHelper::ReceiveRoutingPacket (Ptr<Socket> socket)
       GetRoutingStats ().IncRxPkts ();
       if (m_log != 0)
         {
-          NS_LOG_UNCOND (m_protocolName + " " + PrintReceivedRoutingPacket (socket, packet, srcAddress));
+          NS_LOG_UNCOND (m_protocolName + " "
+                         + PrintReceivedRoutingPacket (socket, packet, srcAddress));
         }
     }
 }
@@ -689,7 +690,7 @@ RoutingHelper::OnOffTrace (std::string context, Ptr<const Packet> packet)
   routingStats.IncTxBytes (pktBytes);
 }
 
-RoutingStats &
+RoutingStats&
 RoutingHelper::GetRoutingStats ()
 {
   return routingStats;
@@ -739,7 +740,11 @@ public:
    * \param preamble wifi preamble
    * \param txPower transmission power
    */
-  void PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode, WifiPreamble preamble, uint8_t txPower);
+  void PhyTxTrace (std::string context,
+                   Ptr<const Packet> packet,
+                   WifiMode mode,
+                   WifiPreamble preamble,
+                   uint8_t txPower);
 
   /**
    * \brief Callback signiture for Phy/TxDrop
@@ -757,8 +762,8 @@ public:
   void PhyRxDrop (std::string context, Ptr<const Packet> packet, WifiPhyRxfailureReason reason);
 
 private:
-  uint32_t m_phyTxPkts; ///< phy transmit packets
-  uint32_t m_phyTxBytes; ///< phy transmit bytes
+  uint32_t m_phyTxPkts;  ///< phy transmit packets
+  uint32_t m_phyTxBytes;  ///< phy transmit bytes
 };
 
 NS_OBJECT_ENSURE_REGISTERED (WifiPhyStats);
@@ -766,29 +771,34 @@ NS_OBJECT_ENSURE_REGISTERED (WifiPhyStats);
 TypeId
 WifiPhyStats::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiPhyStats")
-    .SetParent<Object> ()
-    .AddConstructor<WifiPhyStats> ();
+  static TypeId tid
+      = TypeId ("ns3::WifiPhyStats").SetParent<Object> ().AddConstructor<WifiPhyStats> ();
   return tid;
 }
 
 WifiPhyStats::WifiPhyStats ()
-  : m_phyTxPkts (0),
-    m_phyTxBytes (0)
-{}
+    : m_phyTxPkts (0),
+      m_phyTxBytes (0)
+{
+}
 
 WifiPhyStats::~WifiPhyStats ()
-{}
+{
+}
 
 void
-WifiPhyStats::PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode, WifiPreamble preamble, uint8_t txPower)
+WifiPhyStats::PhyTxTrace (std::string context,
+                          Ptr<const Packet> packet,
+                          WifiMode mode,
+                          WifiPreamble preamble,
+                          uint8_t txPower)
 {
-  NS_LOG_FUNCTION (this << context << packet << "PHYTX mode=" << mode );
+  NS_LOG_FUNCTION (this << context << packet << "PHYTX mode=" << mode);
   ++m_phyTxPkts;
   uint32_t pktSize = packet->GetSize ();
   m_phyTxBytes += pktSize;
 
-  //NS_LOG_UNCOND ("Received PHY size=" << pktSize);
+  // NS_LOG_UNCOND ("Received PHY size=" << pktSize);
 }
 
 void
@@ -798,7 +808,9 @@ WifiPhyStats::PhyTxDrop (std::string context, Ptr<const Packet> packet)
 }
 
 void
-WifiPhyStats::PhyRxDrop (std::string context, Ptr<const Packet> packet, WifiPhyRxfailureReason reason)
+WifiPhyStats::PhyRxDrop (std::string context,
+                         Ptr<const Packet> packet,
+                         WifiPhyRxfailureReason reason)
 {
   NS_LOG_UNCOND ("PHY Rx Drop");
 }
@@ -831,7 +843,7 @@ public:
    * \param argc program arguments count
    * \param argv program arguments
    */
-  void Simulate (int argc, char **argv);
+  void Simulate (int argc, char** argv);
 
 protected:
   /**
@@ -844,7 +856,7 @@ protected:
    * \param argc program arguments count
    * \param argv program arguments
    */
-  virtual void ParseCommandLineArguments (int argc, char **argv);
+  virtual void ParseCommandLineArguments (int argc, char** argv);
 
   /**
    * \brief Configure nodes
@@ -888,13 +900,15 @@ protected:
 };
 
 WifiApp::WifiApp ()
-{}
+{
+}
 
 WifiApp::~WifiApp ()
-{}
+{
+}
 
 void
-WifiApp::Simulate (int argc, char **argv)
+WifiApp::Simulate (int argc, char** argv)
 {
   // Simulator Program Flow:
   // (source:  NS-3 Annual Meeting, May, 2014, session 2 slides 6, 28)
@@ -928,43 +942,53 @@ WifiApp::Simulate (int argc, char **argv)
 
 void
 WifiApp::SetDefaultAttributeValues ()
-{}
+{
+}
 
 void
-WifiApp::ParseCommandLineArguments (int argc, char **argv)
-{}
+WifiApp::ParseCommandLineArguments (int argc, char** argv)
+{
+}
 
 void
 WifiApp::ConfigureNodes ()
-{}
+{
+}
 
 void
 WifiApp::ConfigureChannels ()
-{}
+{
+}
 
 void
 WifiApp::ConfigureDevices ()
-{}
+{
+}
 
 void
 WifiApp::ConfigureMobility ()
-{}
+{
+}
 
 void
 WifiApp::ConfigureApplications ()
-{}
+{
+}
 
 void
 WifiApp::ConfigureTracing ()
-{}
+{
+}
 
 void
 WifiApp::RunSimulation ()
-{}
+{
+}
 
 void
 WifiApp::ProcessOutputs ()
-{}
+{
+}
 
 /**
  * \ingroup wave
@@ -992,7 +1016,8 @@ public:
 };
 
 ConfigStoreHelper::ConfigStoreHelper ()
-{}
+{
+}
 
 void
 ConfigStoreHelper::LoadConfig (std::string configFilename)
@@ -1003,7 +1028,7 @@ ConfigStoreHelper::LoadConfig (std::string configFilename)
   Config::SetDefault ("ns3::ConfigStore::Mode", StringValue ("Load"));
   ConfigStore inputConfig;
   inputConfig.ConfigureDefaults ();
-  //inputConfig.ConfigureAttributes ();
+  // inputConfig.ConfigureAttributes ();
 }
 
 void
@@ -1018,7 +1043,7 @@ ConfigStoreHelper::SaveConfig (std::string configFilename)
       Config::SetDefault ("ns3::ConfigStore::Mode", StringValue ("Save"));
       ConfigStore outputConfig;
       outputConfig.ConfigureDefaults ();
-      //outputConfig.ConfigureAttributes ();
+      // outputConfig.ConfigureAttributes ();
     }
 }
 
@@ -1046,7 +1071,7 @@ protected:
    * \param argc program arguments count
    * \param argv program arguments
    */
-  virtual void ParseCommandLineArguments (int argc, char **argv);
+  virtual void ParseCommandLineArguments (int argc, char** argv);
 
   /**
    * \brief Configure nodes
@@ -1099,7 +1124,7 @@ private:
    * \param argc command line argument count
    * \param argv command line parameters
    */
-  void CommandSetup (int argc, char **argv);
+  void CommandSetup (int argc, char** argv);
 
   /**
    * \brief Checks the throughput and outputs summary to CSV file1.
@@ -1173,125 +1198,125 @@ private:
    * \param mobility the mobility model
    */
   static void
-  CourseChange (std::ostream *os, std::string context, Ptr<const MobilityModel> mobility);
+  CourseChange (std::ostream* os, std::string context, Ptr<const MobilityModel> mobility);
 
-  uint32_t m_port; ///< port
-  std::string m_CSVfileName; ///< CSV file name
-  std::string m_CSVfileName2; ///< CSV file name
-  uint32_t m_nSinks; ///< number of sinks
-  std::string m_protocolName; ///< protocol name
-  double m_txp; ///< distance
-  bool m_traceMobility; ///< trace mobility
-  uint32_t m_protocol; ///< protocol
+  uint32_t m_port;  ///< port
+  std::string m_CSVfileName;  ///< CSV file name
+  std::string m_CSVfileName2;  ///< CSV file name
+  uint32_t m_nSinks;  ///< number of sinks
+  std::string m_protocolName;  ///< protocol name
+  double m_txp;  ///< distance
+  bool m_traceMobility;  ///< trace mobility
+  uint32_t m_protocol;  ///< protocol
 
-  uint32_t m_lossModel; ///< loss model
-  uint32_t m_fading; ///< fading
-  std::string m_lossModelName; ///< loss model name
+  uint32_t m_lossModel;  ///< loss model
+  uint32_t m_fading;  ///< fading
+  std::string m_lossModelName;  ///< loss model name
 
-  std::string m_phyMode; ///< phy mode
-  uint32_t m_80211mode; ///< 80211 mode
+  std::string m_phyMode;  ///< phy mode
+  uint32_t m_80211mode;  ///< 80211 mode
 
-  std::string m_traceFile; ///< trace file
-  std::string m_logFile; ///< log file
-  uint32_t m_mobility; ///< mobility
-  uint32_t m_nNodes; ///< number of nodes
-  double m_TotalSimTime; ///< total sim time
-  std::string m_rate; ///< rate
-  std::string m_phyModeB; ///< phy mode
-  std::string m_trName; ///< trace file name
-  int m_nodeSpeed; ///< in m/s
-  int m_nodePause; ///< in s
-  uint32_t m_wavePacketSize; ///< bytes
-  double m_waveInterval; ///< seconds
-  int m_verbose; ///< verbose
-  std::ofstream m_os; ///< output stream
-  NetDeviceContainer m_adhocTxDevices; ///< adhoc transmit devices
-  Ipv4InterfaceContainer m_adhocTxInterfaces; ///< adhoc transmit interfaces
-  uint32_t m_scenario; ///< scenario
-  double m_gpsAccuracyNs; ///< GPS accuracy
-  double m_txMaxDelayMs; ///< transmit maximum delay
-  int m_routingTables; ///< routing tables
-  int m_asciiTrace; ///< ascii trace
-  int m_pcap; ///< PCAP
-  std::string m_loadConfigFilename; ///< load config file name
-  std::string m_saveConfigFilename; ///< save configi file name
+  std::string m_traceFile;  ///< trace file
+  std::string m_logFile;  ///< log file
+  uint32_t m_mobility;  ///< mobility
+  uint32_t m_nNodes;  ///< number of nodes
+  double m_TotalSimTime;  ///< total sim time
+  std::string m_rate;  ///< rate
+  std::string m_phyModeB;  ///< phy mode
+  std::string m_trName;  ///< trace file name
+  int m_nodeSpeed;  ///< in m/s
+  int m_nodePause;  ///< in s
+  uint32_t m_wavePacketSize;  ///< bytes
+  double m_waveInterval;  ///< seconds
+  int m_verbose;  ///< verbose
+  std::ofstream m_os;  ///< output stream
+  NetDeviceContainer m_adhocTxDevices;  ///< adhoc transmit devices
+  Ipv4InterfaceContainer m_adhocTxInterfaces;  ///< adhoc transmit interfaces
+  uint32_t m_scenario;  ///< scenario
+  double m_gpsAccuracyNs;  ///< GPS accuracy
+  double m_txMaxDelayMs;  ///< transmit maximum delay
+  int m_routingTables;  ///< routing tables
+  int m_asciiTrace;  ///< ascii trace
+  int m_pcap;  ///< PCAP
+  std::string m_loadConfigFilename;  ///< load config file name
+  std::string m_saveConfigFilename;  ///< save configi file name
 
-  WaveBsmHelper m_waveBsmHelper; ///< helper
-  Ptr<RoutingHelper> m_routingHelper; ///< routing helper
-  Ptr<WifiPhyStats> m_wifiPhyStats; ///< wifi phy statistics
-  int m_log; ///< log
+  WaveBsmHelper m_waveBsmHelper;  ///< helper
+  Ptr<RoutingHelper> m_routingHelper;  ///< routing helper
+  Ptr<WifiPhyStats> m_wifiPhyStats;  ///< wifi phy statistics
+  int m_log;  ///< log
   /// used to get consistent random numbers across scenarios
   int64_t m_streamIndex;
-  NodeContainer m_adhocTxNodes; ///< adhoc transmit nodes
-  double m_txSafetyRange1; ///< range 1
-  double m_txSafetyRange2; ///< range 2
-  double m_txSafetyRange3; ///< range 3
-  double m_txSafetyRange4; ///< range 4
-  double m_txSafetyRange5; ///< range 5
-  double m_txSafetyRange6; ///< range 6
-  double m_txSafetyRange7; ///< range 7
-  double m_txSafetyRange8; ///< range 8
-  double m_txSafetyRange9; ///< range 9
-  double m_txSafetyRange10; ///< range 10
-  std::vector <double> m_txSafetyRanges; ///< list of ranges
-  std::string m_exp; ///< exp
-  Time m_cumulativeBsmCaptureStart; ///< capture start
+  NodeContainer m_adhocTxNodes;  ///< adhoc transmit nodes
+  double m_txSafetyRange1;  ///< range 1
+  double m_txSafetyRange2;  ///< range 2
+  double m_txSafetyRange3;  ///< range 3
+  double m_txSafetyRange4;  ///< range 4
+  double m_txSafetyRange5;  ///< range 5
+  double m_txSafetyRange6;  ///< range 6
+  double m_txSafetyRange7;  ///< range 7
+  double m_txSafetyRange8;  ///< range 8
+  double m_txSafetyRange9;  ///< range 9
+  double m_txSafetyRange10;  ///< range 10
+  std::vector<double> m_txSafetyRanges;  ///< list of ranges
+  std::string m_exp;  ///< exp
+  Time m_cumulativeBsmCaptureStart;  ///< capture start
 };
 
 VanetRoutingExperiment::VanetRoutingExperiment ()
-  : m_port (9),
-    m_CSVfileName ("vanet-routing.output.csv"),
-    m_CSVfileName2 ("vanet-routing.output2.csv"),
-    m_nSinks (10),
-    m_protocolName ("protocol"),
-    m_txp (20),
-    m_traceMobility (false),
-    // AODV
-    m_protocol (2),
-    // Two-Ray ground
-    m_lossModel (3),
-    m_fading (0),
-    m_lossModelName (""),
-    m_phyMode ("OfdmRate6MbpsBW10MHz"),
-    // 1=802.11p
-    m_80211mode (1),
-    m_traceFile (""),
-    m_logFile ("low99-ct-unterstrass-1day.filt.7.adj.log"),
-    m_mobility (1),
-    m_nNodes (156),
-    m_TotalSimTime (300.01),
-    m_rate ("2048bps"),
-    m_phyModeB ("DsssRate11Mbps"),
-    m_trName ("vanet-routing-compare"),
-    m_nodeSpeed (20),
-    m_nodePause (0),
-    m_wavePacketSize (200),
-    m_waveInterval (0.1),
-    m_verbose (0),
-    m_scenario (1),
-    m_gpsAccuracyNs (40),
-    m_txMaxDelayMs (10),
-    m_routingTables (0),
-    m_asciiTrace (0),
-    m_pcap (0),
-    m_loadConfigFilename ("load-config.txt"),
-    m_saveConfigFilename (""),
-    m_log (0),
-    m_streamIndex (0),
-    m_adhocTxNodes (),
-    m_txSafetyRange1 (50.0),
-    m_txSafetyRange2 (100.0),
-    m_txSafetyRange3 (150.0),
-    m_txSafetyRange4 (200.0),
-    m_txSafetyRange5 (250.0),
-    m_txSafetyRange6 (300.0),
-    m_txSafetyRange7 (350.0),
-    m_txSafetyRange8 (400.0),
-    m_txSafetyRange9 (450.0),
-    m_txSafetyRange10 (500.0),
-    m_txSafetyRanges (),
-    m_exp (""),
-    m_cumulativeBsmCaptureStart (0)
+    : m_port (9),
+      m_CSVfileName ("vanet-routing.output.csv"),
+      m_CSVfileName2 ("vanet-routing.output2.csv"),
+      m_nSinks (10),
+      m_protocolName ("protocol"),
+      m_txp (20),
+      m_traceMobility (false),
+      // AODV
+      m_protocol (2),
+      // Two-Ray ground
+      m_lossModel (3),
+      m_fading (0),
+      m_lossModelName (""),
+      m_phyMode ("OfdmRate6MbpsBW10MHz"),
+      // 1=802.11p
+      m_80211mode (1),
+      m_traceFile (""),
+      m_logFile ("low99-ct-unterstrass-1day.filt.7.adj.log"),
+      m_mobility (1),
+      m_nNodes (156),
+      m_TotalSimTime (300.01),
+      m_rate ("2048bps"),
+      m_phyModeB ("DsssRate11Mbps"),
+      m_trName ("vanet-routing-compare"),
+      m_nodeSpeed (20),
+      m_nodePause (0),
+      m_wavePacketSize (200),
+      m_waveInterval (0.1),
+      m_verbose (0),
+      m_scenario (1),
+      m_gpsAccuracyNs (40),
+      m_txMaxDelayMs (10),
+      m_routingTables (0),
+      m_asciiTrace (0),
+      m_pcap (0),
+      m_loadConfigFilename ("load-config.txt"),
+      m_saveConfigFilename (""),
+      m_log (0),
+      m_streamIndex (0),
+      m_adhocTxNodes (),
+      m_txSafetyRange1 (50.0),
+      m_txSafetyRange2 (100.0),
+      m_txSafetyRange3 (150.0),
+      m_txSafetyRange4 (200.0),
+      m_txSafetyRange5 (250.0),
+      m_txSafetyRange6 (300.0),
+      m_txSafetyRange7 (350.0),
+      m_txSafetyRange8 (400.0),
+      m_txSafetyRange9 (450.0),
+      m_txSafetyRange10 (500.0),
+      m_txSafetyRanges (),
+      m_exp (""),
+      m_cumulativeBsmCaptureStart (0)
 {
   m_wifiPhyStats = CreateObject<WifiPhyStats> ();
   m_routingHelper = CreateObject<RoutingHelper> ();
@@ -1310,10 +1335,8 @@ VanetRoutingExperiment::SetDefaultAttributeValues ()
 // important configuration items stored in global values
 
 /// Port
-static ns3::GlobalValue g_port ("VRCport",
-                                "Port",
-                                ns3::UintegerValue (9),
-                                ns3::MakeUintegerChecker<uint32_t> ());
+static ns3::GlobalValue
+    g_port ("VRCport", "Port", ns3::UintegerValue (9), ns3::MakeUintegerChecker<uint32_t> ());
 
 /// Number of sink nodes for routing non-BSM traffic
 static ns3::GlobalValue g_nSinks ("VRCnSinks",
@@ -1412,10 +1435,11 @@ static ns3::GlobalValue g_pcap ("VRCpcap",
                                 ns3::MakeUintegerChecker<uint32_t> ());
 
 /// Simulation start time for capturing cumulative BSM
-static ns3::GlobalValue g_cumulativeBsmCaptureStart ("VRCcumulativeBsmCaptureStart",
-                                                     "Simulation start time for capturing cumulative BSM",
-                                                     ns3::TimeValue (Seconds (0)),
-                                                     ns3::MakeTimeChecker ());
+static ns3::GlobalValue
+    g_cumulativeBsmCaptureStart ("VRCcumulativeBsmCaptureStart",
+                                 "Simulation start time for capturing cumulative BSM",
+                                 ns3::TimeValue (Seconds (0)),
+                                 ns3::MakeTimeChecker ());
 
 /// BSM range for PDR inclusion
 static ns3::GlobalValue g_txSafetyRange1 ("VRCtxSafetyRange1",
@@ -1526,10 +1550,11 @@ static ns3::GlobalValue g_phyMode ("VRCphyMode",
                                    ns3::MakeStringChecker ());
 
 /// Mobility trace filename
-static ns3::GlobalValue g_traceFile ("VRCtraceFile",
-                                     "Mobility trace filename",
-                                     ns3::StringValue ("./src/wave/examples/low99-ct-unterstrass-1day.filt.7.adj.mob"),
-                                     ns3::MakeStringChecker ());
+static ns3::GlobalValue
+    g_traceFile ("VRCtraceFile",
+                 "Mobility trace filename",
+                 ns3::StringValue ("./src/wave/examples/low99-ct-unterstrass-1day.filt.7.adj.mob"),
+                 ns3::MakeStringChecker ());
 
 /// Log filename
 static ns3::GlobalValue g_logFile ("VRClogFile",
@@ -1538,10 +1563,8 @@ static ns3::GlobalValue g_logFile ("VRClogFile",
                                    ns3::MakeStringChecker ());
 
 /// Data rate
-static ns3::GlobalValue g_rate ("VRCrate",
-                                "Data rate",
-                                ns3::StringValue ("2048bps"),
-                                ns3::MakeStringChecker ());
+static ns3::GlobalValue
+    g_rate ("VRCrate", "Data rate", ns3::StringValue ("2048bps"), ns3::MakeStringChecker ());
 
 /// PHY mode (802.11a)
 static ns3::GlobalValue g_phyModeB ("VRCphyModeB",
@@ -1556,7 +1579,7 @@ static ns3::GlobalValue g_trName ("VRCtrName",
                                   ns3::MakeStringChecker ());
 
 void
-VanetRoutingExperiment::ParseCommandLineArguments (int argc, char **argv)
+VanetRoutingExperiment::ParseCommandLineArguments (int argc, char** argv)
 {
   CommandSetup (argc, argv);
   SetupScenario ();
@@ -1615,15 +1638,21 @@ VanetRoutingExperiment::ConfigureDevices ()
   if (m_80211mode == 3)
     {
       // WAVE
-      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WaveNetDevice/PhyEntities/*/State/Tx", MakeCallback (&WifiPhyStats::PhyTxTrace, m_wifiPhyStats));
-      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WaveNetDevice/PhyEntities/*/PhyTxDrop", MakeCallback (&WifiPhyStats::PhyTxDrop, m_wifiPhyStats));
-      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WaveNetDevice/PhyEntities/*/PhyRxDrop", MakeCallback (&WifiPhyStats::PhyRxDrop, m_wifiPhyStats));
+      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WaveNetDevice/PhyEntities/*/State/Tx",
+                       MakeCallback (&WifiPhyStats::PhyTxTrace, m_wifiPhyStats));
+      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WaveNetDevice/PhyEntities/*/PhyTxDrop",
+                       MakeCallback (&WifiPhyStats::PhyTxDrop, m_wifiPhyStats));
+      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WaveNetDevice/PhyEntities/*/PhyRxDrop",
+                       MakeCallback (&WifiPhyStats::PhyRxDrop, m_wifiPhyStats));
     }
   else
     {
-      Config::Connect ("/NodeList/*/DeviceList/*/Phy/State/Tx", MakeCallback (&WifiPhyStats::PhyTxTrace, m_wifiPhyStats));
-      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxDrop", MakeCallback (&WifiPhyStats::PhyTxDrop, m_wifiPhyStats));
-      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyRxDrop", MakeCallback (&WifiPhyStats::PhyRxDrop, m_wifiPhyStats));
+      Config::Connect ("/NodeList/*/DeviceList/*/Phy/State/Tx",
+                       MakeCallback (&WifiPhyStats::PhyTxTrace, m_wifiPhyStats));
+      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxDrop",
+                       MakeCallback (&WifiPhyStats::PhyTxDrop, m_wifiPhyStats));
+      Config::Connect ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyRxDrop",
+                       MakeCallback (&WifiPhyStats::PhyRxDrop, m_wifiPhyStats));
     }
 }
 
@@ -1685,7 +1714,7 @@ VanetRoutingExperiment::ProcessOutputs ()
 
   double averageRoutingGoodputKbps = 0.0;
   uint32_t totalBytesTotal = m_routingHelper->GetRoutingStats ().GetCumulativeRxBytes ();
-  averageRoutingGoodputKbps = (((double) totalBytesTotal * 8.0) / m_TotalSimTime) / 1000.0;
+  averageRoutingGoodputKbps = (((double)totalBytesTotal * 8.0) / m_TotalSimTime) / 1000.0;
 
   // calculate MAC/PHY overhead (mac-phy-oh)
   // total WAVE BSM bytes sent
@@ -1697,34 +1726,28 @@ VanetRoutingExperiment::ProcessOutputs ()
   double mac_phy_oh = 0.0;
   if (totalPhyBytes > 0)
     {
-      mac_phy_oh = (double) (totalPhyBytes - totalAppBytes) / (double) totalPhyBytes;
+      mac_phy_oh = (double)(totalPhyBytes - totalAppBytes) / (double)totalPhyBytes;
     }
 
   if (m_log != 0)
     {
-      NS_LOG_UNCOND ("BSM_PDR1=" << bsm_pdr1 << " BSM_PDR2=" << bsm_pdr2 << " BSM_PDR3=" << bsm_pdr3 << " BSM_PDR4=" << bsm_pdr4 << " BSM_PDR5=" << bsm_pdr5 << " BSM_PDR6=" << bsm_pdr6 << " BSM_PDR7=" << bsm_pdr7 << " BSM_PDR8=" << bsm_pdr8 << " BSM_PDR9=" << bsm_pdr9 << " BSM_PDR10=" << bsm_pdr10 << " Goodput=" << averageRoutingGoodputKbps << "Kbps MAC/PHY-oh=" << mac_phy_oh);
-
+      NS_LOG_UNCOND ("BSM_PDR1=" << bsm_pdr1 << " BSM_PDR2=" << bsm_pdr2 << " BSM_PDR3=" << bsm_pdr3
+                                 << " BSM_PDR4=" << bsm_pdr4 << " BSM_PDR5=" << bsm_pdr5
+                                 << " BSM_PDR6=" << bsm_pdr6 << " BSM_PDR7=" << bsm_pdr7
+                                 << " BSM_PDR8=" << bsm_pdr8 << " BSM_PDR9=" << bsm_pdr9
+                                 << " BSM_PDR10=" << bsm_pdr10 << " Goodput="
+                                 << averageRoutingGoodputKbps << "Kbps MAC/PHY-oh=" << mac_phy_oh);
     }
 
   std::ofstream out (m_CSVfileName2.c_str (), std::ios::app);
 
-  out << bsm_pdr1 << ","
-      << bsm_pdr2 << ","
-      << bsm_pdr3 << ","
-      << bsm_pdr4 << ","
-      << bsm_pdr5 << ","
-      << bsm_pdr6 << ","
-      << bsm_pdr7 << ","
-      << bsm_pdr8 << ","
-      << bsm_pdr9 << ","
-      << bsm_pdr10 << ","
-      << averageRoutingGoodputKbps << ","
-      << mac_phy_oh << ""
-      << std::endl;
+  out << bsm_pdr1 << "," << bsm_pdr2 << "," << bsm_pdr3 << "," << bsm_pdr4 << "," << bsm_pdr5 << ","
+      << bsm_pdr6 << "," << bsm_pdr7 << "," << bsm_pdr8 << "," << bsm_pdr9 << "," << bsm_pdr10
+      << "," << averageRoutingGoodputKbps << "," << mac_phy_oh << "" << std::endl;
 
   out.close ();
 
-  m_os.close (); // close log file
+  m_os.close ();  // close log file
 }
 
 void
@@ -1741,11 +1764,12 @@ VanetRoutingExperiment::Run ()
 
 // Prints actual position and velocity when a course change event occurs
 void
-VanetRoutingExperiment::
-CourseChange (std::ostream *os, std::string context, Ptr<const MobilityModel> mobility)
+VanetRoutingExperiment::CourseChange (std::ostream* os,
+                                      std::string context,
+                                      Ptr<const MobilityModel> mobility)
 {
-  Vector pos = mobility->GetPosition (); // Get position
-  Vector vel = mobility->GetVelocity (); // Get velocity
+  Vector pos = mobility->GetPosition ();  // Get position
+  Vector vel = mobility->GetVelocity ();  // Get velocity
 
   pos.z = 1.5;
 
@@ -1756,12 +1780,11 @@ CourseChange (std::ostream *os, std::string context, Ptr<const MobilityModel> mo
       WaveBsmHelper::GetNodesMoving ()[nodeId] = 1;
     }
 
-  //NS_LOG_UNCOND ("Changing pos for node=" << nodeId << " at " << Simulator::Now () );
+  // NS_LOG_UNCOND ("Changing pos for node=" << nodeId << " at " << Simulator::Now () );
 
   // Prints position and velocities
-  *os << Simulator::Now () << " POS: x=" << pos.x << ", y=" << pos.y
-      << ", z=" << pos.z << "; VEL:" << vel.x << ", y=" << vel.y
-      << ", z=" << vel.z << std::endl;
+  *os << Simulator::Now () << " POS: x=" << pos.x << ", y=" << pos.y << ", z=" << pos.z
+      << "; VEL:" << vel.x << ", y=" << vel.y << ", z=" << vel.z << std::endl;
 }
 
 void
@@ -1776,7 +1799,7 @@ VanetRoutingExperiment::CheckThroughput ()
   if (wavePktsSent > 0)
     {
       int wavePktsReceived = m_waveBsmHelper.GetWaveBsmStats ()->GetRxPktCount ();
-      wavePDR = (double) wavePktsReceived / (double) wavePktsSent;
+      wavePDR = (double)wavePktsReceived / (double)wavePktsSent;
     }
 
   int waveExpectedRxPktCount = m_waveBsmHelper.GetWaveBsmStats ()->GetExpectedRxPktCount (1);
@@ -1802,38 +1825,28 @@ VanetRoutingExperiment::CheckThroughput ()
   double mac_phy_oh = 0.0;
   if (totalPhyBytes > 0)
     {
-      mac_phy_oh = (double) (totalPhyBytes - totalAppBytes) / (double) totalPhyBytes;
+      mac_phy_oh = (double)(totalPhyBytes - totalAppBytes) / (double)totalPhyBytes;
     }
 
   std::ofstream out (m_CSVfileName.c_str (), std::ios::app);
 
-  if (m_log != 0 )
+  if (m_log != 0)
     {
-      NS_LOG_UNCOND ("At t=" << (Simulator::Now ()).As (Time::S) << " BSM_PDR1=" << wavePDR1_2 << " BSM_PDR1=" << wavePDR2_2 << " BSM_PDR3=" << wavePDR3_2 << " BSM_PDR4=" << wavePDR4_2 << " BSM_PDR5=" << wavePDR5_2 << " BSM_PDR6=" << wavePDR6_2 << " BSM_PDR7=" << wavePDR7_2 << " BSM_PDR8=" << wavePDR8_2 << " BSM_PDR9=" << wavePDR9_2 << " BSM_PDR10=" << wavePDR10_2 << " Goodput=" << kbps << "Kbps" /*<< " MAC/PHY-OH=" << mac_phy_oh*/);
+      NS_LOG_UNCOND ("At t=" << (Simulator::Now ()).As (Time::S) << " BSM_PDR1=" << wavePDR1_2
+                             << " BSM_PDR1=" << wavePDR2_2 << " BSM_PDR3=" << wavePDR3_2
+                             << " BSM_PDR4=" << wavePDR4_2 << " BSM_PDR5=" << wavePDR5_2
+                             << " BSM_PDR6=" << wavePDR6_2 << " BSM_PDR7=" << wavePDR7_2
+                             << " BSM_PDR8=" << wavePDR8_2 << " BSM_PDR9=" << wavePDR9_2
+                             << " BSM_PDR10=" << wavePDR10_2 << " Goodput=" << kbps
+                             << "Kbps" /*<< " MAC/PHY-OH=" << mac_phy_oh*/);
     }
 
-  out << (Simulator::Now ()).As (Time::S) << ","
-      << kbps << ","
-      << packetsReceived << ","
-      << m_nSinks << ","
-      << m_protocolName << ","
-      << m_txp << ","
-      << wavePktsSent << ","
-      << wavePktsReceived << ","
-      << wavePDR << ","
-      << waveExpectedRxPktCount << ","
-      << waveRxPktInRangeCount << ","
-      << wavePDR1_2 << ","
-      << wavePDR2_2 << ","
-      << wavePDR3_2 << ","
-      << wavePDR4_2 << ","
-      << wavePDR5_2 << ","
-      << wavePDR6_2 << ","
-      << wavePDR7_2 << ","
-      << wavePDR8_2 << ","
-      << wavePDR9_2 << ","
-      << wavePDR10_2 << ","
-      << mac_phy_oh << ""
+  out << (Simulator::Now ()).As (Time::S) << "," << kbps << "," << packetsReceived << ","
+      << m_nSinks << "," << m_protocolName << "," << m_txp << "," << wavePktsSent << ","
+      << wavePktsReceived << "," << wavePDR << "," << waveExpectedRxPktCount << ","
+      << waveRxPktInRangeCount << "," << wavePDR1_2 << "," << wavePDR2_2 << "," << wavePDR3_2 << ","
+      << wavePDR4_2 << "," << wavePDR5_2 << "," << wavePDR6_2 << "," << wavePDR7_2 << ","
+      << wavePDR8_2 << "," << wavePDR9_2 << "," << wavePDR10_2 << "," << mac_phy_oh << ""
       << std::endl;
 
   out.close ();
@@ -1910,7 +1923,6 @@ VanetRoutingExperiment::SetConfigFromGlobals ()
   m_pcap = uintegerValue.Get ();
   GlobalValue::GetValueByName ("VRCcumulativeBsmCaptureStart", timeValue);
   m_cumulativeBsmCaptureStart = timeValue.Get ();
-
 
   GlobalValue::GetValueByName ("VRCtxSafetyRange1", doubleValue);
   m_txSafetyRange1 = doubleValue.Get ();
@@ -2017,7 +2029,7 @@ VanetRoutingExperiment::SetGlobalsFromConfig ()
 }
 
 void
-VanetRoutingExperiment::CommandSetup (int argc, char **argv)
+VanetRoutingExperiment::CommandSetup (int argc, char** argv)
 {
   CommandLine cmd (__FILE__);
   double txDist1 = 50.0;
@@ -2076,7 +2088,9 @@ VanetRoutingExperiment::CommandSetup (int argc, char **argv)
   cmd.AddValue ("loadconfig", "Config-store filename to load", m_loadConfigFilename);
   cmd.AddValue ("saveconfig", "Config-store filename to save", m_saveConfigFilename);
   cmd.AddValue ("exp", "Experiment", m_exp);
-  cmd.AddValue ("BsmCaptureStart", "Start time to begin capturing pkts for cumulative Bsm", m_cumulativeBsmCaptureStart);
+  cmd.AddValue ("BsmCaptureStart",
+                "Start time to begin capturing pkts for cumulative Bsm",
+                m_cumulativeBsmCaptureStart);
   cmd.Parse (argc, argv);
 
   m_txSafetyRange1 = txDist1;
@@ -2117,11 +2131,11 @@ VanetRoutingExperiment::SetupLogFile ()
   m_os.open (m_logFile.c_str ());
 }
 
-void VanetRoutingExperiment::SetupLogging ()
+void
+VanetRoutingExperiment::SetupLogging ()
 {
-
   // Enable logging from the ns2 helper
-  LogComponentEnable ("Ns2MobilityHelper",LOG_LEVEL_DEBUG);
+  LogComponentEnable ("Ns2MobilityHelper", LOG_LEVEL_DEBUG);
 
   Packet::EnablePrinting ();
 }
@@ -2129,17 +2143,18 @@ void VanetRoutingExperiment::SetupLogging ()
 void
 VanetRoutingExperiment::ConfigureDefaults ()
 {
-  Config::SetDefault ("ns3::OnOffApplication::PacketSize",StringValue ("64"));
-  Config::SetDefault ("ns3::OnOffApplication::DataRate",  StringValue (m_rate));
+  Config::SetDefault ("ns3::OnOffApplication::PacketSize", StringValue ("64"));
+  Config::SetDefault ("ns3::OnOffApplication::DataRate", StringValue (m_rate));
 
-  //Set Non-unicastMode rate to unicast mode
+  // Set Non-unicastMode rate to unicast mode
   if (m_80211mode == 2)
     {
-      Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",StringValue (m_phyModeB));
+      Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
+                          StringValue (m_phyModeB));
     }
   else
     {
-      Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",StringValue (m_phyMode));
+      Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (m_phyMode));
     }
 }
 
@@ -2150,7 +2165,7 @@ VanetRoutingExperiment::SetupAdhocMobilityNodes ()
     {
       // Create Ns2MobilityHelper with the specified trace log file as parameter
       Ns2MobilityHelper ns2 = Ns2MobilityHelper (m_traceFile);
-      ns2.Install (); // configure movements for each node, while reading trace file
+      ns2.Install ();  // configure movements for each node, while reading trace file
       // initially assume all nodes are not moving
       WaveBsmHelper::GetNodesMoving ().resize (m_nNodes, 0);
     }
@@ -2173,9 +2188,12 @@ VanetRoutingExperiment::SetupAdhocMobilityNodes ()
       std::stringstream ssPause;
       ssPause << "ns3::ConstantRandomVariable[Constant=" << m_nodePause << "]";
       mobilityAdhoc.SetMobilityModel ("ns3::RandomWaypointMobilityModel",
-                                      "Speed", StringValue (ssSpeed.str ()),
-                                      "Pause", StringValue (ssPause.str ()),
-                                      "PositionAllocator", PointerValue (taPositionAlloc));
+                                      "Speed",
+                                      StringValue (ssSpeed.str ()),
+                                      "Pause",
+                                      StringValue (ssPause.str ()),
+                                      "PositionAllocator",
+                                      PointerValue (taPositionAlloc));
       mobilityAdhoc.SetPositionAllocator (taPositionAlloc);
       mobilityAdhoc.Install (m_adhocTxNodes);
       m_streamIndex += mobilityAdhoc.AssignStreams (m_adhocTxNodes, m_streamIndex);
@@ -2212,13 +2230,13 @@ VanetRoutingExperiment::SetupAdhocDevices ()
     {
       // Unsupported propagation loss model.
       // Treating as ERROR
-      NS_LOG_ERROR ("Invalid propagation loss model specified.  Values must be [1-4], where 1=Friis;2=ItuR1411Los;3=TwoRayGround;4=LogDistance");
+      NS_LOG_ERROR ("Invalid propagation loss model specified.  Values must be [1-4], where "
+                    "1=Friis;2=ItuR1411Los;3=TwoRayGround;4=LogDistance");
     }
 
   // frequency
   double freq = 0.0;
-  if ((m_80211mode == 1)
-      || (m_80211mode == 3))
+  if ((m_80211mode == 1) || (m_80211mode == 3))
     {
       // 802.11p 5.9 GHz
       freq = 5.9e9;
@@ -2235,7 +2253,8 @@ VanetRoutingExperiment::SetupAdhocDevices ()
   if (m_lossModel == 3)
     {
       // two-ray requires antenna height (else defaults to Friss)
-      wifiChannel.AddPropagationLoss (m_lossModelName, "Frequency", DoubleValue (freq), "HeightAboveZ", DoubleValue (1.5));
+      wifiChannel.AddPropagationLoss (
+          m_lossModelName, "Frequency", DoubleValue (freq), "HeightAboveZ", DoubleValue (1.5));
     }
   else
     {
@@ -2258,7 +2277,7 @@ VanetRoutingExperiment::SetupAdhocDevices ()
   // ns-3 supports generate a pcap trace
   wifiPhy.SetPcapDataLinkType (WifiPhyHelper::DLT_IEEE802_11);
 
-  YansWavePhyHelper wavePhy =  YansWavePhyHelper::Default ();
+  YansWavePhyHelper wavePhy = YansWavePhyHelper::Default ();
   wavePhy.SetChannel (channel);
   wavePhy.SetPcapDataLinkType (WifiPhyHelper::DLT_IEEE802_11);
 
@@ -2268,7 +2287,7 @@ VanetRoutingExperiment::SetupAdhocDevices ()
   Wifi80211pHelper wifi80211p = Wifi80211pHelper::Default ();
   if (m_verbose)
     {
-      wifi80211p.EnableLogComponents ();      // Turn on all Wifi 802.11p logging
+      wifi80211p.EnableLogComponents ();  // Turn on all Wifi 802.11p logging
       // likewise, turn on WAVE PHY logging
       waveHelper.EnableLogComponents ();
     }
@@ -2279,23 +2298,29 @@ VanetRoutingExperiment::SetupAdhocDevices ()
   wifi.SetStandard (WIFI_STANDARD_80211b);
 
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode",StringValue (m_phyModeB),
-                                "ControlMode",StringValue (m_phyModeB));
+                                "DataMode",
+                                StringValue (m_phyModeB),
+                                "ControlMode",
+                                StringValue (m_phyModeB));
 
   // Setup 802.11p stuff
   wifi80211p.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                      "DataMode",StringValue (m_phyMode),
-                                      "ControlMode",StringValue (m_phyMode));
+                                      "DataMode",
+                                      StringValue (m_phyMode),
+                                      "ControlMode",
+                                      StringValue (m_phyMode));
 
   // Setup WAVE-PHY stuff
   waveHelper.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                      "DataMode",StringValue (m_phyMode),
-                                      "ControlMode",StringValue (m_phyMode));
+                                      "DataMode",
+                                      StringValue (m_phyMode),
+                                      "ControlMode",
+                                      StringValue (m_phyMode));
 
   // Set Tx Power
-  wifiPhy.Set ("TxPowerStart",DoubleValue (m_txp));
+  wifiPhy.Set ("TxPowerStart", DoubleValue (m_txp));
   wifiPhy.Set ("TxPowerEnd", DoubleValue (m_txp));
-  wavePhy.Set ("TxPowerStart",DoubleValue (m_txp));
+  wavePhy.Set ("TxPowerStart", DoubleValue (m_txp));
   wavePhy.Set ("TxPowerEnd", DoubleValue (m_txp));
 
   // Add an upper mac and disable rate control
@@ -2321,7 +2346,7 @@ VanetRoutingExperiment::SetupAdhocDevices ()
   if (m_asciiTrace != 0)
     {
       AsciiTraceHelper ascii;
-      Ptr<OutputStreamWrapper> osw = ascii.CreateFileStream ( (m_trName + ".tr").c_str ());
+      Ptr<OutputStreamWrapper> osw = ascii.CreateFileStream ((m_trName + ".tr").c_str ());
       wifiPhy.EnableAsciiAll (osw);
       wavePhy.EnableAsciiAll (osw);
     }
@@ -2417,31 +2442,30 @@ VanetRoutingExperiment::SetupScenario ()
 void
 VanetRoutingExperiment::WriteCsvHeader ()
 {
-  //blank out the last output file and write the column headers
+  // blank out the last output file and write the column headers
   std::ofstream out (m_CSVfileName.c_str ());
-  out << "SimulationSecond," <<
-    "ReceiveRate," <<
-    "PacketsReceived," <<
-    "NumberOfSinks," <<
-    "RoutingProtocol," <<
-    "TransmissionPower," <<
-    "WavePktsSent," <<
-    "WavePtksReceived," <<
-    "WavePktsPpr," <<
-    "ExpectedWavePktsReceived," <<
-    "ExpectedWavePktsInCoverageReceived," <<
-    "BSM_PDR1," <<
-    "BSM_PDR2," <<
-    "BSM_PDR3," <<
-    "BSM_PDR4," <<
-    "BSM_PDR5," <<
-    "BSM_PDR6," <<
-    "BSM_PDR7," <<
-    "BSM_PDR8," <<
-    "BSM_PDR9," <<
-    "BSM_PDR10," <<
-    "MacPhyOverhead" <<
-    std::endl;
+  out << "SimulationSecond,"
+      << "ReceiveRate,"
+      << "PacketsReceived,"
+      << "NumberOfSinks,"
+      << "RoutingProtocol,"
+      << "TransmissionPower,"
+      << "WavePktsSent,"
+      << "WavePtksReceived,"
+      << "WavePktsPpr,"
+      << "ExpectedWavePktsReceived,"
+      << "ExpectedWavePktsInCoverageReceived,"
+      << "BSM_PDR1,"
+      << "BSM_PDR2,"
+      << "BSM_PDR3,"
+      << "BSM_PDR4,"
+      << "BSM_PDR5,"
+      << "BSM_PDR6,"
+      << "BSM_PDR7,"
+      << "BSM_PDR8,"
+      << "BSM_PDR9,"
+      << "BSM_PDR10,"
+      << "MacPhyOverhead" << std::endl;
   out.close ();
 
   std::ofstream out2 (m_CSVfileName2.c_str ());
@@ -2456,13 +2480,12 @@ VanetRoutingExperiment::WriteCsvHeader ()
        << "BSM_PDR9,"
        << "BSM_PDR10,"
        << "AverageRoutingGoodputKbps,"
-       << "MacPhyOverhead"
-       << std::endl;
+       << "MacPhyOverhead" << std::endl;
   out2.close ();
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   VanetRoutingExperiment experiment;
   experiment.Simulate (argc, argv);

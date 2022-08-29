@@ -20,15 +20,15 @@
 #ifndef POINT_TO_POINT_HELPER_H
 #define POINT_TO_POINT_HELPER_H
 
-#include <string>
-
-#include "ns3/object-factory.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
-
+#include "ns3/object-factory.h"
 #include "ns3/trace-helper.h"
 
-namespace ns3 {
+#include <string>
+
+namespace ns3
+{
 
 class NetDevice;
 class Node;
@@ -40,8 +40,7 @@ class Node;
  * PcapUserHelperForDevice and AsciiTraceUserHelperForDevice are
  * "mixins".
  */
-class PointToPointHelper : public PcapHelperForDevice,
-                           public AsciiTraceHelperForDevice
+class PointToPointHelper : public PcapHelperForDevice, public AsciiTraceHelperForDevice
 {
 public:
   /**
@@ -49,8 +48,10 @@ public:
    * point networks.
    */
   PointToPointHelper ();
+
   virtual ~PointToPointHelper ()
-  {}
+  {
+  }
 
   /**
    * Each point to point net device must have a queue to pass packets through.
@@ -71,10 +72,14 @@ public:
    * PointToPointNetDevice created through PointToPointHelper::Install.
    */
   void SetQueue (std::string type,
-                 std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                 std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                 std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                 std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue ());
+                 std::string n1 = "",
+                 const AttributeValue& v1 = EmptyAttributeValue (),
+                 std::string n2 = "",
+                 const AttributeValue& v2 = EmptyAttributeValue (),
+                 std::string n3 = "",
+                 const AttributeValue& v3 = EmptyAttributeValue (),
+                 std::string n4 = "",
+                 const AttributeValue& v4 = EmptyAttributeValue ());
 
   /**
    * Set an attribute value to be propagated to each NetDevice created by the
@@ -86,7 +91,7 @@ public:
    * Set these attributes on each ns3::PointToPointNetDevice created
    * by PointToPointHelper::Install
    */
-  void SetDeviceAttribute (std::string name, const AttributeValue &value);
+  void SetDeviceAttribute (std::string name, const AttributeValue& value);
 
   /**
    * Set an attribute value to be propagated to each Channel created by the
@@ -98,7 +103,7 @@ public:
    * Set these attribute on each ns3::PointToPointChannel created
    * by PointToPointHelper::Install
    */
-  void SetChannelAttribute (std::string name, const AttributeValue &value);
+  void SetChannelAttribute (std::string name, const AttributeValue& value);
 
   /**
    * Disable flow control only if you know what you are doing. By disabling
@@ -173,7 +178,10 @@ private:
    * \param promiscuous If true capture all possible packets available at the device.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename);
+  virtual void EnablePcapInternal (std::string prefix,
+                                   Ptr<NetDevice> nd,
+                                   bool promiscuous,
+                                   bool explicitFilename);
 
   /**
    * \brief Enable ascii trace output on the indicated net device.
@@ -186,18 +194,17 @@ private:
    * \param nd Net device for which you want to enable tracing.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnableAsciiInternal (
-    Ptr<OutputStreamWrapper> stream,
-    std::string prefix,
-    Ptr<NetDevice> nd,
-    bool explicitFilename);
+  virtual void EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
+                                    std::string prefix,
+                                    Ptr<NetDevice> nd,
+                                    bool explicitFilename);
 
-  ObjectFactory m_queueFactory;         //!< Queue Factory
-  ObjectFactory m_channelFactory;       //!< Channel Factory
-  ObjectFactory m_deviceFactory;        //!< Device Factory
-  bool m_enableFlowControl;             //!< whether to enable flow control
+  ObjectFactory m_queueFactory;  //!< Queue Factory
+  ObjectFactory m_channelFactory;  //!< Channel Factory
+  ObjectFactory m_deviceFactory;  //!< Device Factory
+  bool m_enableFlowControl;  //!< whether to enable flow control
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* POINT_TO_POINT_HELPER_H */

@@ -23,7 +23,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief HT configuration
@@ -87,11 +88,11 @@ public:
   bool Get40MHzOperationSupported (void) const;
 
 private:
-  bool m_sgiSupported;        ///< flag whether short guard interval is supported
-  bool m_ldpcSupported;       ///< flag whether LDPC coding is supported
-  bool m_40MHzSupported;      ///< whether 40 MHz operation is supported
+  bool m_sgiSupported;  ///< flag whether short guard interval is supported
+  bool m_ldpcSupported;  ///< flag whether LDPC coding is supported
+  bool m_40MHzSupported;  ///< whether 40 MHz operation is supported
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* HT_CONFIGURATION_H */

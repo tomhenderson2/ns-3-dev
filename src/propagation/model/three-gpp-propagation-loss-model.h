@@ -20,10 +20,11 @@
 #ifndef THREE_GPP_PROPAGATION_LOSS_MODEL_H
 #define THREE_GPP_PROPAGATION_LOSS_MODEL_H
 
-#include "ns3/propagation-loss-model.h"
 #include "ns3/channel-condition-model.h"
+#include "ns3/propagation-loss-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup propagation
@@ -50,8 +51,8 @@ public:
   virtual ~ThreeGppPropagationLossModel () override;
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ThreeGppPropagationLossModel (const ThreeGppPropagationLossModel &) = delete;
-  ThreeGppPropagationLossModel &operator= (const ThreeGppPropagationLossModel &) = delete;
+  ThreeGppPropagationLossModel (const ThreeGppPropagationLossModel&) = delete;
+  ThreeGppPropagationLossModel& operator= (const ThreeGppPropagationLossModel&) = delete;
 
   /**
    * \brief Set the channel condition model used to determine the channel
@@ -88,9 +89,8 @@ private:
    * \param b rx mobility model
    * \return the rx power in dBm
    */
-  virtual double DoCalcRxPower (double txPowerDbm,
-                                Ptr<MobilityModel> a,
-                                Ptr<MobilityModel> b) const override;
+  virtual double
+  DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
 
   virtual int64_t DoAssignStreams (int64_t stream) override;
 
@@ -103,7 +103,11 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  double GetLoss (Ptr<ChannelCondition> cond, double distance2D, double distance3D, double hUt, double hBs) const;
+  double GetLoss (Ptr<ChannelCondition> cond,
+                  double distance2D,
+                  double distance3D,
+                  double hUt,
+                  double hBs) const;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -114,7 +118,8 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const = 0;
+  virtual double
+  GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const = 0;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -125,7 +130,8 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const = 0;
+  virtual double
+  GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const = 0;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -160,7 +166,9 @@ private:
    * \param cond the LOS/NLOS channel condition
    * \return shadowing loss in dB
    */
-  double GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const;
+  double GetShadowing (Ptr<MobilityModel> a,
+                       Ptr<MobilityModel> b,
+                       ChannelCondition::LosConditionValue cond) const;
 
   /**
    * \brief Returns the shadow fading standard deviation
@@ -169,14 +177,17 @@ private:
    * \param cond the LOS/NLOS channel condition
    * \return shadowing std in dB
    */
-  virtual double GetShadowingStd (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const = 0;
+  virtual double GetShadowingStd (Ptr<MobilityModel> a,
+                                  Ptr<MobilityModel> b,
+                                  ChannelCondition::LosConditionValue cond) const = 0;
 
   /**
    * \brief Returns the shadow fading correlation distance
    * \param cond the LOS/NLOS channel condition
    * \return shadowing correlation distance in meters
    */
-  virtual double GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const = 0;
+  virtual double
+  GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const = 0;
 
   /**
    * \brief Returns an unique key for the channel between a and b.
@@ -207,27 +218,28 @@ protected:
   virtual void DoDispose () override;
 
   /**
-  * \brief Computes the 2D distance between two 3D vectors
-  * \param a the first 3D vector
-  * \param b the second 3D vector
-  * \return the 2D distance between a and b
-  */
+   * \brief Computes the 2D distance between two 3D vectors
+   * \param a the first 3D vector
+   * \param b the second 3D vector
+   * \return the 2D distance between a and b
+   */
   static double Calculate2dDistance (Vector a, Vector b);
 
-  Ptr<ChannelConditionModel> m_channelConditionModel; //!< pointer to the channel condition model
-  double m_frequency; //!< operating frequency in Hz
-  bool m_shadowingEnabled; //!< enable/disable shadowing
-  Ptr<NormalRandomVariable> m_normRandomVariable; //!< normal random variable
+  Ptr<ChannelConditionModel> m_channelConditionModel;  //!< pointer to the channel condition model
+  double m_frequency;  //!< operating frequency in Hz
+  bool m_shadowingEnabled;  //!< enable/disable shadowing
+  Ptr<NormalRandomVariable> m_normRandomVariable;  //!< normal random variable
 
   /** Define a struct for the m_shadowingMap entries */
   struct ShadowingMapItem
   {
-    double m_shadowing; //!< the shadowing loss in dB
-    ChannelCondition::LosConditionValue m_condition; //!< the LOS/NLOS condition
-    Vector m_distance; //!< the vector AB
+    double m_shadowing;  //!< the shadowing loss in dB
+    ChannelCondition::LosConditionValue m_condition;  //!< the LOS/NLOS condition
+    Vector m_distance;  //!< the vector AB
   };
 
-  mutable std::unordered_map<uint32_t, ShadowingMapItem> m_shadowingMap; //!< map to store the shadowing values
+  mutable std::unordered_map<uint32_t, ShadowingMapItem>
+      m_shadowingMap;  //!< map to store the shadowing values
 };
 
 /**
@@ -256,8 +268,8 @@ public:
   virtual ~ThreeGppRmaPropagationLossModel () override;
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ThreeGppRmaPropagationLossModel (const ThreeGppRmaPropagationLossModel &) = delete;
-  ThreeGppRmaPropagationLossModel &operator= (const ThreeGppRmaPropagationLossModel &) = delete;
+  ThreeGppRmaPropagationLossModel (const ThreeGppRmaPropagationLossModel&) = delete;
+  ThreeGppRmaPropagationLossModel& operator= (const ThreeGppRmaPropagationLossModel&) = delete;
 
 private:
   /**
@@ -269,7 +281,8 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const override;
+  virtual double
+  GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Computes the pathloss between a and b considering that the line of
@@ -280,7 +293,8 @@ private:
    * \param hBs the height of the BS in meters
    * \return pathloss value in dB
    */
-  virtual double GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const override;
+  virtual double
+  GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const override;
 
   /**
    * \brief Returns the shadow fading standard deviation
@@ -289,14 +303,17 @@ private:
    * \param cond the LOS/NLOS channel condition
    * \return shadowing std in dB
    */
-  virtual double GetShadowingStd (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
+  virtual double GetShadowingStd (Ptr<MobilityModel> a,
+                                  Ptr<MobilityModel> b,
+                                  ChannelCondition::LosConditionValue cond) const override;
 
   /**
    * \brief Returns the shadow fading correlation distance
    * \param cond the LOS/NLOS channel condition
    * \return shadowing correlation distance in meters
    */
-  virtual double GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const override;
+  virtual double
+  GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const override;
 
   /**
    * \brief Computes the PL1 formula for the RMa scenario
@@ -317,8 +334,8 @@ private:
    */
   static double GetBpDistance (double frequency, double hA, double hB);
 
-  double m_h; //!< average building height in meters
-  double m_w; //!< average street width in meters
+  double m_h;  //!< average building height in meters
+  double m_w;  //!< average street width in meters
 };
 
 /**
@@ -347,8 +364,8 @@ public:
   virtual ~ThreeGppUmaPropagationLossModel () override;
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ThreeGppUmaPropagationLossModel (const ThreeGppUmaPropagationLossModel &) = delete;
-  ThreeGppUmaPropagationLossModel &operator= (const ThreeGppUmaPropagationLossModel &) = delete;
+  ThreeGppUmaPropagationLossModel (const ThreeGppUmaPropagationLossModel&) = delete;
+  ThreeGppUmaPropagationLossModel& operator= (const ThreeGppUmaPropagationLossModel&) = delete;
 
 private:
   virtual int64_t DoAssignStreams (int64_t stream) override;
@@ -382,14 +399,17 @@ private:
    * \param cond the LOS/NLOS channel condition
    * \return shadowing std in dB
    */
-  virtual double GetShadowingStd (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
+  virtual double GetShadowingStd (Ptr<MobilityModel> a,
+                                  Ptr<MobilityModel> b,
+                                  ChannelCondition::LosConditionValue cond) const override;
 
   /**
    * \brief Returns the shadow fading correlation distance
    * \param cond the LOS/NLOS channel condition
    * \return shadowing correlation distance in meters
    */
-  virtual double GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const override;
+  virtual double
+  GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const override;
 
   /**
    * \brief Computes the breakpoint distance
@@ -400,7 +420,8 @@ private:
    */
   double GetBpDistance (double hUt, double hBs, double distance2D) const;
 
-  Ptr<UniformRandomVariable> m_uniformVar; //!< a uniform random variable used for the computation of the breakpoint distance
+  Ptr<UniformRandomVariable> m_uniformVar;  //!< a uniform random variable used for the computation
+                                            //!< of the breakpoint distance
 };
 
 /**
@@ -429,8 +450,11 @@ public:
   virtual ~ThreeGppUmiStreetCanyonPropagationLossModel () override;
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ThreeGppUmiStreetCanyonPropagationLossModel (const ThreeGppUmiStreetCanyonPropagationLossModel &) = delete;
-  ThreeGppUmiStreetCanyonPropagationLossModel &operator= (const ThreeGppUmiStreetCanyonPropagationLossModel &) = delete;
+  ThreeGppUmiStreetCanyonPropagationLossModel (const ThreeGppUmiStreetCanyonPropagationLossModel&)
+      = delete;
+  ThreeGppUmiStreetCanyonPropagationLossModel&
+  operator= (const ThreeGppUmiStreetCanyonPropagationLossModel&)
+      = delete;
 
 private:
   /**
@@ -462,14 +486,17 @@ private:
    * \param cond the LOS/NLOS channel condition
    * \return shadowing std in dB
    */
-  virtual double GetShadowingStd (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
+  virtual double GetShadowingStd (Ptr<MobilityModel> a,
+                                  Ptr<MobilityModel> b,
+                                  ChannelCondition::LosConditionValue cond) const override;
 
   /**
    * \brief Returns the shadow fading correlation distance
    * \param cond the LOS/NLOS channel condition
    * \return shadowing correlation distance in meters
    */
-  virtual double GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const override;
+  virtual double
+  GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const override;
 
   /**
    * \brief Computes the breakpoint distance
@@ -515,8 +542,11 @@ public:
   virtual ~ThreeGppIndoorOfficePropagationLossModel () override;
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ThreeGppIndoorOfficePropagationLossModel (const ThreeGppIndoorOfficePropagationLossModel &) = delete;
-  ThreeGppIndoorOfficePropagationLossModel &operator= (const ThreeGppIndoorOfficePropagationLossModel &) = delete;
+  ThreeGppIndoorOfficePropagationLossModel (const ThreeGppIndoorOfficePropagationLossModel&)
+      = delete;
+  ThreeGppIndoorOfficePropagationLossModel&
+  operator= (const ThreeGppIndoorOfficePropagationLossModel&)
+      = delete;
 
 private:
   /**
@@ -548,16 +578,19 @@ private:
    * \param cond the LOS/NLOS channel condition
    * \return shadowing std in dB
    */
-  virtual double GetShadowingStd (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const override;
+  virtual double GetShadowingStd (Ptr<MobilityModel> a,
+                                  Ptr<MobilityModel> b,
+                                  ChannelCondition::LosConditionValue cond) const override;
 
   /**
    * \brief Returns the shadow fading correlation distance
    * \param cond the LOS/NLOS channel condition
    * \return shadowing correlation distance in meters
    */
-  virtual double GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const override;
+  virtual double
+  GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const override;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* THREE_GPP_PROPAGATION_LOSS_MODEL_H */

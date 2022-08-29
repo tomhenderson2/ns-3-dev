@@ -18,86 +18,104 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include <iomanip>
 #include "ripng.h"
-#include "ns3/log.h"
+
 #include "ns3/abort.h"
 #include "ns3/assert.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/ipv6-route.h"
-#include "ns3/node.h"
-#include "ns3/names.h"
-#include "ns3/ripng-header.h"
-#include "ns3/udp-header.h"
 #include "ns3/enum.h"
-#include "ns3/uinteger.h"
 #include "ns3/ipv6-packet-info-tag.h"
+#include "ns3/ipv6-route.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/node.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/ripng-header.h"
 #include "ns3/simulator.h"
+#include "ns3/udp-header.h"
+#include "ns3/uinteger.h"
+
+#include <iomanip>
 
 #define RIPNG_ALL_NODE "ff02::9"
 #define RIPNG_PORT 521
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RipNg");
 
 NS_OBJECT_ENSURE_REGISTERED (RipNg);
 
 RipNg::RipNg ()
-  : m_ipv6 (0), m_splitHorizonStrategy (RipNg::POISON_REVERSE), m_initialized (false)
+    : m_ipv6 (0),
+      m_splitHorizonStrategy (RipNg::POISON_REVERSE),
+      m_initialized (false)
 {
   m_rng = CreateObject<UniformRandomVariable> ();
 }
 
 RipNg::~RipNg ()
-{}
+{
+}
 
 TypeId
 RipNg::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RipNg")
-    .SetParent<Ipv6RoutingProtocol> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<RipNg> ()
-    .AddAttribute ("UnsolicitedRoutingUpdate", "The time between two Unsolicited Routing Updates.",
-                   TimeValue (Seconds (30)),
-                   MakeTimeAccessor (&RipNg::m_unsolicitedUpdate),
-                   MakeTimeChecker ())
-    .AddAttribute ("StartupDelay", "Maximum random delay for protocol startup (send route requests).",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&RipNg::m_startupDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("TimeoutDelay", "The delay to invalidate a route.",
-                   TimeValue (Seconds (180)),
-                   MakeTimeAccessor (&RipNg::m_timeoutDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("GarbageCollectionDelay", "The delay to delete an expired route.",
-                   TimeValue (Seconds (120)),
-                   MakeTimeAccessor (&RipNg::m_garbageCollectionDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("MinTriggeredCooldown", "Min cooldown delay after a Triggered Update.",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&RipNg::m_minTriggeredUpdateDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxTriggeredCooldown", "Max cooldown delay after a Triggered Update.",
-                   TimeValue (Seconds (5)),
-                   MakeTimeAccessor (&RipNg::m_maxTriggeredUpdateDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("SplitHorizon", "Split Horizon strategy.",
-                   EnumValue (RipNg::POISON_REVERSE),
-                   MakeEnumAccessor (&RipNg::m_splitHorizonStrategy),
-                   MakeEnumChecker (RipNg::NO_SPLIT_HORIZON, "NoSplitHorizon",
-                                    RipNg::SPLIT_HORIZON, "SplitHorizon",
-                                    RipNg::POISON_REVERSE, "PoisonReverse"))
-    .AddAttribute ("LinkDownValue", "Value for link down in count to infinity.",
-                   UintegerValue (16),
-                   MakeUintegerAccessor (&RipNg::m_linkDown),
-                   MakeUintegerChecker<uint8_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RipNg")
+            .SetParent<Ipv6RoutingProtocol> ()
+            .SetGroupName ("Internet")
+            .AddConstructor<RipNg> ()
+            .AddAttribute ("UnsolicitedRoutingUpdate",
+                           "The time between two Unsolicited Routing Updates.",
+                           TimeValue (Seconds (30)),
+                           MakeTimeAccessor (&RipNg::m_unsolicitedUpdate),
+                           MakeTimeChecker ())
+            .AddAttribute ("StartupDelay",
+                           "Maximum random delay for protocol startup (send route requests).",
+                           TimeValue (Seconds (1)),
+                           MakeTimeAccessor (&RipNg::m_startupDelay),
+                           MakeTimeChecker ())
+            .AddAttribute ("TimeoutDelay",
+                           "The delay to invalidate a route.",
+                           TimeValue (Seconds (180)),
+                           MakeTimeAccessor (&RipNg::m_timeoutDelay),
+                           MakeTimeChecker ())
+            .AddAttribute ("GarbageCollectionDelay",
+                           "The delay to delete an expired route.",
+                           TimeValue (Seconds (120)),
+                           MakeTimeAccessor (&RipNg::m_garbageCollectionDelay),
+                           MakeTimeChecker ())
+            .AddAttribute ("MinTriggeredCooldown",
+                           "Min cooldown delay after a Triggered Update.",
+                           TimeValue (Seconds (1)),
+                           MakeTimeAccessor (&RipNg::m_minTriggeredUpdateDelay),
+                           MakeTimeChecker ())
+            .AddAttribute ("MaxTriggeredCooldown",
+                           "Max cooldown delay after a Triggered Update.",
+                           TimeValue (Seconds (5)),
+                           MakeTimeAccessor (&RipNg::m_maxTriggeredUpdateDelay),
+                           MakeTimeChecker ())
+            .AddAttribute ("SplitHorizon",
+                           "Split Horizon strategy.",
+                           EnumValue (RipNg::POISON_REVERSE),
+                           MakeEnumAccessor (&RipNg::m_splitHorizonStrategy),
+                           MakeEnumChecker (RipNg::NO_SPLIT_HORIZON,
+                                            "NoSplitHorizon",
+                                            RipNg::SPLIT_HORIZON,
+                                            "SplitHorizon",
+                                            RipNg::POISON_REVERSE,
+                                            "PoisonReverse"))
+            .AddAttribute ("LinkDownValue",
+                           "Value for link down in count to infinity.",
+                           UintegerValue (16),
+                           MakeUintegerAccessor (&RipNg::m_linkDown),
+                           MakeUintegerChecker<uint8_t> ());
   return tid;
 }
 
-int64_t RipNg::AssignStreams (int64_t stream)
+int64_t
+RipNg::AssignStreams (int64_t stream)
 {
   NS_LOG_FUNCTION (this << stream);
 
@@ -105,7 +123,8 @@ int64_t RipNg::AssignStreams (int64_t stream)
   return 1;
 }
 
-void RipNg::DoInitialize ()
+void
+RipNg::DoInitialize ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -113,9 +132,9 @@ void RipNg::DoInitialize ()
 
   m_initialized = true;
 
-  Time delay = m_unsolicitedUpdate + Seconds (m_rng->GetValue (0, 0.5 * m_unsolicitedUpdate.GetSeconds ()) );
+  Time delay = m_unsolicitedUpdate
+               + Seconds (m_rng->GetValue (0, 0.5 * m_unsolicitedUpdate.GetSeconds ()));
   m_nextUnsolicitedUpdate = Simulator::Schedule (delay, &RipNg::SendUnsolicitedRouteUpdate, this);
-
 
   for (uint32_t i = 0; i < m_ipv6->GetNInterfaces (); i++)
     {
@@ -164,10 +183,10 @@ void RipNg::DoInitialize ()
       m_multicastRecvSocket->SetRecvPktInfo (true);
     }
 
-
   if (addedGlobal)
     {
-      Time delay = Seconds (m_rng->GetValue (m_minTriggeredUpdateDelay.GetSeconds (), m_maxTriggeredUpdateDelay.GetSeconds ()));
+      Time delay = Seconds (m_rng->GetValue (m_minTriggeredUpdateDelay.GetSeconds (),
+                                             m_maxTriggeredUpdateDelay.GetSeconds ()));
       m_nextTriggeredUpdate = Simulator::Schedule (delay, &RipNg::DoSendRouteUpdate, this, false);
     }
 
@@ -177,7 +196,11 @@ void RipNg::DoInitialize ()
   Ipv6RoutingProtocol::DoInitialize ();
 }
 
-Ptr<Ipv6Route> RipNg::RouteOutput (Ptr<Packet> p, const Ipv6Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr)
+Ptr<Ipv6Route>
+RipNg::RouteOutput (Ptr<Packet> p,
+                    const Ipv6Header& header,
+                    Ptr<NetDevice> oif,
+                    Socket::SocketErrno& sockerr)
 {
   NS_LOG_FUNCTION (this << header << oif);
 
@@ -207,9 +230,14 @@ Ptr<Ipv6Route> RipNg::RouteOutput (Ptr<Packet> p, const Ipv6Header &header, Ptr<
   return rtentry;
 }
 
-bool RipNg::RouteInput (Ptr<const Packet> p, const Ipv6Header &header, Ptr<const NetDevice> idev,
-                        UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                        LocalDeliverCallback lcb, ErrorCallback ecb)
+bool
+RipNg::RouteInput (Ptr<const Packet> p,
+                   const Ipv6Header& header,
+                   Ptr<const NetDevice> idev,
+                   UnicastForwardCallback ucb,
+                   MulticastForwardCallback mcb,
+                   LocalDeliverCallback lcb,
+                   ErrorCallback ecb)
 {
   NS_LOG_FUNCTION (this << p << header << header.GetSource () << header.GetDestination () << idev);
 
@@ -222,11 +250,10 @@ bool RipNg::RouteInput (Ptr<const Packet> p, const Ipv6Header &header, Ptr<const
   if (dst.IsMulticast ())
     {
       NS_LOG_LOGIC ("Multicast route not supported by RIPng");
-      return false; // Let other routing protocols try to handle this
+      return false;  // Let other routing protocols try to handle this
     }
 
-  if (header.GetDestination ().IsLinkLocal ()
-      || header.GetSource ().IsLinkLocal ())
+  if (header.GetDestination ().IsLinkLocal () || header.GetSource ().IsLinkLocal ())
     {
       NS_LOG_LOGIC ("Dropping packet not for me and with src or dst LinkLocal");
       if (!ecb.IsNull ())
@@ -259,11 +286,12 @@ bool RipNg::RouteInput (Ptr<const Packet> p, const Ipv6Header &header, Ptr<const
   else
     {
       NS_LOG_LOGIC ("Did not find unicast destination - returning false");
-      return false; // Let other routing protocols try to handle this
+      return false;  // Let other routing protocols try to handle this
     }
 }
 
-void RipNg::NotifyInterfaceUp (uint32_t i)
+void
+RipNg::NotifyInterfaceUp (uint32_t i)
 {
   NS_LOG_FUNCTION (this << i);
 
@@ -284,9 +312,8 @@ void RipNg::NotifyInterfaceUp (uint32_t i)
       return;
     }
 
-
   bool sendSocketFound = false;
-  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++ )
+  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++)
     {
       if (iter->second == i)
         {
@@ -306,7 +333,8 @@ void RipNg::NotifyInterfaceUp (uint32_t i)
     {
       Ipv6InterfaceAddress address = m_ipv6->GetAddress (i, j);
 
-      if (address.GetScope () == Ipv6InterfaceAddress::LINKLOCAL && sendSocketFound == false && activeInterface == true)
+      if (address.GetScope () == Ipv6InterfaceAddress::LINKLOCAL && sendSocketFound == false
+          && activeInterface == true)
         {
           NS_LOG_LOGIC ("RIPng: adding sending socket to " << address.GetAddress ());
           TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
@@ -340,7 +368,8 @@ void RipNg::NotifyInterfaceUp (uint32_t i)
     }
 }
 
-void RipNg::NotifyInterfaceDown (uint32_t interface)
+void
+RipNg::NotifyInterfaceDown (uint32_t interface)
 {
   NS_LOG_FUNCTION (this << interface);
 
@@ -353,7 +382,7 @@ void RipNg::NotifyInterfaceDown (uint32_t interface)
         }
     }
 
-  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++ )
+  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++)
     {
       NS_LOG_INFO ("Checking socket for interface " << interface);
       if (iter->second == interface)
@@ -371,7 +400,8 @@ void RipNg::NotifyInterfaceDown (uint32_t interface)
     }
 }
 
-void RipNg::NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address)
+void
+RipNg::NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address)
 {
   NS_LOG_FUNCTION (this << interface << address);
 
@@ -396,7 +426,8 @@ void RipNg::NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address)
   SendTriggeredRouteUpdate ();
 }
 
-void RipNg::NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address)
+void
+RipNg::NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address)
 {
   NS_LOG_FUNCTION (this << interface << address);
 
@@ -417,8 +448,7 @@ void RipNg::NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress addres
   // which reference this network
   for (RoutesI it = m_routes.begin (); it != m_routes.end (); it++)
     {
-      if (it->first->GetInterface () == interface
-          && it->first->IsNetwork ()
+      if (it->first->GetInterface () == interface && it->first->IsNetwork ()
           && it->first->GetDestNetwork () == networkAddress
           && it->first->GetDestNetworkPrefix () == networkMask)
         {
@@ -430,22 +460,32 @@ void RipNg::NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress addres
     {
       SendTriggeredRouteUpdate ();
     }
-
 }
 
-void RipNg::NotifyAddRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse)
+void
+RipNg::NotifyAddRoute (Ipv6Address dst,
+                       Ipv6Prefix mask,
+                       Ipv6Address nextHop,
+                       uint32_t interface,
+                       Ipv6Address prefixToUse)
 {
   NS_LOG_INFO (this << dst << mask << nextHop << interface << prefixToUse);
   // \todo this can be used to add delegate routes
 }
 
-void RipNg::NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse)
+void
+RipNg::NotifyRemoveRoute (Ipv6Address dst,
+                          Ipv6Prefix mask,
+                          Ipv6Address nextHop,
+                          uint32_t interface,
+                          Ipv6Address prefixToUse)
 {
   NS_LOG_FUNCTION (this << dst << mask << nextHop << interface);
   // \todo this can be used to delete delegate routes
 }
 
-void RipNg::SetIpv6 (Ptr<Ipv6> ipv6)
+void
+RipNg::SetIpv6 (Ptr<Ipv6> ipv6)
 {
   NS_LOG_FUNCTION (this << ipv6);
 
@@ -466,21 +506,22 @@ void RipNg::SetIpv6 (Ptr<Ipv6> ipv6)
     }
 }
 
-void RipNg::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const
+void
+RipNg::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const
 {
   NS_LOG_FUNCTION (this << stream);
 
   std::ostream* os = stream->GetStream ();
   *os << std::resetiosflags (std::ios::adjustfield) << std::setiosflags (std::ios::left);
 
-  *os << "Node: " << m_ipv6->GetObject<Node> ()->GetId ()
-      << ", Time: " << Now ().As (unit)
+  *os << "Node: " << m_ipv6->GetObject<Node> ()->GetId () << ", Time: " << Now ().As (unit)
       << ", Local time: " << m_ipv6->GetObject<Node> ()->GetLocalTime ().As (unit)
       << ", IPv6 RIPng table" << std::endl;
 
   if (!m_routes.empty ())
     {
-      *os << "Destination                    Next Hop                   Flag Met Ref Use If" << std::endl;
+      *os << "Destination                    Next Hop                   Flag Met Ref Use If"
+          << std::endl;
       for (RoutesCI it = m_routes.begin (); it != m_routes.end (); it++)
         {
           RipNgRoutingTableEntry* route = it->first;
@@ -490,7 +531,8 @@ void RipNg::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit)
             {
               std::ostringstream dest, gw, mask, flags;
 
-              dest << route->GetDest () << "/" << int(route->GetDestNetworkPrefix ().GetPrefixLength ());
+              dest << route->GetDest () << "/"
+                   << int (route->GetDestNetworkPrefix ().GetPrefixLength ());
               *os << std::setw (31) << dest.str ();
               gw << route->GetGateway ();
               *os << std::setw (27) << gw.str ();
@@ -504,11 +546,13 @@ void RipNg::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit)
                   flags << "G";
                 }
               *os << std::setw (5) << flags.str ();
-              *os << std::setw (4) << int(route->GetRouteMetric ());
+              *os << std::setw (4) << int (route->GetRouteMetric ());
               // Ref ct not implemented
-              *os << "-" << "   ";
+              *os << "-"
+                  << "   ";
               // Use not implemented
-              *os << "-" << "   ";
+              *os << "-"
+                  << "   ";
               if (Names::FindName (m_ipv6->GetNetDevice (route->GetInterface ())) != "")
                 {
                   *os << Names::FindName (m_ipv6->GetNetDevice (route->GetInterface ()));
@@ -524,11 +568,12 @@ void RipNg::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit)
   *os << std::endl;
 }
 
-void RipNg::DoDispose ()
+void
+RipNg::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
 
-  for (RoutesI j = m_routes.begin ();  j != m_routes.end (); j = m_routes.erase (j))
+  for (RoutesI j = m_routes.begin (); j != m_routes.end (); j = m_routes.erase (j))
     {
       delete j->first;
     }
@@ -539,7 +584,7 @@ void RipNg::DoDispose ()
   m_nextTriggeredUpdate = EventId ();
   m_nextUnsolicitedUpdate = EventId ();
 
-  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++ )
+  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++)
     {
       iter->first->Close ();
     }
@@ -553,7 +598,8 @@ void RipNg::DoDispose ()
   Ipv6RoutingProtocol::DoDispose ();
 }
 
-Ptr<Ipv6Route> RipNg::Lookup (Ipv6Address dst, bool setSource, Ptr<NetDevice> interface)
+Ptr<Ipv6Route>
+RipNg::Lookup (Ipv6Address dst, bool setSource, Ptr<NetDevice> interface)
 {
   NS_LOG_FUNCTION (this << dst << interface);
 
@@ -563,9 +609,12 @@ Ptr<Ipv6Route> RipNg::Lookup (Ipv6Address dst, bool setSource, Ptr<NetDevice> in
   /* when sending on link-local multicast, there have to be interface specified */
   if (dst.IsLinkLocalMulticast ())
     {
-      NS_ASSERT_MSG (interface, "Try to send on link-local multicast address, and no interface index is given!");
+      NS_ASSERT_MSG (
+          interface,
+          "Try to send on link-local multicast address, and no interface index is given!");
       rtentry = Create<Ipv6Route> ();
-      rtentry->SetSource (m_ipv6->SourceAddressSelection (m_ipv6->GetInterfaceForDevice (interface), dst));
+      rtentry->SetSource (
+          m_ipv6->SourceAddressSelection (m_ipv6->GetInterfaceForDevice (interface), dst));
       rtentry->SetDestination (dst);
       rtentry->SetGateway (Ipv6Address::GetZero ());
       rtentry->SetOutputDevice (interface);
@@ -607,15 +656,19 @@ Ptr<Ipv6Route> RipNg::Lookup (Ipv6Address dst, bool setSource, Ptr<NetDevice> in
                     {
                       if (route->GetGateway ().IsAny ())
                         {
-                          rtentry->SetSource (m_ipv6->SourceAddressSelection (interfaceIdx, route->GetDest ()));
+                          rtentry->SetSource (
+                              m_ipv6->SourceAddressSelection (interfaceIdx, route->GetDest ()));
                         }
                       else if (route->GetDest ().IsAny ()) /* default route */
                         {
-                          rtentry->SetSource (m_ipv6->SourceAddressSelection (interfaceIdx, route->GetPrefixToUse ().IsAny () ? dst : route->GetPrefixToUse ()));
+                          rtentry->SetSource (m_ipv6->SourceAddressSelection (
+                              interfaceIdx,
+                              route->GetPrefixToUse ().IsAny () ? dst : route->GetPrefixToUse ()));
                         }
                       else
                         {
-                          rtentry->SetSource (m_ipv6->SourceAddressSelection (interfaceIdx, route->GetDest ()));
+                          rtentry->SetSource (
+                              m_ipv6->SourceAddressSelection (interfaceIdx, route->GetDest ()));
                         }
                     }
 
@@ -629,12 +682,18 @@ Ptr<Ipv6Route> RipNg::Lookup (Ipv6Address dst, bool setSource, Ptr<NetDevice> in
 
   if (rtentry)
     {
-      NS_LOG_LOGIC ("Matching route via " << rtentry->GetDestination () << " (through " << rtentry->GetGateway () << ") at the end");
+      NS_LOG_LOGIC ("Matching route via " << rtentry->GetDestination () << " (through "
+                                          << rtentry->GetGateway () << ") at the end");
     }
   return rtentry;
 }
 
-void RipNg::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse)
+void
+RipNg::AddNetworkRouteTo (Ipv6Address network,
+                          Ipv6Prefix networkPrefix,
+                          Ipv6Address nextHop,
+                          uint32_t interface,
+                          Ipv6Address prefixToUse)
 {
   NS_LOG_FUNCTION (this << network << networkPrefix << nextHop << interface << prefixToUse);
 
@@ -643,7 +702,8 @@ void RipNg::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ip
       NS_LOG_WARN ("Ripng::AddNetworkRouteTo - Next hop should be link-local");
     }
 
-  RipNgRoutingTableEntry* route = new RipNgRoutingTableEntry (network, networkPrefix, nextHop, interface, prefixToUse);
+  RipNgRoutingTableEntry* route
+      = new RipNgRoutingTableEntry (network, networkPrefix, nextHop, interface, prefixToUse);
   route->SetRouteMetric (1);
   route->SetRouteStatus (RipNgRoutingTableEntry::RIPNG_VALID);
   route->SetRouteChanged (true);
@@ -651,7 +711,8 @@ void RipNg::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ip
   m_routes.push_back (std::make_pair (route, EventId ()));
 }
 
-void RipNg::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, uint32_t interface)
+void
+RipNg::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, uint32_t interface)
 {
   NS_LOG_FUNCTION (this << network << networkPrefix << interface);
 
@@ -663,7 +724,8 @@ void RipNg::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, ui
   m_routes.push_back (std::make_pair (route, EventId ()));
 }
 
-void RipNg::InvalidateRoute (RipNgRoutingTableEntry *route)
+void
+RipNg::InvalidateRoute (RipNgRoutingTableEntry* route)
 {
   NS_LOG_FUNCTION (this << *route);
 
@@ -678,14 +740,16 @@ void RipNg::InvalidateRoute (RipNgRoutingTableEntry *route)
             {
               it->second.Cancel ();
             }
-          it->second = Simulator::Schedule (m_garbageCollectionDelay, &RipNg::DeleteRoute, this, route);
+          it->second
+              = Simulator::Schedule (m_garbageCollectionDelay, &RipNg::DeleteRoute, this, route);
           return;
         }
     }
   NS_ABORT_MSG ("Ripng::InvalidateRoute - cannot find the route to update");
 }
 
-void RipNg::DeleteRoute (RipNgRoutingTableEntry *route)
+void
+RipNg::DeleteRoute (RipNgRoutingTableEntry* route)
 {
   NS_LOG_FUNCTION (this << *route);
 
@@ -701,8 +765,8 @@ void RipNg::DeleteRoute (RipNgRoutingTableEntry *route)
   NS_ABORT_MSG ("Ripng::DeleteRoute - cannot find the route to delete");
 }
 
-
-void RipNg::Receive (Ptr<Socket> socket)
+void
+RipNg::Receive (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);
 
@@ -756,9 +820,15 @@ void RipNg::Receive (Ptr<Socket> socket)
   return;
 }
 
-void RipNg::HandleRequests (RipNgHeader requestHdr, Ipv6Address senderAddress, uint16_t senderPort, uint32_t incomingInterface, uint8_t hopLimit)
+void
+RipNg::HandleRequests (RipNgHeader requestHdr,
+                       Ipv6Address senderAddress,
+                       uint16_t senderPort,
+                       uint32_t incomingInterface,
+                       uint8_t hopLimit)
 {
-  NS_LOG_FUNCTION (this << senderAddress << int (senderPort) << incomingInterface << int (hopLimit) << requestHdr);
+  NS_LOG_FUNCTION (this << senderAddress << int (senderPort) << incomingInterface << int (hopLimit)
+                        << requestHdr);
 
   std::list<RipNgRte> rtes = requestHdr.GetRteList ();
 
@@ -771,8 +841,7 @@ void RipNg::HandleRequests (RipNgHeader requestHdr, Ipv6Address senderAddress, u
   if (rtes.size () == 1 && senderAddress.IsLinkLocal ())
     {
       if (rtes.begin ()->GetPrefix () == Ipv6Address::GetAny ()
-          && rtes.begin ()->GetPrefixLen () == 0
-          && rtes.begin ()->GetRouteMetric () == m_linkDown)
+          && rtes.begin ()->GetPrefixLen () == 0 && rtes.begin ()->GetRouteMetric () == m_linkDown)
         {
           // Output whole thing. Use Split Horizon
           if (m_interfaceExclusions.find (incomingInterface) == m_interfaceExclusions.end ())
@@ -780,17 +849,23 @@ void RipNg::HandleRequests (RipNgHeader requestHdr, Ipv6Address senderAddress, u
               // we use one of the sending sockets, as they're bound to the right interface
               // and the local address might be used on different interfaces.
               Ptr<Socket> sendingSocket;
-              for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++ )
+              for (SocketListI iter = m_unicastSocketList.begin ();
+                   iter != m_unicastSocketList.end ();
+                   iter++)
                 {
                   if (iter->second == incomingInterface)
                     {
                       sendingSocket = iter->first;
                     }
                 }
-              NS_ASSERT_MSG (sendingSocket, "HandleRequest - Impossible to find a socket to send the reply");
+              NS_ASSERT_MSG (sendingSocket,
+                             "HandleRequest - Impossible to find a socket to send the reply");
 
               uint16_t mtu = m_ipv6->GetMtu (incomingInterface);
-              uint16_t maxRte = (mtu - Ipv6Header ().GetSerializedSize () - UdpHeader ().GetSerializedSize () - RipNgHeader ().GetSerializedSize ()) / RipNgRte ().GetSerializedSize ();
+              uint16_t maxRte
+                  = (mtu - Ipv6Header ().GetSerializedSize () - UdpHeader ().GetSerializedSize ()
+                     - RipNgHeader ().GetSerializedSize ())
+                    / RipNgRte ().GetSerializedSize ();
 
               Ptr<Packet> p = Create<Packet> ();
               SocketIpv6HopLimitTag tag;
@@ -805,15 +880,17 @@ void RipNg::HandleRequests (RipNgHeader requestHdr, Ipv6Address senderAddress, u
                 {
                   bool splitHorizoning = (rtIter->first->GetInterface () == incomingInterface);
 
-                  Ipv6InterfaceAddress rtDestAddr = Ipv6InterfaceAddress (rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkPrefix ());
+                  Ipv6InterfaceAddress rtDestAddr = Ipv6InterfaceAddress (
+                      rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkPrefix ());
 
                   bool isGlobal = (rtDestAddr.GetScope () == Ipv6InterfaceAddress::GLOBAL);
-                  bool isDefaultRoute = ((rtIter->first->GetDestNetwork () == Ipv6Address::GetAny ())
-                                         && (rtIter->first->GetDestNetworkPrefix () == Ipv6Prefix::GetZero ())
-                                         && (rtIter->first->GetInterface () != incomingInterface));
+                  bool isDefaultRoute
+                      = ((rtIter->first->GetDestNetwork () == Ipv6Address::GetAny ())
+                         && (rtIter->first->GetDestNetworkPrefix () == Ipv6Prefix::GetZero ())
+                         && (rtIter->first->GetInterface () != incomingInterface));
 
                   if ((isGlobal || isDefaultRoute)
-                      && (rtIter->first->GetRouteStatus () == RipNgRoutingTableEntry::RIPNG_VALID) )
+                      && (rtIter->first->GetRouteStatus () == RipNgRoutingTableEntry::RIPNG_VALID))
                     {
                       RipNgRte rte;
                       rte.SetPrefix (rtIter->first->GetDestNetwork ());
@@ -860,7 +937,8 @@ void RipNg::HandleRequests (RipNgHeader requestHdr, Ipv6Address senderAddress, u
       Ptr<Socket> sendingSocket;
       if (senderAddress.IsLinkLocal ())
         {
-          for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++ )
+          for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end ();
+               iter++)
             {
               if (iter->second == incomingInterface)
                 {
@@ -882,13 +960,13 @@ void RipNg::HandleRequests (RipNgHeader requestHdr, Ipv6Address senderAddress, u
       RipNgHeader hdr;
       hdr.SetCommand (RipNgHeader::RESPONSE);
 
-      for (std::list<RipNgRte>::iterator iter = rtes.begin ();
-           iter != rtes.end (); iter++)
+      for (std::list<RipNgRte>::iterator iter = rtes.begin (); iter != rtes.end (); iter++)
         {
           bool found = false;
           for (RoutesI rtIter = m_routes.begin (); rtIter != m_routes.end (); rtIter++)
             {
-              Ipv6InterfaceAddress rtDestAddr = Ipv6InterfaceAddress (rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkPrefix ());
+              Ipv6InterfaceAddress rtDestAddr = Ipv6InterfaceAddress (
+                  rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkPrefix ());
               if ((rtDestAddr.GetScope () == Ipv6InterfaceAddress::GLOBAL)
                   && (rtIter->first->GetRouteStatus () == RipNgRoutingTableEntry::RIPNG_VALID))
                 {
@@ -918,10 +996,13 @@ void RipNg::HandleRequests (RipNgHeader requestHdr, Ipv6Address senderAddress, u
       NS_LOG_DEBUG ("SendTo: " << *p);
       sendingSocket->SendTo (p, 0, Inet6SocketAddress (senderAddress, senderPort));
     }
-
 }
 
-void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_t incomingInterface, uint8_t hopLimit)
+void
+RipNg::HandleResponses (RipNgHeader hdr,
+                        Ipv6Address senderAddress,
+                        uint32_t incomingInterface,
+                        uint8_t hopLimit)
 {
   NS_LOG_FUNCTION (this << senderAddress << incomingInterface << int (hopLimit) << hdr);
 
@@ -946,21 +1027,21 @@ void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_
   std::list<RipNgRte> rtes = hdr.GetRteList ();
 
   // validate the RTEs before processing
-  for (std::list<RipNgRte>::iterator iter = rtes.begin ();
-       iter != rtes.end (); iter++)
+  for (std::list<RipNgRte>::iterator iter = rtes.begin (); iter != rtes.end (); iter++)
     {
       if (iter->GetRouteMetric () == 0 || iter->GetRouteMetric () > m_linkDown)
         {
-          NS_LOG_LOGIC ("Ignoring an update message with malformed metric: " << int (iter->GetRouteMetric ()));
+          NS_LOG_LOGIC ("Ignoring an update message with malformed metric: "
+                        << int (iter->GetRouteMetric ()));
           return;
         }
       if (iter->GetPrefixLen () > 128)
         {
-          NS_LOG_LOGIC ("Ignoring an update message with malformed prefix length: " << int (iter->GetPrefixLen ()));
+          NS_LOG_LOGIC ("Ignoring an update message with malformed prefix length: "
+                        << int (iter->GetPrefixLen ()));
           return;
         }
-      if (iter->GetPrefix ().IsLocalhost ()
-          || iter->GetPrefix ().IsLinkLocal ()
+      if (iter->GetPrefix ().IsLocalhost () || iter->GetPrefix ().IsLinkLocal ()
           || iter->GetPrefix ().IsMulticast ())
         {
           NS_LOG_LOGIC ("Ignoring an update message with wrong prefixes: " << iter->GetPrefix ());
@@ -970,8 +1051,7 @@ void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_
 
   bool changed = false;
 
-  for (std::list<RipNgRte>::iterator iter = rtes.begin ();
-       iter != rtes.end (); iter++)
+  for (std::list<RipNgRte>::iterator iter = rtes.begin (); iter != rtes.end (); iter++)
     {
       Ipv6Prefix rtePrefix = Ipv6Prefix (iter->GetPrefixLen ());
       Ipv6Address rteAddr = iter->GetPrefix ().CombinePrefix (rtePrefix);
@@ -1000,7 +1080,12 @@ void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_
                 {
                   if (senderAddress != it->first->GetGateway ())
                     {
-                      RipNgRoutingTableEntry* route = new RipNgRoutingTableEntry (rteAddr, rtePrefix, senderAddress, incomingInterface, Ipv6Address::GetAny ());
+                      RipNgRoutingTableEntry* route
+                          = new RipNgRoutingTableEntry (rteAddr,
+                                                        rtePrefix,
+                                                        senderAddress,
+                                                        incomingInterface,
+                                                        Ipv6Address::GetAny ());
                       delete it->first;
                       it->first = route;
                     }
@@ -1009,7 +1094,8 @@ void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_
                   it->first->SetRouteTag (iter->GetRouteTag ());
                   it->first->SetRouteChanged (true);
                   it->second.Cancel ();
-                  it->second = Simulator::Schedule (m_timeoutDelay, &RipNg::InvalidateRoute, this, it->first);
+                  it->second = Simulator::Schedule (
+                      m_timeoutDelay, &RipNg::InvalidateRoute, this, it->first);
                   changed = true;
                 }
               else if (rteMetric == it->first->GetRouteMetric ())
@@ -1017,13 +1103,19 @@ void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_
                   if (senderAddress == it->first->GetGateway ())
                     {
                       it->second.Cancel ();
-                      it->second = Simulator::Schedule (m_timeoutDelay, &RipNg::InvalidateRoute, this, it->first);
+                      it->second = Simulator::Schedule (
+                          m_timeoutDelay, &RipNg::InvalidateRoute, this, it->first);
                     }
                   else
                     {
                       if (Simulator::GetDelayLeft (it->second) < m_timeoutDelay / 2)
                         {
-                          RipNgRoutingTableEntry* route = new RipNgRoutingTableEntry (rteAddr, rtePrefix, senderAddress, incomingInterface, Ipv6Address::GetAny ());
+                          RipNgRoutingTableEntry* route
+                              = new RipNgRoutingTableEntry (rteAddr,
+                                                            rtePrefix,
+                                                            senderAddress,
+                                                            incomingInterface,
+                                                            Ipv6Address::GetAny ());
                           route->SetRouteMetric (rteMetric);
                           route->SetRouteStatus (RipNgRoutingTableEntry::RIPNG_VALID);
                           route->SetRouteTag (iter->GetRouteTag ());
@@ -1031,12 +1123,14 @@ void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_
                           delete it->first;
                           it->first = route;
                           it->second.Cancel ();
-                          it->second = Simulator::Schedule (m_timeoutDelay, &RipNg::InvalidateRoute, this, route);
+                          it->second = Simulator::Schedule (
+                              m_timeoutDelay, &RipNg::InvalidateRoute, this, route);
                           changed = true;
                         }
                     }
                 }
-              else if (rteMetric > it->first->GetRouteMetric () && senderAddress == it->first->GetGateway ())
+              else if (rteMetric > it->first->GetRouteMetric ()
+                       && senderAddress == it->first->GetGateway ())
                 {
                   it->second.Cancel ();
                   if (rteMetric < m_linkDown)
@@ -1046,7 +1140,8 @@ void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_
                       it->first->SetRouteTag (iter->GetRouteTag ());
                       it->first->SetRouteChanged (true);
                       it->second.Cancel ();
-                      it->second = Simulator::Schedule (m_timeoutDelay, &RipNg::InvalidateRoute, this, it->first);
+                      it->second = Simulator::Schedule (
+                          m_timeoutDelay, &RipNg::InvalidateRoute, this, it->first);
                     }
                   else
                     {
@@ -1060,12 +1155,14 @@ void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_
         {
           NS_LOG_LOGIC ("Received a RTE with new route, adding.");
 
-          RipNgRoutingTableEntry* route = new RipNgRoutingTableEntry (rteAddr, rtePrefix, senderAddress, incomingInterface, Ipv6Address::GetAny ());
+          RipNgRoutingTableEntry* route = new RipNgRoutingTableEntry (
+              rteAddr, rtePrefix, senderAddress, incomingInterface, Ipv6Address::GetAny ());
           route->SetRouteMetric (rteMetric);
           route->SetRouteStatus (RipNgRoutingTableEntry::RIPNG_VALID);
           route->SetRouteChanged (true);
           m_routes.push_front (std::make_pair (route, EventId ()));
-          EventId invalidateEvent = Simulator::Schedule (m_timeoutDelay, &RipNg::InvalidateRoute, this, route);
+          EventId invalidateEvent
+              = Simulator::Schedule (m_timeoutDelay, &RipNg::InvalidateRoute, this, route);
           (m_routes.begin ())->second = invalidateEvent;
           changed = true;
         }
@@ -1077,18 +1174,22 @@ void RipNg::HandleResponses (RipNgHeader hdr, Ipv6Address senderAddress, uint32_
     }
 }
 
-void RipNg::DoSendRouteUpdate (bool periodic)
+void
+RipNg::DoSendRouteUpdate (bool periodic)
 {
   NS_LOG_FUNCTION (this << (periodic ? " periodic" : " triggered"));
 
-  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++ )
+  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++)
     {
       uint32_t interface = iter->second;
 
       if (m_interfaceExclusions.find (interface) == m_interfaceExclusions.end ())
         {
           uint16_t mtu = m_ipv6->GetMtu (interface);
-          uint16_t maxRte = (mtu - Ipv6Header ().GetSerializedSize () - UdpHeader ().GetSerializedSize () - RipNgHeader ().GetSerializedSize ()) / RipNgRte ().GetSerializedSize ();
+          uint16_t maxRte
+              = (mtu - Ipv6Header ().GetSerializedSize () - UdpHeader ().GetSerializedSize ()
+                 - RipNgHeader ().GetSerializedSize ())
+                / RipNgRte ().GetSerializedSize ();
 
           Ptr<Packet> p = Create<Packet> ();
           SocketIpv6HopLimitTag tag;
@@ -1101,17 +1202,19 @@ void RipNg::DoSendRouteUpdate (bool periodic)
           for (RoutesI rtIter = m_routes.begin (); rtIter != m_routes.end (); rtIter++)
             {
               bool splitHorizoning = (rtIter->first->GetInterface () == interface);
-              Ipv6InterfaceAddress rtDestAddr = Ipv6InterfaceAddress (rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkPrefix ());
+              Ipv6InterfaceAddress rtDestAddr = Ipv6InterfaceAddress (
+                  rtIter->first->GetDestNetwork (), rtIter->first->GetDestNetworkPrefix ());
 
-              NS_LOG_DEBUG ("Processing RT " << rtDestAddr << " " << int(rtIter->first->IsRouteChanged ()));
+              NS_LOG_DEBUG ("Processing RT " << rtDestAddr << " "
+                                             << int (rtIter->first->IsRouteChanged ()));
 
               bool isGlobal = (rtDestAddr.GetScope () == Ipv6InterfaceAddress::GLOBAL);
-              bool isDefaultRoute = ((rtIter->first->GetDestNetwork () == Ipv6Address::GetAny ())
-                                     && (rtIter->first->GetDestNetworkPrefix () == Ipv6Prefix::GetZero ())
-                                     && (rtIter->first->GetInterface () != interface));
+              bool isDefaultRoute
+                  = ((rtIter->first->GetDestNetwork () == Ipv6Address::GetAny ())
+                     && (rtIter->first->GetDestNetworkPrefix () == Ipv6Prefix::GetZero ())
+                     && (rtIter->first->GetInterface () != interface));
 
-              if ((isGlobal || isDefaultRoute)
-                  && (periodic || rtIter->first->IsRouteChanged ()))
+              if ((isGlobal || isDefaultRoute) && (periodic || rtIter->first->IsRouteChanged ()))
                 {
                   RipNgRte rte;
                   rte.SetPrefix (rtIter->first->GetDestNetwork ());
@@ -1157,7 +1260,8 @@ void RipNg::DoSendRouteUpdate (bool periodic)
     }
 }
 
-void RipNg::SendTriggeredRouteUpdate ()
+void
+RipNg::SendTriggeredRouteUpdate ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -1183,11 +1287,13 @@ void RipNg::SendTriggeredRouteUpdate ()
   // Hence, the following Triggered Update will be fired, but will not send
   // any route update.
 
-  Time delay = Seconds (m_rng->GetValue (m_minTriggeredUpdateDelay.GetSeconds (), m_maxTriggeredUpdateDelay.GetSeconds ()));
+  Time delay = Seconds (m_rng->GetValue (m_minTriggeredUpdateDelay.GetSeconds (),
+                                         m_maxTriggeredUpdateDelay.GetSeconds ()));
   m_nextTriggeredUpdate = Simulator::Schedule (delay, &RipNg::DoSendRouteUpdate, this, false);
 }
 
-void RipNg::SendUnsolicitedRouteUpdate ()
+void
+RipNg::SendUnsolicitedRouteUpdate ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -1198,23 +1304,27 @@ void RipNg::SendUnsolicitedRouteUpdate ()
 
   DoSendRouteUpdate (true);
 
-  Time delay = m_unsolicitedUpdate + Seconds (m_rng->GetValue (0, 0.5 * m_unsolicitedUpdate.GetSeconds ()) );
+  Time delay = m_unsolicitedUpdate
+               + Seconds (m_rng->GetValue (0, 0.5 * m_unsolicitedUpdate.GetSeconds ()));
   m_nextUnsolicitedUpdate = Simulator::Schedule (delay, &RipNg::SendUnsolicitedRouteUpdate, this);
 }
 
-std::set<uint32_t> RipNg::GetInterfaceExclusions () const
+std::set<uint32_t>
+RipNg::GetInterfaceExclusions () const
 {
   return m_interfaceExclusions;
 }
 
-void RipNg::SetInterfaceExclusions (std::set<uint32_t> exceptions)
+void
+RipNg::SetInterfaceExclusions (std::set<uint32_t> exceptions)
 {
   NS_LOG_FUNCTION (this);
 
   m_interfaceExclusions = exceptions;
 }
 
-uint8_t RipNg::GetInterfaceMetric (uint32_t interface) const
+uint8_t
+RipNg::GetInterfaceMetric (uint32_t interface) const
 {
   NS_LOG_FUNCTION (this << interface);
 
@@ -1226,7 +1336,8 @@ uint8_t RipNg::GetInterfaceMetric (uint32_t interface) const
   return 1;
 }
 
-void RipNg::SetInterfaceMetric (uint32_t interface, uint8_t metric)
+void
+RipNg::SetInterfaceMetric (uint32_t interface, uint8_t metric)
 {
   NS_LOG_FUNCTION (this << interface << int (metric));
 
@@ -1236,7 +1347,8 @@ void RipNg::SetInterfaceMetric (uint32_t interface, uint8_t metric)
     }
 }
 
-void RipNg::SendRouteRequest ()
+void
+RipNg::SendRouteRequest ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -1257,7 +1369,7 @@ void RipNg::SendRouteRequest ()
   hdr.AddRte (rte);
   p->AddHeader (hdr);
 
-  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++ )
+  for (SocketListI iter = m_unicastSocketList.begin (); iter != m_unicastSocketList.end (); iter++)
     {
       uint32_t interface = iter->second;
 
@@ -1269,37 +1381,59 @@ void RipNg::SendRouteRequest ()
     }
 }
 
-void RipNg::AddDefaultRouteTo (Ipv6Address nextHop, uint32_t interface)
+void
+RipNg::AddDefaultRouteTo (Ipv6Address nextHop, uint32_t interface)
 {
   NS_LOG_FUNCTION (this << interface);
 
-  AddNetworkRouteTo (Ipv6Address ("::"), Ipv6Prefix::GetZero (), nextHop, interface, Ipv6Address ("::"));
+  AddNetworkRouteTo (
+      Ipv6Address ("::"), Ipv6Prefix::GetZero (), nextHop, interface, Ipv6Address ("::"));
 }
-
 
 /*
  * RipNgRoutingTableEntry
  */
 
 RipNgRoutingTableEntry::RipNgRoutingTableEntry ()
-  : m_tag (0), m_metric (0), m_status (RIPNG_INVALID), m_changed (false)
-{}
+    : m_tag (0),
+      m_metric (0),
+      m_status (RIPNG_INVALID),
+      m_changed (false)
+{
+}
 
-RipNgRoutingTableEntry::RipNgRoutingTableEntry (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse)
-  : Ipv6RoutingTableEntry ( RipNgRoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, nextHop, interface, prefixToUse) ),
-    m_tag (0), m_metric (0), m_status (RIPNG_INVALID), m_changed (false)
-{}
+RipNgRoutingTableEntry::RipNgRoutingTableEntry (Ipv6Address network,
+                                                Ipv6Prefix networkPrefix,
+                                                Ipv6Address nextHop,
+                                                uint32_t interface,
+                                                Ipv6Address prefixToUse)
+    : Ipv6RoutingTableEntry (RipNgRoutingTableEntry::CreateNetworkRouteTo (
+        network, networkPrefix, nextHop, interface, prefixToUse)),
+      m_tag (0),
+      m_metric (0),
+      m_status (RIPNG_INVALID),
+      m_changed (false)
+{
+}
 
-RipNgRoutingTableEntry::RipNgRoutingTableEntry (Ipv6Address network, Ipv6Prefix networkPrefix, uint32_t interface)
-  : Ipv6RoutingTableEntry ( Ipv6RoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, interface) ),
-    m_tag (0), m_metric (0), m_status (RIPNG_INVALID), m_changed (false)
-{}
+RipNgRoutingTableEntry::RipNgRoutingTableEntry (Ipv6Address network,
+                                                Ipv6Prefix networkPrefix,
+                                                uint32_t interface)
+    : Ipv6RoutingTableEntry (
+        Ipv6RoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, interface)),
+      m_tag (0),
+      m_metric (0),
+      m_status (RIPNG_INVALID),
+      m_changed (false)
+{
+}
 
 RipNgRoutingTableEntry::~RipNgRoutingTableEntry ()
-{}
+{
+}
 
-
-void RipNgRoutingTableEntry::SetRouteTag (uint16_t routeTag)
+void
+RipNgRoutingTableEntry::SetRouteTag (uint16_t routeTag)
 {
   if (m_tag != routeTag)
     {
@@ -1308,12 +1442,14 @@ void RipNgRoutingTableEntry::SetRouteTag (uint16_t routeTag)
     }
 }
 
-uint16_t RipNgRoutingTableEntry::GetRouteTag () const
+uint16_t
+RipNgRoutingTableEntry::GetRouteTag () const
 {
   return m_tag;
 }
 
-void RipNgRoutingTableEntry::SetRouteMetric (uint8_t routeMetric)
+void
+RipNgRoutingTableEntry::SetRouteMetric (uint8_t routeMetric)
 {
   if (m_metric != routeMetric)
     {
@@ -1322,12 +1458,14 @@ void RipNgRoutingTableEntry::SetRouteMetric (uint8_t routeMetric)
     }
 }
 
-uint8_t RipNgRoutingTableEntry::GetRouteMetric () const
+uint8_t
+RipNgRoutingTableEntry::GetRouteMetric () const
 {
   return m_metric;
 }
 
-void RipNgRoutingTableEntry::SetRouteStatus (Status_e status)
+void
+RipNgRoutingTableEntry::SetRouteStatus (Status_e status)
 {
   if (m_status != status)
     {
@@ -1336,30 +1474,31 @@ void RipNgRoutingTableEntry::SetRouteStatus (Status_e status)
     }
 }
 
-RipNgRoutingTableEntry::Status_e RipNgRoutingTableEntry::GetRouteStatus (void) const
+RipNgRoutingTableEntry::Status_e
+RipNgRoutingTableEntry::GetRouteStatus (void) const
 {
   return m_status;
 }
 
-void RipNgRoutingTableEntry::SetRouteChanged (bool changed)
+void
+RipNgRoutingTableEntry::SetRouteChanged (bool changed)
 {
   m_changed = changed;
 }
 
-bool RipNgRoutingTableEntry::IsRouteChanged (void) const
+bool
+RipNgRoutingTableEntry::IsRouteChanged (void) const
 {
   return m_changed;
 }
 
-
-std::ostream & operator << (std::ostream& os, const RipNgRoutingTableEntry& rte)
+std::ostream&
+operator<< (std::ostream& os, const RipNgRoutingTableEntry& rte)
 {
-  os << static_cast<const Ipv6RoutingTableEntry &> (rte);
+  os << static_cast<const Ipv6RoutingTableEntry&> (rte);
   os << ", metric: " << int (rte.GetRouteMetric ()) << ", tag: " << int (rte.GetRouteTag ());
 
   return os;
 }
 
-
-}
-
+}  // namespace ns3

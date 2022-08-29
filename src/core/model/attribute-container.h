@@ -24,15 +24,16 @@
 #include <ns3/attribute-helper.h>
 #include <ns3/string.h>
 
-#include <list>
 #include <algorithm>
 #include <iterator>
+#include <list>
 #include <sstream>
-#include <typeinfo>
 #include <type_traits>
+#include <typeinfo>
 #include <utility>
 
-namespace ns3 {
+namespace ns3
+{
 
 class AttributeChecker;
 
@@ -47,7 +48,7 @@ class AttributeChecker;
  * @tparam A AttributeValue type to be contained.
  * @tparam C Possibly templated container class returned by Get.
  */
-template <class A, template<class...> class C = std::list>
+template <class A, template <class...> class C = std::list>
 class AttributeContainerValue : public AttributeValue
 {
 public:
@@ -64,11 +65,11 @@ public:
   /** Size type for container. */
   typedef typename container_type::size_type size_type;
   /** NS3 style iterator type. */
-  typedef typename AttributeContainerValue::const_iterator Iterator; // NS3 type
+  typedef typename AttributeContainerValue::const_iterator Iterator;  // NS3 type
 
   // use underlying AttributeValue to get return element type
   /** Item type of container returned by Get. */
-  typedef typename std::invoke_result_t<decltype(&A::Get), A> item_type;
+  typedef typename std::invoke_result_t<decltype (&A::Get), A> item_type;
   /** Type of container returned. */
   typedef C<item_type> result_type;
 
@@ -84,7 +85,7 @@ public:
    * \param c Instance of CONTAINER with which to initialize AttributeContainerValue.
    */
   template <class CONTAINER>
-  AttributeContainerValue (const CONTAINER &c);
+  AttributeContainerValue (const CONTAINER& c);
 
   /**
    * Construct from iterators.
@@ -118,7 +119,7 @@ public:
    * \param c Container from which to copy items.
    */
   template <class T>
-  void Set (const T &c);
+  void Set (const T& c);
   /**
    * Set the given variable to the values stored by this TupleValue object.
    *
@@ -128,8 +129,7 @@ public:
    * \return true if the given variable was set
    */
   template <typename T>
-  bool GetAccessor (T &value) const;
-
+  bool GetAccessor (T& value) const;
 
   // NS3 interface
   /**
@@ -187,10 +187,10 @@ private:
    * \return This object with items copied.
    */
   template <class ITER>
-  Ptr<AttributeContainerValue<A, C> > CopyFrom (const ITER begin, const ITER end);
+  Ptr<AttributeContainerValue<A, C>> CopyFrom (const ITER begin, const ITER end);
 
-  char m_sep;                 //!< Item separator
-  container_type m_container; //!< Internal container
+  char m_sep;  //!< Item separator
+  container_type m_container;  //!< Internal container
 };
 
 class AttributeContainerChecker : public AttributeChecker
@@ -216,8 +216,7 @@ public:
  * \return AttributeContainerChecker for value.
  */
 template <class A, template <class...> class C>
-Ptr<AttributeChecker>
-MakeAttributeContainerChecker (const AttributeContainerValue<A, C> &value);
+Ptr<AttributeChecker> MakeAttributeContainerChecker (const AttributeContainerValue<A, C>& value);
 
 /**
  * Make AttributeContainerChecker using explicit types, initialize item checker.
@@ -227,8 +226,7 @@ MakeAttributeContainerChecker (const AttributeContainerValue<A, C> &value);
  * \return AttributeContainerChecker.
  */
 template <class A, template <class...> class C = std::list>
-Ptr<const AttributeChecker>
-MakeAttributeContainerChecker (Ptr<const AttributeChecker> itemchecker);
+Ptr<const AttributeChecker> MakeAttributeContainerChecker (Ptr<const AttributeChecker> itemchecker);
 
 /**
  * Make unitialized AttributeContainerChecker using explicit types.
@@ -268,15 +266,17 @@ Ptr<const AttributeAccessor> MakeAttributeContainerAccessor (T1 a1);
 template <typename A, template <typename...> class C = std::list, typename T1, typename T2>
 Ptr<const AttributeAccessor> MakeAttributeContainerAccessor (T1 a1, T2 a2);
 
-} // namespace ns3
+}  // namespace ns3
 
 /*****************************************************************************
  * Implementation below
  *****************************************************************************/
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace internal {
+namespace internal
+{
 
 /**
  * \internal
@@ -298,18 +298,20 @@ public:
   Ptr<const AttributeChecker> GetItemChecker (void) const;
 
 private:
-  Ptr<const AttributeChecker> m_itemchecker; //!< The AttributeChecker
+  Ptr<const AttributeChecker> m_itemchecker;  //!< The AttributeChecker
 };
 
 template <class A, template <class...> class C>
 AttributeContainerChecker<A, C>::AttributeContainerChecker (void)
-  : m_itemchecker (0)
-{}
+    : m_itemchecker (0)
+{
+}
 
 template <class A, template <class...> class C>
 AttributeContainerChecker<A, C>::AttributeContainerChecker (Ptr<const AttributeChecker> itemchecker)
-  : m_itemchecker (itemchecker)
-{}
+    : m_itemchecker (itemchecker)
+{
+}
 
 template <class A, template <class...> class C>
 void
@@ -325,20 +327,20 @@ AttributeContainerChecker<A, C>::GetItemChecker (void) const
   return m_itemchecker;
 }
 
-} // namespace internal
+}  // namespace internal
 
 template <class A, template <class...> class C>
 Ptr<AttributeChecker>
-MakeAttributeContainerChecker (const AttributeContainerValue<A, C> &value)
+MakeAttributeContainerChecker (const AttributeContainerValue<A, C>& value)
 {
-  return MakeAttributeContainerChecker <A, C> ();
+  return MakeAttributeContainerChecker<A, C> ();
 }
 
 template <class A, template <class...> class C>
 Ptr<const AttributeChecker>
 MakeAttributeContainerChecker (Ptr<const AttributeChecker> itemchecker)
 {
-  auto checker = MakeAttributeContainerChecker <A, C> ();
+  auto checker = MakeAttributeContainerChecker<A, C> ();
   auto acchecker = DynamicCast<AttributeContainerChecker> (checker);
   acchecker->SetItemChecker (itemchecker);
   return checker;
@@ -353,8 +355,8 @@ MakeAttributeContainerChecker (void)
   typedef AttributeContainerValue<A, C> T;
   {
     std::ostringstream oss;
-    oss << "ns3::AttributeContainerValue<" << typeid (typename T::attribute_type).name ()
-        << ", " << typeid (typename T::container_type).name () << ">";
+    oss << "ns3::AttributeContainerValue<" << typeid (typename T::attribute_type).name () << ", "
+        << typeid (typename T::container_type).name () << ">";
     containerType = oss.str ();
   }
 
@@ -364,24 +366,27 @@ MakeAttributeContainerChecker (void)
     underlyingType = oss.str ();
   }
 
-  return MakeSimpleAttributeChecker<T, internal::AttributeContainerChecker<A, C> > (containerType, underlyingType);
+  return MakeSimpleAttributeChecker<T, internal::AttributeContainerChecker<A, C>> (containerType,
+                                                                                   underlyingType);
 }
 
 template <class A, template <class...> class C>
 AttributeContainerValue<A, C>::AttributeContainerValue (char sep)
-  : m_sep (sep)
-{}
+    : m_sep (sep)
+{
+}
 
 template <class A, template <class...> class C>
 template <class CONTAINER>
-AttributeContainerValue<A, C>::AttributeContainerValue (const CONTAINER &c)
-  : AttributeContainerValue<A, C> (c.begin (), c.end ())
-{}
+AttributeContainerValue<A, C>::AttributeContainerValue (const CONTAINER& c)
+    : AttributeContainerValue<A, C> (c.begin (), c.end ())
+{
+}
 
 template <class A, template <class...> class C>
 template <class ITER>
 AttributeContainerValue<A, C>::AttributeContainerValue (const ITER begin, const ITER end)
-  : AttributeContainerValue ()
+    : AttributeContainerValue ()
 {
   CopyFrom (begin, end);
 }
@@ -396,7 +401,7 @@ template <class A, template <class...> class C>
 Ptr<AttributeValue>
 AttributeContainerValue<A, C>::Copy (void) const
 {
-  auto c = Create<AttributeContainerValue<A, C> > ();
+  auto c = Create<AttributeContainerValue<A, C>> ();
   c->m_sep = m_sep;
   c->m_container = m_container;
   return c;
@@ -404,7 +409,8 @@ AttributeContainerValue<A, C>::Copy (void) const
 
 template <class A, template <class...> class C>
 bool
-AttributeContainerValue<A, C>::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker)
+AttributeContainerValue<A, C>::DeserializeFromString (std::string value,
+                                                      Ptr<const AttributeChecker> checker)
 {
   auto acchecker = DynamicCast<const AttributeContainerChecker> (checker);
   if (!acchecker)
@@ -412,7 +418,7 @@ AttributeContainerValue<A, C>::DeserializeFromString (std::string value, Ptr<con
       return false;
     }
 
-  std::istringstream iss (value); // copies value
+  std::istringstream iss (value);  // copies value
   while (std::getline (iss, value, m_sep))
     {
       auto avalue = acchecker->GetItemChecker ()->CreateValidValue (StringValue (value));
@@ -421,7 +427,7 @@ AttributeContainerValue<A, C>::DeserializeFromString (std::string value, Ptr<con
           return false;
         }
 
-      auto attr = DynamicCast <A> (avalue);
+      auto attr = DynamicCast<A> (avalue);
       if (!attr)
         {
           return false;
@@ -439,7 +445,7 @@ AttributeContainerValue<A, C>::SerializeToString (Ptr<const AttributeChecker> ch
 {
   std::ostringstream oss;
   bool first = true;
-  for (auto attr: *this)
+  for (auto attr : *this)
     {
       if (!first)
         {
@@ -456,7 +462,7 @@ typename AttributeContainerValue<A, C>::result_type
 AttributeContainerValue<A, C>::Get (void) const
 {
   result_type c;
-  for (const value_type& a: *this)
+  for (const value_type& a : *this)
     {
       c.insert (c.end (), a->Get ());
     }
@@ -466,7 +472,7 @@ AttributeContainerValue<A, C>::Get (void) const
 template <class A, template <class...> class C>
 template <typename T>
 bool
-AttributeContainerValue<A, C>::GetAccessor (T &value) const
+AttributeContainerValue<A, C>::GetAccessor (T& value) const
 {
   result_type src = Get ();
   value.clear ();
@@ -477,7 +483,7 @@ AttributeContainerValue<A, C>::GetAccessor (T &value) const
 template <class A, template <class...> class C>
 template <class T>
 void
-AttributeContainerValue<A, C>::Set (const T &c)
+AttributeContainerValue<A, C>::Set (const T& c)
 {
   m_container.clear ();
   CopyFrom (c.begin (), c.end ());
@@ -541,7 +547,7 @@ AttributeContainerValue<A, C>::end (void) const
 
 template <class A, template <class...> class C>
 template <class ITER>
-Ptr<AttributeContainerValue<A, C> >
+Ptr<AttributeContainerValue<A, C>>
 AttributeContainerValue<A, C>::CopyFrom (const ITER begin, const ITER end)
 {
   for (ITER iter = begin; iter != end; ++iter)
@@ -552,17 +558,19 @@ AttributeContainerValue<A, C>::CopyFrom (const ITER begin, const ITER end)
 }
 
 template <typename A, template <typename...> class C, typename T1>
-Ptr<const AttributeAccessor> MakeAttributeContainerAccessor (T1 a1)
+Ptr<const AttributeAccessor>
+MakeAttributeContainerAccessor (T1 a1)
 {
-  return MakeAccessorHelper<AttributeContainerValue<A, C> > (a1);
+  return MakeAccessorHelper<AttributeContainerValue<A, C>> (a1);
 }
 
 template <typename A, template <typename...> class C, typename T1, typename T2>
-Ptr<const AttributeAccessor> MakeAttributeContainerAccessor (T1 a1, T2 a2)
+Ptr<const AttributeAccessor>
+MakeAttributeContainerAccessor (T1 a1, T2 a2)
 {
-  return MakeAccessorHelper<AttributeContainerValue<A, C> > (a1, a2);
+  return MakeAccessorHelper<AttributeContainerValue<A, C>> (a1, a2);
 }
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // ATTRIBUTE_CONTAINER_H
+#endif  // ATTRIBUTE_CONTAINER_H

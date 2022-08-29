@@ -20,12 +20,14 @@
 
 #include "erp-information.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 ErpInformation::ErpInformation ()
-  : m_erpInformation (0),
-    m_erpSupported (0)
-{}
+    : m_erpInformation (0),
+      m_erpSupported (0)
+{
+}
 
 WifiInformationElementId
 ErpInformation::ElementId () const
@@ -112,22 +114,21 @@ ErpInformation::SerializeInformationField (Buffer::Iterator start) const
 }
 
 uint8_t
-ErpInformation::DeserializeInformationField (Buffer::Iterator start,
-                                             uint8_t length)
+ErpInformation::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
 {
   Buffer::Iterator i = start;
   m_erpInformation = i.ReadU8 ();
   return length;
 }
 
-std::ostream &
-operator << (std::ostream &os, const ErpInformation &erpInformation)
+std::ostream&
+operator<< (std::ostream& os, const ErpInformation& erpInformation)
 {
-  os <<  bool (erpInformation.GetBarkerPreambleMode ())
-     << "|" << bool (erpInformation.GetUseProtection ())
-     << "|" << bool (erpInformation.GetNonErpPresent ());
+  os << bool (erpInformation.GetBarkerPreambleMode ()) << "|"
+     << bool (erpInformation.GetUseProtection ()) << "|"
+     << bool (erpInformation.GetNonErpPresent ());
 
   return os;
 }
 
-} //namespace ns3
+}  // namespace ns3

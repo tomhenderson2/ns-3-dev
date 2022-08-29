@@ -18,18 +18,19 @@
  * Author:  Gustavo J. A. M. Carneiro  <gjc@inescporto.pt>
  */
 
-#include "ns3/log.h"
-#include "ns3/simulator.h"
-#include "ns3/mac48-address.h"
-#include "ns3/llc-snap-header.h"
-#include "ns3/error-model.h"
 #include "virtual-net-device.h"
+
 #include "ns3/channel.h"
+#include "ns3/error-model.h"
+#include "ns3/llc-snap-header.h"
+#include "ns3/log.h"
+#include "ns3/mac48-address.h"
+#include "ns3/simulator.h"
 #include "ns3/trace-source-accessor.h"
 #include "ns3/uinteger.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("VirtualNetDevice");
 
@@ -38,48 +39,49 @@ NS_OBJECT_ENSURE_REGISTERED (VirtualNetDevice);
 TypeId
 VirtualNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::VirtualNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("VirtualNetDevice")
-    .AddConstructor<VirtualNetDevice> ()
-    .AddAttribute ("Mtu", "The MAC-level Maximum Transmission Unit",
-                   UintegerValue (1500),
-                   MakeUintegerAccessor (&VirtualNetDevice::SetMtu,
-                                         &VirtualNetDevice::GetMtu),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddTraceSource ("MacTx",
-                     "Trace source indicating a packet has arrived "
-                     "for transmission by this device",
-                     MakeTraceSourceAccessor (&VirtualNetDevice::m_macTxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacPromiscRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a promiscuous trace,",
-                     MakeTraceSourceAccessor (&VirtualNetDevice::m_macPromiscRxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a non-promiscuous trace,",
-                     MakeTraceSourceAccessor (&VirtualNetDevice::m_macRxTrace),
-                     "ns3::Packet::TracedCallback")
-    //
-    // Trace sources designed to simulate a packet sniffer facility (tcpdump).
-    //
-    .AddTraceSource ("Sniffer",
-                     "Trace source simulating a non-promiscuous "
-                     "packet sniffer attached to the device",
-                     MakeTraceSourceAccessor (&VirtualNetDevice::m_snifferTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PromiscSniffer",
-                     "Trace source simulating a promiscuous "
-                     "packet sniffer attached to the device",
-                     MakeTraceSourceAccessor (&VirtualNetDevice::m_promiscSnifferTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::VirtualNetDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("VirtualNetDevice")
+            .AddConstructor<VirtualNetDevice> ()
+            .AddAttribute (
+                "Mtu",
+                "The MAC-level Maximum Transmission Unit",
+                UintegerValue (1500),
+                MakeUintegerAccessor (&VirtualNetDevice::SetMtu, &VirtualNetDevice::GetMtu),
+                MakeUintegerChecker<uint16_t> ())
+            .AddTraceSource ("MacTx",
+                             "Trace source indicating a packet has arrived "
+                             "for transmission by this device",
+                             MakeTraceSourceAccessor (&VirtualNetDevice::m_macTxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacPromiscRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a promiscuous trace,",
+                             MakeTraceSourceAccessor (&VirtualNetDevice::m_macPromiscRxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a non-promiscuous trace,",
+                             MakeTraceSourceAccessor (&VirtualNetDevice::m_macRxTrace),
+                             "ns3::Packet::TracedCallback")
+            //
+            // Trace sources designed to simulate a packet sniffer facility (tcpdump).
+            //
+            .AddTraceSource ("Sniffer",
+                             "Trace source simulating a non-promiscuous "
+                             "packet sniffer attached to the device",
+                             MakeTraceSourceAccessor (&VirtualNetDevice::m_snifferTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PromiscSniffer",
+                             "Trace source simulating a promiscuous "
+                             "packet sniffer attached to the device",
+                             MakeTraceSourceAccessor (&VirtualNetDevice::m_promiscSnifferTrace),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
 
@@ -89,7 +91,6 @@ VirtualNetDevice::VirtualNetDevice ()
   m_supportsSendFrom = true;
   m_isPointToPoint = true;
 }
-
 
 void
 VirtualNetDevice::SetSendCallback (SendCallback sendCb)
@@ -122,14 +123,13 @@ VirtualNetDevice::SetMtu (const uint16_t mtu)
   return true;
 }
 
-
 VirtualNetDevice::~VirtualNetDevice ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-
-void VirtualNetDevice::DoDispose ()
+void
+VirtualNetDevice::DoDispose ()
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_node = 0;
@@ -137,8 +137,10 @@ void VirtualNetDevice::DoDispose ()
 }
 
 bool
-VirtualNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol,
-                           const Address &source, const Address &destination,
+VirtualNetDevice::Receive (Ptr<Packet> packet,
+                           uint16_t protocol,
+                           const Address& source,
+                           const Address& destination,
                            PacketType packetType)
 {
   //
@@ -166,7 +168,6 @@ VirtualNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol,
     }
   return true;
 }
-
 
 void
 VirtualNetDevice::SetIfIndex (const uint32_t index)
@@ -212,7 +213,8 @@ VirtualNetDevice::IsLinkUp (void) const
 
 void
 VirtualNetDevice::AddLinkChangeCallback (Callback<void> callback)
-{}
+{
+}
 
 bool
 VirtualNetDevice::IsBroadcast (void) const
@@ -232,16 +234,17 @@ VirtualNetDevice::IsMulticast (void) const
   return false;
 }
 
-Address VirtualNetDevice::GetMulticast (Ipv4Address multicastGroup) const
+Address
+VirtualNetDevice::GetMulticast (Ipv4Address multicastGroup) const
 {
   return Mac48Address ("ff:ff:ff:ff:ff:ff");
 }
 
-Address VirtualNetDevice::GetMulticast (Ipv6Address addr) const
+Address
+VirtualNetDevice::GetMulticast (Ipv6Address addr) const
 {
   return Mac48Address ("ff:ff:ff:ff:ff:ff");
 }
-
 
 bool
 VirtualNetDevice::IsPointToPoint (void) const
@@ -261,7 +264,10 @@ VirtualNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protoc
 }
 
 bool
-VirtualNetDevice::SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+VirtualNetDevice::SendFrom (Ptr<Packet> packet,
+                            const Address& source,
+                            const Address& dest,
+                            uint16_t protocolNumber)
 {
   NS_ASSERT (m_supportsSendFrom);
   m_macTxTrace (packet);
@@ -308,10 +314,10 @@ VirtualNetDevice::SupportsSendFrom () const
   return m_supportsSendFrom;
 }
 
-bool VirtualNetDevice::IsBridge (void) const
+bool
+VirtualNetDevice::IsBridge (void) const
 {
   return false;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

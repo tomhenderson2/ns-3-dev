@@ -23,10 +23,10 @@
 
 #include "ns3/tag.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Tag;
-
 
 /**
  * Tag used to define the RNTI and EPS bearer ID for packets
@@ -54,7 +54,7 @@ public:
    * @param rnti the value of the RNTI to set
    * @param bid the value of the Bearer Id to set
    */
-  EpsBearerTag (uint16_t  rnti, uint8_t bid);
+  EpsBearerTag (uint16_t rnti, uint8_t bid);
 
   /**
    * Set the RNTI to the given value.
@@ -73,7 +73,7 @@ public:
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
   virtual uint32_t GetSerializedSize () const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get RNTI function
@@ -87,13 +87,10 @@ public:
   uint8_t GetBid (void) const;
 
 private:
-  uint16_t m_rnti; ///< RNTI value
-  uint8_t m_bid; ///< Bearer Id value
-
+  uint16_t m_rnti;  ///< RNTI value
+  uint8_t m_bid;  ///< Bearer Id value
 };
 
-
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* EPS_BEARER_TAG_H */

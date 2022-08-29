@@ -14,13 +14,15 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <fstream>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/applications-module.h"
-#include "ns3/point-to-point-module.h"
 #include "tutorial-app.h"
+
+#include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
@@ -61,7 +63,6 @@ NS_LOG_COMPONENT_DEFINE ("FifthScriptExample");
 // ===========================================================================
 //
 
-
 static void
 CwndChange (uint32_t oldCwnd, uint32_t newCwnd)
 {
@@ -75,7 +76,7 @@ RxDrop (Ptr<const Packet> p)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -88,7 +89,8 @@ main (int argc, char *argv[])
   // settings of TCP in ns-3.
   Config::SetDefault ("ns3::TcpL4Protocol::SocketType", StringValue ("ns3::TcpNewReno"));
   Config::SetDefault ("ns3::TcpSocket::InitialCwnd", UintegerValue (1));
-  Config::SetDefault ("ns3::TcpL4Protocol::RecoveryType", TypeIdValue (TypeId::LookupByName ("ns3::TcpClassicRecovery")));
+  Config::SetDefault ("ns3::TcpL4Protocol::RecoveryType",
+                      TypeIdValue (TypeId::LookupByName ("ns3::TcpClassicRecovery")));
 
   NodeContainer nodes;
   nodes.Create (2);
@@ -113,7 +115,8 @@ main (int argc, char *argv[])
 
   uint16_t sinkPort = 8080;
   Address sinkAddress (InetSocketAddress (interfaces.GetAddress (1), sinkPort));
-  PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), sinkPort));
+  PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory",
+                                     InetSocketAddress (Ipv4Address::GetAny (), sinkPort));
   ApplicationContainer sinkApps = packetSinkHelper.Install (nodes.Get (1));
   sinkApps.Start (Seconds (0.));
   sinkApps.Stop (Seconds (20.));
@@ -135,4 +138,3 @@ main (int argc, char *argv[])
 
   return 0;
 }
-

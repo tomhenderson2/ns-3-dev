@@ -21,11 +21,13 @@
 #ifndef PACKET_BURST_H
 #define PACKET_BURST_H
 
-#include <stdint.h>
-#include <list>
 #include "ns3/object.h"
 
-namespace ns3 {
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Packet;
 
@@ -54,7 +56,7 @@ public:
   /**
    * \return the list of packet of this burst
    */
-  std::list<Ptr<Packet> > GetPackets (void) const;
+  std::list<Ptr<Packet>> GetPackets (void) const;
   /**
    * \return the number of packet in the burst
    */
@@ -68,24 +70,24 @@ public:
    * \brief Returns an iterator to the begin of the burst
    * \return iterator to the burst list start
    */
-  std::list<Ptr<Packet> >::const_iterator Begin (void) const;
+  std::list<Ptr<Packet>>::const_iterator Begin (void) const;
   /**
    * \brief Returns an iterator to the end of the burst
    * \return iterator to the burst list end
    */
-  std::list<Ptr<Packet> >::const_iterator End (void) const;
+  std::list<Ptr<Packet>>::const_iterator End (void) const;
 
   /**
    * TracedCallback signature for Ptr<PacketBurst>
    *
    * \param [in] burst The PacketBurst
    */
-  typedef void (* TracedCallback)(Ptr<const PacketBurst> burst);
+  typedef void (*TracedCallback) (Ptr<const PacketBurst> burst);
 
 private:
   void DoDispose (void);
-  std::list<Ptr<Packet> > m_packets; //!< the list of packets in the burst
+  std::list<Ptr<Packet>> m_packets;  //!< the list of packets in the burst
 };
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PACKET_BURST */

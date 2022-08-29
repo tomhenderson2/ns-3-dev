@@ -1,6 +1,6 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
-#include "ns3/core-module.h"
 #include "ns3/config-store-module.h"
+#include "ns3/core-module.h"
 
 #include <iostream>
 
@@ -19,18 +19,20 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId (void)
+  static TypeId
+  GetTypeId (void)
   {
     static TypeId tid = TypeId ("ns3::ConfigExample")
-      .SetParent<Object> ()
-      .AddAttribute ("TestInt16", "help text",
-                     IntegerValue (-2),
-                     MakeIntegerAccessor (&ConfigExample::m_int16),
-                     MakeIntegerChecker<int16_t> ())
-    ;
+                            .SetParent<Object> ()
+                            .AddAttribute ("TestInt16",
+                                           "help text",
+                                           IntegerValue (-2),
+                                           MakeIntegerAccessor (&ConfigExample::m_int16),
+                                           MakeIntegerChecker<int16_t> ());
     return tid;
   }
-  int16_t m_int16; ///< value to configure
+
+  int16_t m_int16;  ///< value to configure
 };
 
 NS_OBJECT_ENSURE_REGISTERED (ConfigExample);
@@ -39,7 +41,8 @@ NS_OBJECT_ENSURE_REGISTERED (ConfigExample);
 // Configure a TestInt16 value for a special instance of A (to -3)
 // View the output from the config store
 //
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string loadfile;
 
@@ -49,8 +52,7 @@ int main (int argc, char *argv[])
              "and (when XML supported) output-attributes.xml. Optionally set\n"
              "attributes to write out using --load <filename> where <filename> is a\n"
              "previously saved config-store file to load.\n"
-             "Observe load behavior by setting environment variable NS_LOG=RawTextConfig."
-             );
+             "Observe load behavior by setting environment variable NS_LOG=RawTextConfig.");
   cmd.AddValue ("load", "Relative path to config-store input file", loadfile);
   cmd.Parse (argc, argv);
 
@@ -74,13 +76,15 @@ int main (int argc, char *argv[])
   Config::SetDefault ("ns3::ConfigExample::TestInt16", IntegerValue (-5));
 
   Ptr<ConfigExample> a_obj = CreateObject<ConfigExample> ();
-  NS_ABORT_MSG_UNLESS (a_obj->m_int16 == -5, "Cannot set ConfigExample's integer attribute via Config::SetDefault");
+  NS_ABORT_MSG_UNLESS (a_obj->m_int16 == -5,
+                       "Cannot set ConfigExample's integer attribute via Config::SetDefault");
 
   Ptr<ConfigExample> b_obj = CreateObject<ConfigExample> ();
   b_obj->SetAttribute ("TestInt16", IntegerValue (-3));
   IntegerValue iv;
   b_obj->GetAttribute ("TestInt16", iv);
-  NS_ABORT_MSG_UNLESS (iv.Get () == -3, "Cannot set ConfigExample's integer attribute via SetAttribute");
+  NS_ABORT_MSG_UNLESS (iv.Get () == -3,
+                       "Cannot set ConfigExample's integer attribute via SetAttribute");
 
   // These test objects are not rooted in any ns-3 configuration namespace.
   // This is usually done automatically for ns3 nodes and channels, but

@@ -20,18 +20,21 @@
 #ifndef UDP_SOCKET_IMPL_H
 #define UDP_SOCKET_IMPL_H
 
-#include <stdint.h>
-#include <queue>
-#include "ns3/callback.h"
-#include "ns3/traced-callback.h"
-#include "ns3/socket.h"
-#include "ns3/ptr.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/udp-socket.h"
-#include "ns3/ipv4-interface.h"
 #include "icmpv4.h"
 
-namespace ns3 {
+#include "ns3/callback.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4-interface.h"
+#include "ns3/ptr.h"
+#include "ns3/socket.h"
+#include "ns3/traced-callback.h"
+#include "ns3/udp-socket.h"
+
+#include <queue>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Ipv4EndPoint;
 class Ipv6EndPoint;
@@ -96,27 +99,28 @@ public:
   virtual Ptr<Node> GetNode (void) const;
   virtual int Bind (void);
   virtual int Bind6 (void);
-  virtual int Bind (const Address &address);
+  virtual int Bind (const Address& address);
   virtual int Close (void);
   virtual int ShutdownSend (void);
   virtual int ShutdownRecv (void);
-  virtual int Connect (const Address &address);
+  virtual int Connect (const Address& address);
   virtual int Listen (void);
   virtual uint32_t GetTxAvailable (void) const;
   virtual int Send (Ptr<Packet> p, uint32_t flags);
-  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address &address);
+  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address& address);
   virtual uint32_t GetRxAvailable (void) const;
   virtual Ptr<Packet> Recv (uint32_t maxSize, uint32_t flags);
-  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags,
-                                Address &fromAddress);
-  virtual int GetSockName (Address &address) const;
-  virtual int GetPeerName (Address &address) const;
-  virtual int MulticastJoinGroup (uint32_t interfaceIndex, const Address &groupAddress);
-  virtual int MulticastLeaveGroup (uint32_t interfaceIndex, const Address &groupAddress);
+  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress);
+  virtual int GetSockName (Address& address) const;
+  virtual int GetPeerName (Address& address) const;
+  virtual int MulticastJoinGroup (uint32_t interfaceIndex, const Address& groupAddress);
+  virtual int MulticastLeaveGroup (uint32_t interfaceIndex, const Address& groupAddress);
   virtual void BindToNetDevice (Ptr<NetDevice> netdevice);
   virtual bool SetAllowBroadcast (bool allowBroadcast);
   virtual bool GetAllowBroadcast () const;
-  virtual void Ipv6JoinGroup (Ipv6Address address, Socket::Ipv6MulticastFilterMode filterMode, std::vector<Ipv6Address> sourceAddresses);
+  virtual void Ipv6JoinGroup (Ipv6Address address,
+                              Socket::Ipv6MulticastFilterMode filterMode,
+                              std::vector<Ipv6Address> sourceAddresses);
 
 private:
   // Attributes set through UdpSocket base class
@@ -130,7 +134,6 @@ private:
   virtual bool GetIpMulticastLoop (void) const;
   virtual void SetMtuDiscover (bool discover);
   virtual bool GetMtuDiscover (void) const;
-
 
   /**
    * \brief UdpSocketFactory friend class.
@@ -153,7 +156,10 @@ private:
    * \param port the remote port
    * \param incomingInterface the incoming interface
    */
-  void ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port, Ptr<Ipv4Interface> incomingInterface);
+  void ForwardUp (Ptr<Packet> packet,
+                  Ipv4Header header,
+                  uint16_t port,
+                  Ptr<Ipv4Interface> incomingInterface);
 
   /**
    * \brief Called by the L3 protocol when it received a packet to pass on to TCP.
@@ -163,7 +169,10 @@ private:
    * \param port the remote port
    * \param incomingInterface the incoming interface
    */
-  void ForwardUp6 (Ptr<Packet> packet, Ipv6Header header, uint16_t port, Ptr<Ipv6Interface> incomingInterface);
+  void ForwardUp6 (Ptr<Packet> packet,
+                   Ipv6Header header,
+                   uint16_t port,
+                   Ptr<Ipv6Interface> incomingInterface);
 
   /**
    * \brief Kill this socket by zeroing its attributes (IPv4)
@@ -219,7 +228,11 @@ private:
    * \param icmpCode the ICMP Code
    * \param icmpInfo the ICMP Info
    */
-  void ForwardIcmp (Ipv4Address icmpSource, uint8_t icmpTtl, uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo);
+  void ForwardIcmp (Ipv4Address icmpSource,
+                    uint8_t icmpTtl,
+                    uint8_t icmpType,
+                    uint8_t icmpCode,
+                    uint32_t icmpInfo);
 
   /**
    * \brief Called by the L3 protocol when it received an ICMPv6 packet to pass on to TCP.
@@ -230,37 +243,43 @@ private:
    * \param icmpCode the ICMP Code
    * \param icmpInfo the ICMP Info
    */
-  void ForwardIcmp6 (Ipv6Address icmpSource, uint8_t icmpTtl, uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo);
+  void ForwardIcmp6 (Ipv6Address icmpSource,
+                     uint8_t icmpTtl,
+                     uint8_t icmpType,
+                     uint8_t icmpCode,
+                     uint32_t icmpInfo);
 
   // Connections to other layers of TCP/IP
-  Ipv4EndPoint*       m_endPoint;   //!< the IPv4 endpoint
-  Ipv6EndPoint*       m_endPoint6;  //!< the IPv6 endpoint
-  Ptr<Node>           m_node;       //!< the associated node
-  Ptr<UdpL4Protocol> m_udp;         //!< the associated UDP L4 protocol
-  Callback<void, Ipv4Address,uint8_t,uint8_t,uint8_t,uint32_t> m_icmpCallback;  //!< ICMP callback
-  Callback<void, Ipv6Address,uint8_t,uint8_t,uint8_t,uint32_t> m_icmpCallback6; //!< ICMPv6 callback
+  Ipv4EndPoint* m_endPoint;  //!< the IPv4 endpoint
+  Ipv6EndPoint* m_endPoint6;  //!< the IPv6 endpoint
+  Ptr<Node> m_node;  //!< the associated node
+  Ptr<UdpL4Protocol> m_udp;  //!< the associated UDP L4 protocol
+  Callback<void, Ipv4Address, uint8_t, uint8_t, uint8_t, uint32_t>
+      m_icmpCallback;  //!< ICMP callback
+  Callback<void, Ipv6Address, uint8_t, uint8_t, uint8_t, uint32_t>
+      m_icmpCallback6;  //!< ICMPv6 callback
 
-  Address m_defaultAddress; //!< Default address
-  uint16_t m_defaultPort;   //!< Default port
-  TracedCallback<Ptr<const Packet> > m_dropTrace; //!< Trace for dropped packets
+  Address m_defaultAddress;  //!< Default address
+  uint16_t m_defaultPort;  //!< Default port
+  TracedCallback<Ptr<const Packet>> m_dropTrace;  //!< Trace for dropped packets
 
-  mutable enum SocketErrno m_errno;           //!< Socket error code
-  bool                     m_shutdownSend;    //!< Send no longer allowed
-  bool                     m_shutdownRecv;    //!< Receive no longer allowed
-  bool                     m_connected;       //!< Connection established
-  bool                     m_allowBroadcast;  //!< Allow send broadcast packets
+  mutable enum SocketErrno m_errno;  //!< Socket error code
+  bool m_shutdownSend;  //!< Send no longer allowed
+  bool m_shutdownRecv;  //!< Receive no longer allowed
+  bool m_connected;  //!< Connection established
+  bool m_allowBroadcast;  //!< Allow send broadcast packets
 
-  std::queue<std::pair<Ptr<Packet>, Address> > m_deliveryQueue; //!< Queue for incoming packets
-  uint32_t m_rxAvailable;                   //!< Number of available bytes to be received
+  std::queue<std::pair<Ptr<Packet>, Address>> m_deliveryQueue;  //!< Queue for incoming packets
+  uint32_t m_rxAvailable;  //!< Number of available bytes to be received
 
   // Socket attributes
-  uint32_t m_rcvBufSize;    //!< Receive buffer size
-  uint8_t m_ipMulticastTtl; //!< Multicast TTL
+  uint32_t m_rcvBufSize;  //!< Receive buffer size
+  uint8_t m_ipMulticastTtl;  //!< Multicast TTL
   int32_t m_ipMulticastIf;  //!< Multicast Interface
-  bool m_ipMulticastLoop;   //!< Allow multicast loop
-  bool m_mtuDiscover;       //!< Allow MTU discovery
+  bool m_ipMulticastLoop;  //!< Allow multicast loop
+  bool m_mtuDiscover;  //!< Allow MTU discovery
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UDP_SOCKET_IMPL_H */

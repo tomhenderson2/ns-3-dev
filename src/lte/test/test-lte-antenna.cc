@@ -19,31 +19,26 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/string.h"
+#include "ns3/boolean.h"
 #include "ns3/double.h"
 #include "ns3/enum.h"
-#include "ns3/boolean.h"
-#include "ns3/test.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/lte-helper.h"
-
-#include "ns3/lte-ue-phy.h"
-#include "ns3/lte-ue-net-device.h"
-#include "ns3/lte-enb-phy.h"
-#include "ns3/lte-enb-net-device.h"
 #include "ns3/ff-mac-scheduler.h"
-
+#include "ns3/log.h"
+#include "ns3/lte-enb-net-device.h"
+#include "ns3/lte-enb-phy.h"
 #include "ns3/lte-global-pathloss-database.h"
-
+#include "ns3/lte-helper.h"
+#include "ns3/lte-ue-net-device.h"
+#include "ns3/lte-ue-phy.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
 #include <ns3/lte-chunk-processor.h>
-
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("LteAntennaTest");
-
 
 /**
  * \ingroup lte-test
@@ -65,7 +60,8 @@ public:
    * \param y position of UE
    * \returns the name string
    */
-  static std::string BuildNameString (double orientationDegrees, double beamwidthDegrees, double x, double y);
+  static std::string
+  BuildNameString (double orientationDegrees, double beamwidthDegrees, double x, double y);
   /**
    * Constructor
    *
@@ -75,47 +71,47 @@ public:
    * \param y position of UE
    * \param antennaGainDb the antenna gain in dB
    */
-  LteEnbAntennaTestCase (double orientationDegrees, double beamwidthDegrees, double x, double y, double antennaGainDb);
+  LteEnbAntennaTestCase (
+      double orientationDegrees, double beamwidthDegrees, double x, double y, double antennaGainDb);
   LteEnbAntennaTestCase ();
   virtual ~LteEnbAntennaTestCase ();
 
 private:
   virtual void DoRun (void);
 
-  double m_orientationDegrees; ///< antenna orientation in degrees
-  double m_beamwidthDegrees; ///< antenna beamwidth in degrees
-  double m_x; ///< x position of the UE
-  double m_y; ///< y position of the UE
-  double m_antennaGainDb; ///< antenna gain in dB
+  double m_orientationDegrees;  ///< antenna orientation in degrees
+  double m_beamwidthDegrees;  ///< antenna beamwidth in degrees
+  double m_x;  ///< x position of the UE
+  double m_y;  ///< y position of the UE
+  double m_antennaGainDb;  ///< antenna gain in dB
 };
 
-
-
-
-std::string LteEnbAntennaTestCase::BuildNameString (double orientationDegrees, double beamwidthDegrees, double x, double y)
+std::string
+LteEnbAntennaTestCase::BuildNameString (double orientationDegrees,
+                                        double beamwidthDegrees,
+                                        double x,
+                                        double y)
 {
   std::ostringstream oss;
-  oss <<  "o=" << orientationDegrees
-      << ", bw=" << beamwidthDegrees
-      << ", x=" << x
-      << ", y=" << y;
+  oss << "o=" << orientationDegrees << ", bw=" << beamwidthDegrees << ", x=" << x << ", y=" << y;
   return oss.str ();
 }
 
-
-LteEnbAntennaTestCase::LteEnbAntennaTestCase (double orientationDegrees, double beamwidthDegrees, double x, double y, double antennaGainDb)
-  : TestCase (BuildNameString (orientationDegrees, beamwidthDegrees, x, y)),
-    m_orientationDegrees (orientationDegrees),
-    m_beamwidthDegrees (beamwidthDegrees),
-    m_x (x),
-    m_y (y),
-    m_antennaGainDb (antennaGainDb)
+LteEnbAntennaTestCase::LteEnbAntennaTestCase (
+    double orientationDegrees, double beamwidthDegrees, double x, double y, double antennaGainDb)
+    : TestCase (BuildNameString (orientationDegrees, beamwidthDegrees, x, y)),
+      m_orientationDegrees (orientationDegrees),
+      m_beamwidthDegrees (beamwidthDegrees),
+      m_x (x),
+      m_y (y),
+      m_antennaGainDb (antennaGainDb)
 {
   NS_LOG_FUNCTION (this);
 }
 
 LteEnbAntennaTestCase::~LteEnbAntennaTestCase ()
-{}
+{
+}
 
 void
 LteEnbAntennaTestCase::DoRun (void)
@@ -125,13 +121,14 @@ LteEnbAntennaTestCase::DoRun (void)
   Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled", BooleanValue (false));
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (true));
 
-  //Disable Uplink Power Control
+  // Disable Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (false));
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
 
   // use 0dB Pathloss, since we are testing only the antenna gain
-  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::ConstantSpectrumPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel",
+                           StringValue ("ns3::ConstantSpectrumPropagationLossModel"));
   lteHelper->SetPathlossModelAttribute ("Loss", DoubleValue (0.0));
 
   // Create Nodes: eNodeB and UE
@@ -139,7 +136,7 @@ LteEnbAntennaTestCase::DoRun (void)
   NodeContainer ueNodes;
   enbNodes.Create (1);
   ueNodes.Create (1);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes );
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes);
 
   // Install Mobility Model
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
@@ -183,32 +180,34 @@ LteEnbAntennaTestCase::DoRun (void)
   testDlSinr->AddCallback (MakeCallback (&LteSpectrumValueCatcher::ReportValue, &dlSinrCatcher));
   uePhy->GetDownlinkSpectrumPhy ()->AddDataSinrChunkProcessor (testDlSinr);
 
-  Ptr<LtePhy> enbphy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetObject<LtePhy> ();
+  Ptr<LtePhy> enbphy
+      = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetObject<LtePhy> ();
   Ptr<LteChunkProcessor> testUlSinr = Create<LteChunkProcessor> ();
   LteSpectrumValueCatcher ulSinrCatcher;
   testUlSinr->AddCallback (MakeCallback (&LteSpectrumValueCatcher::ReportValue, &ulSinrCatcher));
   enbphy->GetUplinkSpectrumPhy ()->AddDataSinrChunkProcessor (testUlSinr);
 
-
   // keep track of all path loss values in two centralized objects
   DownlinkLteGlobalPathlossDatabase dlPathlossDb;
   UplinkLteGlobalPathlossDatabase ulPathlossDb;
-  // we rely on the fact that LteHelper creates the DL channel object first, then the UL channel object,
-  // hence the former will have index 0 and the latter 1
-  Config::Connect ("/ChannelList/0/PathLoss",
-                   MakeCallback (&DownlinkLteGlobalPathlossDatabase::UpdatePathloss, &dlPathlossDb));
+  // we rely on the fact that LteHelper creates the DL channel object first, then the UL channel
+  // object, hence the former will have index 0 and the latter 1
+  Config::Connect (
+      "/ChannelList/0/PathLoss",
+      MakeCallback (&DownlinkLteGlobalPathlossDatabase::UpdatePathloss, &dlPathlossDb));
   Config::Connect ("/ChannelList/1/PathLoss",
                    MakeCallback (&UplinkLteGlobalPathlossDatabase::UpdatePathloss, &ulPathlossDb));
 
   Simulator::Stop (Seconds (0.035));
   Simulator::Run ();
 
-  const double enbTxPowerDbm = 30; // default eNB TX power over whole bandwidth
-  const double ueTxPowerDbm  = 10; // default UE TX power over whole bandwidth
-  const double ktDbm = -174;    // reference LTE noise PSD
-  const double noisePowerDbm = ktDbm + 10 * std::log10 (25 * 180000); // corresponds to kT*bandwidth in linear units
-  const double ueNoiseFigureDb = 9.0; // default UE noise figure
-  const double enbNoiseFigureDb = 5.0; // default eNB noise figure
+  const double enbTxPowerDbm = 30;  // default eNB TX power over whole bandwidth
+  const double ueTxPowerDbm = 10;  // default UE TX power over whole bandwidth
+  const double ktDbm = -174;  // reference LTE noise PSD
+  const double noisePowerDbm
+      = ktDbm + 10 * std::log10 (25 * 180000);  // corresponds to kT*bandwidth in linear units
+  const double ueNoiseFigureDb = 9.0;  // default UE noise figure
+  const double enbNoiseFigureDb = 5.0;  // default eNB noise figure
   double tolerance = (m_antennaGainDb != 0) ? std::abs (m_antennaGainDb) * 0.001 : 0.001;
 
   // first test with SINR from LteChunkProcessor
@@ -222,9 +221,12 @@ LteEnbAntennaTestCase::DoRun (void)
           calculatedSinrDbDl = 10.0 * std::log10 (dlSinrCatcher.GetValue ()->operator[] (0));
         }
       // remember that propagation loss is 0dB
-      double calculatedAntennaGainDbDl = -(enbTxPowerDbm - calculatedSinrDbDl - noisePowerDbm - ueNoiseFigureDb);
-      NS_LOG_INFO ("expected " << m_antennaGainDb << " actual " << calculatedAntennaGainDbDl << " tol " << tolerance);
-      NS_TEST_ASSERT_MSG_EQ_TOL (calculatedAntennaGainDbDl, m_antennaGainDb, tolerance, "Wrong DL antenna gain!");
+      double calculatedAntennaGainDbDl
+          = -(enbTxPowerDbm - calculatedSinrDbDl - noisePowerDbm - ueNoiseFigureDb);
+      NS_LOG_INFO ("expected " << m_antennaGainDb << " actual " << calculatedAntennaGainDbDl
+                               << " tol " << tolerance);
+      NS_TEST_ASSERT_MSG_EQ_TOL (
+          calculatedAntennaGainDbDl, m_antennaGainDb, tolerance, "Wrong DL antenna gain!");
     }
   double expectedSinrUl = ueTxPowerDbm + m_antennaGainDb - noisePowerDbm + enbNoiseFigureDb;
   if (expectedSinrUl > 0)
@@ -234,10 +236,11 @@ LteEnbAntennaTestCase::DoRun (void)
         {
           calculatedSinrDbUl = 10.0 * std::log10 (ulSinrCatcher.GetValue ()->operator[] (0));
         }
-      double calculatedAntennaGainDbUl = -(ueTxPowerDbm - calculatedSinrDbUl - noisePowerDbm - enbNoiseFigureDb);
-      NS_TEST_ASSERT_MSG_EQ_TOL (calculatedAntennaGainDbUl, m_antennaGainDb, tolerance, "Wrong UL antenna gain!");
+      double calculatedAntennaGainDbUl
+          = -(ueTxPowerDbm - calculatedSinrDbUl - noisePowerDbm - enbNoiseFigureDb);
+      NS_TEST_ASSERT_MSG_EQ_TOL (
+          calculatedAntennaGainDbUl, m_antennaGainDb, tolerance, "Wrong UL antenna gain!");
     }
-
 
   // repeat the same tests with the LteGlobalPathlossDatabases
   double measuredLossDl = dlPathlossDb.GetPathloss (1, 1);
@@ -245,10 +248,8 @@ LteEnbAntennaTestCase::DoRun (void)
   double measuredLossUl = ulPathlossDb.GetPathloss (1, 1);
   NS_TEST_ASSERT_MSG_EQ_TOL (measuredLossUl, -m_antennaGainDb, tolerance, "Wrong UL loss!");
 
-
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup lte-test
@@ -262,41 +263,42 @@ public:
   LteAntennaTestSuite ();
 };
 
-
 LteAntennaTestSuite::LteAntennaTestSuite ()
-  : TestSuite ("lte-antenna", SYSTEM)
+    : TestSuite ("lte-antenna", SYSTEM)
 {
   NS_LOG_FUNCTION (this);
 
   //                                      orientation beamwidth     x            y         gain
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,     90.0,    1.0,          0.0,       0.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,     90.0,    1.0,          1.0,      -3.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,     90.0,    1.0,         -1.0,      -3.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,     90.0,   -1.0,         -1.0,   -36.396), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,     90.0,   -1.0,         -0.0,   -1414.6), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,     90.0,   -1.0,          1.0,   -36.396), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (      45.0,     90.0,    1.0,          1.0,       0.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (     -45.0,     90.0,    1.0,         -1.0,       0.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (      90.0,     90.0,    1.0,          1.0,      -3.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (     -90.0,     90.0,    1.0,         -1.0,      -3.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 90.0, 1.0, 0.0, 0.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 90.0, 1.0, 1.0, -3.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 90.0, 1.0, -1.0, -3.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 90.0, -1.0, -1.0, -36.396), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 90.0, -1.0, -0.0, -1414.6), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 90.0, -1.0, 1.0, -36.396), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (45.0, 90.0, 1.0, 1.0, 0.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-45.0, 90.0, 1.0, -1.0, 0.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (90.0, 90.0, 1.0, 1.0, -3.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-90.0, 90.0, 1.0, -1.0, -3.0), TestCase::QUICK);
 
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,    120.0,    1.0,          0.0,       0.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,    120.0,    0.5,  sin (M_PI / 3),      -3.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,    120.0,    0.5, -sin (M_PI / 3),      -3.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,    120.0,   -1.0,         -2.0,   -13.410), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (       0.0,    120.0,   -1.0,          1.0,   -20.034), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (      60.0,    120.0,    0.5,  sin (M_PI / 3),       0.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (     -60.0,    120.0,    0.5, -sin (M_PI / 3),       0.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (     -60.0,    120.0,    0.5, -sin (M_PI / 3),       0.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (    -120.0,    120.0,   -0.5, -sin (M_PI / 3),       0.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (    -120.0,    120.0,    0.5, -sin (M_PI / 3),      -3.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (    -120.0,    120.0,     -1,            0,      -3.0), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (    -120.0,    120.0,     -1,            2,   -15.578), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (    -120.0,    120.0,      1,            0,   -14.457), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (    -120.0,    120.0,      1,            2,   -73.154), TestCase::QUICK);
-  AddTestCase (new LteEnbAntennaTestCase (    -120.0,    120.0,      1,         -0.1,   -12.754), TestCase::QUICK);
-
-
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 120.0, 1.0, 0.0, 0.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 120.0, 0.5, sin (M_PI / 3), -3.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 120.0, 0.5, -sin (M_PI / 3), -3.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 120.0, -1.0, -2.0, -13.410), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (0.0, 120.0, -1.0, 1.0, -20.034), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (60.0, 120.0, 0.5, sin (M_PI / 3), 0.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-60.0, 120.0, 0.5, -sin (M_PI / 3), 0.0),
+               TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-60.0, 120.0, 0.5, -sin (M_PI / 3), 0.0),
+               TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-120.0, 120.0, -0.5, -sin (M_PI / 3), 0.0),
+               TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-120.0, 120.0, 0.5, -sin (M_PI / 3), -3.0),
+               TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-120.0, 120.0, -1, 0, -3.0), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-120.0, 120.0, -1, 2, -15.578), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-120.0, 120.0, 1, 0, -14.457), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-120.0, 120.0, 1, 2, -73.154), TestCase::QUICK);
+  AddTestCase (new LteEnbAntennaTestCase (-120.0, 120.0, 1, -0.1, -12.754), TestCase::QUICK);
 }
 
 static LteAntennaTestSuite lteAntennaTestSuite;

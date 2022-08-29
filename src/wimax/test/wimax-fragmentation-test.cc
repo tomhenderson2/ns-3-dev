@@ -18,15 +18,15 @@
  *         Giuseppe Piro <g.piro@poliba.it>
  *                       <peppe.piro@gmail.com>
  */
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/ptr.h"
-#include "ns3/packet.h"
-#include "ns3/simulator.h"
-#include "ns3/wimax-mac-header.h"
-#include "ns3/mac-messages.h"
 #include "ns3/cid.h"
+#include "ns3/log.h"
+#include "ns3/mac-messages.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
 #include "ns3/wimax-connection.h"
+#include "ns3/wimax-mac-header.h"
 
 using namespace ns3;
 
@@ -44,15 +44,16 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 Ns3WimaxFragmentationTestCase::Ns3WimaxFragmentationTestCase ()
-  : TestCase ("Test the packet fragmentation and defragmentation.")
-{}
+    : TestCase ("Test the packet fragmentation and defragmentation.")
+{
+}
 
 Ns3WimaxFragmentationTestCase::~Ns3WimaxFragmentationTestCase ()
-{}
+{
+}
 
 void
 Ns3WimaxFragmentationTestCase::DoRun (void)
@@ -63,8 +64,8 @@ Ns3WimaxFragmentationTestCase::DoRun (void)
   GenericMacHeader hdr;
 
   Cid cid;
-  WimaxConnection *connectionTx = new WimaxConnection (cid, Cid::TRANSPORT);
-  WimaxConnection *connectionRx = new WimaxConnection (cid, Cid::TRANSPORT);
+  WimaxConnection* connectionTx = new WimaxConnection (cid, Cid::TRANSPORT);
+  WimaxConnection* connectionRx = new WimaxConnection (cid, Cid::TRANSPORT);
 
   // A Packet of 1000 bytes has been created.
   // It will be fragmentated into 4 fragments and then defragmentated into fullPacket.
@@ -83,7 +84,8 @@ Ns3WimaxFragmentationTestCase::DoRun (void)
   for (int i = 0; i < 4; i++)
     {
       // dequeue a fragment
-      if (connectionTx->GetQueue ()->GetFirstPacketRequiredByte (packetType) > availableByteForFragment)
+      if (connectionTx->GetQueue ()->GetFirstPacketRequiredByte (packetType)
+          > availableByteForFragment)
         {
           fragment = connectionTx->Dequeue (packetType, availableByteForFragment);
         }
@@ -91,7 +93,7 @@ Ns3WimaxFragmentationTestCase::DoRun (void)
         {
           fragment = connectionTx->Dequeue (packetType);
         }
-// *** send packet -----> receive packet ----**
+      // *** send packet -----> receive packet ----**
 
       // check if receive packet is a fragment
       fragment->RemoveHeader (gnrcMacHdr);
@@ -108,7 +110,9 @@ Ns3WimaxFragmentationTestCase::DoRun (void)
 
       NS_TEST_EXPECT_MSG_EQ ((fc == 1 && i != 0), false, "The fragment in not the first one");
       NS_TEST_EXPECT_MSG_EQ ((fc == 2 && i != 3), false, "The fragment in not the latest one");
-      NS_TEST_EXPECT_MSG_EQ (((fc == 3 && i != 1) && (fc == 3 && i != 2)), false, "The fragment in not the middle one");
+      NS_TEST_EXPECT_MSG_EQ (((fc == 3 && i != 1) && (fc == 3 && i != 2)),
+                             false,
+                             "The fragment in not the middle one");
 
       if (fc != 2)
         {
@@ -124,8 +128,9 @@ Ns3WimaxFragmentationTestCase::DoRun (void)
           WimaxConnection::FragmentsQueue fragmentsQueue = connectionRx->GetFragmentsQueue ();
 
           // DEFRAGMENTATION
-          for (std::list<Ptr<const Packet> >::const_iterator iter = fragmentsQueue.begin ();
-               iter != fragmentsQueue.end (); ++iter)
+          for (std::list<Ptr<const Packet>>::const_iterator iter = fragmentsQueue.begin ();
+               iter != fragmentsQueue.end ();
+               ++iter)
             {
               // Create the whole Packet
               fullPacket->AddAtEnd (*iter);
@@ -153,9 +158,9 @@ public:
 };
 
 Ns3WimaxFragmentationTestSuite::Ns3WimaxFragmentationTestSuite ()
-  : TestSuite ("wimax-fragmentation", UNIT)
+    : TestSuite ("wimax-fragmentation", UNIT)
 {
   AddTestCase (new Ns3WimaxFragmentationTestCase, TestCase::QUICK);
 }
 
-static Ns3WimaxFragmentationTestSuite ns3WimaxFragmentationTestSuite; ///< the test suite
+static Ns3WimaxFragmentationTestSuite ns3WimaxFragmentationTestSuite;  ///< the test suite

@@ -28,7 +28,8 @@
  * ns3::RandomVariableStreamHelper declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Helper class for static methods involving RandomVariableStream
@@ -56,7 +57,8 @@ public:
    *
    * Usage would look (for node 3) like this:
    * \code
-   * std::string path ("/$ns3::NodeListPriv/NodeList/3/$ns3::Node/$ns3::RandomWaypointMobilityModel/Speed/$ns3::UniformRandomVariable");
+   * std::string path
+   * ("/$ns3::NodeListPriv/NodeList/3/$ns3::Node/$ns3::RandomWaypointMobilityModel/Speed/$ns3::UniformRandomVariable");
    * int64_t retVal = RandomVariableStreamHelper::AssignStreams (path, 0);
    * \endcode
    *
@@ -67,6 +69,6 @@ public:
   static int64_t AssignStreams (std::string path, int64_t stream);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* RANDOM_VARIABLE_STREAM_HELPER_H */

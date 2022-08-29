@@ -22,7 +22,8 @@
 
 #include "ns3/tcp-option.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup tcp
@@ -42,13 +43,12 @@ public:
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
 
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
   virtual uint8_t GetKind (void) const;
   virtual uint32_t GetSerializedSize (void) const;
-
 };
 
 /**
@@ -67,7 +67,7 @@ public:
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
 
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
@@ -91,7 +91,7 @@ public:
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
 
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
@@ -110,9 +110,9 @@ public:
   void SetMSS (uint16_t mss);
 
 protected:
-  uint16_t m_mss; //!< maximum segment size
+  uint16_t m_mss;  //!< maximum segment size
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // TCPOPTIONRFC793_H
+#endif  // TCPOPTIONRFC793_H

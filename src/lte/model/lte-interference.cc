@@ -18,22 +18,22 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #include "lte-interference.h"
+
 #include "lte-chunk-processor.h"
 
-#include <ns3/simulator.h>
 #include <ns3/log.h>
+#include <ns3/simulator.h>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteInterference");
 
 LteInterference::LteInterference ()
-  : m_receiving (false),
-    m_lastSignalId (0),
-    m_lastSignalIdBeforeReset (0)
+    : m_receiving (false),
+      m_lastSignalId (0),
+      m_lastSignalIdBeforeReset (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -56,17 +56,12 @@ LteInterference::DoDispose ()
   Object::DoDispose ();
 }
 
-
 TypeId
 LteInterference::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteInterference")
-    .SetParent<Object> ()
-    .SetGroupName ("Lte")
-  ;
+  static TypeId tid = TypeId ("ns3::LteInterference").SetParent<Object> ().SetGroupName ("Lte");
   return tid;
 }
-
 
 void
 LteInterference::StartRx (Ptr<const SpectrumValue> rxPsd)
@@ -78,15 +73,23 @@ LteInterference::StartRx (Ptr<const SpectrumValue> rxPsd)
       m_rxSignal = rxPsd->Copy ();
       m_lastChangeTime = Now ();
       m_receiving = true;
-      for (std::list<Ptr<LteChunkProcessor> >::const_iterator it = m_rsPowerChunkProcessorList.begin (); it != m_rsPowerChunkProcessorList.end (); ++it)
+      for (std::list<Ptr<LteChunkProcessor>>::const_iterator it
+           = m_rsPowerChunkProcessorList.begin ();
+           it != m_rsPowerChunkProcessorList.end ();
+           ++it)
         {
           (*it)->Start ();
         }
-      for (std::list<Ptr<LteChunkProcessor> >::const_iterator it = m_interfChunkProcessorList.begin (); it != m_interfChunkProcessorList.end (); ++it)
+      for (std::list<Ptr<LteChunkProcessor>>::const_iterator it
+           = m_interfChunkProcessorList.begin ();
+           it != m_interfChunkProcessorList.end ();
+           ++it)
         {
           (*it)->Start ();
         }
-      for (std::list<Ptr<LteChunkProcessor> >::const_iterator it = m_sinrChunkProcessorList.begin (); it != m_sinrChunkProcessorList.end (); ++it)
+      for (std::list<Ptr<LteChunkProcessor>>::const_iterator it = m_sinrChunkProcessorList.begin ();
+           it != m_sinrChunkProcessorList.end ();
+           ++it)
         {
           (*it)->Start ();
         }
@@ -102,7 +105,6 @@ LteInterference::StartRx (Ptr<const SpectrumValue> rxPsd)
     }
 }
 
-
 void
 LteInterference::EndRx ()
 {
@@ -115,21 +117,28 @@ LteInterference::EndRx ()
     {
       ConditionallyEvaluateChunk ();
       m_receiving = false;
-      for (std::list<Ptr<LteChunkProcessor> >::const_iterator it = m_rsPowerChunkProcessorList.begin (); it != m_rsPowerChunkProcessorList.end (); ++it)
+      for (std::list<Ptr<LteChunkProcessor>>::const_iterator it
+           = m_rsPowerChunkProcessorList.begin ();
+           it != m_rsPowerChunkProcessorList.end ();
+           ++it)
         {
           (*it)->End ();
         }
-      for (std::list<Ptr<LteChunkProcessor> >::const_iterator it = m_interfChunkProcessorList.begin (); it != m_interfChunkProcessorList.end (); ++it)
+      for (std::list<Ptr<LteChunkProcessor>>::const_iterator it
+           = m_interfChunkProcessorList.begin ();
+           it != m_interfChunkProcessorList.end ();
+           ++it)
         {
           (*it)->End ();
         }
-      for (std::list<Ptr<LteChunkProcessor> >::const_iterator it = m_sinrChunkProcessorList.begin (); it != m_sinrChunkProcessorList.end (); ++it)
+      for (std::list<Ptr<LteChunkProcessor>>::const_iterator it = m_sinrChunkProcessorList.begin ();
+           it != m_sinrChunkProcessorList.end ();
+           ++it)
         {
           (*it)->End ();
         }
     }
 }
-
 
 void
 LteInterference::AddSignal (Ptr<const SpectrumValue> spd, const Time duration)
@@ -148,7 +157,6 @@ LteInterference::AddSignal (Ptr<const SpectrumValue> spd, const Time duration)
     }
   Simulator::Schedule (duration, &LteInterference::DoSubtractSignal, this, spd, signalId);
 }
-
 
 void
 LteInterference::DoAddSignal (Ptr<const SpectrumValue> spd)
@@ -174,7 +182,6 @@ LteInterference::DoSubtractSignal (Ptr<const SpectrumValue> spd, uint32_t signal
     }
 }
 
-
 void
 LteInterference::ConditionallyEvaluateChunk ()
 {
@@ -183,24 +190,33 @@ LteInterference::ConditionallyEvaluateChunk ()
     {
       NS_LOG_DEBUG (this << " Receiving");
     }
-  NS_LOG_DEBUG (this << " now "  << Now () << " last " << m_lastChangeTime);
+  NS_LOG_DEBUG (this << " now " << Now () << " last " << m_lastChangeTime);
   if (m_receiving && (Now () > m_lastChangeTime))
     {
-      NS_LOG_LOGIC (this << " signal = " << *m_rxSignal << " allSignals = " << *m_allSignals << " noise = " << *m_noise);
+      NS_LOG_LOGIC (this << " signal = " << *m_rxSignal << " allSignals = " << *m_allSignals
+                         << " noise = " << *m_noise);
 
-      SpectrumValue interf =  (*m_allSignals) - (*m_rxSignal) + (*m_noise);
+      SpectrumValue interf = (*m_allSignals) - (*m_rxSignal) + (*m_noise);
 
       SpectrumValue sinr = (*m_rxSignal) / interf;
       Time duration = Now () - m_lastChangeTime;
-      for (std::list<Ptr<LteChunkProcessor> >::const_iterator it = m_sinrChunkProcessorList.begin (); it != m_sinrChunkProcessorList.end (); ++it)
+      for (std::list<Ptr<LteChunkProcessor>>::const_iterator it = m_sinrChunkProcessorList.begin ();
+           it != m_sinrChunkProcessorList.end ();
+           ++it)
         {
           (*it)->EvaluateChunk (sinr, duration);
         }
-      for (std::list<Ptr<LteChunkProcessor> >::const_iterator it = m_interfChunkProcessorList.begin (); it != m_interfChunkProcessorList.end (); ++it)
+      for (std::list<Ptr<LteChunkProcessor>>::const_iterator it
+           = m_interfChunkProcessorList.begin ();
+           it != m_interfChunkProcessorList.end ();
+           ++it)
         {
           (*it)->EvaluateChunk (interf, duration);
         }
-      for (std::list<Ptr<LteChunkProcessor> >::const_iterator it = m_rsPowerChunkProcessorList.begin (); it != m_rsPowerChunkProcessorList.end (); ++it)
+      for (std::list<Ptr<LteChunkProcessor>>::const_iterator it
+           = m_rsPowerChunkProcessorList.begin ();
+           it != m_rsPowerChunkProcessorList.end ();
+           ++it)
         {
           (*it)->EvaluateChunk (*m_rxSignal, duration);
         }
@@ -248,9 +264,4 @@ LteInterference::AddInterferenceChunkProcessor (Ptr<LteChunkProcessor> p)
   m_interfChunkProcessorList.push_back (p);
 }
 
-
-
-
-} // namespace ns3
-
-
+}  // namespace ns3

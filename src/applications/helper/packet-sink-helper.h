@@ -20,12 +20,13 @@
 #ifndef PACKET_SINK_HELPER_H
 #define PACKET_SINK_HELPER_H
 
-#include "ns3/object-factory.h"
+#include "ns3/application-container.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/node-container.h"
-#include "ns3/application-container.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup packetsink
@@ -53,7 +54,7 @@ public:
    * \param name the name of the application attribute to set
    * \param value the value of the application attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue &value);
+  void SetAttribute (std::string name, const AttributeValue& value);
 
   /**
    * Install an ns3::PacketSinkApplication on each node of the input container
@@ -92,9 +93,9 @@ private:
    * \returns Ptr to the application installed.
    */
   Ptr<Application> InstallPriv (Ptr<Node> node) const;
-  ObjectFactory m_factory; //!< Object factory.
+  ObjectFactory m_factory;  //!< Object factory.
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PACKET_SINK_HELPER_H */

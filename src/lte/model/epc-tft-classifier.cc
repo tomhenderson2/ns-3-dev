@@ -24,21 +24,24 @@
  */
 
 #include "epc-tft-classifier.h"
+
 #include "epc-tft.h"
+
+#include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/icmpv6-l4-protocol.h"
+#include "ns3/ipv4-header.h"
+#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv6-header.h"
+#include "ns3/ipv6-l3-protocol.h"
 #include "ns3/log.h"
 #include "ns3/packet.h"
-#include "ns3/ipv4-header.h"
-#include "ns3/ipv6-header.h"
-#include "ns3/udp-header.h"
 #include "ns3/tcp-header.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/icmpv4-l4-protocol.h"
-#include "ns3/udp-l4-protocol.h"
 #include "ns3/tcp-l4-protocol.h"
-#include "ns3/ipv6-l3-protocol.h"
-#include "ns3/icmpv6-l4-protocol.h"
+#include "ns3/udp-header.h"
+#include "ns3/udp-l4-protocol.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EpcTftClassifier");
 
@@ -88,18 +91,19 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
       Ipv4Header ipv4Header;
       pCopy->RemoveHeader (ipv4Header);
 
-      if (direction ==  EpcTft::UPLINK)
+      if (direction == EpcTft::UPLINK)
         {
           localAddressIpv4 = ipv4Header.GetSource ();
           remoteAddressIpv4 = ipv4Header.GetDestination ();
         }
       else
         {
-          NS_ASSERT (direction ==  EpcTft::DOWNLINK);
+          NS_ASSERT (direction == EpcTft::DOWNLINK);
           remoteAddressIpv4 = ipv4Header.GetSource ();
           localAddressIpv4 = ipv4Header.GetDestination ();
         }
-      NS_LOG_INFO ("local address: " << localAddressIpv4 << " remote address: " << remoteAddressIpv4);
+      NS_LOG_INFO ("local address: " << localAddressIpv4
+                                     << " remote address: " << remoteAddressIpv4);
 
       uint16_t payloadSize = ipv4Header.GetPayloadSize ();
       uint16_t fragmentOffset = ipv4Header.GetFragmentOffset ();
@@ -121,7 +125,7 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
             {
               UdpHeader udpHeader;
               pCopy->RemoveHeader (udpHeader);
-              if (direction ==  EpcTft::UPLINK)
+              if (direction == EpcTft::UPLINK)
                 {
                   localPort = udpHeader.GetSourcePort ();
                   remotePort = udpHeader.GetDestinationPort ();
@@ -133,11 +137,11 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
                 }
               if (!isLastFragment)
                 {
-                  std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey =
-                    std::make_tuple (ipv4Header.GetSource ().Get (),
-                                     ipv4Header.GetDestination ().Get (),
-                                     protocol,
-                                     ipv4Header.GetIdentification ());
+                  std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey
+                      = std::make_tuple (ipv4Header.GetSource ().Get (),
+                                         ipv4Header.GetDestination ().Get (),
+                                         protocol,
+                                         ipv4Header.GetIdentification ());
 
                   m_classifiedIpv4Fragments[fragmentKey] = std::make_pair (localPort, remotePort);
                 }
@@ -146,7 +150,7 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
             {
               TcpHeader tcpHeader;
               pCopy->RemoveHeader (tcpHeader);
-              if (direction ==  EpcTft::UPLINK)
+              if (direction == EpcTft::UPLINK)
                 {
                   localPort = tcpHeader.GetSourcePort ();
                   remotePort = tcpHeader.GetDestinationPort ();
@@ -159,11 +163,11 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
 
               if (!isLastFragment)
                 {
-                  std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey =
-                    std::make_tuple (ipv4Header.GetSource ().Get (),
-                                     ipv4Header.GetDestination ().Get (),
-                                     protocol,
-                                     ipv4Header.GetIdentification ());
+                  std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey
+                      = std::make_tuple (ipv4Header.GetSource ().Get (),
+                                         ipv4Header.GetDestination ().Get (),
+                                         protocol,
+                                         ipv4Header.GetIdentification ());
 
                   m_classifiedIpv4Fragments[fragmentKey] = std::make_pair (localPort, remotePort);
                 }
@@ -177,15 +181,15 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
         {
           // Not first fragment, so port info is not available but
           // port info should already be known (if there is not fragment reordering)
-          std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey =
-            std::make_tuple (ipv4Header.GetSource ().Get (),
-                             ipv4Header.GetDestination ().Get (),
-                             protocol,
-                             ipv4Header.GetIdentification ());
+          std::tuple<uint32_t, uint32_t, uint8_t, uint16_t> fragmentKey
+              = std::make_tuple (ipv4Header.GetSource ().Get (),
+                                 ipv4Header.GetDestination ().Get (),
+                                 protocol,
+                                 ipv4Header.GetIdentification ());
 
-          std::map< std::tuple<uint32_t, uint32_t, uint8_t, uint16_t>,
-                    std::pair<uint32_t, uint32_t> >::iterator it =
-            m_classifiedIpv4Fragments.find (fragmentKey);
+          std::map<std::tuple<uint32_t, uint32_t, uint8_t, uint16_t>,
+                   std::pair<uint32_t, uint32_t>>::iterator it
+              = m_classifiedIpv4Fragments.find (fragmentKey);
 
           if (it != m_classifiedIpv4Fragments.end ())
             {
@@ -204,18 +208,19 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
       Ipv6Header ipv6Header;
       pCopy->RemoveHeader (ipv6Header);
 
-      if (direction ==  EpcTft::UPLINK)
+      if (direction == EpcTft::UPLINK)
         {
           localAddressIpv6 = ipv6Header.GetSource ();
           remoteAddressIpv6 = ipv6Header.GetDestination ();
         }
       else
         {
-          NS_ASSERT (direction ==  EpcTft::DOWNLINK);
+          NS_ASSERT (direction == EpcTft::DOWNLINK);
           remoteAddressIpv6 = ipv6Header.GetSource ();
           localAddressIpv6 = ipv6Header.GetDestination ();
         }
-      NS_LOG_INFO ("local address: " << localAddressIpv6 << " remote address: " << remoteAddressIpv6);
+      NS_LOG_INFO ("local address: " << localAddressIpv6
+                                     << " remote address: " << remoteAddressIpv6);
 
       protocol = ipv6Header.GetNextHeader ();
       tos = ipv6Header.GetTrafficClass ();
@@ -225,7 +230,7 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
           UdpHeader udpHeader;
           pCopy->RemoveHeader (udpHeader);
 
-          if (direction ==  EpcTft::UPLINK)
+          if (direction == EpcTft::UPLINK)
             {
               localPort = udpHeader.GetSourcePort ();
               remotePort = udpHeader.GetDestinationPort ();
@@ -240,7 +245,7 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
         {
           TcpHeader tcpHeader;
           pCopy->RemoveHeader (tcpHeader);
-          if (direction ==  EpcTft::UPLINK)
+          if (direction == EpcTft::UPLINK)
             {
               localPort = tcpHeader.GetSourcePort ();
               remotePort = tcpHeader.GetDestinationPort ();
@@ -257,58 +262,57 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
       NS_ABORT_MSG ("EpcTftClassifier::Classify - Unknown IP type...");
     }
 
-
   if (protocolNumber == Ipv4L3Protocol::PROT_NUMBER)
     {
       NS_LOG_INFO ("Classifying packet:"
-                   << " localAddr="  << localAddressIpv4
-                   << " remoteAddr=" << remoteAddressIpv4
-                   << " localPort="  << localPort
-                   << " remotePort=" << remotePort
-                   << " tos=0x" << (uint16_t) tos );
+                   << " localAddr=" << localAddressIpv4 << " remoteAddr=" << remoteAddressIpv4
+                   << " localPort=" << localPort << " remotePort=" << remotePort << " tos=0x"
+                   << (uint16_t)tos);
 
       // now it is possible to classify the packet!
       // we use a reverse iterator since filter priority is not implemented properly.
-      // This way, since the default bearer is expected to be added first, it will be evaluated last.
-      std::map <uint32_t, Ptr<EpcTft> >::const_reverse_iterator it;
+      // This way, since the default bearer is expected to be added first, it will be evaluated
+      // last.
+      std::map<uint32_t, Ptr<EpcTft>>::const_reverse_iterator it;
       NS_LOG_LOGIC ("TFT MAP size: " << m_tftMap.size ());
 
       for (it = m_tftMap.rbegin (); it != m_tftMap.rend (); ++it)
         {
-          NS_LOG_LOGIC ("TFT id: " << it->first );
+          NS_LOG_LOGIC ("TFT id: " << it->first);
           NS_LOG_LOGIC (" Ptr<EpcTft>: " << it->second);
           Ptr<EpcTft> tft = it->second;
-          if (tft->Matches (direction, remoteAddressIpv4, localAddressIpv4, remotePort, localPort, tos))
+          if (tft->Matches (
+                  direction, remoteAddressIpv4, localAddressIpv4, remotePort, localPort, tos))
             {
               NS_LOG_LOGIC ("matches with TFT ID = " << it->first);
-              return it->first; // the id of the matching TFT
+              return it->first;  // the id of the matching TFT
             }
         }
     }
   else if (protocolNumber == Ipv6L3Protocol::PROT_NUMBER)
     {
       NS_LOG_INFO ("Classifying packet:"
-                   << " localAddr="  << localAddressIpv6
-                   << " remoteAddr=" << remoteAddressIpv6
-                   << " localPort="  << localPort
-                   << " remotePort=" << remotePort
-                   << " tos=0x" << (uint16_t) tos );
+                   << " localAddr=" << localAddressIpv6 << " remoteAddr=" << remoteAddressIpv6
+                   << " localPort=" << localPort << " remotePort=" << remotePort << " tos=0x"
+                   << (uint16_t)tos);
 
       // now it is possible to classify the packet!
       // we use a reverse iterator since filter priority is not implemented properly.
-      // This way, since the default bearer is expected to be added first, it will be evaluated last.
-      std::map <uint32_t, Ptr<EpcTft> >::const_reverse_iterator it;
+      // This way, since the default bearer is expected to be added first, it will be evaluated
+      // last.
+      std::map<uint32_t, Ptr<EpcTft>>::const_reverse_iterator it;
       NS_LOG_LOGIC ("TFT MAP size: " << m_tftMap.size ());
 
       for (it = m_tftMap.rbegin (); it != m_tftMap.rend (); ++it)
         {
-          NS_LOG_LOGIC ("TFT id: " << it->first );
+          NS_LOG_LOGIC ("TFT id: " << it->first);
           NS_LOG_LOGIC (" Ptr<EpcTft>: " << it->second);
           Ptr<EpcTft> tft = it->second;
-          if (tft->Matches (direction, remoteAddressIpv6, localAddressIpv6, remotePort, localPort, tos))
+          if (tft->Matches (
+                  direction, remoteAddressIpv6, localAddressIpv6, remotePort, localPort, tos))
             {
               NS_LOG_LOGIC ("matches with TFT ID = " << it->first);
-              return it->first; // the id of the matching TFT
+              return it->first;  // the id of the matching TFT
             }
         }
     }
@@ -316,5 +320,4 @@ EpcTftClassifier::Classify (Ptr<Packet> p, EpcTft::Direction direction, uint16_t
   return 0;  // no match
 }
 
-
-} // namespace ns3
+}  // namespace ns3

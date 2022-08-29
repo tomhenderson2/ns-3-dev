@@ -32,33 +32,34 @@
 #ifndef DSR_OPTION_H
 #define DSR_OPTION_H
 
-#include <map>
-#include <list>
-
-#include "ns3/buffer.h"
-#include "ns3/packet.h"
-#include "ns3/callback.h"
-#include "ns3/ptr.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/ipv4.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/object.h"
-#include "ns3/node.h"
-#include "ns3/ipv4-interface.h"
-#include "ns3/ipv4-header.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/traced-callback.h"
-#include "ns3/output-stream-wrapper.h"
-#include "ns3/timer.h"
-
-#include "dsr-rsendbuff.h"
+#include "dsr-gratuitous-reply-table.h"
 #include "dsr-maintain-buff.h"
 #include "dsr-option-header.h"
 #include "dsr-rcache.h"
 #include "dsr-routing.h"
-#include "dsr-gratuitous-reply-table.h"
+#include "dsr-rsendbuff.h"
 
-namespace ns3 {
+#include "ns3/buffer.h"
+#include "ns3/callback.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4-header.h"
+#include "ns3/ipv4-interface.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/ipv4.h"
+#include "ns3/node.h"
+#include "ns3/object.h"
+#include "ns3/output-stream-wrapper.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+#include "ns3/timer.h"
+#include "ns3/traced-callback.h"
+#include "ns3/udp-l4-protocol.h"
+
+#include <list>
+#include <map>
+
+namespace ns3
+{
 
 class Packet;
 class NetDevice;
@@ -69,7 +70,8 @@ class Ipv4Route;
 class Ipv4;
 class Time;
 
-namespace dsr {
+namespace dsr
+{
 
 class DsrOptions : public Object
 {
@@ -88,9 +90,9 @@ public:
    */
   virtual ~DsrOptions ();
   /**
-    * \brief Get the option number.
-    * \return option number
-    */
+   * \brief Get the option number.
+   * \return option number
+   */
   virtual uint8_t GetOptionNumber () const = 0;
   /**
    * \brief Set the node.
@@ -110,7 +112,9 @@ public:
    * \param nodeList List of IPv4 addresses
    * \return true if contain ip address
    */
-  bool ContainAddressAfter (Ipv4Address ipv4Address, Ipv4Address destAddress, std::vector<Ipv4Address> &nodeList);
+  bool ContainAddressAfter (Ipv4Address ipv4Address,
+                            Ipv4Address destAddress,
+                            std::vector<Ipv4Address>& nodeList);
   /**
    * \brief Cut the route from ipv4Address to the end of the route vector
    *
@@ -118,7 +122,7 @@ public:
    * \param nodeList List of IPv4 addresses
    * \return the vector after the route cut
    */
-  std::vector<Ipv4Address> CutRoute (Ipv4Address ipv4Address, std::vector<Ipv4Address> &nodeList);
+  std::vector<Ipv4Address> CutRoute (Ipv4Address ipv4Address, std::vector<Ipv4Address>& nodeList);
   /**
    * \brief Set the route to use for data packets,
    *        used by the option headers when sending data/control packets
@@ -134,7 +138,7 @@ public:
    * \param vec List of IPv4 addresses
    * \return true if successfully reversed
    */
-  bool ReverseRoutes  (std::vector<Ipv4Address>& vec);
+  bool ReverseRoutes (std::vector<Ipv4Address>& vec);
   /**
    * \brief Search for the next hop in the route
    *
@@ -158,7 +162,7 @@ public:
    * \param vec List of IPv4 addresses
    * \return the previous next two hop address if found
    */
-  Ipv4Address ReverseSearchNextTwoHop  (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
+  Ipv4Address ReverseSearchNextTwoHop (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec);
   /**
    * \brief Print out the elements in the route vector
    * \param vec The route vector to print.
@@ -193,7 +197,10 @@ public:
    * \param source address
    * \param destination address
    */
-  void ScheduleReply (Ptr<Packet> &packet, std::vector<Ipv4Address> &nodeList, Ipv4Address &source, Ipv4Address &destination);
+  void ScheduleReply (Ptr<Packet>& packet,
+                      std::vector<Ipv4Address>& nodeList,
+                      Ipv4Address& source,
+                      Ipv4Address& destination);
   /**
    * \brief Get the node id with Ipv4Address
    *
@@ -222,13 +229,21 @@ public:
    * \param promiscSource IPv4 address
    * \return the processed size
    */
-  virtual uint8_t Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource) = 0;
+  virtual uint8_t Process (Ptr<Packet> packet,
+                           Ptr<Packet> dsrP,
+                           Ipv4Address ipv4Address,
+                           Ipv4Address source,
+                           const Ipv4Header& ipv4Header,
+                           uint8_t protocol,
+                           bool& isPromisc,
+                           Ipv4Address promiscSource)
+      = 0;
 
 protected:
   /**
    * \brief Drop trace callback.
    */
-  TracedCallback<Ptr<const Packet> > m_dropTrace;
+  TracedCallback<Ptr<const Packet>> m_dropTrace;
   /**
    * \brief The broadcast IP address.
    */
@@ -264,10 +279,10 @@ protected:
   /**
    * The receive trace back, only triggered when final destination receive data packet
    */
-  TracedCallback <const DsrOptionSRHeader &> m_rxPacketTrace;
+  TracedCallback<const DsrOptionSRHeader&> m_rxPacketTrace;
 
 private:
-  Ptr<Node> m_node; ///< the node
+  Ptr<Node> m_node;  ///< the node
 };
 
 /**
@@ -292,7 +307,14 @@ public:
   virtual ~DsrOptionPad1 ();
 
   virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource);
+  virtual uint8_t Process (Ptr<Packet> packet,
+                           Ptr<Packet> dsrP,
+                           Ipv4Address ipv4Address,
+                           Ipv4Address source,
+                           const Ipv4Header& ipv4Header,
+                           uint8_t protocol,
+                           bool& isPromisc,
+                           Ipv4Address promiscSource);
 };
 
 /**
@@ -317,7 +339,14 @@ public:
   virtual ~DsrOptionPadn ();
 
   virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource);
+  virtual uint8_t Process (Ptr<Packet> packet,
+                           Ptr<Packet> dsrP,
+                           Ipv4Address ipv4Address,
+                           Ipv4Address source,
+                           const Ipv4Header& ipv4Header,
+                           uint8_t protocol,
+                           bool& isPromisc,
+                           Ipv4Address promiscSource);
 };
 
 /**
@@ -352,7 +381,14 @@ public:
   virtual ~DsrOptionRreq ();
 
   virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource);
+  virtual uint8_t Process (Ptr<Packet> packet,
+                           Ptr<Packet> dsrP,
+                           Ipv4Address ipv4Address,
+                           Ipv4Address source,
+                           const Ipv4Header& ipv4Header,
+                           uint8_t protocol,
+                           bool& isPromisc,
+                           Ipv4Address promiscSource);
 
 private:
   /**
@@ -392,7 +428,14 @@ public:
   virtual ~DsrOptionRrep ();
 
   virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource);
+  virtual uint8_t Process (Ptr<Packet> packet,
+                           Ptr<Packet> dsrP,
+                           Ipv4Address ipv4Address,
+                           Ipv4Address source,
+                           const Ipv4Header& ipv4Header,
+                           uint8_t protocol,
+                           bool& isPromisc,
+                           Ipv4Address promiscSource);
 
 private:
   /**
@@ -432,7 +475,14 @@ public:
   virtual ~DsrOptionSR ();
 
   virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource);
+  virtual uint8_t Process (Ptr<Packet> packet,
+                           Ptr<Packet> dsrP,
+                           Ipv4Address ipv4Address,
+                           Ipv4Address source,
+                           const Ipv4Header& ipv4Header,
+                           uint8_t protocol,
+                           bool& isPromisc,
+                           Ipv4Address promiscSource);
 
 private:
   /**
@@ -468,7 +518,14 @@ public:
   virtual ~DsrOptionRerr ();
 
   virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource);
+  virtual uint8_t Process (Ptr<Packet> packet,
+                           Ptr<Packet> dsrP,
+                           Ipv4Address ipv4Address,
+                           Ipv4Address source,
+                           const Ipv4Header& ipv4Header,
+                           uint8_t protocol,
+                           bool& isPromisc,
+                           Ipv4Address promiscSource);
   /**
    * \brief Do Send error message
    *
@@ -479,7 +536,11 @@ public:
    * \param protocol the protocol number of the up layer
    * \return the processed size
    */
-  uint8_t DoSendError (Ptr<Packet> p, DsrOptionRerrUnreachHeader &rerr, uint32_t rerrSize, Ipv4Address ipv4Address, uint8_t protocol);
+  uint8_t DoSendError (Ptr<Packet> p,
+                       DsrOptionRerrUnreachHeader& rerr,
+                       uint32_t rerrSize,
+                       Ipv4Address ipv4Address,
+                       uint8_t protocol);
 
 private:
   /**
@@ -519,7 +580,14 @@ public:
   virtual ~DsrOptionAckReq ();
 
   virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource);
+  virtual uint8_t Process (Ptr<Packet> packet,
+                           Ptr<Packet> dsrP,
+                           Ipv4Address ipv4Address,
+                           Ipv4Address source,
+                           const Ipv4Header& ipv4Header,
+                           uint8_t protocol,
+                           bool& isPromisc,
+                           Ipv4Address promiscSource);
 
 private:
   /**
@@ -559,7 +627,14 @@ public:
   virtual ~DsrOptionAck ();
 
   virtual uint8_t GetOptionNumber () const;
-  virtual uint8_t Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource);
+  virtual uint8_t Process (Ptr<Packet> packet,
+                           Ptr<Packet> dsrP,
+                           Ipv4Address ipv4Address,
+                           Ipv4Address source,
+                           const Ipv4Header& ipv4Header,
+                           uint8_t protocol,
+                           bool& isPromisc,
+                           Ipv4Address promiscSource);
 
 private:
   /**
@@ -571,7 +646,7 @@ private:
    */
   Ptr<Ipv4> m_ipv4;
 };
-} // namespace dsr
-} // Namespace ns3
+}  // namespace dsr
+}  // Namespace ns3
 
 #endif

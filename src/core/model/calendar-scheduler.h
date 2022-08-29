@@ -23,8 +23,9 @@
 #define CALENDAR_SCHEDULER_H
 
 #include "scheduler.h"
-#include <stdint.h>
+
 #include <list>
+#include <stdint.h>
 
 /**
  * \file
@@ -32,7 +33,8 @@
  * ns3::CalendarScheduler class declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class EventImpl;
 
@@ -104,11 +106,11 @@ public:
   virtual ~CalendarScheduler ();
 
   // Inherited
-  virtual void Insert (const Scheduler::Event &ev);
+  virtual void Insert (const Scheduler::Event& ev);
   virtual bool IsEmpty (void) const;
   virtual Scheduler::Event PeekNext (void) const;
   virtual Scheduler::Event RemoveNext (void);
-  virtual void Remove (const Scheduler::Event &ev);
+  virtual void Remove (const Scheduler::Event& ev);
 
 private:
   /** Double the number of buckets if necessary. */
@@ -134,9 +136,7 @@ private:
    * \param [in] width The bucket size, in dimensionless time units.
    * \param [in] startPrio The starting time.
    */
-  void Init (uint32_t nBuckets,
-             uint64_t width,
-             uint64_t startPrio);
+  void Init (uint32_t nBuckets, uint64_t width, uint64_t startPrio);
   /**
    * Hash the dimensionless time to a bucket.
    *
@@ -164,13 +164,13 @@ private:
    *
    * \param [in] ev The new Event.
    */
-  void DoInsert (const Scheduler::Event &ev);
+  void DoInsert (const Scheduler::Event& ev);
 
   /** Calendar bucket type: a list of Events. */
   typedef std::list<Scheduler::Event> Bucket;
 
   /** Array of buckets. */
-  Bucket *m_buckets;
+  Bucket* m_buckets;
   /** Number of buckets in the array. */
   uint32_t m_nBuckets;
   /** Duration of a bucket, in dimensionless time units. */
@@ -199,19 +199,19 @@ private:
    * \param [in] bucket The bucket to draw from.
    * \return The next event from the \c bucket.
    */
-  Scheduler::Event & (*NextEvent)(Bucket & bucket);
+  Scheduler::Event& (*NextEvent) (Bucket& bucket);
   /**
    * Ordering function to identify the insertion point, according to \c m_reverse.
    * \param [in] newEvent The new event being inserted.
    * \param [in] it The current position in the bucket being examined.
    * \return \c true if the \c newEvent belongs before \c it.
    */
-  bool (*Order) (const EventKey & newEvent, const EventKey & it);
+  bool (*Order) (const EventKey& newEvent, const EventKey& it);
   /**
    * Pop the next event from the bucket, according to \c m_reverse.
    * \param [in] bucket The bucket to pop from.
    */
-  void (*Pop) (Bucket &);
+  void (*Pop) (Bucket&);
   /**
    * Bucket ordering.
    * If \c false (default), store events in increasing time stamp order.
@@ -220,6 +220,6 @@ private:
   bool m_reverse = false;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* CALENDAR_SCHEDULER_H */

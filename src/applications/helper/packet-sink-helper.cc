@@ -19,11 +19,13 @@
  */
 
 #include "packet-sink-helper.h"
-#include "ns3/string.h"
+
 #include "ns3/inet-socket-address.h"
 #include "ns3/names.h"
+#include "ns3/string.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 PacketSinkHelper::PacketSinkHelper (std::string protocol, Address address)
 {
@@ -33,7 +35,7 @@ PacketSinkHelper::PacketSinkHelper (std::string protocol, Address address)
 }
 
 void
-PacketSinkHelper::SetAttribute (std::string name, const AttributeValue &value)
+PacketSinkHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -72,4 +74,4 @@ PacketSinkHelper::InstallPriv (Ptr<Node> node) const
   return app;
 }
 
-} // namespace ns3
+}  // namespace ns3

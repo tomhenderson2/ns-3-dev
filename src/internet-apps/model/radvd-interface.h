@@ -22,9 +22,11 @@
 #define RADVD_INTERFACE_H
 
 #include "radvd-prefix.h"
-#include <list>
-#include "ns3/simple-ref-count.h"
+
 #include "ns3/nstime.h"
+#include "ns3/simple-ref-count.h"
+
+#include <list>
 
 namespace ns3
 {
@@ -37,11 +39,11 @@ class RadvdInterface : public SimpleRefCount<RadvdInterface>
 {
 public:
   /// Container: Ptr to RadvdPrefix
-  typedef std::list<Ptr<RadvdPrefix> > RadvdPrefixList;
+  typedef std::list<Ptr<RadvdPrefix>> RadvdPrefixList;
   /// Container Iterator: Ptr to RadvdPrefix
-  typedef std::list<Ptr<RadvdPrefix> >::iterator RadvdPrefixListI;
+  typedef std::list<Ptr<RadvdPrefix>>::iterator RadvdPrefixListI;
   /// Container Const Iterator: Ptr to RadvdPrefix
-  typedef std::list<Ptr<RadvdPrefix> >::const_iterator RadvdPrefixListCI;
+  typedef std::list<Ptr<RadvdPrefix>>::const_iterator RadvdPrefixListCI;
 
   /**
    * \brief Constructor.
@@ -327,7 +329,6 @@ public:
   bool IsInitialRtrAdv ();
 
 private:
-
   /**
    * \brief Interface to advertise RA.
    */
@@ -364,7 +365,8 @@ private:
   bool m_managedFlag;
 
   /**
-   * \brief Other configuration flag. If true host use stateful protocol for other (non-address) information.
+   * \brief Other configuration flag. If true host use stateful protocol for other (non-address)
+   * information.
    */
   bool m_otherConfigFlag;
 
@@ -446,10 +448,8 @@ private:
    * \brief Number of fast announcement to do
    */
   uint8_t m_initialRtrAdvertisementsLeft;
-
 };
 
 } /* namespace ns3 */
 
 #endif /* RADVD_INTERFACE_H */
-

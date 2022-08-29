@@ -23,7 +23,8 @@
 
 #include "wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class SupportedRates;
 
@@ -49,14 +50,13 @@ public:
    *
    * \param rates the extended supported rates
    */
-  ExtendedSupportedRatesIE (SupportedRates *rates);
+  ExtendedSupportedRatesIE (SupportedRates* rates);
 
   // Implementations of pure virtual methods of WifiInformationElement
   WifiInformationElementId ElementId () const override;
   uint8_t GetInformationFieldSize () const override;
   void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start,
-                                       uint8_t length) override;
+  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
   /* This information element is a bit special in that it is only
     included if there are more than 8 rates. To support this we
     override the Serialize and GetSerializedSize methods of
@@ -69,7 +69,7 @@ public:
    *
    * \param rates the supported rates
    */
-  void SetSupportedRates (SupportedRates *rates);
+  void SetSupportedRates (SupportedRates* rates);
 
 private:
   /**
@@ -77,9 +77,8 @@ private:
    * actual rate details. This class is a friend of that, so we have
    * access to all the private data we need.
    */
-  SupportedRates *m_supportedRates;
+  SupportedRates* m_supportedRates;
 };
-
 
 /**
  * \brief The Supported Rates Information Element
@@ -101,14 +100,13 @@ public:
    *
    * \param rates the reference const SupportedRates
    */
-  SupportedRates (const SupportedRates & rates);
+  SupportedRates (const SupportedRates& rates);
 
   // Implementations of pure virtual methods of WifiInformationElement
   WifiInformationElementId ElementId () const;
   uint8_t GetInformationFieldSize () const;
   void SerializeInformationField (Buffer::Iterator start) const;
-  uint8_t DeserializeInformationField (Buffer::Iterator start,
-                                       uint8_t length);
+  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length);
 
   /**
    * Assignment operator
@@ -198,10 +196,10 @@ public:
    * extended.
    */
   friend class ExtendedSupportedRatesIE;
-  ExtendedSupportedRatesIE extended; //!< extended supported rates info element
+  ExtendedSupportedRatesIE extended;  //!< extended supported rates info element
 
 private:
-  uint8_t m_nRates;                      //!< Number of supported rates
+  uint8_t m_nRates;  //!< Number of supported rates
   uint8_t m_rates[MAX_SUPPORTED_RATES];  //!< List of supported bit rates (divided by 500000)
 };
 
@@ -213,8 +211,8 @@ private:
  *
  * \return std::ostream
  */
-std::ostream &operator << (std::ostream &os, const SupportedRates &rates);
+std::ostream& operator<< (std::ostream& os, const SupportedRates& rates);
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* SUPPORTED_RATES_H */

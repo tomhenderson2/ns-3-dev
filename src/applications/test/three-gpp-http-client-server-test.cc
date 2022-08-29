@@ -19,35 +19,31 @@
  *
  */
 
-#include <ns3/test.h>
-#include <ns3/log.h>
+#include <ns3/basic-data-calculators.h>
 #include <ns3/config.h>
-#include <ns3/ptr.h>
-#include <ns3/nstime.h>
-#include <ns3/integer.h>
-
-#include <ns3/simple-channel.h>
-#include <ns3/node.h>
-#include <ns3/packet.h>
-#include <ns3/mac48-address.h>
-#include <ns3/simple-net-device.h>
 #include <ns3/error-model.h>
+#include <ns3/integer.h>
+#include <ns3/internet-stack-helper.h>
 #include <ns3/ipv4-address-helper.h>
 #include <ns3/ipv6-address-helper.h>
-#include <ns3/internet-stack-helper.h>
-#include <ns3/tcp-l4-protocol.h>
-
+#include <ns3/log.h>
+#include <ns3/mac48-address.h>
+#include <ns3/node.h>
+#include <ns3/nstime.h>
+#include <ns3/packet.h>
+#include <ns3/ptr.h>
+#include <ns3/simple-channel.h>
+#include <ns3/simple-net-device.h>
 #include <ns3/tcp-congestion-ops.h>
-
+#include <ns3/tcp-l4-protocol.h>
+#include <ns3/test.h>
 #include <ns3/three-gpp-http-client.h>
-#include <ns3/three-gpp-http-server.h>
-#include <ns3/three-gpp-http-helper.h>
 #include <ns3/three-gpp-http-header.h>
+#include <ns3/three-gpp-http-helper.h>
+#include <ns3/three-gpp-http-server.h>
 
-#include <ns3/basic-data-calculators.h>
 #include <list>
 #include <sstream>
-
 
 NS_LOG_COMPONENT_DEFINE ("ThreeGppHttpClientServerTest");
 
@@ -89,13 +85,13 @@ public:
    * \param useIpv6 If true, IPv6 will be used to address both client and
    *                server. Otherwise, IPv4 will be used.
    */
-  ThreeGppHttpObjectTestCase (const std::string &name,
-                              uint32_t           rngRun,
-                              const TypeId      &tcpType,
-                              const Time        &channelDelay,
-                              double            bitErrorRate,
-                              uint32_t          mtuSize,
-                              bool              useIpv6);
+  ThreeGppHttpObjectTestCase (const std::string& name,
+                              uint32_t rngRun,
+                              const TypeId& tcpType,
+                              const Time& channelDelay,
+                              double bitErrorRate,
+                              uint32_t mtuSize,
+                              bool useIpv6);
 
 private:
   /**
@@ -108,8 +104,7 @@ private:
    * \param[out] assignedAddress The resulting address of the node.
    * \return Pointer to the newly created node.
    */
-  Ptr<Node> CreateSimpleInternetNode (Ptr<SimpleChannel> channel,
-                                      Address &assignedAddress);
+  Ptr<Node> CreateSimpleInternetNode (Ptr<SimpleChannel> channel, Address& assignedAddress);
 
   // Inherited from TestCase base class.
   virtual void DoRun ();
@@ -148,7 +143,7 @@ private:
      *         guaranteed to be replaced with initialized values if the return
      *         value is true.
      */
-    bool ObjectReceived (uint32_t &txSize, uint32_t &rxSize);
+    bool ObjectReceived (uint32_t& txSize, uint32_t& rxSize);
     /// \return True if zero object is currently tracked.
     bool IsEmpty () const;
     /// \return Number of whole objects that have been received so far.
@@ -169,8 +164,8 @@ private:
   };
 
   // The following defines one tracker for each HTTP object type.
-  ThreeGppHttpObjectTracker m_requestObjectTracker;   ///< Tracker of request objects.
-  ThreeGppHttpObjectTracker m_mainObjectTracker;      ///< Tracker of main objects.
+  ThreeGppHttpObjectTracker m_requestObjectTracker;  ///< Tracker of request objects.
+  ThreeGppHttpObjectTracker m_mainObjectTracker;  ///< Tracker of main objects.
   ThreeGppHttpObjectTracker m_embeddedObjectTracker;  ///< Tracker of embedded objects.
 
   // CALLBACK TO TRACE SOURCES.
@@ -194,7 +189,7 @@ private:
    * \param packet The packet received.
    * \param from The address where the packet originates from.
    */
-  void ServerRxCallback (Ptr<const Packet> packet, const Address &from);
+  void ServerRxCallback (Ptr<const Packet> packet, const Address& from);
   /**
    * Connected with `MainObject` trace source of the server.
    * Updates #m_mainObjectTracker.
@@ -213,7 +208,8 @@ private:
    * \param httpClient Pointer to the application.
    * \param packet Full packet received by application.
    */
-  void ClientRxMainObjectCallback (Ptr<const ThreeGppHttpClient> httpClient, Ptr<const Packet> packet);
+  void ClientRxMainObjectCallback (Ptr<const ThreeGppHttpClient> httpClient,
+                                   Ptr<const Packet> packet);
   /**
    * Connected with `EmbeddedObject` trace source of the server.
    * Updates #m_embeddedObjectTracker.
@@ -232,29 +228,29 @@ private:
    * \param httpClient Pointer to the application.
    * \param packet Full packet received by application.
    */
-  void ClientRxEmbeddedObjectCallback (Ptr<const ThreeGppHttpClient> httpClient, Ptr<const Packet> packet);
+  void ClientRxEmbeddedObjectCallback (Ptr<const ThreeGppHttpClient> httpClient,
+                                       Ptr<const Packet> packet);
   /**
    * Connected with `StateTransition` trace source of the client.
    * Increments #m_numOfPagesReceived when the client enters READING state.
    * \param oldState The name of the previous state.
    * \param newState The name of the current state.
    */
-  void ClientStateTransitionCallback (const std::string &oldState,
-                                      const std::string &newState);
+  void ClientStateTransitionCallback (const std::string& oldState, const std::string& newState);
   /**
    * Connected with `RxDelay` trace source of the client.
    * Updates the statistics in #m_delayCalculator.
    * \param delay The packet one-trip delay time.
    * \param from The address of the device where the packet originates from.
    */
-  void ClientRxDelayCallback (const Time &delay, const Address &from);
+  void ClientRxDelayCallback (const Time& delay, const Address& from);
   /**
    * Connected with `RxRtt` trace source of the client.
    * Updates the statistics in #m_rttCalculator.
    * \param rtt The packet round trip delay time.
    * \param from The address of the device where the packet originates from.
    */
-  void ClientRxRttCallback (const Time &rtt, const Address &from);
+  void ClientRxRttCallback (const Time& rtt, const Address& from);
   /**
    * Connected with `PhyRxDrop` trace source of both the client's and server's
    * devices. Increments #m_numOfPacketDrops.
@@ -268,72 +264,69 @@ private:
 
   // THE PARAMETERS OF THE TEST CASE.
 
-  uint32_t  m_rngRun;       ///< Determines the set of random values generated.
-  TypeId    m_tcpType;      ///< TCP algorithm used.
-  Time      m_channelDelay; ///< %Time needed by a packet to propagate.
-  uint32_t  m_mtuSize;      ///< Maximum transmission unit (in bytes).
-  bool      m_useIpv6;      ///< Whether to use IPv6 or IPv4.
+  uint32_t m_rngRun;  ///< Determines the set of random values generated.
+  TypeId m_tcpType;  ///< TCP algorithm used.
+  Time m_channelDelay;  ///< %Time needed by a packet to propagate.
+  uint32_t m_mtuSize;  ///< Maximum transmission unit (in bytes).
+  bool m_useIpv6;  ///< Whether to use IPv6 or IPv4.
 
   // OTHER MEMBER VARIABLES.
 
   /// Receive error model to be attached to the devices of both directions.
   Ptr<RateErrorModel> m_errorModel;
   /// Begins with 0. Simulation stops if this reaches 3.
-  uint16_t            m_numOfPagesReceived;
+  uint16_t m_numOfPagesReceived;
   /// Number of packets dropped because of #m_errorModel.
-  uint16_t            m_numOfPacketDrops;
+  uint16_t m_numOfPacketDrops;
   /// Installs TCP/IP stack on the nodes.
   InternetStackHelper m_internetStackHelper;
   /// Assigns IPv4 addresses to the nodes.
-  Ipv4AddressHelper   m_ipv4AddressHelper;
+  Ipv4AddressHelper m_ipv4AddressHelper;
   /// Assigns IPv6 addresses to the nodes.
-  Ipv6AddressHelper   m_ipv6AddressHelper;
+  Ipv6AddressHelper m_ipv6AddressHelper;
   /// Keeps statistical information of one-trip delays (in seconds).
-  Ptr<MinMaxAvgTotalCalculator<double> > m_delayCalculator;
+  Ptr<MinMaxAvgTotalCalculator<double>> m_delayCalculator;
   /// Keeps statistical information of round-trip delays (in seconds).
-  Ptr<MinMaxAvgTotalCalculator<double> > m_rttCalculator;
+  Ptr<MinMaxAvgTotalCalculator<double>> m_rttCalculator;
 
-}; // end of `class HttpClientServerTestCase`
+};  // end of `class HttpClientServerTestCase`
 
-ThreeGppHttpObjectTestCase::ThreeGppHttpObjectTestCase (const std::string &name,
-                                                        uint32_t           rngRun,
-                                                        const TypeId      &tcpType,
-                                                        const Time        &channelDelay,
-                                                        double            bitErrorRate,
-                                                        uint32_t          mtuSize,
-                                                        bool              useIpv6)
-  : TestCase (name),
-    m_rngRun (rngRun),
-    m_tcpType (tcpType),
-    m_channelDelay (channelDelay),
-    m_mtuSize (mtuSize),
-    m_useIpv6 (useIpv6),
-    m_numOfPagesReceived (0),
-    m_numOfPacketDrops (0)
+ThreeGppHttpObjectTestCase::ThreeGppHttpObjectTestCase (const std::string& name,
+                                                        uint32_t rngRun,
+                                                        const TypeId& tcpType,
+                                                        const Time& channelDelay,
+                                                        double bitErrorRate,
+                                                        uint32_t mtuSize,
+                                                        bool useIpv6)
+    : TestCase (name),
+      m_rngRun (rngRun),
+      m_tcpType (tcpType),
+      m_channelDelay (channelDelay),
+      m_mtuSize (mtuSize),
+      m_useIpv6 (useIpv6),
+      m_numOfPagesReceived (0),
+      m_numOfPacketDrops (0)
 {
   NS_LOG_FUNCTION (this << GetName ());
 
-  //NS_ASSERT (tcpType.IsChildOf (TypeId::LookupByName ("ns3::TcpSocketBase")));
+  // NS_ASSERT (tcpType.IsChildOf (TypeId::LookupByName ("ns3::TcpSocketBase")));
   NS_ASSERT (channelDelay.IsPositive ());
 
   m_errorModel = CreateObject<RateErrorModel> ();
   m_errorModel->SetRate (bitErrorRate);
   m_errorModel->SetUnit (RateErrorModel::ERROR_UNIT_BIT);
 
-  m_ipv4AddressHelper.SetBase (Ipv4Address ("10.0.0.0"),
-                               Ipv4Mask ("255.0.0.0"),
-                               Ipv4Address ("0.0.0.1"));
-  m_ipv6AddressHelper.SetBase (Ipv6Address ("2001:1::"),
-                               Ipv6Prefix (64),
-                               Ipv6Address ("::1"));
+  m_ipv4AddressHelper.SetBase (
+      Ipv4Address ("10.0.0.0"), Ipv4Mask ("255.0.0.0"), Ipv4Address ("0.0.0.1"));
+  m_ipv6AddressHelper.SetBase (Ipv6Address ("2001:1::"), Ipv6Prefix (64), Ipv6Address ("::1"));
 
-  m_delayCalculator = CreateObject<MinMaxAvgTotalCalculator<double> > ();
-  m_rttCalculator = CreateObject<MinMaxAvgTotalCalculator<double> > ();
+  m_delayCalculator = CreateObject<MinMaxAvgTotalCalculator<double>> ();
+  m_rttCalculator = CreateObject<MinMaxAvgTotalCalculator<double>> ();
 }
 
 Ptr<Node>
 ThreeGppHttpObjectTestCase::CreateSimpleInternetNode (Ptr<SimpleChannel> channel,
-                                                      Address &assignedAddress)
+                                                      Address& assignedAddress)
 {
   NS_LOG_FUNCTION (this << channel);
 
@@ -349,15 +342,13 @@ ThreeGppHttpObjectTestCase::CreateSimpleInternetNode (Ptr<SimpleChannel> channel
   // Assign IP address according to the selected Ip version.
   if (m_useIpv6)
     {
-      Ipv6InterfaceContainer ipv6Ifs
-        = m_ipv6AddressHelper.Assign (NetDeviceContainer (dev));
+      Ipv6InterfaceContainer ipv6Ifs = m_ipv6AddressHelper.Assign (NetDeviceContainer (dev));
       NS_ASSERT (ipv6Ifs.GetN () == 1);
       assignedAddress = ipv6Ifs.GetAddress (0, 0);
     }
   else
     {
-      Ipv4InterfaceContainer ipv4Ifs
-        = m_ipv4AddressHelper.Assign (NetDeviceContainer (dev));
+      Ipv4InterfaceContainer ipv4Ifs = m_ipv4AddressHelper.Assign (NetDeviceContainer (dev));
       NS_ASSERT (ipv4Ifs.GetN () == 1);
       assignedAddress = ipv4Ifs.GetAddress (0, 0);
     }
@@ -370,8 +361,7 @@ ThreeGppHttpObjectTestCase::CreateSimpleInternetNode (Ptr<SimpleChannel> channel
 
   // Connect with the trace source that informs about packet drop due to error.
   dev->TraceConnectWithoutContext (
-    "PhyRxDrop",
-    MakeCallback (&ThreeGppHttpObjectTestCase::DeviceDropCallback, this));
+      "PhyRxDrop", MakeCallback (&ThreeGppHttpObjectTestCase::DeviceDropCallback, this));
 
   return node;
 }
@@ -412,11 +402,11 @@ ThreeGppHttpObjectTestCase::DoRun ()
   Ptr<Node> serverNode = CreateSimpleInternetNode (channel, serverAddress);
   ThreeGppHttpServerHelper serverHelper (serverAddress);
   ApplicationContainer serverApplications = serverHelper.Install (serverNode);
-  NS_TEST_ASSERT_MSG_EQ (serverApplications.GetN (), 1,
-                         "Invalid number of HTTP servers has been installed");
+  NS_TEST_ASSERT_MSG_EQ (
+      serverApplications.GetN (), 1, "Invalid number of HTTP servers has been installed");
   Ptr<ThreeGppHttpServer> httpServer = serverApplications.Get (0)->GetObject<ThreeGppHttpServer> ();
-  NS_TEST_ASSERT_MSG_NE (httpServer, nullptr,
-                         "HTTP server installation fails to produce a proper type");
+  NS_TEST_ASSERT_MSG_NE (
+      httpServer, nullptr, "HTTP server installation fails to produce a proper type");
   httpServer->SetMtuSize (m_mtuSize);
 
   // Client node.
@@ -424,80 +414,63 @@ ThreeGppHttpObjectTestCase::DoRun ()
   Ptr<Node> clientNode = CreateSimpleInternetNode (channel, clientAddress);
   ThreeGppHttpClientHelper clientHelper (serverAddress);
   ApplicationContainer clientApplications = clientHelper.Install (clientNode);
-  NS_TEST_ASSERT_MSG_EQ (clientApplications.GetN (), 1,
-                         "Invalid number of HTTP clients has been installed");
+  NS_TEST_ASSERT_MSG_EQ (
+      clientApplications.GetN (), 1, "Invalid number of HTTP clients has been installed");
   Ptr<ThreeGppHttpClient> httpClient = clientApplications.Get (0)->GetObject<ThreeGppHttpClient> ();
-  NS_TEST_ASSERT_MSG_NE (httpClient, nullptr,
-                         "HTTP client installation fails to produce a proper type");
+  NS_TEST_ASSERT_MSG_NE (
+      httpClient, nullptr, "HTTP client installation fails to produce a proper type");
 
   // Uplink (requests) trace sources.
   bool traceSourceConnected = httpClient->TraceConnectWithoutContext (
-    "TxMainObjectRequest",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ClientTxMainObjectRequestCallback,
-                  this));
+      "TxMainObjectRequest",
+      MakeCallback (&ThreeGppHttpObjectTestCase::ClientTxMainObjectRequestCallback, this));
   NS_ASSERT (traceSourceConnected);
   traceSourceConnected = httpClient->TraceConnectWithoutContext (
-    "TxEmbeddedObjectRequest",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ClientTxEmbeddedObjectRequestCallback,
-                  this));
+      "TxEmbeddedObjectRequest",
+      MakeCallback (&ThreeGppHttpObjectTestCase::ClientTxEmbeddedObjectRequestCallback, this));
   NS_ASSERT (traceSourceConnected);
   traceSourceConnected = httpServer->TraceConnectWithoutContext (
-    "Rx",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ServerRxCallback,
-                  this));
+      "Rx", MakeCallback (&ThreeGppHttpObjectTestCase::ServerRxCallback, this));
   NS_ASSERT (traceSourceConnected);
 
   // Downlink (main objects) trace sources.
   traceSourceConnected = httpServer->TraceConnectWithoutContext (
-    "MainObject",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ServerMainObjectCallback,
-                  this));
+      "MainObject", MakeCallback (&ThreeGppHttpObjectTestCase::ServerMainObjectCallback, this));
   NS_ASSERT (traceSourceConnected);
   traceSourceConnected = httpClient->TraceConnectWithoutContext (
-    "RxMainObjectPacket",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxMainObjectPacketCallback,
-                  this));
+      "RxMainObjectPacket",
+      MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxMainObjectPacketCallback, this));
   NS_ASSERT (traceSourceConnected);
   traceSourceConnected = httpClient->TraceConnectWithoutContext (
-    "RxMainObject",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxMainObjectCallback,
-                  this));
+      "RxMainObject", MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxMainObjectCallback, this));
   NS_ASSERT (traceSourceConnected);
 
   // Downlink (embedded objects) trace sources.
   traceSourceConnected = httpServer->TraceConnectWithoutContext (
-    "EmbeddedObject",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ServerEmbeddedObjectCallback,
-                  this));
+      "EmbeddedObject",
+      MakeCallback (&ThreeGppHttpObjectTestCase::ServerEmbeddedObjectCallback, this));
   NS_ASSERT (traceSourceConnected);
 
   traceSourceConnected = httpClient->TraceConnectWithoutContext (
-    "RxEmbeddedObjectPacket",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxEmbeddedObjectPacketCallback,
-                  this));
+      "RxEmbeddedObjectPacket",
+      MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxEmbeddedObjectPacketCallback, this));
   NS_ASSERT (traceSourceConnected);
 
   traceSourceConnected = httpClient->TraceConnectWithoutContext (
-    "RxEmbeddedObject",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxEmbeddedObjectCallback,
-                  this));
+      "RxEmbeddedObject",
+      MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxEmbeddedObjectCallback, this));
   NS_ASSERT (traceSourceConnected);
 
   // Other trace sources.
   traceSourceConnected = httpClient->TraceConnectWithoutContext (
-    "StateTransition",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ClientStateTransitionCallback,
-                  this));
+      "StateTransition",
+      MakeCallback (&ThreeGppHttpObjectTestCase::ClientStateTransitionCallback, this));
   NS_ASSERT (traceSourceConnected);
   traceSourceConnected = httpClient->TraceConnectWithoutContext (
-    "RxDelay",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxDelayCallback,
-                  this));
+      "RxDelay", MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxDelayCallback, this));
   NS_ASSERT (traceSourceConnected);
   traceSourceConnected = httpClient->TraceConnectWithoutContext (
-    "RxRtt",
-    MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxRttCallback,
-                  this));
+      "RxRtt", MakeCallback (&ThreeGppHttpObjectTestCase::ClientRxRttCallback, this));
   NS_ASSERT (traceSourceConnected);
 
   Simulator::Schedule (Seconds (1.0), &ThreeGppHttpObjectTestCase::ProgressCallback, this);
@@ -511,38 +484,35 @@ ThreeGppHttpObjectTestCase::DoRun ()
 
   // Dump some statistical information about the simulation.
   NS_LOG_INFO (this << " Total request objects received: "
-                    << m_requestObjectTracker.GetNumOfObjectsReceived ()
-                    << " object(s).");
+                    << m_requestObjectTracker.GetNumOfObjectsReceived () << " object(s).");
   NS_LOG_INFO (this << " Total main objects received: "
-                    << m_mainObjectTracker.GetNumOfObjectsReceived ()
-                    << " object(s).");
+                    << m_mainObjectTracker.GetNumOfObjectsReceived () << " object(s).");
   NS_LOG_INFO (this << " Total embedded objects received: "
-                    << m_embeddedObjectTracker.GetNumOfObjectsReceived ()
-                    << " object(s).");
+                    << m_embeddedObjectTracker.GetNumOfObjectsReceived () << " object(s).");
   NS_LOG_INFO (this << " One-trip delays:"
-                    << " average=" << m_delayCalculator->getMean ()
-                    << " min=" << m_delayCalculator->getMin ()
-                    << " max=" << m_delayCalculator->getMax ());
+                    << " average=" << m_delayCalculator->getMean () << " min="
+                    << m_delayCalculator->getMin () << " max=" << m_delayCalculator->getMax ());
   NS_LOG_INFO (this << " Round-trip delays:"
-                    << " average=" << m_rttCalculator->getMean ()
-                    << " min=" << m_rttCalculator->getMin ()
-                    << " max=" << m_rttCalculator->getMax ());
-  NS_LOG_INFO (this << " Number of packets dropped by the devices: "
-                    << m_numOfPacketDrops << " packet(s).");
+                    << " average=" << m_rttCalculator->getMean () << " min="
+                    << m_rttCalculator->getMin () << " max=" << m_rttCalculator->getMax ());
+  NS_LOG_INFO (this << " Number of packets dropped by the devices: " << m_numOfPacketDrops
+                    << " packet(s).");
 
   // Some post-simulation tests.
-  NS_TEST_EXPECT_MSG_EQ (m_numOfPagesReceived, 3,
-                         "Unexpected number of web pages processed.");
-  NS_TEST_EXPECT_MSG_EQ (m_requestObjectTracker.IsEmpty (), true,
+  NS_TEST_EXPECT_MSG_EQ (m_numOfPagesReceived, 3, "Unexpected number of web pages processed.");
+  NS_TEST_EXPECT_MSG_EQ (m_requestObjectTracker.IsEmpty (),
+                         true,
                          "Tracker of request objects detected irrelevant packet(s).");
-  NS_TEST_EXPECT_MSG_EQ (m_mainObjectTracker.IsEmpty (), true,
+  NS_TEST_EXPECT_MSG_EQ (m_mainObjectTracker.IsEmpty (),
+                         true,
                          "Tracker of main objects detected irrelevant packet(s).");
-  NS_TEST_EXPECT_MSG_EQ (m_embeddedObjectTracker.IsEmpty (), true,
+  NS_TEST_EXPECT_MSG_EQ (m_embeddedObjectTracker.IsEmpty (),
+                         true,
                          "Tracker of embedded objects detected irrelevant packet(s).");
 
   Simulator::Destroy ();
 
-} // end of `void HttpClientServerTestCase::DoRun ()`
+}  // end of `void HttpClientServerTestCase::DoRun ()`
 
 void
 ThreeGppHttpObjectTestCase::DoTeardown ()
@@ -551,8 +521,8 @@ ThreeGppHttpObjectTestCase::DoTeardown ()
 }
 
 ThreeGppHttpObjectTestCase::ThreeGppHttpObjectTracker::ThreeGppHttpObjectTracker ()
-  : m_rxBuffer (0),
-    m_numOfObjectsReceived (0)
+    : m_rxBuffer (0),
+      m_numOfObjectsReceived (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -572,8 +542,8 @@ ThreeGppHttpObjectTestCase::ThreeGppHttpObjectTracker::PartReceived (uint32_t si
 }
 
 bool
-ThreeGppHttpObjectTestCase::ThreeGppHttpObjectTracker::ObjectReceived (uint32_t &txSize,
-                                                                       uint32_t &rxSize)
+ThreeGppHttpObjectTestCase::ThreeGppHttpObjectTracker::ObjectReceived (uint32_t& txSize,
+                                                                       uint32_t& rxSize)
 {
   NS_LOG_FUNCTION (this);
 
@@ -621,17 +591,18 @@ ThreeGppHttpObjectTestCase::ClientTxEmbeddedObjectRequestCallback (Ptr<const Pac
 }
 
 void
-ThreeGppHttpObjectTestCase::ServerRxCallback (Ptr<const Packet> packet,
-                                              const Address &from)
+ThreeGppHttpObjectTestCase::ServerRxCallback (Ptr<const Packet> packet, const Address& from)
 {
   NS_LOG_FUNCTION (this << packet << packet->GetSize () << from);
 
   // Check the header in packet
   Ptr<Packet> copy = packet->Copy ();
   ThreeGppHttpHeader httpHeader;
-  NS_TEST_ASSERT_MSG_EQ (copy->RemoveHeader (httpHeader), 22,
+  NS_TEST_ASSERT_MSG_EQ (copy->RemoveHeader (httpHeader),
+                         22,
                          "Error finding ThreeGppHttpHeader in a packet received by the server");
-  NS_TEST_ASSERT_MSG_GT (httpHeader.GetClientTs (), Seconds (0.0),
+  NS_TEST_ASSERT_MSG_GT (httpHeader.GetClientTs (),
+                         Seconds (0.0),
                          "Request object's client TS is unexpectedly non-positive");
 
   m_requestObjectTracker.PartReceived (packet->GetSize ());
@@ -643,10 +614,9 @@ ThreeGppHttpObjectTestCase::ServerRxCallback (Ptr<const Packet> packet,
   uint32_t txSize = 0;
   uint32_t rxSize = 0;
   bool isSent = m_requestObjectTracker.ObjectReceived (txSize, rxSize);
-  NS_TEST_ASSERT_MSG_EQ (isSent, true,
-                         "Server receives one too many request object");
-  NS_TEST_ASSERT_MSG_EQ (txSize, rxSize,
-                         "Transmitted size and received size of request object differ");
+  NS_TEST_ASSERT_MSG_EQ (isSent, true, "Server receives one too many request object");
+  NS_TEST_ASSERT_MSG_EQ (
+      txSize, rxSize, "Transmitted size and received size of request object differ");
 }
 
 void
@@ -672,23 +642,27 @@ ThreeGppHttpObjectTestCase::ClientRxMainObjectCallback (Ptr<const ThreeGppHttpCl
   // Verify the header in the packet.
   Ptr<Packet> copy = packet->Copy ();
   ThreeGppHttpHeader httpHeader;
-  NS_TEST_ASSERT_MSG_EQ (copy->RemoveHeader (httpHeader), 22,
+  NS_TEST_ASSERT_MSG_EQ (copy->RemoveHeader (httpHeader),
+                         22,
                          "Error finding ThreeGppHttpHeader in a packet received by the server");
-  NS_TEST_ASSERT_MSG_EQ (httpHeader.GetContentType (), ThreeGppHttpHeader::MAIN_OBJECT,
+  NS_TEST_ASSERT_MSG_EQ (httpHeader.GetContentType (),
+                         ThreeGppHttpHeader::MAIN_OBJECT,
                          "Invalid content type in the received packet");
-  NS_TEST_ASSERT_MSG_GT (httpHeader.GetClientTs (), Seconds (0.0),
+  NS_TEST_ASSERT_MSG_GT (httpHeader.GetClientTs (),
+                         Seconds (0.0),
                          "Main object's client TS is unexpectedly non-positive");
-  NS_TEST_ASSERT_MSG_GT (httpHeader.GetServerTs (), Seconds (0.0),
+  NS_TEST_ASSERT_MSG_GT (httpHeader.GetServerTs (),
+                         Seconds (0.0),
                          "Main object's server TS is unexpectedly non-positive");
 
   uint32_t txSize = 0;
   uint32_t rxSize = 0;
   bool isSent = m_mainObjectTracker.ObjectReceived (txSize, rxSize);
-  NS_TEST_ASSERT_MSG_EQ (isSent, true,
-                         "Client receives one too many main object");
-  NS_TEST_ASSERT_MSG_EQ (txSize, rxSize,
-                         "Transmitted size and received size of main object differ");
-  NS_TEST_ASSERT_MSG_EQ (httpHeader.GetContentLength (), rxSize,
+  NS_TEST_ASSERT_MSG_EQ (isSent, true, "Client receives one too many main object");
+  NS_TEST_ASSERT_MSG_EQ (
+      txSize, rxSize, "Transmitted size and received size of main object differ");
+  NS_TEST_ASSERT_MSG_EQ (httpHeader.GetContentLength (),
+                         rxSize,
                          "Actual main object packet size and received size of main object differ");
 }
 
@@ -707,37 +681,42 @@ ThreeGppHttpObjectTestCase::ClientRxEmbeddedObjectPacketCallback (Ptr<const Pack
 }
 
 void
-ThreeGppHttpObjectTestCase::ClientRxEmbeddedObjectCallback (Ptr<const ThreeGppHttpClient> httpClient,
-                                                            Ptr<const Packet> packet)
+ThreeGppHttpObjectTestCase::ClientRxEmbeddedObjectCallback (
+    Ptr<const ThreeGppHttpClient> httpClient, Ptr<const Packet> packet)
 {
   NS_LOG_FUNCTION (this << httpClient << httpClient->GetNode ()->GetId ());
 
   // Verify the header in the packet.
   Ptr<Packet> copy = packet->Copy ();
   ThreeGppHttpHeader httpHeader;
-  NS_TEST_ASSERT_MSG_EQ (copy->RemoveHeader (httpHeader), 22,
+  NS_TEST_ASSERT_MSG_EQ (copy->RemoveHeader (httpHeader),
+                         22,
                          "Error finding ThreeGppHttpHeader in a packet received by the server");
-  NS_TEST_ASSERT_MSG_EQ (httpHeader.GetContentType (), ThreeGppHttpHeader::EMBEDDED_OBJECT,
+  NS_TEST_ASSERT_MSG_EQ (httpHeader.GetContentType (),
+                         ThreeGppHttpHeader::EMBEDDED_OBJECT,
                          "Invalid content type in the received packet");
-  NS_TEST_ASSERT_MSG_GT (httpHeader.GetClientTs (), Seconds (0.0),
+  NS_TEST_ASSERT_MSG_GT (httpHeader.GetClientTs (),
+                         Seconds (0.0),
                          "Embedded object's client TS is unexpectedly non-positive");
-  NS_TEST_ASSERT_MSG_GT (httpHeader.GetServerTs (), Seconds (0.0),
+  NS_TEST_ASSERT_MSG_GT (httpHeader.GetServerTs (),
+                         Seconds (0.0),
                          "Embedded object's server TS is unexpectedly non-positive");
 
   uint32_t txSize = 0;
   uint32_t rxSize = 0;
   bool isSent = m_embeddedObjectTracker.ObjectReceived (txSize, rxSize);
-  NS_TEST_ASSERT_MSG_EQ (isSent, true,
-                         "Client receives one too many embedded object");
-  NS_TEST_ASSERT_MSG_EQ (txSize, rxSize,
-                         "Transmitted size and received size of embedded object differ");
-  NS_TEST_ASSERT_MSG_EQ (httpHeader.GetContentLength (), rxSize,
-                         "Actual embedded object packet size and received size of embedded object differ");
+  NS_TEST_ASSERT_MSG_EQ (isSent, true, "Client receives one too many embedded object");
+  NS_TEST_ASSERT_MSG_EQ (
+      txSize, rxSize, "Transmitted size and received size of embedded object differ");
+  NS_TEST_ASSERT_MSG_EQ (
+      httpHeader.GetContentLength (),
+      rxSize,
+      "Actual embedded object packet size and received size of embedded object differ");
 }
 
 void
-ThreeGppHttpObjectTestCase::ClientStateTransitionCallback (const std::string &oldState,
-                                                           const std::string &newState)
+ThreeGppHttpObjectTestCase::ClientStateTransitionCallback (const std::string& oldState,
+                                                           const std::string& newState)
 {
   NS_LOG_FUNCTION (this << oldState << newState);
 
@@ -762,16 +741,14 @@ ThreeGppHttpObjectTestCase::ProgressCallback ()
 }
 
 void
-ThreeGppHttpObjectTestCase::ClientRxDelayCallback (const Time &delay,
-                                                   const Address &from)
+ThreeGppHttpObjectTestCase::ClientRxDelayCallback (const Time& delay, const Address& from)
 {
   NS_LOG_FUNCTION (this << delay.As (Time::S) << from);
   m_delayCalculator->Update (delay.GetSeconds ());
 }
 
 void
-ThreeGppHttpObjectTestCase::ClientRxRttCallback (const Time &rtt,
-                                                 const Address &from)
+ThreeGppHttpObjectTestCase::ClientRxRttCallback (const Time& rtt, const Address& from)
 {
   NS_LOG_FUNCTION (this << rtt.As (Time::S) << from);
   m_rttCalculator->Update (rtt.GetSeconds ());
@@ -783,7 +760,6 @@ ThreeGppHttpObjectTestCase::DeviceDropCallback (Ptr<const Packet> packet)
   NS_LOG_FUNCTION (this << packet << packet->GetSize ());
   m_numOfPacketDrops++;
 }
-
 
 // TEST SUITE /////////////////////////////////////////////////////////////////
 
@@ -809,20 +785,17 @@ class ThreeGppHttpClientServerTestSuite : public TestSuite
 {
 public:
   /// Instantiate the test suite.
-  ThreeGppHttpClientServerTestSuite () : TestSuite ("three-gpp-http-client-server-test", SYSTEM)
+  ThreeGppHttpClientServerTestSuite ()
+      : TestSuite ("three-gpp-http-client-server-test", SYSTEM)
   {
     // LogComponentEnable ("ThreeGppHttpClientServerTest", LOG_INFO);
     // LogComponentEnable ("ThreeGppHttpClient", LOG_INFO);
     // LogComponentEnable ("ThreeGppHttpServer", LOG_INFO);
     // LogComponentEnableAll (LOG_PREFIX_ALL);
 
-    Time channelDelay[] = {
-      MilliSeconds (3),
-      MilliSeconds (30),
-      MilliSeconds (300)
-    };
-    double bitErrorRate[] = {0.0, 5.0e-6};
-    uint32_t mtuSize[] = {536, 1460};
+    Time channelDelay[] = { MilliSeconds (3), MilliSeconds (30), MilliSeconds (300) };
+    double bitErrorRate[] = { 0.0, 5.0e-6 };
+    uint32_t mtuSize[] = { 536, 1460 };
 
     uint32_t run = 1;
     while (run <= 100)
@@ -833,16 +806,10 @@ public:
               {
                 for (uint32_t i3 = 0; i3 < 2; i3++)
                   {
-                    AddHttpObjectTestCase (run++,
-                                           channelDelay[i1],
-                                           bitErrorRate[i2],
-                                           mtuSize[i3],
-                                           false);
-                    AddHttpObjectTestCase (run++,
-                                           channelDelay[i1],
-                                           bitErrorRate[i2],
-                                           mtuSize[i3],
-                                           true);
+                    AddHttpObjectTestCase (
+                        run++, channelDelay[i1], bitErrorRate[i2], mtuSize[i3], false);
+                    AddHttpObjectTestCase (
+                        run++, channelDelay[i1], bitErrorRate[i2], mtuSize[i3], true);
                   }
               }
           }
@@ -865,11 +832,12 @@ private:
    * \param useIpv6 If true, IPv6 will be used to address both client and
    *                server. Otherwise, IPv4 will be used.
    */
-  void AddHttpObjectTestCase (uint32_t       rngRun,
-                              const Time    &channelDelay,
-                              double        bitErrorRate,
-                              uint32_t      mtuSize,
-                              bool          useIpv6)
+  void
+  AddHttpObjectTestCase (uint32_t rngRun,
+                         const Time& channelDelay,
+                         double bitErrorRate,
+                         uint32_t mtuSize,
+                         bool useIpv6)
   {
     std::ostringstream name;
     name << "Run #" << rngRun;
@@ -907,7 +875,7 @@ private:
                  testDuration);
   }
 
-}; // end of class `ThreeGppHttpClientServerTestSuite`
+};  // end of class `ThreeGppHttpClientServerTestSuite`
 
 /// The global instance of the `three-gpp-http-client-server` system test.
 static ThreeGppHttpClientServerTestSuite g_httpClientServerTestSuiteInstance;

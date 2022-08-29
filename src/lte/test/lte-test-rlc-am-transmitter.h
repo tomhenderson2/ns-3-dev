@@ -23,14 +23,14 @@
 
 #include "ns3/test.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 class LteTestRrc;
 class LteTestMac;
 class LteTestPdcp;
 
-}
+}  // namespace ns3
 
 using namespace ns3;
 
@@ -77,9 +77,9 @@ public:
 protected:
   virtual void DoRun (void);
 
-  Ptr<LteTestPdcp> txPdcp;   ///< the transmit PDCP
-  Ptr<LteRlc> txRlc;   ///< the RLC
-  Ptr<LteTestMac> txMac;   ///< the MAC
+  Ptr<LteTestPdcp> txPdcp;  ///< the transmit PDCP
+  Ptr<LteRlc> txRlc;  ///< the RLC
+  Ptr<LteTestMac> txMac;  ///< the MAC
 
 private:
   /**
@@ -88,7 +88,6 @@ private:
    * \param assertMsg the assert message
    */
   void DoCheckDataReceived (std::string shouldReceived, std::string assertMsg);
-
 };
 
 /**
@@ -112,7 +111,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 /**
@@ -136,7 +134,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 /**
@@ -160,7 +157,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 /**
@@ -184,7 +180,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
-#endif // LTE_TEST_RLC_AM_TRANSMITTER_H
+#endif  // LTE_TEST_RLC_AM_TRANSMITTER_H

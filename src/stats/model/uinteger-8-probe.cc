@@ -22,12 +22,14 @@
  */
 
 #include "ns3/uinteger-8-probe.h"
+
+#include "ns3/config.h"
 #include "ns3/log.h"
 #include "ns3/names.h"
-#include "ns3/config.h"
 #include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Uinteger8Probe");
 
@@ -37,14 +39,13 @@ TypeId
 Uinteger8Probe::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Uinteger8Probe")
-    .SetParent<Probe> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<Uinteger8Probe> ()
-    .AddTraceSource ( "Output",
-                      "The uint8_t that serves as output for this probe",
-                      MakeTraceSourceAccessor (&Uinteger8Probe::m_output),
-                      "ns3::TracedValueCallback::Uint8")
-  ;
+                          .SetParent<Probe> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<Uinteger8Probe> ()
+                          .AddTraceSource ("Output",
+                                           "The uint8_t that serves as output for this probe",
+                                           MakeTraceSourceAccessor (&Uinteger8Probe::m_output),
+                                           "ns3::TracedValueCallback::Uint8");
   return tid;
 }
 
@@ -65,6 +66,7 @@ Uinteger8Probe::GetValue (void) const
   NS_LOG_FUNCTION (this);
   return m_output;
 }
+
 void
 Uinteger8Probe::SetValue (uint8_t newVal)
 {
@@ -86,7 +88,8 @@ Uinteger8Probe::ConnectByObject (std::string traceSource, Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (this << traceSource << obj);
   NS_LOG_DEBUG ("Name of probe (if any) in names database: " << Names::FindPath (obj));
-  bool connected = obj->TraceConnectWithoutContext (traceSource, MakeCallback (&ns3::Uinteger8Probe::TraceSink, this));
+  bool connected = obj->TraceConnectWithoutContext (
+      traceSource, MakeCallback (&ns3::Uinteger8Probe::TraceSink, this));
   return connected;
 }
 
@@ -108,4 +111,4 @@ Uinteger8Probe::TraceSink (uint8_t oldData, uint8_t newData)
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

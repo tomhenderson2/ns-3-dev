@@ -25,67 +25,76 @@
  * Authors: Elena Buchatskaia <borovkovaes@iitp.ru>
  *          Pavel Boyko <boyko@iitp.ru>
  */
-#define NS_LOG_APPEND_CONTEXT                                   \
-  if (m_ipv4) { std::clog << "[node " << m_ipv4->GetObject<Node> ()->GetId () << "] "; }
+#define NS_LOG_APPEND_CONTEXT                                                \
+  if (m_ipv4)                                                                \
+    {                                                                        \
+      std::clog << "[node " << m_ipv4->GetObject<Node> ()->GetId () << "] "; \
+    }
 
 #include "aodv-routing-protocol.h"
-#include "ns3/log.h"
-#include "ns3/boolean.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/udp-header.h"
-#include "ns3/wifi-net-device.h"
+
 #include "ns3/adhoc-wifi-mac.h"
-#include "ns3/wifi-mac-queue-item.h"
-#include "ns3/string.h"
+#include "ns3/boolean.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/log.h"
 #include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/string.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/udp-header.h"
+#include "ns3/udp-l4-protocol.h"
+#include "ns3/udp-socket-factory.h"
+#include "ns3/wifi-mac-queue-item.h"
+#include "ns3/wifi-net-device.h"
+
 #include <algorithm>
 #include <limits>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("AodvRoutingProtocol");
 
-namespace aodv {
+namespace aodv
+{
 NS_OBJECT_ENSURE_REGISTERED (RoutingProtocol);
 
 /// UDP Port for AODV control traffic
 const uint32_t RoutingProtocol::AODV_PORT = 654;
 
 /**
-* \ingroup aodv
-* \brief Tag used by AODV implementation
-*/
+ * \ingroup aodv
+ * \brief Tag used by AODV implementation
+ */
 class DeferredRouteOutputTag : public Tag
 {
-
 public:
   /**
    * \brief Constructor
    * \param o the output interface
    */
-  DeferredRouteOutputTag (int32_t o = -1) : Tag (),
-                                            m_oif (o)
-  {}
+  DeferredRouteOutputTag (int32_t o = -1)
+      : Tag (),
+        m_oif (o)
+  {
+  }
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId GetTypeId ()
+  static TypeId
+  GetTypeId ()
   {
     static TypeId tid = TypeId ("ns3::aodv::DeferredRouteOutputTag")
-      .SetParent<Tag> ()
-      .SetGroupName ("Aodv")
-      .AddConstructor<DeferredRouteOutputTag> ()
-    ;
+                            .SetParent<Tag> ()
+                            .SetGroupName ("Aodv")
+                            .AddConstructor<DeferredRouteOutputTag> ();
     return tid;
   }
 
-  TypeId  GetInstanceTypeId () const
+  TypeId
+  GetInstanceTypeId () const
   {
     return GetTypeId ();
   }
@@ -94,7 +103,8 @@ public:
    * \brief Get the output interface
    * \return the output interface
    */
-  int32_t GetInterface () const
+  int32_t
+  GetInterface () const
   {
     return m_oif;
   }
@@ -103,27 +113,32 @@ public:
    * \brief Set the output interface
    * \param oif the output interface
    */
-  void SetInterface (int32_t oif)
+  void
+  SetInterface (int32_t oif)
   {
     m_oif = oif;
   }
 
-  uint32_t GetSerializedSize () const
+  uint32_t
+  GetSerializedSize () const
   {
-    return sizeof(int32_t);
+    return sizeof (int32_t);
   }
 
-  void  Serialize (TagBuffer i) const
+  void
+  Serialize (TagBuffer i) const
   {
     i.WriteU32 (m_oif);
   }
 
-  void  Deserialize (TagBuffer i)
+  void
+  Deserialize (TagBuffer i)
   {
     m_oif = i.ReadU32 ();
   }
 
-  void  Print (std::ostream &os) const
+  void
+  Print (std::ostream& os) const
   {
     os << "DeferredRouteOutputTag: output interface = " << m_oif;
   }
@@ -135,45 +150,44 @@ private:
 
 NS_OBJECT_ENSURE_REGISTERED (DeferredRouteOutputTag);
 
-
 //-----------------------------------------------------------------------------
 RoutingProtocol::RoutingProtocol ()
-  : m_rreqRetries (2),
-    m_ttlStart (1),
-    m_ttlIncrement (2),
-    m_ttlThreshold (7),
-    m_timeoutBuffer (2),
-    m_rreqRateLimit (10),
-    m_rerrRateLimit (10),
-    m_activeRouteTimeout (Seconds (3)),
-    m_netDiameter (35),
-    m_nodeTraversalTime (MilliSeconds (40)),
-    m_netTraversalTime (Time ((2 * m_netDiameter) * m_nodeTraversalTime)),
-    m_pathDiscoveryTime ( Time (2 * m_netTraversalTime)),
-    m_myRouteTimeout (Time (2 * std::max (m_pathDiscoveryTime, m_activeRouteTimeout))),
-    m_helloInterval (Seconds (1)),
-    m_allowedHelloLoss (2),
-    m_deletePeriod (Time (5 * std::max (m_activeRouteTimeout, m_helloInterval))),
-    m_nextHopWait (m_nodeTraversalTime + MilliSeconds (10)),
-    m_blackListTimeout (Time (m_rreqRetries * m_netTraversalTime)),
-    m_maxQueueLen (64),
-    m_maxQueueTime (Seconds (30)),
-    m_destinationOnly (false),
-    m_gratuitousReply (true),
-    m_enableHello (false),
-    m_routingTable (m_deletePeriod),
-    m_queue (m_maxQueueLen, m_maxQueueTime),
-    m_requestId (0),
-    m_seqNo (0),
-    m_rreqIdCache (m_pathDiscoveryTime),
-    m_dpd (m_pathDiscoveryTime),
-    m_nb (m_helloInterval),
-    m_rreqCount (0),
-    m_rerrCount (0),
-    m_htimer (Timer::CANCEL_ON_DESTROY),
-    m_rreqRateLimitTimer (Timer::CANCEL_ON_DESTROY),
-    m_rerrRateLimitTimer (Timer::CANCEL_ON_DESTROY),
-    m_lastBcastTime (Seconds (0))
+    : m_rreqRetries (2),
+      m_ttlStart (1),
+      m_ttlIncrement (2),
+      m_ttlThreshold (7),
+      m_timeoutBuffer (2),
+      m_rreqRateLimit (10),
+      m_rerrRateLimit (10),
+      m_activeRouteTimeout (Seconds (3)),
+      m_netDiameter (35),
+      m_nodeTraversalTime (MilliSeconds (40)),
+      m_netTraversalTime (Time ((2 * m_netDiameter) * m_nodeTraversalTime)),
+      m_pathDiscoveryTime (Time (2 * m_netTraversalTime)),
+      m_myRouteTimeout (Time (2 * std::max (m_pathDiscoveryTime, m_activeRouteTimeout))),
+      m_helloInterval (Seconds (1)),
+      m_allowedHelloLoss (2),
+      m_deletePeriod (Time (5 * std::max (m_activeRouteTimeout, m_helloInterval))),
+      m_nextHopWait (m_nodeTraversalTime + MilliSeconds (10)),
+      m_blackListTimeout (Time (m_rreqRetries * m_netTraversalTime)),
+      m_maxQueueLen (64),
+      m_maxQueueTime (Seconds (30)),
+      m_destinationOnly (false),
+      m_gratuitousReply (true),
+      m_enableHello (false),
+      m_routingTable (m_deletePeriod),
+      m_queue (m_maxQueueLen, m_maxQueueTime),
+      m_requestId (0),
+      m_seqNo (0),
+      m_rreqIdCache (m_pathDiscoveryTime),
+      m_dpd (m_pathDiscoveryTime),
+      m_nb (m_helloInterval),
+      m_rreqCount (0),
+      m_rerrCount (0),
+      m_htimer (Timer::CANCEL_ON_DESTROY),
+      m_rreqRateLimitTimer (Timer::CANCEL_ON_DESTROY),
+      m_rerrRateLimitTimer (Timer::CANCEL_ON_DESTROY),
+      m_lastBcastTime (Seconds (0))
 {
   m_nb.SetCallback (MakeCallback (&RoutingProtocol::SendRerrWhenBreaksLinkToNextHop, this));
 }
@@ -181,121 +195,157 @@ RoutingProtocol::RoutingProtocol ()
 TypeId
 RoutingProtocol::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::aodv::RoutingProtocol")
-    .SetParent<Ipv4RoutingProtocol> ()
-    .SetGroupName ("Aodv")
-    .AddConstructor<RoutingProtocol> ()
-    .AddAttribute ("HelloInterval", "HELLO messages emission interval.",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&RoutingProtocol::m_helloInterval),
-                   MakeTimeChecker ())
-    .AddAttribute ("TtlStart", "Initial TTL value for RREQ.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&RoutingProtocol::m_ttlStart),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("TtlIncrement", "TTL increment for each attempt using the expanding ring search for RREQ dissemination.",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&RoutingProtocol::m_ttlIncrement),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("TtlThreshold", "Maximum TTL value for expanding ring search, TTL = NetDiameter is used beyond this value.",
-                   UintegerValue (7),
-                   MakeUintegerAccessor (&RoutingProtocol::m_ttlThreshold),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("TimeoutBuffer", "Provide a buffer for the timeout.",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&RoutingProtocol::m_timeoutBuffer),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("RreqRetries", "Maximum number of retransmissions of RREQ to discover a route",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&RoutingProtocol::m_rreqRetries),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("RreqRateLimit", "Maximum number of RREQ per second.",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&RoutingProtocol::m_rreqRateLimit),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("RerrRateLimit", "Maximum number of RERR per second.",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&RoutingProtocol::m_rerrRateLimit),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("NodeTraversalTime", "Conservative estimate of the average one hop traversal time for packets and should include "
-                   "queuing delays, interrupt processing times and transfer times.",
-                   TimeValue (MilliSeconds (40)),
-                   MakeTimeAccessor (&RoutingProtocol::m_nodeTraversalTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("NextHopWait", "Period of our waiting for the neighbour's RREP_ACK = 10 ms + NodeTraversalTime",
-                   TimeValue (MilliSeconds (50)),
-                   MakeTimeAccessor (&RoutingProtocol::m_nextHopWait),
-                   MakeTimeChecker ())
-    .AddAttribute ("ActiveRouteTimeout", "Period of time during which the route is considered to be valid",
-                   TimeValue (Seconds (3)),
-                   MakeTimeAccessor (&RoutingProtocol::m_activeRouteTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("MyRouteTimeout", "Value of lifetime field in RREP generating by this node = 2 * max(ActiveRouteTimeout, PathDiscoveryTime)",
-                   TimeValue (Seconds (11.2)),
-                   MakeTimeAccessor (&RoutingProtocol::m_myRouteTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("BlackListTimeout", "Time for which the node is put into the blacklist = RreqRetries * NetTraversalTime",
-                   TimeValue (Seconds (5.6)),
-                   MakeTimeAccessor (&RoutingProtocol::m_blackListTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("DeletePeriod", "DeletePeriod is intended to provide an upper bound on the time for which an upstream node A "
-                   "can have a neighbor B as an active next hop for destination D, while B has invalidated the route to D."
-                   " = 5 * max (HelloInterval, ActiveRouteTimeout)",
-                   TimeValue (Seconds (15)),
-                   MakeTimeAccessor (&RoutingProtocol::m_deletePeriod),
-                   MakeTimeChecker ())
-    .AddAttribute ("NetDiameter", "Net diameter measures the maximum possible number of hops between two nodes in the network",
-                   UintegerValue (35),
-                   MakeUintegerAccessor (&RoutingProtocol::m_netDiameter),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("NetTraversalTime", "Estimate of the average net traversal time = 2 * NodeTraversalTime * NetDiameter",
-                   TimeValue (Seconds (2.8)),
-                   MakeTimeAccessor (&RoutingProtocol::m_netTraversalTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("PathDiscoveryTime", "Estimate of maximum time needed to find route in network = 2 * NetTraversalTime",
-                   TimeValue (Seconds (5.6)),
-                   MakeTimeAccessor (&RoutingProtocol::m_pathDiscoveryTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxQueueLen", "Maximum number of packets that we allow a routing protocol to buffer.",
-                   UintegerValue (64),
-                   MakeUintegerAccessor (&RoutingProtocol::SetMaxQueueLen,
-                                         &RoutingProtocol::GetMaxQueueLen),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MaxQueueTime", "Maximum time packets can be queued (in seconds)",
-                   TimeValue (Seconds (30)),
-                   MakeTimeAccessor (&RoutingProtocol::SetMaxQueueTime,
-                                     &RoutingProtocol::GetMaxQueueTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("AllowedHelloLoss", "Number of hello messages which may be loss for valid link.",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&RoutingProtocol::m_allowedHelloLoss),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("GratuitousReply", "Indicates whether a gratuitous RREP should be unicast to the node originated route discovery.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&RoutingProtocol::SetGratuitousReplyFlag,
-                                        &RoutingProtocol::GetGratuitousReplyFlag),
-                   MakeBooleanChecker ())
-    .AddAttribute ("DestinationOnly", "Indicates only the destination may respond to this RREQ.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&RoutingProtocol::SetDestinationOnlyFlag,
-                                        &RoutingProtocol::GetDestinationOnlyFlag),
-                   MakeBooleanChecker ())
-    .AddAttribute ("EnableHello", "Indicates whether a hello messages enable.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&RoutingProtocol::SetHelloEnable,
-                                        &RoutingProtocol::GetHelloEnable),
-                   MakeBooleanChecker ())
-    .AddAttribute ("EnableBroadcast", "Indicates whether a broadcast data packets forwarding enable.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&RoutingProtocol::SetBroadcastEnable,
-                                        &RoutingProtocol::GetBroadcastEnable),
-                   MakeBooleanChecker ())
-    .AddAttribute ("UniformRv",
-                   "Access to the underlying UniformRandomVariable",
-                   StringValue ("ns3::UniformRandomVariable"),
-                   MakePointerAccessor (&RoutingProtocol::m_uniformRandomVariable),
-                   MakePointerChecker<UniformRandomVariable> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::aodv::RoutingProtocol")
+            .SetParent<Ipv4RoutingProtocol> ()
+            .SetGroupName ("Aodv")
+            .AddConstructor<RoutingProtocol> ()
+            .AddAttribute ("HelloInterval",
+                           "HELLO messages emission interval.",
+                           TimeValue (Seconds (1)),
+                           MakeTimeAccessor (&RoutingProtocol::m_helloInterval),
+                           MakeTimeChecker ())
+            .AddAttribute ("TtlStart",
+                           "Initial TTL value for RREQ.",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&RoutingProtocol::m_ttlStart),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("TtlIncrement",
+                           "TTL increment for each attempt using the expanding ring search for "
+                           "RREQ dissemination.",
+                           UintegerValue (2),
+                           MakeUintegerAccessor (&RoutingProtocol::m_ttlIncrement),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("TtlThreshold",
+                           "Maximum TTL value for expanding ring search, TTL = NetDiameter is used "
+                           "beyond this value.",
+                           UintegerValue (7),
+                           MakeUintegerAccessor (&RoutingProtocol::m_ttlThreshold),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("TimeoutBuffer",
+                           "Provide a buffer for the timeout.",
+                           UintegerValue (2),
+                           MakeUintegerAccessor (&RoutingProtocol::m_timeoutBuffer),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("RreqRetries",
+                           "Maximum number of retransmissions of RREQ to discover a route",
+                           UintegerValue (2),
+                           MakeUintegerAccessor (&RoutingProtocol::m_rreqRetries),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("RreqRateLimit",
+                           "Maximum number of RREQ per second.",
+                           UintegerValue (10),
+                           MakeUintegerAccessor (&RoutingProtocol::m_rreqRateLimit),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("RerrRateLimit",
+                           "Maximum number of RERR per second.",
+                           UintegerValue (10),
+                           MakeUintegerAccessor (&RoutingProtocol::m_rerrRateLimit),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("NodeTraversalTime",
+                           "Conservative estimate of the average one hop traversal time for "
+                           "packets and should include "
+                           "queuing delays, interrupt processing times and transfer times.",
+                           TimeValue (MilliSeconds (40)),
+                           MakeTimeAccessor (&RoutingProtocol::m_nodeTraversalTime),
+                           MakeTimeChecker ())
+            .AddAttribute (
+                "NextHopWait",
+                "Period of our waiting for the neighbour's RREP_ACK = 10 ms + NodeTraversalTime",
+                TimeValue (MilliSeconds (50)),
+                MakeTimeAccessor (&RoutingProtocol::m_nextHopWait),
+                MakeTimeChecker ())
+            .AddAttribute ("ActiveRouteTimeout",
+                           "Period of time during which the route is considered to be valid",
+                           TimeValue (Seconds (3)),
+                           MakeTimeAccessor (&RoutingProtocol::m_activeRouteTimeout),
+                           MakeTimeChecker ())
+            .AddAttribute ("MyRouteTimeout",
+                           "Value of lifetime field in RREP generating by this node = 2 * "
+                           "max(ActiveRouteTimeout, PathDiscoveryTime)",
+                           TimeValue (Seconds (11.2)),
+                           MakeTimeAccessor (&RoutingProtocol::m_myRouteTimeout),
+                           MakeTimeChecker ())
+            .AddAttribute ("BlackListTimeout",
+                           "Time for which the node is put into the blacklist = RreqRetries * "
+                           "NetTraversalTime",
+                           TimeValue (Seconds (5.6)),
+                           MakeTimeAccessor (&RoutingProtocol::m_blackListTimeout),
+                           MakeTimeChecker ())
+            .AddAttribute ("DeletePeriod",
+                           "DeletePeriod is intended to provide an upper bound on the time for "
+                           "which an upstream node A "
+                           "can have a neighbor B as an active next hop for destination D, while B "
+                           "has invalidated the route to D."
+                           " = 5 * max (HelloInterval, ActiveRouteTimeout)",
+                           TimeValue (Seconds (15)),
+                           MakeTimeAccessor (&RoutingProtocol::m_deletePeriod),
+                           MakeTimeChecker ())
+            .AddAttribute ("NetDiameter",
+                           "Net diameter measures the maximum possible number of hops between two "
+                           "nodes in the network",
+                           UintegerValue (35),
+                           MakeUintegerAccessor (&RoutingProtocol::m_netDiameter),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "NetTraversalTime",
+                "Estimate of the average net traversal time = 2 * NodeTraversalTime * NetDiameter",
+                TimeValue (Seconds (2.8)),
+                MakeTimeAccessor (&RoutingProtocol::m_netTraversalTime),
+                MakeTimeChecker ())
+            .AddAttribute (
+                "PathDiscoveryTime",
+                "Estimate of maximum time needed to find route in network = 2 * NetTraversalTime",
+                TimeValue (Seconds (5.6)),
+                MakeTimeAccessor (&RoutingProtocol::m_pathDiscoveryTime),
+                MakeTimeChecker ())
+            .AddAttribute ("MaxQueueLen",
+                           "Maximum number of packets that we allow a routing protocol to buffer.",
+                           UintegerValue (64),
+                           MakeUintegerAccessor (&RoutingProtocol::SetMaxQueueLen,
+                                                 &RoutingProtocol::GetMaxQueueLen),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MaxQueueTime",
+                           "Maximum time packets can be queued (in seconds)",
+                           TimeValue (Seconds (30)),
+                           MakeTimeAccessor (&RoutingProtocol::SetMaxQueueTime,
+                                             &RoutingProtocol::GetMaxQueueTime),
+                           MakeTimeChecker ())
+            .AddAttribute ("AllowedHelloLoss",
+                           "Number of hello messages which may be loss for valid link.",
+                           UintegerValue (2),
+                           MakeUintegerAccessor (&RoutingProtocol::m_allowedHelloLoss),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("GratuitousReply",
+                           "Indicates whether a gratuitous RREP should be unicast to the node "
+                           "originated route discovery.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&RoutingProtocol::SetGratuitousReplyFlag,
+                                                &RoutingProtocol::GetGratuitousReplyFlag),
+                           MakeBooleanChecker ())
+            .AddAttribute ("DestinationOnly",
+                           "Indicates only the destination may respond to this RREQ.",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&RoutingProtocol::SetDestinationOnlyFlag,
+                                                &RoutingProtocol::GetDestinationOnlyFlag),
+                           MakeBooleanChecker ())
+            .AddAttribute ("EnableHello",
+                           "Indicates whether a hello messages enable.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&RoutingProtocol::SetHelloEnable,
+                                                &RoutingProtocol::GetHelloEnable),
+                           MakeBooleanChecker ())
+            .AddAttribute ("EnableBroadcast",
+                           "Indicates whether a broadcast data packets forwarding enable.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&RoutingProtocol::SetBroadcastEnable,
+                                                &RoutingProtocol::GetBroadcastEnable),
+                           MakeBooleanChecker ())
+            .AddAttribute ("UniformRv",
+                           "Access to the underlying UniformRandomVariable",
+                           StringValue ("ns3::UniformRandomVariable"),
+                           MakePointerAccessor (&RoutingProtocol::m_uniformRandomVariable),
+                           MakePointerChecker<UniformRandomVariable> ());
   return tid;
 }
 
@@ -305,6 +355,7 @@ RoutingProtocol::SetMaxQueueLen (uint32_t len)
   m_maxQueueLen = len;
   m_queue.SetMaxQueueLen (len);
 }
+
 void
 RoutingProtocol::SetMaxQueueTime (Time t)
 {
@@ -313,20 +364,24 @@ RoutingProtocol::SetMaxQueueTime (Time t)
 }
 
 RoutingProtocol::~RoutingProtocol ()
-{}
+{
+}
 
 void
 RoutingProtocol::DoDispose ()
 {
   m_ipv4 = 0;
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::iterator iter =
-         m_socketAddresses.begin (); iter != m_socketAddresses.end (); iter++)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::iterator iter = m_socketAddresses.begin ();
+       iter != m_socketAddresses.end ();
+       iter++)
     {
       iter->first->Close ();
     }
   m_socketAddresses.clear ();
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::iterator iter =
-         m_socketSubnetBroadcastAddresses.begin (); iter != m_socketSubnetBroadcastAddresses.end (); iter++)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::iterator iter
+       = m_socketSubnetBroadcastAddresses.begin ();
+       iter != m_socketSubnetBroadcastAddresses.end ();
+       iter++)
     {
       iter->first->Close ();
     }
@@ -362,25 +417,24 @@ RoutingProtocol::Start ()
     {
       m_nb.ScheduleTimer ();
     }
-  m_rreqRateLimitTimer.SetFunction (&RoutingProtocol::RreqRateLimitTimerExpire,
-                                    this);
+  m_rreqRateLimitTimer.SetFunction (&RoutingProtocol::RreqRateLimitTimerExpire, this);
   m_rreqRateLimitTimer.Schedule (Seconds (1));
 
-  m_rerrRateLimitTimer.SetFunction (&RoutingProtocol::RerrRateLimitTimerExpire,
-                                    this);
+  m_rerrRateLimitTimer.SetFunction (&RoutingProtocol::RerrRateLimitTimerExpire, this);
   m_rerrRateLimitTimer.Schedule (Seconds (1));
-
 }
 
 Ptr<Ipv4Route>
-RoutingProtocol::RouteOutput (Ptr<Packet> p, const Ipv4Header &header,
-                              Ptr<NetDevice> oif, Socket::SocketErrno &sockerr)
+RoutingProtocol::RouteOutput (Ptr<Packet> p,
+                              const Ipv4Header& header,
+                              Ptr<NetDevice> oif,
+                              Socket::SocketErrno& sockerr)
 {
   NS_LOG_FUNCTION (this << header << (oif ? oif->GetIfIndex () : 0));
   if (!p)
     {
       NS_LOG_DEBUG ("Packet is == 0");
-      return LoopbackRoute (header, oif); // later
+      return LoopbackRoute (header, oif);  // later
     }
   if (m_socketAddresses.empty ())
     {
@@ -397,7 +451,8 @@ RoutingProtocol::RouteOutput (Ptr<Packet> p, const Ipv4Header &header,
     {
       route = rt.GetRoute ();
       NS_ASSERT (route);
-      NS_LOG_DEBUG ("Exist route to " << route->GetDestination () << " from interface " << route->GetSource ());
+      NS_LOG_DEBUG ("Exist route to " << route->GetDestination () << " from interface "
+                                      << route->GetSource ());
       if (oif && route->GetOutputDevice () != oif)
         {
           NS_LOG_DEBUG ("Output device doesn't match. Dropped.");
@@ -423,8 +478,10 @@ RoutingProtocol::RouteOutput (Ptr<Packet> p, const Ipv4Header &header,
 }
 
 void
-RoutingProtocol::DeferredRouteOutput (Ptr<const Packet> p, const Ipv4Header & header,
-                                      UnicastForwardCallback ucb, ErrorCallback ecb)
+RoutingProtocol::DeferredRouteOutput (Ptr<const Packet> p,
+                                      const Ipv4Header& header,
+                                      UnicastForwardCallback ucb,
+                                      ErrorCallback ecb)
 {
   NS_LOG_FUNCTION (this << p << header);
   NS_ASSERT (p && p != Ptr<Packet> ());
@@ -433,7 +490,8 @@ RoutingProtocol::DeferredRouteOutput (Ptr<const Packet> p, const Ipv4Header & he
   bool result = m_queue.Enqueue (newEntry);
   if (result)
     {
-      NS_LOG_LOGIC ("Add packet " << p->GetUid () << " to queue. Protocol " << (uint16_t) header.GetProtocol ());
+      NS_LOG_LOGIC ("Add packet " << p->GetUid () << " to queue. Protocol "
+                                  << (uint16_t)header.GetProtocol ());
       RoutingTableEntry rt;
       bool result = m_routingTable.LookupRoute (header.GetDestination (), rt);
       if (!result || ((rt.GetFlag () != IN_SEARCH) && result))
@@ -445,9 +503,13 @@ RoutingProtocol::DeferredRouteOutput (Ptr<const Packet> p, const Ipv4Header & he
 }
 
 bool
-RoutingProtocol::RouteInput (Ptr<const Packet> p, const Ipv4Header &header,
-                             Ptr<const NetDevice> idev, UnicastForwardCallback ucb,
-                             MulticastForwardCallback mcb, LocalDeliverCallback lcb, ErrorCallback ecb)
+RoutingProtocol::RouteInput (Ptr<const Packet> p,
+                             const Ipv4Header& header,
+                             Ptr<const NetDevice> idev,
+                             UnicastForwardCallback ucb,
+                             MulticastForwardCallback mcb,
+                             LocalDeliverCallback lcb,
+                             ErrorCallback ecb)
 {
   NS_LOG_FUNCTION (this << p->GetUid () << header.GetDestination () << idev->GetAddress ());
   if (m_socketAddresses.empty ())
@@ -488,8 +550,9 @@ RoutingProtocol::RouteInput (Ptr<const Packet> p, const Ipv4Header &header,
     }
 
   // Broadcast local delivery/forwarding
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j =
-         m_socketAddresses.begin (); j != m_socketAddresses.end (); ++j)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j = m_socketAddresses.begin ();
+       j != m_socketAddresses.end ();
+       ++j)
     {
       Ipv4InterfaceAddress iface = j->second;
       if (m_ipv4->GetInterfaceForAddress (iface.GetLocal ()) == iif)
@@ -498,7 +561,8 @@ RoutingProtocol::RouteInput (Ptr<const Packet> p, const Ipv4Header &header,
             {
               if (m_dpd.IsDuplicate (p, header))
                 {
-                  NS_LOG_DEBUG ("Duplicated packet " << p->GetUid () << " from " << origin << ". Drop.");
+                  NS_LOG_DEBUG ("Duplicated packet " << p->GetUid () << " from " << origin
+                                                     << ". Drop.");
                   return true;
                 }
               UpdateRouteLifeTime (origin, m_activeRouteTimeout);
@@ -511,7 +575,8 @@ RoutingProtocol::RouteInput (Ptr<const Packet> p, const Ipv4Header &header,
                 }
               else
                 {
-                  NS_LOG_ERROR ("Unable to deliver packet locally due to null callback " << p->GetUid () << " from " << origin);
+                  NS_LOG_ERROR ("Unable to deliver packet locally due to null callback "
+                                << p->GetUid () << " from " << origin);
                   ecb (p, header, Socket::ERROR_NOROUTETOHOST);
                 }
               if (!m_enableBroadcast)
@@ -530,7 +595,7 @@ RoutingProtocol::RouteInput (Ptr<const Packet> p, const Ipv4Header &header,
                 }
               if (header.GetTtl () > 1)
                 {
-                  NS_LOG_LOGIC ("Forward broadcast. TTL " << (uint16_t) header.GetTtl ());
+                  NS_LOG_LOGIC ("Forward broadcast. TTL " << (uint16_t)header.GetTtl ());
                   RoutingTableEntry toBroadcast;
                   if (m_routingTable.LookupRoute (dst, toBroadcast))
                     {
@@ -568,7 +633,8 @@ RoutingProtocol::RouteInput (Ptr<const Packet> p, const Ipv4Header &header,
         }
       else
         {
-          NS_LOG_ERROR ("Unable to deliver packet locally due to null callback " << p->GetUid () << " from " << origin);
+          NS_LOG_ERROR ("Unable to deliver packet locally due to null callback "
+                        << p->GetUid () << " from " << origin);
           ecb (p, header, Socket::ERROR_NOROUTETOHOST);
         }
       return true;
@@ -587,8 +653,10 @@ RoutingProtocol::RouteInput (Ptr<const Packet> p, const Ipv4Header &header,
 }
 
 bool
-RoutingProtocol::Forwarding (Ptr<const Packet> p, const Ipv4Header & header,
-                             UnicastForwardCallback ucb, ErrorCallback ecb)
+RoutingProtocol::Forwarding (Ptr<const Packet> p,
+                             const Ipv4Header& header,
+                             UnicastForwardCallback ucb,
+                             ErrorCallback ecb)
 {
   NS_LOG_FUNCTION (this);
   Ipv4Address dst = header.GetDestination ();
@@ -600,7 +668,8 @@ RoutingProtocol::Forwarding (Ptr<const Packet> p, const Ipv4Header & header,
       if (toDst.GetFlag () == VALID)
         {
           Ptr<Ipv4Route> route = toDst.GetRoute ();
-          NS_LOG_LOGIC (route->GetSource () << " forwarding to " << dst << " from " << origin << " packet " << p->GetUid ());
+          NS_LOG_LOGIC (route->GetSource () << " forwarding to " << dst << " from " << origin
+                                            << " packet " << p->GetUid ());
 
           /*
            *  Each time a route is used to forward a data packet, its Active Route
@@ -612,9 +681,10 @@ RoutingProtocol::Forwarding (Ptr<const Packet> p, const Ipv4Header & header,
           UpdateRouteLifeTime (dst, m_activeRouteTimeout);
           UpdateRouteLifeTime (route->GetGateway (), m_activeRouteTimeout);
           /*
-           *  Since the route between each originator and destination pair is expected to be symmetric, the
-           *  Active Route Lifetime for the previous hop, along the reverse path back to the IP source, is also updated
-           *  to be no less than the current time plus ActiveRouteTimeout
+           *  Since the route between each originator and destination pair is expected to be
+           * symmetric, the Active Route Lifetime for the previous hop, along the reverse path back
+           * to the IP source, is also updated to be no less than the current time plus
+           * ActiveRouteTimeout
            */
           RoutingTableEntry toOrigin;
           m_routingTable.LookupRoute (origin, toOrigin);
@@ -651,14 +721,20 @@ RoutingProtocol::SetIpv4 (Ptr<Ipv4> ipv4)
   m_ipv4 = ipv4;
 
   // Create lo route. It is asserted that the only one interface up for now is loopback
-  NS_ASSERT (m_ipv4->GetNInterfaces () == 1 && m_ipv4->GetAddress (0, 0).GetLocal () == Ipv4Address ("127.0.0.1"));
+  NS_ASSERT (m_ipv4->GetNInterfaces () == 1
+             && m_ipv4->GetAddress (0, 0).GetLocal () == Ipv4Address ("127.0.0.1"));
   m_lo = m_ipv4->GetNetDevice (0);
   NS_ASSERT (m_lo);
   // Remember lo route
-  RoutingTableEntry rt (/*device=*/ m_lo, /*dst=*/ Ipv4Address::GetLoopback (), /*know seqno=*/ true, /*seqno=*/ 0,
-                        /*iface=*/ Ipv4InterfaceAddress (Ipv4Address::GetLoopback (), Ipv4Mask ("255.0.0.0")),
-                        /*hops=*/ 1, /*next hop=*/ Ipv4Address::GetLoopback (),
-                        /*lifetime=*/ Simulator::GetMaximumSimulationTime ());
+  RoutingTableEntry rt (
+      /*device=*/m_lo,
+      /*dst=*/Ipv4Address::GetLoopback (),
+      /*know seqno=*/true,
+      /*seqno=*/0,
+      /*iface=*/Ipv4InterfaceAddress (Ipv4Address::GetLoopback (), Ipv4Mask ("255.0.0.0")),
+      /*hops=*/1,
+      /*next hop=*/Ipv4Address::GetLoopback (),
+      /*lifetime=*/Simulator::GetMaximumSimulationTime ());
   m_routingTable.AddRoute (rt);
 
   Simulator::ScheduleNow (&RoutingProtocol::Start, this);
@@ -680,8 +756,7 @@ RoutingProtocol::NotifyInterfaceUp (uint32_t i)
     }
 
   // Create a socket to listen only on this interface
-  Ptr<Socket> socket = Socket::CreateSocket (GetObject<Node> (),
-                                             UdpSocketFactory::GetTypeId ());
+  Ptr<Socket> socket = Socket::CreateSocket (GetObject<Node> (), UdpSocketFactory::GetTypeId ());
   NS_ASSERT (socket);
   socket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvAodv, this));
   socket->BindToNetDevice (l3->GetNetDevice (i));
@@ -691,8 +766,7 @@ RoutingProtocol::NotifyInterfaceUp (uint32_t i)
   m_socketAddresses.insert (std::make_pair (socket, iface));
 
   // create also a subnet broadcast socket
-  socket = Socket::CreateSocket (GetObject<Node> (),
-                                 UdpSocketFactory::GetTypeId ());
+  socket = Socket::CreateSocket (GetObject<Node> (), UdpSocketFactory::GetTypeId ());
   NS_ASSERT (socket);
   socket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvAodv, this));
   socket->BindToNetDevice (l3->GetNetDevice (i));
@@ -703,8 +777,14 @@ RoutingProtocol::NotifyInterfaceUp (uint32_t i)
 
   // Add local broadcast record to the routing table
   Ptr<NetDevice> dev = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (iface.GetLocal ()));
-  RoutingTableEntry rt (/*device=*/ dev, /*dst=*/ iface.GetBroadcast (), /*know seqno=*/ true, /*seqno=*/ 0, /*iface=*/ iface,
-                        /*hops=*/ 1, /*next hop=*/ iface.GetBroadcast (), /*lifetime=*/ Simulator::GetMaximumSimulationTime ());
+  RoutingTableEntry rt (/*device=*/dev,
+                        /*dst=*/iface.GetBroadcast (),
+                        /*know seqno=*/true,
+                        /*seqno=*/0,
+                        /*iface=*/iface,
+                        /*hops=*/1,
+                        /*next hop=*/iface.GetBroadcast (),
+                        /*lifetime=*/Simulator::GetMaximumSimulationTime ());
   m_routingTable.AddRoute (rt);
 
   if (l3->GetInterface (i)->GetArpCache ())
@@ -724,13 +804,14 @@ RoutingProtocol::NotifyInterfaceUp (uint32_t i)
       return;
     }
 
-  mac->TraceConnectWithoutContext ("DroppedMpdu", MakeCallback (&RoutingProtocol::NotifyTxError, this));
+  mac->TraceConnectWithoutContext ("DroppedMpdu",
+                                   MakeCallback (&RoutingProtocol::NotifyTxError, this));
 }
 
 void
 RoutingProtocol::NotifyTxError (WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu)
 {
-  m_nb.GetTxErrorCallback ()(mpdu->GetHeader ());
+  m_nb.GetTxErrorCallback () (mpdu->GetHeader ());
 }
 
 void
@@ -796,18 +877,17 @@ RoutingProtocol::NotifyAddAddress (uint32_t i, Ipv4InterfaceAddress address)
               return;
             }
           // Create a socket to listen only on this interface
-          Ptr<Socket> socket = Socket::CreateSocket (GetObject<Node> (),
-                                                     UdpSocketFactory::GetTypeId ());
+          Ptr<Socket> socket
+              = Socket::CreateSocket (GetObject<Node> (), UdpSocketFactory::GetTypeId ());
           NS_ASSERT (socket);
-          socket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvAodv,this));
+          socket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvAodv, this));
           socket->BindToNetDevice (l3->GetNetDevice (i));
           socket->Bind (InetSocketAddress (iface.GetLocal (), AODV_PORT));
           socket->SetAllowBroadcast (true);
           m_socketAddresses.insert (std::make_pair (socket, iface));
 
           // create also a subnet directed broadcast socket
-          socket = Socket::CreateSocket (GetObject<Node> (),
-                                         UdpSocketFactory::GetTypeId ());
+          socket = Socket::CreateSocket (GetObject<Node> (), UdpSocketFactory::GetTypeId ());
           NS_ASSERT (socket);
           socket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvAodv, this));
           socket->BindToNetDevice (l3->GetNetDevice (i));
@@ -817,17 +897,23 @@ RoutingProtocol::NotifyAddAddress (uint32_t i, Ipv4InterfaceAddress address)
           m_socketSubnetBroadcastAddresses.insert (std::make_pair (socket, iface));
 
           // Add local broadcast record to the routing table
-          Ptr<NetDevice> dev = m_ipv4->GetNetDevice (
-            m_ipv4->GetInterfaceForAddress (iface.GetLocal ()));
-          RoutingTableEntry rt (/*device=*/ dev, /*dst=*/ iface.GetBroadcast (), /*know seqno=*/ true,
-                                /*seqno=*/ 0, /*iface=*/ iface, /*hops=*/ 1,
-                                /*next hop=*/ iface.GetBroadcast (), /*lifetime=*/ Simulator::GetMaximumSimulationTime ());
+          Ptr<NetDevice> dev
+              = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (iface.GetLocal ()));
+          RoutingTableEntry rt (/*device=*/dev,
+                                /*dst=*/iface.GetBroadcast (),
+                                /*know seqno=*/true,
+                                /*seqno=*/0,
+                                /*iface=*/iface,
+                                /*hops=*/1,
+                                /*next hop=*/iface.GetBroadcast (),
+                                /*lifetime=*/Simulator::GetMaximumSimulationTime ());
           m_routingTable.AddRoute (rt);
         }
     }
   else
     {
-      NS_LOG_LOGIC ("AODV does not work with more then one address per each interface. Ignore added address");
+      NS_LOG_LOGIC (
+          "AODV does not work with more then one address per each interface. Ignore added address");
     }
 }
 
@@ -854,8 +940,8 @@ RoutingProtocol::NotifyRemoveAddress (uint32_t i, Ipv4InterfaceAddress address)
         {
           Ipv4InterfaceAddress iface = l3->GetAddress (i, 0);
           // Create a socket to listen only on this interface
-          Ptr<Socket> socket = Socket::CreateSocket (GetObject<Node> (),
-                                                     UdpSocketFactory::GetTypeId ());
+          Ptr<Socket> socket
+              = Socket::CreateSocket (GetObject<Node> (), UdpSocketFactory::GetTypeId ());
           NS_ASSERT (socket);
           socket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvAodv, this));
           // Bind to any IP address so that broadcasts can be received
@@ -866,8 +952,7 @@ RoutingProtocol::NotifyRemoveAddress (uint32_t i, Ipv4InterfaceAddress address)
           m_socketAddresses.insert (std::make_pair (socket, iface));
 
           // create also a unicast socket
-          socket = Socket::CreateSocket (GetObject<Node> (),
-                                         UdpSocketFactory::GetTypeId ());
+          socket = Socket::CreateSocket (GetObject<Node> (), UdpSocketFactory::GetTypeId ());
           NS_ASSERT (socket);
           socket->SetRecvCallback (MakeCallback (&RoutingProtocol::RecvAodv, this));
           socket->BindToNetDevice (l3->GetNetDevice (i));
@@ -877,9 +962,16 @@ RoutingProtocol::NotifyRemoveAddress (uint32_t i, Ipv4InterfaceAddress address)
           m_socketSubnetBroadcastAddresses.insert (std::make_pair (socket, iface));
 
           // Add local broadcast record to the routing table
-          Ptr<NetDevice> dev = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (iface.GetLocal ()));
-          RoutingTableEntry rt (/*device=*/ dev, /*dst=*/ iface.GetBroadcast (), /*know seqno=*/ true, /*seqno=*/ 0, /*iface=*/ iface,
-                                /*hops=*/ 1, /*next hop=*/ iface.GetBroadcast (), /*lifetime=*/ Simulator::GetMaximumSimulationTime ());
+          Ptr<NetDevice> dev
+              = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (iface.GetLocal ()));
+          RoutingTableEntry rt (/*device=*/dev,
+                                /*dst=*/iface.GetBroadcast (),
+                                /*know seqno=*/true,
+                                /*seqno=*/0,
+                                /*iface=*/iface,
+                                /*hops=*/1,
+                                /*next hop=*/iface.GetBroadcast (),
+                                /*lifetime=*/Simulator::GetMaximumSimulationTime ());
           m_routingTable.AddRoute (rt);
         }
       if (m_socketAddresses.empty ())
@@ -901,8 +993,9 @@ bool
 RoutingProtocol::IsMyOwnAddress (Ipv4Address src)
 {
   NS_LOG_FUNCTION (this << src);
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j =
-         m_socketAddresses.begin (); j != m_socketAddresses.end (); ++j)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j = m_socketAddresses.begin ();
+       j != m_socketAddresses.end ();
+       ++j)
     {
       Ipv4InterfaceAddress iface = j->second;
       if (src == iface.GetLocal ())
@@ -914,7 +1007,7 @@ RoutingProtocol::IsMyOwnAddress (Ipv4Address src)
 }
 
 Ptr<Ipv4Route>
-RoutingProtocol::LoopbackRoute (const Ipv4Header & hdr, Ptr<NetDevice> oif) const
+RoutingProtocol::LoopbackRoute (const Ipv4Header& hdr, Ptr<NetDevice> oif) const
 {
   NS_LOG_FUNCTION (this << hdr);
   NS_ASSERT (m_lo);
@@ -964,12 +1057,14 @@ RoutingProtocol::LoopbackRoute (const Ipv4Header & hdr, Ptr<NetDevice> oif) cons
 void
 RoutingProtocol::SendRequest (Ipv4Address dst)
 {
-  NS_LOG_FUNCTION ( this << dst);
+  NS_LOG_FUNCTION (this << dst);
   // A node SHOULD NOT originate more than RREQ_RATELIMIT RREQ messages per second.
   if (m_rreqCount == m_rreqRateLimit)
     {
       Simulator::Schedule (m_rreqRateLimitTimer.GetDelayLeft () + MicroSeconds (100),
-                           &RoutingProtocol::SendRequest, this, dst);
+                           &RoutingProtocol::SendRequest,
+                           this,
+                           dst);
       return;
     }
   else
@@ -1018,9 +1113,14 @@ RoutingProtocol::SendRequest (Ipv4Address dst)
     {
       rreqHeader.SetUnknownSeqno (true);
       Ptr<NetDevice> dev = 0;
-      RoutingTableEntry newEntry (/*device=*/ dev, /*dst=*/ dst, /*validSeqNo=*/ false, /*seqno=*/ 0,
-                                  /*iface=*/ Ipv4InterfaceAddress (),/*hop=*/ ttl,
-                                  /*nextHop=*/ Ipv4Address (), /*lifeTime=*/ m_pathDiscoveryTime);
+      RoutingTableEntry newEntry (/*device=*/dev,
+                                  /*dst=*/dst,
+                                  /*validSeqNo=*/false,
+                                  /*seqno=*/0,
+                                  /*iface=*/Ipv4InterfaceAddress (),
+                                  /*hop=*/ttl,
+                                  /*nextHop=*/Ipv4Address (),
+                                  /*lifeTime=*/m_pathDiscoveryTime);
       // Check if TtlStart == NetDiameter
       if (ttl == m_netDiameter)
         {
@@ -1045,8 +1145,9 @@ RoutingProtocol::SendRequest (Ipv4Address dst)
   rreqHeader.SetId (m_requestId);
 
   // Send RREQ as subnet directed broadcast from each interface used by aodv
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j =
-         m_socketAddresses.begin (); j != m_socketAddresses.end (); ++j)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j = m_socketAddresses.begin ();
+       j != m_socketAddresses.end ();
+       ++j)
     {
       Ptr<Socket> socket = j->first;
       Ipv4InterfaceAddress iface = j->second;
@@ -1073,7 +1174,12 @@ RoutingProtocol::SendRequest (Ipv4Address dst)
         }
       NS_LOG_DEBUG ("Send RREQ with id " << rreqHeader.GetId () << " to socket");
       m_lastBcastTime = Simulator::Now ();
-      Simulator::Schedule (Time (MilliSeconds (m_uniformRandomVariable->GetInteger (0, 10))), &RoutingProtocol::SendTo, this, socket, packet, destination);
+      Simulator::Schedule (Time (MilliSeconds (m_uniformRandomVariable->GetInteger (0, 10))),
+                           &RoutingProtocol::SendTo,
+                           this,
+                           socket,
+                           packet,
+                           destination);
     }
   ScheduleRreqRetry (dst);
 }
@@ -1082,8 +1188,8 @@ void
 RoutingProtocol::SendTo (Ptr<Socket> socket, Ptr<Packet> packet, Ipv4Address destination)
 {
   socket->SendTo (packet, 0, InetSocketAddress (destination, AODV_PORT));
-
 }
+
 void
 RoutingProtocol::ScheduleRreqRetry (Ipv4Address dst)
 {
@@ -1128,7 +1234,8 @@ RoutingProtocol::RecvAodv (Ptr<Socket> socket)
     {
       receiver = m_socketAddresses[socket].GetLocal ();
     }
-  else if (m_socketSubnetBroadcastAddresses.find (socket) != m_socketSubnetBroadcastAddresses.end ())
+  else if (m_socketSubnetBroadcastAddresses.find (socket)
+           != m_socketSubnetBroadcastAddresses.end ())
     {
       receiver = m_socketSubnetBroadcastAddresses[socket].GetLocal ();
     }
@@ -1136,38 +1243,40 @@ RoutingProtocol::RecvAodv (Ptr<Socket> socket)
     {
       NS_ASSERT_MSG (false, "Received a packet from an unknown socket");
     }
-  NS_LOG_DEBUG ("AODV node " << this << " received a AODV packet from " << sender << " to " << receiver);
+  NS_LOG_DEBUG ("AODV node " << this << " received a AODV packet from " << sender << " to "
+                             << receiver);
 
   UpdateRouteToNeighbor (sender, receiver);
   TypeHeader tHeader (AODVTYPE_RREQ);
   packet->RemoveHeader (tHeader);
   if (!tHeader.IsValid ())
     {
-      NS_LOG_DEBUG ("AODV message " << packet->GetUid () << " with unknown type received: " << tHeader.Get () << ". Drop");
-      return; // drop
+      NS_LOG_DEBUG ("AODV message " << packet->GetUid () << " with unknown type received: "
+                                    << tHeader.Get () << ". Drop");
+      return;  // drop
     }
   switch (tHeader.Get ())
     {
-      case AODVTYPE_RREQ:
-        {
-          RecvRequest (packet, receiver, sender);
-          break;
-        }
-      case AODVTYPE_RREP:
-        {
-          RecvReply (packet, receiver, sender);
-          break;
-        }
-      case AODVTYPE_RERR:
-        {
-          RecvError (packet, sender);
-          break;
-        }
-      case AODVTYPE_RREP_ACK:
-        {
-          RecvReplyAck (sender);
-          break;
-        }
+    case AODVTYPE_RREQ:
+      {
+        RecvRequest (packet, receiver, sender);
+        break;
+      }
+    case AODVTYPE_RREP:
+      {
+        RecvReply (packet, receiver, sender);
+        break;
+      }
+    case AODVTYPE_RERR:
+      {
+        RecvError (packet, sender);
+        break;
+      }
+    case AODVTYPE_RREP_ACK:
+      {
+        RecvReplyAck (sender);
+        break;
+      }
     }
 }
 
@@ -1198,27 +1307,39 @@ RoutingProtocol::UpdateRouteToNeighbor (Ipv4Address sender, Ipv4Address receiver
   if (!m_routingTable.LookupRoute (sender, toNeighbor))
     {
       Ptr<NetDevice> dev = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (receiver));
-      RoutingTableEntry newEntry (/*device=*/ dev, /*dst=*/ sender, /*know seqno=*/ false, /*seqno=*/ 0,
-                                  /*iface=*/ m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),
-                                  /*hops=*/ 1, /*next hop=*/ sender, /*lifetime=*/ m_activeRouteTimeout);
+      RoutingTableEntry newEntry (
+          /*device=*/dev,
+          /*dst=*/sender,
+          /*know seqno=*/false,
+          /*seqno=*/0,
+          /*iface=*/m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),
+          /*hops=*/1,
+          /*next hop=*/sender,
+          /*lifetime=*/m_activeRouteTimeout);
       m_routingTable.AddRoute (newEntry);
     }
   else
     {
       Ptr<NetDevice> dev = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (receiver));
-      if (toNeighbor.GetValidSeqNo () && (toNeighbor.GetHop () == 1) && (toNeighbor.GetOutputDevice () == dev))
+      if (toNeighbor.GetValidSeqNo () && (toNeighbor.GetHop () == 1)
+          && (toNeighbor.GetOutputDevice () == dev))
         {
           toNeighbor.SetLifeTime (std::max (m_activeRouteTimeout, toNeighbor.GetLifeTime ()));
         }
       else
         {
-          RoutingTableEntry newEntry (/*device=*/ dev, /*dst=*/ sender, /*know seqno=*/ false, /*seqno=*/ 0,
-                                      /*iface=*/ m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),
-                                      /*hops=*/ 1, /*next hop=*/ sender, /*lifetime=*/ std::max (m_activeRouteTimeout, toNeighbor.GetLifeTime ()));
+          RoutingTableEntry newEntry (
+              /*device=*/dev,
+              /*dst=*/sender,
+              /*know seqno=*/false,
+              /*seqno=*/0,
+              /*iface=*/m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),
+              /*hops=*/1,
+              /*next hop=*/sender,
+              /*lifetime=*/std::max (m_activeRouteTimeout, toNeighbor.GetLifeTime ()));
           m_routingTable.Update (newEntry);
         }
     }
-
 }
 
 void
@@ -1243,8 +1364,9 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
   Ipv4Address origin = rreqHeader.GetOrigin ();
 
   /*
-   *  Node checks to determine whether it has received a RREQ with the same Originator IP Address and RREQ ID.
-   *  If such a RREQ has been received, the node silently discards the newly received RREQ.
+   *  Node checks to determine whether it has received a RREQ with the same Originator IP Address
+   * and RREQ ID. If such a RREQ has been received, the node silently discards the newly received
+   * RREQ.
    */
   if (m_rreqIdCache.IsDuplicate (origin, id))
     {
@@ -1257,9 +1379,10 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
   rreqHeader.SetHopCount (hop);
 
   /*
-   *  When the reverse route is created or updated, the following actions on the route are also carried out:
-   *  1. the Originator Sequence Number from the RREQ is compared to the corresponding destination sequence number
-   *     in the route table entry and copied if greater than the existing value there
+   *  When the reverse route is created or updated, the following actions on the route are also
+   * carried out:
+   *  1. the Originator Sequence Number from the RREQ is compared to the corresponding destination
+   * sequence number in the route table entry and copied if greater than the existing value there
    *  2. the valid sequence number field is set to true;
    *  3. the next hop in the routing table becomes the node from which the  RREQ was received
    *  4. the hop count is copied from the Hop Count in the RREQ message;
@@ -1270,9 +1393,15 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
   if (!m_routingTable.LookupRoute (origin, toOrigin))
     {
       Ptr<NetDevice> dev = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (receiver));
-      RoutingTableEntry newEntry (/*device=*/ dev, /*dst=*/ origin, /*validSeno=*/ true, /*seqNo=*/ rreqHeader.GetOriginSeqno (),
-                                  /*iface=*/ m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0), /*hops=*/ hop,
-                                  /*nextHop*/ src, /*timeLife=*/ Time ((2 * m_netTraversalTime - 2 * hop * m_nodeTraversalTime)));
+      RoutingTableEntry newEntry (
+          /*device=*/dev,
+          /*dst=*/origin,
+          /*validSeno=*/true,
+          /*seqNo=*/rreqHeader.GetOriginSeqno (),
+          /*iface=*/m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),
+          /*hops=*/hop,
+          /*nextHop*/ src,
+          /*timeLife=*/Time ((2 * m_netTraversalTime - 2 * hop * m_nodeTraversalTime)));
       m_routingTable.AddRoute (newEntry);
     }
   else
@@ -1296,18 +1425,22 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
       toOrigin.SetLifeTime (std::max (Time (2 * m_netTraversalTime - 2 * hop * m_nodeTraversalTime),
                                       toOrigin.GetLifeTime ()));
       m_routingTable.Update (toOrigin);
-      //m_nb.Update (src, Time (AllowedHelloLoss * HelloInterval));
+      // m_nb.Update (src, Time (AllowedHelloLoss * HelloInterval));
     }
-
 
   RoutingTableEntry toNeighbor;
   if (!m_routingTable.LookupRoute (src, toNeighbor))
     {
       NS_LOG_DEBUG ("Neighbor:" << src << " not found in routing table. Creating an entry");
       Ptr<NetDevice> dev = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (receiver));
-      RoutingTableEntry newEntry (dev, src, false, rreqHeader.GetOriginSeqno (),
+      RoutingTableEntry newEntry (dev,
+                                  src,
+                                  false,
+                                  rreqHeader.GetOriginSeqno (),
                                   m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),
-                                  1, src, m_activeRouteTimeout);
+                                  1,
+                                  src,
+                                  m_activeRouteTimeout);
       m_routingTable.AddRoute (newEntry);
     }
   else
@@ -1324,9 +1457,9 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
     }
   m_nb.Update (src, Time (m_allowedHelloLoss * m_helloInterval));
 
-  NS_LOG_LOGIC (receiver << " receive RREQ with hop count " << static_cast<uint32_t> (rreqHeader.GetHopCount ())
-                         << " ID " << rreqHeader.GetId ()
-                         << " to destination " << rreqHeader.GetDst ());
+  NS_LOG_LOGIC (receiver << " receive RREQ with hop count "
+                         << static_cast<uint32_t> (rreqHeader.GetHopCount ()) << " ID "
+                         << rreqHeader.GetId () << " to destination " << rreqHeader.GetDst ());
 
   //  A node generates a RREP if either:
   //  (i)  it is itself the destination,
@@ -1338,8 +1471,9 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
       return;
     }
   /*
-   * (ii) or it has an active route to the destination, the destination sequence number in the node's existing route table entry for the destination
-   *      is valid and greater than or equal to the Destination Sequence Number of the RREQ, and the "destination only" flag is NOT set.
+   * (ii) or it has an active route to the destination, the destination sequence number in the
+   * node's existing route table entry for the destination is valid and greater than or equal to the
+   * Destination Sequence Number of the RREQ, and the "destination only" flag is NOT set.
    */
   RoutingTableEntry toDst;
   Ipv4Address dst = rreqHeader.GetDst ();
@@ -1354,13 +1488,16 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
           return;
         }
       /*
-       * The Destination Sequence number for the requested destination is set to the maximum of the corresponding value
-       * received in the RREQ message, and the destination sequence value currently maintained by the node for the requested destination.
-       * However, the forwarding node MUST NOT modify its maintained value for the destination sequence number, even if the value
-       * received in the incoming RREQ is larger than the value currently maintained by the forwarding node.
+       * The Destination Sequence number for the requested destination is set to the maximum of the
+       * corresponding value received in the RREQ message, and the destination sequence value
+       * currently maintained by the node for the requested destination. However, the forwarding
+       * node MUST NOT modify its maintained value for the destination sequence number, even if the
+       * value received in the incoming RREQ is larger than the value currently maintained by the
+       * forwarding node.
        */
-      if ((rreqHeader.GetUnknownSeqno () || (int32_t (toDst.GetSeqNo ()) - int32_t (rreqHeader.GetDstSeqno ()) >= 0))
-          && toDst.GetValidSeqNo () )
+      if ((rreqHeader.GetUnknownSeqno ()
+           || (int32_t (toDst.GetSeqNo ()) - int32_t (rreqHeader.GetDstSeqno ()) >= 0))
+          && toDst.GetValidSeqNo ())
         {
           if (!rreqHeader.GetDestinationOnly () && toDst.GetFlag () == VALID)
             {
@@ -1377,12 +1514,13 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
   p->RemovePacketTag (tag);
   if (tag.GetTtl () < 2)
     {
-      NS_LOG_DEBUG ("TTL exceeded. Drop RREQ origin " << src << " destination " << dst );
+      NS_LOG_DEBUG ("TTL exceeded. Drop RREQ origin " << src << " destination " << dst);
       return;
     }
 
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j =
-         m_socketAddresses.begin (); j != m_socketAddresses.end (); ++j)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j = m_socketAddresses.begin ();
+       j != m_socketAddresses.end ();
+       ++j)
     {
       Ptr<Socket> socket = j->first;
       Ipv4InterfaceAddress iface = j->second;
@@ -1404,25 +1542,34 @@ RoutingProtocol::RecvRequest (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address s
           destination = iface.GetBroadcast ();
         }
       m_lastBcastTime = Simulator::Now ();
-      Simulator::Schedule (Time (MilliSeconds (m_uniformRandomVariable->GetInteger (0, 10))), &RoutingProtocol::SendTo, this, socket, packet, destination);
-
+      Simulator::Schedule (Time (MilliSeconds (m_uniformRandomVariable->GetInteger (0, 10))),
+                           &RoutingProtocol::SendTo,
+                           this,
+                           socket,
+                           packet,
+                           destination);
     }
 }
 
 void
-RoutingProtocol::SendReply (RreqHeader const & rreqHeader, RoutingTableEntry const & toOrigin)
+RoutingProtocol::SendReply (const RreqHeader& rreqHeader, const RoutingTableEntry& toOrigin)
 {
   NS_LOG_FUNCTION (this << toOrigin.GetDestination ());
   /*
-   * Destination node MUST increment its own sequence number by one if the sequence number in the RREQ packet is equal to that
-   * incremented value. Otherwise, the destination does not change its sequence number before generating the  RREP message.
+   * Destination node MUST increment its own sequence number by one if the sequence number in the
+   * RREQ packet is equal to that incremented value. Otherwise, the destination does not change its
+   * sequence number before generating the  RREP message.
    */
   if (!rreqHeader.GetUnknownSeqno () && (rreqHeader.GetDstSeqno () == m_seqNo + 1))
     {
       m_seqNo++;
     }
-  RrepHeader rrepHeader ( /*prefixSize=*/ 0, /*hops=*/ 0, /*dst=*/ rreqHeader.GetDst (),
-                          /*dstSeqNo=*/ m_seqNo, /*origin=*/ toOrigin.GetDestination (), /*lifeTime=*/ m_myRouteTimeout);
+  RrepHeader rrepHeader (/*prefixSize=*/0,
+                         /*hops=*/0,
+                         /*dst=*/rreqHeader.GetDst (),
+                         /*dstSeqNo=*/m_seqNo,
+                         /*origin=*/toOrigin.GetDestination (),
+                         /*lifeTime=*/m_myRouteTimeout);
   Ptr<Packet> packet = Create<Packet> ();
   SocketIpTtlTag tag;
   tag.SetTtl (toOrigin.GetHop ());
@@ -1436,11 +1583,17 @@ RoutingProtocol::SendReply (RreqHeader const & rreqHeader, RoutingTableEntry con
 }
 
 void
-RoutingProtocol::SendReplyByIntermediateNode (RoutingTableEntry & toDst, RoutingTableEntry & toOrigin, bool gratRep)
+RoutingProtocol::SendReplyByIntermediateNode (RoutingTableEntry& toDst,
+                                              RoutingTableEntry& toOrigin,
+                                              bool gratRep)
 {
   NS_LOG_FUNCTION (this);
-  RrepHeader rrepHeader (/*prefix size=*/ 0, /*hops=*/ toDst.GetHop (), /*dst=*/ toDst.GetDestination (), /*dst seqno=*/ toDst.GetSeqNo (),
-                         /*origin=*/ toOrigin.GetDestination (), /*lifetime=*/ toDst.GetLifeTime ());
+  RrepHeader rrepHeader (/*prefix size=*/0,
+                         /*hops=*/toDst.GetHop (),
+                         /*dst=*/toDst.GetDestination (),
+                         /*dst seqno=*/toDst.GetSeqNo (),
+                         /*origin=*/toOrigin.GetDestination (),
+                         /*lifetime=*/toDst.GetLifeTime ());
   /* If the node we received a RREQ for is a neighbor we are
    * probably facing a unidirectional link... Better request a RREP-ack
    */
@@ -1472,9 +1625,12 @@ RoutingProtocol::SendReplyByIntermediateNode (RoutingTableEntry & toDst, Routing
   // Generating gratuitous RREPs
   if (gratRep)
     {
-      RrepHeader gratRepHeader (/*prefix size=*/ 0, /*hops=*/ toOrigin.GetHop (), /*dst=*/ toOrigin.GetDestination (),
-                                /*dst seqno=*/ toOrigin.GetSeqNo (), /*origin=*/ toDst.GetDestination (),
-                                /*lifetime=*/ toOrigin.GetLifeTime ());
+      RrepHeader gratRepHeader (/*prefix size=*/0,
+                                /*hops=*/toOrigin.GetHop (),
+                                /*dst=*/toOrigin.GetDestination (),
+                                /*dst seqno=*/toOrigin.GetSeqNo (),
+                                /*origin=*/toDst.GetDestination (),
+                                /*lifetime=*/toOrigin.GetLifeTime ());
       Ptr<Packet> packetToDst = Create<Packet> ();
       SocketIpTtlTag gratTag;
       gratTag.SetTtl (toDst.GetHop ());
@@ -1528,19 +1684,27 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
     }
 
   /*
-   * If the route table entry to the destination is created or updated, then the following actions occur:
+   * If the route table entry to the destination is created or updated, then the following actions
+   * occur:
    * -  the route is marked as active,
    * -  the destination sequence number is marked as valid,
    * -  the next hop in the route entry is assigned to be the node from which the RREP is received,
    *    which is indicated by the source IP address field in the IP header,
    * -  the hop count is set to the value of the hop count from RREP message + 1
-   * -  the expiry time is set to the current time plus the value of the Lifetime in the RREP message,
+   * -  the expiry time is set to the current time plus the value of the Lifetime in the RREP
+   * message,
    * -  and the destination sequence number is the Destination Sequence Number in the RREP message.
    */
   Ptr<NetDevice> dev = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (receiver));
-  RoutingTableEntry newEntry (/*device=*/ dev, /*dst=*/ dst, /*validSeqNo=*/ true, /*seqno=*/ rrepHeader.GetDstSeqno (),
-                              /*iface=*/ m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),/*hop=*/ hop,
-                              /*nextHop=*/ sender, /*lifeTime=*/ rrepHeader.GetLifeTime ());
+  RoutingTableEntry newEntry (
+      /*device=*/dev,
+      /*dst=*/dst,
+      /*validSeqNo=*/true,
+      /*seqno=*/rrepHeader.GetDstSeqno (),
+      /*iface=*/m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),
+      /*hop=*/hop,
+      /*nextHop=*/sender,
+      /*lifeTime=*/rrepHeader.GetLifeTime ());
   RoutingTableEntry toDst;
   if (m_routingTable.LookupRoute (dst, toDst))
     {
@@ -1552,7 +1716,8 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
         {
           m_routingTable.Update (newEntry);
         }
-      // (ii)the Destination Sequence Number in the RREP is greater than the node's copy of the destination sequence number and the known value is valid,
+      // (ii)the Destination Sequence Number in the RREP is greater than the node's copy of the
+      // destination sequence number and the known value is valid,
       else if ((int32_t (rrepHeader.GetDstSeqno ()) - int32_t (toDst.GetSeqNo ())) > 0)
         {
           m_routingTable.Update (newEntry);
@@ -1564,7 +1729,8 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
             {
               m_routingTable.Update (newEntry);
             }
-          // (iv)  the sequence numbers are the same, and the New Hop Count is smaller than the hop count in route table entry.
+          // (iv)  the sequence numbers are the same, and the New Hop Count is smaller than the hop
+          // count in route table entry.
           else if ((rrepHeader.GetDstSeqno () == toDst.GetSeqNo ()) && (hop < toDst.GetHop ()))
             {
               m_routingTable.Update (newEntry);
@@ -1598,9 +1764,10 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
     }
 
   RoutingTableEntry toOrigin;
-  if (!m_routingTable.LookupRoute (rrepHeader.GetOrigin (), toOrigin) || toOrigin.GetFlag () == IN_SEARCH)
+  if (!m_routingTable.LookupRoute (rrepHeader.GetOrigin (), toOrigin)
+      || toOrigin.GetFlag () == IN_SEARCH)
     {
-      return; // Impossible! drop.
+      return;  // Impossible! drop.
     }
   toOrigin.SetLifeTime (std::max (m_activeRouteTimeout, toOrigin.GetLifeTime ()));
   m_routingTable.Update (toOrigin);
@@ -1628,7 +1795,8 @@ RoutingProtocol::RecvReply (Ptr<Packet> p, Ipv4Address receiver, Ipv4Address sen
   p->RemovePacketTag (tag);
   if (tag.GetTtl () < 2)
     {
-      NS_LOG_DEBUG ("TTL exceeded. Drop RREP destination " << dst << " origin " << rrepHeader.GetOrigin ());
+      NS_LOG_DEBUG ("TTL exceeded. Drop RREP destination " << dst << " origin "
+                                                           << rrepHeader.GetOrigin ());
       return;
     }
 
@@ -1658,7 +1826,7 @@ RoutingProtocol::RecvReplyAck (Ipv4Address neighbor)
 }
 
 void
-RoutingProtocol::ProcessHello (RrepHeader const & rrepHeader, Ipv4Address receiver )
+RoutingProtocol::ProcessHello (const RrepHeader& rrepHeader, Ipv4Address receiver)
 {
   NS_LOG_FUNCTION (this << "from " << rrepHeader.GetDst ());
   /*
@@ -1670,14 +1838,21 @@ RoutingProtocol::ProcessHello (RrepHeader const & rrepHeader, Ipv4Address receiv
   if (!m_routingTable.LookupRoute (rrepHeader.GetDst (), toNeighbor))
     {
       Ptr<NetDevice> dev = m_ipv4->GetNetDevice (m_ipv4->GetInterfaceForAddress (receiver));
-      RoutingTableEntry newEntry (/*device=*/ dev, /*dst=*/ rrepHeader.GetDst (), /*validSeqNo=*/ true, /*seqno=*/ rrepHeader.GetDstSeqno (),
-                                  /*iface=*/ m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),
-                                  /*hop=*/ 1, /*nextHop=*/ rrepHeader.GetDst (), /*lifeTime=*/ rrepHeader.GetLifeTime ());
+      RoutingTableEntry newEntry (
+          /*device=*/dev,
+          /*dst=*/rrepHeader.GetDst (),
+          /*validSeqNo=*/true,
+          /*seqno=*/rrepHeader.GetDstSeqno (),
+          /*iface=*/m_ipv4->GetAddress (m_ipv4->GetInterfaceForAddress (receiver), 0),
+          /*hop=*/1,
+          /*nextHop=*/rrepHeader.GetDst (),
+          /*lifeTime=*/rrepHeader.GetLifeTime ());
       m_routingTable.AddRoute (newEntry);
     }
   else
     {
-      toNeighbor.SetLifeTime (std::max (Time (m_allowedHelloLoss * m_helloInterval), toNeighbor.GetLifeTime ()));
+      toNeighbor.SetLifeTime (
+          std::max (Time (m_allowedHelloLoss * m_helloInterval), toNeighbor.GetLifeTime ()));
       toNeighbor.SetSeqNo (rrepHeader.GetDstSeqno ());
       toNeighbor.SetValidSeqNo (true);
       toNeighbor.SetFlag (VALID);
@@ -1694,7 +1869,7 @@ RoutingProtocol::ProcessHello (RrepHeader const & rrepHeader, Ipv4Address receiv
 }
 
 void
-RoutingProtocol::RecvError (Ptr<Packet> p, Ipv4Address src )
+RoutingProtocol::RecvError (Ptr<Packet> p, Ipv4Address src)
 {
   NS_LOG_FUNCTION (this << " from " << src);
   RerrHeader rerrHeader;
@@ -1705,8 +1880,9 @@ RoutingProtocol::RecvError (Ptr<Packet> p, Ipv4Address src )
   std::pair<Ipv4Address, uint32_t> un;
   while (rerrHeader.RemoveUnDestination (un))
     {
-      for (std::map<Ipv4Address, uint32_t>::const_iterator i =
-             dstWithNextHopSrc.begin (); i != dstWithNextHopSrc.end (); ++i)
+      for (std::map<Ipv4Address, uint32_t>::const_iterator i = dstWithNextHopSrc.begin ();
+           i != dstWithNextHopSrc.end ();
+           ++i)
         {
           if (i->first == un.first)
             {
@@ -1717,7 +1893,7 @@ RoutingProtocol::RecvError (Ptr<Packet> p, Ipv4Address src )
 
   std::vector<Ipv4Address> precursors;
   for (std::map<Ipv4Address, uint32_t>::const_iterator i = unreachable.begin ();
-       i != unreachable.end (); )
+       i != unreachable.end ();)
     {
       if (!rerrHeader.AddUnDestination (i->first, i->second))
         {
@@ -1767,11 +1943,13 @@ RoutingProtocol::RouteRequestTimerExpire (Ipv4Address dst)
   /*
    *  If a route discovery has been attempted RreqRetries times at the maximum TTL without
    *  receiving any RREP, all data packets destined for the corresponding destination SHOULD be
-   *  dropped from the buffer and a Destination Unreachable message SHOULD be delivered to the application.
+   *  dropped from the buffer and a Destination Unreachable message SHOULD be delivered to the
+   * application.
    */
   if (toDst.GetRreqCnt () == m_rreqRetries)
     {
-      NS_LOG_LOGIC ("route discovery to " << dst << " has been attempted RreqRetries (" << m_rreqRetries << ") times with ttl " << m_netDiameter);
+      NS_LOG_LOGIC ("route discovery to " << dst << " has been attempted RreqRetries ("
+                                          << m_rreqRetries << ") times with ttl " << m_netDiameter);
       m_addressReqTimer.erase (dst);
       m_routingTable.DeleteRoute (dst);
       NS_LOG_DEBUG ("Route not found. Drop all packets with dst " << dst);
@@ -1846,12 +2024,18 @@ RoutingProtocol::SendHello ()
    *   Hop Count                      0
    *   Lifetime                       AllowedHelloLoss * HelloInterval
    */
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j = m_socketAddresses.begin (); j != m_socketAddresses.end (); ++j)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j = m_socketAddresses.begin ();
+       j != m_socketAddresses.end ();
+       ++j)
     {
       Ptr<Socket> socket = j->first;
       Ipv4InterfaceAddress iface = j->second;
-      RrepHeader helloHeader (/*prefix size=*/ 0, /*hops=*/ 0, /*dst=*/ iface.GetLocal (), /*dst seqno=*/ m_seqNo,
-                              /*origin=*/ iface.GetLocal (),/*lifetime=*/ Time (m_allowedHelloLoss * m_helloInterval));
+      RrepHeader helloHeader (/*prefix size=*/0,
+                              /*hops=*/0,
+                              /*dst=*/iface.GetLocal (),
+                              /*dst seqno=*/m_seqNo,
+                              /*origin=*/iface.GetLocal (),
+                              /*lifetime=*/Time (m_allowedHelloLoss * m_helloInterval));
       Ptr<Packet> packet = Create<Packet> ();
       SocketIpTtlTag tag;
       tag.SetTtl (1);
@@ -1883,8 +2067,7 @@ RoutingProtocol::SendPacketFromQueue (Ipv4Address dst, Ptr<Ipv4Route> route)
     {
       DeferredRouteOutputTag tag;
       Ptr<Packet> p = ConstCast<Packet> (queueEntry.GetPacket ());
-      if (p->RemovePacketTag (tag)
-          && tag.GetInterface () != -1
+      if (p->RemovePacketTag (tag) && tag.GetInterface () != -1
           && tag.GetInterface () != m_ipv4->GetInterfaceForDevice (route->GetOutputDevice ()))
         {
           NS_LOG_DEBUG ("Output device doesn't match. Dropped.");
@@ -1893,7 +2076,8 @@ RoutingProtocol::SendPacketFromQueue (Ipv4Address dst, Ptr<Ipv4Route> route)
       UnicastForwardCallback ucb = queueEntry.GetUnicastForwardCallback ();
       Ipv4Header header = queueEntry.GetIpv4Header ();
       header.SetSource (route->GetSource ());
-      header.SetTtl (header.GetTtl () + 1); // compensate extra TTL decrement by fake loopback routing
+      header.SetTtl (header.GetTtl ()
+                     + 1);  // compensate extra TTL decrement by fake loopback routing
       ucb (route, p, header);
     }
 }
@@ -1914,8 +2098,8 @@ RoutingProtocol::SendRerrWhenBreaksLinkToNextHop (Ipv4Address nextHop)
   toNextHop.GetPrecursors (precursors);
   rerrHeader.AddUnDestination (nextHop, toNextHop.GetSeqNo ());
   m_routingTable.GetListOfDestinationWithNextHop (nextHop, unreachable);
-  for (std::map<Ipv4Address, uint32_t>::const_iterator i = unreachable.begin (); i
-       != unreachable.end (); )
+  for (std::map<Ipv4Address, uint32_t>::const_iterator i = unreachable.begin ();
+       i != unreachable.end ();)
     {
       if (!rerrHeader.AddUnDestination (i->first, i->second))
         {
@@ -1955,7 +2139,8 @@ RoutingProtocol::SendRerrWhenBreaksLinkToNextHop (Ipv4Address nextHop)
 
 void
 RoutingProtocol::SendRerrWhenNoRouteToForward (Ipv4Address dst,
-                                               uint32_t dstSeqNo, Ipv4Address origin)
+                                               uint32_t dstSeqNo,
+                                               Ipv4Address origin)
 {
   NS_LOG_FUNCTION (this);
   // A node SHOULD NOT originate more than RERR_RATELIMIT RERR messages per second.
@@ -1964,9 +2149,9 @@ RoutingProtocol::SendRerrWhenNoRouteToForward (Ipv4Address dst,
       // Just make sure that the RerrRateLimit timer is running and will expire
       NS_ASSERT (m_rerrRateLimitTimer.IsRunning ());
       // discard the packet and return
-      NS_LOG_LOGIC ("RerrRateLimit reached at " << Simulator::Now ().As (Time::S) << " with timer delay left "
-                                                << m_rerrRateLimitTimer.GetDelayLeft ().As (Time::S)
-                                                << "; suppressing RERR");
+      NS_LOG_LOGIC ("RerrRateLimit reached at "
+                    << Simulator::Now ().As (Time::S) << " with timer delay left "
+                    << m_rerrRateLimitTimer.GetDelayLeft ().As (Time::S) << "; suppressing RERR");
       return;
     }
   RerrHeader rerrHeader;
@@ -1980,16 +2165,17 @@ RoutingProtocol::SendRerrWhenNoRouteToForward (Ipv4Address dst,
   packet->AddHeader (TypeHeader (AODVTYPE_RERR));
   if (m_routingTable.LookupValidRoute (origin, toOrigin))
     {
-      Ptr<Socket> socket = FindSocketWithInterfaceAddress (
-        toOrigin.GetInterface ());
+      Ptr<Socket> socket = FindSocketWithInterfaceAddress (toOrigin.GetInterface ());
       NS_ASSERT (socket);
       NS_LOG_LOGIC ("Unicast RERR to the source of the data transmission");
       socket->SendTo (packet, 0, InetSocketAddress (toOrigin.GetNextHop (), AODV_PORT));
     }
   else
     {
-      for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator i =
-             m_socketAddresses.begin (); i != m_socketAddresses.end (); ++i)
+      for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator i
+           = m_socketAddresses.begin ();
+           i != m_socketAddresses.end ();
+           ++i)
         {
           Ptr<Socket> socket = i->first;
           Ipv4InterfaceAddress iface = i->second;
@@ -2026,9 +2212,9 @@ RoutingProtocol::SendRerrMessage (Ptr<Packet> packet, std::vector<Ipv4Address> p
       // Just make sure that the RerrRateLimit timer is running and will expire
       NS_ASSERT (m_rerrRateLimitTimer.IsRunning ());
       // discard the packet and return
-      NS_LOG_LOGIC ("RerrRateLimit reached at " << Simulator::Now ().As (Time::S) << " with timer delay left "
-                                                << m_rerrRateLimitTimer.GetDelayLeft ().As (Time::S)
-                                                << "; suppressing RERR");
+      NS_LOG_LOGIC ("RerrRateLimit reached at "
+                    << Simulator::Now ().As (Time::S) << " with timer delay left "
+                    << m_rerrRateLimitTimer.GetDelayLeft ().As (Time::S) << "; suppressing RERR");
       return;
     }
   // If there is only one precursor, RERR SHOULD be unicast toward that precursor
@@ -2039,8 +2225,15 @@ RoutingProtocol::SendRerrMessage (Ptr<Packet> packet, std::vector<Ipv4Address> p
         {
           Ptr<Socket> socket = FindSocketWithInterfaceAddress (toPrecursor.GetInterface ());
           NS_ASSERT (socket);
-          NS_LOG_LOGIC ("one precursor => unicast RERR to " << toPrecursor.GetDestination () << " from " << toPrecursor.GetInterface ().GetLocal ());
-          Simulator::Schedule (Time (MilliSeconds (m_uniformRandomVariable->GetInteger (0, 10))), &RoutingProtocol::SendTo, this, socket, packet, precursors.front ());
+          NS_LOG_LOGIC ("one precursor => unicast RERR to "
+                        << toPrecursor.GetDestination () << " from "
+                        << toPrecursor.GetInterface ().GetLocal ());
+          Simulator::Schedule (Time (MilliSeconds (m_uniformRandomVariable->GetInteger (0, 10))),
+                               &RoutingProtocol::SendTo,
+                               this,
+                               socket,
+                               packet,
+                               precursors.front ());
           m_rerrCount++;
         }
       return;
@@ -2049,16 +2242,19 @@ RoutingProtocol::SendRerrMessage (Ptr<Packet> packet, std::vector<Ipv4Address> p
   //  Should only transmit RERR on those interfaces which have precursor nodes for the broken route
   std::vector<Ipv4InterfaceAddress> ifaces;
   RoutingTableEntry toPrecursor;
-  for (std::vector<Ipv4Address>::const_iterator i = precursors.begin (); i != precursors.end (); ++i)
+  for (std::vector<Ipv4Address>::const_iterator i = precursors.begin (); i != precursors.end ();
+       ++i)
     {
       if (m_routingTable.LookupValidRoute (*i, toPrecursor)
-          && std::find (ifaces.begin (), ifaces.end (), toPrecursor.GetInterface ()) == ifaces.end ())
+          && std::find (ifaces.begin (), ifaces.end (), toPrecursor.GetInterface ())
+                 == ifaces.end ())
         {
           ifaces.push_back (toPrecursor.GetInterface ());
         }
     }
 
-  for (std::vector<Ipv4InterfaceAddress>::const_iterator i = ifaces.begin (); i != ifaces.end (); ++i)
+  for (std::vector<Ipv4InterfaceAddress>::const_iterator i = ifaces.begin (); i != ifaces.end ();
+       ++i)
     {
       Ptr<Socket> socket = FindSocketWithInterfaceAddress (*i);
       NS_ASSERT (socket);
@@ -2075,16 +2271,22 @@ RoutingProtocol::SendRerrMessage (Ptr<Packet> packet, std::vector<Ipv4Address> p
         {
           destination = i->GetBroadcast ();
         }
-      Simulator::Schedule (Time (MilliSeconds (m_uniformRandomVariable->GetInteger (0, 10))), &RoutingProtocol::SendTo, this, socket, p, destination);
+      Simulator::Schedule (Time (MilliSeconds (m_uniformRandomVariable->GetInteger (0, 10))),
+                           &RoutingProtocol::SendTo,
+                           this,
+                           socket,
+                           p,
+                           destination);
     }
 }
 
 Ptr<Socket>
-RoutingProtocol::FindSocketWithInterfaceAddress (Ipv4InterfaceAddress addr ) const
+RoutingProtocol::FindSocketWithInterfaceAddress (Ipv4InterfaceAddress addr) const
 {
   NS_LOG_FUNCTION (this << addr);
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j =
-         m_socketAddresses.begin (); j != m_socketAddresses.end (); ++j)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j = m_socketAddresses.begin ();
+       j != m_socketAddresses.end ();
+       ++j)
     {
       Ptr<Socket> socket = j->first;
       Ipv4InterfaceAddress iface = j->second;
@@ -2098,11 +2300,13 @@ RoutingProtocol::FindSocketWithInterfaceAddress (Ipv4InterfaceAddress addr ) con
 }
 
 Ptr<Socket>
-RoutingProtocol::FindSubnetBroadcastSocketWithInterfaceAddress (Ipv4InterfaceAddress addr ) const
+RoutingProtocol::FindSubnetBroadcastSocketWithInterfaceAddress (Ipv4InterfaceAddress addr) const
 {
   NS_LOG_FUNCTION (this << addr);
-  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j =
-         m_socketSubnetBroadcastAddresses.begin (); j != m_socketSubnetBroadcastAddresses.end (); ++j)
+  for (std::map<Ptr<Socket>, Ipv4InterfaceAddress>::const_iterator j
+       = m_socketSubnetBroadcastAddresses.begin ();
+       j != m_socketSubnetBroadcastAddresses.end ();
+       ++j)
     {
       Ptr<Socket> socket = j->first;
       Ipv4InterfaceAddress iface = j->second;
@@ -2130,5 +2334,5 @@ RoutingProtocol::DoInitialize (void)
   Ipv4RoutingProtocol::DoInitialize ();
 }
 
-} //namespace aodv
-} //namespace ns3
+}  // namespace aodv
+}  // namespace ns3

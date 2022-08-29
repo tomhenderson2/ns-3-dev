@@ -19,27 +19,26 @@
  *          Lluis Parcerisa <lparcerisa@cttc.cat>
  */
 
-
 #ifndef LTE_RRC_PROTOCOL_REAL_H
 #define LTE_RRC_PROTOCOL_REAL_H
 
-#include <stdint.h>
-#include <map>
-
-#include <ns3/ptr.h>
-#include <ns3/object.h>
-#include <ns3/lte-rrc-sap.h>
 #include <ns3/lte-pdcp-sap.h>
 #include <ns3/lte-rlc-sap.h>
 #include <ns3/lte-rrc-header.h>
+#include <ns3/lte-rrc-sap.h>
+#include <ns3/object.h>
+#include <ns3/ptr.h>
 
-namespace ns3 {
+#include <map>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class LteUeRrcSapProvider;
 class LteUeRrcSapUser;
 class LteEnbRrcSapProvider;
 class LteUeRrc;
-
 
 /**
  * \ingroup lte
@@ -116,19 +115,22 @@ private:
    *
    * \param msg LteRrcSap::RrcConnectionReconfigurationCompleted
    */
-  void DoSendRrcConnectionReconfigurationCompleted (LteRrcSap::RrcConnectionReconfigurationCompleted msg);
+  void DoSendRrcConnectionReconfigurationCompleted (
+      LteRrcSap::RrcConnectionReconfigurationCompleted msg);
   /**
    * Send RRC connection reestablishment request function
    *
    * \param msg LteRrcSap::RrcConnectionReestablishmentRequest
    */
-  void DoSendRrcConnectionReestablishmentRequest (LteRrcSap::RrcConnectionReestablishmentRequest msg);
+  void
+  DoSendRrcConnectionReestablishmentRequest (LteRrcSap::RrcConnectionReestablishmentRequest msg);
   /**
    * Send RRC connection reestablishment complete function
    *
    * \param msg LteRrcSap::RrcConnectionReestablishmentComplete
    */
-  void DoSendRrcConnectionReestablishmentComplete (LteRrcSap::RrcConnectionReestablishmentComplete msg);
+  void
+  DoSendRrcConnectionReestablishmentComplete (LteRrcSap::RrcConnectionReestablishmentComplete msg);
   /**
    * Send measurement report function
    *
@@ -161,17 +163,16 @@ private:
    */
   void DoReceivePdcpSdu (LtePdcpSapUser::ReceivePdcpSduParameters params);
 
-  Ptr<LteUeRrc> m_rrc; ///< the RRC
-  uint16_t m_rnti; ///< the RNTI
-  LteUeRrcSapProvider* m_ueRrcSapProvider; ///< UE RRC SAP provider
-  LteUeRrcSapUser* m_ueRrcSapUser; ///< UE RRC SAP user
-  LteEnbRrcSapProvider* m_enbRrcSapProvider; ///< ENB RRC SAP provider
+  Ptr<LteUeRrc> m_rrc;  ///< the RRC
+  uint16_t m_rnti;  ///< the RNTI
+  LteUeRrcSapProvider* m_ueRrcSapProvider;  ///< UE RRC SAP provider
+  LteUeRrcSapUser* m_ueRrcSapUser;  ///< UE RRC SAP user
+  LteEnbRrcSapProvider* m_enbRrcSapProvider;  ///< ENB RRC SAP provider
 
-  LteUeRrcSapUser::SetupParameters m_setupParameters; ///< setup parameters
-  LteUeRrcSapProvider::CompleteSetupParameters m_completeSetupParameters; ///< complete setup parameters
-
+  LteUeRrcSapUser::SetupParameters m_setupParameters;  ///< setup parameters
+  LteUeRrcSapProvider::CompleteSetupParameters
+      m_completeSetupParameters;  ///< complete setup parameters
 };
-
 
 /**
  * Models the transmission of RRC messages from the UE to the eNB in
@@ -280,21 +281,24 @@ private:
    * \param rnti the RNTI
    * \param msg LteRrcSap::RrcConnectionReconfiguration
    */
-  void DoSendRrcConnectionReconfiguration (uint16_t rnti, LteRrcSap::RrcConnectionReconfiguration msg);
+  void DoSendRrcConnectionReconfiguration (uint16_t rnti,
+                                           LteRrcSap::RrcConnectionReconfiguration msg);
   /**
    * Send RRC connection reestabishment function
    *
    * \param rnti the RNTI
    * \param msg LteRrcSap::RrcConnectionReestablishment
    */
-  void DoSendRrcConnectionReestablishment (uint16_t rnti, LteRrcSap::RrcConnectionReestablishment msg);
+  void DoSendRrcConnectionReestablishment (uint16_t rnti,
+                                           LteRrcSap::RrcConnectionReestablishment msg);
   /**
    * Send RRC connection reestabishment reject function
    *
    * \param rnti the RNTI
    * \param msg LteRrcSap::RrcConnectionReestablishmentReject
    */
-  void DoSendRrcConnectionReestablishmentReject (uint16_t rnti, LteRrcSap::RrcConnectionReestablishmentReject msg);
+  void DoSendRrcConnectionReestablishmentReject (uint16_t rnti,
+                                                 LteRrcSap::RrcConnectionReestablishmentReject msg);
   /**
    * Send RRC connection release function
    *
@@ -352,16 +356,16 @@ private:
    */
   void DoReceivePdcpPdu (uint16_t rnti, Ptr<Packet> p);
 
-  uint16_t m_rnti; ///< the RNTI
-  uint16_t m_cellId; ///< the cell ID
-  LteEnbRrcSapProvider* m_enbRrcSapProvider; ///< ENB RRC SAP provider
-  LteEnbRrcSapUser* m_enbRrcSapUser; ///< ENB RRC SAP user
-  std::map<uint16_t, LteUeRrcSapProvider*> m_enbRrcSapProviderMap; ///< ENB RRC SAP provider map
-  std::map<uint16_t, LteEnbRrcSapUser::SetupUeParameters> m_setupUeParametersMap; ///< setup UE parameters map
-  std::map<uint16_t, LteEnbRrcSapProvider::CompleteSetupUeParameters> m_completeSetupUeParametersMap; ///< complete setup UE parameters map
-
+  uint16_t m_rnti;  ///< the RNTI
+  uint16_t m_cellId;  ///< the cell ID
+  LteEnbRrcSapProvider* m_enbRrcSapProvider;  ///< ENB RRC SAP provider
+  LteEnbRrcSapUser* m_enbRrcSapUser;  ///< ENB RRC SAP user
+  std::map<uint16_t, LteUeRrcSapProvider*> m_enbRrcSapProviderMap;  ///< ENB RRC SAP provider map
+  std::map<uint16_t, LteEnbRrcSapUser::SetupUeParameters>
+      m_setupUeParametersMap;  ///< setup UE parameters map
+  std::map<uint16_t, LteEnbRrcSapProvider::CompleteSetupUeParameters>
+      m_completeSetupUeParametersMap;  ///< complete setup UE parameters map
 };
-
 
 /// RealProtocolRlcSapUser class
 class RealProtocolRlcSapUser : public LteRlcSapUser
@@ -380,12 +384,10 @@ public:
 
 private:
   RealProtocolRlcSapUser ();
-  LteEnbRrcProtocolReal* m_pdcp; ///< PDCP
-  uint16_t m_rnti; ///< RNTI
+  LteEnbRrcProtocolReal* m_pdcp;  ///< PDCP
+  uint16_t m_rnti;  ///< RNTI
 };
 
+}  // namespace ns3
 
-}
-
-
-#endif // LTE_RRC_PROTOCOL_REAL_H
+#endif  // LTE_RRC_PROTOCOL_REAL_H

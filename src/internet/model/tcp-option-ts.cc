@@ -19,31 +19,34 @@
  */
 
 #include "tcp-option-ts.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpOptionTS");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionTS);
 
 TcpOptionTS::TcpOptionTS ()
-  : TcpOption (),
-    m_timestamp (0),
-    m_echo (0)
-{}
+    : TcpOption (),
+      m_timestamp (0),
+      m_echo (0)
+{
+}
 
 TcpOptionTS::~TcpOptionTS ()
-{}
+{
+}
 
 TypeId
 TcpOptionTS::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpOptionTS")
-    .SetParent<TcpOption> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpOptionTS> ()
-  ;
+                          .SetParent<TcpOption> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpOptionTS> ();
   return tid;
 }
 
@@ -54,7 +57,7 @@ TcpOptionTS::GetInstanceTypeId (void) const
 }
 
 void
-TcpOptionTS::Print (std::ostream &os) const
+TcpOptionTS::Print (std::ostream& os) const
 {
   os << m_timestamp << ";" << m_echo;
 }
@@ -69,10 +72,10 @@ void
 TcpOptionTS::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i.WriteU8 (GetKind ()); // Kind
-  i.WriteU8 (10); // Length
-  i.WriteHtonU32 (m_timestamp); // Local timestamp
-  i.WriteHtonU32 (m_echo); // Echo timestamp
+  i.WriteU8 (GetKind ());  // Kind
+  i.WriteU8 (10);  // Length
+  i.WriteHtonU32 (m_timestamp);  // Local timestamp
+  i.WriteHtonU32 (m_echo);  // Echo timestamp
 }
 
 uint32_t
@@ -131,7 +134,7 @@ TcpOptionTS::SetEcho (uint32_t ts)
 uint32_t
 TcpOptionTS::NowToTsValue ()
 {
-  uint64_t now = (uint64_t) Simulator::Now ().GetMilliSeconds ();
+  uint64_t now = (uint64_t)Simulator::Now ().GetMilliSeconds ();
 
   // high: (now & 0xFFFFFFFF00000000ULL) >> 32;
   // low: now & 0xFFFFFFFF
@@ -141,7 +144,7 @@ TcpOptionTS::NowToTsValue ()
 Time
 TcpOptionTS::ElapsedTimeFromTsValue (uint32_t echoTime)
 {
-  uint64_t now64 = (uint64_t) Simulator::Now ().GetMilliSeconds ();
+  uint64_t now64 = (uint64_t)Simulator::Now ().GetMilliSeconds ();
   uint32_t now32 = now64 & 0xFFFFFFFF;
 
   Time ret = Seconds (0.0);
@@ -153,4 +156,4 @@ TcpOptionTS::ElapsedTimeFromTsValue (uint32_t echoTime)
   return ret;
 }
 
-} // namespace ns3
+}  // namespace ns3

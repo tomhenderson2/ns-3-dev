@@ -20,51 +20,50 @@
  *         Dizhi Zhou <dizhi.zhou@gmail.com>
  */
 
+#include "lte-test-fdtbfq-ff-mac-scheduler.h"
+
+#include "ns3/applications-module.h"
+#include "ns3/double.h"
+#include "ns3/internet-module.h"
+#include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-epc-helper.h"
+#include "ns3/point-to-point-helper.h"
+#include "ns3/radio-bearer-stats-calculator.h"
+#include "ns3/string.h"
+#include <ns3/boolean.h>
+#include <ns3/constant-position-mobility-model.h>
+#include <ns3/enum.h>
+#include <ns3/eps-bearer.h>
+#include <ns3/ff-mac-scheduler.h>
+#include <ns3/log.h>
+#include <ns3/lte-enb-net-device.h>
+#include <ns3/lte-enb-phy.h>
+#include <ns3/lte-helper.h>
+#include <ns3/lte-ue-net-device.h>
+#include <ns3/lte-ue-phy.h>
+#include <ns3/lte-ue-rrc.h>
+#include <ns3/mobility-helper.h>
+#include <ns3/net-device-container.h>
+#include <ns3/node-container.h>
+#include <ns3/object.h>
+#include <ns3/packet.h>
+#include <ns3/ptr.h>
+#include <ns3/simulator.h>
+#include <ns3/spectrum-error-model.h>
+#include <ns3/spectrum-interference.h>
+#include <ns3/test.h>
+
 #include <iostream>
 #include <sstream>
 #include <string>
-
-#include <ns3/object.h>
-#include <ns3/spectrum-interference.h>
-#include <ns3/spectrum-error-model.h>
-#include <ns3/log.h>
-#include <ns3/test.h>
-#include <ns3/simulator.h>
-#include <ns3/packet.h>
-#include <ns3/ptr.h>
-#include "ns3/radio-bearer-stats-calculator.h"
-#include <ns3/constant-position-mobility-model.h>
-#include <ns3/ff-mac-scheduler.h>
-#include <ns3/eps-bearer.h>
-#include <ns3/node-container.h>
-#include <ns3/mobility-helper.h>
-#include <ns3/net-device-container.h>
-#include <ns3/lte-ue-net-device.h>
-#include <ns3/lte-enb-net-device.h>
-#include <ns3/lte-ue-rrc.h>
-#include <ns3/lte-helper.h>
-#include "ns3/string.h"
-#include "ns3/double.h"
-#include <ns3/lte-enb-phy.h>
-#include <ns3/lte-ue-phy.h>
-#include <ns3/boolean.h>
-#include <ns3/enum.h>
-
-#include "ns3/point-to-point-epc-helper.h"
-#include "ns3/network-module.h"
-#include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/internet-module.h"
-#include "ns3/applications-module.h"
-#include "ns3/point-to-point-helper.h"
-
-#include "lte-test-fdtbfq-ff-mac-scheduler.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("LenaTestFdTbfqFfMacScheduler");
 
 LenaTestFdTbfqFfMacSchedulerSuite::LenaTestFdTbfqFfMacSchedulerSuite ()
-  : TestSuite ("lte-fdtbfq-ff-mac-scheduler", SYSTEM)
+    : TestSuite ("lte-fdtbfq-ff-mac-scheduler", SYSTEM)
 {
   NS_LOG_INFO ("creating LenaTestFdTbfqFfMacSchedulerSuite");
 
@@ -77,30 +76,36 @@ LenaTestFdTbfqFfMacSchedulerSuite::LenaTestFdTbfqFfMacSchedulerSuite ()
   // Simulation time = 1.0 sec
   // Throughput in this file is calculated in RLC layer
 
-  //Test Case 1: homogeneous flow test in FDTBFQ (same distance)
-  // DOWNLINK -> DISTANCE 0 -> MCS 28 -> Itbs 26 (from table 7.1.7.2.1-1 of 36.2    13)
-  // Traffic info
-  //   UDP traffic: payload size = 200 bytes, interval = 1 ms
-  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000 byte/sec -> 232000 byte/rate
-  // Totol bandwidth: 24 PRB at Itbs 26 -> 2196 -> 2196000 byte/sec
-  // 1 user -> 232000 * 1 = 232000 < 2196000 -> throughput = 232000 byte/sec
-  // 3 user -> 232000 * 3 = 696000 < 2196000 -> througphut = 232000 byte/sec
-  // 6 user -> 232000 * 6 = 139200 < 2196000 -> throughput = 232000 byte/sec
-  // 12 user -> 232000 * 12 = 2784000 > 2196000 -> throughput = 2196000 / 12 = 183000 byte/sec
-  // UPLINK -> DISTANCE 0 -> MCS 28 -> Itbs 26 (from table 7.1.7.2.1-1 of 36.2    13)
-  // 1 user -> 25 PRB at Itbs 26 -> 2292 -> 2292000 > 232000 -> throughput = 232000 bytes/sec
-  // 3 users -> 8 PRB at Itbs 26 -> 749 -> 749000 > 232000 -> throughput = 232000 bytes/sec
-  // 6 users -> 4 PRB at Itbs 26 -> 373 -> 373000 > 232000 -> throughput = 232000 bytes/sec
-  // 12 users -> 2 PRB at Itbs 26 -> 185 -> 185000 < 232000 -> throughput = 185000 bytes/sec
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1,0,232000,232000,200,1,errorModel), TestCase::EXTENSIVE);
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (3,0,232000,232000,200,1,errorModel), TestCase::EXTENSIVE);
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (6,0,232000,232000,200,1,errorModel), TestCase::EXTENSIVE);
-  //AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (12,0,183000,185000,200,1,errorModel));// simulation time = 1.5, otherwise, ul test will fail
+  // Test Case 1: homogeneous flow test in FDTBFQ (same distance)
+  //  DOWNLINK -> DISTANCE 0 -> MCS 28 -> Itbs 26 (from table 7.1.7.2.1-1 of 36.2    13)
+  //  Traffic info
+  //    UDP traffic: payload size = 200 bytes, interval = 1 ms
+  //    UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000
+  //    byte/sec -> 232000 byte/rate
+  //  Totol bandwidth: 24 PRB at Itbs 26 -> 2196 -> 2196000 byte/sec
+  //  1 user -> 232000 * 1 = 232000 < 2196000 -> throughput = 232000 byte/sec
+  //  3 user -> 232000 * 3 = 696000 < 2196000 -> througphut = 232000 byte/sec
+  //  6 user -> 232000 * 6 = 139200 < 2196000 -> throughput = 232000 byte/sec
+  //  12 user -> 232000 * 12 = 2784000 > 2196000 -> throughput = 2196000 / 12 = 183000 byte/sec
+  //  UPLINK -> DISTANCE 0 -> MCS 28 -> Itbs 26 (from table 7.1.7.2.1-1 of 36.2    13)
+  //  1 user -> 25 PRB at Itbs 26 -> 2292 -> 2292000 > 232000 -> throughput = 232000 bytes/sec
+  //  3 users -> 8 PRB at Itbs 26 -> 749 -> 749000 > 232000 -> throughput = 232000 bytes/sec
+  //  6 users -> 4 PRB at Itbs 26 -> 373 -> 373000 > 232000 -> throughput = 232000 bytes/sec
+  //  12 users -> 2 PRB at Itbs 26 -> 185 -> 185000 < 232000 -> throughput = 185000 bytes/sec
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1, 0, 232000, 232000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (3, 0, 232000, 232000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (6, 0, 232000, 232000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  // AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (12,0,183000,185000,200,1,errorModel));//
+  // simulation time = 1.5, otherwise, ul test will fail
 
   // DOWNLINK - DISTANCE 4800 -> MCS 22 -> Itbs 20 (from table 7.1.7.2.1-1 of 36.213)
   // Traffic info
   //   UDP traffic: payload size = 200 bytes, interval = 1 ms
-  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000 byte/sec -> 232000 byte/rate
+  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000
+  //   byte/sec -> 232000 byte/rate
   // Totol bandwidth: 24 PRB at Itbs 20 -> 1383 -> 1383000 byte/sec
   // 1 user -> 903000 * 1 = 232000 < 1383000 -> throughput = 232000 byte/sec
   // 3 user -> 232000 * 3 = 696000 < 1383000 -> througphut = 232000 byte/sec
@@ -111,16 +116,22 @@ LenaTestFdTbfqFfMacSchedulerSuite::LenaTestFdTbfqFfMacSchedulerSuite ()
   // 3 users -> 8 PRB at Itbs 13 -> 253 -> 253000 > 232000 -> throughput = 232000 bytes/sec
   // 6 users -> 4 PRB at Itbs 13 -> 125 -> 125000 < 232000 -> throughput = 125000 bytes/sec
   // after the patch enforcing min 3 PRBs per UE:
-  // 12 users -> 3 PRB at Itbs 13 -> 93  bytes * 8/12 UE/TTI  -> 62000 < 232000 -> throughput = 62000  bytes/sec
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1,4800,232000,232000,200,1,errorModel), TestCase::EXTENSIVE);
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (3,4800,232000,232000,200,1,errorModel), TestCase::EXTENSIVE);
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (6,4800,230500,125000,200,1,errorModel), TestCase::EXTENSIVE);
-  //AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (12,4800,75250,62000,200,1,errorModel)); // simulation time = 1.5, otherwise, ul test will fail
+  // 12 users -> 3 PRB at Itbs 13 -> 93  bytes * 8/12 UE/TTI  -> 62000 < 232000 -> throughput =
+  // 62000  bytes/sec
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1, 4800, 232000, 232000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (3, 4800, 232000, 232000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (6, 4800, 230500, 125000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  // AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (12,4800,75250,62000,200,1,errorModel)); //
+  // simulation time = 1.5, otherwise, ul test will fail
 
   // DOWNLINK - DISTANCE 6000 -> MCS 20 -> Itbs 18 (from table 7.1.7.2.1-1 of 36.213)
   // Traffic info
   //   UDP traffic: payload size = 200 bytes, interval = 1 ms
-  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000 byte/sec -> 232000 byte/rate
+  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000
+  //   byte/sec -> 232000 byte/rate
   // Totol bandwidth: 24 PRB at Itbs 18 -> 1191 -> 1191000 byte/sec
   // 1 user -> 903000 * 1 = 232000 < 1191000 -> throughput = 232000 byte/sec
   // 3 user -> 232000 * 3 = 696000 < 1191000 -> througphut = 232000 byte/sec
@@ -132,16 +143,22 @@ LenaTestFdTbfqFfMacSchedulerSuite::LenaTestFdTbfqFfMacSchedulerSuite ()
   // 3 users -> 8 PRB at Itbs 11 -> 201 -> 201000 < 232000 -> throughput = 201000  bytes/sec
   // 6 users -> 4 PRB at Itbs 11 -> 97 -> 97000 < 232000 -> throughput = 97000 bytes/sec
   // after the patch enforcing min 3 PRBs per UE:
-  // 12 users -> 3 PRB at Itbs 11 -> 73 bytes * 8/12 UE/TTI -> 48667 < 232000 -> throughput = 48667 bytes/sec
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1,6000,232000,232000,200,1,errorModel), TestCase::EXTENSIVE);
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (3,6000,232000,201000,200,1,errorModel), TestCase::EXTENSIVE);
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (6,6000,198500,97000,200,1,errorModel), TestCase::EXTENSIVE);
-  //AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (12,6000,99250,48667,200,1, errorModel)); // simulation time = 1.5, otherwise, ul test will fail
+  // 12 users -> 3 PRB at Itbs 11 -> 73 bytes * 8/12 UE/TTI -> 48667 < 232000 -> throughput = 48667
+  // bytes/sec
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1, 6000, 232000, 232000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (3, 6000, 232000, 201000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (6, 6000, 198500, 97000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  // AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (12,6000,99250,48667,200,1, errorModel)); //
+  // simulation time = 1.5, otherwise, ul test will fail
 
   // DOWNLINK - DISTANCE 10000 -> MCS 14 -> Itbs 13 (from table 7.1.7.2.1-1 of 36.213)
   // Traffic info
   //   UDP traffic: payload size = 200 bytes, interval = 1 ms
-  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000 byte/sec -> 232000 byte/rate
+  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000
+  //   byte/sec -> 232000 byte/rate
   // Totol bandwidth: 24 PRB at Itbs 13 -> 775 -> 775000 byte/sec
   // 1 user -> 903000 * 1 = 232000 < 775000 -> throughput = 232000 byte/sec
   // 3 user -> 232000 * 3 = 696000 < 775000 -> througphut = 232000 byte/sec
@@ -152,86 +169,101 @@ LenaTestFdTbfqFfMacSchedulerSuite::LenaTestFdTbfqFfMacSchedulerSuite ()
   // 3 users -> 8 PRB at Itbs 8 -> 137 -> 137000 < 232000 -> throughput = 137000 bytes/sec
   // 6 users -> 4 PRB at Itbs 8 -> 67 -> 67000 < 232000 -> throughput = 67000 bytes/sec
   // after the patch enforcing min 3 PRBs per UE:
-  // 12 users -> 3 PRB at Itbs 8 -> 49 bytes * 8/12 UE/TTI -> 32667 < 232000 -> throughput = 32667  bytes/sec
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1,10000,232000,232000,200,1,errorModel), TestCase::EXTENSIVE);
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (3,10000,232000,137000,200,1,errorModel), TestCase::EXTENSIVE);
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (6,10000,129166,67000,200,1,errorModel), TestCase::EXTENSIVE);
-  //AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (12,10000,64583,32667,200,1,errorModel));// simulation time = 1.5, otherwise, ul test will fail
+  // 12 users -> 3 PRB at Itbs 8 -> 49 bytes * 8/12 UE/TTI -> 32667 < 232000 -> throughput = 32667
+  // bytes/sec
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1, 10000, 232000, 232000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (3, 10000, 232000, 137000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (6, 10000, 129166, 67000, 200, 1, errorModel),
+               TestCase::EXTENSIVE);
+  // AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (12,10000,64583,32667,200,1,errorModel));//
+  // simulation time = 1.5, otherwise, ul test will fail
 
   // DOWNLINK - DISTANCE 100000 -> CQI == 0 -> out of range -> 0 bytes/sec
   // UPLINK - DISTANCE 100000 -> CQI == 0 -> out of range -> 0 bytes/sec
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1,100000,0,0,200,1,errorModel), TestCase::QUICK);
+  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase1 (1, 100000, 0, 0, 200, 1, errorModel),
+               TestCase::QUICK);
 
   // Test Case 2: homogeneous flow test in FDTBFQ (different distance)
   // Traffic1 info
   //   UDP traffic: payload size = 100 bytes, interval = 1 ms
-  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000 byte/sec -> 132000 byte/rate
+  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000
+  //   byte/sec -> 132000 byte/rate
   // Maximum throughput = 4 / ( 1/2196000 + 1/1191000 + 1/1383000 + 1/775000 ) = 1209046 byte/s
   // 132000 * 4 = 528000 < 1209046 -> estimated throughput in downlink = 132000 byte/sec
   std::vector<double> dist1;
-  dist1.push_back (0);       // User 0 distance --> MCS 28
-  dist1.push_back (4800);    // User 1 distance --> MCS 22
-  dist1.push_back (6000);    // User 2 distance --> MCS 20
-  dist1.push_back (10000);   // User 3 distance --> MCS 14
+  dist1.push_back (0);  // User 0 distance --> MCS 28
+  dist1.push_back (4800);  // User 1 distance --> MCS 22
+  dist1.push_back (6000);  // User 2 distance --> MCS 20
+  dist1.push_back (10000);  // User 3 distance --> MCS 14
   std::vector<uint16_t> packetSize1;
   packetSize1.push_back (100);
   packetSize1.push_back (100);
   packetSize1.push_back (100);
   packetSize1.push_back (100);
   std::vector<uint32_t> estThrFdTbfqDl1;
-  estThrFdTbfqDl1.push_back (132000); // User 0 estimated TTI throughput from FDTBFQ
-  estThrFdTbfqDl1.push_back (132000); // User 1 estimated TTI throughput from FDTBFQ
-  estThrFdTbfqDl1.push_back (132000); // User 2 estimated TTI throughput from FDTBFQ
-  estThrFdTbfqDl1.push_back (132000); // User 3 estimated TTI throughput from FDTBFQ
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase2 (dist1,estThrFdTbfqDl1,packetSize1,1,errorModel), TestCase::EXTENSIVE);
+  estThrFdTbfqDl1.push_back (132000);  // User 0 estimated TTI throughput from FDTBFQ
+  estThrFdTbfqDl1.push_back (132000);  // User 1 estimated TTI throughput from FDTBFQ
+  estThrFdTbfqDl1.push_back (132000);  // User 2 estimated TTI throughput from FDTBFQ
+  estThrFdTbfqDl1.push_back (132000);  // User 3 estimated TTI throughput from FDTBFQ
+  AddTestCase (
+      new LenaFdTbfqFfMacSchedulerTestCase2 (dist1, estThrFdTbfqDl1, packetSize1, 1, errorModel),
+      TestCase::EXTENSIVE);
 
   // Traffic2 info
   //   UDP traffic: payload size = 300 bytes, interval = 1 ms
-  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000 byte/sec -> 332000 byte/rate
+  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000
+  //   byte/sec -> 332000 byte/rate
   // Maximum throughput = 4 / ( 1/2196000 + 1/1191000 + 1/1383000 + 1/775000 ) = 1209046 byte/s
-  // 232000 * 4 = 1328000 > 1209046 -> estimated throughput in downlink = 1209046 / 4 = 302266 byte/sec
+  // 232000 * 4 = 1328000 > 1209046 -> estimated throughput in downlink = 1209046 / 4 = 302266
+  // byte/sec
   std::vector<double> dist2;
-  dist2.push_back (0);       // User 0 distance --> MCS 28
-  dist2.push_back (4800);    // User 1 distance --> MCS 22
-  dist2.push_back (6000);    // User 2 distance --> MCS 20
-  dist2.push_back (10000);   // User 3 distance --> MCS 14
+  dist2.push_back (0);  // User 0 distance --> MCS 28
+  dist2.push_back (4800);  // User 1 distance --> MCS 22
+  dist2.push_back (6000);  // User 2 distance --> MCS 20
+  dist2.push_back (10000);  // User 3 distance --> MCS 14
   std::vector<uint16_t> packetSize2;
   packetSize2.push_back (300);
   packetSize2.push_back (300);
   packetSize2.push_back (300);
   packetSize2.push_back (300);
   std::vector<uint32_t> estThrFdTbfqDl2;
-  estThrFdTbfqDl2.push_back (302266); // User 0 estimated TTI throughput from FDTBFQ
-  estThrFdTbfqDl2.push_back (302266); // User 1 estimated TTI throughput from FDTBFQ
-  estThrFdTbfqDl2.push_back (302266); // User 2 estimated TTI throughput from FDTBFQ
-  estThrFdTbfqDl2.push_back (302266); // User 3 estimated TTI throughput from FDTBFQ
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase2 (dist2,estThrFdTbfqDl2,packetSize2,1,errorModel), TestCase::EXTENSIVE);
+  estThrFdTbfqDl2.push_back (302266);  // User 0 estimated TTI throughput from FDTBFQ
+  estThrFdTbfqDl2.push_back (302266);  // User 1 estimated TTI throughput from FDTBFQ
+  estThrFdTbfqDl2.push_back (302266);  // User 2 estimated TTI throughput from FDTBFQ
+  estThrFdTbfqDl2.push_back (302266);  // User 3 estimated TTI throughput from FDTBFQ
+  AddTestCase (
+      new LenaFdTbfqFfMacSchedulerTestCase2 (dist2, estThrFdTbfqDl2, packetSize2, 1, errorModel),
+      TestCase::EXTENSIVE);
 
   // Test Case 3: heterogeneous flow test in FDTBFQ
   //   UDP traffic: payload size = [100,200,300] bytes, interval = 1 ms
-  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000 byte/sec -> [132000, 232000, 332000] byte/rate
+  //   UDP rate in scheduler: (payload + RLC header + PDCP header + IP header + UDP header) * 1000
+  //   byte/sec -> [132000, 232000, 332000] byte/rate
   // Maximum throughput = 3 / ( 1/2196000 + 1/1191000 + 1/1383000) = 1486569 byte/s
-  // 132000 + 232000 + 332000 = 696000 < 1486569 -> estimated throughput in downlink = [132000, 232000, 332000] byte/sec
+  // 132000 + 232000 + 332000 = 696000 < 1486569 -> estimated throughput in downlink = [132000,
+  // 232000, 332000] byte/sec
   std::vector<double> dist3;
-  dist3.push_back (0);    // User 0 distance --> MCS 28
-  dist3.push_back (4800);    // User 1 distance --> MCS 22
-  dist3.push_back (6000);    // User 2 distance --> MCS 20
+  dist3.push_back (0);  // User 0 distance --> MCS 28
+  dist3.push_back (4800);  // User 1 distance --> MCS 22
+  dist3.push_back (6000);  // User 2 distance --> MCS 20
   std::vector<uint16_t> packetSize3;
   packetSize3.push_back (100);
   packetSize3.push_back (200);
   packetSize3.push_back (300);
   std::vector<uint32_t> estThrFdTbfqDl3;
-  estThrFdTbfqDl3.push_back (132000); // User 0 estimated TTI throughput from FDTBFQ
-  estThrFdTbfqDl3.push_back (232000); // User 1 estimated TTI throughput from FDTBFQ
-  estThrFdTbfqDl3.push_back (332000); // User 2 estimated TTI throughput from FDTBFQ
-  AddTestCase (new LenaFdTbfqFfMacSchedulerTestCase2 (dist3,estThrFdTbfqDl3,packetSize3,1,errorModel), TestCase::QUICK);
-
+  estThrFdTbfqDl3.push_back (132000);  // User 0 estimated TTI throughput from FDTBFQ
+  estThrFdTbfqDl3.push_back (232000);  // User 1 estimated TTI throughput from FDTBFQ
+  estThrFdTbfqDl3.push_back (332000);  // User 2 estimated TTI throughput from FDTBFQ
+  AddTestCase (
+      new LenaFdTbfqFfMacSchedulerTestCase2 (dist3, estThrFdTbfqDl3, packetSize3, 1, errorModel),
+      TestCase::QUICK);
 }
 
 static LenaTestFdTbfqFfMacSchedulerSuite lenaTestFdTbfqFfMacSchedulerSuite;
 
 // --------------- T E S T - C A S E   # 1 ------------------------------
-
 
 std::string
 LenaFdTbfqFfMacSchedulerTestCase1::BuildNameString (uint16_t nUser, double dist)
@@ -241,20 +273,27 @@ LenaFdTbfqFfMacSchedulerTestCase1::BuildNameString (uint16_t nUser, double dist)
   return oss.str ();
 }
 
-
-LenaFdTbfqFfMacSchedulerTestCase1::LenaFdTbfqFfMacSchedulerTestCase1 (uint16_t nUser, double dist, double thrRefDl, double thrRefUl, uint16_t packetSize, uint16_t interval,bool errorModelEnabled)
-  : TestCase (BuildNameString (nUser, dist)),
-    m_nUser (nUser),
-    m_dist (dist),
-    m_packetSize (packetSize),
-    m_interval (interval),
-    m_thrRefDl (thrRefDl),
-    m_thrRefUl (thrRefUl),
-    m_errorModelEnabled (errorModelEnabled)
-{}
+LenaFdTbfqFfMacSchedulerTestCase1::LenaFdTbfqFfMacSchedulerTestCase1 (uint16_t nUser,
+                                                                      double dist,
+                                                                      double thrRefDl,
+                                                                      double thrRefUl,
+                                                                      uint16_t packetSize,
+                                                                      uint16_t interval,
+                                                                      bool errorModelEnabled)
+    : TestCase (BuildNameString (nUser, dist)),
+      m_nUser (nUser),
+      m_dist (dist),
+      m_packetSize (packetSize),
+      m_interval (interval),
+      m_thrRefDl (thrRefDl),
+      m_thrRefUl (thrRefUl),
+      m_errorModelEnabled (errorModelEnabled)
+{
+}
 
 LenaFdTbfqFfMacSchedulerTestCase1::~LenaFdTbfqFfMacSchedulerTestCase1 ()
-{}
+{
+}
 
 void
 LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
@@ -268,16 +307,20 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
     }
 
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (true));
-  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename", StringValue (CreateTempDirFilename ("DlMacStats.txt")));
-  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename", StringValue (CreateTempDirFilename ("UlMacStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename", StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename", StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlMacStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlMacStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  Ptr<PointToPointEpcHelper>  epcHelper = CreateObject<PointToPointEpcHelper> ();
+  Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
 
-  //LogComponentEnable ("FdTbfqFfMacScheduler", LOG_DEBUG);
+  // LogComponentEnable ("FdTbfqFfMacScheduler", LOG_DEBUG);
 
   Ptr<Node> pgw = epcHelper->GetPgwNode ();
 
@@ -301,18 +344,20 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
 
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
-  //Config::SetDefault ("ns3::LteAmc::AmcModel", EnumValue (LteAmc::PiroEW2010));
-  //Config::SetDefault ("ns3::LteAmc::Ber", DoubleValue (0.00005));
-  //Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled", BooleanValue (false));
-  //Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled", BooleanValue (false));
+  // Config::SetDefault ("ns3::LteAmc::AmcModel", EnumValue (LteAmc::PiroEW2010));
+  // Config::SetDefault ("ns3::LteAmc::Ber", DoubleValue (0.00005));
+  // Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled", BooleanValue (false));
+  // Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled", BooleanValue (false));
 
-  //Config::SetDefault ("ns3::LteEnbRrc::EpsBearerToRlcMapping", EnumValue (LteHelper::RLC_UM_ALWAYS));
+  // Config::SetDefault ("ns3::LteEnbRrc::EpsBearerToRlcMapping", EnumValue
+  // (LteHelper::RLC_UM_ALWAYS));
 
-//   LogComponentDisableAll (LOG_LEVEL_ALL);
-//LogComponentEnable ("LenaTestFdTbfqFfMacScheduler", LOG_LEVEL_ALL);
+  //   LogComponentDisableAll (LOG_LEVEL_ALL);
+  // LogComponentEnable ("LenaTestFdTbfqFfMacScheduler", LOG_LEVEL_ALL);
 
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
 
@@ -337,7 +382,6 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
 
-
   Ptr<LteEnbNetDevice> lteEnbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
   Ptr<LteEnbPhy> enbPhy = lteEnbDev->GetPhy ();
   enbPhy->SetAttribute ("TxPower", DoubleValue (30.0));
@@ -346,7 +390,8 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
   // Set UEs' position and power
   for (int i = 0; i < m_nUser; i++)
     {
-      Ptr<ConstantPositionMobilityModel> mm = ueNodes.Get (i)->GetObject<ConstantPositionMobilityModel> ();
+      Ptr<ConstantPositionMobilityModel> mm
+          = ueNodes.Get (i)->GetObject<ConstantPositionMobilityModel> ();
       mm->SetPosition (Vector (m_dist, 0.0, 0.0));
       Ptr<LteUeNetDevice> lteUeDev = ueDevs.Get (i)->GetObject<LteUeNetDevice> ();
       Ptr<LteUePhy> uePhy = lteUeDev->GetPhy ();
@@ -364,7 +409,8 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
@@ -376,7 +422,8 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
     {
       Ptr<NetDevice> ueDevice = ueDevs.Get (u);
       GbrQosInformation qos;
-      qos.gbrDl = (m_packetSize + 32) * (1000 / m_interval) * 8;  // bit/s, considering IP, UDP, RLC, PDCP header size
+      qos.gbrDl = (m_packetSize + 32) * (1000 / m_interval)
+                  * 8;  // bit/s, considering IP, UDP, RLC, PDCP header size
       qos.gbrUl = 0;
       qos.mbrDl = qos.gbrDl;
       qos.mbrUl = 0;
@@ -389,24 +436,27 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
   // Install downlink and uplink applications
   uint16_t dlPort = 1234;
   uint16_t ulPort = 2000;
-  PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+  PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
+                                       InetSocketAddress (Ipv4Address::GetAny (), dlPort));
   ApplicationContainer clientApps;
   ApplicationContainer serverApps;
 
   for (uint32_t u = 0; u < ueNodes.GetN (); ++u)
     {
       ++ulPort;
-      PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+      PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory",
+                                           InetSocketAddress (Ipv4Address::GetAny (), ulPort));
       serverApps.Add (ulPacketSinkHelper.Install (remoteHost));  // receive packets from UEs
 
-      serverApps.Add (dlPacketSinkHelper.Install (ueNodes.Get (u))); // receive packets from remotehost
+      serverApps.Add (
+          dlPacketSinkHelper.Install (ueNodes.Get (u)));  // receive packets from remotehost
 
-      UdpClientHelper dlClient (ueIpIface.GetAddress (u), dlPort); // uplink packets generator
+      UdpClientHelper dlClient (ueIpIface.GetAddress (u), dlPort);  // uplink packets generator
       dlClient.SetAttribute ("Interval", TimeValue (MilliSeconds (m_interval)));
       dlClient.SetAttribute ("MaxPackets", UintegerValue (1000000));
       dlClient.SetAttribute ("PacketSize", UintegerValue (m_packetSize));
 
-      UdpClientHelper ulClient (remoteHostAddr, ulPort);           // downlink packets generator
+      UdpClientHelper ulClient (remoteHostAddr, ulPort);  // downlink packets generator
       ulClient.SetAttribute ("Interval", TimeValue (MilliSeconds (m_interval)));
       ulClient.SetAttribute ("MaxPackets", UintegerValue (1000000));
       ulClient.SetAttribute ("PacketSize", UintegerValue (m_packetSize));
@@ -418,7 +468,7 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
   serverApps.Start (Seconds (0.001));
   clientApps.Start (Seconds (0.04));
 
-  double statsStartTime = 0.04; // need to allow for RRC connection establishment + SRS
+  double statsStartTime = 0.04;  // need to allow for RRC connection establishment + SRS
   double statsDuration = 1;
   double tolerance = 0.1;
   Simulator::Stop (Seconds (statsStartTime + statsDuration - 0.0001));
@@ -436,7 +486,7 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
    */
 
   NS_LOG_INFO ("DL - Test with " << m_nUser << " user(s) at distance " << m_dist);
-  std::vector <uint64_t> dlDataRxed;
+  std::vector<uint64_t> dlDataRxed;
   for (int i = 0; i < m_nUser; i++)
     {
       // get the imsi
@@ -445,20 +495,25 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
       uint8_t lcId = 4;
       uint64_t data = rlcStats->GetDlRxData (imsi, lcId);
       dlDataRxed.push_back (data);
-      NS_LOG_INFO ("\tUser " << i << " imsi " << imsi << " bytes rxed " << (double)dlDataRxed.at (i) << "  thr " << (double)dlDataRxed.at (i) / statsDuration << " ref " << m_thrRefDl);
+      NS_LOG_INFO ("\tUser " << i << " imsi " << imsi << " bytes rxed " << (double)dlDataRxed.at (i)
+                             << "  thr " << (double)dlDataRxed.at (i) / statsDuration << " ref "
+                             << m_thrRefDl);
     }
 
   for (int i = 0; i < m_nUser; i++)
     {
-      NS_TEST_ASSERT_MSG_EQ_TOL ((double)dlDataRxed.at (i) / statsDuration, m_thrRefDl, m_thrRefDl * tolerance, " Unfair Throughput!");
+      NS_TEST_ASSERT_MSG_EQ_TOL ((double)dlDataRxed.at (i) / statsDuration,
+                                 m_thrRefDl,
+                                 m_thrRefDl * tolerance,
+                                 " Unfair Throughput!");
     }
 
   /**
-  * Check that the uplink assignment is done in a "round robin" manner
-  */
+   * Check that the uplink assignment is done in a "round robin" manner
+   */
 
   NS_LOG_INFO ("UL - Test with " << m_nUser << " user(s) at distance " << m_dist);
-  std::vector <uint64_t> ulDataRxed;
+  std::vector<uint64_t> ulDataRxed;
   for (int i = 0; i < m_nUser; i++)
     {
       // get the imsi
@@ -466,21 +521,22 @@ LenaFdTbfqFfMacSchedulerTestCase1::DoRun (void)
       // get the lcId
       uint8_t lcId = 4;
       ulDataRxed.push_back (rlcStats->GetUlRxData (imsi, lcId));
-      NS_LOG_INFO ("\tUser " << i << " imsi " << imsi << " bytes rxed " << (double)ulDataRxed.at (i) << "  thr " << (double)ulDataRxed.at (i) / statsDuration << " ref " << m_thrRefUl);
+      NS_LOG_INFO ("\tUser " << i << " imsi " << imsi << " bytes rxed " << (double)ulDataRxed.at (i)
+                             << "  thr " << (double)ulDataRxed.at (i) / statsDuration << " ref "
+                             << m_thrRefUl);
     }
 
   for (int i = 0; i < m_nUser; i++)
     {
-      NS_TEST_ASSERT_MSG_EQ_TOL ((double)ulDataRxed.at (i) / statsDuration, m_thrRefUl, m_thrRefUl * tolerance, " Unfair Throughput!");
+      NS_TEST_ASSERT_MSG_EQ_TOL ((double)ulDataRxed.at (i) / statsDuration,
+                                 m_thrRefUl,
+                                 m_thrRefUl * tolerance,
+                                 " Unfair Throughput!");
     }
   Simulator::Destroy ();
-
 }
 
-
-
 // --------------- T E S T - C A S E   # 2 ------------------------------
-
 
 std::string
 LenaFdTbfqFfMacSchedulerTestCase2::BuildNameString (uint16_t nUser, std::vector<double> dist)
@@ -495,24 +551,29 @@ LenaFdTbfqFfMacSchedulerTestCase2::BuildNameString (uint16_t nUser, std::vector<
   return oss.str ();
 }
 
-
-LenaFdTbfqFfMacSchedulerTestCase2::LenaFdTbfqFfMacSchedulerTestCase2 (std::vector<double> dist, std::vector<uint32_t> estThrFdTbfqDl, std::vector<uint16_t> packetSize, uint16_t interval,bool errorModelEnabled)
-  : TestCase (BuildNameString (dist.size (), dist)),
-    m_nUser (dist.size ()),
-    m_dist (dist),
-    m_packetSize (packetSize),
-    m_interval (interval),
-    m_estThrFdTbfqDl (estThrFdTbfqDl),
-    m_errorModelEnabled (errorModelEnabled)
-{}
+LenaFdTbfqFfMacSchedulerTestCase2::LenaFdTbfqFfMacSchedulerTestCase2 (
+    std::vector<double> dist,
+    std::vector<uint32_t> estThrFdTbfqDl,
+    std::vector<uint16_t> packetSize,
+    uint16_t interval,
+    bool errorModelEnabled)
+    : TestCase (BuildNameString (dist.size (), dist)),
+      m_nUser (dist.size ()),
+      m_dist (dist),
+      m_packetSize (packetSize),
+      m_interval (interval),
+      m_estThrFdTbfqDl (estThrFdTbfqDl),
+      m_errorModelEnabled (errorModelEnabled)
+{
+}
 
 LenaFdTbfqFfMacSchedulerTestCase2::~LenaFdTbfqFfMacSchedulerTestCase2 ()
-{}
+{
+}
 
 void
 LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
 {
-
   if (!m_errorModelEnabled)
     {
       Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled", BooleanValue (false));
@@ -520,13 +581,17 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
     }
 
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (true));
-  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename", StringValue (CreateTempDirFilename ("DlMacStats.txt")));
-  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename", StringValue (CreateTempDirFilename ("UlMacStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename", StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename", StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlMacStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlMacStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  Ptr<PointToPointEpcHelper>  epcHelper = CreateObject<PointToPointEpcHelper> ();
+  Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
 
   Ptr<Node> pgw = epcHelper->GetPgwNode ();
@@ -551,12 +616,12 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
 
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
-
-//   LogComponentDisableAll (LOG_LEVEL_ALL);
-//LogComponentEnable ("LenaTestFdTbfqFfMacScheduler", LOG_LEVEL_ALL);
+  //   LogComponentDisableAll (LOG_LEVEL_ALL);
+  // LogComponentEnable ("LenaTestFdTbfqFfMacScheduler", LOG_LEVEL_ALL);
 
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
 
@@ -589,7 +654,8 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
   // Set UEs' position and power
   for (int i = 0; i < m_nUser; i++)
     {
-      Ptr<ConstantPositionMobilityModel> mm = ueNodes.Get (i)->GetObject<ConstantPositionMobilityModel> ();
+      Ptr<ConstantPositionMobilityModel> mm
+          = ueNodes.Get (i)->GetObject<ConstantPositionMobilityModel> ();
       mm->SetPosition (Vector (m_dist.at (i), 0.0, 0.0));
       Ptr<LteUeNetDevice> lteUeDev = ueDevs.Get (i)->GetObject<LteUeNetDevice> ();
       Ptr<LteUePhy> uePhy = lteUeDev->GetPhy ();
@@ -607,7 +673,8 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
@@ -627,7 +694,8 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
     {
       Ptr<NetDevice> ueDevice = ueDevs.Get (u);
       GbrQosInformation qos;
-      qos.gbrDl = (mbrDl + 32) * (1000 / m_interval) * 8;  // bit/s, considering IP, UDP, RLC, PDCP header size
+      qos.gbrDl = (mbrDl + 32) * (1000 / m_interval)
+                  * 8;  // bit/s, considering IP, UDP, RLC, PDCP header size
       qos.gbrUl = 0;
       qos.mbrDl = qos.gbrDl;
       qos.mbrUl = 0;
@@ -637,27 +705,29 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
       lteHelper->ActivateDedicatedEpsBearer (ueDevice, bearer, EpcTft::Default ());
     }
 
-
   // Install downlink and uplink applications
   uint16_t dlPort = 1234;
   uint16_t ulPort = 2000;
-  PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+  PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
+                                       InetSocketAddress (Ipv4Address::GetAny (), dlPort));
   ApplicationContainer clientApps;
   ApplicationContainer serverApps;
 
   for (uint32_t u = 0; u < ueNodes.GetN (); ++u)
     {
       ++ulPort;
-      PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+      PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory",
+                                           InetSocketAddress (Ipv4Address::GetAny (), ulPort));
       serverApps.Add (ulPacketSinkHelper.Install (remoteHost));  // receive packets from UEs
-      serverApps.Add (dlPacketSinkHelper.Install (ueNodes.Get (u))); // receive packets from remotehost
+      serverApps.Add (
+          dlPacketSinkHelper.Install (ueNodes.Get (u)));  // receive packets from remotehost
 
-      UdpClientHelper dlClient (ueIpIface.GetAddress (u), dlPort); // uplink packets generator
+      UdpClientHelper dlClient (ueIpIface.GetAddress (u), dlPort);  // uplink packets generator
       dlClient.SetAttribute ("Interval", TimeValue (MilliSeconds (m_interval)));
       dlClient.SetAttribute ("MaxPackets", UintegerValue (1000000));
       dlClient.SetAttribute ("PacketSize", UintegerValue (m_packetSize.at (u)));
 
-      UdpClientHelper ulClient (remoteHostAddr, ulPort);           // downlink packets generator
+      UdpClientHelper ulClient (remoteHostAddr, ulPort);  // downlink packets generator
       ulClient.SetAttribute ("Interval", TimeValue (MilliSeconds (m_interval)));
       ulClient.SetAttribute ("MaxPackets", UintegerValue (1000000));
       ulClient.SetAttribute ("PacketSize", UintegerValue (m_packetSize.at (u)));
@@ -669,7 +739,7 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
   serverApps.Start (Seconds (0.001));
   clientApps.Start (Seconds (0.001));
 
-  double statsStartTime = 0.001; // need to allow for RRC connection establishment + SRS
+  double statsStartTime = 0.001;  // need to allow for RRC connection establishment + SRS
   double statsDuration = 1.0;
   double tolerance = 0.1;
   Simulator::Stop (Seconds (statsStartTime + statsDuration - 0.0001));
@@ -679,7 +749,6 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
   rlcStats->SetAttribute ("StartTime", TimeValue (Seconds (statsStartTime)));
   rlcStats->SetAttribute ("EpochDuration", TimeValue (Seconds (statsDuration)));
 
-
   Simulator::Run ();
 
   /**
@@ -687,7 +756,7 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
    */
 
   NS_LOG_INFO ("DL - Test with " << m_nUser << " user(s)");
-  std::vector <uint64_t> dlDataRxed;
+  std::vector<uint64_t> dlDataRxed;
   for (int i = 0; i < m_nUser; i++)
     {
       // get the imsi
@@ -695,14 +764,18 @@ LenaFdTbfqFfMacSchedulerTestCase2::DoRun (void)
       // get the lcId
       uint8_t lcId = 4;
       dlDataRxed.push_back (rlcStats->GetDlRxData (imsi, lcId));
-      NS_LOG_INFO ("\tUser " << i << " dist " << m_dist.at (i) << " imsi " << imsi << " bytes rxed " << (double)dlDataRxed.at (i) << "  thr " << (double)dlDataRxed.at (i) / statsDuration << " ref " << m_nUser);
+      NS_LOG_INFO ("\tUser " << i << " dist " << m_dist.at (i) << " imsi " << imsi << " bytes rxed "
+                             << (double)dlDataRxed.at (i) << "  thr "
+                             << (double)dlDataRxed.at (i) / statsDuration << " ref " << m_nUser);
     }
 
   for (int i = 0; i < m_nUser; i++)
     {
-      NS_TEST_ASSERT_MSG_EQ_TOL ((double)dlDataRxed.at (i) / statsDuration, m_estThrFdTbfqDl.at (i), m_estThrFdTbfqDl.at (i) * tolerance, " Unfair Throughput!");
+      NS_TEST_ASSERT_MSG_EQ_TOL ((double)dlDataRxed.at (i) / statsDuration,
+                                 m_estThrFdTbfqDl.at (i),
+                                 m_estThrFdTbfqDl.at (i) * tolerance,
+                                 " Unfair Throughput!");
     }
 
   Simulator::Destroy ();
-
 }

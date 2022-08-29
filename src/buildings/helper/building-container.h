@@ -22,11 +22,13 @@
 #ifndef BUILDING_CONTAINER_H
 #define BUILDING_CONTAINER_H
 
-#include <stdint.h>
-#include <vector>
 #include <ns3/building.h>
 
-namespace ns3 {
+#include <stdint.h>
+#include <vector>
+
+namespace ns3
+{
 
 /**
  * \brief keep track of a set of building pointers.
@@ -41,7 +43,7 @@ class BuildingContainer
 {
 public:
   /// Const iterator
-  typedef std::vector<Ptr<Building> >::const_iterator Iterator;
+  typedef std::vector<Ptr<Building>>::const_iterator Iterator;
 
   /**
    * Create an empty BuildingContainer.
@@ -201,9 +203,9 @@ public:
   static BuildingContainer GetGlobal (void);
 
 private:
-  std::vector<Ptr<Building> > m_buildings; //!< Building container
+  std::vector<Ptr<Building>> m_buildings;  //!< Building container
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* BUILDING_CONTAINER_H */

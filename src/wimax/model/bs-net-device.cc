@@ -20,170 +20,184 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-#include <cmath>
-
-#include "ns3/simulator.h"
-#include "ns3/node.h"
-#include "bs-uplink-scheduler.h"
 #include "bs-net-device.h"
-#include "wimax-phy.h"
-#include "ns3/packet-burst.h"
-#include "ss-record.h"
-#include "bs-scheduler.h"
-#include "wimax-mac-queue.h"
-#include "burst-profile-manager.h"
-#include "ss-manager.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/pointer.h"
-#include "ns3/enum.h"
-#include "ns3/uinteger.h"
-#include "service-flow.h"
-#include "service-flow-manager.h"
-#include "connection-manager.h"
-#include "bs-link-manager.h"
+
 #include "bandwidth-manager.h"
+#include "bs-link-manager.h"
+#include "bs-scheduler.h"
+#include "bs-uplink-scheduler.h"
+#include "burst-profile-manager.h"
+#include "connection-manager.h"
+#include "service-flow-manager.h"
+#include "service-flow.h"
+#include "ss-manager.h"
+#include "ss-record.h"
+#include "wimax-mac-queue.h"
+#include "wimax-phy.h"
+
+#include "ns3/enum.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/llc-snap-header.h"
+#include "ns3/node.h"
+#include "ns3/packet-burst.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
+#include <cmath>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BaseStationNetDevice");
 
 NS_OBJECT_ENSURE_REGISTERED (BaseStationNetDevice);
 
-TypeId BaseStationNetDevice::GetTypeId (void)
+TypeId
+BaseStationNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::BaseStationNetDevice")
+  static TypeId tid
+      = TypeId ("ns3::BaseStationNetDevice")
 
-    .SetParent<WimaxNetDevice> ()
+            .SetParent<WimaxNetDevice> ()
 
-    .SetGroupName ("Wimax")
+            .SetGroupName ("Wimax")
 
-    .AddConstructor<BaseStationNetDevice> ()
+            .AddConstructor<BaseStationNetDevice> ()
 
-    .AddAttribute ("BSScheduler",
-                   "Downlink Scheduler for BS",
-                   PointerValue (),
-                   MakePointerAccessor (&BaseStationNetDevice::m_scheduler),
-                   MakePointerChecker<BSScheduler> ())
+            .AddAttribute ("BSScheduler",
+                           "Downlink Scheduler for BS",
+                           PointerValue (),
+                           MakePointerAccessor (&BaseStationNetDevice::m_scheduler),
+                           MakePointerChecker<BSScheduler> ())
 
-    .AddAttribute ("InitialRangInterval",
-                   "Time between Initial Ranging regions assigned by the BS. Maximum is 2s",
-                   TimeValue (Seconds (0.05)),
-                   MakeTimeAccessor (&BaseStationNetDevice::GetInitialRangingInterval,
-                                     &BaseStationNetDevice::SetInitialRangingInterval),
-                   MakeTimeChecker ())
+            .AddAttribute ("InitialRangInterval",
+                           "Time between Initial Ranging regions assigned by the BS. Maximum is 2s",
+                           TimeValue (Seconds (0.05)),
+                           MakeTimeAccessor (&BaseStationNetDevice::GetInitialRangingInterval,
+                                             &BaseStationNetDevice::SetInitialRangingInterval),
+                           MakeTimeChecker ())
 
-    .AddAttribute ("DcdInterval",
-                   "Time between transmission of DCD messages. Maximum value is 10s.",
-                   TimeValue (Seconds (3)),
-                   MakeTimeAccessor (&BaseStationNetDevice::GetDcdInterval, &BaseStationNetDevice::SetDcdInterval),
-                   MakeTimeChecker ())
+            .AddAttribute ("DcdInterval",
+                           "Time between transmission of DCD messages. Maximum value is 10s.",
+                           TimeValue (Seconds (3)),
+                           MakeTimeAccessor (&BaseStationNetDevice::GetDcdInterval,
+                                             &BaseStationNetDevice::SetDcdInterval),
+                           MakeTimeChecker ())
 
-    .AddAttribute ("UcdInterval",
-                   "Time between transmission of UCD messages. Maximum value is 10s.",
-                   TimeValue (Seconds (3)),
-                   MakeTimeAccessor (&BaseStationNetDevice::GetUcdInterval, &BaseStationNetDevice::SetUcdInterval),
-                   MakeTimeChecker ())
+            .AddAttribute ("UcdInterval",
+                           "Time between transmission of UCD messages. Maximum value is 10s.",
+                           TimeValue (Seconds (3)),
+                           MakeTimeAccessor (&BaseStationNetDevice::GetUcdInterval,
+                                             &BaseStationNetDevice::SetUcdInterval),
+                           MakeTimeChecker ())
 
-    .AddAttribute ("IntervalT8",
-                   "Wait for DSA/DSC Acknowledge timeout. Maximum 300ms.",
-                   TimeValue (Seconds (0.05)),
-                   MakeTimeAccessor (&BaseStationNetDevice::GetIntervalT8, &BaseStationNetDevice::SetIntervalT8),
-                   MakeTimeChecker ())
+            .AddAttribute ("IntervalT8",
+                           "Wait for DSA/DSC Acknowledge timeout. Maximum 300ms.",
+                           TimeValue (Seconds (0.05)),
+                           MakeTimeAccessor (&BaseStationNetDevice::GetIntervalT8,
+                                             &BaseStationNetDevice::SetIntervalT8),
+                           MakeTimeChecker ())
 
-    .AddAttribute ("RangReqOppSize",
-                   "The ranging opportunity size in symbols",
-                   UintegerValue (8),
-                   MakeUintegerAccessor (&BaseStationNetDevice::GetRangReqOppSize,
-                                         &BaseStationNetDevice::SetRangReqOppSize),
-                   MakeUintegerChecker<uint8_t> (1, 256))
+            .AddAttribute ("RangReqOppSize",
+                           "The ranging opportunity size in symbols",
+                           UintegerValue (8),
+                           MakeUintegerAccessor (&BaseStationNetDevice::GetRangReqOppSize,
+                                                 &BaseStationNetDevice::SetRangReqOppSize),
+                           MakeUintegerChecker<uint8_t> (1, 256))
 
-    .AddAttribute ("BwReqOppSize",
-                   "The bandwidth request opportunity size in symbols",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&BaseStationNetDevice::GetBwReqOppSize, &BaseStationNetDevice::SetBwReqOppSize),
-                   MakeUintegerChecker<uint8_t> (1, 256))
+            .AddAttribute ("BwReqOppSize",
+                           "The bandwidth request opportunity size in symbols",
+                           UintegerValue (2),
+                           MakeUintegerAccessor (&BaseStationNetDevice::GetBwReqOppSize,
+                                                 &BaseStationNetDevice::SetBwReqOppSize),
+                           MakeUintegerChecker<uint8_t> (1, 256))
 
-    .AddAttribute ("MaxRangCorrectionRetries",
-                   "Number of retries on contention Ranging Requests",
-                   UintegerValue (16),
-                   MakeUintegerAccessor (&BaseStationNetDevice::GetMaxRangingCorrectionRetries,
-                                         &BaseStationNetDevice::SetMaxRangingCorrectionRetries),
-                   MakeUintegerChecker<uint8_t> (1, 16))
+            .AddAttribute (
+                "MaxRangCorrectionRetries",
+                "Number of retries on contention Ranging Requests",
+                UintegerValue (16),
+                MakeUintegerAccessor (&BaseStationNetDevice::GetMaxRangingCorrectionRetries,
+                                      &BaseStationNetDevice::SetMaxRangingCorrectionRetries),
+                MakeUintegerChecker<uint8_t> (1, 16))
 
-    .AddAttribute ("SSManager",
-                   "The ss manager attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&BaseStationNetDevice::GetSSManager, &BaseStationNetDevice::SetSSManager),
-                   MakePointerChecker<SSManager> ())
+            .AddAttribute ("SSManager",
+                           "The ss manager attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&BaseStationNetDevice::GetSSManager,
+                                                &BaseStationNetDevice::SetSSManager),
+                           MakePointerChecker<SSManager> ())
 
-    .AddAttribute ("Scheduler",
-                   "The BS scheduler attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&BaseStationNetDevice::GetBSScheduler, &BaseStationNetDevice::SetBSScheduler),
-                   MakePointerChecker<BSScheduler> ())
+            .AddAttribute ("Scheduler",
+                           "The BS scheduler attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&BaseStationNetDevice::GetBSScheduler,
+                                                &BaseStationNetDevice::SetBSScheduler),
+                           MakePointerChecker<BSScheduler> ())
 
-    .AddAttribute ("LinkManager",
-                   "The link manager attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&BaseStationNetDevice::GetLinkManager, &BaseStationNetDevice::SetLinkManager),
-                   MakePointerChecker<BSLinkManager> ())
+            .AddAttribute ("LinkManager",
+                           "The link manager attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&BaseStationNetDevice::GetLinkManager,
+                                                &BaseStationNetDevice::SetLinkManager),
+                           MakePointerChecker<BSLinkManager> ())
 
-    .AddAttribute ("UplinkScheduler",
-                   "The uplink scheduler attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&BaseStationNetDevice::GetUplinkScheduler,
-                                        &BaseStationNetDevice::SetUplinkScheduler),
-                   MakePointerChecker<UplinkScheduler> ())
+            .AddAttribute ("UplinkScheduler",
+                           "The uplink scheduler attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&BaseStationNetDevice::GetUplinkScheduler,
+                                                &BaseStationNetDevice::SetUplinkScheduler),
+                           MakePointerChecker<UplinkScheduler> ())
 
-    .AddAttribute ("BsIpcsPacketClassifier",
-                   "The uplink IP packet classifier attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&BaseStationNetDevice::GetBsClassifier, &BaseStationNetDevice::SetBsClassifier),
-                   MakePointerChecker<IpcsClassifier> ())
+            .AddAttribute ("BsIpcsPacketClassifier",
+                           "The uplink IP packet classifier attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&BaseStationNetDevice::GetBsClassifier,
+                                                &BaseStationNetDevice::SetBsClassifier),
+                           MakePointerChecker<IpcsClassifier> ())
 
-    .AddAttribute ("ServiceFlowManager",
-                   "The service flow manager attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&BaseStationNetDevice::GetServiceFlowManager,
-                                        &BaseStationNetDevice::SetServiceFlowManager),
-                   MakePointerChecker<ServiceFlowManager> ())
+            .AddAttribute ("ServiceFlowManager",
+                           "The service flow manager attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&BaseStationNetDevice::GetServiceFlowManager,
+                                                &BaseStationNetDevice::SetServiceFlowManager),
+                           MakePointerChecker<ServiceFlowManager> ())
 
-    .AddTraceSource ("BSTx",
-                     "A packet has been received from higher layers "
-                     "and is being processed in preparation "
-                     "for queueing for transmission.",
-                     MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsTxTrace),
-                     "ns3::Packet::TracedCallback")
+            .AddTraceSource ("BSTx",
+                             "A packet has been received from higher layers "
+                             "and is being processed in preparation "
+                             "for queueing for transmission.",
+                             MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsTxTrace),
+                             "ns3::Packet::TracedCallback")
 
-    .AddTraceSource ("BSTxDrop",
-                     "A packet has been dropped in the MAC layer "
-                     "before being queued for transmission.",
-                     MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsTxDropTrace),
-                     "ns3::Packet::TracedCallback")
+            .AddTraceSource ("BSTxDrop",
+                             "A packet has been dropped in the MAC layer "
+                             "before being queued for transmission.",
+                             MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsTxDropTrace),
+                             "ns3::Packet::TracedCallback")
 
-    .AddTraceSource ("BSPromiscRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a promiscuous trace,",
-                     MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsPromiscRxTrace),
-                     "ns3::Packet::TracedCallback")
+            .AddTraceSource ("BSPromiscRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a promiscuous trace,",
+                             MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsPromiscRxTrace),
+                             "ns3::Packet::TracedCallback")
 
-    .AddTraceSource ("BSRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a non-promiscuous trace,",
-                     MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsRxTrace),
-                     "ns3::Packet::TracedCallback")
+            .AddTraceSource ("BSRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a non-promiscuous trace,",
+                             MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsRxTrace),
+                             "ns3::Packet::TracedCallback")
 
-    .AddTraceSource ("BSRxDrop",
-                     "A packet has been dropped in the MAC layer "
-                     "after it has been passed up from the physical layer.",
-                     MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsRxDropTrace),
-                     "ns3::Packet::TracedCallback");
+            .AddTraceSource ("BSRxDrop",
+                             "A packet has been dropped in the MAC layer "
+                             "after it has been passed up from the physical layer.",
+                             MakeTraceSourceAccessor (&BaseStationNetDevice::m_bsRxDropTrace),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
 
@@ -195,15 +209,14 @@ BaseStationNetDevice::BaseStationNetDevice (void)
 void
 BaseStationNetDevice::InitBaseStationNetDevice ()
 {
-
-  m_initialRangInterval = Seconds (0.05); // maximum is 2
-  m_dcdInterval = Seconds (3); // maximum is 10
-  m_ucdInterval = Seconds (3); // maximum is 10
-  m_intervalT8 = MilliSeconds (50); // maximum is 300 milliseconds
+  m_initialRangInterval = Seconds (0.05);  // maximum is 2
+  m_dcdInterval = Seconds (3);  // maximum is 10
+  m_ucdInterval = Seconds (3);  // maximum is 10
+  m_intervalT8 = MilliSeconds (50);  // maximum is 300 milliseconds
   m_maxRangCorrectionRetries = 16;
   m_maxInvitedRangRetries = 16;
-  m_rangReqOppSize = 8; // 8 symbols = 2 (preamble) + 2 (RNG-REQ) + 4 (round-trip propagation time)
-  m_bwReqOppSize = 2; // 2 symbols = 1 (preamble) + 1 (bandwidth request header)
+  m_rangReqOppSize = 8;  // 8 symbols = 2 (preamble) + 2 (RNG-REQ) + 4 (round-trip propagation time)
+  m_bwReqOppSize = 2;  // 2 symbols = 1 (preamble) + 1 (bandwidth request header)
   m_nrDlSymbols = 0;
   m_nrUlSymbols = 0;
   m_nrDlMapSent = 0;
@@ -231,7 +244,6 @@ BaseStationNetDevice::InitBaseStationNetDevice ()
   m_ssManager = CreateObject<SSManager> ();
   m_bsClassifier = CreateObject<IpcsClassifier> ();
   m_serviceFlowManager = CreateObject<BsServiceFlowManager> (this);
-
 }
 
 BaseStationNetDevice::BaseStationNetDevice (Ptr<Node> node, Ptr<WimaxPhy> phy)
@@ -254,7 +266,8 @@ BaseStationNetDevice::BaseStationNetDevice (Ptr<Node> node,
 }
 
 BaseStationNetDevice::~BaseStationNetDevice (void)
-{}
+{
+}
 
 void
 BaseStationNetDevice::DoDispose (void)
@@ -489,6 +502,7 @@ BaseStationNetDevice::SetBSScheduler (Ptr<BSScheduler> bss)
 {
   m_scheduler = bss;
 }
+
 Ptr<BSScheduler>
 BaseStationNetDevice::GetBSScheduler (void) const
 {
@@ -531,15 +545,20 @@ BaseStationNetDevice::Start (void)
 
 void
 BaseStationNetDevice::Stop (void)
-{}
+{
+}
 
 void
 BaseStationNetDevice::StartFrame (void)
 {
-  //setting DL/UL subframe allocation for this frame
+  // setting DL/UL subframe allocation for this frame
   uint32_t symbolsPerFrame = GetPhy ()->GetSymbolsPerFrame ();
-  SetNrDlSymbols ((symbolsPerFrame / 2) - static_cast<uint32_t> (std::ceil (GetTtg () * m_psDuration.GetSeconds () / m_symbolDuration.GetSeconds ())));
-  SetNrUlSymbols ((symbolsPerFrame / 2) - static_cast<uint32_t> (std::ceil (GetRtg () * m_psDuration.GetSeconds () / m_symbolDuration.GetSeconds ())));
+  SetNrDlSymbols ((symbolsPerFrame / 2)
+                  - static_cast<uint32_t> (std::ceil (GetTtg () * m_psDuration.GetSeconds ()
+                                                      / m_symbolDuration.GetSeconds ())));
+  SetNrUlSymbols ((symbolsPerFrame / 2)
+                  - static_cast<uint32_t> (std::ceil (GetRtg () * m_psDuration.GetSeconds ()
+                                                      / m_symbolDuration.GetSeconds ())));
 
   m_frameStartTime = Simulator::Now ();
 
@@ -551,7 +570,7 @@ BaseStationNetDevice::StartFrame (void)
 void
 BaseStationNetDevice::StartDlSubFrame (void)
 {
-  m_dlSubframeStartTime = Simulator::Now (); // same as m_frameStartTime
+  m_dlSubframeStartTime = Simulator::Now ();  // same as m_frameStartTime
 
   NS_LOG_DEBUG ("DL frame started : " << m_frameStartTime.As (Time::S));
 
@@ -572,7 +591,9 @@ BaseStationNetDevice::EndDlSubFrame (void)
 {
   m_nrDlFrames++;
   SetState (BS_STATE_TTG);
-  Simulator::Schedule (Seconds (GetTtg () * m_psDuration.GetSeconds ()), &BaseStationNetDevice::StartUlSubFrame, this);
+  Simulator::Schedule (Seconds (GetTtg () * m_psDuration.GetSeconds ()),
+                       &BaseStationNetDevice::StartUlSubFrame,
+                       this);
 }
 
 void
@@ -595,7 +616,8 @@ BaseStationNetDevice::EndUlSubFrame (void)
 {
   m_nrUlFrames++;
   SetState (BS_STATE_RTG);
-  Simulator::Schedule (Seconds (GetRtg () * m_psDuration.GetSeconds ()), &BaseStationNetDevice::EndFrame, this);
+  Simulator::Schedule (
+      Seconds (GetRtg () * m_psDuration.GetSeconds ()), &BaseStationNetDevice::EndFrame, this);
 }
 
 void
@@ -606,12 +628,12 @@ BaseStationNetDevice::EndFrame (void)
 
 bool
 BaseStationNetDevice::DoSend (Ptr<Packet> packet,
-                              const Mac48Address &source,
-                              const Mac48Address &dest,
+                              const Mac48Address& source,
+                              const Mac48Address& dest,
                               uint16_t protocolNumber)
 {
   Ptr<PacketBurst> burst = Create<PacketBurst> ();
-  ServiceFlow *serviceFlow = 0;
+  ServiceFlow* serviceFlow = 0;
 
   NS_LOG_INFO ("BS (" << source << "):");
   NS_LOG_INFO ("\tSending packet...");
@@ -619,10 +641,10 @@ BaseStationNetDevice::DoSend (Ptr<Packet> packet,
   NS_LOG_INFO ("\t\tPaket Size:  " << packet->GetSize ());
   NS_LOG_INFO ("\t\tProtocol:    " << protocolNumber);
 
-
   if (protocolNumber == 2048)
     {
-      serviceFlow = m_bsClassifier->Classify (packet, GetServiceFlowManager (), ServiceFlow::SF_DIRECTION_DOWN);
+      serviceFlow = m_bsClassifier->Classify (
+          packet, GetServiceFlowManager (), ServiceFlow::SF_DIRECTION_DOWN);
     }
 
   if (protocolNumber != 2048 || serviceFlow == 0)
@@ -657,10 +679,13 @@ BaseStationNetDevice::DoSend (Ptr<Packet> packet,
 }
 
 bool
-BaseStationNetDevice::Enqueue (Ptr<Packet> packet, const MacHeaderType &hdrType, Ptr<WimaxConnection> connection)
+BaseStationNetDevice::Enqueue (Ptr<Packet> packet,
+                               const MacHeaderType& hdrType,
+                               Ptr<WimaxConnection> connection)
 {
-  NS_ASSERT_MSG (connection,
-                 "BS: Can not enqueue packet on the selected connection: the connection is not initialized");
+  NS_ASSERT_MSG (
+      connection,
+      "BS: Can not enqueue packet on the selected connection: the connection is not initialized");
 
   GenericMacHeader hdr;
   hdr.SetLen (packet->GetSize () + hdr.GetSerializedSize ());
@@ -718,88 +743,88 @@ BaseStationNetDevice::DoReceive (Ptr<Packet> packet)
             }
         }
 
-      if (cid.IsInitialRanging ()) // initial ranging connection
+      if (cid.IsInitialRanging ())  // initial ranging connection
         {
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-              case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
-                {
-                  packet->RemoveHeader (rngReq);
-                  m_linkManager->ProcessRangingRequest (cid, rngReq);
-                  break;
-                }
-              case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
-                // from other base station, ignore
+            case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
+              {
+                packet->RemoveHeader (rngReq);
+                m_linkManager->ProcessRangingRequest (cid, rngReq);
                 break;
-              default:
-                NS_FATAL_ERROR ("Invalid message type");
+              }
+            case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
+              // from other base station, ignore
+              break;
+            default:
+              NS_FATAL_ERROR ("Invalid message type");
             }
         }
-      else if (m_cidFactory->IsBasic (cid)) // basic management connection
+      else if (m_cidFactory->IsBasic (cid))  // basic management connection
         {
           source = m_ssManager->GetMacAddress (cid);
           m_traceBSRx (packet, source, cid);
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-              case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
-                {
-                  packet->RemoveHeader (rngReq);
-                  m_linkManager->ProcessRangingRequest (cid, rngReq);
-                  break;
-                }
-              case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
-                // from other base station, ignore
+            case ManagementMessageType::MESSAGE_TYPE_RNG_REQ:
+              {
+                packet->RemoveHeader (rngReq);
+                m_linkManager->ProcessRangingRequest (cid, rngReq);
                 break;
-              default:
-                NS_FATAL_ERROR ("Invalid message type");
+              }
+            case ManagementMessageType::MESSAGE_TYPE_RNG_RSP:
+              // from other base station, ignore
+              break;
+            default:
+              NS_FATAL_ERROR ("Invalid message type");
             }
         }
-      else if (m_cidFactory->IsPrimary (cid)) // primary management connection
+      else if (m_cidFactory->IsPrimary (cid))  // primary management connection
         {
           source = m_ssManager->GetMacAddress (cid);
           m_traceBSRx (packet, source, cid);
           packet->RemoveHeader (msgType);
           switch (msgType.GetType ())
             {
-              case ManagementMessageType::MESSAGE_TYPE_REG_REQ:
-                // not yet implemented
+            case ManagementMessageType::MESSAGE_TYPE_REG_REQ:
+              // not yet implemented
+              break;
+            case ManagementMessageType::MESSAGE_TYPE_REG_RSP:
+              // from other base station, ignore
+              break;
+            case ManagementMessageType::MESSAGE_TYPE_DSA_REQ:
+              {
+                DsaReq dsaReq;
+                packet->RemoveHeader (dsaReq);
+                GetServiceFlowManager ()->AllocateServiceFlows (dsaReq, cid);
                 break;
-              case ManagementMessageType::MESSAGE_TYPE_REG_RSP:
-                // from other base station, ignore
-                break;
-              case ManagementMessageType::MESSAGE_TYPE_DSA_REQ:
-                {
-                  DsaReq dsaReq;
-                  packet->RemoveHeader (dsaReq);
-                  GetServiceFlowManager ()->AllocateServiceFlows (dsaReq, cid);
-                  break;
-                }
-              case ManagementMessageType::MESSAGE_TYPE_DSA_RSP:
+              }
+            case ManagementMessageType::MESSAGE_TYPE_DSA_RSP:
 
-                /*from other base station, as DSA initiated
-                 from BS is not supported, ignore*/
+              /*from other base station, as DSA initiated
+               from BS is not supported, ignore*/
+              break;
+            case ManagementMessageType::MESSAGE_TYPE_DSA_ACK:
+              {
+                Simulator::Cancel (GetServiceFlowManager ()->GetDsaAckTimeoutEvent ());
+                DsaAck dsaAck;
+                packet->RemoveHeader (dsaAck);
+                GetServiceFlowManager ()->ProcessDsaAck (dsaAck, cid);
                 break;
-              case ManagementMessageType::MESSAGE_TYPE_DSA_ACK:
-                {
-                  Simulator::Cancel (GetServiceFlowManager ()->GetDsaAckTimeoutEvent ());
-                  DsaAck dsaAck;
-                  packet->RemoveHeader (dsaAck);
-                  GetServiceFlowManager ()->ProcessDsaAck (dsaAck, cid);
-                  break;
-                }
-              default:
-                NS_FATAL_ERROR ("Invalid message type");
+              }
+            default:
+              NS_FATAL_ERROR ("Invalid message type");
             }
         }
-      else if (cid.IsBroadcast ()) // broadcast connection
+      else if (cid.IsBroadcast ())  // broadcast connection
         {
           // from other base station, ignore
           // or perhaps data packet (using other protocol) for BS, handle later
           return;
         }
-      else // transport connection
+      else  // transport connection
         {
           // If fragmentation is true, the packet is a fragment.
           Ptr<Packet> C_Packet = packet->Copy ();
@@ -812,7 +837,7 @@ BaseStationNetDevice::DoReceive (Ptr<Packet> packet)
             }
           else
             {
-              NS_LOG_INFO ( "FRAG_DEBUG: BS DoReceive, the Packet is a fragment" << std::endl);
+              NS_LOG_INFO ("FRAG_DEBUG: BS DoReceive, the Packet is a fragment" << std::endl);
               packet->RemoveHeader (fragSubhdr);
               uint32_t fc = fragSubhdr.GetFc ();
               NS_LOG_INFO ("\t fragment size = " << packet->GetSize () << std::endl);
@@ -821,22 +846,21 @@ BaseStationNetDevice::DoReceive (Ptr<Packet> packet)
                   // This is the latest fragment.
                   // Take the fragment queue, defragment a packet and send it to the upper layer
                   NS_LOG_INFO ("\t Received the latest fragment" << std::endl);
-                  GetConnectionManager ()->GetConnection (cid)
-                  ->FragmentEnqueue (packet);
-                  WimaxConnection::FragmentsQueue fragmentsQueue = GetConnectionManager ()->
-                    GetConnection (cid)->GetFragmentsQueue ();
+                  GetConnectionManager ()->GetConnection (cid)->FragmentEnqueue (packet);
+                  WimaxConnection::FragmentsQueue fragmentsQueue
+                      = GetConnectionManager ()->GetConnection (cid)->GetFragmentsQueue ();
                   Ptr<Packet> fullPacket = Create<Packet> ();
 
                   // DEFRAGMENTATION
                   NS_LOG_INFO ("\t BS PACKET DEFRAGMENTATION" << std::endl);
-                  for (std::list<Ptr<const Packet> >::const_iterator iter = fragmentsQueue.begin ();
-                       iter != fragmentsQueue.end (); ++iter)
+                  for (std::list<Ptr<const Packet>>::const_iterator iter = fragmentsQueue.begin ();
+                       iter != fragmentsQueue.end ();
+                       ++iter)
                     {
                       // Create the whole Packet
                       fullPacket->AddAtEnd (*iter);
                     }
-                  GetConnectionManager ()->GetConnection (cid)
-                  ->ClearFragmentsQueue ();
+                  GetConnectionManager ()->GetConnection (cid)->ClearFragmentsQueue ();
 
                   NS_LOG_INFO ("\t fullPacket size = " << fullPacket->GetSize () << std::endl);
                   source = m_ssManager->GetMacAddress (cid);
@@ -848,8 +872,7 @@ BaseStationNetDevice::DoReceive (Ptr<Packet> packet)
                   // This is the first or middle fragment.
                   // Take the fragment queue, store the fragment into the queue
                   NS_LOG_INFO ("\t Received the first or the middle fragment" << std::endl);
-                  GetConnectionManager ()->GetConnection (cid)
-                  ->FragmentEnqueue (packet);
+                  GetConnectionManager ()->GetConnection (cid)->FragmentEnqueue (packet);
                 }
             }
         }
@@ -872,7 +895,6 @@ BaseStationNetDevice::DoReceive (Ptr<Packet> packet)
       m_traceBSRx (packet, source, cid);
       GetBandwidthManager ()->ProcessBandwidthRequest (bwRequestHdr);
     }
-
 }
 
 void
@@ -957,11 +979,12 @@ void
 BaseStationNetDevice::SendBursts (void)
 {
   Time txTime = Seconds (0);
-  std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > pair;
+  std::pair<OfdmDlMapIe*, Ptr<PacketBurst>> pair;
   WimaxPhy::ModulationType modulationType = WimaxPhy::MODULATION_TYPE_BPSK_12;
-  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > *downlinkBursts = m_scheduler->GetDownlinkBursts ();
+  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>* downlinkBursts
+      = m_scheduler->GetDownlinkBursts ();
   Ptr<PacketBurst> burst;
-  OfdmDlMapIe *dlMapIe;
+  OfdmDlMapIe* dlMapIe;
   Cid cid;
 
   while (downlinkBursts->size ())
@@ -972,15 +995,18 @@ BaseStationNetDevice::SendBursts (void)
       cid = dlMapIe->GetCid ();
       uint8_t diuc = dlMapIe->GetDiuc ();
 
-      if (cid != GetInitialRangingConnection ()->GetCid () && cid != GetBroadcastConnection ()->GetCid ())
+      if (cid != GetInitialRangingConnection ()->GetCid ()
+          && cid != GetBroadcastConnection ()->GetCid ())
         {
           if (m_serviceFlowManager->GetServiceFlow (cid) != 0)
             {
-              modulationType = GetBurstProfileManager ()->GetModulationType (diuc, WimaxNetDevice::DIRECTION_DOWNLINK);
+              modulationType = GetBurstProfileManager ()->GetModulationType (
+                  diuc, WimaxNetDevice::DIRECTION_DOWNLINK);
             }
           else
             {
-              modulationType = GetBurstProfileManager ()->GetModulationType (diuc, WimaxNetDevice::DIRECTION_DOWNLINK);
+              modulationType = GetBurstProfileManager ()->GetModulationType (
+                  diuc, WimaxNetDevice::DIRECTION_DOWNLINK);
             }
         }
       else
@@ -1004,10 +1030,13 @@ BaseStationNetDevice::CreateDlMap (void)
   dlmap.SetDcdCount (m_dcdConfigChangeCount);
   dlmap.SetBaseStationId (GetMacAddress ());
 
-  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > *downlinkBursts = m_scheduler->GetDownlinkBursts ();
+  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>* downlinkBursts
+      = m_scheduler->GetDownlinkBursts ();
 
-  for (std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > >::iterator iter = downlinkBursts->begin (); iter
-       != downlinkBursts->end (); ++iter)
+  for (std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>::iterator iter
+       = downlinkBursts->begin ();
+       iter != downlinkBursts->end ();
+       ++iter)
     {
       iter->first->SetPreamblePresent (0);
       iter->first->SetStartTime (0);
@@ -1071,7 +1100,9 @@ BaseStationNetDevice::CreateUlMap (void)
 
   std::list<OfdmUlMapIe> uplinkAllocations = m_uplinkScheduler->GetUplinkAllocations ();
 
-  for (std::list<OfdmUlMapIe>::iterator iter = uplinkAllocations.begin (); iter != uplinkAllocations.end (); ++iter)
+  for (std::list<OfdmUlMapIe>::iterator iter = uplinkAllocations.begin ();
+       iter != uplinkAllocations.end ();
+       ++iter)
     {
       ulmap.AddUlMapElement (*iter);
     }
@@ -1089,8 +1120,8 @@ BaseStationNetDevice::CreateUcd (void)
 {
   Ucd ucd;
   ucd.SetConfigurationChangeCount (m_ucdConfigChangeCount);
-  ucd.SetRangingBackoffStart (3); // setting to 7. i.e., 2^3 = 8 -> 0-7
-  ucd.SetRangingBackoffEnd (6); // setting to 63. i.e., 2^6 = 64 -> 0-63
+  ucd.SetRangingBackoffStart (3);  // setting to 7. i.e., 2^3 = 8 -> 0-7
+  ucd.SetRangingBackoffEnd (6);  // setting to 63. i.e., 2^6 = 64 -> 0-63
   ucd.SetRequestBackoffStart (3);
   ucd.SetRequestBackoffEnd (6);
 
@@ -1115,21 +1146,21 @@ BaseStationNetDevice::CreateUcd (void)
 }
 
 void
-BaseStationNetDevice::SetDlBurstProfiles (Dcd *dcd)
+BaseStationNetDevice::SetDlBurstProfiles (Dcd* dcd)
 {
   for (int i = 0; i < GetBurstProfileManager ()->GetNrBurstProfilesToDefine (); ++i)
     {
       OfdmDlBurstProfile brstProfile;
       brstProfile.SetType (0);
       brstProfile.SetLength (0);
-      brstProfile.SetDiuc (i + 1); // DIUC will be between 1-11, see Table 237
+      brstProfile.SetDiuc (i + 1);  // DIUC will be between 1-11, see Table 237
       brstProfile.SetFecCodeType (i);
       dcd->AddDlBurstProfile (brstProfile);
     }
 }
 
 void
-BaseStationNetDevice::SetUlBurstProfiles (Ucd *ucd)
+BaseStationNetDevice::SetUlBurstProfiles (Ucd* ucd)
 {
   for (int i = 0; i < GetBurstProfileManager ()->GetNrBurstProfilesToDefine (); ++i)
     {
@@ -1170,7 +1201,9 @@ BaseStationNetDevice::MarkUplinkAllocations (void)
 {
   uint16_t symbolsToAllocation = 0;
   std::list<OfdmUlMapIe> uplinkAllocations = m_uplinkScheduler->GetUplinkAllocations ();
-  for (std::list<OfdmUlMapIe>::iterator iter = uplinkAllocations.begin (); iter != uplinkAllocations.end (); ++iter)
+  for (std::list<OfdmUlMapIe>::iterator iter = uplinkAllocations.begin ();
+       iter != uplinkAllocations.end ();
+       ++iter)
     {
       OfdmUlMapIe uplinkAllocation = *iter;
 
@@ -1182,7 +1215,9 @@ BaseStationNetDevice::MarkUplinkAllocations (void)
       symbolsToAllocation = uplinkAllocation.GetStartTime ();
       MarkUplinkAllocationStart (symbolsToAllocation * m_symbolDuration);
       MarkUplinkAllocationEnd ((symbolsToAllocation + uplinkAllocation.GetDuration ())
-                               * m_symbolDuration, uplinkAllocation.GetCid (), uplinkAllocation.GetUiuc ());
+                                   * m_symbolDuration,
+                               uplinkAllocation.GetCid (),
+                               uplinkAllocation.GetUiuc ());
     }
 }
 
@@ -1195,7 +1230,8 @@ BaseStationNetDevice::MarkUplinkAllocationStart (Time allocationStartTime)
 void
 BaseStationNetDevice::MarkUplinkAllocationEnd (Time allocationEndTime, Cid cid, uint8_t uiuc)
 {
-  Simulator::Schedule (allocationEndTime, &BaseStationNetDevice::UplinkAllocationEnd, this, cid, uiuc);
+  Simulator::Schedule (
+      allocationEndTime, &BaseStationNetDevice::UplinkAllocationEnd, this, cid, uiuc);
 }
 
 void
@@ -1203,15 +1239,15 @@ BaseStationNetDevice::UplinkAllocationStart (void)
 {
   m_ulAllocationNumber++;
 
-  NS_LOG_DEBUG ("--UL allocation " << (uint32_t) m_ulAllocationNumber << " started : "
-                                   << Simulator::Now ().As (Time::S));
-
+  NS_LOG_DEBUG ("--UL allocation " << (uint32_t)m_ulAllocationNumber
+                                   << " started : " << Simulator::Now ().As (Time::S));
 }
 
 void
 BaseStationNetDevice::UplinkAllocationEnd (Cid cid, uint8_t uiuc)
 {
-  NS_LOG_DEBUG ("--UL allocation " << (uint32_t) m_ulAllocationNumber << " ended : " << Simulator::Now ().As (Time::S));
+  NS_LOG_DEBUG ("--UL allocation " << (uint32_t)m_ulAllocationNumber
+                                   << " ended : " << Simulator::Now ().As (Time::S));
 
   if (m_cidFactory->IsBasic (cid))
     {
@@ -1230,7 +1266,8 @@ BaseStationNetDevice::RangingOppStart (void)
 {
   m_rangingOppNumber++;
 
-  NS_LOG_DEBUG ("Ranging TO " << (uint32_t) m_rangingOppNumber << ": " << Simulator::Now ().As (Time::S));
+  NS_LOG_DEBUG ("Ranging TO " << (uint32_t)m_rangingOppNumber << ": "
+                              << Simulator::Now ().As (Time::S));
 }
 
-} // namespace ns3
+}  // namespace ns3

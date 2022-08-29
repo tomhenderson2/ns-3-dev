@@ -18,10 +18,11 @@
 #define TUTORIAL_APP_H
 
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/network-module.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Application;
 
@@ -48,7 +49,11 @@ public:
    * \param nPackets The number of packets to transmit.
    * \param dataRate the datarate to use.
    */
-  void Setup (Ptr<Socket> socket, Address address, uint32_t packetSize, uint32_t nPackets, DataRate dataRate);
+  void Setup (Ptr<Socket> socket,
+              Address address,
+              uint32_t packetSize,
+              uint32_t nPackets,
+              DataRate dataRate);
 
 private:
   virtual void StartApplication (void);
@@ -59,16 +64,16 @@ private:
   /// Send a packet.
   void SendPacket (void);
 
-  Ptr<Socket>     m_socket;       //!< The tranmission socket.
-  Address         m_peer;         //!< The destination address.
-  uint32_t        m_packetSize;   //!< The packet size.
-  uint32_t        m_nPackets;     //!< The number of pacts to send.
-  DataRate        m_dataRate;     //!< The datarate to use.
-  EventId         m_sendEvent;    //!< Send event.
-  bool            m_running;      //!< True if the application is running.
-  uint32_t        m_packetsSent;  //!< The number of pacts sent.
+  Ptr<Socket> m_socket;  //!< The tranmission socket.
+  Address m_peer;  //!< The destination address.
+  uint32_t m_packetSize;  //!< The packet size.
+  uint32_t m_nPackets;  //!< The number of pacts to send.
+  DataRate m_dataRate;  //!< The datarate to use.
+  EventId m_sendEvent;  //!< Send event.
+  bool m_running;  //!< True if the application is running.
+  uint32_t m_packetsSent;  //!< The number of pacts sent.
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TUTORIAL_APP_H */

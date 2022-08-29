@@ -23,12 +23,12 @@
 #define LTE_FR_NO_OP_ALGORITHM_H
 
 #include <ns3/lte-ffr-algorithm.h>
-#include <ns3/lte-ffr-sap.h>
 #include <ns3/lte-ffr-rrc-sap.h>
+#include <ns3/lte-ffr-sap.h>
 #include <ns3/lte-rrc-sap.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \brief FR algorithm implementation which simply does nothing.
@@ -75,13 +75,15 @@ protected:
   virtual void Reconfigure ();
 
   // FFR SAP PROVIDER IMPLEMENTATION
-  virtual std::vector <bool> DoGetAvailableDlRbg ();
+  virtual std::vector<bool> DoGetAvailableDlRbg ();
   virtual bool DoIsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector <bool> DoGetAvailableUlRbg ();
+  virtual std::vector<bool> DoGetAvailableUlRbg ();
   virtual bool DoIsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo ( std::map <uint16_t, std::vector <double> > ulCqiMap );
+  virtual void
+  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void
+  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
   virtual uint8_t DoGetTpc (uint16_t rnti);
   virtual uint16_t DoGetMinContinuousUlBandwidth ();
 
@@ -91,17 +93,15 @@ protected:
 
 private:
   // FFR SAP
-  LteFfrSapUser* m_ffrSapUser; ///< FFR SAP user
-  LteFfrSapProvider* m_ffrSapProvider; ///< FFR SAP provider
+  LteFfrSapUser* m_ffrSapUser;  ///< FFR SAP user
+  LteFfrSapProvider* m_ffrSapProvider;  ///< FFR SAP provider
 
   // FFR RRF SAP
-  LteFfrRrcSapUser* m_ffrRrcSapUser; ///< FFR RRC SAP user
-  LteFfrRrcSapProvider* m_ffrRrcSapProvider; ///< FFR RRC SAP provider
+  LteFfrRrcSapUser* m_ffrRrcSapUser;  ///< FFR RRC SAP user
+  LteFfrRrcSapProvider* m_ffrRrcSapProvider;  ///< FFR RRC SAP provider
 
-}; // end of class LteFrNoOpAlgorithm
+};  // end of class LteFrNoOpAlgorithm
 
-
-} // end of namespace ns3
-
+}  // end of namespace ns3
 
 #endif /* LTE_FFR_NO_OP_ALGORITHM_H */

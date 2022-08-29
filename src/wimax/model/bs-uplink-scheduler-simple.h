@@ -21,14 +21,17 @@
 #ifndef UPLINK_SCHEDULER_SIMPLE_H
 #define UPLINK_SCHEDULER_SIMPLE_H
 
-#include <stdint.h>
-#include "ul-mac-messages.h"
-#include "ns3/nstime.h"
-#include "wimax-phy.h"
 #include "bs-uplink-scheduler.h"
 #include "service-flow.h"
+#include "ul-mac-messages.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include "ns3/nstime.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 class BaseStationNetDevice;
 class SSRecord;
@@ -69,12 +72,13 @@ public:
    * \param [out] sendUcd UCD must be updated
    *
    */
-  void GetChannelDescriptorsToUpdate (bool& updateDcd, bool& updateUcd, bool& sendDcd, bool& sendUcd);
+  void
+  GetChannelDescriptorsToUpdate (bool& updateDcd, bool& updateUcd, bool& sendDcd, bool& sendUcd);
   uint32_t CalculateAllocationStartTime (void);
-  void AddUplinkAllocation (OfdmUlMapIe &ulMapIe,
-                            const uint32_t &allocationSize,
-                            uint32_t &symbolsToAllocation,
-                            uint32_t &availableSymbols);
+  void AddUplinkAllocation (OfdmUlMapIe& ulMapIe,
+                            const uint32_t& allocationSize,
+                            uint32_t& symbolsToAllocation,
+                            uint32_t& availableSymbols);
   void Schedule (void);
   /**
    * Service Unsolicited Grants function
@@ -85,12 +89,12 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void ServiceUnsolicitedGrants (const SSRecord *ssRecord,
+  void ServiceUnsolicitedGrants (const SSRecord* ssRecord,
                                  enum ServiceFlow::SchedulingType schedulingType,
-                                 OfdmUlMapIe &ulMapIe,
+                                 OfdmUlMapIe& ulMapIe,
                                  const WimaxPhy::ModulationType modulationType,
-                                 uint32_t &symbolsToAllocation,
-                                 uint32_t &availableSymbols);
+                                 uint32_t& symbolsToAllocation,
+                                 uint32_t& availableSymbols);
   /**
    * Service Bandwidth Requests function
    * \param ssRecord Subscriber station record
@@ -100,12 +104,12 @@ public:
    * \param symbolsToAllocation the symbols to allocation
    * \param availableSymbols the available symbols
    */
-  void ServiceBandwidthRequests (const SSRecord *ssRecord,
+  void ServiceBandwidthRequests (const SSRecord* ssRecord,
                                  enum ServiceFlow::SchedulingType schedulingType,
-                                 OfdmUlMapIe &ulMapIe,
+                                 OfdmUlMapIe& ulMapIe,
                                  const WimaxPhy::ModulationType modulationType,
-                                 uint32_t &symbolsToAllocation,
-                                 uint32_t &availableSymbols);
+                                 uint32_t& symbolsToAllocation,
+                                 uint32_t& availableSymbols);
   /**
    * Service bandwidth requests function
    * \param serviceFlow the service flow
@@ -116,31 +120,31 @@ public:
    * \param availableSymbols the available symbols
    * \returns true if successful
    */
-  bool ServiceBandwidthRequests (ServiceFlow *serviceFlow,
+  bool ServiceBandwidthRequests (ServiceFlow* serviceFlow,
                                  enum ServiceFlow::SchedulingType schedulingType,
-                                 OfdmUlMapIe &ulMapIe,
+                                 OfdmUlMapIe& ulMapIe,
                                  const WimaxPhy::ModulationType modulationType,
-                                 uint32_t &symbolsToAllocation,
-                                 uint32_t &availableSymbols);
+                                 uint32_t& symbolsToAllocation,
+                                 uint32_t& availableSymbols);
   /**
    * Allocate Initial Ranging Interval function
    *
    * \param symbolsToAllocation symbols to allocation for UpLink Subframe
    * \param availableSymbols available symbols for rtPS flows
    */
-  void AllocateInitialRangingInterval (uint32_t &symbolsToAllocation, uint32_t &availableSymbols);
+  void AllocateInitialRangingInterval (uint32_t& symbolsToAllocation, uint32_t& availableSymbols);
   /**
    * Setup service flow function
    * \param ssRecord Subscriber station record
    * \param serviceFlow the service flow
    */
-  void SetupServiceFlow (SSRecord *ssRecord, ServiceFlow *serviceFlow);
+  void SetupServiceFlow (SSRecord* ssRecord, ServiceFlow* serviceFlow);
 
   /**
    * Process bandwidth requet function
    * \param bwRequestHdr the bandwidth request header
    */
-  void ProcessBandwidthRequest (const BandwidthRequestHeader &bwRequestHdr);
+  void ProcessBandwidthRequest (const BandwidthRequestHeader& bwRequestHdr);
 
   /// Init once function
   void InitOnce (void);
@@ -149,13 +153,12 @@ public:
    * Set requested bandwidth function
    * \param sfr the service flow record
    */
-  void OnSetRequestedBandwidth (ServiceFlowRecord *sfr);
+  void OnSetRequestedBandwidth (ServiceFlowRecord* sfr);
 
 private:
-  std::list<OfdmUlMapIe> m_uplinkAllocations; ///< uplink allocations
-
+  std::list<OfdmUlMapIe> m_uplinkAllocations;  ///< uplink allocations
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UPLINK_SCHEDULER_SIMPLE_H */

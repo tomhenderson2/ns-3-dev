@@ -22,17 +22,19 @@
 #ifndef WIMAX_BS_NET_DEVICE_H
 #define WIMAX_BS_NET_DEVICE_H
 
-#include "wimax-net-device.h"
-#include "ns3/event-id.h"
-#include "wimax-connection.h"
-#include "ns3/nstime.h"
-#include "ns3/mac48-address.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/bs-service-flow-manager.h"
 #include "dl-mac-messages.h"
 #include "ipcs-classifier.h"
+#include "wimax-connection.h"
+#include "wimax-net-device.h"
 
-namespace ns3 {
+#include "ns3/bs-service-flow-manager.h"
+#include "ns3/event-id.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/mac48-address.h"
+#include "ns3/nstime.h"
+
+namespace ns3
+{
 
 class Node;
 class Packet;
@@ -262,7 +264,7 @@ public:
    * \param connection the connection to be used
    * \return true if successful
    */
-  bool Enqueue (Ptr<Packet> packet, const MacHeaderType &hdrType, Ptr<WimaxConnection> connection);
+  bool Enqueue (Ptr<Packet> packet, const MacHeaderType& hdrType, Ptr<WimaxConnection> connection);
   /**
    * \param cid connection ID
    * \returns a pointer to the connection
@@ -322,7 +324,10 @@ private:
    * \param protocolNumber protocol number
    * \returns true if successful
    */
-  bool DoSend (Ptr<Packet> packet, const Mac48Address& source, const Mac48Address& dest, uint16_t protocolNumber);
+  bool DoSend (Ptr<Packet> packet,
+               const Mac48Address& source,
+               const Mac48Address& dest,
+               uint16_t protocolNumber);
   /**
    * \brief Receive packet
    * \param packet to send
@@ -367,12 +372,12 @@ private:
    * \brief Send DL burst profiles
    * \param dcd burst profile
    */
-  void SetDlBurstProfiles (Dcd *dcd);
+  void SetDlBurstProfiles (Dcd* dcd);
   /**
    * \brief Send UL burst profiles
    * \param ucd burst profile
    */
-  void SetUlBurstProfiles (Ucd *ucd);
+  void SetUlBurstProfiles (Ucd* ucd);
 
   /**
    * \brief Mark uplink allocation start
@@ -402,63 +407,64 @@ private:
   void RangingOppStart (void);
 
   // parameters defined in Table 342
-  Time m_initialRangInterval; ///< in seconds
-  Time m_dcdInterval; ///< in seconds
-  Time m_ucdInterval; ///< in seconds
-  Time m_intervalT8; ///< in milliseconds, wait for DSA/DSC Acknowledge timeout
+  Time m_initialRangInterval;  ///< in seconds
+  Time m_dcdInterval;  ///< in seconds
+  Time m_ucdInterval;  ///< in seconds
+  Time m_intervalT8;  ///< in milliseconds, wait for DSA/DSC Acknowledge timeout
 
-  uint8_t m_maxRangCorrectionRetries; ///< maximum range correction retries
-  uint8_t m_maxInvitedRangRetries; ///< maximum invited range retries
-  uint8_t m_rangReqOppSize; ///< in symbols
-  uint8_t m_bwReqOppSize; ///< in symbols
+  uint8_t m_maxRangCorrectionRetries;  ///< maximum range correction retries
+  uint8_t m_maxInvitedRangRetries;  ///< maximum invited range retries
+  uint8_t m_rangReqOppSize;  ///< in symbols
+  uint8_t m_bwReqOppSize;  ///< in symbols
 
-  uint32_t m_nrDlSymbols; ///< number of DL symbols
-  uint32_t m_nrUlSymbols; ///< number of UL symbols
+  uint32_t m_nrDlSymbols;  ///< number of DL symbols
+  uint32_t m_nrUlSymbols;  ///< number of UL symbols
 
   // to keep track total number of a certain management messages sent by the BS
-  uint32_t m_nrDlMapSent; ///< number DL map sent
-  uint32_t m_nrUlMapSent; ///< number UL map sent
+  uint32_t m_nrDlMapSent;  ///< number DL map sent
+  uint32_t m_nrUlMapSent;  ///< number UL map sent
   // number of DCDs and UCDs sent even if same
-  uint32_t m_nrDcdSent; ///< number DCD sent
-  uint32_t m_nrUcdSent; ///< number UCD sent
+  uint32_t m_nrDcdSent;  ///< number DCD sent
+  uint32_t m_nrUcdSent;  ///< number UCD sent
 
-  uint32_t m_dcdConfigChangeCount; ///< DCD config change count
-  uint32_t m_ucdConfigChangeCount; ///< UCD config change count
+  uint32_t m_dcdConfigChangeCount;  ///< DCD config change count
+  uint32_t m_ucdConfigChangeCount;  ///< UCD config change count
 
-  uint32_t m_framesSinceLastDcd; ///< frames since last DCD
-  uint32_t m_framesSinceLastUcd; ///< frames since last UCD
+  uint32_t m_framesSinceLastDcd;  ///< frames since last DCD
+  uint32_t m_framesSinceLastUcd;  ///< frames since last UCD
 
   // uint32_t m_nrFrames; //temporarily defined in wimax-net-device, as static
-  uint32_t m_nrDlFrames; ///< number DL frames
-  uint32_t m_nrUlFrames; ///< number UL frames
+  uint32_t m_nrDlFrames;  ///< number DL frames
+  uint32_t m_nrUlFrames;  ///< number UL frames
 
   // to keep track if number of SSs have changed since the last frame
-  uint16_t m_nrSsRegistered; ///< number SS registered
+  uint16_t m_nrSsRegistered;  ///< number SS registered
 
-  uint16_t m_nrDlAllocations; ///< number DL allocations
-  uint16_t m_nrUlAllocations; ///< number UL allocations
+  uint16_t m_nrDlAllocations;  ///< number DL allocations
+  uint16_t m_nrUlAllocations;  ///< number UL allocations
 
-  Time m_dlSubframeStartTime; ///< DL subframe start time
-  Time m_ulSubframeStartTime; ///< UL subframe start time
+  Time m_dlSubframeStartTime;  ///< DL subframe start time
+  Time m_ulSubframeStartTime;  ///< UL subframe start time
 
-  uint8_t m_ulAllocationNumber; ///< to see UL burst number
-  uint8_t m_rangingOppNumber; ///< current ranging TO number
+  uint8_t m_ulAllocationNumber;  ///< to see UL burst number
+  uint8_t m_rangingOppNumber;  ///< current ranging TO number
 
-  CidFactory *m_cidFactory; ///< the CID factory
+  CidFactory* m_cidFactory;  ///< the CID factory
 
-  uint32_t m_allocationStartTime; ///< allocation start time
+  uint32_t m_allocationStartTime;  ///< allocation start time
 
-  Ptr<SSManager> m_ssManager; ///< the SS manager
-  Ptr<UplinkScheduler> m_uplinkScheduler; ///< the uplink scheduler
-  Ptr<BSScheduler> m_scheduler; ///< the base station scheduler
-  Ptr<BSLinkManager> m_linkManager; ///< the link manager
-  Ptr<IpcsClassifier> m_bsClassifier; ///< the base station classifier
-  Ptr<BsServiceFlowManager> m_serviceFlowManager; ///< the service flow manager
+  Ptr<SSManager> m_ssManager;  ///< the SS manager
+  Ptr<UplinkScheduler> m_uplinkScheduler;  ///< the uplink scheduler
+  Ptr<BSScheduler> m_scheduler;  ///< the base station scheduler
+  Ptr<BSLinkManager> m_linkManager;  ///< the link manager
+  Ptr<IpcsClassifier> m_bsClassifier;  ///< the base station classifier
+  Ptr<BsServiceFlowManager> m_serviceFlowManager;  ///< the service flow manager
   // same fields as in PHY, for quick access
-  Time m_psDuration; ///< ps duration
-  Time m_symbolDuration; ///< symbol duration
+  Time m_psDuration;  ///< ps duration
+  Time m_symbolDuration;  ///< symbol duration
 
-  TracedCallback<Ptr<const Packet>, Mac48Address, Cid> m_traceBSRx; ///< the base station receive trace callback
+  TracedCallback<Ptr<const Packet>, Mac48Address, Cid>
+      m_traceBSRx;  ///< the base station receive trace callback
 
   /**
    * The trace source fired when packets come into the "top" of the device
@@ -466,7 +472,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsTxTrace; ///< the base station transmit trace callback
+  TracedCallback<Ptr<const Packet>> m_bsTxTrace;  ///< the base station transmit trace callback
 
   /**
    * The trace source fired when packets coming into the "top" of the device
@@ -474,7 +480,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsTxDropTrace; ///< base station transmit drop trace callback
+  TracedCallback<Ptr<const Packet>> m_bsTxDropTrace;  ///< base station transmit drop trace callback
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -483,7 +489,8 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsPromiscRxTrace; ///< base station promiscious receive trace callback
+  TracedCallback<Ptr<const Packet>>
+      m_bsPromiscRxTrace;  ///< base station promiscious receive trace callback
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -492,7 +499,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsRxTrace; ///< base station receive trace callback
+  TracedCallback<Ptr<const Packet>> m_bsRxTrace;  ///< base station receive trace callback
 
   /**
    * The trace source fired when packets coming into the "top" of the device
@@ -500,9 +507,9 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_bsRxDropTrace; ///< base station receive drop trace callback
+  TracedCallback<Ptr<const Packet>> m_bsRxDropTrace;  ///< base station receive drop trace callback
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* WIMAX_BS_NET_DEVICE_H */

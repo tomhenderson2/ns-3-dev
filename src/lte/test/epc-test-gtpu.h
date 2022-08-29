@@ -22,18 +22,14 @@
 #define EPC_TEST_GTPU_H
 
 #include "ns3/epc-gtpu-header.h"
-
 #include "ns3/test.h"
 
-
 using namespace ns3;
-
 
 /**
  * \ingroup lte
  * \defgroup lte-test lte module tests
  */
-
 
 /**
  * \ingroup lte-test
@@ -59,6 +55,5 @@ public:
 private:
   virtual void DoRun (void);
 };
-
 
 #endif /* EPC_TEST_GTPU_H */

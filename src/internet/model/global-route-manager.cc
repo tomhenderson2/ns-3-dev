@@ -18,13 +18,16 @@
  * Author: Tom Henderson (tomhend@u.washington.edu)
  */
 
+#include "global-route-manager.h"
+
+#include "global-route-manager-impl.h"
+
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/simulation-singleton.h"
-#include "global-route-manager.h"
-#include "global-route-manager-impl.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("GlobalRouteManager");
 
@@ -38,24 +41,21 @@ void
 GlobalRouteManager::DeleteGlobalRoutes ()
 {
   NS_LOG_FUNCTION_NOARGS ();
-  SimulationSingleton<GlobalRouteManagerImpl>::Get ()->
-  DeleteGlobalRoutes ();
+  SimulationSingleton<GlobalRouteManagerImpl>::Get ()->DeleteGlobalRoutes ();
 }
 
 void
 GlobalRouteManager::BuildGlobalRoutingDatabase (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  SimulationSingleton<GlobalRouteManagerImpl>::Get ()->
-  BuildGlobalRoutingDatabase ();
+  SimulationSingleton<GlobalRouteManagerImpl>::Get ()->BuildGlobalRoutingDatabase ();
 }
 
 void
 GlobalRouteManager::InitializeRoutes (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  SimulationSingleton<GlobalRouteManagerImpl>::Get ()->
-  InitializeRoutes ();
+  SimulationSingleton<GlobalRouteManagerImpl>::Get ()->InitializeRoutes ();
 }
 
 uint32_t
@@ -66,5 +66,4 @@ GlobalRouteManager::AllocateRouterId (void)
   return routerId++;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

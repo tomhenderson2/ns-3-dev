@@ -22,11 +22,13 @@
 #define WIFI_ACK_MANAGER_H
 
 #include "wifi-acknowledgment.h"
-#include <memory>
+
 #include "ns3/object.h"
 
+#include <memory>
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiTxParameters;
 class WifiMacQueueItem;
@@ -69,7 +71,8 @@ public:
    * \param item the MPDU
    * \param acknowledgment the WifiAcknowledgment object storing the QoS Ack policy to set
    */
-  static void SetQosAckPolicy (Ptr<WifiMacQueueItem> item, const WifiAcknowledgment* acknowledgment);
+  static void SetQosAckPolicy (Ptr<WifiMacQueueItem> item,
+                               const WifiAcknowledgment* acknowledgment);
 
   /**
    * Set the QoS Ack policy for the given PSDU, which must include at least a QoS data frame.
@@ -90,7 +93,8 @@ public:
    *         acknowledgment method otherwise
    */
   virtual std::unique_ptr<WifiAcknowledgment> TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
-                                                          const WifiTxParameters& txParams) = 0;
+                                                          const WifiTxParameters& txParams)
+      = 0;
 
   /**
    * Determine the acknowledgment method to use if the given MSDU is aggregated to the current
@@ -103,17 +107,16 @@ public:
    *         acknowledgment method otherwise
    */
   virtual std::unique_ptr<WifiAcknowledgment> TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu,
-                                                                const WifiTxParameters& txParams) = 0;
+                                                                const WifiTxParameters& txParams)
+      = 0;
 
 protected:
   void DoDispose (void) override;
 
-  Ptr<WifiMac> m_mac; //!< MAC which is using this Acknowledgment Manager
-  uint8_t m_linkId;   //!< ID of the link this Acknowledgment Manager is operating on
+  Ptr<WifiMac> m_mac;  //!< MAC which is using this Acknowledgment Manager
+  uint8_t m_linkId;  //!< ID of the link this Acknowledgment Manager is operating on
 };
 
-
-
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* WIFI_ACK_MANAGER_H */

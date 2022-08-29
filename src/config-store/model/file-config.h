@@ -23,7 +23,8 @@
 
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup configstore
@@ -58,7 +59,7 @@ public:
   virtual void Attributes (void) = 0;
 
 protected:
-  bool m_saveDeprecated; ///< save deprecated attributes
+  bool m_saveDeprecated;  ///< save deprecated attributes
 };
 
 /**
@@ -76,6 +77,6 @@ public:
   virtual void Attributes (void);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* FILE_CONFIG_H */

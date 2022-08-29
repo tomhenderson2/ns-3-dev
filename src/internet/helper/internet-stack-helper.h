@@ -21,16 +21,18 @@
 #ifndef INTERNET_STACK_HELPER_H
 #define INTERNET_STACK_HELPER_H
 
-#include "ns3/node-container.h"
-#include "ns3/net-device-container.h"
-#include "ns3/packet.h"
-#include "ns3/ptr.h"
-#include "ns3/object-factory.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/ipv6-l3-protocol.h"
 #include "internet-trace-helper.h"
 
-namespace ns3 {
+#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv6-l3-protocol.h"
+#include "ns3/net-device-container.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+
+namespace ns3
+{
 
 class Node;
 class Ipv4RoutingHelper;
@@ -39,7 +41,8 @@ class Ipv6RoutingHelper;
 /**
  * \defgroup internet Internet
  *
- * This section documents the API of the ns-3 internet module. For a generic functional description, please refer to the ns-3 manual.
+ * This section documents the API of the ns-3 internet module. For a generic functional description,
+ * please refer to the ns-3 manual.
  */
 
 /**
@@ -109,14 +112,14 @@ public:
    * \brief Copy constructor
    * \param o Object to copy from.
    */
-  InternetStackHelper (const InternetStackHelper &o);
+  InternetStackHelper (const InternetStackHelper& o);
 
   /**
    * \brief Copy constructor
    * \param o Object to copy from.
    * \returns A copy of the InternetStackHelper.
    */
-  InternetStackHelper &operator = (const InternetStackHelper &o);
+  InternetStackHelper& operator= (const InternetStackHelper& o);
 
   /**
    * Return helper internal state to that of a newly constructed one
@@ -132,13 +135,13 @@ public:
    * object is then associated to a single ns3::Ipv4 object through its
    * ns3::Ipv4::SetRoutingProtocol.
    */
-  void SetRoutingHelper (const Ipv4RoutingHelper &routing);
+  void SetRoutingHelper (const Ipv4RoutingHelper& routing);
 
   /**
    * \brief Set IPv6 routing helper.
    * \param routing IPv6 routing helper
    */
-  void SetRoutingHelper (const Ipv6RoutingHelper &routing);
+  void SetRoutingHelper (const Ipv6RoutingHelper& routing);
 
   /**
    * Aggregate implementations of the ns3::Ipv4, ns3::Ipv6, ns3::Udp, and ns3::Tcp classes
@@ -212,16 +215,16 @@ public:
   void SetIpv6NsRsJitter (bool enable);
 
   /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.  The Install() method should have previously been
-  * called by the user.
-  *
-  * \param stream first stream index to use
-  * \param c NodeContainer of the set of nodes for which the internet models
-  *          should be modified to use a fixed stream
-  * \return the number of stream indices assigned by this helper
-  */
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.  The Install() method should have previously been
+   * called by the user.
+   *
+   * \param stream first stream index to use
+   * \param c NodeContainer of the set of nodes for which the internet models
+   *          should be modified to use a fixed stream
+   * \return the number of stream indices assigned by this helper
+   */
   int64_t AssignStreams (NodeContainer c, int64_t stream);
 
 private:
@@ -296,12 +299,12 @@ private:
   /**
    * \brief IPv4 routing helper.
    */
-  const Ipv4RoutingHelper *m_routing;
+  const Ipv4RoutingHelper* m_routing;
 
   /**
    * \brief IPv6 routing helper.
    */
-  const Ipv6RoutingHelper *m_routingv6;
+  const Ipv6RoutingHelper* m_routingv6;
 
   /**
    * \brief create an object from its TypeId and aggregates it to the node
@@ -359,6 +362,6 @@ private:
   bool m_ipv6NsRsJitterEnabled;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* INTERNET_STACK_HELPER_H */

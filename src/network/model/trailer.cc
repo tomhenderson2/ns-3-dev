@@ -19,9 +19,11 @@
  */
 
 #include "trailer.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Trailer");
 
@@ -35,10 +37,7 @@ Trailer::~Trailer ()
 TypeId
 Trailer::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Trailer")
-    .SetParent<Chunk> ()
-    .SetGroupName ("Network")
-  ;
+  static TypeId tid = TypeId ("ns3::Trailer").SetParent<Chunk> ().SetGroupName ("Network");
   return tid;
 }
 
@@ -50,10 +49,11 @@ Trailer::Deserialize (Buffer::Iterator start, Buffer::Iterator end)
   return Deserialize (end);
 }
 
-std::ostream & operator << (std::ostream &os, const Trailer &trailer)
+std::ostream&
+operator<< (std::ostream& os, const Trailer& trailer)
 {
   trailer.Print (os);
   return os;
 }
 
-} // namespace ns3
+}  // namespace ns3

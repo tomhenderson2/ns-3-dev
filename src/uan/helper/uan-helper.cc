@@ -24,24 +24,26 @@
  */
 
 #include "uan-helper.h"
-#include "ns3/uan-net-device.h"
-#include "ns3/uan-mac.h"
-#include "ns3/uan-phy.h"
-#include "ns3/uan-channel.h"
-#include "ns3/uan-prop-model.h"
-#include "ns3/uan-prop-model-ideal.h"
-#include "ns3/uan-transducer.h"
-#include "ns3/mobility-model.h"
-#include "ns3/log.h"
-#include "ns3/uan-tx-mode.h"
+
 #include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
 #include "ns3/simulator.h"
+#include "ns3/uan-channel.h"
+#include "ns3/uan-mac.h"
+#include "ns3/uan-net-device.h"
 #include "ns3/uan-noise-model-default.h"
+#include "ns3/uan-phy.h"
+#include "ns3/uan-prop-model-ideal.h"
+#include "ns3/uan-prop-model.h"
+#include "ns3/uan-transducer.h"
+#include "ns3/uan-tx-mode.h"
 
 #include <sstream>
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("UanHelper");
 
@@ -54,9 +56,12 @@ NS_LOG_COMPONENT_DEFINE ("UanHelper");
  * \param txPowerDb The transmission power.
  * \param mode The transmission mode.
  */
-static void AsciiPhyTxEvent (std::ostream *os, std::string context,
-                             Ptr<const Packet> packet,
-                             [[maybe_unused]] double txPowerDb, UanTxMode mode)
+static void
+AsciiPhyTxEvent (std::ostream* os,
+                 std::string context,
+                 Ptr<const Packet> packet,
+                 [[maybe_unused]] double txPowerDb,
+                 UanTxMode mode)
 {
   *os << "+ " << Simulator::Now ().GetSeconds () << " " << context << " " << *packet << std::endl;
 }
@@ -70,9 +75,12 @@ static void AsciiPhyTxEvent (std::ostream *os, std::string context,
  * \param snr The received signal to noise ratio.
  * \param mode The channel transmission mode.
  */
-static void AsciiPhyRxOkEvent (std::ostream *os, std::string context,
-                               Ptr<const Packet> packet,
-                               [[maybe_unused]] double snr, UanTxMode mode)
+static void
+AsciiPhyRxOkEvent (std::ostream* os,
+                   std::string context,
+                   Ptr<const Packet> packet,
+                   [[maybe_unused]] double snr,
+                   UanTxMode mode)
 {
   *os << "r " << Simulator::Now ().GetSeconds () << " " << context << " " << *packet << std::endl;
 }
@@ -82,23 +90,30 @@ UanHelper::UanHelper ()
   m_mac.SetTypeId ("ns3::UanMacAloha");
   m_phy.SetTypeId ("ns3::UanPhyGen");
   m_transducer.SetTypeId ("ns3::UanTransducerHd");
-
 }
 
 UanHelper::~UanHelper ()
-{}
-
+{
+}
 
 void
 UanHelper::SetMac (std::string macType,
-                   std::string n0, const AttributeValue &v0,
-                   std::string n1, const AttributeValue &v1,
-                   std::string n2, const AttributeValue &v2,
-                   std::string n3, const AttributeValue &v3,
-                   std::string n4, const AttributeValue &v4,
-                   std::string n5, const AttributeValue &v5,
-                   std::string n6, const AttributeValue &v6,
-                   std::string n7, const AttributeValue &v7)
+                   std::string n0,
+                   const AttributeValue& v0,
+                   std::string n1,
+                   const AttributeValue& v1,
+                   std::string n2,
+                   const AttributeValue& v2,
+                   std::string n3,
+                   const AttributeValue& v3,
+                   std::string n4,
+                   const AttributeValue& v4,
+                   std::string n5,
+                   const AttributeValue& v5,
+                   std::string n6,
+                   const AttributeValue& v6,
+                   std::string n7,
+                   const AttributeValue& v7)
 {
   m_mac = ObjectFactory ();
   m_mac.SetTypeId (macType);
@@ -114,14 +129,22 @@ UanHelper::SetMac (std::string macType,
 
 void
 UanHelper::SetPhy (std::string phyType,
-                   std::string n0, const AttributeValue &v0,
-                   std::string n1, const AttributeValue &v1,
-                   std::string n2, const AttributeValue &v2,
-                   std::string n3, const AttributeValue &v3,
-                   std::string n4, const AttributeValue &v4,
-                   std::string n5, const AttributeValue &v5,
-                   std::string n6, const AttributeValue &v6,
-                   std::string n7, const AttributeValue &v7)
+                   std::string n0,
+                   const AttributeValue& v0,
+                   std::string n1,
+                   const AttributeValue& v1,
+                   std::string n2,
+                   const AttributeValue& v2,
+                   std::string n3,
+                   const AttributeValue& v3,
+                   std::string n4,
+                   const AttributeValue& v4,
+                   std::string n5,
+                   const AttributeValue& v5,
+                   std::string n6,
+                   const AttributeValue& v6,
+                   std::string n7,
+                   const AttributeValue& v7)
 {
   m_phy = ObjectFactory ();
   m_phy.SetTypeId (phyType);
@@ -133,19 +156,26 @@ UanHelper::SetPhy (std::string phyType,
   m_phy.Set (n5, v5);
   m_phy.Set (n6, v6);
   m_phy.Set (n7, v7);
-
 }
 
 void
 UanHelper::SetTransducer (std::string type,
-                          std::string n0, const AttributeValue &v0,
-                          std::string n1, const AttributeValue &v1,
-                          std::string n2, const AttributeValue &v2,
-                          std::string n3, const AttributeValue &v3,
-                          std::string n4, const AttributeValue &v4,
-                          std::string n5, const AttributeValue &v5,
-                          std::string n6, const AttributeValue &v6,
-                          std::string n7, const AttributeValue &v7)
+                          std::string n0,
+                          const AttributeValue& v0,
+                          std::string n1,
+                          const AttributeValue& v1,
+                          std::string n2,
+                          const AttributeValue& v2,
+                          std::string n3,
+                          const AttributeValue& v3,
+                          std::string n4,
+                          const AttributeValue& v4,
+                          std::string n5,
+                          const AttributeValue& v5,
+                          std::string n6,
+                          const AttributeValue& v6,
+                          std::string n7,
+                          const AttributeValue& v7)
 {
   m_transducer = ObjectFactory ();
   m_transducer.SetTypeId (type);
@@ -157,11 +187,10 @@ UanHelper::SetTransducer (std::string type,
   m_transducer.Set (n5, v5);
   m_transducer.Set (n6, v6);
   m_transducer.Set (n7, v7);
-
 }
 
 void
-UanHelper::EnableAscii (std::ostream &os, uint32_t nodeid, uint32_t deviceid)
+UanHelper::EnableAscii (std::ostream& os, uint32_t nodeid, uint32_t deviceid)
 {
   Packet::EnablePrinting ();
   std::ostringstream oss;
@@ -176,7 +205,7 @@ UanHelper::EnableAscii (std::ostream &os, uint32_t nodeid, uint32_t deviceid)
 }
 
 void
-UanHelper::EnableAscii (std::ostream &os, NetDeviceContainer d)
+UanHelper::EnableAscii (std::ostream& os, NetDeviceContainer d)
 {
   for (NetDeviceContainer::Iterator i = d.Begin (); i != d.End (); ++i)
     {
@@ -186,7 +215,7 @@ UanHelper::EnableAscii (std::ostream &os, NetDeviceContainer d)
 }
 
 void
-UanHelper::EnableAscii (std::ostream &os, NodeContainer n)
+UanHelper::EnableAscii (std::ostream& os, NodeContainer n)
 {
   NetDeviceContainer devs;
   for (NodeContainer::Iterator i = n.Begin (); i != n.End (); ++i)
@@ -201,7 +230,7 @@ UanHelper::EnableAscii (std::ostream &os, NodeContainer n)
 }
 
 void
-UanHelper::EnableAsciiAll (std::ostream &os)
+UanHelper::EnableAsciiAll (std::ostream& os)
 {
   EnableAscii (os, NodeContainer::GetGlobal ());
 }
@@ -271,4 +300,4 @@ UanHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
   return (currentStream - stream);
 }
 
-} // end namespace ns3
+}  // end namespace ns3

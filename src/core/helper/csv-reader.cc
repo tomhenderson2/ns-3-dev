@@ -26,9 +26,9 @@
 #include <cctype>
 #include <fstream>
 #include <iterator>
+#include <limits>
 #include <sstream>
 #include <vector>
-#include <limits>
 
 /**
  * \file
@@ -40,7 +40,8 @@
 
 NS_LOG_COMPONENT_DEFINE ("CsvReader");
 
-namespace {
+namespace
+{
 
 /**
  * Convert a string into another type.
@@ -54,8 +55,9 @@ namespace {
  *
  * \return \c true if deserialization was successful, \c false otherwise.
  */
-template<typename T>
-bool GenericTransform (std::string input, T& output)
+template <typename T>
+bool
+GenericTransform (std::string input, T& output)
 {
   NS_LOG_FUNCTION (input);
 
@@ -66,30 +68,32 @@ bool GenericTransform (std::string input, T& output)
   return static_cast<bool> (stream);
 }
 
-}   // unnamed namespace
+}  // unnamed namespace
 
-namespace ns3 {
+namespace ns3
+{
 
 CsvReader::CsvReader (const std::string& filepath, char delimiter /* =',' */)
-  : m_delimiter (delimiter),
-    m_rowsRead (0),
-    m_fileStream (filepath),
-    m_stream (&m_fileStream)
+    : m_delimiter (delimiter),
+      m_rowsRead (0),
+      m_fileStream (filepath),
+      m_stream (&m_fileStream)
 {
   NS_LOG_FUNCTION (this << filepath);
 }
 
 CsvReader::CsvReader (std::istream& stream, char delimiter /* =',' */)
-  : m_delimiter (delimiter),
-    m_rowsRead (0),
-    m_fileStream (),
-    m_stream (&stream)
+    : m_delimiter (delimiter),
+      m_rowsRead (0),
+      m_fileStream (),
+      m_stream (&stream)
 {
   NS_LOG_FUNCTION (this);
 }
 
 CsvReader::~CsvReader ()
-{}
+{
+}
 
 std::size_t
 CsvReader::ColumnCount () const
@@ -122,7 +126,7 @@ CsvReader::FetchNextRow ()
 
   std::string line;
 
-  if ( m_stream->eof () )
+  if (m_stream->eof ())
     {
       NS_LOG_LOGIC ("Reached end of stream");
       return false;
@@ -132,7 +136,7 @@ CsvReader::FetchNextRow ()
 
   std::getline (*m_stream, line);
 
-  if ( m_stream->fail () )
+  if (m_stream->fail ())
     {
       NS_LOG_ERROR ("Reading line " << m_rowsRead + 1 << " failed");
 
@@ -181,16 +185,14 @@ CsvReader::GetValueAs (std::string input, signed char& value) const
   tempStream >> tempOutput;
 
   if (tempOutput >= std::numeric_limits<byte_type>::min ()
-      || tempOutput <= std::numeric_limits<byte_type>::max () )
+      || tempOutput <= std::numeric_limits<byte_type>::max ())
     {
       value = static_cast<byte_type> (tempOutput);
     }
 
   bool success = static_cast<bool> (tempStream);
 
-  NS_LOG_DEBUG ("Input='" << input
-                          << "', output=" << tempOutput
-                          << ", result=" << success);
+  NS_LOG_DEBUG ("Input='" << input << "', output=" << tempOutput << ", result=" << success);
 
   return success;
 }
@@ -252,16 +254,14 @@ CsvReader::GetValueAs (std::string input, unsigned char& value) const
   tempStream >> tempOutput;
 
   if (tempOutput >= std::numeric_limits<byte_type>::min ()
-      || tempOutput <= std::numeric_limits<byte_type>::max () )
+      || tempOutput <= std::numeric_limits<byte_type>::max ())
     {
       value = static_cast<byte_type> (tempOutput);
     }
 
   bool success = static_cast<bool> (tempStream);
 
-  NS_LOG_DEBUG ("Input='" << input
-                          << "', output=" << tempOutput
-                          << ", result=" << success);
+  NS_LOG_DEBUG ("Input='" << input << "', output=" << tempOutput << ", result=" << success);
 
   return success;
 }
@@ -317,7 +317,7 @@ CsvReader::ParseLine (const std::string& line)
   auto start_col = line.begin ();
   auto end_col = line.end ();
 
-  while ( start_col != line.end () )
+  while (start_col != line.end ())
     {
       std::tie (value, end_col) = ParseColumn (start_col, line.end ());
 
@@ -325,7 +325,7 @@ CsvReader::ParseLine (const std::string& line)
 
       m_columns.push_back (std::move (value));
 
-      if ( end_col != line.end () )
+      if (end_col != line.end ())
         {
           ++end_col;
         }
@@ -369,28 +369,30 @@ CsvReader::ParseColumn (std::string::const_iterator begin, std::string::const_it
 
       NS_LOG_DEBUG ("Next character: '" << c << "'");
 
-      //handle common cases here to avoid duplicating logic
+      // handle common cases here to avoid duplicating logic
       if (state != State::QUOTED_STRING)
         {
           if (IsDelimiter (c))
             {
               NS_LOG_DEBUG ("Found field delimiter, switching to END state");
 
-              if ( state == State::UNQUOTED_STRING )
+              if (state == State::UNQUOTED_STRING)
                 {
-                  NS_LOG_DEBUG ("Removing trailing whitespace from unquoted field: '" << buffer << "'");
+                  NS_LOG_DEBUG ("Removing trailing whitespace from unquoted field: '" << buffer
+                                                                                      << "'");
                   auto len = buffer.size ();
 
-                  //remove trailing whitespace from the field
-                  while ( !buffer.empty ()
-                          && std::isspace (static_cast<unsigned char> (buffer.back ())) )
+                  // remove trailing whitespace from the field
+                  while (!buffer.empty ()
+                         && std::isspace (static_cast<unsigned char> (buffer.back ())))
                     {
                       buffer.pop_back ();
                     }
 
                   auto finalLen = buffer.size ();
 
-                  NS_LOG_DEBUG ("Removed " << (len - finalLen) << " trailing whitespace characters");
+                  NS_LOG_DEBUG ("Removed " << (len - finalLen)
+                                           << " trailing whitespace characters");
                 }
 
               state = State::END;
@@ -401,8 +403,8 @@ CsvReader::ParseColumn (std::string::const_iterator begin, std::string::const_it
             {
               NS_LOG_DEBUG ("Found start of comment, switching to END state");
 
-              //comments consume the rest of the line, set iter to end
-              //to reflect that fact.
+              // comments consume the rest of the line, set iter to end
+              // to reflect that fact.
               iter = end;
               state = State::END;
 
@@ -412,61 +414,62 @@ CsvReader::ParseColumn (std::string::const_iterator begin, std::string::const_it
 
       switch (state)
         {
-          case State::BEGIN:
-            {
-              if (c == '"')
-                {
-                  NS_LOG_DEBUG ("Switching state: BEGIN -> QUOTED_STRING");
+        case State::BEGIN:
+          {
+            if (c == '"')
+              {
+                NS_LOG_DEBUG ("Switching state: BEGIN -> QUOTED_STRING");
 
-                  state = State::QUOTED_STRING;
-                }
-              else if (!std::isspace (c))
-                {
-                  NS_LOG_DEBUG ("Switching state: BEGIN -> UNQUOTED_STRING");
+                state = State::QUOTED_STRING;
+              }
+            else if (!std::isspace (c))
+              {
+                NS_LOG_DEBUG ("Switching state: BEGIN -> UNQUOTED_STRING");
 
-                  state = State::UNQUOTED_STRING;
-                  buffer.push_back (c);
-                }
+                state = State::UNQUOTED_STRING;
+                buffer.push_back (c);
+              }
+          }
+          break;
+        case State::QUOTED_STRING:
+          {
+            if (c == '"')
+              {
+                NS_LOG_DEBUG ("Switching state: QUOTED_STRING -> END_QUOTE");
+                state = State::END_QUOTE;
+              }
+            else
+              {
+                buffer.push_back (c);
+              }
+          }
+          break;
+        case State::END_QUOTE:
+          {
+            if (c == '"')
+              {
+                NS_LOG_DEBUG ("Switching state: END_QUOTE -> QUOTED_STRING");
 
-            } break;
-          case State::QUOTED_STRING:
-            {
-              if (c == '"')
-                {
-                  NS_LOG_DEBUG ("Switching state: QUOTED_STRING -> END_QUOTE");
-                  state = State::END_QUOTE;
-                }
-              else
-                {
-                  buffer.push_back (c);
-                }
-
-            } break;
-          case State::END_QUOTE:
-            {
-              if (c == '"')
-                {
-                  NS_LOG_DEBUG ("Switching state: END_QUOTE -> QUOTED_STRING" );
-
-                  //an escape quote instead of an end quote
-                  state = State::QUOTED_STRING;
-                  buffer.push_back (c);
-                }
-              else
-                {
-                  NS_LOG_DEBUG ("Switching state: END_QUOTE -> FIND_DELIMITER" );
-                  state = State::FIND_DELIMITER;
-                }
-
-            } break;
-          case State::UNQUOTED_STRING:
-            {
-              buffer.push_back (c);
-            } break;
-          case State::FIND_DELIMITER:
-            break;
-          case State::END:
-            break;
+                // an escape quote instead of an end quote
+                state = State::QUOTED_STRING;
+                buffer.push_back (c);
+              }
+            else
+              {
+                NS_LOG_DEBUG ("Switching state: END_QUOTE -> FIND_DELIMITER");
+                state = State::FIND_DELIMITER;
+              }
+          }
+          break;
+        case State::UNQUOTED_STRING:
+          {
+            buffer.push_back (c);
+          }
+          break;
+        case State::FIND_DELIMITER:
+          break;
+        case State::END:
+          break;
         }
 
       ++iter;
@@ -477,5 +480,4 @@ CsvReader::ParseColumn (std::string::const_iterator begin, std::string::const_it
   return std::make_tuple (buffer, iter);
 }
 
-}   // namespace ns3
-
+}  // namespace ns3

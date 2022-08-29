@@ -19,64 +19,67 @@
  *          Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include <iomanip>
-#include <cmath>
-#include "ns3/log.h"
 #include "radiotap-header.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+
+#include <cmath>
+#include <iomanip>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RadiotapHeader");
 
 NS_OBJECT_ENSURE_REGISTERED (RadiotapHeader);
 
 RadiotapHeader::RadiotapHeader ()
-  : m_length (8),
-    m_present (0),
-    m_tsft (0),
-    m_flags (FRAME_FLAG_NONE),
-    m_rate (0),
-    m_channelFreq (0),
-    m_channelFlags (CHANNEL_FLAG_NONE),
-    m_antennaSignal (0),
-    m_antennaNoise (0),
-    m_ampduStatusRef (0),
-    m_ampduStatusFlags (0),
-    m_ampduStatusCRC (0),
-    m_vhtPad (0),
-    m_vhtKnown (0),
-    m_vhtFlags (0),
-    m_vhtBandwidth (0),
-    m_vhtCoding (0),
-    m_vhtGroupId (0),
-    m_vhtPartialAid (0),
-    m_hePad (0),
-    m_heData1 (0),
-    m_heData2 (0),
-    m_heData3 (0),
-    m_heData4 (0),
-    m_heData5 (0),
-    m_heData6 (0),
-    m_heMuPad (0),
-    m_heMuFlags1 (0),
-    m_heMuFlags2 (0),
-    m_heMuOtherUserPad (0),
-    m_heMuPerUser1 (0),
-    m_heMuPerUser2 (0),
-    m_heMuPerUserPosition (0),
-    m_heMuPerUserKnown (0)
+    : m_length (8),
+      m_present (0),
+      m_tsft (0),
+      m_flags (FRAME_FLAG_NONE),
+      m_rate (0),
+      m_channelFreq (0),
+      m_channelFlags (CHANNEL_FLAG_NONE),
+      m_antennaSignal (0),
+      m_antennaNoise (0),
+      m_ampduStatusRef (0),
+      m_ampduStatusFlags (0),
+      m_ampduStatusCRC (0),
+      m_vhtPad (0),
+      m_vhtKnown (0),
+      m_vhtFlags (0),
+      m_vhtBandwidth (0),
+      m_vhtCoding (0),
+      m_vhtGroupId (0),
+      m_vhtPartialAid (0),
+      m_hePad (0),
+      m_heData1 (0),
+      m_heData2 (0),
+      m_heData3 (0),
+      m_heData4 (0),
+      m_heData5 (0),
+      m_heData6 (0),
+      m_heMuPad (0),
+      m_heMuFlags1 (0),
+      m_heMuFlags2 (0),
+      m_heMuOtherUserPad (0),
+      m_heMuPerUser1 (0),
+      m_heMuPerUser2 (0),
+      m_heMuPerUserPosition (0),
+      m_heMuPerUserKnown (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
-TypeId RadiotapHeader::GetTypeId (void)
+TypeId
+RadiotapHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RadiotapHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Network")
+                          .SetParent<Header> ()
+                          .SetGroupName ("Network")
 
-    .AddConstructor<RadiotapHeader> ()
-  ;
+                          .AddConstructor<RadiotapHeader> ();
   return tid;
 }
 
@@ -98,17 +101,17 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
 
-  start.WriteU8 (0); // major version of radiotap header
-  start.WriteU8 (0); // pad field
-  start.WriteU16 (m_length); // entire length of radiotap data + header
-  start.WriteU32 (m_present); // bits describing which fields follow header
+  start.WriteU8 (0);  // major version of radiotap header
+  start.WriteU8 (0);  // pad field
+  start.WriteU16 (m_length);  // entire length of radiotap data + header
+  start.WriteU32 (m_present);  // bits describing which fields follow header
 
   //
   // Time Synchronization Function Timer (when the first bit of the MPDU
   // arrived at the MAC)
   // Reference: https://www.radiotap.org/fields/TSFT.html
   //
-  if (m_present & RADIOTAP_TSFT) // bit 0
+  if (m_present & RADIOTAP_TSFT)  // bit 0
     {
       start.WriteU64 (m_tsft);
     }
@@ -117,7 +120,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // Properties of transmitted and received frames.
   // Reference: https://www.radiotap.org/fields/Flags.html
   //
-  if (m_present & RADIOTAP_FLAGS) // bit 1
+  if (m_present & RADIOTAP_FLAGS)  // bit 1
     {
       start.WriteU8 (m_flags);
     }
@@ -126,7 +129,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // TX/RX data rate in units of 500 kbps
   // Reference: https://www.radiotap.org/fields/Rate.html
   //
-  if (m_present & RADIOTAP_RATE) // bit 2
+  if (m_present & RADIOTAP_RATE)  // bit 2
     {
       start.WriteU8 (m_rate);
     }
@@ -135,7 +138,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // Tx/Rx frequency in MHz, followed by flags.
   // Reference: https://www.radiotap.org/fields/Channel.html
   //
-  if (m_present & RADIOTAP_CHANNEL) // bit 3
+  if (m_present & RADIOTAP_CHANNEL)  // bit 3
     {
       start.WriteU8 (0, m_channelPad);
       start.WriteU16 (m_channelFreq);
@@ -147,9 +150,9 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // still need to account for it.
   // Reference: https://www.radiotap.org/fields/FHSS.html
   //
-  if (m_present & RADIOTAP_FHSS) // bit 4
+  if (m_present & RADIOTAP_FHSS)  // bit 4
     {
-      start.WriteU8 (0); //not yet implemented
+      start.WriteU8 (0);  // not yet implemented
     }
 
   //
@@ -157,7 +160,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // reference.
   // Reference: https://www.radiotap.org/fields/Antenna%20signal.html
   //
-  if (m_present & RADIOTAP_DBM_ANTSIGNAL) // bit 5
+  if (m_present & RADIOTAP_DBM_ANTSIGNAL)  // bit 5
     {
       start.WriteU8 (m_antennaSignal);
     }
@@ -167,7 +170,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // reference.
   // Reference: https://www.radiotap.org/fields/Antenna%20noise.html
   //
-  if (m_present & RADIOTAP_DBM_ANTNOISE) // bit 6
+  if (m_present & RADIOTAP_DBM_ANTNOISE)  // bit 6
     {
       start.WriteU8 (m_antennaNoise);
     }
@@ -176,9 +179,9 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // Quality of Barker code lock.
   // Reference: https://www.radiotap.org/fields/Lock%20quality.html
   //
-  if (m_present & RADIOTAP_LOCK_QUALITY) // bit 7
+  if (m_present & RADIOTAP_LOCK_QUALITY)  // bit 7
     {
-      start.WriteU16 (0); //not yet implemented
+      start.WriteU16 (0);  // not yet implemented
     }
 
   //
@@ -186,9 +189,9 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // set at factory calibration (0 is max power).
   // Reference: https://www.radiotap.org/fields/TX%20attenuation.html
   //
-  if (m_present & RADIOTAP_TX_ATTENUATION) // bit 8
+  if (m_present & RADIOTAP_TX_ATTENUATION)  // bit 8
     {
-      start.WriteU16 (0); //not yet implemented
+      start.WriteU16 (0);  // not yet implemented
     }
 
   //
@@ -196,9 +199,9 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // set at factory calibration (0 is max power).
   // Reference: https://www.radiotap.org/fields/dB%20TX%20attenuation.html
   //
-  if (m_present & RADIOTAP_DB_TX_ATTENUATION) // bit 9
+  if (m_present & RADIOTAP_DB_TX_ATTENUATION)  // bit 9
     {
-      start.WriteU16 (0); //not yet implemented
+      start.WriteU16 (0);  // not yet implemented
     }
 
   //
@@ -206,9 +209,9 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // This is the absolute power level measured at the antenna port.
   // Reference: https://www.radiotap.org/fields/dBm%20TX%20power.html
   //
-  if (m_present & RADIOTAP_DBM_TX_POWER) // bit 10
+  if (m_present & RADIOTAP_DBM_TX_POWER)  // bit 10
     {
-      start.WriteU8 (0); //not yet implemented
+      start.WriteU8 (0);  // not yet implemented
     }
 
   //
@@ -216,43 +219,43 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // The first antenna is antenna 0.
   // Reference: https://www.radiotap.org/fields/Antenna.html
   //
-  if (m_present & RADIOTAP_ANTENNA) // bit 11
+  if (m_present & RADIOTAP_ANTENNA)  // bit 11
     {
-      start.WriteU8 (0); //not yet implemented
+      start.WriteU8 (0);  // not yet implemented
     }
 
   //
   // RF signal power at the antenna (decibel difference from an arbitrary fixed reference).
   // Reference: https://www.radiotap.org/fields/dB%20antenna%20signal.html
   //
-  if (m_present & RADIOTAP_DB_ANTSIGNAL) // bit 12
+  if (m_present & RADIOTAP_DB_ANTSIGNAL)  // bit 12
     {
-      start.WriteU8 (0); //not yet implemented
+      start.WriteU8 (0);  // not yet implemented
     }
 
   //
   // RF noise power at the antenna (decibel difference from an arbitrary fixed reference).
   // Reference: https://www.radiotap.org/fields/dB%20antenna%20noise.html
   //
-  if (m_present & RADIOTAP_DB_ANTNOISE) // bit 13
+  if (m_present & RADIOTAP_DB_ANTNOISE)  // bit 13
     {
-      start.WriteU8 (0); //not yet implemented
+      start.WriteU8 (0);  // not yet implemented
     }
 
   //
   // Properties of received frames.
   // Reference: https://www.radiotap.org/fields/RX%20flags.html
   //
-  if (m_present & RADIOTAP_RX_FLAGS) // bit 14
+  if (m_present & RADIOTAP_RX_FLAGS)  // bit 14
     {
-      start.WriteU16 (0); //not yet implemented
+      start.WriteU16 (0);  // not yet implemented
     }
 
   //
   // MCS field.
   // Reference: https://www.radiotap.org/fields/MCS.html
   //
-  if (m_present & RADIOTAP_MCS) // bit 19
+  if (m_present & RADIOTAP_MCS)  // bit 19
     {
       start.WriteU8 (m_mcsKnown);
       start.WriteU8 (m_mcsFlags);
@@ -263,7 +266,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // A-MPDU Status, information about the received or transmitted A-MPDU.
   // Reference: https://www.radiotap.org/fields/A-MPDU%20status.html
   //
-  if (m_present & RADIOTAP_AMPDU_STATUS) // bit 20
+  if (m_present & RADIOTAP_AMPDU_STATUS)  // bit 20
     {
       start.WriteU8 (0, m_ampduStatusPad);
       start.WriteU32 (m_ampduStatusRef);
@@ -276,7 +279,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // Information about the received or transmitted VHT frame.
   // Reference: https://www.radiotap.org/fields/VHT.html
   //
-  if (m_present & RADIOTAP_VHT) // bit 21
+  if (m_present & RADIOTAP_VHT)  // bit 21
     {
       start.WriteU8 (0, m_vhtPad);
       start.WriteU16 (m_vhtKnown);
@@ -295,7 +298,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // HE field.
   // Reference: https://www.radiotap.org/fields/HE.html
   //
-  if (m_present & RADIOTAP_HE) // bit 23
+  if (m_present & RADIOTAP_HE)  // bit 23
     {
       start.WriteU8 (0, m_hePad);
       start.WriteU16 (m_heData1);
@@ -310,7 +313,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // HE MU field.
   // Reference: https://www.radiotap.org/fields/HE-MU.html
   //
-  if (m_present & RADIOTAP_HE_MU) // bit 24
+  if (m_present & RADIOTAP_HE_MU)  // bit 24
     {
       start.WriteU8 (0, m_heMuPad);
       start.WriteU16 (m_heMuFlags1);
@@ -329,7 +332,7 @@ RadiotapHeader::Serialize (Buffer::Iterator start) const
   // HE MU other user field.
   // Reference: https://www.radiotap.org/fields/HE-MU-other-user.html
   //
-  if (m_present & RADIOTAP_HE_MU_OTHER_USER) // bit 25
+  if (m_present & RADIOTAP_HE_MU_OTHER_USER)  // bit 25
     {
       start.WriteU8 (0, m_heMuOtherUserPad);
       start.WriteU16 (m_heMuPerUser1);
@@ -344,12 +347,12 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
 {
   NS_LOG_FUNCTION (this << &start);
 
-  uint8_t tmp = start.ReadU8 (); // major version of radiotap header
+  uint8_t tmp = start.ReadU8 ();  // major version of radiotap header
   NS_ASSERT_MSG (tmp == 0x00, "RadiotapHeader::Deserialize(): Unexpected major version");
-  start.ReadU8 (); // pad field
+  start.ReadU8 ();  // pad field
 
-  m_length = start.ReadU16 (); // entire length of radiotap data + header
-  m_present = start.ReadU32 (); // bits describing which fields follow header
+  m_length = start.ReadU16 ();  // entire length of radiotap data + header
+  m_present = start.ReadU32 ();  // bits describing which fields follow header
 
   uint32_t bytesRead = 8;
 
@@ -357,7 +360,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // Time Synchronization Function Timer (when the first bit of the MPDU arrived at the MAC)
   // Reference: https://www.radiotap.org/fields/TSFT.html
   //
-  if (m_present & RADIOTAP_TSFT) // bit 0
+  if (m_present & RADIOTAP_TSFT)  // bit 0
     {
       m_tsft = start.ReadU64 ();
       bytesRead += 8;
@@ -367,7 +370,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // Properties of transmitted and received frames.
   // Reference: https://www.radiotap.org/fields/Flags.html
   //
-  if (m_present & RADIOTAP_FLAGS) // bit 1
+  if (m_present & RADIOTAP_FLAGS)  // bit 1
     {
       m_flags = start.ReadU8 ();
       ++bytesRead;
@@ -377,7 +380,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // TX/RX data rate in units of 500 kbps
   // Reference: https://www.radiotap.org/fields/Rate.html
   //
-  if (m_present & RADIOTAP_RATE) // bit 2
+  if (m_present & RADIOTAP_RATE)  // bit 2
     {
       m_rate = start.ReadU8 ();
       ++bytesRead;
@@ -387,7 +390,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // Tx/Rx frequency in MHz, followed by flags.
   // Reference: https://www.radiotap.org/fields/Channel.html
   //
-  if (m_present & RADIOTAP_CHANNEL) // bit 3
+  if (m_present & RADIOTAP_CHANNEL)  // bit 3
     {
       m_channelPad = ((2 - bytesRead % 2) % 2);
       start.Next (m_channelPad);
@@ -401,9 +404,9 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // still need to account for it.
   // Reference: https://www.radiotap.org/fields/FHSS.html
   //
-  if (m_present & RADIOTAP_FHSS) // bit 4
+  if (m_present & RADIOTAP_FHSS)  // bit 4
     {
-      //not yet implemented
+      // not yet implemented
       start.ReadU8 ();
       ++bytesRead;
     }
@@ -413,7 +416,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // reference.
   // Reference: https://www.radiotap.org/fields/Antenna%20signal.html
   //
-  if (m_present & RADIOTAP_DBM_ANTSIGNAL) // bit 5
+  if (m_present & RADIOTAP_DBM_ANTSIGNAL)  // bit 5
     {
       m_antennaSignal = start.ReadU8 ();
       ++bytesRead;
@@ -424,7 +427,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // reference.
   // Reference: https://www.radiotap.org/fields/Antenna%20noise.html
   //
-  if (m_present & RADIOTAP_DBM_ANTNOISE) // bit 6
+  if (m_present & RADIOTAP_DBM_ANTNOISE)  // bit 6
     {
       m_antennaNoise = start.ReadU8 ();
       ++bytesRead;
@@ -434,9 +437,9 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // Quality of Barker code lock.
   // Reference: https://www.radiotap.org/fields/Lock%20quality.html
   //
-  if (m_present & RADIOTAP_LOCK_QUALITY) // bit 7
+  if (m_present & RADIOTAP_LOCK_QUALITY)  // bit 7
     {
-      //not yet implemented
+      // not yet implemented
       start.ReadU16 ();
       bytesRead += 2;
     }
@@ -446,9 +449,9 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // set at factory calibration (0 is max power).
   // Reference: https://www.radiotap.org/fields/TX%20attenuation.html
   //
-  if (m_present & RADIOTAP_TX_ATTENUATION) // bit 8
+  if (m_present & RADIOTAP_TX_ATTENUATION)  // bit 8
     {
-      //not yet implemented
+      // not yet implemented
       start.ReadU16 ();
       bytesRead += 2;
     }
@@ -458,9 +461,9 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // set at factory calibration (0 is max power).
   // Reference: https://www.radiotap.org/fields/dB%20TX%20attenuation.html
   //
-  if (m_present & RADIOTAP_DB_TX_ATTENUATION) // bit 9
+  if (m_present & RADIOTAP_DB_TX_ATTENUATION)  // bit 9
     {
-      //not yet implemented
+      // not yet implemented
       start.ReadU16 ();
       bytesRead += 2;
     }
@@ -470,9 +473,9 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // This is the absolute power level measured at the antenna port.
   // Reference: https://www.radiotap.org/fields/dBm%20TX%20power.html
   //
-  if (m_present & RADIOTAP_DBM_TX_POWER) // bit 10
+  if (m_present & RADIOTAP_DBM_TX_POWER)  // bit 10
     {
-      //not yet implemented
+      // not yet implemented
       start.ReadU8 ();
       ++bytesRead;
     }
@@ -482,9 +485,9 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // The first antenna is antenna 0.
   // Reference: https://www.radiotap.org/fields/Antenna.html
   //
-  if (m_present & RADIOTAP_ANTENNA) // bit 11
+  if (m_present & RADIOTAP_ANTENNA)  // bit 11
     {
-      //not yet implemented
+      // not yet implemented
       start.ReadU8 ();
       ++bytesRead;
     }
@@ -493,9 +496,9 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // RF signal power at the antenna (decibel difference from an arbitrary fixed reference).
   // Reference: https://www.radiotap.org/fields/dB%20antenna%20signal.html
   //
-  if (m_present & RADIOTAP_DB_ANTSIGNAL) // bit 12
+  if (m_present & RADIOTAP_DB_ANTSIGNAL)  // bit 12
     {
-      //not yet implemented
+      // not yet implemented
       start.ReadU8 ();
       ++bytesRead;
     }
@@ -504,9 +507,9 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // RF noise power at the antenna (decibel difference from an arbitrary fixed reference).
   // Reference: https://www.radiotap.org/fields/dB%20antenna%20noise.html
   //
-  if (m_present & RADIOTAP_DB_ANTNOISE) // bit 13
+  if (m_present & RADIOTAP_DB_ANTNOISE)  // bit 13
     {
-      //not yet implemented
+      // not yet implemented
       start.ReadU8 ();
       ++bytesRead;
     }
@@ -515,9 +518,9 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // Properties of received frames.
   // Reference: https://www.radiotap.org/fields/RX%20flags.html
   //
-  if (m_present & RADIOTAP_RX_FLAGS) // bit 14
+  if (m_present & RADIOTAP_RX_FLAGS)  // bit 14
     {
-      //not yet implemented
+      // not yet implemented
       start.ReadU16 ();
       bytesRead += 2;
     }
@@ -526,7 +529,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // MCS field.
   // Reference: https://www.radiotap.org/fields/MCS.html
   //
-  if (m_present & RADIOTAP_MCS) // bit 19
+  if (m_present & RADIOTAP_MCS)  // bit 19
     {
       m_mcsKnown = start.ReadU8 ();
       m_mcsFlags = start.ReadU8 ();
@@ -538,7 +541,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // A-MPDU Status, information about the received or transmitted A-MPDU.
   // Reference: https://www.radiotap.org/fields/A-MPDU%20status.html
   //
-  if (m_present & RADIOTAP_AMPDU_STATUS) // bit 20
+  if (m_present & RADIOTAP_AMPDU_STATUS)  // bit 20
     {
       m_ampduStatusPad = ((4 - bytesRead % 4) % 4);
       start.Next (m_ampduStatusPad);
@@ -553,7 +556,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // Information about the received or transmitted VHT frame.
   // Reference: https://www.radiotap.org/fields/VHT.html
   //
-  if (m_present & RADIOTAP_VHT) // bit 21
+  if (m_present & RADIOTAP_VHT)  // bit 21
     {
       m_vhtPad = ((2 - bytesRead % 2) % 2);
       start.Next (m_vhtPad);
@@ -574,7 +577,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // HE field.
   // Reference: https://www.radiotap.org/fields/HE.html
   //
-  if (m_present & RADIOTAP_HE) // bit 23
+  if (m_present & RADIOTAP_HE)  // bit 23
     {
       m_hePad = ((2 - bytesRead % 2) % 2);
       start.Next (m_hePad);
@@ -591,7 +594,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // HE MU field.
   // Reference: https://www.radiotap.org/fields/HE-MU.html
   //
-  if (m_present & RADIOTAP_HE_MU) // bit 24
+  if (m_present & RADIOTAP_HE_MU)  // bit 24
     {
       m_heMuPad = ((2 - bytesRead % 2) % 2);
       m_heMuFlags1 = start.ReadU16 ();
@@ -611,7 +614,7 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
   // HE MU other user field.
   // Reference: https://www.radiotap.org/fields/HE-MU-other-user.html
   //
-  if (m_present & RADIOTAP_HE_MU_OTHER_USER) // bit 25
+  if (m_present & RADIOTAP_HE_MU_OTHER_USER)  // bit 25
     {
       m_heMuOtherUserPad = ((2 - bytesRead % 2) % 2);
       m_heMuPerUser1 = start.ReadU16 ();
@@ -621,45 +624,28 @@ RadiotapHeader::Deserialize (Buffer::Iterator start)
       bytesRead += (6 + m_heMuOtherUserPad);
     }
 
-  NS_ASSERT_MSG (m_length == bytesRead, "RadiotapHeader::Deserialize(): expected and actual lengths inconsistent");
+  NS_ASSERT_MSG (m_length == bytesRead,
+                 "RadiotapHeader::Deserialize(): expected and actual lengths inconsistent");
   return bytesRead;
 }
 
 void
-RadiotapHeader::Print (std::ostream &os) const
+RadiotapHeader::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << " tsft=" << m_tsft
-     << " flags=" << std::hex << m_flags << std::dec
-     << " rate=" << +m_rate
-     << " freq=" << m_channelFreq
-     << " chflags=" << std::hex << +m_channelFlags << std::dec
-     << " signal=" << +m_antennaSignal
-     << " noise=" << +m_antennaNoise
-     << " mcsKnown=" << m_mcsKnown
-     << " mcsFlags=" << m_mcsFlags
-     << " mcsRate=" << m_mcsRate
-     << " ampduStatusFlags=" << +m_ampduStatusFlags
-     << " vhtKnown=" << m_vhtKnown
-     << " vhtFlags=" << m_vhtFlags
-     << " vhtBandwidth=" << m_vhtBandwidth
-     << " vhtMcsNss for user 1=" << m_vhtMcsNss[0]
-     << " vhtMcsNss for user 2=" << m_vhtMcsNss[1]
-     << " vhtMcsNss for user 3=" << m_vhtMcsNss[2]
-     << " vhtMcsNss for user 4=" << m_vhtMcsNss[3]
-     << " vhtCoding=" << m_vhtCoding
-     << " vhtGroupId=" << m_vhtGroupId
-     << " vhtPartialAid=" << m_vhtPartialAid
-     << " heData1=" << m_heData1
-     << " heData2=" << m_heData2
-     << " heData3=" << m_heData3
-     << " heData4=" << m_heData4
-     << " heData5=" << m_heData5
-     << " heData6=" << m_heData6
-     << " heMuFlags1=" << m_heMuFlags1
-     << " heMuFlags2=" << m_heMuFlags2
-     << " heMuPerUser1=" << m_heMuPerUser1
-     << " heMuPerUser2=" << m_heMuPerUser2
+  os << " tsft=" << m_tsft << " flags=" << std::hex << m_flags << std::dec << " rate=" << +m_rate
+     << " freq=" << m_channelFreq << " chflags=" << std::hex << +m_channelFlags << std::dec
+     << " signal=" << +m_antennaSignal << " noise=" << +m_antennaNoise << " mcsKnown=" << m_mcsKnown
+     << " mcsFlags=" << m_mcsFlags << " mcsRate=" << m_mcsRate
+     << " ampduStatusFlags=" << +m_ampduStatusFlags << " vhtKnown=" << m_vhtKnown
+     << " vhtFlags=" << m_vhtFlags << " vhtBandwidth=" << m_vhtBandwidth
+     << " vhtMcsNss for user 1=" << m_vhtMcsNss[0] << " vhtMcsNss for user 2=" << m_vhtMcsNss[1]
+     << " vhtMcsNss for user 3=" << m_vhtMcsNss[2] << " vhtMcsNss for user 4=" << m_vhtMcsNss[3]
+     << " vhtCoding=" << m_vhtCoding << " vhtGroupId=" << m_vhtGroupId
+     << " vhtPartialAid=" << m_vhtPartialAid << " heData1=" << m_heData1 << " heData2=" << m_heData2
+     << " heData3=" << m_heData3 << " heData4=" << m_heData4 << " heData5=" << m_heData5
+     << " heData6=" << m_heData6 << " heMuFlags1=" << m_heMuFlags1 << " heMuFlags2=" << m_heMuFlags2
+     << " heMuPerUser1=" << m_heMuPerUser1 << " heMuPerUser2=" << m_heMuPerUser2
      << " heMuPerUserPosition=" << +m_heMuPerUserPosition
      << " heMuPerUserKnown=" << +m_heMuPerUserKnown;
 }
@@ -676,7 +662,8 @@ RadiotapHeader::SetTsft (uint64_t value)
       m_length += 8;
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
@@ -691,7 +678,8 @@ RadiotapHeader::SetFrameFlags (uint8_t flags)
       m_length += 1;
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
@@ -706,7 +694,8 @@ RadiotapHeader::SetRate (uint8_t rate)
       m_length += 1;
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
@@ -723,7 +712,8 @@ RadiotapHeader::SetChannelFrequencyAndFlags (uint16_t frequency, uint16_t flags)
       m_length += (4 + m_channelPad);
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
@@ -749,7 +739,8 @@ RadiotapHeader::SetAntennaSignalPower (double signal)
       m_antennaSignal = static_cast<int8_t> (floor (signal + 0.5));
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
@@ -775,7 +766,8 @@ RadiotapHeader::SetAntennaNoisePower (double noise)
       m_antennaNoise = static_cast<int8_t> (floor (noise + 0.5));
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
@@ -791,7 +783,8 @@ RadiotapHeader::SetMcsFields (uint8_t known, uint8_t flags, uint8_t mcs)
       m_length += 3;
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
@@ -808,13 +801,21 @@ RadiotapHeader::SetAmpduStatus (uint32_t referenceNumber, uint16_t flags, uint8_
       m_length += (8 + m_ampduStatusPad);
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
-RadiotapHeader::SetVhtFields (uint16_t known, uint8_t flags, uint8_t bandwidth, uint8_t mcs_nss[4], uint8_t coding, uint8_t group_id, uint16_t partial_aid)
+RadiotapHeader::SetVhtFields (uint16_t known,
+                              uint8_t flags,
+                              uint8_t bandwidth,
+                              uint8_t mcs_nss[4],
+                              uint8_t coding,
+                              uint8_t group_id,
+                              uint16_t partial_aid)
 {
-  NS_LOG_FUNCTION (this << known << flags << +mcs_nss[0] << +mcs_nss[1] << +mcs_nss[2] << +mcs_nss[3] << +coding << +group_id << +partial_aid);
+  NS_LOG_FUNCTION (this << known << flags << +mcs_nss[0] << +mcs_nss[1] << +mcs_nss[2]
+                        << +mcs_nss[3] << +coding << +group_id << +partial_aid);
   m_vhtKnown = known;
   m_vhtFlags = flags;
   m_vhtBandwidth = bandwidth;
@@ -832,11 +833,13 @@ RadiotapHeader::SetVhtFields (uint16_t known, uint8_t flags, uint8_t bandwidth, 
       m_length += (12 + m_vhtPad);
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
-RadiotapHeader::SetHeFields (uint16_t data1, uint16_t data2, uint16_t data3, uint16_t data4, uint16_t data5, uint16_t data6)
+RadiotapHeader::SetHeFields (
+    uint16_t data1, uint16_t data2, uint16_t data3, uint16_t data4, uint16_t data5, uint16_t data6)
 {
   NS_LOG_FUNCTION (this << data1 << data2 << data3 << data4 << data5 << data6);
   m_heData1 = data1;
@@ -852,11 +855,15 @@ RadiotapHeader::SetHeFields (uint16_t data1, uint16_t data2, uint16_t data3, uin
       m_length += (12 + m_hePad);
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
-RadiotapHeader::SetHeMuFields (uint16_t flags1, uint16_t flags2, const std::array<uint8_t, 4> & /*ruChannel1*/, const std::array<uint8_t, 4> & /*ruChannel2*/)
+RadiotapHeader::SetHeMuFields (uint16_t flags1,
+                               uint16_t flags2,
+                               const std::array<uint8_t, 4>& /*ruChannel1*/,
+                               const std::array<uint8_t, 4>& /*ruChannel2*/)
 {
   NS_LOG_FUNCTION (this << flags1 << flags2);
   m_heMuFlags1 = flags1;
@@ -868,11 +875,15 @@ RadiotapHeader::SetHeMuFields (uint16_t flags1, uint16_t flags2, const std::arra
       m_length += (12 + m_heMuPad);
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
 void
-RadiotapHeader::SetHeMuPerUserFields (uint16_t perUser1, uint16_t perUser2, uint8_t perUserPosition, uint8_t perUserKnown)
+RadiotapHeader::SetHeMuPerUserFields (uint16_t perUser1,
+                                      uint16_t perUser2,
+                                      uint8_t perUserPosition,
+                                      uint8_t perUserKnown)
 {
   NS_LOG_FUNCTION (this << perUser1 << perUser2 << +perUserPosition << +perUserKnown);
   m_heMuPerUser1 = perUser1;
@@ -886,7 +897,8 @@ RadiotapHeader::SetHeMuPerUserFields (uint16_t perUser1, uint16_t perUser2, uint
       m_length += (6 + m_heMuOtherUserPad);
     }
 
-  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present << std::dec);
+  NS_LOG_LOGIC (this << " m_length=" << m_length << " m_present=0x" << std::hex << m_present
+                     << std::dec);
 }
 
-} // namespace ns3
+}  // namespace ns3

@@ -24,7 +24,8 @@
 
 #include "ns3/tcp-option.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup tcp
@@ -60,7 +61,7 @@ public:
   TcpOptionWinScale ();
   virtual ~TcpOptionWinScale ();
 
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
@@ -83,9 +84,9 @@ public:
   void SetScale (uint8_t scale);
 
 protected:
-  uint8_t m_scale; //!< Window scaling in number of bit shift
+  uint8_t m_scale;  //!< Window scaling in number of bit shift
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TCP_OPTION_WINSCALE */

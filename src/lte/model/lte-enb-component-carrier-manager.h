@@ -22,18 +22,19 @@
 #ifndef LTE_ENB_COMPONENT_CARRIER_MANAGER_H
 #define LTE_ENB_COMPONENT_CARRIER_MANAGER_H
 
-#include <ns3/object.h>
-#include <ns3/lte-enb-rrc.h>
-#include <ns3/lte-rrc-sap.h>
-#include <ns3/lte-ccm-rrc-sap.h>
-#include <ns3/lte-mac-sap.h>
-#include <ns3/lte-enb-cmac-sap.h>
 #include <ns3/lte-ccm-mac-sap.h>
+#include <ns3/lte-ccm-rrc-sap.h>
+#include <ns3/lte-enb-cmac-sap.h>
+#include <ns3/lte-enb-rrc.h>
+#include <ns3/lte-mac-sap.h>
+#include <ns3/lte-rrc-sap.h>
+#include <ns3/object.h>
+
 #include <map>
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 class LteCcmRrcSapUser;
 class LteCcmRrcSapProvider;
@@ -78,7 +79,6 @@ class LteCcmMacSapProvider;
 class LteEnbComponentCarrierManager : public Object
 {
 public:
-
   LteEnbComponentCarrierManager ();
   virtual ~LteEnbComponentCarrierManager ();
   /**
@@ -152,7 +152,6 @@ public:
   virtual void SetNumberOfComponentCarriers (uint16_t noOfComponentCarriers);
 
 protected:
-
   // inherited from Object
   virtual void DoDispose ();
 
@@ -169,34 +168,39 @@ protected:
    */
   struct UeInfo
   {
-    std::map<uint8_t, LteMacSapUser*> m_ueAttached; //!< Map from LCID to SAP of the RLC instance.
-    std::map<uint8_t, LteEnbCmacSapProvider::LcInfo> m_rlcLcInstantiated; //!< Logical channel configuration per flow Id (rnti, lcid).
-    uint8_t m_enabledComponentCarrier; //!< The number of enabled component carriers.
-    uint8_t m_ueState; //!< RRC states of UE, e.g. CONNECTED_NORMALLY
+    std::map<uint8_t, LteMacSapUser*> m_ueAttached;  //!< Map from LCID to SAP of the RLC instance.
+    std::map<uint8_t, LteEnbCmacSapProvider::LcInfo>
+        m_rlcLcInstantiated;  //!< Logical channel configuration per flow Id (rnti, lcid).
+    uint8_t m_enabledComponentCarrier;  //!< The number of enabled component carriers.
+    uint8_t m_ueState;  //!< RRC states of UE, e.g. CONNECTED_NORMALLY
   };
 
-  std::map <uint16_t, UeInfo> m_ueInfo; //!< The map from RNTI to UE information.
-  uint16_t m_noOfComponentCarriers; //!< The number component of carriers that are supported by this eNb.
+  std::map<uint16_t, UeInfo> m_ueInfo;  //!< The map from RNTI to UE information.
+  uint16_t m_noOfComponentCarriers;  //!< The number component of carriers that are supported by
+                                     //!< this eNb.
   // pointer to RRC object for direct function calls, e.g. when CCM needs to obtain
   // a pointer to RLC object of a specific flow
-  Ptr<LteEnbRrc> m_rrc; //!< A pointer to the RRC instance of this eNb.
+  Ptr<LteEnbRrc> m_rrc;  //!< A pointer to the RRC instance of this eNb.
 
   /*
    * This interface is used to receive API calls from the RLC instance that through
    * LteMacSapProvider interface. The component carrier manager acts a proxy. This means that all
    * RLC instances will see as in previous architecture the LteMacSapProvider interface, but the
-   * actual provider in new architecture will be some of child classes of LteEnbComponentCarrierManager.
-   * So, LteEnbComponentCarrierManager class will receive function calls that are meant for MAC, and
-   * will forward them to the MAC of the component carriers based on the logic implemented
-   * in LteComponentCarrierManager. This attribute will be initialized by using class that implements
-   * LteMacSapProvider interface and class that implements LteEnbComponentCarrierManager base class
-   * e.g.:EnbMacMemberLteMacSapProvider <LteEnbComponentCarrierManagerImpl>
+   * actual provider in new architecture will be some of child classes of
+   * LteEnbComponentCarrierManager. So, LteEnbComponentCarrierManager class will receive function
+   * calls that are meant for MAC, and will forward them to the MAC of the component carriers based
+   * on the logic implemented in LteComponentCarrierManager. This attribute will be initialized by
+   * using class that implements LteMacSapProvider interface and class that implements
+   * LteEnbComponentCarrierManager base class e.g.:EnbMacMemberLteMacSapProvider
+   * <LteEnbComponentCarrierManagerImpl>
    */
-  LteMacSapProvider* m_macSapProvider;//!< A pointer to main SAP interface of the MAC instance, which is in this case handled by CCM.
-  // This map is initialized in LteHelper when the Component Carrier Manager is initialized, contains
-  // component carrier id and a pointer to the corresponding LteMacSapProvider interface of the
-  // MAC instance
-  std::map <uint8_t, LteMacSapProvider*> m_macSapProvidersMap; //!< A map of pointers to real SAP interfaces of MAC instances.
+  LteMacSapProvider* m_macSapProvider;  //!< A pointer to main SAP interface of the MAC instance,
+                                        //!< which is in this case handled by CCM.
+  // This map is initialized in LteHelper when the Component Carrier Manager is initialized,
+  // contains component carrier id and a pointer to the corresponding LteMacSapProvider interface of
+  // the MAC instance
+  std::map<uint8_t, LteMacSapProvider*>
+      m_macSapProvidersMap;  //!< A map of pointers to real SAP interfaces of MAC instances.
   // This map contains pointers to LteCcmMacSapProvider interfaces of the
   // MAC instances. LteCcmMacSapProvider is new interface added for the
   // communication between component carrier manager and MAC instance,
@@ -204,15 +208,21 @@ protected:
   // schedulers. Before adding carrier aggregation to LTE module, MAC was
   // directly forwarding UL buffer status report to scheduler. Now is this
   // done through CCM, which decides to which MAC scheduler to forward UL BSR.
-  std::map< uint8_t, LteCcmMacSapProvider*> m_ccmMacSapProviderMap; //!< A map of pointers to the SAP interfaces of CCM instance that provides the  CCM specific functionalities to MAC, i.e. ReportMacCeToScheduler.
-  LteCcmMacSapUser* m_ccmMacSapUser; //!< LteCcmMacSapUser is extended version of LteMacSapUser interface. Contains functions that allow reporting of UL BSR from MAC to CCM.
-  LteCcmRrcSapUser* m_ccmRrcSapUser; //!< A pointer to SAP interface of RRC instance, i.e. to configure measurements reporting for CCM.
-  LteCcmRrcSapProvider* m_ccmRrcSapProvider; //!< A pointer to the SAP interface of the CCM instance to receive API calls from the eNodeB RRC instance.
+  std::map<uint8_t, LteCcmMacSapProvider*>
+      m_ccmMacSapProviderMap;  //!< A map of pointers to the SAP interfaces of CCM instance that
+                               //!< provides the  CCM specific functionalities to MAC, i.e.
+                               //!< ReportMacCeToScheduler.
+  LteCcmMacSapUser*
+      m_ccmMacSapUser;  //!< LteCcmMacSapUser is extended version of LteMacSapUser interface.
+                        //!< Contains functions that allow reporting of UL BSR from MAC to CCM.
+  LteCcmRrcSapUser* m_ccmRrcSapUser;  //!< A pointer to SAP interface of RRC instance, i.e. to
+                                      //!< configure measurements reporting for CCM.
+  LteCcmRrcSapProvider*
+      m_ccmRrcSapProvider;  //!< A pointer to the SAP interface of the CCM instance to receive API
+                            //!< calls from the eNodeB RRC instance.
 
-}; // end of class LteEnbComponentCarrierManager
+};  // end of class LteEnbComponentCarrierManager
 
-
-} // end of namespace ns3
-
+}  // end of namespace ns3
 
 #endif /* LTE_ENB_COMPONENT_CARRIER_MANAGER_H */

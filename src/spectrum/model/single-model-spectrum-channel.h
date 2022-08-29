@@ -21,14 +21,12 @@
 #ifndef SINGLE_MODEL_SPECTRUM_CHANNEL_H
 #define SINGLE_MODEL_SPECTRUM_CHANNEL_H
 
-
 #include <ns3/spectrum-channel.h>
 #include <ns3/spectrum-model.h>
 #include <ns3/traced-callback.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 
 /**
  * \ingroup spectrum
@@ -39,7 +37,6 @@ namespace ns3 {
  */
 class SingleModelSpectrumChannel : public SpectrumChannel
 {
-
 public:
   SingleModelSpectrumChannel ();
 
@@ -54,13 +51,12 @@ public:
   virtual void AddRx (Ptr<SpectrumPhy> phy);
   virtual void StartTx (Ptr<SpectrumSignalParameters> params);
 
-
   // inherited from Channel
   virtual std::size_t GetNDevices (void) const;
   virtual Ptr<NetDevice> GetDevice (std::size_t i) const;
 
   /// Container: SpectrumPhy objects
-  typedef std::vector<Ptr<SpectrumPhy> > PhyList;
+  typedef std::vector<Ptr<SpectrumPhy>> PhyList;
 
 private:
   virtual void DoDispose ();
@@ -82,9 +78,8 @@ private:
    * SpectrumModel that this channel instance is supporting.
    */
   Ptr<const SpectrumModel> m_spectrumModel;
-
 };
 
-}
+}  // namespace ns3
 
 #endif /* SINGLE_MODEL_SPECTRUM_CHANNEL_H */

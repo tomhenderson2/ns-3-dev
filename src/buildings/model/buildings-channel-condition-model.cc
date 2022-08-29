@@ -20,12 +20,14 @@
  */
 
 #include "ns3/buildings-channel-condition-model.h"
-#include "ns3/mobility-model.h"
-#include "ns3/mobility-building-info.h"
+
 #include "ns3/building-list.h"
 #include "ns3/log.h"
+#include "ns3/mobility-building-info.h"
+#include "ns3/mobility-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BuildingsChannelConditionModel");
 
@@ -35,19 +37,20 @@ TypeId
 BuildingsChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BuildingsChannelConditionModel")
-    .SetParent<ChannelConditionModel> ()
-    .SetGroupName ("Buildings")
-    .AddConstructor<BuildingsChannelConditionModel> ()
-  ;
+                          .SetParent<ChannelConditionModel> ()
+                          .SetGroupName ("Buildings")
+                          .AddConstructor<BuildingsChannelConditionModel> ();
   return tid;
 }
 
 BuildingsChannelConditionModel::BuildingsChannelConditionModel ()
-  : ChannelConditionModel ()
-{}
+    : ChannelConditionModel ()
+{
+}
 
 BuildingsChannelConditionModel::~BuildingsChannelConditionModel ()
-{}
+{
+}
 
 Ptr<ChannelCondition>
 BuildingsChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
@@ -56,16 +59,14 @@ BuildingsChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
   NS_LOG_FUNCTION (this);
   Ptr<MobilityBuildingInfo> a1 = a->GetObject<MobilityBuildingInfo> ();
   Ptr<MobilityBuildingInfo> b1 = b->GetObject<MobilityBuildingInfo> ();
-  NS_ASSERT_MSG (a1 && b1,
-                 "BuildingsChannelConditionModel only works with MobilityBuildingInfo");
+  NS_ASSERT_MSG (a1 && b1, "BuildingsChannelConditionModel only works with MobilityBuildingInfo");
 
   Ptr<ChannelCondition> cond = CreateObject<ChannelCondition> ();
 
   bool isAIndoor = a1->IsIndoor ();
   bool isBIndoor = b1->IsIndoor ();
 
-
-  if (!isAIndoor && !isBIndoor) // a and b are outdoor
+  if (!isAIndoor && !isBIndoor)  // a and b are outdoor
     {
       cond->SetO2iCondition (ChannelCondition::O2iConditionValue::O2O);
 
@@ -84,7 +85,7 @@ BuildingsChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
           cond->SetLosCondition (ChannelCondition::LosConditionValue::NLOS);
         }
     }
-  else if (isAIndoor && isBIndoor) // a and b are indoor
+  else if (isAIndoor && isBIndoor)  // a and b are indoor
     {
       cond->SetO2iCondition (ChannelCondition::O2iConditionValue::I2I);
 
@@ -101,7 +102,7 @@ BuildingsChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
           cond->SetLosCondition (ChannelCondition::LosConditionValue::NLOS);
         }
     }
-  else //outdoor to indoor case
+  else  // outdoor to indoor case
     {
       cond->SetO2iCondition (ChannelCondition::O2iConditionValue::O2I);
 
@@ -113,7 +114,8 @@ BuildingsChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
 }
 
 bool
-BuildingsChannelConditionModel::IsLineOfSightBlocked (const ns3::Vector &l1, const ns3::Vector &l2) const
+BuildingsChannelConditionModel::IsLineOfSightBlocked (const ns3::Vector& l1,
+                                                      const ns3::Vector& l2) const
 {
   for (BuildingList::Iterator bit = BuildingList::Begin (); bit != BuildingList::End (); ++bit)
     {
@@ -136,4 +138,4 @@ BuildingsChannelConditionModel::AssignStreams ([[maybe_unused]] int64_t stream)
   return 0;
 }
 
-} // end namespace ns3
+}  // end namespace ns3

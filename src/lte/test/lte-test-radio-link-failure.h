@@ -21,24 +21,23 @@
 #ifndef LTE_TEST_RADIO_LINK_FAILURE_H
 #define LTE_TEST_RADIO_LINK_FAILURE_H
 
-
-#include <ns3/test.h>
-#include <ns3/nstime.h>
-#include <ns3/node-container.h>
-#include <ns3/net-device-container.h>
-#include <ns3/vector.h>
 #include <ns3/lte-ue-rrc.h>
+#include <ns3/net-device-container.h>
+#include <ns3/node-container.h>
+#include <ns3/nstime.h>
+#include <ns3/test.h>
+#include <ns3/vector.h>
+
 #include <vector>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 class LteUeNetDevice;
 
 }
 
 using namespace ns3;
-
 
 /**
  * \brief Test suite for
@@ -72,9 +71,14 @@ public:
    * \param ueJumpAwayPosition Vector holding the UE jump away coordinates
    * \param checkConnectedList the time at which UEs should have an active RRC connection
    */
-  LteRadioLinkFailureTestCase (uint32_t numEnbs, uint32_t numUes, Time simTime, bool isIdealRrc,
-                               std::vector<Vector> uePositionList, std::vector<Vector> enbPositionList,
-                               Vector ueJumpAwayPosition, std::vector<Time> checkConnectedList);
+  LteRadioLinkFailureTestCase (uint32_t numEnbs,
+                               uint32_t numUes,
+                               Time simTime,
+                               bool isIdealRrc,
+                               std::vector<Vector> uePositionList,
+                               std::vector<Vector> enbPositionList,
+                               Vector ueJumpAwayPosition,
+                               std::vector<Time> checkConnectedList);
 
   virtual ~LteRadioLinkFailureTestCase ();
 
@@ -124,9 +128,12 @@ private:
    * \param oldState the old state
    * \param newState the new state
    */
-  void UeStateTransitionCallback (std::string context, uint64_t imsi,
-                                  uint16_t cellId, uint16_t rnti,
-                                  LteUeRrc::State oldState, LteUeRrc::State newState);
+  void UeStateTransitionCallback (std::string context,
+                                  uint64_t imsi,
+                                  uint16_t cellId,
+                                  uint16_t rnti,
+                                  LteUeRrc::State oldState,
+                                  LteUeRrc::State newState);
 
   /**
    * \brief Connection established at UE callback function
@@ -135,8 +142,10 @@ private:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionEstablishedUeCallback (std::string context, uint64_t imsi,
-                                        uint16_t cellId, uint16_t rnti);
+  void ConnectionEstablishedUeCallback (std::string context,
+                                        uint64_t imsi,
+                                        uint16_t cellId,
+                                        uint16_t rnti);
 
   /**
    * \brief Connection established at eNodeB callback function
@@ -145,8 +154,10 @@ private:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionEstablishedEnbCallback (std::string context, uint64_t imsi,
-                                         uint16_t cellId, uint16_t rnti);
+  void ConnectionEstablishedEnbCallback (std::string context,
+                                         uint64_t imsi,
+                                         uint16_t cellId,
+                                         uint16_t rnti);
 
   /**
    * \brief This callback function is executed when UE context is removed at eNodeB
@@ -155,20 +166,23 @@ private:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionReleaseAtEnbCallback (std::string context, uint64_t imsi,
-                                       uint16_t cellId, uint16_t rnti);
+  void ConnectionReleaseAtEnbCallback (std::string context,
+                                       uint64_t imsi,
+                                       uint16_t cellId,
+                                       uint16_t rnti);
 
   /**
-   * \brief This callback function is executed when UE RRC receives an in-sync or out-of-sync indication
-   * \param context the context string
-   * \param imsi the IMSI
-   * \param rnti the RNTI
-   * \param cellId the cell ID
-   * \param type in-sync or out-of-sync indication
-   * \param count the number of in-sync or out-of-sync indications
+   * \brief This callback function is executed when UE RRC receives an in-sync or out-of-sync
+   * indication \param context the context string \param imsi the IMSI \param rnti the RNTI \param
+   * cellId the cell ID \param type in-sync or out-of-sync indication \param count the number of
+   * in-sync or out-of-sync indications
    */
-  void PhySyncDetectionCallback (std::string context, uint64_t imsi, uint16_t rnti,
-                                 uint16_t cellId, std::string type, uint8_t count);
+  void PhySyncDetectionCallback (std::string context,
+                                 uint64_t imsi,
+                                 uint16_t rnti,
+                                 uint16_t cellId,
+                                 std::string type,
+                                 uint8_t count);
 
   /**
    * \brief This callback function is executed when radio link failure is detected
@@ -177,7 +191,8 @@ private:
    * \param rnti the RNTI
    * \param cellId the cell ID
    */
-  void RadioLinkFailureCallback (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti);
+  void
+  RadioLinkFailureCallback (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti);
 
   /**
    * \brief Jump away function
@@ -186,23 +201,24 @@ private:
    */
   void JumpAway (Vector UeJumpAwayPositionList);
 
-  uint32_t m_numEnbs; ///<number of eNodeBs
-  uint32_t m_numUes; ///<number of UEs
-  Time m_simTime; ///< simulation time
-  bool m_isIdealRrc; ///< whether the LTE is configured to use ideal RRC
-  std::vector<Vector> m_uePositionList; ///< Position of the UEs
-  std::vector<Vector> m_enbPositionList; ///< Position of the eNodeBs
-  std::vector<Time> m_checkConnectedList; ///<the time at which UEs should have an active RRC connection
-  Vector m_ueJumpAwayPosition; ///< Position where the UE(s) would jump
+  uint32_t m_numEnbs;  ///< number of eNodeBs
+  uint32_t m_numUes;  ///< number of UEs
+  Time m_simTime;  ///< simulation time
+  bool m_isIdealRrc;  ///< whether the LTE is configured to use ideal RRC
+  std::vector<Vector> m_uePositionList;  ///< Position of the UEs
+  std::vector<Vector> m_enbPositionList;  ///< Position of the eNodeBs
+  std::vector<Time>
+      m_checkConnectedList;  ///< the time at which UEs should have an active RRC connection
+  Vector m_ueJumpAwayPosition;  ///< Position where the UE(s) would jump
 
   /// The current UE RRC state.
   LteUeRrc::State m_lastState;
 
   bool m_radioLinkFailureDetected;  ///< true if radio link fails
-  uint32_t m_numOfInSyncIndications; ///< number of in-sync indications detected
-  uint32_t m_numOfOutOfSyncIndications; ///< number of out-of-sync indications detected
-  Ptr<MobilityModel> m_ueMobility; ///< UE mobility model
+  uint32_t m_numOfInSyncIndications;  ///< number of in-sync indications detected
+  uint32_t m_numOfOutOfSyncIndications;  ///< number of out-of-sync indications detected
+  Ptr<MobilityModel> m_ueMobility;  ///< UE mobility model
 
-}; // end of class LteRadioLinkFailureTestCase
+};  // end of class LteRadioLinkFailureTestCase
 
 #endif /* LTE_TEST_RADIO_LINK_FAILURE_H */

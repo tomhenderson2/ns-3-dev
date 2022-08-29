@@ -16,33 +16,40 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <stdint.h>
-#include <string>
-#include <fstream>
+#include "internet-trace-helper.h"
 
 #include "ns3/abort.h"
 #include "ns3/assert.h"
 #include "ns3/log.h"
-#include "ns3/ptr.h"
-#include "ns3/node.h"
 #include "ns3/names.h"
 #include "ns3/net-device.h"
+#include "ns3/node.h"
 #include "ns3/pcap-file-wrapper.h"
+#include "ns3/ptr.h"
 
-#include "internet-trace-helper.h"
+#include <fstream>
+#include <stdint.h>
+#include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("InternetTraceHelper");
 
 void
-PcapHelperForIpv4::EnablePcapIpv4 (std::string prefix, Ptr<Ipv4> ipv4, uint32_t interface, bool explicitFilename)
+PcapHelperForIpv4::EnablePcapIpv4 (std::string prefix,
+                                   Ptr<Ipv4> ipv4,
+                                   uint32_t interface,
+                                   bool explicitFilename)
 {
   EnablePcapIpv4Internal (prefix, ipv4, interface, explicitFilename);
 }
 
 void
-PcapHelperForIpv4::EnablePcapIpv4 (std::string prefix, std::string ipv4Name, uint32_t interface, bool explicitFilename)
+PcapHelperForIpv4::EnablePcapIpv4 (std::string prefix,
+                                   std::string ipv4Name,
+                                   uint32_t interface,
+                                   bool explicitFilename)
 {
   Ptr<Ipv4> ipv4 = Names::Find<Ipv4> (ipv4Name);
   EnablePcapIpv4 (prefix, ipv4, interface, explicitFilename);
@@ -82,7 +89,10 @@ PcapHelperForIpv4::EnablePcapIpv4All (std::string prefix)
 }
 
 void
-PcapHelperForIpv4::EnablePcapIpv4 (std::string prefix, uint32_t nodeid, uint32_t interface, bool explicitFilename)
+PcapHelperForIpv4::EnablePcapIpv4 (std::string prefix,
+                                   uint32_t nodeid,
+                                   uint32_t interface,
+                                   bool explicitFilename)
 {
   NodeContainer n = NodeContainer::GetGlobal ();
 
@@ -107,7 +117,10 @@ PcapHelperForIpv4::EnablePcapIpv4 (std::string prefix, uint32_t nodeid, uint32_t
 // Public API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4 (std::string prefix, Ptr<Ipv4> ipv4, uint32_t interface, bool explicitFilename)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4 (std::string prefix,
+                                          Ptr<Ipv4> ipv4,
+                                          uint32_t interface,
+                                          bool explicitFilename)
 {
   EnableAsciiIpv4Internal (Ptr<OutputStreamWrapper> (), prefix, ipv4, interface, explicitFilename);
 }
@@ -116,7 +129,9 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4 (std::string prefix, Ptr<Ipv4> ipv4, ui
 // Public API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4 (Ptr<OutputStreamWrapper> stream, Ptr<Ipv4> ipv4, uint32_t interface)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4 (Ptr<OutputStreamWrapper> stream,
+                                          Ptr<Ipv4> ipv4,
+                                          uint32_t interface)
 {
   EnableAsciiIpv4Internal (stream, std::string (), ipv4, interface, false);
 }
@@ -125,11 +140,10 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4 (Ptr<OutputStreamWrapper> stream, Ptr<I
 // Public API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4 (
-  std::string prefix,
-  std::string ipv4Name,
-  uint32_t interface,
-  bool explicitFilename)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4 (std::string prefix,
+                                          std::string ipv4Name,
+                                          uint32_t interface,
+                                          bool explicitFilename)
 {
   EnableAsciiIpv4Impl (Ptr<OutputStreamWrapper> (), prefix, ipv4Name, interface, explicitFilename);
 }
@@ -138,7 +152,9 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4 (
 // Public API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4 (Ptr<OutputStreamWrapper> stream, std::string ipv4Name, uint32_t interface)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4 (Ptr<OutputStreamWrapper> stream,
+                                          std::string ipv4Name,
+                                          uint32_t interface)
 {
   EnableAsciiIpv4Impl (stream, std::string (), ipv4Name, interface, false);
 }
@@ -147,12 +163,11 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4 (Ptr<OutputStreamWrapper> stream, std::
 // Private API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4Impl (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  std::string ipv4Name,
-  uint32_t interface,
-  bool explicitFilename)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4Impl (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              std::string ipv4Name,
+                                              uint32_t interface,
+                                              bool explicitFilename)
 {
   Ptr<Ipv4> ipv4 = Names::Find<Ipv4> (ipv4Name);
   EnableAsciiIpv4Internal (stream, prefix, ipv4, interface, explicitFilename);
@@ -180,7 +195,9 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4 (Ptr<OutputStreamWrapper> stream, Ipv4I
 // Private API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4Impl (Ptr<OutputStreamWrapper> stream, std::string prefix, Ipv4InterfaceContainer c)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4Impl (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              Ipv4InterfaceContainer c)
 {
   for (Ipv4InterfaceContainer::Iterator i = c.Begin (); i != c.End (); ++i)
     {
@@ -211,7 +228,9 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4 (Ptr<OutputStreamWrapper> stream, NodeC
 // Private API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4Impl (Ptr<OutputStreamWrapper> stream, std::string prefix, NodeContainer n)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4Impl (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              NodeContainer n)
 {
   for (NodeContainer::Iterator i = n.Begin (); i != n.End (); ++i)
     {
@@ -249,11 +268,10 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4All (Ptr<OutputStreamWrapper> stream)
 // Public API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4 (
-  Ptr<OutputStreamWrapper> stream,
-  uint32_t nodeid,
-  uint32_t interface,
-  bool explicitFilename)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4 (Ptr<OutputStreamWrapper> stream,
+                                          uint32_t nodeid,
+                                          uint32_t interface,
+                                          bool explicitFilename)
 {
   EnableAsciiIpv4Impl (stream, std::string (), nodeid, interface, explicitFilename);
 }
@@ -262,7 +280,10 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4 (
 // Public API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4 (std::string prefix, uint32_t nodeid, uint32_t interface, bool explicitFilename)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4 (std::string prefix,
+                                          uint32_t nodeid,
+                                          uint32_t interface,
+                                          bool explicitFilename)
 {
   EnableAsciiIpv4Impl (Ptr<OutputStreamWrapper> (), prefix, nodeid, interface, explicitFilename);
 }
@@ -271,12 +292,11 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4 (std::string prefix, uint32_t nodeid, u
 // Private API
 //
 void
-AsciiTraceHelperForIpv4::EnableAsciiIpv4Impl (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  uint32_t nodeid,
-  uint32_t interface,
-  bool explicitFilename)
+AsciiTraceHelperForIpv4::EnableAsciiIpv4Impl (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              uint32_t nodeid,
+                                              uint32_t interface,
+                                              bool explicitFilename)
 {
   NodeContainer n = NodeContainer::GetGlobal ();
 
@@ -299,13 +319,19 @@ AsciiTraceHelperForIpv4::EnableAsciiIpv4Impl (
 }
 
 void
-PcapHelperForIpv6::EnablePcapIpv6 (std::string prefix, Ptr<Ipv6> ipv6, uint32_t interface, bool explicitFilename)
+PcapHelperForIpv6::EnablePcapIpv6 (std::string prefix,
+                                   Ptr<Ipv6> ipv6,
+                                   uint32_t interface,
+                                   bool explicitFilename)
 {
   EnablePcapIpv6Internal (prefix, ipv6, interface, explicitFilename);
 }
 
 void
-PcapHelperForIpv6::EnablePcapIpv6 (std::string prefix, std::string ipv6Name, uint32_t interface, bool explicitFilename)
+PcapHelperForIpv6::EnablePcapIpv6 (std::string prefix,
+                                   std::string ipv6Name,
+                                   uint32_t interface,
+                                   bool explicitFilename)
 {
   Ptr<Ipv6> ipv6 = Names::Find<Ipv6> (ipv6Name);
   EnablePcapIpv6 (prefix, ipv6, interface, explicitFilename);
@@ -345,7 +371,10 @@ PcapHelperForIpv6::EnablePcapIpv6All (std::string prefix)
 }
 
 void
-PcapHelperForIpv6::EnablePcapIpv6 (std::string prefix, uint32_t nodeid, uint32_t interface, bool explicitFilename)
+PcapHelperForIpv6::EnablePcapIpv6 (std::string prefix,
+                                   uint32_t nodeid,
+                                   uint32_t interface,
+                                   bool explicitFilename)
 {
   NodeContainer n = NodeContainer::GetGlobal ();
 
@@ -370,7 +399,10 @@ PcapHelperForIpv6::EnablePcapIpv6 (std::string prefix, uint32_t nodeid, uint32_t
 // Public API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6 (std::string prefix, Ptr<Ipv6> ipv6, uint32_t interface, bool explicitFilename)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6 (std::string prefix,
+                                          Ptr<Ipv6> ipv6,
+                                          uint32_t interface,
+                                          bool explicitFilename)
 {
   EnableAsciiIpv6Internal (Ptr<OutputStreamWrapper> (), prefix, ipv6, interface, explicitFilename);
 }
@@ -379,7 +411,9 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6 (std::string prefix, Ptr<Ipv6> ipv6, ui
 // Public API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream, Ptr<Ipv6> ipv6, uint32_t interface)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream,
+                                          Ptr<Ipv6> ipv6,
+                                          uint32_t interface)
 {
   EnableAsciiIpv6Internal (stream, std::string (), ipv6, interface, false);
 }
@@ -388,7 +422,10 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream, Ptr<I
 // Public API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6 (std::string prefix, std::string ipv6Name, uint32_t interface, bool explicitFilename)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6 (std::string prefix,
+                                          std::string ipv6Name,
+                                          uint32_t interface,
+                                          bool explicitFilename)
 {
   EnableAsciiIpv6Impl (Ptr<OutputStreamWrapper> (), prefix, ipv6Name, interface, explicitFilename);
 }
@@ -397,7 +434,9 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6 (std::string prefix, std::string ipv6Na
 // Public API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream, std::string ipv6Name, uint32_t interface)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream,
+                                          std::string ipv6Name,
+                                          uint32_t interface)
 {
   EnableAsciiIpv6Impl (stream, std::string (), ipv6Name, interface, false);
 }
@@ -406,12 +445,11 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream, std::
 // Private API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6Impl (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  std::string ipv6Name,
-  uint32_t interface,
-  bool explicitFilename)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6Impl (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              std::string ipv6Name,
+                                              uint32_t interface,
+                                              bool explicitFilename)
 {
   Ptr<Ipv6> ipv6 = Names::Find<Ipv6> (ipv6Name);
   EnableAsciiIpv6Internal (stream, prefix, ipv6, interface, explicitFilename);
@@ -439,7 +477,9 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream, Ipv6I
 // Private API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6Impl (Ptr<OutputStreamWrapper> stream, std::string prefix, Ipv6InterfaceContainer c)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6Impl (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              Ipv6InterfaceContainer c)
 {
   for (Ipv6InterfaceContainer::Iterator i = c.Begin (); i != c.End (); ++i)
     {
@@ -470,7 +510,9 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream, NodeC
 // Private API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6Impl (Ptr<OutputStreamWrapper> stream, std::string prefix, NodeContainer n)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6Impl (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              NodeContainer n)
 {
   for (NodeContainer::Iterator i = n.Begin (); i != n.End (); ++i)
     {
@@ -508,7 +550,9 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6All (Ptr<OutputStreamWrapper> stream)
 // Public API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream, uint32_t nodeid, uint32_t interface)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream,
+                                          uint32_t nodeid,
+                                          uint32_t interface)
 {
   EnableAsciiIpv6Impl (stream, std::string (), nodeid, interface, false);
 }
@@ -517,7 +561,10 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6 (Ptr<OutputStreamWrapper> stream, uint3
 // Public API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6 (std::string prefix, uint32_t nodeid, uint32_t interface, bool explicitFilename)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6 (std::string prefix,
+                                          uint32_t nodeid,
+                                          uint32_t interface,
+                                          bool explicitFilename)
 {
   EnableAsciiIpv6Impl (Ptr<OutputStreamWrapper> (), prefix, nodeid, interface, explicitFilename);
 }
@@ -526,12 +573,11 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6 (std::string prefix, uint32_t nodeid, u
 // Private API
 //
 void
-AsciiTraceHelperForIpv6::EnableAsciiIpv6Impl (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  uint32_t nodeid,
-  uint32_t interface,
-  bool explicitFilename)
+AsciiTraceHelperForIpv6::EnableAsciiIpv6Impl (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              uint32_t nodeid,
+                                              uint32_t interface,
+                                              bool explicitFilename)
 {
   NodeContainer n = NodeContainer::GetGlobal ();
 
@@ -553,5 +599,4 @@ AsciiTraceHelperForIpv6::EnableAsciiIpv6Impl (
     }
 }
 
-} // namespace ns3
-
+}  // namespace ns3

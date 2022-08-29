@@ -21,17 +21,16 @@
 #ifndef TV_SPECTRUM_TRANSMITTER_H
 #define TV_SPECTRUM_TRANSMITTER_H
 
-#include <ns3/spectrum-value.h>
-#include <ns3/spectrum-phy.h>
-#include <ns3/spectrum-channel.h>
 #include <ns3/antenna-model.h>
-#include <ns3/spectrum-signal-parameters.h>
 #include <ns3/mobility-model.h>
 #include <ns3/net-device.h>
+#include <ns3/spectrum-channel.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-signal-parameters.h>
+#include <ns3/spectrum-value.h>
 
 namespace ns3
 {
-
 
 /**
  * \ingroup spectrum
@@ -45,7 +44,6 @@ namespace ns3
  */
 class TvSpectrumTransmitter : public SpectrumPhy
 {
-
 public:
   /**
    * types of TV transmitters: analog, digital 8-VSB, or digital COFDM
@@ -124,25 +122,25 @@ public:
   virtual void Stop ();
 
 private:
-  Ptr<MobilityModel> m_mobility; //!< Pointer to mobility model object
-  Ptr<AntennaModel> m_antenna; //!< Pointer to antenna model object
-  Ptr<NetDevice> m_netDevice; //!< Pointer to net device object
-  Ptr<SpectrumChannel> m_channel; //!< Pointer to spectrum channel object
+  Ptr<MobilityModel> m_mobility;  //!< Pointer to mobility model object
+  Ptr<AntennaModel> m_antenna;  //!< Pointer to antenna model object
+  Ptr<NetDevice> m_netDevice;  //!< Pointer to net device object
+  Ptr<SpectrumChannel> m_channel;  //!< Pointer to spectrum channel object
 
   /** Sets up signal to be transmitted */
   virtual void SetupTx ();
 
-  enum TvType m_tvType; //!< Type of TV transmitter
-  double m_startFrequency; //!< Start frequency (in Hz) of TV transmitter's signal
-  double m_channelBandwidth; //!< Bandwidth (in Hz) of TV transmitter's signal
-  double m_basePsd; //!< Base power spectral density value (in dBm/Hz) of TV transmitter's signal
-  Ptr<SpectrumValue> m_txPsd; //!< Pointer to power spectral density of TV transmitter's signal
-  Time m_startingTime; //!< Timepoint after simulation begins that TV transmitter will begin transmitting
-  Time m_transmitDuration; //!< Length of time that TV transmitter will transmit for
-  bool m_active; //!< True if TV transmitter is transmitting
-
+  enum TvType m_tvType;  //!< Type of TV transmitter
+  double m_startFrequency;  //!< Start frequency (in Hz) of TV transmitter's signal
+  double m_channelBandwidth;  //!< Bandwidth (in Hz) of TV transmitter's signal
+  double m_basePsd;  //!< Base power spectral density value (in dBm/Hz) of TV transmitter's signal
+  Ptr<SpectrumValue> m_txPsd;  //!< Pointer to power spectral density of TV transmitter's signal
+  Time m_startingTime;  //!< Timepoint after simulation begins that TV transmitter will begin
+                        //!< transmitting
+  Time m_transmitDuration;  //!< Length of time that TV transmitter will transmit for
+  bool m_active;  //!< True if TV transmitter is transmitting
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TV_SPECTRUM_TRANSMITTER_H */

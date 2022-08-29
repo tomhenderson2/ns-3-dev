@@ -22,9 +22,11 @@
 #define FLOW_CLASSIFIER_H
 
 #include "ns3/simple-ref-count.h"
+
 #include <ostream>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup flow-monitor
@@ -37,7 +39,6 @@ typedef uint32_t FlowId;
  * \brief Abstract identifier of a packet within a flow
  */
 typedef uint32_t FlowPacketId;
-
 
 /// \ingroup flow-monitor
 /// Provides a method to translate raw packet data into abstract
@@ -53,21 +54,20 @@ typedef uint32_t FlowPacketId;
 class FlowClassifier : public SimpleRefCount<FlowClassifier>
 {
 private:
-  FlowId m_lastNewFlowId; //!< Last known Flow ID
+  FlowId m_lastNewFlowId;  //!< Last known Flow ID
 
 public:
-
   FlowClassifier ();
   virtual ~FlowClassifier ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  FlowClassifier (FlowClassifier const &) = delete;
-  FlowClassifier& operator= (FlowClassifier const &) = delete;
+  FlowClassifier (const FlowClassifier&) = delete;
+  FlowClassifier& operator= (const FlowClassifier&) = delete;
 
   /// Serializes the results to an std::ostream in XML format
   /// \param os the output stream
   /// \param indent number of spaces to use as base indentation level
-  virtual void SerializeToXmlStream (std::ostream &os, uint16_t indent) const = 0;
+  virtual void SerializeToXmlStream (std::ostream& os, uint16_t indent) const = 0;
 
 protected:
   /// Returns a new, unique Flow Identifier
@@ -78,12 +78,11 @@ protected:
   /// \brief Add a number of spaces for indentation purposes.
   /// \param os The stream to write to.
   /// \param level The number of spaces to add.
-  void Indent (std::ostream &os, uint16_t level) const;
-
+  void Indent (std::ostream& os, uint16_t level) const;
 };
 
 inline void
-FlowClassifier::Indent (std::ostream &os, uint16_t level) const
+FlowClassifier::Indent (std::ostream& os, uint16_t level) const
 {
   for (uint16_t __xpto = 0; __xpto < level; __xpto++)
     {
@@ -91,7 +90,6 @@ FlowClassifier::Indent (std::ostream &os, uint16_t level) const
     }
 }
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* FLOW_CLASSIFIER_H */

@@ -21,16 +21,18 @@
 #ifndef TCP_HEADER_H
 #define TCP_HEADER_H
 
-#include <stdint.h>
-#include "ns3/header.h"
-#include "ns3/tcp-option.h"
 #include "ns3/buffer.h"
-#include "ns3/tcp-socket-factory.h"
+#include "ns3/header.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/ipv6-address.h"
 #include "ns3/sequence-number.h"
+#include "ns3/tcp-option.h"
+#include "ns3/tcp-socket-factory.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup tcp
@@ -47,7 +49,7 @@ public:
   TcpHeader ();
   virtual ~TcpHeader ();
 
-  typedef std::list< Ptr<const TcpOption> > TcpOptionList; //!< List of TcpOption
+  typedef std::list<Ptr<const TcpOption>> TcpOptionList;  //!< List of TcpOption
 
   /**
    * \brief Print a TCP header into an output stream
@@ -56,7 +58,7 @@ public:
    * \param tc TCP header to print
    * \return The ostream passed as first argument
    */
-  friend std::ostream& operator<< (std::ostream& os, TcpHeader const & tc);
+  friend std::ostream& operator<< (std::ostream& os, const TcpHeader& tc);
 
   /**
    * \brief Converts an integer into a human readable list of Tcp flags
@@ -82,12 +84,12 @@ public:
    */
   void EnableChecksums (void);
 
-//Setters
+  // Setters
 
-/**
- * \brief Set the source port
- * \param port The source port for this TcpHeader
- */
+  /**
+   * \brief Set the source port
+   * \param port The source port for this TcpHeader
+   */
   void SetSourcePort (uint16_t port);
 
   /**
@@ -126,7 +128,7 @@ public:
    */
   void SetUrgentPointer (uint16_t urgentPointer);
 
-//Getters
+  // Getters
 
   /**
    * \brief Get the source port
@@ -233,9 +235,8 @@ public:
    *        IP packet.
    *
    */
-  void InitializeChecksum (const Ipv4Address &source,
-                           const Ipv4Address &destination,
-                           uint8_t protocol);
+  void
+  InitializeChecksum (const Ipv4Address& source, const Ipv4Address& destination, uint8_t protocol);
 
   /**
    * \brief Initialize the TCP checksum.
@@ -251,9 +252,8 @@ public:
    *        IP packet.
    *
    */
-  void InitializeChecksum (const Ipv6Address &source,
-                           const Ipv6Address &destination,
-                           uint8_t protocol);
+  void
+  InitializeChecksum (const Ipv6Address& source, const Ipv6Address& destination, uint8_t protocol);
 
   /**
    * \brief Initialize the TCP checksum.
@@ -269,24 +269,22 @@ public:
    *        IP packet.
    *
    */
-  void InitializeChecksum (const Address &source,
-                           const Address &destination,
-                           uint8_t protocol);
+  void InitializeChecksum (const Address& source, const Address& destination, uint8_t protocol);
 
   /**
    * \brief TCP flag field values
    */
   typedef enum
   {
-    NONE = 0,   //!< No flags
-    FIN  = 1,   //!< FIN
-    SYN  = 2,   //!< SYN
-    RST  = 4,   //!< Reset
-    PSH  = 8,   //!< Push
-    ACK  = 16,  //!< Ack
-    URG  = 32,  //!< Urgent
-    ECE  = 64,  //!< ECE
-    CWR  = 128  //!< CWR
+    NONE = 0,  //!< No flags
+    FIN = 1,  //!< FIN
+    SYN = 2,  //!< SYN
+    RST = 4,  //!< Reset
+    PSH = 8,  //!< Push
+    ACK = 16,  //!< Ack
+    URG = 32,  //!< Urgent
+    ECE = 64,  //!< ECE
+    CWR = 128  //!< CWR
   } Flags_t;
 
   /**
@@ -295,7 +293,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -312,7 +310,7 @@ public:
    * \param rhs right operand
    * \return true if the operands are equal
    */
-  friend bool operator== (const TcpHeader &lhs, const TcpHeader &rhs);
+  friend bool operator== (const TcpHeader& lhs, const TcpHeader& rhs);
 
 private:
   /**
@@ -332,27 +330,27 @@ private:
    */
   uint8_t CalculateHeaderLength () const;
 
-  uint16_t m_sourcePort;        //!< Source port
-  uint16_t m_destinationPort;   //!< Destination port
+  uint16_t m_sourcePort;  //!< Source port
+  uint16_t m_destinationPort;  //!< Destination port
   SequenceNumber32 m_sequenceNumber;  //!< Sequence number
-  SequenceNumber32 m_ackNumber;       //!< ACK number
-  uint8_t m_length;             //!< Length (really a uint4_t) in words.
-  uint8_t m_flags;              //!< Flags (really a uint6_t)
-  uint16_t m_windowSize;        //!< Window size
-  uint16_t m_urgentPointer;     //!< Urgent pointer
+  SequenceNumber32 m_ackNumber;  //!< ACK number
+  uint8_t m_length;  //!< Length (really a uint4_t) in words.
+  uint8_t m_flags;  //!< Flags (really a uint6_t)
+  uint16_t m_windowSize;  //!< Window size
+  uint16_t m_urgentPointer;  //!< Urgent pointer
 
-  Address m_source;       //!< Source IP address
+  Address m_source;  //!< Source IP address
   Address m_destination;  //!< Destination IP address
-  uint8_t m_protocol;     //!< Protocol number
+  uint8_t m_protocol;  //!< Protocol number
 
-  bool m_calcChecksum;    //!< Flag to calculate checksum
-  bool m_goodChecksum;    //!< Flag to indicate that checksum is correct
+  bool m_calcChecksum;  //!< Flag to calculate checksum
+  bool m_goodChecksum;  //!< Flag to indicate that checksum is correct
 
-  static const uint8_t m_maxOptionsLen = 40;         //!< Maximum options length
-  TcpOptionList m_options;     //!< TcpOption present in the header
-  uint8_t m_optionsLen;        //!< Tcp options length.
+  static const uint8_t m_maxOptionsLen = 40;  //!< Maximum options length
+  TcpOptionList m_options;  //!< TcpOption present in the header
+  uint8_t m_optionsLen;  //!< Tcp options length.
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TCP_HEADER */

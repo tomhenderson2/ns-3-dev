@@ -27,71 +27,73 @@
  *                         Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/enum.h"
-#include "ns3/simulator.h"
-#include "ns3/uinteger.h"
-#include "ns3/attribute.h"
-#include "ns3/object-factory.h"
-#include "ns3/drop-tail-queue.h"
-#include "ns3/net-device-queue-interface.h"
 #include "tbf-queue-disc.h"
 
-namespace ns3 {
+#include "ns3/attribute.h"
+#include "ns3/drop-tail-queue.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/net-device-queue-interface.h"
+#include "ns3/object-factory.h"
+#include "ns3/simulator.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TbfQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (TbfQueueDisc);
 
-TypeId TbfQueueDisc::GetTypeId (void)
+TypeId
+TbfQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TbfQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<TbfQueueDisc> ()
-    .AddAttribute ("MaxSize",
-                   "The max queue size",
-                   QueueSizeValue (QueueSize ("1000p")),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-    .AddAttribute ("Burst",
-                   "Size of the first bucket in bytes",
-                   UintegerValue (125000),
-                   MakeUintegerAccessor (&TbfQueueDisc::SetBurst),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Mtu",
-                   "Size of the second bucket in bytes. If null, it is initialized"
-                   " to the MTU of the receiving NetDevice (if any)",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&TbfQueueDisc::SetMtu),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Rate",
-                   "Rate at which tokens enter the first bucket in bps or Bps.",
-                   DataRateValue (DataRate ("125KB/s")),
-                   MakeDataRateAccessor (&TbfQueueDisc::SetRate),
-                   MakeDataRateChecker ())
-    .AddAttribute ("PeakRate",
-                   "Rate at which tokens enter the second bucket in bps or Bps."
-                   "If null, there is no second bucket",
-                   DataRateValue (DataRate ("0KB/s")),
-                   MakeDataRateAccessor (&TbfQueueDisc::SetPeakRate),
-                   MakeDataRateChecker ())
-    .AddTraceSource ("TokensInFirstBucket",
-                     "Number of First Bucket Tokens in bytes",
-                     MakeTraceSourceAccessor (&TbfQueueDisc::m_btokens),
-                     "ns3::TracedValueCallback::Uint32")
-    .AddTraceSource ("TokensInSecondBucket",
-                     "Number of Second Bucket Tokens in bytes",
-                     MakeTraceSourceAccessor (&TbfQueueDisc::m_ptokens),
-                     "ns3::TracedValueCallback::Uint32")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TbfQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<TbfQueueDisc> ()
+            .AddAttribute ("MaxSize",
+                           "The max queue size",
+                           QueueSizeValue (QueueSize ("1000p")),
+                           MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                           MakeQueueSizeChecker ())
+            .AddAttribute ("Burst",
+                           "Size of the first bucket in bytes",
+                           UintegerValue (125000),
+                           MakeUintegerAccessor (&TbfQueueDisc::SetBurst),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Mtu",
+                           "Size of the second bucket in bytes. If null, it is initialized"
+                           " to the MTU of the receiving NetDevice (if any)",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&TbfQueueDisc::SetMtu),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Rate",
+                           "Rate at which tokens enter the first bucket in bps or Bps.",
+                           DataRateValue (DataRate ("125KB/s")),
+                           MakeDataRateAccessor (&TbfQueueDisc::SetRate),
+                           MakeDataRateChecker ())
+            .AddAttribute ("PeakRate",
+                           "Rate at which tokens enter the second bucket in bps or Bps."
+                           "If null, there is no second bucket",
+                           DataRateValue (DataRate ("0KB/s")),
+                           MakeDataRateAccessor (&TbfQueueDisc::SetPeakRate),
+                           MakeDataRateChecker ())
+            .AddTraceSource ("TokensInFirstBucket",
+                             "Number of First Bucket Tokens in bytes",
+                             MakeTraceSourceAccessor (&TbfQueueDisc::m_btokens),
+                             "ns3::TracedValueCallback::Uint32")
+            .AddTraceSource ("TokensInSecondBucket",
+                             "Number of Second Bucket Tokens in bytes",
+                             MakeTraceSourceAccessor (&TbfQueueDisc::m_ptokens),
+                             "ns3::TracedValueCallback::Uint32");
 
   return tid;
 }
 
 TbfQueueDisc::TbfQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::SINGLE_CHILD_QUEUE_DISC)
+    : QueueDisc (QueueDiscSizePolicy::SINGLE_CHILD_QUEUE_DISC)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -188,7 +190,8 @@ TbfQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
   // If Queue::Enqueue fails, QueueDisc::Drop is called by the child queue
   // disc because QueueDisc::AddQueueDiscClass sets the drop callback
 
-  NS_LOG_LOGIC ("Current queue size: " << GetNPackets () << " packets, " << GetNBytes () << " bytes");
+  NS_LOG_LOGIC ("Current queue size: " << GetNPackets () << " packets, " << GetNBytes ()
+                                       << " bytes");
 
   return retval;
 }
@@ -208,12 +211,12 @@ TbfQueueDisc::DoDequeue (void)
       int64_t ptoks = 0;
       Time now = Simulator::Now ();
 
-      double delta = (now  - m_timeCheckPoint).GetSeconds ();
+      double delta = (now - m_timeCheckPoint).GetSeconds ();
       NS_LOG_LOGIC ("Time Difference delta " << delta);
 
       if (m_peakRate > DataRate ("0bps"))
         {
-          ptoks =  m_ptokens + round (delta * (m_peakRate.GetBitRate () / 8));
+          ptoks = m_ptokens + round (delta * (m_peakRate.GetBitRate () / 8));
           if (ptoks > m_mtu)
             {
               ptoks = m_mtu;
@@ -234,7 +237,7 @@ TbfQueueDisc::DoDequeue (void)
       NS_LOG_LOGIC ("Required to dequeue next packet " << pktSize);
       btoks -= pktSize;
 
-      if ((btoks | ptoks) >= 0) // else packet blocked
+      if ((btoks | ptoks) >= 0)  // else packet blocked
         {
           Ptr<QueueDiscItem> item = GetQueueDiscClass (0)->GetQueueDisc ()->Dequeue ();
           if (!item)
@@ -247,8 +250,10 @@ TbfQueueDisc::DoDequeue (void)
           m_btokens = btoks;
           m_ptokens = ptoks;
 
-          NS_LOG_LOGIC (m_btokens << " btokens and " << m_ptokens << " ptokens after packet dequeue");
-          NS_LOG_LOGIC ("Current queue size: " << GetNPackets () << " packets, " << GetNBytes () << " bytes");
+          NS_LOG_LOGIC (m_btokens << " btokens and " << m_ptokens
+                                  << " ptokens after packet dequeue");
+          NS_LOG_LOGIC ("Current queue size: " << GetNPackets () << " packets, " << GetNBytes ()
+                                               << " bytes");
 
           return item;
         }
@@ -281,7 +286,6 @@ TbfQueueDisc::DoDequeue (void)
                   requiredDelayTime = std::max (m_rate.CalculateBytesTxTime (-btoks),
                                                 m_peakRate.CalculateBytesTxTime (-ptoks));
                 }
-
             }
           NS_ASSERT_MSG (requiredDelayTime.GetSeconds () >= 0, "Negative time");
           m_id = Simulator::Schedule (requiredDelayTime, &QueueDisc::Run, this);
@@ -349,20 +353,23 @@ TbfQueueDisc::CheckConfig (void)
 
   if (m_mtu == 0 && m_peakRate > DataRate ("0bps"))
     {
-      NS_LOG_ERROR ("A non-null peak rate has been set, but the mtu is null. No packet will be dequeued");
+      NS_LOG_ERROR (
+          "A non-null peak rate has been set, but the mtu is null. No packet will be dequeued");
       return false;
     }
 
   if (m_burst <= m_mtu)
     {
-      NS_LOG_WARN ("The size of the first bucket (" << m_burst << ") should be "
-                                                    << "greater than the size of the second bucket (" << m_mtu << ").");
+      NS_LOG_WARN ("The size of the first bucket ("
+                   << m_burst << ") should be "
+                   << "greater than the size of the second bucket (" << m_mtu << ").");
     }
 
   if (m_peakRate > DataRate ("0bps") && m_peakRate <= m_rate)
     {
-      NS_LOG_WARN ("The rate for the second bucket (" << m_peakRate << ") should be "
-                                                      << "greater than the rate for the first bucket (" << m_rate << ").");
+      NS_LOG_WARN ("The rate for the second bucket ("
+                   << m_peakRate << ") should be "
+                   << "greater than the rate for the first bucket (" << m_rate << ").");
     }
 
   return true;
@@ -380,4 +387,4 @@ TbfQueueDisc::InitializeParams (void)
   m_id = EventId ();
 }
 
-} // namespace ns3
+}  // namespace ns3

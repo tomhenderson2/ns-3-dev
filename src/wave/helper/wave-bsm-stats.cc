@@ -19,20 +19,21 @@
  *
  */
 
-
 #include "ns3/wave-bsm-stats.h"
+
 #include "ns3/integer.h"
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WaveBsmStats");
 
 WaveBsmStats::WaveBsmStats ()
-  : m_wavePktSendCount (0),
-    m_waveByteSendCount (0),
-    m_wavePktReceiveCount (0),
-    m_log (0)
+    : m_wavePktSendCount (0),
+      m_waveByteSendCount (0),
+      m_wavePktReceiveCount (0),
+      m_log (0)
 {
   m_wavePktExpectedReceiveCounts.resize (10, 0);
   m_wavePktInCoverageReceiveCounts.resize (10, 0);
@@ -45,10 +46,9 @@ TypeId
 WaveBsmStats::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::WaveBsmStats")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<WaveBsmStats> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<WaveBsmStats> ();
   return tid;
 }
 
@@ -133,7 +133,8 @@ WaveBsmStats::GetBsmPdr (int index)
 
   if (m_wavePktExpectedReceiveCounts[index - 1] > 0)
     {
-      pdr = (double) m_wavePktInCoverageReceiveCounts[index - 1] / (double) m_wavePktExpectedReceiveCounts[index - 1];
+      pdr = (double)m_wavePktInCoverageReceiveCounts[index - 1]
+            / (double)m_wavePktExpectedReceiveCounts[index - 1];
       // due to node movement, it is
       // possible to receive a packet that is not slightly "within range" that was
       // transmitted at the time when the nodes were slightly "out of range"
@@ -154,7 +155,8 @@ WaveBsmStats::GetCumulativeBsmPdr (int index)
 
   if (m_waveTotalPktExpectedReceiveCounts[index - 1] > 0)
     {
-      pdr = (double) m_waveTotalPktInCoverageReceiveCounts[index - 1] / (double) m_waveTotalPktExpectedReceiveCounts[index - 1];
+      pdr = (double)m_waveTotalPktInCoverageReceiveCounts[index - 1]
+            / (double)m_waveTotalPktExpectedReceiveCounts[index - 1];
       // due to node movement, it is
       // possible to receive a packet that is not slightly "within range" that was
       // transmitted at the time when the nodes were slightly "out of range"
@@ -199,4 +201,4 @@ WaveBsmStats::ResetTotalRxPktCounts (int index)
   m_waveTotalPktExpectedReceiveCounts[index - 1] = 0;
 }
 
-} // namespace ns3
+}  // namespace ns3

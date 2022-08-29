@@ -31,19 +31,21 @@
 //
 // This example is based on the "ping6.cc" example.
 
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/sixlowpan-module.h"
-#include "ns3/lr-wpan-module.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/lr-wpan-module.h"
 #include "ns3/mobility-module.h"
+#include "ns3/sixlowpan-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("Ping6WsnExample");
 
-int main (int argc, char **argv)
+int
+main (int argc, char** argv)
 {
   bool verbose = false;
 
@@ -138,4 +140,3 @@ int main (int argc, char **argv)
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
 }
-

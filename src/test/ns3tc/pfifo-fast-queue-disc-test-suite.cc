@@ -17,17 +17,17 @@
  *
  */
 
-#include "ns3/test.h"
-#include "ns3/simulator.h"
-#include "ns3/pfifo-fast-queue-disc.h"
 #include "ns3/drop-tail-queue.h"
+#include "ns3/enum.h"
 #include "ns3/ipv4-queue-disc-item.h"
 #include "ns3/ipv6-queue-disc-item.h"
-#include "ns3/enum.h"
-#include "ns3/string.h"
-#include "ns3/pointer.h"
 #include "ns3/object-factory.h"
+#include "ns3/pfifo-fast-queue-disc.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
 #include "ns3/socket.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -55,14 +55,18 @@ private:
 };
 
 PfifoFastQueueDiscTosPrioritization::PfifoFastQueueDiscTosPrioritization ()
-  : TestCase ("Test TOS-based prioritization")
-{}
+    : TestCase ("Test TOS-based prioritization")
+{
+}
 
 PfifoFastQueueDiscTosPrioritization::~PfifoFastQueueDiscTosPrioritization ()
-{}
+{
+}
 
 void
-PfifoFastQueueDiscTosPrioritization::TestTosValue (Ptr<PfifoFastQueueDisc> queue, uint8_t tos, uint32_t band)
+PfifoFastQueueDiscTosPrioritization::TestTosValue (Ptr<PfifoFastQueueDisc> queue,
+                                                   uint8_t tos,
+                                                   uint32_t band)
 {
   Ptr<Packet> p = Create<Packet> (100);
   Ipv4Header ipHeader;
@@ -75,7 +79,8 @@ PfifoFastQueueDiscTosPrioritization::TestTosValue (Ptr<PfifoFastQueueDisc> queue
   Address dest;
   Ptr<Ipv4QueueDiscItem> item = Create<Ipv4QueueDiscItem> (p, dest, 0, ipHeader);
   queue->Enqueue (item);
-  NS_TEST_ASSERT_MSG_EQ (queue->GetInternalQueue (band)->GetNPackets (), 1, "enqueued to unexpected band");
+  NS_TEST_ASSERT_MSG_EQ (
+      queue->GetInternalQueue (band)->GetNPackets (), 1, "enqueued to unexpected band");
   queue->Dequeue ();
   NS_TEST_ASSERT_MSG_EQ (queue->GetInternalQueue (band)->GetNPackets (), 0, "unable to dequeue");
 }
@@ -86,14 +91,17 @@ PfifoFastQueueDiscTosPrioritization::DoRun (void)
   Ptr<PfifoFastQueueDisc> queueDisc = CreateObject<PfifoFastQueueDisc> ();
   for (uint16_t i = 0; i < 3; i++)
     {
-      Ptr<DropTailQueue<QueueDiscItem> > queue = CreateObject<DropTailQueue<QueueDiscItem> > ();
+      Ptr<DropTailQueue<QueueDiscItem>> queue = CreateObject<DropTailQueue<QueueDiscItem>> ();
       bool ok = queue->SetAttributeFailSafe ("MaxSize", StringValue ("1000p"));
       NS_TEST_ASSERT_MSG_EQ (ok, true, "unable to set attribute");
       queueDisc->AddInternalQueue (queue);
     }
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (0)->GetNPackets (), 0, "initialized non-zero");
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 0, "initialized non-zero");
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (2)->GetNPackets (), 0, "initialized non-zero");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (0)->GetNPackets (), 0, "initialized non-zero");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (1)->GetNPackets (), 0, "initialized non-zero");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (2)->GetNPackets (), 0, "initialized non-zero");
 
   // Service name       priority         band
   TestTosValue (queueDisc, 0x00, 1);  // Normal service  -> Best Effort (0) -> 1
@@ -139,14 +147,18 @@ private:
 };
 
 PfifoFastQueueDiscDscpPrioritization::PfifoFastQueueDiscDscpPrioritization ()
-  : TestCase ("Test DSCP-based prioritization")
-{}
+    : TestCase ("Test DSCP-based prioritization")
+{
+}
 
 PfifoFastQueueDiscDscpPrioritization::~PfifoFastQueueDiscDscpPrioritization ()
-{}
+{
+}
 
 void
-PfifoFastQueueDiscDscpPrioritization::TestDscpValue (Ptr<PfifoFastQueueDisc> queue, Ipv4Header::DscpType dscp, uint32_t band)
+PfifoFastQueueDiscDscpPrioritization::TestDscpValue (Ptr<PfifoFastQueueDisc> queue,
+                                                     Ipv4Header::DscpType dscp,
+                                                     uint32_t band)
 {
   Ptr<Packet> p = Create<Packet> (100);
   Ipv4Header ipHeader;
@@ -159,7 +171,8 @@ PfifoFastQueueDiscDscpPrioritization::TestDscpValue (Ptr<PfifoFastQueueDisc> que
   Address dest;
   Ptr<Ipv4QueueDiscItem> item = Create<Ipv4QueueDiscItem> (p, dest, 0, ipHeader);
   queue->Enqueue (item);
-  NS_TEST_ASSERT_MSG_EQ (queue->GetInternalQueue (band)->GetNPackets (), 1, "enqueued to unexpected band");
+  NS_TEST_ASSERT_MSG_EQ (
+      queue->GetInternalQueue (band)->GetNPackets (), 1, "enqueued to unexpected band");
   queue->Dequeue ();
   NS_TEST_ASSERT_MSG_EQ (queue->GetInternalQueue (band)->GetNPackets (), 0, "unable to dequeue");
 }
@@ -170,37 +183,40 @@ PfifoFastQueueDiscDscpPrioritization::DoRun (void)
   Ptr<PfifoFastQueueDisc> queueDisc = CreateObject<PfifoFastQueueDisc> ();
   for (uint16_t i = 0; i < 3; i++)
     {
-      Ptr<DropTailQueue<QueueDiscItem> > queue = CreateObject<DropTailQueue<QueueDiscItem> > ();
+      Ptr<DropTailQueue<QueueDiscItem>> queue = CreateObject<DropTailQueue<QueueDiscItem>> ();
       bool ok = queue->SetAttributeFailSafe ("MaxSize", StringValue ("1000p"));
       NS_TEST_ASSERT_MSG_EQ (ok, true, "unable to set attribute");
       queueDisc->AddInternalQueue (queue);
     }
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (0)->GetNPackets (), 0, "initialized non-zero");
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 0, "initialized non-zero");
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (2)->GetNPackets (), 0, "initialized non-zero");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (0)->GetNPackets (), 0, "initialized non-zero");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (1)->GetNPackets (), 0, "initialized non-zero");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (2)->GetNPackets (), 0, "initialized non-zero");
 
   // priority         band
   TestDscpValue (queueDisc, Ipv4Header::DscpDefault, 1);  // Best Effort (0) -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_EF, 1);      // Int. Bulk (4)   -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF11, 2);    // Bulk (2)        -> 2
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF21, 2);    // Bulk (2)        -> 2
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF31, 2);    // Bulk (2)        -> 2
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF41, 2);    // Bulk (2)        -> 2
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF12, 0);    // Interactive (6) -> 0
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF22, 0);    // Interactive (6) -> 0
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF32, 0);    // Interactive (6) -> 0
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF42, 0);    // Interactive (6) -> 0
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF13, 1);    // Int. Bulk (4)   -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF23, 1);    // Int. Bulk (4)   -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF33, 1);    // Int. Bulk (4)   -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF43, 1);    // Int. Bulk (4)   -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS1, 1);     // Best Effort (0) -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS2, 1);     // Best Effort (0) -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS3, 1);     // Best Effort (0) -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS4, 1);     // Best Effort (0) -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS5, 1);     // Best Effort (0) -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS6, 1);     // Best Effort (0) -> 1
-  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS7, 1);     // Best Effort (0) -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_EF, 1);  // Int. Bulk (4)   -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF11, 2);  // Bulk (2)        -> 2
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF21, 2);  // Bulk (2)        -> 2
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF31, 2);  // Bulk (2)        -> 2
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF41, 2);  // Bulk (2)        -> 2
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF12, 0);  // Interactive (6) -> 0
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF22, 0);  // Interactive (6) -> 0
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF32, 0);  // Interactive (6) -> 0
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF42, 0);  // Interactive (6) -> 0
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF13, 1);  // Int. Bulk (4)   -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF23, 1);  // Int. Bulk (4)   -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF33, 1);  // Int. Bulk (4)   -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_AF43, 1);  // Int. Bulk (4)   -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS1, 1);  // Best Effort (0) -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS2, 1);  // Best Effort (0) -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS3, 1);  // Best Effort (0) -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS4, 1);  // Best Effort (0) -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS5, 1);  // Best Effort (0) -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS6, 1);  // Best Effort (0) -> 1
+  TestDscpValue (queueDisc, Ipv4Header::DSCP_CS7, 1);  // Best Effort (0) -> 1
   Simulator::Destroy ();
 }
 
@@ -227,11 +243,13 @@ private:
 };
 
 PfifoFastQueueDiscOverflow::PfifoFastQueueDiscOverflow ()
-  : TestCase ("Test queue overflow")
-{}
+    : TestCase ("Test queue overflow")
+{
+}
 
 PfifoFastQueueDiscOverflow::~PfifoFastQueueDiscOverflow ()
-{}
+{
+}
 
 void
 PfifoFastQueueDiscOverflow::AddPacket (Ptr<PfifoFastQueueDisc> queue, Ipv4Header::DscpType dscp)
@@ -252,33 +270,43 @@ PfifoFastQueueDiscOverflow::AddPacket (Ptr<PfifoFastQueueDisc> queue, Ipv4Header
 void
 PfifoFastQueueDiscOverflow::DoRun (void)
 {
-  Ptr<PfifoFastQueueDisc> queueDisc = CreateObjectWithAttributes<PfifoFastQueueDisc> ("MaxSize", StringValue ("6p"));
-  Ptr<DropTailQueue<QueueDiscItem> > band0 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", StringValue ("6p"));
-  Ptr<DropTailQueue<QueueDiscItem> > band1 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", StringValue ("6p"));
-  Ptr<DropTailQueue<QueueDiscItem> > band2 = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> > ("MaxSize", StringValue ("6p"));
+  Ptr<PfifoFastQueueDisc> queueDisc
+      = CreateObjectWithAttributes<PfifoFastQueueDisc> ("MaxSize", StringValue ("6p"));
+  Ptr<DropTailQueue<QueueDiscItem>> band0
+      = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem>> ("MaxSize", StringValue ("6p"));
+  Ptr<DropTailQueue<QueueDiscItem>> band1
+      = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem>> ("MaxSize", StringValue ("6p"));
+  Ptr<DropTailQueue<QueueDiscItem>> band2
+      = CreateObjectWithAttributes<DropTailQueue<QueueDiscItem>> ("MaxSize", StringValue ("6p"));
   queueDisc->AddInternalQueue (band0);
   queueDisc->AddInternalQueue (band1);
   queueDisc->AddInternalQueue (band2);
 
   // Add two packets per each band
-  AddPacket (queueDisc, Ipv4Header::DSCP_AF42); // 0
-  AddPacket (queueDisc, Ipv4Header::DSCP_AF42); // 0
-  AddPacket (queueDisc, Ipv4Header::DSCP_AF13); // 1
-  AddPacket (queueDisc, Ipv4Header::DSCP_AF13); // 1
-  AddPacket (queueDisc, Ipv4Header::DSCP_AF11); // 2
-  AddPacket (queueDisc, Ipv4Header::DSCP_AF11); // 2
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (0)->GetNPackets (), 2, "unexpected queue depth");
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 2, "unexpected queue depth");
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (2)->GetNPackets (), 2, "unexpected queue depth");
+  AddPacket (queueDisc, Ipv4Header::DSCP_AF42);  // 0
+  AddPacket (queueDisc, Ipv4Header::DSCP_AF42);  // 0
+  AddPacket (queueDisc, Ipv4Header::DSCP_AF13);  // 1
+  AddPacket (queueDisc, Ipv4Header::DSCP_AF13);  // 1
+  AddPacket (queueDisc, Ipv4Header::DSCP_AF11);  // 2
+  AddPacket (queueDisc, Ipv4Header::DSCP_AF11);  // 2
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (0)->GetNPackets (), 2, "unexpected queue depth");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (1)->GetNPackets (), 2, "unexpected queue depth");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (2)->GetNPackets (), 2, "unexpected queue depth");
   NS_TEST_ASSERT_MSG_EQ (queueDisc->QueueDisc::GetNPackets (), 6, "unexpected queue depth");
   // Add a third packet to each band
-  AddPacket (queueDisc, Ipv4Header::DSCP_AF42); // 0
-  AddPacket (queueDisc, Ipv4Header::DSCP_AF13); // 1
-  AddPacket (queueDisc, Ipv4Header::DSCP_AF11); // 2
+  AddPacket (queueDisc, Ipv4Header::DSCP_AF42);  // 0
+  AddPacket (queueDisc, Ipv4Header::DSCP_AF13);  // 1
+  AddPacket (queueDisc, Ipv4Header::DSCP_AF11);  // 2
   // Bands should still have two packets each
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (0)->GetNPackets (), 2, "unexpected queue depth");
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 2, "unexpected queue depth");
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (2)->GetNPackets (), 2, "unexpected queue depth");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (0)->GetNPackets (), 2, "unexpected queue depth");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (1)->GetNPackets (), 2, "unexpected queue depth");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (2)->GetNPackets (), 2, "unexpected queue depth");
   NS_TEST_ASSERT_MSG_EQ (queueDisc->QueueDisc::GetNPackets (), 6, "unexpected queue depth");
   Simulator::Destroy ();
 }
@@ -300,11 +328,13 @@ private:
 };
 
 PfifoFastQueueDiscNoPriority::PfifoFastQueueDiscNoPriority ()
-  : TestCase ("Test queue with no priority tag")
-{}
+    : TestCase ("Test queue with no priority tag")
+{
+}
 
 PfifoFastQueueDiscNoPriority::~PfifoFastQueueDiscNoPriority ()
-{}
+{
+}
 
 void
 PfifoFastQueueDiscNoPriority::DoRun (void)
@@ -313,12 +343,13 @@ PfifoFastQueueDiscNoPriority::DoRun (void)
   Ptr<PfifoFastQueueDisc> queueDisc = CreateObject<PfifoFastQueueDisc> ();
   for (uint16_t i = 0; i < 3; i++)
     {
-      Ptr<DropTailQueue<QueueDiscItem> > queue = CreateObject<DropTailQueue<QueueDiscItem> > ();
+      Ptr<DropTailQueue<QueueDiscItem>> queue = CreateObject<DropTailQueue<QueueDiscItem>> ();
       bool ok = queue->SetAttributeFailSafe ("MaxSize", StringValue ("1000p"));
       NS_TEST_ASSERT_MSG_EQ (ok, true, "unable to set attribute");
       queueDisc->AddInternalQueue (queue);
     }
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 0, "unexpected queue depth");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (1)->GetNPackets (), 0, "unexpected queue depth");
   Ptr<Packet> p;
   p = Create<Packet> ();
   Ptr<Ipv6QueueDiscItem> item;
@@ -326,13 +357,15 @@ PfifoFastQueueDiscNoPriority::DoRun (void)
   Address dest;
   item = Create<Ipv6QueueDiscItem> (p, dest, 0, ipv6Header);
   queueDisc->Enqueue (item);
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 1, "unexpected queue depth");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (1)->GetNPackets (), 1, "unexpected queue depth");
   p = Create<Packet> (reinterpret_cast<const uint8_t*> ("hello, world"), 12);
   item = Create<Ipv6QueueDiscItem> (p, dest, 0, ipv6Header);
   queueDisc->Enqueue (item);
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 2, "unexpected queue depth");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (1)->GetNPackets (), 2, "unexpected queue depth");
   p = Create<Packet> (100);
-  uint8_t *buf = new uint8_t[100];
+  uint8_t* buf = new uint8_t[100];
   uint8_t counter = 0;
   for (uint32_t i = 0; i < 100; i++)
     {
@@ -341,7 +374,8 @@ PfifoFastQueueDiscNoPriority::DoRun (void)
   p->CopyData (buf, 100);
   item = Create<Ipv6QueueDiscItem> (p, dest, 0, ipv6Header);
   queueDisc->Enqueue (item);
-  NS_TEST_ASSERT_MSG_EQ (queueDisc->GetInternalQueue (1)->GetNPackets (), 3, "unexpected queue depth");
+  NS_TEST_ASSERT_MSG_EQ (
+      queueDisc->GetInternalQueue (1)->GetNPackets (), 3, "unexpected queue depth");
   delete[] buf;
   Simulator::Destroy ();
 }
@@ -358,7 +392,7 @@ public:
 };
 
 PfifoFastQueueDiscTestSuite::PfifoFastQueueDiscTestSuite ()
-  : TestSuite ("pfifo-fast-queue-disc", UNIT)
+    : TestSuite ("pfifo-fast-queue-disc", UNIT)
 {
   AddTestCase (new PfifoFastQueueDiscTosPrioritization, TestCase::QUICK);
   AddTestCase (new PfifoFastQueueDiscDscpPrioritization, TestCase::QUICK);

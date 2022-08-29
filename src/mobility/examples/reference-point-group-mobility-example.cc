@@ -1,7 +1,7 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
 /*
- * Copyright (c) 2020 Institute for the Wireless Internet of Things, Northeastern University, Boston, MA
- * Copyright (c) 2021 University of Washington: for HierarchicalMobilityModel
+ * Copyright (c) 2020 Institute for the Wireless Internet of Things, Northeastern University,
+ * Boston, MA Copyright (c) 2021 University of Washington: for HierarchicalMobilityModel
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -57,10 +57,11 @@
  * The traces generated should be the same.
  */
 
-#include <iostream>
 #include "ns3/core-module.h"
-#include <ns3/mobility-module.h>
 #include "ns3/network-module.h"
+#include <ns3/mobility-module.h>
+
+#include <iostream>
 
 using namespace ns3;
 
@@ -81,12 +82,12 @@ PrintPosition (Ptr<Node> node)
       return;
     }
   NS_LOG_LOGIC ("Node: " << node->GetId () << " Position: " << model->GetPosition ());
-  g_timeSeries << Simulator::Now ().GetSeconds () << " " << node->GetId () << " " << model->GetPosition () << std::endl;
-
+  g_timeSeries << Simulator::Now ().GetSeconds () << " " << node->GetId () << " "
+               << model->GetPosition () << std::endl;
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   Time simTime = Seconds (800);
   uint32_t numPrints = 800;
@@ -159,24 +160,27 @@ main (int argc, char *argv[])
       Ptr<RandomWalk2dMobilityModel> childRandomWalk0 = CreateObject<RandomWalk2dMobilityModel> ();
       // Position in reference to the original random walk
       childRandomWalk0->SetAttribute ("Bounds", RectangleValue (Rectangle (-5, 5, -5, 5)));
-      childRandomWalk0->SetAttribute ("Speed", StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
+      childRandomWalk0->SetAttribute ("Speed",
+                                      StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
       streamIndex += childRandomWalk0->AssignStreams (streamIndex);
       hierarchical0->SetChild (childRandomWalk0);
       n.Get (0)->AggregateObject (hierarchical0);
       // Repeat for other two nodes
       Ptr<HierarchicalMobilityModel> hierarchical1 = CreateObject<HierarchicalMobilityModel> ();
-      hierarchical1->SetParent (waypointMm); // Same parent as before
+      hierarchical1->SetParent (waypointMm);  // Same parent as before
       Ptr<RandomWalk2dMobilityModel> childRandomWalk1 = CreateObject<RandomWalk2dMobilityModel> ();
       childRandomWalk1->SetAttribute ("Bounds", RectangleValue (Rectangle (-5, 5, -5, 5)));
-      childRandomWalk1->SetAttribute ("Speed", StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
+      childRandomWalk1->SetAttribute ("Speed",
+                                      StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
       streamIndex += childRandomWalk1->AssignStreams (streamIndex);
       hierarchical1->SetChild (childRandomWalk1);
       n.Get (1)->AggregateObject (hierarchical1);
       Ptr<HierarchicalMobilityModel> hierarchical2 = CreateObject<HierarchicalMobilityModel> ();
-      hierarchical2->SetParent (waypointMm); // Same parent as before
+      hierarchical2->SetParent (waypointMm);  // Same parent as before
       Ptr<RandomWalk2dMobilityModel> childRandomWalk2 = CreateObject<RandomWalk2dMobilityModel> ();
       childRandomWalk2->SetAttribute ("Bounds", RectangleValue (Rectangle (-5, 5, -5, 5)));
-      childRandomWalk2->SetAttribute ("Speed", StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
+      childRandomWalk2->SetAttribute ("Speed",
+                                      StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
       streamIndex += childRandomWalk2->AssignStreams (streamIndex);
       hierarchical2->SetChild (childRandomWalk2);
       n.Get (2)->AggregateObject (hierarchical2);
@@ -200,8 +204,10 @@ main (int argc, char *argv[])
 
       // Next, configure the member mobility model
       group.SetMemberMobilityModel ("ns3::RandomWalk2dMobilityModel",
-                                    "Bounds", RectangleValue (Rectangle (-5, 5, -5, 5)),
-                                    "Speed", StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
+                                    "Bounds",
+                                    RectangleValue (Rectangle (-5, 5, -5, 5)),
+                                    "Speed",
+                                    StringValue ("ns3::ConstantRandomVariable[Constant=0.1]"));
 
       // Again, we could call 'SetMemberPositionAllocator' and provide a
       // position allocator here for the member nodes, but none is provided
@@ -226,7 +232,8 @@ main (int argc, char *argv[])
     {
       for (auto nodeIt = n.Begin (); nodeIt != n.End (); ++nodeIt)
         {
-          Simulator::Schedule (NanoSeconds (i * simTime.GetNanoSeconds () / numPrints), &PrintPosition, (*nodeIt));
+          Simulator::Schedule (
+              NanoSeconds (i * simTime.GetNanoSeconds () / numPrints), &PrintPosition, (*nodeIt));
         }
     }
 

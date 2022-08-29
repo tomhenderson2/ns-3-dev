@@ -19,25 +19,25 @@
  *
  */
 
-#include "ns3/propagation-loss-model.h"
+#include "oh-buildings-propagation-loss-model.h"
+
+#include "ns3/double.h"
+#include "ns3/enum.h"
 #include "ns3/log.h"
 #include "ns3/mobility-model.h"
-#include "ns3/double.h"
-#include "ns3/pointer.h"
-#include <cmath>
-#include "oh-buildings-propagation-loss-model.h"
-#include <ns3/mobility-building-info.h>
 #include "ns3/okumura-hata-propagation-loss-model.h"
-#include "ns3/enum.h"
+#include "ns3/pointer.h"
+#include "ns3/propagation-loss-model.h"
+#include <ns3/mobility-building-info.h>
 
+#include <cmath>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("OhBuildingsPropagationLossModel");
 
 NS_OBJECT_ENSURE_REGISTERED (OhBuildingsPropagationLossModel);
-
-
 
 OhBuildingsPropagationLossModel::OhBuildingsPropagationLossModel ()
 {
@@ -45,21 +45,21 @@ OhBuildingsPropagationLossModel::OhBuildingsPropagationLossModel ()
 }
 
 OhBuildingsPropagationLossModel::~OhBuildingsPropagationLossModel ()
-{}
+{
+}
 
 TypeId
 OhBuildingsPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::OhBuildingsPropagationLossModel")
 
-    .SetParent<BuildingsPropagationLossModel> ()
-    .SetGroupName ("Buildings")
+                          .SetParent<BuildingsPropagationLossModel> ()
+                          .SetGroupName ("Buildings")
 
-    .AddConstructor<OhBuildingsPropagationLossModel> ();
+                          .AddConstructor<OhBuildingsPropagationLossModel> ();
 
   return tid;
 }
-
 
 double
 OhBuildingsPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
@@ -76,9 +76,9 @@ OhBuildingsPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityMode
   bool isAIndoor = a1->IsIndoor ();
   bool isBIndoor = b1->IsIndoor ();
 
-  if (!isAIndoor) // a is outdoor
+  if (!isAIndoor)  // a is outdoor
     {
-      if (!isBIndoor) // b is outdoor
+      if (!isBIndoor)  // b is outdoor
         {
           loss = m_okumuraHata->GetLoss (a, b);
           NS_LOG_INFO (this << " O-O : " << loss);
@@ -88,19 +88,18 @@ OhBuildingsPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityMode
           // b indoor
           loss = m_okumuraHata->GetLoss (a, b) + ExternalWallLoss (b1);
           NS_LOG_INFO (this << " O-I : " << loss);
-        } // end b1->isIndoor ()
+        }  // end b1->isIndoor ()
     }
   else
     {
       // a is indoor
-      if (isBIndoor) // b is indoor
+      if (isBIndoor)  // b is indoor
         {
           if (a1->GetBuilding () == b1->GetBuilding ())
             {
               // nodes are in same building -> indoor communication ITU-R P.1238
               loss = m_okumuraHata->GetLoss (a, b) + InternalWallsLoss (a1, b1);
               NS_LOG_INFO (this << " I-I (same building)" << loss);
-
             }
           else
             {
@@ -113,12 +112,11 @@ OhBuildingsPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityMode
         {
           loss = m_okumuraHata->GetLoss (a, b) + ExternalWallLoss (a1);
           NS_LOG_INFO (this << " I-O : " << loss);
-        } // end if (isBIndoor)
-    } // end if (!isAIndoor)
+        }  // end if (isBIndoor)
+    }  // end if (!isAIndoor)
 
   loss = std::max (0.0, loss);
   return loss;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

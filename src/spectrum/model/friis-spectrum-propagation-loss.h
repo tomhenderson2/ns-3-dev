@@ -21,14 +21,12 @@
 #ifndef FRIIS_SPECTRUM_PROPAGATION_LOSS_H
 #define FRIIS_SPECTRUM_PROPAGATION_LOSS_H
 
-
 #include <ns3/spectrum-propagation-loss-model.h>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 class MobilityModel;
-
 
 /**
  * \ingroup spectrum
@@ -44,7 +42,6 @@ class MobilityModel;
  */
 class FriisSpectrumPropagationLossModel : public SpectrumPropagationLossModel
 {
-
 public:
   FriisSpectrumPropagationLossModel ();
   ~FriisSpectrumPropagationLossModel ();
@@ -55,11 +52,10 @@ public:
    */
   static TypeId GetTypeId ();
 
-
-  virtual Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                           Ptr<const MobilityModel> a,
-                                                           Ptr<const MobilityModel> b) const;
-
+  virtual Ptr<SpectrumValue>
+  DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
+                                Ptr<const MobilityModel> a,
+                                Ptr<const MobilityModel> b) const;
 
   /**
    * Return the propagation loss L according to a simplified version of Friis'
@@ -73,11 +69,6 @@ public:
   double CalculateLoss (double f, double d) const;
 };
 
-
-
-
-
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* FRIIS_SPECTRUM_PROPAGATION_LOSS_MODEL_H */

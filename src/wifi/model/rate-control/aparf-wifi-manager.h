@@ -23,7 +23,8 @@
 
 #include "ns3/wifi-remote-station-manager.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 struct AparfWifiRemoteStation;
 
@@ -67,34 +68,41 @@ public:
 
 private:
   void DoInitialize (void) override;
-  WifiRemoteStation * DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation *station,
-                     double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation *station) override;
-  void DoReportDataFailed (WifiRemoteStation *station) override;
-  void DoReportRtsOk (WifiRemoteStation *station,
-                      double ctsSnr, WifiMode ctsMode, double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation *station, double ackSnr, WifiMode ackMode,
-                       double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation *station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation *station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation *station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation *station) override;
+  WifiRemoteStation* DoCreateStation (void) const override;
+  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed (WifiRemoteStation* station) override;
+  void DoReportDataFailed (WifiRemoteStation* station) override;
+  void DoReportRtsOk (WifiRemoteStation* station,
+                      double ctsSnr,
+                      WifiMode ctsMode,
+                      double rtsSnr) override;
+  void DoReportDataOk (WifiRemoteStation* station,
+                       double ackSnr,
+                       WifiMode ackMode,
+                       double dataSnr,
+                       uint16_t dataChannelWidth,
+                       uint8_t dataNss) override;
+  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
 
   /** Check for initializations.
    *
    * \param station The remote station.
    */
-  void CheckInit (AparfWifiRemoteStation *station);
+  void CheckInit (AparfWifiRemoteStation* station);
 
-  uint32_t m_succesMax1; //!< The minimum number of successful transmissions in \"High\" state to try a new power or rate.
-  uint32_t m_succesMax2; //!< The minimum number of successful transmissions in \"Low\" state to try a new power or rate.
-  uint32_t m_failMax;    //!< The minimum number of failed transmissions to try a new power or rate.
-  uint32_t m_powerMax;   //!< The maximum number of power changes.
-  uint8_t m_powerInc;    //!< Step size for increment the power.
-  uint8_t m_powerDec;    //!< Step size for decrement the power.
-  uint8_t m_rateInc;     //!< Step size for increment the rate.
-  uint8_t m_rateDec;     //!< Step size for decrement the rate.
+  uint32_t m_succesMax1;  //!< The minimum number of successful transmissions in \"High\" state to
+                          //!< try a new power or rate.
+  uint32_t m_succesMax2;  //!< The minimum number of successful transmissions in \"Low\" state to
+                          //!< try a new power or rate.
+  uint32_t m_failMax;  //!< The minimum number of failed transmissions to try a new power or rate.
+  uint32_t m_powerMax;  //!< The maximum number of power changes.
+  uint8_t m_powerInc;  //!< Step size for increment the power.
+  uint8_t m_powerDec;  //!< Step size for decrement the power.
+  uint8_t m_rateInc;  //!< Step size for increment the rate.
+  uint8_t m_rateDec;  //!< Step size for decrement the rate.
 
   /**
    * Minimal power level.
@@ -118,6 +126,6 @@ private:
   TracedCallback<DataRate, DataRate, Mac48Address> m_rateChange;
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* APARF_WIFI_MANAGER_H */

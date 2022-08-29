@@ -20,22 +20,22 @@
 
 #include "uan-noise-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (UanNoiseModel);
 
-TypeId UanNoiseModel::GetTypeId (void)
+TypeId
+UanNoiseModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UanNoiseModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Uan")
-  ;
+  static TypeId tid = TypeId ("ns3::UanNoiseModel").SetParent<Object> ().SetGroupName ("Uan");
   return tid;
 }
 
 void
 UanNoiseModel::Clear (void)
-{}
+{
+}
 
 void
 UanNoiseModel::DoDispose (void)
@@ -44,6 +44,4 @@ UanNoiseModel::DoDispose (void)
   Object::DoDispose ();
 }
 
-
-
-} // namespace ns3
+}  // namespace ns3

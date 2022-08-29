@@ -20,76 +20,87 @@
  */
 
 #include "wimax-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "ns3/log.h"
-#include <string>
-#include "ns3/config.h"
-#include "ns3/wimax-net-device.h"
+
 #include "ns3/bs-net-device.h"
+#include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/simple-ofdm-wimax-channel.h"
+#include "ns3/simple-ofdm-wimax-phy.h"
+#include "ns3/simulator.h"
 #include "ns3/ss-net-device.h"
 #include "ns3/wimax-channel.h"
-#include "ns3/simple-ofdm-wimax-channel.h"
-#include "ns3/wimax-phy.h"
-#include "ns3/simple-ofdm-wimax-phy.h"
-#include "ns3/pointer.h"
 #include "ns3/wimax-mac-to-mac-header.h"
+#include "ns3/wimax-net-device.h"
+#include "ns3/wimax-phy.h"
 
+#include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WimaxHelper");
 
 WimaxHelper::WimaxHelper (void)
-  : m_channel (0)
-{}
-
-WimaxHelper::~WimaxHelper (void)
-{}
-
-void WimaxHelper::EnableAsciiForConnection (Ptr<OutputStreamWrapper> os,
-                                            uint32_t nodeid,
-                                            uint32_t deviceid,
-                                            char *netdevice,
-                                            char *connection)
+    : m_channel (0)
 {
-  std::ostringstream oss;
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::" << netdevice << "/" << connection
-      << "/TxQueue/Enqueue";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, os));
-
-  oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::" << netdevice << "/" << connection
-      << "/TxQueue/Dequeue";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, os));
-
-  oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::" << netdevice << "/" << connection
-      << "/TxQueue/Drop";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, os));
 }
 
-Ptr<WimaxPhy> WimaxHelper::CreatePhy (PhyType phyType)
+WimaxHelper::~WimaxHelper (void)
+{
+}
+
+void
+WimaxHelper::EnableAsciiForConnection (Ptr<OutputStreamWrapper> os,
+                                       uint32_t nodeid,
+                                       uint32_t deviceid,
+                                       char* netdevice,
+                                       char* connection)
+{
+  std::ostringstream oss;
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::" << netdevice << "/"
+      << connection << "/TxQueue/Enqueue";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, os));
+
+  oss.str ("");
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::" << netdevice << "/"
+      << connection << "/TxQueue/Dequeue";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, os));
+
+  oss.str ("");
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::" << netdevice << "/"
+      << connection << "/TxQueue/Drop";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, os));
+}
+
+Ptr<WimaxPhy>
+WimaxHelper::CreatePhy (PhyType phyType)
 {
   Ptr<WimaxPhy> phy;
   switch (phyType)
     {
-      case SIMPLE_PHY_TYPE_OFDM:
-        phy = CreateObject<SimpleOfdmWimaxPhy> ();
-        if (!m_channel)
-          {
-            m_channel = CreateObject<SimpleOfdmWimaxChannel> (SimpleOfdmWimaxChannel::COST231_PROPAGATION);
-          }
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid physical type");
-        break;
+    case SIMPLE_PHY_TYPE_OFDM:
+      phy = CreateObject<SimpleOfdmWimaxPhy> ();
+      if (!m_channel)
+        {
+          m_channel
+              = CreateObject<SimpleOfdmWimaxChannel> (SimpleOfdmWimaxChannel::COST231_PROPAGATION);
+        }
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid physical type");
+      break;
     }
 
   return phy;
 }
 
-void WimaxHelper::SetPropagationLossModel (SimpleOfdmWimaxChannel::PropModel propagationModel)
+void
+WimaxHelper::SetPropagationLossModel (SimpleOfdmWimaxChannel::PropModel propagationModel)
 {
   if (!m_channel)
     {
@@ -98,113 +109,120 @@ void WimaxHelper::SetPropagationLossModel (SimpleOfdmWimaxChannel::PropModel pro
   m_channel->GetObject<SimpleOfdmWimaxChannel> ()->SetPropagationModel (propagationModel);
 }
 
-Ptr<WimaxPhy> WimaxHelper::CreatePhy (PhyType phyType, char * SNRTraceFilePath, bool activateLoss)
+Ptr<WimaxPhy>
+WimaxHelper::CreatePhy (PhyType phyType, char* SNRTraceFilePath, bool activateLoss)
 {
   Ptr<WimaxPhy> phy;
   Ptr<SimpleOfdmWimaxPhy> sphy;
   switch (phyType)
     {
-      case SIMPLE_PHY_TYPE_OFDM:
-        sphy = CreateObject<SimpleOfdmWimaxPhy> ();
-        phy = sphy;
-        sphy->SetSNRToBlockErrorRateTracesPath (SNRTraceFilePath);
-        sphy->ActivateLoss (activateLoss);
-        if (!m_channel)
-          {
-            m_channel = CreateObject<SimpleOfdmWimaxChannel> (SimpleOfdmWimaxChannel::COST231_PROPAGATION);
-          }
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid physical type");
-        break;
+    case SIMPLE_PHY_TYPE_OFDM:
+      sphy = CreateObject<SimpleOfdmWimaxPhy> ();
+      phy = sphy;
+      sphy->SetSNRToBlockErrorRateTracesPath (SNRTraceFilePath);
+      sphy->ActivateLoss (activateLoss);
+      if (!m_channel)
+        {
+          m_channel
+              = CreateObject<SimpleOfdmWimaxChannel> (SimpleOfdmWimaxChannel::COST231_PROPAGATION);
+        }
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid physical type");
+      break;
     }
 
   return phy;
 }
 
-Ptr<WimaxPhy> WimaxHelper::CreatePhyWithoutChannel (PhyType phyType)
+Ptr<WimaxPhy>
+WimaxHelper::CreatePhyWithoutChannel (PhyType phyType)
 {
   Ptr<WimaxPhy> phy;
   switch (phyType)
     {
-      case SIMPLE_PHY_TYPE_OFDM:
-        phy = CreateObject<SimpleOfdmWimaxPhy> ();
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid physical type");
-        break;
+    case SIMPLE_PHY_TYPE_OFDM:
+      phy = CreateObject<SimpleOfdmWimaxPhy> ();
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid physical type");
+      break;
     }
 
   return phy;
 }
 
-Ptr<WimaxPhy> WimaxHelper::CreatePhyWithoutChannel (PhyType phyType, char * SNRTraceFilePath, bool activateLoss)
+Ptr<WimaxPhy>
+WimaxHelper::CreatePhyWithoutChannel (PhyType phyType, char* SNRTraceFilePath, bool activateLoss)
 {
   Ptr<WimaxPhy> phy;
   Ptr<SimpleOfdmWimaxPhy> sphy;
   switch (phyType)
     {
-      case SIMPLE_PHY_TYPE_OFDM:
-        sphy = CreateObject<SimpleOfdmWimaxPhy> ();
-        phy = sphy;
-        sphy->SetSNRToBlockErrorRateTracesPath (SNRTraceFilePath);
-        sphy->ActivateLoss (activateLoss);
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid physical type");
-        break;
+    case SIMPLE_PHY_TYPE_OFDM:
+      sphy = CreateObject<SimpleOfdmWimaxPhy> ();
+      phy = sphy;
+      sphy->SetSNRToBlockErrorRateTracesPath (SNRTraceFilePath);
+      sphy->ActivateLoss (activateLoss);
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid physical type");
+      break;
     }
 
   return phy;
 }
 
-Ptr<UplinkScheduler> WimaxHelper::CreateUplinkScheduler (SchedulerType schedulerType)
+Ptr<UplinkScheduler>
+WimaxHelper::CreateUplinkScheduler (SchedulerType schedulerType)
 {
   Ptr<UplinkScheduler> uplinkScheduler;
   switch (schedulerType)
     {
-      case SCHED_TYPE_SIMPLE:
-        uplinkScheduler = CreateObject<UplinkSchedulerSimple> ();
-        break;
-      case SCHED_TYPE_RTPS:
-        uplinkScheduler = CreateObject<UplinkSchedulerRtps> ();
-        break;
-      case SCHED_TYPE_MBQOS:
-        uplinkScheduler = CreateObject<UplinkSchedulerMBQoS> (Seconds (0.25));
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid scheduling type");
-        break;
+    case SCHED_TYPE_SIMPLE:
+      uplinkScheduler = CreateObject<UplinkSchedulerSimple> ();
+      break;
+    case SCHED_TYPE_RTPS:
+      uplinkScheduler = CreateObject<UplinkSchedulerRtps> ();
+      break;
+    case SCHED_TYPE_MBQOS:
+      uplinkScheduler = CreateObject<UplinkSchedulerMBQoS> (Seconds (0.25));
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid scheduling type");
+      break;
     }
   return uplinkScheduler;
 }
 
-Ptr<BSScheduler> WimaxHelper::CreateBSScheduler (SchedulerType schedulerType)
+Ptr<BSScheduler>
+WimaxHelper::CreateBSScheduler (SchedulerType schedulerType)
 {
   Ptr<BSScheduler> bsScheduler;
   switch (schedulerType)
     {
-      case SCHED_TYPE_SIMPLE:
-        bsScheduler = CreateObject<BSSchedulerSimple> ();
-        break;
-      case SCHED_TYPE_RTPS:
-        bsScheduler = CreateObject<BSSchedulerRtps> ();
-        break;
-      case SCHED_TYPE_MBQOS:
-        bsScheduler = CreateObject<BSSchedulerSimple> ();
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid scheduling type");
-        break;
+    case SCHED_TYPE_SIMPLE:
+      bsScheduler = CreateObject<BSSchedulerSimple> ();
+      break;
+    case SCHED_TYPE_RTPS:
+      bsScheduler = CreateObject<BSSchedulerRtps> ();
+      break;
+    case SCHED_TYPE_MBQOS:
+      bsScheduler = CreateObject<BSSchedulerSimple> ();
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid scheduling type");
+      break;
     }
   return bsScheduler;
 }
 
-NetDeviceContainer WimaxHelper::Install (NodeContainer c,
-                                         NetDeviceType deviceType,
-                                         PhyType phyType,
-                                         SchedulerType schedulerType,
-                                         double frameDuration)
+NetDeviceContainer
+WimaxHelper::Install (NodeContainer c,
+                      NetDeviceType deviceType,
+                      PhyType phyType,
+                      SchedulerType schedulerType,
+                      double frameDuration)
 {
   NetDeviceContainer devices;
   for (NodeContainer::Iterator i = c.Begin (); i != c.End (); i++)
@@ -235,7 +253,7 @@ NetDeviceContainer WimaxHelper::Install (NodeContainer c,
       device->SetAddress (Mac48Address::Allocate ());
       phy->SetDevice (device);
       device->Start ();
-      device->Attach (m_channel); // attach channel
+      device->Attach (m_channel);  // attach channel
 
       node->AddDevice (device);
 
@@ -244,10 +262,11 @@ NetDeviceContainer WimaxHelper::Install (NodeContainer c,
   return devices;
 }
 
-NetDeviceContainer WimaxHelper::Install (NodeContainer c,
-                                         NetDeviceType deviceType,
-                                         PhyType phyType,
-                                         SchedulerType schedulerType)
+NetDeviceContainer
+WimaxHelper::Install (NodeContainer c,
+                      NetDeviceType deviceType,
+                      PhyType phyType,
+                      SchedulerType schedulerType)
 {
   NetDeviceContainer devices;
   for (NodeContainer::Iterator i = c.Begin (); i != c.End (); i++)
@@ -274,7 +293,7 @@ NetDeviceContainer WimaxHelper::Install (NodeContainer c,
       device->SetAddress (Mac48Address::Allocate ());
       phy->SetDevice (device);
       device->Start ();
-      device->Attach (m_channel); // attach channel
+      device->Attach (m_channel);  // attach channel
 
       node->AddDevice (device);
 
@@ -283,18 +302,19 @@ NetDeviceContainer WimaxHelper::Install (NodeContainer c,
   return devices;
 }
 
-NetDeviceContainer WimaxHelper::Install (NodeContainer c,
-                                         NetDeviceType deviceType,
-                                         PhyType phyType,
-                                         Ptr<WimaxChannel> channel,
-                                         SchedulerType schedulerType)
+NetDeviceContainer
+WimaxHelper::Install (NodeContainer c,
+                      NetDeviceType deviceType,
+                      PhyType phyType,
+                      Ptr<WimaxChannel> channel,
+                      SchedulerType schedulerType)
 {
   NetDeviceContainer devices;
   for (NodeContainer::Iterator i = c.Begin (); i != c.End (); i++)
     {
       Ptr<Node> node = *i;
 
-      Ptr<WimaxPhy> phy = CreatePhyWithoutChannel (phyType, (char*) "dummy", 0);
+      Ptr<WimaxPhy> phy = CreatePhyWithoutChannel (phyType, (char*)"dummy", 0);
       Ptr<WimaxNetDevice> device;
       Ptr<UplinkScheduler> uplinkScheduler = CreateUplinkScheduler (schedulerType);
       Ptr<BSScheduler> bsScheduler = CreateBSScheduler (schedulerType);
@@ -322,15 +342,15 @@ NetDeviceContainer WimaxHelper::Install (NodeContainer c,
   return devices;
 }
 
-Ptr<WimaxNetDevice> WimaxHelper::Install (Ptr<Node> node,
-                                          NetDeviceType deviceType,
-                                          PhyType phyType,
-                                          Ptr<WimaxChannel> channel,
-                                          SchedulerType schedulerType)
+Ptr<WimaxNetDevice>
+WimaxHelper::Install (Ptr<Node> node,
+                      NetDeviceType deviceType,
+                      PhyType phyType,
+                      Ptr<WimaxChannel> channel,
+                      SchedulerType schedulerType)
 {
-
   // Ptr<WimaxPhy> phy = CreatePhyWithoutChannel (phyType);
-  Ptr<WimaxPhy> phy = CreatePhyWithoutChannel (phyType, (char*) "dummy", 0);
+  Ptr<WimaxPhy> phy = CreatePhyWithoutChannel (phyType, (char*)"dummy", 0);
   Ptr<WimaxNetDevice> device;
   Ptr<UplinkScheduler> uplinkScheduler = CreateUplinkScheduler (schedulerType);
   Ptr<BSScheduler> bsScheduler = CreateBSScheduler (schedulerType);
@@ -401,25 +421,30 @@ WimaxHelper::EnableLogComponents (void)
   LogComponentEnable ("WimaxMacQueue", LOG_LEVEL_ALL);
 }
 
-
-void WimaxHelper::AsciiRxEvent (Ptr<OutputStreamWrapper> stream,
-                                std::string path,
-                                Ptr<const Packet> packet,
-                                const Mac48Address &source)
+void
+WimaxHelper::AsciiRxEvent (Ptr<OutputStreamWrapper> stream,
+                           std::string path,
+                           Ptr<const Packet> packet,
+                           const Mac48Address& source)
 {
   *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " from: " << source << " ";
   *stream->GetStream () << path << std::endl;
 }
 
-void WimaxHelper::AsciiTxEvent (Ptr<OutputStreamWrapper> stream, std::string path, Ptr<const Packet> packet, const Mac48Address &dest)
+void
+WimaxHelper::AsciiTxEvent (Ptr<OutputStreamWrapper> stream,
+                           std::string path,
+                           Ptr<const Packet> packet,
+                           const Mac48Address& dest)
 {
   *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " to: " << dest << " ";
   *stream->GetStream () << path << std::endl;
 }
 
-ServiceFlow WimaxHelper::CreateServiceFlow (ServiceFlow::Direction direction,
-                                            ServiceFlow::SchedulingType schedulinType,
-                                            IpcsClassifierRecord classifier)
+ServiceFlow
+WimaxHelper::CreateServiceFlow (ServiceFlow::Direction direction,
+                                ServiceFlow::SchedulingType schedulinType,
+                                IpcsClassifierRecord classifier)
 {
   CsParameters csParam (CsParameters::ADD, classifier);
   ServiceFlow serviceFlow = ServiceFlow (direction);
@@ -454,7 +479,8 @@ WimaxHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
   Ptr<WimaxNetDevice> device = nd->GetObject<WimaxNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("WimaxHelper::EnableAsciiInternal(): Device " << device << " not of type ns3::WimaxNetDevice");
+      NS_LOG_INFO ("WimaxHelper::EnableAsciiInternal(): Device "
+                   << device << " not of type ns3::WimaxNetDevice");
       return;
     }
 
@@ -506,25 +532,33 @@ WimaxHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
       // transmit queue.
       //
 
-      EnableAsciiForConnection (theStream, nodeid, deviceid, (char*) "WimaxNetDevice", (char*) "InitialRangingConnection");
-      EnableAsciiForConnection (theStream, nodeid, deviceid, (char*) "WimaxNetDevice", (char*) "BroadcastConnection");
+      EnableAsciiForConnection (
+          theStream, nodeid, deviceid, (char*)"WimaxNetDevice", (char*)"InitialRangingConnection");
+      EnableAsciiForConnection (
+          theStream, nodeid, deviceid, (char*)"WimaxNetDevice", (char*)"BroadcastConnection");
 
-      // The following connections can not be made right away because the BasicConnection and the PrimaryConnection are created later.
-      // We defer the creation to the SubscriberStationNetDevice
+      // The following connections can not be made right away because the BasicConnection and the
+      // PrimaryConnection are created later. We defer the creation to the
+      // SubscriberStationNetDevice
 
-      // EnableAsciiForConnection (theStream, nodeid, deviceid, (char*) "SubscriberStationNetDevice", (char*) "BasicConnection");
-      // EnableAsciiForConnection (theStream, nodeid, deviceid, (char*) "SubscriberStationNetDevice", (char*) "PrimaryConnection");
+      // EnableAsciiForConnection (theStream, nodeid, deviceid, (char*)
+      // "SubscriberStationNetDevice", (char*) "BasicConnection"); EnableAsciiForConnection
+      // (theStream, nodeid, deviceid, (char*) "SubscriberStationNetDevice", (char*)
+      // "PrimaryConnection");
 
       Ptr<SubscriberStationNetDevice> ssNetDev = DynamicCast<SubscriberStationNetDevice> (nd);
       if (ssNetDev)
         {
-          SubscriberStationNetDevice::AsciiTraceCallback EnqueueCb = MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, theStream);
+          SubscriberStationNetDevice::AsciiTraceCallback EnqueueCb
+              = MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, theStream);
           ssNetDev->SetAsciiTxQueueEnqueueCallback (EnqueueCb);
 
-          SubscriberStationNetDevice::AsciiTraceCallback DequeueCb = MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, theStream);
+          SubscriberStationNetDevice::AsciiTraceCallback DequeueCb
+              = MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, theStream);
           ssNetDev->SetAsciiTxQueueDequeueCallback (DequeueCb);
 
-          SubscriberStationNetDevice::AsciiTraceCallback DropCb = MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, theStream);
+          SubscriberStationNetDevice::AsciiTraceCallback DropCb
+              = MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, theStream);
           ssNetDev->SetAsciiTxQueueDropCallback (DropCb);
         }
 
@@ -554,25 +588,31 @@ WimaxHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
   oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::WimaxNetDevice/Tx";
   Config::Connect (oss.str (), MakeBoundCallback (&WimaxHelper::AsciiTxEvent, stream));
 
-  EnableAsciiForConnection (stream, nodeid, deviceid, (char*) "WimaxNetDevice", (char*) "InitialRangingConnection");
-  EnableAsciiForConnection (stream, nodeid, deviceid, (char*) "WimaxNetDevice", (char*) "BroadcastConnection");
+  EnableAsciiForConnection (
+      stream, nodeid, deviceid, (char*)"WimaxNetDevice", (char*)"InitialRangingConnection");
+  EnableAsciiForConnection (
+      stream, nodeid, deviceid, (char*)"WimaxNetDevice", (char*)"BroadcastConnection");
 
-  // The following connections can not be made right away because the BasicConnection and the PrimaryConnection are created later.
-  // We defer the creation to the SubscriberStationNetDevice
+  // The following connections can not be made right away because the BasicConnection and the
+  // PrimaryConnection are created later. We defer the creation to the SubscriberStationNetDevice
 
-  // EnableAsciiForConnection (stream, nodeid, deviceid, (char*) "SubscriberStationNetDevice", (char*) "BasicConnection");
-  // EnableAsciiForConnection (stream, nodeid, deviceid, (char*) "SubscriberStationNetDevice", (char*) "PrimaryConnection");
+  // EnableAsciiForConnection (stream, nodeid, deviceid, (char*) "SubscriberStationNetDevice",
+  // (char*) "BasicConnection"); EnableAsciiForConnection (stream, nodeid, deviceid, (char*)
+  // "SubscriberStationNetDevice", (char*) "PrimaryConnection");
 
   Ptr<SubscriberStationNetDevice> ssNetDev = DynamicCast<SubscriberStationNetDevice> (nd);
   if (ssNetDev)
     {
-      SubscriberStationNetDevice::AsciiTraceCallback EnqueueCb = MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, stream);
+      SubscriberStationNetDevice::AsciiTraceCallback EnqueueCb
+          = MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, stream);
       ssNetDev->SetAsciiTxQueueEnqueueCallback (EnqueueCb);
 
-      SubscriberStationNetDevice::AsciiTraceCallback DequeueCb = MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, stream);
+      SubscriberStationNetDevice::AsciiTraceCallback DequeueCb
+          = MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, stream);
       ssNetDev->SetAsciiTxQueueDequeueCallback (DequeueCb);
 
-      SubscriberStationNetDevice::AsciiTraceCallback DropCb = MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream);
+      SubscriberStationNetDevice::AsciiTraceCallback DropCb
+          = MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream);
       ssNetDev->SetAsciiTxQueueDropCallback (DropCb);
     }
 }
@@ -582,11 +622,11 @@ WimaxHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
  * \param file pcap file
  * \param burst packet burst to print
  */
-static void PcapSniffTxRxEvent (Ptr<PcapFileWrapper> file,
-                                Ptr<const PacketBurst> burst)
+static void
+PcapSniffTxRxEvent (Ptr<PcapFileWrapper> file, Ptr<const PacketBurst> burst)
 {
-  std::list<Ptr<Packet> > packets = burst->GetPackets ();
-  for (std::list<Ptr<Packet> >::iterator iter = packets.begin (); iter != packets.end (); ++iter)
+  std::list<Ptr<Packet>> packets = burst->GetPackets ();
+  for (std::list<Ptr<Packet>>::iterator iter = packets.begin (); iter != packets.end (); ++iter)
     {
       Ptr<Packet> p = (*iter)->Copy ();
       WimaxMacToMacHeader m2m (p->GetSize ());
@@ -596,7 +636,10 @@ static void PcapSniffTxRxEvent (Ptr<PcapFileWrapper> file,
 }
 
 void
-WimaxHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool explicitFilename, bool promiscuous)
+WimaxHelper::EnablePcapInternal (std::string prefix,
+                                 Ptr<NetDevice> nd,
+                                 bool explicitFilename,
+                                 bool promiscuous)
 {
   //
   // All of the Pcap enable functions vector through here including the ones
@@ -606,7 +649,8 @@ WimaxHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool exp
   Ptr<WimaxNetDevice> device = nd->GetObject<WimaxNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("WimaxHelper::EnablePcapInternal(): Device " << &device << " not of type ns3::WimaxNetDevice");
+      NS_LOG_INFO ("WimaxHelper::EnablePcapInternal(): Device "
+                   << &device << " not of type ns3::WimaxNetDevice");
       return;
     }
 
@@ -622,7 +666,8 @@ WimaxHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool exp
       filename = pcapHelper.GetFilenameFromDevice (prefix, device);
     }
 
-  Ptr<PcapFileWrapper> file = pcapHelper.CreateFile (filename, std::ios::out, PcapHelper::DLT_EN10MB);
+  Ptr<PcapFileWrapper> file
+      = pcapHelper.CreateFile (filename, std::ios::out, PcapHelper::DLT_EN10MB);
 
   phy->TraceConnectWithoutContext ("Tx", MakeBoundCallback (&PcapSniffTxRxEvent, file));
   phy->TraceConnectWithoutContext ("Rx", MakeBoundCallback (&PcapSniffTxRxEvent, file));
@@ -657,4 +702,4 @@ WimaxHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
   return (currentStream - stream);
 }
 
-} // namespace ns3
+}  // namespace ns3

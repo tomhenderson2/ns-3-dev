@@ -29,7 +29,8 @@
 
 #include "tcp-congestion-ops.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class TcpSocketState;
 
@@ -106,8 +107,7 @@ public:
    * \param rtt last RTT
    *
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                          const Time& rtt);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
   /**
    * \brief Enable/disable Veno depending on the congestion state
@@ -136,13 +136,11 @@ public:
    *
    * \return the slow start threshold value
    */
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
   virtual Ptr<TcpCongestionOps> Fork ();
 
 protected:
-
 private:
   /**
    * \brief Enable Veno algorithm to start Veno sampling
@@ -162,16 +160,16 @@ private:
   void DisableVeno ();
 
 private:
-  Time m_baseRtt;                    //!< Minimum of all RTT measurements seen during connection
-  Time m_minRtt;                     //!< Minimum of RTTs measured within last RTT
-  uint32_t m_cntRtt;                 //!< Number of RTT measurements during last RTT
-  bool m_doingVenoNow;               //!< If true, do Veno for this RTT
-  uint32_t m_diff;                   //!< Difference between expected and actual throughput
-  bool m_inc;                        //!< If true, cwnd needs to be incremented
-  uint32_t m_ackCnt;                 //!< Number of received ACK
-  uint32_t m_beta;                   //!< Threshold for congestion detection
+  Time m_baseRtt;  //!< Minimum of all RTT measurements seen during connection
+  Time m_minRtt;  //!< Minimum of RTTs measured within last RTT
+  uint32_t m_cntRtt;  //!< Number of RTT measurements during last RTT
+  bool m_doingVenoNow;  //!< If true, do Veno for this RTT
+  uint32_t m_diff;  //!< Difference between expected and actual throughput
+  bool m_inc;  //!< If true, cwnd needs to be incremented
+  uint32_t m_ackCnt;  //!< Number of received ACK
+  uint32_t m_beta;  //!< Threshold for congestion detection
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // TCPVENO_H
+#endif  // TCPVENO_H

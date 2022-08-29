@@ -21,11 +21,12 @@
 #ifndef UAN_NOISE_MODEL_DEFAULT_H
 #define UAN_NOISE_MODEL_DEFAULT_H
 
-#include "ns3/uan-noise-model.h"
 #include "ns3/attribute.h"
 #include "ns3/object.h"
+#include "ns3/uan-noise-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup uan
@@ -48,7 +49,7 @@ namespace ns3 {
 class UanNoiseModelDefault : public UanNoiseModel
 {
 public:
-  UanNoiseModelDefault ();           //!< Default constructor.
+  UanNoiseModelDefault ();  //!< Default constructor.
   virtual ~UanNoiseModelDefault ();  //!< Dummy destructor, DoDispose.
 
   /**
@@ -61,11 +62,11 @@ public:
   virtual double GetNoiseDbHz (double fKhz) const;
 
 private:
-  double m_wind;      //!< Wind speed in m/s.
+  double m_wind;  //!< Wind speed in m/s.
   double m_shipping;  //!< Shipping contribution to noise between 0 and 1.
 
 };  // class UanNoiseModelDefault
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_NOISE_MODEL_DEFAULT_H */

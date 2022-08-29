@@ -19,11 +19,13 @@
  */
 
 #include "list-scheduler.h"
+
+#include "assert.h"
 #include "event-impl.h"
 #include "log.h"
-#include <utility>
+
 #include <string>
-#include "assert.h"
+#include <utility>
 
 /**
  * \file
@@ -31,7 +33,8 @@
  * ns3::ListScheduler implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ListScheduler");
 
@@ -41,10 +44,9 @@ TypeId
 ListScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ListScheduler")
-    .SetParent<Scheduler> ()
-    .SetGroupName ("Core")
-    .AddConstructor<ListScheduler> ()
-  ;
+                          .SetParent<Scheduler> ()
+                          .SetGroupName ("Core")
+                          .AddConstructor<ListScheduler> ();
   return tid;
 }
 
@@ -52,11 +54,13 @@ ListScheduler::ListScheduler ()
 {
   NS_LOG_FUNCTION (this);
 }
+
 ListScheduler::~ListScheduler ()
-{}
+{
+}
 
 void
-ListScheduler::Insert (const Event &ev)
+ListScheduler::Insert (const Event& ev)
 {
   NS_LOG_FUNCTION (this << &ev);
   for (EventsI i = m_events.begin (); i != m_events.end (); i++)
@@ -69,12 +73,14 @@ ListScheduler::Insert (const Event &ev)
     }
   m_events.push_back (ev);
 }
+
 bool
 ListScheduler::IsEmpty (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_events.empty ();
 }
+
 Scheduler::Event
 ListScheduler::PeekNext (void) const
 {
@@ -92,7 +98,7 @@ ListScheduler::RemoveNext (void)
 }
 
 void
-ListScheduler::Remove (const Event &ev)
+ListScheduler::Remove (const Event& ev)
 {
   NS_LOG_FUNCTION (this << &ev);
   for (EventsI i = m_events.begin (); i != m_events.end (); i++)
@@ -107,4 +113,4 @@ ListScheduler::Remove (const Event &ev)
   NS_ASSERT (false);
 }
 
-} // namespace ns3
+}  // namespace ns3

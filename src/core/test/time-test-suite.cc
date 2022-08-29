@@ -20,18 +20,19 @@
  * TimeStep support by Emmanuelle Laprise <emmanuelle.laprise@bluekazoo.ca>
  */
 
+#include "ns3/int64x64.h"
+#include "ns3/nstime.h"
+#include "ns3/test.h"
+
 #include <array>
 #include <iomanip>
 #include <iostream>
-#include <string>
 #include <sstream>
+#include <string>
 #include <tuple>
 
-#include "ns3/nstime.h"
-#include "ns3/int64x64.h"
-#include "ns3/test.h"
-
 using namespace ns3;
+
 /**
  * \ingroup core-tests
  * \brief time simple test case, Checks the basic operations on time
@@ -75,7 +76,7 @@ private:
    * \param val Value to multiply by
    * \param msg Error message to print if test fails
    */
-  template<typename T>
+  template <typename T>
   void TestMultiplication (Time t, Time expected, T val, const std::string& msg);
 
   /**
@@ -98,7 +99,7 @@ private:
    * \param val Value to divide by
    * \param msg Error message to print if test fails
    */
-  template<typename T>
+  template <typename T>
   void TestDivision (Time t, Time expected, T val, const std::string& msg);
 
   /**
@@ -113,17 +114,20 @@ private:
 };
 
 TimeSimpleTestCase::TimeSimpleTestCase ()
-  : TestCase ("Sanity check of common time operations")
-{}
+    : TestCase ("Sanity check of common time operations")
+{
+}
 
 void
 TimeSimpleTestCase::DoSetup (void)
-{}
+{
+}
 
-void TimeSimpleTestCase::DoTimeOperations (void)
+void
+TimeSimpleTestCase::DoTimeOperations (void)
 {
   // Test Multiplication
-  constexpr long long oneSec =  1000000000;  // conversion to default nanoseconds
+  constexpr long long oneSec = 1000000000;  // conversion to default nanoseconds
 
   // Time in seconds
   ns3::Time t1 = Time (125LL * oneSec);
@@ -131,7 +135,7 @@ void TimeSimpleTestCase::DoTimeOperations (void)
 
   std::cout << "Testing Time Subtraction \n";
 
-  NS_TEST_ASSERT_MSG_EQ ( (t2 - t1).GetSeconds (), 1875, "Time Subtraction");
+  NS_TEST_ASSERT_MSG_EQ ((t2 - t1).GetSeconds (), 1875, "Time Subtraction");
 
   // Test Multiplication Operations:
   std::cout << "Testing Time Multiplication \n";
@@ -148,39 +152,35 @@ void TimeSimpleTestCase::DoTimeOperations (void)
   std::cout << "Testing modulo division \n";
 
   t1 = Time (101LL * oneSec);
-  NS_TEST_ASSERT_MSG_EQ ( (t2 % t1).GetSeconds (), 81, "Remainder Operation (2000 % 101 = 81)" );
-  NS_TEST_ASSERT_MSG_EQ ( Div (t2,t1), 19, "Modular Divison");
-  NS_TEST_ASSERT_MSG_EQ ( Rem (t2,t1).GetSeconds (), 81, "Remainder Operation (2000 % 101 = 81)" );
-
+  NS_TEST_ASSERT_MSG_EQ ((t2 % t1).GetSeconds (), 81, "Remainder Operation (2000 % 101 = 81)");
+  NS_TEST_ASSERT_MSG_EQ (Div (t2, t1), 19, "Modular Divison");
+  NS_TEST_ASSERT_MSG_EQ (Rem (t2, t1).GetSeconds (), 81, "Remainder Operation (2000 % 101 = 81)");
 }
 
 void
 TimeSimpleTestCase::DoRun (void)
 {
-  NS_TEST_ASSERT_MSG_EQ_TOL (Years (1.0).GetYears (), 1.0, Years (1).GetYears (),
-                             "is 1 really 1 ?");
-  NS_TEST_ASSERT_MSG_EQ_TOL (Years (10.0).GetYears (), 10.0, Years (1).GetYears (),
-                             "is 10 really 10 ?");
-  NS_TEST_ASSERT_MSG_EQ_TOL (Days (1.0).GetDays (), 1.0, Days (1).GetDays (),
-                             "is 1 really 1 ?");
-  NS_TEST_ASSERT_MSG_EQ_TOL (Days (10.0).GetDays (), 10.0, Days (1).GetDays (),
-                             "is 10 really 10 ?");
-  NS_TEST_ASSERT_MSG_EQ_TOL (Hours (1.0).GetHours (), 1.0, Hours (1).GetHours (),
-                             "is 1 really 1 ?");
-  NS_TEST_ASSERT_MSG_EQ_TOL (Hours (10.0).GetHours (), 10.0, Hours (1).GetHours (),
-                             "is 10 really 10 ?");
-  NS_TEST_ASSERT_MSG_EQ_TOL (Minutes (1.0).GetMinutes (), 1.0, Minutes (1).GetMinutes (),
-                             "is 1 really 1 ?");
-  NS_TEST_ASSERT_MSG_EQ_TOL (Minutes (10.0).GetMinutes (), 10.0, Minutes (1).GetMinutes (),
-                             "is 10 really 10 ?");
-  NS_TEST_ASSERT_MSG_EQ_TOL (Seconds (1.0).GetSeconds (), 1.0, TimeStep (1).GetSeconds (),
-                             "is 1 really 1 ?");
-  NS_TEST_ASSERT_MSG_EQ_TOL (Seconds (10.0).GetSeconds (), 10.0, TimeStep (1).GetSeconds (),
-                             "is 10 really 10 ?");
-  NS_TEST_ASSERT_MSG_EQ (MilliSeconds (1).GetMilliSeconds (), 1,
-                         "is 1ms really 1ms ?");
-  NS_TEST_ASSERT_MSG_EQ (MicroSeconds (1).GetMicroSeconds (), 1,
-                         "is 1us really 1us ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      Years (1.0).GetYears (), 1.0, Years (1).GetYears (), "is 1 really 1 ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      Years (10.0).GetYears (), 10.0, Years (1).GetYears (), "is 10 really 10 ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (Days (1.0).GetDays (), 1.0, Days (1).GetDays (), "is 1 really 1 ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      Days (10.0).GetDays (), 10.0, Days (1).GetDays (), "is 10 really 10 ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      Hours (1.0).GetHours (), 1.0, Hours (1).GetHours (), "is 1 really 1 ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      Hours (10.0).GetHours (), 10.0, Hours (1).GetHours (), "is 10 really 10 ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      Minutes (1.0).GetMinutes (), 1.0, Minutes (1).GetMinutes (), "is 1 really 1 ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      Minutes (10.0).GetMinutes (), 10.0, Minutes (1).GetMinutes (), "is 10 really 10 ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      Seconds (1.0).GetSeconds (), 1.0, TimeStep (1).GetSeconds (), "is 1 really 1 ?");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      Seconds (10.0).GetSeconds (), 10.0, TimeStep (1).GetSeconds (), "is 10 really 10 ?");
+  NS_TEST_ASSERT_MSG_EQ (MilliSeconds (1).GetMilliSeconds (), 1, "is 1ms really 1ms ?");
+  NS_TEST_ASSERT_MSG_EQ (MicroSeconds (1).GetMicroSeconds (), 1, "is 1us really 1us ?");
 
   DoTimeOperations ();
 
@@ -199,27 +199,24 @@ TimeSimpleTestCase::DoRun (void)
   int64_t tenValue = ten.GetInteger ();
   Time::SetResolution (Time::PS);
   int64_t tenKValue = ten.GetInteger ();
-  NS_TEST_ASSERT_MSG_EQ (tenValue * 1000, tenKValue,
-                         "change resolution to PS");
+  NS_TEST_ASSERT_MSG_EQ (tenValue * 1000, tenKValue, "change resolution to PS");
 }
 
 void
 TimeSimpleTestCase::DoTeardown (void)
-{}
+{
+}
 
-template<typename T>
+template <typename T>
 void
-TimeSimpleTestCase::TestMultiplication (Time t, Time expected, T val,
-                                        const std::string& msg)
+TimeSimpleTestCase::TestMultiplication (Time t, Time expected, T val, const std::string& msg)
 
 {
   using TestEntry = std::tuple<Time, std::string>;
-  std::array<TestEntry, 2> TESTS{
-    std::make_tuple (t * val, "Test Time * value: "),
-    std::make_tuple (val * t, "Test Time * value: ")
-  };
+  std::array<TestEntry, 2> TESTS{ std::make_tuple (t * val, "Test Time * value: "),
+                                  std::make_tuple (val * t, "Test Time * value: ") };
 
-  for (auto test: TESTS )
+  for (auto test : TESTS)
     {
       std::string errMsg = std::get<1> (test) + msg;
 
@@ -237,23 +234,21 @@ TimeSimpleTestCase::TestMultiplicationByIntegerTypes ()
   Time expected = Time (t.GetTimeStep () * scale);
 
   TestMultiplication (t, expected, static_cast<char> (scale), "Multiplication by char");
-  TestMultiplication (t, expected, static_cast<unsigned char> (scale),
-                      "Multiplication by unsigned char");
+  TestMultiplication (
+      t, expected, static_cast<unsigned char> (scale), "Multiplication by unsigned char");
   TestMultiplication (t, expected, static_cast<short> (scale), "Multiplication by short");
-  TestMultiplication (t, expected, static_cast<unsigned short> (scale),
-                      "Multiplication by unsigned short");
+  TestMultiplication (
+      t, expected, static_cast<unsigned short> (scale), "Multiplication by unsigned short");
   TestMultiplication (t, expected, static_cast<int> (scale), "Multiplication by int");
-  TestMultiplication (t, expected, static_cast<unsigned int> (scale),
-                      "Multiplication by unsigned int");
+  TestMultiplication (
+      t, expected, static_cast<unsigned int> (scale), "Multiplication by unsigned int");
   TestMultiplication (t, expected, static_cast<long> (scale), "Multiplication by long");
-  TestMultiplication (t, expected, static_cast<unsigned long> (scale),
-                      "Multiplication by unsigned long");
-  TestMultiplication (t, expected, static_cast<long long> (scale),
-                      "Multiplication by long long");
-  TestMultiplication (t, expected, static_cast<unsigned long long> (scale),
-                      "Multiplication by unsigned long long");
-  TestMultiplication (t, expected, static_cast<std::size_t> (scale),
-                      "Multiplication by size_t");
+  TestMultiplication (
+      t, expected, static_cast<unsigned long> (scale), "Multiplication by unsigned long");
+  TestMultiplication (t, expected, static_cast<long long> (scale), "Multiplication by long long");
+  TestMultiplication (
+      t, expected, static_cast<unsigned long long> (scale), "Multiplication by unsigned long long");
+  TestMultiplication (t, expected, static_cast<std::size_t> (scale), "Multiplication by size_t");
 
   int64x64_t scale64 = 100;
   TestMultiplication (t, expected, scale64, "Multiplication by int64x64_t");
@@ -269,11 +264,10 @@ TimeSimpleTestCase::TestMultiplicationByDecimalTypes ()
   Time expected = Time (t.GetDouble () * scale);
 
   TestMultiplication (t, expected, scale, "Multiplication by float");
-  TestMultiplication (t, expected, static_cast<double> (scale),
-                      "Multiplication by double");
+  TestMultiplication (t, expected, static_cast<double> (scale), "Multiplication by double");
 }
 
-template<typename T>
+template <typename T>
 void
 TimeSimpleTestCase::TestDivision (Time t, Time expected, T val, const std::string& msg)
 {
@@ -292,23 +286,17 @@ TimeSimpleTestCase::TestDivisionByIntegerTypes ()
   Time expected = Time (t.GetTimeStep () / scale);
 
   TestDivision (t, expected, static_cast<char> (scale), "Division by char");
-  TestDivision (t, expected, static_cast<unsigned char> (scale),
-                "Division by unsigned char");
+  TestDivision (t, expected, static_cast<unsigned char> (scale), "Division by unsigned char");
   TestDivision (t, expected, static_cast<short> (scale), "Division by short");
-  TestDivision (t, expected, static_cast<unsigned short> (scale),
-                "Division by unsigned short");
+  TestDivision (t, expected, static_cast<unsigned short> (scale), "Division by unsigned short");
   TestDivision (t, expected, static_cast<int> (scale), "Division by int");
-  TestDivision (t, expected, static_cast<unsigned int> (scale),
-                "Division by unsigned int");
+  TestDivision (t, expected, static_cast<unsigned int> (scale), "Division by unsigned int");
   TestDivision (t, expected, static_cast<long> (scale), "Division by long");
-  TestDivision (t, expected, static_cast<unsigned long> (scale),
-                "Division by unsigned long");
-  TestDivision (t, expected, static_cast<long long> (scale),
-                "Division by long long");
-  TestDivision (t, expected, static_cast<unsigned long long> (scale),
-                "Division by unsigned long long");
-  TestDivision (t, expected, static_cast<std::size_t> (scale),
-                "Division by size_t");
+  TestDivision (t, expected, static_cast<unsigned long> (scale), "Division by unsigned long");
+  TestDivision (t, expected, static_cast<long long> (scale), "Division by long long");
+  TestDivision (
+      t, expected, static_cast<unsigned long long> (scale), "Division by unsigned long long");
+  TestDivision (t, expected, static_cast<std::size_t> (scale), "Division by size_t");
 
   int64x64_t scale64 = 100;
   TestDivision (t, expected, scale64, "Division by int64x64_t");
@@ -324,10 +312,8 @@ TimeSimpleTestCase::TestDivisionByDecimalTypes ()
   Time expected = t / int64x64_t (scale);
 
   TestDivision (t, expected, scale, "Division by float");
-  TestDivision (t, expected, static_cast<double> (scale),
-                "Division by double");
+  TestDivision (t, expected, static_cast<double> (scale), "Division by double");
 }
-
 
 /**
  * \ingroup core-tests
@@ -359,36 +345,34 @@ private:
 };
 
 TimeWithSignTestCase::TimeWithSignTestCase ()
-  : TestCase ("Checks times that have plus or minus signs")
-{}
+    : TestCase ("Checks times that have plus or minus signs")
+{
+}
 
 void
 TimeWithSignTestCase::DoSetup (void)
-{}
+{
+}
 
 void
 TimeWithSignTestCase::DoRun (void)
 {
-  Time timePositive          ("+1000.0");
+  Time timePositive ("+1000.0");
   Time timePositiveWithUnits ("+1000.0ms");
 
-  Time timeNegative          ("-1000.0");
+  Time timeNegative ("-1000.0");
   Time timeNegativeWithUnits ("-1000.0ms");
 
-  NS_TEST_ASSERT_MSG_EQ_TOL (timePositive.GetSeconds (),
-                             +1000.0,
-                             1.0e-8,
-                             "Positive time not parsed correctly.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      timePositive.GetSeconds (), +1000.0, 1.0e-8, "Positive time not parsed correctly.");
 
   NS_TEST_ASSERT_MSG_EQ_TOL (timePositiveWithUnits.GetSeconds (),
                              +1.0,
                              1.0e-8,
                              "Positive time with units not parsed correctly.");
 
-  NS_TEST_ASSERT_MSG_EQ_TOL (timeNegative.GetSeconds (),
-                             -1000.0,
-                             1.0e-8,
-                             "Negative time not parsed correctly.");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      timeNegative.GetSeconds (), -1000.0, 1.0e-8, "Negative time not parsed correctly.");
 
   NS_TEST_ASSERT_MSG_EQ_TOL (timeNegativeWithUnits.GetSeconds (),
                              -1.0,
@@ -396,10 +380,10 @@ TimeWithSignTestCase::DoRun (void)
                              "Negative time with units not parsed correctly.");
 }
 
-
 void
 TimeWithSignTestCase::DoTeardown (void)
-{}
+{
+}
 
 /**
  * \ingroup core-tests
@@ -422,7 +406,7 @@ private:
    * \brief Check roundtrip from/to string.
    * \param str Time input check.
    */
-  void Check (const std::string & str);
+  void Check (const std::string& str);
 
   /**
    * \brief Check autoscaling output using Time::As()
@@ -433,11 +417,12 @@ private:
 };
 
 TimeInputOutputTestCase::TimeInputOutputTestCase ()
-  : TestCase ("Input,output from,to strings")
-{}
+    : TestCase ("Input,output from,to strings")
+{
+}
 
 void
-TimeInputOutputTestCase::Check (const std::string & str)
+TimeInputOutputTestCase::Check (const std::string& str)
 {
   std::stringstream ss (str);
   Time time;
@@ -445,9 +430,8 @@ TimeInputOutputTestCase::Check (const std::string & str)
   ss << time;
   bool pass = (str == ss.str ());
 
-  std::cout << GetParent ()->GetName () << " InputOutput:    "
-            << (pass ? "pass " : "FAIL ")
-            << "\"" << str << "\"";
+  std::cout << GetParent ()->GetName () << " InputOutput:    " << (pass ? "pass " : "FAIL ") << "\""
+            << str << "\"";
   if (!pass)
     {
       std::cout << ", got " << ss.str ();
@@ -465,24 +449,21 @@ TimeInputOutputTestCase::CheckAs (const Time t, const std::string expect)
   ss >> str;
   bool pass = (str == expect);
 
-  std::cout << GetParent ()->GetName () << " InputOutput:As: "
-            << (pass ? "pass " : "FAIL ")
-            << "\"" << expect << "\"";
+  std::cout << GetParent ()->GetName () << " InputOutput:As: " << (pass ? "pass " : "FAIL ") << "\""
+            << expect << "\"";
   if (!pass)
     {
       std::cout << ", got " << str;
     }
   std::cout << std::endl;
   NS_TEST_EXPECT_MSG_EQ (str, expect, "Time::As() autoscaling");
-
 }
 
 void
 TimeInputOutputTestCase::DoRun (void)
 {
   std::cout << std::endl;
-  std::cout << GetParent ()->GetName () << " InputOutput: " << GetName ()
-            << std::endl;
+  std::cout << GetParent ()->GetName () << " InputOutput: " << GetName () << std::endl;
 
   Check ("2ns");
   Check ("+3.1us");
@@ -496,22 +477,16 @@ TimeInputOutputTestCase::DoRun (void)
   Time t (3.141592654e9);  // Pi seconds
 
   std::cout << GetParent ()->GetName () << " InputOutput: "
-            << "example: raw:   " << t
-            << std::endl;
+            << "example: raw:   " << t << std::endl;
+
+  std::cout << GetParent ()->GetName () << " InputOutput: " << std::fixed << std::setprecision (9)
+            << "example: in s:  " << t.As (Time::S) << std::endl;
+
+  std::cout << GetParent ()->GetName () << " InputOutput: " << std::setprecision (6)
+            << "example: in ms: " << t.As (Time::MS) << std::endl;
 
   std::cout << GetParent ()->GetName () << " InputOutput: "
-            << std::fixed << std::setprecision (9)
-            << "example: in s:  " << t.As (Time::S)
-            << std::endl;
-
-  std::cout << GetParent ()->GetName () << " InputOutput: "
-            << std::setprecision (6)
-            << "example: in ms: " << t.As (Time::MS)
-            << std::endl;
-
-  std::cout << GetParent ()->GetName () << " InputOutput: "
-            << "example: Get ns: " << t.GetNanoSeconds ()
-            << std::endl;
+            << "example: Get ns: " << t.GetNanoSeconds () << std::endl;
 
   std::cout << GetParent ()->GetName () << " InputOutput: "
             << "example: auto scale: \n";
@@ -536,14 +511,14 @@ TimeInputOutputTestCase::DoRun (void)
 }
 
 /**
-* \ingroup core-tests
-* \brief   Time test Suite.  Runs the appropriate test cases for time
-*/
+ * \ingroup core-tests
+ * \brief   Time test Suite.  Runs the appropriate test cases for time
+ */
 static class TimeTestSuite : public TestSuite
 {
 public:
   TimeTestSuite ()
-    : TestSuite ("time", UNIT)
+      : TestSuite ("time", UNIT)
   {
     AddTestCase (new TimeWithSignTestCase (), TestCase::QUICK);
     AddTestCase (new TimeInputOutputTestCase (), TestCase::QUICK);

@@ -32,17 +32,17 @@
 // //
 // // - Tracing of queues and packet receptions to file "radvd-two-prefix.tr"
 
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
-
+#include "ns3/internet-module.h"
 #include "ns3/ipv6-routing-table-entry.h"
-#include "ns3/radvd.h"
+#include "ns3/ipv6-static-routing-helper.h"
 #include "ns3/radvd-interface.h"
 #include "ns3/radvd-prefix.h"
-#include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/radvd.h"
+
+#include <fstream>
 
 using namespace ns3;
 
@@ -59,7 +59,8 @@ public:
    * \brief Print the node's IP addresses.
    * \param n the node
    */
-  inline void PrintIpAddresses (Ptr<Node>& n)
+  inline void
+  PrintIpAddresses (Ptr<Node>& n)
   {
     Ptr<Ipv6> ipv6 = n->GetObject<Ipv6> ();
     uint32_t nInterfaces = ipv6->GetNInterfaces ();
@@ -67,20 +68,23 @@ public:
     std::cout << "Node: " << ipv6->GetObject<Node> ()->GetId ()
               << " Time: " << Simulator::Now ().GetSeconds () << "s "
               << "IPv6 addresses" << std::endl;
-    std::cout << "(Interface index, Address index)\t" << "IPv6 Address" << std::endl;
+    std::cout << "(Interface index, Address index)\t"
+              << "IPv6 Address" << std::endl;
 
     for (uint32_t i = 0; i < nInterfaces; i++)
       {
         for (uint32_t j = 0; j < ipv6->GetNAddresses (i); j++)
           {
-            std::cout << "(" << int(i) << "," << int(j) << ")\t" << ipv6->GetAddress (i,j) << std::endl;
+            std::cout << "(" << int (i) << "," << int (j) << ")\t" << ipv6->GetAddress (i, j)
+                      << std::endl;
           }
       }
     std::cout << std::endl;
   }
 };
 
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
   bool verbose = false;
 
@@ -130,7 +134,8 @@ int main (int argc, char** argv)
 
   NetDeviceContainer tmp2;
   tmp2.Add (d1.Get (1)); /* R */
-  Ipv6InterfaceContainer iicr1 = ipv6.Assign (tmp2); /* R interface to the first subnet is just statically assigned */
+  Ipv6InterfaceContainer iicr1
+      = ipv6.Assign (tmp2); /* R interface to the first subnet is just statically assigned */
   iicr1.SetForwarding (0, true);
   iic1.Add (iicr1);
 
@@ -161,7 +166,8 @@ int main (int argc, char** argv)
   routerInterface->SetMaxRtrAdvInterval (2000);
   routerInterface->SetMinRtrAdvInterval (1000);
   RadvdInterface::RadvdPrefixList prefixList = routerInterface->GetPrefixes ();
-  for (RadvdInterface::RadvdPrefixListI iter = prefixList.begin (); iter != prefixList.end (); iter++)
+  for (RadvdInterface::RadvdPrefixListI iter = prefixList.begin (); iter != prefixList.end ();
+       iter++)
     {
       (*iter)->SetPreferredLifeTime (3);
       (*iter)->SetValidLifeTime (5);
@@ -175,7 +181,8 @@ int main (int argc, char** argv)
   routerInterface->SetMaxRtrAdvInterval (2000);
   routerInterface->SetMinRtrAdvInterval (1000);
   prefixList = routerInterface->GetPrefixes ();
-  for (RadvdInterface::RadvdPrefixListI iter = prefixList.begin (); iter != prefixList.end (); iter++)
+  for (RadvdInterface::RadvdPrefixListI iter = prefixList.begin (); iter != prefixList.end ();
+       iter++)
     {
       (*iter)->SetPreferredLifeTime (3);
       (*iter)->SetValidLifeTime (5);
@@ -192,7 +199,8 @@ int main (int argc, char** argv)
   Ping6Helper ping6;
 
   /* ping6.SetLocal (iic1.GetAddress (0, 1)); */
-  ping6.SetRemote (Ipv6Address ("2001:2::200:ff:fe00:4")); /* should be n1 address after autoconfiguration */
+  ping6.SetRemote (
+      Ipv6Address ("2001:2::200:ff:fe00:4")); /* should be n1 address after autoconfiguration */
   ping6.SetIfIndex (iic1.GetInterfaceIndex (0));
 
   ping6.SetAttribute ("MaxPackets", UintegerValue (maxPacketCount));
@@ -222,4 +230,3 @@ int main (int argc, char** argv)
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
 }
-

@@ -18,24 +18,28 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/simulator.h"
 #include "wifi-remote-station-info.h"
 
-namespace ns3 {
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 WifiRemoteStationInfo::WifiRemoteStationInfo ()
-  : m_memoryTime (Seconds (1.0)),
-    m_lastUpdate (Seconds (0.0)),
-    m_failAvg (0.0)
-{}
+    : m_memoryTime (Seconds (1.0)),
+      m_lastUpdate (Seconds (0.0)),
+      m_failAvg (0.0)
+{
+}
 
 WifiRemoteStationInfo::~WifiRemoteStationInfo ()
-{}
+{
+}
 
 double
 WifiRemoteStationInfo::CalculateAveragingCoefficient ()
 {
-  double retval = std::exp ( ((m_lastUpdate - Now ()) / m_memoryTime).GetDouble () );
+  double retval = std::exp (((m_lastUpdate - Now ()) / m_memoryTime).GetDouble ());
   m_lastUpdate = Simulator::Now ();
   return retval;
 }
@@ -44,7 +48,8 @@ void
 WifiRemoteStationInfo::NotifyTxSuccess (uint32_t retryCounter)
 {
   double coefficient = CalculateAveragingCoefficient ();
-  m_failAvg = static_cast<double> (retryCounter) / (1 + retryCounter) * (1 - coefficient) + coefficient * m_failAvg;
+  m_failAvg = static_cast<double> (retryCounter) / (1 + retryCounter) * (1 - coefficient)
+              + coefficient * m_failAvg;
 }
 
 void
@@ -60,4 +65,4 @@ WifiRemoteStationInfo::GetFrameErrorRate () const
   return m_failAvg;
 }
 
-} //namespace ns3
+}  // namespace ns3

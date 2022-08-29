@@ -50,37 +50,39 @@
 // ./ns3 run "olsr-hna --assocMethod2=1"
 //
 
-#include <iostream>
-#include <fstream>
-#include <vector>
-#include <string>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
+#include "ns3/core-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/olsr-routing-protocol.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/olsr-helper.h"
+#include "ns3/olsr-routing-protocol.h"
 #include "ns3/yans-wifi-helper.h"
+
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("OlsrHna");
 
-void ReceivePacket (Ptr<Socket> socket)
+void
+ReceivePacket (Ptr<Socket> socket)
 {
   NS_LOG_UNCOND ("Received one packet!");
 }
 
-static void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
-                             uint32_t pktCount, Time pktInterval )
+static void
+GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize, uint32_t pktCount, Time pktInterval)
 {
   if (pktCount > 0)
     {
       socket->Send (Create<Packet> (pktSize));
-      Simulator::Schedule (pktInterval, &GenerateTraffic,
-                           socket, pktSize,pktCount - 1, pktInterval);
+      Simulator::Schedule (
+          pktInterval, &GenerateTraffic, socket, pktSize, pktCount - 1, pktInterval);
     }
   else
     {
@@ -88,14 +90,14 @@ static void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
     }
 }
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string phyMode ("DsssRate1Mbps");
   double rss = -80;  // -dBm
-  uint32_t packetSize = 1000; // bytes
+  uint32_t packetSize = 1000;  // bytes
   uint32_t numPackets = 1;
-  double interval = 1.0; // seconds
+  double interval = 1.0;  // seconds
   bool verbose = false;
   bool assocMethod1 = false;
   bool assocMethod2 = false;
@@ -116,12 +118,12 @@ int main (int argc, char *argv[])
   Time interPacketInterval = Seconds (interval);
 
   // disable fragmentation for frames below 2200 bytes
-  Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold", StringValue ("2200"));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold",
+                      StringValue ("2200"));
   // turn off RTS/CTS for frames below 2200 bytes
   Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue ("2200"));
   // Fix non-unicast data rate to be the same as that of unicast
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
-                      StringValue (phyMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   NodeContainer olsrNodes;
   olsrNodes.Create (2);
@@ -140,7 +142,7 @@ int main (int argc, char *argv[])
   YansWifiPhyHelper wifiPhy;
   // This is one parameter that matters when using FixedRssLossModel
   // set it to zero; otherwise, gain will be added
-  wifiPhy.Set ("RxGain", DoubleValue (0) );
+  wifiPhy.Set ("RxGain", DoubleValue (0));
   // ns-3 supports RadioTap and Prism tracing extensions for 802.11b
   wifiPhy.SetPcapDataLinkType (WifiPhyHelper::DLT_IEEE802_11_RADIO);
 
@@ -148,14 +150,16 @@ int main (int argc, char *argv[])
   wifiChannel.SetPropagationDelay ("ns3::ConstantSpeedPropagationDelayModel");
   // The below FixedRssLossModel will cause the rss to be fixed regardless
   // of the distance between the two stations, and the transmit power
-  wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel","Rss",DoubleValue (rss));
+  wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel", "Rss", DoubleValue (rss));
   wifiPhy.SetChannel (wifiChannel.Create ());
 
   // Add a mac and disable rate control
   WifiMacHelper wifiMac;
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode",StringValue (phyMode),
-                                "ControlMode",StringValue (phyMode));
+                                "DataMode",
+                                StringValue (phyMode),
+                                "ControlMode",
+                                StringValue (phyMode));
   // Set it to adhoc mode
   wifiMac.SetType ("ns3::AdhocWifiMac");
   NetDeviceContainer devices = wifi.Install (wifiPhy, wifiMac, olsrNodes);
@@ -163,7 +167,8 @@ int main (int argc, char *argv[])
   CsmaHelper csma;
   csma.SetChannelAttribute ("DataRate", DataRateValue (DataRate (5000000)));
   csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
-  NetDeviceContainer csmaDevices = csma.Install (NodeContainer (csmaNodes.Get (0), olsrNodes.Get (1)));
+  NetDeviceContainer csmaDevices
+      = csma.Install (NodeContainer (csmaNodes.Get (0), olsrNodes.Get (1)));
 
   // Note that with FixedRssLossModel, the positions below are not
   // used for received signal strength.
@@ -187,7 +192,7 @@ int main (int argc, char *argv[])
   list.Add (olsr, 10);
 
   InternetStackHelper internet_olsr;
-  internet_olsr.SetRoutingHelper (list); // has effect on the next Install ()
+  internet_olsr.SetRoutingHelper (list);  // has effect on the next Install ()
   internet_olsr.Install (olsrNodes);
 
   InternetStackHelper internet_csma;
@@ -219,7 +224,7 @@ int main (int argc, char *argv[])
 
   Ptr<olsr::RoutingProtocol> olsrrp_Gw;
 
-  for (uint32_t i = 0; i < lrp_Gw->GetNRoutingProtocols ();  i++)
+  for (uint32_t i = 0; i < lrp_Gw->GetNRoutingProtocols (); i++)
     {
       int16_t priority;
       Ptr<Ipv4RoutingProtocol> temp = lrp_Gw->GetRoutingProtocol (i, priority);
@@ -238,7 +243,8 @@ int main (int argc, char *argv[])
       // Add the required routes into the Ipv4StaticRouting Protocol instance
       // and have the node generate HNA messages for all these routes
       // which are associated with non-OLSR interfaces specified above.
-      hnaEntries->AddNetworkRouteTo (Ipv4Address ("172.16.1.0"), Ipv4Mask ("255.255.255.0"), uint32_t (2), uint32_t (1));
+      hnaEntries->AddNetworkRouteTo (
+          Ipv4Address ("172.16.1.0"), Ipv4Mask ("255.255.255.0"), uint32_t (2), uint32_t (1));
       olsrrp_Gw->SetRoutingTableAssociation (hnaEntries);
     }
 
@@ -256,8 +262,12 @@ int main (int argc, char *argv[])
   csma.EnableAsciiAll (ascii.CreateFileStream ("olsr-hna-csma.tr"));
 
   Simulator::ScheduleWithContext (source->GetNode ()->GetId (),
-                                  Seconds (15.0), &GenerateTraffic,
-                                  source, packetSize, numPackets, interPacketInterval);
+                                  Seconds (15.0),
+                                  &GenerateTraffic,
+                                  source,
+                                  packetSize,
+                                  numPackets,
+                                  interPacketInterval);
 
   Simulator::Stop (Seconds (20.0));
   Simulator::Run ();

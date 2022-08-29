@@ -21,20 +21,23 @@
 #ifndef MULTI_USER_SCHEDULER_H
 #define MULTI_USER_SCHEDULER_H
 
-#include "ns3/object.h"
 #include "he-ru.h"
-#include "ns3/ctrl-headers.h"
+
 #include "ns3/ap-wifi-mac.h"
+#include "ns3/ctrl-headers.h"
+#include "ns3/object.h"
 #include "ns3/wifi-mac-queue.h"
-#include "ns3/wifi-tx-parameters.h"
 #include "ns3/wifi-remote-station-manager.h"
+#include "ns3/wifi-tx-parameters.h"
+
 #include <unordered_map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class HeFrameExchangeManager;
 
-typedef std::unordered_map <uint16_t /* staId */, Ptr<WifiPsdu> /* PSDU */> WifiPsduMap;
+typedef std::unordered_map<uint16_t /* staId */, Ptr<WifiPsdu> /* PSDU */> WifiPsduMap;
 
 /**
  * \ingroup wifi
@@ -70,16 +73,16 @@ public:
   /// Information to be provided in case of DL MU transmission
   struct DlMuInfo
   {
-    WifiPsduMap psduMap;            //!< the DL MU PPDU to transmit
-    WifiTxParameters txParams;      //!< the transmission parameters
+    WifiPsduMap psduMap;  //!< the DL MU PPDU to transmit
+    WifiTxParameters txParams;  //!< the transmission parameters
   };
 
   /// Information to be provided in case of UL MU transmission
   struct UlMuInfo
   {
-    CtrlTriggerHeader trigger;      //!< the Trigger Frame used to solicit TB PPDUs
-    WifiMacHeader macHdr;           //!< the MAC header for the Trigger Frame
-    WifiTxParameters txParams;      //!< the transmission parameters for the Trigger Frame
+    CtrlTriggerHeader trigger;  //!< the Trigger Frame used to solicit TB PPDUs
+    WifiMacHeader macHdr;  //!< the MAC header for the Trigger Frame
+    WifiTxParameters txParams;  //!< the transmission parameters for the Trigger Frame
   };
 
   /**
@@ -95,7 +98,9 @@ public:
    * \param allowedWidth the allowed width in MHz for the next transmission
    * \return the format of the next transmission
    */
-  TxFormat NotifyAccessGranted (Ptr<QosTxop> edca, Time availableTime, bool initialFrame,
+  TxFormat NotifyAccessGranted (Ptr<QosTxop> edca,
+                                Time availableTime,
+                                bool initialFrame,
                                 uint16_t allowedWidth);
 
   /**
@@ -155,12 +160,12 @@ protected:
   void NotifyNewAggregate (void) override;
   void DoInitialize (void) override;
 
-  Ptr<ApWifiMac> m_apMac;                //!< the AP wifi MAC
-  Ptr<HeFrameExchangeManager> m_heFem;   //!< HE Frame Exchange Manager
-  Ptr<QosTxop> m_edca;                   //!< the AC that gained channel access
-  Time m_availableTime;                  //!< the time available for frame exchange
-  bool m_initialFrame;                   //!< true if a TXOP is being started
-  uint16_t m_allowedWidth;               //!< the allowed width in MHz for the current transmission
+  Ptr<ApWifiMac> m_apMac;  //!< the AP wifi MAC
+  Ptr<HeFrameExchangeManager> m_heFem;  //!< HE Frame Exchange Manager
+  Ptr<QosTxop> m_edca;  //!< the AC that gained channel access
+  Time m_availableTime;  //!< the time available for frame exchange
+  bool m_initialFrame;  //!< true if a TXOP is being started
+  uint16_t m_allowedWidth;  //!< the allowed width in MHz for the current transmission
 
 private:
   /**
@@ -205,16 +210,16 @@ private:
    */
   void CheckTriggerFrame (void);
 
-  TxFormat m_lastTxFormat {NO_TX};       ///< the format of last transmission
-  DlMuInfo m_dlInfo;                     ///< information required to perform a DL MU transmission
-  UlMuInfo m_ulInfo;                     ///< information required to solicit an UL MU transmission
-  EventId m_accessReqTimer;              ///< the timer controlling additional channel access requests
-  Time m_accessReqInterval;              ///< duration of the interval between channel access requests
-  AcIndex m_accessReqAc;                 ///< AC we request channel access for
-  bool m_restartTimerUponAccess;         ///< whether the channel access timer has to be restarted
-                                         ///< upon channel access
+  TxFormat m_lastTxFormat{ NO_TX };  ///< the format of last transmission
+  DlMuInfo m_dlInfo;  ///< information required to perform a DL MU transmission
+  UlMuInfo m_ulInfo;  ///< information required to solicit an UL MU transmission
+  EventId m_accessReqTimer;  ///< the timer controlling additional channel access requests
+  Time m_accessReqInterval;  ///< duration of the interval between channel access requests
+  AcIndex m_accessReqAc;  ///< AC we request channel access for
+  bool m_restartTimerUponAccess;  ///< whether the channel access timer has to be restarted
+                                  ///< upon channel access
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* MULTI_USER_SCHEDULER_H */

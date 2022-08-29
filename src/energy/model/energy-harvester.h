@@ -25,13 +25,14 @@
 #include <iostream>
 
 // include from ns-3
+#include "ns3/energy-source-container.h"
+#include "ns3/node.h"
 #include "ns3/object.h"
 #include "ns3/ptr.h"
 #include "ns3/type-id.h"
-#include "ns3/node.h"
-#include "ns3/energy-source-container.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class EnergySource;
 
@@ -128,9 +129,8 @@ private:
   Ptr<EnergySource> m_energySource;
 
 protected:
-
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* defined(ENERGY_HARVESTER_H) */

@@ -22,9 +22,11 @@
 #define QOS_UTILS_H
 
 #include "ns3/ptr.h"
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 class WifiMacHeader;
@@ -120,8 +122,8 @@ public:
   uint8_t GetOtherTid (uint8_t tid) const;
 
 private:
-  uint8_t m_lowTid;      //!< the TID with lower priority
-  uint8_t m_highTid;     //!< the TID with higher priority
+  uint8_t m_lowTid;  //!< the TID with lower priority
+  uint8_t m_highTid;  //!< the TID with higher priority
 };
 
 /**
@@ -155,7 +157,7 @@ bool operator>= (enum AcIndex left, enum AcIndex right);
  * \param right the AC on the right of operator<
  * \return true if the AC on the left has lower priority than the AC on the right
  */
-bool operator< (enum AcIndex left, enum AcIndex right);
+bool operator<(enum AcIndex left, enum AcIndex right);
 
 /**
  * \ingroup wifi
@@ -303,6 +305,6 @@ uint8_t GetTid (Ptr<const Packet> packet, const WifiMacHeader hdr);
  */
 uint8_t SelectQueueByDSField (Ptr<QueueItem> item);
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* QOS_UTILS_H */

@@ -24,9 +24,7 @@
 
 #include "ns3/test.h"
 
-
 using namespace ns3;
-
 
 /**
  * \ingroup lte-test
@@ -76,13 +74,12 @@ private:
    */
   void UlDropEvent (Ptr<const Packet> p);
 
-  uint32_t m_run;   ///< rng run
-  double   m_losses;   ///< error rate
-  bool m_bulkSduArrival;   ///< bulk SDU arrival
+  uint32_t m_run;  ///< rng run
+  double m_losses;  ///< error rate
+  bool m_bulkSduArrival;  ///< bulk SDU arrival
 
-  uint32_t m_dlDrops;   ///< number of Dl drops
-  uint32_t m_ulDrops;   ///< number of UL drops
-
+  uint32_t m_dlDrops;  ///< number of Dl drops
+  uint32_t m_ulDrops;  ///< number of UL drops
 };
 
-#endif // LTE_TEST_RLC_AM_E2E_H
+#endif  // LTE_TEST_RLC_AM_E2E_H

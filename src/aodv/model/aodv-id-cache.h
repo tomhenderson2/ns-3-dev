@@ -31,10 +31,13 @@
 
 #include "ns3/ipv4-address.h"
 #include "ns3/simulator.h"
+
 #include <vector>
 
-namespace ns3 {
-namespace aodv {
+namespace ns3
+{
+namespace aodv
+{
 /**
  * \ingroup aodv
  *
@@ -47,8 +50,11 @@ public:
    * constructor
    * \param lifetime the lifetime for added entries
    */
-  IdCache (Time lifetime) : m_lifetime (lifetime)
-  {}
+  IdCache (Time lifetime)
+      : m_lifetime (lifetime)
+  {
+  }
+
   /**
    * Check that entry (addr, id) exists in cache. Add entry, if it doesn't exist.
    * \param addr the IP address
@@ -62,19 +68,23 @@ public:
    * \returns number of entries in cache
    */
   uint32_t GetSize ();
+
   /**
    * Set lifetime for future added entries.
    * \param lifetime the lifetime for entries
    */
-  void SetLifetime (Time lifetime)
+  void
+  SetLifetime (Time lifetime)
   {
     m_lifetime = lifetime;
   }
+
   /**
    * Return lifetime for existing entries in cache
    * \returns thhe lifetime
    */
-  Time GetLifeTime () const
+  Time
+  GetLifeTime () const
   {
     return m_lifetime;
   }
@@ -90,6 +100,7 @@ private:
     /// When record will expire
     Time m_expire;
   };
+
   /**
    * \brief IsExpired structure
    */
@@ -101,11 +112,13 @@ private:
      * \param u UniqueId entry
      * \return true if expired, false otherwise
      */
-    bool operator() (const struct UniqueId & u) const
+    bool
+    operator() (const struct UniqueId& u) const
     {
       return (u.m_expire < Simulator::Now ());
     }
   };
+
   /// Already seen IDs
   std::vector<UniqueId> m_idCache;
   /// Default lifetime for ID records

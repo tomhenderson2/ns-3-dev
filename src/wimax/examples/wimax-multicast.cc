@@ -50,29 +50,31 @@
 //       | SS5 |    | SS6 |    | SS7 |    | SS8 |    | SS9 |
 //       +-----+    +-----+    +-----+    +-----+    +-----+
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
-#include "ns3/wimax-module.h"
+#include "ns3/core-module.h"
 #include "ns3/csma-module.h"
-#include <iostream>
 #include "ns3/global-route-manager.h"
 #include "ns3/internet-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/vector.h"
+#include "ns3/wimax-module.h"
+
+#include <iostream>
 #include <vector>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("WimaxMulticastSimulation");
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   bool verbose = false;
 
   NodeContainer ssNodes;
-  std::vector<Ptr<SubscriberStationNetDevice> > ss;
+  std::vector<Ptr<SubscriberStationNetDevice>> ss;
   NetDeviceContainer ssDevs;
   Ipv4InterfaceContainer SSinterfaces;
 
@@ -89,8 +91,8 @@ int main (int argc, char *argv[])
   NodeContainer ASNGW_Node;
 
   Ptr<ConstantPositionMobilityModel> BSPosition;
-  std::vector<Ptr<RandomWaypointMobilityModel> > SSPosition;
-  std::vector<Ptr<RandomRectanglePositionAllocator> > SSPosAllocator;
+  std::vector<Ptr<RandomWaypointMobilityModel>> SSPosition;
+  std::vector<Ptr<RandomRectanglePositionAllocator>> SSPosAllocator;
 
   // default values
   int nbSS = 10, duration = 7, schedType = 0;
@@ -108,17 +110,17 @@ int main (int argc, char *argv[])
 
   switch (schedType)
     {
-      case 0:
-        scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
-        break;
-      case 1:
-        scheduler = WimaxHelper::SCHED_TYPE_MBQOS;
-        break;
-      case 2:
-        scheduler = WimaxHelper::SCHED_TYPE_RTPS;
-        break;
-      default:
-        scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
+    case 0:
+      scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
+      break;
+    case 1:
+      scheduler = WimaxHelper::SCHED_TYPE_MBQOS;
+      break;
+    case 2:
+      scheduler = WimaxHelper::SCHED_TYPE_RTPS;
+      break;
+    default:
+      scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
     }
 
   ss.resize (nbSS);
@@ -169,13 +171,14 @@ int main (int argc, char *argv[])
       yVar->SetAttribute ("Max", DoubleValue ((i / 40.0 + 1) * 2000));
       SSPosAllocator[i]->SetY (yVar);
       SSPosition[i]->SetAttribute ("PositionAllocator", PointerValue (SSPosAllocator[i]));
-      SSPosition[i]->SetAttribute ("Speed", StringValue ("ns3::UniformRandomVariable[Min=10.3|Max=40.7]"));
-      SSPosition[i]->SetAttribute ("Pause", StringValue ("ns3::ConstantRandomVariable[Constant=0.01]"));
+      SSPosition[i]->SetAttribute ("Speed",
+                                   StringValue ("ns3::UniformRandomVariable[Min=10.3|Max=40.7]"));
+      SSPosition[i]->SetAttribute ("Pause",
+                                   StringValue ("ns3::ConstantRandomVariable[Constant=0.01]"));
 
       ss[i] = ssDevs.Get (i)->GetObject<SubscriberStationNetDevice> ();
       ss[i]->SetModulationType (WimaxPhy::MODULATION_TYPE_QAM16_12);
       ssNodes.Get (i)->AggregateObject (SSPosition[i]);
-
     }
 
   bs = bsDevs.Get (0)->GetObject<BaseStationNetDevice> ();
@@ -248,11 +251,11 @@ int main (int argc, char *argv[])
 
   Ipv4StaticRoutingHelper multicast;
   // 1) Configure a (static) multicast route on ASNGW (multicastRouter)
-  Ptr<Node> multicastRouter = ASNGW_Node.Get (0); // The node in question
-  Ptr<NetDevice> inputIf = ASN_Devs2.Get (0); // The input NetDevice
+  Ptr<Node> multicastRouter = ASNGW_Node.Get (0);  // The node in question
+  Ptr<NetDevice> inputIf = ASN_Devs2.Get (0);  // The input NetDevice
 
-
-  multicast.AddMulticastRoute (multicastRouter, multicastSource, multicastGroup, inputIf, ASN_Devs1);
+  multicast.AddMulticastRoute (
+      multicastRouter, multicastSource, multicastGroup, inputIf, ASN_Devs1);
 
   // 2) Set up a default multicast route on the sender n0
   Ptr<Node> sender = Streamer_Node.Get (0);
@@ -260,10 +263,11 @@ int main (int argc, char *argv[])
   multicast.SetDefaultMulticastRoute (sender, senderIf);
 
   // 1) Configure a (static) multicast route on ASNGW (multicastRouter)
-  multicastRouter = bsNodes.Get (0); // The node in question
-  inputIf = BS_CSMADevs.Get (0); // The input NetDevice
+  multicastRouter = bsNodes.Get (0);  // The node in question
+  inputIf = BS_CSMADevs.Get (0);  // The input NetDevice
 
-  multicast.AddMulticastRoute (multicastRouter, multicastSource, multicastGroup, inputIf, bsDevsOne);
+  multicast.AddMulticastRoute (
+      multicastRouter, multicastSource, multicastGroup, inputIf, bsDevsOne);
 
   uint16_t multicast_port = 100;
 
@@ -290,11 +294,11 @@ int main (int argc, char *argv[])
                                             17,
                                             1);
 
-  ServiceFlow MulticastServiceFlow = wimax.CreateServiceFlow (ServiceFlow::SF_DIRECTION_DOWN,
-                                                              ServiceFlow::SF_TYPE_UGS,
-                                                              MulticastClassifier);
+  ServiceFlow MulticastServiceFlow = wimax.CreateServiceFlow (
+      ServiceFlow::SF_DIRECTION_DOWN, ServiceFlow::SF_TYPE_UGS, MulticastClassifier);
 
-  bs->GetServiceFlowManager ()->AddMulticastServiceFlow (MulticastServiceFlow, WimaxPhy::MODULATION_TYPE_QPSK_12);
+  bs->GetServiceFlowManager ()->AddMulticastServiceFlow (MulticastServiceFlow,
+                                                         WimaxPhy::MODULATION_TYPE_QPSK_12);
 
   Simulator::Stop (Seconds (duration + 0.1));
   NS_LOG_INFO ("Starting simulation.....");

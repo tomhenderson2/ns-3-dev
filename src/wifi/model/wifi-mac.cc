@@ -18,33 +18,36 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/log.h"
-#include "ns3/pointer.h"
-#include "ns3/packet.h"
 #include "wifi-mac.h"
-#include "qos-txop.h"
-#include "ssid.h"
-#include "mgt-headers.h"
-#include "wifi-net-device.h"
-#include "wifi-mac-queue.h"
+
+#include "channel-access-manager.h"
+#include "extended-capabilities.h"
 #include "mac-rx-middle.h"
 #include "mac-tx-middle.h"
-#include "channel-access-manager.h"
-#include "ns3/ht-configuration.h"
-#include "ns3/vht-configuration.h"
-#include "ns3/he-configuration.h"
-#include "ns3/eht-configuration.h"
-#include "ns3/he-frame-exchange-manager.h"
-#include "extended-capabilities.h"
+#include "mgt-headers.h"
+#include "qos-txop.h"
+#include "ssid.h"
+#include "wifi-mac-queue.h"
+#include "wifi-net-device.h"
 
-namespace ns3 {
+#include "ns3/eht-configuration.h"
+#include "ns3/he-configuration.h"
+#include "ns3/he-frame-exchange-manager.h"
+#include "ns3/ht-configuration.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/vht-configuration.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiMac");
 
 NS_OBJECT_ENSURE_REGISTERED (WifiMac);
 
 WifiMac::WifiMac ()
-  : m_qosSupported (false)
+    : m_qosSupported (false)
 {
   NS_LOG_FUNCTION (this);
 
@@ -62,260 +65,288 @@ WifiMac::~WifiMac ()
 TypeId
 WifiMac::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiMac")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddAttribute ("Ssid", "The ssid we want to belong to.",
-                   SsidValue (Ssid ("default")),
-                   MakeSsidAccessor (&WifiMac::GetSsid,
-                                     &WifiMac::SetSsid),
-                   MakeSsidChecker ())
-    .AddAttribute ("QosSupported",
-                   "This Boolean attribute is set to enable 802.11e/WMM-style QoS support at this STA.",
-                   TypeId::ATTR_GET | TypeId::ATTR_CONSTRUCT,  // prevent setting after construction
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&WifiMac::SetQosSupported,
-                                        &WifiMac::GetQosSupported),
-                   MakeBooleanChecker ())
-    .AddAttribute ("CtsToSelfSupported",
-                   "Use CTS to Self when using a rate that is not in the basic rate set.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&WifiMac::SetCtsToSelfSupported),
-                   MakeBooleanChecker ())
-    .AddAttribute ("ShortSlotTimeSupported",
-                   "Whether or not short slot time is supported (only used by ERP APs or STAs).",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&WifiMac::SetShortSlotTimeSupported,
-                                        &WifiMac::GetShortSlotTimeSupported),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Txop",
-                   "The Txop object.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiMac::GetTxop),
-                   MakePointerChecker<Txop> ())
-    .AddAttribute ("VO_Txop",
-                   "Queue that manages packets belonging to AC_VO access class.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiMac::GetVOQueue),
-                   MakePointerChecker<QosTxop> ())
-    .AddAttribute ("VI_Txop",
-                   "Queue that manages packets belonging to AC_VI access class.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiMac::GetVIQueue),
-                   MakePointerChecker<QosTxop> ())
-    .AddAttribute ("BE_Txop",
-                   "Queue that manages packets belonging to AC_BE access class.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiMac::GetBEQueue),
-                   MakePointerChecker<QosTxop> ())
-    .AddAttribute ("BK_Txop",
-                   "Queue that manages packets belonging to AC_BK access class.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiMac::GetBKQueue),
-                   MakePointerChecker<QosTxop> ())
-    .AddAttribute ("VO_MaxAmsduSize",
-                   "Maximum length in bytes of an A-MSDU for AC_VO access class "
-                   "(capped to 7935 for HT PPDUs and 11398 for VHT/HE/EHT PPDUs). "
-                   "Value 0 means A-MSDU aggregation is disabled for that AC.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::m_voMaxAmsduSize),
-                   MakeUintegerChecker<uint16_t> (0, 11398))
-    .AddAttribute ("VI_MaxAmsduSize",
-                   "Maximum length in bytes of an A-MSDU for AC_VI access class "
-                   "(capped to 7935 for HT PPDUs and 11398 for VHT/HE/EHT PPDUs). "
-                   "Value 0 means A-MSDU aggregation is disabled for that AC.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::m_viMaxAmsduSize),
-                   MakeUintegerChecker<uint16_t> (0, 11398))
-    .AddAttribute ("BE_MaxAmsduSize",
-                   "Maximum length in bytes of an A-MSDU for AC_BE access class "
-                   "(capped to 7935 for HT PPDUs and 11398 for VHT/HE/EHT PPDUs). "
-                   "Value 0 means A-MSDU aggregation is disabled for that AC.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::m_beMaxAmsduSize),
-                   MakeUintegerChecker<uint16_t> (0, 11398))
-    .AddAttribute ("BK_MaxAmsduSize",
-                   "Maximum length in bytes of an A-MSDU for AC_BK access class "
-                   "(capped to 7935 for HT PPDUs and 11398 for VHT/HE/EHT PPDUs). "
-                   "Value 0 means A-MSDU aggregation is disabled for that AC.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::m_bkMaxAmsduSize),
-                   MakeUintegerChecker<uint16_t> (0, 11398))
-    .AddAttribute ("VO_MaxAmpduSize",
-                   "Maximum length in bytes of an A-MPDU for AC_VO access class "
-                   "(capped to 65535 for HT PPDUs, 1048575 for VHT PPDUs, 6500631 for HE PPDUs "
-                   "and 15523200 for EHT PPDUs). "
-                   "Value 0 means A-MPDU aggregation is disabled for that AC.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::m_voMaxAmpduSize),
-                   MakeUintegerChecker<uint32_t> (0, 15523200))
-    .AddAttribute ("VI_MaxAmpduSize",
-                   "Maximum length in bytes of an A-MPDU for AC_VI access class "
-                   "(capped to 65535 for HT PPDUs, 1048575 for VHT PPDUs, 6500631 for HE PPDUs "
-                   "and 15523200 for EHT PPDUs). "
-                   "Value 0 means A-MPDU aggregation is disabled for that AC.",
-                   UintegerValue (65535),
-                   MakeUintegerAccessor (&WifiMac::m_viMaxAmpduSize),
-                   MakeUintegerChecker<uint32_t> (0, 15523200))
-    .AddAttribute ("BE_MaxAmpduSize",
-                   "Maximum length in bytes of an A-MPDU for AC_BE access class "
-                   "(capped to 65535 for HT PPDUs, 1048575 for VHT PPDUs, 6500631 for HE PPDUs "
-                   "and 15523200 for EHT PPDUs). "
-                   "Value 0 means A-MPDU aggregation is disabled for that AC.",
-                   UintegerValue (65535),
-                   MakeUintegerAccessor (&WifiMac::m_beMaxAmpduSize),
-                   MakeUintegerChecker<uint32_t> (0, 15523200))
-    .AddAttribute ("BK_MaxAmpduSize",
-                   "Maximum length in bytes of an A-MPDU for AC_BK access class "
-                   "(capped to 65535 for HT PPDUs, 1048575 for VHT PPDUs, 6500631 for HE PPDUs "
-                   "and 15523200 for EHT PPDUs). "
-                   "Value 0 means A-MPDU aggregation is disabled for that AC.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::m_bkMaxAmpduSize),
-                   MakeUintegerChecker<uint32_t> (0, 15523200))
-    .AddAttribute ("VO_BlockAckThreshold",
-                   "If number of packets in VO queue reaches this value, "
-                   "block ack mechanism is used. If this value is 0, block ack is never used."
-                   "When A-MPDU is enabled, block ack mechanism is used regardless of this value.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::SetVoBlockAckThreshold),
-                   MakeUintegerChecker<uint8_t> (0, 64))
-    .AddAttribute ("VI_BlockAckThreshold",
-                   "If number of packets in VI queue reaches this value, "
-                   "block ack mechanism is used. If this value is 0, block ack is never used."
-                   "When A-MPDU is enabled, block ack mechanism is used regardless of this value.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::SetViBlockAckThreshold),
-                   MakeUintegerChecker<uint8_t> (0, 64))
-    .AddAttribute ("BE_BlockAckThreshold",
-                   "If number of packets in BE queue reaches this value, "
-                   "block ack mechanism is used. If this value is 0, block ack is never used."
-                   "When A-MPDU is enabled, block ack mechanism is used regardless of this value.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::SetBeBlockAckThreshold),
-                   MakeUintegerChecker<uint8_t> (0, 64))
-    .AddAttribute ("BK_BlockAckThreshold",
-                   "If number of packets in BK queue reaches this value, "
-                   "block ack mechanism is used. If this value is 0, block ack is never used."
-                   "When A-MPDU is enabled, block ack mechanism is used regardless of this value.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::SetBkBlockAckThreshold),
-                   MakeUintegerChecker<uint8_t> (0, 64))
-    .AddAttribute ("VO_BlockAckInactivityTimeout",
-                   "Represents max time (blocks of 1024 microseconds) allowed for block ack"
-                   "inactivity for AC_VO. If this value isn't equal to 0 a timer start after that a"
-                   "block ack setup is completed and will be reset every time that a block ack"
-                   "frame is received. If this value is 0, block ack inactivity timeout won't be used.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::SetVoBlockAckInactivityTimeout),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("VI_BlockAckInactivityTimeout",
-                   "Represents max time (blocks of 1024 microseconds) allowed for block ack"
-                   "inactivity for AC_VI. If this value isn't equal to 0 a timer start after that a"
-                   "block ack setup is completed and will be reset every time that a block ack"
-                   "frame is received. If this value is 0, block ack inactivity timeout won't be used.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::SetViBlockAckInactivityTimeout),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("BE_BlockAckInactivityTimeout",
-                   "Represents max time (blocks of 1024 microseconds) allowed for block ack"
-                   "inactivity for AC_BE. If this value isn't equal to 0 a timer start after that a"
-                   "block ack setup is completed and will be reset every time that a block ack"
-                   "frame is received. If this value is 0, block ack inactivity timeout won't be used.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::SetBeBlockAckInactivityTimeout),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("BK_BlockAckInactivityTimeout",
-                   "Represents max time (blocks of 1024 microseconds) allowed for block ack"
-                   "inactivity for AC_BK. If this value isn't equal to 0 a timer start after that a"
-                   "block ack setup is completed and will be reset every time that a block ack"
-                   "frame is received. If this value is 0, block ack inactivity timeout won't be used.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiMac::SetBkBlockAckInactivityTimeout),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddTraceSource ("MacTx",
-                     "A packet has been received from higher layers and is being processed in preparation for "
-                     "queueing for transmission.",
-                     MakeTraceSourceAccessor (&WifiMac::m_macTxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacTxDrop",
-                     "A packet has been dropped in the MAC layer before being queued for transmission. "
-                     "This trace source is fired, e.g., when an AP's MAC receives from the upper layer "
-                     "a packet destined to a station that is not associated with the AP or a STA's MAC "
-                     "receives a packet from the upper layer while it is not associated with any AP.",
-                     MakeTraceSourceAccessor (&WifiMac::m_macTxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacPromiscRx",
-                     "A packet has been received by this device, has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  This is a promiscuous trace.",
-                     MakeTraceSourceAccessor (&WifiMac::m_macPromiscRxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacRx",
-                     "A packet has been received by this device, has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack. This is a non-promiscuous trace.",
-                     MakeTraceSourceAccessor (&WifiMac::m_macRxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacRxDrop",
-                     "A packet has been dropped in the MAC layer after it has been passed up from the physical layer.",
-                     MakeTraceSourceAccessor (&WifiMac::m_macRxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("TxOkHeader",
-                     "The header of successfully transmitted packet.",
-                     MakeTraceSourceAccessor (&WifiMac::m_txOkCallback),
-                     "ns3::WifiMacHeader::TracedCallback",
-                     TypeId::OBSOLETE,
-                     "Use the AckedMpdu trace instead.")
-    .AddTraceSource ("TxErrHeader",
-                     "The header of unsuccessfully transmitted packet.",
-                     MakeTraceSourceAccessor (&WifiMac::m_txErrCallback),
-                     "ns3::WifiMacHeader::TracedCallback",
-                     TypeId::OBSOLETE,
-                     "Depending on the failure type, use the NAckedMpdu trace, the "
-                     "DroppedMpdu trace or one of the traces associated with TX timeouts.")
-    .AddTraceSource ("AckedMpdu",
-                     "An MPDU that was successfully acknowledged, via either a "
-                     "Normal Ack or a Block Ack.",
-                     MakeTraceSourceAccessor (&WifiMac::m_ackedMpduCallback),
-                     "ns3::WifiMacQueueItem::TracedCallback")
-    .AddTraceSource ("NAckedMpdu",
-                     "An MPDU that was negatively acknowledged via a Block Ack.",
-                     MakeTraceSourceAccessor (&WifiMac::m_nackedMpduCallback),
-                     "ns3::WifiMacQueueItem::TracedCallback")
-    .AddTraceSource ("DroppedMpdu",
-                     "An MPDU that was dropped for the given reason (see WifiMacDropReason).",
-                     MakeTraceSourceAccessor (&WifiMac::m_droppedMpduCallback),
-                     "ns3::WifiMac::DroppedMpduCallback")
-    .AddTraceSource ("MpduResponseTimeout",
-                     "An MPDU whose response was not received before the timeout, along with "
-                     "an identifier of the type of timeout (see WifiTxTimer::Reason) and the "
-                     "TXVECTOR used to transmit the MPDU. This trace source is fired when a "
-                     "CTS is missing after an RTS or a Normal Ack is missing after an MPDU "
-                     "or after a DL MU PPDU acknowledged in SU format.",
-                     MakeTraceSourceAccessor (&WifiMac::m_mpduResponseTimeoutCallback),
-                     "ns3::WifiMac::MpduResponseTimeoutCallback")
-    .AddTraceSource ("PsduResponseTimeout",
-                     "A PSDU whose response was not received before the timeout, along with "
-                     "an identifier of the type of timeout (see WifiTxTimer::Reason) and the "
-                     "TXVECTOR used to transmit the PSDU. This trace source is fired when a "
-                     "BlockAck is missing after an A-MPDU, a BlockAckReq (possibly in the "
-                     "context of the acknowledgment of a DL MU PPDU in SU format) or a TB PPDU "
-                     "(in the latter case the missing BlockAck is a Multi-STA BlockAck).",
-                     MakeTraceSourceAccessor (&WifiMac::m_psduResponseTimeoutCallback),
-                     "ns3::WifiMac::PsduResponseTimeoutCallback")
-    .AddTraceSource ("PsduMapResponseTimeout",
-                     "A PSDU map for which not all the responses were received before the timeout, "
-                     "along with an identifier of the type of timeout (see WifiTxTimer::Reason), "
-                     "the set of MAC addresses of the stations that did not respond and the total "
-                     "number of stations that had to respond. This trace source is fired when not "
-                     "all the addressed stations responded to an MU-BAR Trigger frame (either sent as "
-                     "a SU frame or aggregated to PSDUs in the DL MU PPDU), a Basic Trigger Frame or "
-                     "a BSRP Trigger Frame.",
-                     MakeTraceSourceAccessor (&WifiMac::m_psduMapResponseTimeoutCallback),
-                     "ns3::WifiMac::PsduMapResponseTimeoutCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WifiMac")
+            .SetParent<Object> ()
+            .SetGroupName ("Wifi")
+            .AddAttribute ("Ssid",
+                           "The ssid we want to belong to.",
+                           SsidValue (Ssid ("default")),
+                           MakeSsidAccessor (&WifiMac::GetSsid, &WifiMac::SetSsid),
+                           MakeSsidChecker ())
+            .AddAttribute (
+                "QosSupported",
+                "This Boolean attribute is set to enable 802.11e/WMM-style QoS support at this "
+                "STA.",
+                TypeId::ATTR_GET | TypeId::ATTR_CONSTRUCT,  // prevent setting after construction
+                BooleanValue (false),
+                MakeBooleanAccessor (&WifiMac::SetQosSupported, &WifiMac::GetQosSupported),
+                MakeBooleanChecker ())
+            .AddAttribute ("CtsToSelfSupported",
+                           "Use CTS to Self when using a rate that is not in the basic rate set.",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&WifiMac::SetCtsToSelfSupported),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "ShortSlotTimeSupported",
+                "Whether or not short slot time is supported (only used by ERP APs or STAs).",
+                BooleanValue (true),
+                MakeBooleanAccessor (&WifiMac::SetShortSlotTimeSupported,
+                                     &WifiMac::GetShortSlotTimeSupported),
+                MakeBooleanChecker ())
+            .AddAttribute ("Txop",
+                           "The Txop object.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiMac::GetTxop),
+                           MakePointerChecker<Txop> ())
+            .AddAttribute ("VO_Txop",
+                           "Queue that manages packets belonging to AC_VO access class.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiMac::GetVOQueue),
+                           MakePointerChecker<QosTxop> ())
+            .AddAttribute ("VI_Txop",
+                           "Queue that manages packets belonging to AC_VI access class.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiMac::GetVIQueue),
+                           MakePointerChecker<QosTxop> ())
+            .AddAttribute ("BE_Txop",
+                           "Queue that manages packets belonging to AC_BE access class.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiMac::GetBEQueue),
+                           MakePointerChecker<QosTxop> ())
+            .AddAttribute ("BK_Txop",
+                           "Queue that manages packets belonging to AC_BK access class.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiMac::GetBKQueue),
+                           MakePointerChecker<QosTxop> ())
+            .AddAttribute ("VO_MaxAmsduSize",
+                           "Maximum length in bytes of an A-MSDU for AC_VO access class "
+                           "(capped to 7935 for HT PPDUs and 11398 for VHT/HE/EHT PPDUs). "
+                           "Value 0 means A-MSDU aggregation is disabled for that AC.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WifiMac::m_voMaxAmsduSize),
+                           MakeUintegerChecker<uint16_t> (0, 11398))
+            .AddAttribute ("VI_MaxAmsduSize",
+                           "Maximum length in bytes of an A-MSDU for AC_VI access class "
+                           "(capped to 7935 for HT PPDUs and 11398 for VHT/HE/EHT PPDUs). "
+                           "Value 0 means A-MSDU aggregation is disabled for that AC.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WifiMac::m_viMaxAmsduSize),
+                           MakeUintegerChecker<uint16_t> (0, 11398))
+            .AddAttribute ("BE_MaxAmsduSize",
+                           "Maximum length in bytes of an A-MSDU for AC_BE access class "
+                           "(capped to 7935 for HT PPDUs and 11398 for VHT/HE/EHT PPDUs). "
+                           "Value 0 means A-MSDU aggregation is disabled for that AC.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WifiMac::m_beMaxAmsduSize),
+                           MakeUintegerChecker<uint16_t> (0, 11398))
+            .AddAttribute ("BK_MaxAmsduSize",
+                           "Maximum length in bytes of an A-MSDU for AC_BK access class "
+                           "(capped to 7935 for HT PPDUs and 11398 for VHT/HE/EHT PPDUs). "
+                           "Value 0 means A-MSDU aggregation is disabled for that AC.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WifiMac::m_bkMaxAmsduSize),
+                           MakeUintegerChecker<uint16_t> (0, 11398))
+            .AddAttribute (
+                "VO_MaxAmpduSize",
+                "Maximum length in bytes of an A-MPDU for AC_VO access class "
+                "(capped to 65535 for HT PPDUs, 1048575 for VHT PPDUs, 6500631 for HE PPDUs "
+                "and 15523200 for EHT PPDUs). "
+                "Value 0 means A-MPDU aggregation is disabled for that AC.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::m_voMaxAmpduSize),
+                MakeUintegerChecker<uint32_t> (0, 15523200))
+            .AddAttribute (
+                "VI_MaxAmpduSize",
+                "Maximum length in bytes of an A-MPDU for AC_VI access class "
+                "(capped to 65535 for HT PPDUs, 1048575 for VHT PPDUs, 6500631 for HE PPDUs "
+                "and 15523200 for EHT PPDUs). "
+                "Value 0 means A-MPDU aggregation is disabled for that AC.",
+                UintegerValue (65535),
+                MakeUintegerAccessor (&WifiMac::m_viMaxAmpduSize),
+                MakeUintegerChecker<uint32_t> (0, 15523200))
+            .AddAttribute (
+                "BE_MaxAmpduSize",
+                "Maximum length in bytes of an A-MPDU for AC_BE access class "
+                "(capped to 65535 for HT PPDUs, 1048575 for VHT PPDUs, 6500631 for HE PPDUs "
+                "and 15523200 for EHT PPDUs). "
+                "Value 0 means A-MPDU aggregation is disabled for that AC.",
+                UintegerValue (65535),
+                MakeUintegerAccessor (&WifiMac::m_beMaxAmpduSize),
+                MakeUintegerChecker<uint32_t> (0, 15523200))
+            .AddAttribute (
+                "BK_MaxAmpduSize",
+                "Maximum length in bytes of an A-MPDU for AC_BK access class "
+                "(capped to 65535 for HT PPDUs, 1048575 for VHT PPDUs, 6500631 for HE PPDUs "
+                "and 15523200 for EHT PPDUs). "
+                "Value 0 means A-MPDU aggregation is disabled for that AC.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::m_bkMaxAmpduSize),
+                MakeUintegerChecker<uint32_t> (0, 15523200))
+            .AddAttribute (
+                "VO_BlockAckThreshold",
+                "If number of packets in VO queue reaches this value, "
+                "block ack mechanism is used. If this value is 0, block ack is never used."
+                "When A-MPDU is enabled, block ack mechanism is used regardless of this value.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::SetVoBlockAckThreshold),
+                MakeUintegerChecker<uint8_t> (0, 64))
+            .AddAttribute (
+                "VI_BlockAckThreshold",
+                "If number of packets in VI queue reaches this value, "
+                "block ack mechanism is used. If this value is 0, block ack is never used."
+                "When A-MPDU is enabled, block ack mechanism is used regardless of this value.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::SetViBlockAckThreshold),
+                MakeUintegerChecker<uint8_t> (0, 64))
+            .AddAttribute (
+                "BE_BlockAckThreshold",
+                "If number of packets in BE queue reaches this value, "
+                "block ack mechanism is used. If this value is 0, block ack is never used."
+                "When A-MPDU is enabled, block ack mechanism is used regardless of this value.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::SetBeBlockAckThreshold),
+                MakeUintegerChecker<uint8_t> (0, 64))
+            .AddAttribute (
+                "BK_BlockAckThreshold",
+                "If number of packets in BK queue reaches this value, "
+                "block ack mechanism is used. If this value is 0, block ack is never used."
+                "When A-MPDU is enabled, block ack mechanism is used regardless of this value.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::SetBkBlockAckThreshold),
+                MakeUintegerChecker<uint8_t> (0, 64))
+            .AddAttribute (
+                "VO_BlockAckInactivityTimeout",
+                "Represents max time (blocks of 1024 microseconds) allowed for block ack"
+                "inactivity for AC_VO. If this value isn't equal to 0 a timer start after that a"
+                "block ack setup is completed and will be reset every time that a block ack"
+                "frame is received. If this value is 0, block ack inactivity timeout won't be "
+                "used.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::SetVoBlockAckInactivityTimeout),
+                MakeUintegerChecker<uint16_t> ())
+            .AddAttribute (
+                "VI_BlockAckInactivityTimeout",
+                "Represents max time (blocks of 1024 microseconds) allowed for block ack"
+                "inactivity for AC_VI. If this value isn't equal to 0 a timer start after that a"
+                "block ack setup is completed and will be reset every time that a block ack"
+                "frame is received. If this value is 0, block ack inactivity timeout won't be "
+                "used.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::SetViBlockAckInactivityTimeout),
+                MakeUintegerChecker<uint16_t> ())
+            .AddAttribute (
+                "BE_BlockAckInactivityTimeout",
+                "Represents max time (blocks of 1024 microseconds) allowed for block ack"
+                "inactivity for AC_BE. If this value isn't equal to 0 a timer start after that a"
+                "block ack setup is completed and will be reset every time that a block ack"
+                "frame is received. If this value is 0, block ack inactivity timeout won't be "
+                "used.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::SetBeBlockAckInactivityTimeout),
+                MakeUintegerChecker<uint16_t> ())
+            .AddAttribute (
+                "BK_BlockAckInactivityTimeout",
+                "Represents max time (blocks of 1024 microseconds) allowed for block ack"
+                "inactivity for AC_BK. If this value isn't equal to 0 a timer start after that a"
+                "block ack setup is completed and will be reset every time that a block ack"
+                "frame is received. If this value is 0, block ack inactivity timeout won't be "
+                "used.",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiMac::SetBkBlockAckInactivityTimeout),
+                MakeUintegerChecker<uint16_t> ())
+            .AddTraceSource ("MacTx",
+                             "A packet has been received from higher layers and is being processed "
+                             "in preparation for "
+                             "queueing for transmission.",
+                             MakeTraceSourceAccessor (&WifiMac::m_macTxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource (
+                "MacTxDrop",
+                "A packet has been dropped in the MAC layer before being queued for transmission. "
+                "This trace source is fired, e.g., when an AP's MAC receives from the upper layer "
+                "a packet destined to a station that is not associated with the AP or a STA's MAC "
+                "receives a packet from the upper layer while it is not associated with any AP.",
+                MakeTraceSourceAccessor (&WifiMac::m_macTxDropTrace),
+                "ns3::Packet::TracedCallback")
+            .AddTraceSource (
+                "MacPromiscRx",
+                "A packet has been received by this device, has been passed up from the physical "
+                "layer "
+                "and is being forwarded up the local protocol stack.  This is a promiscuous trace.",
+                MakeTraceSourceAccessor (&WifiMac::m_macPromiscRxTrace),
+                "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacRx",
+                             "A packet has been received by this device, has been passed up from "
+                             "the physical layer "
+                             "and is being forwarded up the local protocol stack. This is a "
+                             "non-promiscuous trace.",
+                             MakeTraceSourceAccessor (&WifiMac::m_macRxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacRxDrop",
+                             "A packet has been dropped in the MAC layer after it has been passed "
+                             "up from the physical layer.",
+                             MakeTraceSourceAccessor (&WifiMac::m_macRxDropTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("TxOkHeader",
+                             "The header of successfully transmitted packet.",
+                             MakeTraceSourceAccessor (&WifiMac::m_txOkCallback),
+                             "ns3::WifiMacHeader::TracedCallback",
+                             TypeId::OBSOLETE,
+                             "Use the AckedMpdu trace instead.")
+            .AddTraceSource ("TxErrHeader",
+                             "The header of unsuccessfully transmitted packet.",
+                             MakeTraceSourceAccessor (&WifiMac::m_txErrCallback),
+                             "ns3::WifiMacHeader::TracedCallback",
+                             TypeId::OBSOLETE,
+                             "Depending on the failure type, use the NAckedMpdu trace, the "
+                             "DroppedMpdu trace or one of the traces associated with TX timeouts.")
+            .AddTraceSource ("AckedMpdu",
+                             "An MPDU that was successfully acknowledged, via either a "
+                             "Normal Ack or a Block Ack.",
+                             MakeTraceSourceAccessor (&WifiMac::m_ackedMpduCallback),
+                             "ns3::WifiMacQueueItem::TracedCallback")
+            .AddTraceSource ("NAckedMpdu",
+                             "An MPDU that was negatively acknowledged via a Block Ack.",
+                             MakeTraceSourceAccessor (&WifiMac::m_nackedMpduCallback),
+                             "ns3::WifiMacQueueItem::TracedCallback")
+            .AddTraceSource (
+                "DroppedMpdu",
+                "An MPDU that was dropped for the given reason (see WifiMacDropReason).",
+                MakeTraceSourceAccessor (&WifiMac::m_droppedMpduCallback),
+                "ns3::WifiMac::DroppedMpduCallback")
+            .AddTraceSource (
+                "MpduResponseTimeout",
+                "An MPDU whose response was not received before the timeout, along with "
+                "an identifier of the type of timeout (see WifiTxTimer::Reason) and the "
+                "TXVECTOR used to transmit the MPDU. This trace source is fired when a "
+                "CTS is missing after an RTS or a Normal Ack is missing after an MPDU "
+                "or after a DL MU PPDU acknowledged in SU format.",
+                MakeTraceSourceAccessor (&WifiMac::m_mpduResponseTimeoutCallback),
+                "ns3::WifiMac::MpduResponseTimeoutCallback")
+            .AddTraceSource (
+                "PsduResponseTimeout",
+                "A PSDU whose response was not received before the timeout, along with "
+                "an identifier of the type of timeout (see WifiTxTimer::Reason) and the "
+                "TXVECTOR used to transmit the PSDU. This trace source is fired when a "
+                "BlockAck is missing after an A-MPDU, a BlockAckReq (possibly in the "
+                "context of the acknowledgment of a DL MU PPDU in SU format) or a TB PPDU "
+                "(in the latter case the missing BlockAck is a Multi-STA BlockAck).",
+                MakeTraceSourceAccessor (&WifiMac::m_psduResponseTimeoutCallback),
+                "ns3::WifiMac::PsduResponseTimeoutCallback")
+            .AddTraceSource (
+                "PsduMapResponseTimeout",
+                "A PSDU map for which not all the responses were received before the timeout, "
+                "along with an identifier of the type of timeout (see WifiTxTimer::Reason), "
+                "the set of MAC addresses of the stations that did not respond and the total "
+                "number of stations that had to respond. This trace source is fired when not "
+                "all the addressed stations responded to an MU-BAR Trigger frame (either sent as "
+                "a SU frame or aggregated to PSDUs in the DL MU PPDU), a Basic Trigger Frame or "
+                "a BSRP Trigger Frame.",
+                MakeTraceSourceAccessor (&WifiMac::m_psduMapResponseTimeoutCallback),
+                "ns3::WifiMac::PsduMapResponseTimeoutCallback");
   return tid;
 }
-
 
 void
 WifiMac::DoInitialize ()
@@ -463,8 +494,8 @@ WifiMac::GetQosTxop (AcIndex ac) const
   // The performance penalty is limited because std::map::find() performs 3
   // comparisons in the worst case, while std::find_if() performs 4 comparisons
   // in the worst case.
-  const auto it = std::find_if (m_edca.cbegin (), m_edca.cend (),
-                                [ac](const auto& pair){ return pair.first == ac; });
+  const auto it = std::find_if (
+      m_edca.cbegin (), m_edca.cend (), [ac] (const auto& pair) { return pair.first == ac; });
   return (it == m_edca.cend () ? nullptr : it->second);
 }
 
@@ -555,18 +586,18 @@ WifiMac::SetupEdcaQueue (AcIndex ac)
 {
   NS_LOG_FUNCTION (this << ac);
 
-  //Our caller shouldn't be attempting to setup a queue that is
-  //already configured.
+  // Our caller shouldn't be attempting to setup a queue that is
+  // already configured.
   NS_ASSERT (m_edca.find (ac) == m_edca.end ());
 
   Ptr<QosTxop> edca = CreateObject<QosTxop> (ac);
   edca->SetTxMiddle (m_txMiddle);
-  edca->GetBaManager ()->SetTxOkCallback (MakeCallback (&MpduTracedCallback::operator(),
-                                                        &m_ackedMpduCallback));
-  edca->GetBaManager ()->SetTxFailedCallback (MakeCallback (&MpduTracedCallback::operator(),
-                                                            &m_nackedMpduCallback));
-  edca->SetDroppedMpduCallback (MakeCallback (&DroppedMpduTracedCallback::operator(),
-                                              &m_droppedMpduCallback));
+  edca->GetBaManager ()->SetTxOkCallback (
+      MakeCallback (&MpduTracedCallback::operator(), &m_ackedMpduCallback));
+  edca->GetBaManager ()->SetTxFailedCallback (
+      MakeCallback (&MpduTracedCallback::operator(), &m_nackedMpduCallback));
+  edca->SetDroppedMpduCallback (
+      MakeCallback (&DroppedMpduTracedCallback::operator(), &m_droppedMpduCallback));
 
   m_edca.insert (std::make_pair (ac, edca));
 }
@@ -582,12 +613,12 @@ WifiMac::ConfigureContentionWindow (uint32_t cwMin, uint32_t cwMax)
 
   if (m_txop)
     {
-      //The special value of AC_BE_NQOS which exists in the Access
-      //Category enumeration allows us to configure plain old DCF.
+      // The special value of AC_BE_NQOS which exists in the Access
+      // Category enumeration allows us to configure plain old DCF.
       ConfigureDcf (m_txop, cwMin, cwMax, isDsssOnly, AC_BE_NQOS);
     }
 
-  //Now we configure the EDCA functions
+  // Now we configure the EDCA functions
   for (auto it = m_edca.begin (); it != m_edca.end (); ++it)
     {
       ConfigureDcf (it->second, cwMin, cwMax, isDsssOnly, it->first);
@@ -595,8 +626,8 @@ WifiMac::ConfigureContentionWindow (uint32_t cwMin, uint32_t cwMax)
 }
 
 void
-WifiMac::ConfigureDcf (Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax,
-                       std::list<bool> isDsss, AcIndex ac)
+WifiMac::ConfigureDcf (
+    Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax, std::list<bool> isDsss, AcIndex ac)
 {
   NS_LOG_FUNCTION (this << dcf << cwmin << cwmax << +ac);
 
@@ -609,46 +640,46 @@ WifiMac::ConfigureDcf (Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax,
   /* see IEEE 802.11-2020 Table 9-155 "Default EDCA Parameter Set element parameter values" */
   switch (ac)
     {
-      case AC_VO:
-        cwMinValue = (cwmin + 1) / 4 - 1;
-        cwMaxValue = (cwmin + 1) / 2 - 1;
-        aifsnValue = 2;
-        txopLimitDsss = MicroSeconds (3264);
-        txopLimitNoDsss = MicroSeconds (2080);
-        break;
-      case AC_VI:
-        cwMinValue = (cwmin + 1) / 2 - 1;
-        cwMaxValue = cwmin;
-        aifsnValue = 2;
-        txopLimitDsss = MicroSeconds (6016);
-        txopLimitNoDsss = MicroSeconds (4096);
-        break;
-      case AC_BE:
-        cwMinValue = cwmin;
-        cwMaxValue = cwmax;
-        aifsnValue = 3;
-        txopLimitDsss = MicroSeconds (0); // TODO should be MicroSeconds (3264)
-        txopLimitNoDsss = MicroSeconds (0); // TODO should be MicroSeconds (2528)
-        break;
-      case AC_BK:
-        cwMinValue = cwmin;
-        cwMaxValue = cwmax;
-        aifsnValue = 7;
-        txopLimitDsss = MicroSeconds (0); // TODO should be MicroSeconds (3264)
-        txopLimitNoDsss = MicroSeconds (0); // TODO should be MicroSeconds (2528)
-        break;
-      case AC_BE_NQOS:
-        cwMinValue = cwmin;
-        cwMaxValue = cwmax;
-        aifsnValue = 2;
-        txopLimitDsss = txopLimitNoDsss = MicroSeconds (0);
-        break;
-      case AC_BEACON:
-        // done by ApWifiMac
-        break;
-      case AC_UNDEF:
-        NS_FATAL_ERROR ("I don't know what to do with this");
-        break;
+    case AC_VO:
+      cwMinValue = (cwmin + 1) / 4 - 1;
+      cwMaxValue = (cwmin + 1) / 2 - 1;
+      aifsnValue = 2;
+      txopLimitDsss = MicroSeconds (3264);
+      txopLimitNoDsss = MicroSeconds (2080);
+      break;
+    case AC_VI:
+      cwMinValue = (cwmin + 1) / 2 - 1;
+      cwMaxValue = cwmin;
+      aifsnValue = 2;
+      txopLimitDsss = MicroSeconds (6016);
+      txopLimitNoDsss = MicroSeconds (4096);
+      break;
+    case AC_BE:
+      cwMinValue = cwmin;
+      cwMaxValue = cwmax;
+      aifsnValue = 3;
+      txopLimitDsss = MicroSeconds (0);  // TODO should be MicroSeconds (3264)
+      txopLimitNoDsss = MicroSeconds (0);  // TODO should be MicroSeconds (2528)
+      break;
+    case AC_BK:
+      cwMinValue = cwmin;
+      cwMaxValue = cwmax;
+      aifsnValue = 7;
+      txopLimitDsss = MicroSeconds (0);  // TODO should be MicroSeconds (3264)
+      txopLimitNoDsss = MicroSeconds (0);  // TODO should be MicroSeconds (2528)
+      break;
+    case AC_BE_NQOS:
+      cwMinValue = cwmin;
+      cwMaxValue = cwmax;
+      aifsnValue = 2;
+      txopLimitDsss = txopLimitNoDsss = MicroSeconds (0);
+      break;
+    case AC_BEACON:
+      // done by ApWifiMac
+      break;
+    case AC_UNDEF:
+      NS_FATAL_ERROR ("I don't know what to do with this");
+      break;
     }
 
   std::vector<uint32_t> cwValues (m_links.size ());
@@ -661,9 +692,12 @@ WifiMac::ConfigureDcf (Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax,
   dcf->SetMaxCws (cwValues);
   std::fill (aifsnValues.begin (), aifsnValues.end (), aifsnValue);
   dcf->SetAifsns (aifsnValues);
-  std::transform (isDsss.begin (), isDsss.end (), txopLimitValues.begin (),
-                  [&txopLimitDsss, &txopLimitNoDsss] (bool dsss)
-                  { return (dsss ? txopLimitDsss : txopLimitNoDsss); });
+  std::transform (isDsss.begin (),
+                  isDsss.end (),
+                  txopLimitValues.begin (),
+                  [&txopLimitDsss, &txopLimitNoDsss] (bool dsss) {
+                    return (dsss ? txopLimitDsss : txopLimitNoDsss);
+                  });
   dcf->SetTxopLimits (txopLimitValues);
 }
 
@@ -676,8 +710,10 @@ WifiMac::ConfigureStandard (WifiStandard standard)
 
   for (auto& link : m_links)
     {
-      NS_ABORT_MSG_IF (!link->phy || !link->phy->GetOperatingChannel ().IsSet (),
-                       "[LinkID " << link->id << "] PHY must have been set and an operating channel must have been set");
+      NS_ABORT_MSG_IF (
+          !link->phy || !link->phy->GetOperatingChannel ().IsSet (),
+          "[LinkID " << link->id
+                     << "] PHY must have been set and an operating channel must have been set");
 
       // do not create a ChannelAccessManager and a FrameExchangeManager if they
       // already exist (this function may be called after ResetWifiPhys)
@@ -726,7 +762,8 @@ WifiMac::ConfigurePhyDependentParameters (void)
     {
       SetDsssSupported (standard == WIFI_STANDARD_80211b, linkId);
       SetErpSupported (standard >= WIFI_STANDARD_80211g
-                       && m_links[linkId]->phy->GetPhyBand () == WIFI_PHY_BAND_2_4GHZ, linkId);
+                           && m_links[linkId]->phy->GetPhyBand () == WIFI_PHY_BAND_2_4GHZ,
+                       linkId);
     }
 
   ConfigureContentionWindow (cwmin, cwmax);
@@ -764,16 +801,16 @@ WifiMac::SetupFrameExchangeManager (WifiStandard standard)
   feManager->SetMacRxMiddle (m_rxMiddle);
   feManager->SetAddress (GetAddress ());
   feManager->SetBssid (GetBssid ());
-  feManager->GetWifiTxTimer ().SetMpduResponseTimeoutCallback (MakeCallback (&MpduResponseTimeoutTracedCallback::operator(),
-                                                                             &m_mpduResponseTimeoutCallback));
-  feManager->GetWifiTxTimer ().SetPsduResponseTimeoutCallback (MakeCallback (&PsduResponseTimeoutTracedCallback::operator(),
-                                                                             &m_psduResponseTimeoutCallback));
-  feManager->GetWifiTxTimer ().SetPsduMapResponseTimeoutCallback (MakeCallback (&PsduMapResponseTimeoutTracedCallback::operator(),
-                                                                                &m_psduMapResponseTimeoutCallback));
-  feManager->SetDroppedMpduCallback (MakeCallback (&DroppedMpduTracedCallback::operator(),
-                                                   &m_droppedMpduCallback));
-  feManager->SetAckedMpduCallback (MakeCallback (&MpduTracedCallback::operator(),
-                                                 &m_ackedMpduCallback));
+  feManager->GetWifiTxTimer ().SetMpduResponseTimeoutCallback (MakeCallback (
+      &MpduResponseTimeoutTracedCallback::operator(), &m_mpduResponseTimeoutCallback));
+  feManager->GetWifiTxTimer ().SetPsduResponseTimeoutCallback (MakeCallback (
+      &PsduResponseTimeoutTracedCallback::operator(), &m_psduResponseTimeoutCallback));
+  feManager->GetWifiTxTimer ().SetPsduMapResponseTimeoutCallback (MakeCallback (
+      &PsduMapResponseTimeoutTracedCallback::operator(), &m_psduMapResponseTimeoutCallback));
+  feManager->SetDroppedMpduCallback (
+      MakeCallback (&DroppedMpduTracedCallback::operator(), &m_droppedMpduCallback));
+  feManager->SetAckedMpduCallback (
+      MakeCallback (&MpduTracedCallback::operator(), &m_ackedMpduCallback));
   return feManager;
 }
 
@@ -793,18 +830,22 @@ void
 WifiMac::SetWifiRemoteStationManager (const Ptr<WifiRemoteStationManager> stationManager)
 {
   NS_LOG_FUNCTION (this << stationManager);
-  SetWifiRemoteStationManagers ({stationManager});
+  SetWifiRemoteStationManagers ({ stationManager });
 }
 
 void
-WifiMac::SetWifiRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager> >& stationManagers)
+WifiMac::SetWifiRemoteStationManagers (
+    const std::vector<Ptr<WifiRemoteStationManager>>& stationManagers)
 {
   NS_LOG_FUNCTION (this);
 
   NS_ABORT_MSG_UNLESS (m_links.size () == 0 || m_links.size () == stationManagers.size (),
                        "If links have been already created, the number of provided "
-                       "Remote Manager objects (" << stationManagers.size () << ") must "
-                       "match the number of links (" << m_links.size () << ")");
+                       "Remote Manager objects ("
+                           << stationManagers.size ()
+                           << ") must "
+                              "match the number of links ("
+                           << m_links.size () << ")");
 
   for (std::size_t i = 0; i < stationManagers.size (); i++)
     {
@@ -859,15 +900,18 @@ WifiMac::GetLinkIdByAddress (const Mac48Address& address) const
 }
 
 void
-WifiMac::SetWifiPhys (const std::vector<Ptr<WifiPhy> >& phys)
+WifiMac::SetWifiPhys (const std::vector<Ptr<WifiPhy>>& phys)
 {
   NS_LOG_FUNCTION (this);
   ResetWifiPhys ();
 
   NS_ABORT_MSG_UNLESS (m_links.size () == 0 || m_links.size () == phys.size (),
                        "If links have been already created, the number of provided "
-                       "PHY objects (" << phys.size () << ") must match the number "
-                       "of links (" << m_links.size () << ")");
+                       "PHY objects ("
+                           << phys.size ()
+                           << ") must match the number "
+                              "of links ("
+                           << m_links.size () << ")");
 
   for (std::size_t i = 0; i < phys.size (); i++)
     {
@@ -921,14 +965,14 @@ WifiMac::SetQosSupported (bool enable)
       // create a non-QoS TXOP
       m_txop = CreateObject<Txop> ();
       m_txop->SetTxMiddle (m_txMiddle);
-      m_txop->SetDroppedMpduCallback (MakeCallback (&DroppedMpduTracedCallback::operator(),
-                                                    &m_droppedMpduCallback));
+      m_txop->SetDroppedMpduCallback (
+          MakeCallback (&DroppedMpduTracedCallback::operator(), &m_droppedMpduCallback));
     }
   else
     {
-      //Construct the EDCAFs. The ordering is important - highest
-      //priority (Table 9-1 UP-to-AC mapping; IEEE 802.11-2012) must be created
-      //first.
+      // Construct the EDCAFs. The ordering is important - highest
+      // priority (Table 9-1 UP-to-AC mapping; IEEE 802.11-2012) must be created
+      // first.
       SetupEdcaQueue (AC_VO);
       SetupEdcaQueue (AC_VI);
       SetupEdcaQueue (AC_BE);
@@ -1022,10 +1066,10 @@ WifiMac::SetLinkDownCallback (Callback<void> linkDown)
 void
 WifiMac::Enqueue (Ptr<Packet> packet, Mac48Address to, Mac48Address from)
 {
-  //We expect WifiMac subclasses which do support forwarding (e.g.,
-  //AP) to override this method. Therefore, we throw a fatal error if
-  //someone tries to invoke this method on a class which has not done
-  //this.
+  // We expect WifiMac subclasses which do support forwarding (e.g.,
+  // AP) to override this method. Therefore, we throw a fatal error if
+  // someone tries to invoke this method on a class which has not done
+  // this.
   NS_FATAL_ERROR ("This MAC entity (" << this << ", " << GetAddress ()
                                       << ") does not support Enqueue() with from address");
 }
@@ -1048,12 +1092,12 @@ WifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
   Mac48Address from = hdr->GetAddr2 ();
   auto& link = GetLink (SINGLE_LINK_OP_ID);
 
-  //We don't know how to deal with any frame that is not addressed to
-  //us (and odds are there is nothing sensible we could do anyway),
-  //so we ignore such frames.
+  // We don't know how to deal with any frame that is not addressed to
+  // us (and odds are there is nothing sensible we could do anyway),
+  // so we ignore such frames.
   //
-  //The derived class may also do some such filtering, but it doesn't
-  //hurt to have it here too as a backstop.
+  // The derived class may also do some such filtering, but it doesn't
+  // hurt to have it here too as a backstop.
   if (to != GetAddress ())
     {
       return;
@@ -1061,8 +1105,8 @@ WifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
 
   if (hdr->IsMgt () && hdr->IsAction ())
     {
-      //There is currently only any reason for Management Action
-      //frames to be flying about if we are a QoS STA.
+      // There is currently only any reason for Management Action
+      // frames to be flying about if we are a QoS STA.
       NS_ASSERT (GetQosSupported ());
 
       WifiActionHeader actionHdr;
@@ -1070,82 +1114,85 @@ WifiMac::Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
 
       switch (actionHdr.GetCategory ())
         {
-          case WifiActionHeader::BLOCK_ACK:
+        case WifiActionHeader::BLOCK_ACK:
 
-            switch (actionHdr.GetAction ().blockAck)
+          switch (actionHdr.GetAction ().blockAck)
+            {
+            case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
               {
-                case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
-                  {
-                    MgtAddBaRequestHeader reqHdr;
-                    packet->RemoveHeader (reqHdr);
+                MgtAddBaRequestHeader reqHdr;
+                packet->RemoveHeader (reqHdr);
 
-                    //We've received an ADDBA Request. Our policy here is
-                    //to automatically accept it, so we get the ADDBA
-                    //Response on it's way immediately.
+                // We've received an ADDBA Request. Our policy here is
+                // to automatically accept it, so we get the ADDBA
+                // Response on it's way immediately.
+                NS_ASSERT (link.feManager);
+                auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
+                if (htFem)
+                  {
+                    htFem->SendAddBaResponse (&reqHdr, from);
+                  }
+                // This frame is now completely dealt with, so we're done.
+                return;
+              }
+            case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
+              {
+                MgtAddBaResponseHeader respHdr;
+                packet->RemoveHeader (respHdr);
+
+                // We've received an ADDBA Response. We assume that it
+                // indicates success after an ADDBA Request we have
+                // sent (we could, in principle, check this, but it
+                // seems a waste given the level of the current model)
+                // and act by locally establishing the agreement on
+                // the appropriate queue.
+                GetQosTxop (respHdr.GetTid ())->GotAddBaResponse (&respHdr, from);
+                auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
+                if (htFem)
+                  {
+                    GetQosTxop (respHdr.GetTid ())
+                        ->GetBaManager ()
+                        ->SetBlockAckInactivityCallback (
+                            MakeCallback (&HtFrameExchangeManager::SendDelbaFrame, htFem));
+                  }
+                // This frame is now completely dealt with, so we're done.
+                return;
+              }
+            case WifiActionHeader::BLOCK_ACK_DELBA:
+              {
+                MgtDelBaHeader delBaHdr;
+                packet->RemoveHeader (delBaHdr);
+
+                if (delBaHdr.IsByOriginator ())
+                  {
+                    // This DELBA frame was sent by the originator, so
+                    // this means that an ingoing established
+                    // agreement exists in HtFrameExchangeManager and we need to
+                    // destroy it.
                     NS_ASSERT (link.feManager);
                     auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
                     if (htFem)
                       {
-                        htFem->SendAddBaResponse (&reqHdr, from);
+                        htFem->DestroyBlockAckAgreement (from, delBaHdr.GetTid ());
                       }
-                    //This frame is now completely dealt with, so we're done.
-                    return;
                   }
-                case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
+                else
                   {
-                    MgtAddBaResponseHeader respHdr;
-                    packet->RemoveHeader (respHdr);
-
-                    //We've received an ADDBA Response. We assume that it
-                    //indicates success after an ADDBA Request we have
-                    //sent (we could, in principle, check this, but it
-                    //seems a waste given the level of the current model)
-                    //and act by locally establishing the agreement on
-                    //the appropriate queue.
-                    GetQosTxop (respHdr.GetTid ())->GotAddBaResponse (&respHdr, from);
-                    auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
-                    if (htFem)
-                      {
-                        GetQosTxop (respHdr.GetTid ())->GetBaManager ()->SetBlockAckInactivityCallback (MakeCallback (&HtFrameExchangeManager::SendDelbaFrame, htFem));
-                      }
-                    //This frame is now completely dealt with, so we're done.
-                    return;
+                    // We must have been the originator. We need to
+                    // tell the correct queue that the agreement has
+                    // been torn down
+                    GetQosTxop (delBaHdr.GetTid ())->GotDelBaFrame (&delBaHdr, from);
                   }
-                case WifiActionHeader::BLOCK_ACK_DELBA:
-                  {
-                    MgtDelBaHeader delBaHdr;
-                    packet->RemoveHeader (delBaHdr);
-
-                    if (delBaHdr.IsByOriginator ())
-                      {
-                        //This DELBA frame was sent by the originator, so
-                        //this means that an ingoing established
-                        //agreement exists in HtFrameExchangeManager and we need to
-                        //destroy it.
-                        NS_ASSERT (link.feManager);
-                        auto htFem = DynamicCast<HtFrameExchangeManager> (link.feManager);
-                        if (htFem)
-                          {
-                            htFem->DestroyBlockAckAgreement (from, delBaHdr.GetTid ());
-                          }
-                      }
-                    else
-                      {
-                        //We must have been the originator. We need to
-                        //tell the correct queue that the agreement has
-                        //been torn down
-                        GetQosTxop (delBaHdr.GetTid ())->GotDelBaFrame (&delBaHdr, from);
-                      }
-                    //This frame is now completely dealt with, so we're done.
-                    return;
-                  }
-                default:
-                  NS_FATAL_ERROR ("Unsupported Action field in Block Ack Action frame");
-                  return;
+                // This frame is now completely dealt with, so we're done.
+                return;
               }
-          default:
-            NS_FATAL_ERROR ("Unsupported Action frame received");
-            return;
+            default:
+              NS_FATAL_ERROR ("Unsupported Action field in Block Ack Action frame");
+              return;
+            }
+        default:
+          NS_FATAL_ERROR ("Unsupported Action frame received");
+          return;
         }
     }
   NS_FATAL_ERROR ("Don't know how to handle frame (type=" << hdr->GetType ());
@@ -1157,8 +1204,8 @@ WifiMac::DeaggregateAmsduAndForward (Ptr<WifiMacQueueItem> mpdu)
   NS_LOG_FUNCTION (this << *mpdu);
   for (auto& msduPair : *PeekPointer (mpdu))
     {
-      ForwardUp (msduPair.first, msduPair.second.GetSourceAddr (),
-                 msduPair.second.GetDestinationAddr ());
+      ForwardUp (
+          msduPair.first, msduPair.second.GetSourceAddr (), msduPair.second.GetDestinationAddr ());
     }
 }
 
@@ -1313,7 +1360,7 @@ WifiMac::GetExtendedCapabilities (void) const
   ExtendedCapabilities capabilities;
   capabilities.SetHtSupported (GetHtSupported ());
   capabilities.SetVhtSupported (GetVhtSupported ());
-  //TODO: to be completed
+  // TODO: to be completed
   return capabilities;
 }
 
@@ -1328,12 +1375,14 @@ WifiMac::GetHtCapabilities (void) const
       bool sgiSupported = htConfiguration->GetShortGuardIntervalSupported ();
       capabilities.SetHtSupported (1);
       capabilities.SetLdpc (htConfiguration->GetLdpcSupported ());
-      capabilities.SetSupportedChannelWidth (htConfiguration->Get40MHzOperationSupported () ? 1 : 0);
+      capabilities.SetSupportedChannelWidth (htConfiguration->Get40MHzOperationSupported () ? 1
+                                                                                            : 0);
       capabilities.SetShortGuardInterval20 (sgiSupported);
-      capabilities.SetShortGuardInterval40 (GetWifiPhy ()->GetChannelWidth () >= 40 && sgiSupported);
+      capabilities.SetShortGuardInterval40 (GetWifiPhy ()->GetChannelWidth () >= 40
+                                            && sgiSupported);
       // Set Maximum A-MSDU Length subfield
-      uint16_t maxAmsduSize = std::max ({m_voMaxAmsduSize, m_viMaxAmsduSize,
-                                         m_beMaxAmsduSize, m_bkMaxAmsduSize});
+      uint16_t maxAmsduSize
+          = std::max ({ m_voMaxAmsduSize, m_viMaxAmsduSize, m_beMaxAmsduSize, m_bkMaxAmsduSize });
       if (maxAmsduSize <= 3839)
         {
           capabilities.SetMaxAmsduLength (3839);
@@ -1342,31 +1391,34 @@ WifiMac::GetHtCapabilities (void) const
         {
           capabilities.SetMaxAmsduLength (7935);
         }
-      uint32_t maxAmpduLength = std::max ({m_voMaxAmpduSize, m_viMaxAmpduSize,
-                                           m_beMaxAmpduSize, m_bkMaxAmpduSize});
+      uint32_t maxAmpduLength
+          = std::max ({ m_voMaxAmpduSize, m_viMaxAmpduSize, m_beMaxAmpduSize, m_bkMaxAmpduSize });
       // round to the next power of two minus one
-      maxAmpduLength = (1ul << static_cast<uint32_t> (std::ceil (std::log2 (maxAmpduLength + 1)))) - 1;
+      maxAmpduLength
+          = (1ul << static_cast<uint32_t> (std::ceil (std::log2 (maxAmpduLength + 1)))) - 1;
       // The maximum A-MPDU length in HT capabilities elements ranges from 2^13-1 to 2^16-1
       capabilities.SetMaxAmpduLength (std::min (std::max (maxAmpduLength, 8191u), 65535u));
 
       capabilities.SetLSigProtectionSupport (true);
-      uint64_t maxSupportedRate = 0; //in bit/s
-      for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HT))
+      uint64_t maxSupportedRate = 0;  // in bit/s
+      for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_HT))
         {
           capabilities.SetRxMcsBitmask (mcs.GetMcsValue ());
           uint8_t nss = (mcs.GetMcsValue () / 8) + 1;
           NS_ASSERT (nss > 0 && nss < 5);
-          uint64_t dataRate = mcs.GetDataRate (GetWifiPhy ()->GetChannelWidth (), sgiSupported ? 400 : 800, nss);
+          uint64_t dataRate
+              = mcs.GetDataRate (GetWifiPhy ()->GetChannelWidth (), sgiSupported ? 400 : 800, nss);
           if (dataRate > maxSupportedRate)
             {
               maxSupportedRate = dataRate;
               NS_LOG_DEBUG ("Updating maxSupportedRate to " << maxSupportedRate);
             }
         }
-      capabilities.SetRxHighestSupportedDataRate (static_cast<uint16_t> (maxSupportedRate / 1e6)); //in Mbit/s
+      capabilities.SetRxHighestSupportedDataRate (
+          static_cast<uint16_t> (maxSupportedRate / 1e6));  // in Mbit/s
       capabilities.SetTxMcsSetDefined (GetWifiPhy ()->GetNMcs () > 0);
       capabilities.SetTxMaxNSpatialStreams (GetWifiPhy ()->GetMaxSupportedTxSpatialStreams ());
-      //we do not support unequal modulations
+      // we do not support unequal modulations
       capabilities.SetTxRxMcsSetUnequal (0);
       capabilities.SetTxUnequalModulation (0);
     }
@@ -1386,10 +1438,11 @@ WifiMac::GetVhtCapabilities (void) const
       Ptr<VhtConfiguration> vhtConfiguration = GetVhtConfiguration ();
       bool sgiSupported = htConfiguration->GetShortGuardIntervalSupported ();
       capabilities.SetVhtSupported (1);
-      capabilities.SetSupportedChannelWidthSet (vhtConfiguration->Get160MHzOperationSupported () ? 1 : 0);
+      capabilities.SetSupportedChannelWidthSet (
+          vhtConfiguration->Get160MHzOperationSupported () ? 1 : 0);
       // Set Maximum MPDU Length subfield
-      uint16_t maxAmsduSize = std::max ({m_voMaxAmsduSize, m_viMaxAmsduSize,
-                                         m_beMaxAmsduSize, m_bkMaxAmsduSize});
+      uint16_t maxAmsduSize
+          = std::max ({ m_voMaxAmsduSize, m_viMaxAmsduSize, m_beMaxAmsduSize, m_bkMaxAmsduSize });
       if (maxAmsduSize <= 3839)
         {
           capabilities.SetMaxMpduLength (3895);
@@ -1402,18 +1455,21 @@ WifiMac::GetVhtCapabilities (void) const
         {
           capabilities.SetMaxMpduLength (11454);
         }
-      uint32_t maxAmpduLength = std::max ({m_voMaxAmpduSize, m_viMaxAmpduSize,
-                                           m_beMaxAmpduSize, m_bkMaxAmpduSize});
+      uint32_t maxAmpduLength
+          = std::max ({ m_voMaxAmpduSize, m_viMaxAmpduSize, m_beMaxAmpduSize, m_bkMaxAmpduSize });
       // round to the next power of two minus one
-      maxAmpduLength = (1ul << static_cast<uint32_t> (std::ceil (std::log2 (maxAmpduLength + 1)))) - 1;
+      maxAmpduLength
+          = (1ul << static_cast<uint32_t> (std::ceil (std::log2 (maxAmpduLength + 1)))) - 1;
       // The maximum A-MPDU length in VHT capabilities elements ranges from 2^13-1 to 2^20-1
       capabilities.SetMaxAmpduLength (std::min (std::max (maxAmpduLength, 8191u), 1048575u));
 
       capabilities.SetRxLdpc (htConfiguration->GetLdpcSupported ());
-      capabilities.SetShortGuardIntervalFor80Mhz ((GetWifiPhy ()->GetChannelWidth () == 80) && sgiSupported);
-      capabilities.SetShortGuardIntervalFor160Mhz ((GetWifiPhy ()->GetChannelWidth () == 160) && sgiSupported);
+      capabilities.SetShortGuardIntervalFor80Mhz ((GetWifiPhy ()->GetChannelWidth () == 80)
+                                                  && sgiSupported);
+      capabilities.SetShortGuardIntervalFor160Mhz ((GetWifiPhy ()->GetChannelWidth () == 160)
+                                                   && sgiSupported);
       uint8_t maxMcs = 0;
-      for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
+      for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
         {
           if (mcs.GetMcsValue () > maxMcs)
             {
@@ -1429,8 +1485,8 @@ WifiMac::GetVhtCapabilities (void) const
         {
           capabilities.SetTxMcsMap (maxMcs, nss);
         }
-      uint64_t maxSupportedRateLGI = 0; //in bit/s
-      for (const auto & mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
+      uint64_t maxSupportedRateLGI = 0;  // in bit/s
+      for (const auto& mcs : GetWifiPhy ()->GetMcsList (WIFI_MOD_CLASS_VHT))
         {
           if (!mcs.IsAllowed (GetWifiPhy ()->GetChannelWidth (), 1))
             {
@@ -1442,9 +1498,11 @@ WifiMac::GetVhtCapabilities (void) const
               NS_LOG_DEBUG ("Updating maxSupportedRateLGI to " << maxSupportedRateLGI);
             }
         }
-      capabilities.SetRxHighestSupportedLgiDataRate (static_cast<uint16_t> (maxSupportedRateLGI / 1e6)); //in Mbit/s
-      capabilities.SetTxHighestSupportedLgiDataRate (static_cast<uint16_t> (maxSupportedRateLGI / 1e6)); //in Mbit/s
-      //To be filled in once supported
+      capabilities.SetRxHighestSupportedLgiDataRate (
+          static_cast<uint16_t> (maxSupportedRateLGI / 1e6));  // in Mbit/s
+      capabilities.SetTxHighestSupportedLgiDataRate (
+          static_cast<uint16_t> (maxSupportedRateLGI / 1e6));  // in Mbit/s
+      // To be filled in once supported
       capabilities.SetRxStbc (0);
       capabilities.SetTxStbc (0);
     }
@@ -1467,11 +1525,15 @@ WifiMac::GetHeCapabilities (void) const
         {
           channelWidthSet |= 0x01;
         }
-      if ((phy->GetChannelWidth () >= 80) && ((phy->GetPhyBand () == WIFI_PHY_BAND_5GHZ) || (phy->GetPhyBand () == WIFI_PHY_BAND_6GHZ)))
+      if ((phy->GetChannelWidth () >= 80)
+          && ((phy->GetPhyBand () == WIFI_PHY_BAND_5GHZ)
+              || (phy->GetPhyBand () == WIFI_PHY_BAND_6GHZ)))
         {
           channelWidthSet |= 0x02;
         }
-      if ((phy->GetChannelWidth () >= 160) && ((phy->GetPhyBand () == WIFI_PHY_BAND_5GHZ) || (phy->GetPhyBand () == WIFI_PHY_BAND_6GHZ)))
+      if ((phy->GetChannelWidth () >= 160)
+          && ((phy->GetPhyBand () == WIFI_PHY_BAND_5GHZ)
+              || (phy->GetPhyBand () == WIFI_PHY_BAND_6GHZ)))
         {
           channelWidthSet |= 0x04;
         }
@@ -1479,21 +1541,22 @@ WifiMac::GetHeCapabilities (void) const
       capabilities.SetLdpcCodingInPayload (htConfiguration->GetLdpcSupported ());
       if (heConfiguration->GetGuardInterval () == NanoSeconds (800))
         {
-          //todo: We assume for now that if we support 800ns GI then 1600ns GI is supported as well
-          //todo: Assuming reception support for both 1x HE LTF and 4x HE LTF 800 ns
+          // todo: We assume for now that if we support 800ns GI then 1600ns GI is supported as well
+          // todo: Assuming reception support for both 1x HE LTF and 4x HE LTF 800 ns
           capabilities.SetHeSuPpdu1xHeLtf800nsGi (true);
           capabilities.SetHePpdu4xHeLtf800nsGi (true);
         }
 
-      uint32_t maxAmpduLength = std::max ({m_voMaxAmpduSize, m_viMaxAmpduSize,
-                                           m_beMaxAmpduSize, m_bkMaxAmpduSize});
+      uint32_t maxAmpduLength
+          = std::max ({ m_voMaxAmpduSize, m_viMaxAmpduSize, m_beMaxAmpduSize, m_bkMaxAmpduSize });
       // round to the next power of two minus one
-      maxAmpduLength = (1ul << static_cast<uint32_t> (std::ceil (std::log2 (maxAmpduLength + 1)))) - 1;
+      maxAmpduLength
+          = (1ul << static_cast<uint32_t> (std::ceil (std::log2 (maxAmpduLength + 1)))) - 1;
       // The maximum A-MPDU length in HE capabilities elements ranges from 2^20-1 to 2^23-1
       capabilities.SetMaxAmpduLength (std::min (std::max (maxAmpduLength, 1048575u), 8388607u));
 
       uint8_t maxMcs = 0;
-      for (const auto & mcs : phy->GetMcsList (WIFI_MOD_CLASS_HE))
+      for (const auto& mcs : phy->GetMcsList (WIFI_MOD_CLASS_HE))
         {
           if (mcs.GetMcsValue () > maxMcs)
             {
@@ -1513,7 +1576,7 @@ WifiMac::GetEhtCapabilities (void) const
   EhtCapabilities capabilities;
   if (GetEhtSupported ())
     {
-      //TODO: fill in EHT capabilities
+      // TODO: fill in EHT capabilities
     }
   return capabilities;
 }
@@ -1524,21 +1587,21 @@ WifiMac::GetMaxAmpduSize (AcIndex ac) const
   uint32_t maxSize = 0;
   switch (ac)
     {
-      case AC_BE:
-        maxSize = m_beMaxAmpduSize;
-        break;
-      case AC_BK:
-        maxSize = m_bkMaxAmpduSize;
-        break;
-      case AC_VI:
-        maxSize = m_viMaxAmpduSize;
-        break;
-      case AC_VO:
-        maxSize = m_voMaxAmpduSize;
-        break;
-      default:
-        NS_ABORT_MSG ("Unknown AC " << ac);
-        return 0;
+    case AC_BE:
+      maxSize = m_beMaxAmpduSize;
+      break;
+    case AC_BK:
+      maxSize = m_bkMaxAmpduSize;
+      break;
+    case AC_VI:
+      maxSize = m_viMaxAmpduSize;
+      break;
+    case AC_VO:
+      maxSize = m_voMaxAmpduSize;
+      break;
+    default:
+      NS_ABORT_MSG ("Unknown AC " << ac);
+      return 0;
     }
   return maxSize;
 }
@@ -1549,24 +1612,23 @@ WifiMac::GetMaxAmsduSize (AcIndex ac) const
   uint16_t maxSize = 0;
   switch (ac)
     {
-      case AC_BE:
-        maxSize = m_beMaxAmsduSize;
-        break;
-      case AC_BK:
-        maxSize = m_bkMaxAmsduSize;
-        break;
-      case AC_VI:
-        maxSize = m_viMaxAmsduSize;
-        break;
-      case AC_VO:
-        maxSize = m_voMaxAmsduSize;
-        break;
-      default:
-        NS_ABORT_MSG ("Unknown AC " << ac);
-        return 0;
+    case AC_BE:
+      maxSize = m_beMaxAmsduSize;
+      break;
+    case AC_BK:
+      maxSize = m_bkMaxAmsduSize;
+      break;
+    case AC_VI:
+      maxSize = m_viMaxAmsduSize;
+      break;
+    case AC_VO:
+      maxSize = m_voMaxAmsduSize;
+      break;
+    default:
+      NS_ABORT_MSG ("Unknown AC " << ac);
+      return 0;
     }
   return maxSize;
 }
 
-} //namespace ns3
-
+}  // namespace ns3

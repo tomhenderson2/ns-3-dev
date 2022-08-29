@@ -53,13 +53,13 @@
 // The congestion window and queue occupancy traces output by this program show
 // periodic drops every 10 seconds when BBR algorithm is in PROBE_RTT phase.
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/traffic-control-module.h"
+#include "ns3/core-module.h"
 #include "ns3/flow-monitor-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+#include "ns3/traffic-control-module.h"
 
 using namespace ns3;
 
@@ -75,14 +75,18 @@ TraceThroughput (Ptr<FlowMonitor> monitor)
   auto itr = stats.begin ();
   Time curTime = Now ();
   std::ofstream thr (dir + "/throughput.dat", std::ios::out | std::ios::app);
-  thr <<  curTime << " " << 8 * (itr->second.txBytes - prev) / (1000 * 1000 * (curTime.GetSeconds () - prevTime.GetSeconds ())) << std::endl;
+  thr << curTime << " "
+      << 8 * (itr->second.txBytes - prev)
+             / (1000 * 1000 * (curTime.GetSeconds () - prevTime.GetSeconds ()))
+      << std::endl;
   prevTime = curTime;
   prev = itr->second.txBytes;
   Simulator::Schedule (Seconds (0.2), &TraceThroughput, monitor);
 }
 
 // Check the queue size
-void CheckQueueSize (Ptr<QueueDisc> qd)
+void
+CheckQueueSize (Ptr<QueueDisc> qd)
 {
   uint32_t qsize = qd->GetCurrentSize ().GetValue ();
   Simulator::Schedule (Seconds (0.2), &CheckQueueSize, qd);
@@ -92,24 +96,30 @@ void CheckQueueSize (Ptr<QueueDisc> qd)
 }
 
 // Trace congestion window
-static void CwndTracer (Ptr<OutputStreamWrapper> stream, uint32_t oldval, uint32_t newval)
+static void
+CwndTracer (Ptr<OutputStreamWrapper> stream, uint32_t oldval, uint32_t newval)
 {
   *stream->GetStream () << Simulator::Now ().GetSeconds () << " " << newval / 1448.0 << std::endl;
 }
 
-void TraceCwnd (uint32_t nodeId, uint32_t socketId)
+void
+TraceCwnd (uint32_t nodeId, uint32_t socketId)
 {
   AsciiTraceHelper ascii;
   Ptr<OutputStreamWrapper> stream = ascii.CreateFileStream (dir + "/cwnd.dat");
-  Config::ConnectWithoutContext ("/NodeList/" + std::to_string (nodeId) + "/$ns3::TcpL4Protocol/SocketList/" + std::to_string (socketId) + "/CongestionWindow", MakeBoundCallback (&CwndTracer, stream));
+  Config::ConnectWithoutContext ("/NodeList/" + std::to_string (nodeId)
+                                     + "/$ns3::TcpL4Protocol/SocketList/"
+                                     + std::to_string (socketId) + "/CongestionWindow",
+                                 MakeBoundCallback (&CwndTracer, stream));
 }
 
-int main (int argc, char *argv [])
+int
+main (int argc, char* argv[])
 {
   // Naming the output directory using local system time
   time_t rawtime;
-  struct tm * timeinfo;
-  char buffer [80];
+  struct tm* timeinfo;
+  char buffer[80];
   time (&rawtime);
   timeinfo = localtime (&rawtime);
   strftime (buffer, sizeof (buffer), "%d-%m-%Y-%I-%M-%S", timeinfo);
@@ -126,7 +136,8 @@ int main (int argc, char *argv [])
   cmd.AddValue ("tcpTypeId", "Transport protocol to use: TcpNewReno, TcpBbr", tcpTypeId);
   cmd.AddValue ("delAckCount", "Delayed ACK count", delAckCount);
   cmd.AddValue ("enablePcap", "Enable/Disable pcap file generation", enablePcap);
-  cmd.AddValue ("stopTime", "Stop time for applications / simulation time will be stopTime + 1", stopTime);
+  cmd.AddValue (
+      "stopTime", "Stop time for applications / simulation time will be stopTime + 1", stopTime);
   cmd.Parse (argc, argv);
 
   queueDisc = std::string ("ns3::") + queueDisc;
@@ -148,11 +159,11 @@ int main (int argc, char *argv [])
 
   // Create the point-to-point link helpers
   PointToPointHelper bottleneckLink;
-  bottleneckLink.SetDeviceAttribute  ("DataRate", StringValue ("10Mbps"));
+  bottleneckLink.SetDeviceAttribute ("DataRate", StringValue ("10Mbps"));
   bottleneckLink.SetChannelAttribute ("Delay", StringValue ("10ms"));
 
   PointToPointHelper edgeLink;
-  edgeLink.SetDeviceAttribute  ("DataRate", StringValue ("1000Mbps"));
+  edgeLink.SetDeviceAttribute ("DataRate", StringValue ("1000Mbps"));
   edgeLink.SetChannelAttribute ("Delay", StringValue ("5ms"));
 
   // Create NetDevice containers

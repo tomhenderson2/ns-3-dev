@@ -19,37 +19,43 @@
  */
 
 #include "wifi-acknowledgment.h"
+
 #include "wifi-utils.h"
+
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /*
  * WifiAcknowledgment
  */
 
 WifiAcknowledgment::WifiAcknowledgment (Method m)
-  : method (m),
-    acknowledgmentTime (Time::Min ())   // uninitialized
-{}
+    : method (m),
+      acknowledgmentTime (Time::Min ())  // uninitialized
+{
+}
 
 WifiAcknowledgment::~WifiAcknowledgment ()
-{}
+{
+}
 
 WifiMacHeader::QosAckPolicy
 WifiAcknowledgment::GetQosAckPolicy (Mac48Address receiver, uint8_t tid) const
 {
-  auto it = m_ackPolicy.find ({receiver, tid});
+  auto it = m_ackPolicy.find ({ receiver, tid });
   NS_ASSERT (it != m_ackPolicy.end ());
   return it->second;
 }
 
 void
-WifiAcknowledgment::SetQosAckPolicy (Mac48Address receiver, uint8_t tid,
+WifiAcknowledgment::SetQosAckPolicy (Mac48Address receiver,
+                                     uint8_t tid,
                                      WifiMacHeader::QosAckPolicy ackPolicy)
 {
   NS_ABORT_MSG_IF (!CheckQosAckPolicy (receiver, tid, ackPolicy), "QoS Ack policy not admitted");
-  m_ackPolicy[{receiver, tid}] = ackPolicy;
+  m_ackPolicy[{ receiver, tid }] = ackPolicy;
 }
 
 /*
@@ -57,7 +63,7 @@ WifiAcknowledgment::SetQosAckPolicy (Mac48Address receiver, uint8_t tid,
  */
 
 WifiNoAck::WifiNoAck ()
-  : WifiAcknowledgment (NONE)
+    : WifiAcknowledgment (NONE)
 {
   acknowledgmentTime = Seconds (0);
 }
@@ -69,7 +75,9 @@ WifiNoAck::Copy (void) const
 }
 
 bool
-WifiNoAck::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid, WifiMacHeader::QosAckPolicy ackPolicy) const
+WifiNoAck::CheckQosAckPolicy (Mac48Address receiver,
+                              uint8_t tid,
+                              WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   if (ackPolicy == WifiMacHeader::NO_ACK || ackPolicy == WifiMacHeader::BLOCK_ACK)
     {
@@ -79,19 +87,19 @@ WifiNoAck::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid, WifiMacHeader:
 }
 
 void
-WifiNoAck::Print (std::ostream &os) const
+WifiNoAck::Print (std::ostream& os) const
 {
   os << "NONE";
 }
-
 
 /*
  * WifiNormalAck
  */
 
 WifiNormalAck::WifiNormalAck ()
-  : WifiAcknowledgment (NORMAL_ACK)
-{}
+    : WifiAcknowledgment (NORMAL_ACK)
+{
+}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiNormalAck::Copy (void) const
@@ -100,7 +108,9 @@ WifiNormalAck::Copy (void) const
 }
 
 bool
-WifiNormalAck::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid, WifiMacHeader::QosAckPolicy ackPolicy) const
+WifiNormalAck::CheckQosAckPolicy (Mac48Address receiver,
+                                  uint8_t tid,
+                                  WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   if (ackPolicy == WifiMacHeader::NORMAL_ACK)
     {
@@ -110,7 +120,7 @@ WifiNormalAck::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid, WifiMacHea
 }
 
 void
-WifiNormalAck::Print (std::ostream &os) const
+WifiNormalAck::Print (std::ostream& os) const
 {
   os << "NORMAL_ACK";
 }
@@ -120,8 +130,9 @@ WifiNormalAck::Print (std::ostream &os) const
  */
 
 WifiBlockAck::WifiBlockAck ()
-  : WifiAcknowledgment (BLOCK_ACK)
-{}
+    : WifiAcknowledgment (BLOCK_ACK)
+{
+}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiBlockAck::Copy (void) const
@@ -130,7 +141,9 @@ WifiBlockAck::Copy (void) const
 }
 
 bool
-WifiBlockAck::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid, WifiMacHeader::QosAckPolicy ackPolicy) const
+WifiBlockAck::CheckQosAckPolicy (Mac48Address receiver,
+                                 uint8_t tid,
+                                 WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   if (ackPolicy == WifiMacHeader::NORMAL_ACK)
     {
@@ -140,19 +153,19 @@ WifiBlockAck::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid, WifiMacHead
 }
 
 void
-WifiBlockAck::Print (std::ostream &os) const
+WifiBlockAck::Print (std::ostream& os) const
 {
   os << "BLOCK_ACK";
 }
-
 
 /*
  * WifiBarBlockAck
  */
 
 WifiBarBlockAck::WifiBarBlockAck ()
-  : WifiAcknowledgment (BAR_BLOCK_ACK)
-{}
+    : WifiAcknowledgment (BAR_BLOCK_ACK)
+{
+}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiBarBlockAck::Copy (void) const
@@ -161,7 +174,9 @@ WifiBarBlockAck::Copy (void) const
 }
 
 bool
-WifiBarBlockAck::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid, WifiMacHeader::QosAckPolicy ackPolicy) const
+WifiBarBlockAck::CheckQosAckPolicy (Mac48Address receiver,
+                                    uint8_t tid,
+                                    WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   if (ackPolicy == WifiMacHeader::BLOCK_ACK)
     {
@@ -171,19 +186,19 @@ WifiBarBlockAck::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid, WifiMacH
 }
 
 void
-WifiBarBlockAck::Print (std::ostream &os) const
+WifiBarBlockAck::Print (std::ostream& os) const
 {
   os << "BAR_BLOCK_ACK";
 }
-
 
 /*
  * WifiDlMuBarBaSequence
  */
 
 WifiDlMuBarBaSequence::WifiDlMuBarBaSequence ()
-  : WifiAcknowledgment (DL_MU_BAR_BA_SEQUENCE)
-{}
+    : WifiAcknowledgment (DL_MU_BAR_BA_SEQUENCE)
+{
+}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiDlMuBarBaSequence::Copy (void) const
@@ -192,7 +207,8 @@ WifiDlMuBarBaSequence::Copy (void) const
 }
 
 bool
-WifiDlMuBarBaSequence::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
+WifiDlMuBarBaSequence::CheckQosAckPolicy (Mac48Address receiver,
+                                          uint8_t tid,
                                           WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   if (ackPolicy == WifiMacHeader::NORMAL_ACK)
@@ -222,7 +238,7 @@ WifiDlMuBarBaSequence::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
 }
 
 void
-WifiDlMuBarBaSequence::Print (std::ostream &os) const
+WifiDlMuBarBaSequence::Print (std::ostream& os) const
 {
   os << "DL_MU_BAR_BA_SEQUENCE [";
   for (const auto& sta : stationsReplyingWithNormalAck)
@@ -240,15 +256,15 @@ WifiDlMuBarBaSequence::Print (std::ostream &os) const
   os << "]";
 }
 
-
 /*
  * WifiDlMuTfMuBar
  */
 
 WifiDlMuTfMuBar::WifiDlMuTfMuBar ()
-  : WifiAcknowledgment (DL_MU_TF_MU_BAR),
-    ulLength (0)
-{}
+    : WifiAcknowledgment (DL_MU_TF_MU_BAR),
+      ulLength (0)
+{
+}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiDlMuTfMuBar::Copy (void) const
@@ -257,7 +273,8 @@ WifiDlMuTfMuBar::Copy (void) const
 }
 
 bool
-WifiDlMuTfMuBar::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
+WifiDlMuTfMuBar::CheckQosAckPolicy (Mac48Address receiver,
+                                    uint8_t tid,
                                     WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   // the only admitted ack policy is Block Ack because stations need to wait for a MU-BAR
@@ -270,7 +287,7 @@ WifiDlMuTfMuBar::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
 }
 
 void
-WifiDlMuTfMuBar::Print (std::ostream &os) const
+WifiDlMuTfMuBar::Print (std::ostream& os) const
 {
   os << "DL_MU_TF_MU_BAR [";
   for (const auto& sta : stationsReplyingWithBlockAck)
@@ -280,15 +297,15 @@ WifiDlMuTfMuBar::Print (std::ostream &os) const
   os << "]";
 }
 
-
 /*
  * WifiDlMuAggregateTf
  */
 
 WifiDlMuAggregateTf::WifiDlMuAggregateTf ()
-  : WifiAcknowledgment (DL_MU_AGGREGATE_TF),
-    ulLength (0)
-{}
+    : WifiAcknowledgment (DL_MU_AGGREGATE_TF),
+      ulLength (0)
+{
+}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiDlMuAggregateTf::Copy (void) const
@@ -297,7 +314,8 @@ WifiDlMuAggregateTf::Copy (void) const
 }
 
 bool
-WifiDlMuAggregateTf::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
+WifiDlMuAggregateTf::CheckQosAckPolicy (Mac48Address receiver,
+                                        uint8_t tid,
                                         WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   // the only admitted ack policy is No explicit acknowledgment or TB PPDU Ack policy
@@ -310,7 +328,7 @@ WifiDlMuAggregateTf::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
 }
 
 void
-WifiDlMuAggregateTf::Print (std::ostream &os) const
+WifiDlMuAggregateTf::Print (std::ostream& os) const
 {
   os << "DL_MU_AGGREGATE_TF [";
   for (const auto& sta : stationsReplyingWithBlockAck)
@@ -320,15 +338,15 @@ WifiDlMuAggregateTf::Print (std::ostream &os) const
   os << "]";
 }
 
-
 /*
  * WifiUlMuMultiStaBa
  */
 
 WifiUlMuMultiStaBa::WifiUlMuMultiStaBa ()
-  : WifiAcknowledgment (UL_MU_MULTI_STA_BA),
-    baType (BlockAckType::MULTI_STA)
-{}
+    : WifiAcknowledgment (UL_MU_MULTI_STA_BA),
+      baType (BlockAckType::MULTI_STA)
+{
+}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiUlMuMultiStaBa::Copy (void) const
@@ -337,7 +355,8 @@ WifiUlMuMultiStaBa::Copy (void) const
 }
 
 bool
-WifiUlMuMultiStaBa::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
+WifiUlMuMultiStaBa::CheckQosAckPolicy (Mac48Address receiver,
+                                       uint8_t tid,
                                        WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   // a Basic Trigger Frame has no QoS ack policy
@@ -345,7 +364,7 @@ WifiUlMuMultiStaBa::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
 }
 
 void
-WifiUlMuMultiStaBa::Print (std::ostream &os) const
+WifiUlMuMultiStaBa::Print (std::ostream& os) const
 {
   os << "UL_MU_MULTI_STA_BA [";
   for (const auto& sta : stationsReceivingMultiStaBa)
@@ -355,14 +374,14 @@ WifiUlMuMultiStaBa::Print (std::ostream &os) const
   os << "]";
 }
 
-
 /*
  * WifiAckAfterTbPpdu
  */
 
 WifiAckAfterTbPpdu::WifiAckAfterTbPpdu ()
-  : WifiAcknowledgment (ACK_AFTER_TB_PPDU)
-{}
+    : WifiAcknowledgment (ACK_AFTER_TB_PPDU)
+{
+}
 
 std::unique_ptr<WifiAcknowledgment>
 WifiAckAfterTbPpdu::Copy (void) const
@@ -371,7 +390,8 @@ WifiAckAfterTbPpdu::Copy (void) const
 }
 
 bool
-WifiAckAfterTbPpdu::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
+WifiAckAfterTbPpdu::CheckQosAckPolicy (Mac48Address receiver,
+                                       uint8_t tid,
                                        WifiMacHeader::QosAckPolicy ackPolicy) const
 {
   if (ackPolicy == WifiMacHeader::NORMAL_ACK)
@@ -383,16 +403,16 @@ WifiAckAfterTbPpdu::CheckQosAckPolicy (Mac48Address receiver, uint8_t tid,
 }
 
 void
-WifiAckAfterTbPpdu::Print (std::ostream &os) const
+WifiAckAfterTbPpdu::Print (std::ostream& os) const
 {
   os << "ACK_AFTER_TB_PPDU";
 }
 
-
-std::ostream & operator << (std::ostream &os, const WifiAcknowledgment* acknowledgment)
+std::ostream&
+operator<< (std::ostream& os, const WifiAcknowledgment* acknowledgment)
 {
   acknowledgment->Print (os);
   return os;
 }
 
-} //namespace ns3
+}  // namespace ns3

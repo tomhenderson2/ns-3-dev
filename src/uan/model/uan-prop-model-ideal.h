@@ -22,10 +22,12 @@
 #define UAN_PROP_MODEL_IDEAL_H
 
 #include "uan-prop-model.h"
+
 #include "ns3/mobility-model.h"
 #include "ns3/nstime.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup uan
@@ -53,6 +55,6 @@ public:
 
 };  // class UanPropModelIdeal
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_PROP_MODEL_IDEAL_H */

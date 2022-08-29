@@ -17,11 +17,12 @@
  *
  */
 
-#include "tcp-general-test.h"
-#include "ns3/node.h"
-#include "ns3/log.h"
-#include "ns3/config.h"
 #include "tcp-error-model.h"
+#include "tcp-general-test.h"
+
+#include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
 
 using namespace ns3;
 
@@ -48,7 +49,7 @@ public:
    * \param desc Description.
    * \param toDrop Packets to drop.
    */
-  TcpBytesInFlightTest (const std::string &desc, std::vector<uint32_t> &toDrop);
+  TcpBytesInFlightTest (const std::string& desc, std::vector<uint32_t>& toDrop);
 
 protected:
   /**
@@ -62,14 +63,14 @@ protected:
    * \param h The TCP header.
    * \param who Who the socket belongs to (sender or receiver).
    */
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
   /**
    * \brief Transmit a packet.
    * \param p The packet.
    * \param h The TCP header.
    * \param who Who the socket belongs to (sender or receiver).
    */
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
   /**
    * \brief Track the bytes in flight.
    * \param oldValue previous value.
@@ -83,7 +84,7 @@ protected:
    * \param tcpH The TCP header.
    * \param p The packet.
    */
-  void PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> p);
+  void PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> p);
 
   /**
    * \brief Configure the test.
@@ -111,21 +112,21 @@ protected:
 
 private:
   uint32_t m_guessedBytesInFlight;  //!< Guessed bytes in flight.
-  uint32_t m_dupAckRecv;            //!< Number of DupACKs received.
-  SequenceNumber32 m_lastAckRecv;   //!< Last ACK received.
-  SequenceNumber32 m_greatestSeqSent; //!< greatest sequence number sent.
-  std::vector<uint32_t> m_toDrop;     //!< List of SequenceNumber to drop
+  uint32_t m_dupAckRecv;  //!< Number of DupACKs received.
+  SequenceNumber32 m_lastAckRecv;  //!< Last ACK received.
+  SequenceNumber32 m_greatestSeqSent;  //!< greatest sequence number sent.
+  std::vector<uint32_t> m_toDrop;  //!< List of SequenceNumber to drop
 };
 
-TcpBytesInFlightTest::TcpBytesInFlightTest (const std::string &desc,
-                                            std::vector<uint32_t> &toDrop)
-  : TcpGeneralTest (desc),
-    m_guessedBytesInFlight (0),
-    m_dupAckRecv (0),
-    m_lastAckRecv (1),
-    m_greatestSeqSent (0),
-    m_toDrop (toDrop)
-{}
+TcpBytesInFlightTest::TcpBytesInFlightTest (const std::string& desc, std::vector<uint32_t>& toDrop)
+    : TcpGeneralTest (desc),
+      m_guessedBytesInFlight (0),
+      m_dupAckRecv (0),
+      m_lastAckRecv (1),
+      m_greatestSeqSent (0),
+      m_toDrop (toDrop)
+{
+}
 
 void
 TcpBytesInFlightTest::ConfigureEnvironment ()
@@ -156,7 +157,8 @@ void
 TcpBytesInFlightTest::BeforeRTOExpired (const Ptr<const TcpSocketState> tcb, SocketWho who)
 {
   NS_LOG_DEBUG ("Before RTO for " << who);
-  GetSenderSocket ()->TraceConnectWithoutContext ("RTO", MakeCallback (&TcpBytesInFlightTest::RTOExpired, this));
+  GetSenderSocket ()->TraceConnectWithoutContext (
+      "RTO", MakeCallback (&TcpBytesInFlightTest::RTOExpired, this));
 }
 
 void
@@ -167,29 +169,29 @@ TcpBytesInFlightTest::RTOExpired (Time oldVal, Time newVal)
 }
 
 void
-TcpBytesInFlightTest::PktDropped (const Ipv4Header &ipH, const TcpHeader &tcpH,
-                                  Ptr<const Packet> p)
+TcpBytesInFlightTest::PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> p)
 {
   NS_LOG_DEBUG ("Drop seq= " << tcpH.GetSequenceNumber () << " size " << p->GetSize ());
 }
 
 void
-TcpBytesInFlightTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpBytesInFlightTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == RECEIVER)
-    {}
+    {
+    }
   else if (who == SENDER)
     {
       if (h.GetAckNumber () > m_lastAckRecv)
-        { // New ack
+        {  // New ack
           uint32_t diff = h.GetAckNumber () - m_lastAckRecv;
           NS_LOG_DEBUG ("Recv ACK=" << h.GetAckNumber ());
 
           if (m_dupAckRecv > 0)
-            { // Previously we got some ACKs
+            {  // Previously we got some ACKs
               if (h.GetAckNumber () >= m_greatestSeqSent)
-                { // This an ACK which acknowledge all the window
-                  m_guessedBytesInFlight = 0; // All outstanding data acked
+                {  // This an ACK which acknowledge all the window
+                  m_guessedBytesInFlight = 0;  // All outstanding data acked
                   diff = 0;
                   m_dupAckRecv = 0;
                 }
@@ -203,18 +205,15 @@ TcpBytesInFlightTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketW
                 }
             }
 
-          if ((h.GetFlags () & TcpHeader::FIN) != 0
-              || m_guessedBytesInFlight + 1 == diff)
-            { // received the ACK for the FIN (which includes 1 spurious byte)
+          if ((h.GetFlags () & TcpHeader::FIN) != 0 || m_guessedBytesInFlight + 1 == diff)
+            {  // received the ACK for the FIN (which includes 1 spurious byte)
               diff -= 1;
             }
           m_guessedBytesInFlight -= diff;
           m_lastAckRecv = h.GetAckNumber ();
-          NS_LOG_DEBUG ("Update m_guessedBytesInFlight to " <<
-                        m_guessedBytesInFlight);
+          NS_LOG_DEBUG ("Update m_guessedBytesInFlight to " << m_guessedBytesInFlight);
         }
-      else if (h.GetAckNumber () == m_lastAckRecv
-               && m_lastAckRecv != SequenceNumber32 (1)
+      else if (h.GetAckNumber () == m_lastAckRecv && m_lastAckRecv != SequenceNumber32 (1)
                && (h.GetFlags () & TcpHeader::FIN) == 0)
         {
           // For each dupack I should guess that a segment has been received
@@ -227,15 +226,14 @@ TcpBytesInFlightTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketW
               NS_LOG_DEBUG ("Loss of a segment detected");
               m_guessedBytesInFlight -= GetSegSize (SENDER);
             }
-          NS_LOG_DEBUG ("Dupack received, Update m_guessedBytesInFlight to " <<
-                        m_guessedBytesInFlight);
+          NS_LOG_DEBUG ("Dupack received, Update m_guessedBytesInFlight to "
+                        << m_guessedBytesInFlight);
         }
-
     }
 }
 
 void
-TcpBytesInFlightTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpBytesInFlightTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
     {
@@ -243,7 +241,7 @@ TcpBytesInFlightTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketW
       static uint32_t times = 0;
 
       if (m_greatestSeqSent <= h.GetSequenceNumber ())
-        { // This is not a retransmission
+        {  // This is not a retransmission
           m_greatestSeqSent = h.GetSequenceNumber ();
           times = 0;
         }
@@ -260,27 +258,27 @@ TcpBytesInFlightTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketW
         }
       retr = h.GetSequenceNumber ();
 
-      NS_LOG_DEBUG ("TX size=" << p->GetSize () << " seq=" << h.GetSequenceNumber () <<
-                    " m_guessedBytesInFlight=" << m_guessedBytesInFlight);
+      NS_LOG_DEBUG ("TX size=" << p->GetSize () << " seq=" << h.GetSequenceNumber ()
+                               << " m_guessedBytesInFlight=" << m_guessedBytesInFlight);
     }
 }
 
 void
 TcpBytesInFlightTest::BytesInFlightTrace (uint32_t oldValue, uint32_t newValue)
 {
-  NS_LOG_DEBUG ("Socket BytesInFlight=" << newValue <<
-                " mine is=" << m_guessedBytesInFlight);
-  NS_TEST_ASSERT_MSG_EQ (m_guessedBytesInFlight, newValue,
-                         "At time " << Simulator::Now ().GetSeconds () << "; guessed and measured bytes in flight differs");
+  NS_LOG_DEBUG ("Socket BytesInFlight=" << newValue << " mine is=" << m_guessedBytesInFlight);
+  NS_TEST_ASSERT_MSG_EQ (m_guessedBytesInFlight,
+                         newValue,
+                         "At time " << Simulator::Now ().GetSeconds ()
+                                    << "; guessed and measured bytes in flight differs");
 }
 
 void
 TcpBytesInFlightTest::FinalChecks ()
 {
-  NS_TEST_ASSERT_MSG_EQ (m_guessedBytesInFlight, 0,
-                         "Still present bytes in flight at the end of the transmission");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_guessedBytesInFlight, 0, "Still present bytes in flight at the end of the transmission");
 }
-
 
 /**
  * \ingroup internet-test
@@ -291,7 +289,8 @@ TcpBytesInFlightTest::FinalChecks ()
 class TcpBytesInFlightTestSuite : public TestSuite
 {
 public:
-  TcpBytesInFlightTestSuite () : TestSuite ("tcp-bytes-in-flight-test", UNIT)
+  TcpBytesInFlightTestSuite ()
+      : TestSuite ("tcp-bytes-in-flight-test", UNIT)
   {
     std::vector<uint32_t> toDrop;
     AddTestCase (new TcpBytesInFlightTest ("BytesInFlight value, no drop", toDrop),
@@ -304,10 +303,11 @@ public:
                  TestCase::QUICK);
     toDrop.pop_back ();
     toDrop.push_back (4501);
-    AddTestCase (new TcpBytesInFlightTest ("BytesInFlight value, two drop of consecutive segments", toDrop),
-                 TestCase::QUICK);
+    AddTestCase (
+        new TcpBytesInFlightTest ("BytesInFlight value, two drop of consecutive segments", toDrop),
+        TestCase::QUICK);
   }
 };
 
-static TcpBytesInFlightTestSuite g_tcpBytesInFlightTestSuite; //!< Static variable for test initialization
-
+static TcpBytesInFlightTestSuite
+    g_tcpBytesInFlightTestSuite;  //!< Static variable for test initialization

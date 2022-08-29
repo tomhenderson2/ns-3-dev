@@ -22,7 +22,8 @@
 
 #include <ns3/object.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup lr-wpan
@@ -57,10 +58,8 @@ private:
    * Array of precalculated binomial coefficients.
    */
   double m_binomialCoefficients[17];
-
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* LR_WPAN_ERROR_MODEL_H */

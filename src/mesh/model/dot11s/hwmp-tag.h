@@ -23,11 +23,14 @@
 #ifndef HWMP_TAG_H
 #define HWMP_TAG_H
 
-#include "ns3/tag.h"
-#include "ns3/object.h"
 #include "ns3/mac48-address.h"
-namespace ns3 {
-namespace dot11s {
+#include "ns3/object.h"
+#include "ns3/tag.h"
+
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  *
@@ -91,25 +94,25 @@ public:
    */
   uint32_t GetSeqno ();
   /// Decrement TTL
-  void  DecrementTtl ();
+  void DecrementTtl ();
 
   /**
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static  TypeId  GetTypeId ();
-  virtual TypeId  GetInstanceTypeId () const;
+  static TypeId GetTypeId ();
+  virtual TypeId GetInstanceTypeId () const;
   virtual uint32_t GetSerializedSize () const;
-  virtual void  Serialize (TagBuffer i) const;
-  virtual void  Deserialize (TagBuffer i);
-  virtual void  Print (std::ostream &os) const;
+  virtual void Serialize (TagBuffer i) const;
+  virtual void Deserialize (TagBuffer i);
+  virtual void Print (std::ostream& os) const;
 
 private:
-  Mac48Address m_address; ///< address
-  uint8_t  m_ttl; ///< TTL
-  uint32_t m_metric; ///< metric
-  uint32_t m_seqno; ///< sequence no
+  Mac48Address m_address;  ///< address
+  uint8_t m_ttl;  ///< TTL
+  uint32_t m_metric;  ///< metric
+  uint32_t m_seqno;  ///< sequence no
 };
-} // namespace dot11s
-} // namespace ns3
+}  // namespace dot11s
+}  // namespace ns3
 #endif

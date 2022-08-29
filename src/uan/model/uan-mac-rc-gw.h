@@ -22,18 +22,16 @@
 #define UAN_MAC_RC_GW_H
 
 #include "uan-mac.h"
-#include "ns3/mac8-address.h"
 
+#include "ns3/mac8-address.h"
 #include "ns3/nstime.h"
 #include "ns3/traced-callback.h"
 
-
-
-
-#include <set>
 #include <map>
+#include <set>
 
-namespace ns3 {
+namespace ns3
+{
 
 class UanTxMode;
 
@@ -57,7 +55,7 @@ class UanTxMode;
 class UanMacRcGw : public UanMac
 {
 public:
-  UanMacRcGw ();           //!< Constructor
+  UanMacRcGw ();  //!< Constructor
   virtual ~UanMacRcGw ();  //!< Dummy destructor, see DoDispose.
 
   /**
@@ -67,7 +65,7 @@ public:
   static TypeId GetTypeId (void);
 
   // Inherited methods
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address &dest);
+  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
   virtual void SetForwardUpCb (Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
   virtual void AttachPhy (Ptr<UanPhy> phy);
   virtual void Clear (void);
@@ -85,17 +83,23 @@ public:
    * \param [in] ctlRate CTL rate in Bps.
    * \param [in] actualX Current retry rate.
    */
-  typedef void (* CycleCallback)(Time now, Time delay, uint32_t numRts, uint32_t totalBytes,
-                                 double secs, uint32_t ctlRate, double actualX);
+  typedef void (*CycleCallback) (Time now,
+                                 Time delay,
+                                 uint32_t numRts,
+                                 uint32_t totalBytes,
+                                 double secs,
+                                 uint32_t ctlRate,
+                                 double actualX);
 
 private:
   /** Gateway state. */
   enum State
   {
-    IDLE,     //!< Initial idle state.
+    IDLE,  //!< Initial idle state.
     INCYCLE,  //!< Cycling through nodes.
-    CTSING    //!< Sending CTS.
+    CTSING  //!< Sending CTS.
   };
+
   State m_state;  //!< Gateway processing state.
 
   /**
@@ -105,10 +109,10 @@ private:
   struct Request
   {
     uint8_t numFrames;  //!< Number of frames.
-    uint8_t frameNo;    //!< Current frame number.
-    uint8_t retryNo;    //!< Retry number.
-    uint16_t length;    //!< Request header length.
-    Time rxTime;        //!< Time request received.
+    uint8_t frameNo;  //!< Current frame number.
+    uint8_t retryNo;  //!< Retry number.
+    uint16_t length;  //!< Request header length.
+    Time rxTime;  //!< Time request received.
   };
 
   /**
@@ -117,31 +121,33 @@ private:
    */
   struct AckData
   {
-    uint8_t frameNo;    //!< Frame number being ACK'ed.
+    uint8_t frameNo;  //!< Frame number being ACK'ed.
     std::set<uint8_t> rxFrames;  //!< Received frames.
     uint8_t expFrames;  //!< Expected number of frames.
   };
+
   /** Forwarding up callback. */
   Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> m_forwardUpCb;
 
-  Ptr<UanPhy> m_phy;            //!< PHY layer attached to this MAC.
-  Time m_maxDelta;              //!< Maximum propagation delay between gateway and non-gateway nodes .
-  Time m_sifs;                  //!< Spacing between frames to account for timing error and processing delay.
-  uint32_t m_maxRes;            //!< Maximum number of reservations to accept per cycle.
-  uint32_t m_numRates;          //!< Number of rates per Phy layer.
-  uint32_t m_rtsSize;           //!< Size of UanHeaderCommon and UanHeaderRcRts.
-  uint32_t m_ctsSizeN;          //!< Size of UanHeaderRcCts.
-  uint32_t m_ctsSizeG;          //!< Size of UanHeaderCommon and UanHeaderRcCtsGlobal.
-  uint32_t m_ackSize;           //!< Size of UanHeaderCommon and UanHeaderRcAck.
+  Ptr<UanPhy> m_phy;  //!< PHY layer attached to this MAC.
+  Time m_maxDelta;  //!< Maximum propagation delay between gateway and non-gateway nodes .
+  Time m_sifs;  //!< Spacing between frames to account for timing error and processing delay.
+  uint32_t m_maxRes;  //!< Maximum number of reservations to accept per cycle.
+  uint32_t m_numRates;  //!< Number of rates per Phy layer.
+  uint32_t m_rtsSize;  //!< Size of UanHeaderCommon and UanHeaderRcRts.
+  uint32_t m_ctsSizeN;  //!< Size of UanHeaderRcCts.
+  uint32_t m_ctsSizeG;  //!< Size of UanHeaderCommon and UanHeaderRcCtsGlobal.
+  uint32_t m_ackSize;  //!< Size of UanHeaderCommon and UanHeaderRcAck.
   uint16_t m_currentRetryRate;  //!< Retry rate number for current cycle.
-  uint32_t m_currentRateNum;    //!< Rate number corresponding to data rate of current cycle.
-  uint32_t m_numNodes;          //!< Number of non-gateway nodes in this gateway's neighborhood.
-  uint32_t m_totalRate;         //!< Total available channel rate in bps (for a single channel, without splitting reservation channel).
-  uint32_t m_rateStep;          //!< Increments available for rate assignment in bps.
-  uint32_t m_frameSize;         //!< Size of data frames in bytes.
+  uint32_t m_currentRateNum;  //!< Rate number corresponding to data rate of current cycle.
+  uint32_t m_numNodes;  //!< Number of non-gateway nodes in this gateway's neighborhood.
+  uint32_t m_totalRate;  //!< Total available channel rate in bps (for a single channel, without
+                         //!< splitting reservation channel).
+  uint32_t m_rateStep;  //!< Increments available for rate assignment in bps.
+  uint32_t m_frameSize;  //!< Size of data frames in bytes.
 
-  double m_minRetryRate;        //!< Smallest allowed RTS retry rate.
-  double m_retryStep;           //!< Retry rate increment.
+  double m_minRetryRate;  //!< Smallest allowed RTS retry rate.
+  double m_retryStep;  //!< Retry rate increment.
 
   /** Propagation delay to each node. */
   std::map<Mac8Address, Time> m_propDelay;
@@ -152,13 +158,13 @@ private:
   /** Request for each node. */
   std::map<Mac8Address, Request> m_requests;
   /** Queued request times. */
-  std::set<std::pair<Time, Mac8Address> > m_sortedRes;
+  std::set<std::pair<Time, Mac8Address>> m_sortedRes;
 
   /** Flag when we've been cleared. */
   bool m_cleared;
 
   /** A packet was destined for and received at this MAC layer. */
-  TracedCallback<Ptr<const Packet>, UanTxMode > m_rxLogger;
+  TracedCallback<Ptr<const Packet>, UanTxMode> m_rxLogger;
 
   /**
    * A packet was destined for and received at this MAC layer.
@@ -215,13 +221,14 @@ private:
    * \param deltaK Propagation delay.
    * \return Alpha parameter.
    */
-  double ComputeAlpha (uint32_t totalFrames, uint32_t totalBytes, uint32_t n, uint32_t a, double deltaK);
+  double
+  ComputeAlpha (uint32_t totalFrames, uint32_t totalBytes, uint32_t n, uint32_t a, double deltaK);
   /**
    * Get the expected propagation delay to each node.
    *
    * \return Vector of expected propagation delays.
    */
-  std::vector<double>  GetExpPdk (void);
+  std::vector<double> GetExpPdk (void);
   /**
    * Throughput for \pname{a} reservations with framesize \pname{ld},
    * given expected delays exppdk.
@@ -287,6 +294,6 @@ protected:
 
 };  // class UanMacRcGw
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_MAC_RC_GW_H */

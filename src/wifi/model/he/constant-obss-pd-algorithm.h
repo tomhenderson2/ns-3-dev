@@ -23,7 +23,8 @@
 
 #include "obss-pd-algorithm.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Constant OBSS PD algorithm
@@ -54,6 +55,6 @@ public:
   void ReceiveHeSigA (HeSigAParameters params) override;
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* CONSTANT_OBSS_PD_ALGORITHM_H */

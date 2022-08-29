@@ -32,7 +32,8 @@
 
 #include "tcp-congestion-ops.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class TcpSocketState;
 
@@ -92,8 +93,7 @@ public:
    *
    * \return the slow start threshold value
    */
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
   virtual Ptr<TcpCongestionOps> Fork ();
 
@@ -104,15 +104,14 @@ protected:
    * \param tcb internal congestion state
    * \param segmentsAcked count of segments acked
    */
-  virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb,
-                                    uint32_t segmentsAcked);
+  virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
 
 private:
-  uint32_t m_ackCnt;               //!< Number of received ACK
-  uint32_t m_aiFactor;             //!< Additive increase factor
-  double m_mdFactor;               //!< Multiplicative decrease factor
+  uint32_t m_ackCnt;  //!< Number of received ACK
+  uint32_t m_aiFactor;  //!< Additive increase factor
+  double m_mdFactor;  //!< Multiplicative decrease factor
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // TCPSCALABLE_H
+#endif  // TCPSCALABLE_H

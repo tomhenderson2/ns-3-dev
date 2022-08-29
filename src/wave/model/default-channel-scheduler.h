@@ -19,7 +19,9 @@
 #define DEFAULT_CHANNEL_SCHEDULER_H
 
 #include "wave-net-device.h"
-namespace ns3 {
+
+namespace ns3
+{
 class WaveNetDevice;
 
 /**
@@ -112,9 +114,9 @@ private:
    */
   void SwitchToNextChannel (uint32_t curChannelNumber, uint32_t nextChannelNumber);
 
-  Ptr<ChannelManager> m_manager; ///< channel manager
-  Ptr<ChannelCoordinator> m_coordinator; ///< channel coordinator
-  Ptr<WifiPhy> m_phy; ///< Phy
+  Ptr<ChannelManager> m_manager;  ///< channel manager
+  Ptr<ChannelCoordinator> m_coordinator;  ///< channel coordinator
+  Ptr<WifiPhy> m_phy;  ///< Phy
 
   /**
    *  when m_channelAccess is ContinuousAccess, m_channelNumber
@@ -125,17 +127,17 @@ private:
    *   is extended access, extends is the number of extends access.
    *  when m_channelAccess is DefaultCchAccess, m_channelNumber is CCH.
    */
-  uint32_t m_channelNumber; ///< channel number
-  uint32_t m_extend; ///< extend
-  EventId m_extendEvent; ///< extend event
-  enum ChannelAccess m_channelAccess; ///< channel access
+  uint32_t m_channelNumber;  ///< channel number
+  uint32_t m_extend;  ///< extend
+  EventId m_extendEvent;  ///< extend event
+  enum ChannelAccess m_channelAccess;  ///< channel access
 
-  EventId m_waitEvent; ///< wait event
-  uint32_t m_waitChannelNumber; ///< wait channel number
-  uint32_t m_waitExtend; ///< wait extend
+  EventId m_waitEvent;  ///< wait event
+  uint32_t m_waitChannelNumber;  ///< wait channel number
+  uint32_t m_waitExtend;  ///< wait extend
 
-  Ptr<ChannelCoordinationListener> m_coordinationListener; ///< coordination listener
+  Ptr<ChannelCoordinationListener> m_coordinationListener;  ///< coordination listener
 };
 
-}
+}  // namespace ns3
 #endif /* DEFAULT_CHANNEL_SCHEDULER_H */

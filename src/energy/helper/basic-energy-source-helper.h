@@ -22,9 +22,11 @@
 #define BASIC_ENERGY_SOURCE_HELPER_H
 
 #include "energy-model-helper.h"
+
 #include "ns3/node.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -37,16 +39,15 @@ public:
   BasicEnergySourceHelper ();
   ~BasicEnergySourceHelper ();
 
-  void Set (std::string name, const AttributeValue &v);
+  void Set (std::string name, const AttributeValue& v);
 
 private:
   virtual Ptr<EnergySource> DoInstall (Ptr<Node> node) const;
 
 private:
-  ObjectFactory m_basicEnergySource; //!< Energy source factory
-
+  ObjectFactory m_basicEnergySource;  //!< Energy source factory
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif  /* BASIC_ENERGY_SOURCE_HELPER_H */
+#endif /* BASIC_ENERGY_SOURCE_HELPER_H */

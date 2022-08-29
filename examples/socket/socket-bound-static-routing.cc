@@ -30,17 +30,17 @@
              Source
 */
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <cassert>
-
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/ipv4-static-routing-helper.h"
 #include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
@@ -52,9 +52,8 @@ void srcSocketRecv (Ptr<Socket> socket);
 void dstSocketRecv (Ptr<Socket> socket);
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   // Allow the user to override any of the defaults and the above
   // DefaultValue::Bind ()s at run-time, via command-line arguments
   CommandLine cmd (__FILE__);
@@ -123,8 +122,8 @@ main (int argc, char *argv[])
 
   // Two routes to same destination - setting separate metrics.
   // You can switch these to see how traffic gets diverted via different routes
-  staticRoutingSrc->AddHostRouteTo (Ipv4Address ("10.20.1.2"), Ipv4Address ("10.1.1.2"), 1,5);
-  staticRoutingSrc->AddHostRouteTo (Ipv4Address ("10.20.1.2"), Ipv4Address ("10.1.2.2"), 2,10);
+  staticRoutingSrc->AddHostRouteTo (Ipv4Address ("10.20.1.2"), Ipv4Address ("10.1.1.2"), 1, 5);
+  staticRoutingSrc->AddHostRouteTo (Ipv4Address ("10.20.1.2"), Ipv4Address ("10.1.2.2"), 2, 10);
 
   // Creating static routes from DST to Source pointing to Rtr1 VIA Rtr2(!)
   staticRoutingDst->AddHostRouteTo (Ipv4Address ("10.1.1.1"), Ipv4Address ("10.20.1.1"), 1);
@@ -134,11 +133,13 @@ main (int argc, char *argv[])
   // There are no apps that can utilize the Socket Option so doing the work directly..
   // Taken from tcp-large-transfer example
 
-  Ptr<Socket> srcSocket = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> srcSocket
+      = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   srcSocket->Bind ();
   srcSocket->SetRecvCallback (MakeCallback (&srcSocketRecv));
 
-  Ptr<Socket> dstSocket = Socket::CreateSocket (nDst, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> dstSocket
+      = Socket::CreateSocket (nDst, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   uint16_t dstport = 12345;
   Ipv4Address dstaddr ("10.20.1.2");
   InetSocketAddress dst = InetSocketAddress (dstaddr, dstport);
@@ -153,16 +154,16 @@ main (int argc, char *argv[])
   LogComponentEnable ("SocketBoundRoutingExample", LOG_LEVEL_INFO);
 
   // First packet as normal (goes via Rtr1)
-  Simulator::Schedule (Seconds (0.1),&SendStuff, srcSocket, dstaddr, dstport);
+  Simulator::Schedule (Seconds (0.1), &SendStuff, srcSocket, dstaddr, dstport);
   // Second via Rtr1 explicitly
-  Simulator::Schedule (Seconds (1.0),&BindSock, srcSocket, SrcToRtr1);
-  Simulator::Schedule (Seconds ( 1.1),&SendStuff, srcSocket, dstaddr, dstport);
+  Simulator::Schedule (Seconds (1.0), &BindSock, srcSocket, SrcToRtr1);
+  Simulator::Schedule (Seconds (1.1), &SendStuff, srcSocket, dstaddr, dstport);
   // Third via Rtr2 explicitly
-  Simulator::Schedule (Seconds (2.0),&BindSock, srcSocket, SrcToRtr2);
-  Simulator::Schedule (Seconds (2.1),&SendStuff, srcSocket, dstaddr, dstport);
+  Simulator::Schedule (Seconds (2.0), &BindSock, srcSocket, SrcToRtr2);
+  Simulator::Schedule (Seconds (2.1), &SendStuff, srcSocket, dstaddr, dstport);
   // Fourth again as normal (goes via Rtr1)
-  Simulator::Schedule (Seconds (3.0),&BindSock, srcSocket, Ptr<NetDevice> (0));
-  Simulator::Schedule (Seconds (3.1),&SendStuff, srcSocket, dstaddr, dstport);
+  Simulator::Schedule (Seconds (3.0), &BindSock, srcSocket, Ptr<NetDevice> (0));
+  Simulator::Schedule (Seconds (3.1), &SendStuff, srcSocket, dstaddr, dstport);
   // If you uncomment what's below, it results in ASSERT failing since you can't
   // bind to a socket not existing on a node
   // Simulator::Schedule(Seconds(4.0),&BindSock, srcSocket, dDstRtrdDst.Get(0));
@@ -172,15 +173,17 @@ main (int argc, char *argv[])
   return 0;
 }
 
-void SendStuff (Ptr<Socket> sock, Ipv4Address dstaddr, uint16_t port)
+void
+SendStuff (Ptr<Socket> sock, Ipv4Address dstaddr, uint16_t port)
 {
   Ptr<Packet> p = Create<Packet> ();
   p->AddPaddingAtEnd (100);
-  sock->SendTo (p, 0, InetSocketAddress (dstaddr,port));
+  sock->SendTo (p, 0, InetSocketAddress (dstaddr, port));
   return;
 }
 
-void BindSock (Ptr<Socket> sock, Ptr<NetDevice> netdev)
+void
+BindSock (Ptr<Socket> sock, Ptr<NetDevice> netdev)
 {
   sock->BindToNetDevice (netdev);
   return;
@@ -193,7 +196,8 @@ srcSocketRecv (Ptr<Socket> socket)
   Ptr<Packet> packet = socket->RecvFrom (from);
   packet->RemoveAllPacketTags ();
   packet->RemoveAllByteTags ();
-  NS_LOG_INFO ("Source Received " << packet->GetSize () << " bytes from " << InetSocketAddress::ConvertFrom (from).GetIpv4 ());
+  NS_LOG_INFO ("Source Received " << packet->GetSize () << " bytes from "
+                                  << InetSocketAddress::ConvertFrom (from).GetIpv4 ());
   if (socket->GetBoundNetDevice ())
     {
       NS_LOG_INFO ("Socket was bound");
@@ -212,7 +216,8 @@ dstSocketRecv (Ptr<Socket> socket)
   packet->RemoveAllPacketTags ();
   packet->RemoveAllByteTags ();
   InetSocketAddress address = InetSocketAddress::ConvertFrom (from);
-  NS_LOG_INFO ("Destination Received " << packet->GetSize () << " bytes from " << address.GetIpv4 ());
+  NS_LOG_INFO ("Destination Received " << packet->GetSize () << " bytes from "
+                                       << address.GetIpv4 ());
   NS_LOG_INFO ("Triggering packet back to source node's interface 1");
   SendStuff (socket, Ipv4Address ("10.1.1.1"), address.GetPort ());
 }

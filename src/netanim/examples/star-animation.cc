@@ -15,13 +15,13 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/netanim-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/netanim-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-layout-module.h"
+#include "ns3/point-to-point-module.h"
 
 // Network topology (default)
 //
@@ -34,15 +34,13 @@
 //        n8 n7 n6              .
 //
 
-
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("StarAnimation");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   //
   // Set up some default values for the simulation.
   //
@@ -62,8 +60,8 @@ main (int argc, char *argv[])
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nSpokes", "Number of spoke nodes to place in the star", nSpokes);
-  cmd.AddValue ("animFile",  "File Name for Animation Output", animFile);
-  cmd.AddValue ("useIpv6",   "use Ipv6", useIpv6);
+  cmd.AddValue ("animFile", "File Name for Animation Output", animFile);
+  cmd.AddValue ("useIpv6", "use Ipv6", useIpv6);
 
   cmd.Parse (argc, argv);
 

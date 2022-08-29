@@ -21,12 +21,16 @@
  *          Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/simulator.h"
 #include "wifi-mac-queue.h"
+
 #include "qos-blocked-destinations.h"
+
+#include "ns3/simulator.h"
+
 #include <functional>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiMacQueue");
 
@@ -36,36 +40,42 @@ NS_OBJECT_TEMPLATE_CLASS_DEFINE (Queue, WifiMacQueueItem);
 TypeId
 WifiMacQueue::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiMacQueue")
-    .SetParent<Queue<WifiMacQueueItem> > ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<WifiMacQueue> ()
-    .AddAttribute ("MaxSize",
-                   "The max queue size",
-                   QueueSizeValue (QueueSize ("500p")),
-                   MakeQueueSizeAccessor (&QueueBase::SetMaxSize,
-                                          &QueueBase::GetMaxSize),
-                   MakeQueueSizeChecker ())
-    .AddAttribute ("MaxDelay", "If a packet stays longer than this delay in the queue, it is dropped.",
-                   TimeValue (MilliSeconds (500)),
-                   MakeTimeAccessor (&WifiMacQueue::SetMaxDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("DropPolicy", "Upon enqueue with full queue, drop oldest (DropOldest) or newest (DropNewest) packet",
-                   EnumValue (DROP_NEWEST),
-                   MakeEnumAccessor (&WifiMacQueue::m_dropPolicy),
-                   MakeEnumChecker (WifiMacQueue::DROP_OLDEST, "DropOldest",
-                                    WifiMacQueue::DROP_NEWEST, "DropNewest"))
-    .AddTraceSource ("Expired", "MPDU dropped because its lifetime expired.",
-                     MakeTraceSourceAccessor (&WifiMacQueue::m_traceExpired),
-                     "ns3::WifiMacQueueItem::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WifiMacQueue")
+            .SetParent<Queue<WifiMacQueueItem>> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<WifiMacQueue> ()
+            .AddAttribute ("MaxSize",
+                           "The max queue size",
+                           QueueSizeValue (QueueSize ("500p")),
+                           MakeQueueSizeAccessor (&QueueBase::SetMaxSize, &QueueBase::GetMaxSize),
+                           MakeQueueSizeChecker ())
+            .AddAttribute ("MaxDelay",
+                           "If a packet stays longer than this delay in the queue, it is dropped.",
+                           TimeValue (MilliSeconds (500)),
+                           MakeTimeAccessor (&WifiMacQueue::SetMaxDelay),
+                           MakeTimeChecker ())
+            .AddAttribute ("DropPolicy",
+                           "Upon enqueue with full queue, drop oldest (DropOldest) or newest "
+                           "(DropNewest) packet",
+                           EnumValue (DROP_NEWEST),
+                           MakeEnumAccessor (&WifiMacQueue::m_dropPolicy),
+                           MakeEnumChecker (WifiMacQueue::DROP_OLDEST,
+                                            "DropOldest",
+                                            WifiMacQueue::DROP_NEWEST,
+                                            "DropNewest"))
+            .AddTraceSource ("Expired",
+                             "MPDU dropped because its lifetime expired.",
+                             MakeTraceSourceAccessor (&WifiMacQueue::m_traceExpired),
+                             "ns3::WifiMacQueueItem::TracedCallback");
   return tid;
 }
 
 WifiMacQueue::WifiMacQueue (AcIndex ac)
-  : m_ac (ac),
-    NS_LOG_TEMPLATE_DEFINE ("WifiMacQueue")
-{}
+    : m_ac (ac),
+      NS_LOG_TEMPLATE_DEFINE ("WifiMacQueue")
+{
+}
 
 WifiMacQueue::~WifiMacQueue ()
 {
@@ -75,12 +85,12 @@ WifiMacQueue::~WifiMacQueue ()
 }
 
 bool
-WifiMacQueue::TtlExceeded (ConstIterator &it, const Time& now)
+WifiMacQueue::TtlExceeded (ConstIterator& it, const Time& now)
 {
   if (now > (*it)->GetTimeStamp () + m_maxDelay)
     {
-      NS_LOG_DEBUG ("Removing packet that stayed in the queue for too long (" <<
-                    now - (*it)->GetTimeStamp () << ")");
+      NS_LOG_DEBUG ("Removing packet that stayed in the queue for too long ("
+                    << now - (*it)->GetTimeStamp () << ")");
       auto curr = it++;
       m_traceExpired (DoRemove (curr));
       return true;
@@ -178,7 +188,7 @@ WifiMacQueue::Dequeue (void)
 {
   NS_LOG_FUNCTION (this);
   const Time now = Simulator::Now ();
-  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend (); )
+  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend ();)
     {
       if (!TtlExceeded (it, now))
         {
@@ -225,7 +235,7 @@ Ptr<const WifiMacQueueItem>
 WifiMacQueue::PeekByAddress (Mac48Address dest, Ptr<const WifiMacQueueItem> item) const
 {
   NS_LOG_FUNCTION (this << dest << item);
-  NS_ASSERT ( !item || item->IsQueued ());
+  NS_ASSERT (!item || item->IsQueued ());
 
   ConstIterator it = (item ? std::next (item->m_queueIt) : GetContainer ().cbegin ());
   const Time now = Simulator::Now ();
@@ -251,7 +261,7 @@ Ptr<const WifiMacQueueItem>
 WifiMacQueue::PeekByTid (uint8_t tid, Ptr<const WifiMacQueueItem> item) const
 {
   NS_LOG_FUNCTION (this << +tid << item);
-  NS_ASSERT ( !item || item->IsQueued ());
+  NS_ASSERT (!item || item->IsQueued ());
 
   ConstIterator it = (item ? std::next (item->m_queueIt) : GetContainer ().cbegin ());
   const Time now = Simulator::Now ();
@@ -273,10 +283,12 @@ WifiMacQueue::PeekByTid (uint8_t tid, Ptr<const WifiMacQueueItem> item) const
 }
 
 Ptr<const WifiMacQueueItem>
-WifiMacQueue::PeekByTidAndAddress (uint8_t tid, Mac48Address dest, Ptr<const WifiMacQueueItem> item) const
+WifiMacQueue::PeekByTidAndAddress (uint8_t tid,
+                                   Mac48Address dest,
+                                   Ptr<const WifiMacQueueItem> item) const
 {
   NS_LOG_FUNCTION (this << +tid << dest << item);
-  NS_ASSERT ( !item || item->IsQueued ());
+  NS_ASSERT (!item || item->IsQueued ());
 
   ConstIterator it = (item ? std::next (item->m_queueIt) : GetContainer ().cbegin ());
   const Time now = Simulator::Now ();
@@ -303,7 +315,7 @@ WifiMacQueue::PeekFirstAvailable (const Ptr<QosBlockedDestinations> blockedPacke
                                   Ptr<const WifiMacQueueItem> item) const
 {
   NS_LOG_FUNCTION (this << item);
-  NS_ASSERT ( !item || item->IsQueued ());
+  NS_ASSERT (!item || item->IsQueued ());
 
   ConstIterator it = (item ? std::next (item->m_queueIt) : GetContainer ().cbegin ());
   const Time now = Simulator::Now ();
@@ -314,7 +326,8 @@ WifiMacQueue::PeekFirstAvailable (const Ptr<QosBlockedDestinations> blockedPacke
       if (now <= (*it)->GetTimeStamp () + m_maxDelay)
         {
           if (!(*it)->GetHeader ().IsQosData () || !blockedPackets
-              || !blockedPackets->IsBlocked ((*it)->GetHeader ().GetAddr1 (), (*it)->GetHeader ().GetQosTid ()))
+              || !blockedPackets->IsBlocked ((*it)->GetHeader ().GetAddr1 (),
+                                             (*it)->GetHeader ().GetQosTid ()))
             {
               return *it;
             }
@@ -331,7 +344,7 @@ WifiMacQueue::Remove (void)
   NS_LOG_FUNCTION (this);
 
   const Time now = Simulator::Now ();
-  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend (); )
+  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend ();)
     {
       if (!TtlExceeded (it, now))
         {
@@ -401,7 +414,7 @@ WifiMacQueue::GetNPacketsByAddress (Mac48Address dest)
   uint32_t nPackets = 0;
   const Time now = Simulator::Now ();
 
-  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend (); )
+  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend ();)
     {
       if (!TtlExceeded (it, now))
         {
@@ -424,7 +437,7 @@ WifiMacQueue::GetNPacketsByTidAndAddress (uint8_t tid, Mac48Address dest)
   uint32_t nPackets = 0;
   const Time now = Simulator::Now ();
 
-  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend (); )
+  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend ();)
     {
       if (!TtlExceeded (it, now))
         {
@@ -447,7 +460,7 @@ WifiMacQueue::IsEmpty (void)
   NS_LOG_FUNCTION (this);
   const Time now = Simulator::Now ();
 
-  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend (); )
+  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend ();)
     {
       if (!TtlExceeded (it, now))
         {
@@ -466,7 +479,7 @@ WifiMacQueue::GetNPackets (void)
   const Time now = Simulator::Now ();
 
   // remove packets that stayed in the queue for too long
-  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend (); )
+  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend ();)
     {
       if (!TtlExceeded (it, now))
         {
@@ -483,7 +496,7 @@ WifiMacQueue::GetNBytes (void)
   const Time now = Simulator::Now ();
 
   // remove packets that stayed in the queue for too long
-  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend (); )
+  for (ConstIterator it = GetContainer ().cbegin (); it != GetContainer ().cend ();)
     {
       if (!TtlExceeded (it, now))
         {
@@ -526,7 +539,8 @@ WifiMacQueue::DoEnqueue (ConstIterator pos, Ptr<WifiMacQueueItem> item)
       // update statistics about queued packets
       if (item->GetHeader ().IsQosData ())
         {
-          WifiAddressTidPair addressTidPair (item->GetHeader ().GetAddr1 (), item->GetHeader ().GetQosTid ());
+          WifiAddressTidPair addressTidPair (item->GetHeader ().GetAddr1 (),
+                                             item->GetHeader ().GetQosTid ());
           auto it = m_nQueuedPackets.find (addressTidPair);
           if (it == m_nQueuedPackets.end ())
             {
@@ -553,7 +567,8 @@ WifiMacQueue::DoDequeue (ConstIterator pos)
 
   if (item && item->GetHeader ().IsQosData ())
     {
-      WifiAddressTidPair addressTidPair (item->GetHeader ().GetAddr1 (), item->GetHeader ().GetQosTid ());
+      WifiAddressTidPair addressTidPair (item->GetHeader ().GetAddr1 (),
+                                         item->GetHeader ().GetQosTid ());
       NS_ASSERT (m_nQueuedPackets.find (addressTidPair) != m_nQueuedPackets.end ());
       NS_ASSERT (m_nQueuedPackets[addressTidPair] >= 1);
       NS_ASSERT (m_nQueuedBytes[addressTidPair] >= item->GetSize ());
@@ -578,7 +593,8 @@ WifiMacQueue::DoRemove (ConstIterator pos)
 
   if (item && item->GetHeader ().IsQosData ())
     {
-      WifiAddressTidPair addressTidPair (item->GetHeader ().GetAddr1 (), item->GetHeader ().GetQosTid ());
+      WifiAddressTidPair addressTidPair (item->GetHeader ().GetAddr1 (),
+                                         item->GetHeader ().GetQosTid ());
       NS_ASSERT (m_nQueuedPackets.find (addressTidPair) != m_nQueuedPackets.end ());
       NS_ASSERT (m_nQueuedPackets[addressTidPair] >= 1);
       NS_ASSERT (m_nQueuedBytes[addressTidPair] >= item->GetSize ());
@@ -596,4 +612,4 @@ WifiMacQueue::DoRemove (ConstIterator pos)
   return item;
 }
 
-} //namespace ns3
+}  // namespace ns3

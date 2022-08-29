@@ -21,15 +21,15 @@
 #ifndef PING6_HELPER_H
 #define PING6_HELPER_H
 
+#include "ns3/application-container.h"
+#include "ns3/ipv6-address.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
+
 #include <stdint.h>
 
-#include "ns3/object-factory.h"
-#include "ns3/ipv6-address.h"
-
-#include "ns3/application-container.h"
-#include "ns3/node-container.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup ping6
@@ -77,7 +77,6 @@ public:
    */
   void SetIfIndex (uint32_t ifIndex);
 
-
   /**
    * \brief Set routers addresses for routing type 0.
    * \param routers routers addresses
@@ -114,4 +113,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* PING6_HELPER_H */
-

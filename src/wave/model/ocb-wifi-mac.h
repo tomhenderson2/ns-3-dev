@@ -22,13 +22,15 @@
 #ifndef OCB_WIFI_MAC_H
 #define OCB_WIFI_MAC_H
 
-#include "ns3/object-factory.h"
-#include "ns3/wifi-mac.h"
-#include "ns3/wifi-mac-queue.h"
 #include "vendor-specific-action.h"
 #include "wave-net-device.h"
 
-namespace ns3 {
+#include "ns3/object-factory.h"
+#include "ns3/wifi-mac-queue.h"
+#include "ns3/wifi-mac.h"
+
+namespace ns3
+{
 
 class OrganizationIdentifier;
 class WaveNetDevice;
@@ -128,13 +130,13 @@ public:
   virtual void Enqueue (Ptr<Packet> packet, Mac48Address to);
   virtual bool CanForwardPacketsTo (Mac48Address to) const;
   /**
-    * \param cwmin the min contention window
-    * \param cwmax the max contention window
-    * \param aifsn the arbitration inter-frame space
-    * \param ac    the access category index
-    *
-    * configure EDCA queue parameters
-    */
+   * \param cwmin the min contention window
+   * \param cwmax the max contention window
+   * \param aifsn the arbitration inter-frame space
+   * \param ac    the access category index
+   *
+   * configure EDCA queue parameters
+   */
   void ConfigureEdca (uint32_t cwmin, uint32_t cwmax, uint32_t aifsn, enum AcIndex ac);
 
   // below six public methods are used for MAC extension defined in IEEE 1609.4
@@ -191,8 +193,8 @@ private:
   virtual void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
   virtual std::optional<uint8_t> GetLinkIdByAddress (const Mac48Address& address) const;
 
-  VendorSpecificContentManager m_vscManager; ///< VSC manager
+  VendorSpecificContentManager m_vscManager;  ///< VSC manager
 };
 
-}
+}  // namespace ns3
 #endif /* OCB_WIFI_MAC_H */

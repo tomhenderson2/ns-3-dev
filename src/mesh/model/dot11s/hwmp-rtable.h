@@ -21,12 +21,16 @@
 #ifndef HWMP_RTABLE_H
 #define HWMP_RTABLE_H
 
-#include <map>
-#include "ns3/nstime.h"
-#include "ns3/mac48-address.h"
 #include "ns3/hwmp-protocol.h"
-namespace ns3 {
-namespace dot11s {
+#include "ns3/mac48-address.h"
+#include "ns3/nstime.h"
+
+#include <map>
+
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  *
@@ -43,11 +47,11 @@ public:
   /// Route lookup result, return type of LookupXXX methods
   struct LookupResult
   {
-    Mac48Address retransmitter; ///< retransmitter
-    uint32_t ifIndex; ///< IF index
-    uint32_t metric; ///< metric
-    uint32_t seqnum; ///< sequence number
-    Time lifetime; ///< lifetime
+    Mac48Address retransmitter;  ///< retransmitter
+    uint32_t ifIndex;  ///< IF index
+    uint32_t metric;  ///< metric
+    uint32_t seqnum;  ///< sequence number
+    Time lifetime;  ///< lifetime
     /**
      * Lookup result function
      *
@@ -71,10 +75,11 @@ public:
      * \param o the lookup result to compare
      * \returns true if equal
      */
-    bool operator== (const LookupResult & o) const;
+    bool operator== (const LookupResult& o) const;
   };
+
   /// Path precursor = {MAC, interface ID}
-  typedef std::vector<std::pair<uint32_t, Mac48Address> > PrecursorList;
+  typedef std::vector<std::pair<uint32_t, Mac48Address>> PrecursorList;
 
 public:
   /**
@@ -98,14 +103,12 @@ public:
    * \param lifetime  the lifetime
    * \param seqnum  the sequence number
    */
-  void AddReactivePath (
-    Mac48Address destination,
-    Mac48Address retransmitter,
-    uint32_t interface,
-    uint32_t metric,
-    Time  lifetime,
-    uint32_t seqnum
-    );
+  void AddReactivePath (Mac48Address destination,
+                        Mac48Address retransmitter,
+                        uint32_t interface,
+                        uint32_t metric,
+                        Time lifetime,
+                        uint32_t seqnum);
   /**
    * Add a proactive path
    * \param metric  the metric
@@ -115,22 +118,23 @@ public:
    * \param lifetime  the lifetime
    * \param seqnum  the sequence number
    */
-  void AddProactivePath (
-    uint32_t metric,
-    Mac48Address root,
-    Mac48Address retransmitter,
-    uint32_t interface,
-    Time  lifetime,
-    uint32_t seqnum
-    );
+  void AddProactivePath (uint32_t metric,
+                         Mac48Address root,
+                         Mac48Address retransmitter,
+                         uint32_t interface,
+                         Time lifetime,
+                         uint32_t seqnum);
   /**
    * Add a precursor
-  * \param destination the destination address
+   * \param destination the destination address
    * \param precursorInterface the precursor interface
    * \param precursorAddress the address of the precursor
    * \param lifetime the lifetime
    */
-  void AddPrecursor (Mac48Address destination, uint32_t precursorInterface, Mac48Address precursorAddress, Time lifetime);
+  void AddPrecursor (Mac48Address destination,
+                     uint32_t precursorInterface,
+                     Mac48Address precursorAddress,
+                     Time lifetime);
 
   /**
    * Get the precursors list
@@ -170,8 +174,8 @@ public:
    */
   LookupResult LookupReactiveExpired (Mac48Address destination);
   /**
-   * Find proactive path to tree root. Note that calling this method has side effect of deleting expired proactive path
-   * \return The lookup result
+   * Find proactive path to tree root. Note that calling this method has side effect of deleting
+   * expired proactive path \return The lookup result
    */
   LookupResult LookupProactive ();
   /**
@@ -182,47 +186,49 @@ public:
   ///@}
 
   /**
-   * When peer link with a given MAC-address fails - it returns list of unreachable destination addresses
-   * \param peerAddress the peer address
-   * \returns the list of unreachable destinations
+   * When peer link with a given MAC-address fails - it returns list of unreachable destination
+   * addresses \param peerAddress the peer address \returns the list of unreachable destinations
    */
-  std::vector<HwmpProtocol::FailedDestination> GetUnreachableDestinations (Mac48Address peerAddress);
+  std::vector<HwmpProtocol::FailedDestination>
+  GetUnreachableDestinations (Mac48Address peerAddress);
 
 private:
   /// Route found in reactive mode
   struct Precursor
   {
-    Mac48Address address; ///< address
-    uint32_t interface; ///< interface
-    Time whenExpire; ///< expire time
+    Mac48Address address;  ///< address
+    uint32_t interface;  ///< interface
+    Time whenExpire;  ///< expire time
   };
+
   /// Route found in reactive mode
   struct ReactiveRoute
   {
-    Mac48Address retransmitter; ///< transmitter
-    uint32_t interface; ///< interface
-    uint32_t metric; ///< metric
-    Time whenExpire; ///< expire time
-    uint32_t seqnum; ///< sequence number
-    std::vector<Precursor> precursors; ///< precursors
+    Mac48Address retransmitter;  ///< transmitter
+    uint32_t interface;  ///< interface
+    uint32_t metric;  ///< metric
+    Time whenExpire;  ///< expire time
+    uint32_t seqnum;  ///< sequence number
+    std::vector<Precursor> precursors;  ///< precursors
   };
+
   /// Route found in proactive mode
   struct ProactiveRoute
   {
-    Mac48Address root; ///< root
-    Mac48Address retransmitter; ///< retransmitter
-    uint32_t interface; ///< interface
-    uint32_t metric; ///< metric
-    Time whenExpire; ///< expire time
-    uint32_t seqnum; ///< sequence number
-    std::vector<Precursor> precursors; ///< precursors
+    Mac48Address root;  ///< root
+    Mac48Address retransmitter;  ///< retransmitter
+    uint32_t interface;  ///< interface
+    uint32_t metric;  ///< metric
+    Time whenExpire;  ///< expire time
+    uint32_t seqnum;  ///< sequence number
+    std::vector<Precursor> precursors;  ///< precursors
   };
 
   /// List of routes
-  std::map<Mac48Address, ReactiveRoute>  m_routes;
+  std::map<Mac48Address, ReactiveRoute> m_routes;
   /// Path to proactive tree root MP
-  ProactiveRoute  m_root;
+  ProactiveRoute m_root;
 };
-} // namespace dot11s
-} // namespace ns3
+}  // namespace dot11s
+}  // namespace ns3
 #endif

@@ -30,19 +30,23 @@
  */
 
 #include "dsr-network-queue.h"
+
+#include "ns3/ipv4-route.h"
+#include "ns3/log.h"
+#include "ns3/socket.h"
 #include "ns3/test.h"
-#include <map>
+
 #include <algorithm>
 #include <functional>
-#include "ns3/log.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/socket.h"
+#include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DsrNetworkQueue");
 
-namespace dsr {
+namespace dsr
+{
 
 NS_OBJECT_ENSURE_REGISTERED (DsrNetworkQueue);
 
@@ -50,22 +54,22 @@ TypeId
 DsrNetworkQueue::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrNetworkQueue")
-    .SetParent<Object> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrNetworkQueue>  ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrNetworkQueue> ();
   return tid;
 }
 
 DsrNetworkQueue::DsrNetworkQueue (uint32_t maxLen, Time maxDelay)
-  : m_size (0),
-    m_maxSize (maxLen),
-    m_maxDelay (maxDelay)
+    : m_size (0),
+      m_maxSize (maxLen),
+      m_maxDelay (maxDelay)
 {
   NS_LOG_FUNCTION (this);
 }
 
-DsrNetworkQueue::DsrNetworkQueue () : m_size (0)
+DsrNetworkQueue::DsrNetworkQueue ()
+    : m_size (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -101,10 +105,12 @@ DsrNetworkQueue::GetMaxNetworkDelay (void) const
 }
 
 bool
-DsrNetworkQueue::FindPacketWithNexthop (Ipv4Address nextHop, DsrNetworkQueueEntry & entry)
+DsrNetworkQueue::FindPacketWithNexthop (Ipv4Address nextHop, DsrNetworkQueueEntry& entry)
 {
   Cleanup ();
-  for (std::vector<DsrNetworkQueueEntry>::iterator i = m_dsrNetworkQueue.begin (); i != m_dsrNetworkQueue.end (); ++i)
+  for (std::vector<DsrNetworkQueueEntry>::iterator i = m_dsrNetworkQueue.begin ();
+       i != m_dsrNetworkQueue.end ();
+       ++i)
     {
       if (i->GetNextHopAddress () == nextHop)
         {
@@ -120,7 +126,9 @@ bool
 DsrNetworkQueue::Find (Ipv4Address nextHop)
 {
   Cleanup ();
-  for (std::vector<DsrNetworkQueueEntry>::iterator i = m_dsrNetworkQueue.begin (); i != m_dsrNetworkQueue.end (); ++i)
+  for (std::vector<DsrNetworkQueueEntry>::iterator i = m_dsrNetworkQueue.begin ();
+       i != m_dsrNetworkQueue.end ();
+       ++i)
     {
       if (i->GetNextHopAddress () == nextHop)
         {
@@ -131,7 +139,7 @@ DsrNetworkQueue::Find (Ipv4Address nextHop)
 }
 
 bool
-DsrNetworkQueue::Enqueue (DsrNetworkQueueEntry & entry)
+DsrNetworkQueue::Enqueue (DsrNetworkQueueEntry& entry)
 {
   NS_LOG_FUNCTION (this << m_size << m_maxSize);
   if (m_size >= m_maxSize)
@@ -147,7 +155,7 @@ DsrNetworkQueue::Enqueue (DsrNetworkQueueEntry & entry)
 }
 
 bool
-DsrNetworkQueue::Dequeue (DsrNetworkQueueEntry & entry)
+DsrNetworkQueue::Dequeue (DsrNetworkQueueEntry& entry)
 {
   NS_LOG_FUNCTION (this);
   Cleanup ();
@@ -175,7 +183,8 @@ DsrNetworkQueue::Cleanup (void)
 
   Time now = Simulator::Now ();
   uint32_t n = 0;
-  for (std::vector<DsrNetworkQueueEntry>::iterator i = m_dsrNetworkQueue.begin (); i != m_dsrNetworkQueue.end (); )
+  for (std::vector<DsrNetworkQueueEntry>::iterator i = m_dsrNetworkQueue.begin ();
+       i != m_dsrNetworkQueue.end ();)
     {
       if (i->GetInsertedTimeStamp () + m_maxDelay > now)
         {

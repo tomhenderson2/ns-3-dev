@@ -66,21 +66,21 @@
 //                     |  point |
 //                     +--------+
 //
-#include <iostream>
-#include <fstream>
-
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/mobility-module.h"
-#include "ns3/wifi-module.h"
+#include "ns3/network-module.h"
 #include "ns3/tap-bridge-module.h"
+#include "ns3/wifi-module.h"
+
+#include <fstream>
+#include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("TapWifiVirtualMachineExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -106,7 +106,8 @@ main (int argc, char *argv[])
   //
   WifiHelper wifi;
   wifi.SetStandard (WIFI_STANDARD_80211a);
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue ("OfdmRate54Mbps"));
+  wifi.SetRemoteStationManager (
+      "ns3::ConstantRateWifiManager", "DataMode", StringValue ("OfdmRate54Mbps"));
 
   //
   // No reason for pesky access points, so we'll use an ad-hoc network.

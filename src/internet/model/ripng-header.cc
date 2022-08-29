@@ -19,9 +19,11 @@
  */
 
 #include "ripng-header.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /*
  * RipNgRte
@@ -29,34 +31,44 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (RipNgRte);
 
 RipNgRte::RipNgRte ()
-  : m_prefix ("::"), m_tag (0), m_prefixLen (0), m_metric (16)
-{}
+    : m_prefix ("::"),
+      m_tag (0),
+      m_prefixLen (0),
+      m_metric (16)
+{
+}
 
-TypeId RipNgRte::GetTypeId (void)
+TypeId
+RipNgRte::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RipNgRte")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<RipNgRte> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<RipNgRte> ();
   return tid;
 }
 
-TypeId RipNgRte::GetInstanceTypeId (void) const
+TypeId
+RipNgRte::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-void RipNgRte::Print (std::ostream & os) const
+void
+RipNgRte::Print (std::ostream& os) const
 {
-  os << "prefix " << m_prefix << "/" << int(m_prefixLen) << " Metric " << int(m_metric) << " Tag " << int(m_tag);
+  os << "prefix " << m_prefix << "/" << int (m_prefixLen) << " Metric " << int (m_metric) << " Tag "
+     << int (m_tag);
 }
 
-uint32_t RipNgRte::GetSerializedSize () const
+uint32_t
+RipNgRte::GetSerializedSize () const
 {
   return 20;
 }
 
-void RipNgRte::Serialize (Buffer::Iterator i) const
+void
+RipNgRte::Serialize (Buffer::Iterator i) const
 {
   uint8_t tmp[16];
 
@@ -68,7 +80,8 @@ void RipNgRte::Serialize (Buffer::Iterator i) const
   i.WriteU8 (m_metric);
 }
 
-uint32_t RipNgRte::Deserialize (Buffer::Iterator i)
+uint32_t
+RipNgRte::Deserialize (Buffer::Iterator i)
 {
   uint8_t tmp[16];
 
@@ -81,48 +94,56 @@ uint32_t RipNgRte::Deserialize (Buffer::Iterator i)
   return GetSerializedSize ();
 }
 
-void RipNgRte::SetPrefix (Ipv6Address prefix)
+void
+RipNgRte::SetPrefix (Ipv6Address prefix)
 {
   m_prefix = prefix;
 }
 
-Ipv6Address RipNgRte::GetPrefix () const
+Ipv6Address
+RipNgRte::GetPrefix () const
 {
   return m_prefix;
 }
 
-void RipNgRte::SetPrefixLen (uint8_t prefixLen)
+void
+RipNgRte::SetPrefixLen (uint8_t prefixLen)
 {
   m_prefixLen = prefixLen;
 }
 
-uint8_t RipNgRte::GetPrefixLen () const
+uint8_t
+RipNgRte::GetPrefixLen () const
 {
   return m_prefixLen;
 }
 
-void RipNgRte::SetRouteTag (uint16_t routeTag)
+void
+RipNgRte::SetRouteTag (uint16_t routeTag)
 {
   m_tag = routeTag;
 }
 
-uint16_t RipNgRte::GetRouteTag () const
+uint16_t
+RipNgRte::GetRouteTag () const
 {
   return m_tag;
 }
 
-void RipNgRte::SetRouteMetric (uint8_t routeMetric)
+void
+RipNgRte::SetRouteMetric (uint8_t routeMetric)
 {
   m_metric = routeMetric;
 }
 
-uint8_t RipNgRte::GetRouteMetric () const
+uint8_t
+RipNgRte::GetRouteMetric () const
 {
   return m_metric;
 }
 
-
-std::ostream & operator << (std::ostream & os, const RipNgRte & h)
+std::ostream&
+operator<< (std::ostream& os, const RipNgRte& h)
 {
   h.Print (os);
   return os;
@@ -135,41 +156,47 @@ NS_LOG_COMPONENT_DEFINE ("RipNgHeader");
 NS_OBJECT_ENSURE_REGISTERED (RipNgHeader);
 
 RipNgHeader::RipNgHeader ()
-  : m_command (0)
-{}
+    : m_command (0)
+{
+}
 
-TypeId RipNgHeader::GetTypeId (void)
+TypeId
+RipNgHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RipNgHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<RipNgHeader> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<RipNgHeader> ();
   return tid;
 }
 
-TypeId RipNgHeader::GetInstanceTypeId (void) const
+TypeId
+RipNgHeader::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-void RipNgHeader::Print (std::ostream & os) const
+void
+RipNgHeader::Print (std::ostream& os) const
 {
-  os << "command " << int(m_command);
-  for (std::list<RipNgRte>::const_iterator iter = m_rteList.begin ();
-       iter != m_rteList.end (); iter++)
+  os << "command " << int (m_command);
+  for (std::list<RipNgRte>::const_iterator iter = m_rteList.begin (); iter != m_rteList.end ();
+       iter++)
     {
       os << " | ";
       iter->Print (os);
     }
 }
 
-uint32_t RipNgHeader::GetSerializedSize () const
+uint32_t
+RipNgHeader::GetSerializedSize () const
 {
   RipNgRte rte;
   return 4 + m_rteList.size () * rte.GetSerializedSize ();
 }
 
-void RipNgHeader::Serialize (Buffer::Iterator start) const
+void
+RipNgHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -177,15 +204,16 @@ void RipNgHeader::Serialize (Buffer::Iterator start) const
   i.WriteU8 (1);
   i.WriteU16 (0);
 
-  for (std::list<RipNgRte>::const_iterator iter = m_rteList.begin ();
-       iter != m_rteList.end (); iter++)
+  for (std::list<RipNgRte>::const_iterator iter = m_rteList.begin (); iter != m_rteList.end ();
+       iter++)
     {
       iter->Serialize (i);
       i.Next (iter->GetSerializedSize ());
     }
 }
 
-uint32_t RipNgHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+RipNgHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -223,43 +251,47 @@ uint32_t RipNgHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-void RipNgHeader::SetCommand (RipNgHeader::Command_e command)
+void
+RipNgHeader::SetCommand (RipNgHeader::Command_e command)
 {
   m_command = command;
 }
 
-RipNgHeader::Command_e RipNgHeader::GetCommand () const
+RipNgHeader::Command_e
+RipNgHeader::GetCommand () const
 {
   return RipNgHeader::Command_e (m_command);
 }
 
-void RipNgHeader::AddRte (RipNgRte rte)
+void
+RipNgHeader::AddRte (RipNgRte rte)
 {
   m_rteList.push_back (rte);
 }
 
-void RipNgHeader::ClearRtes ()
+void
+RipNgHeader::ClearRtes ()
 {
   m_rteList.clear ();
 }
 
-uint16_t RipNgHeader::GetRteNumber (void) const
+uint16_t
+RipNgHeader::GetRteNumber (void) const
 {
   return m_rteList.size ();
 }
 
-std::list<RipNgRte> RipNgHeader::GetRteList (void) const
+std::list<RipNgRte>
+RipNgHeader::GetRteList (void) const
 {
   return m_rteList;
 }
 
-
-std::ostream & operator << (std::ostream & os, const RipNgHeader & h)
+std::ostream&
+operator<< (std::ostream& os, const RipNgHeader& h)
 {
   h.Print (os);
   return os;
 }
 
-
-}
-
+}  // namespace ns3

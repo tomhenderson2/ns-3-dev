@@ -19,15 +19,18 @@
  */
 
 #include "mac16-address.h"
+
 #include "ns3/address.h"
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
+
+#include <cstring>
 #include <iomanip>
 #include <iostream>
-#include <cstring>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Mac16Address");
 
@@ -70,7 +73,7 @@ Mac16Address::Mac16Address ()
   memset (m_address, 0, 2);
 }
 
-Mac16Address::Mac16Address (const char *str)
+Mac16Address::Mac16Address (const char* str)
 {
   NS_LOG_FUNCTION (this << str);
   int i = 0;
@@ -108,6 +111,7 @@ Mac16Address::CopyFrom (const uint8_t buffer[2])
   NS_LOG_FUNCTION (this << &buffer);
   memcpy (m_address, buffer, 2);
 }
+
 void
 Mac16Address::CopyTo (uint8_t buffer[2]) const
 {
@@ -116,7 +120,7 @@ Mac16Address::CopyTo (uint8_t buffer[2]) const
 }
 
 bool
-Mac16Address::IsMatchingType (const Address &address)
+Mac16Address::IsMatchingType (const Address& address)
 {
   NS_LOG_FUNCTION (&address);
   return address.CheckCompatible (GetType (), 2);
@@ -128,7 +132,7 @@ Mac16Address::operator Address () const
 }
 
 Mac16Address
-Mac16Address::ConvertFrom (const Address &address)
+Mac16Address::ConvertFrom (const Address& address)
 {
   NS_LOG_FUNCTION (address);
   NS_ASSERT (address.CheckCompatible (GetType (), 2));
@@ -136,6 +140,7 @@ Mac16Address::ConvertFrom (const Address &address)
   address.CopyTo (retval.m_address);
   return retval;
 }
+
 Address
 Mac16Address::ConvertTo (void) const
 {
@@ -228,7 +233,8 @@ Mac16Address::IsMulticast (void) const
   return false;
 }
 
-std::ostream & operator<< (std::ostream& os, const Mac16Address & address)
+std::ostream&
+operator<< (std::ostream& os, const Mac16Address& address)
 {
   uint8_t ad[2];
   address.CopyTo (ad);
@@ -246,7 +252,8 @@ std::ostream & operator<< (std::ostream& os, const Mac16Address & address)
   return os;
 }
 
-std::istream& operator>> (std::istream& is, Mac16Address & address)
+std::istream&
+operator>> (std::istream& is, Mac16Address& address)
 {
   std::string v;
   is >> v;
@@ -273,4 +280,4 @@ std::istream& operator>> (std::istream& is, Mac16Address & address)
   return is;
 }
 
-}
+}  // namespace ns3

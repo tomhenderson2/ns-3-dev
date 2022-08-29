@@ -21,11 +21,11 @@
 #ifndef IPV6_PACKET_INFO_TAG_H
 #define IPV6_PACKET_INFO_TAG_H
 
-#include "ns3/tag.h"
 #include "ns3/ipv6-address.h"
+#include "ns3/tag.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 
 class Node;
 class Packet;
@@ -117,7 +117,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
   /*
@@ -134,13 +134,12 @@ private:
    *  2.  the arriving interface index,
    *  3.  the arriving hop limit, and
    *  4.  the arriving traffic class value.
-  */
+   */
   Ipv6Address m_addr;  //!< the packet address (src or dst)
-  uint8_t m_ifindex;   //!< the Interface index
+  uint8_t m_ifindex;  //!< the Interface index
   uint8_t m_hoplimit;  //!< the Hop Limit
-  uint8_t m_tclass;    //!< the Traffic Class
+  uint8_t m_tclass;  //!< the Traffic Class
 };
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPV6_PACKET_INFO_TAG_H */
-

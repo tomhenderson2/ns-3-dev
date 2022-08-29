@@ -24,7 +24,6 @@
 #define LTE_TEST_DOWNLINK_SINR_H
 
 #include "ns3/spectrum-value.h"
-
 #include "ns3/test.h"
 
 using namespace ns3;
@@ -40,7 +39,6 @@ class LteDownlinkSinrTestSuite : public TestSuite
 public:
   LteDownlinkSinrTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -69,11 +67,10 @@ public:
 private:
   virtual void DoRun (void);
 
-  Ptr<SpectrumValue> m_sv; ///< the spectrum value
-  Ptr<const SpectrumModel> m_sm; ///< the spectrum model
-  Ptr<SpectrumValue> m_expectedSinr; ///< the expected SINR
+  Ptr<SpectrumValue> m_sv;  ///< the spectrum value
+  Ptr<const SpectrumModel> m_sm;  ///< the spectrum model
+  Ptr<SpectrumValue> m_expectedSinr;  ///< the expected SINR
 };
-
 
 /**
  * \ingroup lte-test
@@ -103,9 +100,9 @@ public:
 private:
   virtual void DoRun (void);
 
-  Ptr<SpectrumValue> m_sv; ///< the spectrum value
-  Ptr<const SpectrumModel> m_sm; ///< the spectrum model
-  Ptr<SpectrumValue> m_expectedSinr; ///< the expected SINR
+  Ptr<SpectrumValue> m_sv;  ///< the spectrum value
+  Ptr<const SpectrumModel> m_sm;  ///< the spectrum model
+  Ptr<SpectrumValue> m_expectedSinr;  ///< the expected SINR
 };
 
 #endif /* LTE_TEST_DOWNLINK_SINR_H */

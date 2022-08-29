@@ -18,11 +18,13 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "hierarchical-mobility-model.h"
-#include "ns3/pointer.h"
+
 #include "ns3/log.h"
+#include "ns3/pointer.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("HierarchicalMobilityModel");
 
@@ -31,27 +33,29 @@ NS_OBJECT_ENSURE_REGISTERED (HierarchicalMobilityModel);
 TypeId
 HierarchicalMobilityModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::HierarchicalMobilityModel")
-    .SetParent<MobilityModel> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<HierarchicalMobilityModel> ()
-    .AddAttribute ("Child", "The child mobility model.",
-                   PointerValue (),
-                   MakePointerAccessor (&HierarchicalMobilityModel::SetChild,
-                                        &HierarchicalMobilityModel::GetChild),
-                   MakePointerChecker<MobilityModel> ())
-    .AddAttribute ("Parent", "The parent mobility model.",
-                   PointerValue (),
-                   MakePointerAccessor (&HierarchicalMobilityModel::SetParent,
-                                        &HierarchicalMobilityModel::GetParent),
-                   MakePointerChecker<MobilityModel> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::HierarchicalMobilityModel")
+            .SetParent<MobilityModel> ()
+            .SetGroupName ("Mobility")
+            .AddConstructor<HierarchicalMobilityModel> ()
+            .AddAttribute ("Child",
+                           "The child mobility model.",
+                           PointerValue (),
+                           MakePointerAccessor (&HierarchicalMobilityModel::SetChild,
+                                                &HierarchicalMobilityModel::GetChild),
+                           MakePointerChecker<MobilityModel> ())
+            .AddAttribute ("Parent",
+                           "The parent mobility model.",
+                           PointerValue (),
+                           MakePointerAccessor (&HierarchicalMobilityModel::SetParent,
+                                                &HierarchicalMobilityModel::GetParent),
+                           MakePointerChecker<MobilityModel> ());
   return tid;
 }
 
 HierarchicalMobilityModel::HierarchicalMobilityModel ()
-  : m_child (0),
-    m_parent (0)
+    : m_child (0),
+      m_parent (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -66,10 +70,12 @@ HierarchicalMobilityModel::SetChild (Ptr<MobilityModel> model)
     {
       NS_LOG_DEBUG ("Disconnecting previous child model " << m_child);
       pos = GetPosition ();
-      m_child->TraceDisconnectWithoutContext ("CourseChange", MakeCallback (&HierarchicalMobilityModel::ChildChanged, this));
+      m_child->TraceDisconnectWithoutContext (
+          "CourseChange", MakeCallback (&HierarchicalMobilityModel::ChildChanged, this));
     }
   m_child = model;
-  m_child->TraceConnectWithoutContext ("CourseChange", MakeCallback (&HierarchicalMobilityModel::ChildChanged, this));
+  m_child->TraceConnectWithoutContext (
+      "CourseChange", MakeCallback (&HierarchicalMobilityModel::ChildChanged, this));
 
   // if we had a child before, then we had a valid position before;
   // try to preserve the old absolute position.
@@ -92,12 +98,14 @@ HierarchicalMobilityModel::SetParent (Ptr<MobilityModel> model)
   if (m_parent)
     {
       NS_LOG_DEBUG ("Disconnecting previous parent model " << m_child);
-      m_parent->TraceDisconnectWithoutContext ("CourseChange", MakeCallback (&HierarchicalMobilityModel::ParentChanged, this));
+      m_parent->TraceDisconnectWithoutContext (
+          "CourseChange", MakeCallback (&HierarchicalMobilityModel::ParentChanged, this));
     }
   m_parent = model;
   if (m_parent)
     {
-      m_parent->TraceConnectWithoutContext ("CourseChange", MakeCallback (&HierarchicalMobilityModel::ParentChanged, this));
+      m_parent->TraceConnectWithoutContext (
+          "CourseChange", MakeCallback (&HierarchicalMobilityModel::ParentChanged, this));
     }
   // try to preserve the old position across parent changes
   if (m_child)
@@ -106,7 +114,6 @@ HierarchicalMobilityModel::SetParent (Ptr<MobilityModel> model)
       SetPosition (pos);
     }
 }
-
 
 Ptr<MobilityModel>
 HierarchicalMobilityModel::GetChild (void) const
@@ -133,8 +140,9 @@ HierarchicalMobilityModel::DoGetPosition (void) const
                  parentPosition.y + childPosition.y,
                  parentPosition.z + childPosition.z);
 }
+
 void
-HierarchicalMobilityModel::DoSetPosition (const Vector &position)
+HierarchicalMobilityModel::DoSetPosition (const Vector& position)
 {
   NS_LOG_FUNCTION (this << position);
   if (!m_child)
@@ -156,6 +164,7 @@ HierarchicalMobilityModel::DoSetPosition (const Vector &position)
       m_child->SetPosition (position);
     }
 }
+
 Vector
 HierarchicalMobilityModel::DoGetVelocity (void) const
 {
@@ -163,9 +172,8 @@ HierarchicalMobilityModel::DoGetVelocity (void) const
     {
       Vector parentSpeed = m_parent->GetVelocity ();
       Vector childSpeed = m_child->GetVelocity ();
-      Vector speed (parentSpeed.x + childSpeed.x,
-                    parentSpeed.y + childSpeed.y,
-                    parentSpeed.z + childSpeed.z);
+      Vector speed (
+          parentSpeed.x + childSpeed.x, parentSpeed.y + childSpeed.y, parentSpeed.z + childSpeed.z);
       return speed;
     }
   else
@@ -207,4 +215,4 @@ HierarchicalMobilityModel::DoAssignStreams (int64_t stream)
   return streamsAllocated;
 }
 
-} // namespace ns3
+}  // namespace ns3

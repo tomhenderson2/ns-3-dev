@@ -23,15 +23,19 @@
 
 #include "ns3/mesh-wifi-interface-mac-plugin.h"
 
-namespace ns3 {
+namespace ns3
+{
 class MeshWifiInterfaceMac;
 class WifiMacQueueItem;
 enum WifiMacDropReason : uint8_t;  // opaque enum declaration
-namespace dot11s {
+
+namespace dot11s
+{
 class PeerManagementProtocol;
 class IeConfiguration;
 class IePeerManagement;
 class PeerManagementProtocol;
+
 /**
  * \ingroup dot11s
  *
@@ -65,7 +69,7 @@ public:
    * \param header the header
    * \returns true if received
    */
-  bool Receive (Ptr<Packet> packet, const WifiMacHeader & header);
+  bool Receive (Ptr<Packet> packet, const WifiMacHeader& header);
   /**
    * This method appears to test a few conditions.  If an action frame,
    * it returns true if SELF_PROTECTED.  It then checks if it is either
@@ -77,12 +81,15 @@ public:
    * \param to the MAC address of the receiver
    * \returns true if successful, false if to be dropped
    */
-  bool UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader & header, Mac48Address from, Mac48Address to);
+  bool UpdateOutcomingFrame (Ptr<Packet> packet,
+                             WifiMacHeader& header,
+                             Mac48Address from,
+                             Mac48Address to);
   /**
    * Add beacon timing and mesh ID information elements, and notify beacon sent
    * \param beacon the beacon
    */
-  void UpdateBeacon (MeshWifiBeacon & beacon) const;
+  void UpdateBeacon (MeshWifiBeacon& beacon) const;
   /**
    * Assign the streams
    * \param stream the stream to assign
@@ -96,7 +103,7 @@ public:
    * \brief Report statistics
    * \param os the output stream
    */
-  void Report (std::ostream &) const;
+  void Report (std::ostream&) const;
   /// Reset stats
   void ResetStats ();
   /**
@@ -114,14 +121,15 @@ private:
    * \param peer the object to assign
    * \returns the assigned value
    */
-  PeerManagementProtocolMac& operator= (const PeerManagementProtocolMac & peer);
+  PeerManagementProtocolMac& operator= (const PeerManagementProtocolMac& peer);
   /// type conversion operator
-  PeerManagementProtocolMac (const PeerManagementProtocolMac &);
+  PeerManagementProtocolMac (const PeerManagementProtocolMac&);
 
   /// allow PeerManagementProtocol class access friend access
   friend class PeerManagementProtocol;
   /// allow PeerLink class access friend access
   friend class PeerLink;
+
   ///\name Create peer link management frames
   // \{
   /**
@@ -130,11 +138,12 @@ private:
    */
   struct PlinkFrameStart
   {
-    uint8_t subtype; ///< subtype
-    uint16_t aid; ///< aid
-    SupportedRates rates; ///< rates
-    uint16_t qos; ///< QOS
+    uint8_t subtype;  ///< subtype
+    uint16_t aid;  ///< aid
+    SupportedRates rates;  ///< rates
+    uint16_t qos;  ///< QOS
   };
+
   /**
    * Create peer link open frame function
    * \returns the packet
@@ -167,7 +176,7 @@ private:
    * Transmit OK function
    * \param mpdu the MPDU
    */
-  void TxOk (Ptr <const WifiMacQueueItem> mpdu);
+  void TxOk (Ptr<const WifiMacQueueItem> mpdu);
   // BCA functionality
   /**
    * Set beacon shift function
@@ -187,34 +196,33 @@ private:
    * \param peerElement IePeerManagement
    * \param meshConfig IeConfiguration
    */
-  void SendPeerLinkManagementFrame (
-    Mac48Address peerAddress,
-    Mac48Address peerMpAddress,
-    uint16_t aid,
-    IePeerManagement peerElement,
-    IeConfiguration meshConfig
-    );
+  void SendPeerLinkManagementFrame (Mac48Address peerAddress,
+                                    Mac48Address peerMpAddress,
+                                    uint16_t aid,
+                                    IePeerManagement peerElement,
+                                    IeConfiguration meshConfig);
   /**
    * \brief debug only, used to print established links
    * \returns the MAC address
    */
   Mac48Address GetAddress () const;
+
   /// Statistics structure
   struct Statistics
   {
-    uint16_t txOpen; ///< transmit open
-    uint16_t txConfirm; ///< transmit confirm
-    uint16_t txClose; ///< transmit close
-    uint16_t rxOpen; ///< receive open
-    uint16_t rxConfirm; ///< receive confirm
-    uint16_t rxClose; ///< receive close
-    uint16_t dropped; ///< dropped
-    uint16_t brokenMgt; ///< broken management
-    uint16_t txMgt; ///< transmit management
-    uint32_t txMgtBytes; ///< transmit management bytes
-    uint16_t rxMgt; ///< receive management
-    uint32_t rxMgtBytes; ///< receive management bytes
-    uint16_t beaconShift; ///< beacon shift
+    uint16_t txOpen;  ///< transmit open
+    uint16_t txConfirm;  ///< transmit confirm
+    uint16_t txClose;  ///< transmit close
+    uint16_t rxOpen;  ///< receive open
+    uint16_t rxConfirm;  ///< receive confirm
+    uint16_t rxClose;  ///< receive close
+    uint16_t dropped;  ///< dropped
+    uint16_t brokenMgt;  ///< broken management
+    uint16_t txMgt;  ///< transmit management
+    uint32_t txMgtBytes;  ///< transmit management bytes
+    uint16_t rxMgt;  ///< receive management
+    uint32_t rxMgtBytes;  ///< receive management bytes
+    uint16_t beaconShift;  ///< beacon shift
 
     /// constructor
     Statistics ();
@@ -222,19 +230,18 @@ private:
      * Print function
      * \param os the output stream
      */
-    void Print (std::ostream & os) const;
+    void Print (std::ostream& os) const;
   };
 
 private:
-  struct Statistics m_stats; ///< statistics
+  struct Statistics m_stats;  ///< statistics
   ///\name Information about MAC and protocol:
-  Ptr<MeshWifiInterfaceMac> m_parent; ///< parent
-  uint32_t m_ifIndex; ///< IF index
-  Ptr<PeerManagementProtocol> m_protocol; ///< protocol
+  Ptr<MeshWifiInterfaceMac> m_parent;  ///< parent
+  uint32_t m_ifIndex;  ///< IF index
+  Ptr<PeerManagementProtocol> m_protocol;  ///< protocol
 };
 
-} // namespace dot11s
-} // namespace ns3
+}  // namespace dot11s
+}  // namespace ns3
 
 #endif /* PEER_MANAGEMENT_PROTOCOL_MAC_H */
-

@@ -21,20 +21,20 @@
 #ifndef NODE_H
 #define NODE_H
 
+#include "ns3/callback.h"
+#include "ns3/net-device.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
+
 #include <vector>
 
-#include "ns3/object.h"
-#include "ns3/callback.h"
-#include "ns3/ptr.h"
-#include "ns3/net-device.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 class Application;
 class Packet;
 class Address;
 class Time;
-
 
 /**
  * \ingroup network
@@ -155,8 +155,14 @@ public:
    *                   this value is only valid for promiscuous mode
    *                   protocol handlers.
    */
-  typedef Callback<void,Ptr<NetDevice>, Ptr<const Packet>,uint16_t,const Address &,
-                   const Address &, NetDevice::PacketType> ProtocolHandler;
+  typedef Callback<void,
+                   Ptr<NetDevice>,
+                   Ptr<const Packet>,
+                   uint16_t,
+                   const Address&,
+                   const Address&,
+                   NetDevice::PacketType>
+      ProtocolHandler;
   /**
    * \param handler the handler to register
    * \param protocolType the type of protocol this handler is
@@ -185,7 +191,7 @@ public:
   /**
    * A callback invoked whenever a device is added to a node.
    */
-  typedef Callback<void,Ptr<NetDevice> > DeviceAdditionListener;
+  typedef Callback<void, Ptr<NetDevice>> DeviceAdditionListener;
   /**
    * \param listener the listener to add
    *
@@ -202,8 +208,6 @@ public:
    */
   void UnregisterDeviceAdditionListener (DeviceAdditionListener listener);
 
-
-
   /**
    * \returns true if checksums are enabled, false otherwise.
    */
@@ -219,7 +223,6 @@ protected:
   virtual void DoInitialize (void);
 
 private:
-
   /**
    * \brief Notifies all the DeviceAdditionListener about the new device added.
    * \param device the added device to notify.
@@ -234,7 +237,10 @@ private:
    * \param from the sender
    * \returns true if the packet has been delivered to a protocol handler.
    */
-  bool NonPromiscReceiveFromDevice (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol, const Address &from);
+  bool NonPromiscReceiveFromDevice (Ptr<NetDevice> device,
+                                    Ptr<const Packet> packet,
+                                    uint16_t protocol,
+                                    const Address& from);
   /**
    * \brief Receive a packet from a device in promiscuous mode.
    * \param device the device
@@ -245,8 +251,12 @@ private:
    * \param packetType the packet type
    * \returns true if the packet has been delivered to a protocol handler.
    */
-  bool PromiscReceiveFromDevice (Ptr<NetDevice> device, Ptr<const Packet> packet, uint16_t protocol,
-                                 const Address &from, const Address &to, NetDevice::PacketType packetType);
+  bool PromiscReceiveFromDevice (Ptr<NetDevice> device,
+                                 Ptr<const Packet> packet,
+                                 uint16_t protocol,
+                                 const Address& from,
+                                 const Address& to,
+                                 NetDevice::PacketType packetType);
   /**
    * \brief Receive a packet from a device.
    * \param device the device
@@ -258,8 +268,13 @@ private:
    * \param promisc true if received in promiscuous mode
    * \returns true if the packet has been delivered to a protocol handler.
    */
-  bool ReceiveFromDevice (Ptr<NetDevice> device, Ptr<const Packet>, uint16_t protocol,
-                          const Address &from, const Address &to, NetDevice::PacketType packetType, bool promisc);
+  bool ReceiveFromDevice (Ptr<NetDevice> device,
+                          Ptr<const Packet>,
+                          uint16_t protocol,
+                          const Address& from,
+                          const Address& to,
+                          NetDevice::PacketType packetType,
+                          bool promisc);
 
   /**
    * \brief Finish node's construction by setting the correct node ID.
@@ -272,10 +287,10 @@ private:
    */
   struct ProtocolHandlerEntry
   {
-    ProtocolHandler handler; //!< the protocol handler
-    Ptr<NetDevice> device;   //!< the NetDevice
-    uint16_t protocol;       //!< the protocol number
-    bool promiscuous;        //!< true if it is a promiscuous handler
+    ProtocolHandler handler;  //!< the protocol handler
+    Ptr<NetDevice> device;  //!< the NetDevice
+    uint16_t protocol;  //!< the protocol number
+    bool promiscuous;  //!< true if it is a promiscuous handler
   };
 
   /// Typedef for protocol handlers container
@@ -283,14 +298,14 @@ private:
   /// Typedef for NetDevice addition listeners container
   typedef std::vector<DeviceAdditionListener> DeviceAdditionListenerList;
 
-  uint32_t    m_id;         //!< Node id for this node
-  uint32_t    m_sid;        //!< System id for this node
-  std::vector<Ptr<NetDevice> > m_devices; //!< Devices associated to this node
-  std::vector<Ptr<Application> > m_applications; //!< Applications associated to this node
-  ProtocolHandlerList m_handlers; //!< Protocol handlers in the node
-  DeviceAdditionListenerList m_deviceAdditionListeners; //!< Device addition listeners in the node
+  uint32_t m_id;  //!< Node id for this node
+  uint32_t m_sid;  //!< System id for this node
+  std::vector<Ptr<NetDevice>> m_devices;  //!< Devices associated to this node
+  std::vector<Ptr<Application>> m_applications;  //!< Applications associated to this node
+  ProtocolHandlerList m_handlers;  //!< Protocol handlers in the node
+  DeviceAdditionListenerList m_deviceAdditionListeners;  //!< Device addition listeners in the node
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* NODE_H */

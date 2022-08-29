@@ -22,13 +22,15 @@
 #define REDUCED_NEIGHBOR_REPORT_H
 
 #include "wifi-information-element.h"
+
 #include "ns3/mac48-address.h"
+
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiPhyOperatingChannel;
-
 
 /**
  * \brief The Reduced Neighbor Report element
@@ -39,15 +41,14 @@ class WifiPhyOperatingChannel;
 class ReducedNeighborReport : public WifiInformationElement
 {
 public:
-
   /**
    * MLD Parameters subfield
    */
   struct MldParameters
   {
-    uint8_t mldId;                          //!< MLD ID
-    uint8_t linkId;                         //!< Link ID
-    uint8_t bssParamsChangeCount;           //!< BSS Parameters Change Count
+    uint8_t mldId;  //!< MLD ID
+    uint8_t linkId;  //!< Link ID
+    uint8_t bssParamsChangeCount;  //!< BSS Parameters Change Count
   };
 
   /**
@@ -55,12 +56,12 @@ public:
    */
   struct TbttInformation
   {
-    uint8_t neighborApTbttOffset {0};       //!< Neighbor AP TBTT Offset
-    Mac48Address bssid;                     //!< BSSID (optional)
-    uint32_t shortSsid {0};                 //!< Short SSID (optional)
-    uint8_t bssParameters {0};              //!< BSS parameters (optional)
-    uint8_t psd20MHz {0};                   //!< 20 MHz PSD (optional)
-    MldParameters mldParameters {0, 0, 0};  //!< MLD Parameters (optional)
+    uint8_t neighborApTbttOffset{ 0 };  //!< Neighbor AP TBTT Offset
+    Mac48Address bssid;  //!< BSSID (optional)
+    uint32_t shortSsid{ 0 };  //!< Short SSID (optional)
+    uint8_t bssParameters{ 0 };  //!< BSS parameters (optional)
+    uint8_t psd20MHz{ 0 };  //!< 20 MHz PSD (optional)
+    MldParameters mldParameters{ 0, 0, 0 };  //!< MLD Parameters (optional)
   };
 
   /**
@@ -68,11 +69,11 @@ public:
    */
   struct TbttInformationHeader
   {
-    uint8_t type : 2;               //!< TBTT Information Field Type (2 bits)
-    uint8_t filtered : 1;           //!< Filtered Neighbor AP (1 bit)
-    uint8_t reserved : 1;           //!< Reserved (1 bit)
-    uint8_t tbttInfoCount : 4;      //!< TBTT Information Count (4 bits)
-    uint8_t tbttInfoLength;         //!< TBTT Information Length (8 bits)
+    uint8_t type : 2;  //!< TBTT Information Field Type (2 bits)
+    uint8_t filtered : 1;  //!< Filtered Neighbor AP (1 bit)
+    uint8_t reserved : 1;  //!< Reserved (1 bit)
+    uint8_t tbttInfoCount : 4;  //!< TBTT Information Count (4 bits)
+    uint8_t tbttInfoLength;  //!< TBTT Information Length (8 bits)
   };
 
   /**
@@ -80,16 +81,20 @@ public:
    */
   struct NeighborApInformation
   {
-    mutable TbttInformationHeader tbttInfoHdr {0, 0, 0, 0, 0}; //!< TBTT Information header
-    uint8_t operatingClass {0};                                //!< Operating class
-    uint8_t channelNumber {0};                                 //!< Primary channel number
-    std::vector<TbttInformation> tbttInformationSet;           //!< One or more TBTT Information fields
+    mutable TbttInformationHeader tbttInfoHdr{ 0, 0, 0, 0, 0 };  //!< TBTT Information header
+    uint8_t operatingClass{ 0 };  //!< Operating class
+    uint8_t channelNumber{ 0 };  //!< Primary channel number
+    std::vector<TbttInformation> tbttInformationSet;  //!< One or more TBTT Information fields
 
-    bool hasBssid {false};       //!< whether BSSID is present in all TBTT Information fields
-    bool hasShortSsid {false};   //!< whether Short SSID is present in all TBTT Information fields
-    bool hasBssParams {false};   //!< whether BSS parameters is present in all TBTT Information fields
-    bool has20MHzPsd {false};    //!< whether 20 MHz PSD is present in all TBTT Information fields
-    bool hasMldParams {false};   //!< whether MLD Parameters is present in all TBTT Information fields
+    bool hasBssid{ false };  //!< whether BSSID is present in all TBTT Information fields
+    bool hasShortSsid{ false };  //!< whether Short SSID is present in all TBTT Information fields
+    bool hasBssParams{
+      false
+    };  //!< whether BSS parameters is present in all TBTT Information fields
+    bool has20MHzPsd{ false };  //!< whether 20 MHz PSD is present in all TBTT Information fields
+    bool hasMldParams{
+      false
+    };  //!< whether MLD Parameters is present in all TBTT Information fields
   };
 
   ReducedNeighborReport ();
@@ -262,8 +267,11 @@ public:
    * \param linkId the Link ID value
    * \param changeSequence the Change Sequence value
    */
-  void SetMldParameters (std::size_t nbrApInfoId, std::size_t index,
-                         uint8_t mldId, uint8_t linkId, uint8_t changeSequence);
+  void SetMldParameters (std::size_t nbrApInfoId,
+                         std::size_t index,
+                         uint8_t mldId,
+                         uint8_t linkId,
+                         uint8_t changeSequence);
   /**
    * Return true if the MLD Parameters subfield is present in all the TBTT Information fields
    * of the given Neighbor AP Information field.
@@ -320,9 +328,10 @@ private:
    */
   void ReadTbttInformationLength (std::size_t nbrApInfoId);
 
-  std::vector<NeighborApInformation> m_nbrApInfoFields; //!< one or more Neighbor AP Information fields
+  std::vector<NeighborApInformation>
+      m_nbrApInfoFields;  //!< one or more Neighbor AP Information fields
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* REDUCED_NEIGHBOR_REPORT_H */

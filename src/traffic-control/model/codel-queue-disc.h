@@ -28,26 +28,27 @@
 #ifndef CODEL_H
 #define CODEL_H
 
-#include "ns3/queue-disc.h"
 #include "ns3/nstime.h"
+#include "ns3/queue-disc.h"
 #include "ns3/simulator.h"
 #include "ns3/string.h"
-#include "ns3/traced-value.h"
 #include "ns3/trace-source-accessor.h"
+#include "ns3/traced-value.h"
 
 class CoDelQueueDiscNewtonStepTest;  // Forward declaration for unit test
 class CoDelQueueDiscControlLawTest;  // Forward declaration for unit test
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * Number of bits discarded from the time representation.
  * The time is assumed to be in nanoseconds.
  */
-static const int  CODEL_SHIFT = 10;
+static const int CODEL_SHIFT = 10;
 
 #define DEFAULT_CODEL_LIMIT 1000
-#define REC_INV_SQRT_BITS (8 * sizeof(uint16_t))
+#define REC_INV_SQRT_BITS (8 * sizeof (uint16_t))
 #define REC_INV_SQRT_SHIFT (32 - REC_INV_SQRT_BITS)
 
 class TraceContainer;
@@ -99,11 +100,14 @@ public:
   uint32_t GetDropNext (void);
 
   // Reasons for dropping packets
-  static constexpr const char* TARGET_EXCEEDED_DROP = "Target exceeded drop";  //!< Sojourn time above target
+  static constexpr const char* TARGET_EXCEEDED_DROP
+      = "Target exceeded drop";  //!< Sojourn time above target
   static constexpr const char* OVERLIMIT_DROP = "Overlimit drop";  //!< Overlimit dropped packet
   // Reasons for marking packets
-  static constexpr const char* TARGET_EXCEEDED_MARK = "Target exceeded mark";  //!< Sojourn time above target
-  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK = "CE threshold exceeded mark";  //!< Sojourn time above CE threshold
+  static constexpr const char* TARGET_EXCEEDED_MARK
+      = "Target exceeded mark";  //!< Sojourn time above target
+  static constexpr const char* CE_THRESHOLD_EXCEEDED_MARK
+      = "CE threshold exceeded mark";  //!< Sojourn time above CE threshold
 
 private:
   friend class ::CoDelQueueDiscNewtonStepTest;  // Test code
@@ -201,20 +205,20 @@ private:
 
   virtual void InitializeParams (void);
 
-  bool m_useEcn;                          //!< True if ECN is used (packets are marked instead of being dropped)
-  bool m_useL4s;                          //!< True if L4S is used (ECT1 packets are marked at CE threshold)
-  uint32_t m_minBytes;                    //!< Minimum bytes in queue to allow a packet drop
-  Time m_interval;                        //!< 100 ms sliding minimum time window width
-  Time m_target;                          //!< 5 ms target queue delay
-  Time m_ceThreshold;                     //!< Threshold above which to CE mark
-  TracedValue<uint32_t> m_count;          //!< Number of packets dropped since entering drop state
-  TracedValue<uint32_t> m_lastCount;      //!< Last number of packets dropped since entering drop state
-  TracedValue<bool> m_dropping;           //!< True if in dropping state
-  uint16_t m_recInvSqrt;                  //!< Reciprocal inverse square root
-  uint32_t m_firstAboveTime;              //!< Time to declare sojourn time above target
-  TracedValue<uint32_t> m_dropNext;       //!< Time to drop next packet
+  bool m_useEcn;  //!< True if ECN is used (packets are marked instead of being dropped)
+  bool m_useL4s;  //!< True if L4S is used (ECT1 packets are marked at CE threshold)
+  uint32_t m_minBytes;  //!< Minimum bytes in queue to allow a packet drop
+  Time m_interval;  //!< 100 ms sliding minimum time window width
+  Time m_target;  //!< 5 ms target queue delay
+  Time m_ceThreshold;  //!< Threshold above which to CE mark
+  TracedValue<uint32_t> m_count;  //!< Number of packets dropped since entering drop state
+  TracedValue<uint32_t> m_lastCount;  //!< Last number of packets dropped since entering drop state
+  TracedValue<bool> m_dropping;  //!< True if in dropping state
+  uint16_t m_recInvSqrt;  //!< Reciprocal inverse square root
+  uint32_t m_firstAboveTime;  //!< Time to declare sojourn time above target
+  TracedValue<uint32_t> m_dropNext;  //!< Time to drop next packet
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* CODEL_H */

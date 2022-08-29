@@ -20,30 +20,33 @@
  */
 
 #include "tcp-option-winscale.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpOptionWinScale");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionWinScale);
 
 TcpOptionWinScale::TcpOptionWinScale ()
-  : TcpOption (),
-    m_scale (0)
-{}
+    : TcpOption (),
+      m_scale (0)
+{
+}
 
 TcpOptionWinScale::~TcpOptionWinScale ()
-{}
+{
+}
 
 TypeId
 TcpOptionWinScale::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpOptionWinScale")
-    .SetParent<TcpOption> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpOptionWinScale> ()
-  ;
+                          .SetParent<TcpOption> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpOptionWinScale> ();
   return tid;
 }
 
@@ -54,7 +57,7 @@ TcpOptionWinScale::GetInstanceTypeId (void) const
 }
 
 void
-TcpOptionWinScale::Print (std::ostream &os) const
+TcpOptionWinScale::Print (std::ostream& os) const
 {
   os << static_cast<int> (m_scale);
 }
@@ -69,9 +72,9 @@ void
 TcpOptionWinScale::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
-  i.WriteU8 (GetKind ()); // Kind
-  i.WriteU8 (3); // Length
-  i.WriteU8 (m_scale); // Max segment size
+  i.WriteU8 (GetKind ());  // Kind
+  i.WriteU8 (3);  // Length
+  i.WriteU8 (m_scale);  // Max segment size
 }
 
 uint32_t
@@ -117,4 +120,4 @@ TcpOptionWinScale::SetScale (uint8_t scale)
   m_scale = scale;
 }
 
-} // namespace ns3
+}  // namespace ns3

@@ -20,12 +20,13 @@
 #ifndef PROPAGATION_DELAY_MODEL_H
 #define PROPAGATION_DELAY_MODEL_H
 
-#include "ns3/ptr.h"
-#include "ns3/object.h"
 #include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
 #include "ns3/random-variable-stream.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class MobilityModel;
 
@@ -99,7 +100,7 @@ public:
 
 private:
   int64_t DoAssignStreams (int64_t stream) override;
-  Ptr<RandomVariableStream> m_variable; //!< random generator
+  Ptr<RandomVariableStream> m_variable;  //!< random generator
 };
 
 /**
@@ -132,9 +133,9 @@ public:
 
 private:
   int64_t DoAssignStreams (int64_t stream) override;
-  double m_speed; //!< speed
+  double m_speed;  //!< speed
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PROPAGATION_DELAY_MODEL_H */

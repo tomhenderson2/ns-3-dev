@@ -27,13 +27,12 @@
 #ifndef THREE_GPP_HTTP_HELPER_H
 #define THREE_GPP_HTTP_HELPER_H
 
-#include <ns3/object-factory.h>
-#include <ns3/node-container.h>
 #include <ns3/application-container.h>
+#include <ns3/node-container.h>
+#include <ns3/object-factory.h>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \ingroup applications
@@ -47,7 +46,7 @@ public:
    * applications.
    * \param address The address of the remote server node to send traffic to.
    */
-  ThreeGppHttpClientHelper (const Address &address);
+  ThreeGppHttpClientHelper (const Address& address);
 
   /**
    * Helper function used to set the underlying application attributes, but
@@ -55,8 +54,7 @@ public:
    * \param name The name of the application attribute to set.
    * \param value The value of the application attribute to set.
    */
-  void SetAttribute (const std::string &name,
-                     const AttributeValue &value);
+  void SetAttribute (const std::string& name, const AttributeValue& value);
 
   /**
    * Install a ThreeGppHttpClient on each node of the input container configured with
@@ -82,7 +80,7 @@ public:
    *                 will be installed.
    * \return Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (const std::string &nodeName) const;
+  ApplicationContainer Install (const std::string& nodeName) const;
 
 private:
   /**
@@ -97,9 +95,7 @@ private:
   /// Used to instantiate an ThreeGppHttpClient instance.
   ObjectFactory m_factory;
 
-}; // end of `class ThreeGppHttpClientHelper`
-
-
+};  // end of `class ThreeGppHttpClientHelper`
 
 /**
  * \ingroup http
@@ -113,7 +109,7 @@ public:
    * ThreeGppHttpServer applications.
    * \param address The address of the server.
    */
-  ThreeGppHttpServerHelper (const Address &address);
+  ThreeGppHttpServerHelper (const Address& address);
 
   /**
    * Helper function used to set the underlying application attributes, but
@@ -121,8 +117,7 @@ public:
    * \param name The name of the application attribute to set.
    * \param value The value of the application attribute to set.
    */
-  void SetAttribute (const std::string &name,
-                     const AttributeValue &value);
+  void SetAttribute (const std::string& name, const AttributeValue& value);
 
   /**
    * Install an ThreeGppHttpServer on each node of the input container
@@ -148,7 +143,7 @@ public:
    *                             will be installed.
    * \return Container of Ptr to the applications installed.
    */
-  ApplicationContainer Install (const std::string &nodeName) const;
+  ApplicationContainer Install (const std::string& nodeName) const;
 
 private:
   /**
@@ -163,10 +158,8 @@ private:
   /// Used to instantiate a ThreeGppHttpServer instance.
   ObjectFactory m_factory;
 
-}; // end of `class ThreeGppHttpServerHelper`
+};  // end of `class ThreeGppHttpServerHelper`
 
-
-} // end of `namespace ns3`
-
+}  // namespace ns3
 
 #endif /* THREE_GPP_HTTP_HELPER_H */

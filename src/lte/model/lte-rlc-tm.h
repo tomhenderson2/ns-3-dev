@@ -23,11 +23,12 @@
 #define LTE_RLC_TM_H
 
 #include "ns3/lte-rlc.h"
-
 #include <ns3/event-id.h>
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * LTE RLC Transparent Mode (TM), see 3GPP TS 36.322
@@ -84,26 +85,26 @@ private:
      * \param pdu the PDU
      * \param time the arrival time
      */
-    TxPdu (const Ptr<Packet> &pdu, const Time &time) :
-      m_pdu (pdu),
-      m_waitingSince (time)
-    { }
+    TxPdu (const Ptr<Packet>& pdu, const Time& time)
+        : m_pdu (pdu),
+          m_waitingSince (time)
+    {
+    }
 
     TxPdu () = delete;
 
-    Ptr<Packet> m_pdu;           ///< PDU
-    Time        m_waitingSince;  ///< Layer arrival time
+    Ptr<Packet> m_pdu;  ///< PDU
+    Time m_waitingSince;  ///< Layer arrival time
   };
 
-  std::vector < TxPdu > m_txBuffer; ///< Transmission buffer
+  std::vector<TxPdu> m_txBuffer;  ///< Transmission buffer
 
-  uint32_t m_maxTxBufferSize; ///< maximum transmit buffer size
-  uint32_t m_txBufferSize; ///< transmit buffer size
+  uint32_t m_maxTxBufferSize;  ///< maximum transmit buffer size
+  uint32_t m_txBufferSize;  ///< transmit buffer size
 
-  EventId m_rbsTimer; ///< RBS timer
+  EventId m_rbsTimer;  ///< RBS timer
 };
 
+}  // namespace ns3
 
-} // namespace ns3
-
-#endif // LTE_RLC_TM_H
+#endif  // LTE_RLC_TM_H

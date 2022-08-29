@@ -26,12 +26,14 @@
  * ns3::empty declaration, used by callbacks.
  */
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \brief make Callback use a separate empty type
  */
 class empty
-{};
-}
+{
+};
+}  // namespace ns3
 
 #endif /* EMPTY_H */

@@ -23,13 +23,16 @@
 #ifndef SS_SCHEDULER_H
 #define SS_SCHEDULER_H
 
-#include <stdint.h>
-#include "ns3/packet.h"
-#include "ns3/packet-burst.h"
-#include "wimax-phy.h"
 #include "wimax-mac-header.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include "ns3/packet-burst.h"
+#include "ns3/packet.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 class SubscriberStationNetDevice;
 class WimaxConnection;
@@ -40,7 +43,6 @@ class WimaxConnection;
  */
 class SSScheduler : public Object
 {
-
 public:
   /**
    * \brief Get the type ID.
@@ -56,8 +58,8 @@ public:
   ~SSScheduler (void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  SSScheduler (const SSScheduler &) = delete;
-  SSScheduler &operator= (const SSScheduler &) = delete;
+  SSScheduler (const SSScheduler&) = delete;
+  SSScheduler& operator= (const SSScheduler&) = delete;
 
   /**
    * Set poll me value
@@ -78,8 +80,8 @@ public:
    */
   Ptr<PacketBurst> Schedule (uint16_t availableSymbols,
                              WimaxPhy::ModulationType modulationType,
-                             MacHeaderType::HeaderType packetType, Ptr<WimaxConnection> &connection);
-
+                             MacHeaderType::HeaderType packetType,
+                             Ptr<WimaxConnection>& connection);
 
   void DoDispose (void);
 
@@ -89,11 +91,10 @@ private:
    * \returns pointer to the wimax connection
    */
   Ptr<WimaxConnection> SelectConnection (void);
-  Ptr<SubscriberStationNetDevice> m_ss; ///< the subscriber station
-  bool m_pollMe; ///< poll me flag
-
+  Ptr<SubscriberStationNetDevice> m_ss;  ///< the subscriber station
+  bool m_pollMe;  ///< poll me flag
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* SS_SCHEDULER_H */

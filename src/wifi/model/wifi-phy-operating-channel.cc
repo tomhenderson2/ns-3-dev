@@ -19,19 +19,21 @@
  *          Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/assert.h"
 #include "wifi-phy-operating-channel.h"
+
+#include "ns3/assert.h"
+#include "ns3/log.h"
+
 #include <algorithm>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiPhyOperatingChannel");
 
-const std::set<FrequencyChannelInfo> WifiPhyOperatingChannel::m_frequencyChannels =
-{
-  //2.4 GHz channels
-  // 802.11b uses width of 22, while OFDM modes use width of 20
+const std::set<FrequencyChannelInfo> WifiPhyOperatingChannel::m_frequencyChannels = {
+  // 2.4 GHz channels
+  //  802.11b uses width of 22, while OFDM modes use width of 20
   { std::make_tuple (1, 2412, 22, WIFI_PHY_DSSS_CHANNEL, WIFI_PHY_BAND_2_4GHZ) },
   { std::make_tuple (1, 2412, 20, WIFI_PHY_OFDM_CHANNEL, WIFI_PHY_BAND_2_4GHZ) },
   { std::make_tuple (2, 2417, 22, WIFI_PHY_DSSS_CHANNEL, WIFI_PHY_BAND_2_4GHZ) },
@@ -139,7 +141,8 @@ const std::set<FrequencyChannelInfo> WifiPhyOperatingChannel::m_frequencyChannel
   { std::make_tuple (182, 5910, 10, WIFI_PHY_80211p_CHANNEL, WIFI_PHY_BAND_5GHZ) },
   { std::make_tuple (184, 5920, 10, WIFI_PHY_80211p_CHANNEL, WIFI_PHY_BAND_5GHZ) },
 
-  // 802.11p 5 MHz channels at the 5.855-5.925 band (for simplification, we consider the same center frequencies as the 10 MHz channels)
+  // 802.11p 5 MHz channels at the 5.855-5.925 band (for simplification, we consider the same center
+  // frequencies as the 10 MHz channels)
   { std::make_tuple (171, 5860, 5, WIFI_PHY_80211p_CHANNEL, WIFI_PHY_BAND_5GHZ) },
   { std::make_tuple (173, 5870, 5, WIFI_PHY_80211p_CHANNEL, WIFI_PHY_BAND_5GHZ) },
   { std::make_tuple (175, 5880, 5, WIFI_PHY_80211p_CHANNEL, WIFI_PHY_BAND_5GHZ) },
@@ -265,8 +268,8 @@ const std::set<FrequencyChannelInfo> WifiPhyOperatingChannel::m_frequencyChannel
 };
 
 WifiPhyOperatingChannel::WifiPhyOperatingChannel ()
-  : m_channelIt (m_frequencyChannels.end ()),
-    m_primary20Index (0)
+    : m_channelIt (m_frequencyChannels.end ()),
+      m_primary20Index (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -283,8 +286,8 @@ WifiPhyOperatingChannel::IsSet (void) const
 }
 
 void
-WifiPhyOperatingChannel::Set (uint8_t number, uint16_t frequency, uint16_t width,
-                              WifiStandard standard, WifiPhyBand band)
+WifiPhyOperatingChannel::Set (
+    uint8_t number, uint16_t frequency, uint16_t width, WifiStandard standard, WifiPhyBand band)
 {
   NS_LOG_FUNCTION (this << +number << frequency << width << standard << band);
 
@@ -292,7 +295,7 @@ WifiPhyOperatingChannel::Set (uint8_t number, uint16_t frequency, uint16_t width
 
   if (channelIt != m_frequencyChannels.end ()
       && FindFirst (number, frequency, width, standard, band, std::next (channelIt))
-      == m_frequencyChannels.end ())
+             == m_frequencyChannels.end ())
     {
       // a unique channel matches the specified criteria
       m_channelIt = channelIt;
@@ -301,7 +304,8 @@ WifiPhyOperatingChannel::Set (uint8_t number, uint16_t frequency, uint16_t width
     }
 
   // if a unique channel was not found, throw an exception (mainly for unit testing this code)
-  throw std::runtime_error ("WifiPhyOperatingChannel: No unique channel found given the specified criteria");
+  throw std::runtime_error (
+      "WifiPhyOperatingChannel: No unique channel found given the specified criteria");
 }
 
 void
@@ -313,7 +317,9 @@ WifiPhyOperatingChannel::SetDefault (uint16_t width, WifiStandard standard, Wifi
 }
 
 uint8_t
-WifiPhyOperatingChannel::GetDefaultChannelNumber (uint16_t width, WifiStandard standard, WifiPhyBand band)
+WifiPhyOperatingChannel::GetDefaultChannelNumber (uint16_t width,
+                                                  WifiStandard standard,
+                                                  WifiPhyBand band)
 {
   auto channelIt = FindFirst (0, 0, width, standard, band);
 
@@ -324,46 +330,51 @@ WifiPhyOperatingChannel::GetDefaultChannelNumber (uint16_t width, WifiStandard s
     }
 
   // if a default channel was not found, throw an exception (mainly for unit testing this code)
-  throw std::runtime_error ("WifiPhyOperatingChannel: No default channel found of the given width and for the given PHY standard and band");
+  throw std::runtime_error ("WifiPhyOperatingChannel: No default channel found of the given width "
+                            "and for the given PHY standard and band");
 }
 
 WifiPhyOperatingChannel::ConstIterator
-WifiPhyOperatingChannel::FindFirst (uint8_t number, uint16_t frequency, uint16_t width,
-                                    WifiStandard standard, WifiPhyBand band,
+WifiPhyOperatingChannel::FindFirst (uint8_t number,
+                                    uint16_t frequency,
+                                    uint16_t width,
+                                    WifiStandard standard,
+                                    WifiPhyBand band,
                                     ConstIterator start)
 {
   // lambda used to match channels against the specified criteria
-  auto predicate = [&](const FrequencyChannelInfo& channel)
-    {
-      if (number != 0 && std::get<0> (channel) != number)
-        {
-          return false;
-        }
-      if (frequency != 0 && std::get<1> (channel) != frequency)
-        {
-          return false;
-        }
-      if (width != 0 && std::get<2> (channel) != width)
-        {
-          return false;
-        }
-      if (standard != WIFI_STANDARD_UNSPECIFIED && std::get<3> (channel) != GetFrequencyChannelType (standard))
-        {
-          return false;
-        }
-      if (std::get<4> (channel) != band)
-        {
-          return false;
-        }
-      return true;
-    };
+  auto predicate = [&] (const FrequencyChannelInfo& channel) {
+    if (number != 0 && std::get<0> (channel) != number)
+      {
+        return false;
+      }
+    if (frequency != 0 && std::get<1> (channel) != frequency)
+      {
+        return false;
+      }
+    if (width != 0 && std::get<2> (channel) != width)
+      {
+        return false;
+      }
+    if (standard != WIFI_STANDARD_UNSPECIFIED
+        && std::get<3> (channel) != GetFrequencyChannelType (standard))
+      {
+        return false;
+      }
+    if (std::get<4> (channel) != band)
+      {
+        return false;
+      }
+    return true;
+  };
 
   // Do not search for a channel matching the specified criteria if the given PHY band
   // is not allowed for the given standard (if any) or the given channel width is not
   // allowed for the given standard (if any)
   if (const auto standardIt = wifiStandards.find (standard);
       standardIt != wifiStandards.cend ()
-      && (std::find (standardIt->second.cbegin (), standardIt->second.cend (), band) == standardIt->second.cend ()
+      && (std::find (standardIt->second.cbegin (), standardIt->second.cend (), band)
+              == standardIt->second.cend ()
           || width > GetMaximumChannelWidth (standard)))
     {
       return m_frequencyChannels.cend ();
@@ -471,7 +482,7 @@ uint16_t
 WifiPhyOperatingChannel::GetPrimaryChannelCenterFrequency (uint16_t primaryChannelWidth) const
 {
   uint16_t freq = GetFrequency () - GetWidth () / 2.
-    + (GetPrimaryChannelIndex (primaryChannelWidth) + 0.5) * primaryChannelWidth;
+                  + (GetPrimaryChannelIndex (primaryChannelWidth) + 0.5) * primaryChannelWidth;
 
   NS_LOG_FUNCTION (this << primaryChannelWidth << freq);
   return freq;
@@ -482,11 +493,12 @@ WifiPhyOperatingChannel::GetSecondaryChannelCenterFrequency (uint16_t secondaryC
 {
   const uint8_t primaryIndex = GetPrimaryChannelIndex (secondaryChannelWidth);
   const uint16_t primaryCenterFrequency = GetPrimaryChannelCenterFrequency (secondaryChannelWidth);
-  return (primaryIndex % 2 == 0) ? (primaryCenterFrequency + secondaryChannelWidth) : (primaryCenterFrequency - secondaryChannelWidth);
+  return (primaryIndex % 2 == 0) ? (primaryCenterFrequency + secondaryChannelWidth)
+                                 : (primaryCenterFrequency - secondaryChannelWidth);
 }
 
 uint8_t
-WifiPhyOperatingChannel::GetPrimaryChannelNumber (uint16_t     primaryChannelWidth,
+WifiPhyOperatingChannel::GetPrimaryChannelNumber (uint16_t primaryChannelWidth,
                                                   WifiStandard standard) const
 {
   auto frequency = GetPrimaryChannelCenterFrequency (primaryChannelWidth);
@@ -524,7 +536,8 @@ WifiPhyOperatingChannel::GetAll20MHzChannelIndicesInSecondary (uint16_t width) c
 }
 
 std::set<uint8_t>
-WifiPhyOperatingChannel::GetAll20MHzChannelIndicesInSecondary (const std::set<uint8_t>& primaryIndices) const
+WifiPhyOperatingChannel::GetAll20MHzChannelIndicesInSecondary (
+    const std::set<uint8_t>& primaryIndices) const
 {
   if (primaryIndices.empty () || GetWidth () == 20)
     {
@@ -557,5 +570,4 @@ WifiPhyOperatingChannel::GetAll20MHzChannelIndicesInSecondary (const std::set<ui
   return secondaryIndices;
 }
 
-
-} //namespace ns3
+}  // namespace ns3

@@ -31,23 +31,23 @@
 // //
 // // - Tracing of queues and packet receptions to file "fragmentation-ipv6-PMTU.tr"
 
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/internet-apps-module.h"
-#include "ns3/ipv6-static-routing-helper.h"
-
+#include "ns3/internet-module.h"
 #include "ns3/ipv6-routing-table-entry.h"
+#include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("FragmentationIpv6PmtuExample");
 
 int
-main (int argc, char **argv)
+main (int argc, char** argv)
 {
   bool verbose = false;
 
@@ -123,7 +123,7 @@ main (int argc, char **argv)
   routingHelper.PrintRoutingTableAt (Seconds (0), r1, routingStream);
 
   /* Create a Ping6 application to send ICMPv6 echo request from r to n2 */
-  uint32_t packetSize = 1600; // Packet should fragment as intermediate link MTU is 1500
+  uint32_t packetSize = 1600;  // Packet should fragment as intermediate link MTU is 1500
   uint32_t maxPacketCount = 5;
   Time interPacketInterval = Seconds (1.0);
   Ping6Helper ping6;

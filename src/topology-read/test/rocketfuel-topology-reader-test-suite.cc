@@ -22,16 +22,17 @@
 // Unit tests
 //-----------------------------------------------------------------------------
 
-#include "ns3/test.h"
-#include "ns3/rocketfuel-topology-reader.h"
-#include "ns3/node-container.h"
-#include "ns3/log.h"
 #include "ns3/abort.h"
 #include "ns3/attribute.h"
+#include "ns3/log.h"
+#include "ns3/node-container.h"
 #include "ns3/object-factory.h"
+#include "ns3/rocketfuel-topology-reader.h"
 #include "ns3/simulator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
+
 /**
  * \ingroup topology
  * \defgroup topology-test Topology module tests
@@ -59,8 +60,9 @@ private:
 };
 
 RocketfuelTopologyReaderWeightsTest::RocketfuelTopologyReaderWeightsTest ()
-  : TestCase ("RocketfuelTopologyReaderWeightsTest")
-{}
+    : TestCase ("RocketfuelTopologyReaderWeightsTest")
+{
+}
 
 void
 RocketfuelTopologyReaderWeightsTest::DoRun (void)
@@ -103,8 +105,9 @@ private:
 };
 
 RocketfuelTopologyReaderMapsTest::RocketfuelTopologyReaderMapsTest ()
-  : TestCase ("RocketfuelTopologyReaderMapsTest")
-{}
+    : TestCase ("RocketfuelTopologyReaderMapsTest")
+{
+}
 
 void
 RocketfuelTopologyReaderMapsTest::DoRun (void)
@@ -146,10 +149,11 @@ private:
 };
 
 RocketfuelTopologyReaderTestSuite::RocketfuelTopologyReaderTestSuite ()
-  : TestSuite ("rocketfuel-topology-reader", UNIT)
+    : TestSuite ("rocketfuel-topology-reader", UNIT)
 {
   AddTestCase (new RocketfuelTopologyReaderWeightsTest (), TestCase::QUICK);
   AddTestCase (new RocketfuelTopologyReaderMapsTest (), TestCase::QUICK);
 }
 
-static RocketfuelTopologyReaderTestSuite g_rocketfuelTopologyReaderTestSuite; //!< Static variable for test initialization
+static RocketfuelTopologyReaderTestSuite
+    g_rocketfuelTopologyReaderTestSuite;  //!< Static variable for test initialization

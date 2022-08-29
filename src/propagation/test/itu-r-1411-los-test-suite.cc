@@ -19,15 +19,13 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include <ns3/log.h>
-#include <ns3/test.h>
-#include <ns3/itu-r-1411-los-propagation-loss-model.h>
-#include <ns3/string.h>
-#include <ns3/double.h>
 #include <ns3/constant-position-mobility-model.h>
+#include <ns3/double.h>
 #include <ns3/enum.h>
-
+#include <ns3/itu-r-1411-los-propagation-loss-model.h>
+#include <ns3/log.h>
+#include <ns3/string.h>
+#include <ns3/test.h>
 
 using namespace ns3;
 
@@ -52,7 +50,8 @@ public:
    * \param refValue reference loss value
    * \param name TestCase name
    */
-  ItuR1411LosPropagationLossModelTestCase (double freq, double dist, double hb, double hm, double refValue, std::string name);
+  ItuR1411LosPropagationLossModelTestCase (
+      double freq, double dist, double hb, double hm, double refValue, std::string name);
   virtual ~ItuR1411LosPropagationLossModelTestCase ();
 
 private:
@@ -65,32 +64,32 @@ private:
    */
   Ptr<MobilityModel> CreateMobilityModel (uint16_t index);
 
-  double m_freq;    //!< carrier frequency in Hz
-  double m_dist;    //!< 2D distance between UT and BS in meters
-  double m_hb;      //!< height of BS in meters
-  double m_hm;      //!< height of UT in meters
-  double m_lossRef; //!< reference loss
+  double m_freq;  //!< carrier frequency in Hz
+  double m_dist;  //!< 2D distance between UT and BS in meters
+  double m_hb;  //!< height of BS in meters
+  double m_hm;  //!< height of UT in meters
+  double m_lossRef;  //!< reference loss
 };
 
-ItuR1411LosPropagationLossModelTestCase::ItuR1411LosPropagationLossModelTestCase (double freq, double dist, double hb, double hm, double refValue, std::string name)
-  : TestCase (name),
-    m_freq (freq),
-    m_dist (dist),
-    m_hb (hb),
-    m_hm (hm),
-    m_lossRef (refValue)
-{}
+ItuR1411LosPropagationLossModelTestCase::ItuR1411LosPropagationLossModelTestCase (
+    double freq, double dist, double hb, double hm, double refValue, std::string name)
+    : TestCase (name),
+      m_freq (freq),
+      m_dist (dist),
+      m_hb (hb),
+      m_hm (hm),
+      m_lossRef (refValue)
+{
+}
 
 ItuR1411LosPropagationLossModelTestCase::~ItuR1411LosPropagationLossModelTestCase ()
-{}
-
-
+{
+}
 
 void
 ItuR1411LosPropagationLossModelTestCase::DoRun (void)
 {
   NS_LOG_FUNCTION (this);
-
 
   Ptr<MobilityModel> mma = CreateObject<ConstantPositionMobilityModel> ();
   mma->SetPosition (Vector (0.0, 0.0, m_hb));
@@ -98,7 +97,8 @@ ItuR1411LosPropagationLossModelTestCase::DoRun (void)
   Ptr<MobilityModel> mmb = CreateObject<ConstantPositionMobilityModel> ();
   mmb->SetPosition (Vector (m_dist, 0.0, m_hm));
 
-  Ptr<ItuR1411LosPropagationLossModel> propagationLossModel = CreateObject<ItuR1411LosPropagationLossModel> ();
+  Ptr<ItuR1411LosPropagationLossModel> propagationLossModel
+      = CreateObject<ItuR1411LosPropagationLossModel> ();
   propagationLossModel->SetAttribute ("Frequency", DoubleValue (m_freq));
 
   double loss = propagationLossModel->GetLoss (mma, mmb);
@@ -107,9 +107,7 @@ ItuR1411LosPropagationLossModelTestCase::DoRun (void)
   NS_LOG_INFO ("Theoretical loss: " << m_lossRef);
 
   NS_TEST_ASSERT_MSG_EQ_TOL (loss, m_lossRef, 0.1, "Wrong loss!");
-
 }
-
 
 /**
  * \ingroup propagation-tests
@@ -123,17 +121,18 @@ public:
   ItuR1411LosPropagationLossModelTestSuite ();
 };
 
-
-
 ItuR1411LosPropagationLossModelTestSuite::ItuR1411LosPropagationLossModelTestSuite ()
-  : TestSuite ("itu-r-1411-los", SYSTEM)
+    : TestSuite ("itu-r-1411-los", SYSTEM)
 {
-
   LogComponentEnable ("ItuR1411LosPropagationLossModelTest", LOG_LEVEL_ALL);
 
   // reference values obtained with the octave scripts in src/propagation/test/reference/
-  AddTestCase (new ItuR1411LosPropagationLossModelTestCase (2.1140e9, 100, 30, 1,  81.005, "freq=2114MHz, dist=100m"), TestCase::QUICK);
-  AddTestCase (new ItuR1411LosPropagationLossModelTestCase (1999e6, 200, 30, 1,  87.060, "freq=1999MHz, dist=200m"), TestCase::QUICK);
+  AddTestCase (new ItuR1411LosPropagationLossModelTestCase (
+                   2.1140e9, 100, 30, 1, 81.005, "freq=2114MHz, dist=100m"),
+               TestCase::QUICK);
+  AddTestCase (new ItuR1411LosPropagationLossModelTestCase (
+                   1999e6, 200, 30, 1, 87.060, "freq=1999MHz, dist=200m"),
+               TestCase::QUICK);
 }
 
 /// Static variable for test initialization

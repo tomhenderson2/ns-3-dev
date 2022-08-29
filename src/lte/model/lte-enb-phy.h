@@ -22,19 +22,17 @@
 #ifndef ENB_LTE_PHY_H
 #define ENB_LTE_PHY_H
 
-
 #include <ns3/lte-control-messages.h>
-#include <ns3/lte-enb-phy-sap.h>
 #include <ns3/lte-enb-cphy-sap.h>
-#include <ns3/lte-phy.h>
+#include <ns3/lte-enb-phy-sap.h>
 #include <ns3/lte-harq-phy.h>
+#include <ns3/lte-phy.h>
 
 #include <map>
 #include <set>
 
-
-
-namespace ns3 {
+namespace ns3
+{
 
 class PacketBurst;
 class LteNetDevice;
@@ -75,17 +73,16 @@ public:
   virtual void DoInitialize (void);
   virtual void DoDispose (void);
 
-
   /**
-  * \brief Get the PHY SAP provider
-  * \return a pointer to the SAP Provider of the PHY
-  */
+   * \brief Get the PHY SAP provider
+   * \return a pointer to the SAP Provider of the PHY
+   */
   LteEnbPhySapProvider* GetLteEnbPhySapProvider ();
 
   /**
-  * \brief Set the PHY SAP User
-  * \param s a pointer to the PHY SAP user
-  */
+   * \brief Set the PHY SAP User
+   * \param s a pointer to the PHY SAP user
+   */
   void SetLteEnbPhySapUser (LteEnbPhySapUser* s);
 
   /**
@@ -95,9 +92,9 @@ public:
   LteEnbCphySapProvider* GetLteEnbCphySapProvider ();
 
   /**
-  * \brief Set the CPHY SAP User
-  * \param s a pointer to the SAP user
-  */
+   * \brief Set the CPHY SAP User
+   * \param s a pointer to the SAP user
+   */
   void SetLteEnbCphySapUser (LteEnbCphySapUser* s);
 
   /**
@@ -145,16 +142,16 @@ public:
    */
   Ptr<LteSpectrumPhy> GetUlSpectrumPhy () const;
 
-
   /**
-   * \brief set the resource blocks (a.k.a. sub channels) to be used in the downlink for transmission
+   * \brief set the resource blocks (a.k.a. sub channels) to be used in the downlink for
+   * transmission
    *
    * \param mask a vector of integers, if the i-th value is j it means
    * that the j-th resource block is used for transmission in the
    * downlink. If there is no i such that the value of the i-th
    * element is j, it means that RB j is not used.
    */
-  void SetDownlinkSubChannels (std::vector<int> mask );
+  void SetDownlinkSubChannels (std::vector<int> mask);
 
   /**
    * \brief set the resource blocks (a.k.a. sub channels) and its power
@@ -174,7 +171,6 @@ public:
    * element is j, it means that RB j is not used.
    */
   std::vector<int> GetDownlinkSubChannels (void);
-
 
   /**
    * \brief Generate power allocation map (i.e. tx power level for each RB)
@@ -202,7 +198,7 @@ public:
    * \param sinr a list of computed SINR
    * \param ue the UE
    */
-  void CalcChannelQualityForUe (std::vector <double> sinr, Ptr<LteSpectrumPhy> ue);
+  void CalcChannelQualityForUe (std::vector<double> sinr, Ptr<LteSpectrumPhy> ue);
 
   /**
    * \brief Receive the control message
@@ -211,43 +207,43 @@ public:
   virtual void ReceiveLteControlMessage (Ptr<LteControlMessage> msg);
 
   /**
-  * \brief Create the UL CQI feedback from SINR values perceived at
-  * the physical layer with the PUSCH signal received from eNB
-  * \param sinr SINR values vector
-  * \return UL CQI feedback in the format usable by an FF MAC scheduler
-  */
-  FfMacSchedSapProvider::SchedUlCqiInfoReqParameters CreatePuschCqiReport (const SpectrumValue& sinr);
+   * \brief Create the UL CQI feedback from SINR values perceived at
+   * the physical layer with the PUSCH signal received from eNB
+   * \param sinr SINR values vector
+   * \return UL CQI feedback in the format usable by an FF MAC scheduler
+   */
+  FfMacSchedSapProvider::SchedUlCqiInfoReqParameters
+  CreatePuschCqiReport (const SpectrumValue& sinr);
 
   /**
-  * \brief Create the UL CQI feedback from SINR values perceived at
-  * the physical layer with the SRS signal received from eNB
-  * \param sinr SINR values vector
-  * \return UL CQI feedback in the format usable by an FF MAC scheduler
-  */
+   * \brief Create the UL CQI feedback from SINR values perceived at
+   * the physical layer with the SRS signal received from eNB
+   * \param sinr SINR values vector
+   * \return UL CQI feedback in the format usable by an FF MAC scheduler
+   */
   FfMacSchedSapProvider::SchedUlCqiInfoReqParameters CreateSrsCqiReport (const SpectrumValue& sinr);
 
   /**
-  * \brief Send the PDCCH and PCFICH in the first 3 symbols
-  * \param ctrlMsgList the list of control messages of PDCCH
-  */
-  void SendControlChannels (std::list<Ptr<LteControlMessage> > ctrlMsgList);
+   * \brief Send the PDCCH and PCFICH in the first 3 symbols
+   * \param ctrlMsgList the list of control messages of PDCCH
+   */
+  void SendControlChannels (std::list<Ptr<LteControlMessage>> ctrlMsgList);
 
   /**
-  * \brief Send the PDSCH
-  * \param pb the PacketBurst to be sent
-  */
+   * \brief Send the PDSCH
+   * \param pb the PacketBurst to be sent
+   */
   void SendDataChannels (Ptr<PacketBurst> pb);
 
   /**
-  * \param m the UL-CQI to be queued
-  */
+   * \param m the UL-CQI to be queued
+   */
   void QueueUlDci (UlDciLteControlMessage m);
 
   /**
-  * \returns the list of UL-CQI to be processed
-  */
+   * \returns the list of UL-CQI to be processed
+   */
   std::list<UlDciLteControlMessage> DequeueUlDci (void);
-
 
   /**
    * \brief Start a LTE frame
@@ -276,15 +272,13 @@ public:
    * \brief PhySpectrum received a new list of LteControlMessage
    * \param msgList List of control messages
    */
-  virtual void ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgList);
+  virtual void ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage>> msgList);
 
   // inherited from LtePhy
   virtual void GenerateCtrlCqiReport (const SpectrumValue& sinr);
   virtual void GenerateDataCqiReport (const SpectrumValue& sinr);
   virtual void ReportInterference (const SpectrumValue& interf);
   virtual void ReportRsReceivedPower (const SpectrumValue& power);
-
-
 
   /**
    * \brief Report the uplink HARQ feedback generated by LteSpectrumPhy to MAC
@@ -307,7 +301,10 @@ public:
    * \param [in] rnti
    * \param [in] sinrLinear
    */
-  typedef void (* ReportUeSinrTracedCallback)(uint16_t cellId, uint16_t rnti, double sinrLinear, uint8_t componentCarrierId);
+  typedef void (*ReportUeSinrTracedCallback) (uint16_t cellId,
+                                              uint16_t rnti,
+                                              double sinrLinear,
+                                              uint8_t componentCarrierId);
 
   /**
    * TracedCallback signature for the linear average of SRS SINRs.
@@ -317,10 +314,10 @@ public:
    * \deprecated The non-const \c Ptr<SpectrumValue> argument is deprecated
    * and will be changed to \c Ptr<const SpectrumValue> in a future release.
    */
-  typedef void (* ReportInterferenceTracedCallback)(uint16_t cellId, Ptr<SpectrumValue> spectrumValue);
+  typedef void (*ReportInterferenceTracedCallback) (uint16_t cellId,
+                                                    Ptr<SpectrumValue> spectrumValue);
 
 private:
-
   // LteEnbCphySapProvider forwarded methods
   /**
    * Set bandwidth function
@@ -361,14 +358,14 @@ private:
    * \param rnti RNTI
    * \param txMode transmit mode
    */
-  void DoSetTransmissionMode (uint16_t  rnti, uint8_t txMode);
+  void DoSetTransmissionMode (uint16_t rnti, uint8_t txMode);
   /**
    * Set source configuration index
    *
    * \param rnti RNTI
    * \param srcCi source configuration index
    */
-  void DoSetSrsConfigurationIndex (uint16_t  rnti, uint16_t srcCi);
+  void DoSetSrsConfigurationIndex (uint16_t rnti, uint16_t srcCi);
   /**
    * Set master information block
    *
@@ -422,14 +419,13 @@ private:
    * List of RNTI of attached UEs. Used for quickly determining whether a UE is
    * attached to this eNodeB or not.
    */
-  std::set <uint16_t> m_ueAttached;
-
+  std::set<uint16_t> m_ueAttached;
 
   /// P_A per UE RNTI.
-  std::map <uint16_t,double> m_paMap;
+  std::map<uint16_t, double> m_paMap;
 
   /// DL power allocation map.
-  std::map <int, double> m_dlPowerAllocationMap;
+  std::map<int, double> m_dlPowerAllocationMap;
 
   /**
    * A vector of integers, if the i-th value is j it means that the j-th
@@ -437,18 +433,18 @@ private:
    * no i such that the value of the i-th element is j, it means that RB j
    * is not used.
    */
-  std::vector <int> m_listOfDownlinkSubchannel;
+  std::vector<int> m_listOfDownlinkSubchannel;
 
-  std::vector <int> m_dlDataRbMap; ///< DL data RB map
+  std::vector<int> m_dlDataRbMap;  ///< DL data RB map
 
   /// For storing info on future receptions.
-  std::vector< std::list<UlDciLteControlMessage> > m_ulDciQueue;
+  std::vector<std::list<UlDciLteControlMessage>> m_ulDciQueue;
 
-  LteEnbPhySapProvider* m_enbPhySapProvider; ///< ENB Phy SAP provider
-  LteEnbPhySapUser* m_enbPhySapUser; ///< ENB Phy SAP user
+  LteEnbPhySapProvider* m_enbPhySapProvider;  ///< ENB Phy SAP provider
+  LteEnbPhySapUser* m_enbPhySapUser;  ///< ENB Phy SAP user
 
-  LteEnbCphySapProvider* m_enbCphySapProvider; ///< ENB CPhy SAP provider
-  LteEnbCphySapUser* m_enbCphySapUser; ///< ENB CPhy SAP user
+  LteEnbCphySapProvider* m_enbCphySapProvider;  ///< ENB CPhy SAP provider
+  LteEnbCphySapUser* m_enbCphySapUser;  ///< ENB CPhy SAP user
 
   /**
    * The frame number currently served. In ns-3, frame number starts from 1.
@@ -462,11 +458,11 @@ private:
    */
   uint32_t m_nrSubFrames;
 
-  uint16_t m_srsPeriodicity; ///< SRS periodicity
-  Time m_srsStartTime; ///< SRS start time
-  std::map <uint16_t,uint16_t> m_srsCounter; ///< SRS counter
-  std::vector <uint16_t> m_srsUeOffset; ///< SRS UE offset
-  uint16_t m_currentSrsOffset; ///< current SRS offset
+  uint16_t m_srsPeriodicity;  ///< SRS periodicity
+  Time m_srsStartTime;  ///< SRS start time
+  std::map<uint16_t, uint16_t> m_srsCounter;  ///< SRS counter
+  std::vector<uint16_t> m_srsUeOffset;  ///< SRS UE offset
+  uint16_t m_currentSrsOffset;  ///< current SRS offset
 
   /**
    * The Master Information Block message to be broadcasted every frame.
@@ -480,7 +476,7 @@ private:
    */
   LteRrcSap::SystemInformationBlockType1 m_sib1;
 
-  Ptr<LteHarqPhy> m_harqPhyModule; ///< HARQ Phy module
+  Ptr<LteHarqPhy> m_harqPhyModule;  ///< HARQ Phy module
 
   /**
    * The `ReportUeSinr` trace source. Reporting the linear average of SRS SINR.
@@ -492,7 +488,7 @@ private:
    * UEs' SINR stats.
    */
   uint16_t m_srsSamplePeriod;
-  std::map <uint16_t,uint16_t> m_srsSampleCounterMap; ///< SRS sample counter map
+  std::map<uint16_t, uint16_t> m_srsSampleCounterMap;  ///< SRS sample counter map
 
   /**
    * The `ReportInterference` trace source. Reporting the interference per PHY
@@ -501,14 +497,14 @@ private:
    * \deprecated The non-const \c Ptr<SpectrumValue> argument is deprecated
    * and will be changed to \c Ptr<const SpectrumValue> in a future release.
    */
-  TracedCallback<uint16_t, Ptr<SpectrumValue> > m_reportInterferenceTrace;
+  TracedCallback<uint16_t, Ptr<SpectrumValue>> m_reportInterferenceTrace;
   /**
    * The `InterferenceSamplePeriod` attribute. The sampling period for
    * reporting interference stats.
    * \todo In what unit is this?
    */
   uint16_t m_interferenceSamplePeriod;
-  uint16_t m_interferenceSampleCounter; ///< interference sample counter
+  uint16_t m_interferenceSampleCounter;  ///< interference sample counter
 
   /**
    * The `DlPhyTransmission` trace source. Contains trace information regarding
@@ -517,9 +513,8 @@ private:
    */
   TracedCallback<PhyTransmissionStatParameters> m_dlPhyTransmission;
 
-}; // end of `class LteEnbPhy`
+};  // end of `class LteEnbPhy`
 
-
-}
+}  // namespace ns3
 
 #endif /* LTE_ENB_PHY_H */

@@ -21,12 +21,13 @@
 #ifndef PACKET_DATA_CALCULATORS_H
 #define PACKET_DATA_CALCULATORS_H
 
-#include "ns3/packet.h"
-#include "ns3/mac48-address.h"
-#include "ns3/data-calculator.h"
 #include "ns3/basic-data-calculators.h"
+#include "ns3/data-calculator.h"
+#include "ns3/mac48-address.h"
+#include "ns3/packet.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup stats
@@ -62,8 +63,7 @@ public:
    * \param realto not used in this method
    */
 
-  void FrameUpdate (std::string path, Ptr<const Packet> packet,
-                    Mac48Address realto);
+  void FrameUpdate (std::string path, Ptr<const Packet> packet, Mac48Address realto);
 
 protected:
   virtual void DoDispose (void);
@@ -71,15 +71,13 @@ protected:
   // end class PacketCounterCalculator
 };
 
-
 /**
  * \ingroup stats
  *
  * A stat for collecting packet size statistics: min, max and average
  *
  */
-class PacketSizeMinMaxAvgTotalCalculator
-  : public MinMaxAvgTotalCalculator<uint32_t>
+class PacketSizeMinMaxAvgTotalCalculator : public MinMaxAvgTotalCalculator<uint32_t>
 {
 public:
   PacketSizeMinMaxAvgTotalCalculator ();
@@ -106,8 +104,7 @@ public:
    * \param packet packet size used to update stats
    * \param realto not used in this method
    */
-  void FrameUpdate (std::string path, Ptr<const Packet> packet,
-                    Mac48Address realto);
+  void FrameUpdate (std::string path, Ptr<const Packet> packet, Mac48Address realto);
 
 protected:
   virtual void DoDispose (void);
@@ -115,9 +112,7 @@ protected:
   // end class PacketSizeMinMaxAvgTotalCalculator
 };
 
-
 // end namespace ns3
-}
-
+}  // namespace ns3
 
 #endif /* PACKET_DATA_CALCULATORS_H */

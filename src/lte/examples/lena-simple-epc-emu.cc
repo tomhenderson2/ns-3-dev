@@ -19,15 +19,15 @@
  *         Nicola Baldo <nbaldo@cttc.cat>
  */
 
-#include "ns3/lte-helper.h"
-#include "ns3/epc-helper.h"
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/internet-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/epc-helper.h"
+#include "ns3/internet-module.h"
+#include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/lte-helper.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-helper.h"
 #include <ns3/config-store-module.h>
 
@@ -45,9 +45,8 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("EpcFirstExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   uint16_t nEnbs = 1;
   uint16_t nUesPerEnb = 1;
   double simTime = 10.1;
@@ -68,7 +67,7 @@ main (int argc, char *argv[])
   // --ns3::RealtimeSimulatorImpl::SynchronizationMode=HardLimit
   // I've seen that if BestEffort is used things can break
   // (even simple stuff such as ARP)
-  //GlobalValue::Bind ("SimulatorImplementationType",
+  // GlobalValue::Bind ("SimulatorImplementationType",
   //                 StringValue ("ns3::RealtimeSimulatorImpl"));
 
   // let's speed things up, we don't need these details for this scenario
@@ -83,10 +82,8 @@ main (int argc, char *argv[])
   // parse again so you can override default values from the command line
   cmd.Parse (argc, argv);
 
-
-
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  Ptr<EmuEpcHelper>  epcHelper = CreateObject<EmuEpcHelper> ();
+  Ptr<EmuEpcHelper> epcHelper = CreateObject<EmuEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
   epcHelper->Initialize ();
 
@@ -112,7 +109,8 @@ main (int argc, char *argv[])
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
 
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
   NodeContainer ueNodes;
@@ -145,7 +143,8 @@ main (int argc, char *argv[])
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
@@ -168,9 +167,10 @@ main (int argc, char *argv[])
       ApplicationContainer clientApps;
       ApplicationContainer serverApps;
 
-
-      PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
-      PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+      PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
+                                           InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+      PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory",
+                                           InetSocketAddress (Ipv4Address::GetAny (), ulPort));
       serverApps.Add (dlPacketSinkHelper.Install (ueNodes.Get (u)));
       serverApps.Add (ulPacketSinkHelper.Install (remoteHost));
 
@@ -195,4 +195,3 @@ main (int argc, char *argv[])
   Simulator::Destroy ();
   return 0;
 }
-

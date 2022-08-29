@@ -20,28 +20,33 @@
  *
  */
 
-#include "ns3/propagation-loss-model.h"
+#include "buildings-propagation-loss-model.h"
+
+#include "ns3/double.h"
+#include "ns3/enum.h"
 #include "ns3/log.h"
 #include "ns3/mobility-model.h"
-#include "ns3/double.h"
 #include "ns3/pointer.h"
-#include <cmath>
-#include "buildings-propagation-loss-model.h"
+#include "ns3/propagation-loss-model.h"
 #include <ns3/mobility-building-info.h>
-#include "ns3/enum.h"
 
+#include <cmath>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BuildingsPropagationLossModel");
 
 NS_OBJECT_ENSURE_REGISTERED (BuildingsPropagationLossModel);
 
 BuildingsPropagationLossModel::ShadowingLoss::ShadowingLoss ()
-{}
+{
+}
 
-BuildingsPropagationLossModel::ShadowingLoss::ShadowingLoss (double shadowingValue, Ptr<MobilityModel> receiver)
-  : m_shadowingValue (shadowingValue), m_receiver (receiver)
+BuildingsPropagationLossModel::ShadowingLoss::ShadowingLoss (double shadowingValue,
+                                                             Ptr<MobilityModel> receiver)
+    : m_shadowingValue (shadowingValue),
+      m_receiver (receiver)
 {
   NS_LOG_INFO (this << " New Shadowing value " << m_shadowingValue);
 }
@@ -61,35 +66,40 @@ BuildingsPropagationLossModel::ShadowingLoss::GetReceiver () const
 TypeId
 BuildingsPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::BuildingsPropagationLossModel")
+  static TypeId tid
+      = TypeId ("ns3::BuildingsPropagationLossModel")
 
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Buildings")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Buildings")
 
+            .AddAttribute (
+                "ShadowSigmaOutdoor",
+                "Standard deviation of the normal distribution used for calculate the shadowing "
+                "for outdoor nodes",
+                DoubleValue (7.0),
+                MakeDoubleAccessor (&BuildingsPropagationLossModel::m_shadowingSigmaOutdoor),
+                MakeDoubleChecker<double> ())
 
-    .AddAttribute ("ShadowSigmaOutdoor",
-                   "Standard deviation of the normal distribution used for calculate the shadowing for outdoor nodes",
-                   DoubleValue (7.0),
-                   MakeDoubleAccessor (&BuildingsPropagationLossModel::m_shadowingSigmaOutdoor),
-                   MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "ShadowSigmaIndoor",
+                "Standard deviation of the normal distribution used for calculate the shadowing "
+                "for indoor nodes ",
+                DoubleValue (8.0),
+                MakeDoubleAccessor (&BuildingsPropagationLossModel::m_shadowingSigmaIndoor),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "ShadowSigmaExtWalls",
+                "Standard deviation of the normal distribution used for calculate the shadowing "
+                "due to ext walls ",
+                DoubleValue (5.0),
+                MakeDoubleAccessor (&BuildingsPropagationLossModel::m_shadowingSigmaExtWalls),
+                MakeDoubleChecker<double> ())
 
-    .AddAttribute ("ShadowSigmaIndoor",
-                   "Standard deviation of the normal distribution used for calculate the shadowing for indoor nodes ",
-                   DoubleValue (8.0),
-                   MakeDoubleAccessor (&BuildingsPropagationLossModel::m_shadowingSigmaIndoor),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("ShadowSigmaExtWalls",
-                   "Standard deviation of the normal distribution used for calculate the shadowing due to ext walls ",
-                   DoubleValue (5.0),
-                   MakeDoubleAccessor (&BuildingsPropagationLossModel::m_shadowingSigmaExtWalls),
-                   MakeDoubleChecker<double> ())
-
-    .AddAttribute ("InternalWallLoss",
-                   "Additional loss for each internal wall [dB]",
-                   DoubleValue (5.0),
-                   MakeDoubleAccessor (&BuildingsPropagationLossModel::m_lossInternalWall),
-                   MakeDoubleChecker<double> ());
-
+            .AddAttribute ("InternalWallLoss",
+                           "Additional loss for each internal wall [dB]",
+                           DoubleValue (5.0),
+                           MakeDoubleAccessor (&BuildingsPropagationLossModel::m_lossInternalWall),
+                           MakeDoubleChecker<double> ());
 
   return tid;
 }
@@ -114,7 +124,7 @@ BuildingsPropagationLossModel::ExternalWallLoss (Ptr<MobilityBuildingInfo> a) co
     }
   else if (aBuilding->GetExtWallsType () == Building::ConcreteWithoutWindows)
     {
-      loss = 15; // 10 ~ 20 dB
+      loss = 15;  // 10 ~ 20 dB
     }
   else if (aBuilding->GetExtWallsType () == Building::StoneBlocks)
     {
@@ -128,13 +138,14 @@ BuildingsPropagationLossModel::HeightLoss (Ptr<MobilityBuildingInfo> node) const
 {
   double loss = 0.0;
 
-  int nfloors  = node->GetFloorNumber () - 1;
+  int nfloors = node->GetFloorNumber () - 1;
   loss = -2 * (nfloors);
   return (loss);
 }
 
 double
-BuildingsPropagationLossModel::InternalWallsLoss (Ptr<MobilityBuildingInfo> a, Ptr<MobilityBuildingInfo>b) const
+BuildingsPropagationLossModel::InternalWallsLoss (Ptr<MobilityBuildingInfo> a,
+                                                  Ptr<MobilityBuildingInfo> b) const
 {
   // approximate the number of internal walls with the Manhattan distance in "rooms" units
   double dx = std::abs (a->GetRoomNumberX () - b->GetRoomNumberX ());
@@ -142,17 +153,15 @@ BuildingsPropagationLossModel::InternalWallsLoss (Ptr<MobilityBuildingInfo> a, P
   return m_lossInternalWall * (dx + dy);
 }
 
-
-
 double
-BuildingsPropagationLossModel::GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b)
-const
+BuildingsPropagationLossModel::GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
 {
-  Ptr<MobilityBuildingInfo> a1 = a->GetObject <MobilityBuildingInfo> ();
-  Ptr<MobilityBuildingInfo> b1 = b->GetObject <MobilityBuildingInfo> ();
+  Ptr<MobilityBuildingInfo> a1 = a->GetObject<MobilityBuildingInfo> ();
+  Ptr<MobilityBuildingInfo> b1 = b->GetObject<MobilityBuildingInfo> ();
   NS_ASSERT_MSG (a1 && b1, "BuildingsPropagationLossModel only works with MobilityBuildingInfo");
 
-  std::map<Ptr<MobilityModel>,  std::map<Ptr<MobilityModel>, ShadowingLoss> >::iterator ait = m_shadowingLossMap.find (a);
+  std::map<Ptr<MobilityModel>, std::map<Ptr<MobilityModel>, ShadowingLoss>>::iterator ait
+      = m_shadowingLossMap.find (a);
   if (ait != m_shadowingLossMap.end ())
     {
       std::map<Ptr<MobilityModel>, ShadowingLoss>::iterator bit = ait->second.find (b);
@@ -181,42 +190,42 @@ const
     }
 }
 
-
-
 double
-BuildingsPropagationLossModel::EvaluateSigma (Ptr<MobilityBuildingInfo> a, Ptr<MobilityBuildingInfo> b)
-const
+BuildingsPropagationLossModel::EvaluateSigma (Ptr<MobilityBuildingInfo> a,
+                                              Ptr<MobilityBuildingInfo> b) const
 {
   bool isAIndoor = a->IsIndoor ();
   bool isBIndoor = b->IsIndoor ();
 
-  if (!isAIndoor) // a is outdoor
+  if (!isAIndoor)  // a is outdoor
     {
-      if (!isBIndoor) // b is outdoor
+      if (!isBIndoor)  // b is outdoor
         {
           return (m_shadowingSigmaOutdoor);
         }
       else
         {
-          double sigma = std::sqrt ((m_shadowingSigmaOutdoor * m_shadowingSigmaOutdoor) + (m_shadowingSigmaExtWalls * m_shadowingSigmaExtWalls));
+          double sigma = std::sqrt ((m_shadowingSigmaOutdoor * m_shadowingSigmaOutdoor)
+                                    + (m_shadowingSigmaExtWalls * m_shadowingSigmaExtWalls));
           return (sigma);
         }
     }
-  else
-  if (isBIndoor) // b is indoor
+  else if (isBIndoor)  // b is indoor
     {
       return (m_shadowingSigmaIndoor);
     }
   else
     {
-      double sigma = std::sqrt ((m_shadowingSigmaOutdoor * m_shadowingSigmaOutdoor) + (m_shadowingSigmaExtWalls * m_shadowingSigmaExtWalls));
+      double sigma = std::sqrt ((m_shadowingSigmaOutdoor * m_shadowingSigmaOutdoor)
+                                + (m_shadowingSigmaExtWalls * m_shadowingSigmaExtWalls));
       return (sigma);
     }
 }
 
-
 double
-BuildingsPropagationLossModel::DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
+BuildingsPropagationLossModel::DoCalcRxPower (double txPowerDbm,
+                                              Ptr<MobilityModel> a,
+                                              Ptr<MobilityModel> b) const
 {
   return txPowerDbm - GetLoss (a, b) - GetShadowing (a, b);
 }
@@ -228,5 +237,4 @@ BuildingsPropagationLossModel::DoAssignStreams (int64_t stream)
   return 1;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

@@ -21,9 +21,10 @@
 #ifndef IPV6_EXTENSION_DEMUX_H
 #define IPV6_EXTENSION_DEMUX_H
 
-#include <list>
 #include "ns3/object.h"
 #include "ns3/ptr.h"
+
+#include <list>
 
 namespace ns3
 {
@@ -87,11 +88,10 @@ protected:
   virtual void DoDispose ();
 
 private:
-
   /**
    * \brief Container of the IPv6 Extensions.
    */
-  typedef std::list<Ptr<Ipv6Extension> > Ipv6ExtensionList_t;
+  typedef std::list<Ptr<Ipv6Extension>> Ipv6ExtensionList_t;
 
   /**
    * \brief List of IPv6 Extensions supported.
@@ -107,4 +107,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_EXTENSION_DEMUX_H */
-

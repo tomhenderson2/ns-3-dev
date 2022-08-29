@@ -30,7 +30,8 @@
 #define TAG_BUFFER_INLINE
 #endif
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup packet
@@ -51,13 +52,12 @@ namespace ns3 {
 class TagBuffer
 {
 public:
-
   /**
    * \brief Constructor
    * \param start start position
    * \param end end position
    */
-  TagBuffer (uint8_t *start, uint8_t *end);
+  TagBuffer (uint8_t* start, uint8_t* end);
 
   /**
    * \brief Trim some space from the end
@@ -109,14 +109,14 @@ public:
    * Write all the input data and advance the "current" point by the size of the
    * data written.
    */
-  void Write (const uint8_t *buffer, uint32_t size);
+  void Write (const uint8_t* buffer, uint32_t size);
   /**
    * \returns the value read
    *
    * Read one byte, advance the "current" point by one,
    * and return the value read.
    */
-  TAG_BUFFER_INLINE uint8_t  ReadU8 (void);
+  TAG_BUFFER_INLINE uint8_t ReadU8 (void);
   /**
    * \returns the value read
    *
@@ -153,21 +153,21 @@ public:
    * Read the number of bytes requested, advance the "current"
    * point by the number of bytes read, return.
    */
-  void Read (uint8_t *buffer, uint32_t size);
+  void Read (uint8_t* buffer, uint32_t size);
 
 private:
-
-  uint8_t *m_current; //!< current TagBuffer position
-  uint8_t *m_end;     //!< end TagBuffer position
+  uint8_t* m_current;  //!< current TagBuffer position
+  uint8_t* m_end;  //!< end TagBuffer position
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #ifdef TAG_BUFFER_USE_INLINE
 
 #include "ns3/assert.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 void
 TagBuffer::WriteU8 (uint8_t v)
@@ -183,6 +183,7 @@ TagBuffer::WriteU16 (uint16_t data)
   WriteU8 ((data >> 0) & 0xff);
   WriteU8 ((data >> 8) & 0xff);
 }
+
 void
 TagBuffer::WriteU32 (uint32_t data)
 {
@@ -212,6 +213,7 @@ TagBuffer::ReadU16 (void)
   data |= byte0;
   return data;
 }
+
 uint32_t
 TagBuffer::ReadU32 (void)
 {
@@ -229,7 +231,7 @@ TagBuffer::ReadU32 (void)
   return data;
 }
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TAG_BUFFER_USE_INLINE */
 

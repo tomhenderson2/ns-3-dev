@@ -17,16 +17,16 @@
  * Author: Hossam Khader <hossamkhader@gmail.com>
  */
 
+#include "ns3/acoustic-modem-energy-model-helper.h"
+#include "ns3/basic-energy-source-helper.h"
 #include "ns3/core-module.h"
+#include "ns3/energy-source-container.h"
 #include "ns3/internet-module.h"
-#include "ns3/node-container.h"
 #include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
-#include "ns3/basic-energy-source-helper.h"
-#include "ns3/energy-source-container.h"
-#include "ns3/uan-helper.h"
+#include "ns3/node-container.h"
 #include "ns3/uan-channel.h"
-#include "ns3/acoustic-modem-energy-model-helper.h"
+#include "ns3/uan-helper.h"
 
 using namespace ns3;
 
@@ -40,7 +40,6 @@ using namespace ns3;
  */
 
 NS_LOG_COMPONENT_DEFINE ("UanIpv4Example");
-
 
 class UanExperiment
 {
@@ -97,13 +96,13 @@ public:
   void Teardown ();
 
 private:
-  NodeContainer m_nodes; //!< UAN nodes
-  std::map<Ptr<Node>, Ptr<Socket> > m_sockets; //!< send and receive sockets
+  NodeContainer m_nodes;  //!< UAN nodes
+  std::map<Ptr<Node>, Ptr<Socket>> m_sockets;  //!< send and receive sockets
 };
 
-
 UanExperiment::UanExperiment ()
-{}
+{
+}
 
 void
 UanExperiment::SetupPositions ()
@@ -149,7 +148,8 @@ UanExperiment::SetupCommunications ()
   node = m_nodes.Begin ();
   while (node != m_nodes.End ())
     {
-      (*node)->GetObject<Ipv4L3Protocol> ()->GetInterface (1)->GetArpCache ()->SetWaitReplyTimeout (Seconds (10));
+      (*node)->GetObject<Ipv4L3Protocol> ()->GetInterface (1)->GetArpCache ()->SetWaitReplyTimeout (
+          Seconds (10));
       node++;
     }
 }
@@ -166,9 +166,10 @@ UanExperiment::PrintReceivedPacket (Ptr<Socket> socket)
 
       if (InetSocketAddress::IsMatchingType (srcAddress))
         {
-          NS_LOG_UNCOND ( "Time: " << Simulator::Now ().GetHours () << "h" << " | Node: " <<
-                          InetSocketAddress::ConvertFrom (srcAddress).GetIpv4 () << " | Energy: " <<
-                          +energyReading << "%");
+          NS_LOG_UNCOND ("Time: " << Simulator::Now ().GetHours () << "h"
+                                  << " | Node: "
+                                  << InetSocketAddress::ConvertFrom (srcAddress).GetIpv4 ()
+                                  << " | Energy: " << +energyReading << "%");
         }
     }
 }
@@ -179,7 +180,8 @@ UanExperiment::SetupApplications ()
   NodeContainer::Iterator node = m_nodes.Begin ();
   while (node != m_nodes.End ())
     {
-      m_sockets[*node] = Socket::CreateSocket (*node, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+      m_sockets[*node]
+          = Socket::CreateSocket (*node, TypeId::LookupByName ("ns3::UdpSocketFactory"));
       if ((*node)->GetObject<Ipv4> ())
         {
           InetSocketAddress ipv4_local = InetSocketAddress (Ipv4Address::GetAny (), 9);
@@ -197,11 +199,13 @@ UanExperiment::SendPackets ()
   Ptr<UniformRandomVariable> uniformRandomVariable = CreateObject<UniformRandomVariable> ();
 
   NodeContainer::Iterator node = m_nodes.Begin ();
-  Ipv4Address dst = (*node)->GetObject<Ipv4L3Protocol> ()->GetInterface (1)->GetAddress (0).GetLocal ();
+  Ipv4Address dst
+      = (*node)->GetObject<Ipv4L3Protocol> ()->GetInterface (1)->GetAddress (0).GetLocal ();
   node++;
   while (node != m_nodes.End ())
     {
-      uint8_t energy = ((*node)->GetObject<EnergySourceContainer> ()->Get (0)->GetEnergyFraction ()) * 100;
+      uint8_t energy
+          = ((*node)->GetObject<EnergySourceContainer> ()->Get (0)->GetEnergyFraction ()) * 100;
 
       Ptr<Packet> pkt = Create<Packet> (&energy, 1);
 
@@ -215,7 +219,8 @@ UanExperiment::SendPackets ()
 void
 UanExperiment::SendSinglePacket (Ptr<Node> node, Ptr<Packet> pkt, Ipv4Address dst)
 {
-  NS_LOG_UNCOND ( Simulator::Now ().GetHours () << "h" << " packet sent to " << dst );
+  NS_LOG_UNCOND (Simulator::Now ().GetHours () << "h"
+                                               << " packet sent to " << dst);
   InetSocketAddress ipv4_destination = InetSocketAddress (dst, 9);
   m_sockets[node]->SendTo (pkt, 0, ipv4_destination);
 }
@@ -234,7 +239,7 @@ UanExperiment::Prepare ()
 void
 UanExperiment::Teardown ()
 {
-  std::map<Ptr<Node>, Ptr<Socket> >::iterator socket;
+  std::map<Ptr<Node>, Ptr<Socket>>::iterator socket;
 
   for (socket = m_sockets.begin (); socket != m_sockets.end (); socket++)
     {
@@ -243,7 +248,7 @@ UanExperiment::Teardown ()
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);

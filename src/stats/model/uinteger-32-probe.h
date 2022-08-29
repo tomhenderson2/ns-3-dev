@@ -28,7 +28,8 @@
 #include "ns3/probe.h"
 #include "ns3/traced-value.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup probes
@@ -97,9 +98,9 @@ private:
    */
   void TraceSink (uint32_t oldData, uint32_t newData);
 
-  TracedValue<uint32_t> m_output; //!< Output trace source.
+  TracedValue<uint32_t> m_output;  //!< Output trace source.
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // UINTEGER_32_PROBE_H
+#endif  // UINTEGER_32_PROBE_H

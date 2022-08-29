@@ -21,16 +21,16 @@
 #ifndef NS3_LOG_H
 #define NS3_LOG_H
 
-#include <string>
-#include <iostream>
-#include <stdint.h>
-#include <map>
-#include <vector>
-
+#include "log-macros-disabled.h"
+#include "log-macros-enabled.h"
 #include "node-printer.h"
 #include "time-printer.h"
-#include "log-macros-enabled.h"
-#include "log-macros-disabled.h"
+
+#include <iostream>
+#include <map>
+#include <stdint.h>
+#include <string>
+#include <vector>
 
 /**
  * \file
@@ -84,42 +84,42 @@
  */
 /** @{ */
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  *  Logging severity classes and levels.
  */
 enum LogLevel
 {
-  LOG_NONE           = 0x00000000, //!< No logging.
+  LOG_NONE = 0x00000000,  //!< No logging.
 
-  LOG_ERROR          = 0x00000001, //!< Serious error messages only.
-  LOG_LEVEL_ERROR    = 0x00000001, //!< LOG_ERROR and above.
+  LOG_ERROR = 0x00000001,  //!< Serious error messages only.
+  LOG_LEVEL_ERROR = 0x00000001,  //!< LOG_ERROR and above.
 
-  LOG_WARN           = 0x00000002, //!< Warning messages.
-  LOG_LEVEL_WARN     = 0x00000003, //!< LOG_WARN and above.
+  LOG_WARN = 0x00000002,  //!< Warning messages.
+  LOG_LEVEL_WARN = 0x00000003,  //!< LOG_WARN and above.
 
-  LOG_DEBUG          = 0x00000004, //!< Rare ad-hoc debug messages.
-  LOG_LEVEL_DEBUG    = 0x00000007, //!< LOG_DEBUG and above.
+  LOG_DEBUG = 0x00000004,  //!< Rare ad-hoc debug messages.
+  LOG_LEVEL_DEBUG = 0x00000007,  //!< LOG_DEBUG and above.
 
-  LOG_INFO           = 0x00000008, //!< Informational messages (e.g., banners).
-  LOG_LEVEL_INFO     = 0x0000000f, //!< LOG_INFO and above.
+  LOG_INFO = 0x00000008,  //!< Informational messages (e.g., banners).
+  LOG_LEVEL_INFO = 0x0000000f,  //!< LOG_INFO and above.
 
-  LOG_FUNCTION       = 0x00000010, //!< Function tracing.
-  LOG_LEVEL_FUNCTION = 0x0000001f, //!< LOG_FUNCTION and above.
+  LOG_FUNCTION = 0x00000010,  //!< Function tracing.
+  LOG_LEVEL_FUNCTION = 0x0000001f,  //!< LOG_FUNCTION and above.
 
-  LOG_LOGIC          = 0x00000020, //!< Control flow tracing within functions.
-  LOG_LEVEL_LOGIC    = 0x0000003f, //!< LOG_LOGIC and above.
+  LOG_LOGIC = 0x00000020,  //!< Control flow tracing within functions.
+  LOG_LEVEL_LOGIC = 0x0000003f,  //!< LOG_LOGIC and above.
 
-  LOG_ALL            = 0x0fffffff, //!< Print everything.
-  LOG_LEVEL_ALL      = LOG_ALL,    //!< Print everything.
+  LOG_ALL = 0x0fffffff,  //!< Print everything.
+  LOG_LEVEL_ALL = LOG_ALL,  //!< Print everything.
 
-  LOG_PREFIX_FUNC    = 0x80000000, //!< Prefix all trace prints with function.
-  LOG_PREFIX_TIME    = 0x40000000, //!< Prefix all trace prints with simulation time.
-  LOG_PREFIX_NODE    = 0x20000000, //!< Prefix all trace prints with simulation node.
-  LOG_PREFIX_LEVEL   = 0x10000000, //!< Prefix all trace prints with log level (severity).
-  LOG_PREFIX_ALL     = 0xf0000000  //!< All prefixes.
+  LOG_PREFIX_FUNC = 0x80000000,  //!< Prefix all trace prints with function.
+  LOG_PREFIX_TIME = 0x40000000,  //!< Prefix all trace prints with simulation time.
+  LOG_PREFIX_NODE = 0x20000000,  //!< Prefix all trace prints with simulation node.
+  LOG_PREFIX_LEVEL = 0x10000000,  //!< Prefix all trace prints with log level (severity).
+  LOG_PREFIX_ALL = 0xf0000000  //!< All prefixes.
 };
 
 /**
@@ -134,7 +134,7 @@ enum LogLevel
  * \param [in] name The log component name.
  * \param [in] level The logging level.
  */
-void LogComponentEnable (char const *name, enum LogLevel level);
+void LogComponentEnable (const char* name, enum LogLevel level);
 
 /**
  * Enable the logging output for all registered log components.
@@ -146,7 +146,6 @@ void LogComponentEnable (char const *name, enum LogLevel level);
  */
 void LogComponentEnableAll (enum LogLevel level);
 
-
 /**
  * Disable the logging output associated with that log component.
  *
@@ -156,7 +155,7 @@ void LogComponentEnableAll (enum LogLevel level);
  * \param [in] name The log component name.
  * \param [in] level The logging level.
  */
-void LogComponentDisable (char const *name, enum LogLevel level);
+void LogComponentDisable (const char* name, enum LogLevel level);
 
 /**
  * Disable all logging for all components.
@@ -165,9 +164,7 @@ void LogComponentDisable (char const *name, enum LogLevel level);
  */
 void LogComponentDisableAll (enum LogLevel level);
 
-
-} // namespace ns3
-
+}  // namespace ns3
 
 /**
  * Define a Log component with a specific name.
@@ -202,7 +199,7 @@ void LogComponentDisableAll (enum LogLevel level);
  *
  * \param [in] name The log component name.
  */
-#define NS_LOG_COMPONENT_DEFINE(name)                           \
+#define NS_LOG_COMPONENT_DEFINE(name) \
   static ns3::LogComponent g_log = ns3::LogComponent (name, __FILE__)
 
 /**
@@ -213,7 +210,7 @@ void LogComponentDisableAll (enum LogLevel level);
  * \param [in] name The log component name.
  * \param [in] mask The default mask.
  */
-#define NS_LOG_COMPONENT_DEFINE_MASK(name, mask)                \
+#define NS_LOG_COMPONENT_DEFINE_MASK(name, mask) \
   static ns3::LogComponent g_log = ns3::LogComponent (name, __FILE__, mask)
 
 /**
@@ -225,7 +222,7 @@ void LogComponentDisableAll (enum LogLevel level);
  * section to prevent subclasses from using the same log component
  * as the base class.
  */
-#define NS_LOG_TEMPLATE_DECLARE  LogComponent & g_log
+#define NS_LOG_TEMPLATE_DECLARE LogComponent& g_log
 
 /**
  * Initialize a reference to a Log component.
@@ -236,7 +233,7 @@ void LogComponentDisableAll (enum LogLevel level);
  *
  * \param [in] name The log component name.
  */
-#define NS_LOG_TEMPLATE_DEFINE(name)  g_log (GetLogComponent (name))
+#define NS_LOG_TEMPLATE_DEFINE(name) g_log (GetLogComponent (name))
 
 /**
  * Declare and initialize a reference to a Log component.
@@ -247,50 +244,45 @@ void LogComponentDisableAll (enum LogLevel level);
  * \param [in] name The log component name.
  */
 #define NS_LOG_STATIC_TEMPLATE_DEFINE(name) \
-  [[maybe_unused]] static LogComponent & g_log = GetLogComponent (name)
+  [[maybe_unused]] static LogComponent& g_log = GetLogComponent (name)
 
 /**
  * Use \ref NS_LOG to output a message of level LOG_ERROR.
  *
  * \param [in] msg The message to log.
  */
-#define NS_LOG_ERROR(msg) \
-  NS_LOG (ns3::LOG_ERROR, msg)
+#define NS_LOG_ERROR(msg) NS_LOG (ns3::LOG_ERROR, msg)
 
 /**
  * Use \ref NS_LOG to output a message of level LOG_WARN.
  *
  * \param [in] msg The message to log.
  */
-#define NS_LOG_WARN(msg) \
-  NS_LOG (ns3::LOG_WARN, msg)
+#define NS_LOG_WARN(msg) NS_LOG (ns3::LOG_WARN, msg)
 
 /**
  * Use \ref NS_LOG to output a message of level LOG_DEBUG.
  *
  * \param [in] msg The message to log.
  */
-#define NS_LOG_DEBUG(msg) \
-  NS_LOG (ns3::LOG_DEBUG, msg)
+#define NS_LOG_DEBUG(msg) NS_LOG (ns3::LOG_DEBUG, msg)
 
 /**
  * Use \ref NS_LOG to output a message of level LOG_INFO.
  *
  * \param [in] msg The message to log.
  */
-#define NS_LOG_INFO(msg) \
-  NS_LOG (ns3::LOG_INFO, msg)
+#define NS_LOG_INFO(msg) NS_LOG (ns3::LOG_INFO, msg)
 
 /**
  * Use \ref NS_LOG to output a message of level LOG_LOGIC
  *
  * \param [in] msg The message to log.
  */
-#define NS_LOG_LOGIC(msg) \
-  NS_LOG (ns3::LOG_LOGIC, msg)
+#define NS_LOG_LOGIC(msg) NS_LOG (ns3::LOG_LOGIC, msg)
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * Print the list of logging messages available.
@@ -329,7 +321,6 @@ void LogSetNodePrinter (NodePrinter np);
  */
 NodePrinter LogGetNodePrinter (void);
 
-
 /**
  * A single log component configuration.
  */
@@ -345,8 +336,8 @@ public:
    *                  a log level helps prevent recursion by logging in
    *                  functions which help implement the logging facility.
    */
-  LogComponent (const std::string & name,
-                const std::string & file,
+  LogComponent (const std::string& name,
+                const std::string& file,
                 const enum LogLevel mask = LOG_NONE);
   /**
    * Check if this LogComponent is enabled for \c level
@@ -378,7 +369,7 @@ public:
    *
    * \return The name of this LogComponent.
    */
-  char const * Name (void) const;
+  const char* Name (void) const;
   /**
    * Get the compilation unit defining this LogComponent.
    * \returns The file name.
@@ -406,7 +397,7 @@ public:
    * It is exposed here to allow print-introspected-doxygen.cc
    * to generate a list of all LogComponents.
    */
-  typedef std::map<std::string, LogComponent *> ComponentList;
+  typedef std::map<std::string, LogComponent*> ComponentList;
 
   /**
    * Get the list of LogComponnents.
@@ -418,7 +409,7 @@ public:
    *
    * \returns The list of LogComponents.
    */
-  static ComponentList * GetComponentList (void);
+  static ComponentList* GetComponentList (void);
 
 private:
   /**
@@ -427,10 +418,10 @@ private:
    */
   void EnvVarCheck (void);
 
-  int32_t     m_levels;  //!< Enabled LogLevels.
-  int32_t     m_mask;    //!< Blocked LogLevels.
-  std::string m_name;    //!< LogComponent name.
-  std::string m_file;    //!< File defining this LogComponent.
+  int32_t m_levels;  //!< Enabled LogLevels.
+  int32_t m_mask;  //!< Blocked LogLevels.
+  std::string m_name;  //!< LogComponent name.
+  std::string m_file;  //!< File defining this LogComponent.
 
 };  // class LogComponent
 
@@ -440,15 +431,15 @@ private:
  * \param [in] name The name of the LogComponent.
  * \return a reference to the requested LogComponent
  */
-LogComponent & GetLogComponent (const std::string name);
+LogComponent& GetLogComponent (const std::string name);
 
 /**
  * Insert `, ` when streaming function arguments.
  */
 class ParameterLogger
 {
-  bool m_first;        //!< First argument flag, doesn't get `, `.
-  std::ostream &m_os;  //!< Underlying output stream.
+  bool m_first;  //!< First argument flag, doesn't get `, `.
+  std::ostream& m_os;  //!< Underlying output stream.
 
 public:
   /**
@@ -456,7 +447,7 @@ public:
    *
    * \param [in] os Underlying output stream.
    */
-  ParameterLogger (std::ostream &os);
+  ParameterLogger (std::ostream& os);
 
   /**
    * Write a function parameter on the output stream,
@@ -465,7 +456,7 @@ public:
    * \param [in] param The function parameter.
    * \return This ParameterLogger, so it's chainable.
    */
-  template<typename T>
+  template <typename T>
   ParameterLogger& operator<< (T param);
 
   /**
@@ -474,12 +465,11 @@ public:
    * \param [in] vector The vector of parameters
    * \return This ParameterLogger, so it's chainable.
    */
-  template<typename T>
+  template <typename T>
   ParameterLogger& operator<< (std::vector<T> vector);
-
 };
 
-template<typename T>
+template <typename T>
 ParameterLogger&
 ParameterLogger::operator<< (T param)
 {
@@ -495,7 +485,7 @@ ParameterLogger::operator<< (T param)
   return *this;
 }
 
-template<typename T>
+template <typename T>
 ParameterLogger&
 ParameterLogger::operator<< (std::vector<T> vector)
 {
@@ -511,38 +501,34 @@ ParameterLogger::operator<< (std::vector<T> vector)
  * \param [in] param The function parameter.
  * \return This ParameterLogger, so it's chainable.
  */
-template<>
-ParameterLogger &
-ParameterLogger::operator<< <std::string> (const std::string param);
+template <>
+ParameterLogger& ParameterLogger::operator<< <std::string> (const std::string param);
 
 /**
  * Specialization for C-strings.
  * \param [in] param The function parameter.
  * \return This ParameterLogger, so it's chainable.
  */
-template<>
-ParameterLogger &
-ParameterLogger::operator<< <const char *> (const char * param);
+template <>
+ParameterLogger& ParameterLogger::operator<< <const char*> (const char* param);
 
 /**
  * Specialization for int8_t.
  * \param [in] param The function parameter.
  * \return This ParameterLogger, so it's chainable.
  */
-template<>
-ParameterLogger &
-ParameterLogger::operator<< <int8_t> (int8_t param);
+template <>
+ParameterLogger& ParameterLogger::operator<< <int8_t> (int8_t param);
 
 /**
  * Specialization for uint8_t.
  * \param [in] param The function parameter.
  * \return This ParameterLogger, so it's chainable.
  */
-template<>
-ParameterLogger &
-ParameterLogger::operator<< <uint8_t> (uint8_t param);
+template <>
+ParameterLogger& ParameterLogger::operator<< <uint8_t> (uint8_t param);
 
-} // namespace ns3
+}  // namespace ns3
 
 /**@}*/  // \ingroup logging
 

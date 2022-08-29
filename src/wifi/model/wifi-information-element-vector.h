@@ -24,7 +24,8 @@
 
 #include "wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Information element vector
@@ -69,7 +70,7 @@ public:
    * \return number of bytes deserialized
    */
   uint32_t Deserialize (Buffer::Iterator start, Buffer::Iterator end) override;
-  void Print (std::ostream &os) const override;
+  void Print (std::ostream& os) const override;
 
   /**
    * \brief Needed when you try to deserialize a lonely IE inside other header
@@ -80,7 +81,7 @@ public:
    */
   virtual uint32_t DeserializeSingleIe (Buffer::Iterator start);
   /// As soon as this is a vector, we define an Iterator
-  typedef std::vector<Ptr<WifiInformationElement> >::iterator Iterator;
+  typedef std::vector<Ptr<WifiInformationElement>>::iterator Iterator;
   /**
    * Returns Begin of the vector
    * \returns the begin of the vector
@@ -114,22 +115,22 @@ public:
    * \return true if the given WifiInformationElementVectors are equivalent,
    *         false otherwise
    */
-  virtual bool operator== (const WifiInformationElementVector & a) const;
+  virtual bool operator== (const WifiInformationElementVector& a) const;
 
 protected:
   /**
    * typedef for a vector of WifiInformationElements.
    */
-  typedef std::vector<Ptr<WifiInformationElement> > IE_VECTOR;
+  typedef std::vector<Ptr<WifiInformationElement>> IE_VECTOR;
   /**
    * Current number of bytes
    * \returns the number of bytes
    */
   uint32_t GetSize () const;
-  IE_VECTOR m_elements; //!< Information element vector
-  uint16_t m_maxSize;   //!< Size in bytes (actually, max packet length)
+  IE_VECTOR m_elements;  //!< Information element vector
+  uint16_t m_maxSize;  //!< Size in bytes (actually, max packet length)
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* WIFI_INFORMATION_ELEMENT_VECTOR_H */

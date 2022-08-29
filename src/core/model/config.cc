@@ -18,13 +18,14 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "config.h"
-#include "singleton.h"
-#include "object.h"
+
 #include "global-value.h"
-#include "object-ptr-container.h"
-#include "names.h"
-#include "pointer.h"
 #include "log.h"
+#include "names.h"
+#include "object-ptr-container.h"
+#include "object.h"
+#include "pointer.h"
+#include "singleton.h"
 
 #include <sstream>
 
@@ -34,55 +35,64 @@
  * ns3::Config implementations.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Config");
 
-namespace Config {
+namespace Config
+{
 
 MatchContainer::MatchContainer ()
 {
   NS_LOG_FUNCTION (this);
 }
-MatchContainer::MatchContainer (const std::vector<Ptr<Object> > &objects,
-                                const std::vector<std::string> &contexts,
+
+MatchContainer::MatchContainer (const std::vector<Ptr<Object>>& objects,
+                                const std::vector<std::string>& contexts,
                                 std::string path)
-  : m_objects (objects),
-    m_contexts (contexts),
-    m_path (path)
+    : m_objects (objects),
+      m_contexts (contexts),
+      m_path (path)
 {
   NS_LOG_FUNCTION (this << &objects << &contexts << path);
 }
+
 MatchContainer::Iterator
 MatchContainer::Begin (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_objects.begin ();
 }
+
 MatchContainer::Iterator
 MatchContainer::End (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_objects.end ();
 }
+
 std::size_t
 MatchContainer::GetN (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_objects.size ();
 }
+
 Ptr<Object>
 MatchContainer::Get (std::size_t i) const
 {
   NS_LOG_FUNCTION (this << i);
   return m_objects[i];
 }
+
 std::string
 MatchContainer::GetMatchedPath (uint32_t i) const
 {
   NS_LOG_FUNCTION (this << i);
   return m_contexts[i];
 }
+
 std::string
 MatchContainer::GetPath (void) const
 {
@@ -91,7 +101,7 @@ MatchContainer::GetPath (void) const
 }
 
 void
-MatchContainer::Set (std::string name, const AttributeValue &value)
+MatchContainer::Set (std::string name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (this << name << &value);
   for (Iterator tmp = Begin (); tmp != End (); ++tmp)
@@ -101,8 +111,9 @@ MatchContainer::Set (std::string name, const AttributeValue &value)
       object->SetAttribute (name, value);
     }
 }
+
 bool
-MatchContainer::SetFailSafe (std::string name, const AttributeValue &value)
+MatchContainer::SetFailSafe (std::string name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (this << name << &value);
   bool ok = false;
@@ -113,16 +124,18 @@ MatchContainer::SetFailSafe (std::string name, const AttributeValue &value)
     }
   return ok;
 }
+
 void
-MatchContainer::Connect (std::string name, const CallbackBase &cb)
+MatchContainer::Connect (std::string name, const CallbackBase& cb)
 {
   if (!ConnectFailSafe (name, cb))
     {
       NS_FATAL_ERROR ("Cound not connect callback to " << name);
     }
 }
+
 bool
-MatchContainer::ConnectFailSafe (std::string name, const CallbackBase &cb)
+MatchContainer::ConnectFailSafe (std::string name, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << name << &cb);
   NS_ASSERT (m_objects.size () == m_contexts.size ());
@@ -135,16 +148,18 @@ MatchContainer::ConnectFailSafe (std::string name, const CallbackBase &cb)
     }
   return ok;
 }
+
 void
-MatchContainer::ConnectWithoutContext (std::string name, const CallbackBase &cb)
+MatchContainer::ConnectWithoutContext (std::string name, const CallbackBase& cb)
 {
   if (!ConnectWithoutContextFailSafe (name, cb))
     {
       NS_FATAL_ERROR ("Could not connect callback to " << name);
     }
 }
+
 bool
-MatchContainer::ConnectWithoutContextFailSafe (std::string name, const CallbackBase &cb)
+MatchContainer::ConnectWithoutContextFailSafe (std::string name, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << name << &cb);
   bool ok = false;
@@ -155,8 +170,9 @@ MatchContainer::ConnectWithoutContextFailSafe (std::string name, const CallbackB
     }
   return ok;
 }
+
 void
-MatchContainer::Disconnect (std::string name, const CallbackBase &cb)
+MatchContainer::Disconnect (std::string name, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << name << &cb);
   NS_ASSERT (m_objects.size () == m_contexts.size ());
@@ -167,8 +183,9 @@ MatchContainer::Disconnect (std::string name, const CallbackBase &cb)
       object->TraceDisconnect (name, ctx, cb);
     }
 }
+
 void
-MatchContainer::DisconnectWithoutContext (std::string name, const CallbackBase &cb)
+MatchContainer::DisconnectWithoutContext (std::string name, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << name << &cb);
   for (Iterator tmp = Begin (); tmp != End (); ++tmp)
@@ -177,7 +194,6 @@ MatchContainer::DisconnectWithoutContext (std::string name, const CallbackBase &
       object->TraceDisconnectWithoutContext (name, cb);
     }
 }
-
 
 /**
  * \ingroup config-impl
@@ -208,18 +224,18 @@ private:
    * \param [in] value The location to store the \c uint32_t.
    * \returns \c true if the string could be converted.
    */
-  bool StringToUint32 (std::string str, uint32_t *value) const;
+  bool StringToUint32 (std::string str, uint32_t* value) const;
   /** The Config path element. */
   std::string m_element;
 
 };  // class ArrayMatcher
 
-
 ArrayMatcher::ArrayMatcher (std::string element)
-  : m_element (element)
+    : m_element (element)
 {
   NS_LOG_FUNCTION (this << element);
 }
+
 bool
 ArrayMatcher::Matches (std::size_t i) const
 {
@@ -253,16 +269,15 @@ ArrayMatcher::Matches (std::size_t i) const
   std::string::size_type leftBracket = m_element.find ("[");
   std::string::size_type rightBracket = m_element.find ("]");
   std::string::size_type dash = m_element.find ("-");
-  if (leftBracket == 0 && rightBracket == m_element.size () - 1
-      && dash > leftBracket && dash < rightBracket)
+  if (leftBracket == 0 && rightBracket == m_element.size () - 1 && dash > leftBracket
+      && dash < rightBracket)
     {
       std::string lowerBound = m_element.substr (leftBracket + 1, dash - (leftBracket + 1));
       std::string upperBound = m_element.substr (dash + 1, rightBracket - (dash + 1));
       uint32_t min;
       uint32_t max;
-      if (StringToUint32 (lowerBound, &min)
-          && StringToUint32 (upperBound, &max)
-          && i >= min && i <= max)
+      if (StringToUint32 (lowerBound, &min) && StringToUint32 (upperBound, &max) && i >= min
+          && i <= max)
         {
           NS_LOG_DEBUG ("Array " << i << " matches " << m_element);
           return true;
@@ -274,8 +289,7 @@ ArrayMatcher::Matches (std::size_t i) const
         }
     }
   uint32_t value;
-  if (StringToUint32 (m_element, &value)
-      && i == value)
+  if (StringToUint32 (m_element, &value) && i == value)
     {
       NS_LOG_DEBUG ("Array " << i << " matches " << m_element);
       return true;
@@ -285,7 +299,7 @@ ArrayMatcher::Matches (std::size_t i) const
 }
 
 bool
-ArrayMatcher::StringToUint32 (std::string str, uint32_t *value) const
+ArrayMatcher::StringToUint32 (std::string str, uint32_t* value) const
 {
   NS_LOG_FUNCTION (this << str << value);
   std::istringstream iss;
@@ -336,7 +350,7 @@ private:
    * \param [in] path The remaining Config path.
    * \param [in,out] vector The resulting list of matching objects.
    */
-  void DoArrayResolve (std::string path, const ObjectPtrContainerValue &vector);
+  void DoArrayResolve (std::string path, const ObjectPtrContainerValue& vector);
   /**
    * Handle one object found on the path.
    *
@@ -365,15 +379,17 @@ private:
 };  // class Resolver
 
 Resolver::Resolver (std::string path)
-  : m_path (path)
+    : m_path (path)
 {
   NS_LOG_FUNCTION (this << path);
   Canonicalize ();
 }
+
 Resolver::~Resolver ()
 {
   NS_LOG_FUNCTION (this);
 }
+
 void
 Resolver::Canonicalize (void)
 {
@@ -408,7 +424,8 @@ Resolver::GetResolvedPath (void) const
   NS_LOG_FUNCTION (this);
 
   std::string fullPath = "/";
-  for (std::vector<std::string>::const_iterator i = m_workStack.begin (); i != m_workStack.end (); i++)
+  for (std::vector<std::string>::const_iterator i = m_workStack.begin (); i != m_workStack.end ();
+       i++)
     {
       fullPath += *i + "/";
     }
@@ -533,18 +550,21 @@ Resolver::DoResolve (std::string path, Ptr<Object> root)
                   continue;
                 }
               // attempt to cast to a pointer checker.
-              const PointerChecker *pChecker = dynamic_cast<const PointerChecker *> (PeekPointer (info.checker));
+              const PointerChecker* pChecker
+                  = dynamic_cast<const PointerChecker*> (PeekPointer (info.checker));
               if (pChecker != 0)
                 {
-                  NS_LOG_DEBUG ("GetAttribute(ptr)=" << info.name << " on path=" << GetResolvedPath ());
+                  NS_LOG_DEBUG ("GetAttribute(ptr)=" << info.name
+                                                     << " on path=" << GetResolvedPath ());
                   PointerValue pValue;
                   root->GetAttribute (info.name, pValue);
                   Ptr<Object> object = pValue.Get<Object> ();
                   if (!object)
                     {
-                      NS_LOG_ERROR ("Requested object name=\"" << item <<
-                                    "\" exists on path=\"" << GetResolvedPath () << "\""
-                                    " but is null.");
+                      NS_LOG_ERROR ("Requested object name=\"" << item << "\" exists on path=\""
+                                                               << GetResolvedPath ()
+                                                               << "\""
+                                                                  " but is null.");
                       continue;
                     }
                   foundMatch = true;
@@ -553,11 +573,12 @@ Resolver::DoResolve (std::string path, Ptr<Object> root)
                   m_workStack.pop_back ();
                 }
               // attempt to cast to an object vector.
-              const ObjectPtrContainerChecker *vectorChecker =
-                dynamic_cast<const ObjectPtrContainerChecker *> (PeekPointer (info.checker));
+              const ObjectPtrContainerChecker* vectorChecker
+                  = dynamic_cast<const ObjectPtrContainerChecker*> (PeekPointer (info.checker));
               if (vectorChecker != 0)
                 {
-                  NS_LOG_DEBUG ("GetAttribute(vector)=" << info.name << " on path=" << GetResolvedPath () << pathLeft);
+                  NS_LOG_DEBUG ("GetAttribute(vector)=" << info.name << " on path="
+                                                        << GetResolvedPath () << pathLeft);
                   foundMatch = true;
                   ObjectPtrContainerValue vector;
                   root->GetAttribute (info.name, vector);
@@ -575,14 +596,15 @@ Resolver::DoResolve (std::string path, Ptr<Object> root)
 
       if (!foundMatch)
         {
-          NS_LOG_DEBUG ("Requested item=" << item << " does not exist on path=" << GetResolvedPath ());
+          NS_LOG_DEBUG ("Requested item=" << item
+                                          << " does not exist on path=" << GetResolvedPath ());
           return;
         }
     }
 }
 
 void
-Resolver::DoArrayResolve (std::string path, const ObjectPtrContainerValue &container)
+Resolver::DoArrayResolve (std::string path, const ObjectPtrContainerValue& container)
 {
   NS_LOG_FUNCTION (this << path << &container);
   NS_ASSERT (path != "");
@@ -620,17 +642,17 @@ public:
   // Keep Set and SetFailSafe since their errors are triggered
   // by the underlying ObjecBase functions.
   /** \copydoc ns3::Config::Set() */
-  void Set (std::string path, const AttributeValue &value);
+  void Set (std::string path, const AttributeValue& value);
   /** \copydoc ns3::Config::SetFailSafe() */
-  bool SetFailSafe (std::string path, const AttributeValue &value);
+  bool SetFailSafe (std::string path, const AttributeValue& value);
   /** \copydoc ns3::Config::ConnectWithoutContextFailSafe() */
-  bool ConnectWithoutContextFailSafe (std::string path, const CallbackBase &cb);
+  bool ConnectWithoutContextFailSafe (std::string path, const CallbackBase& cb);
   /** \copydoc ns3::Config::ConnectFailSafe() */
-  bool ConnectFailSafe (std::string path, const CallbackBase &cb);
+  bool ConnectFailSafe (std::string path, const CallbackBase& cb);
   /** \copydoc ns3::Config::DisconnectWithoutContext() */
-  void DisconnectWithoutContext (std::string path, const CallbackBase &cb);
+  void DisconnectWithoutContext (std::string path, const CallbackBase& cb);
   /** \copydoc ns3::Config::Disconnect() */
-  void Disconnect (std::string path, const CallbackBase &cb);
+  void Disconnect (std::string path, const CallbackBase& cb);
   /** \copydoc ns3::Config::LookupMatches() */
   MatchContainer LookupMatches (std::string path);
 
@@ -652,10 +674,10 @@ private:
    *   up to the final slash.
    * \param [in,out] leaf The trailing part of the \pname{path}.
    */
-  void ParsePath (std::string path, std::string *root, std::string *leaf) const;
+  void ParsePath (std::string path, std::string* root, std::string* leaf) const;
 
   /** Container type to hold the root Config path tokens. */
-  typedef std::vector<Ptr<Object> > Roots;
+  typedef std::vector<Ptr<Object>> Roots;
 
   /** The list of Config path roots. */
   Roots m_roots;
@@ -663,7 +685,7 @@ private:
 };  // class ConfigImpl
 
 void
-ConfigImpl::ParsePath (std::string path, std::string *root, std::string *leaf) const
+ConfigImpl::ParsePath (std::string path, std::string* root, std::string* leaf) const
 {
   NS_LOG_FUNCTION (this << path << root << leaf);
 
@@ -675,7 +697,7 @@ ConfigImpl::ParsePath (std::string path, std::string *root, std::string *leaf) c
 }
 
 void
-ConfigImpl::Set (std::string path, const AttributeValue &value)
+ConfigImpl::Set (std::string path, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (this << path << &value);
 
@@ -684,8 +706,9 @@ ConfigImpl::Set (std::string path, const AttributeValue &value)
   MatchContainer container = LookupMatches (root);
   container.Set (leaf, value);
 }
+
 bool
-ConfigImpl::SetFailSafe (std::string path, const AttributeValue &value)
+ConfigImpl::SetFailSafe (std::string path, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (this << path << &value);
 
@@ -694,8 +717,9 @@ ConfigImpl::SetFailSafe (std::string path, const AttributeValue &value)
   MatchContainer container = LookupMatches (root);
   return container.SetFailSafe (leaf, value);
 }
+
 bool
-ConfigImpl::ConnectWithoutContextFailSafe (std::string path, const CallbackBase &cb)
+ConfigImpl::ConnectWithoutContextFailSafe (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << path << &cb);
   std::string root, leaf;
@@ -703,8 +727,9 @@ ConfigImpl::ConnectWithoutContextFailSafe (std::string path, const CallbackBase 
   MatchContainer container = LookupMatches (root);
   return container.ConnectWithoutContextFailSafe (leaf, cb);
 }
+
 void
-ConfigImpl::DisconnectWithoutContext (std::string path, const CallbackBase &cb)
+ConfigImpl::DisconnectWithoutContext (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << path << &cb);
   std::string root, leaf;
@@ -713,14 +738,15 @@ ConfigImpl::DisconnectWithoutContext (std::string path, const CallbackBase &cb)
   if (container.GetN () == 0)
     {
       std::size_t lastFwdSlash = root.rfind ("/");
-      NS_LOG_WARN ("Failed to disconnect " << leaf
-                                           << ", the Requested object name = " << root.substr (lastFwdSlash + 1)
-                                           << " does not exits on path " << root.substr (0, lastFwdSlash));
+      NS_LOG_WARN ("Failed to disconnect "
+                   << leaf << ", the Requested object name = " << root.substr (lastFwdSlash + 1)
+                   << " does not exits on path " << root.substr (0, lastFwdSlash));
     }
   container.DisconnectWithoutContext (leaf, cb);
 }
+
 bool
-ConfigImpl::ConnectFailSafe (std::string path, const CallbackBase &cb)
+ConfigImpl::ConnectFailSafe (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << path << &cb);
 
@@ -729,8 +755,9 @@ ConfigImpl::ConnectFailSafe (std::string path, const CallbackBase &cb)
   MatchContainer container = LookupMatches (root);
   return container.ConnectFailSafe (leaf, cb);
 }
+
 void
-ConfigImpl::Disconnect (std::string path, const CallbackBase &cb)
+ConfigImpl::Disconnect (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (this << path << &cb);
 
@@ -740,9 +767,9 @@ ConfigImpl::Disconnect (std::string path, const CallbackBase &cb)
   if (container.GetN () == 0)
     {
       std::size_t lastFwdSlash = root.rfind ("/");
-      NS_LOG_WARN ("Failed to disconnect " << leaf
-                                           << ", the Requested object name = " << root.substr (lastFwdSlash + 1)
-                                           << " does not exits on path " << root.substr (0, lastFwdSlash));
+      NS_LOG_WARN ("Failed to disconnect "
+                   << leaf << ", the Requested object name = " << root.substr (lastFwdSlash + 1)
+                   << " does not exits on path " << root.substr (0, lastFwdSlash));
     }
   container.Disconnect (leaf, cb);
 }
@@ -751,20 +778,26 @@ MatchContainer
 ConfigImpl::LookupMatches (std::string path)
 {
   NS_LOG_FUNCTION (this << path);
+
   class LookupMatchesResolver : public Resolver
   {
   public:
     LookupMatchesResolver (std::string path)
-      : Resolver (path)
-    {}
-    virtual void DoOne (Ptr<Object> object, std::string path)
+        : Resolver (path)
+    {
+    }
+
+    virtual void
+    DoOne (Ptr<Object> object, std::string path)
     {
       m_objects.push_back (object);
       m_contexts.push_back (path);
     }
-    std::vector<Ptr<Object> > m_objects;
+
+    std::vector<Ptr<Object>> m_objects;
     std::vector<std::string> m_contexts;
   } resolver = LookupMatchesResolver (path);
+
   for (Roots::const_iterator i = m_roots.begin (); i != m_roots.end (); i++)
     {
       resolver.Resolve (*i);
@@ -792,7 +825,7 @@ ConfigImpl::UnregisterRootNamespaceObject (Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (this << obj);
 
-  for (std::vector<Ptr<Object> >::iterator i = m_roots.begin (); i != m_roots.end (); i++)
+  for (std::vector<Ptr<Object>>::iterator i = m_roots.begin (); i != m_roots.end (); i++)
     {
       if (*i == obj)
         {
@@ -808,6 +841,7 @@ ConfigImpl::GetRootNamespaceObjectN (void) const
   NS_LOG_FUNCTION (this);
   return m_roots.size ();
 }
+
 Ptr<Object>
 ConfigImpl::GetRootNamespaceObject (std::size_t i) const
 {
@@ -815,8 +849,8 @@ ConfigImpl::GetRootNamespaceObject (std::size_t i) const
   return m_roots[i];
 }
 
-
-void Reset (void)
+void
+Reset (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
   // First, let's reset the initial value of every attribute
@@ -835,17 +869,23 @@ void Reset (void)
       (*i)->ResetInitialValue ();
     }
 }
-void Set (std::string path, const AttributeValue &value)
+
+void
+Set (std::string path, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (path << &value);
   ConfigImpl::Get ()->Set (path, value);
 }
-bool SetFailSafe (std::string path, const AttributeValue &value)
+
+bool
+SetFailSafe (std::string path, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (path << &value);
   return ConfigImpl::Get ()->SetFailSafe (path, value);
 }
-void SetDefault (std::string name, const AttributeValue &value)
+
+void
+SetDefault (std::string name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (name << &value);
   if (!SetDefaultFailSafe (name, value))
@@ -853,7 +893,9 @@ void SetDefault (std::string name, const AttributeValue &value)
       NS_FATAL_ERROR ("Could not set default value for " << name);
     }
 }
-bool SetDefaultFailSafe (std::string fullName, const AttributeValue &value)
+
+bool
+SetDefaultFailSafe (std::string fullName, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (fullName << &value);
   std::string::size_type pos = fullName.rfind ("::");
@@ -887,17 +929,23 @@ bool SetDefaultFailSafe (std::string fullName, const AttributeValue &value)
     }
   return false;
 }
-void SetGlobal (std::string name, const AttributeValue &value)
+
+void
+SetGlobal (std::string name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (name << &value);
   GlobalValue::Bind (name, value);
 }
-bool SetGlobalFailSafe (std::string name, const AttributeValue &value)
+
+bool
+SetGlobalFailSafe (std::string name, const AttributeValue& value)
 {
   NS_LOG_FUNCTION (name << &value);
   return GlobalValue::BindFailSafe (name, value);
 }
-void ConnectWithoutContext (std::string path, const CallbackBase &cb)
+
+void
+ConnectWithoutContext (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (path << &cb);
   if (!ConnectWithoutContextFailSafe (path, cb))
@@ -905,18 +953,23 @@ void ConnectWithoutContext (std::string path, const CallbackBase &cb)
       NS_FATAL_ERROR ("Could not connect callback to " << path);
     }
 }
-bool ConnectWithoutContextFailSafe (std::string path, const CallbackBase &cb)
+
+bool
+ConnectWithoutContextFailSafe (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (path << &cb);
   return ConfigImpl::Get ()->ConnectWithoutContextFailSafe (path, cb);
 }
-void DisconnectWithoutContext (std::string path, const CallbackBase &cb)
+
+void
+DisconnectWithoutContext (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (path << &cb);
   ConfigImpl::Get ()->DisconnectWithoutContext (path, cb);
 }
+
 void
-Connect (std::string path, const CallbackBase &cb)
+Connect (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (path << &cb);
   if (!ConnectFailSafe (path, cb))
@@ -924,48 +977,56 @@ Connect (std::string path, const CallbackBase &cb)
       NS_FATAL_ERROR ("Could not connect callback to " << path);
     }
 }
+
 bool
-ConnectFailSafe (std::string path, const CallbackBase &cb)
+ConnectFailSafe (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (path << &cb);
   return ConfigImpl::Get ()->ConnectFailSafe (path, cb);
 }
+
 void
-Disconnect (std::string path, const CallbackBase &cb)
+Disconnect (std::string path, const CallbackBase& cb)
 {
   NS_LOG_FUNCTION (path << &cb);
   ConfigImpl::Get ()->Disconnect (path, cb);
 }
-MatchContainer LookupMatches (std::string path)
+
+MatchContainer
+LookupMatches (std::string path)
 {
   NS_LOG_FUNCTION (path);
   return ConfigImpl::Get ()->LookupMatches (path);
 }
 
-void RegisterRootNamespaceObject (Ptr<Object> obj)
+void
+RegisterRootNamespaceObject (Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (obj);
   ConfigImpl::Get ()->RegisterRootNamespaceObject (obj);
 }
 
-void UnregisterRootNamespaceObject (Ptr<Object> obj)
+void
+UnregisterRootNamespaceObject (Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (obj);
   ConfigImpl::Get ()->UnregisterRootNamespaceObject (obj);
 }
 
-std::size_t GetRootNamespaceObjectN (void)
+std::size_t
+GetRootNamespaceObjectN (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
   return ConfigImpl::Get ()->GetRootNamespaceObjectN ();
 }
 
-Ptr<Object> GetRootNamespaceObject (uint32_t i)
+Ptr<Object>
+GetRootNamespaceObject (uint32_t i)
 {
   NS_LOG_FUNCTION (i);
   return ConfigImpl::Get ()->GetRootNamespaceObject (i);
 }
 
-} // namespace Config
+}  // namespace Config
 
-} // namespace ns3
+}  // namespace ns3

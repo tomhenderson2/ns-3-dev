@@ -19,18 +19,18 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
-#include "ns3/spectrum-module.h"
-#include "ns3/config-store.h"
-#include <ns3/buildings-helper.h>
-#include "ns3/point-to-point-epc-helper.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/config-store.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/log.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-epc-helper.h"
+#include "ns3/point-to-point-module.h"
+#include "ns3/spectrum-module.h"
+#include <ns3/buildings-helper.h>
 
 using namespace ns3;
 
@@ -52,12 +52,13 @@ PrintGnuplottableUeListToFile (std::string filename)
       int nDevs = node->GetNDevices ();
       for (int j = 0; j < nDevs; j++)
         {
-          Ptr<LteUeNetDevice> uedev = node->GetDevice (j)->GetObject <LteUeNetDevice> ();
+          Ptr<LteUeNetDevice> uedev = node->GetDevice (j)->GetObject<LteUeNetDevice> ();
           if (uedev)
             {
               Vector pos = node->GetObject<MobilityModel> ()->GetPosition ();
-              outFile << "set label \"" << uedev->GetImsi ()
-                      << "\" at " << pos.x << "," << pos.y << " left font \"Helvetica,4\" textcolor rgb \"grey\" front point pt 1 ps 0.3 lc rgb \"grey\" offset 0,0"
+              outFile << "set label \"" << uedev->GetImsi () << "\" at " << pos.x << "," << pos.y
+                      << " left font \"Helvetica,4\" textcolor rgb \"grey\" front point pt 1 ps "
+                         "0.3 lc rgb \"grey\" offset 0,0"
                       << std::endl;
             }
         }
@@ -80,27 +81,28 @@ PrintGnuplottableEnbListToFile (std::string filename)
       int nDevs = node->GetNDevices ();
       for (int j = 0; j < nDevs; j++)
         {
-          Ptr<LteEnbNetDevice> enbdev = node->GetDevice (j)->GetObject <LteEnbNetDevice> ();
+          Ptr<LteEnbNetDevice> enbdev = node->GetDevice (j)->GetObject<LteEnbNetDevice> ();
           if (enbdev)
             {
               Vector pos = node->GetObject<MobilityModel> ()->GetPosition ();
-              outFile << "set label \"" << enbdev->GetCellId ()
-                      << "\" at " << pos.x << "," << pos.y
-                      << " left font \"Helvetica,4\" textcolor rgb \"white\" front  point pt 2 ps 0.3 lc rgb \"white\" offset 0,0"
+              outFile << "set label \"" << enbdev->GetCellId () << "\" at " << pos.x << "," << pos.y
+                      << " left font \"Helvetica,4\" textcolor rgb \"white\" front  point pt 2 ps "
+                         "0.3 lc rgb \"white\" offset 0,0"
                       << std::endl;
             }
         }
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled", BooleanValue (true));
   Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled", BooleanValue (true));
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (true));
   Config::SetDefault ("ns3::LteHelper::UsePdschForCqiGeneration", BooleanValue (true));
 
-  //Uplink Power Control
+  // Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (true));
   Config::SetDefault ("ns3::LteUePowerControl::ClosedLoop", BooleanValue (true));
   Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (false));
@@ -119,10 +121,15 @@ int main (int argc, char *argv[])
   CommandLine cmd (__FILE__);
   cmd.AddValue ("numberOfUes", "Number of UEs", numberOfRandomUes);
   cmd.AddValue ("simTime", "Total duration of the simulation (in seconds)", simTime);
-  cmd.AddValue ("generateSpectrumTrace", "if true, will generate a Spectrum Analyzer trace", generateSpectrumTrace);
-  cmd.AddValue ("generateRem", "if true, will generate a REM and then abort the simulation", generateRem);
-  cmd.AddValue ("remRbId", "Resource block Id, for which REM will be generated,"
-                "default value is -1, what means REM will be averaged from all RBs", remRbId);
+  cmd.AddValue ("generateSpectrumTrace",
+                "if true, will generate a Spectrum Analyzer trace",
+                generateSpectrumTrace);
+  cmd.AddValue (
+      "generateRem", "if true, will generate a REM and then abort the simulation", generateRem);
+  cmd.AddValue ("remRbId",
+                "Resource block Id, for which REM will be generated,"
+                "default value is -1, what means REM will be averaged from all RBs",
+                remRbId);
   cmd.AddValue ("runId", "runId", runId);
   cmd.Parse (argc, argv);
 
@@ -132,7 +139,7 @@ int main (int argc, char *argv[])
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
-  lteHelper->SetHandoverAlgorithmType ("ns3::NoOpHandoverAlgorithm"); // disable automatic handover
+  lteHelper->SetHandoverAlgorithmType ("ns3::NoOpHandoverAlgorithm");  // disable automatic handover
 
   Ptr<Node> pgw = epcHelper->GetPgwNode ();
 
@@ -156,7 +163,8 @@ int main (int argc, char *argv[])
 
   // Routing of the Internet Host (towards the LTE network)
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   // interface 0 is localhost, 1 is the p2p device
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
@@ -184,15 +192,16 @@ int main (int argc, char *argv[])
 
   // Install Mobility Model
   Ptr<ListPositionAllocator> enbPositionAlloc = CreateObject<ListPositionAllocator> ();
-  enbPositionAlloc->Add (Vector (0.0, 0.0, 0.0));                       // eNB1
-  enbPositionAlloc->Add (Vector (distance,  0.0, 0.0));                 // eNB2
-  enbPositionAlloc->Add (Vector (distance * 0.5, distance * 0.866, 0.0));   // eNB3
+  enbPositionAlloc->Add (Vector (0.0, 0.0, 0.0));  // eNB1
+  enbPositionAlloc->Add (Vector (distance, 0.0, 0.0));  // eNB2
+  enbPositionAlloc->Add (Vector (distance * 0.5, distance * 0.866, 0.0));  // eNB3
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.SetPositionAllocator (enbPositionAlloc);
   mobility.Install (enbNodes);
 
-  Ptr<RandomBoxPositionAllocator> randomUePositionAlloc = CreateObject<RandomBoxPositionAllocator> ();
+  Ptr<RandomBoxPositionAllocator> randomUePositionAlloc
+      = CreateObject<RandomBoxPositionAllocator> ();
   Ptr<UniformRandomVariable> xVal = CreateObject<UniformRandomVariable> ();
   xVal->SetAttribute ("Min", DoubleValue (macroUeBox.xMin));
   xVal->SetAttribute ("Max", DoubleValue (macroUeBox.xMax));
@@ -212,7 +221,7 @@ int main (int argc, char *argv[])
   NetDeviceContainer enbDevs;
   NetDeviceContainer randomUeDevs;
   lteHelper->SetSchedulerType ("ns3::PfFfMacScheduler");
-  lteHelper->SetSchedulerAttribute ("HarqEnabled",  BooleanValue (true));
+  lteHelper->SetSchedulerAttribute ("HarqEnabled", BooleanValue (true));
 
   lteHelper->SetEnbDeviceAttribute ("DlBandwidth", UintegerValue (bandwidth));
   lteHelper->SetEnbDeviceAttribute ("UlBandwidth", UintegerValue (bandwidth));
@@ -230,7 +239,7 @@ int main (int argc, char *argv[])
   lteHelper->SetFfrAlgorithmAttribute ("CenterAreaTpc", UintegerValue (0));
   lteHelper->SetFfrAlgorithmAttribute ("EdgeAreaTpc", UintegerValue (3));
 
-  //ns3::LteFfrDistributedAlgorithm works with Absolute Mode Uplink Power Control
+  // ns3::LteFfrDistributedAlgorithm works with Absolute Mode Uplink Power Control
   Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (false));
 
   enbDevs = lteHelper->InstallEnbDevice (enbNodes);
@@ -238,7 +247,6 @@ int main (int argc, char *argv[])
 
   // Add X2 interface
   lteHelper->AddX2Interface (enbNodes);
-
 
   NodeContainer ueNodes;
   ueNodes.Add (randomUeNodes);
@@ -268,7 +276,8 @@ int main (int argc, char *argv[])
     {
       Ptr<Node> ue = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
 
       for (uint32_t b = 0; b < 1; ++b)
@@ -286,7 +295,6 @@ int main (int argc, char *argv[])
           PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
                                                InetSocketAddress (Ipv4Address::GetAny (), dlPort));
           serverApps.Add (dlPacketSinkHelper.Install (ue));
-
 
           UdpClientHelper ulClientHelper (remoteHostAddr, ulPort);
           ulClientHelper.SetAttribute ("MaxPackets", UintegerValue (1000000));
@@ -314,7 +322,7 @@ int main (int argc, char *argv[])
         }
     }
 
-  //Spectrum analyzer
+  // Spectrum analyzer
   NodeContainer spectrumAnalyzerNodes;
   spectrumAnalyzerNodes.Create (1);
   SpectrumAnalyzerHelper spectrumAnalyzerHelper;
@@ -322,24 +330,29 @@ int main (int argc, char *argv[])
   if (generateSpectrumTrace)
     {
       Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-      //position of Spectrum Analyzer
-      positionAlloc->Add (Vector (0.0, 0.0, 0.0));                              // eNB1
-//      positionAlloc->Add (Vector (distance,  0.0, 0.0));                        // eNB2
-//      positionAlloc->Add (Vector (distance*0.5, distance*0.866, 0.0));          // eNB3
+      // position of Spectrum Analyzer
+      positionAlloc->Add (Vector (0.0, 0.0, 0.0));  // eNB1
+      //      positionAlloc->Add (Vector (distance,  0.0, 0.0));                        // eNB2
+      //      positionAlloc->Add (Vector (distance*0.5, distance*0.866, 0.0));          // eNB3
 
       MobilityHelper mobility;
       mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
       mobility.SetPositionAllocator (positionAlloc);
       mobility.Install (spectrumAnalyzerNodes);
 
-      Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+      Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                                 ->GetObject<LteEnbNetDevice> ()
+                                                 ->GetPhy ()
+                                                 ->GetDownlinkSpectrumPhy ()
+                                                 ->GetObject<LteSpectrumPhy> ();
       Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
 
       spectrumAnalyzerHelper.SetChannel (dlChannel);
       Ptr<SpectrumModel> sm = LteSpectrumValueHelper::GetSpectrumModel (100, bandwidth);
       spectrumAnalyzerHelper.SetRxSpectrumModel (sm);
       spectrumAnalyzerHelper.SetPhyAttribute ("Resolution", TimeValue (MicroSeconds (10)));
-      spectrumAnalyzerHelper.SetPhyAttribute ("NoisePowerSpectralDensity", DoubleValue (1e-15));     // -120 dBm/Hz
+      spectrumAnalyzerHelper.SetPhyAttribute ("NoisePowerSpectralDensity",
+                                              DoubleValue (1e-15));  // -120 dBm/Hz
       spectrumAnalyzerHelper.EnableAsciiAll ("spectrum-analyzer-output");
       spectrumAnalyzerHelper.Install (spectrumAnalyzerNodes);
     }
@@ -351,7 +364,11 @@ int main (int argc, char *argv[])
       PrintGnuplottableUeListToFile ("ues.txt");
 
       remHelper = CreateObject<RadioEnvironmentMapHelper> ();
-      Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+      Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                                 ->GetObject<LteEnbNetDevice> ()
+                                                 ->GetPhy ()
+                                                 ->GetDownlinkSpectrumPhy ()
+                                                 ->GetObject<LteSpectrumPhy> ();
       Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
       uint32_t dlChannelId = dlChannel->GetId ();
       NS_LOG_INFO ("DL ChannelId: " << dlChannelId);

@@ -15,13 +15,13 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/netanim-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/netanim-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-layout-module.h"
+#include "ns3/point-to-point-module.h"
 
 // Network topology (default)
 //
@@ -34,15 +34,13 @@
 //        n8 n7 n6              .
 //
 
-
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("Star");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   //
   // Set up some default values for the simulation.
   //

@@ -18,11 +18,11 @@
  * Author: Peter D. Barnes, Jr. <pdbarnes@llnl.gov>
  */
 
+#include "ns3/hash.h"
+#include "ns3/test.h"
+
 #include <iomanip>
 #include <string>
-
-#include "ns3/test.h"
-#include "ns3/hash.h"
 
 /**
  * \file
@@ -38,10 +38,11 @@
  * \defgroup hash-tests Hash test suite
  */
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace tests {
-
+namespace tests
+{
 
 /**
  * \ingroup hash-tests
@@ -65,15 +66,15 @@ protected:
    * \param [in] hashName the name of the hash
    * \param [in] hash the hash value
    */
-  void Check ( const std::string hashName, const uint32_t hash);
+  void Check (const std::string hashName, const uint32_t hash);
   /**
    * Check function
    * \param [in] hashName the name of the hash
    * \param [in] hash the hash value
    */
-  void Check ( const std::string hashName, const uint64_t hash);
+  void Check (const std::string hashName, const uint64_t hash);
 
-  std::string key;           //!< The reference value to hash.
+  std::string key;  //!< The reference value to hash.
   uint32_t hash32Reference;  //!< The 32-bit hash of the reference.
   uint64_t hash64Reference;  //!< The 64-bit hash of the reference.
 
@@ -84,33 +85,35 @@ private:
    * \param [in] bits the number of bits
    * \param [in] hash the hash value
    */
-  void Check ( const std::string hashName, const int bits, const uint64_t hash);
+  void Check (const std::string hashName, const int bits, const uint64_t hash);
   virtual void DoRun (void);
 
 };  // class HashTestCase
 
 HashTestCase::HashTestCase (const std::string name)
-  : TestCase (name),
-    key ("The quick brown fox jumped over the lazy dogs.")
-{}
+    : TestCase (name),
+      key ("The quick brown fox jumped over the lazy dogs.")
+{
+}
 
 HashTestCase::~HashTestCase ()
-{}
+{
+}
 
 void
-HashTestCase::Check ( const std::string hashName, const uint32_t hash)
+HashTestCase::Check (const std::string hashName, const uint32_t hash)
 {
   Check (hashName, 32, hash);
 }
 
 void
-HashTestCase::Check ( const std::string hashName, const uint64_t hash)
+HashTestCase::Check (const std::string hashName, const uint64_t hash)
 {
   Check (hashName, 64, hash);
 }
 
 void
-HashTestCase::Check ( std::string hashName, int bits, uint64_t hash)
+HashTestCase::Check (std::string hashName, int bits, uint64_t hash)
 {
   int w;
   std::string type;
@@ -129,23 +132,19 @@ HashTestCase::Check ( std::string hashName, int bits, uint64_t hash)
       hashRef = hash64Reference;
     }
 
-  std::cout << GetName () << "checking "
-            << hashName << " "
-            << bits     << "-bit result...";
-  NS_TEST_EXPECT_MSG_EQ (hash, hashRef,
-                         hashName << " " << type
-                                  << " produced "  << std::hex << std::setw (w) << hash
-                                  << ", expected " << std::hex << std::setw (w) << hashRef
-                                  << std::dec
-                         );
-  std::cout << std::hex << std::setw (w) << hash << ", ok"
-            << std::dec << std::endl;
+  std::cout << GetName () << "checking " << hashName << " " << bits << "-bit result...";
+  NS_TEST_EXPECT_MSG_EQ (hash,
+                         hashRef,
+                         hashName << " " << type << " produced " << std::hex << std::setw (w)
+                                  << hash << ", expected " << std::hex << std::setw (w) << hashRef
+                                  << std::dec);
+  std::cout << std::hex << std::setw (w) << hash << ", ok" << std::dec << std::endl;
 }
 
 void
 HashTestCase::DoRun (void)
-{}
-
+{
+}
 
 /**
  * \ingroup hash-tests
@@ -164,23 +163,24 @@ private:
 };
 
 DefaultHashTestCase::DefaultHashTestCase ()
-  : HashTestCase ("DefaultHash: ")
-{}
+    : HashTestCase ("DefaultHash: ")
+{
+}
 
 DefaultHashTestCase::~DefaultHashTestCase ()
-{}
+{
+}
 
 void
 DefaultHashTestCase::DoRun (void)
 {
-  std::cout << GetName () << "checking with key: \""
-            << key << "\"" << std::endl;
+  std::cout << GetName () << "checking with key: \"" << key << "\"" << std::endl;
 
   hash32Reference = 0x463d70e2;  // murmur3(key)
-  Check ( "default", Hash32 (key));
+  Check ("default", Hash32 (key));
 
   hash64Reference = 0xa750412079d53e04ULL;
-  Check ( "default", Hash64 (key));
+  Check ("default", Hash64 (key));
 }
 
 /**
@@ -200,23 +200,24 @@ private:
 };
 
 Fnv1aTestCase::Fnv1aTestCase ()
-  : HashTestCase ("Fnv1a: ")
-{}
+    : HashTestCase ("Fnv1a: ")
+{
+}
 
 Fnv1aTestCase::~Fnv1aTestCase ()
-{}
+{
+}
 
 void
 Fnv1aTestCase::DoRun (void)
 {
-  Hasher hasher = Hasher ( Create<Hash::Function::Fnv1a> () );
+  Hasher hasher = Hasher (Create<Hash::Function::Fnv1a> ());
   hash32Reference = 0xa3fc0d6d;  // Fnv1a(key)
   Check ("FNV1a", hasher.clear ().GetHash32 (key));
 
   hash64Reference = 0x88f6cdbe0a31098dULL;
-  Check ( "FNV1a", hasher.clear ().GetHash64 (key));
+  Check ("FNV1a", hasher.clear ().GetHash64 (key));
 }
-
 
 /**
  * \ingroup hash-tests
@@ -235,23 +236,24 @@ private:
 };
 
 Murmur3TestCase::Murmur3TestCase ()
-  : HashTestCase ("Murmur3: ")
-{}
+    : HashTestCase ("Murmur3: ")
+{
+}
 
 Murmur3TestCase::~Murmur3TestCase ()
-{}
+{
+}
 
 void
 Murmur3TestCase::DoRun (void)
 {
-  Hasher hasher = Hasher ( Create<Hash::Function::Murmur3> () );
+  Hasher hasher = Hasher (Create<Hash::Function::Murmur3> ());
   hash32Reference = 0x463d70e2;  // Murmur3(key)
-  Check ( "murmur3", hasher.clear ().GetHash32 (key));
+  Check ("murmur3", hasher.clear ().GetHash32 (key));
 
   hash64Reference = 0xa750412079d53e04ULL;
-  Check ( "murmur3", hasher.clear ().GetHash64 (key));
+  Check ("murmur3", hasher.clear ().GetHash64 (key));
 }
-
 
 /**
  * \ingroup hash-tests
@@ -267,12 +269,12 @@ Murmur3TestCase::DoRun (void)
  * \returns The checksum of the buffer contents.
  */
 uint16_t
-gnu_sum (const char * buffer, const std::size_t size)
+gnu_sum (const char* buffer, const std::size_t size)
 {
-  const char * p = buffer;
-  const char * const pend = p + size;
+  const char* p = buffer;
+  const char* const pend = p + size;
 
-  uint16_t checksum = 0;     /* The checksum mod 2^16. */
+  uint16_t checksum = 0; /* The checksum mod 2^16. */
 
   while (p != pend)
     {
@@ -288,10 +290,10 @@ gnu_sum (const char * buffer, const std::size_t size)
  * \copydetails gnu_sum()
  */
 uint32_t
-gnu_sum32 (const char * buffer, const std::size_t size)
+gnu_sum32 (const char* buffer, const std::size_t size)
 {
   uint32_t h = gnu_sum (buffer, size);
-  return (uint32_t)( (h << 16) + h);
+  return (uint32_t)((h << 16) + h);
 }
 
 /**
@@ -300,10 +302,10 @@ gnu_sum32 (const char * buffer, const std::size_t size)
  * \copydetails gnu_sum()
  */
 uint64_t
-gnu_sum64 (const char * buffer, const std::size_t size)
+gnu_sum64 (const char* buffer, const std::size_t size)
 {
   uint64_t h = gnu_sum32 (buffer, size);
-  return (uint64_t)( (h << 32) + h);
+  return (uint64_t)((h << 32) + h);
 }
 
 /**
@@ -323,18 +325,20 @@ private:
 };
 
 Hash32FunctionPtrTestCase::Hash32FunctionPtrTestCase ()
-  : HashTestCase ("Hash32FunctionPtr: ")
-{}
+    : HashTestCase ("Hash32FunctionPtr: ")
+{
+}
 
 Hash32FunctionPtrTestCase::~Hash32FunctionPtrTestCase ()
-{}
+{
+}
 
 void
 Hash32FunctionPtrTestCase::DoRun (void)
 {
-  Hasher hasher = Hasher ( Create<Hash::Function::Hash32> (&gnu_sum32) );
+  Hasher hasher = Hasher (Create<Hash::Function::Hash32> (&gnu_sum32));
   hash32Reference = 0x41264126;  // Hash32FunctionPtr(key)
-  Check ( "gnu_sum32", hasher.clear ().GetHash32 (key));
+  Check ("gnu_sum32", hasher.clear ().GetHash32 (key));
 }
 
 /**
@@ -354,18 +358,20 @@ private:
 };
 
 Hash64FunctionPtrTestCase::Hash64FunctionPtrTestCase ()
-  : HashTestCase ("Hash64FunctionPtr: ")
-{}
+    : HashTestCase ("Hash64FunctionPtr: ")
+{
+}
 
 Hash64FunctionPtrTestCase::~Hash64FunctionPtrTestCase ()
-{}
+{
+}
 
 void
 Hash64FunctionPtrTestCase::DoRun (void)
 {
-  Hasher hasher = Hasher ( Create<Hash::Function::Hash64> (&gnu_sum64) );
+  Hasher hasher = Hasher (Create<Hash::Function::Hash64> (&gnu_sum64));
   hash64Reference = 0x4126412641264126ULL;  // Hash64FunctionPtr(key)
-  Check ( "gnu_sum64", hasher.clear ().GetHash64 (key));
+  Check ("gnu_sum64", hasher.clear ().GetHash64 (key));
 }
 
 /**
@@ -390,26 +396,28 @@ private:
   void DoHash (const std::string name, Hasher hasher);
   std::string key1;  //!< test string
   std::string key2;  //!< test string
-  std::string key12; //!< test string
+  std::string key12;  //!< test string
 };
 
 IncrementalTestCase::IncrementalTestCase ()
-  : HashTestCase ("Incremental: ")
-{}
+    : HashTestCase ("Incremental: ")
+{
+}
 
 IncrementalTestCase::~IncrementalTestCase ()
-{}
+{
+}
 
 void
 IncrementalTestCase::DoHash (const std::string name, Hasher hasher)
 {
   hash32Reference = hasher.clear ().GetHash32 (key12);
   hasher.clear ().GetHash32 (key1);
-  Check ( name, hasher.GetHash32 (key2));
+  Check (name, hasher.GetHash32 (key2));
 
   hash64Reference = hasher.clear ().GetHash64 (key12);
   hasher.clear ().GetHash64 (key1);
-  Check ( name, hasher.GetHash64 (key2));
+  Check (name, hasher.GetHash64 (key2));
 }
 
 void
@@ -417,19 +425,18 @@ IncrementalTestCase::DoRun (void)
 {
   key1 = "The quick brown ";
   key2 = "Incremental.";
-  key12  = key1 + key2;
+  key12 = key1 + key2;
 
   std::cout << GetName () << "checking with key: "
-            << "\"" << key1  << "\"[" << key1.size ()  << "] + "
-            << "\"" << key2  << "\"[" << key2.size ()  << "]" << std::endl;
+            << "\"" << key1 << "\"[" << key1.size () << "] + "
+            << "\"" << key2 << "\"[" << key2.size () << "]" << std::endl;
   std::cout << GetName () << "equivalent to:     "
             << "\"" << key12 << "\"[" << key12.size () << "]" << std::endl;
 
-  DoHash ( "default", Hasher ( ) );
-  DoHash ( "murmur3", Hasher ( Create<Hash::Function::Murmur3> () ) );
-  DoHash ( "FNV1a",   Hasher ( Create<Hash::Function::Fnv1a> () ) );
+  DoHash ("default", Hasher ());
+  DoHash ("murmur3", Hasher (Create<Hash::Function::Murmur3> ()));
+  DoHash ("FNV1a", Hasher (Create<Hash::Function::Fnv1a> ()));
 }
-
 
 /**
  * \ingroup hash-tests
@@ -443,7 +450,7 @@ public:
 };
 
 HashTestSuite::HashTestSuite ()
-  : TestSuite ("hash")
+    : TestSuite ("hash")
 {
   AddTestCase (new DefaultHashTestCase);
   AddTestCase (new Murmur3TestCase);
@@ -459,7 +466,6 @@ HashTestSuite::HashTestSuite ()
  */
 static HashTestSuite g_hashTestSuite;
 
-
-}    // namespace tests
+}  // namespace tests
 
 }  // namespace ns3

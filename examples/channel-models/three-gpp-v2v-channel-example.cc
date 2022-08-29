@@ -18,42 +18,45 @@
  */
 
 /**
-* This is an example on how to configure the channel model classes to simulate
-* a vehicular environment.
-* The channel condition is determined using the model specified in [1], Table 6.2-1.
-* The pathloss is determined using the model specified in [1], Table 6.2.1-1.
-* The model for the fast fading is the one described in 3GPP TR 38.901 v15.0.0,
-* the model parameters are those specified in [1], Table 6.2.3-1.
-*
-* This example generates the output file 'example-output.txt'. Each row of the
-* file is organized as follows:
-* Time[s] TxPosX[m] TxPosY[m] RxPosX[m] RxPosY[m] ChannelState SNR[dB] Pathloss[dB]
-* We also provide a bash script which reads the output file and generates two
-* figures:
-* (i) map.gif, a GIF representing the simulation scenario and vehicle mobility;
-* (ii) snr.png, which represents the behavior of the SNR.
-*
-* [1] 3GPP TR 37.885, v15.3.0
-*/
+ * This is an example on how to configure the channel model classes to simulate
+ * a vehicular environment.
+ * The channel condition is determined using the model specified in [1], Table 6.2-1.
+ * The pathloss is determined using the model specified in [1], Table 6.2.1-1.
+ * The model for the fast fading is the one described in 3GPP TR 38.901 v15.0.0,
+ * the model parameters are those specified in [1], Table 6.2.3-1.
+ *
+ * This example generates the output file 'example-output.txt'. Each row of the
+ * file is organized as follows:
+ * Time[s] TxPosX[m] TxPosY[m] RxPosX[m] RxPosY[m] ChannelState SNR[dB] Pathloss[dB]
+ * We also provide a bash script which reads the output file and generates two
+ * figures:
+ * (i) map.gif, a GIF representing the simulation scenario and vehicle mobility;
+ * (ii) snr.png, which represents the behavior of the SNR.
+ *
+ * [1] 3GPP TR 37.885, v15.3.0
+ */
 
 #include "ns3/buildings-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/core-module.h"
+#include "ns3/mobility-module.h"
 #include "ns3/network-module.h"
-#include <fstream>
-#include "ns3/uniform-planar-array.h"
+#include "ns3/spectrum-signal-parameters.h"
+#include "ns3/three-gpp-channel-model.h"
 #include "ns3/three-gpp-spectrum-propagation-loss-model.h"
 #include "ns3/three-gpp-v2v-propagation-loss-model.h"
-#include "ns3/three-gpp-channel-model.h"
-#include "ns3/spectrum-signal-parameters.h"
+#include "ns3/uniform-planar-array.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("ThreeGppV2vChannelExample");
 
-static Ptr<ThreeGppPropagationLossModel> m_propagationLossModel; //!< the PropagationLossModel object
-static Ptr<ThreeGppSpectrumPropagationLossModel> m_spectrumLossModel; //!< the SpectrumPropagationLossModel object
-static Ptr<ChannelConditionModel> m_condModel; //!< the ChannelConditionModel object
+static Ptr<ThreeGppPropagationLossModel>
+    m_propagationLossModel;  //!< the PropagationLossModel object
+static Ptr<ThreeGppSpectrumPropagationLossModel>
+    m_spectrumLossModel;  //!< the SpectrumPropagationLossModel object
+static Ptr<ChannelConditionModel> m_condModel;  //!< the ChannelConditionModel object
 
 /*
  * \brief A structure that holds the parameters for the ComputeSnr
@@ -62,12 +65,12 @@ static Ptr<ChannelConditionModel> m_condModel; //!< the ChannelConditionModel ob
  */
 struct ComputeSnrParams
 {
-  Ptr<MobilityModel> txMob; //!< the tx mobility model
-  Ptr<MobilityModel> rxMob; //!< the rx mobility model
-  Ptr<SpectrumSignalParameters> txParams; //!< the params of the tx signal
-  double noiseFigure; //!< the noise figure in dB
-  Ptr<PhasedArrayModel> txAntenna; //!< the tx antenna array
-  Ptr<PhasedArrayModel> rxAntenna; //!< the rx antenna array
+  Ptr<MobilityModel> txMob;  //!< the tx mobility model
+  Ptr<MobilityModel> rxMob;  //!< the rx mobility model
+  Ptr<SpectrumSignalParameters> txParams;  //!< the params of the tx signal
+  double noiseFigure;  //!< the noise figure in dB
+  Ptr<PhasedArrayModel> txAntenna;  //!< the tx antenna array
+  Ptr<PhasedArrayModel> rxAntenna;  //!< the rx antenna array
 };
 
 /**
@@ -77,7 +80,9 @@ struct ComputeSnrParams
  * \param otherDevice the device towards which point the beam
  */
 static void
-DoBeamforming (Ptr<NetDevice> thisDevice, Ptr<PhasedArrayModel> thisAntenna, Ptr<NetDevice> otherDevice)
+DoBeamforming (Ptr<NetDevice> thisDevice,
+               Ptr<PhasedArrayModel> thisAntenna,
+               Ptr<NetDevice> otherDevice)
 {
   PhasedArrayModel::ComplexVector antennaWeights;
 
@@ -86,7 +91,7 @@ DoBeamforming (Ptr<NetDevice> thisDevice, Ptr<PhasedArrayModel> thisAntenna, Ptr
   Vector bPos = otherDevice->GetNode ()->GetObject<MobilityModel> ()->GetPosition ();
 
   // compute the azimuth and the elevation angles
-  Angles completeAngle (bPos,aPos);
+  Angles completeAngle (bPos, aPos);
 
   PhasedArrayModel::ComplexVector bf = thisAntenna->GetBeamformingVector (completeAngle);
   thisAntenna->SetBeamformingVector (bf);
@@ -94,7 +99,8 @@ DoBeamforming (Ptr<NetDevice> thisDevice, Ptr<PhasedArrayModel> thisAntenna, Ptr
 
 /**
  * Compute the average SNR
- * \param params A structure that holds a bunch of parameters needed by ComputSnr function to calculate the average SNR
+ * \param params A structure that holds a bunch of parameters needed by ComputSnr function to
+ * calculate the average SNR
  */
 static void
 ComputeSnr (const ComputeSnrParams& params)
@@ -109,16 +115,17 @@ ComputeSnr (const ComputeSnrParams& params)
   *(params.txParams->psd) *= propagationGainLinear;
 
   // apply the fast fading and the beamforming gain
-  Ptr<SpectrumValue> rxPsd = m_spectrumLossModel->CalcRxPowerSpectralDensity (params.txParams, params.txMob, params.rxMob, params.txAntenna, params.rxAntenna);
+  Ptr<SpectrumValue> rxPsd = m_spectrumLossModel->CalcRxPowerSpectralDensity (
+      params.txParams, params.txMob, params.rxMob, params.txAntenna, params.rxAntenna);
   NS_LOG_DEBUG ("Average rx power " << 10 * log10 (Sum (*rxPsd) * 180e3) << " dB");
 
   // create the noise psd
   // taken from lte-spectrum-value-helper
-  const double kT_dBm_Hz = -174.0; // dBm/Hz
+  const double kT_dBm_Hz = -174.0;  // dBm/Hz
   double kT_W_Hz = std::pow (10.0, (kT_dBm_Hz - 30) / 10.0);
   double noiseFigureLinear = std::pow (10.0, params.noiseFigure / 10.0);
-  double noisePowerSpectralDensity =  kT_W_Hz * noiseFigureLinear;
-  Ptr<SpectrumValue> noisePsd = Create <SpectrumValue> (params.txParams->psd->GetSpectrumModel ());
+  double noisePowerSpectralDensity = kT_W_Hz * noiseFigureLinear;
+  Ptr<SpectrumValue> noisePsd = Create<SpectrumValue> (params.txParams->psd->GetSpectrumModel ());
   (*noisePsd) = noisePowerSpectralDensity;
 
   // compute the SNR
@@ -127,14 +134,12 @@ ComputeSnr (const ComputeSnrParams& params)
   // print the SNR and pathloss values in the snr-trace.txt file
   std::ofstream f;
   f.open ("example-output.txt", std::ios::out | std::ios::app);
-  f << Simulator::Now ().GetSeconds () << " " // time [s]
-    << params.txMob->GetPosition ().x << " "
-    << params.txMob->GetPosition ().y << " "
-    << params.rxMob->GetPosition ().x << " "
-    << params.rxMob->GetPosition ().y << " "
-    << cond->GetLosCondition () << " " // channel state
-    << 10 * log10 (Sum (*rxPsd) / Sum (*noisePsd)) << " " // SNR [dB]
-    << -propagationGainDb << std::endl; // pathloss [dB]
+  f << Simulator::Now ().GetSeconds () << " "  // time [s]
+    << params.txMob->GetPosition ().x << " " << params.txMob->GetPosition ().y << " "
+    << params.rxMob->GetPosition ().x << " " << params.rxMob->GetPosition ().y << " "
+    << cond->GetLosCondition () << " "  // channel state
+    << 10 * log10 (Sum (*rxPsd) / Sum (*noisePsd)) << " "  // SNR [dB]
+    << -propagationGainDb << std::endl;  // pathloss [dB]
   f.close ();
 }
 
@@ -158,25 +163,23 @@ PrintGnuplottableBuildingListToFile (std::string filename)
     {
       ++index;
       Box box = (*it)->GetBoundaries ();
-      outFile << "set object " << index
-              << " rect from " << box.xMin  << "," << box.yMin
-              << " to "   << box.xMax  << "," << box.yMax
-              << std::endl;
+      outFile << "set object " << index << " rect from " << box.xMin << "," << box.yMin << " to "
+              << box.xMax << "," << box.yMax << std::endl;
     }
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-  double frequency = 28.0e9; // operating frequency in Hz
-  double txPow_dbm = 30.0; // tx power in dBm
-  double noiseFigure = 9.0; // noise figure in dB
-  Time simTime = Seconds (40); // simulation time
-  Time timeRes = MilliSeconds (10); // time resolution
-  std::string scenario = "V2V-Urban"; // 3GPP propagation scenario, V2V-Urban or V2V-Highway
-  double vScatt = 0; // maximum speed of the vehicles in the scenario [m/s]
-  double subCarrierSpacing = 60e3; // subcarrier spacing in kHz
-  uint32_t numRb = 275; // number of resource blocks
+  double frequency = 28.0e9;  // operating frequency in Hz
+  double txPow_dbm = 30.0;  // tx power in dBm
+  double noiseFigure = 9.0;  // noise figure in dB
+  Time simTime = Seconds (40);  // simulation time
+  Time timeRes = MilliSeconds (10);  // time resolution
+  std::string scenario = "V2V-Urban";  // 3GPP propagation scenario, V2V-Urban or V2V-Highway
+  double vScatt = 0;  // maximum speed of the vehicles in the scenario [m/s]
+  double subCarrierSpacing = 60e3;  // subcarrier spacing in kHz
+  uint32_t numRb = 275;  // number of resource blocks
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("frequency", "operating frequency in Hz", frequency);
@@ -200,8 +203,20 @@ main (int argc, char *argv[])
   rxDev->SetNode (nodes.Get (1));
 
   // create the antenna objects and set their dimensions
-  Ptr<PhasedArrayModel> txAntenna = CreateObjectWithAttributes<UniformPlanarArray> ("NumColumns", UintegerValue (2), "NumRows", UintegerValue (2), "BearingAngle", DoubleValue (-M_PI / 2));
-  Ptr<PhasedArrayModel> rxAntenna = CreateObjectWithAttributes<UniformPlanarArray> ("NumColumns", UintegerValue (2), "NumRows", UintegerValue (2), "BearingAngle", DoubleValue (M_PI / 2));
+  Ptr<PhasedArrayModel> txAntenna
+      = CreateObjectWithAttributes<UniformPlanarArray> ("NumColumns",
+                                                        UintegerValue (2),
+                                                        "NumRows",
+                                                        UintegerValue (2),
+                                                        "BearingAngle",
+                                                        DoubleValue (-M_PI / 2));
+  Ptr<PhasedArrayModel> rxAntenna
+      = CreateObjectWithAttributes<UniformPlanarArray> ("NumColumns",
+                                                        UintegerValue (2),
+                                                        "NumRows",
+                                                        UintegerValue (2),
+                                                        "BearingAngle",
+                                                        DoubleValue (M_PI / 2));
 
   Ptr<MobilityModel> txMob;
   Ptr<MobilityModel> rxMob;
@@ -211,28 +226,30 @@ main (int argc, char *argv[])
       vScatt = 60 / 3.6;
 
       // create a grid of buildings
-      double buildingSizeX = 250 - 3.5 * 2 - 3; // m
-      double buildingSizeY = 433 - 3.5 * 2 - 3; // m
-      double streetWidth = 20; // m
-      double buildingHeight = 10; // m
+      double buildingSizeX = 250 - 3.5 * 2 - 3;  // m
+      double buildingSizeY = 433 - 3.5 * 2 - 3;  // m
+      double streetWidth = 20;  // m
+      double buildingHeight = 10;  // m
       uint32_t numBuildingsX = 2;
       uint32_t numBuildingsY = 2;
       double maxAxisX = (buildingSizeX + streetWidth) * numBuildingsX;
       double maxAxisY = (buildingSizeY + streetWidth) * numBuildingsY;
 
-      std::vector<Ptr<Building> > buildingVector;
+      std::vector<Ptr<Building>> buildingVector;
       for (uint32_t buildingIdX = 0; buildingIdX < numBuildingsX; ++buildingIdX)
         {
           for (uint32_t buildingIdY = 0; buildingIdY < numBuildingsY; ++buildingIdY)
             {
-              Ptr < Building > building;
+              Ptr<Building> building;
               building = CreateObject<Building> ();
 
-              building->SetBoundaries (Box (buildingIdX * (buildingSizeX + streetWidth),
-                                            buildingIdX * (buildingSizeX + streetWidth) + buildingSizeX,
-                                            buildingIdY * (buildingSizeY + streetWidth),
-                                            buildingIdY * (buildingSizeY + streetWidth) + buildingSizeY,
-                                            0.0, buildingHeight));
+              building->SetBoundaries (
+                  Box (buildingIdX * (buildingSizeX + streetWidth),
+                       buildingIdX * (buildingSizeX + streetWidth) + buildingSizeX,
+                       buildingIdY * (buildingSizeY + streetWidth),
+                       buildingIdY * (buildingSizeY + streetWidth) + buildingSizeY,
+                       0.0,
+                       buildingHeight));
               building->SetNRoomsX (1);
               building->SetNRoomsY (1);
               building->SetNFloors (1);
@@ -246,15 +263,21 @@ main (int argc, char *argv[])
       txMob = CreateObject<WaypointMobilityModel> ();
       rxMob = CreateObject<WaypointMobilityModel> ();
       Time nextWaypoint = Seconds (0.0);
-      txMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (Waypoint (nextWaypoint, Vector (maxAxisX / 2 - streetWidth / 2, 1.0, 1.5)));
+      txMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (
+          Waypoint (nextWaypoint, Vector (maxAxisX / 2 - streetWidth / 2, 1.0, 1.5)));
       nextWaypoint += Seconds ((maxAxisY - streetWidth) / 2 / vTx);
-      txMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (Waypoint (nextWaypoint, Vector (maxAxisX / 2 - streetWidth / 2, maxAxisY / 2 - streetWidth / 2, 1.5)));
+      txMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (
+          Waypoint (nextWaypoint,
+                    Vector (maxAxisX / 2 - streetWidth / 2, maxAxisY / 2 - streetWidth / 2, 1.5)));
       nextWaypoint += Seconds ((maxAxisX - streetWidth) / 2 / vTx);
-      txMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (Waypoint (nextWaypoint, Vector (0.0, maxAxisY / 2 - streetWidth / 2, 1.5)));
+      txMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (
+          Waypoint (nextWaypoint, Vector (0.0, maxAxisY / 2 - streetWidth / 2, 1.5)));
       nextWaypoint = Seconds (0.0);
-      rxMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (Waypoint (nextWaypoint, Vector (maxAxisX / 2 - streetWidth / 2, 0.0, 1.5)));
+      rxMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (
+          Waypoint (nextWaypoint, Vector (maxAxisX / 2 - streetWidth / 2, 0.0, 1.5)));
       nextWaypoint += Seconds (maxAxisY / vRx);
-      rxMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (Waypoint (nextWaypoint, Vector (maxAxisX / 2 - streetWidth / 2, maxAxisY, 1.5)));
+      rxMob->GetObject<WaypointMobilityModel> ()->AddWaypoint (
+          Waypoint (nextWaypoint, Vector (maxAxisX / 2 - streetWidth / 2, maxAxisY, 1.5)));
 
       nodes.Get (0)->AggregateObject (txMob);
       nodes.Get (1)->AggregateObject (rxMob);
@@ -310,7 +333,8 @@ main (int argc, char *argv[])
   channelModel->SetAttribute ("vScatt", DoubleValue (vScatt));
 
   // create the spectrum propagation loss model
-  m_spectrumLossModel = CreateObjectWithAttributes<ThreeGppSpectrumPropagationLossModel> ("ChannelModel", PointerValue (channelModel));
+  m_spectrumLossModel = CreateObjectWithAttributes<ThreeGppSpectrumPropagationLossModel> (
+      "ChannelModel", PointerValue (channelModel));
 
   BuildingsHelper::Install (nodes);
 
@@ -341,14 +365,15 @@ main (int argc, char *argv[])
 
   for (int i = 0; i < simTime / timeRes; i++)
     {
-      ComputeSnrParams params{txMob, rxMob, txParams, noiseFigure, txAntenna, rxAntenna};
+      ComputeSnrParams params{ txMob, rxMob, txParams, noiseFigure, txAntenna, rxAntenna };
       Simulator::Schedule (timeRes * i, &ComputeSnr, params);
     }
 
   // initialize the output file
   std::ofstream f;
   f.open ("example-output.txt", std::ios::out);
-  f << "Time[s] TxPosX[m] TxPosY[m] RxPosX[m] RxPosY[m] ChannelState SNR[dB] Pathloss[dB]" << std::endl;
+  f << "Time[s] TxPosX[m] TxPosY[m] RxPosX[m] RxPosY[m] ChannelState SNR[dB] Pathloss[dB]"
+    << std::endl;
   f.close ();
 
   // print the list of buildings to file

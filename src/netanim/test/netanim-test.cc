@@ -14,21 +14,23 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Author: John Abraham <john.abraham@gatech.edu>
- * Contributions: Eugene Kalishenko <ydginster@gmail.com> (Open Source and Linux Laboratory http://dev.osll.ru/)
+ * Contributions: Eugene Kalishenko <ydginster@gmail.com> (Open Source and Linux Laboratory
+ * http://dev.osll.ru/)
  */
 
-#include <iostream>
 #include "unistd.h"
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/netanim-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/point-to-point-layout-module.h"
 #include "ns3/basic-energy-source.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/netanim-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-layout-module.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/simple-device-energy-model.h"
+
+#include <iostream>
 
 using namespace ns3;
 
@@ -36,7 +38,6 @@ using namespace ns3;
  * \ingroup netanim
  * \defgroup netanim-test animation module tests
  */
-
 
 /**
  * \ingroup netanim-test
@@ -55,18 +56,14 @@ public:
   /**
    * \brief Destructor.
    */
-  virtual
-  ~AbstractAnimationInterfaceTestCase ();
-  virtual void
-  DoRun (void);
+  virtual ~AbstractAnimationInterfaceTestCase ();
+  virtual void DoRun (void);
 
 protected:
-
-  NodeContainer m_nodes; ///< the nodes
-  AnimationInterface* m_anim; ///< animation
+  NodeContainer m_nodes;  ///< the nodes
+  AnimationInterface* m_anim;  ///< animation
 
 private:
-
   /// Prepare network function
   virtual void PrepareNetwork () = 0;
 
@@ -76,12 +73,15 @@ private:
   /// Check file existence
   virtual void CheckFileExistence ();
 
-  const char* m_traceFileName; ///< trace file name
+  const char* m_traceFileName;  ///< trace file name
 };
 
-AbstractAnimationInterfaceTestCase::AbstractAnimationInterfaceTestCase (std::string name) :
-  TestCase (name), m_anim (NULL), m_traceFileName ("netanim-test.xml")
-{}
+AbstractAnimationInterfaceTestCase::AbstractAnimationInterfaceTestCase (std::string name)
+    : TestCase (name),
+      m_anim (NULL),
+      m_traceFileName ("netanim-test.xml")
+{
+}
 
 AbstractAnimationInterfaceTestCase::~AbstractAnimationInterfaceTestCase ()
 {
@@ -104,7 +104,7 @@ AbstractAnimationInterfaceTestCase::DoRun (void)
 void
 AbstractAnimationInterfaceTestCase::CheckFileExistence ()
 {
-  FILE * fp = fopen (m_traceFileName, "r");
+  FILE* fp = fopen (m_traceFileName, "r");
   NS_TEST_ASSERT_MSG_NE (fp, 0, "Trace file was not created");
   fclose (fp);
   unlink (m_traceFileName);
@@ -125,18 +125,15 @@ public:
   AnimationInterfaceTestCase ();
 
 private:
+  virtual void PrepareNetwork ();
 
-  virtual void
-  PrepareNetwork ();
-
-  virtual void
-  CheckLogic ();
-
+  virtual void CheckLogic ();
 };
 
-AnimationInterfaceTestCase::AnimationInterfaceTestCase () :
-  AbstractAnimationInterfaceTestCase ("Verify AnimationInterface")
-{}
+AnimationInterfaceTestCase::AnimationInterfaceTestCase ()
+    : AbstractAnimationInterfaceTestCase ("Verify AnimationInterface")
+{
+}
 
 void
 AnimationInterfaceTestCase::PrepareNetwork (void)
@@ -197,28 +194,26 @@ public:
   AnimationRemainingEnergyTestCase ();
 
 private:
+  virtual void PrepareNetwork ();
 
-  virtual void
-  PrepareNetwork ();
+  virtual void CheckLogic ();
 
-  virtual void
-  CheckLogic ();
-
-  Ptr<BasicEnergySource> m_energySource; ///< energy source
-  Ptr<SimpleDeviceEnergyModel> m_energyModel; ///< energy model
-  const double m_initialEnergy; ///< initial energy
+  Ptr<BasicEnergySource> m_energySource;  ///< energy source
+  Ptr<SimpleDeviceEnergyModel> m_energyModel;  ///< energy model
+  const double m_initialEnergy;  ///< initial energy
 };
 
-AnimationRemainingEnergyTestCase::AnimationRemainingEnergyTestCase () :
-  AbstractAnimationInterfaceTestCase ("Verify Remaining energy tracing"),
-  m_initialEnergy (100)
-{}
+AnimationRemainingEnergyTestCase::AnimationRemainingEnergyTestCase ()
+    : AbstractAnimationInterfaceTestCase ("Verify Remaining energy tracing"),
+      m_initialEnergy (100)
+{
+}
 
 void
 AnimationRemainingEnergyTestCase::PrepareNetwork (void)
 {
-  m_energySource = CreateObject<BasicEnergySource>();
-  m_energyModel = CreateObject<SimpleDeviceEnergyModel>();
+  m_energySource = CreateObject<BasicEnergySource> ();
+  m_energyModel = CreateObject<SimpleDeviceEnergyModel> ();
 
   m_energySource->SetInitialEnergy (m_initialEnergy);
   m_energyModel->SetEnergySource (m_energySource);
@@ -255,10 +250,10 @@ AnimationRemainingEnergyTestCase::CheckLogic (void)
 static class AnimationInterfaceTestSuite : public TestSuite
 {
 public:
-  AnimationInterfaceTestSuite () :
-    TestSuite ("animation-interface", UNIT)
+  AnimationInterfaceTestSuite ()
+      : TestSuite ("animation-interface", UNIT)
   {
     AddTestCase (new AnimationInterfaceTestCase (), TestCase::QUICK);
     AddTestCase (new AnimationRemainingEnergyTestCase (), TestCase::QUICK);
   }
-} g_animationInterfaceTestSuite; ///< the test suite
+} g_animationInterfaceTestSuite;  ///< the test suite

@@ -18,28 +18,31 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
+#include "multi-model-spectrum-channel.h"
+
+#include <ns3/angles.h>
+#include <ns3/antenna-model.h>
+#include <ns3/double.h>
+#include <ns3/log.h>
+#include <ns3/mobility-model.h>
+#include <ns3/net-device.h>
+#include <ns3/node.h>
+#include <ns3/object.h>
+#include <ns3/packet-burst.h>
+#include <ns3/packet.h>
+#include <ns3/propagation-delay-model.h>
+#include <ns3/propagation-loss-model.h>
+#include <ns3/simulator.h>
+#include <ns3/spectrum-converter.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-propagation-loss-model.h>
+
 #include <algorithm>
 #include <iostream>
 #include <utility>
-#include <ns3/object.h>
-#include <ns3/simulator.h>
-#include <ns3/log.h>
-#include <ns3/packet.h>
-#include <ns3/packet-burst.h>
-#include <ns3/net-device.h>
-#include <ns3/node.h>
-#include <ns3/double.h>
-#include <ns3/mobility-model.h>
-#include <ns3/spectrum-phy.h>
-#include <ns3/spectrum-converter.h>
-#include <ns3/spectrum-propagation-loss-model.h>
-#include <ns3/propagation-loss-model.h>
-#include <ns3/propagation-delay-model.h>
-#include <ns3/antenna-model.h>
-#include <ns3/angles.h>
-#include "multi-model-spectrum-channel.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("MultiModelSpectrumChannel");
 
@@ -51,11 +54,10 @@ NS_OBJECT_ENSURE_REGISTERED (MultiModelSpectrumChannel);
  * \param rhs the TxSpectrumModelInfoMap to print
  * \return an output stream
  */
-std::ostream& operator<< (std::ostream& lhs, TxSpectrumModelInfoMap_t& rhs)
+std::ostream&
+operator<< (std::ostream& lhs, TxSpectrumModelInfoMap_t& rhs)
 {
-  for (TxSpectrumModelInfoMap_t::iterator it = rhs.begin ();
-       it != rhs.end ();
-       ++it)
+  for (TxSpectrumModelInfoMap_t::iterator it = rhs.begin (); it != rhs.end (); ++it)
     {
       SpectrumConverterMap_t::iterator jt;
       for (jt = it->second.m_spectrumConverterMap.begin ();
@@ -69,15 +71,17 @@ std::ostream& operator<< (std::ostream& lhs, TxSpectrumModelInfoMap_t& rhs)
 }
 
 TxSpectrumModelInfo::TxSpectrumModelInfo (Ptr<const SpectrumModel> txSpectrumModel)
-  : m_txSpectrumModel (txSpectrumModel)
-{}
+    : m_txSpectrumModel (txSpectrumModel)
+{
+}
 
 RxSpectrumModelInfo::RxSpectrumModelInfo (Ptr<const SpectrumModel> rxSpectrumModel)
-  : m_rxSpectrumModel (rxSpectrumModel)
-{}
+    : m_rxSpectrumModel (rxSpectrumModel)
+{
+}
 
 MultiModelSpectrumChannel::MultiModelSpectrumChannel ()
-  : m_numDevices {0}
+    : m_numDevices{ 0 }
 {
   NS_LOG_FUNCTION (this);
 }
@@ -95,11 +99,11 @@ TypeId
 MultiModelSpectrumChannel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MultiModelSpectrumChannel")
-    .SetParent<SpectrumChannel> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<MultiModelSpectrumChannel> ()
+                          .SetParent<SpectrumChannel> ()
+                          .SetGroupName ("Spectrum")
+                          .AddConstructor<MultiModelSpectrumChannel> ()
 
-  ;
+      ;
   return tid;
 }
 
@@ -113,15 +117,16 @@ MultiModelSpectrumChannel::RemoveRx (Ptr<SpectrumPhy> phy)
   // know which spectrum model the phy had when it was previously added
   // (it's probably different than the current one)
   for (RxSpectrumModelInfoMap_t::iterator rxInfoIterator = m_rxSpectrumModelInfoMap.begin ();
-       rxInfoIterator !=  m_rxSpectrumModelInfoMap.end ();
+       rxInfoIterator != m_rxSpectrumModelInfoMap.end ();
        ++rxInfoIterator)
     {
-      auto phyIt = std::find (rxInfoIterator->second.m_rxPhys.begin (), rxInfoIterator->second.m_rxPhys.end (), phy);
+      auto phyIt = std::find (
+          rxInfoIterator->second.m_rxPhys.begin (), rxInfoIterator->second.m_rxPhys.end (), phy);
       if (phyIt != rxInfoIterator->second.m_rxPhys.end ())
         {
           rxInfoIterator->second.m_rxPhys.erase (phyIt);
           --m_numDevices;
-          break; // there should be at most one entry
+          break;  // there should be at most one entry
         }
     }
 }
@@ -133,7 +138,9 @@ MultiModelSpectrumChannel::AddRx (Ptr<SpectrumPhy> phy)
 
   Ptr<const SpectrumModel> rxSpectrumModel = phy->GetRxSpectrumModel ();
 
-  NS_ASSERT_MSG (rxSpectrumModel, "phy->GetRxSpectrumModel () returned 0. Please check that the RxSpectrumModel is already set for the phy before calling MultiModelSpectrumChannel::AddRx (phy)");
+  NS_ASSERT_MSG (rxSpectrumModel,
+                 "phy->GetRxSpectrumModel () returned 0. Please check that the RxSpectrumModel is "
+                 "already set for the phy before calling MultiModelSpectrumChannel::AddRx (phy)");
 
   SpectrumModelUid_t rxSpectrumModelUid = rxSpectrumModel->GetUid ();
 
@@ -141,13 +148,15 @@ MultiModelSpectrumChannel::AddRx (Ptr<SpectrumPhy> phy)
 
   ++m_numDevices;
 
-  RxSpectrumModelInfoMap_t::iterator rxInfoIterator = m_rxSpectrumModelInfoMap.find (rxSpectrumModelUid);
+  RxSpectrumModelInfoMap_t::iterator rxInfoIterator
+      = m_rxSpectrumModelInfoMap.find (rxSpectrumModelUid);
 
   if (rxInfoIterator == m_rxSpectrumModelInfoMap.end ())
     {
       // spectrum model unknown, add it to the list of RxSpectrumModels
       std::pair<RxSpectrumModelInfoMap_t::iterator, bool> ret;
-      ret = m_rxSpectrumModelInfoMap.insert (std::make_pair (rxSpectrumModelUid, RxSpectrumModelInfo (rxSpectrumModel)));
+      ret = m_rxSpectrumModelInfoMap.insert (
+          std::make_pair (rxSpectrumModelUid, RxSpectrumModelInfo (rxSpectrumModel)));
       NS_ASSERT (ret.second);
       // also add the phy to the newly created set of SpectrumPhy for this RxSpectrumModel
       ret.first->second.m_rxPhys.push_back (phy);
@@ -160,12 +169,15 @@ MultiModelSpectrumChannel::AddRx (Ptr<SpectrumPhy> phy)
           Ptr<const SpectrumModel> txSpectrumModel = txInfoIterator->second.m_txSpectrumModel;
           SpectrumModelUid_t txSpectrumModelUid = txSpectrumModel->GetUid ();
 
-          if (rxSpectrumModelUid != txSpectrumModelUid && !txSpectrumModel->IsOrthogonal (*rxSpectrumModel))
+          if (rxSpectrumModelUid != txSpectrumModelUid
+              && !txSpectrumModel->IsOrthogonal (*rxSpectrumModel))
             {
-              NS_LOG_LOGIC ("Creating converter between SpectrumModelUid " << txSpectrumModel->GetUid () << " and " << rxSpectrumModelUid);
+              NS_LOG_LOGIC ("Creating converter between SpectrumModelUid "
+                            << txSpectrumModel->GetUid () << " and " << rxSpectrumModelUid);
               SpectrumConverter converter (txSpectrumModel, rxSpectrumModel);
               std::pair<SpectrumConverterMap_t::iterator, bool> ret2;
-              ret2 = txInfoIterator->second.m_spectrumConverterMap.insert (std::make_pair (rxSpectrumModelUid, converter));
+              ret2 = txInfoIterator->second.m_spectrumConverterMap.insert (
+                  std::make_pair (rxSpectrumModelUid, converter));
               NS_ASSERT (ret2.second);
             }
         }
@@ -178,36 +190,43 @@ MultiModelSpectrumChannel::AddRx (Ptr<SpectrumPhy> phy)
 }
 
 TxSpectrumModelInfoMap_t::const_iterator
-MultiModelSpectrumChannel::FindAndEventuallyAddTxSpectrumModel (Ptr<const SpectrumModel> txSpectrumModel)
+MultiModelSpectrumChannel::FindAndEventuallyAddTxSpectrumModel (
+    Ptr<const SpectrumModel> txSpectrumModel)
 {
   NS_LOG_FUNCTION (this << txSpectrumModel);
   SpectrumModelUid_t txSpectrumModelUid = txSpectrumModel->GetUid ();
-  TxSpectrumModelInfoMap_t::iterator txInfoIterator = m_txSpectrumModelInfoMap.find (txSpectrumModelUid);
+  TxSpectrumModelInfoMap_t::iterator txInfoIterator
+      = m_txSpectrumModelInfoMap.find (txSpectrumModelUid);
 
   if (txInfoIterator == m_txSpectrumModelInfoMap.end ())
     {
       // first time we see this TX SpectrumModel
       // we add it to the list
       std::pair<TxSpectrumModelInfoMap_t::iterator, bool> ret;
-      ret = m_txSpectrumModelInfoMap.insert (std::make_pair (txSpectrumModelUid, TxSpectrumModelInfo (txSpectrumModel)));
+      ret = m_txSpectrumModelInfoMap.insert (
+          std::make_pair (txSpectrumModelUid, TxSpectrumModelInfo (txSpectrumModel)));
       NS_ASSERT (ret.second);
       txInfoIterator = ret.first;
 
       // and we create the converters for all the RX SpectrumModels that we know of
-      for (RxSpectrumModelInfoMap_t::const_iterator rxInfoIterator = m_rxSpectrumModelInfoMap.begin ();
+      for (RxSpectrumModelInfoMap_t::const_iterator rxInfoIterator
+           = m_rxSpectrumModelInfoMap.begin ();
            rxInfoIterator != m_rxSpectrumModelInfoMap.end ();
            ++rxInfoIterator)
         {
           Ptr<const SpectrumModel> rxSpectrumModel = rxInfoIterator->second.m_rxSpectrumModel;
           SpectrumModelUid_t rxSpectrumModelUid = rxSpectrumModel->GetUid ();
 
-          if (rxSpectrumModelUid != txSpectrumModelUid && !txSpectrumModel->IsOrthogonal (*rxSpectrumModel))
+          if (rxSpectrumModelUid != txSpectrumModelUid
+              && !txSpectrumModel->IsOrthogonal (*rxSpectrumModel))
             {
-              NS_LOG_LOGIC ("Creating converter between SpectrumModelUid " << txSpectrumModelUid << " and " << rxSpectrumModelUid);
+              NS_LOG_LOGIC ("Creating converter between SpectrumModelUid "
+                            << txSpectrumModelUid << " and " << rxSpectrumModelUid);
 
               SpectrumConverter converter (txSpectrumModel, rxSpectrumModel);
               std::pair<SpectrumConverterMap_t::iterator, bool> ret2;
-              ret2 = txInfoIterator->second.m_spectrumConverterMap.insert (std::make_pair (rxSpectrumModelUid, converter));
+              ret2 = txInfoIterator->second.m_spectrumConverterMap.insert (
+                  std::make_pair (rxSpectrumModelUid, converter));
               NS_ASSERT (ret2.second);
             }
         }
@@ -226,7 +245,9 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
 
   NS_ASSERT (txParams->txPhy);
   NS_ASSERT (txParams->psd);
-  Ptr<SpectrumSignalParameters> txParamsTrace = txParams->Copy (); // copy it since traced value cannot be const (because of potential underlying DynamicCasts)
+  Ptr<SpectrumSignalParameters> txParamsTrace
+      = txParams->Copy ();  // copy it since traced value cannot be const (because of potential
+                            // underlying DynamicCasts)
   m_txSigParamsTrace (txParamsTrace);
 
   Ptr<MobilityModel> txMobility = txParams->txPhy->GetMobility ();
@@ -234,12 +255,15 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
   NS_LOG_LOGIC ("txSpectrumModelUid " << txSpectrumModelUid);
 
   //
-  TxSpectrumModelInfoMap_t::const_iterator txInfoIteratorerator = FindAndEventuallyAddTxSpectrumModel (txParams->psd->GetSpectrumModel ());
+  TxSpectrumModelInfoMap_t::const_iterator txInfoIteratorerator
+      = FindAndEventuallyAddTxSpectrumModel (txParams->psd->GetSpectrumModel ());
   NS_ASSERT (txInfoIteratorerator != m_txSpectrumModelInfoMap.end ());
 
   NS_LOG_LOGIC ("converter map for TX SpectrumModel with Uid " << txInfoIteratorerator->first);
-  NS_LOG_LOGIC ("converter map size: " << txInfoIteratorerator->second.m_spectrumConverterMap.size ());
-  NS_LOG_LOGIC ("converter map first element: " << txInfoIteratorerator->second.m_spectrumConverterMap.begin ()->first);
+  NS_LOG_LOGIC (
+      "converter map size: " << txInfoIteratorerator->second.m_spectrumConverterMap.size ());
+  NS_LOG_LOGIC ("converter map first element: "
+                << txInfoIteratorerator->second.m_spectrumConverterMap.begin ()->first);
 
   for (RxSpectrumModelInfoMap_t::const_iterator rxInfoIterator = m_rxSpectrumModelInfoMap.begin ();
        rxInfoIterator != m_rxSpectrumModelInfoMap.end ();
@@ -248,7 +272,7 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
       SpectrumModelUid_t rxSpectrumModelUid = rxInfoIterator->second.m_rxSpectrumModel->GetUid ();
       NS_LOG_LOGIC ("rxSpectrumModelUids " << rxSpectrumModelUid);
 
-      Ptr <SpectrumValue> convertedTxPowerSpectrum;
+      Ptr<SpectrumValue> convertedTxPowerSpectrum;
       if (txSpectrumModelUid == rxSpectrumModelUid)
         {
           NS_LOG_LOGIC ("no spectrum conversion needed");
@@ -256,8 +280,10 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
         }
       else
         {
-          NS_LOG_LOGIC ("converting txPowerSpectrum SpectrumModelUids " << txSpectrumModelUid << " --> " << rxSpectrumModelUid);
-          SpectrumConverterMap_t::const_iterator rxConverterIterator = txInfoIteratorerator->second.m_spectrumConverterMap.find (rxSpectrumModelUid);
+          NS_LOG_LOGIC ("converting txPowerSpectrum SpectrumModelUids "
+                        << txSpectrumModelUid << " --> " << rxSpectrumModelUid);
+          SpectrumConverterMap_t::const_iterator rxConverterIterator
+              = txInfoIteratorerator->second.m_spectrumConverterMap.find (rxSpectrumModelUid);
           if (rxConverterIterator == txInfoIteratorerator->second.m_spectrumConverterMap.end ())
             {
               // No converter means TX SpectrumModel is orthogonal to RX SpectrumModel
@@ -271,7 +297,8 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
            ++rxPhyIterator)
         {
           NS_ASSERT_MSG ((*rxPhyIterator)->GetRxSpectrumModel ()->GetUid () == rxSpectrumModelUid,
-                         "SpectrumModel change was not notified to MultiModelSpectrumChannel (i.e., AddRx should be called again after model is changed)");
+                         "SpectrumModel change was not notified to MultiModelSpectrumChannel "
+                         "(i.e., AddRx should be called again after model is changed)");
 
           if ((*rxPhyIterator) != txParams->txPhy)
             {
@@ -283,7 +310,9 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
                   // we assume that devices are attached to a node
                   if (rxNetDevice->GetNode ()->GetId () == txNetDevice->GetNode ()->GetId ())
                     {
-                      NS_LOG_DEBUG ("Skipping the pathloss calculation among different antennas of the same node, not supported yet by any pathloss model in ns-3.");
+                      NS_LOG_DEBUG (
+                          "Skipping the pathloss calculation among different antennas of the same "
+                          "node, not supported yet by any pathloss model in ns-3.");
                       continue;
                     }
                 }
@@ -303,28 +332,37 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
                   double pathLossDb = 0;
                   if (rxParams->txAntenna)
                     {
-                      Angles txAngles (receiverMobility->GetPosition (), txMobility->GetPosition ());
+                      Angles txAngles (receiverMobility->GetPosition (),
+                                       txMobility->GetPosition ());
                       txAntennaGain = rxParams->txAntenna->GetGainDb (txAngles);
                       NS_LOG_LOGIC ("txAntennaGain = " << txAntennaGain << " dB");
                       pathLossDb -= txAntennaGain;
                     }
-                  Ptr<AntennaModel> rxAntenna = DynamicCast<AntennaModel> ((*rxPhyIterator)->GetAntenna ());
+                  Ptr<AntennaModel> rxAntenna
+                      = DynamicCast<AntennaModel> ((*rxPhyIterator)->GetAntenna ());
                   if (rxAntenna)
                     {
-                      Angles rxAngles (txMobility->GetPosition (), receiverMobility->GetPosition ());
+                      Angles rxAngles (txMobility->GetPosition (),
+                                       receiverMobility->GetPosition ());
                       rxAntennaGain = rxAntenna->GetGainDb (rxAngles);
                       NS_LOG_LOGIC ("rxAntennaGain = " << rxAntennaGain << " dB");
                       pathLossDb -= rxAntennaGain;
                     }
                   if (m_propagationLoss)
                     {
-                      propagationGainDb = m_propagationLoss->CalcRxPower (0, txMobility, receiverMobility);
+                      propagationGainDb
+                          = m_propagationLoss->CalcRxPower (0, txMobility, receiverMobility);
                       NS_LOG_LOGIC ("propagationGainDb = " << propagationGainDb << " dB");
                       pathLossDb -= propagationGainDb;
                     }
                   NS_LOG_LOGIC ("total pathLoss = " << pathLossDb << " dB");
                   // Gain trace
-                  m_gainTrace (txMobility, receiverMobility, txAntennaGain, rxAntennaGain, propagationGainDb, pathLossDb);
+                  m_gainTrace (txMobility,
+                               receiverMobility,
+                               txAntennaGain,
+                               rxAntennaGain,
+                               propagationGainDb,
+                               pathLossDb);
                   // Pathloss trace
                   m_pathLossTrace (txParams->txPhy, *rxPhyIterator, pathLossDb);
                   if (pathLossDb > m_maxLossDb)
@@ -345,20 +383,23 @@ MultiModelSpectrumChannel::StartTx (Ptr<SpectrumSignalParameters> txParams)
                 {
                   // the receiver has a NetDevice, so we expect that it is attached to a Node
                   uint32_t dstNode = rxNetDevice->GetNode ()->GetId ();
-                  Simulator::ScheduleWithContext (dstNode, delay, &MultiModelSpectrumChannel::StartRx, this,
-                                                  rxParams, *rxPhyIterator);
+                  Simulator::ScheduleWithContext (dstNode,
+                                                  delay,
+                                                  &MultiModelSpectrumChannel::StartRx,
+                                                  this,
+                                                  rxParams,
+                                                  *rxPhyIterator);
                 }
               else
                 {
-                  // the receiver is not attached to a NetDevice, so we cannot assume that it is attached to a node
-                  Simulator::Schedule (delay, &MultiModelSpectrumChannel::StartRx, this,
-                                       rxParams, *rxPhyIterator);
+                  // the receiver is not attached to a NetDevice, so we cannot assume that it is
+                  // attached to a node
+                  Simulator::Schedule (
+                      delay, &MultiModelSpectrumChannel::StartRx, this, rxParams, *rxPhyIterator);
                 }
             }
         }
-
     }
-
 }
 
 void
@@ -367,16 +408,26 @@ MultiModelSpectrumChannel::StartRx (Ptr<SpectrumSignalParameters> params, Ptr<Sp
   NS_LOG_FUNCTION (this);
   if (m_spectrumPropagationLoss)
     {
-      params->psd = m_spectrumPropagationLoss->CalcRxPowerSpectralDensity (params, params->txPhy->GetMobility (), receiver->GetMobility ());
+      params->psd = m_spectrumPropagationLoss->CalcRxPowerSpectralDensity (
+          params, params->txPhy->GetMobility (), receiver->GetMobility ());
     }
   else if (m_phasedArraySpectrumPropagationLoss)
     {
-      Ptr<const PhasedArrayModel> txPhasedArrayModel = DynamicCast<PhasedArrayModel> (params->txPhy->GetAntenna ());
-      Ptr<const PhasedArrayModel> rxPhasedArrayModel = DynamicCast<PhasedArrayModel> (receiver->GetAntenna ());
+      Ptr<const PhasedArrayModel> txPhasedArrayModel
+          = DynamicCast<PhasedArrayModel> (params->txPhy->GetAntenna ());
+      Ptr<const PhasedArrayModel> rxPhasedArrayModel
+          = DynamicCast<PhasedArrayModel> (receiver->GetAntenna ());
 
-      NS_ASSERT_MSG (txPhasedArrayModel && rxPhasedArrayModel, "PhasedArrayModel instances should be installed at both TX and RX SpectrumPhy in order to use PhasedArraySpectrumPropagationLoss.");
+      NS_ASSERT_MSG (txPhasedArrayModel && rxPhasedArrayModel,
+                     "PhasedArrayModel instances should be installed at both TX and RX SpectrumPhy "
+                     "in order to use PhasedArraySpectrumPropagationLoss.");
 
-      params->psd = m_phasedArraySpectrumPropagationLoss->CalcRxPowerSpectralDensity (params, params->txPhy->GetMobility (), receiver->GetMobility (), txPhasedArrayModel, rxPhasedArrayModel);
+      params->psd = m_phasedArraySpectrumPropagationLoss->CalcRxPowerSpectralDensity (
+          params,
+          params->txPhy->GetMobility (),
+          receiver->GetMobility (),
+          txPhasedArrayModel,
+          rxPhasedArrayModel);
     }
   receiver->StartRx (params);
 }
@@ -401,10 +452,10 @@ MultiModelSpectrumChannel::GetDevice (std::size_t i) const
   // less acceptable.
   std::size_t j = 0;
   for (RxSpectrumModelInfoMap_t::const_iterator rxInfoIterator = m_rxSpectrumModelInfoMap.begin ();
-       rxInfoIterator !=  m_rxSpectrumModelInfoMap.end ();
+       rxInfoIterator != m_rxSpectrumModelInfoMap.end ();
        ++rxInfoIterator)
     {
-      for (const auto &phyIt : rxInfoIterator->second.m_rxPhys)
+      for (const auto& phyIt : rxInfoIterator->second.m_rxPhys)
         {
           if (j == i)
             {
@@ -417,4 +468,4 @@ MultiModelSpectrumChannel::GetDevice (std::size_t i) const
   return 0;
 }
 
-} // namespace ns3
+}  // namespace ns3

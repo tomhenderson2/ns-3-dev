@@ -23,18 +23,19 @@
  * Modified by: Ameya Deshpande <ameyanrd@outlook.com>
  */
 
-#include <queue>
-#include <iomanip>
-
-#include "ns3/log.h"
-#include "ns3/abort.h"
-#include "ns3/names.h"
-#include "ns3/ipv4-list-routing.h"
-#include "ns3/loopback-net-device.h"
-
 #include "nix-vector-routing.h"
 
-namespace ns3 {
+#include "ns3/abort.h"
+#include "ns3/ipv4-list-routing.h"
+#include "ns3/log.h"
+#include "ns3/loopback-net-device.h"
+#include "ns3/names.h"
+
+#include <iomanip>
+#include <queue>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("NixVectorRouting");
 
@@ -52,7 +53,8 @@ template <typename T>
 typename NixVectorRouting<T>::IpAddressToNodeMap NixVectorRouting<T>::g_ipAddressToNodeMap;
 
 template <typename T>
-typename NixVectorRouting<T>::NetDeviceToIpInterfaceMap NixVectorRouting<T>::g_netdeviceToIpInterfaceMap;
+typename NixVectorRouting<T>::NetDeviceToIpInterfaceMap
+    NixVectorRouting<T>::g_netdeviceToIpInterfaceMap;
 
 template <typename T>
 TypeId
@@ -68,16 +70,15 @@ NixVectorRouting<T>::GetTypeId (void)
       name = "Ipv6";
     }
   static TypeId tid = TypeId (("ns3::" + name + "NixVectorRouting"))
-    .SetParent<T> ()
-    .SetGroupName ("NixVectorRouting")
-    .template AddConstructor<NixVectorRouting<T> > ()
-  ;
+                          .SetParent<T> ()
+                          .SetGroupName ("NixVectorRouting")
+                          .template AddConstructor<NixVectorRouting<T>> ();
   return tid;
 }
 
 template <typename T>
 NixVectorRouting<T>::NixVectorRouting ()
-  : m_totalNeighbors (0)
+    : m_totalNeighbors (0)
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -93,7 +94,7 @@ void
 NixVectorRouting<T>::SetIpv4 (Ptr<Ip> ipv4)
 {
   NS_ASSERT (ipv4);
-  NS_ASSERT ( !m_ip );
+  NS_ASSERT (!m_ip);
   NS_LOG_DEBUG ("Created Ipv4NixVectorProtocol");
 
   m_ip = ipv4;
@@ -104,7 +105,7 @@ void
 NixVectorRouting<T>::SetIpv6 (Ptr<Ip> ipv6)
 {
   NS_ASSERT (ipv6);
-  NS_ASSERT ( !m_ip );
+  NS_ASSERT (!m_ip);
   NS_LOG_DEBUG ("Created Ipv6NixVectorProtocol");
 
   m_ip = ipv6;
@@ -155,7 +156,7 @@ NixVectorRouting<T>::FlushGlobalNixRoutingCache (void) const
   for (NodeList::Iterator i = NodeList::Begin (); i != listEnd; i++)
     {
       Ptr<Node> node = *i;
-      Ptr<NixVectorRouting<T> > rp = node->GetObject<NixVectorRouting> ();
+      Ptr<NixVectorRouting<T>> rp = node->GetObject<NixVectorRouting> ();
       if (!rp)
         {
           continue;
@@ -200,7 +201,7 @@ NixVectorRouting<T>::GetNixVector (Ptr<Node> source, IpAddress dest, Ptr<NetDevi
   // First, we have to figure out the nodes
   // associated with these IPs
   Ptr<Node> destNode = GetNodeByIp (dest);
-  if ( !destNode )
+  if (!destNode)
     {
       NS_LOG_ERROR ("No routing path exists");
       return 0;
@@ -218,7 +219,7 @@ NixVectorRouting<T>::GetNixVector (Ptr<Node> source, IpAddress dest, Ptr<NetDevi
     {
       // otherwise proceed as normal
       // and build the nix vector
-      std::vector< Ptr<Node> > parentVector;
+      std::vector<Ptr<Node>> parentVector;
 
       if (BFS (NodeList::GetNNodes (), source, destNode, parentVector, oif))
         {
@@ -237,13 +238,12 @@ NixVectorRouting<T>::GetNixVector (Ptr<Node> source, IpAddress dest, Ptr<NetDevi
           NS_LOG_ERROR ("No routing path exists");
           return 0;
         }
-
     }
 }
 
 template <typename T>
 Ptr<NixVector>
-NixVectorRouting<T>::GetNixVectorInCache (const IpAddress &address, bool &foundInCache) const
+NixVectorRouting<T>::GetNixVectorInCache (const IpAddress& address, bool& foundInCache) const
 {
   NS_LOG_FUNCTION (this << address);
 
@@ -283,7 +283,10 @@ NixVectorRouting<T>::GetIpRouteInCache (IpAddress address)
 
 template <typename T>
 bool
-NixVectorRouting<T>::BuildNixVector (const std::vector< Ptr<Node> > & parentVector, uint32_t source, uint32_t dest, Ptr<NixVector> nixVector) const
+NixVectorRouting<T>::BuildNixVector (const std::vector<Ptr<Node>>& parentVector,
+                                     uint32_t source,
+                                     uint32_t dest,
+                                     Ptr<NixVector> nixVector) const
 {
   NS_LOG_FUNCTION (this << parentVector << source << dest << nixVector);
 
@@ -292,7 +295,7 @@ NixVectorRouting<T>::BuildNixVector (const std::vector< Ptr<Node> > & parentVect
       return true;
     }
 
-  if ( !parentVector.at (dest) )
+  if (!parentVector.at (dest))
     {
       return false;
     }
@@ -316,7 +319,7 @@ NixVectorRouting<T>::BuildNixVector (const std::vector< Ptr<Node> > & parentVect
           continue;
         }
       Ptr<Channel> channel = localNetDevice->GetChannel ();
-      if ( !channel )
+      if (!channel)
         {
           continue;
         }
@@ -332,7 +335,9 @@ NixVectorRouting<T>::BuildNixVector (const std::vector< Ptr<Node> > & parentVect
       // the index  to the nix vector.
       // the index corresponds to the neighbor index
       uint32_t offset = 0;
-      for (NetDeviceContainer::Iterator iter = netDeviceContainer.Begin (); iter != netDeviceContainer.End (); iter++)
+      for (NetDeviceContainer::Iterator iter = netDeviceContainer.Begin ();
+           iter != netDeviceContainer.End ();
+           iter++)
         {
           Ptr<Node> remoteNode = (*iter)->GetNode ();
 
@@ -345,8 +350,8 @@ NixVectorRouting<T>::BuildNixVector (const std::vector< Ptr<Node> > & parentVect
 
       totalNeighbors += netDeviceContainer.GetN ();
     }
-  NS_LOG_LOGIC ("Adding Nix: " << destId << " with "
-                               << nixVector->BitCount (totalNeighbors) << " bits, for node " << parentNode->GetId ());
+  NS_LOG_LOGIC ("Adding Nix: " << destId << " with " << nixVector->BitCount (totalNeighbors)
+                               << " bits, for node " << parentNode->GetId ());
   nixVector->AddNeighborIndex (destId, nixVector->BitCount (totalNeighbors));
 
   // recurse through T vector, grabbing the path
@@ -357,12 +362,14 @@ NixVectorRouting<T>::BuildNixVector (const std::vector< Ptr<Node> > & parentVect
 
 template <typename T>
 void
-NixVectorRouting<T>::GetAdjacentNetDevices (Ptr<NetDevice> netDevice, Ptr<Channel> channel, NetDeviceContainer & netDeviceContainer) const
+NixVectorRouting<T>::GetAdjacentNetDevices (Ptr<NetDevice> netDevice,
+                                            Ptr<Channel> channel,
+                                            NetDeviceContainer& netDeviceContainer) const
 {
   NS_LOG_FUNCTION (this << netDevice << channel);
 
   Ptr<IpInterface> netDeviceInterface = GetInterfaceByNetDevice (netDevice);
-  if ( !netDeviceInterface || !netDeviceInterface->IsUp ())
+  if (!netDeviceInterface || !netDeviceInterface->IsUp ())
     {
       NS_LOG_LOGIC ("IpInterface either doesn't exist or is down");
       return;
@@ -377,7 +384,7 @@ NixVectorRouting<T>::GetAdjacentNetDevices (Ptr<NetDevice> netDevice, Ptr<Channe
         {
           // Compare if the remoteDevice shares a common subnet with remoteDevice
           Ptr<IpInterface> remoteDeviceInterface = GetInterfaceByNetDevice (remoteDevice);
-          if ( !remoteDeviceInterface || !remoteDeviceInterface->IsUp ())
+          if (!remoteDeviceInterface || !remoteDeviceInterface->IsUp ())
             {
               NS_LOG_LOGIC ("IpInterface either doesn't exist or is down");
               continue;
@@ -439,7 +446,7 @@ NixVectorRouting<T>::GetAdjacentNetDevices (Ptr<NetDevice> netDevice, Ptr<Channe
                       continue;
                     }
                   Ptr<Channel> chBridged = ndBridged->GetChannel ();
-                  if ( !chBridged )
+                  if (!chBridged)
                     {
                       continue;
                     }
@@ -474,7 +481,7 @@ NixVectorRouting<T>::BuildIpAddressToNodeMap (void) const
               Ptr<NetDevice> device = node->GetDevice (deviceId);
 
               // If this is not a loopback device add the IP address to the map
-              if ( !DynamicCast<LoopbackNetDevice> (device) )
+              if (!DynamicCast<LoopbackNetDevice> (device))
                 {
                   int32_t interfaceIndex = (ip)->GetInterfaceForDevice (node->GetDevice (deviceId));
                   if (interfaceIndex != -1)
@@ -482,15 +489,21 @@ NixVectorRouting<T>::BuildIpAddressToNodeMap (void) const
                       g_netdeviceToIpInterfaceMap[device] = (ip)->GetInterface (interfaceIndex);
 
                       uint32_t numberOfAddresses = ip->GetNAddresses (interfaceIndex);
-                      for (uint32_t addressIndex = 0; addressIndex < numberOfAddresses; addressIndex++)
+                      for (uint32_t addressIndex = 0; addressIndex < numberOfAddresses;
+                           addressIndex++)
                         {
                           IpInterfaceAddress ifAddr = ip->GetAddress (interfaceIndex, addressIndex);
                           IpAddress addr = ifAddr.GetAddress ();
 
-                          NS_ABORT_MSG_IF (g_ipAddressToNodeMap.count (addr),
-                                           "Duplicate IP address (" << addr << ") found during NIX Vector map construction for node " << node->GetId ());
+                          NS_ABORT_MSG_IF (
+                              g_ipAddressToNodeMap.count (addr),
+                              "Duplicate IP address ("
+                                  << addr << ") found during NIX Vector map construction for node "
+                                  << node->GetId ());
 
-                          NS_LOG_LOGIC ("Adding IP address " << addr << " for node " << node->GetId () << " to NIX Vector IP address to node map");
+                          NS_LOG_LOGIC ("Adding IP address "
+                                        << addr << " for node " << node->GetId ()
+                                        << " to NIX Vector IP address to node map");
                           g_ipAddressToNodeMap[addr] = node;
                         }
                     }
@@ -507,7 +520,7 @@ NixVectorRouting<T>::GetNodeByIp (IpAddress dest) const
   NS_LOG_FUNCTION (this << dest);
 
   // Populate lookup table if is empty.
-  if ( g_ipAddressToNodeMap.empty () )
+  if (g_ipAddressToNodeMap.empty ())
     {
       BuildIpAddressToNodeMap ();
     }
@@ -534,7 +547,7 @@ Ptr<typename NixVectorRouting<T>::IpInterface>
 NixVectorRouting<T>::GetInterfaceByNetDevice (Ptr<NetDevice> netDevice) const
 {
   // Populate lookup table if is empty.
-  if ( g_netdeviceToIpInterfaceMap.empty () )
+  if (g_netdeviceToIpInterfaceMap.empty ())
     {
       BuildIpAddressToNodeMap ();
     }
@@ -574,7 +587,7 @@ NixVectorRouting<T>::FindTotalNeighbors (Ptr<Node> node) const
       // out the adjacent net devices
       Ptr<NetDevice> localNetDevice = node->GetDevice (i);
       Ptr<Channel> channel = localNetDevice->GetChannel ();
-      if ( !channel )
+      if (!channel)
         {
           continue;
         }
@@ -614,7 +627,9 @@ NixVectorRouting<T>::NetDeviceIsBridged (Ptr<NetDevice> nd) const
         {
           NS_LOG_LOGIC ("device " << i << " is a bridge net device");
           Ptr<BridgeNetDevice> bnd = ndTest->GetObject<BridgeNetDevice> ();
-          NS_ABORT_MSG_UNLESS (bnd, "NixVectorRouting::NetDeviceIsBridged (): GetObject for <BridgeNetDevice> failed");
+          NS_ABORT_MSG_UNLESS (
+              bnd,
+              "NixVectorRouting::NetDeviceIsBridged (): GetObject for <BridgeNetDevice> failed");
 
           for (uint32_t j = 0; j < bnd->GetNBridgePorts (); ++j)
             {
@@ -633,7 +648,9 @@ NixVectorRouting<T>::NetDeviceIsBridged (Ptr<NetDevice> nd) const
 
 template <typename T>
 uint32_t
-NixVectorRouting<T>::FindNetDeviceForNixIndex (Ptr<Node> node, uint32_t nodeIndex, IpAddress & gatewayIp) const
+NixVectorRouting<T>::FindNetDeviceForNixIndex (Ptr<Node> node,
+                                               uint32_t nodeIndex,
+                                               IpAddress& gatewayIp) const
 {
   NS_LOG_FUNCTION (this << node << nodeIndex << gatewayIp);
 
@@ -650,7 +667,7 @@ NixVectorRouting<T>::FindNetDeviceForNixIndex (Ptr<Node> node, uint32_t nodeInde
       // out the adjacent net devices
       Ptr<NetDevice> localNetDevice = node->GetDevice (i);
       Ptr<Channel> channel = localNetDevice->GetChannel ();
-      if ( !channel )
+      if (!channel)
         {
           continue;
         }
@@ -679,7 +696,10 @@ NixVectorRouting<T>::FindNetDeviceForNixIndex (Ptr<Node> node, uint32_t nodeInde
 
 template <typename T>
 Ptr<typename NixVectorRouting<T>::IpRoute>
-NixVectorRouting<T>::RouteOutput (Ptr<Packet> p, const IpHeader &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr)
+NixVectorRouting<T>::RouteOutput (Ptr<Packet> p,
+                                  const IpHeader& header,
+                                  Ptr<NetDevice> oif,
+                                  Socket::SocketErrno& sockerr)
 {
   NS_LOG_FUNCTION (this << header << oif);
 
@@ -701,7 +721,8 @@ NixVectorRouting<T>::RouteOutput (Ptr<Packet> p, const IpHeader &header, Ptr<Net
       rtentry->SetGateway (IpAddress::GetZero ());
       for (uint32_t i = 0; i < m_ip->GetNInterfaces (); i++)
         {
-          Ptr<LoopbackNetDevice> loNetDevice = DynamicCast<LoopbackNetDevice> (m_ip->GetNetDevice (i));
+          Ptr<LoopbackNetDevice> loNetDevice
+              = DynamicCast<LoopbackNetDevice> (m_ip->GetNetDevice (i));
           if (loNetDevice)
             {
               rtentry->SetOutputDevice (loNetDevice);
@@ -716,9 +737,11 @@ NixVectorRouting<T>::RouteOutput (Ptr<Packet> p, const IpHeader &header, Ptr<Net
       /* when sending on link-local multicast, there have to be interface specified */
       if (destAddress.IsLinkLocalMulticast ())
         {
-          NS_ASSERT_MSG (oif, "Try to send on link-local multicast address, and no interface index is given!");
+          NS_ASSERT_MSG (
+              oif, "Try to send on link-local multicast address, and no interface index is given!");
           rtentry = Create<IpRoute> ();
-          rtentry->SetSource (m_ip->SourceAddressSelection (m_ip->GetInterfaceForDevice (oif), destAddress));
+          rtentry->SetSource (
+              m_ip->SourceAddressSelection (m_ip->GetInterfaceForDevice (oif), destAddress));
           rtentry->SetDestination (destAddress);
           rtentry->SetGateway (Ipv6Address::GetZero ());
           rtentry->SetOutputDevice (oif);
@@ -820,7 +843,8 @@ NixVectorRouting<T>::RouteOutput (Ptr<Packet> p, const IpHeader &header, Ptr<Net
           m_ipRouteCache.insert (typename IpRouteMap_t::value_type (destAddress, rtentry));
         }
 
-      NS_LOG_LOGIC ("Nix-vector contents: " << *nixVectorInCache << " : Remaining bits: " << nixVectorForPacket->GetRemainingBits ());
+      NS_LOG_LOGIC ("Nix-vector contents: " << *nixVectorInCache << " : Remaining bits: "
+                                            << nixVectorForPacket->GetRemainingBits ());
 
       // Add  nix-vector in the packet class
       // make sure the packet exists first
@@ -830,7 +854,7 @@ NixVectorRouting<T>::RouteOutput (Ptr<Packet> p, const IpHeader &header, Ptr<Net
           p->SetNixVector (nixVectorForPacket);
         }
     }
-  else // path doesn't exist
+  else  // path doesn't exist
     {
       NS_LOG_ERROR ("No path to the dest: " << destAddress);
       sockerr = Socket::ERROR_NOROUTETOHOST;
@@ -841,9 +865,13 @@ NixVectorRouting<T>::RouteOutput (Ptr<Packet> p, const IpHeader &header, Ptr<Net
 
 template <typename T>
 bool
-NixVectorRouting<T>::RouteInput (Ptr<const Packet> p, const IpHeader &header, Ptr<const NetDevice> idev,
-                                 UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                                 LocalDeliverCallback lcb, ErrorCallback ecb)
+NixVectorRouting<T>::RouteInput (Ptr<const Packet> p,
+                                 const IpHeader& header,
+                                 Ptr<const NetDevice> idev,
+                                 UnicastForwardCallback ucb,
+                                 MulticastForwardCallback mcb,
+                                 LocalDeliverCallback lcb,
+                                 ErrorCallback ecb)
 {
   NS_LOG_FUNCTION (this << p << header << header.GetSource () << header.GetDestination () << idev);
 
@@ -886,7 +914,7 @@ NixVectorRouting<T>::RouteInput (Ptr<const Packet> p, const IpHeader &header, Pt
       if (destAddress.IsMulticast ())
         {
           NS_LOG_LOGIC ("Multicast route not supported by Nix-Vector routing " << destAddress);
-          return false; // Let other routing protocols try to handle this
+          return false;  // Let other routing protocols try to handle this
         }
 
       // Check if input device supports IP forwarding
@@ -948,8 +976,8 @@ NixVectorRouting<T>::RouteInput (Ptr<const Packet> p, const IpHeader &header, Pt
       m_ipRouteCache.insert (typename IpRouteMap_t::value_type (destAddress, rtentry));
     }
 
-  NS_LOG_LOGIC ("At Node " << m_node->GetId () << ", Extracting " << numberOfBits <<
-                " bits from Nix-vector: " << nixVector << " : " << *nixVector);
+  NS_LOG_LOGIC ("At Node " << m_node->GetId () << ", Extracting " << numberOfBits
+                           << " bits from Nix-vector: " << nixVector << " : " << *nixVector);
 
   // call the unicast callback
   // local deliver is handled by Ipv4StaticRoutingImpl
@@ -982,8 +1010,7 @@ NixVectorRouting<T>::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::U
 
   *os << std::resetiosflags (std::ios::adjustfield) << std::setiosflags (std::ios::left);
 
-  *os << "Node: " << m_ip->template GetObject<Node> ()->GetId ()
-      << ", Time: " << Now ().As (unit)
+  *os << "Node: " << m_ip->template GetObject<Node> ()->GetId () << ", Time: " << Now ().As (unit)
       << ", Local time: " << m_ip->template GetObject<Node> ()->GetLocalTime ().As (unit)
       << ", Nix Routing" << std::endl;
 
@@ -992,7 +1019,8 @@ NixVectorRouting<T>::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::U
     {
       *os << std::setw (30) << "Destination";
       *os << "NixVector" << std::endl;
-      for (typename NixMap_t::const_iterator it = m_nixCache.begin (); it != m_nixCache.end (); it++)
+      for (typename NixMap_t::const_iterator it = m_nixCache.begin (); it != m_nixCache.end ();
+           it++)
         {
           std::ostringstream dest;
           dest << it->first;
@@ -1015,7 +1043,9 @@ NixVectorRouting<T>::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::U
       *os << std::setw (30) << "Gateway";
       *os << std::setw (30) << "Source";
       *os << "OutputDevice" << std::endl;
-      for (typename IpRouteMap_t::const_iterator it = m_ipRouteCache.begin (); it != m_ipRouteCache.end (); it++)
+      for (typename IpRouteMap_t::const_iterator it = m_ipRouteCache.begin ();
+           it != m_ipRouteCache.end ();
+           it++)
         {
           std::ostringstream dest, gw, src;
           dest << it->second->GetDestination ();
@@ -1048,50 +1078,59 @@ NixVectorRouting<T>::NotifyInterfaceUp (uint32_t i)
 {
   g_isCacheDirty = true;
 }
+
 template <typename T>
 void
 NixVectorRouting<T>::NotifyInterfaceDown (uint32_t i)
 {
   g_isCacheDirty = true;
 }
+
 template <typename T>
 void
 NixVectorRouting<T>::NotifyAddAddress (uint32_t interface, IpInterfaceAddress address)
 {
   g_isCacheDirty = true;
 }
+
 template <typename T>
 void
 NixVectorRouting<T>::NotifyRemoveAddress (uint32_t interface, IpInterfaceAddress address)
 {
   g_isCacheDirty = true;
 }
+
 template <typename T>
 void
-NixVectorRouting<T>::NotifyAddRoute (IpAddress dst, Ipv6Prefix mask, IpAddress nextHop, uint32_t interface, IpAddress prefixToUse)
+NixVectorRouting<T>::NotifyAddRoute (
+    IpAddress dst, Ipv6Prefix mask, IpAddress nextHop, uint32_t interface, IpAddress prefixToUse)
 {
   g_isCacheDirty = true;
 }
+
 template <typename T>
 void
-NixVectorRouting<T>::NotifyRemoveRoute (IpAddress dst, Ipv6Prefix mask, IpAddress nextHop, uint32_t interface, IpAddress prefixToUse)
+NixVectorRouting<T>::NotifyRemoveRoute (
+    IpAddress dst, Ipv6Prefix mask, IpAddress nextHop, uint32_t interface, IpAddress prefixToUse)
 {
   g_isCacheDirty = true;
 }
 
 template <typename T>
 bool
-NixVectorRouting<T>::BFS (uint32_t numberOfNodes, Ptr<Node> source,
-                          Ptr<Node> dest, std::vector< Ptr<Node> > & parentVector,
+NixVectorRouting<T>::BFS (uint32_t numberOfNodes,
+                          Ptr<Node> source,
+                          Ptr<Node> dest,
+                          std::vector<Ptr<Node>>& parentVector,
                           Ptr<NetDevice> oif) const
 {
   NS_LOG_FUNCTION (this << numberOfNodes << source << dest << parentVector << oif);
 
   NS_LOG_LOGIC ("Going from Node " << source->GetId () << " to Node " << dest->GetId ());
-  std::queue< Ptr<Node> > greyNodeList;  // discovered nodes with unexplored children
+  std::queue<Ptr<Node>> greyNodeList;  // discovered nodes with unexplored children
 
   // reset the parent vector
-  parentVector.assign (numberOfNodes, 0); // initialize to 0
+  parentVector.assign (numberOfNodes, 0);  // initialize to 0
 
   // Add the source node to the queue, set its parent to itself
   greyNodeList.push (source);
@@ -1130,7 +1169,7 @@ NixVectorRouting<T>::BFS (uint32_t numberOfNodes, Ptr<Node> source,
               return false;
             }
           Ptr<Channel> channel = oif->GetChannel ();
-          if ( !channel )
+          if (!channel)
             {
               return false;
             }
@@ -1144,11 +1183,13 @@ NixVectorRouting<T>::BFS (uint32_t numberOfNodes, Ptr<Node> source,
           // and scan through them.  We push them
           // to the greyNode queue, if they aren't
           // already there.
-          for (NetDeviceContainer::Iterator iter = netDeviceContainer.Begin (); iter != netDeviceContainer.End (); iter++)
+          for (NetDeviceContainer::Iterator iter = netDeviceContainer.Begin ();
+               iter != netDeviceContainer.End ();
+               iter++)
             {
               Ptr<Node> remoteNode = (*iter)->GetNode ();
               Ptr<IpInterface> remoteIpInterface = GetInterfaceByNetDevice (*iter);
-              if ( !remoteIpInterface || !(remoteIpInterface->IsUp ()))
+              if (!remoteIpInterface || !(remoteIpInterface->IsUp ()))
                 {
                   NS_LOG_LOGIC ("IpInterface either doesn't exist or is down");
                   continue;
@@ -1158,7 +1199,7 @@ NixVectorRouting<T>::BFS (uint32_t numberOfNodes, Ptr<Node> source,
               // by checking to see if it has a parent
               // if it doesn't (null or 0), then set its parent and
               // push to the queue
-              if ( !parentVector.at (remoteNode->GetId ()) )
+              if (!parentVector.at (remoteNode->GetId ()))
                 {
                   parentVector.at (remoteNode->GetId ()) = currNode;
                   greyNodeList.push (remoteNode);
@@ -1192,7 +1233,7 @@ NixVectorRouting<T>::BFS (uint32_t numberOfNodes, Ptr<Node> source,
                   continue;
                 }
               Ptr<Channel> channel = localNetDevice->GetChannel ();
-              if ( !channel )
+              if (!channel)
                 {
                   continue;
                 }
@@ -1206,11 +1247,13 @@ NixVectorRouting<T>::BFS (uint32_t numberOfNodes, Ptr<Node> source,
               // and scan through them.  We push them
               // to the greyNode queue, if they aren't
               // already there.
-              for (NetDeviceContainer::Iterator iter = netDeviceContainer.Begin (); iter != netDeviceContainer.End (); iter++)
+              for (NetDeviceContainer::Iterator iter = netDeviceContainer.Begin ();
+                   iter != netDeviceContainer.End ();
+                   iter++)
                 {
                   Ptr<Node> remoteNode = (*iter)->GetNode ();
                   Ptr<IpInterface> remoteIpInterface = GetInterfaceByNetDevice (*iter);
-                  if ( !remoteIpInterface || !(remoteIpInterface->IsUp ()))
+                  if (!remoteIpInterface || !(remoteIpInterface->IsUp ()))
                     {
                       NS_LOG_LOGIC ("IpInterface either doesn't exist or is down");
                       continue;
@@ -1220,7 +1263,7 @@ NixVectorRouting<T>::BFS (uint32_t numberOfNodes, Ptr<Node> source,
                   // by checking to see if it has a parent
                   // if it doesn't (null or 0), then set its parent and
                   // push to the queue
-                  if ( !parentVector.at (remoteNode->GetId ()) )
+                  if (!parentVector.at (remoteNode->GetId ()))
                     {
                       parentVector.at (remoteNode->GetId ()) = currNode;
                       greyNodeList.push (remoteNode);
@@ -1240,8 +1283,10 @@ NixVectorRouting<T>::BFS (uint32_t numberOfNodes, Ptr<Node> source,
 
 template <typename T>
 void
-NixVectorRouting<T>::PrintRoutingPath (Ptr<Node> source, IpAddress dest,
-                                       Ptr<OutputStreamWrapper> stream, Time::Unit unit) const
+NixVectorRouting<T>::PrintRoutingPath (Ptr<Node> source,
+                                       IpAddress dest,
+                                       Ptr<OutputStreamWrapper> stream,
+                                       Time::Unit unit) const
 {
   NS_LOG_FUNCTION (this << source << dest);
 
@@ -1252,7 +1297,7 @@ NixVectorRouting<T>::PrintRoutingPath (Ptr<Node> source, IpAddress dest,
   CheckCacheStateAndFlush ();
 
   Ptr<Node> destNode = GetNodeByIp (dest);
-  if ( !destNode )
+  if (!destNode)
     {
       NS_LOG_ERROR ("No routing path exists");
       return;
@@ -1264,8 +1309,7 @@ NixVectorRouting<T>::PrintRoutingPath (Ptr<Node> source, IpAddress dest,
   oldState.copyfmt (*os);
 
   *os << std::resetiosflags (std::ios::adjustfield) << std::setiosflags (std::ios::left);
-  *os << "Time: " << Now ().As (unit)
-      << ", Nix Routing" << std::endl;
+  *os << "Time: " << Now ().As (unit) << ", Nix Routing" << std::endl;
   *os << "Route path from ";
   *os << "Node " << source->GetId () << " to Node " << destNode->GetId () << ", ";
   *os << "Nix Vector: ";
@@ -1361,8 +1405,8 @@ NixVectorRouting<T>::PrintRoutingPath (Ptr<Node> source, IpAddress dest,
     {
       *os << ")" << std::endl;
       // No Route exists
-      *os << "There does not exist a path from Node " << source->GetId ()
-          << " to Node " << destNode->GetId () << "." << std::endl;
+      *os << "There does not exist a path from Node " << source->GetId () << " to Node "
+          << destNode->GetId () << "." << std::endl;
     }
   // Restore the previous ostream state
   (*os).copyfmt (oldState);
@@ -1385,9 +1429,9 @@ template void NixVectorRouting<Ipv4RoutingProtocol>::SetNode (Ptr<Node> node);
 template void NixVectorRouting<Ipv6RoutingProtocol>::SetNode (Ptr<Node> node);
 template void NixVectorRouting<Ipv4RoutingProtocol>::FlushGlobalNixRoutingCache (void) const;
 template void NixVectorRouting<Ipv6RoutingProtocol>::FlushGlobalNixRoutingCache (void) const;
-template void NixVectorRouting<Ipv4RoutingProtocol>::PrintRoutingPath (Ptr<Node> source, IpAddress dest,
-                                                                       Ptr<OutputStreamWrapper> stream, Time::Unit unit) const;
-template void NixVectorRouting<Ipv6RoutingProtocol>::PrintRoutingPath (Ptr<Node> source, IpAddress dest,
-                                                                       Ptr<OutputStreamWrapper> stream, Time::Unit unit) const;
+template void NixVectorRouting<Ipv4RoutingProtocol>::PrintRoutingPath (
+    Ptr<Node> source, IpAddress dest, Ptr<OutputStreamWrapper> stream, Time::Unit unit) const;
+template void NixVectorRouting<Ipv6RoutingProtocol>::PrintRoutingPath (
+    Ptr<Node> source, IpAddress dest, Ptr<OutputStreamWrapper> stream, Time::Unit unit) const;
 
-} // namespace ns3
+}  // namespace ns3

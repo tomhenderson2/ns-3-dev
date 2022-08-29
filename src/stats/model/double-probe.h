@@ -24,14 +24,15 @@
 #ifndef DOUBLE_PROBE_H
 #define DOUBLE_PROBE_H
 
-#include "ns3/probe.h"
-#include "ns3/object.h"
-#include "ns3/callback.h"
 #include "ns3/boolean.h"
-#include "ns3/traced-value.h"
+#include "ns3/callback.h"
+#include "ns3/object.h"
+#include "ns3/probe.h"
 #include "ns3/simulator.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup probes
@@ -101,9 +102,9 @@ private:
    */
   void TraceSink (double oldData, double newData);
 
-  TracedValue<double> m_output; //!< Output trace source.
+  TracedValue<double> m_output;  //!< Output trace source.
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // DOUBLE_PROBE_H
+#endif  // DOUBLE_PROBE_H

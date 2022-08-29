@@ -28,7 +28,6 @@
 
 using namespace ns3;
 
-
 /**
  * \ingroup lte-test
  * \ingroup tests
@@ -42,7 +41,6 @@ class LteInterferenceFrTestSuite : public TestSuite
 public:
   LteInterferenceFrTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -63,15 +61,16 @@ public:
    * \param dlSinr the DL SINR
    * \param ulSinr the UL SINR
    */
-  LteInterferenceHardFrTestCase (std::string name, double d1, double d2, double dlSinr, double ulSinr);
+  LteInterferenceHardFrTestCase (
+      std::string name, double d1, double d2, double dlSinr, double ulSinr);
   virtual ~LteInterferenceHardFrTestCase ();
 
 private:
   virtual void DoRun (void);
 
-  double m_d1; ///< distance between UE and ENB
-  double m_d2; ///< distance between UE and other ENB
-  double m_expectedDlSinrDb; ///< expected DL SINR in dB
+  double m_d1;  ///< distance between UE and ENB
+  double m_d2;  ///< distance between UE and other ENB
+  double m_expectedDlSinrDb;  ///< expected DL SINR in dB
 };
 
 /**
@@ -95,20 +94,25 @@ public:
    * \param edgeUlSinr the UL SINR
    * \param rspqThreshold RSPQ threshold
    */
-  LteInterferenceStrictFrTestCase (std::string name, double d1, double d2,
-                                   double commonDlSinr, double commonUlSinr, double edgeDlSinr, double edgeUlSinr,
+  LteInterferenceStrictFrTestCase (std::string name,
+                                   double d1,
+                                   double d2,
+                                   double commonDlSinr,
+                                   double commonUlSinr,
+                                   double edgeDlSinr,
+                                   double edgeUlSinr,
                                    uint32_t rspqThreshold);
   virtual ~LteInterferenceStrictFrTestCase ();
 
 private:
   virtual void DoRun (void);
 
-  double m_d1; ///< distance between UE and ENB
-  double m_d2; ///< distance between UE and other ENB
-  double m_commonDlSinrDb; ///< expected common DL SINR in dB
-  double m_edgeDlSinrDb; ///< expected edge DL SINR in dB
+  double m_d1;  ///< distance between UE and ENB
+  double m_d2;  ///< distance between UE and other ENB
+  double m_commonDlSinrDb;  ///< expected common DL SINR in dB
+  double m_edgeDlSinrDb;  ///< expected edge DL SINR in dB
 
-  uint32_t m_rspqThreshold; ///< RSPQ threshold
+  uint32_t m_rspqThreshold;  ///< RSPQ threshold
 };
 
 #endif /* LTE_TEST_INTERFERENCE_FR_H */

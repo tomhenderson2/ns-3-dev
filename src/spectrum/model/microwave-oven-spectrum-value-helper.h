@@ -21,12 +21,10 @@
 #ifndef MICROWAVE_OVEN_SPECTRUM_VALUE_HELPER_H
 #define MICROWAVE_OVEN_SPECTRUM_VALUE_HELPER_H
 
-
 #include <ns3/spectrum-value.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 
 /**
  * \ingroup spectrum
@@ -54,15 +52,8 @@ public:
    * cited paper
    */
   static Ptr<SpectrumValue> CreatePowerSpectralDensityMwo2 ();
-
 };
 
-
-
-
-
-} // namespace ns3
-
-
+}  // namespace ns3
 
 #endif /*  MICROWAVE_OVEN_SPECTRUM_VALUE_HELPER_H */

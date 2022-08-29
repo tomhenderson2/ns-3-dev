@@ -26,20 +26,21 @@
 #ifndef LR_WPAN_MAC_H
 #define LR_WPAN_MAC_H
 
-#include <ns3/object.h>
-#include <ns3/traced-callback.h>
-#include <ns3/traced-value.h>
+#include <ns3/event-id.h>
+#include <ns3/lr-wpan-fields.h>
+#include <ns3/lr-wpan-phy.h>
 #include <ns3/mac16-address.h>
 #include <ns3/mac64-address.h>
+#include <ns3/object.h>
 #include <ns3/sequence-number.h>
-#include <ns3/lr-wpan-phy.h>
-#include <ns3/lr-wpan-fields.h>
-#include <ns3/event-id.h>
+#include <ns3/traced-callback.h>
+#include <ns3/traced-value.h>
+
 #include <deque>
 #include <memory>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 class LrWpanCsmaCa;
@@ -47,7 +48,8 @@ class LrWpanCsmaCa;
 /**
  * \defgroup lr-wpan LR-WPAN models
  *
- * This section documents the API of the IEEE 802.15.4-related models.  For a generic functional description, please refer to the ns-3 manual.
+ * This section documents the API of the IEEE 802.15.4-related models.  For a generic functional
+ * description, please refer to the ns-3 manual.
  */
 
 /**
@@ -57,10 +59,10 @@ class LrWpanCsmaCa;
  */
 typedef enum
 {
-  TX_OPTION_NONE = 0,    //!< TX_OPTION_NONE
-  TX_OPTION_ACK = 1,     //!< TX_OPTION_ACK
-  TX_OPTION_GTS = 2,     //!< TX_OPTION_GTS
-  TX_OPTION_INDIRECT = 4 //!< TX_OPTION_INDIRECT
+  TX_OPTION_NONE = 0,  //!< TX_OPTION_NONE
+  TX_OPTION_ACK = 1,  //!< TX_OPTION_ACK
+  TX_OPTION_GTS = 2,  //!< TX_OPTION_GTS
+  TX_OPTION_INDIRECT = 4  //!< TX_OPTION_INDIRECT
 } LrWpanTxOption;
 
 /**
@@ -70,16 +72,16 @@ typedef enum
  */
 typedef enum
 {
-  MAC_IDLE,              //!< MAC_IDLE
-  MAC_CSMA,              //!< MAC_CSMA
-  MAC_SENDING,           //!< MAC_SENDING
-  MAC_ACK_PENDING,       //!< MAC_ACK_PENDING
-  CHANNEL_ACCESS_FAILURE, //!< CHANNEL_ACCESS_FAILURE
-  CHANNEL_IDLE,          //!< CHANNEL_IDLE
-  SET_PHY_TX_ON,         //!< SET_PHY_TX_ON
-  MAC_GTS,               //!< MAC_GTS
-  MAC_INACTIVE,          //!< MAC_INACTIVE
-  MAC_CSMA_DEFERRED      //!< MAC_CSMA_DEFERRED
+  MAC_IDLE,  //!< MAC_IDLE
+  MAC_CSMA,  //!< MAC_CSMA
+  MAC_SENDING,  //!< MAC_SENDING
+  MAC_ACK_PENDING,  //!< MAC_ACK_PENDING
+  CHANNEL_ACCESS_FAILURE,  //!< CHANNEL_ACCESS_FAILURE
+  CHANNEL_IDLE,  //!< CHANNEL_IDLE
+  SET_PHY_TX_ON,  //!< SET_PHY_TX_ON
+  MAC_GTS,  //!< MAC_GTS
+  MAC_INACTIVE,  //!< MAC_INACTIVE
+  MAC_CSMA_DEFERRED  //!< MAC_CSMA_DEFERRED
 } LrWpanMacState;
 
 /**
@@ -89,10 +91,10 @@ typedef enum
  */
 typedef enum
 {
-  BEACON,           //!< The Beacon transmission or reception Period
-  CAP,              //!< Contention Access Period
-  CFP,              //!< Contention Free Period
-  INACTIVE          //!< Inactive Period or unslotted CSMA-CA
+  BEACON,  //!< The Beacon transmission or reception Period
+  CAP,  //!< Contention Access Period
+  CFP,  //!< Contention Free Period
+  INACTIVE  //!< Inactive Period or unslotted CSMA-CA
 } SuperframeStatus;
 
 /**
@@ -102,8 +104,8 @@ typedef enum
  */
 typedef enum
 {
-  OUTGOING = 0,   //!< Outgoing Superframe
-  INCOMING = 1    //!< Incoming Superframe
+  OUTGOING = 0,  //!< Outgoing Superframe
+  INCOMING = 1  //!< Incoming Superframe
 } SuperframeType;
 
 /**
@@ -113,14 +115,15 @@ typedef enum
  */
 typedef enum
 {
-  MLME_NONE =        0, //!< No pending primitive
-  MLME_START_REQ =   1, //!< Pending MLME-START.request primitive
-  MLME_SCAN_REQ  =   2, //!< Pending MLME-SCAN.request primitive
-  MLME_ASSOC_REQ =   3, //!< Pending MLME-ASSOCIATION.request primitive
-  MLME_SYNC_REQ  =   4  //!< Pending MLME-SYNC.request primitive
+  MLME_NONE = 0,  //!< No pending primitive
+  MLME_START_REQ = 1,  //!< Pending MLME-START.request primitive
+  MLME_SCAN_REQ = 2,  //!< Pending MLME-SCAN.request primitive
+  MLME_ASSOC_REQ = 3,  //!< Pending MLME-ASSOCIATION.request primitive
+  MLME_SYNC_REQ = 4  //!< Pending MLME-SYNC.request primitive
 } PendingPrimitiveStatus;
 
-namespace TracedValueCallback {
+namespace TracedValueCallback
+{
 
 /**
  * \ingroup lr-wpan
@@ -129,8 +132,7 @@ namespace TracedValueCallback {
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (*LrWpanMacState)(LrWpanMacState oldValue,
-                               LrWpanMacState newValue);
+typedef void (*LrWpanMacState) (LrWpanMacState oldValue, LrWpanMacState newValue);
 
 /**
  * \ingroup lr-wpan
@@ -139,8 +141,7 @@ typedef void (*LrWpanMacState)(LrWpanMacState oldValue,
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (*SuperframeStatus)(SuperframeStatus oldValue,
-                                 SuperframeStatus newValue);
+typedef void (*SuperframeStatus) (SuperframeStatus oldValue, SuperframeStatus newValue);
 
 }  // namespace TracedValueCallback
 
@@ -178,7 +179,7 @@ typedef enum
  */
 typedef enum
 {
-  MLMESCAN_ED  = 0x00,
+  MLMESCAN_ED = 0x00,
   MLMESCAN_ACTIVE = 0x01,
   MLMESCAN_PASSIVE = 0x02,
   MLMESCAN_ORPHAN = 0x03
@@ -191,18 +192,18 @@ typedef enum
  */
 typedef enum
 {
-  IEEE_802_15_4_SUCCESS                = 0,
-  IEEE_802_15_4_TRANSACTION_OVERFLOW   = 1,
-  IEEE_802_15_4_TRANSACTION_EXPIRED    = 2,
+  IEEE_802_15_4_SUCCESS = 0,
+  IEEE_802_15_4_TRANSACTION_OVERFLOW = 1,
+  IEEE_802_15_4_TRANSACTION_EXPIRED = 2,
   IEEE_802_15_4_CHANNEL_ACCESS_FAILURE = 3,
-  IEEE_802_15_4_INVALID_ADDRESS        = 4,
-  IEEE_802_15_4_INVALID_GTS            = 5,
-  IEEE_802_15_4_NO_ACK                 = 6,
-  IEEE_802_15_4_COUNTER_ERROR          = 7,
-  IEEE_802_15_4_FRAME_TOO_LONG         = 8,
-  IEEE_802_15_4_UNAVAILABLE_KEY        = 9,
-  IEEE_802_15_4_UNSUPPORTED_SECURITY   = 10,
-  IEEE_802_15_4_INVALID_PARAMETER      = 11
+  IEEE_802_15_4_INVALID_ADDRESS = 4,
+  IEEE_802_15_4_INVALID_GTS = 5,
+  IEEE_802_15_4_NO_ACK = 6,
+  IEEE_802_15_4_COUNTER_ERROR = 7,
+  IEEE_802_15_4_FRAME_TOO_LONG = 8,
+  IEEE_802_15_4_UNAVAILABLE_KEY = 9,
+  IEEE_802_15_4_UNSUPPORTED_SECURITY = 10,
+  IEEE_802_15_4_INVALID_PARAMETER = 11
 } LrWpanMcpsDataConfirmStatus;
 
 /**
@@ -212,15 +213,15 @@ typedef enum
  */
 typedef enum
 {
-  MLMESTART_SUCCESS                = 0,
-  MLMESTART_NO_SHORT_ADDRESS       = 1,
-  MLMESTART_SUPERFRAME_OVERLAP     = 2,
-  MLMESTART_TRACKING_OFF           = 3,
-  MLMESTART_INVALID_PARAMETER      = 4,
-  MLMESTART_COUNTER_ERROR          = 5,
-  MLMESTART_FRAME_TOO_LONG         = 6,
-  MLMESTART_UNAVAILABLE_KEY        = 7,
-  MLMESTART_UNSUPPORTED_SECURITY   = 8,
+  MLMESTART_SUCCESS = 0,
+  MLMESTART_NO_SHORT_ADDRESS = 1,
+  MLMESTART_SUPERFRAME_OVERLAP = 2,
+  MLMESTART_TRACKING_OFF = 3,
+  MLMESTART_INVALID_PARAMETER = 4,
+  MLMESTART_COUNTER_ERROR = 5,
+  MLMESTART_FRAME_TOO_LONG = 6,
+  MLMESTART_UNAVAILABLE_KEY = 7,
+  MLMESTART_UNSUPPORTED_SECURITY = 8,
   MLMESTART_CHANNEL_ACCESS_FAILURE = 9
 } LrWpanMlmeStartConfirmStatus;
 
@@ -231,15 +232,15 @@ typedef enum
  */
 typedef enum
 {
-  MLMESCAN_SUCCESS                = 0,
-  MLMESCAN_LIMIT_REACHED          = 1,
-  MLMESCAN_NO_BEACON              = 2,
-  MLMESCAN_SCAN_IN_PROGRESS       = 3,
-  MLMESCAN_COUNTER_ERROR          = 4,
-  MLMESCAN_FRAME_TOO_LONG         = 5,
-  MLMESCAN_UNAVAILABLE_KEY        = 6,
-  MLMESCAN_UNSUPPORTED_SECURITY   = 7,
-  MLMESCAN_INVALID_PARAMETER      = 8
+  MLMESCAN_SUCCESS = 0,
+  MLMESCAN_LIMIT_REACHED = 1,
+  MLMESCAN_NO_BEACON = 2,
+  MLMESCAN_SCAN_IN_PROGRESS = 3,
+  MLMESCAN_COUNTER_ERROR = 4,
+  MLMESCAN_FRAME_TOO_LONG = 5,
+  MLMESCAN_UNAVAILABLE_KEY = 6,
+  MLMESCAN_UNSUPPORTED_SECURITY = 7,
+  MLMESCAN_INVALID_PARAMETER = 8
 } LrWpanMlmeScanConfirmStatus;
 
 /**
@@ -249,16 +250,16 @@ typedef enum
  */
 typedef enum
 {
-  MLMEASSOC_SUCCESS                 = 0,
-  MLMEASSOC_FULL_CAPACITY           = 1,
-  MLMEASSOC_ACCESS_DENIED           = 2,
-  MLMEASSOC_CHANNEL_ACCESS_FAILURE  = 3,
-  MLMEASSOC_NO_ACK                  = 4,
-  MLMEASSOC_NO_DATA                 = 5,
-  MLMEASSOC_COUNTER_ERROR           = 6,
-  MLMEASSOC_FRAME_TOO_LONG          = 7,
-  MLMEASSOC_UNSUPPORTED_LEGACY      = 8,
-  MLMEASSOC_INVALID_PARAMETER       = 9
+  MLMEASSOC_SUCCESS = 0,
+  MLMEASSOC_FULL_CAPACITY = 1,
+  MLMEASSOC_ACCESS_DENIED = 2,
+  MLMEASSOC_CHANNEL_ACCESS_FAILURE = 3,
+  MLMEASSOC_NO_ACK = 4,
+  MLMEASSOC_NO_DATA = 5,
+  MLMEASSOC_COUNTER_ERROR = 6,
+  MLMEASSOC_FRAME_TOO_LONG = 7,
+  MLMEASSOC_UNSUPPORTED_LEGACY = 8,
+  MLMEASSOC_INVALID_PARAMETER = 9
 } LrWpanMlmeAssociateConfirmStatus;
 
 /**
@@ -268,9 +269,9 @@ typedef enum
  */
 typedef enum
 {
-  MLMESYNCLOSS_PAN_ID_CONFLICT    = 0,
-  MLMESYNCLOSS_REALIGMENT         = 1,
-  MLMESYNCLOSS_BEACON_LOST        = 2,
+  MLMESYNCLOSS_PAN_ID_CONFLICT = 0,
+  MLMESYNCLOSS_REALIGMENT = 1,
+  MLMESYNCLOSS_BEACON_LOST = 2,
   MLMESYNCLOSS_SUPERFRAME_OVERLAP = 3
 } LrWpanSyncLossReason;
 
@@ -281,14 +282,14 @@ typedef enum
  */
 typedef enum
 {
-  MLMECOMMSTATUS_SUCCESS                = 0,
-  MLMECOMMSTATUS_TRANSACTION_OVERFLOW   = 1,
-  MLMECOMMSTATUS_TRANSACTION_EXPIRED    = 2,
+  MLMECOMMSTATUS_SUCCESS = 0,
+  MLMECOMMSTATUS_TRANSACTION_OVERFLOW = 1,
+  MLMECOMMSTATUS_TRANSACTION_EXPIRED = 2,
   MLMECOMMSTATUS_CHANNEL_ACCESS_FAILURE = 3,
-  MLMECOMMSTATUS_NO_ACK                 = 4,
-  MLMECOMMSTATUS_COUNTER_ERROR          = 5,
-  MLMECOMMSTATUS_FRAME_TOO_LONG         = 6,
-  MLMECOMMSTATUS_INVALID_PARAMETER      = 7
+  MLMECOMMSTATUS_NO_ACK = 4,
+  MLMECOMMSTATUS_COUNTER_ERROR = 5,
+  MLMECOMMSTATUS_FRAME_TOO_LONG = 6,
+  MLMECOMMSTATUS_INVALID_PARAMETER = 7
 } LrWpanMlmeCommStatus;
 
 /**
@@ -298,15 +299,15 @@ typedef enum
  */
 typedef enum
 {
-  MLMEPOLL_SUCCESS                = 0,
+  MLMEPOLL_SUCCESS = 0,
   MLMEPOLL_CHANNEL_ACCESS_FAILURE = 2,
-  MLMEPOLL_NO_ACK                 = 3,
-  MLMEPOLL_NO_DATA                = 4,
-  MLMEPOLL_COUNTER_ERROR          = 5,
-  MLMEPOLL_FRAME_TOO_LONG         = 6,
-  MLMEPOLL_UNAVAILABLE_KEY        = 7,
-  MLMEPOLL_UNSUPPORTED_SECURITY   = 8,
-  MLMEPOLL_INVALID_PARAMETER      = 9
+  MLMEPOLL_NO_ACK = 3,
+  MLMEPOLL_NO_DATA = 4,
+  MLMEPOLL_COUNTER_ERROR = 5,
+  MLMEPOLL_FRAME_TOO_LONG = 6,
+  MLMEPOLL_UNAVAILABLE_KEY = 7,
+  MLMEPOLL_UNSUPPORTED_SECURITY = 8,
+  MLMEPOLL_INVALID_PARAMETER = 9
 } LrWpanMlmePollConfirmStatus;
 
 /**
@@ -316,16 +317,24 @@ typedef enum
  */
 struct PanDescriptor
 {
-  LrWpanAddressMode m_coorAddrMode; //!< The coordinator addressing mode corresponding to the received beacon frame.
-  uint16_t m_coorPanId;             //!< The PAN ID of the coordinator as specified in the received beacon frame.
-  Mac16Address m_coorShortAddr;     //!< The coordinator short address as specified in the coordinator address mode.
-  Mac64Address m_coorExtAddr;       //!< The coordinator extended address as specified in the coordinator address mode.
-  uint8_t m_logCh;                  //!< The current channel number occupied by the network.
-  uint8_t m_logChPage;              //!< The current channel page occupied by the network.
-  SuperframeField m_superframeSpec; //!< The superframe specification as specified in the received beacon frame.
-  bool m_gtsPermit;                 //!< TRUE if the beacon is from the PAN coordinator that is accepting GTS requests.
-  uint8_t m_linkQuality;            //!< The LQI at which the network beacon was received. Lower values represent lower LQI.
-  Time m_timeStamp;                 //!< Beacon frame reception time. Used as Time data type in ns-3 to avoid precision problems.
+  LrWpanAddressMode m_coorAddrMode;  //!< The coordinator addressing mode corresponding to the
+                                     //!< received beacon frame.
+  uint16_t
+      m_coorPanId;  //!< The PAN ID of the coordinator as specified in the received beacon frame.
+  Mac16Address m_coorShortAddr;  //!< The coordinator short address as specified in the coordinator
+                                 //!< address mode.
+  Mac64Address m_coorExtAddr;  //!< The coordinator extended address as specified in the coordinator
+                               //!< address mode.
+  uint8_t m_logCh;  //!< The current channel number occupied by the network.
+  uint8_t m_logChPage;  //!< The current channel page occupied by the network.
+  SuperframeField m_superframeSpec;  //!< The superframe specification as specified in the received
+                                     //!< beacon frame.
+  bool m_gtsPermit;  //!< TRUE if the beacon is from the PAN coordinator that is accepting GTS
+                     //!< requests.
+  uint8_t m_linkQuality;  //!< The LQI at which the network beacon was received. Lower values
+                          //!< represent lower LQI.
+  Time m_timeStamp;  //!< Beacon frame reception time. Used as Time data type in ns-3 to avoid
+                     //!< precision problems.
 };
 
 /**
@@ -335,13 +344,13 @@ struct PanDescriptor
  */
 struct McpsDataRequestParams
 {
-  LrWpanAddressMode m_srcAddrMode {SHORT_ADDR}; //!< Source address mode
-  LrWpanAddressMode m_dstAddrMode {SHORT_ADDR}; //!< Destination address mode
-  uint16_t m_dstPanId {0};                      //!< Destination PAN identifier
-  Mac16Address m_dstAddr;                       //!< Destination address
-  Mac64Address m_dstExtAddr;                    //!< Destination extended address
-  uint8_t m_msduHandle {0};                     //!< MSDU handle
-  uint8_t m_txOptions {0};                      //!< Tx Options (bitfield)
+  LrWpanAddressMode m_srcAddrMode{ SHORT_ADDR };  //!< Source address mode
+  LrWpanAddressMode m_dstAddrMode{ SHORT_ADDR };  //!< Destination address mode
+  uint16_t m_dstPanId{ 0 };  //!< Destination PAN identifier
+  Mac16Address m_dstAddr;  //!< Destination address
+  Mac64Address m_dstExtAddr;  //!< Destination extended address
+  uint8_t m_msduHandle{ 0 };  //!< MSDU handle
+  uint8_t m_txOptions{ 0 };  //!< Tx Options (bitfield)
 };
 
 /**
@@ -351,8 +360,8 @@ struct McpsDataRequestParams
  */
 struct McpsDataConfirmParams
 {
-  uint8_t m_msduHandle; //!< MSDU handle
-  LrWpanMcpsDataConfirmStatus m_status; //!< The status of the last MSDU transmission
+  uint8_t m_msduHandle;  //!< MSDU handle
+  LrWpanMcpsDataConfirmStatus m_status;  //!< The status of the last MSDU transmission
 };
 
 /**
@@ -362,16 +371,16 @@ struct McpsDataConfirmParams
  */
 struct McpsDataIndicationParams
 {
-  uint8_t m_srcAddrMode;      //!< Source address mode
-  uint16_t m_srcPanId;        //!< Source PAN identifier
-  Mac16Address m_srcAddr;     //!< Source address
+  uint8_t m_srcAddrMode;  //!< Source address mode
+  uint16_t m_srcPanId;  //!< Source PAN identifier
+  Mac16Address m_srcAddr;  //!< Source address
   Mac64Address m_srcExtAddr;  //!< Source extended address
-  uint8_t m_dstAddrMode;      //!< Destination address mode
-  uint16_t m_dstPanId;        //!< Destination PAN identifier
-  Mac16Address m_dstAddr;     //!< Destination address
+  uint8_t m_dstAddrMode;  //!< Destination address mode
+  uint16_t m_dstPanId;  //!< Destination PAN identifier
+  Mac16Address m_dstAddr;  //!< Destination address
   Mac64Address m_dstExtAddr;  //!< Destination extended address
   uint8_t m_mpduLinkQuality;  //!< LQI value measured during reception of the MPDU
-  uint8_t m_dsn;              //!< The DSN of the received data frame
+  uint8_t m_dsn;  //!< The DSN of the received data frame
 };
 
 /**
@@ -381,8 +390,9 @@ struct McpsDataIndicationParams
  */
 struct MlmeAssociateIndicationParams
 {
-  Mac64Address m_extDevAddr;        //!< The extended address of the device requesting association
-  CapabilityField capabilityInfo;   //!< The operational capabilities of the device requesting association.
+  Mac64Address m_extDevAddr;  //!< The extended address of the device requesting association
+  CapabilityField
+      capabilityInfo;  //!< The operational capabilities of the device requesting association.
 };
 
 /**
@@ -392,9 +402,11 @@ struct MlmeAssociateIndicationParams
  */
 struct MlmeAssociateResponseParams
 {
-  Mac64Address m_extDevAddr;        //!< The extended address of the device requesting association
-  Mac16Address m_assocShortAddr;    //!< The short address allocated by the coordinator on succesful assoc. FF:FF = Unsuccessful
-  LrWpanAssociationStatus m_status; //!< The status of the association attempt (As defined on Table 83 IEEE 802.15.4-2006)
+  Mac64Address m_extDevAddr;  //!< The extended address of the device requesting association
+  Mac16Address m_assocShortAddr;  //!< The short address allocated by the coordinator on succesful
+                                  //!< assoc. FF:FF = Unsuccessful
+  LrWpanAssociationStatus m_status;  //!< The status of the association attempt (As defined on Table
+                                     //!< 83 IEEE 802.15.4-2006)
 };
 
 /**
@@ -404,15 +416,25 @@ struct MlmeAssociateResponseParams
  */
 struct MlmeStartRequestParams
 {
-  uint16_t m_PanId {0};            //!< Pan Identifier used by the device.
-  uint8_t m_logCh {11};            //!< Logical channel on which to start using the new superframe configuration.
-  uint32_t m_logChPage {0};        //!< Logical channel page on which to start using the new superframe configuration.
-  uint32_t m_startTime {0};        //!< Time at which to begin transmitting beacons (Used by Coordinator not PAN Coordinators). The time is specified in symbols.
-  uint8_t m_bcnOrd {15};           //!< Beacon Order, Used to calculate the beacon interval, a value of 15 indicates no periodic beacons will be transmitted.
-  uint8_t m_sfrmOrd {15};          //!< Superframe Order, indicates the length of the CAP in time slots.
-  bool m_panCoor {false};          //!< On true this device will become coordinator.
-  bool m_battLifeExt {false};      //!< Flag indicating whether or not the Battery life extension (BLE) features are used.
-  bool m_coorRealgn {false};       //!< True if a realignment request command is to be transmitted prior changing the superframe.
+  uint16_t m_PanId{ 0 };  //!< Pan Identifier used by the device.
+  uint8_t m_logCh{
+    11
+  };  //!< Logical channel on which to start using the new superframe configuration.
+  uint32_t m_logChPage{
+    0
+  };  //!< Logical channel page on which to start using the new superframe configuration.
+  uint32_t m_startTime{ 0 };  //!< Time at which to begin transmitting beacons (Used by Coordinator
+                              //!< not PAN Coordinators). The time is specified in symbols.
+  uint8_t m_bcnOrd{ 15 };  //!< Beacon Order, Used to calculate the beacon interval, a value of 15
+                           //!< indicates no periodic beacons will be transmitted.
+  uint8_t m_sfrmOrd{ 15 };  //!< Superframe Order, indicates the length of the CAP in time slots.
+  bool m_panCoor{ false };  //!< On true this device will become coordinator.
+  bool m_battLifeExt{
+    false
+  };  //!< Flag indicating whether or not the Battery life extension (BLE) features are used.
+  bool m_coorRealgn{
+    false
+  };  //!< True if a realignment request command is to be transmitted prior changing the superframe.
 };
 
 /**
@@ -422,8 +444,9 @@ struct MlmeStartRequestParams
  */
 struct MlmeSyncRequestParams
 {
-  uint8_t m_logCh;                //!< The channel number on which to attempt coordinator synchronization.
-  bool m_trackBcn {false};        //!< True if the mlme sync with the next beacon and attempts to track future beacons. False if mlme sync only the next beacon.
+  uint8_t m_logCh;  //!< The channel number on which to attempt coordinator synchronization.
+  bool m_trackBcn{ false };  //!< True if the mlme sync with the next beacon and attempts to track
+                             //!< future beacons. False if mlme sync only the next beacon.
 };
 
 /**
@@ -433,10 +456,12 @@ struct MlmeSyncRequestParams
  */
 struct MlmePollRequestParams
 {
-  LrWpanAddressMode m_coorAddrMode {SHORT_ADDR}; //!< The addressing mode of the coordinator to which the pool is intended.
-  uint16_t m_coorPanId {0};                      //!< The PAN id of the coordinator to which the poll is intended.
-  Mac16Address m_coorShortAddr;                  //!< Coordinator short address.
-  Mac64Address m_coorExtAddr;                    //!< Coordinator extended address.
+  LrWpanAddressMode m_coorAddrMode{
+    SHORT_ADDR
+  };  //!< The addressing mode of the coordinator to which the pool is intended.
+  uint16_t m_coorPanId{ 0 };  //!< The PAN id of the coordinator to which the poll is intended.
+  Mac16Address m_coorShortAddr;  //!< Coordinator short address.
+  Mac64Address m_coorExtAddr;  //!< Coordinator extended address.
 };
 
 /**
@@ -446,10 +471,12 @@ struct MlmePollRequestParams
  */
 struct MlmeScanRequestParams
 {
-  LrWpanMlmeScanType m_scanType {};    //!< Indicates the type of scan performed as described in IEEE 802.15.4-2011 (5.1.2.1).
-  uint32_t m_scanChannels {0x7FFFFFF}; //!< The channel numbers to be scanned.
-  uint8_t m_scanDuration {14};         //!< A value used to calculate the length of time to spend scanning [aBaseSuperframeDuration * (2^m_scanDuration +)].
-  uint32_t m_chPage;                   //!< The channel page on which to perform scan.
+  LrWpanMlmeScanType m_scanType{};  //!< Indicates the type of scan performed as described in IEEE
+                                    //!< 802.15.4-2011 (5.1.2.1).
+  uint32_t m_scanChannels{ 0x7FFFFFF };  //!< The channel numbers to be scanned.
+  uint8_t m_scanDuration{ 14 };  //!< A value used to calculate the length of time to spend scanning
+                                 //!< [aBaseSuperframeDuration * (2^m_scanDuration +)].
+  uint32_t m_chPage;  //!< The channel page on which to perform scan.
 };
 
 /**
@@ -459,12 +486,17 @@ struct MlmeScanRequestParams
  */
 struct MlmeScanConfirmParams
 {
-  LrWpanMlmeScanConfirmStatus m_status;        //!< The status of the scan request.
-  LrWpanMlmeScanType m_scanType;               //!< Indicates the type of scan performed (ED,ACTIVE,PASSIVE,ORPHAN).
-  uint32_t m_chPage;                           //!< The channel page on which the scan was performed.
-  std::vector <uint8_t> m_unscannedCh;         //!< A list of channels given in the request which were not scanned (Not valid for ED scans).
-  std::vector <uint8_t> m_energyDetList;       //!< A list of energy measurements, one for each channel searched during ED scan (Not valid for Active, Passive or Orphan Scans)
-  std::vector <PanDescriptor> m_panDescList;   //!< A list of PAN descriptor, one for each beacon found (Not valid for ED and Orphan scans).
+  LrWpanMlmeScanConfirmStatus m_status;  //!< The status of the scan request.
+  LrWpanMlmeScanType
+      m_scanType;  //!< Indicates the type of scan performed (ED,ACTIVE,PASSIVE,ORPHAN).
+  uint32_t m_chPage;  //!< The channel page on which the scan was performed.
+  std::vector<uint8_t> m_unscannedCh;  //!< A list of channels given in the request which were not
+                                       //!< scanned (Not valid for ED scans).
+  std::vector<uint8_t>
+      m_energyDetList;  //!< A list of energy measurements, one for each channel searched during ED
+                        //!< scan (Not valid for Active, Passive or Orphan Scans)
+  std::vector<PanDescriptor> m_panDescList;  //!< A list of PAN descriptor, one for each beacon
+                                             //!< found (Not valid for ED and Orphan scans).
 };
 
 /**
@@ -474,13 +506,17 @@ struct MlmeScanConfirmParams
  */
 struct MlmeAssociateRequestParams
 {
-  uint8_t m_chNum {11};                  //!< The channel number on which to attempt association.
-  uint32_t m_chPage {0};                 //!< The channel page on which to attempt association.
-  uint8_t m_coordAddrMode {SHORT_ADDR};  //!< The coordinator addressing mode for this primitive and subsequent MPDU.
-  uint16_t m_coordPanId {0};             //!< The identifier of the PAN with which to associate.
-  Mac16Address m_coordShortAddr;         //!< The short address of the coordinator with which to associate.
-  Mac64Address m_coordExtAddr;           //!< The extended address of the coordinator with which to associate.
-  CapabilityField m_capabilityInfo;      //!< Specifies the operational capabilities of the associating device.
+  uint8_t m_chNum{ 11 };  //!< The channel number on which to attempt association.
+  uint32_t m_chPage{ 0 };  //!< The channel page on which to attempt association.
+  uint8_t m_coordAddrMode{
+    SHORT_ADDR
+  };  //!< The coordinator addressing mode for this primitive and subsequent MPDU.
+  uint16_t m_coordPanId{ 0 };  //!< The identifier of the PAN with which to associate.
+  Mac16Address m_coordShortAddr;  //!< The short address of the coordinator with which to associate.
+  Mac64Address
+      m_coordExtAddr;  //!< The extended address of the coordinator with which to associate.
+  CapabilityField
+      m_capabilityInfo;  //!< Specifies the operational capabilities of the associating device.
 };
 
 /**
@@ -490,8 +526,8 @@ struct MlmeAssociateRequestParams
  */
 struct MlmeAssociateConfirmParams
 {
-  Mac16Address m_assocShortAddr;             //!< The short address used in the association request
-  LrWpanMlmeAssociateConfirmStatus m_status; //!< The status of a MLME-associate.request
+  Mac16Address m_assocShortAddr;  //!< The short address used in the association request
+  LrWpanMlmeAssociateConfirmStatus m_status;  //!< The status of a MLME-associate.request
 };
 
 /**
@@ -501,7 +537,7 @@ struct MlmeAssociateConfirmParams
  */
 struct MlmeStartConfirmParams
 {
-  LrWpanMlmeStartConfirmStatus m_status; //!< The status of a MLME-start.request
+  LrWpanMlmeStartConfirmStatus m_status;  //!< The status of a MLME-start.request
 };
 
 /**
@@ -511,11 +547,11 @@ struct MlmeStartConfirmParams
  */
 struct MlmeBeaconNotifyIndicationParams
 {
-  uint8_t m_bsn;                  //!< The beacon sequence number.
+  uint8_t m_bsn;  //!< The beacon sequence number.
   PanDescriptor m_panDescriptor;  //!< The PAN descriptor for the received beacon.
 
-  uint32_t m_sduLength;           //!< The number of octets contained in the beacon payload.
-  Ptr<Packet> m_sdu;              //!< The set of octets comprising the beacon payload.
+  uint32_t m_sduLength;  //!< The number of octets contained in the beacon payload.
+  Ptr<Packet> m_sdu;  //!< The set of octets comprising the beacon payload.
 };
 
 /**
@@ -525,9 +561,11 @@ struct MlmeBeaconNotifyIndicationParams
  */
 struct MlmeSyncLossIndicationParams
 {
-  LrWpanSyncLossReason m_lossReason;   //!< The reason for the lost of synchronization.
-  uint16_t m_panId;                    //!< The PAN identifier with which the device lost synchronization or to which it was realigned.
-  uint8_t  m_logCh;                    //!< The channel number on which the device lost synchronization or to which it was realigned.
+  LrWpanSyncLossReason m_lossReason;  //!< The reason for the lost of synchronization.
+  uint16_t m_panId;  //!< The PAN identifier with which the device lost synchronization or to which
+                     //!< it was realigned.
+  uint8_t m_logCh;  //!< The channel number on which the device lost synchronization or to which it
+                    //!< was realigned.
 };
 
 /**
@@ -537,14 +575,19 @@ struct MlmeSyncLossIndicationParams
  */
 struct MlmeCommStatusIndicationParams
 {
-  uint16_t m_panId;             //!< The PAN identifier of the device from which the frame was received or to which the frame was being sent.
-  uint8_t  m_srcAddrMode;       //!< The source addressing mode for this primitive
-  Mac16Address m_srcShortAddr;  //!< The short address of the entity from which the frame causing the error originated.
-  Mac64Address m_srcExtAddr;    //!< The extended address of the entity from which the frame causing the error originated.
-  uint8_t m_dstAddrMode;        //!< The destination addressing mode for this primitive.
-  Mac16Address m_dstShortAddr;  //!< The short address of the device for which the frame was intended.
-  Mac64Address m_dstExtAddr;    //!< The extended address of the device for which the frame was intended.
-  LrWpanMlmeCommStatus m_status; //!< The communication status
+  uint16_t m_panId;  //!< The PAN identifier of the device from which the frame was received or to
+                     //!< which the frame was being sent.
+  uint8_t m_srcAddrMode;  //!< The source addressing mode for this primitive
+  Mac16Address m_srcShortAddr;  //!< The short address of the entity from which the frame causing
+                                //!< the error originated.
+  Mac64Address m_srcExtAddr;  //!< The extended address of the entity from which the frame causing
+                              //!< the error originated.
+  uint8_t m_dstAddrMode;  //!< The destination addressing mode for this primitive.
+  Mac16Address
+      m_dstShortAddr;  //!< The short address of the device for which the frame was intended.
+  Mac64Address
+      m_dstExtAddr;  //!< The extended address of the device for which the frame was intended.
+  LrWpanMlmeCommStatus m_status;  //!< The communication status
 };
 
 /**
@@ -554,7 +597,8 @@ struct MlmeCommStatusIndicationParams
  */
 struct MlmePollConfirmParams
 {
-  LrWpanMlmePollConfirmStatus m_status; //!< The confirmation status resulting from a MLME-poll.request.
+  LrWpanMlmePollConfirmStatus
+      m_status;  //!< The confirmation status resulting from a MLME-poll.request.
 };
 
 /**
@@ -575,7 +619,7 @@ typedef Callback<void, McpsDataConfirmParams> McpsDataConfirmCallback;
  *  \todo for now, we do not deliver all of the parameters in section
  *  802.15.4-2006 7.1.1.3.1 but just send up the packet.
  */
-typedef Callback<void, McpsDataIndicationParams, Ptr<Packet> > McpsDataIndicationCallback;
+typedef Callback<void, McpsDataIndicationParams, Ptr<Packet>> McpsDataIndicationCallback;
 
 /**
  * \ingroup lr-wpan
@@ -595,7 +639,8 @@ typedef Callback<void, MlmeStartConfirmParams> MlmeStartConfirmCallback;
  *  \todo for now, we do not deliver all of the parameters in section
  *  802.15.4-2006 6.2.4.1 but just send up the packet.
  */
-typedef Callback<void, MlmeBeaconNotifyIndicationParams, Ptr<Packet> > MlmeBeaconNotifyIndicationCallback;
+typedef Callback<void, MlmeBeaconNotifyIndicationParams, Ptr<Packet>>
+    MlmeBeaconNotifyIndicationCallback;
 
 /**
  * \ingroup lr-wpan
@@ -655,6 +700,7 @@ typedef Callback<void, MlmeAssociateIndicationParams> MlmeAssociateIndicationCal
  *  See 802.15.4-2011 6.2.4.2
  */
 typedef Callback<void, MlmeCommStatusIndicationParams> MlmeCommStatusIndicationCallback;
+
 /**
  * \ingroup lr-wpan
  *
@@ -669,7 +715,7 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
-  //MAC sublayer constants
+  // MAC sublayer constants
   /**
    * The minimum number of octets added by the MAC sublayer to the PSDU.
    * See IEEE 802.15.4-2011, section 6.4.1, Table 51.
@@ -794,12 +840,12 @@ public:
   void MlmeStartRequest (MlmeStartRequestParams params);
 
   /**
-    *  IEEE 802.15.4-2011, section 6.2.10.1
-    *  MLME-SCAN.request
-    *  Request primitive used to initiate a channel scan over a given list of channels.
-    *
-    *  \param params the scan request parameters
-    */
+   *  IEEE 802.15.4-2011, section 6.2.10.1
+   *  MLME-SCAN.request
+   *  Request primitive used to initiate a channel scan over a given list of channels.
+   *
+   *  \param params the scan request parameters
+   */
   void MlmeScanRequest (MlmeScanRequestParams params);
 
   /**
@@ -879,21 +925,21 @@ public:
   void SetMcpsDataConfirmCallback (McpsDataConfirmCallback c);
 
   /**
-    * Set the callback for the confirmation of a data transmission request.
-    * The callback implements MLME-START.confirm SAP of IEEE 802.15.4-2006,
-    * section 7.1.14.2.
-    *
-    * \param c the callback
-    */
+   * Set the callback for the confirmation of a data transmission request.
+   * The callback implements MLME-START.confirm SAP of IEEE 802.15.4-2006,
+   * section 7.1.14.2.
+   *
+   * \param c the callback
+   */
   void SetMlmeStartConfirmCallback (MlmeStartConfirmCallback c);
 
   /**
-    * Set the callback for the confirmation of a data transmission request.
-    * The callback implements MLME-SCAN.confirm SAP of IEEE 802.15.4-2011,
-    * section 6.2.10.2.
-    *
-    * \param c the callback
-    */
+   * Set the callback for the confirmation of a data transmission request.
+   * The callback implements MLME-SCAN.confirm SAP of IEEE 802.15.4-2011,
+   * section 6.2.10.2.
+   *
+   * \param c the callback
+   */
   void SetMlmeScanConfirmCallback (MlmeScanConfirmCallback c);
 
   /**
@@ -924,12 +970,12 @@ public:
   void SetMlmeSyncLossIndicationCallback (MlmeSyncLossIndicationCallback c);
 
   /**
-    * Set the callback for the confirmation of a data transmission request.
-    * The callback implements MLME-POLL.confirm SAP of IEEE 802.15.4-2011,
-    * section 6.2.14.2
-    *
-    * \param c the callback
-    */
+   * Set the callback for the confirmation of a data transmission request.
+   * The callback implements MLME-POLL.confirm SAP of IEEE 802.15.4-2011,
+   * section 6.2.14.2
+   *
+   * \param c the callback
+   */
   void SetMlmePollConfirmCallback (MlmePollConfirmCallback c);
 
   // interfaces between MAC and PHY
@@ -994,8 +1040,7 @@ public:
    *  @param status SUCCESS, UNSUPPORTED_ATTRIBUTE, INVALID_PARAMETER, or READ_ONLY
    *  @param id the attributed identifier
    */
-  void PlmeSetAttributeConfirm (LrWpanPhyEnumeration status,
-                                LrWpanPibAttributeIdentifier id);
+  void PlmeSetAttributeConfirm (LrWpanPhyEnumeration status, LrWpanPibAttributeIdentifier id);
 
   /**
    * CSMA-CA algorithm calls back the MAC after executing channel assessment.
@@ -1018,8 +1063,7 @@ public:
    */
   void SetAssociationStatus (LrWpanAssociationStatus status);
 
-
-  //MAC PIB attributes
+  // MAC PIB attributes
 
   /**
    * The time that the device transmitted its last beacon frame.
@@ -1234,7 +1278,7 @@ public:
   /**
    * The number of consecutive loss beacons in a beacon tracking operation.
    */
-  uint8_t  m_numLostBeacons;
+  uint8_t m_numLostBeacons;
 
   /**
    * Get the macAckWaitDuration attribute value.
@@ -1308,7 +1352,7 @@ public:
    * Print the Pending transaction list.
    * \param os The reference to the output stream used by this print function.
    */
-  void PrintPendTxQ (std::ostream &os) const;
+  void PrintPendTxQ (std::ostream& os) const;
 
   /**
    * TracedCallback signature for sent packets.
@@ -1317,7 +1361,7 @@ public:
    * \param [in] retries The number of retries.
    * \param [in] backoffs The number of CSMA backoffs.
    */
-  typedef void (*SentTracedCallback)(Ptr<const Packet> packet, uint8_t retries, uint8_t backoffs);
+  typedef void (*SentTracedCallback) (Ptr<const Packet> packet, uint8_t retries, uint8_t backoffs);
 
   /**
    * TracedCallback signature for LrWpanMacState change events.
@@ -1328,7 +1372,7 @@ public:
    * TracedValue \c MacStateValue. The \c MacState TracedCallback will
    * be removed in a future release.
    */
-  typedef void (*StateTracedCallback)(LrWpanMacState oldState, LrWpanMacState newState);
+  typedef void (*StateTracedCallback) (LrWpanMacState oldState, LrWpanMacState newState);
 
 protected:
   // Inherited from Object.
@@ -1336,15 +1380,13 @@ protected:
   virtual void DoDispose (void);
 
 private:
-
   /**
    * Helper structure for managing transmission queue elements.
    */
   struct TxQueueElement
   {
-    uint8_t txQMsduHandle; //!< MSDU Handle
-    Ptr<Packet> txQPkt;    //!< Queued packet
-
+    uint8_t txQMsduHandle;  //!< MSDU Handle
+    Ptr<Packet> txQPkt;  //!< Queued packet
   };
 
   /**
@@ -1352,11 +1394,11 @@ private:
    */
   struct IndTxQueueElement
   {
-    uint8_t seqNum;                   //!< The sequence number of  the queued packet
-    Mac16Address dstShortAddress;     //!< The destination short Mac Address
-    Mac64Address dstExtAddress;       //!< The destination extended Mac Address
-    Ptr<Packet> txQPkt;               //!< Queued packet.
-    Time expireTime;                  //!< The expiration time of the packet in the indirect transmission queue.
+    uint8_t seqNum;  //!< The sequence number of  the queued packet
+    Mac16Address dstShortAddress;  //!< The destination short Mac Address
+    Mac64Address dstExtAddress;  //!< The destination extended Mac Address
+    Ptr<Packet> txQPkt;  //!< Queued packet.
+    Time expireTime;  //!< The expiration time of the packet in the indirect transmission queue.
   };
 
   /**
@@ -1471,11 +1513,11 @@ private:
 
   /**
    * Extracts a packet from pending transactions list (Indirect transmissions).
-   * \param dst The extended address used an index to obtain an element from the pending transaction list.
-   * \param entry The dequeued element from the pending transaction list.
-   * \return The status of the dequeue
+   * \param dst The extended address used an index to obtain an element from the pending transaction
+   * list. \param entry The dequeued element from the pending transaction list. \return The status
+   * of the dequeue
    */
-  bool DequeueInd (Mac64Address dst, IndTxQueueElement * entry);
+  bool DequeueInd (Mac64Address dst, IndTxQueueElement* entry);
 
   /**
    * Purge expired transactions from the pending transactions list.
@@ -1535,7 +1577,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet>, uint8_t, uint8_t > m_sentPktTrace;
+  TracedCallback<Ptr<const Packet>, uint8_t, uint8_t> m_sentPktTrace;
 
   /**
    * The trace source fired when packets come into the "top" of the device
@@ -1543,7 +1585,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxEnqueueTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxEnqueueTrace;
 
   /**
    * The trace source fired when packets are dequeued from the
@@ -1551,7 +1593,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxDequeueTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxDequeueTrace;
 
   /**
    * The trace source fired when packets are dequeued from the
@@ -1559,14 +1601,14 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macPendTxDequeueTrace;
+  TracedCallback<Ptr<const Packet>> m_macPendTxDequeueTrace;
 
   /**
    * The trace source fired when packets are being sent down to L1.
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxTrace;
 
   /**
    * The trace source fired when packets where successfully transmitted, that is
@@ -1575,7 +1617,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxOkTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxOkTrace;
 
   /**
    * The trace source fired when packets are dropped due to missing ACKs or
@@ -1583,7 +1625,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxDropTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -1592,7 +1634,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macPromiscRxTrace;
+  TracedCallback<Ptr<const Packet>> m_macPromiscRxTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -1601,7 +1643,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macRxTrace;
+  TracedCallback<Ptr<const Packet>> m_macRxTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -1610,7 +1652,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macRxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_macRxDropTrace;
 
   /**
    * A trace source that emulates a non-promiscuous protocol sniffer connected
@@ -1630,7 +1672,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_snifferTrace;
+  TracedCallback<Ptr<const Packet>> m_snifferTrace;
 
   /**
    * A trace source that emulates a promiscuous mode protocol sniffer connected
@@ -1650,7 +1692,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_promiscSnifferTrace;
+  TracedCallback<Ptr<const Packet>> m_promiscSnifferTrace;
 
   /**
    * A trace source that fires when the LrWpanMac changes states.
@@ -1783,10 +1825,11 @@ private:
   /**
    * The indirect transmit queue used by the MAC pending messages.
    */
-  std::deque<std::unique_ptr <IndTxQueueElement> > m_indTxQueue;
+  std::deque<std::unique_ptr<IndTxQueueElement>> m_indTxQueue;
 
   /**
-   * The list of PAN descriptors accumulated during channel scans, used to select a PAN to associate.
+   * The list of PAN descriptors accumulated during channel scans, used to select a PAN to
+   * associate.
    */
   std::vector<PanDescriptor> m_panDescriptorList;
 
@@ -1885,6 +1928,6 @@ private:
    */
   EventId m_scanEnergyEvent;
 };
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* LR_WPAN_MAC_H */

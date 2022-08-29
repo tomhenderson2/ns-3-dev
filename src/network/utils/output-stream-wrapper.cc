@@ -17,29 +17,34 @@
  */
 
 #include "output-stream-wrapper.h"
-#include "ns3/log.h"
-#include "ns3/fatal-impl.h"
+
 #include "ns3/abort.h"
+#include "ns3/fatal-impl.h"
+#include "ns3/log.h"
+
 #include <fstream>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("OutputStreamWrapper");
 
 OutputStreamWrapper::OutputStreamWrapper (std::string filename, std::ios::openmode filemode)
-  : m_destroyable (true)
+    : m_destroyable (true)
 {
   NS_LOG_FUNCTION (this << filename << filemode);
   std::ofstream* os = new std::ofstream ();
   os->open (filename.c_str (), filemode);
   m_ostream = os;
   FatalImpl::RegisterStream (m_ostream);
-  NS_ABORT_MSG_UNLESS (os->is_open (), "AsciiTraceHelper::CreateFileStream():  " <<
-                       "Unable to Open " << filename << " for mode " << filemode);
+  NS_ABORT_MSG_UNLESS (os->is_open (),
+                       "AsciiTraceHelper::CreateFileStream():  "
+                           << "Unable to Open " << filename << " for mode " << filemode);
 }
 
 OutputStreamWrapper::OutputStreamWrapper (std::ostream* os)
-  : m_ostream (os), m_destroyable (false)
+    : m_ostream (os),
+      m_destroyable (false)
 {
   NS_LOG_FUNCTION (this << os);
   FatalImpl::RegisterStream (m_ostream);
@@ -57,11 +62,11 @@ OutputStreamWrapper::~OutputStreamWrapper ()
   m_ostream = 0;
 }
 
-std::ostream *
+std::ostream*
 OutputStreamWrapper::GetStream (void)
 {
   NS_LOG_FUNCTION (this);
   return m_ostream;
 }
 
-} // namespace ns3
+}  // namespace ns3

@@ -18,9 +18,11 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "flow-id-tag.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("FlowIdTag");
 
@@ -30,50 +32,55 @@ TypeId
 FlowIdTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FlowIdTag")
-    .SetParent<Tag> ()
-    .SetGroupName ("Network")
-    .AddConstructor<FlowIdTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<FlowIdTag> ();
   return tid;
 }
+
 TypeId
 FlowIdTag::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
+
 uint32_t
 FlowIdTag::GetSerializedSize (void) const
 {
   NS_LOG_FUNCTION (this);
   return 4;
 }
+
 void
 FlowIdTag::Serialize (TagBuffer buf) const
 {
   NS_LOG_FUNCTION (this << &buf);
   buf.WriteU32 (m_flowId);
 }
+
 void
 FlowIdTag::Deserialize (TagBuffer buf)
 {
   NS_LOG_FUNCTION (this << &buf);
   m_flowId = buf.ReadU32 ();
 }
+
 void
-FlowIdTag::Print (std::ostream &os) const
+FlowIdTag::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "FlowId=" << m_flowId;
 }
+
 FlowIdTag::FlowIdTag ()
-  : Tag ()
+    : Tag ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 FlowIdTag::FlowIdTag (uint32_t id)
-  : Tag (),
-    m_flowId (id)
+    : Tag (),
+      m_flowId (id)
 {
   NS_LOG_FUNCTION (this << id);
 }
@@ -84,6 +91,7 @@ FlowIdTag::SetFlowId (uint32_t id)
   NS_LOG_FUNCTION (this << id);
   m_flowId = id;
 }
+
 uint32_t
 FlowIdTag::GetFlowId (void) const
 {
@@ -101,5 +109,4 @@ FlowIdTag::AllocateFlowId (void)
   return flowId;
 }
 
-} // namespace ns3
-
+}  // namespace ns3

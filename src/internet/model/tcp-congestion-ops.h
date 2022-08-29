@@ -22,7 +22,8 @@
 #include "tcp-rate-ops.h"
 #include "tcp-socket-state.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup tcp
@@ -63,7 +64,7 @@ public:
    * \brief Copy constructor.
    * \param other object to copy.
    */
-  TcpCongestionOps (const TcpCongestionOps &other);
+  TcpCongestionOps (const TcpCongestionOps& other);
 
   virtual ~TcpCongestionOps ();
 
@@ -79,8 +80,10 @@ public:
    *
    * \param tcb internal congestion state
    */
-  virtual void Init ([[maybe_unused]] Ptr<TcpSocketState> tcb)
-  {}
+  virtual void
+  Init ([[maybe_unused]] Ptr<TcpSocketState> tcb)
+  {
+  }
 
   /**
    * \brief Get the slow start threshold after a loss event
@@ -96,8 +99,7 @@ public:
    * \param bytesInFlight total bytes in flight
    * \return Slow start threshold
    */
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight) = 0;
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight) = 0;
 
   /**
    * \brief Congestion avoidance algorithm implementation
@@ -124,8 +126,7 @@ public:
    * \param segmentsAcked count of segments acked
    * \param rtt last rtt
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                          const Time& rtt);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
   /**
    * \brief Trigger events/calculations specific to a congestion state
@@ -155,8 +156,7 @@ public:
    * \param tcb internal congestion state
    * \param event the event which triggered this function
    */
-  virtual void CwndEvent (Ptr<TcpSocketState> tcb,
-                          const TcpSocketState::TcpCAEvent_t event);
+  virtual void CwndEvent (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event);
 
   /**
    * \brief Returns true when Congestion Control Algorithm implements CongControl
@@ -183,8 +183,8 @@ public:
    * \param rs Rate sample (over a period of time) information
    */
   virtual void CongControl (Ptr<TcpSocketState> tcb,
-                            const TcpRateOps::TcpRateConnection &rc,
-                            const TcpRateOps::TcpRateSample &rs);
+                            const TcpRateOps::TcpRateConnection& rc,
+                            const TcpRateOps::TcpRateSample& rs);
 
   // Present in Linux but not in ns-3 yet:
   /* call when ack arrives (optional) */
@@ -232,8 +232,7 @@ public:
   std::string GetName () const;
 
   virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
   virtual Ptr<TcpCongestionOps> Fork ();
 
 protected:
@@ -241,6 +240,6 @@ protected:
   virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // TCPCONGESTIONOPS_H
+#endif  // TCPCONGESTIONOPS_H

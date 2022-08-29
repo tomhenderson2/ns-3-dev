@@ -20,9 +20,10 @@
 #ifndef EVENT_GARBAGE_COLLECTOR_H
 #define EVENT_GARBAGE_COLLECTOR_H
 
-#include <set>
 #include "ns3/event-id.h"
 #include "ns3/simulator.h"
+
+#include <set>
 
 /**
  * \file
@@ -31,7 +32,8 @@
  * ns3::EventGarbageCollector declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup events
@@ -46,7 +48,6 @@ namespace ns3 {
 class EventGarbageCollector
 {
 public:
-
   EventGarbageCollector ();
 
   /**
@@ -58,7 +59,6 @@ public:
   ~EventGarbageCollector ();
 
 private:
-
   /** Event list container */
   typedef std::multiset<EventId> EventList;
 
@@ -70,8 +70,8 @@ private:
    */
   const typename EventList::size_type CHUNK_MAX_SIZE = 128;
 
-  EventList::size_type m_nextCleanupSize;      //!< Batch size for cleanup
-  EventList m_events;                          //!< The tracked event list
+  EventList::size_type m_nextCleanupSize;  //!< Batch size for cleanup
+  EventList m_events;  //!< The tracked event list
 
   /**
    * \brief Called when a new event was added and the cleanup limit was
@@ -93,6 +93,6 @@ private:
   void Shrink ();
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* EVENT_GARBAGE_COLLECTOR_H */

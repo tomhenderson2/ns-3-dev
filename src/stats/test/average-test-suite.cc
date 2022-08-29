@@ -18,10 +18,10 @@
  * Author: Mitch Watrous (watrous@u.washington.edu)
  */
 
-#include <cmath>
-
-#include "ns3/test.h"
 #include "ns3/average.h"
+#include "ns3/test.h"
+
+#include <cmath>
 
 using namespace ns3;
 
@@ -45,12 +45,14 @@ private:
 };
 
 OneIntegerAverageTestCase::OneIntegerAverageTestCase ()
-  : TestCase ("Average Object Test using One Integer")
+    : TestCase ("Average Object Test using One Integer")
 
-{}
+{
+}
 
 OneIntegerAverageTestCase::~OneIntegerAverageTestCase ()
-{}
+{
+}
 
 void
 OneIntegerAverageTestCase::DoRun (void)
@@ -75,7 +77,7 @@ OneIntegerAverageTestCase::DoRun (void)
 
       calculator.Update (value);
 
-      sum    += value;
+      sum += value;
     }
 
   // Calculate the expected values for the statistical functions.
@@ -86,14 +88,37 @@ OneIntegerAverageTestCase::DoRun (void)
   stddev = std::sqrt (variance);
 
   // Test the calculator.
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Count (), count, TOLERANCE, "Count value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Count () - count);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Min (), min, TOLERANCE, "Min value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Min () - min);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Max (), max, TOLERANCE, "Max value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Max () - max);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Mean (), mean, TOLERANCE, "Mean value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Mean () - mean);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Stddev (), stddev, TOLERANCE, "Stddev value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Stddev () - stddev);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Var (), variance, TOLERANCE, "Variance value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Var () - variance);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Count (),
+                             count,
+                             TOLERANCE,
+                             "Count value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Count () - count);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Min (),
+                             min,
+                             TOLERANCE,
+                             "Min value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Min () - min);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Max (),
+                             max,
+                             TOLERANCE,
+                             "Max value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Max () - max);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Mean (),
+                             mean,
+                             TOLERANCE,
+                             "Mean value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Mean () - mean);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Stddev (),
+                             stddev,
+                             TOLERANCE,
+                             "Stddev value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Stddev () - stddev);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Var (),
+                             variance,
+                             TOLERANCE,
+                             "Variance value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Var () - variance);
 }
-
 
 /**
  * \ingroup stats-tests
@@ -111,12 +136,14 @@ private:
 };
 
 FiveIntegersAverageTestCase::FiveIntegersAverageTestCase ()
-  : TestCase ("Average Object Test using Five Integers")
+    : TestCase ("Average Object Test using Five Integers")
 
-{}
+{
+}
 
 FiveIntegersAverageTestCase::~FiveIntegersAverageTestCase ()
-{}
+{
+}
 
 void
 FiveIntegersAverageTestCase::DoRun (void)
@@ -142,7 +169,7 @@ FiveIntegersAverageTestCase::DoRun (void)
 
       calculator.Update (value);
 
-      sum    += value;
+      sum += value;
       sqrSum += value * value;
     }
 
@@ -154,14 +181,37 @@ FiveIntegersAverageTestCase::DoRun (void)
   stddev = std::sqrt (variance);
 
   // Test the calculator.
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Count (), count, TOLERANCE, "Count value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Count () - count);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Min (), min, TOLERANCE, "Min value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Min () - min);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Max (), max, TOLERANCE, "Max value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Max () - max);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Mean (), mean, TOLERANCE, "Mean value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Mean () - mean);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Stddev (), stddev, TOLERANCE, "Stddev value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Stddev () - stddev);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Var (), variance, TOLERANCE, "Variance value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Var () - variance);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Count (),
+                             count,
+                             TOLERANCE,
+                             "Count value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Count () - count);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Min (),
+                             min,
+                             TOLERANCE,
+                             "Min value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Min () - min);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Max (),
+                             max,
+                             TOLERANCE,
+                             "Max value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Max () - max);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Mean (),
+                             mean,
+                             TOLERANCE,
+                             "Mean value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Mean () - mean);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Stddev (),
+                             stddev,
+                             TOLERANCE,
+                             "Stddev value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Stddev () - stddev);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Var (),
+                             variance,
+                             TOLERANCE,
+                             "Variance value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Var () - variance);
 }
-
 
 /**
  * \ingroup stats-tests
@@ -179,12 +229,14 @@ private:
 };
 
 FiveDoublesAverageTestCase::FiveDoublesAverageTestCase ()
-  : TestCase ("Average Object Test using Five Double Values")
+    : TestCase ("Average Object Test using Five Double Values")
 
-{}
+{
+}
 
 FiveDoublesAverageTestCase::~FiveDoublesAverageTestCase ()
-{}
+{
+}
 
 void
 FiveDoublesAverageTestCase::DoRun (void)
@@ -210,7 +262,7 @@ FiveDoublesAverageTestCase::DoRun (void)
 
       calculator.Update (value);
 
-      sum    += value;
+      sum += value;
       sqrSum += value * value;
     }
 
@@ -222,14 +274,37 @@ FiveDoublesAverageTestCase::DoRun (void)
   stddev = std::sqrt (variance);
 
   // Test the calculator.
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Count (), count, TOLERANCE, "Count value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Count () - count);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Min (), min, TOLERANCE, "Min value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Min () - min);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Max (), max, TOLERANCE, "Max value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Max () - max);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Mean (), mean, TOLERANCE, "Mean value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Mean () - mean);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Stddev (), stddev, TOLERANCE, "Stddev value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Stddev () - stddev);
-  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Var (), variance, TOLERANCE, "Variance value outside of tolerance " << TOLERANCE << "; difference: " << calculator.Var () - variance);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Count (),
+                             count,
+                             TOLERANCE,
+                             "Count value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Count () - count);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Min (),
+                             min,
+                             TOLERANCE,
+                             "Min value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Min () - min);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Max (),
+                             max,
+                             TOLERANCE,
+                             "Max value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Max () - max);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Mean (),
+                             mean,
+                             TOLERANCE,
+                             "Mean value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Mean () - mean);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Stddev (),
+                             stddev,
+                             TOLERANCE,
+                             "Stddev value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Stddev () - stddev);
+  NS_TEST_ASSERT_MSG_EQ_TOL (calculator.Var (),
+                             variance,
+                             TOLERANCE,
+                             "Variance value outside of tolerance "
+                                 << TOLERANCE << "; difference: " << calculator.Var () - variance);
 }
-
 
 /**
  * \ingroup stats-tests
@@ -243,7 +318,7 @@ public:
 };
 
 AverageTestSuite::AverageTestSuite ()
-  : TestSuite ("average", UNIT)
+    : TestSuite ("average", UNIT)
 {
   AddTestCase (new OneIntegerAverageTestCase, TestCase::QUICK);
   AddTestCase (new FiveIntegersAverageTestCase, TestCase::QUICK);

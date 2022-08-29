@@ -17,27 +17,28 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include "ns3/core-config.h"
 #include "simulator.h"
-#include "simulator-impl.h"
-#include "scheduler.h"
-#include "map-scheduler.h"
-#include "event-impl.h"
-#include "des-metrics.h"
 
-#include "ptr.h"
-#include "string.h"
-#include "object-factory.h"
-#include "global-value.h"
 #include "assert.h"
+#include "des-metrics.h"
+#include "event-impl.h"
+#include "global-value.h"
 #include "log.h"
+#include "map-scheduler.h"
+#include "object-factory.h"
+#include "ptr.h"
+#include "scheduler.h"
+#include "simulator-impl.h"
+#include "string.h"
+
+#include "ns3/core-config.h"
 
 #include <cmath>
 #include <fstream>
+#include <iomanip>
+#include <iostream>
 #include <list>
 #include <vector>
-#include <iostream>
-#include <iomanip>
 
 /**
  * \file
@@ -46,7 +47,8 @@
  * global scheduler implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 // Note:  Logging in this file is largely avoided due to the
 // number of calls that are made to these functions and the possibility
@@ -60,11 +62,11 @@ NS_LOG_COMPONENT_DEFINE ("Simulator");
  *
  * Must be derived from SimulatorImpl.
  */
-static GlobalValue g_simTypeImpl = GlobalValue
-    ("SimulatorImplementationType",
-    "The object class to use as the simulator implementation",
-    StringValue ("ns3::DefaultSimulatorImpl"),
-    MakeStringChecker ());
+static GlobalValue g_simTypeImpl
+    = GlobalValue ("SimulatorImplementationType",
+                   "The object class to use as the simulator implementation",
+                   StringValue ("ns3::DefaultSimulatorImpl"),
+                   MakeStringChecker ());
 
 /**
  * \ingroup scheduler
@@ -73,19 +75,21 @@ static GlobalValue g_simTypeImpl = GlobalValue
  *
  * Must be derived from Scheduler.
  */
-static GlobalValue g_schedTypeImpl = GlobalValue ("SchedulerType",
-                                                  "The object class to use as the scheduler implementation",
-                                                  TypeIdValue (MapScheduler::GetTypeId ()),
-                                                  MakeTypeIdChecker ());
+static GlobalValue g_schedTypeImpl
+    = GlobalValue ("SchedulerType",
+                   "The object class to use as the scheduler implementation",
+                   TypeIdValue (MapScheduler::GetTypeId ()),
+                   MakeTypeIdChecker ());
 
 /**
  * \ingroup simulator
  * \brief Get the static SimulatorImpl instance.
  * \return The SimulatorImpl instance pointer.
  */
-static SimulatorImpl ** PeekImpl (void)
+static SimulatorImpl**
+PeekImpl (void)
 {
-  static SimulatorImpl *impl = 0;
+  static SimulatorImpl* impl = 0;
   return &impl;
 }
 
@@ -95,9 +99,10 @@ static SimulatorImpl ** PeekImpl (void)
  * \return The singleton pointer.
  * \see Simulator::GetImplementation()
  */
-static SimulatorImpl * GetImpl (void)
+static SimulatorImpl*
+GetImpl (void)
 {
-  SimulatorImpl **pimpl = PeekImpl ();
+  SimulatorImpl** pimpl = PeekImpl ();
   /* Please, don't include any calls to logging macros in this function
    * or pay the price, that is, stack explosions.
    */
@@ -119,13 +124,13 @@ static SimulatorImpl * GetImpl (void)
         (*pimpl)->SetScheduler (factory);
       }
 
-//
-// Note: we call LogSetTimePrinter _after_ creating the implementation
-// object because the act of creation can trigger calls to the logging
-// framework which would call the TimePrinter function which would call
-// Simulator::Now which would call Simulator::GetImpl, and, thus, get us
-// in an infinite recursion until the stack explodes.
-//
+      //
+      // Note: we call LogSetTimePrinter _after_ creating the implementation
+      // object because the act of creation can trigger calls to the logging
+      // framework which would call the TimePrinter function which would call
+      // Simulator::Now which would call Simulator::GetImpl, and, thus, get us
+      // in an infinite recursion until the stack explodes.
+      //
       LogSetTimePrinter (&DefaultTimePrinter);
       LogSetNodePrinter (&DefaultNodePrinter);
     }
@@ -137,7 +142,7 @@ Simulator::Destroy (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-  SimulatorImpl **pimpl = PeekImpl ();
+  SimulatorImpl** pimpl = PeekImpl ();
   if (*pimpl == 0)
     {
       return;
@@ -185,7 +190,7 @@ Simulator::Stop (void)
 }
 
 void
-Simulator::Stop (Time const &delay)
+Simulator::Stop (const Time& delay)
 {
   NS_LOG_FUNCTION (delay);
   GetImpl ()->Stop (delay);
@@ -201,61 +206,65 @@ Simulator::Now (void)
 }
 
 Time
-Simulator::GetDelayLeft (const EventId &id)
+Simulator::GetDelayLeft (const EventId& id)
 {
   NS_LOG_FUNCTION (&id);
   return GetImpl ()->GetDelayLeft (id);
 }
 
 EventId
-Simulator::Schedule (Time const &delay, const Ptr<EventImpl> &event)
+Simulator::Schedule (const Time& delay, const Ptr<EventImpl>& event)
 {
   return DoSchedule (delay, GetPointer (event));
 }
 
 EventId
-Simulator::ScheduleNow (const Ptr<EventImpl> &ev)
+Simulator::ScheduleNow (const Ptr<EventImpl>& ev)
 {
   return DoScheduleNow (GetPointer (ev));
 }
+
 void
-Simulator::ScheduleWithContext (uint32_t context, const Time &delay, EventImpl *impl)
+Simulator::ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* impl)
 {
 #ifdef ENABLE_DES_METRICS
   DesMetrics::Get ()->TraceWithContext (context, Now (), delay);
 #endif
   return GetImpl ()->ScheduleWithContext (context, delay, impl);
 }
+
 EventId
-Simulator::ScheduleDestroy (const Ptr<EventImpl> &ev)
+Simulator::ScheduleDestroy (const Ptr<EventImpl>& ev)
 {
   return DoScheduleDestroy (GetPointer (ev));
 }
+
 EventId
-Simulator::DoSchedule (Time const &time, EventImpl *impl)
+Simulator::DoSchedule (const Time& time, EventImpl* impl)
 {
 #ifdef ENABLE_DES_METRICS
   DesMetrics::Get ()->Trace (Now (), time);
 #endif
   return GetImpl ()->Schedule (time, impl);
 }
+
 EventId
-Simulator::DoScheduleNow (EventImpl *impl)
+Simulator::DoScheduleNow (EventImpl* impl)
 {
 #ifdef ENABLE_DES_METRICS
   DesMetrics::Get ()->Trace (Now (), Time (0));
 #endif
   return GetImpl ()->ScheduleNow (impl);
 }
+
 EventId
-Simulator::DoScheduleDestroy (EventImpl *impl)
+Simulator::DoScheduleDestroy (EventImpl* impl)
 {
   return GetImpl ()->ScheduleDestroy (impl);
 }
 
-
 void
-Simulator::Remove (const EventId &id)
+Simulator::Remove (const EventId& id)
 {
   if (*PeekImpl () == 0)
     {
@@ -265,7 +274,7 @@ Simulator::Remove (const EventId &id)
 }
 
 void
-Simulator::Cancel (const EventId &id)
+Simulator::Cancel (const EventId& id)
 {
   if (*PeekImpl () == 0)
     {
@@ -275,7 +284,7 @@ Simulator::Cancel (const EventId &id)
 }
 
 bool
-Simulator::IsExpired (const EventId &id)
+Simulator::IsExpired (const EventId& id)
 {
   if (*PeekImpl () == 0)
     {
@@ -284,7 +293,8 @@ Simulator::IsExpired (const EventId &id)
   return GetImpl ()->IsExpired (id);
 }
 
-Time Now (void)
+Time
+Now (void)
 {
   return Simulator::Now ();
 }
@@ -329,7 +339,9 @@ Simulator::SetImplementation (Ptr<SimulatorImpl> impl)
   NS_LOG_FUNCTION (impl);
   if (*PeekImpl () != 0)
     {
-      NS_FATAL_ERROR ("It is not possible to set the implementation after calling any Simulator:: function. Call Simulator::SetImplementation earlier or after Simulator::Destroy.");
+      NS_FATAL_ERROR (
+          "It is not possible to set the implementation after calling any Simulator:: function. "
+          "Call Simulator::SetImplementation earlier or after Simulator::Destroy.");
     }
   *PeekImpl () = GetPointer (impl);
   // Set the default scheduler
@@ -338,13 +350,13 @@ Simulator::SetImplementation (Ptr<SimulatorImpl> impl)
   g_schedTypeImpl.GetValue (s);
   factory.SetTypeId (s.Get ());
   impl->SetScheduler (factory);
-//
-// Note: we call LogSetTimePrinter _after_ creating the implementation
-// object because the act of creation can trigger calls to the logging
-// framework which would call the TimePrinter function which would call
-// Simulator::Now which would call Simulator::GetImpl, and, thus, get us
-// in an infinite recursion until the stack explodes.
-//
+  //
+  // Note: we call LogSetTimePrinter _after_ creating the implementation
+  // object because the act of creation can trigger calls to the logging
+  // framework which would call the TimePrinter function which would call
+  // Simulator::Now which would call Simulator::GetImpl, and, thus, get us
+  // in an infinite recursion until the stack explodes.
+  //
   LogSetTimePrinter (&DefaultTimePrinter);
   LogSetNodePrinter (&DefaultNodePrinter);
 }
@@ -356,7 +368,4 @@ Simulator::GetImplementation (void)
   return GetImpl ();
 }
 
-
-
-} // namespace ns3
-
+}  // namespace ns3

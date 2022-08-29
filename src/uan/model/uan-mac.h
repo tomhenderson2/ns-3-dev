@@ -22,15 +22,14 @@
 #define UAN_MAC_H
 
 #include "ns3/address.h"
+#include "ns3/mac8-address.h"
+#include "ns3/nstime.h"
 #include "ns3/object.h"
 #include "ns3/packet.h"
-
-#include "ns3/address.h"
-#include "ns3/nstime.h"
 #include "ns3/ptr.h"
-#include "ns3/mac8-address.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class UanPhy;
 class UanChannel;
@@ -38,8 +37,6 @@ class UanNetDevice;
 class UanTransducer;
 class UanTxMode;
 class Mac8Address;
-
-
 
 /**
  * \ingroup uan
@@ -79,7 +76,7 @@ public:
    * \param protocolNumber The type of the packet.
    * \return True if packet was successfully enqueued.
    */
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address &dest) = 0;
+  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest) = 0;
   /**
    * Set the callback to forward packets up to higher layers.
    *
@@ -125,7 +122,7 @@ public:
    * \param [in] packet The Packet.
    * \param [in] mode The UanTxMode.
    */
-  typedef void (* PacketModeTracedCallback)(Ptr<const Packet> packet, UanTxMode mode);
+  typedef void (*PacketModeTracedCallback) (Ptr<const Packet> packet, UanTxMode mode);
 
   /**
    * Get the Tx mode index (Modulation type).
@@ -147,6 +144,6 @@ private:
 
 };  // class UanMac
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_MAC_H */

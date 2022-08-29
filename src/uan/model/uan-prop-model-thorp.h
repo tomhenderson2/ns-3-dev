@@ -23,7 +23,8 @@
 
 #include "uan-prop-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class UanTxMode;
 
@@ -69,6 +70,6 @@ private:
 
 };  // class UanPropModelThorp
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_PROP_MODEL_THORP_H */

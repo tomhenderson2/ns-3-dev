@@ -23,13 +23,13 @@
 using namespace ns3;
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   LollipopCounter8 counterA;
   LollipopCounter8 counterB;
 
-//  counterA.SetSequenceWindowSize (5);
-//  counterB.SetSequenceWindowSize (5);
+  //  counterA.SetSequenceWindowSize (5);
+  //  counterB.SetSequenceWindowSize (5);
 
   for (uint8_t i = 0; i < std::numeric_limits<uint8_t>::max (); i++)
     {

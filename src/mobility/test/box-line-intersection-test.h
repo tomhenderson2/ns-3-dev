@@ -20,10 +20,9 @@
 #ifndef BOX_LINE_INTERSECTION_TEST_H
 #define BOX_LINE_INTERSECTION_TEST_H
 
+#include <ns3/box.h>
 #include <ns3/test.h>
 #include <ns3/vector.h>
-#include <ns3/box.h>
-
 
 using namespace ns3;
 
@@ -88,14 +87,12 @@ private:
    */
   Vector CreatePosition (uint16_t index, double boxHeight);
 
-  uint16_t m_indexPos1 {0}; //!< First position index
-  uint16_t m_indexPos2 {0}; //!< Second position index
-  Box m_box; //!< The box to check the intersection with
-  bool m_intersect {false}; /**< Flag to indicate the intersection.
-                             * True, for intersection, false otherwise.
-                             */
-
+  uint16_t m_indexPos1{ 0 };  //!< First position index
+  uint16_t m_indexPos2{ 0 };  //!< Second position index
+  Box m_box;  //!< The box to check the intersection with
+  bool m_intersect{ false }; /**< Flag to indicate the intersection.
+                              * True, for intersection, false otherwise.
+                              */
 };
-
 
 #endif /* BOX_LINE_INTERSECTION_TEST_H */

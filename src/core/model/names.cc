@@ -16,13 +16,15 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <map>
-#include "object.h"
-#include "log.h"
-#include "assert.h"
-#include "abort.h"
 #include "names.h"
+
+#include "abort.h"
+#include "assert.h"
+#include "log.h"
+#include "object.h"
 #include "singleton.h"
+
+#include <map>
 
 /**
  * \file
@@ -30,7 +32,8 @@
  * ns3::Names, ns3::NamesNode and ns3::NamePriv implementations.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Names");
 
@@ -48,7 +51,7 @@ public:
    *
    * \param [in] nameNode The NameNode to copy from.
    */
-  NameNode (const NameNode &nameNode);
+  NameNode (const NameNode& nameNode);
   /**
    * Constructor.
    *
@@ -56,34 +59,37 @@ public:
    * \param [in] name The name of this NameNode
    * \param [in] object The object corresponding to this NameNode.
    */
-  NameNode (NameNode *parent, std::string name, Ptr<Object> object);
+  NameNode (NameNode* parent, std::string name, Ptr<Object> object);
   /**
    * Assignment operator.
    *
    * \param [in] rhs The NameNode to copy from.
    * \returns The lhs NameNode.
    */
-  NameNode &operator = (const NameNode &rhs);
+  NameNode& operator= (const NameNode& rhs);
 
   /** Destructor. */
   ~NameNode ();
 
   /** The parent NameNode. */
-  NameNode *m_parent;
+  NameNode* m_parent;
   /** The name of this NameNode. */
   std::string m_name;
   /** The object corresponding to this NameNode. */
   Ptr<Object> m_object;
 
   /** Children of this NameNode. */
-  std::map<std::string, NameNode *> m_nameMap;
+  std::map<std::string, NameNode*> m_nameMap;
 };
 
 NameNode::NameNode ()
-  : m_parent (0), m_name (""), m_object (0)
-{}
+    : m_parent (0),
+      m_name (""),
+      m_object (0)
+{
+}
 
-NameNode::NameNode (const NameNode &nameNode)
+NameNode::NameNode (const NameNode& nameNode)
 {
   m_parent = nameNode.m_parent;
   m_name = nameNode.m_name;
@@ -91,8 +97,8 @@ NameNode::NameNode (const NameNode &nameNode)
   m_nameMap = nameNode.m_nameMap;
 }
 
-NameNode &
-NameNode::operator = (const NameNode &rhs)
+NameNode&
+NameNode::operator= (const NameNode& rhs)
 {
   m_parent = rhs.m_parent;
   m_name = rhs.m_name;
@@ -101,8 +107,10 @@ NameNode::operator = (const NameNode &rhs)
   return *this;
 }
 
-NameNode::NameNode (NameNode *parent, std::string name, Ptr<Object> object)
-  : m_parent (parent), m_name (name), m_object (object)
+NameNode::NameNode (NameNode* parent, std::string name, Ptr<Object> object)
+    : m_parent (parent),
+      m_name (name),
+      m_object (object)
 {
   NS_LOG_FUNCTION (this << parent << name << object);
 }
@@ -249,14 +257,13 @@ public:
   Ptr<Object> Find (Ptr<Object> context, std::string name);
 
 private:
-
   /**
    * Check if an object has a name.
    *
    * \param [in] object The object to check.
    * \returns The corresponding NameNode, if it exists.
    */
-  NameNode * IsNamed (Ptr<Object> object);
+  NameNode* IsNamed (Ptr<Object> object);
   /**
    * Check if a name already exists as a child of a NameNode.
    *
@@ -264,13 +271,13 @@ private:
    * \param [in] name The name to search for.
    * \returns \c true if \c name already exists as a child of \c node.
    */
-  bool IsDuplicateName (NameNode *node, std::string name);
+  bool IsDuplicateName (NameNode* node, std::string name);
 
   /** The root NameNode. */
   NameNode m_root;
 
   /** Map from object pointers to their NameNodes. */
-  std::map<Ptr<Object>, NameNode *> m_objectMap;
+  std::map<Ptr<Object>, NameNode*> m_objectMap;
 };
 
 NamesPriv::NamesPriv ()
@@ -297,7 +304,8 @@ NamesPriv::Clear (void)
   // Every name is associated with an object in the object map, so freeing the
   // NameNodes in this map will free all of the memory allocated for the NameNodes
   //
-  for (std::map<Ptr<Object>, NameNode *>::iterator i = m_objectMap.begin (); i != m_objectMap.end (); ++i)
+  for (std::map<Ptr<Object>, NameNode*>::iterator i = m_objectMap.begin (); i != m_objectMap.end ();
+       ++i)
     {
       delete i->second;
       i->second = 0;
@@ -356,7 +364,8 @@ NamesPriv::Add (std::string name, Ptr<Object> object)
   // we just made sure that at least the namespace name was there.
   //
   std::string::size_type i = name.rfind ("/");
-  NS_ASSERT_MSG (i != std::string::npos, "NamesPriv::Add(): Internal error.  Can't find '/' in name");
+  NS_ASSERT_MSG (i != std::string::npos,
+                 "NamesPriv::Add(): Internal error.  Can't find '/' in name");
 
   //
   // The slash we found cannot be the slash at the start of the namespaceName.
@@ -395,7 +404,7 @@ NamesPriv::Add (Ptr<Object> context, std::string name, Ptr<Object> object)
       return false;
     }
 
-  NameNode *node = 0;
+  NameNode* node = 0;
   if (context)
     {
       node = IsNamed (context);
@@ -412,7 +421,7 @@ NamesPriv::Add (Ptr<Object> context, std::string name, Ptr<Object> object)
       return false;
     }
 
-  NameNode *newNode = new NameNode (node, name, object);
+  NameNode* newNode = new NameNode (node, name, object);
   node->m_nameMap[name] = newNode;
   m_objectMap[object] = newNode;
 
@@ -466,7 +475,8 @@ NamesPriv::Rename (std::string oldpath, std::string newname)
   // we just made sure that at least the namespace name was there.
   //
   std::string::size_type i = oldpath.rfind ("/");
-  NS_ASSERT_MSG (i != std::string::npos, "NamesPriv::Add(): Internal error.  Can't find '/' in name");
+  NS_ASSERT_MSG (i != std::string::npos,
+                 "NamesPriv::Add(): Internal error.  Can't find '/' in name");
 
   //
   // The slash we found cannot be the slash at the start of the namespaceName.
@@ -499,7 +509,7 @@ NamesPriv::Rename (Ptr<Object> context, std::string oldname, std::string newname
 {
   NS_LOG_FUNCTION (this << context << oldname << newname);
 
-  NameNode *node = 0;
+  NameNode* node = 0;
   if (context)
     {
       node = IsNamed (context);
@@ -516,7 +526,7 @@ NamesPriv::Rename (Ptr<Object> context, std::string oldname, std::string newname
       return false;
     }
 
-  std::map<std::string, NameNode *>::iterator i = node->m_nameMap.find (oldname);
+  std::map<std::string, NameNode*>::iterator i = node->m_nameMap.find (oldname);
   if (i == node->m_nameMap.end ())
     {
       NS_LOG_LOGIC ("Old name does not exist in name map");
@@ -533,7 +543,7 @@ NamesPriv::Rename (Ptr<Object> context, std::string oldname, std::string newname
       // 3.  Changing the name string in the name node;
       // 4.  Adding the name node back in the map under the newname.
       //
-      NameNode *changeNode = i->second;
+      NameNode* changeNode = i->second;
       node->m_nameMap.erase (i);
       changeNode->m_name = newname;
       node->m_nameMap[newname] = changeNode;
@@ -546,7 +556,7 @@ NamesPriv::FindName (Ptr<Object> object)
 {
   NS_LOG_FUNCTION (this << object);
 
-  std::map<Ptr<Object>, NameNode *>::iterator i = m_objectMap.find (object);
+  std::map<Ptr<Object>, NameNode*>::iterator i = m_objectMap.find (object);
   if (i == m_objectMap.end ())
     {
       NS_LOG_LOGIC ("Object does not exist in object map");
@@ -564,14 +574,14 @@ NamesPriv::FindPath (Ptr<Object> object)
 {
   NS_LOG_FUNCTION (this << object);
 
-  std::map<Ptr<Object>, NameNode *>::iterator i = m_objectMap.find (object);
+  std::map<Ptr<Object>, NameNode*>::iterator i = m_objectMap.find (object);
   if (i == m_objectMap.end ())
     {
       NS_LOG_LOGIC ("Object does not exist in object map");
       return "";
     }
 
-  NameNode *p = i->second;
+  NameNode* p = i->second;
   NS_ASSERT_MSG (p, "NamesPriv::FindFullName(): Internal error: Invalid NameNode pointer from map");
 
   std::string path;
@@ -585,7 +595,6 @@ NamesPriv::FindPath (Ptr<Object> object)
 
   return path;
 }
-
 
 Ptr<Object>
 NamesPriv::Find (std::string path)
@@ -621,7 +630,7 @@ NamesPriv::Find (std::string path)
       remaining = path;
     }
 
-  NameNode *node = &m_root;
+  NameNode* node = &m_root;
 
   //
   // The string <remaining> is now composed entirely of path segments in
@@ -640,7 +649,7 @@ NamesPriv::Find (std::string path)
           // There are no remaining slashes so this is the last segment of the
           // specified name.  We're done when we find it
           //
-          std::map<std::string, NameNode *>::iterator i = node->m_nameMap.find (remaining);
+          std::map<std::string, NameNode*>::iterator i = node->m_nameMap.find (remaining);
           if (i == node->m_nameMap.end ())
             {
               NS_LOG_LOGIC ("Name does not exist in name map");
@@ -661,7 +670,7 @@ NamesPriv::Find (std::string path)
           offset = remaining.find ("/");
           std::string segment = remaining.substr (0, offset);
 
-          std::map<std::string, NameNode *>::iterator i = node->m_nameMap.find (segment);
+          std::map<std::string, NameNode*>::iterator i = node->m_nameMap.find (segment);
           if (i == node->m_nameMap.end ())
             {
               NS_LOG_LOGIC ("Name does not exist in name map");
@@ -698,7 +707,7 @@ NamesPriv::Find (Ptr<Object> context, std::string name)
 {
   NS_LOG_FUNCTION (this << context << name);
 
-  NameNode *node = 0;
+  NameNode* node = 0;
 
   if (!context)
     {
@@ -715,7 +724,7 @@ NamesPriv::Find (Ptr<Object> context, std::string name)
         }
     }
 
-  std::map<std::string, NameNode *>::iterator i = node->m_nameMap.find (name);
+  std::map<std::string, NameNode*>::iterator i = node->m_nameMap.find (name);
   if (i == node->m_nameMap.end ())
     {
       NS_LOG_LOGIC ("Name does not exist in name map");
@@ -728,12 +737,12 @@ NamesPriv::Find (Ptr<Object> context, std::string name)
     }
 }
 
-NameNode *
+NameNode*
 NamesPriv::IsNamed (Ptr<Object> object)
 {
   NS_LOG_FUNCTION (this << object);
 
-  std::map<Ptr<Object>, NameNode *>::iterator i = m_objectMap.find (object);
+  std::map<Ptr<Object>, NameNode*>::iterator i = m_objectMap.find (object);
   if (i == m_objectMap.end ())
     {
       NS_LOG_LOGIC ("Object does not exist in object map, returning NameNode 0");
@@ -747,11 +756,11 @@ NamesPriv::IsNamed (Ptr<Object> object)
 }
 
 bool
-NamesPriv::IsDuplicateName (NameNode *node, std::string name)
+NamesPriv::IsDuplicateName (NameNode* node, std::string name)
 {
   NS_LOG_FUNCTION (this << node << name);
 
-  std::map<std::string, NameNode *>::iterator i = node->m_nameMap.find (name);
+  std::map<std::string, NameNode*>::iterator i = node->m_nameMap.find (name);
   if (i == node->m_nameMap.end ())
     {
       NS_LOG_LOGIC ("Name does not exist in name map");
@@ -793,7 +802,8 @@ Names::Rename (std::string path, std::string oldname, std::string newname)
 {
   NS_LOG_FUNCTION (path << oldname << newname);
   bool result = NamesPriv::Get ()->Rename (path, oldname, newname);
-  NS_ABORT_MSG_UNLESS (result, "Names::Rename (): Error renaming " << path << " " << oldname << " to " << newname);
+  NS_ABORT_MSG_UNLESS (
+      result, "Names::Rename (): Error renaming " << path << " " << oldname << " to " << newname);
 }
 
 void
@@ -801,7 +811,8 @@ Names::Add (Ptr<Object> context, std::string name, Ptr<Object> object)
 {
   NS_LOG_FUNCTION (context << name << object);
   bool result = NamesPriv::Get ()->Add (context, name, object);
-  NS_ABORT_MSG_UNLESS (result, "Names::Add(): Error adding name " << name << " under context " << &context);
+  NS_ABORT_MSG_UNLESS (result,
+                       "Names::Add(): Error adding name " << name << " under context " << &context);
 }
 
 void
@@ -809,8 +820,9 @@ Names::Rename (Ptr<Object> context, std::string oldname, std::string newname)
 {
   NS_LOG_FUNCTION (context << oldname << newname);
   bool result = NamesPriv::Get ()->Rename (context, oldname, newname);
-  NS_ABORT_MSG_UNLESS (result, "Names::Rename (): Error renaming " << oldname << " to " << newname << " under context " <<
-                       &context);
+  NS_ABORT_MSG_UNLESS (result,
+                       "Names::Rename (): Error renaming " << oldname << " to " << newname
+                                                           << " under context " << &context);
 }
 
 std::string
@@ -855,4 +867,4 @@ Names::FindInternal (Ptr<Object> context, std::string name)
   return NamesPriv::Get ()->Find (context, name);
 }
 
-} // namespace ns3
+}  // namespace ns3

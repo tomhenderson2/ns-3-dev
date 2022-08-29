@@ -20,10 +20,11 @@
 #define TCPERRORCHANNEL_H
 
 #include "ns3/error-model.h"
-#include "ns3/tcp-header.h"
 #include "ns3/ipv4-header.h"
+#include "ns3/tcp-header.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup internet-test
@@ -49,7 +50,8 @@ public:
    * \brief Set the drop callback.
    * \param cb The callback to be set.
    */
-  void SetDropCallback (Callback<void, const Ipv4Header&, const TcpHeader&, Ptr<const Packet> > cb)
+  void
+  SetDropCallback (Callback<void, const Ipv4Header&, const TcpHeader&, Ptr<const Packet>> cb)
   {
     m_dropCallback = cb;
   }
@@ -62,12 +64,14 @@ protected:
    * \param packetSize The packet size.
    * \returns True if the packet should be dropped.
    */
-  virtual bool ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHeader,
-                           uint32_t packetSize) = 0;
+  virtual bool
+  ShouldDrop (const Ipv4Header& ipHeader, const TcpHeader& tcpHeader, uint32_t packetSize)
+      = 0;
 
 private:
   virtual bool DoCorrupt (Ptr<Packet> p);
-  Callback<void, const Ipv4Header&, const TcpHeader&, Ptr<const Packet> > m_dropCallback; //!< Drop callback.
+  Callback<void, const Ipv4Header&, const TcpHeader&, Ptr<const Packet>>
+      m_dropCallback;  //!< Drop callback.
 };
 
 /**
@@ -86,8 +90,11 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
-  TcpSeqErrorModel () : TcpGeneralErrorModel ()
-  { }
+
+  TcpSeqErrorModel ()
+      : TcpGeneralErrorModel ()
+  {
+  }
 
   /**
    * \brief Add the sequence number to the list of segments to be killed
@@ -97,17 +104,18 @@ public:
    *
    * \param seq sequence number to be killed
    */
-  void AddSeqToKill (const SequenceNumber32 &seq)
+  void
+  AddSeqToKill (const SequenceNumber32& seq)
   {
     m_seqToKill.insert (m_seqToKill.end (), seq);
   }
 
 protected:
-  virtual bool ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHeader,
-                           uint32_t packetSize);
+  virtual bool
+  ShouldDrop (const Ipv4Header& ipHeader, const TcpHeader& tcpHeader, uint32_t packetSize);
 
 protected:
-  std::list<SequenceNumber32> m_seqToKill; //!< List of the sequence numbers to be dropped.
+  std::list<SequenceNumber32> m_seqToKill;  //!< List of the sequence numbers to be dropped.
 
 private:
   virtual void DoReset (void);
@@ -141,7 +149,8 @@ public:
    *
    * \param flags Flags
    */
-  void SetFlagToKill (TcpHeader::Flags_t flags)
+  void
+  SetFlagToKill (TcpHeader::Flags_t flags)
   {
     m_flagsToKill = flags;
   }
@@ -157,23 +166,24 @@ public:
    *
    * \param killNumber Specifies the number of times the packet should be killed
    */
-  void SetKillRepeat (int16_t killNumber)
+  void
+  SetKillRepeat (int16_t killNumber)
   {
     m_killNumber = killNumber;
   }
 
 protected:
-  virtual bool ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHeader,
-                           uint32_t packetSize);
+  virtual bool
+  ShouldDrop (const Ipv4Header& ipHeader, const TcpHeader& tcpHeader, uint32_t packetSize);
 
 protected:
-  TcpHeader::Flags_t m_flagsToKill; //!< Flags a packet should have to be dropped.
+  TcpHeader::Flags_t m_flagsToKill;  //!< Flags a packet should have to be dropped.
   int16_t m_killNumber;  //!< The number of times the packet should be killed.
 
 private:
   virtual void DoReset (void);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // TCPERRORCHANNEL_H
+#endif  // TCPERRORCHANNEL_H

@@ -20,21 +20,22 @@
  *                               <amine.ismail@UDcast.com>
  */
 
-
 #ifndef UCD_CHANNEL_ENCODINGS_H
 #define UCD_CHANNEL_ENCODINGS_H
 
-#include <stdint.h>
 #include "ns3/buffer.h"
-#include <list>
 
-namespace ns3 {
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
  * This class implements the UCD channel encodings as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 11.3.1 UCD channel encodings, page 651
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 11.3.1 UCD channel encodings, page 651
  */
 class UcdChannelEncodings
 {
@@ -84,7 +85,7 @@ public:
    * Write item
    * \param start the iterator
    * \returns the updated iterator
-  */
+   */
   Buffer::Iterator Write (Buffer::Iterator start) const;
   /**
    * Read item
@@ -107,13 +108,12 @@ private:
    */
   virtual Buffer::Iterator DoRead (Buffer::Iterator start) = 0;
 
-
-  uint16_t m_bwReqOppSize; ///< BW request opp size
-  uint16_t m_rangReqOppSize; ///< range request opp size
-  uint32_t m_frequency; ///< frequency
+  uint16_t m_bwReqOppSize;  ///< BW request opp size
+  uint16_t m_rangReqOppSize;  ///< range request opp size
+  uint32_t m_frequency;  ///< frequency
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UCD_CHANNEL_ENCODINGS_H */
 
@@ -124,12 +124,13 @@ private:
 
 #include <stdint.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * This class implements the OFDM UCD channel encodings as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 11.3.1 UCD channel encodings, page 651
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 11.3.1 UCD channel encodings, page 651
  */
 class OfdmUcdChannelEncodings : public UcdChannelEncodings
 {
@@ -179,11 +180,11 @@ private:
    */
   virtual Buffer::Iterator DoRead (Buffer::Iterator start);
 
-  uint8_t m_sbchnlReqRegionFullParams; ///< SB channel request region full parameters
-  uint8_t m_sbchnlFocContCodes; ///< SB channel for control codes
+  uint8_t m_sbchnlReqRegionFullParams;  ///< SB channel request region full parameters
+  uint8_t m_sbchnlFocContCodes;  ///< SB channel for control codes
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* OFDM_UCD_CHANNEL_ENCODINGS_H */
 
@@ -192,15 +193,17 @@ private:
 #ifndef OFDM_UL_BURST_PROFILE_H
 #define OFDM_UL_BURST_PROFILE_H
 
-#include <stdint.h>
 #include "ns3/buffer.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * This class implements the UL burst profile as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 11.3.1.1 Uplink burst profile encodings, page 655
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 11.3.1.1 Uplink burst profile encodings, page 655
  */
 class OfdmUlBurstProfile
 {
@@ -289,15 +292,15 @@ public:
   Buffer::Iterator Read (Buffer::Iterator start);
 
 private:
-  uint8_t m_type; ///< type
-  uint8_t m_length; ///< length
-  uint8_t m_uiuc; ///< UIUC
+  uint8_t m_type;  ///< type
+  uint8_t m_length;  ///< length
+  uint8_t m_uiuc;  ///< UIUC
 
   // TLV Encoded information
-  uint8_t m_fecCodeType; ///< FEC code type
+  uint8_t m_fecCodeType;  ///< FEC code type
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* OFDM_UL_BURST_PROFILE_H */
 
@@ -306,16 +309,18 @@ private:
 #ifndef UCD_H
 #define UCD_H
 
-#include <stdint.h>
 #include "ns3/header.h"
+
+#include <stdint.h>
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * This class implements the UCD message as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 6.3.2.3.3 Uplink Channel Descriptor (UCD) message, page 47
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 6.3.2.3.3 Uplink Channel Descriptor (UCD) message, page 47
  */
 class Ucd : public Header
 {
@@ -416,24 +421,24 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-  uint8_t m_configurationChangeCount; ///< configuration change count
-  uint8_t m_rangingBackoffStart; ///< ranging backoff start
-  uint8_t m_rangingBackoffEnd; ///< ranging backoff end
-  uint8_t m_requestBackoffStart; ///< request backoff start
-  uint8_t m_requestBackoffEnd; ///< request backoff end
-  OfdmUcdChannelEncodings m_channelEncodings; ///< TLV Encoded information for the overall channel
-  std::vector<OfdmUlBurstProfile> m_ulBurstProfiles; ///< UL burst profiles
+  uint8_t m_configurationChangeCount;  ///< configuration change count
+  uint8_t m_rangingBackoffStart;  ///< ranging backoff start
+  uint8_t m_rangingBackoffEnd;  ///< ranging backoff end
+  uint8_t m_requestBackoffStart;  ///< request backoff start
+  uint8_t m_requestBackoffEnd;  ///< request backoff end
+  OfdmUcdChannelEncodings m_channelEncodings;  ///< TLV Encoded information for the overall channel
+  std::vector<OfdmUlBurstProfile> m_ulBurstProfiles;  ///< UL burst profiles
 
-  uint8_t m_nrUlBurstProfiles; ///< number UL burst profiles
+  uint8_t m_nrUlBurstProfiles;  ///< number UL burst profiles
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UCD_H */
 
@@ -442,16 +447,19 @@ private:
 #ifndef OFDM_UL_MAP_IE_H
 #define OFDM_UL_MAP_IE_H
 
-#include <stdint.h>
-#include "ns3/header.h"
 #include "cid.h"
 
-namespace ns3 {
+#include "ns3/header.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * This class implements the UL-MAP_IE message as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 6.3.2.3.43.7 UL-MAP_IE, page 115
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 6.3.2.3.43.7 UL-MAP_IE, page 115
  */
 class OfdmUlMapIe
 {
@@ -463,7 +471,7 @@ public:
    * Set CID
    * \param cid the CID
    */
-  void SetCid (const Cid &cid);
+  void SetCid (const Cid& cid);
   /**
    * Set start time
    * \param startTime the start time
@@ -541,12 +549,12 @@ public:
   Buffer::Iterator Read (Buffer::Iterator start);
 
 private:
-  Cid m_cid; ///< CID
-  uint16_t m_startTime; ///< start time
-  uint8_t m_subchannelIndex; ///< subchannel index
-  uint8_t m_uiuc; ///< UIUC
-  uint16_t m_duration; ///<duration
-  uint8_t m_midambleRepetitionInterval; ///< midamble repetition interval
+  Cid m_cid;  ///< CID
+  uint16_t m_startTime;  ///< start time
+  uint8_t m_subchannelIndex;  ///< subchannel index
+  uint8_t m_uiuc;  ///< UIUC
+  uint16_t m_duration;  ///< duration
+  uint8_t m_midambleRepetitionInterval;  ///< midamble repetition interval
 
   // fields to be implemented later on:
   // m_focusedContentionIe()
@@ -555,7 +563,7 @@ private:
   // m_paddingNibble;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* OFDM_UL_MAP_IE_H */
 
@@ -564,16 +572,18 @@ private:
 #ifndef UL_MAP_H
 #define UL_MAP_H
 
-#include <stdint.h>
 #include "ns3/header.h"
+
+#include <stdint.h>
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * This class implements the UL-MAP_IE message as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 8.2.1.8.2 Compressed UL-MAP, page 404
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 8.2.1.8.2 Compressed UL-MAP, page 404
  */
 class UlMap : public Header
 {
@@ -624,20 +634,19 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-  uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005
+  uint8_t m_reserved;  ///< changed as per the amendment 802.16e-2005
 
-  uint8_t m_ucdCount; ///< UCD count
-  uint32_t m_allocationStartTime; ///< allocation start time
-  std::list<OfdmUlMapIe> m_ulMapElements; ///< UL map elements
+  uint8_t m_ucdCount;  ///< UCD count
+  uint32_t m_allocationStartTime;  ///< allocation start time
+  std::list<OfdmUlMapIe> m_ulMapElements;  ///< UL map elements
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UL_MAP_H */
-

@@ -18,39 +18,44 @@
  * Author:  Craig Dowell (craigdo@ee.washington.edu)
  */
 
-#include <iostream>
-#include <cstring>
+#include "pcap-file.h"
+
 #include "ns3/assert.h"
-#include "ns3/packet.h"
+#include "ns3/buffer.h"
+#include "ns3/build-profile.h"
 #include "ns3/fatal-error.h"
 #include "ns3/fatal-impl.h"
 #include "ns3/header.h"
-#include "ns3/buffer.h"
-#include "pcap-file.h"
 #include "ns3/log.h"
-#include "ns3/build-profile.h"
+#include "ns3/packet.h"
+
+#include <cstring>
+#include <iostream>
+
 //
 // This file is used as part of the ns-3 test framework, so please refrain from
 // adding any ns-3 specific constructs such as Packet to this file.
 //
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PcapFile");
 
-const uint32_t MAGIC = 0xa1b2c3d4;            /**< Magic number identifying standard pcap file format */
-const uint32_t SWAPPED_MAGIC = 0xd4c3b2a1;    /**< Looks this way if byte swapping is required */
+const uint32_t MAGIC = 0xa1b2c3d4; /**< Magic number identifying standard pcap file format */
+const uint32_t SWAPPED_MAGIC = 0xd4c3b2a1; /**< Looks this way if byte swapping is required */
 
-const uint32_t NS_MAGIC = 0xa1b23c4d;         /**< Magic number identifying nanosec resolution pcap file format */
+const uint32_t NS_MAGIC
+    = 0xa1b23c4d; /**< Magic number identifying nanosec resolution pcap file format */
 const uint32_t NS_SWAPPED_MAGIC = 0x4d3cb2a1; /**< Looks this way if byte swapping is required */
 
-const uint16_t VERSION_MAJOR = 2;             /**< Major version of supported pcap file format */
-const uint16_t VERSION_MINOR = 4;             /**< Minor version of supported pcap file format */
+const uint16_t VERSION_MAJOR = 2; /**< Major version of supported pcap file format */
+const uint16_t VERSION_MINOR = 4; /**< Minor version of supported pcap file format */
 
 PcapFile::PcapFile ()
-  : m_file (),
-    m_swapMode (false),
-    m_nanosecMode (false)
+    : m_file (),
+      m_swapMode (false),
+      m_nanosecMode (false)
 {
   NS_LOG_FUNCTION (this);
   FatalImpl::RegisterStream (&m_file);
@@ -63,26 +68,26 @@ PcapFile::~PcapFile ()
   Close ();
 }
 
-
 bool
 PcapFile::Fail (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_file.fail ();
 }
+
 bool
 PcapFile::Eof (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_file.eof ();
 }
+
 void
 PcapFile::Clear (void)
 {
   NS_LOG_FUNCTION (this);
   m_file.clear ();
 }
-
 
 void
 PcapFile::Close (void)
@@ -172,11 +177,12 @@ uint32_t
 PcapFile::Swap (uint32_t val)
 {
   NS_LOG_FUNCTION (this << val);
-  return ((val >> 24) & 0x000000ff) | ((val >> 8) & 0x0000ff00) | ((val << 8) & 0x00ff0000) | ((val << 24) & 0xff000000);
+  return ((val >> 24) & 0x000000ff) | ((val >> 8) & 0x0000ff00) | ((val << 8) & 0x00ff0000)
+         | ((val << 24) & 0xff000000);
 }
 
 void
-PcapFile::Swap (PcapFileHeader *from, PcapFileHeader *to)
+PcapFile::Swap (PcapFileHeader* from, PcapFileHeader* to)
 {
   NS_LOG_FUNCTION (this << from << to);
   to->m_magicNumber = Swap (from->m_magicNumber);
@@ -189,7 +195,7 @@ PcapFile::Swap (PcapFileHeader *from, PcapFileHeader *to)
 }
 
 void
-PcapFile::Swap (PcapRecordHeader *from, PcapRecordHeader *to)
+PcapFile::Swap (PcapRecordHeader* from, PcapRecordHeader* to)
 {
   NS_LOG_FUNCTION (this << from << to);
   to->m_tsSec = Swap (from->m_tsSec);
@@ -218,7 +224,7 @@ PcapFile::WriteFileHeader (void)
   // the pointer headerOut selects either the swapped or non-swapped version of
   // the pcap file header.
   //
-  PcapFileHeader *headerOut = 0;
+  PcapFileHeader* headerOut = 0;
 
   if (m_swapMode == false)
     {
@@ -234,13 +240,13 @@ PcapFile::WriteFileHeader (void)
   // Watch out for memory alignment differences between machines, so write
   // them all individually.
   //
-  m_file.write ((const char *)&headerOut->m_magicNumber, sizeof(headerOut->m_magicNumber));
-  m_file.write ((const char *)&headerOut->m_versionMajor, sizeof(headerOut->m_versionMajor));
-  m_file.write ((const char *)&headerOut->m_versionMinor, sizeof(headerOut->m_versionMinor));
-  m_file.write ((const char *)&headerOut->m_zone, sizeof(headerOut->m_zone));
-  m_file.write ((const char *)&headerOut->m_sigFigs, sizeof(headerOut->m_sigFigs));
-  m_file.write ((const char *)&headerOut->m_snapLen, sizeof(headerOut->m_snapLen));
-  m_file.write ((const char *)&headerOut->m_type, sizeof(headerOut->m_type));
+  m_file.write ((const char*)&headerOut->m_magicNumber, sizeof (headerOut->m_magicNumber));
+  m_file.write ((const char*)&headerOut->m_versionMajor, sizeof (headerOut->m_versionMajor));
+  m_file.write ((const char*)&headerOut->m_versionMinor, sizeof (headerOut->m_versionMinor));
+  m_file.write ((const char*)&headerOut->m_zone, sizeof (headerOut->m_zone));
+  m_file.write ((const char*)&headerOut->m_sigFigs, sizeof (headerOut->m_sigFigs));
+  m_file.write ((const char*)&headerOut->m_snapLen, sizeof (headerOut->m_snapLen));
+  m_file.write ((const char*)&headerOut->m_type, sizeof (headerOut->m_type));
 }
 
 void
@@ -256,13 +262,13 @@ PcapFile::ReadAndVerifyFileHeader (void)
   // Watch out for memory alignment differences between machines, so read
   // them all individually.
   //
-  m_file.read ((char *)&m_fileHeader.m_magicNumber, sizeof(m_fileHeader.m_magicNumber));
-  m_file.read ((char *)&m_fileHeader.m_versionMajor, sizeof(m_fileHeader.m_versionMajor));
-  m_file.read ((char *)&m_fileHeader.m_versionMinor, sizeof(m_fileHeader.m_versionMinor));
-  m_file.read ((char *)&m_fileHeader.m_zone, sizeof(m_fileHeader.m_zone));
-  m_file.read ((char *)&m_fileHeader.m_sigFigs, sizeof(m_fileHeader.m_sigFigs));
-  m_file.read ((char *)&m_fileHeader.m_snapLen, sizeof(m_fileHeader.m_snapLen));
-  m_file.read ((char *)&m_fileHeader.m_type, sizeof(m_fileHeader.m_type));
+  m_file.read ((char*)&m_fileHeader.m_magicNumber, sizeof (m_fileHeader.m_magicNumber));
+  m_file.read ((char*)&m_fileHeader.m_versionMajor, sizeof (m_fileHeader.m_versionMajor));
+  m_file.read ((char*)&m_fileHeader.m_versionMinor, sizeof (m_fileHeader.m_versionMinor));
+  m_file.read ((char*)&m_fileHeader.m_zone, sizeof (m_fileHeader.m_zone));
+  m_file.read ((char*)&m_fileHeader.m_sigFigs, sizeof (m_fileHeader.m_sigFigs));
+  m_file.read ((char*)&m_fileHeader.m_snapLen, sizeof (m_fileHeader.m_snapLen));
+  m_file.read ((char*)&m_fileHeader.m_type, sizeof (m_fileHeader.m_type));
 
   if (m_file.fail ())
     {
@@ -322,7 +328,7 @@ PcapFile::ReadAndVerifyFileHeader (void)
 }
 
 void
-PcapFile::Open (std::string const &filename, std::ios::openmode mode)
+PcapFile::Open (const std::string& filename, std::ios::openmode mode)
 {
   NS_LOG_FUNCTION (this << filename << mode);
   NS_ASSERT ((mode & std::ios::app) == 0);
@@ -342,7 +348,11 @@ PcapFile::Open (std::string const &filename, std::ios::openmode mode)
 }
 
 void
-PcapFile::Init (uint32_t dataLinkType, uint32_t snapLen, int32_t timeZoneCorrection, bool swapMode, bool nanosecMode)
+PcapFile::Init (uint32_t dataLinkType,
+                uint32_t snapLen,
+                int32_t timeZoneCorrection,
+                bool swapMode,
+                bool nanosecMode)
 {
   NS_LOG_FUNCTION (this << dataLinkType << snapLen << timeZoneCorrection << swapMode);
 
@@ -386,7 +396,7 @@ PcapFile::Init (uint32_t dataLinkType, uint32_t snapLen, int32_t timeZoneCorrect
   union
   {
     uint32_t a;
-    uint8_t  b[4];
+    uint8_t b[4];
   } u;
 
   u.a = 1;
@@ -423,20 +433,20 @@ PcapFile::WritePacketHeader (uint32_t tsSec, uint32_t tsUsec, uint32_t totalLen)
   // Watch out for memory alignment differences between machines, so write
   // them all individually.
   //
-  m_file.write ((const char *)&header.m_tsSec, sizeof(header.m_tsSec));
-  m_file.write ((const char *)&header.m_tsUsec, sizeof(header.m_tsUsec));
-  m_file.write ((const char *)&header.m_inclLen, sizeof(header.m_inclLen));
-  m_file.write ((const char *)&header.m_origLen, sizeof(header.m_origLen));
+  m_file.write ((const char*)&header.m_tsSec, sizeof (header.m_tsSec));
+  m_file.write ((const char*)&header.m_tsUsec, sizeof (header.m_tsUsec));
+  m_file.write ((const char*)&header.m_inclLen, sizeof (header.m_inclLen));
+  m_file.write ((const char*)&header.m_origLen, sizeof (header.m_origLen));
   NS_BUILD_DEBUG (m_file.flush ());
   return inclLen;
 }
 
 void
-PcapFile::Write (uint32_t tsSec, uint32_t tsUsec, uint8_t const * const data, uint32_t totalLen)
+PcapFile::Write (uint32_t tsSec, uint32_t tsUsec, const uint8_t* const data, uint32_t totalLen)
 {
   NS_LOG_FUNCTION (this << tsSec << tsUsec << &data << totalLen);
   uint32_t inclLen = WritePacketHeader (tsSec, tsUsec, totalLen);
-  m_file.write ((const char *)data, inclLen);
+  m_file.write ((const char*)data, inclLen);
   NS_BUILD_DEBUG (m_file.flush ());
 }
 
@@ -450,7 +460,7 @@ PcapFile::Write (uint32_t tsSec, uint32_t tsUsec, Ptr<const Packet> p)
 }
 
 void
-PcapFile::Write (uint32_t tsSec, uint32_t tsUsec, const Header &header, Ptr<const Packet> p)
+PcapFile::Write (uint32_t tsSec, uint32_t tsUsec, const Header& header, Ptr<const Packet> p)
 {
   NS_LOG_FUNCTION (this << tsSec << tsUsec << &header << p);
   uint32_t headerSize = header.GetSerializedSize ();
@@ -467,14 +477,13 @@ PcapFile::Write (uint32_t tsSec, uint32_t tsUsec, const Header &header, Ptr<cons
 }
 
 void
-PcapFile::Read (
-  uint8_t * const data,
-  uint32_t maxBytes,
-  uint32_t &tsSec,
-  uint32_t &tsUsec,
-  uint32_t &inclLen,
-  uint32_t &origLen,
-  uint32_t &readLen)
+PcapFile::Read (uint8_t* const data,
+                uint32_t maxBytes,
+                uint32_t& tsSec,
+                uint32_t& tsUsec,
+                uint32_t& inclLen,
+                uint32_t& origLen,
+                uint32_t& readLen)
 {
   NS_LOG_FUNCTION (this << &data << maxBytes << tsSec << tsUsec << inclLen << origLen << readLen);
   NS_ASSERT (m_file.good ());
@@ -485,10 +494,10 @@ PcapFile::Read (
   // Watch out for memory alignment differences between machines, so read
   // them all individually.
   //
-  m_file.read ((char *)&header.m_tsSec, sizeof(header.m_tsSec));
-  m_file.read ((char *)&header.m_tsUsec, sizeof(header.m_tsUsec));
-  m_file.read ((char *)&header.m_inclLen, sizeof(header.m_inclLen));
-  m_file.read ((char *)&header.m_origLen, sizeof(header.m_origLen));
+  m_file.read ((char*)&header.m_tsSec, sizeof (header.m_tsSec));
+  m_file.read ((char*)&header.m_tsUsec, sizeof (header.m_tsUsec));
+  m_file.read ((char*)&header.m_inclLen, sizeof (header.m_inclLen));
+  m_file.read ((char*)&header.m_origLen, sizeof (header.m_origLen));
 
   if (m_file.fail ())
     {
@@ -513,7 +522,7 @@ PcapFile::Read (
   // for example, to figure out what is going on.
   //
   readLen = maxBytes < header.m_inclLen ? maxBytes : header.m_inclLen;
-  m_file.read ((char *)data, readLen);
+  m_file.read ((char*)data, readLen);
 
   //
   // To keep the file pointer pointed in the right place, however, we always
@@ -526,8 +535,11 @@ PcapFile::Read (
 }
 
 bool
-PcapFile::Diff (std::string const & f1, std::string const & f2,
-                uint32_t & sec, uint32_t & usec, uint32_t & packets,
+PcapFile::Diff (const std::string& f1,
+                const std::string& f2,
+                uint32_t& sec,
+                uint32_t& usec,
+                uint32_t& packets,
                 uint32_t snapLen)
 {
   NS_LOG_FUNCTION (f1 << f2 << sec << usec << snapLen);
@@ -540,8 +552,8 @@ PcapFile::Diff (std::string const & f1, std::string const & f2,
       return true;
     }
 
-  uint8_t *data1 = new uint8_t [snapLen] ();
-  uint8_t *data2 = new uint8_t [snapLen] ();
+  uint8_t* data1 = new uint8_t[snapLen]();
+  uint8_t* data2 = new uint8_t[snapLen]();
   uint32_t tsSec1 = 0;
   uint32_t tsSec2 = 0;
   uint32_t tsUsec1 = 0;
@@ -574,19 +586,19 @@ PcapFile::Diff (std::string const & f1, std::string const & f2,
 
       if (tsSec1 != tsSec2 || tsUsec1 != tsUsec2)
         {
-          diff = true; // Next packet timestamps do not match
+          diff = true;  // Next packet timestamps do not match
           break;
         }
 
       if (readLen1 != readLen2)
         {
-          diff = true; // Packet lengths do not match
+          diff = true;  // Packet lengths do not match
           break;
         }
 
       if (std::memcmp (data1, data2, readLen1) != 0)
         {
-          diff = true; // Packet data do not match
+          diff = true;  // Packet data do not match
           break;
         }
     }
@@ -606,4 +618,4 @@ PcapFile::Diff (std::string const & f1, std::string const & f2,
   return diff;
 }
 
-} // namespace ns3
+}  // namespace ns3

@@ -31,21 +31,21 @@
 #include "remote-channel-bundle-manager.h"
 #include "remote-channel-bundle.h"
 
+#include "ns3/log.h"
 #include "ns3/mpi-receiver.h"
-#include "ns3/node.h"
-#include "ns3/node-list.h"
 #include "ns3/net-device.h"
+#include "ns3/node-list.h"
+#include "ns3/node.h"
 #include "ns3/nstime.h"
 #include "ns3/simulator.h"
-#include "ns3/log.h"
 
+#include <iomanip>
+#include <iostream>
+#include <list>
 #include <mpi.h>
 
-#include <iostream>
-#include <iomanip>
-#include <list>
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("NullMessageMpiInterface");
 
@@ -78,7 +78,6 @@ public:
   MPI_Request* GetRequest ();
 
 private:
-
   /**
    * Buffer for send.
    */
@@ -104,7 +103,7 @@ NullMessageSentBuffer::NullMessageSentBuffer ()
 
 NullMessageSentBuffer::~NullMessageSentBuffer ()
 {
-  delete [] m_buffer;
+  delete[] m_buffer;
 }
 
 uint8_t*
@@ -125,26 +124,24 @@ NullMessageSentBuffer::GetRequest ()
   return &m_request;
 }
 
-uint32_t              NullMessageMpiInterface::g_sid = 0;
-uint32_t              NullMessageMpiInterface::g_size = 1;
-uint32_t              NullMessageMpiInterface::g_numNeighbors = 0;
-bool                  NullMessageMpiInterface::g_enabled = false;
-bool                  NullMessageMpiInterface::g_mpiInitCalled = false;
+uint32_t NullMessageMpiInterface::g_sid = 0;
+uint32_t NullMessageMpiInterface::g_size = 1;
+uint32_t NullMessageMpiInterface::g_numNeighbors = 0;
+bool NullMessageMpiInterface::g_enabled = false;
+bool NullMessageMpiInterface::g_mpiInitCalled = false;
 
 std::list<NullMessageSentBuffer> NullMessageMpiInterface::g_pendingTx;
 
-MPI_Comm     NullMessageMpiInterface::g_communicator = MPI_COMM_WORLD;
-bool         NullMessageMpiInterface::g_freeCommunicator = false;
+MPI_Comm NullMessageMpiInterface::g_communicator = MPI_COMM_WORLD;
+bool NullMessageMpiInterface::g_freeCommunicator = false;
 MPI_Request* NullMessageMpiInterface::g_requests;
-char**       NullMessageMpiInterface::g_pRxBuffers;
+char** NullMessageMpiInterface::g_pRxBuffers;
 
 TypeId
 NullMessageMpiInterface::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::NullMessageMpiInterface")
-    .SetParent<Object> ()
-    .SetGroupName ("Mpi")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::NullMessageMpiInterface").SetParent<Object> ().SetGroupName ("Mpi");
   return tid;
 }
 
@@ -249,8 +246,13 @@ NullMessageMpiInterface::InitializeSendReceiveBuffers (void)
       if (bundle)
         {
           g_pRxBuffers[index] = new char[NULL_MESSAGE_MAX_MPI_MSG_SIZE];
-          MPI_Irecv (g_pRxBuffers[index], NULL_MESSAGE_MAX_MPI_MSG_SIZE, MPI_CHAR, rank, 0,
-                     g_communicator, &g_requests[index]);
+          MPI_Irecv (g_pRxBuffers[index],
+                     NULL_MESSAGE_MAX_MPI_MSG_SIZE,
+                     MPI_CHAR,
+                     rank,
+                     0,
+                     g_communicator,
+                     &g_requests[index]);
           ++index;
         }
     }
@@ -269,34 +271,42 @@ NullMessageMpiInterface::SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t
 
   NullMessageSentBuffer sendBuf;
   g_pendingTx.push_back (sendBuf);
-  std::list<NullMessageSentBuffer>::reverse_iterator iter = g_pendingTx.rbegin (); // Points to the last element
+  std::list<NullMessageSentBuffer>::reverse_iterator iter
+      = g_pendingTx.rbegin ();  // Points to the last element
 
   uint32_t serializedSize = p->GetSerializedSize ();
-  uint32_t bufferSize = serializedSize + ( 2 * sizeof (uint64_t) ) + ( 2 * sizeof (uint32_t) );
-  uint8_t* buffer =  new uint8_t[bufferSize];
+  uint32_t bufferSize = serializedSize + (2 * sizeof (uint64_t)) + (2 * sizeof (uint32_t));
+  uint8_t* buffer = new uint8_t[bufferSize];
   iter->SetBuffer (buffer);
   // Add the time, dest node and dest device
   uint64_t t = rxTime.GetInteger ();
-  uint64_t* pTime = reinterpret_cast <uint64_t *> (buffer);
+  uint64_t* pTime = reinterpret_cast<uint64_t*> (buffer);
   *pTime++ = t;
 
-  Time guarantee_update = NullMessageSimulatorImpl::GetInstance ()->CalculateGuaranteeTime (nodeSysId);
+  Time guarantee_update
+      = NullMessageSimulatorImpl::GetInstance ()->CalculateGuaranteeTime (nodeSysId);
   *pTime++ = guarantee_update.GetTimeStep ();
 
-  uint32_t* pData = reinterpret_cast<uint32_t *> (pTime);
+  uint32_t* pData = reinterpret_cast<uint32_t*> (pTime);
   *pData++ = node;
   *pData++ = dev;
   // Serialize the packet
-  p->Serialize (reinterpret_cast<uint8_t *> (pData), serializedSize);
+  p->Serialize (reinterpret_cast<uint8_t*> (pData), serializedSize);
 
-  MPI_Isend (reinterpret_cast<void *> (iter->GetBuffer ()), bufferSize, MPI_CHAR, nodeSysId,
-             0, g_communicator, (iter->GetRequest ()));
+  MPI_Isend (reinterpret_cast<void*> (iter->GetBuffer ()),
+             bufferSize,
+             MPI_CHAR,
+             nodeSysId,
+             0,
+             g_communicator,
+             (iter->GetRequest ()));
 
   NullMessageSimulatorImpl::GetInstance ()->RescheduleNullMessageEvent (nodeSysId);
 }
 
 void
-NullMessageMpiInterface::SendNullMessage (const Time& guarantee_update, Ptr<RemoteChannelBundle> bundle)
+NullMessageMpiInterface::SendNullMessage (const Time& guarantee_update,
+                                          Ptr<RemoteChannelBundle> bundle)
 {
   NS_LOG_FUNCTION (guarantee_update.GetTimeStep () << bundle);
 
@@ -304,24 +314,30 @@ NullMessageMpiInterface::SendNullMessage (const Time& guarantee_update, Ptr<Remo
 
   NullMessageSentBuffer sendBuf;
   g_pendingTx.push_back (sendBuf);
-  std::list<NullMessageSentBuffer>::reverse_iterator iter = g_pendingTx.rbegin (); // Points to the last element
+  std::list<NullMessageSentBuffer>::reverse_iterator iter
+      = g_pendingTx.rbegin ();  // Points to the last element
 
   uint32_t bufferSize = 2 * sizeof (uint64_t) + 2 * sizeof (uint32_t);
-  uint8_t* buffer =  new uint8_t[bufferSize];
+  uint8_t* buffer = new uint8_t[bufferSize];
   iter->SetBuffer (buffer);
   // Add the time, dest node and dest device
-  uint64_t* pTime = reinterpret_cast <uint64_t *> (buffer);
+  uint64_t* pTime = reinterpret_cast<uint64_t*> (buffer);
   *pTime++ = 0;
   *pTime++ = guarantee_update.GetInteger ();
-  uint32_t* pData = reinterpret_cast<uint32_t *> (pTime);
+  uint32_t* pData = reinterpret_cast<uint32_t*> (pTime);
   *pData++ = 0;
   *pData++ = 0;
 
   // Find the system id for the destination MPI rank
   uint32_t nodeSysId = bundle->GetSystemId ();
 
-  MPI_Isend (reinterpret_cast<void *> (iter->GetBuffer ()), bufferSize, MPI_CHAR, nodeSysId,
-             0, g_communicator, (iter->GetRequest ()));
+  MPI_Isend (reinterpret_cast<void*> (iter->GetBuffer ()),
+             bufferSize,
+             MPI_CHAR,
+             nodeSysId,
+             0,
+             g_communicator,
+             (iter->GetRequest ()));
 }
 
 void
@@ -331,7 +347,6 @@ NullMessageMpiInterface::ReceiveMessagesBlocking ()
 
   ReceiveMessages (true);
 }
-
 
 void
 NullMessageMpiInterface::ReceiveMessagesNonBlocking ()
@@ -351,7 +366,6 @@ NullMessageMpiInterface::ReceiveMessages (bool blocking)
   // stop flag set to true when no more messages are found to
   // process.
   bool stop = false;
-
 
   if (!g_numNeighbors)
     {
@@ -382,13 +396,13 @@ NullMessageMpiInterface::ReceiveMessages (bool blocking)
           MPI_Get_count (&status, MPI_CHAR, &count);
 
           // Get the meta data first
-          uint64_t* pTime = reinterpret_cast<uint64_t *> (g_pRxBuffers[index]);
+          uint64_t* pTime = reinterpret_cast<uint64_t*> (g_pRxBuffers[index]);
           uint64_t time = *pTime++;
           uint64_t guaranteeUpdate = *pTime++;
 
-          uint32_t* pData = reinterpret_cast<uint32_t *> (pTime);
+          uint32_t* pData = reinterpret_cast<uint32_t*> (pTime);
           uint32_t node = *pData++;
-          uint32_t dev  = *pData++;
+          uint32_t dev = *pData++;
 
           Time rxTime (time);
 
@@ -397,7 +411,7 @@ NullMessageMpiInterface::ReceiveMessages (bool blocking)
             {
               count -= sizeof (time) + sizeof (guaranteeUpdate) + sizeof (node) + sizeof (dev);
 
-              Ptr<Packet> p = Create<Packet> (reinterpret_cast<uint8_t *> (pData), count, true);
+              Ptr<Packet> p = Create<Packet> (reinterpret_cast<uint8_t*> (pData), count, true);
 
               // Find the correct node/device to schedule receive event
               Ptr<Node> pNode = NodeList::GetNode (node);
@@ -415,9 +429,8 @@ NullMessageMpiInterface::ReceiveMessages (bool blocking)
               NS_ASSERT (pNode && pMpiRec);
 
               // Schedule the rx event
-              Simulator::ScheduleWithContext (pNode->GetId (), rxTime - Simulator::Now (),
-                                              &MpiReceiver::Receive, pMpiRec, p);
-
+              Simulator::ScheduleWithContext (
+                  pNode->GetId (), rxTime - Simulator::Now (), &MpiReceiver::Receive, pMpiRec, p);
             }
 
           // Update guarantee time for both packet receives and Null Messages.
@@ -427,9 +440,13 @@ NullMessageMpiInterface::ReceiveMessages (bool blocking)
           bundle->SetGuaranteeTime (Time (guaranteeUpdate));
 
           // Re-queue the next read
-          MPI_Irecv (g_pRxBuffers[index], NULL_MESSAGE_MAX_MPI_MSG_SIZE, MPI_CHAR, status.MPI_SOURCE, 0,
-                     g_communicator, &g_requests[index]);
-
+          MPI_Irecv (g_pRxBuffers[index],
+                     NULL_MESSAGE_MAX_MPI_MSG_SIZE,
+                     MPI_CHAR,
+                     status.MPI_SOURCE,
+                     0,
+                     g_communicator,
+                     &g_requests[index]);
         }
       else
         {
@@ -453,10 +470,10 @@ NullMessageMpiInterface::TestSendComplete ()
       MPI_Status status;
       int flag = 0;
       MPI_Test (iter->GetRequest (), &flag, &status);
-      std::list<NullMessageSentBuffer>::iterator current = iter; // Save current for erasing
-      ++iter; // Advance to next
+      std::list<NullMessageSentBuffer>::iterator current = iter;  // Save current for erasing
+      ++iter;  // Advance to next
       if (flag)
-        { // This message is complete
+        {  // This message is complete
           g_pendingTx.erase (current);
         }
     }
@@ -483,16 +500,14 @@ NullMessageMpiInterface::Disable ()
           MPI_Request_free (&g_requests[i]);
         }
 
-
       for (uint32_t i = 0; i < g_numNeighbors; ++i)
         {
-          delete [] g_pRxBuffers[i];
+          delete[] g_pRxBuffers[i];
         }
-      delete [] g_pRxBuffers;
-      delete [] g_requests;
+      delete[] g_pRxBuffers;
+      delete[] g_requests;
 
       g_pendingTx.clear ();
-
 
       if (g_freeCommunicator)
         {
@@ -523,4 +538,4 @@ NullMessageMpiInterface::Disable ()
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

@@ -19,7 +19,9 @@
  */
 
 #include "version.h"
+
 #include "ns3/version-defines.h"
+
 #include <sstream>
 
 /**
@@ -28,7 +30,8 @@
  * ns3::Version implementation
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 std::string
 Version::VersionTag (void)
@@ -63,7 +66,7 @@ Version::Patch (void)
 std::string
 Version::ReleaseCandidate (void)
 {
-  return std::string{NS3_VERSION_RELEASE_CANDIDATE};
+  return std::string{ NS3_VERSION_RELEASE_CANDIDATE };
 }
 
 uint32_t
@@ -81,13 +84,13 @@ Version::DirtyWorkingTree (void)
 std::string
 Version::CommitHash (void)
 {
-  return std::string{NS3_VERSION_COMMIT_HASH};
+  return std::string{ NS3_VERSION_COMMIT_HASH };
 }
 
 std::string
 Version::BuildProfile (void)
 {
-  return std::string{NS3_VERSION_BUILD_PROFILE};
+  return std::string{ NS3_VERSION_BUILD_PROFILE };
 }
 
 std::string
@@ -97,8 +100,7 @@ Version::ShortVersion (void)
   ostream << VersionTag ();
 
   auto ancestorTag = ClosestAncestorTag ();
-  if ( ( !ancestorTag.empty () && (ancestorTag != VersionTag ()) )
-       || TagDistance () > 0)
+  if ((!ancestorTag.empty () && (ancestorTag != VersionTag ())) || TagDistance () > 0)
     {
       ostream << "+";
     }
@@ -135,21 +137,21 @@ Version::LongVersion (void)
   ostream << VersionTag ();
 
   auto ancestorTag = ClosestAncestorTag ();
-  if ( !ancestorTag.empty () && (ancestorTag != VersionTag ()) )
+  if (!ancestorTag.empty () && (ancestorTag != VersionTag ()))
     {
       ostream << '+' << ancestorTag;
     }
 
   auto tagDistance = TagDistance ();
 
-  if ( tagDistance > 0 )
+  if (tagDistance > 0)
     {
       ostream << '+' << tagDistance;
     }
 
   ostream << '@' << CommitHash ();
 
-  if ( DirtyWorkingTree () )
+  if (DirtyWorkingTree ())
     {
       ostream << "-dirty";
     }
@@ -159,5 +161,4 @@ Version::LongVersion (void)
   return ostream.str ();
 }
 
-}   // namespace ns3
-
+}  // namespace ns3

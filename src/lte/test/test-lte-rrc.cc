@@ -19,11 +19,11 @@
  *         Budiarto Herman <budiarto.herman@magister.fi>
  */
 
-
 #include <ns3/core-module.h>
-#include <ns3/network-module.h>
-#include <ns3/mobility-module.h>
 #include <ns3/lte-module.h>
+#include <ns3/mobility-module.h>
+#include <ns3/network-module.h>
+
 #include <cmath>
 
 using namespace ns3;
@@ -47,10 +47,10 @@ public:
    * \param tConnBase connection time base value for all UEs in ms
    * \param tConnIncrPerUe additional connection time increment for each UE index (0...nUes-1) in ms
    * \param delayDiscStart expected duration to perform connection establishment in ms
-   * \param errorExpected if true, test case will wait a bit longer to accommodate for transmission error
-   * \param useIdealRrc If set to false, real RRC protocol model will be used
-   * \param admitRrcConnectionRequest If set to false, eNb will not allow UE connections
-   * \param description additional description of the test case
+   * \param errorExpected if true, test case will wait a bit longer to accommodate for transmission
+   * error \param useIdealRrc If set to false, real RRC protocol model will be used \param
+   * admitRrcConnectionRequest If set to false, eNb will not allow UE connections \param description
+   * additional description of the test case
    */
   LteRrcConnectionEstablishmentTestCase (uint32_t nUes,
                                          uint32_t nBearers,
@@ -63,9 +63,8 @@ public:
                                          std::string description = "");
 
 protected:
-
   virtual void DoRun (void);
-  uint32_t m_nUes; ///< number of UEs in the test
+  uint32_t m_nUes;  ///< number of UEs in the test
 
   /**
    * Build name string function
@@ -113,8 +112,10 @@ protected:
    * \param cellId the cell ID
    * \param rnti the RNTI
    */
-  void ConnectionEstablishedCallback (std::string context, uint64_t imsi,
-                                      uint16_t cellId, uint16_t rnti);
+  void ConnectionEstablishedCallback (std::string context,
+                                      uint64_t imsi,
+                                      uint16_t cellId,
+                                      uint16_t rnti);
   /**
    * Connection timeout callback function
    * \param context the context string
@@ -123,24 +124,24 @@ protected:
    * \param rnti the RNTI
    * \param connEstFailCount the T300 timer expiration counter value
    */
-  void ConnectionTimeoutCallback (std::string context, uint64_t imsi,
-                                  uint16_t cellId, uint16_t rnti,
-                                  uint8_t connEstFailCount);
+  void ConnectionTimeoutCallback (
+      std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t connEstFailCount);
 
-  uint32_t m_nBearers; ///< number of bearers to be setup in each connection
+  uint32_t m_nBearers;  ///< number of bearers to be setup in each connection
   uint32_t m_tConnBase;  ///< connection time base value for all UEs in ms
-  uint32_t m_tConnIncrPerUe; ///< additional connection time increment for each UE index (0...nUes-1) in ms
+  uint32_t m_tConnIncrPerUe;  ///< additional connection time increment for each UE index
+                              ///< (0...nUes-1) in ms
   uint32_t m_delayConnEnd;  ///< expected duration to perform connection establishment in ms
-  uint32_t m_delayDiscStart;  ///< delay between connection completed and disconnection request in ms
-  uint32_t m_delayDiscEnd; ///< expected duration to complete disconnection in ms
-  bool     m_useIdealRrc; ///< If set to false, real RRC protocol model will be used
-  bool     m_admitRrcConnectionRequest; ///< If set to false, eNb will not allow UE connections
-  Ptr<LteHelper> m_lteHelper; ///< LTE helper
+  uint32_t
+      m_delayDiscStart;  ///< delay between connection completed and disconnection request in ms
+  uint32_t m_delayDiscEnd;  ///< expected duration to complete disconnection in ms
+  bool m_useIdealRrc;  ///< If set to false, real RRC protocol model will be used
+  bool m_admitRrcConnectionRequest;  ///< If set to false, eNb will not allow UE connections
+  Ptr<LteHelper> m_lteHelper;  ///< LTE helper
 
   /// key: IMSI
   std::map<uint64_t, bool> m_isConnectionEstablished;
 };
-
 
 std::string
 LteRrcConnectionEstablishmentTestCase::BuildNameString (uint32_t nUes,
@@ -153,11 +154,8 @@ LteRrcConnectionEstablishmentTestCase::BuildNameString (uint32_t nUes,
                                                         std::string description)
 {
   std::ostringstream oss;
-  oss << "nUes=" << nUes
-      << ", nBearers=" << nBearers
-      << ", tConnBase=" << tConnBase
-      << ", tConnIncrPerUe=" << tConnIncrPerUe
-      << ", delayDiscStart=" << delayDiscStart;
+  oss << "nUes=" << nUes << ", nBearers=" << nBearers << ", tConnBase=" << tConnBase
+      << ", tConnIncrPerUe=" << tConnIncrPerUe << ", delayDiscStart=" << delayDiscStart;
 
   if (useIdealRrc)
     {
@@ -186,23 +184,32 @@ LteRrcConnectionEstablishmentTestCase::BuildNameString (uint32_t nUes,
 }
 
 LteRrcConnectionEstablishmentTestCase::LteRrcConnectionEstablishmentTestCase (
-  uint32_t nUes, uint32_t nBearers,
-  uint32_t tConnBase, uint32_t tConnIncrPerUe, uint32_t delayDiscStart,
-  bool errorExpected, bool useIdealRrc, bool admitRrcConnectionRequest,
-  std::string description)
-  : TestCase (BuildNameString (nUes, nBearers,
-                               tConnBase, tConnIncrPerUe, delayDiscStart,
-                               useIdealRrc, admitRrcConnectionRequest,
-                               description)),
-    m_nUes (nUes),
-    m_nBearers (nBearers),
-    m_tConnBase (tConnBase),
-    m_tConnIncrPerUe (tConnIncrPerUe),
+    uint32_t nUes,
+    uint32_t nBearers,
+    uint32_t tConnBase,
+    uint32_t tConnIncrPerUe,
+    uint32_t delayDiscStart,
+    bool errorExpected,
+    bool useIdealRrc,
+    bool admitRrcConnectionRequest,
+    std::string description)
+    : TestCase (BuildNameString (nUes,
+                                 nBearers,
+                                 tConnBase,
+                                 tConnIncrPerUe,
+                                 delayDiscStart,
+                                 useIdealRrc,
+                                 admitRrcConnectionRequest,
+                                 description)),
+      m_nUes (nUes),
+      m_nBearers (nBearers),
+      m_tConnBase (tConnBase),
+      m_tConnIncrPerUe (tConnIncrPerUe),
 
-    m_delayDiscStart (delayDiscStart),
-    m_delayDiscEnd (10),
-    m_useIdealRrc (useIdealRrc),
-    m_admitRrcConnectionRequest (admitRrcConnectionRequest)
+      m_delayDiscStart (delayDiscStart),
+      m_delayDiscEnd (10),
+      m_useIdealRrc (useIdealRrc),
+      m_admitRrcConnectionRequest (admitRrcConnectionRequest)
 {
   NS_LOG_FUNCTION (this << GetName ());
 
@@ -251,10 +258,11 @@ LteRrcConnectionEstablishmentTestCase::LteRrcConnectionEstablishmentTestCase (
     {
       nCrs = 4;
     }
-  double dcr =  (10.0 + (2.0 * nUes) / 4.0) * (m_nBearers + nCrs);
+  double dcr = (10.0 + (2.0 * nUes) / 4.0) * (m_nBearers + nCrs);
 
   m_delayConnEnd = round (dsi + dra + dce + dcr);
-  NS_LOG_LOGIC (this << " " << GetName () << " dsi=" << dsi << " dra=" << dra << " dce=" << dce << " dcr=" << dcr << " m_delayConnEnd=" << m_delayConnEnd);
+  NS_LOG_LOGIC (this << " " << GetName () << " dsi=" << dsi << " dra=" << dra << " dce=" << dce
+                     << " dcr=" << dcr << " m_delayConnEnd=" << m_delayConnEnd);
 }
 
 void
@@ -287,7 +295,6 @@ LteRrcConnectionEstablishmentTestCase::DoRun ()
   NodeContainer enbNodes;
   NodeContainer ueNodes;
 
-
   enbNodes.Create (1);
   ueNodes.Create (m_nUes);
 
@@ -310,15 +317,12 @@ LteRrcConnectionEstablishmentTestCase::DoRun ()
   // instead of lteHelper->Attach () and lteHelper->ActivateXxx
 
   // Set AdmitConnectionRequest attribute
-  for (NetDeviceContainer::Iterator it = enbDevs.Begin ();
-       it != enbDevs.End ();
-       ++it)
+  for (NetDeviceContainer::Iterator it = enbDevs.Begin (); it != enbDevs.End (); ++it)
     {
       Ptr<LteEnbRrc> enbRrc = (*it)->GetObject<LteEnbNetDevice> ()->GetRrc ();
       enbRrc->SetAttribute ("AdmitRrcConnectionRequest",
                             BooleanValue (m_admitRrcConnectionRequest));
     }
-
 
   uint32_t i = 0;
   uint32_t tmax = 0;
@@ -328,18 +332,27 @@ LteRrcConnectionEstablishmentTestCase::DoRun ()
       Ptr<NetDevice> enbDevice = enbDevs.Get (0);
       Ptr<LteUeNetDevice> ueLteDevice = ueDevice->GetObject<LteUeNetDevice> ();
 
-      uint32_t tc = m_tConnBase + m_tConnIncrPerUe * i; // time connection start
-      uint32_t tcc = tc + m_delayConnEnd; // time check connection completed;
-      uint32_t td =  tcc + m_delayDiscStart; // time disconnect start
-      uint32_t tcd = td + m_delayDiscEnd; // time check disconnection completed
+      uint32_t tc = m_tConnBase + m_tConnIncrPerUe * i;  // time connection start
+      uint32_t tcc = tc + m_delayConnEnd;  // time check connection completed;
+      uint32_t td = tcc + m_delayDiscStart;  // time disconnect start
+      uint32_t tcd = td + m_delayDiscEnd;  // time check disconnection completed
       tmax = std::max (tmax, tcd);
 
       // trick to resolve overloading
-      //void (LteHelper::* overloadedAttachFunctionPointer) (Ptr<NetDevice>, Ptr<NetDevice>) = &LteHelper::Attach;
-      //Simulator::Schedule (MilliSeconds (tc), overloadedAttachFunctionPointer, lteHelper, *it, enbDevice);
-      Simulator::Schedule (MilliSeconds (tc), &LteRrcConnectionEstablishmentTestCase::Connect, this, ueDevice, enbDevice);
+      // void (LteHelper::* overloadedAttachFunctionPointer) (Ptr<NetDevice>, Ptr<NetDevice>) =
+      // &LteHelper::Attach; Simulator::Schedule (MilliSeconds (tc),
+      // overloadedAttachFunctionPointer, lteHelper, *it, enbDevice);
+      Simulator::Schedule (MilliSeconds (tc),
+                           &LteRrcConnectionEstablishmentTestCase::Connect,
+                           this,
+                           ueDevice,
+                           enbDevice);
 
-      Simulator::Schedule (MilliSeconds (tcc), &LteRrcConnectionEstablishmentTestCase::CheckConnected, this, *it, enbDevice);
+      Simulator::Schedule (MilliSeconds (tcc),
+                           &LteRrcConnectionEstablishmentTestCase::CheckConnected,
+                           this,
+                           *it,
+                           enbDevice);
 
       // disconnection not supported yet
 
@@ -350,19 +363,18 @@ LteRrcConnectionEstablishmentTestCase::DoRun ()
     }
 
   // Connect to trace sources in UEs
-  Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
-                   MakeCallback (&LteRrcConnectionEstablishmentTestCase::ConnectionEstablishedCallback,
-                                 this));
-  Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionTimeout",
-                   MakeCallback (&LteRrcConnectionEstablishmentTestCase::ConnectionTimeoutCallback,
-                                 this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
+      MakeCallback (&LteRrcConnectionEstablishmentTestCase::ConnectionEstablishedCallback, this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteUeRrc/ConnectionTimeout",
+      MakeCallback (&LteRrcConnectionEstablishmentTestCase::ConnectionTimeoutCallback, this));
 
   Simulator::Stop (MilliSeconds (tmax + 1));
 
   Simulator::Run ();
 
   Simulator::Destroy ();
-
 }
 
 void
@@ -380,7 +392,8 @@ LteRrcConnectionEstablishmentTestCase::Connect (Ptr<NetDevice> ueDevice, Ptr<Net
 }
 
 void
-LteRrcConnectionEstablishmentTestCase::CheckConnected (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice)
+LteRrcConnectionEstablishmentTestCase::CheckConnected (Ptr<NetDevice> ueDevice,
+                                                       Ptr<NetDevice> enbDevice)
 {
   Ptr<LteUeNetDevice> ueLteDevice = ueDevice->GetObject<LteUeNetDevice> ();
   Ptr<LteUeRrc> ueRrc = ueLteDevice->GetRrc ();
@@ -392,7 +405,8 @@ LteRrcConnectionEstablishmentTestCase::CheckConnected (Ptr<NetDevice> ueDevice, 
 
   if (!m_admitRrcConnectionRequest)
     {
-      NS_TEST_ASSERT_MSG_EQ (m_isConnectionEstablished[imsi], false,
+      NS_TEST_ASSERT_MSG_EQ (m_isConnectionEstablished[imsi],
+                             false,
                              "Connection with RNTI " << rnti << " should have been rejected");
       return;
     }
@@ -401,9 +415,10 @@ LteRrcConnectionEstablishmentTestCase::CheckConnected (Ptr<NetDevice> ueDevice, 
    * Verifying UE state in UE RRC. Try to increase the test case duration if
    * the following checks.
    */
-  NS_TEST_ASSERT_MSG_EQ (m_isConnectionEstablished[imsi], true,
-                         "RNTI " << rnti << " fails to establish connection");
-  NS_TEST_ASSERT_MSG_EQ (ueRrc->GetState (), LteUeRrc::CONNECTED_NORMALLY,
+  NS_TEST_ASSERT_MSG_EQ (
+      m_isConnectionEstablished[imsi], true, "RNTI " << rnti << " fails to establish connection");
+  NS_TEST_ASSERT_MSG_EQ (ueRrc->GetState (),
+                         LteUeRrc::CONNECTED_NORMALLY,
                          "RNTI " << rnti << " is not at CONNECTED_NORMALLY state");
 
   // Verifying UE context state in eNodeB RRC.
@@ -465,37 +480,52 @@ LteRrcConnectionEstablishmentTestCase::CheckConnected (Ptr<NetDevice> ueDevice, 
         {
           ObjectMapValue enbDataRadioBearerMapValue;
           ueManager->GetAttribute ("DataRadioBearerMap", enbDataRadioBearerMapValue);
-          NS_TEST_ASSERT_MSG_EQ (enbDataRadioBearerMapValue.GetN (), m_nBearers, "wrong num bearers at eNB");
+          NS_TEST_ASSERT_MSG_EQ (
+              enbDataRadioBearerMapValue.GetN (), m_nBearers, "wrong num bearers at eNB");
           ObjectMapValue ueDataRadioBearerMapValue;
           ueRrc->GetAttribute ("DataRadioBearerMap", ueDataRadioBearerMapValue);
-          NS_TEST_ASSERT_MSG_EQ (ueDataRadioBearerMapValue.GetN (), m_nBearers, "wrong num bearers at UE");
+          NS_TEST_ASSERT_MSG_EQ (
+              ueDataRadioBearerMapValue.GetN (), m_nBearers, "wrong num bearers at UE");
 
           ObjectMapValue::Iterator enbBearerIt = enbDataRadioBearerMapValue.Begin ();
           ObjectMapValue::Iterator ueBearerIt = ueDataRadioBearerMapValue.Begin ();
           while (enbBearerIt != enbDataRadioBearerMapValue.End ()
                  && ueBearerIt != ueDataRadioBearerMapValue.End ())
             {
-              Ptr<LteDataRadioBearerInfo> enbDrbInfo = enbBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
-              Ptr<LteDataRadioBearerInfo> ueDrbInfo = ueBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
-              //NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_epsBearer, ueDrbInfo->m_epsBearer, "epsBearer differs");
-              NS_TEST_ASSERT_MSG_EQ ((uint32_t) enbDrbInfo->m_epsBearerIdentity, (uint32_t) ueDrbInfo->m_epsBearerIdentity, "epsBearerIdentity differs");
-              NS_TEST_ASSERT_MSG_EQ ((uint32_t) enbDrbInfo->m_drbIdentity, (uint32_t) ueDrbInfo->m_drbIdentity, "drbIdentity differs");
-              //NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_rlcConfig, ueDrbInfo->m_rlcConfig, "rlcConfig differs");
-              NS_TEST_ASSERT_MSG_EQ ((uint32_t) enbDrbInfo->m_logicalChannelIdentity, (uint32_t) ueDrbInfo->m_logicalChannelIdentity, "logicalChannelIdentity differs");
-              //NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_logicalChannelConfig, ueDrbInfo->m_logicalChannelConfig, "logicalChannelConfig differs");
+              Ptr<LteDataRadioBearerInfo> enbDrbInfo
+                  = enbBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
+              Ptr<LteDataRadioBearerInfo> ueDrbInfo
+                  = ueBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
+              // NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_epsBearer, ueDrbInfo->m_epsBearer, "epsBearer
+              // differs");
+              NS_TEST_ASSERT_MSG_EQ ((uint32_t)enbDrbInfo->m_epsBearerIdentity,
+                                     (uint32_t)ueDrbInfo->m_epsBearerIdentity,
+                                     "epsBearerIdentity differs");
+              NS_TEST_ASSERT_MSG_EQ ((uint32_t)enbDrbInfo->m_drbIdentity,
+                                     (uint32_t)ueDrbInfo->m_drbIdentity,
+                                     "drbIdentity differs");
+              // NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_rlcConfig, ueDrbInfo->m_rlcConfig, "rlcConfig
+              // differs");
+              NS_TEST_ASSERT_MSG_EQ ((uint32_t)enbDrbInfo->m_logicalChannelIdentity,
+                                     (uint32_t)ueDrbInfo->m_logicalChannelIdentity,
+                                     "logicalChannelIdentity differs");
+              // NS_TEST_ASSERT_MSG_EQ (enbDrbInfo->m_logicalChannelConfig,
+              // ueDrbInfo->m_logicalChannelConfig, "logicalChannelConfig differs");
 
               ++enbBearerIt;
               ++ueBearerIt;
             }
 
-          NS_ASSERT_MSG (enbBearerIt == enbDataRadioBearerMapValue.End (), "too many bearers at eNB");
+          NS_ASSERT_MSG (enbBearerIt == enbDataRadioBearerMapValue.End (),
+                         "too many bearers at eNB");
           NS_ASSERT_MSG (ueBearerIt == ueDataRadioBearerMapValue.End (), "too many bearers at UE");
         }
     }
 }
 
 void
-LteRrcConnectionEstablishmentTestCase::CheckNotConnected (Ptr<NetDevice> ueDevice, Ptr<NetDevice> enbDevice)
+LteRrcConnectionEstablishmentTestCase::CheckNotConnected (Ptr<NetDevice> ueDevice,
+                                                          Ptr<NetDevice> enbDevice)
 {
   Ptr<LteUeNetDevice> ueLteDevice = ueDevice->GetObject<LteUeNetDevice> ();
   Ptr<LteUeRrc> ueRrc = ueLteDevice->GetRrc ();
@@ -517,32 +547,29 @@ LteRrcConnectionEstablishmentTestCase::CheckNotConnected (Ptr<NetDevice> ueDevic
       NS_ASSERT (ueManager);
       contextStateIsConnectedNormally = (UeManager::CONNECTED_NORMALLY == ueManager->GetState ());
     }
-  NS_TEST_ASSERT_MSG_EQ ((!m_isConnectionEstablished[imsi]
-                          || !ueStateIsConnectedNormally
-                          || !hasContext
-                          || !contextStateIsConnectedNormally),
-                         true,
-                         "it should not happen that connection is completed both at the UE and at the eNB side");
+  NS_TEST_ASSERT_MSG_EQ (
+      (!m_isConnectionEstablished[imsi] || !ueStateIsConnectedNormally || !hasContext
+       || !contextStateIsConnectedNormally),
+      true,
+      "it should not happen that connection is completed both at the UE and at the eNB side");
 }
 
 void
-LteRrcConnectionEstablishmentTestCase::ConnectionEstablishedCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+LteRrcConnectionEstablishmentTestCase::ConnectionEstablishedCallback (std::string context,
+                                                                      uint64_t imsi,
+                                                                      uint16_t cellId,
+                                                                      uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << imsi << cellId);
   m_isConnectionEstablished[imsi] = true;
 }
 
-
 void
 LteRrcConnectionEstablishmentTestCase::ConnectionTimeoutCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
-  uint8_t connEstFailCount)
+    std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t connEstFailCount)
 {
   NS_LOG_FUNCTION (this << imsi << cellId);
 }
-
-
 
 /**
  * \ingroup lte-test
@@ -550,8 +577,7 @@ LteRrcConnectionEstablishmentTestCase::ConnectionTimeoutCallback (
  *
  * \brief Lte Rrc Connection Establishment Error Test Case
  */
-class LteRrcConnectionEstablishmentErrorTestCase
-  : public LteRrcConnectionEstablishmentTestCase
+class LteRrcConnectionEstablishmentErrorTestCase : public LteRrcConnectionEstablishmentTestCase
 {
 public:
   /**
@@ -561,8 +587,7 @@ public:
    *                     high-interference position and stay there for 100 ms
    * \param description additional description of the test case
    */
-  LteRrcConnectionEstablishmentErrorTestCase (Time jumpAwayTime,
-                                              std::string description = "");
+  LteRrcConnectionEstablishmentErrorTestCase (Time jumpAwayTime, std::string description = "");
 
 protected:
   virtual void DoRun (void);
@@ -573,20 +598,17 @@ private:
   /// Jump back function
   void JumpBack ();
 
-  Time m_jumpAwayTime; ///< jump away time
-  Ptr<MobilityModel> m_ueMobility; ///< UE mobility model
+  Time m_jumpAwayTime;  ///< jump away time
+  Ptr<MobilityModel> m_ueMobility;  ///< UE mobility model
 };
 
-
 LteRrcConnectionEstablishmentErrorTestCase::LteRrcConnectionEstablishmentErrorTestCase (
-  Time jumpAwayTime, std::string description)
-  : LteRrcConnectionEstablishmentTestCase (1, 1, 0, 0, 1, true, false, true,
-                                           description),
-    m_jumpAwayTime (jumpAwayTime)
+    Time jumpAwayTime, std::string description)
+    : LteRrcConnectionEstablishmentTestCase (1, 1, 0, 0, 1, true, false, true, description),
+      m_jumpAwayTime (jumpAwayTime)
 {
   NS_LOG_FUNCTION (this << GetName ());
 }
-
 
 void
 LteRrcConnectionEstablishmentErrorTestCase::DoRun ()
@@ -618,12 +640,11 @@ LteRrcConnectionEstablishmentErrorTestCase::DoRun ()
   NodeContainer enbNodes;
   NodeContainer ueNodes;
 
-
   enbNodes.Create (4);
   ueNodes.Create (1);
 
   MobilityHelper mobility;
-  mobility.Install (ueNodes); // UE position at (0, 0, 0)
+  mobility.Install (ueNodes);  // UE position at (0, 0, 0)
   m_ueMobility = ueNodes.Get (0)->GetObject<MobilityModel> ();
 
   Ptr<ListPositionAllocator> enbPosition = CreateObject<ListPositionAllocator> ();
@@ -648,15 +669,12 @@ LteRrcConnectionEstablishmentErrorTestCase::DoRun ()
   // instead of lteHelper->Attach () and lteHelper->ActivateXxx
 
   // Set AdmitConnectionRequest attribute
-  for (NetDeviceContainer::Iterator it = enbDevs.Begin ();
-       it != enbDevs.End ();
-       ++it)
+  for (NetDeviceContainer::Iterator it = enbDevs.Begin (); it != enbDevs.End (); ++it)
     {
       Ptr<LteEnbRrc> enbRrc = (*it)->GetObject<LteEnbNetDevice> ()->GetRrc ();
       enbRrc->SetAttribute ("AdmitRrcConnectionRequest",
                             BooleanValue (m_admitRrcConnectionRequest));
     }
-
 
   uint32_t i = 0;
   uint32_t tmax = 0;
@@ -666,16 +684,21 @@ LteRrcConnectionEstablishmentErrorTestCase::DoRun ()
       Ptr<NetDevice> enbDevice = enbDevs.Get (0);
       Ptr<LteUeNetDevice> ueLteDevice = ueDevice->GetObject<LteUeNetDevice> ();
 
-      uint32_t tc = m_tConnBase + m_tConnIncrPerUe * i; // time connection start
-      uint32_t tcc = tc + m_delayConnEnd; // time check connection completed;
-      uint32_t td =  tcc + m_delayDiscStart; // time disconnect start
-      uint32_t tcd = td + m_delayDiscEnd; // time check disconnection completed
+      uint32_t tc = m_tConnBase + m_tConnIncrPerUe * i;  // time connection start
+      uint32_t tcc = tc + m_delayConnEnd;  // time check connection completed;
+      uint32_t td = tcc + m_delayDiscStart;  // time disconnect start
+      uint32_t tcd = td + m_delayDiscEnd;  // time check disconnection completed
       tmax = std::max (tmax, tcd);
 
       // trick to resolve overloading
-      //void (LteHelper::* overloadedAttachFunctionPointer) (Ptr<NetDevice>, Ptr<NetDevice>) = &LteHelper::Attach;
-      //Simulator::Schedule (MilliSeconds (tc), overloadedAttachFunctionPointer, lteHelper, *it, enbDevice);
-      Simulator::Schedule (MilliSeconds (tc), &LteRrcConnectionEstablishmentErrorTestCase::Connect, this, ueDevice, enbDevice);
+      // void (LteHelper::* overloadedAttachFunctionPointer) (Ptr<NetDevice>, Ptr<NetDevice>) =
+      // &LteHelper::Attach; Simulator::Schedule (MilliSeconds (tc),
+      // overloadedAttachFunctionPointer, lteHelper, *it, enbDevice);
+      Simulator::Schedule (MilliSeconds (tc),
+                           &LteRrcConnectionEstablishmentErrorTestCase::Connect,
+                           this,
+                           ueDevice,
+                           enbDevice);
 
       // disconnection not supported yet
 
@@ -686,20 +709,20 @@ LteRrcConnectionEstablishmentErrorTestCase::DoRun ()
     }
 
   // Connect to trace sources in UEs
-  Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
-                   MakeCallback (&LteRrcConnectionEstablishmentErrorTestCase::ConnectionEstablishedCallback,
-                                 this));
-  Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionTimeout",
-                   MakeCallback (&LteRrcConnectionEstablishmentErrorTestCase::ConnectionTimeoutCallback,
-                                 this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
+      MakeCallback (&LteRrcConnectionEstablishmentErrorTestCase::ConnectionEstablishedCallback,
+                    this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteUeRrc/ConnectionTimeout",
+      MakeCallback (&LteRrcConnectionEstablishmentErrorTestCase::ConnectionTimeoutCallback, this));
 
-
-  Simulator::Schedule (m_jumpAwayTime,
-                       &LteRrcConnectionEstablishmentErrorTestCase::JumpAway,
-                       this);
+  Simulator::Schedule (m_jumpAwayTime, &LteRrcConnectionEstablishmentErrorTestCase::JumpAway, this);
   Simulator::Schedule (m_jumpAwayTime + MilliSeconds (99),
                        &LteRrcConnectionEstablishmentErrorTestCase::CheckNotConnected,
-                       this, ueDevs.Get (0), enbDevs.Get (0));
+                       this,
+                       ueDevs.Get (0),
+                       enbDevs.Get (0));
   Simulator::Schedule (m_jumpAwayTime + MilliSeconds (100),
                        &LteRrcConnectionEstablishmentErrorTestCase::JumpBack,
                        this);
@@ -709,9 +732,7 @@ LteRrcConnectionEstablishmentErrorTestCase::DoRun ()
   Simulator::Run ();
 
   Simulator::Destroy ();
-
 }
-
 
 void
 LteRrcConnectionEstablishmentErrorTestCase::JumpAway ()
@@ -721,14 +742,12 @@ LteRrcConnectionEstablishmentErrorTestCase::JumpAway ()
   m_ueMobility->SetPosition (Vector (100000.0, 100000.0, 0.0));
 }
 
-
 void
 LteRrcConnectionEstablishmentErrorTestCase::JumpBack ()
 {
   NS_LOG_FUNCTION (this);
   m_ueMobility->SetPosition (Vector (0.0, 0.0, 0.0));
 }
-
 
 /**
  * \ingroup lte-test
@@ -742,14 +761,13 @@ public:
   LteRrcTestSuite ();
 };
 
-
 LteRrcTestSuite::LteRrcTestSuite ()
-  : TestSuite ("lte-rrc", SYSTEM)
+    : TestSuite ("lte-rrc", SYSTEM)
 {
-//  LogComponentEnableAll (LOG_PREFIX_ALL);
-//  LogComponentEnable ("LteRrcTest", LOG_LEVEL_ALL);
-//  LogComponentEnable ("LteEnbRrc", LOG_INFO);
-//  LogComponentEnable ("LteUeRrc", LOG_INFO);
+  //  LogComponentEnableAll (LOG_PREFIX_ALL);
+  //  LogComponentEnable ("LteRrcTest", LOG_LEVEL_ALL);
+  //  LogComponentEnable ("LteEnbRrc", LOG_INFO);
+  //  LogComponentEnable ("LteUeRrc", LOG_INFO);
 
   NS_LOG_FUNCTION (this);
 
@@ -757,57 +775,109 @@ LteRrcTestSuite::LteRrcTestSuite ()
     {
       //         <----- all times in ms ----------------->
 
-      //                                                     nUes      tConnBase            delayDiscStart         useIdealRrc
-      //                                                        nBearers       tConnIncrPerUe       errorExpected               admitRrcConnectionRequest
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  1,     0,      0,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  1,     0,    100,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  1,     1,      0,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  1,     1,    100,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  1,     2,      0,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  1,     2,    100,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     0,     20,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     0,     20,          10,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     0,     20,         100,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     1,     20,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     1,     20,          10,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     1,     20,         100,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     2,     20,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     2,     20,          10,           1, false, useIdealRrc, true), TestCase::QUICK);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     2,     20,         100,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  3,     0,     20,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  4,     0,     20,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  4,     0,     20,         300,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase ( 20,     0,     10,           1,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase ( 50,     0,      0,           0,           1, false, useIdealRrc, true), TestCase::EXTENSIVE);
+      //                                                     nUes      tConnBase delayDiscStart
+      //                                                     useIdealRrc
+      //                                                        nBearers       tConnIncrPerUe
+      //                                                        errorExpected
+      //                                                        admitRrcConnectionRequest
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (1, 0, 0, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (1, 0, 100, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (1, 1, 0, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (1, 1, 100, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (1, 2, 0, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (1, 2, 100, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 0, 20, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 0, 20, 10, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 0, 20, 100, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 1, 20, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 1, 20, 10, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 1, 20, 100, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 2, 20, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 2, 20, 10, 1, false, useIdealRrc, true),
+          TestCase::QUICK);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 2, 20, 100, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (3, 0, 20, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (4, 0, 20, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (4, 0, 20, 300, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (20, 0, 10, 1, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (50, 0, 0, 0, 1, false, useIdealRrc, true),
+          TestCase::EXTENSIVE);
 
       // Test cases to check admitRrcConnectionRequest=false
-      //                                                     nUes      tConnBase            delayDiscStart         useIdealRrc
-      //                                                        nBearers       tConnIncrPerUe       errorExpected               admitRrcConnectionRequest
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  1,     0,      0,           0,           1, false, useIdealRrc, false), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  1,     2,    100,           0,           1, false, useIdealRrc, false), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     0,     20,           0,           1, false, useIdealRrc, false), TestCase::EXTENSIVE);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  2,     1,     20,           0,           1, false, useIdealRrc, false), TestCase::QUICK);
-      AddTestCase (new LteRrcConnectionEstablishmentTestCase (  3,     0,     20,           0,           1, false, useIdealRrc, false), TestCase::EXTENSIVE);
+      //                                                     nUes      tConnBase delayDiscStart
+      //                                                     useIdealRrc
+      //                                                        nBearers       tConnIncrPerUe
+      //                                                        errorExpected
+      //                                                        admitRrcConnectionRequest
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (1, 0, 0, 0, 1, false, useIdealRrc, false),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (1, 2, 100, 0, 1, false, useIdealRrc, false),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 0, 20, 0, 1, false, useIdealRrc, false),
+          TestCase::EXTENSIVE);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (2, 1, 20, 0, 1, false, useIdealRrc, false),
+          TestCase::QUICK);
+      AddTestCase (
+          new LteRrcConnectionEstablishmentTestCase (3, 0, 20, 0, 1, false, useIdealRrc, false),
+          TestCase::EXTENSIVE);
     }
 
   // Test cases with transmission error
-  AddTestCase (new LteRrcConnectionEstablishmentErrorTestCase (
-                 Seconds (0.020214),
-                 "failure at RRC Connection Request"),
+  AddTestCase (new LteRrcConnectionEstablishmentErrorTestCase (Seconds (0.020214),
+                                                               "failure at RRC Connection Request"),
                TestCase::QUICK);
-  AddTestCase (new LteRrcConnectionEstablishmentErrorTestCase (
-                 Seconds (0.025),
-                 "failure at RRC Connection Setup"),
+  AddTestCase (new LteRrcConnectionEstablishmentErrorTestCase (Seconds (0.025),
+                                                               "failure at RRC Connection Setup"),
                TestCase::QUICK);
   /*
    * With RLF implementation we now do support the Idle mode,
    * thus it solve Bug 1762 Comment #25.
    */
   AddTestCase (new LteRrcConnectionEstablishmentErrorTestCase (
-                 Seconds (0.030),
-                 "failure at RRC Connection Setup Complete"),
+                   Seconds (0.030), "failure at RRC Connection Setup Complete"),
                TestCase::QUICK);
-
 }
 
 static LteRrcTestSuite g_lteRrcTestSuiteInstance;

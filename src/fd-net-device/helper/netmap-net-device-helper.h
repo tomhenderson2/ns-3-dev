@@ -21,17 +21,18 @@
 #ifndef NETMAP_NET_DEVICE_HELPER_H
 #define NETMAP_NET_DEVICE_HELPER_H
 
+#include "ns3/attribute.h"
+#include "ns3/fd-net-device-helper.h"
+#include "ns3/fd-net-device.h"
+#include "ns3/net-device-container.h"
+#include "ns3/netmap-net-device.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
+
 #include <string>
 
-#include "ns3/attribute.h"
-#include "ns3/fd-net-device.h"
-#include "ns3/fd-net-device-helper.h"
-#include "ns3/object-factory.h"
-#include "ns3/net-device-container.h"
-#include "ns3/node-container.h"
-#include "ns3/netmap-net-device.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 class NetmapNetDevice;
 
@@ -44,10 +45,11 @@ class NetmapNetDevice;
 class NetmapNetDeviceHelper : public FdNetDeviceHelper
 {
 public:
-
   NetmapNetDeviceHelper ();
+
   virtual ~NetmapNetDeviceHelper ()
-  {}
+  {
+  }
 
   /**
    * \brief Get the device name of this device.
@@ -62,7 +64,6 @@ public:
   void SetDeviceName (std::string deviceName);
 
 protected:
-
   /**
    * \brief This method creates an ns3::FdNetDevice attached to a physical network
    * interface
@@ -91,9 +92,9 @@ protected:
    */
   void SwitchInNetmapMode (int fd, Ptr<NetmapNetDevice> device) const;
 
-  std::string m_deviceName; //!< The unix/linux name of the underlying device (e.g., eth0)
+  std::string m_deviceName;  //!< The unix/linux name of the underlying device (e.g., eth0)
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* NETMAP_NET_DEVICE_HELPER_H */

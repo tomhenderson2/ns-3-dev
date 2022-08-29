@@ -20,8 +20,8 @@
 #ifndef SYSTEM_PATH_H
 #define SYSTEM_PATH_H
 
-#include <string>
 #include <list>
+#include <string>
 
 /**
  * \file
@@ -29,7 +29,8 @@
  * ns3::SystemPath declarations.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup system
@@ -45,7 +46,8 @@ namespace ns3 {
  * \ingroup systempath
  * \brief Namespace for various file and directory path functions.
  */
-namespace SystemPath {
+namespace SystemPath
+{
 
 /**
  * \ingroup systempath
@@ -147,10 +149,8 @@ void MakeDirectories (std::string path);
  */
 bool Exists (const std::string path);
 
-} // namespace SystemPath
+}  // namespace SystemPath
 
-
-} // namespace ns3
-
+}  // namespace ns3
 
 #endif /* SYSTEM_PATH_H */

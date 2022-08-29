@@ -18,15 +18,16 @@
  * Author: Kirill Andreev <andreev@iitp.ru>
  */
 
-
 #ifndef MESH_WIFI_MAC_HEADER_H
 #define MESH_WIFI_MAC_HEADER_H
 
 #include "ns3/header.h"
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  *
@@ -45,7 +46,7 @@ public:
    */
   static TypeId GetTypeId ();
   virtual TypeId GetInstanceTypeId () const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Set extended address 4
@@ -118,12 +119,12 @@ public:
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-  uint8_t m_meshFlags; ///< mesh flags
-  uint8_t m_meshTtl; ///< mesh TTL
-  uint32_t m_meshSeqno; ///< mesh sequence no
-  Mac48Address m_addr4; ///< MAC address 4
-  Mac48Address m_addr5; ///< MAC address 5
-  Mac48Address m_addr6; ///< MAC address 6
+  uint8_t m_meshFlags;  ///< mesh flags
+  uint8_t m_meshTtl;  ///< mesh TTL
+  uint32_t m_meshSeqno;  ///< mesh sequence no
+  Mac48Address m_addr4;  ///< MAC address 4
+  Mac48Address m_addr5;  ///< MAC address 5
+  Mac48Address m_addr6;  ///< MAC address 6
   /**
    * equality operator
    *
@@ -131,10 +132,11 @@ private:
    * \param b right hand side
    * \returns true if equal
    */
-  friend bool operator== (const MeshHeader & a, const MeshHeader & b);
+  friend bool operator== (const MeshHeader& a, const MeshHeader& b);
 };
-bool operator== (const MeshHeader & a, const MeshHeader & b);
 
-} // namespace dot11s
-} // namespace ns3
+bool operator== (const MeshHeader& a, const MeshHeader& b);
+
+}  // namespace dot11s
+}  // namespace ns3
 #endif /* MESH_WIFI_MAC_HEADER_H */

@@ -18,15 +18,18 @@
  */
 
 #include "traffic-control-layer.h"
-#include "ns3/net-device-queue-interface.h"
+
 #include "ns3/log.h"
+#include "ns3/net-device-queue-interface.h"
 #include "ns3/object-map.h"
 #include "ns3/packet.h"
-#include "ns3/socket.h"
 #include "ns3/queue-disc.h"
+#include "ns3/socket.h"
+
 #include <tuple>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TrafficControlLayer");
 
@@ -35,22 +38,24 @@ NS_OBJECT_ENSURE_REGISTERED (TrafficControlLayer);
 TypeId
 TrafficControlLayer::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TrafficControlLayer")
-    .SetParent<Object> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<TrafficControlLayer> ()
-    .AddAttribute ("RootQueueDiscList", "The list of root queue discs associated to this Traffic Control layer.",
-                   ObjectMapValue (),
-                   MakeObjectMapAccessor (&TrafficControlLayer::GetNDevices,
-                                          &TrafficControlLayer::GetRootQueueDiscOnDeviceByIndex),
-                   MakeObjectMapChecker<QueueDisc> ())
-    .AddTraceSource ("TcDrop",
-                     "Trace source indicating a packet has been dropped by the Traffic "
-                     "Control layer because no queue disc is installed on the device, the "
-                     "device supports flow control and the device queue is stopped",
-                     MakeTraceSourceAccessor (&TrafficControlLayer::m_dropped),
-                     "ns3::Packet::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TrafficControlLayer")
+            .SetParent<Object> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<TrafficControlLayer> ()
+            .AddAttribute (
+                "RootQueueDiscList",
+                "The list of root queue discs associated to this Traffic Control layer.",
+                ObjectMapValue (),
+                MakeObjectMapAccessor (&TrafficControlLayer::GetNDevices,
+                                       &TrafficControlLayer::GetRootQueueDiscOnDeviceByIndex),
+                MakeObjectMapChecker<QueueDisc> ())
+            .AddTraceSource ("TcDrop",
+                             "Trace source indicating a packet has been dropped by the Traffic "
+                             "Control layer because no queue disc is installed on the device, the "
+                             "device supports flow control and the device queue is stopped",
+                             MakeTraceSourceAccessor (&TrafficControlLayer::m_dropped),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
 
@@ -61,7 +66,7 @@ TrafficControlLayer::GetInstanceTypeId (void) const
 }
 
 TrafficControlLayer::TrafficControlLayer ()
-  : Object ()
+    : Object ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -102,7 +107,8 @@ TrafficControlLayer::DoInitialize (void)
 
 void
 TrafficControlLayer::RegisterProtocolHandler (Node::ProtocolHandler handler,
-                                              uint16_t protocolType, Ptr<NetDevice> device)
+                                              uint16_t protocolType,
+                                              Ptr<NetDevice> device)
 {
   NS_LOG_FUNCTION (this << protocolType << device);
 
@@ -114,8 +120,8 @@ TrafficControlLayer::RegisterProtocolHandler (Node::ProtocolHandler handler,
 
   m_handlers.push_back (entry);
 
-  NS_LOG_DEBUG ("Handler for NetDevice: " << device << " registered for protocol " <<
-                protocolType << ".");
+  NS_LOG_DEBUG ("Handler for NetDevice: " << device << " registered for protocol " << protocolType
+                                          << ".");
 }
 
 void
@@ -130,7 +136,8 @@ TrafficControlLayer::ScanDevices (void)
     {
       NS_LOG_DEBUG ("Scanning devices on node " << m_node->GetId ());
       Ptr<NetDevice> dev = m_node->GetDevice (i);
-      NS_LOG_DEBUG ("Checking device " << i << " with pointer " << dev << " of type " << dev->GetInstanceTypeId ().GetName ());
+      NS_LOG_DEBUG ("Checking device " << i << " with pointer " << dev << " of type "
+                                       << dev->GetInstanceTypeId ().GetName ());
 
       // note: there may be no NetDeviceQueueInterface aggregated to the device
       Ptr<NetDeviceQueueInterface> ndqi = dev->GetObject<NetDeviceQueueInterface> ();
@@ -140,18 +147,21 @@ TrafficControlLayer::ScanDevices (void)
 
       if (ndi != m_netDevices.end ())
         {
-          NS_LOG_DEBUG ("Device entry found; installing NetDeviceQueueInterface pointer " << ndqi << " to internal map");
+          NS_LOG_DEBUG ("Device entry found; installing NetDeviceQueueInterface pointer "
+                        << ndqi << " to internal map");
           ndi->second.m_ndqi = ndqi;
         }
       else if (ndqi)
-      // if no entry for the device is found, it means that no queue disc has been
-      // installed. Nonetheless, create an entry for the device and store a pointer
-      // to the NetDeviceQueueInterface object if the latter is not null, because
-      // the Traffic Control layer checks whether the device queue is stopped even
-      // when there is no queue disc.
+        // if no entry for the device is found, it means that no queue disc has been
+        // installed. Nonetheless, create an entry for the device and store a pointer
+        // to the NetDeviceQueueInterface object if the latter is not null, because
+        // the Traffic Control layer checks whether the device queue is stopped even
+        // when there is no queue disc.
         {
-          NS_LOG_DEBUG ("No device entry found; create entry for device and store pointer to NetDeviceQueueInterface: " << ndqi);
-          m_netDevices[dev] = {nullptr, ndqi, QueueDiscVector ()};
+          NS_LOG_DEBUG ("No device entry found; create entry for device and store pointer to "
+                        "NetDeviceQueueInterface: "
+                        << ndqi);
+          m_netDevices[dev] = { nullptr, ndqi, QueueDiscVector () };
           ndi = m_netDevices.find (dev);
         }
 
@@ -173,8 +183,10 @@ TrafficControlLayer::ScanDevices (void)
                     }
                   else if (ndi->second.m_rootQueueDisc->GetWakeMode () == QueueDisc::WAKE_CHILD)
                     {
-                      NS_ABORT_MSG_IF (ndi->second.m_rootQueueDisc->GetNQueueDiscClasses () != ndqi->GetNTxQueues (),
-                                       "The number of child queue discs does not match the number of netdevice queues");
+                      NS_ABORT_MSG_IF (ndi->second.m_rootQueueDisc->GetNQueueDiscClasses ()
+                                           != ndqi->GetNTxQueues (),
+                                       "The number of child queue discs does not match the number "
+                                       "of netdevice queues");
 
                       qd = ndi->second.m_rootQueueDisc->GetQueueDiscClass (i)->GetQueueDisc ();
                     }
@@ -197,8 +209,9 @@ TrafficControlLayer::ScanDevices (void)
           for (auto& q : ndi->second.m_queueDiscsToWake)
             {
               q->SetNetDeviceQueueInterface (ndqi);
-              q->SetSendCallback ([dev] (Ptr<QueueDiscItem> item)
-                                  { dev->Send (item->GetPacket (), item->GetAddress (), item->GetProtocol ()); });
+              q->SetSendCallback ([dev] (Ptr<QueueDiscItem> item) {
+                dev->Send (item->GetPacket (), item->GetAddress (), item->GetProtocol ());
+              });
             }
         }
     }
@@ -214,7 +227,7 @@ TrafficControlLayer::SetRootQueueDiscOnDevice (Ptr<NetDevice> device, Ptr<QueueD
   if (ndi == m_netDevices.end ())
     {
       // No entry found for this device. Create one.
-      m_netDevices[device] = {qDisc, nullptr, QueueDiscVector ()};
+      m_netDevices[device] = { qDisc, nullptr, QueueDiscVector () };
     }
   else
     {
@@ -272,7 +285,7 @@ TrafficControlLayer::DeleteRootQueueDiscOnDevice (Ptr<NetDevice> device)
       // remove configured callbacks, if any
       for (uint16_t i = 0; i < ndqi->GetNTxQueues (); i++)
         {
-          ndqi->GetTxQueue (i)->SetWakeCallback (MakeNullCallback <void> ());
+          ndqi->GetTxQueue (i)->SetWakeCallback (MakeNullCallback<void> ());
         }
     }
   else
@@ -296,8 +309,8 @@ TrafficControlLayer::NotifyNewAggregate ()
   if (!m_node)
     {
       Ptr<Node> node = this->GetObject<Node> ();
-      //verify that it's a valid node and that
-      //the node was not set before
+      // verify that it's a valid node and that
+      // the node was not set before
       if (node)
         {
           this->SetNode (node);
@@ -312,36 +325,36 @@ TrafficControlLayer::GetNDevices (void) const
   return m_node->GetNDevices ();
 }
 
-
 void
-TrafficControlLayer::Receive (Ptr<NetDevice> device, Ptr<const Packet> p,
-                              uint16_t protocol, const Address &from, const Address &to,
+TrafficControlLayer::Receive (Ptr<NetDevice> device,
+                              Ptr<const Packet> p,
+                              uint16_t protocol,
+                              const Address& from,
+                              const Address& to,
                               NetDevice::PacketType packetType)
 {
   NS_LOG_FUNCTION (this << device << p << protocol << from << to << packetType);
 
   bool found = false;
 
-  for (ProtocolHandlerList::iterator i = m_handlers.begin ();
-       i != m_handlers.end (); i++)
+  for (ProtocolHandlerList::iterator i = m_handlers.begin (); i != m_handlers.end (); i++)
     {
-      if (!i->device
-          || (i->device == device))
+      if (!i->device || (i->device == device))
         {
-          if (i->protocol == 0
-              || i->protocol == protocol)
+          if (i->protocol == 0 || i->protocol == protocol)
             {
-              NS_LOG_DEBUG ("Found handler for packet " << p << ", protocol " <<
-                            protocol << " and NetDevice " << device <<
-                            ". Send packet up");
+              NS_LOG_DEBUG ("Found handler for packet " << p << ", protocol " << protocol
+                                                        << " and NetDevice " << device
+                                                        << ". Send packet up");
               i->handler (device, p, protocol, from, to, packetType);
               found = true;
             }
         }
     }
 
-  NS_ABORT_MSG_IF (!found, "Handler for protocol " << p << " and device " << device <<
-                   " not found. It isn't forwarded up; it dies here.");
+  NS_ABORT_MSG_IF (!found,
+                   "Handler for protocol " << p << " and device " << device
+                                           << " not found. It isn't forwarded up; it dies here.");
 }
 
 void
@@ -349,8 +362,7 @@ TrafficControlLayer::Send (Ptr<NetDevice> device, Ptr<QueueDiscItem> item)
 {
   NS_LOG_FUNCTION (this << device << item);
 
-  NS_LOG_DEBUG ("Send packet to device " << device << " protocol number " <<
-                item->GetProtocol ());
+  NS_LOG_DEBUG ("Send packet to device " << device << " protocol number " << item->GetProtocol ());
 
   Ptr<NetDeviceQueueInterface> devQueueIface;
   std::map<Ptr<NetDevice>, NetDeviceInfo>::iterator ndi = m_netDevices.find (device);
@@ -408,4 +420,4 @@ TrafficControlLayer::Send (Ptr<NetDevice> device, Ptr<QueueDiscItem> item)
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

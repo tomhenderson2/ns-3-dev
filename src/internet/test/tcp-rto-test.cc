@@ -17,12 +17,13 @@
  *
  */
 
-#include "ns3/node.h"
-#include "ns3/log.h"
-#include "ns3/simple-channel.h"
-#include "ns3/rtt-estimator.h"
-#include "tcp-general-test.h"
 #include "tcp-error-model.h"
+#include "tcp-general-test.h"
+
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/rtt-estimator.h"
+#include "ns3/simple-channel.h"
 
 NS_LOG_COMPONENT_DEFINE ("TcpRtoTest");
 
@@ -49,29 +50,27 @@ public:
    * \param congControl Congestion control type.
    * \param msg Test description.
    */
-  TcpRtoTest (const TypeId &congControl, const std::string &msg);
+  TcpRtoTest (const TypeId& congControl, const std::string& msg);
 
 protected:
-
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
   virtual void AfterRTOExpired (const Ptr<const TcpSocketState> tcb, SocketWho who);
-  virtual void RcvAck      (const Ptr<const TcpSocketState> tcb,
-                            const TcpHeader& h, SocketWho who);
-  virtual void ProcessedAck (const Ptr<const TcpSocketState> tcb,
-                             const TcpHeader& h, SocketWho who);
+  virtual void RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h, SocketWho who);
+  virtual void
+  ProcessedAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h, SocketWho who);
   virtual void FinalChecks ();
   virtual void ConfigureProperties ();
   virtual void ConfigureEnvironment ();
 
 private:
-  bool m_afterRTOExpired;      //!< True if RTO is expired.
-  bool m_segmentReceived; //!< True if segments have been received.
+  bool m_afterRTOExpired;  //!< True if RTO is expired.
+  bool m_segmentReceived;  //!< True if segments have been received.
 };
 
-TcpRtoTest::TcpRtoTest (const TypeId &congControl, const std::string &desc)
-  : TcpGeneralTest (desc),
-    m_afterRTOExpired (false),
-    m_segmentReceived (false)
+TcpRtoTest::TcpRtoTest (const TypeId& congControl, const std::string& desc)
+    : TcpGeneralTest (desc),
+      m_afterRTOExpired (false),
+      m_segmentReceived (false)
 {
   m_congControlTypeId = congControl;
 }
@@ -107,17 +106,16 @@ TcpRtoTest::AfterRTOExpired (const Ptr<const TcpSocketState> tcb, SocketWho who)
   // In this test, the RTO fires for the first segment (and no more).
   // This function is called after the management of the RTO expiration,
   // and because of this we must check all the involved variables.
-  NS_TEST_ASSERT_MSG_EQ (m_afterRTOExpired, false,
-                         "Second RTO expired");
-  NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb), TcpSocketState::CA_LOSS,
+  NS_TEST_ASSERT_MSG_EQ (m_afterRTOExpired, false, "Second RTO expired");
+  NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb),
+                         TcpSocketState::CA_LOSS,
                          "Ack state machine not in LOSS state after a loss");
 
   m_afterRTOExpired = true;
 }
 
 void
-TcpRtoTest::RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h,
-                    SocketWho who)
+TcpRtoTest::RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h, SocketWho who)
 {
   // Called after the first ack is received (the lost segment has been
   // successfully retransmitted. We must check on the sender that variables
@@ -127,25 +125,27 @@ TcpRtoTest::RcvAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h,
 
   if (m_afterRTOExpired && who == SENDER)
     {
-      NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb), TcpSocketState::CA_LOSS,
+      NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb),
+                             TcpSocketState::CA_LOSS,
                              "Ack state machine not in LOSS state after a loss");
     }
   else
     {
-      NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb), TcpSocketState::CA_OPEN,
+      NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb),
+                             TcpSocketState::CA_OPEN,
                              "Ack state machine not in OPEN state after recovering "
                              "from loss");
     }
 }
 
 void
-TcpRtoTest::ProcessedAck (const Ptr<const TcpSocketState> tcb, const TcpHeader &h,
-                          SocketWho who)
+TcpRtoTest::ProcessedAck (const Ptr<const TcpSocketState> tcb, const TcpHeader& h, SocketWho who)
 {
   // Called after the ACK processing. Every time we should be in OPEN state,
   // without any packet lost or marked as retransmitted, in both the sockets
 
-  NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb), TcpSocketState::CA_OPEN,
+  NS_TEST_ASSERT_MSG_EQ (GetCongStateFrom (tcb),
+                         TcpSocketState::CA_OPEN,
                          "Ack state machine not in OPEN state after recovering "
                          "from loss");
 
@@ -162,10 +162,8 @@ TcpRtoTest::FinalChecks ()
   // At least one time we should process an ACK; otherwise, the segment
   // has not been retransmitted, and this is bad
 
-  NS_TEST_ASSERT_MSG_EQ (m_segmentReceived, true,
-                         "Retransmission has not been done");
+  NS_TEST_ASSERT_MSG_EQ (m_segmentReceived, true, "Retransmission has not been done");
 }
-
 
 /**
  * \ingroup internet-test
@@ -187,10 +185,12 @@ public:
    * \param minRto minimum RTO
    * \param msg test description
    */
-  TcpSsThreshRtoTest (const TypeId &congControl, uint32_t seqToDrop, Time minRto, const std::string &msg);
+  TcpSsThreshRtoTest (const TypeId& congControl,
+                      uint32_t seqToDrop,
+                      Time minRto,
+                      const std::string& msg);
 
 protected:
-
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
   virtual Ptr<ErrorModel> CreateReceiverErrorModel ();
   virtual void BytesInFlightTrace (uint32_t oldValue, uint32_t newValue);
@@ -206,20 +206,24 @@ protected:
    * \param tcpH TCP header.
    * \param p The packet.
    */
-  void PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> p);
+  void PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> p);
 
 private:
-  uint32_t m_bytesInFlight; //!< Store the number of bytes in flight
-  uint32_t m_bytesInFlightBeforeRto; //!< Store the number of bytes in flight before the RTO expiration
-  uint32_t m_ssThreshSocket; //!< the ssThresh as computed by the socket
-  uint32_t m_seqToDrop; //!< the sequence number to drop
-  Time m_minRtoTime; //!< the minimum RTO time
+  uint32_t m_bytesInFlight;  //!< Store the number of bytes in flight
+  uint32_t
+      m_bytesInFlightBeforeRto;  //!< Store the number of bytes in flight before the RTO expiration
+  uint32_t m_ssThreshSocket;  //!< the ssThresh as computed by the socket
+  uint32_t m_seqToDrop;  //!< the sequence number to drop
+  Time m_minRtoTime;  //!< the minimum RTO time
 };
 
-TcpSsThreshRtoTest::TcpSsThreshRtoTest (const TypeId &congControl, uint32_t seqToDrop, Time minRto, const std::string &desc)
-  : TcpGeneralTest (desc),
-    m_seqToDrop (seqToDrop),
-    m_minRtoTime (minRto)
+TcpSsThreshRtoTest::TcpSsThreshRtoTest (const TypeId& congControl,
+                                        uint32_t seqToDrop,
+                                        Time minRto,
+                                        const std::string& desc)
+    : TcpGeneralTest (desc),
+      m_seqToDrop (seqToDrop),
+      m_minRtoTime (minRto)
 {
   m_congControlTypeId = congControl;
 }
@@ -261,8 +265,7 @@ TcpSsThreshRtoTest::CreateReceiverErrorModel ()
 }
 
 void
-TcpSsThreshRtoTest::PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH,
-                                Ptr<const Packet> p)
+TcpSsThreshRtoTest::PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> p)
 {
   NS_LOG_DEBUG ("DROPPED! " << tcpH);
 }
@@ -306,10 +309,8 @@ TcpSsThreshRtoTest::AfterRTOExpired (const Ptr<const TcpSocketState> tcb, Socket
 
   NS_LOG_DEBUG ("ssThresh " << ssThresh << " m_ssThreshSocket " << m_ssThreshSocket);
 
-  NS_TEST_ASSERT_MSG_EQ (ssThresh, m_ssThreshSocket,
-                         "Slow Start Threshold is incorrect");
+  NS_TEST_ASSERT_MSG_EQ (ssThresh, m_ssThreshSocket, "Slow Start Threshold is incorrect");
 }
-
 
 /**
  * \ingroup internet-test
@@ -327,14 +328,14 @@ public:
    * \param congControl Congestion control type.
    * \param msg Test description.
    */
-  TcpTimeRtoTest (const TypeId &congControl, const std::string &msg);
+  TcpTimeRtoTest (const TypeId& congControl, const std::string& msg);
 
 protected:
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
   virtual Ptr<ErrorModel> CreateReceiverErrorModel ();
-  virtual void ErrorClose  (SocketWho who);
+  virtual void ErrorClose (SocketWho who);
   virtual void AfterRTOExpired (const Ptr<const TcpSocketState> tcb, SocketWho who);
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
   virtual void FinalChecks ();
 
   virtual void ConfigureEnvironment ();
@@ -345,19 +346,18 @@ protected:
    * \param tcpH TCP header.
    * \param p The packet.
    */
-  void PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> p);
+  void PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> p);
 
 private:
   uint32_t m_senderSentSegments;  //!< Number of segments sent.
-  Time m_previousRTO;             //!< Previous RTO.
-  bool m_closed;                  //!< True if the connection is closed.
+  Time m_previousRTO;  //!< Previous RTO.
+  bool m_closed;  //!< True if the connection is closed.
 };
 
-
-TcpTimeRtoTest::TcpTimeRtoTest (const TypeId &congControl, const std::string &desc)
-  : TcpGeneralTest (desc),
-    m_senderSentSegments (0),
-    m_closed (false)
+TcpTimeRtoTest::TcpTimeRtoTest (const TypeId& congControl, const std::string& desc)
+    : TcpGeneralTest (desc),
+      m_senderSentSegments (0),
+      m_closed (false)
 {
   m_congControlTypeId = congControl;
 }
@@ -368,7 +368,6 @@ TcpTimeRtoTest::ConfigureEnvironment ()
   TcpGeneralTest::ConfigureEnvironment ();
   SetAppPktCount (100);
 }
-
 
 Ptr<TcpSocketMsgBase>
 TcpTimeRtoTest::CreateSenderSocket (Ptr<Node> node)
@@ -396,7 +395,7 @@ TcpTimeRtoTest::CreateReceiverErrorModel ()
 }
 
 void
-TcpTimeRtoTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
+TcpTimeRtoTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 
@@ -407,10 +406,12 @@ TcpTimeRtoTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
 
       if (h.GetFlags () & TcpHeader::SYN)
         {
-          NS_TEST_ASSERT_MSG_EQ (m_senderSentSegments, 1, "Number of segments sent is different than 1");
+          NS_TEST_ASSERT_MSG_EQ (
+              m_senderSentSegments, 1, "Number of segments sent is different than 1");
 
           Time s_rto = GetRto (SENDER);
-          NS_TEST_ASSERT_MSG_EQ (s_rto, GetConnTimeout (SENDER),
+          NS_TEST_ASSERT_MSG_EQ (s_rto,
+                                 GetConnTimeout (SENDER),
                                  "SYN packet sent without respecting "
                                  "ConnTimeout attribute");
         }
@@ -418,15 +419,15 @@ TcpTimeRtoTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
         {
           NS_LOG_INFO ("TX: " << h << m_senderSentSegments);
 
-          NS_TEST_ASSERT_MSG_EQ (h.GetSequenceNumber ().GetValue (), 1,
-                                 "First packet was not correctly sent");
+          NS_TEST_ASSERT_MSG_EQ (
+              h.GetSequenceNumber ().GetValue (), 1, "First packet was not correctly sent");
 
           // Remember, from RFC:
           // m_rto = Max (m_rtt->GetEstimate () +
           //              Max (m_clockGranularity, m_rtt->GetVariation ()*4), m_minRto);
 
           if (m_senderSentSegments == 2)
-            { // ACK of SYN-ACK, rto set for the first time, since now we have
+            {  // ACK of SYN-ACK, rto set for the first time, since now we have
               // an estimation of RTT
 
               Ptr<RttEstimator> rttEstimator = GetRttEstimator (SENDER);
@@ -444,20 +445,24 @@ TcpTimeRtoTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
 
               m_previousRTO = Max (m_previousRTO, GetMinRto (SENDER));
 
-              NS_TEST_ASSERT_MSG_EQ_TOL (GetRto (SENDER), m_previousRTO, Seconds (0.01),
+              NS_TEST_ASSERT_MSG_EQ_TOL (GetRto (SENDER),
+                                         m_previousRTO,
+                                         Seconds (0.01),
                                          "RTO value differs from calculation");
             }
           else if (m_senderSentSegments == 3)
-            { // First data packet. RTO should be the same as before
+            {  // First data packet. RTO should be the same as before
 
-              NS_TEST_ASSERT_MSG_EQ_TOL (GetRto (SENDER), m_previousRTO, Seconds (0.01),
+              NS_TEST_ASSERT_MSG_EQ_TOL (GetRto (SENDER),
+                                         m_previousRTO,
+                                         Seconds (0.01),
                                          "RTO value has changed unexpectedly");
-
             }
         }
     }
   else if (who == RECEIVER)
-    {}
+    {
+    }
 }
 
 void
@@ -475,20 +480,20 @@ TcpTimeRtoTest::AfterRTOExpired (const Ptr<const TcpSocketState> tcb, SocketWho 
 
   if (actualRto < Seconds (60))
     {
-      NS_TEST_ASSERT_MSG_EQ_TOL (actualRto, m_previousRTO + m_previousRTO, Seconds (0.01),
+      NS_TEST_ASSERT_MSG_EQ_TOL (actualRto,
+                                 m_previousRTO + m_previousRTO,
+                                 Seconds (0.01),
                                  "RTO has not doubled after an expiration");
       m_previousRTO += m_previousRTO;
     }
   else
     {
-      NS_TEST_ASSERT_MSG_EQ (actualRto, Seconds (60),
-                             "RTO goes beyond 60 second limit");
+      NS_TEST_ASSERT_MSG_EQ (actualRto, Seconds (60), "RTO goes beyond 60 second limit");
     }
 }
 
 void
-TcpTimeRtoTest::PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH,
-                            Ptr<const Packet> p)
+TcpTimeRtoTest::PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> p)
 {
   NS_LOG_INFO ("DROPPED! " << tcpH);
 }
@@ -496,10 +501,9 @@ TcpTimeRtoTest::PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH,
 void
 TcpTimeRtoTest::FinalChecks ()
 {
-  NS_TEST_ASSERT_MSG_EQ (m_closed, true,
-                         "Socket has not been closed after retrying data retransmissions");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_closed, true, "Socket has not been closed after retrying data retransmissions");
 }
-
 
 /**
  * \ingroup internet-test
@@ -510,28 +514,31 @@ TcpTimeRtoTest::FinalChecks ()
 class TcpRtoTestSuite : public TestSuite
 {
 public:
-  TcpRtoTestSuite () : TestSuite ("tcp-rto-test", UNIT)
+  TcpRtoTestSuite ()
+      : TestSuite ("tcp-rto-test", UNIT)
   {
     std::list<TypeId> types = {
       TcpNewReno::GetTypeId (),
     };
 
-    for (const auto &t : types)
+    for (const auto& t : types)
       {
         AddTestCase (new TcpRtoTest (t, t.GetName () + " RTO retransmit testing"), TestCase::QUICK);
 
         constexpr uint32_t seqToDrop = 25001;
 
         // With RTO of 0.5 seconds, BytesInFlight winds down to zero before RTO
-        AddTestCase (new TcpSsThreshRtoTest (
-                       t, seqToDrop, Seconds (0.5),
-                       t.GetName () + " RTO ssthresh testing, set to 2*MSL"),
-                     TestCase::QUICK);
+        AddTestCase (
+            new TcpSsThreshRtoTest (
+                t, seqToDrop, Seconds (0.5), t.GetName () + " RTO ssthresh testing, set to 2*MSL"),
+            TestCase::QUICK);
 
         // With RTO of 0.005 seconds, FlightSize/2 > 2*SMSS
         AddTestCase (new TcpSsThreshRtoTest (
-                       t, seqToDrop, Seconds (0.005),
-                       t.GetName () + " RTO ssthresh testing, set to half of BytesInFlight"),
+                         t,
+                         seqToDrop,
+                         Seconds (0.005),
+                         t.GetName () + " RTO ssthresh testing, set to half of BytesInFlight"),
                      TestCase::QUICK);
 
         AddTestCase (new TcpTimeRtoTest (t, t.GetName () + " RTO timing testing"), TestCase::QUICK);
@@ -539,4 +546,4 @@ public:
   }
 };
 
-static TcpRtoTestSuite g_TcpRtoTestSuite; //!< Static variable for test initialization
+static TcpRtoTestSuite g_TcpRtoTestSuite;  //!< Static variable for test initialization

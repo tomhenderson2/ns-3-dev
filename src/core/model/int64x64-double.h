@@ -18,12 +18,12 @@
  */
 
 #include "ns3/core-config.h"
-#if !defined(INT64X64_DOUBLE_H) && (defined (INT64X64_USE_DOUBLE) || defined(PYTHON_SCAN))
+#if !defined(INT64X64_DOUBLE_H) && (defined(INT64X64_USE_DOUBLE) || defined(PYTHON_SCAN))
 /** Using the ns3::int64x64_t based on double values. */
 #define INT64X64_DOUBLE_H
 
-#include <stdint.h>
 #include <cmath>  // pow
+#include <stdint.h>
 #include <utility>  // pair
 
 /**
@@ -33,7 +33,8 @@
  * using the double type.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \internal
@@ -42,7 +43,7 @@ namespace ns3 {
 class int64x64_t
 {
   /// Mask for fraction part
-  static const uint64_t    HP_MASK_LO = 0xffffffffffffffffULL;
+  static const uint64_t HP_MASK_LO = 0xffffffffffffffffULL;
   /**
    * Floating point value of HP_MASK_LO + 1
    * We really want:
@@ -55,7 +56,7 @@ class int64x64_t
    * when most of the implementation is inline.  Instead, we resort to
    * this define.
    */
-#define HP_MAX_64    (std::pow (2.0L, 64))
+#define HP_MAX_64 (std::pow (2.0L, 64))
 
 public:
   /**
@@ -68,8 +69,8 @@ public:
   enum impl_type
   {
     int128_impl,  //!< Native int128_t implementation.
-    cairo_impl,   //!< cairo wideint implementation
-    ld_impl,      //!< long double implementation
+    cairo_impl,  //!< cairo wideint implementation
+    ld_impl,  //!< long double implementation
   };
 
   /// Type tag for this implementation.
@@ -77,8 +78,10 @@ public:
 
   /// Default constructor
   inline int64x64_t ()
-    : _v (0)
-  {}
+      : _v (0)
+  {
+  }
+
   /**
    * \name Construct from a floating point value.
    */
@@ -89,11 +92,15 @@ public:
    * \param [in] value Floating value to represent.
    */
   inline int64x64_t (double value)
-    : _v (value)
-  {}
+      : _v (value)
+  {
+  }
+
   inline int64x64_t (long double value)
-    : _v (value)
-  {}
+      : _v (value)
+  {
+  }
+
   /**@}*/
 
   /**
@@ -106,23 +113,35 @@ public:
    * \param [in] v Integer value to represent
    */
   inline int64x64_t (int v)
-    : _v (v)
-  {}
+      : _v (v)
+  {
+  }
+
   inline int64x64_t (long int v)
-    : _v (v)
-  {}
+      : _v (v)
+  {
+  }
+
   inline int64x64_t (long long int v)
-    : _v (static_cast<long double> (v))
-  {}
+      : _v (static_cast<long double> (v))
+  {
+  }
+
   inline int64x64_t (unsigned int v)
-    : _v (v)
-  {}
+      : _v (v)
+  {
+  }
+
   inline int64x64_t (unsigned long int v)
-    : _v (v)
-  {}
+      : _v (v)
+  {
+  }
+
   inline int64x64_t (unsigned long long int v)
-    : _v (static_cast<long double> (v))
-  {}
+      : _v (static_cast<long double> (v))
+  {
+  }
+
   /**@}*/
   /**
    * Construct from explicit high and low values.
@@ -146,16 +165,19 @@ public:
    *
    * \param [in] o Value to copy.
    */
-  inline int64x64_t (const int64x64_t & o)
-    : _v (o._v)
-  {}
+  inline int64x64_t (const int64x64_t& o)
+      : _v (o._v)
+  {
+  }
+
   /**
    * Assignment.
    *
    * \param [in] o Value to assign to this int64x64_t.
    * \returns a copy of \pname{o}
    */
-  inline int64x64_t & operator = (const int64x64_t & o)
+  inline int64x64_t&
+  operator= (const int64x64_t& o)
   {
     _v = o._v;
     return *this;
@@ -172,7 +194,8 @@ public:
    *
    * \return This value in floating form.
    */
-  inline double GetDouble (void) const
+  inline double
+  GetDouble (void) const
   {
     return (double)_v;
   }
@@ -183,7 +206,8 @@ private:
    *
    * \return A pair of the high and low words
    */
-  std::pair<int64_t, uint64_t> GetHighLow (void) const
+  std::pair<int64_t, uint64_t>
+  GetHighLow (void) const
   {
     const bool negative = _v < 0;
     const long double v = negative ? -_v : _v;
@@ -200,7 +224,7 @@ private:
     //   TestSuite int64x64
     const long double round = 0.5;
     flo = flo * HP_MAX_64 + round;
-    int64_t  hi = static_cast<int64_t> (fhi);
+    int64_t hi = static_cast<int64_t> (fhi);
     uint64_t lo = static_cast<uint64_t> (flo);
     if (flo >= HP_MAX_64)
       {
@@ -225,16 +249,19 @@ public:
    *
    * \return The integer portion of this value.
    */
-  inline int64_t GetHigh (void) const
+  inline int64_t
+  GetHigh (void) const
   {
     return GetHighLow ().first;
   }
+
   /**
    * Get the fractional portion of this value, unscaled.
    *
    * \return The fractional portion, unscaled, as an integer.
    */
-  inline uint64_t GetLow (void) const
+  inline uint64_t
+  GetLow (void) const
   {
     return GetHighLow ().second;
   }
@@ -244,7 +271,8 @@ public:
    * Truncation is always toward zero,
    * \return The value truncated toward zero.
    */
-  int64_t GetInt (void) const
+  int64_t
+  GetInt (void) const
   {
     int64_t retval = static_cast<int64_t> (_v);
     return retval;
@@ -256,7 +284,8 @@ public:
    * regardless of the current (floating) rounding mode.
    * \return The value rounded to the nearest int.
    */
-  int64_t Round (void) const
+  int64_t
+  Round (void) const
   {
     int64_t retval = std::round (_v);
     return retval;
@@ -271,7 +300,8 @@ public:
    * \note There is no difference between Q64.64 and Q0.128 in this implementation,
    * so this function is a simple multiply.
    */
-  inline void MulByInvert (const int64x64_t & o)
+  inline void
+  MulByInvert (const int64x64_t& o)
   {
     _v *= o._v;
   }
@@ -282,14 +312,14 @@ public:
    * \param [in] v The value to compute the inverse of.
    * \return The inverse.
    */
-  static inline int64x64_t Invert (uint64_t v)
+  static inline int64x64_t
+  Invert (uint64_t v)
   {
     int64x64_t tmp ((long double)1 / v);
     return tmp;
   }
 
 private:
-
   /**
    * \name Arithmetic Operators
    * Arithmetic operators for int64x64_t.
@@ -302,30 +332,52 @@ private:
    *  \return The result of the operator.
    */
   // *NS_CHECK_STYLE_OFF*
-  friend inline bool operator == (const int64x64_t & lhs, const int64x64_t & rhs) { return lhs._v == rhs._v; };
-  friend inline bool operator <  (const int64x64_t & lhs, const int64x64_t & rhs) { return lhs._v < rhs._v; };
-  friend inline bool operator >  (const int64x64_t & lhs, const int64x64_t & rhs) { return lhs._v > rhs._v; };
+  friend inline bool
+  operator== (const int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    return lhs._v == rhs._v;
+  };
 
-  friend inline int64x64_t & operator += ( int64x64_t & lhs, const int64x64_t & rhs)
-    {
-      lhs._v += rhs._v;
-      return lhs;
-    };
-  friend inline int64x64_t & operator -= ( int64x64_t & lhs, const int64x64_t & rhs)
-    {
-      lhs._v -= rhs._v;
-      return lhs;
-    };
-  friend inline int64x64_t & operator *= ( int64x64_t & lhs, const int64x64_t & rhs)
-    {
-      lhs._v *= rhs._v;
-      return lhs;
-    };
-  friend inline int64x64_t & operator /= ( int64x64_t & lhs, const int64x64_t & rhs)
-    {
-      lhs._v /= rhs._v;
-      return lhs;
-    };
+  friend inline bool
+  operator<(const int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    return lhs._v < rhs._v;
+  };
+
+  friend inline bool
+  operator> (const int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    return lhs._v > rhs._v;
+  };
+
+  friend inline int64x64_t&
+  operator+= (int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    lhs._v += rhs._v;
+    return lhs;
+  };
+
+  friend inline int64x64_t&
+  operator-= (int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    lhs._v -= rhs._v;
+    return lhs;
+  };
+
+  friend inline int64x64_t&
+  operator*= (int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    lhs._v *= rhs._v;
+    return lhs;
+  };
+
+  friend inline int64x64_t&
+  operator/= (int64x64_t& lhs, const int64x64_t& rhs)
+  {
+    lhs._v /= rhs._v;
+    return lhs;
+  };
+
   // *NS_CHECK_STYLE_ON*
   /**@}*/
 
@@ -339,26 +391,30 @@ private:
    *  \param [in] lhs Left hand argument
    *  \return The result of the operator.
    */
-  friend inline int64x64_t   operator +  (const int64x64_t & lhs)
+  friend inline int64x64_t
+  operator+ (const int64x64_t& lhs)
   {
     return lhs;
   }
-  friend inline int64x64_t   operator -  (const int64x64_t & lhs)
+
+  friend inline int64x64_t
+  operator- (const int64x64_t& lhs)
   {
     return int64x64_t (-lhs._v);
   }
-  friend inline int64x64_t   operator !  (const int64x64_t & lhs)
+
+  friend inline int64x64_t
+  operator!(const int64x64_t& lhs)
   {
     return int64x64_t (!lhs._v);
   }
+
   /**@}*/
 
   long double _v;  //!< The Q64.64 value.
 
 };  // class int64x64_t
 
-
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* INT64X64_DOUBLE_H */

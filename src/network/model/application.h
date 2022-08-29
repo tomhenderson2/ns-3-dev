@@ -22,12 +22,13 @@
 #define APPLICATION_H
 
 #include "ns3/event-id.h"
+#include "ns3/node.h"
 #include "ns3/nstime.h"
 #include "ns3/object.h"
 #include "ns3/ptr.h"
-#include "ns3/node.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Node;
 
@@ -54,9 +55,9 @@ class Node;
  */
 
 /**
-* \brief The base class for all ns3 applications
-*
-*/
+ * \brief The base class for all ns3 applications
+ *
+ */
 class Application : public Object
 {
 public:
@@ -111,8 +112,7 @@ public:
    * \param from The source socket address associated with the packet,
    *             indicating the packet's origin.
    */
-  typedef void (*DelayAddressCallback) (const Time &delay,
-                                        const Address &from);
+  typedef void (*DelayAddressCallback) (const Time& delay, const Address& from);
 
   /**
    * \brief Common signature used by callbacks to application's state
@@ -120,8 +120,8 @@ public:
    * \param oldState The name of the previous state.
    * \param newState The name of the current state.
    */
-  typedef void (*StateTransitionCallback)(const std::string &oldState,
-                                          const std::string &newState);
+  typedef void (*StateTransitionCallback) (const std::string& oldState,
+                                           const std::string& newState);
 
 private:
   /**
@@ -146,13 +146,13 @@ protected:
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
 
-  Ptr<Node>       m_node;   //!< The node that this application is installed on
-  Time m_startTime;         //!< The simulation time that the application will start
-  Time m_stopTime;          //!< The simulation time that the application will end
-  EventId m_startEvent;     //!< The event that will fire at m_startTime to start the application
-  EventId m_stopEvent;      //!< The event that will fire at m_stopTime to end the application
+  Ptr<Node> m_node;  //!< The node that this application is installed on
+  Time m_startTime;  //!< The simulation time that the application will start
+  Time m_stopTime;  //!< The simulation time that the application will end
+  EventId m_startEvent;  //!< The event that will fire at m_startTime to start the application
+  EventId m_stopEvent;  //!< The event that will fire at m_stopTime to end the application
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* APPLICATION_H */

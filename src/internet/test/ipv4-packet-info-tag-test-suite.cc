@@ -22,34 +22,34 @@
 // Unit tests
 //-----------------------------------------------------------------------------
 
-#include <string>
-
-#include "ns3/test.h"
-#include "ns3/ipv4-packet-info-tag.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/log.h"
 #include "ns3/abort.h"
+#include "ns3/arp-l3-protocol.h"
 #include "ns3/attribute.h"
-#include "ns3/simple-net-device.h"
+#include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4-interface.h"
+#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv4-list-routing.h"
+#include "ns3/ipv4-packet-info-tag.h"
+#include "ns3/ipv4-raw-socket-factory.h"
+#include "ns3/ipv4-static-routing.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
 #include "ns3/object-factory.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
 #include "ns3/socket-factory.h"
+#include "ns3/tcp-l4-protocol.h"
+#include "ns3/test.h"
+#include "ns3/traffic-control-layer.h"
+#include "ns3/udp-l4-protocol.h"
 #include "ns3/udp-socket-factory.h"
 #include "ns3/udp-socket.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/ipv4-raw-socket-factory.h"
-#include "ns3/ipv4-interface.h"
-#include "ns3/arp-l3-protocol.h"
-#include "ns3/icmpv4-l4-protocol.h"
-#include "ns3/ipv4-static-routing.h"
-#include "ns3/ipv4-list-routing.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/tcp-l4-protocol.h"
-#include "ns3/traffic-control-layer.h"
-#include "ns3/simulator.h"
-#include "ns3/node.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/simple-net-device-helper.h"
+
+#include <string>
 
 using namespace ns3;
 
@@ -81,8 +81,9 @@ private:
 };
 
 Ipv4PacketInfoTagTest::Ipv4PacketInfoTagTest ()
-  : TestCase ("Ipv4PacketInfoTagTest")
-{}
+    : TestCase ("Ipv4PacketInfoTagTest")
+{
+}
 
 void
 Ipv4PacketInfoTagTest::RxCb (Ptr<Socket> socket)
@@ -106,8 +107,7 @@ Ipv4PacketInfoTagTest::DoSendData (Ptr<Socket> socket, std::string to)
   Address realTo = InetSocketAddress (Ipv4Address (to.c_str ()), 200);
   if (DynamicCast<UdpSocket> (socket))
     {
-      NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                             123, "100");
+      NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "100");
     }
   // Should only Ipv4RawSock
   else
@@ -136,8 +136,7 @@ Ipv4PacketInfoTagTest::DoRun (void)
   Ptr<Ipv4> ipv4 = node0->GetObject<Ipv4> ();
 
   uint32_t index = ipv4->AddInterface (device);
-  Ipv4InterfaceAddress ifaceAddr1 = Ipv4InterfaceAddress ("10.1.1.1",
-                                                          "255.255.255.0");
+  Ipv4InterfaceAddress ifaceAddr1 = Ipv4InterfaceAddress ("10.1.1.1", "255.255.255.0");
   ipv4->AddAddress (index, ifaceAddr1);
   ipv4->SetMetric (index, 1);
   ipv4->SetUp (index);
@@ -148,8 +147,7 @@ Ipv4PacketInfoTagTest::DoRun (void)
   ipv4 = node1->GetObject<Ipv4> ();
 
   index = ipv4->AddInterface (device2);
-  Ipv4InterfaceAddress ifaceAddr2 = Ipv4InterfaceAddress ("10.1.1.2",
-                                                          "255.255.255.0");
+  Ipv4InterfaceAddress ifaceAddr2 = Ipv4InterfaceAddress ("10.1.1.2", "255.255.255.0");
   ipv4->AddAddress (index, ifaceAddr2);
   ipv4->SetMetric (index, 1);
   ipv4->SetUp (index);
@@ -157,39 +155,55 @@ Ipv4PacketInfoTagTest::DoRun (void)
   // IPv4 test
   Ptr<SocketFactory> factory = node0->GetObject<SocketFactory> (UdpSocketFactory::GetTypeId ());
   Ptr<Socket> socket = factory->CreateSocket ();
-  InetSocketAddress local =  InetSocketAddress (Ipv4Address::GetAny (), 200);
+  InetSocketAddress local = InetSocketAddress (Ipv4Address::GetAny (), 200);
   socket->Bind (local);
   socket->SetRecvPktInfo (true);
   socket->SetRecvCallback (MakeCallback (&Ipv4PacketInfoTagTest::RxCb, this));
 
   // receive on loopback
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0),
-                                  &Ipv4PacketInfoTagTest::DoSendData, this, socket, "127.0.0.1");
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &Ipv4PacketInfoTagTest::DoSendData,
+                                  this,
+                                  socket,
+                                  "127.0.0.1");
   Simulator::Run ();
 
   Ptr<SocketFactory> factory2 = node1->GetObject<SocketFactory> (UdpSocketFactory::GetTypeId ());
   Ptr<Socket> socket2 = factory2->CreateSocket ();
-  Simulator::ScheduleWithContext (socket2->GetNode ()->GetId (), Seconds (0),
-                                  &Ipv4PacketInfoTagTest::DoSendData, this, socket, "10.1.1.1");
+  Simulator::ScheduleWithContext (socket2->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &Ipv4PacketInfoTagTest::DoSendData,
+                                  this,
+                                  socket,
+                                  "10.1.1.1");
   Simulator::Run ();
 
   // ipv4 w rawsocket
   factory = node0->GetObject<SocketFactory> (Ipv4RawSocketFactory::GetTypeId ());
   socket = factory->CreateSocket ();
-  local =  InetSocketAddress (Ipv4Address::GetAny (), 0);
+  local = InetSocketAddress (Ipv4Address::GetAny (), 0);
   socket->Bind (local);
   socket->SetRecvPktInfo (true);
   socket->SetRecvCallback (MakeCallback (&Ipv4PacketInfoTagTest::RxCb, this));
 
   // receive on loopback
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0),
-                                  &Ipv4PacketInfoTagTest::DoSendData, this, socket, "127.0.0.1");
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &Ipv4PacketInfoTagTest::DoSendData,
+                                  this,
+                                  socket,
+                                  "127.0.0.1");
   Simulator::Run ();
 
   factory2 = node1->GetObject<SocketFactory> (Ipv4RawSocketFactory::GetTypeId ());
   socket2 = factory2->CreateSocket ();
-  Simulator::ScheduleWithContext (socket2->GetNode ()->GetId (), Seconds (0),
-                                  &Ipv4PacketInfoTagTest::DoSendData, this, socket, "10.1.1.1");
+  Simulator::ScheduleWithContext (socket2->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &Ipv4PacketInfoTagTest::DoSendData,
+                                  this,
+                                  socket,
+                                  "10.1.1.1");
   Simulator::Run ();
   Simulator::Destroy ();
 }
@@ -209,9 +223,10 @@ private:
 };
 
 Ipv4PacketInfoTagTestSuite::Ipv4PacketInfoTagTestSuite ()
-  : TestSuite ("ipv4-packet-info-tag", UNIT)
+    : TestSuite ("ipv4-packet-info-tag", UNIT)
 {
   AddTestCase (new Ipv4PacketInfoTagTest (), TestCase::QUICK);
 }
 
-static Ipv4PacketInfoTagTestSuite g_packetinfotagTests; //!< Static variable for test initialization
+static Ipv4PacketInfoTagTestSuite
+    g_packetinfotagTests;  //!< Static variable for test initialization

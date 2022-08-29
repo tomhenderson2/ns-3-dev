@@ -21,16 +21,17 @@
 #ifndef IPV6_OPTION_H
 #define IPV6_OPTION_H
 
-#include <map>
-
-#include "ns3/object.h"
-#include "ns3/node.h"
-#include "ns3/ptr.h"
 #include "ipv6-interface.h"
-#include "ns3/ipv6-header.h"
+
 #include "ns3/buffer.h"
-#include "ns3/packet.h"
 #include "ns3/ipv6-address.h"
+#include "ns3/ipv6-header.h"
+#include "ns3/node.h"
+#include "ns3/object.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+
+#include <map>
 
 namespace ns3
 {
@@ -79,7 +80,9 @@ public:
    * \param isDropped if the packet must be dropped
    * \return the processed size
    */
-  virtual uint8_t Process (Ptr<Packet> packet, uint8_t offset, Ipv6Header const& ipv6Header, bool& isDropped) = 0;
+  virtual uint8_t
+  Process (Ptr<Packet> packet, uint8_t offset, const Ipv6Header& ipv6Header, bool& isDropped)
+      = 0;
 
 private:
   /**
@@ -133,7 +136,8 @@ public:
    * \param isDropped if the packet must be dropped
    * \return the processed size
    */
-  virtual uint8_t Process (Ptr<Packet> packet, uint8_t offset, Ipv6Header const& ipv6Header, bool& isDropped);
+  virtual uint8_t
+  Process (Ptr<Packet> packet, uint8_t offset, const Ipv6Header& ipv6Header, bool& isDropped);
 };
 
 /**
@@ -181,7 +185,8 @@ public:
    * \param isDropped if the packet must be dropped
    * \return the processed size
    */
-  virtual uint8_t Process (Ptr<Packet> packet, uint8_t offset, Ipv6Header const& ipv6Header, bool& isDropped);
+  virtual uint8_t
+  Process (Ptr<Packet> packet, uint8_t offset, const Ipv6Header& ipv6Header, bool& isDropped);
 };
 
 /**
@@ -228,7 +233,8 @@ public:
    * \param isDropped if the packet must be dropped
    * \return the processed size
    */
-  virtual uint8_t Process (Ptr<Packet> packet, uint8_t offset, Ipv6Header const& ipv6Header, bool& isDropped);
+  virtual uint8_t
+  Process (Ptr<Packet> packet, uint8_t offset, const Ipv6Header& ipv6Header, bool& isDropped);
 };
 
 /**
@@ -276,10 +282,10 @@ public:
    * \param isDropped if the packet must be dropped
    * \return the processed size
    */
-  virtual uint8_t Process (Ptr<Packet> packet, uint8_t offset, Ipv6Header const& ipv6Header, bool& isDropped);
+  virtual uint8_t
+  Process (Ptr<Packet> packet, uint8_t offset, const Ipv6Header& ipv6Header, bool& isDropped);
 };
 
 } /* namespace ns3 */
 
 #endif /* IPV6_OPTION_H */
-

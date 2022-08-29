@@ -18,15 +18,20 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "udp-socket-factory-impl.h"
-#include "udp-l4-protocol.h"
-#include "ns3/socket.h"
-#include "ns3/assert.h"
 
-namespace ns3 {
+#include "udp-l4-protocol.h"
+
+#include "ns3/assert.h"
+#include "ns3/socket.h"
+
+namespace ns3
+{
 
 UdpSocketFactoryImpl::UdpSocketFactoryImpl ()
-  : m_udp (0)
-{}
+    : m_udp (0)
+{
+}
+
 UdpSocketFactoryImpl::~UdpSocketFactoryImpl ()
 {
   NS_ASSERT (!m_udp);
@@ -51,4 +56,4 @@ UdpSocketFactoryImpl::DoDispose (void)
   UdpSocketFactory::DoDispose ();
 }
 
-} // namespace ns3
+}  // namespace ns3

@@ -29,16 +29,16 @@
 // numbers respectively
 //  Usage (e.g.): ./ns3 run tcp-large-transfer
 
-#include <iostream>
-#include <fstream>
-#include <string>
-
-#include "ns3/core-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/network-module.h"
+#include "ns3/core-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
@@ -66,7 +66,8 @@ CwndTracer (uint32_t oldval, uint32_t newval)
   NS_LOG_INFO ("Moving cwnd from " << oldval << " to " << newval);
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   // Users may find it convenient to turn on explicit debugging
   // for selected modules; the below lines suggest how to do this
@@ -147,25 +148,24 @@ int main (int argc, char *argv[])
   // "Application".
 
   // Create and bind the socket...
-  Ptr<Socket> localSocket =
-    Socket::CreateSocket (n0n1.Get (0), TcpSocketFactory::GetTypeId ());
+  Ptr<Socket> localSocket = Socket::CreateSocket (n0n1.Get (0), TcpSocketFactory::GetTypeId ());
   localSocket->Bind ();
 
   // Trace changes to the congestion window
-  Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeCallback (&CwndTracer));
+  Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+                                 MakeCallback (&CwndTracer));
 
   // ...and schedule the sending "Application"; This is similar to what an
   // ns3::Application subclass would do internally.
-  Simulator::ScheduleNow (&StartFlow, localSocket,
-                          ipInterfs.GetAddress (1), servPort);
+  Simulator::ScheduleNow (&StartFlow, localSocket, ipInterfs.GetAddress (1), servPort);
 
   // One can toggle the comment for the following line on or off to see the
   // effects of finite send buffer modelling.  One can also change the size of
   // said buffer.
 
-  //localSocket->SetAttribute("SndBufSize", UintegerValue(4096));
+  // localSocket->SetAttribute("SndBufSize", UintegerValue(4096));
 
-  //Ask for ASCII and pcap traces of network traffic
+  // Ask for ASCII and pcap traces of network traffic
   AsciiTraceHelper ascii;
   p2p.EnableAsciiAll (ascii.CreateFileStream ("tcp-large-transfer.tr"));
   p2p.EnablePcapAll ("tcp-large-transfer");
@@ -177,17 +177,15 @@ int main (int argc, char *argv[])
   Simulator::Destroy ();
 }
 
-
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-//begin implementation of sending "Application"
-void StartFlow (Ptr<Socket> localSocket,
-                Ipv4Address servAddress,
-                uint16_t servPort)
+// begin implementation of sending "Application"
+void
+StartFlow (Ptr<Socket> localSocket, Ipv4Address servAddress, uint16_t servPort)
 {
-  NS_LOG_LOGIC ("Starting flow at time " <<  Simulator::Now ().GetSeconds ());
-  localSocket->Connect (InetSocketAddress (servAddress, servPort)); //connect
+  NS_LOG_LOGIC ("Starting flow at time " << Simulator::Now ().GetSeconds ());
+  localSocket->Connect (InetSocketAddress (servAddress, servPort));  // connect
 
   // tell the tcp implementation to call WriteUntilBufferFull again
   // if we blocked and new tx buffer space becomes available
@@ -195,7 +193,8 @@ void StartFlow (Ptr<Socket> localSocket,
   WriteUntilBufferFull (localSocket, localSocket->GetTxAvailable ());
 }
 
-void WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t txSpace)
+void
+WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t txSpace)
 {
   while (currentTxBytes < totalTxBytes && localSocket->GetTxAvailable () > 0)
     {

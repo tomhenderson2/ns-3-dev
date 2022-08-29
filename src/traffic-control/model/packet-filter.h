@@ -21,7 +21,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class QueueDiscItem;
 
@@ -79,6 +80,6 @@ private:
   virtual int32_t DoClassify (Ptr<QueueDiscItem> item) const = 0;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PACKET_FILTER */

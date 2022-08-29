@@ -24,7 +24,8 @@
 #include "ns3/tcp-option.h"
 #include "ns3/timer.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup tcp
@@ -45,7 +46,7 @@ public:
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
 
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
@@ -74,19 +75,19 @@ public:
   void SetEcho (uint32_t ts);
 
   /**
-    * \brief Return an uint32_t value which represent "now"
-    *
-    * The value returned is usually used as Timestamp option for the
-    * TCP header; when the value will be echoed back, calculating the RTT
-    * will be an easy matter.
-    *
-    * The RFC does not mention any units for this value; following what
-    * is implemented in OS, we use milliseconds. Any change to this must be
-    * reflected to EstimateRttFromTs.
-    *
-    * \see EstimateRttFromTs
-    * \return The Timestamp value to use
-    */
+   * \brief Return an uint32_t value which represent "now"
+   *
+   * The value returned is usually used as Timestamp option for the
+   * TCP header; when the value will be echoed back, calculating the RTT
+   * will be an easy matter.
+   *
+   * The RFC does not mention any units for this value; following what
+   * is implemented in OS, we use milliseconds. Any change to this must be
+   * reflected to EstimateRttFromTs.
+   *
+   * \see EstimateRttFromTs
+   * \return The Timestamp value to use
+   */
   static uint32_t NowToTsValue ();
 
   /**
@@ -101,10 +102,10 @@ public:
   static Time ElapsedTimeFromTsValue (uint32_t echoTime);
 
 protected:
-  uint32_t m_timestamp; //!< local timestamp
-  uint32_t m_echo; //!< echo timestamp
+  uint32_t m_timestamp;  //!< local timestamp
+  uint32_t m_echo;  //!< echo timestamp
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TCP_OPTION_TS */

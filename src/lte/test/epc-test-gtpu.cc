@@ -18,13 +18,12 @@
  * Author: Jaume Nin <jaume.nin@cttc.cat>
  */
 
+#include "epc-test-gtpu.h"
 
+#include "ns3/epc-gtpu-header.h"
 #include "ns3/log.h"
 #include "ns3/object.h"
 #include "ns3/packet.h"
-#include "ns3/epc-gtpu-header.h"
-
-#include "epc-test-gtpu.h"
 
 using namespace ns3;
 
@@ -35,26 +34,26 @@ NS_LOG_COMPONENT_DEFINE ("EpcGtpuTest");
  */
 
 EpsGtpuTestSuite::EpsGtpuTestSuite ()
-  : TestSuite ("epc-gtpu", SYSTEM)
+    : TestSuite ("epc-gtpu", SYSTEM)
 {
   AddTestCase (new EpsGtpuHeaderTestCase (), TestCase::QUICK);
 }
 
 static EpsGtpuTestSuite epsGtpuTestSuite;
 
-
 /**
  * TestCase
  */
 
 EpsGtpuHeaderTestCase::EpsGtpuHeaderTestCase ()
-  : TestCase ("Check header coding and decoding")
+    : TestCase ("Check header coding and decoding")
 {
   NS_LOG_INFO ("Creating EpsGtpuHeaderTestCase");
 }
 
 EpsGtpuHeaderTestCase::~EpsGtpuHeaderTestCase ()
-{}
+{
+}
 
 void
 EpsGtpuHeaderTestCase::DoRun (void)
@@ -82,4 +81,3 @@ EpsGtpuHeaderTestCase::DoRun (void)
 
   NS_TEST_ASSERT_MSG_EQ (h1, h2, "Wrong value!");
 }
-

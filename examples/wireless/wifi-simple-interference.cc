@@ -72,8 +72,9 @@
 // If you have tcpdump installed, you can try this:
 //
 // tcpdump -r wifi-simple-interference-0-0.pcap -nn -tt
-// reading from file wifi-simple-interference-0-0.pcap, link-type IEEE802_11_RADIO (802.11 plus BSD radio information header)
-// 10.008704 10008704us tsft 1.0 Mb/s 2437 MHz (0x00c0) -80dB signal -98dB noise IP 10.1.1.2.49153 > 10.1.1.255.80: UDP, length 1000
+// reading from file wifi-simple-interference-0-0.pcap, link-type IEEE802_11_RADIO (802.11 plus BSD
+// radio information header) 10.008704 10008704us tsft 1.0 Mb/s 2437 MHz (0x00c0) -80dB signal -98dB
+// noise IP 10.1.1.2.49153 > 10.1.1.255.80: UDP, length 1000
 //
 // Next, try this command and look at the tcpdump-- you should see two packets
 // that are no longer interfering:
@@ -82,20 +83,21 @@
 #include "ns3/command-line.h"
 #include "ns3/config.h"
 #include "ns3/double.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/yans-wifi-channel.h"
-#include "ns3/mobility-model.h"
 #include "ns3/internet-stack-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/mobility-model.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("WifiSimpleInterference");
 
-static inline std::string PrintReceivedPacket (Ptr<Socket> socket)
+static inline std::string
+PrintReceivedPacket (Ptr<Socket> socket)
 {
   Address addr;
 
@@ -112,19 +114,20 @@ static inline std::string PrintReceivedPacket (Ptr<Socket> socket)
   return oss.str ();
 }
 
-static void ReceivePacket (Ptr<Socket> socket)
+static void
+ReceivePacket (Ptr<Socket> socket)
 {
   NS_LOG_UNCOND (PrintReceivedPacket (socket));
 }
 
-static void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
-                             uint32_t pktCount, Time pktInterval )
+static void
+GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize, uint32_t pktCount, Time pktInterval)
 {
   if (pktCount > 0)
     {
       socket->Send (Create<Packet> (pktSize));
-      Simulator::Schedule (pktInterval, &GenerateTraffic,
-                           socket, pktSize,pktCount - 1, pktInterval);
+      Simulator::Schedule (
+          pktInterval, &GenerateTraffic, socket, pktSize, pktCount - 1, pktInterval);
     }
   else
     {
@@ -132,21 +135,22 @@ static void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string phyMode ("DsssRate1Mbps");
   double Prss = -80;  // -dBm
   double Irss = -95;  // -dBm
   double delta = 0;  // microseconds
-  uint32_t PpacketSize = 1000; // bytes
-  uint32_t IpacketSize = 1000; // bytes
+  uint32_t PpacketSize = 1000;  // bytes
+  uint32_t IpacketSize = 1000;  // bytes
   bool verbose = false;
 
   // these are not command line arguments for this version
   uint32_t numPackets = 1;
-  double interval = 1.0; // seconds
-  double startTime = 10.0; // seconds
-  double distanceToRx = 100.0; // meters
+  double interval = 1.0;  // seconds
+  double startTime = 10.0;  // seconds
+  double distanceToRx = 100.0;  // meters
 
   double offset = 91;  // This is a magic number used to set the
                        // transmit power, based on other configuration
@@ -163,8 +167,7 @@ int main (int argc, char *argv[])
   Time interPacketInterval = Seconds (interval);
 
   // Fix non-unicast data rate to be the same as that of unicast
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
-                      StringValue (phyMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   NodeContainer c;
   c.Create (3);
@@ -190,16 +193,18 @@ int main (int argc, char *argv[])
   // Add a mac and disable rate control
   WifiMacHelper wifiMac;
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode",StringValue (phyMode),
-                                "ControlMode",StringValue (phyMode));
+                                "DataMode",
+                                StringValue (phyMode),
+                                "ControlMode",
+                                StringValue (phyMode));
   // Set it to adhoc mode
   wifiMac.SetType ("ns3::AdhocWifiMac");
   NetDeviceContainer devices = wifi.Install (wifiPhy, wifiMac, c.Get (0));
   // This will disable these sending devices from detecting a signal
   // so that they do not backoff
-  wifiPhy.Set ("TxGain", DoubleValue (offset + Prss) );
+  wifiPhy.Set ("TxGain", DoubleValue (offset + Prss));
   devices.Add (wifi.Install (wifiPhy, wifiMac, c.Get (1)));
-  wifiPhy.Set ("TxGain", DoubleValue (offset + Irss) );
+  wifiPhy.Set ("TxGain", DoubleValue (offset + Irss));
   devices.Add (wifi.Install (wifiPhy, wifiMac, c.Get (2)));
 
   // Note that with FixedRssLossModel, the positions below are not
@@ -238,15 +243,24 @@ int main (int argc, char *argv[])
   wifiPhy.EnablePcap ("wifi-simple-interference", devices.Get (0));
 
   // Output what we are doing
-  NS_LOG_UNCOND ("Primary packet RSS=" << Prss << " dBm and interferer RSS=" << Irss << " dBm at time offset=" << delta << " ms");
+  NS_LOG_UNCOND ("Primary packet RSS=" << Prss << " dBm and interferer RSS=" << Irss
+                                       << " dBm at time offset=" << delta << " ms");
 
   Simulator::ScheduleWithContext (source->GetNode ()->GetId (),
-                                  Seconds (startTime), &GenerateTraffic,
-                                  source, PpacketSize, numPackets, interPacketInterval);
+                                  Seconds (startTime),
+                                  &GenerateTraffic,
+                                  source,
+                                  PpacketSize,
+                                  numPackets,
+                                  interPacketInterval);
 
   Simulator::ScheduleWithContext (interferer->GetNode ()->GetId (),
-                                  Seconds (startTime + delta / 1000000.0), &GenerateTraffic,
-                                  interferer, IpacketSize, numPackets, interPacketInterval);
+                                  Seconds (startTime + delta / 1000000.0),
+                                  &GenerateTraffic,
+                                  interferer,
+                                  IpacketSize,
+                                  numPackets,
+                                  interPacketInterval);
 
   Simulator::Run ();
   Simulator::Destroy ();

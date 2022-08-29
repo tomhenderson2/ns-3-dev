@@ -25,7 +25,8 @@
 #include "ns3/tag.h"
 #include "ns3/wifi-tx-vector.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Tag;
 class TypeId;
@@ -74,13 +75,13 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
-  WifiTxVector m_txVector; ///< transmit vector
-  bool m_adaptable; ///< adaptable
+  WifiTxVector m_txVector;  ///< transmit vector
+  bool m_adaptable;  ///< adaptable
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* HIGHER_LAYER_TX_VECTOR_TAG_H*/

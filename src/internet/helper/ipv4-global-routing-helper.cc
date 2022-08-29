@@ -18,20 +18,24 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "ipv4-global-routing-helper.h"
+
 #include "ns3/global-router-interface.h"
 #include "ns3/ipv4-global-routing.h"
 #include "ns3/ipv4-list-routing.h"
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("GlobalRoutingHelper");
 
 Ipv4GlobalRoutingHelper::Ipv4GlobalRoutingHelper ()
-{}
+{
+}
 
-Ipv4GlobalRoutingHelper::Ipv4GlobalRoutingHelper (const Ipv4GlobalRoutingHelper &o)
-{}
+Ipv4GlobalRoutingHelper::Ipv4GlobalRoutingHelper (const Ipv4GlobalRoutingHelper& o)
+{
+}
 
 Ipv4GlobalRoutingHelper*
 Ipv4GlobalRoutingHelper::Copy (void) const
@@ -42,8 +46,7 @@ Ipv4GlobalRoutingHelper::Copy (void) const
 Ptr<Ipv4RoutingProtocol>
 Ipv4GlobalRoutingHelper::Create (Ptr<Node> node) const
 {
-  NS_LOG_LOGIC ("Adding GlobalRouter interface to node " <<
-                node->GetId ());
+  NS_LOG_LOGIC ("Adding GlobalRouter interface to node " << node->GetId ());
 
   Ptr<GlobalRouter> globalRouter = CreateObject<GlobalRouter> ();
   node->AggregateObject (globalRouter);
@@ -61,6 +64,7 @@ Ipv4GlobalRoutingHelper::PopulateRoutingTables (void)
   GlobalRouteManager::BuildGlobalRoutingDatabase ();
   GlobalRouteManager::InitializeRoutes ();
 }
+
 void
 Ipv4GlobalRoutingHelper::RecomputeRoutingTables (void)
 {
@@ -69,5 +73,4 @@ Ipv4GlobalRoutingHelper::RecomputeRoutingTables (void)
   GlobalRouteManager::InitializeRoutes ();
 }
 
-
-} // namespace ns3
+}  // namespace ns3

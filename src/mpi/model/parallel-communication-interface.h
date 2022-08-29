@@ -28,17 +28,18 @@
 #ifndef NS3_PARALLEL_COMMUNICATION_INTERFACE_H
 #define NS3_PARALLEL_COMMUNICATION_INTERFACE_H
 
-#include <stdint.h>
-#include <list>
-
-#include <ns3/object.h>
-#include <ns3/nstime.h>
-#include <ns3/buffer.h>
-#include <ns3/packet.h>
-
 #include "mpi.h"
 
-namespace ns3 {
+#include <ns3/buffer.h>
+#include <ns3/nstime.h>
+#include <ns3/object.h>
+#include <ns3/packet.h>
+
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup mpi
@@ -60,10 +61,12 @@ class ParallelCommunicationInterface
 {
 public:
   /**
-    * Destructor
-    */
+   * Destructor
+   */
   virtual ~ParallelCommunicationInterface ()
-  {}
+  {
+  }
+
   /**
    * \copydoc MpiInterface::Destroy
    */
@@ -95,7 +98,7 @@ public:
   /**
    * \copydoc MpiInterface::SendPacket
    */
-  virtual void SendPacket (Ptr<Packet> p, const Time &rxTime, uint32_t node, uint32_t dev) = 0;
+  virtual void SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev) = 0;
   /**
    * \copydoc MpiInterface::GetCommunicator
    */
@@ -104,6 +107,6 @@ public:
 private:
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* NS3_PARALLEL_COMMUNICATION_INTERFACE_H */

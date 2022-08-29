@@ -21,13 +21,13 @@
 #ifndef HE_RU_H
 #define HE_RU_H
 
-#include <map>
-#include <vector>
 #include <cstdint>
+#include <map>
 #include <ostream>
+#include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * This class stores the subcarrier groups of all the available HE RUs.
@@ -54,7 +54,6 @@ public:
 
   /// a vector of subcarrier ranges defining a subcarrier group
   typedef std::vector<SubcarrierRange> SubcarrierGroup;
-
 
   /**
    * RU Specification. Stores the information carried by the RU Allocation subfield
@@ -134,16 +133,15 @@ public:
     bool operator!= (const RuSpec& other) const;
 
   private:
-    RuType m_ruType;         //!< RU type
-    std::size_t m_index;     /**< RU index (starting at 1) as defined by Tables 27-7
-                                  to 27-9 of 802.11ax D8.0 */
-    bool m_primary80MHz;     //!< true if the RU is allocated in the primary 80MHz channel
-    std::size_t m_phyIndex;  /**< the RU PHY index, which is used to indicate whether an
-                                  RU is located in the lower half or the higher half of
-                                  a 160MHz channel. For channel widths less than 160MHz,
-                                  the RU PHY index equals the RU index */
+    RuType m_ruType;  //!< RU type
+    std::size_t m_index; /**< RU index (starting at 1) as defined by Tables 27-7
+                              to 27-9 of 802.11ax D8.0 */
+    bool m_primary80MHz;  //!< true if the RU is allocated in the primary 80MHz channel
+    std::size_t m_phyIndex; /**< the RU PHY index, which is used to indicate whether an
+                                 RU is located in the lower half or the higher half of
+                                 a 160MHz channel. For channel widths less than 160MHz,
+                                 the RU PHY index equals the RU index */
   };
-
 
   /**
    * Get the number of distinct RUs of the given type (number of tones)
@@ -201,7 +199,7 @@ public:
    * \param v the given set of RUs
    * \return true if the given RU overlaps with the given set of RUs.
    */
-  static bool DoesOverlap (uint16_t bw, RuSpec ru, const std::vector<RuSpec> &v);
+  static bool DoesOverlap (uint16_t bw, RuSpec ru, const std::vector<RuSpec>& v);
 
   /**
    * Check whether the given RU overlaps with the given tone ranges.
@@ -213,7 +211,7 @@ public:
    * \param toneRanges the given set of tone ranges
    * \return true if the given RU overlaps with the given set of tone ranges.
    */
-  static bool DoesOverlap (uint16_t bw, RuSpec ru, const SubcarrierGroup &toneRanges);
+  static bool DoesOverlap (uint16_t bw, RuSpec ru, const SubcarrierGroup& toneRanges);
 
   /**
    * Find the RU allocation of the given RU type overlapping the given
@@ -256,17 +254,18 @@ public:
    *                                allocated if the returned RU size is greater than 26 tones
    * \return the RU type
    */
-  static RuType GetEqualSizedRusForStations (uint16_t bandwidth, std::size_t& nStations,
+  static RuType GetEqualSizedRusForStations (uint16_t bandwidth,
+                                             std::size_t& nStations,
                                              std::size_t& nCentral26TonesRus);
 
   /// (bandwidth, number of tones) pair
   typedef std::pair<uint8_t, RuType> BwTonesPair;
 
   /// map (bandwidth, number of tones) pairs to the group of subcarrier ranges
-  typedef std::map<BwTonesPair, std::vector<SubcarrierGroup> > SubcarrierGroups;
+  typedef std::map<BwTonesPair, std::vector<SubcarrierGroup>> SubcarrierGroups;
 
   /// Subcarrier groups for all RUs (with indices being applicable to primary 80 MHz channel)
-  static const SubcarrierGroups  m_heRuSubcarrierGroups;
+  static const SubcarrierGroups m_heRuSubcarrierGroups;
 };
 
 /**
@@ -276,7 +275,7 @@ public:
  * \param ruType the RU type
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const HeRu::RuType &ruType);
+std::ostream& operator<< (std::ostream& os, const HeRu::RuType& ruType);
 
 /**
  * \brief Stream insertion operator.
@@ -285,8 +284,8 @@ std::ostream& operator<< (std::ostream& os, const HeRu::RuType &ruType);
  * \param ru the RU
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const HeRu::RuSpec &ru);
+std::ostream& operator<< (std::ostream& os, const HeRu::RuSpec& ru);
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* HE_RU_H */

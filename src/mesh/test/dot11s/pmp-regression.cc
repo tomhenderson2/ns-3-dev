@@ -17,32 +17,35 @@
  *
  * Authors: Pavel Boyko <boyko@iitp.ru>
  */
-#include "ns3/mesh-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/rng-seed-manager.h"
-#include "ns3/mobility-helper.h"
+#include "pmp-regression.h"
+
 #include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
 #include "ns3/internet-stack-helper.h"
+#include "ns3/mesh-helper.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
 #include "ns3/pcap-file.h"
 #include "ns3/pcap-test.h"
-#include <sstream>
+#include "ns3/random-variable-stream.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-helper.h"
 
-#include "pmp-regression.h"
+#include <sstream>
 
 using namespace ns3;
 
 /// Unique PCAP file name prefix
-const char * const PREFIX = "pmp-regression-test";
+const char* const PREFIX = "pmp-regression-test";
 
-PeerManagementProtocolRegressionTest::PeerManagementProtocolRegressionTest () : TestCase ("PMP regression test"),
-                                                                                m_nodes (0),
-                                                                                m_time (Seconds (1))
-{}
+PeerManagementProtocolRegressionTest::PeerManagementProtocolRegressionTest ()
+    : TestCase ("PMP regression test"),
+      m_nodes (0),
+      m_time (Seconds (1))
+{
+}
 
 PeerManagementProtocolRegressionTest::~PeerManagementProtocolRegressionTest ()
 {
@@ -73,12 +76,18 @@ PeerManagementProtocolRegressionTest::CreateNodes ()
   m_nodes->Create (2);
   MobilityHelper mobility;
   mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (1 /*meter*/),
-                                 "DeltaY", DoubleValue (0),
-                                 "GridWidth", UintegerValue (2),
-                                 "LayoutType", StringValue ("RowFirst"));
+                                 "MinX",
+                                 DoubleValue (0.0),
+                                 "MinY",
+                                 DoubleValue (0.0),
+                                 "DeltaX",
+                                 DoubleValue (1 /*meter*/),
+                                 "DeltaY",
+                                 DoubleValue (0),
+                                 "GridWidth",
+                                 UintegerValue (2),
+                                 "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (*m_nodes);
 }
@@ -115,4 +124,3 @@ PeerManagementProtocolRegressionTest::CheckResults ()
       NS_PCAP_TEST_EXPECT_EQ (PREFIX << "-" << i << "-1.pcap");
     }
 }
-

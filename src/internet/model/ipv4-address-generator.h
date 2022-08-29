@@ -21,7 +21,8 @@
 
 #include "ns3/ipv4-address.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup address
@@ -49,8 +50,7 @@ public:
    * \param mask The network mask of the base Ipv4Address
    * \param addr The base address used for initialization
    */
-  static void Init (const Ipv4Address net, const Ipv4Mask mask,
-                    const Ipv4Address addr = "0.0.0.1");
+  static void Init (const Ipv4Address net, const Ipv4Mask mask, const Ipv4Address addr = "0.0.0.1");
 
   /**
    * \brief Get the next network according to the given Ipv4Mask
@@ -147,6 +147,6 @@ public:
   static void TestMode (void);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPV4_ADDRESS_GENERATOR_H */

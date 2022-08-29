@@ -20,12 +20,14 @@
 
 #include "dsss-parameter-set.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 DsssParameterSet::DsssParameterSet ()
-  : m_currentChannel (0),
-    m_dsssSupported (0)
-{}
+    : m_currentChannel (0),
+      m_dsssSupported (0)
+{
+}
 
 WifiInformationElementId
 DsssParameterSet::ElementId () const
@@ -89,4 +91,4 @@ DsssParameterSet::DeserializeInformationField (Buffer::Iterator start, uint8_t l
   return length;
 }
 
-} //namespace ns3
+}  // namespace ns3

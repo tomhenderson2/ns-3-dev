@@ -21,20 +21,22 @@
  *  Margherita Filippetti <morag87@gmail.com>
  */
 #include "lr-wpan-net-device.h"
-#include "lr-wpan-phy.h"
+
 #include "lr-wpan-csmaca.h"
 #include "lr-wpan-error-model.h"
+#include "lr-wpan-phy.h"
+
 #include <ns3/abort.h>
-#include <ns3/node.h>
-#include <ns3/log.h>
-#include <ns3/spectrum-channel.h>
-#include <ns3/pointer.h>
 #include <ns3/boolean.h>
+#include <ns3/log.h>
 #include <ns3/mobility-model.h>
+#include <ns3/node.h>
 #include <ns3/packet.h>
+#include <ns3/pointer.h>
+#include <ns3/spectrum-channel.h>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LrWpanNetDevice");
 
@@ -43,39 +45,45 @@ NS_OBJECT_ENSURE_REGISTERED (LrWpanNetDevice);
 TypeId
 LrWpanNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LrWpanNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("LrWpan")
-    .AddConstructor<LrWpanNetDevice> ()
-    .AddAttribute ("Channel", "The channel attached to this device",
-                   PointerValue (),
-                   MakePointerAccessor (&LrWpanNetDevice::DoGetChannel),
-                   MakePointerChecker<SpectrumChannel> ())
-    .AddAttribute ("Phy", "The PHY layer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&LrWpanNetDevice::GetPhy,
-                                        &LrWpanNetDevice::SetPhy),
-                   MakePointerChecker<LrWpanPhy> ())
-    .AddAttribute ("Mac", "The MAC layer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&LrWpanNetDevice::GetMac,
-                                        &LrWpanNetDevice::SetMac),
-                   MakePointerChecker<LrWpanMac> ())
-    .AddAttribute ("UseAcks", "Request acknowledgments for data frames.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&LrWpanNetDevice::m_useAcks),
-                   MakeBooleanChecker ())
-    .AddAttribute ("PseudoMacAddressMode", "Build the pseudo-MAC Address according to RFC 4944 or RFC 6282 (default: RFC 6282).",
-                   EnumValue (LrWpanNetDevice::RFC6282),
-                   MakeEnumAccessor (&LrWpanNetDevice::m_pseudoMacMode),
-                   MakeEnumChecker (LrWpanNetDevice::RFC6282, "RFC 6282 (don't use PanId)",
-                                    LrWpanNetDevice::RFC4944, "RFC 4944 (use PanId)"))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LrWpanNetDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("LrWpan")
+            .AddConstructor<LrWpanNetDevice> ()
+            .AddAttribute ("Channel",
+                           "The channel attached to this device",
+                           PointerValue (),
+                           MakePointerAccessor (&LrWpanNetDevice::DoGetChannel),
+                           MakePointerChecker<SpectrumChannel> ())
+            .AddAttribute ("Phy",
+                           "The PHY layer attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&LrWpanNetDevice::GetPhy, &LrWpanNetDevice::SetPhy),
+                           MakePointerChecker<LrWpanPhy> ())
+            .AddAttribute ("Mac",
+                           "The MAC layer attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&LrWpanNetDevice::GetMac, &LrWpanNetDevice::SetMac),
+                           MakePointerChecker<LrWpanMac> ())
+            .AddAttribute ("UseAcks",
+                           "Request acknowledgments for data frames.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&LrWpanNetDevice::m_useAcks),
+                           MakeBooleanChecker ())
+            .AddAttribute ("PseudoMacAddressMode",
+                           "Build the pseudo-MAC Address according to RFC 4944 or RFC 6282 "
+                           "(default: RFC 6282).",
+                           EnumValue (LrWpanNetDevice::RFC6282),
+                           MakeEnumAccessor (&LrWpanNetDevice::m_pseudoMacMode),
+                           MakeEnumChecker (LrWpanNetDevice::RFC6282,
+                                            "RFC 6282 (don't use PanId)",
+                                            LrWpanNetDevice::RFC4944,
+                                            "RFC 4944 (use PanId)"));
   return tid;
 }
 
 LrWpanNetDevice::LrWpanNetDevice ()
-  : m_configComplete (false)
+    : m_configComplete (false)
 {
   NS_LOG_FUNCTION (this);
   m_mac = CreateObject<LrWpanMac> ();
@@ -88,7 +96,6 @@ LrWpanNetDevice::~LrWpanNetDevice ()
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 void
 LrWpanNetDevice::DoDispose (void)
@@ -103,7 +110,6 @@ LrWpanNetDevice::DoDispose (void)
   m_node = 0;
   // chain up.
   NetDevice::DoDispose ();
-
 }
 
 void
@@ -115,16 +121,11 @@ LrWpanNetDevice::DoInitialize (void)
   NetDevice::DoInitialize ();
 }
 
-
 void
 LrWpanNetDevice::CompleteConfig (void)
 {
   NS_LOG_FUNCTION (this);
-  if (!m_mac
-      || !m_phy
-      || !m_csmaca
-      || !m_node
-      || m_configComplete)
+  if (!m_mac || !m_phy || !m_csmaca || !m_node || m_configComplete)
     {
       return;
     }
@@ -136,7 +137,8 @@ LrWpanNetDevice::CompleteConfig (void)
   Ptr<MobilityModel> mobility = m_node->GetObject<MobilityModel> ();
   if (!mobility)
     {
-      NS_LOG_WARN ("LrWpanNetDevice: no Mobility found on the node, probably it's not a good idea.");
+      NS_LOG_WARN (
+          "LrWpanNetDevice: no Mobility found on the node, probably it's not a good idea.");
     }
   m_phy->SetMobility (mobility);
   Ptr<LrWpanErrorModel> model = CreateObject<LrWpanErrorModel> ();
@@ -146,9 +148,12 @@ LrWpanNetDevice::CompleteConfig (void)
   m_phy->SetPdDataIndicationCallback (MakeCallback (&LrWpanMac::PdDataIndication, m_mac));
   m_phy->SetPdDataConfirmCallback (MakeCallback (&LrWpanMac::PdDataConfirm, m_mac));
   m_phy->SetPlmeEdConfirmCallback (MakeCallback (&LrWpanMac::PlmeEdConfirm, m_mac));
-  m_phy->SetPlmeGetAttributeConfirmCallback (MakeCallback (&LrWpanMac::PlmeGetAttributeConfirm, m_mac));
-  m_phy->SetPlmeSetTRXStateConfirmCallback (MakeCallback (&LrWpanMac::PlmeSetTRXStateConfirm, m_mac));
-  m_phy->SetPlmeSetAttributeConfirmCallback (MakeCallback (&LrWpanMac::PlmeSetAttributeConfirm, m_mac));
+  m_phy->SetPlmeGetAttributeConfirmCallback (
+      MakeCallback (&LrWpanMac::PlmeGetAttributeConfirm, m_mac));
+  m_phy->SetPlmeSetTRXStateConfirmCallback (
+      MakeCallback (&LrWpanMac::PlmeSetTRXStateConfirm, m_mac));
+  m_phy->SetPlmeSetAttributeConfirmCallback (
+      MakeCallback (&LrWpanMac::PlmeSetAttributeConfirm, m_mac));
 
   m_csmaca->SetLrWpanMacStateCallback (MakeCallback (&LrWpanMac::SetLrWpanMacState, m_mac));
   m_phy->SetPlmeCcaConfirmCallback (MakeCallback (&LrWpanCsmaCa::PlmeCcaConfirm, m_csmaca));
@@ -208,6 +213,7 @@ LrWpanNetDevice::GetCsmaCa (void) const
   NS_LOG_FUNCTION (this);
   return m_csmaca;
 }
+
 void
 LrWpanNetDevice::SetIfIndex (const uint32_t index)
 {
@@ -290,7 +296,8 @@ LrWpanNetDevice::GetAddress (void) const
       return m_mac->GetExtendedAddress ();
     }
 
-  Mac48Address pseudoAddress = BuildPseudoMacAddress (m_mac->GetPanId (), m_mac->GetShortAddress ());
+  Mac48Address pseudoAddress
+      = BuildPseudoMacAddress (m_mac->GetPanId (), m_mac->GetShortAddress ());
 
   return pseudoAddress;
 }
@@ -339,7 +346,8 @@ LrWpanNetDevice::GetBroadcast (void) const
 {
   NS_LOG_FUNCTION (this);
 
-  Mac48Address pseudoAddress = BuildPseudoMacAddress (m_mac->GetPanId (), Mac16Address::GetBroadcast ());
+  Mac48Address pseudoAddress
+      = BuildPseudoMacAddress (m_mac->GetPanId (), Mac16Address::GetBroadcast ());
 
   return pseudoAddress;
 }
@@ -363,7 +371,8 @@ LrWpanNetDevice::GetMulticast (Ipv6Address addr) const
 {
   NS_LOG_FUNCTION (this << addr);
 
-  Mac48Address pseudoAddress = BuildPseudoMacAddress (m_mac->GetPanId (), Mac16Address::GetMulticast (addr));
+  Mac48Address pseudoAddress
+      = BuildPseudoMacAddress (m_mac->GetPanId (), Mac16Address::GetMulticast (addr));
 
   return pseudoAddress;
 }
@@ -427,10 +436,14 @@ LrWpanNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protoco
 }
 
 bool
-LrWpanNetDevice::SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+LrWpanNetDevice::SendFrom (Ptr<Packet> packet,
+                           const Address& source,
+                           const Address& dest,
+                           uint16_t protocolNumber)
 {
   NS_ABORT_MSG ("Unsupported");
-  // TODO: To support SendFrom, the MACs McpsDataRequest has to use the provided source address, instead of to local one.
+  // TODO: To support SendFrom, the MACs McpsDataRequest has to use the provided source address,
+  // instead of to local one.
   return false;
 }
 
@@ -538,4 +551,4 @@ LrWpanNetDevice::AssignStreams (int64_t stream)
   return (streamIndex - stream);
 }
 
-} // namespace ns3
+}  // namespace ns3

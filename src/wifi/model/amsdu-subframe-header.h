@@ -24,7 +24,8 @@
 #include "ns3/header.h"
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -43,7 +44,7 @@ public:
   static TypeId GetTypeId (void);
 
   TypeId GetInstanceTypeId (void) const override;
-  void Print (std::ostream &os) const override;
+  void Print (std::ostream& os) const override;
   uint32_t GetSerializedSize (void) const override;
   void Serialize (Buffer::Iterator start) const override;
   uint32_t Deserialize (Buffer::Iterator start) override;
@@ -80,11 +81,11 @@ public:
   uint16_t GetLength (void) const;
 
 private:
-  Mac48Address m_da; ///< destination address
-  Mac48Address m_sa; ///< source address
-  uint16_t m_length; ///< length in bytes
+  Mac48Address m_da;  ///< destination address
+  Mac48Address m_sa;  ///< source address
+  uint16_t m_length;  ///< length in bytes
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* AMSDU_SUBFRAME_HEADER_H */

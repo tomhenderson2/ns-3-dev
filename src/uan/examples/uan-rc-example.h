@@ -42,23 +42,23 @@ using namespace ns3;
 class Experiment
 {
 public:
-  uint32_t m_simMin;     //!< Minimum parameter to test.
-  uint32_t m_simMax;     //!< Maximum parameter to test.
-  uint32_t m_simStep;    //!< Amount to increment param per trial
-  uint32_t m_numRates;   //!< Number of divided rates ( (NumberRates+1)%TotalRate should be 0).
+  uint32_t m_simMin;  //!< Minimum parameter to test.
+  uint32_t m_simMax;  //!< Maximum parameter to test.
+  uint32_t m_simStep;  //!< Amount to increment param per trial
+  uint32_t m_numRates;  //!< Number of divided rates ( (NumberRates+1)%TotalRate should be 0).
   uint32_t m_totalRate;  //!< Total channel capacity.
-  uint32_t m_maxRange;   //!< Maximum range between gateway and acoustic node.
-  uint32_t m_numNodes;   //!< Number of nodes (invalid for m_doNode true).
-  uint32_t m_pktSize;    //!< Packet size in bytes.
-  bool m_doNode;         //!< 1 for do max nodes simulation (invalidates AMin and AMax values).
-  Time m_sifs;           //!< SIFS time duration.
-  Time m_simTime;        //!< Simulation time per trial
+  uint32_t m_maxRange;  //!< Maximum range between gateway and acoustic node.
+  uint32_t m_numNodes;  //!< Number of nodes (invalid for m_doNode true).
+  uint32_t m_pktSize;  //!< Packet size in bytes.
+  bool m_doNode;  //!< 1 for do max nodes simulation (invalidates AMin and AMax values).
+  Time m_sifs;  //!< SIFS time duration.
+  Time m_simTime;  //!< Simulation time per trial
 
-  std::string m_gnuplotfile;    //!< Filename for GnuPlot.
+  std::string m_gnuplotfile;  //!< Filename for GnuPlot.
 
-  uint32_t m_bytesTotal; //!< Total number of bytes received in a simulation run.
+  uint32_t m_bytesTotal;  //!< Total number of bytes received in a simulation run.
 
-  UanModesList m_dataModes;     //!< List of UanTxModes used for data channels.
+  UanModesList m_dataModes;  //!< List of UanTxModes used for data channels.
   UanModesList m_controlModes;  //!< List of UanTxModes used for control channels.
 
   /**
@@ -73,7 +73,8 @@ public:
    * The mode physical rate is set equal to m_totalRate.
    * The data rate and bandwidth are set to
    *
-   * \f[{\rm{rate, bandwidth}} = {\rm{kass}}\frac{{{\rm{m\_totalRate}}}}{{{\rm{m\_numRates}} + 1}}\f]
+   * \f[{\rm{rate, bandwidth}} = {\rm{kass}}\frac{{{\rm{m\_totalRate}}}}{{{\rm{m\_numRates}} +
+   * 1}}\f]
    *
    * The center frequency is set to
    *
@@ -87,10 +88,7 @@ public:
    * \param name Mode name.
    * \return The new mode.
    */
-  UanTxMode CreateMode (uint32_t kass,
-                        uint32_t fc,
-                        bool upperblock,
-                        std::string name);
+  UanTxMode CreateMode (uint32_t kass, uint32_t fc, bool upperblock, std::string name);
   /**
    * Create m_numRates matching control and data modes.
    *
@@ -111,7 +109,6 @@ public:
 
   /** Default constructor. */
   Experiment ();
-
 };
 
 #endif /* UAN_RC_EXAMPLE_H */

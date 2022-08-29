@@ -25,7 +25,8 @@
 #include "ns3/data-collection-object.h"
 #include "ns3/nstime.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup probes
@@ -77,9 +78,8 @@ protected:
 
   /// Time when logging stops.
   Time m_stop;
-
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // PROBE_H
+#endif  // PROBE_H

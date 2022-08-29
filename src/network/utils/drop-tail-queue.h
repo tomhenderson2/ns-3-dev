@@ -21,7 +21,8 @@
 
 #include "ns3/queue.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup queue
@@ -58,9 +59,8 @@ private:
   using Queue<Item>::DoRemove;
   using Queue<Item>::DoPeek;
 
-  NS_LOG_TEMPLATE_DECLARE;     //!< redefinition of the log component
+  NS_LOG_TEMPLATE_DECLARE;  //!< redefinition of the log component
 };
-
 
 /**
  * Implementation of the templates declared above.
@@ -70,24 +70,23 @@ template <typename Item>
 TypeId
 DropTailQueue<Item>::GetTypeId (void)
 {
-  static TypeId tid = TypeId (GetTemplateClassName<DropTailQueue<Item> > ())
-    .SetParent<Queue<Item> > ()
-    .SetGroupName ("Network")
-    .template AddConstructor<DropTailQueue<Item> > ()
-    .AddAttribute ("MaxSize",
-                   "The max queue size",
-                   QueueSizeValue (QueueSize ("100p")),
-                   MakeQueueSizeAccessor (&QueueBase::SetMaxSize,
-                                          &QueueBase::GetMaxSize),
-                   MakeQueueSizeChecker ())
-  ;
+  static TypeId tid
+      = TypeId (GetTemplateClassName<DropTailQueue<Item>> ())
+            .SetParent<Queue<Item>> ()
+            .SetGroupName ("Network")
+            .template AddConstructor<DropTailQueue<Item>> ()
+            .AddAttribute ("MaxSize",
+                           "The max queue size",
+                           QueueSizeValue (QueueSize ("100p")),
+                           MakeQueueSizeAccessor (&QueueBase::SetMaxSize, &QueueBase::GetMaxSize),
+                           MakeQueueSizeChecker ());
   return tid;
 }
 
 template <typename Item>
-DropTailQueue<Item>::DropTailQueue () :
-  Queue<Item> (),
-  NS_LOG_TEMPLATE_DEFINE ("DropTailQueue")
+DropTailQueue<Item>::DropTailQueue ()
+    : Queue<Item> (),
+      NS_LOG_TEMPLATE_DEFINE ("DropTailQueue")
 {
   NS_LOG_FUNCTION (this);
 }
@@ -152,6 +151,6 @@ DropTailQueue<Item>::Peek (void) const
 extern template class DropTailQueue<Packet>;
 extern template class DropTailQueue<QueueDiscItem>;
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* DROPTAIL_H */

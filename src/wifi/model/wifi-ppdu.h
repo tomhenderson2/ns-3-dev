@@ -22,7 +22,9 @@
 #define WIFI_PPDU_H
 
 #include "wifi-tx-vector.h"
+
 #include "ns3/nstime.h"
+
 #include <list>
 #include <unordered_map>
 
@@ -33,14 +35,15 @@
  * and ns3::WifiConstPsduMap.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiPsdu;
 
 /**
  * Map of const PSDUs indexed by STA-ID
  */
-typedef std::unordered_map <uint16_t /* STA-ID */, Ptr<const WifiPsdu> /* PSDU */> WifiConstPsduMap;
+typedef std::unordered_map<uint16_t /* STA-ID */, Ptr<const WifiPsdu> /* PSDU */> WifiConstPsduMap;
 
 /**
  * \ingroup wifi
@@ -59,7 +62,10 @@ public:
    * \param txCenterFreq the center frequency (MHz) that was used for this PPDU
    * \param uid the unique ID of this PPDU
    */
-  WifiPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t txCenterFreq, uint64_t uid = UINT64_MAX);
+  WifiPpdu (Ptr<const WifiPsdu> psdu,
+            const WifiTxVector& txVector,
+            uint16_t txCenterFreq,
+            uint64_t uid = UINT64_MAX);
   /**
    * Create a PPDU storing a map of PSDUs.
    *
@@ -68,7 +74,10 @@ public:
    * \param txCenterFreq the center frequency (MHz) that was used for this PPDU
    * \param uid the unique ID of this PPDU
    */
-  WifiPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, uint16_t txCenterFreq, uint64_t uid);
+  WifiPpdu (const WifiConstPsduMap& psdus,
+            const WifiTxVector& txVector,
+            uint16_t txCenterFreq,
+            uint64_t uid);
   /**
    * Destructor for WifiPpdu.
    */
@@ -155,7 +164,7 @@ public:
    * \brief Print the PPDU contents.
    * \param os output stream in which the data should be printed.
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   /**
    * \brief Copy this instance.
    * \return a Ptr to a copy of this instance.
@@ -182,11 +191,11 @@ protected:
    */
   virtual std::string PrintPayload (void) const;
 
-  WifiPreamble m_preamble;          //!< the PHY preamble
-  WifiModulationClass m_modulation; //!< the modulation used for the transmission of this PPDU
-  WifiConstPsduMap m_psdus;         //!< the PSDUs contained in this PPDU
-  uint16_t m_txCenterFreq;          //!< the center frequency (MHz) used for the transmission of this PPDU
-  uint64_t m_uid;                   //!< the unique ID of this PPDU
+  WifiPreamble m_preamble;  //!< the PHY preamble
+  WifiModulationClass m_modulation;  //!< the modulation used for the transmission of this PPDU
+  WifiConstPsduMap m_psdus;  //!< the PSDUs contained in this PPDU
+  uint16_t m_txCenterFreq;  //!< the center frequency (MHz) used for the transmission of this PPDU
+  uint64_t m_uid;  //!< the unique ID of this PPDU
 
 private:
   /**
@@ -196,10 +205,12 @@ private:
    */
   virtual WifiTxVector DoGetTxVector (void) const;
 
-  bool m_truncatedTx;     //!< flag indicating whether the frame's transmission was aborted due to transmitter switch off
-  uint8_t m_txPowerLevel; //!< the transmission power level (used only for TX and initializing the returned WifiTxVector)
-  uint8_t m_txAntennas;   //!< the number of antennas used to transmit this PPDU
-}; //class WifiPpdu
+  bool m_truncatedTx;  //!< flag indicating whether the frame's transmission was aborted due to
+                       //!< transmitter switch off
+  uint8_t m_txPowerLevel;  //!< the transmission power level (used only for TX and initializing the
+                           //!< returned WifiTxVector)
+  uint8_t m_txAntennas;  //!< the number of antennas used to transmit this PPDU
+};  // class WifiPpdu
 
 /**
  * \brief Stream insertion operator.
@@ -208,7 +219,7 @@ private:
  * \param ppdu the const pointer to the PPDU
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const Ptr<const WifiPpdu> &ppdu);
+std::ostream& operator<< (std::ostream& os, const Ptr<const WifiPpdu>& ppdu);
 
 /**
  * \brief Stream insertion operator.
@@ -217,8 +228,8 @@ std::ostream& operator<< (std::ostream& os, const Ptr<const WifiPpdu> &ppdu);
  * \param psdus the PSDUs
  * \returns a reference to the stream
  */
-std::ostream & operator << (std::ostream &os, const WifiConstPsduMap &psdus);
+std::ostream& operator<< (std::ostream& os, const WifiConstPsduMap& psdus);
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* WIFI_PPDU_H */

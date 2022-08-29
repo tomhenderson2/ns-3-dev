@@ -19,35 +19,37 @@
  *
  */
 #include "wimax-mac-to-mac-header.h"
+
 #include "ns3/address-utils.h"
-#include "ns3/uinteger.h"
 #include "ns3/log.h"
-namespace ns3 {
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (WimaxMacToMacHeader);
 
 WimaxMacToMacHeader::WimaxMacToMacHeader (void)
-  : m_len (0)
-{}
+    : m_len (0)
+{
+}
 
 WimaxMacToMacHeader::WimaxMacToMacHeader (uint32_t len)
-  : m_len (len)
-{}
+    : m_len (len)
+{
+}
 
 WimaxMacToMacHeader::~WimaxMacToMacHeader (void)
-{}
-
-
+{
+}
 
 TypeId
 WimaxMacToMacHeader::GetTypeId (void)
 {
-  static TypeId tid =
-    TypeId ("ns3::WimaxMacToMacHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wimax")
-    .AddConstructor<WimaxMacToMacHeader> ()
-  ;
+  static TypeId tid = TypeId ("ns3::WimaxMacToMacHeader")
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<WimaxMacToMacHeader> ();
   return tid;
 }
 
@@ -87,7 +89,7 @@ WimaxMacToMacHeader::GetSerializedSize (void) const
     {
       return 20 + sizeOfLen - 1;
     }
-  //return 19+sizeOfLen;
+  // return 19+sizeOfLen;
 }
 
 void
@@ -109,15 +111,14 @@ WimaxMacToMacHeader::Serialize (Buffer::Iterator i) const
 
   uint8_t zero = 0;
 
-
   for (int j = 0; j < 12; j++)
     {
       i.WriteU8 (zero);
     }
-  i.WriteU16 (0xf008); // eth length/type
-  i.WriteU16 (0x0100); // sequence number
-  i.WriteU16 (0x0100); // number of tlvs
-  i.WriteU8 (0x09); // type of first tlv
+  i.WriteU16 (0xf008);  // eth length/type
+  i.WriteU16 (0x0100);  // sequence number
+  i.WriteU16 (0x0100);  // number of tlvs
+  i.WriteU8 (0x09);  // type of first tlv
   uint8_t lenSize = GetSizeOfLen ();
   if (lenSize == 1)
     {
@@ -141,6 +142,7 @@ WimaxMacToMacHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-WimaxMacToMacHeader::Print (std::ostream &os) const
-{}
+WimaxMacToMacHeader::Print (std::ostream& os) const
+{
 }
+}  // namespace ns3

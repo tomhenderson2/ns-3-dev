@@ -18,36 +18,41 @@
  * Authors: Kirill Andreev <andreev@iitp.ru>
  */
 
-#include "ns3/mesh-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/rng-seed-manager.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/abort.h"
-#include "ns3/mobility-model.h"
-#include "ns3/pcap-test.h"
-#include <sstream>
-
 #include "hwmp-reactive-regression.h"
 
-/// Unique PCAP file name prefix
-const char * const PREFIX = "hwmp-reactive-regression-test";
+#include "ns3/abort.h"
+#include "ns3/double.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/mesh-helper.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/mobility-model.h"
+#include "ns3/pcap-test.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-helper.h"
 
-HwmpReactiveRegressionTest::HwmpReactiveRegressionTest () : TestCase ("HWMP on-demand regression test"),
-                                                            m_nodes (0),
-                                                            m_time (Seconds (10)),
-                                                            m_sentPktsCounter (0)
-{}
+#include <sstream>
+
+/// Unique PCAP file name prefix
+const char* const PREFIX = "hwmp-reactive-regression-test";
+
+HwmpReactiveRegressionTest::HwmpReactiveRegressionTest ()
+    : TestCase ("HWMP on-demand regression test"),
+      m_nodes (0),
+      m_time (Seconds (10)),
+      m_sentPktsCounter (0)
+{
+}
+
 HwmpReactiveRegressionTest::~HwmpReactiveRegressionTest ()
 {
   delete m_nodes;
 }
+
 void
 HwmpReactiveRegressionTest::DoRun ()
 {
@@ -64,40 +69,50 @@ HwmpReactiveRegressionTest::DoRun ()
   CheckResults ();
   delete m_nodes, m_nodes = 0;
 }
+
 void
 HwmpReactiveRegressionTest::CreateNodes ()
 {
   m_nodes = new NodeContainer;
   m_nodes->Create (6);
   MobilityHelper mobility;
-  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator>();
-  positionAlloc->Add (Vector (  0,   0, 0));
-  positionAlloc->Add (Vector (  0, 120, 0));
-  positionAlloc->Add (Vector (  0, 240, 0));
-  positionAlloc->Add (Vector (  0, 360, 0));
-  positionAlloc->Add (Vector (  0, 480, 0));
-  positionAlloc->Add (Vector (  0, 600, 0));
+  Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
+  positionAlloc->Add (Vector (0, 0, 0));
+  positionAlloc->Add (Vector (0, 120, 0));
+  positionAlloc->Add (Vector (0, 240, 0));
+  positionAlloc->Add (Vector (0, 360, 0));
+  positionAlloc->Add (Vector (0, 480, 0));
+  positionAlloc->Add (Vector (0, 600, 0));
   mobility.SetPositionAllocator (positionAlloc);
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (*m_nodes);
   Simulator::Schedule (Seconds (5.0), &HwmpReactiveRegressionTest::ResetPosition, this);
 }
+
 void
 HwmpReactiveRegressionTest::InstallApplications ()
 {
   // client socket
-  m_clientSocket = Socket::CreateSocket (m_nodes->Get (5), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_clientSocket
+      = Socket::CreateSocket (m_nodes->Get (5), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_clientSocket->Bind ();
   m_clientSocket->Connect (InetSocketAddress (m_interfaces.GetAddress (0), 9));
-  m_clientSocket->SetRecvCallback (MakeCallback (&HwmpReactiveRegressionTest::HandleReadClient, this));
-  Simulator::ScheduleWithContext (m_clientSocket->GetNode ()->GetId (), Seconds (2.0),
-                                  &HwmpReactiveRegressionTest::SendData, this, m_clientSocket);
+  m_clientSocket->SetRecvCallback (
+      MakeCallback (&HwmpReactiveRegressionTest::HandleReadClient, this));
+  Simulator::ScheduleWithContext (m_clientSocket->GetNode ()->GetId (),
+                                  Seconds (2.0),
+                                  &HwmpReactiveRegressionTest::SendData,
+                                  this,
+                                  m_clientSocket);
 
   // server socket
-  m_serverSocket = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  m_serverSocket
+      = Socket::CreateSocket (m_nodes->Get (0), TypeId::LookupByName ("ns3::UdpSocketFactory"));
   m_serverSocket->Bind (InetSocketAddress (Ipv4Address::GetAny (), 9));
-  m_serverSocket->SetRecvCallback (MakeCallback (&HwmpReactiveRegressionTest::HandleReadServer, this));
+  m_serverSocket->SetRecvCallback (
+      MakeCallback (&HwmpReactiveRegressionTest::HandleReadServer, this));
 }
+
 void
 HwmpReactiveRegressionTest::CreateDevices ()
 {
@@ -163,8 +178,11 @@ HwmpReactiveRegressionTest::SendData (Ptr<Socket> socket)
     {
       socket->Send (Create<Packet> (20));
       m_sentPktsCounter++;
-      Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0.5),
-                                      &HwmpReactiveRegressionTest::SendData, this, socket);
+      Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                      Seconds (0.5),
+                                      &HwmpReactiveRegressionTest::SendData,
+                                      this,
+                                      socket);
     }
 }
 
@@ -188,5 +206,6 @@ HwmpReactiveRegressionTest::HandleReadClient (Ptr<Socket> socket)
   Ptr<Packet> packet;
   Address from;
   while ((packet = socket->RecvFrom (from)))
-    {}
+    {
+    }
 }

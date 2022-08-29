@@ -19,19 +19,18 @@
  *          Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/test.h"
+#include "ns3/epc-tft-classifier.h"
+#include "ns3/ipv4-header.h"
+#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv6-header.h"
+#include "ns3/ipv6-l3-protocol.h"
 #include "ns3/log.h"
 #include "ns3/packet.h"
-#include "ns3/ipv4-header.h"
-#include "ns3/ipv6-header.h"
-#include "ns3/udp-header.h"
 #include "ns3/tcp-header.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/ipv6-l3-protocol.h"
-#include "ns3/udp-l4-protocol.h"
 #include "ns3/tcp-l4-protocol.h"
-
-#include "ns3/epc-tft-classifier.h"
+#include "ns3/test.h"
+#include "ns3/udp-header.h"
+#include "ns3/udp-l4-protocol.h"
 
 #include <iomanip>
 
@@ -62,7 +61,8 @@ public:
    * \param dp the destination port
    * \param tos the TOS
    * \param tftId the TFT ID
-   * \param useIpv6 use IPv6 or IPv4 addresses. If set, addresses will be used as IPv4 mapped addresses
+   * \param useIpv6 use IPv6 or IPv4 addresses. If set, addresses will be used as IPv4 mapped
+   * addresses
    */
   EpcTftClassifierTestCase (Ptr<EpcTftClassifier> c,
                             EpcTft::Direction d,
@@ -77,15 +77,14 @@ public:
   virtual ~EpcTftClassifierTestCase ();
 
 private:
-
-  Ptr<EpcTftClassifier> m_c; ///< the EPC TFT classifier
-  EpcTft::Direction m_d; ///< the EPC TFT direction
-  uint8_t m_tftId; ///< the TFT ID
-  bool m_useIpv6; ///< use IPv4 or IPv6 header/addresses
-  Ipv4Header m_ipHeader; ///< the IPv4 header
-  Ipv6Header m_ipv6Header; ///< the IPv6 header
-  UdpHeader m_udpHeader; ///< the UDP header
-  TcpHeader m_tcpHeader; ///< the TCP header
+  Ptr<EpcTftClassifier> m_c;  ///< the EPC TFT classifier
+  EpcTft::Direction m_d;  ///< the EPC TFT direction
+  uint8_t m_tftId;  ///< the TFT ID
+  bool m_useIpv6;  ///< use IPv4 or IPv6 header/addresses
+  Ipv4Header m_ipHeader;  ///< the IPv4 header
+  Ipv6Header m_ipv6Header;  ///< the IPv6 header
+  UdpHeader m_udpHeader;  ///< the UDP header
+  TcpHeader m_tcpHeader;  ///< the TCP header
 
   /**
    * Build name string
@@ -97,8 +96,8 @@ private:
    * \param dp the destination port
    * \param tos the TOS
    * \param tftId the TFT ID
-   * \param useIpv6 use IPv6 or IPv4 addresses. If set, addresses will be used as IPv4 mapped addresses
-   * \returns the name string
+   * \param useIpv6 use IPv6 or IPv4 addresses. If set, addresses will be used as IPv4 mapped
+   * addresses \returns the name string
    */
   static std::string BuildNameString (Ptr<EpcTftClassifier> c,
                                       EpcTft::Direction d,
@@ -113,7 +112,6 @@ private:
   virtual void DoRun (void);
 };
 
-
 EpcTftClassifierTestCase::EpcTftClassifierTestCase (Ptr<EpcTftClassifier> c,
                                                     EpcTft::Direction d,
                                                     std::string sa,
@@ -123,11 +121,11 @@ EpcTftClassifierTestCase::EpcTftClassifierTestCase (Ptr<EpcTftClassifier> c,
                                                     uint8_t tos,
                                                     uint32_t tftId,
                                                     bool useIpv6)
-  : TestCase (BuildNameString (c, d, sa, da, sp, dp, tos, tftId, useIpv6)),
-    m_c (c),
-    m_d (d),
-    m_tftId (tftId),
-    m_useIpv6 (useIpv6)
+    : TestCase (BuildNameString (c, d, sa, da, sp, dp, tos, tftId, useIpv6)),
+      m_c (c),
+      m_d (d),
+      m_tftId (tftId),
+      m_useIpv6 (useIpv6)
 {
   NS_LOG_FUNCTION (this << c << d << sa << da << sp << dp << tos << tftId << useIpv6);
 
@@ -136,7 +134,7 @@ EpcTftClassifierTestCase::EpcTftClassifierTestCase (Ptr<EpcTftClassifier> c,
       m_ipv6Header.SetSource (Ipv6Address::MakeIpv4MappedAddress (Ipv4Address (sa.c_str ())));
       m_ipv6Header.SetDestination (Ipv6Address::MakeIpv4MappedAddress (Ipv4Address (da.c_str ())));
       m_ipv6Header.SetTrafficClass (tos);
-      m_ipv6Header.SetPayloadLength (8); // Full UDP header
+      m_ipv6Header.SetPayloadLength (8);  // Full UDP header
       m_ipv6Header.SetNextHeader (UdpL4Protocol::PROT_NUMBER);
     }
   else
@@ -144,7 +142,7 @@ EpcTftClassifierTestCase::EpcTftClassifierTestCase (Ptr<EpcTftClassifier> c,
       m_ipHeader.SetSource (Ipv4Address (sa.c_str ()));
       m_ipHeader.SetDestination (Ipv4Address (da.c_str ()));
       m_ipHeader.SetTos (tos);
-      m_ipHeader.SetPayloadSize (8); // Full UDP header
+      m_ipHeader.SetPayloadSize (8);  // Full UDP header
       m_ipHeader.SetProtocol (UdpL4Protocol::PROT_NUMBER);
     }
 
@@ -153,7 +151,8 @@ EpcTftClassifierTestCase::EpcTftClassifierTestCase (Ptr<EpcTftClassifier> c,
 }
 
 EpcTftClassifierTestCase::~EpcTftClassifierTestCase ()
-{}
+{
+}
 
 std::string
 EpcTftClassifierTestCase::BuildNameString (Ptr<EpcTftClassifier> c,
@@ -167,8 +166,7 @@ EpcTftClassifierTestCase::BuildNameString (Ptr<EpcTftClassifier> c,
                                            bool useIpv6)
 {
   std::ostringstream oss;
-  oss << c
-      << "  d = " << d;
+  oss << c << "  d = " << d;
   if (useIpv6)
     {
       oss << ", sa = " << Ipv6Address::MakeIpv4MappedAddress (Ipv4Address (sa.c_str ()))
@@ -176,16 +174,12 @@ EpcTftClassifierTestCase::BuildNameString (Ptr<EpcTftClassifier> c,
     }
   else
     {
-      oss << ", sa = " << sa
-          << ", da = " << da;
+      oss << ", sa = " << sa << ", da = " << da;
     }
-  oss << ", sp = " << sp
-      << ", dp = " << dp
-      << ", tos = 0x" << std::hex << (int) tos
+  oss << ", sp = " << sp << ", dp = " << dp << ", tos = 0x" << std::hex << (int)tos
       << " --> tftId = " << tftId;
   return oss.str ();
 }
-
 
 void
 EpcTftClassifierTestCase::DoRun (void)
@@ -203,13 +197,10 @@ EpcTftClassifierTestCase::DoRun (void)
       udpPacket->AddHeader (m_ipHeader);
     }
   NS_LOG_LOGIC (this << *udpPacket);
-  uint32_t obtainedTftId = m_c->Classify (udpPacket, m_d,
-                                          m_useIpv6 ? Ipv6L3Protocol::PROT_NUMBER : Ipv4L3Protocol::PROT_NUMBER);
-  NS_TEST_ASSERT_MSG_EQ (obtainedTftId, (uint16_t) m_tftId, "bad classification of UDP packet");
+  uint32_t obtainedTftId = m_c->Classify (
+      udpPacket, m_d, m_useIpv6 ? Ipv6L3Protocol::PROT_NUMBER : Ipv4L3Protocol::PROT_NUMBER);
+  NS_TEST_ASSERT_MSG_EQ (obtainedTftId, (uint16_t)m_tftId, "bad classification of UDP packet");
 }
-
-
-
 
 /**
  * \ingroup lte-test
@@ -226,10 +217,9 @@ public:
 static EpcTftClassifierTestSuite g_lteTftClassifierTestSuite;
 
 EpcTftClassifierTestSuite::EpcTftClassifierTestSuite ()
-  : TestSuite ("eps-tft-classifier", UNIT)
+    : TestSuite ("eps-tft-classifier", UNIT)
 {
   NS_LOG_FUNCTION (this);
-
 
   /////////////////////////////////////////////////////////////////////////////////
   // Same testcases using IPv4 and IPv6 addresses
@@ -238,7 +228,7 @@ EpcTftClassifierTestSuite::EpcTftClassifierTestSuite ()
   // the format '0::ffff:1.2.3.4' is not supported by the Ipv6Address class
   /////////////////////////////////////////////////////////////////////////////////
 
-  for (bool useIpv6: {false, true})
+  for (bool useIpv6 : { false, true })
     {
       //////////////////////////
       // check some TFT matches
@@ -288,22 +278,22 @@ EpcTftClassifierTestSuite::EpcTftClassifierTestSuite ()
 
       EpcTft::PacketFilter pf1_2_1;
       pf1_2_1.remotePortStart = 1024;
-      pf1_2_1.remotePortEnd   = 1035;
+      pf1_2_1.remotePortEnd = 1035;
       tft1_2->Add (pf1_2_1);
 
       EpcTft::PacketFilter pf1_2_2;
       pf1_2_2.localPortStart = 3456;
-      pf1_2_2.localPortEnd   = 3489;
+      pf1_2_2.localPortEnd = 3489;
       tft1_2->Add (pf1_2_2);
 
       EpcTft::PacketFilter pf1_2_3;
       pf1_2_3.localPortStart = 7895;
-      pf1_2_3.localPortEnd   = 7895;
+      pf1_2_3.localPortEnd = 7895;
       tft1_2->Add (pf1_2_3);
 
       EpcTft::PacketFilter pf1_2_4;
       pf1_2_4.remotePortStart = 5897;
-      pf1_2_4.remotePortEnd   = 5897;
+      pf1_2_4.remotePortEnd = 5897;
       tft1_2->Add (pf1_2_4);
 
       c1->Add (tft1_2, 2);
@@ -311,34 +301,79 @@ EpcTftClassifierTestSuite::EpcTftClassifierTestSuite ()
       // --------------------------------classifier----direction-------src_addr---dst_addr--src_port--dst_port--ToS--TFT_id
 
       // test IP addresses
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "2.2.3.4", "1.1.1.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "2.2.3.4", "1.0.0.0",     2,      123,     5,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "6.2.3.4", "1.1.1.1",     4,     1234,     0,    0, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::DOWNLINK, "3.3.3.4", "4.4.4.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::DOWNLINK, "3.3.4.4", "4.4.4.1",     4,     1234,     0,    0, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "3.3.3.4", "4.4.2.1",     4,     1234,     0,    0, useIpv6), TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "2.2.3.4", "1.1.1.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "2.2.3.4", "1.0.0.0", 2, 123, 5, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "6.2.3.4", "1.1.1.1", 4, 1234, 0, 0, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::DOWNLINK, "3.3.3.4", "4.4.4.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::DOWNLINK, "3.3.4.4", "4.4.4.1", 4, 1234, 0, 0, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "3.3.3.4", "4.4.2.1", 4, 1234, 0, 0, useIpv6),
+                   TestCase::QUICK);
 
       // test remote port
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1024,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1025,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1035,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1234,     0,    0, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     4,     1024,     0,    0, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     4,     1025,     0,    0, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     4,     1035,     0,    0, useIpv6), TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1024, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1025, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1035, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1234, 0, 0, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 4, 1024, 0, 0, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 4, 1025, 0, 0, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 4, 1035, 0, 0, useIpv6),
+                   TestCase::QUICK);
 
       // test local port
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     3456,     0,    0, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     3457,     0,    0, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     3489,     0,    0, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",  3456,        6,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",  3461,     3461,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     9,     3489,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     9,     7895,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",  7895,       10,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     9,     5897,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",  5897,       10,     0,    2, useIpv6), TestCase::QUICK);
-
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 3456, 0, 0, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 3457, 0, 0, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 3489, 0, 0, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 3456, 6, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 3461, 3461, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 9, 3489, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 9, 7895, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 7895, 10, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 9, 5897, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c1, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 5897, 10, 0, 2, useIpv6),
+                   TestCase::QUICK);
 
       ///////////////////////////
       // check default TFT
@@ -347,33 +382,71 @@ EpcTftClassifierTestSuite::EpcTftClassifierTestSuite ()
       Ptr<EpcTftClassifier> c2 = Create<EpcTftClassifier> ();
       c2->Add (EpcTft::Default (), 1);
 
-      // --------------------------------classifier---direction--------src_addr---dst_addr--src_port--dst_port--ToS--TFT id
+      // --------------------------------classifier---direction--------src_addr---dst_addr--src_port--dst_port--ToS--TFT
+      // id
 
       // test IP addresses
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "2.2.3.4", "1.1.1.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "2.2.3.4", "1.0.0.0",     2,      123,     5,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "6.2.3.4", "1.1.1.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::DOWNLINK, "3.3.3.4", "4.4.4.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::DOWNLINK, "3.3.4.4", "4.4.4.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "3.3.3.4", "4.4.2.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "2.2.3.4", "1.1.1.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "2.2.3.4", "1.0.0.0", 2, 123, 5, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "6.2.3.4", "1.1.1.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::DOWNLINK, "3.3.3.4", "4.4.4.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::DOWNLINK, "3.3.4.4", "4.4.4.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "3.3.3.4", "4.4.2.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
 
       // test remote port
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1024,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1025,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1035,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     4,     1024,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     4,     1025,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     4,     1035,     0,    1, useIpv6), TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1024, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1025, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1035, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 4, 1024, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 4, 1025, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 4, 1035, 0, 1, useIpv6),
+                   TestCase::QUICK);
 
       // test local port
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     3456,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     3457,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     3489,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",  3456,        6,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",  3461,     3461,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     9,     3489,     0,    1, useIpv6), TestCase::QUICK);
-
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 3456, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 3457, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 3489, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 3456, 6, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 3461, 3461, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c2, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 9, 3489, 0, 1, useIpv6),
+                   TestCase::QUICK);
 
       ///////////////////////////////////////////
       // check default TFT plus dedicated ones
@@ -387,30 +460,67 @@ EpcTftClassifierTestSuite::EpcTftClassifierTestSuite ()
       // --------------------------------classifier---direction--------src_addr---dst_addr---src_port--dst_port--ToS--TFT_id
 
       // test IP addresses
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "2.2.3.4", "1.1.1.1",     4,     1234,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "2.2.3.4", "1.0.0.0",     2,      123,     5,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "6.2.3.4", "1.1.1.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::DOWNLINK, "3.3.3.4", "4.4.4.1",     4,     1234,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::DOWNLINK, "3.3.4.4", "4.4.4.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "3.3.3.4", "4.4.2.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "2.2.3.4", "1.1.1.1", 4, 1234, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "2.2.3.4", "1.0.0.0", 2, 123, 5, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "6.2.3.4", "1.1.1.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::DOWNLINK, "3.3.3.4", "4.4.4.1", 4, 1234, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::DOWNLINK, "3.3.4.4", "4.4.4.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "3.3.3.4", "4.4.2.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
 
       // test remote port
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1024,     0,    3, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1025,     0,    3, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1035,     0,    3, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     1234,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     4,     1024,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     4,     1025,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     4,     1035,     0,    1, useIpv6), TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1024, 0, 3, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1025, 0, 3, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1035, 0, 3, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 1234, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 4, 1024, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 4, 1025, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 4, 1035, 0, 1, useIpv6),
+                   TestCase::QUICK);
 
       // test local port
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     3456,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     3457,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     4,     3489,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",  3456,        6,     0,    3, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",  3461,     3461,     0,    3, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     9,     3489,     0,    3, useIpv6), TestCase::QUICK);
-
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 3456, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 3457, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 4, 3489, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 3456, 6, 0, 3, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 3461, 3461, 0, 3, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c3, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 9, 3489, 0, 3, useIpv6),
+                   TestCase::QUICK);
 
       ///////////////////////////////////////////
       // check two TFTs with different ports
@@ -423,10 +533,20 @@ EpcTftClassifierTestSuite::EpcTftClassifierTestSuite ()
       Ptr<EpcTft> tft4_2 = Create<EpcTft> ();
       tft4_2->Add (pf1_2_4);
       c4->Add (tft4_2, 2);
-      AddTestCase (new EpcTftClassifierTestCase (c4, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     9,     3489,     0,    0, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c4, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",     9,     7895,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c4, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",  7895,       10,     0,    1, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c4, EpcTft::UPLINK,   "9.1.1.1", "8.1.1.1",     9,     5897,     0,    2, useIpv6), TestCase::QUICK);
-      AddTestCase (new EpcTftClassifierTestCase (c4, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1",  5897,       10,     0,    2, useIpv6), TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c4, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 9, 3489, 0, 0, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c4, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 9, 7895, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c4, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 7895, 10, 0, 1, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c4, EpcTft::UPLINK, "9.1.1.1", "8.1.1.1", 9, 5897, 0, 2, useIpv6),
+                   TestCase::QUICK);
+      AddTestCase (new EpcTftClassifierTestCase (
+                       c4, EpcTft::DOWNLINK, "9.1.1.1", "8.1.1.1", 5897, 10, 0, 2, useIpv6),
+                   TestCase::QUICK);
     }
 }

@@ -16,8 +16,9 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/test.h"
 #include "ns3/callback.h"
+#include "ns3/test.h"
+
 #include <stdint.h>
 
 using namespace ns3;
@@ -42,40 +43,49 @@ class BasicCallbackTestCase : public TestCase
 {
 public:
   BasicCallbackTestCase ();
+
   virtual ~BasicCallbackTestCase ()
-  {}
+  {
+  }
 
   /**
    * Callback 1 target function.
    */
-  void Target1 (void)
+  void
+  Target1 (void)
   {
     m_test1 = true;
   }
+
   /**
    * Callback 2 target function.
    * \return two.
    */
-  int Target2 (void)
+  int
+  Target2 (void)
   {
     m_test2 = true;
     return 2;
   }
+
   /**
    * Callback 3 target function.
    * \param a A parameter (unused).
    */
-  void Target3 ([[maybe_unused]] double a)
+  void
+  Target3 ([[maybe_unused]] double a)
   {
     m_test3 = true;
   }
+
   /**
    * Callback 4 target function.
    * \param a A parameter (unused).
    * \param b Another parameter (unused).
    * \return four.
    */
-  int Target4 ([[maybe_unused]] double a, [[maybe_unused]] int b)
+  int
+  Target4 ([[maybe_unused]] double a, [[maybe_unused]] int b)
   {
     m_test4 = true;
     return 4;
@@ -85,10 +95,10 @@ private:
   virtual void DoRun (void);
   virtual void DoSetup (void);
 
-  bool m_test1; //!< true if Target1 has been called, false otherwise.
-  bool m_test2; //!< true if Target2 has been called, false otherwise.
-  bool m_test3; //!< true if Target3 has been called, false otherwise.
-  bool m_test4; //!< true if Target4 has been called, false otherwise.
+  bool m_test1;  //!< true if Target1 has been called, false otherwise.
+  bool m_test2;  //!< true if Target2 has been called, false otherwise.
+  bool m_test3;  //!< true if Target3 has been called, false otherwise.
+  bool m_test4;  //!< true if Target4 has been called, false otherwise.
 };
 
 /**
@@ -98,6 +108,7 @@ private:
 static bool gBasicCallbackTest5;
 static bool gBasicCallbackTest6;
 static bool gBasicCallbackTest7;
+
 /** @} */
 
 /**
@@ -131,8 +142,9 @@ BasicCallbackTarget7 (int a)
 }
 
 BasicCallbackTestCase::BasicCallbackTestCase ()
-  : TestCase ("Check basic Callback mechansim")
-{}
+    : TestCase ("Check basic Callback mechansim")
+{
+}
 
 void
 BasicCallbackTestCase::DoSetup (void)
@@ -178,7 +190,8 @@ BasicCallbackTestCase::DoRun (void)
   // Make sure we can declare and compile a Callback pointing to a member
   // function that returns void, takes two parameters, and execute it.
   //
-  Callback<int, double, int> target4 = Callback<int, double, int> (this, &BasicCallbackTestCase::Target4);
+  Callback<int, double, int> target4
+      = Callback<int, double, int> (this, &BasicCallbackTestCase::Target4);
   target4 (0.0, 1);
   NS_TEST_ASSERT_MSG_EQ (m_test4, true, "Callback did not fire");
 
@@ -221,40 +234,49 @@ class MakeCallbackTestCase : public TestCase
 {
 public:
   MakeCallbackTestCase ();
+
   virtual ~MakeCallbackTestCase ()
-  {}
+  {
+  }
 
   /**
    * Callback 1 target function.
    */
-  void Target1 (void)
+  void
+  Target1 (void)
   {
     m_test1 = true;
   }
+
   /**
    * Callback 2 target function.
    * \return two.
    */
-  int Target2 (void)
+  int
+  Target2 (void)
   {
     m_test2 = true;
     return 2;
   }
+
   /**
    * Callback 3 target function.
    * \param a A parameter (unused).
    */
-  void Target3 ([[maybe_unused]] double a)
+  void
+  Target3 ([[maybe_unused]] double a)
   {
     m_test3 = true;
   }
+
   /**
    * Callback 4 target function.
    * \param a A parameter (unused).
    * \param b Another parameter (unused).
    * \return four.
    */
-  int Target4 ([[maybe_unused]] double a, [[maybe_unused]] int b)
+  int
+  Target4 ([[maybe_unused]] double a, [[maybe_unused]] int b)
   {
     m_test4 = true;
     return 4;
@@ -264,10 +286,10 @@ private:
   virtual void DoRun (void);
   virtual void DoSetup (void);
 
-  bool m_test1; //!< true if Target1 has been called, false otherwise.
-  bool m_test2; //!< true if Target2 has been called, false otherwise.
-  bool m_test3; //!< true if Target3 has been called, false otherwise.
-  bool m_test4; //!< true if Target4 has been called, false otherwise.
+  bool m_test1;  //!< true if Target1 has been called, false otherwise.
+  bool m_test2;  //!< true if Target2 has been called, false otherwise.
+  bool m_test3;  //!< true if Target3 has been called, false otherwise.
+  bool m_test4;  //!< true if Target4 has been called, false otherwise.
 };
 
 /**
@@ -277,6 +299,7 @@ private:
 static bool gMakeCallbackTest5;
 static bool gMakeCallbackTest6;
 static bool gMakeCallbackTest7;
+
 /** @} */
 
 /**
@@ -310,8 +333,9 @@ MakeCallbackTarget7 (int a)
 }
 
 MakeCallbackTestCase::MakeCallbackTestCase ()
-  : TestCase ("Check MakeCallback() mechanism")
-{}
+    : TestCase ("Check MakeCallback() mechanism")
+{
+}
 
 void
 MakeCallbackTestCase::DoSetup (void)
@@ -400,8 +424,10 @@ class MakeBoundCallbackTestCase : public TestCase
 {
 public:
   MakeBoundCallbackTestCase ();
+
   virtual ~MakeBoundCallbackTestCase ()
-  {}
+  {
+  }
 
 private:
   virtual void DoRun (void);
@@ -413,8 +439,8 @@ private:
  * @{
  */
 static int gMakeBoundCallbackTest1;
-static bool *gMakeBoundCallbackTest2;
-static bool *gMakeBoundCallbackTest3a;
+static bool* gMakeBoundCallbackTest2;
+static bool* gMakeBoundCallbackTest3a;
 static int gMakeBoundCallbackTest3b;
 static int gMakeBoundCallbackTest4a;
 static int gMakeBoundCallbackTest4b;
@@ -434,6 +460,7 @@ static int gMakeBoundCallbackTest9a;
 static int gMakeBoundCallbackTest9b;
 static int gMakeBoundCallbackTest9c;
 static int gMakeBoundCallbackTest9d;
+
 /** @} */
 
 // Note: doxygen compounds don not work due to params / return variability.
@@ -453,7 +480,7 @@ MakeBoundCallbackTarget1 (int a)
  * \param a The value passed by the callback.
  */
 void
-MakeBoundCallbackTarget2 (bool *a)
+MakeBoundCallbackTarget2 (bool* a)
 {
   gMakeBoundCallbackTest2 = a;
 }
@@ -465,7 +492,7 @@ MakeBoundCallbackTarget2 (bool *a)
  * \return the value 1234.
  */
 int
-MakeBoundCallbackTarget3 (bool *a, int b)
+MakeBoundCallbackTarget3 (bool* a, int b)
 {
   gMakeBoundCallbackTest3a = a;
   gMakeBoundCallbackTest3b = b;
@@ -563,8 +590,9 @@ MakeBoundCallbackTarget9 (int a, int b, int c, int d)
 }
 
 MakeBoundCallbackTestCase::MakeBoundCallbackTestCase ()
-  : TestCase ("Check MakeBoundCallback() mechanism")
-{}
+    : TestCase ("Check MakeBoundCallback() mechanism")
+{
+}
 
 void
 MakeBoundCallbackTestCase::DoSetup (void)
@@ -615,7 +643,8 @@ MakeBoundCallbackTestCase::DoRun (void)
   //
   Callback<void> target1 = MakeBoundCallback (&MakeBoundCallbackTarget1, 1234);
   target1 ();
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest1, 1234, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest1, 1234, "Callback did not fire or binding not correct");
 
   //
   // Make sure we can bind a pointer value (a common use case).
@@ -623,7 +652,8 @@ MakeBoundCallbackTestCase::DoRun (void)
   bool a;
   Callback<void> target2 = MakeBoundCallback (&MakeBoundCallbackTarget2, &a);
   target2 ();
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest2, &a, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest2, &a, "Callback did not fire or binding not correct");
 
   //
   // Make sure we can mix and match bound and unbound arguments.  This callback
@@ -632,53 +662,72 @@ MakeBoundCallbackTestCase::DoRun (void)
   Callback<int, int> target3 = MakeBoundCallback (&MakeBoundCallbackTarget3, &a);
   int result = target3 (2468);
   NS_TEST_ASSERT_MSG_EQ (result, 1234, "Return value of callback not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest3a, &a, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest3b, 2468, "Callback did not fire or argument not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest3a, &a, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest3b, 2468, "Callback did not fire or argument not correct");
 
   //
   // Test the TwoBound variant
   //
   Callback<void> target4 = MakeBoundCallback (&MakeBoundCallbackTarget4, 3456, 5678);
   target4 ();
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest4a, 3456, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest4b, 5678, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest4a, 3456, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest4b, 5678, "Callback did not fire or binding not correct");
 
   Callback<int> target5 = MakeBoundCallback (&MakeBoundCallbackTarget5, 3456, 5678);
   int resultTwoA = target5 ();
   NS_TEST_ASSERT_MSG_EQ (resultTwoA, 1234, "Return value of callback not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest5a, 3456, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest5b, 5678, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest5a, 3456, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest5b, 5678, "Callback did not fire or binding not correct");
 
   Callback<int, int> target6 = MakeBoundCallback (&MakeBoundCallbackTarget6, 3456, 5678);
   int resultTwoB = target6 (6789);
   NS_TEST_ASSERT_MSG_EQ (resultTwoB, 1234, "Return value of callback not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest6a, 3456, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest6b, 5678, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest6c, 6789, "Callback did not fire or argument not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest6a, 3456, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest6b, 5678, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest6c, 6789, "Callback did not fire or argument not correct");
 
   //
   // Test the ThreeBound variant
   //
   Callback<void> target7 = MakeBoundCallback (&MakeBoundCallbackTarget7, 2345, 3456, 4567);
   target7 ();
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest7a, 2345, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest7b, 3456, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest7c, 4567, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest7a, 2345, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest7b, 3456, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest7c, 4567, "Callback did not fire or binding not correct");
 
   Callback<int> target8 = MakeBoundCallback (&MakeBoundCallbackTarget8, 2345, 3456, 4567);
   int resultThreeA = target8 ();
   NS_TEST_ASSERT_MSG_EQ (resultThreeA, 1234, "Return value of callback not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest8a, 2345, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest8b, 3456, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest8c, 4567, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest8a, 2345, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest8b, 3456, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest8c, 4567, "Callback did not fire or binding not correct");
 
   Callback<int, int> target9 = MakeBoundCallback (&MakeBoundCallbackTarget9, 2345, 3456, 4567);
   int resultThreeB = target9 (5678);
   NS_TEST_ASSERT_MSG_EQ (resultThreeB, 1234, "Return value of callback not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest9a, 2345, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest9b, 3456, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest9c, 4567, "Callback did not fire or binding not correct");
-  NS_TEST_ASSERT_MSG_EQ (gMakeBoundCallbackTest9d, 5678, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest9a, 2345, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest9b, 3456, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest9c, 4567, "Callback did not fire or binding not correct");
+  NS_TEST_ASSERT_MSG_EQ (
+      gMakeBoundCallbackTest9d, 5678, "Callback did not fire or binding not correct");
 }
 
 /**
@@ -690,13 +739,16 @@ class NullifyCallbackTestCase : public TestCase
 {
 public:
   NullifyCallbackTestCase ();
+
   virtual ~NullifyCallbackTestCase ()
-  {}
+  {
+  }
 
   /**
    * Callback 1 target function.
    */
-  void Target1 (void)
+  void
+  Target1 (void)
   {
     m_test1 = true;
   }
@@ -705,12 +757,13 @@ private:
   virtual void DoRun (void);
   virtual void DoSetup (void);
 
-  bool m_test1; //!< true if Target1 has been called, false otherwise.
+  bool m_test1;  //!< true if Target1 has been called, false otherwise.
 };
 
 NullifyCallbackTestCase::NullifyCallbackTestCase ()
-  : TestCase ("Check Nullify() and IsNull()")
-{}
+    : TestCase ("Check Nullify() and IsNull()")
+{
+}
 
 void
 NullifyCallbackTestCase::DoSetup (void)
@@ -746,13 +799,16 @@ class MakeCallbackTemplatesTestCase : public TestCase
 {
 public:
   MakeCallbackTemplatesTestCase ();
+
   virtual ~MakeCallbackTemplatesTestCase ()
-  {}
+  {
+  }
 
   /**
    * Callback 1 target function.
    */
-  void Target1 (void)
+  void
+  Target1 (void)
   {
     m_test1 = true;
   }
@@ -760,7 +816,7 @@ public:
 private:
   virtual void DoRun (void);
 
-  bool m_test1; //!< true if Target1 has been called, false otherwise.
+  bool m_test1;  //!< true if Target1 has been called, false otherwise.
 };
 
 /* *NS_CHECK_STYLE_OFF* */
@@ -768,20 +824,71 @@ private:
  * Test function - does nothing.
  * @{
  */
-void TestFZero (void) {}
-void TestFOne (int) {}
-void TestFTwo (int, int) {}
-void TestFThree (int, int, int) {}
-void TestFFour (int, int, int, int) {}
-void TestFFive (int, int, int, int, int) {}
-void TestFSix (int, int, int, int, int, int) {}
+void
+TestFZero (void)
+{
+}
 
-void TestFROne (int &) {}
-void TestFRTwo (int &, int &) {}
-void TestFRThree (int &, int &, int &) {}
-void TestFRFour (int &, int &, int &, int &) {}
-void TestFRFive (int &, int &, int &, int &, int &) {}
-void TestFRSix (int &, int &, int &, int &, int &, int &) {}
+void
+TestFOne (int)
+{
+}
+
+void
+TestFTwo (int, int)
+{
+}
+
+void
+TestFThree (int, int, int)
+{
+}
+
+void
+TestFFour (int, int, int, int)
+{
+}
+
+void
+TestFFive (int, int, int, int, int)
+{
+}
+
+void
+TestFSix (int, int, int, int, int, int)
+{
+}
+
+void
+TestFROne (int&)
+{
+}
+
+void
+TestFRTwo (int&, int&)
+{
+}
+
+void
+TestFRThree (int&, int&, int&)
+{
+}
+
+void
+TestFRFour (int&, int&, int&, int&)
+{
+}
+
+void
+TestFRFive (int&, int&, int&, int&, int&)
+{
+}
+
+void
+TestFRSix (int&, int&, int&, int&, int&, int&)
+{
+}
+
 /** @} */
 /* *NS_CHECK_STYLE_ON* */
 
@@ -795,21 +902,30 @@ class CallbackTestParent
 {
 public:
   /// A public function.
-  void PublicParent (void)
-  {}
+  void
+  PublicParent (void)
+  {
+  }
 
 protected:
   /// A protected function.
-  void ProtectedParent (void)
-  {}
+  void
+  ProtectedParent (void)
+  {
+  }
+
   /// A static protected function.
-  static void StaticProtectedParent (void)
-  {}
+  static void
+  StaticProtectedParent (void)
+  {
+  }
 
 private:
   /// A private function.
-  void PrivateParent (void)
-  {}
+  void
+  PrivateParent (void)
+  {
+  }
 };
 
 /**
@@ -826,20 +942,76 @@ public:
    * Test function - does nothing.
    * @{
    */
-  void TestZero (void) {}
-  void TestOne (int) {}
-  void TestTwo (int, int) {}
-  void TestThree (int, int, int) {}
-  void TestFour (int, int, int, int) {}
-  void TestFive (int, int, int, int, int) {}
-  void TestSix (int, int, int, int, int, int) {}
-  void TestCZero (void) const {}
-  void TestCOne (int) const {}
-  void TestCTwo (int, int) const {}
-  void TestCThree (int, int, int) const {}
-  void TestCFour (int, int, int, int) const {}
-  void TestCFive (int, int, int, int, int) const {}
-  void TestCSix (int, int, int, int, int, int) const {}
+  void
+  TestZero (void)
+  {
+  }
+
+  void
+  TestOne (int)
+  {
+  }
+
+  void
+  TestTwo (int, int)
+  {
+  }
+
+  void
+  TestThree (int, int, int)
+  {
+  }
+
+  void
+  TestFour (int, int, int, int)
+  {
+  }
+
+  void
+  TestFive (int, int, int, int, int)
+  {
+  }
+
+  void
+  TestSix (int, int, int, int, int, int)
+  {
+  }
+
+  void
+  TestCZero (void) const
+  {
+  }
+
+  void
+  TestCOne (int) const
+  {
+  }
+
+  void
+  TestCTwo (int, int) const
+  {
+  }
+
+  void
+  TestCThree (int, int, int) const
+  {
+  }
+
+  void
+  TestCFour (int, int, int, int) const
+  {
+  }
+
+  void
+  TestCFive (int, int, int, int, int) const
+  {
+  }
+
+  void
+  TestCSix (int, int, int, int, int, int) const
+  {
+  }
+
   /** @} */
   /* *NS_CHECK_STYLE_ON* */
 
@@ -847,7 +1019,8 @@ public:
    * Tries to make a callback to public and protected functions of a class.
    * Private are not tested because, as expected, the compilation fails.
    */
-  void CheckParentalRights (void)
+  void
+  CheckParentalRights (void)
   {
     MakeCallback (&CallbackTestParent::StaticProtectedParent);
     MakeCallback (&CallbackTestParent::PublicParent, this);
@@ -860,12 +1033,12 @@ public:
     // this could lead to un-protect them, e.g., by making it public.
     // MakeCallback (&CallbackTestParent::ProtectedParent, this);
   }
-
 };
 
 MakeCallbackTemplatesTestCase::MakeCallbackTemplatesTestCase ()
-  : TestCase ("Check various MakeCallback() template functions")
-{}
+    : TestCase ("Check various MakeCallback() template functions")
+{
+}
 
 void
 MakeCallbackTemplatesTestCase::DoRun (void)
@@ -930,7 +1103,7 @@ public:
 };
 
 CallbackTestSuite::CallbackTestSuite ()
-  : TestSuite ("callback", UNIT)
+    : TestSuite ("callback", UNIT)
 {
   AddTestCase (new BasicCallbackTestCase, TestCase::QUICK);
   AddTestCase (new MakeCallbackTestCase, TestCase::QUICK);
@@ -939,4 +1112,4 @@ CallbackTestSuite::CallbackTestSuite ()
   AddTestCase (new MakeCallbackTemplatesTestCase, TestCase::QUICK);
 }
 
-static CallbackTestSuite g_gallbackTestSuite; //!< Static variable for test initialization
+static CallbackTestSuite g_gallbackTestSuite;  //!< Static variable for test initialization

@@ -18,11 +18,11 @@
  * Author: Pavel Boyko <boyko@iitp.ru>
  */
 
-#include "ns3/test.h"
-#include "ns3/packet.h"
-#include "ns3/simulator.h"
 #include "ns3/flame-header.h"
 #include "ns3/flame-rtable.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 using namespace flame;
@@ -35,9 +35,11 @@ using namespace flame;
  */
 struct FlameHeaderTest : public TestCase
 {
-  FlameHeaderTest () :
-    TestCase ("FlameHeader roundtrip serialization")
-  {}
+  FlameHeaderTest ()
+      : TestCase ("FlameHeader roundtrip serialization")
+  {
+  }
+
   void DoRun ();
 };
 
@@ -81,25 +83,26 @@ private:
   void TestExpire ();
 
 private:
-  Mac48Address dst; ///< destination address
-  Mac48Address hop; ///< hop address
-  uint32_t iface; ///< interface
-  uint8_t cost; ///< cost
-  uint16_t seqnum; ///< sequence number
-  Ptr<FlameRtable> table; ///< table
+  Mac48Address dst;  ///< destination address
+  Mac48Address hop;  ///< hop address
+  uint32_t iface;  ///< interface
+  uint8_t cost;  ///< cost
+  uint16_t seqnum;  ///< sequence number
+  Ptr<FlameRtable> table;  ///< table
 };
 
 /// Test instance
 static FlameRtableTest g_FlameRtableTest;
 
-FlameRtableTest::FlameRtableTest () :
-  TestCase ("FlameRtable"),
-  dst ("01:00:00:01:00:01"),
-  hop ("01:00:00:01:00:03"),
-  iface (8010),
-  cost (10),
-  seqnum (1)
-{}
+FlameRtableTest::FlameRtableTest ()
+    : TestCase ("FlameRtable"),
+      dst ("01:00:00:01:00:01"),
+      hop ("01:00:00:01:00:03"),
+      iface (8010),
+      cost (10),
+      seqnum (1)
+{
+}
 
 void
 FlameRtableTest::TestLookup ()
@@ -121,7 +124,8 @@ FlameRtableTest::TestExpire ()
 {
   // this is assumed to be called when path records are already expired
   FlameRtable::LookupResult correct (hop, iface, cost, seqnum);
-  NS_TEST_EXPECT_MSG_EQ (table->Lookup (dst).IsValid (), false, "Routing table records expirations works");
+  NS_TEST_EXPECT_MSG_EQ (
+      table->Lookup (dst).IsValid (), false, "Routing table records expirations works");
 }
 
 void
@@ -137,7 +141,6 @@ FlameRtableTest::DoRun ()
   Simulator::Destroy ();
 }
 
-
 /**
  * \ingroup flame-test
  * \ingroup tests
@@ -151,10 +154,10 @@ public:
 };
 
 FlameTestSuite::FlameTestSuite ()
-  : TestSuite ("devices-mesh-flame", UNIT)
+    : TestSuite ("devices-mesh-flame", UNIT)
 {
   AddTestCase (new FlameHeaderTest, TestCase::QUICK);
   AddTestCase (new FlameRtableTest, TestCase::QUICK);
 }
 
-static FlameTestSuite g_flameTestSuite; ///< the test suite
+static FlameTestSuite g_flameTestSuite;  ///< the test suite

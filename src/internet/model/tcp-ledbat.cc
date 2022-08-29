@@ -20,12 +20,14 @@
  */
 
 #include "tcp-ledbat.h"
+
 #include "tcp-socket-state.h"
 
 #include "ns3/log.h"
-#include "ns3/simulator.h" // Now ()
+#include "ns3/simulator.h"  // Now ()
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpLedbat");
 NS_OBJECT_ENSURE_REGISTERED (TcpLedbat);
@@ -33,46 +35,46 @@ NS_OBJECT_ENSURE_REGISTERED (TcpLedbat);
 TypeId
 TcpLedbat::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpLedbat")
-    .SetParent<TcpNewReno> ()
-    .AddConstructor<TcpLedbat> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("TargetDelay",
-                   "Targeted Queue Delay",
-                   TimeValue (MilliSeconds (100)),
-                   MakeTimeAccessor (&TcpLedbat::m_target),
-                   MakeTimeChecker ())
-    .AddAttribute ("BaseHistoryLen",
-                   "Number of Base delay samples",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&TcpLedbat::m_baseHistoLen),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("NoiseFilterLen",
-                   "Number of Current delay samples",
-                   UintegerValue (4),
-                   MakeUintegerAccessor (&TcpLedbat::m_noiseFilterLen),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Gain",
-                   "Offset Gain",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&TcpLedbat::m_gain),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("SSParam",
-                   "Possibility of Slow Start",
-                   EnumValue (DO_SLOWSTART),
-                   MakeEnumAccessor (&TcpLedbat::SetDoSs),
-                   MakeEnumChecker (DO_SLOWSTART, "yes",
-                                    DO_NOT_SLOWSTART, "no"))
-    .AddAttribute ("MinCwnd",
-                   "Minimum cWnd for Ledbat",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&TcpLedbat::m_minCwnd),
-                   MakeUintegerChecker<uint32_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TcpLedbat")
+            .SetParent<TcpNewReno> ()
+            .AddConstructor<TcpLedbat> ()
+            .SetGroupName ("Internet")
+            .AddAttribute ("TargetDelay",
+                           "Targeted Queue Delay",
+                           TimeValue (MilliSeconds (100)),
+                           MakeTimeAccessor (&TcpLedbat::m_target),
+                           MakeTimeChecker ())
+            .AddAttribute ("BaseHistoryLen",
+                           "Number of Base delay samples",
+                           UintegerValue (10),
+                           MakeUintegerAccessor (&TcpLedbat::m_baseHistoLen),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("NoiseFilterLen",
+                           "Number of Current delay samples",
+                           UintegerValue (4),
+                           MakeUintegerAccessor (&TcpLedbat::m_noiseFilterLen),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Gain",
+                           "Offset Gain",
+                           DoubleValue (1.0),
+                           MakeDoubleAccessor (&TcpLedbat::m_gain),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("SSParam",
+                           "Possibility of Slow Start",
+                           EnumValue (DO_SLOWSTART),
+                           MakeEnumAccessor (&TcpLedbat::SetDoSs),
+                           MakeEnumChecker (DO_SLOWSTART, "yes", DO_NOT_SLOWSTART, "no"))
+            .AddAttribute ("MinCwnd",
+                           "Minimum cWnd for Ledbat",
+                           UintegerValue (2),
+                           MakeUintegerAccessor (&TcpLedbat::m_minCwnd),
+                           MakeUintegerChecker<uint32_t> ());
   return tid;
 }
 
-void TcpLedbat::SetDoSs (SlowStartType doSS)
+void
+TcpLedbat::SetDoSs (SlowStartType doSS)
 {
   NS_LOG_FUNCTION (this << doSS);
   m_doSs = doSS;
@@ -87,7 +89,7 @@ void TcpLedbat::SetDoSs (SlowStartType doSS)
 }
 
 TcpLedbat::TcpLedbat (void)
-  : TcpNewReno ()
+    : TcpNewReno ()
 {
   NS_LOG_FUNCTION (this);
   m_target = MilliSeconds (100);
@@ -103,7 +105,8 @@ TcpLedbat::TcpLedbat (void)
   m_minCwnd = 2;
 }
 
-void TcpLedbat::InitCircBuf (struct OwdCircBuf &buffer)
+void
+TcpLedbat::InitCircBuf (struct OwdCircBuf& buffer)
 {
   NS_LOG_FUNCTION (this);
   buffer.buffer.clear ();
@@ -111,7 +114,7 @@ void TcpLedbat::InitCircBuf (struct OwdCircBuf &buffer)
 }
 
 TcpLedbat::TcpLedbat (const TcpLedbat& sock)
-  : TcpNewReno (sock)
+    : TcpNewReno (sock)
 {
   NS_LOG_FUNCTION (this);
   m_target = sock.m_target;
@@ -144,7 +147,8 @@ TcpLedbat::GetName () const
   return "TcpLedbat";
 }
 
-uint32_t TcpLedbat::MinCircBuf (struct OwdCircBuf &b)
+uint32_t
+TcpLedbat::MinCircBuf (struct OwdCircBuf& b)
 {
   NS_LOG_FUNCTION_NOARGS ();
   if (b.buffer.size () == 0)
@@ -157,19 +161,22 @@ uint32_t TcpLedbat::MinCircBuf (struct OwdCircBuf &b)
     }
 }
 
-uint32_t TcpLedbat::CurrentDelay (FilterFunction filter)
+uint32_t
+TcpLedbat::CurrentDelay (FilterFunction filter)
 {
   NS_LOG_FUNCTION (this);
   return filter (m_noiseFilter);
 }
 
-uint32_t TcpLedbat::BaseDelay ()
+uint32_t
+TcpLedbat::BaseDelay ()
 {
   NS_LOG_FUNCTION (this);
   return MinCircBuf (m_baseHistory);
 }
 
-void TcpLedbat::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
+void
+TcpLedbat::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
 {
   NS_LOG_FUNCTION (this << tcb << segmentsAcked);
   if (tcb->m_cWnd.Get () <= tcb->m_segmentSize)
@@ -187,12 +194,14 @@ void TcpLedbat::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
     }
 }
 
-void TcpLedbat::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
+void
+TcpLedbat::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
 {
   NS_LOG_FUNCTION (this << tcb << segmentsAcked);
   if ((m_flag & LEDBAT_VALID_OWD) == 0)
     {
-      TcpNewReno::CongestionAvoidance (tcb, segmentsAcked); //letting it fall to TCP behaviour if no timestamps
+      TcpNewReno::CongestionAvoidance (
+          tcb, segmentsAcked);  // letting it fall to TCP behaviour if no timestamps
       return;
     }
   int64_t queue_delay;
@@ -214,10 +223,11 @@ void TcpLedbat::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsA
     }
   offset *= m_gain;
   m_sndCwndCnt = static_cast<int32_t> (offset * segmentsAcked * tcb->m_segmentSize);
-  double inc =  (m_sndCwndCnt * 1.0) / (m_target.GetMilliSeconds () * tcb->m_cWnd.Get ());
+  double inc = (m_sndCwndCnt * 1.0) / (m_target.GetMilliSeconds () * tcb->m_cWnd.Get ());
   cwnd += (inc * tcb->m_segmentSize);
 
-  max_cwnd = static_cast<uint32_t> (tcb->m_highTxMark.Get () - tcb->m_lastAckedSeq) + segmentsAcked * tcb->m_segmentSize;
+  max_cwnd = static_cast<uint32_t> (tcb->m_highTxMark.Get () - tcb->m_lastAckedSeq)
+             + segmentsAcked * tcb->m_segmentSize;
   cwnd = std::min (cwnd, max_cwnd);
   cwnd = std::max (cwnd, m_minCwnd * tcb->m_segmentSize);
   tcb->m_cWnd = cwnd;
@@ -228,7 +238,8 @@ void TcpLedbat::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsA
     }
 }
 
-void TcpLedbat::AddDelay (struct OwdCircBuf &cb, uint32_t owd, uint32_t maxlen)
+void
+TcpLedbat::AddDelay (struct OwdCircBuf& cb, uint32_t owd, uint32_t maxlen)
 {
   NS_LOG_FUNCTION (this << owd << maxlen << cb.buffer.size ());
   if (cb.buffer.size () == 0)
@@ -259,9 +270,10 @@ void TcpLedbat::AddDelay (struct OwdCircBuf &cb, uint32_t owd, uint32_t maxlen)
     }
 }
 
-void TcpLedbat::UpdateBaseDelay (uint32_t owd)
+void
+TcpLedbat::UpdateBaseDelay (uint32_t owd)
 {
-  NS_LOG_FUNCTION (this << owd );
+  NS_LOG_FUNCTION (this << owd);
   if (m_baseHistory.buffer.size () == 0)
     {
       AddDelay (m_baseHistory, owd, m_baseHistoLen);
@@ -288,8 +300,8 @@ void TcpLedbat::UpdateBaseDelay (uint32_t owd)
     }
 }
 
-void TcpLedbat::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                           const Time& rtt)
+void
+TcpLedbat::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt)
 {
   NS_LOG_FUNCTION (this << tcb << segmentsAcked << rtt);
   if (tcb->m_rcvTimestampValue == 0 || tcb->m_rcvTimestampEchoReply == 0)
@@ -302,9 +314,10 @@ void TcpLedbat::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
     }
   if (rtt.IsPositive ())
     {
-      AddDelay (m_noiseFilter, tcb->m_rcvTimestampValue - tcb->m_rcvTimestampEchoReply, m_noiseFilterLen);
+      AddDelay (
+          m_noiseFilter, tcb->m_rcvTimestampValue - tcb->m_rcvTimestampEchoReply, m_noiseFilterLen);
       UpdateBaseDelay (tcb->m_rcvTimestampValue - tcb->m_rcvTimestampEchoReply);
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

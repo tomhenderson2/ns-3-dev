@@ -20,7 +20,8 @@
 #ifndef GTK_CONFIG_STORE_H
 #define GTK_CONFIG_STORE_H
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup configstore
@@ -42,7 +43,6 @@ public:
   void ConfigureAttributes (void);
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* GTK_CONFIG_STORE_H */

@@ -24,9 +24,11 @@
 #define LI_ION_ENERGY_SOURCE_HELPER_H_
 
 #include "energy-model-helper.h"
+
 #include "ns3/node.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -39,16 +41,15 @@ public:
   LiIonEnergySourceHelper ();
   ~LiIonEnergySourceHelper ();
 
-  void Set (std::string name, const AttributeValue &v);
+  void Set (std::string name, const AttributeValue& v);
 
 private:
   virtual Ptr<EnergySource> DoInstall (Ptr<Node> node) const;
 
 private:
-  ObjectFactory m_liIonEnergySource; //!< LiIon Battery factory
-
+  ObjectFactory m_liIonEnergySource;  //!< LiIon Battery factory
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* LI_ION_ENERGY_SOURCE_HELPER_H_ */

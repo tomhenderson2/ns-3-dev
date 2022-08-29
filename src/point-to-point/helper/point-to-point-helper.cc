@@ -19,15 +19,15 @@
  */
 
 #include "ns3/abort.h"
-#include "ns3/log.h"
-#include "ns3/simulator.h"
-#include "ns3/point-to-point-net-device.h"
-#include "ns3/point-to-point-channel.h"
-#include "ns3/queue.h"
-#include "ns3/net-device-queue-interface.h"
 #include "ns3/config.h"
-#include "ns3/packet.h"
+#include "ns3/log.h"
 #include "ns3/names.h"
+#include "ns3/net-device-queue-interface.h"
+#include "ns3/packet.h"
+#include "ns3/point-to-point-channel.h"
+#include "ns3/point-to-point-net-device.h"
+#include "ns3/queue.h"
+#include "ns3/simulator.h"
 
 #ifdef NS3_MPI
 #include "ns3/mpi-interface.h"
@@ -35,10 +35,12 @@
 #include "ns3/point-to-point-remote-channel.h"
 #endif
 
-#include "ns3/trace-helper.h"
 #include "point-to-point-helper.h"
 
-namespace ns3 {
+#include "ns3/trace-helper.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PointToPointHelper");
 
@@ -52,10 +54,14 @@ PointToPointHelper::PointToPointHelper ()
 
 void
 PointToPointHelper::SetQueue (std::string type,
-                              std::string n1, const AttributeValue &v1,
-                              std::string n2, const AttributeValue &v2,
-                              std::string n3, const AttributeValue &v3,
-                              std::string n4, const AttributeValue &v4)
+                              std::string n1,
+                              const AttributeValue& v1,
+                              std::string n2,
+                              const AttributeValue& v2,
+                              std::string n3,
+                              const AttributeValue& v3,
+                              std::string n4,
+                              const AttributeValue& v4)
 {
   QueueBase::AppendItemTypeIfNotPresent (type, "Packet");
 
@@ -67,13 +73,13 @@ PointToPointHelper::SetQueue (std::string type,
 }
 
 void
-PointToPointHelper::SetDeviceAttribute (std::string n1, const AttributeValue &v1)
+PointToPointHelper::SetDeviceAttribute (std::string n1, const AttributeValue& v1)
 {
   m_deviceFactory.Set (n1, v1);
 }
 
 void
-PointToPointHelper::SetChannelAttribute (std::string n1, const AttributeValue &v1)
+PointToPointHelper::SetChannelAttribute (std::string n1, const AttributeValue& v1)
 {
   m_channelFactory.Set (n1, v1);
 }
@@ -85,7 +91,10 @@ PointToPointHelper::DisableFlowControl (void)
 }
 
 void
-PointToPointHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename)
+PointToPointHelper::EnablePcapInternal (std::string prefix,
+                                        Ptr<NetDevice> nd,
+                                        bool promiscuous,
+                                        bool explicitFilename)
 {
   //
   // All of the Pcap enable functions vector through here including the ones
@@ -95,7 +104,8 @@ PointToPointHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, b
   Ptr<PointToPointNetDevice> device = nd->GetObject<PointToPointNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("PointToPointHelper::EnablePcapInternal(): Device " << device << " not of type ns3::PointToPointNetDevice");
+      NS_LOG_INFO ("PointToPointHelper::EnablePcapInternal(): Device "
+                   << device << " not of type ns3::PointToPointNetDevice");
       return;
     }
 
@@ -111,17 +121,15 @@ PointToPointHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, b
       filename = pcapHelper.GetFilenameFromDevice (prefix, device);
     }
 
-  Ptr<PcapFileWrapper> file = pcapHelper.CreateFile (filename, std::ios::out,
-                                                     PcapHelper::DLT_PPP);
+  Ptr<PcapFileWrapper> file = pcapHelper.CreateFile (filename, std::ios::out, PcapHelper::DLT_PPP);
   pcapHelper.HookDefaultSink<PointToPointNetDevice> (device, "PromiscSniffer", file);
 }
 
 void
-PointToPointHelper::EnableAsciiInternal (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  Ptr<NetDevice> nd,
-  bool explicitFilename)
+PointToPointHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
+                                         std::string prefix,
+                                         Ptr<NetDevice> nd,
+                                         bool explicitFilename)
 {
   //
   // All of the ascii enable functions vector through here including the ones
@@ -131,8 +139,8 @@ PointToPointHelper::EnableAsciiInternal (
   Ptr<PointToPointNetDevice> device = nd->GetObject<PointToPointNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("PointToPointHelper::EnableAsciiInternal(): Device " << device <<
-                   " not of type ns3::PointToPointNetDevice");
+      NS_LOG_INFO ("PointToPointHelper::EnableAsciiInternal(): Device "
+                   << device << " not of type ns3::PointToPointNetDevice");
       return;
     }
 
@@ -172,19 +180,23 @@ PointToPointHelper::EnableAsciiInternal (
       //
       // The MacRx trace source provides our "r" event.
       //
-      asciiTraceHelper.HookDefaultReceiveSinkWithoutContext<PointToPointNetDevice> (device, "MacRx", theStream);
+      asciiTraceHelper.HookDefaultReceiveSinkWithoutContext<PointToPointNetDevice> (
+          device, "MacRx", theStream);
 
       //
       // The "+", '-', and 'd' events are driven by trace sources actually in the
       // transmit queue.
       //
-      Ptr<Queue<Packet> > queue = device->GetQueue ();
-      asciiTraceHelper.HookDefaultEnqueueSinkWithoutContext<Queue<Packet> > (queue, "Enqueue", theStream);
-      asciiTraceHelper.HookDefaultDropSinkWithoutContext<Queue<Packet> > (queue, "Drop", theStream);
-      asciiTraceHelper.HookDefaultDequeueSinkWithoutContext<Queue<Packet> > (queue, "Dequeue", theStream);
+      Ptr<Queue<Packet>> queue = device->GetQueue ();
+      asciiTraceHelper.HookDefaultEnqueueSinkWithoutContext<Queue<Packet>> (
+          queue, "Enqueue", theStream);
+      asciiTraceHelper.HookDefaultDropSinkWithoutContext<Queue<Packet>> (queue, "Drop", theStream);
+      asciiTraceHelper.HookDefaultDequeueSinkWithoutContext<Queue<Packet>> (
+          queue, "Dequeue", theStream);
 
       // PhyRxDrop trace source for "d" event
-      asciiTraceHelper.HookDefaultDropSinkWithoutContext<PointToPointNetDevice> (device, "PhyRxDrop", theStream);
+      asciiTraceHelper.HookDefaultDropSinkWithoutContext<PointToPointNetDevice> (
+          device, "PhyRxDrop", theStream);
 
       return;
     }
@@ -205,24 +217,34 @@ PointToPointHelper::EnableAsciiInternal (
   uint32_t deviceid = nd->GetIfIndex ();
   std::ostringstream oss;
 
-  oss << "/NodeList/" << nd->GetNode ()->GetId () << "/DeviceList/" << deviceid << "/$ns3::PointToPointNetDevice/MacRx";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultReceiveSinkWithContext, stream));
+  oss << "/NodeList/" << nd->GetNode ()->GetId () << "/DeviceList/" << deviceid
+      << "/$ns3::PointToPointNetDevice/MacRx";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultReceiveSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::PointToPointNetDevice/TxQueue/Enqueue";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, stream));
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::PointToPointNetDevice/TxQueue/Enqueue";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultEnqueueSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::PointToPointNetDevice/TxQueue/Dequeue";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, stream));
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::PointToPointNetDevice/TxQueue/Dequeue";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultDequeueSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::PointToPointNetDevice/TxQueue/Drop";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::PointToPointNetDevice/TxQueue/Drop";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::PointToPointNetDevice/PhyRxDrop";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::PointToPointNetDevice/PhyRxDrop";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
 }
 
 NetDeviceContainer
@@ -240,12 +262,12 @@ PointToPointHelper::Install (Ptr<Node> a, Ptr<Node> b)
   Ptr<PointToPointNetDevice> devA = m_deviceFactory.Create<PointToPointNetDevice> ();
   devA->SetAddress (Mac48Address::Allocate ());
   a->AddDevice (devA);
-  Ptr<Queue<Packet> > queueA = m_queueFactory.Create<Queue<Packet> > ();
+  Ptr<Queue<Packet>> queueA = m_queueFactory.Create<Queue<Packet>> ();
   devA->SetQueue (queueA);
   Ptr<PointToPointNetDevice> devB = m_deviceFactory.Create<PointToPointNetDevice> ();
   devB->SetAddress (Mac48Address::Allocate ());
   b->AddDevice (devB);
-  Ptr<Queue<Packet> > queueB = m_queueFactory.Create<Queue<Packet> > ();
+  Ptr<Queue<Packet>> queueB = m_queueFactory.Create<Queue<Packet>> ();
   devB->SetQueue (queueB);
   if (m_enableFlowControl)
     {
@@ -325,4 +347,4 @@ PointToPointHelper::Install (std::string aName, std::string bName)
   return Install (a, b);
 }
 
-} // namespace ns3
+}  // namespace ns3

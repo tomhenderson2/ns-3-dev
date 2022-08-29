@@ -14,17 +14,16 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-
-#include <cmath>
-#include <gsl/gsl_cdf.h>
-#include <gsl/gsl_histogram.h>
-#include <ctime>
-#include <fstream>
-
-#include "ns3/test.h"
 #include "ns3/double.h"
 #include "ns3/random-variable-stream.h"
 #include "ns3/rng-seed-manager.h"
+#include "ns3/test.h"
+
+#include <cmath>
+#include <ctime>
+#include <fstream>
+#include <gsl/gsl_cdf.h>
+#include <gsl/gsl_histogram.h>
 
 using namespace ns3;
 
@@ -49,7 +48,7 @@ using namespace ns3;
  * \param end The end value.
  */
 void
-FillHistoRangeUniformly (double *array, uint32_t n, double start, double end)
+FillHistoRangeUniformly (double* array, uint32_t n, double start, double end)
 {
   double increment = (end - start) / (n - 1.);
   double d = start;
@@ -91,16 +90,18 @@ private:
 };
 
 RngUniformTestCase::RngUniformTestCase ()
-  : TestCase ("Uniform Random Number Generator")
-{}
+    : TestCase ("Uniform Random Number Generator")
+{
+}
 
 RngUniformTestCase::~RngUniformTestCase ()
-{}
+{
+}
 
 double
 RngUniformTestCase::ChiSquaredTest (Ptr<UniformRandomVariable> u)
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
   gsl_histogram_set_ranges_uniform (h, 0., 1.);
 
   for (uint32_t i = 0; i < N_MEASUREMENTS; ++i)
@@ -182,16 +183,18 @@ private:
 };
 
 RngNormalTestCase::RngNormalTestCase ()
-  : TestCase ("Normal Random Number Generator")
-{}
+    : TestCase ("Normal Random Number Generator")
+{
+}
 
 RngNormalTestCase::~RngNormalTestCase ()
-{}
+{
+}
 
 double
 RngNormalTestCase::ChiSquaredTest (Ptr<NormalRandomVariable> n)
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
 
   double range[N_BINS + 1];
   FillHistoRangeUniformly (range, N_BINS + 1, -4., 4.);
@@ -287,16 +290,18 @@ private:
 };
 
 RngExponentialTestCase::RngExponentialTestCase ()
-  : TestCase ("Exponential Random Number Generator")
-{}
+    : TestCase ("Exponential Random Number Generator")
+{
+}
 
 RngExponentialTestCase::~RngExponentialTestCase ()
-{}
+{
+}
 
 double
 RngExponentialTestCase::ChiSquaredTest (Ptr<ExponentialRandomVariable> e)
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
 
   double range[N_BINS + 1];
   FillHistoRangeUniformly (range, N_BINS + 1, 0., 10.);
@@ -391,16 +396,18 @@ private:
 };
 
 RngParetoTestCase::RngParetoTestCase ()
-  : TestCase ("Pareto Random Number Generator")
-{}
+    : TestCase ("Pareto Random Number Generator")
+{
+}
 
 RngParetoTestCase::~RngParetoTestCase ()
-{}
+{
+}
 
 double
 RngParetoTestCase::ChiSquaredTest (Ptr<ParetoRandomVariable> p)
 {
-  gsl_histogram * h = gsl_histogram_alloc (N_BINS);
+  gsl_histogram* h = gsl_histogram_alloc (N_BINS);
 
   double range[N_BINS + 1];
   FillHistoRangeUniformly (range, N_BINS + 1, 1., 10.);
@@ -482,7 +489,7 @@ public:
 };
 
 RngTestSuite::RngTestSuite ()
-  : TestSuite ("random-number-generators", UNIT)
+    : TestSuite ("random-number-generators", UNIT)
 {
   AddTestCase (new RngUniformTestCase, TestCase::QUICK);
   AddTestCase (new RngNormalTestCase, TestCase::QUICK);
@@ -490,4 +497,4 @@ RngTestSuite::RngTestSuite ()
   AddTestCase (new RngParetoTestCase, TestCase::QUICK);
 }
 
-static RngTestSuite g_rngTestSuite; //!< Static variable for test initialization
+static RngTestSuite g_rngTestSuite;  //!< Static variable for test initialization

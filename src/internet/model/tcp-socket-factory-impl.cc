@@ -18,15 +18,20 @@
  * Author: Raj Bhattacharjea <raj.b@gatech.edu>
  */
 #include "tcp-socket-factory-impl.h"
-#include "tcp-l4-protocol.h"
-#include "ns3/socket.h"
-#include "ns3/assert.h"
 
-namespace ns3 {
+#include "tcp-l4-protocol.h"
+
+#include "ns3/assert.h"
+#include "ns3/socket.h"
+
+namespace ns3
+{
 
 TcpSocketFactoryImpl::TcpSocketFactoryImpl ()
-  : m_tcp (0)
-{}
+    : m_tcp (0)
+{
+}
+
 TcpSocketFactoryImpl::~TcpSocketFactoryImpl ()
 {
   NS_ASSERT (!m_tcp);
@@ -51,4 +56,4 @@ TcpSocketFactoryImpl::DoDispose (void)
   TcpSocketFactory::DoDispose ();
 }
 
-} // namespace ns3
+}  // namespace ns3

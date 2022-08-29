@@ -18,22 +18,25 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
+#include "packet-socket-client.h"
+
+#include "ns3/abort.h"
 #include "ns3/log.h"
 #include "ns3/nstime.h"
 #include "ns3/packet-socket-address.h"
-#include "ns3/packet-socket.h"
 #include "ns3/packet-socket-factory.h"
-#include "ns3/socket.h"
+#include "ns3/packet-socket.h"
+#include "ns3/packet.h"
 #include "ns3/simulator.h"
 #include "ns3/socket-factory.h"
-#include "ns3/packet.h"
+#include "ns3/socket.h"
 #include "ns3/uinteger.h"
-#include "ns3/abort.h"
-#include "packet-socket-client.h"
-#include <cstdlib>
-#include <cstdio>
 
-namespace ns3 {
+#include <cstdio>
+#include <cstdlib>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PacketSocketClient");
 
@@ -42,34 +45,37 @@ NS_OBJECT_ENSURE_REGISTERED (PacketSocketClient);
 TypeId
 PacketSocketClient::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PacketSocketClient")
-    .SetParent<Application> ()
-    .SetGroupName ("Network")
-    .AddConstructor<PacketSocketClient> ()
-    .AddAttribute ("MaxPackets",
-                   "The maximum number of packets the application will send (zero means infinite)",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&PacketSocketClient::m_maxPackets),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Interval",
-                   "The time to wait between packets", TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&PacketSocketClient::m_interval),
-                   MakeTimeChecker ())
-    .AddAttribute ("PacketSize",
-                   "Size of packets generated (bytes).",
-                   UintegerValue (1024),
-                   MakeUintegerAccessor (&PacketSocketClient::m_size),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Priority",
-                   "Priority assigned to the packets generated.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&PacketSocketClient::SetPriority,
-                                         &PacketSocketClient::GetPriority),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddTraceSource ("Tx", "A packet has been sent",
-                     MakeTraceSourceAccessor (&PacketSocketClient::m_txTrace),
-                     "ns3::Packet::AddressTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PacketSocketClient")
+            .SetParent<Application> ()
+            .SetGroupName ("Network")
+            .AddConstructor<PacketSocketClient> ()
+            .AddAttribute (
+                "MaxPackets",
+                "The maximum number of packets the application will send (zero means infinite)",
+                UintegerValue (100),
+                MakeUintegerAccessor (&PacketSocketClient::m_maxPackets),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Interval",
+                           "The time to wait between packets",
+                           TimeValue (Seconds (1.0)),
+                           MakeTimeAccessor (&PacketSocketClient::m_interval),
+                           MakeTimeChecker ())
+            .AddAttribute ("PacketSize",
+                           "Size of packets generated (bytes).",
+                           UintegerValue (1024),
+                           MakeUintegerAccessor (&PacketSocketClient::m_size),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Priority",
+                           "Priority assigned to the packets generated.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&PacketSocketClient::SetPriority,
+                                                 &PacketSocketClient::GetPriority),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddTraceSource ("Tx",
+                             "A packet has been sent",
+                             MakeTraceSourceAccessor (&PacketSocketClient::m_txTrace),
+                             "ns3::Packet::AddressTracedCallback");
   return tid;
 }
 
@@ -138,7 +144,7 @@ PacketSocketClient::StartApplication (void)
         }
     }
 
-  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_sendEvent = Simulator::ScheduleNow (&PacketSocketClient::Send, this);
 }
 
@@ -164,10 +170,9 @@ PacketSocketClient::Send (void)
   if ((m_socket->Send (p)) >= 0)
     {
       m_txTrace (p, m_peerAddress);
-      NS_LOG_INFO ("TraceDelay TX " << m_size << " bytes to "
-                                    << peerAddressStringStream.str () << " Uid: "
-                                    << p->GetUid () << " Time: "
-                                    << (Simulator::Now ()).GetSeconds ());
+      NS_LOG_INFO ("TraceDelay TX " << m_size << " bytes to " << peerAddressStringStream.str ()
+                                    << " Uid: " << p->GetUid ()
+                                    << " Time: " << (Simulator::Now ()).GetSeconds ());
     }
   else
     {
@@ -182,4 +187,4 @@ PacketSocketClient::Send (void)
     }
 }
 
-} // Namespace ns3
+}  // Namespace ns3

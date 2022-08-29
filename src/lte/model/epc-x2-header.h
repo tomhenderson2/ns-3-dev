@@ -26,9 +26,8 @@
 
 #include <vector>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 
 class EpcX2Header : public Header
 {
@@ -45,8 +44,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
-
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get message type function
@@ -81,33 +79,31 @@ public:
    */
   void SetNumberOfIes (uint32_t numberOfIes);
 
-
   /// Procedure code enumeration
   enum ProcedureCode_t
   {
-    HandoverPreparation     = 0,
-    LoadIndication          = 2,
-    SnStatusTransfer        = 4,
-    UeContextRelease        = 5,
+    HandoverPreparation = 0,
+    LoadIndication = 2,
+    SnStatusTransfer = 4,
+    UeContextRelease = 5,
     ResourceStatusReporting = 10
   };
 
   /// Type of message enumeration
   enum TypeOfMessage_t
   {
-    InitiatingMessage       = 0,
-    SuccessfulOutcome       = 1,
-    UnsuccessfulOutcome     = 2
+    InitiatingMessage = 0,
+    SuccessfulOutcome = 1,
+    UnsuccessfulOutcome = 2
   };
 
 private:
-  uint8_t m_messageType; ///< message type
-  uint8_t m_procedureCode; ///< procedure code
+  uint8_t m_messageType;  ///< message type
+  uint8_t m_procedureCode;  ///< procedure code
 
-  uint32_t m_lengthOfIes; ///< length of IEs
-  uint32_t m_numberOfIes; ///< number of IEs
+  uint32_t m_lengthOfIes;  ///< length of IEs
+  uint32_t m_numberOfIes;  ///< number of IEs
 };
-
 
 /**
  * EpcX2HandoverRequestHeader
@@ -127,8 +123,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
-
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get old ENB X2 AP ID function
@@ -178,12 +173,12 @@ public:
    * Get bearers function
    * \returns <EpcX2Sap::ErabToBeSetupItem>
    */
-  std::vector <EpcX2Sap::ErabToBeSetupItem> GetBearers () const;
+  std::vector<EpcX2Sap::ErabToBeSetupItem> GetBearers () const;
   /**
    * Set bearers function
    * \param bearers std::vector <EpcX2Sap::ErabToBeSetupItem>
    */
-  void SetBearers (std::vector <EpcX2Sap::ErabToBeSetupItem> bearers);
+  void SetBearers (std::vector<EpcX2Sap::ErabToBeSetupItem> bearers);
 
   /**
    * Get UE Aggregate Max Bit Rate Downlink function
@@ -219,16 +214,16 @@ public:
   uint32_t GetNumberOfIes () const;
 
 private:
-  uint32_t          m_numberOfIes; ///< number of IEs
-  uint32_t          m_headerLength; ///< header length
+  uint32_t m_numberOfIes;  ///< number of IEs
+  uint32_t m_headerLength;  ///< header length
 
-  uint16_t          m_oldEnbUeX2apId; ///< old ENB UE X1 AP ID
-  uint16_t          m_cause; ///< cause
-  uint16_t          m_targetCellId; ///< target cell ID
-  uint32_t          m_mmeUeS1apId; ///< MME UE S1 AP ID
-  uint64_t          m_ueAggregateMaxBitRateDownlink; ///< aggregate max bit rate downlink
-  uint64_t          m_ueAggregateMaxBitRateUplink; ///< aggregate max bit rate uplink
-  std::vector <EpcX2Sap::ErabToBeSetupItem> m_erabsToBeSetupList; ///< ERAB to be setup list
+  uint16_t m_oldEnbUeX2apId;  ///< old ENB UE X1 AP ID
+  uint16_t m_cause;  ///< cause
+  uint16_t m_targetCellId;  ///< target cell ID
+  uint32_t m_mmeUeS1apId;  ///< MME UE S1 AP ID
+  uint64_t m_ueAggregateMaxBitRateDownlink;  ///< aggregate max bit rate downlink
+  uint64_t m_ueAggregateMaxBitRateUplink;  ///< aggregate max bit rate uplink
+  std::vector<EpcX2Sap::ErabToBeSetupItem> m_erabsToBeSetupList;  ///< ERAB to be setup list
 };
 
 /**
@@ -249,8 +244,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
-
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get old ENB UE X2 AP ID function
@@ -278,23 +272,23 @@ public:
    * Get admittied bearers function
    * \returns <EpcX2Sap::ErabAdmittedItem>
    */
-  std::vector <EpcX2Sap::ErabAdmittedItem> GetAdmittedBearers () const;
+  std::vector<EpcX2Sap::ErabAdmittedItem> GetAdmittedBearers () const;
   /**
    * Set admitted bearers function
    * \param bearers the admitted bearers
    */
-  void SetAdmittedBearers (std::vector <EpcX2Sap::ErabAdmittedItem> bearers);
+  void SetAdmittedBearers (std::vector<EpcX2Sap::ErabAdmittedItem> bearers);
 
   /**
    * Get not admitted bearers function
    * \returns the not admitted bearers
    */
-  std::vector <EpcX2Sap::ErabNotAdmittedItem> GetNotAdmittedBearers () const;
+  std::vector<EpcX2Sap::ErabNotAdmittedItem> GetNotAdmittedBearers () const;
   /**
    * Set not admitted bearers function
    * \param bearers the not admitted bearers
    */
-  void SetNotAdmittedBearers (std::vector <EpcX2Sap::ErabNotAdmittedItem> bearers);
+  void SetNotAdmittedBearers (std::vector<EpcX2Sap::ErabNotAdmittedItem> bearers);
 
   /**
    * Get length of IEs function
@@ -308,15 +302,14 @@ public:
   uint32_t GetNumberOfIes () const;
 
 private:
-  uint32_t          m_numberOfIes; ///< number of IEs
-  uint32_t          m_headerLength; ///< header length
+  uint32_t m_numberOfIes;  ///< number of IEs
+  uint32_t m_headerLength;  ///< header length
 
-  uint16_t          m_oldEnbUeX2apId; ///< old ENB UE X2 AP ID
-  uint16_t          m_newEnbUeX2apId; ///< new ENB UE X2 AP ID
-  std::vector <EpcX2Sap::ErabAdmittedItem>     m_erabsAdmittedList; ///< ERABs admitted list
-  std::vector <EpcX2Sap::ErabNotAdmittedItem>  m_erabsNotAdmittedList; ///< ERABs not admitted list
+  uint16_t m_oldEnbUeX2apId;  ///< old ENB UE X2 AP ID
+  uint16_t m_newEnbUeX2apId;  ///< new ENB UE X2 AP ID
+  std::vector<EpcX2Sap::ErabAdmittedItem> m_erabsAdmittedList;  ///< ERABs admitted list
+  std::vector<EpcX2Sap::ErabNotAdmittedItem> m_erabsNotAdmittedList;  ///< ERABs not admitted list
 };
-
 
 /**
  * EpcX2HandoverPreparationFailureHeader
@@ -336,8 +329,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
-
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get old ENB UE X2 AP ID function
@@ -384,14 +376,13 @@ public:
   uint32_t GetNumberOfIes () const;
 
 private:
-  uint32_t          m_numberOfIes; ///< number of IEs
-  uint32_t          m_headerLength; ///< header length
+  uint32_t m_numberOfIes;  ///< number of IEs
+  uint32_t m_headerLength;  ///< header length
 
-  uint16_t          m_oldEnbUeX2apId; ///< old ENB UE X2 AP ID
-  uint16_t          m_cause; ///< cause
-  uint16_t          m_criticalityDiagnostics; ///< criticality diagnostics
+  uint16_t m_oldEnbUeX2apId;  ///< old ENB UE X2 AP ID
+  uint16_t m_cause;  ///< cause
+  uint16_t m_criticalityDiagnostics;  ///< criticality diagnostics
 };
-
 
 /**
  * EpcX2SnStatusTransferHeader
@@ -411,8 +402,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
-
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get old ENB UE X2 AP ID function
@@ -440,12 +430,14 @@ public:
    * Get ERABs subject to status transfer list function
    * \returns std::vector <EpcX2Sap::ErabsSubjectToStatusTransferItem>
    */
-  std::vector <EpcX2Sap::ErabsSubjectToStatusTransferItem> GetErabsSubjectToStatusTransferList () const;
+  std::vector<EpcX2Sap::ErabsSubjectToStatusTransferItem>
+  GetErabsSubjectToStatusTransferList () const;
   /**
    * Set ERABs subject to status transfer list function
    * \param erabs std::vector <EpcX2Sap::ErabsSubjectToStatusTransferItem>
    */
-  void SetErabsSubjectToStatusTransferList (std::vector <EpcX2Sap::ErabsSubjectToStatusTransferItem> erabs);
+  void SetErabsSubjectToStatusTransferList (
+      std::vector<EpcX2Sap::ErabsSubjectToStatusTransferItem> erabs);
 
   /**
    * Get length of IEs function
@@ -459,12 +451,13 @@ public:
   uint32_t GetNumberOfIes () const;
 
 private:
-  uint32_t          m_numberOfIes; ///< number of IEs
-  uint32_t          m_headerLength; ///< header length
+  uint32_t m_numberOfIes;  ///< number of IEs
+  uint32_t m_headerLength;  ///< header length
 
-  uint16_t          m_oldEnbUeX2apId; ///< old ENB UE X2 AP ID
-  uint16_t          m_newEnbUeX2apId; ///< new ENB UE X2 AP ID
-  std::vector <EpcX2Sap::ErabsSubjectToStatusTransferItem> m_erabsSubjectToStatusTransferList; ///< ERABs subject to status transfer list
+  uint16_t m_oldEnbUeX2apId;  ///< old ENB UE X2 AP ID
+  uint16_t m_newEnbUeX2apId;  ///< new ENB UE X2 AP ID
+  std::vector<EpcX2Sap::ErabsSubjectToStatusTransferItem>
+      m_erabsSubjectToStatusTransferList;  ///< ERABs subject to status transfer list
 };
 
 /**
@@ -485,8 +478,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
-
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get old ENB UE X2 AP ID function
@@ -522,13 +514,12 @@ public:
   uint32_t GetNumberOfIes () const;
 
 private:
-  uint32_t          m_numberOfIes; ///< number of IEs
-  uint32_t          m_headerLength; ///< header length
+  uint32_t m_numberOfIes;  ///< number of IEs
+  uint32_t m_headerLength;  ///< header length
 
-  uint16_t          m_oldEnbUeX2apId; ///< old ENB UE X2 AP ID
-  uint16_t          m_newEnbUeX2apId; ///< new ENB UE X2 AP ID
+  uint16_t m_oldEnbUeX2apId;  ///< old ENB UE X2 AP ID
+  uint16_t m_newEnbUeX2apId;  ///< new ENB UE X2 AP ID
 };
-
 
 /**
  * EpcX2LoadInformationHeader
@@ -548,19 +539,18 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
-
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get cell information list function
    * \returns std::vector <EpcX2Sap::CellInformationItem>
    */
-  std::vector <EpcX2Sap::CellInformationItem> GetCellInformationList () const;
+  std::vector<EpcX2Sap::CellInformationItem> GetCellInformationList () const;
   /**
    * Set cell information list function
    * \param cellInformationList std::vector <EpcX2Sap::CellInformationItem>
    */
-  void SetCellInformationList (std::vector <EpcX2Sap::CellInformationItem> cellInformationList);
+  void SetCellInformationList (std::vector<EpcX2Sap::CellInformationItem> cellInformationList);
 
   /**
    * Get length of IEs function
@@ -574,12 +564,11 @@ public:
   uint32_t GetNumberOfIes () const;
 
 private:
-  uint32_t          m_numberOfIes; ///< number of IEs
-  uint32_t          m_headerLength; ///< length of IEs
+  uint32_t m_numberOfIes;  ///< number of IEs
+  uint32_t m_headerLength;  ///< length of IEs
 
-  std::vector <EpcX2Sap::CellInformationItem> m_cellInformationList; ///< cell information list
+  std::vector<EpcX2Sap::CellInformationItem> m_cellInformationList;  ///< cell information list
 };
-
 
 /**
  * EpcX2ResourceStatusUpdateHeader
@@ -599,8 +588,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
-
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get ENB1 measurement ID function
@@ -628,12 +616,13 @@ public:
    * Get cell measurement results list function
    * \returns the cell measurement results list
    */
-  std::vector <EpcX2Sap::CellMeasurementResultItem> GetCellMeasurementResultList () const;
+  std::vector<EpcX2Sap::CellMeasurementResultItem> GetCellMeasurementResultList () const;
   /**
    * Set cell measurement results list function
    * \param cellMeasurementResultList the cell measurement results list
    */
-  void SetCellMeasurementResultList (std::vector <EpcX2Sap::CellMeasurementResultItem> cellMeasurementResultList);
+  void SetCellMeasurementResultList (
+      std::vector<EpcX2Sap::CellMeasurementResultItem> cellMeasurementResultList);
 
   /**
    * Get length of IEs function
@@ -647,15 +636,15 @@ public:
   uint32_t GetNumberOfIes () const;
 
 private:
-  uint32_t          m_numberOfIes; ///< number of IEs
-  uint32_t          m_headerLength; ///< header length
+  uint32_t m_numberOfIes;  ///< number of IEs
+  uint32_t m_headerLength;  ///< header length
 
-  uint16_t          m_enb1MeasurementId; ///< ENB1 measurement
-  uint16_t          m_enb2MeasurementId; ///< ENB2 measurement
-  std::vector <EpcX2Sap::CellMeasurementResultItem> m_cellMeasurementResultList; ///< cell measurement result list
+  uint16_t m_enb1MeasurementId;  ///< ENB1 measurement
+  uint16_t m_enb2MeasurementId;  ///< ENB2 measurement
+  std::vector<EpcX2Sap::CellMeasurementResultItem>
+      m_cellMeasurementResultList;  ///< cell measurement result list
 };
 
+}  // namespace ns3
 
-} // namespace ns3
-
-#endif // EPC_X2_HEADER_H
+#endif  // EPC_X2_HEADER_H

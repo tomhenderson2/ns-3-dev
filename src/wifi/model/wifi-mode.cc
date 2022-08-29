@@ -19,36 +19,45 @@
  *          Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include <cmath>
-#include "ns3/log.h"
 #include "wifi-mode.h"
+
 #include "wifi-tx-vector.h"
+
 #include "ns3/he-ru.h"
+#include "ns3/log.h"
 
-namespace ns3 {
+#include <cmath>
 
-bool operator == (const WifiMode &a, const WifiMode &b)
+namespace ns3
+{
+
+bool
+operator== (const WifiMode& a, const WifiMode& b)
 {
   return a.GetUid () == b.GetUid ();
 }
 
-bool operator != (const WifiMode &a, const WifiMode &b)
+bool
+operator!= (const WifiMode& a, const WifiMode& b)
 {
   return a.GetUid () != b.GetUid ();
 }
 
-bool operator < (const WifiMode &a, const WifiMode &b)
+bool
+operator<(const WifiMode& a, const WifiMode& b)
 {
   return a.GetUid () < b.GetUid ();
 }
 
-std::ostream & operator << (std::ostream & os, const WifiMode &mode)
+std::ostream&
+operator<< (std::ostream& os, const WifiMode& mode)
 {
   os << mode.GetUniqueName ();
   return os;
 }
 
-std::istream & operator >> (std::istream &is, WifiMode &mode)
+std::istream&
+operator>> (std::istream& is, WifiMode& mode)
 {
   std::string str;
   is >> str;
@@ -69,7 +78,7 @@ WifiMode::IsAllowed (uint16_t channelWidth, uint8_t nss) const
 bool
 WifiMode::IsAllowed (const WifiTxVector& txVector) const
 {
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
   return item->IsAllowedCallback (txVector);
 }
 
@@ -93,7 +102,7 @@ WifiMode::GetPhyRate (uint16_t channelWidth, uint16_t guardInterval, uint8_t nss
 uint64_t
 WifiMode::GetPhyRate (const WifiTxVector& txVector, uint16_t staId) const
 {
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
   return item->GetPhyRateCallback (txVector, staId);
 }
 
@@ -106,7 +115,7 @@ WifiMode::GetDataRate (uint16_t channelWidth) const
 uint64_t
 WifiMode::GetDataRate (const WifiTxVector& txVector, uint16_t staId) const
 {
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
   return item->GetDataRateCallback (txVector, staId);
 }
 
@@ -125,43 +134,43 @@ WifiMode::GetDataRate (uint16_t channelWidth, uint16_t guardInterval, uint8_t ns
 WifiCodeRate
 WifiMode::GetCodeRate (void) const
 {
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
   return item->GetCodeRateCallback ();
 }
 
 uint16_t
 WifiMode::GetConstellationSize (void) const
 {
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
   return item->GetConstellationSizeCallback ();
 }
 
 std::string
 WifiMode::GetUniqueName (void) const
 {
-  //needed for ostream printing of the invalid mode
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  // needed for ostream printing of the invalid mode
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
   return item->uniqueUid;
 }
 
 bool
 WifiMode::IsMandatory (void) const
 {
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
   return item->isMandatory;
 }
 
 uint8_t
 WifiMode::GetMcsValue (void) const
 {
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
   if (item->modClass >= WIFI_MOD_CLASS_HT)
     {
       return item->mcsValue;
     }
   else
     {
-      //We should not go here!
+      // We should not go here!
       NS_ASSERT (false);
       return 0;
     }
@@ -176,15 +185,16 @@ WifiMode::GetUid (void) const
 WifiModulationClass
 WifiMode::GetModulationClass () const
 {
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
   return item->modClass;
 }
 
 uint64_t
 WifiMode::GetNonHtReferenceRate (void) const
 {
-  WifiModeFactory::WifiModeItem *item = WifiModeFactory::GetFactory ()->Get (m_uid);
-  NS_ASSERT_MSG (!item->GetNonHtReferenceRateCallback.IsNull (), "Trying to get HT reference rate for a non-HT rate");
+  WifiModeFactory::WifiModeItem* item = WifiModeFactory::GetFactory ()->Get (m_uid);
+  NS_ASSERT_MSG (!item->GetNonHtReferenceRateCallback.IsNull (),
+                 "Trying to get HT reference rate for a non-HT rate");
   return item->GetNonHtReferenceRateCallback ();
 }
 
@@ -236,12 +246,14 @@ WifiMode::IsHigherDataRate (WifiMode mode) const
 }
 
 WifiMode::WifiMode ()
-  : m_uid (0)
-{}
+    : m_uid (0)
+{
+}
 
 WifiMode::WifiMode (uint32_t uid)
-  : m_uid (uid)
-{}
+    : m_uid (uid)
+{
+}
 
 WifiMode::WifiMode (std::string name)
 {
@@ -251,7 +263,8 @@ WifiMode::WifiMode (std::string name)
 ATTRIBUTE_HELPER_CPP (WifiMode);
 
 WifiModeFactory::WifiModeFactory ()
-{}
+{
+}
 
 WifiMode
 WifiModeFactory::CreateWifiMode (std::string uniqueName,
@@ -263,24 +276,27 @@ WifiModeFactory::CreateWifiMode (std::string uniqueName,
                                  DataRateCallback dataRateCallback,
                                  AllowedCallback isAllowedCallback)
 {
-  WifiModeFactory *factory = GetFactory ();
+  WifiModeFactory* factory = GetFactory ();
   uint32_t uid = factory->AllocateUid (uniqueName);
-  WifiModeItem *item = factory->Get (uid);
+  WifiModeItem* item = factory->Get (uid);
   item->uniqueUid = uniqueName;
   item->modClass = modClass;
-  //The modulation class for this WifiMode must be valid.
+  // The modulation class for this WifiMode must be valid.
   NS_ASSERT (modClass != WIFI_MOD_CLASS_UNKNOWN);
 
-  //Check for compatibility between modulation class and coding
-  //rate. If modulation class is DSSS then coding rate must be
-  //undefined, and vice versa. I could have done this with an
-  //assertion, but it seems better to always give the error (i.e.,
-  //not only in non-optimised builds) and the cycles that extra test
-  //here costs are only suffered at simulation setup.
-  if ((codeRateCallback () == WIFI_CODE_RATE_UNDEFINED) && modClass != WIFI_MOD_CLASS_DSSS && modClass != WIFI_MOD_CLASS_HR_DSSS)
+  // Check for compatibility between modulation class and coding
+  // rate. If modulation class is DSSS then coding rate must be
+  // undefined, and vice versa. I could have done this with an
+  // assertion, but it seems better to always give the error (i.e.,
+  // not only in non-optimised builds) and the cycles that extra test
+  // here costs are only suffered at simulation setup.
+  if ((codeRateCallback () == WIFI_CODE_RATE_UNDEFINED) && modClass != WIFI_MOD_CLASS_DSSS
+      && modClass != WIFI_MOD_CLASS_HR_DSSS)
     {
-      NS_FATAL_ERROR ("Error in creation of WifiMode named " << uniqueName << std::endl
-                                                             << "Code rate must be WIFI_CODE_RATE_UNDEFINED iff Modulation Class is WIFI_MOD_CLASS_DSSS or WIFI_MOD_CLASS_HR_DSSS");
+      NS_FATAL_ERROR ("Error in creation of WifiMode named "
+                      << uniqueName << std::endl
+                      << "Code rate must be WIFI_CODE_RATE_UNDEFINED iff Modulation Class is "
+                         "WIFI_MOD_CLASS_DSSS or WIFI_MOD_CLASS_HR_DSSS");
     }
 
   item->isMandatory = isMandatory;
@@ -292,7 +308,7 @@ WifiModeFactory::CreateWifiMode (std::string uniqueName,
   item->IsAllowedCallback = isAllowedCallback;
 
   NS_ASSERT (modClass < WIFI_MOD_CLASS_HT);
-  //fill unused MCS item with a dummy value
+  // fill unused MCS item with a dummy value
   item->mcsValue = 0;
 
   return WifiMode (uid);
@@ -310,9 +326,9 @@ WifiModeFactory::CreateWifiMcs (std::string uniqueName,
                                 NonHtReferenceRateCallback nonHtReferenceRateCallback,
                                 AllowedCallback isAllowedCallback)
 {
-  WifiModeFactory *factory = GetFactory ();
+  WifiModeFactory* factory = GetFactory ();
   uint32_t uid = factory->AllocateUid (uniqueName);
-  WifiModeItem *item = factory->Get (uid);
+  WifiModeItem* item = factory->Get (uid);
   item->uniqueUid = uniqueName;
   item->modClass = modClass;
 
@@ -344,24 +360,23 @@ WifiModeFactory::Search (std::string name) const
       j++;
     }
 
-  //If we get here then a matching WifiMode was not found above. This
-  //is a fatal problem, but we try to be helpful by displaying the
-  //list of WifiModes that are supported.
-  NS_LOG_UNCOND ("Could not find match for WifiMode named \""
-                 << name << "\". Valid options are:");
+  // If we get here then a matching WifiMode was not found above. This
+  // is a fatal problem, but we try to be helpful by displaying the
+  // list of WifiModes that are supported.
+  NS_LOG_UNCOND ("Could not find match for WifiMode named \"" << name << "\". Valid options are:");
   for (i = m_itemList.begin (); i != m_itemList.end (); i++)
     {
       NS_LOG_UNCOND ("  " << i->uniqueUid);
     }
-  //Empty fatal error to die. We've already unconditionally logged
-  //the helpful information.
+  // Empty fatal error to die. We've already unconditionally logged
+  // the helpful information.
   NS_FATAL_ERROR ("");
 
-  //This next line is unreachable because of the fatal error
-  //immediately above, and that is fortunate, because we have no idea
-  //what is in WifiMode (0), but we do know it is not what our caller
-  //has requested by name. It's here only because it's the safest
-  //thing that'll give valid code.
+  // This next line is unreachable because of the fatal error
+  // immediately above, and that is fortunate, because we have no idea
+  // what is in WifiMode (0), but we do know it is not what our caller
+  // has requested by name. It's here only because it's the safest
+  // thing that'll give valid code.
   return WifiMode (0);
 }
 
@@ -369,8 +384,7 @@ uint32_t
 WifiModeFactory::AllocateUid (std::string uniqueUid)
 {
   uint32_t j = 0;
-  for (WifiModeItemList::const_iterator i = m_itemList.begin ();
-       i != m_itemList.end (); i++)
+  for (WifiModeItemList::const_iterator i = m_itemList.begin (); i != m_itemList.end (); i++)
     {
       if (i->uniqueUid == uniqueUid)
         {
@@ -383,14 +397,14 @@ WifiModeFactory::AllocateUid (std::string uniqueUid)
   return uid;
 }
 
-WifiModeFactory::WifiModeItem *
+WifiModeFactory::WifiModeItem*
 WifiModeFactory::Get (uint32_t uid)
 {
   NS_ASSERT (uid < m_itemList.size ());
   return &m_itemList[uid];
 }
 
-WifiModeFactory *
+WifiModeFactory*
 WifiModeFactory::GetFactory (void)
 {
   static bool isFirstTime = true;
@@ -398,7 +412,7 @@ WifiModeFactory::GetFactory (void)
   if (isFirstTime)
     {
       uint32_t uid = factory.AllocateUid ("Invalid-WifiMode");
-      WifiModeItem *item = factory.Get (uid);
+      WifiModeItem* item = factory.Get (uid);
       item->uniqueUid = "Invalid-WifiMode";
       item->modClass = WIFI_MOD_CLASS_UNKNOWN;
       item->isMandatory = false;
@@ -414,4 +428,4 @@ WifiModeFactory::GetFactory (void)
   return &factory;
 }
 
-} //namespace ns3
+}  // namespace ns3

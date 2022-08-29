@@ -18,20 +18,22 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/log.h"
-
 #include "ns3/lte-pdcp-header.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LtePdcpHeader");
 
 NS_OBJECT_ENSURE_REGISTERED (LtePdcpHeader);
 
 LtePdcpHeader::LtePdcpHeader ()
-  : m_dcBit (0xff),
-    m_sequenceNumber (0xfffa)
-{}
+    : m_dcBit (0xff),
+      m_sequenceNumber (0xfffa)
+{
+}
 
 LtePdcpHeader::~LtePdcpHeader ()
 {
@@ -63,15 +65,13 @@ LtePdcpHeader::GetSequenceNumber () const
   return m_sequenceNumber;
 }
 
-
 TypeId
 LtePdcpHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LtePdcpHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<LtePdcpHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<LtePdcpHeader> ();
   return tid;
 }
 
@@ -81,26 +81,30 @@ LtePdcpHeader::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 
-void LtePdcpHeader::Print (std::ostream &os)  const
+void
+LtePdcpHeader::Print (std::ostream& os) const
 {
   os << "D/C=" << (uint16_t)m_dcBit;
   os << " SN=" << m_sequenceNumber;
 }
 
-uint32_t LtePdcpHeader::GetSerializedSize (void) const
+uint32_t
+LtePdcpHeader::GetSerializedSize (void) const
 {
   return 2;
 }
 
-void LtePdcpHeader::Serialize (Buffer::Iterator start) const
+void
+LtePdcpHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
-  i.WriteU8 ( (m_dcBit << 7) | (m_sequenceNumber & 0x0F00) >> 8 );
-  i.WriteU8 ( (m_sequenceNumber & 0x00FF) );
+  i.WriteU8 ((m_dcBit << 7) | (m_sequenceNumber & 0x0F00) >> 8);
+  i.WriteU8 ((m_sequenceNumber & 0x00FF));
 }
 
-uint32_t LtePdcpHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+LtePdcpHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   uint8_t byte_1;

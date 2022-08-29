@@ -17,25 +17,25 @@
  *
  */
 
-#include "ns3/test.h"
-#include "ns3/nstime.h"
-#include "ns3/node.h"
-#include "ns3/traced-callback.h"
-#include "ns3/node-container.h"
 #include "ns3/application-container.h"
-#include "ns3/simple-net-device-helper.h"
-#include "ns3/string.h"
-#include "ns3/uinteger.h"
 #include "ns3/boolean.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/ipv4-interface-container.h"
 #include "ns3/bulk-send-application.h"
 #include "ns3/bulk-send-helper.h"
-#include "ns3/packet-sink.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4-interface-container.h"
+#include "ns3/node-container.h"
+#include "ns3/node.h"
+#include "ns3/nstime.h"
 #include "ns3/packet-sink-helper.h"
+#include "ns3/packet-sink.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
+#include "ns3/traced-callback.h"
+#include "ns3/uinteger.h"
 
 using namespace ns3;
 
@@ -64,16 +64,18 @@ private:
    * \param addr the sender's address
    */
   void ReceiveRx (Ptr<const Packet> p, const Address& addr);
-  uint64_t m_sent {0};      //!< number of bytes sent
-  uint64_t m_received {0};  //!< number of bytes received
+  uint64_t m_sent{ 0 };  //!< number of bytes sent
+  uint64_t m_received{ 0 };  //!< number of bytes received
 };
 
 BulkSendBasicTestCase::BulkSendBasicTestCase ()
-  : TestCase ("Check a basic 300KB transfer")
-{}
+    : TestCase ("Check a basic 300KB transfer")
+{
+}
 
 BulkSendBasicTestCase::~BulkSendBasicTestCase ()
-{}
+{
+}
 
 void
 BulkSendBasicTestCase::SendTx (Ptr<const Packet> p)
@@ -106,8 +108,7 @@ BulkSendBasicTestCase::DoRun (void)
   ipv4.SetBase ("10.1.1.0", "255.255.255.0");
   Ipv4InterfaceContainer i = ipv4.Assign (devices);
   uint16_t port = 9;
-  BulkSendHelper sourceHelper ("ns3::TcpSocketFactory",
-                               InetSocketAddress (i.GetAddress (1), port));
+  BulkSendHelper sourceHelper ("ns3::TcpSocketFactory", InetSocketAddress (i.GetAddress (1), port));
   sourceHelper.SetAttribute ("MaxBytes", UintegerValue (300000));
   ApplicationContainer sourceApp = sourceHelper.Install (nodes.Get (0));
   sourceApp.Start (Seconds (0.0));
@@ -154,7 +155,10 @@ private:
    * \param to destination address
    * \param header the SeqTsSizeHeader
    */
-  void SendTx (Ptr<const Packet> p, const Address &from, const Address & to, const SeqTsSizeHeader &header);
+  void SendTx (Ptr<const Packet> p,
+               const Address& from,
+               const Address& to,
+               const SeqTsSizeHeader& header);
   /**
    * Record a packet successfully received
    * \param p the packet
@@ -162,24 +166,32 @@ private:
    * \param to destination address
    * \param header the SeqTsSizeHeader
    */
-  void ReceiveRx (Ptr<const Packet> p, const Address &from, const Address & to, const SeqTsSizeHeader &header);
-  uint64_t m_sent {0};            //!< number of bytes sent
-  uint64_t m_received {0};        //!< number of bytes received
-  uint64_t m_seqTxCounter {0};    //!< Counter for Sequences on Tx
-  uint64_t m_seqRxCounter {0};    //!< Counter for Sequences on Rx
-  Time m_lastTxTs {Seconds (0)};  //!< Last recored timestamp on Tx
-  Time m_lastRxTs {Seconds (0)};  //!< Last recored timestamp on Rx
+  void ReceiveRx (Ptr<const Packet> p,
+                  const Address& from,
+                  const Address& to,
+                  const SeqTsSizeHeader& header);
+  uint64_t m_sent{ 0 };  //!< number of bytes sent
+  uint64_t m_received{ 0 };  //!< number of bytes received
+  uint64_t m_seqTxCounter{ 0 };  //!< Counter for Sequences on Tx
+  uint64_t m_seqRxCounter{ 0 };  //!< Counter for Sequences on Rx
+  Time m_lastTxTs{ Seconds (0) };  //!< Last recored timestamp on Tx
+  Time m_lastRxTs{ Seconds (0) };  //!< Last recored timestamp on Rx
 };
 
 BulkSendSeqTsSizeTestCase::BulkSendSeqTsSizeTestCase ()
-  : TestCase ("Check a 300KB transfer with SeqTsSize header enabled")
-{}
+    : TestCase ("Check a 300KB transfer with SeqTsSize header enabled")
+{
+}
 
 BulkSendSeqTsSizeTestCase::~BulkSendSeqTsSizeTestCase ()
-{}
+{
+}
 
 void
-BulkSendSeqTsSizeTestCase::SendTx (Ptr<const Packet> p, const Address &from, const Address & to, const SeqTsSizeHeader &header)
+BulkSendSeqTsSizeTestCase::SendTx (Ptr<const Packet> p,
+                                   const Address& from,
+                                   const Address& to,
+                                   const SeqTsSizeHeader& header)
 {
   // The header is not serialized onto the packet in this trace
   m_sent += p->GetSize () + header.GetSerializedSize ();
@@ -190,7 +202,10 @@ BulkSendSeqTsSizeTestCase::SendTx (Ptr<const Packet> p, const Address &from, con
 }
 
 void
-BulkSendSeqTsSizeTestCase::ReceiveRx (Ptr<const Packet> p, const Address &from, const Address & to, const SeqTsSizeHeader &header)
+BulkSendSeqTsSizeTestCase::ReceiveRx (Ptr<const Packet> p,
+                                      const Address& from,
+                                      const Address& to,
+                                      const SeqTsSizeHeader& header)
 {
   // The header is not serialized onto the packet in this trace
   m_received += p->GetSize () + header.GetSerializedSize ();
@@ -219,8 +234,7 @@ BulkSendSeqTsSizeTestCase::DoRun (void)
   ipv4.SetBase ("10.1.1.0", "255.255.255.0");
   Ipv4InterfaceContainer i = ipv4.Assign (devices);
   uint16_t port = 9;
-  BulkSendHelper sourceHelper ("ns3::TcpSocketFactory",
-                               InetSocketAddress (i.GetAddress (1), port));
+  BulkSendHelper sourceHelper ("ns3::TcpSocketFactory", InetSocketAddress (i.GetAddress (1), port));
   sourceHelper.SetAttribute ("MaxBytes", UintegerValue (300000));
   sourceHelper.SetAttribute ("EnableSeqTsSizeHeader", BooleanValue (true));
   ApplicationContainer sourceApp = sourceHelper.Install (nodes.Get (0));
@@ -236,8 +250,10 @@ BulkSendSeqTsSizeTestCase::DoRun (void)
   Ptr<BulkSendApplication> source = DynamicCast<BulkSendApplication> (sourceApp.Get (0));
   Ptr<PacketSink> sink = DynamicCast<PacketSink> (sinkApp.Get (0));
 
-  source->TraceConnectWithoutContext ("TxWithSeqTsSize", MakeCallback (&BulkSendSeqTsSizeTestCase::SendTx, this));
-  sink->TraceConnectWithoutContext ("RxWithSeqTsSize", MakeCallback (&BulkSendSeqTsSizeTestCase::ReceiveRx, this));
+  source->TraceConnectWithoutContext ("TxWithSeqTsSize",
+                                      MakeCallback (&BulkSendSeqTsSizeTestCase::SendTx, this));
+  sink->TraceConnectWithoutContext ("RxWithSeqTsSize",
+                                    MakeCallback (&BulkSendSeqTsSizeTestCase::ReceiveRx, this));
 
   Simulator::Run ();
   Simulator::Destroy ();
@@ -259,11 +275,10 @@ public:
 };
 
 BulkSendTestSuite::BulkSendTestSuite ()
-  : TestSuite ("bulk-send-application", UNIT)
+    : TestSuite ("bulk-send-application", UNIT)
 {
   AddTestCase (new BulkSendBasicTestCase, TestCase::QUICK);
   AddTestCase (new BulkSendSeqTsSizeTestCase, TestCase::QUICK);
 }
 
-static BulkSendTestSuite g_bulkSendTestSuite; //!< Static variable for test initialization
-
+static BulkSendTestSuite g_bulkSendTestSuite;  //!< Static variable for test initialization

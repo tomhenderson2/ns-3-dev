@@ -19,16 +19,16 @@
  *  Sascha Alexander Jopen <jopen@cs.uni-bonn.de>
  */
 
-#include <ns3/log.h>
+#include "ns3/rng-seed-manager.h"
+#include <ns3/constant-position-mobility-model.h>
 #include <ns3/core-module.h>
+#include <ns3/log.h>
 #include <ns3/lr-wpan-module.h>
-#include <ns3/propagation-loss-model.h>
+#include <ns3/packet.h>
 #include <ns3/propagation-delay-model.h>
+#include <ns3/propagation-loss-model.h>
 #include <ns3/simulator.h>
 #include <ns3/single-model-spectrum-channel.h>
-#include <ns3/constant-position-mobility-model.h>
-#include <ns3/packet.h>
-#include "ns3/rng-seed-manager.h"
 
 #include <iostream>
 
@@ -57,12 +57,12 @@ private:
    */
   void PlmeEdConfirm (LrWpanPhyEnumeration status, uint8_t level);
 
-  LrWpanPhyEnumeration m_status; //!< PHY status.
-  uint8_t m_level; //!< ED level.
+  LrWpanPhyEnumeration m_status;  //!< PHY status.
+  uint8_t m_level;  //!< ED level.
 };
 
 LrWpanEdTestCase::LrWpanEdTestCase ()
-  : TestCase ("Test the 802.15.4 energie detection")
+    : TestCase ("Test the 802.15.4 energie detection")
 {
   m_status = IEEE_802_15_4_PHY_UNSPECIFIED;
   m_level = 0;
@@ -71,7 +71,9 @@ LrWpanEdTestCase::LrWpanEdTestCase ()
 void
 LrWpanEdTestCase::PlmeEdConfirm (LrWpanPhyEnumeration status, uint8_t level)
 {
-  NS_LOG_UNCOND ("Energy Detection completed with status " << LrWpanHelper::LrWpanPhyEnumerationPrinter (status) << " and energy level " << static_cast<uint32_t> (level));
+  NS_LOG_UNCOND ("Energy Detection completed with status "
+                 << LrWpanHelper::LrWpanPhyEnumerationPrinter (status) << " and energy level "
+                 << static_cast<uint32_t> (level));
   m_status = status;
   m_level = level;
 }
@@ -95,16 +97,16 @@ LrWpanEdTestCase::DoRun (void)
   // packet reception is in progress. The detected energy level is compared to
   // the expected values.
 
-  // Enable calculation of FCS in the trailers. Only necessary when interacting with real devices or wireshark.
-  // GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
+  // Enable calculation of FCS in the trailers. Only necessary when interacting with real devices or
+  // wireshark. GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
 
   // Set the random seed and run number for this test
   RngSeedManager::SetSeed (1);
   RngSeedManager::SetRun (6);
 
   // Create 2 nodes, and a NetDevice for each one
-  Ptr<Node> n0 = CreateObject <Node> ();
-  Ptr<Node> n1 = CreateObject <Node> ();
+  Ptr<Node> n0 = CreateObject<Node> ();
+  Ptr<Node> n1 = CreateObject<Node> ();
 
   Ptr<LrWpanNetDevice> dev0 = CreateObject<LrWpanNetDevice> ();
   Ptr<LrWpanNetDevice> dev1 = CreateObject<LrWpanNetDevice> ();
@@ -119,7 +121,8 @@ LrWpanEdTestCase::DoRun (void)
   // Each device must be attached to the same channel
   Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel> ();
   Ptr<FixedRssLossModel> propModel = CreateObject<FixedRssLossModel> ();
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   channel->AddPropagationLossModel (propModel);
   channel->SetPropagationDelayModel (delayModel);
 
@@ -130,10 +133,12 @@ LrWpanEdTestCase::DoRun (void)
   n0->AddDevice (dev0);
   n1->AddDevice (dev1);
 
-  Ptr<ConstantPositionMobilityModel> sender0Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender0Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   sender0Mobility->SetPosition (Vector (0, 0, 0));
   dev0->GetPhy ()->SetMobility (sender0Mobility);
-  Ptr<ConstantPositionMobilityModel> sender1Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender1Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   // Configure position 10 m distance
   sender1Mobility->SetPosition (Vector (0, 10, 0));
   dev1->GetPhy ()->SetMobility (sender1Mobility);
@@ -164,7 +169,6 @@ LrWpanEdTestCase::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
   NS_TEST_EXPECT_MSG_EQ (m_level, 0, "ED reported signal level 0 (as expected)");
 
-
   // Configure the RX Power to be -106.58 dBm, i.e. exectly to receiver sensitivity.
   propModel->SetRss (-106.58);
 
@@ -186,7 +190,6 @@ LrWpanEdTestCase::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
   NS_TEST_EXPECT_MSG_EQ (m_level, 0, "ED reported signal level 0 (as expected)");
 
-
   // Configure the RX Power to be -81.58 dBm, i.e. 25 dB above receiver sensitivity.
   propModel->SetRss (-81.58);
 
@@ -207,7 +210,6 @@ LrWpanEdTestCase::DoRun (void)
 
   NS_TEST_EXPECT_MSG_EQ (m_status, IEEE_802_15_4_PHY_SUCCESS, "ED status SUCCESS (as expected)");
   NS_TEST_EXPECT_MSG_EQ (m_level, 127, "ED reported signal level 127 (as expected)");
-
 
   // Configure the RX Power to be -66.58 dBm, i.e. 40 dB above receiver sensitivity.
   propModel->SetRss (-66.58);
@@ -265,9 +267,9 @@ public:
 };
 
 LrWpanEdTestSuite::LrWpanEdTestSuite ()
-  : TestSuite ("lr-wpan-energy-detection", UNIT)
+    : TestSuite ("lr-wpan-energy-detection", UNIT)
 {
   AddTestCase (new LrWpanEdTestCase, TestCase::QUICK);
 }
 
-static LrWpanEdTestSuite g_lrWpanEdTestSuite; //!< Static variable for test initialization
+static LrWpanEdTestSuite g_lrWpanEdTestSuite;  //!< Static variable for test initialization

@@ -21,16 +21,17 @@
 #ifndef UAN_CHANNEL_H
 #define UAN_CHANNEL_H
 
-#include "ns3/net-device.h"
 #include "ns3/channel.h"
+#include "ns3/net-device.h"
 #include "ns3/packet.h"
-#include "ns3/uan-prop-model.h"
 #include "ns3/uan-noise-model.h"
+#include "ns3/uan-prop-model.h"
 
 #include <list>
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 class UanNetDevice;
 class UanPhy;
@@ -49,9 +50,9 @@ public:
    * UanDeviceList is a standard template vector of pairs
    * (UanNetDevice, UanTransducer)
    */
-  typedef std::vector<std::pair<Ptr<UanNetDevice>, Ptr<UanTransducer> > > UanDeviceList;
+  typedef std::vector<std::pair<Ptr<UanNetDevice>, Ptr<UanTransducer>>> UanDeviceList;
 
-  UanChannel ();           //!< Constructor
+  UanChannel ();  //!< Constructor
   virtual ~UanChannel ();  //!< Dummy destructor, see DoDispose.
 
   /**
@@ -72,8 +73,8 @@ public:
    * \param txPowerDb Transmission power in dB.
    * \param txmode UanTxMode defining modulation of transmitted packet.
    */
-  virtual void TxPacket  (Ptr<UanTransducer> src, Ptr<Packet> packet, double txPowerDb,
-                          UanTxMode txmode);
+  virtual void
+  TxPacket (Ptr<UanTransducer> src, Ptr<Packet> packet, double txPowerDb, UanTxMode txmode);
 
   /**
    * Adds device to receiver list for this channel.
@@ -97,7 +98,7 @@ public:
    *
    * \param noise The noise model.
    */
-  void SetNoiseModel  (Ptr<UanNoiseModel> noise);
+  void SetNoiseModel (Ptr<UanNoiseModel> noise);
 
   /**
    * Get the noise level on the channel.
@@ -112,8 +113,8 @@ public:
   void Clear (void);
 
 protected:
-  UanDeviceList m_devList;     //!< The list of devices on this channel.
-  Ptr<UanPropModel> m_prop;    //!< The propagation model.
+  UanDeviceList m_devList;  //!< The list of devices on this channel.
+  Ptr<UanPropModel> m_prop;  //!< The propagation model.
   Ptr<UanNoiseModel> m_noise;  //!< The noise model.
   /** Has Clear ever been called on the channel. */
   bool m_cleared;
@@ -133,6 +134,6 @@ protected:
 
 };  // class UanChannel
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_CHANNEL_H */

@@ -20,14 +20,16 @@
 #ifndef UDP_ECHO_HELPER_H
 #define UDP_ECHO_HELPER_H
 
-#include <stdint.h>
 #include "ns3/application-container.h"
-#include "ns3/node-container.h"
-#include "ns3/object-factory.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/ipv6-address.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup udpecho
@@ -51,7 +53,7 @@ public:
    * \param name the name of the attribute to set
    * \param value the value of the attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue &value);
+  void SetAttribute (std::string name, const AttributeValue& value);
 
   /**
    * Create a UdpEchoServerApplication on the specified Node.
@@ -96,7 +98,7 @@ private:
    */
   Ptr<Application> InstallPriv (Ptr<Node> node) const;
 
-  ObjectFactory m_factory; //!< Object factory.
+  ObjectFactory m_factory;  //!< Object factory.
 };
 
 /**
@@ -130,7 +132,7 @@ public:
    * \param name the name of the attribute to set
    * \param value the value of the attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue &value);
+  void SetAttribute (std::string name, const AttributeValue& value);
 
   /**
    * Given a pointer to a UdpEchoClient application, set the data fill of the
@@ -181,7 +183,7 @@ public:
    * \param fillLength The number of bytes in the provided fill pattern.
    * \param dataLength The desired length of the final echo data.
    */
-  void SetFill (Ptr<Application> app, uint8_t *fill, uint32_t fillLength, uint32_t dataLength);
+  void SetFill (Ptr<Application> app, uint8_t* fill, uint32_t fillLength, uint32_t dataLength);
 
   /**
    * Create a udp echo client application on the specified node.  The Node
@@ -224,9 +226,9 @@ private:
    * \returns Ptr to the application installed.
    */
   Ptr<Application> InstallPriv (Ptr<Node> node) const;
-  ObjectFactory m_factory; //!< Object factory.
+  ObjectFactory m_factory;  //!< Object factory.
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UDP_ECHO_HELPER_H */

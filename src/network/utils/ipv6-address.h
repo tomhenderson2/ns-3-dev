@@ -21,18 +21,19 @@
 #ifndef IPV6_ADDRESS_H
 #define IPV6_ADDRESS_H
 
-#include <stdint.h>
-#include <cstring>
-
-#include <ostream>
-
-#include "ns3/attribute-helper.h"
-#include "ns3/address.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/deprecated.h"
 #include "mac8-address.h"
 
-namespace ns3 {
+#include "ns3/address.h"
+#include "ns3/attribute-helper.h"
+#include "ns3/deprecated.h"
+#include "ns3/ipv4-address.h"
+
+#include <cstring>
+#include <ostream>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Ipv6Prefix;
 class Mac16Address;
@@ -58,7 +59,7 @@ public:
    * \brief Constructs an Ipv6Address by parsing the input C-string.
    * \param address the C-string containing the IPv6 address (e.g. 2001:660:4701::1).
    */
-  Ipv6Address (char const* address);
+  Ipv6Address (const char* address);
 
   /**
    * \brief Constructs an Ipv6Address by using the input 16 bytes.
@@ -71,13 +72,13 @@ public:
    * \brief Copy constructor.
    * \param addr Ipv6Address object
    */
-  Ipv6Address (Ipv6Address const & addr);
+  Ipv6Address (const Ipv6Address& addr);
 
   /**
    * \brief Copy constructor.
    * \param addr Ipv6Address pointer
    */
-  Ipv6Address (Ipv6Address const* addr);
+  Ipv6Address (const Ipv6Address* addr);
 
   /**
    * \brief Destructor.
@@ -88,7 +89,7 @@ public:
    * \brief Sets an Ipv6Address by parsing the input C-string.
    * \param address the C-string containing the IPv6 address (e.g. 2001:660:4701::1).
    */
-  void Set (char const* address);
+  void Set (const char* address);
 
   /**
    * \brief Set an Ipv6Address by using the input 16 bytes.
@@ -310,7 +311,7 @@ public:
    * \param prefix the prefix to compare with
    * \return true if the address has the given prefix
    */
-  bool HasPrefix (Ipv6Prefix const& prefix) const;
+  bool HasPrefix (const Ipv6Prefix& prefix) const;
 
   /**
    * \brief Combine this address with a prefix.
@@ -318,7 +319,7 @@ public:
    * \return an IPv6 address that is this address combined
    * (bitwise AND) with a prefix, yielding an IPv6 network address.
    */
-  Ipv6Address CombinePrefix (Ipv6Prefix const & prefix) const;
+  Ipv6Address CombinePrefix (const Ipv6Prefix& prefix) const;
 
   /**
    * \brief If the Address matches the type.
@@ -415,7 +416,7 @@ private:
    * \brief The address representation on 128 bits (16 bytes).
    */
   uint8_t m_address[16];
-  bool m_initialized; //!< IPv6 address has been explicitly initialized to a valid value.
+  bool m_initialized;  //!< IPv6 address has been explicitly initialized to a valid value.
 
   /**
    * \brief Equal to operator.
@@ -424,7 +425,7 @@ private:
    * \param b the first operand.
    * \returns true if the operands are equal.
    */
-  friend bool operator == (Ipv6Address const &a, Ipv6Address const &b);
+  friend bool operator== (const Ipv6Address& a, const Ipv6Address& b);
 
   /**
    * \brief Not equal to operator.
@@ -433,7 +434,7 @@ private:
    * \param b the first operand.
    * \returns true if the operands are not equal.
    */
-  friend bool operator != (Ipv6Address const &a, Ipv6Address const &b);
+  friend bool operator!= (const Ipv6Address& a, const Ipv6Address& b);
 
   /**
    * \brief Less than to operator.
@@ -442,7 +443,7 @@ private:
    * \param b the first operand.
    * \returns true if the first operand is less than the second.
    */
-  friend bool operator < (Ipv6Address const &a, Ipv6Address const &b);
+  friend bool operator<(const Ipv6Address& a, const Ipv6Address& b);
 };
 
 /**
@@ -478,7 +479,7 @@ public:
    *
    * \param prefix the 128-bit prefix
    */
-  Ipv6Prefix (char const* prefix);
+  Ipv6Prefix (const char* prefix);
 
   /**
    * \brief Constructs an Ipv6Prefix by using the input 16 bytes.
@@ -492,7 +493,7 @@ public:
    * \param prefix the 128-bit prefix
    * \param prefixLength the prefix length
    */
-  Ipv6Prefix (char const* prefix, uint8_t prefixLength);
+  Ipv6Prefix (const char* prefix, uint8_t prefixLength);
 
   /**
    * \brief Constructs an Ipv6Prefix by using the input number of bits.
@@ -505,13 +506,13 @@ public:
    * \brief Copy constructor.
    * \param prefix Ipv6Prefix object
    */
-  Ipv6Prefix (Ipv6Prefix const& prefix);
+  Ipv6Prefix (const Ipv6Prefix& prefix);
 
   /**
    * \brief Copy constructor.
    * \param prefix Ipv6Prefix pointer
    */
-  Ipv6Prefix (Ipv6Prefix const* prefix);
+  Ipv6Prefix (const Ipv6Prefix* prefix);
 
   /**
    * \brief Destructor.
@@ -551,8 +552,8 @@ public:
   void SetPrefixLength (uint8_t prefixLength);
 
   /**
-   * \brief Get the minimum prefix length, i.e., 128 - the length of the largest sequence trailing zeroes.
-   * \return minimum prefix length
+   * \brief Get the minimum prefix length, i.e., 128 - the length of the largest sequence trailing
+   * zeroes. \return minimum prefix length
    */
   uint8_t GetMinimumPrefixLength () const;
 
@@ -562,7 +563,7 @@ public:
    * The print format is in the typical "2001:660:4701::1".
    * \param os the output stream to which this Ipv6Address is printed
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \brief Get the loopback prefix ( /128).
@@ -600,7 +601,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are equal
    */
-  friend bool operator == (Ipv6Prefix const &a, Ipv6Prefix const &b);
+  friend bool operator== (const Ipv6Prefix& a, const Ipv6Prefix& b);
 
   /**
    * \brief Not equal to operator.
@@ -609,7 +610,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are not equal
    */
-  friend bool operator != (Ipv6Prefix const &a, Ipv6Prefix const &b);
+  friend bool operator!= (const Ipv6Prefix& a, const Ipv6Prefix& b);
 };
 
 ATTRIBUTE_HELPER_HEADER (Ipv6Address);
@@ -622,7 +623,7 @@ ATTRIBUTE_HELPER_HEADER (Ipv6Prefix);
  * \param address the Ipv6Address
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream& os, Ipv6Address const& address);
+std::ostream& operator<< (std::ostream& os, const Ipv6Address& address);
 
 /**
  * \brief Stream insertion operator.
@@ -631,7 +632,7 @@ std::ostream & operator << (std::ostream& os, Ipv6Address const& address);
  * \param prefix the Ipv6Prefix
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream& os, Ipv6Prefix const& prefix);
+std::ostream& operator<< (std::ostream& os, const Ipv6Prefix& prefix);
 
 /**
  * \brief Stream extraction operator.
@@ -640,7 +641,7 @@ std::ostream & operator << (std::ostream& os, Ipv6Prefix const& prefix);
  * \param address the Ipv6Address
  * \returns the reference to the input stream
  */
-std::istream & operator >> (std::istream &is, Ipv6Address &address);
+std::istream& operator>> (std::istream& is, Ipv6Address& address);
 
 /**
  * \brief Stream extraction operator.
@@ -649,29 +650,34 @@ std::istream & operator >> (std::istream &is, Ipv6Address &address);
  * \param prefix the Ipv6Preofix
  * \returns the reference to the input stream
  */
-std::istream & operator >> (std::istream &is, Ipv6Prefix &prefix);
+std::istream& operator>> (std::istream& is, Ipv6Prefix& prefix);
 
-inline bool operator == (const Ipv6Address& a, const Ipv6Address& b)
+inline bool
+operator== (const Ipv6Address& a, const Ipv6Address& b)
 {
   return (!std::memcmp (a.m_address, b.m_address, 16));
 }
 
-inline bool operator != (const Ipv6Address& a, const Ipv6Address& b)
+inline bool
+operator!= (const Ipv6Address& a, const Ipv6Address& b)
 {
   return std::memcmp (a.m_address, b.m_address, 16);
 }
 
-inline bool operator < (const Ipv6Address& a, const Ipv6Address& b)
+inline bool
+operator<(const Ipv6Address& a, const Ipv6Address& b)
 {
   return (std::memcmp (a.m_address, b.m_address, 16) < 0);
 }
 
-inline bool operator == (const Ipv6Prefix& a, const Ipv6Prefix& b)
+inline bool
+operator== (const Ipv6Prefix& a, const Ipv6Prefix& b)
 {
   return (!std::memcmp (a.m_prefix, b.m_prefix, 16));
 }
 
-inline bool operator != (const Ipv6Prefix& a, const Ipv6Prefix& b)
+inline bool
+operator!= (const Ipv6Prefix& a, const Ipv6Prefix& b)
 {
   return std::memcmp (a.m_prefix, b.m_prefix, 16);
 }
@@ -688,10 +694,9 @@ public:
    * \param x IPv6 address to hash
    * \returns the hash of the address
    */
-  size_t operator () (Ipv6Address const &x) const;
+  size_t operator() (const Ipv6Address& x) const;
 };
 
 } /* namespace ns3 */
 
 #endif /* IPV6_ADDRESS_H */
-

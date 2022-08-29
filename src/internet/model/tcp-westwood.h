@@ -34,12 +34,14 @@
 #define TCP_WESTWOOD_H
 
 #include "tcp-congestion-ops.h"
+
 #include "ns3/data-rate.h"
+#include "ns3/event-id.h"
 #include "ns3/tcp-recovery-ops.h"
 #include "ns3/traced-value.h"
-#include "ns3/event-id.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Time;
 
@@ -98,11 +100,9 @@ public:
     TUSTIN
   };
 
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked,
-                          const Time& rtt);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked, const Time& rtt);
 
   virtual Ptr<TcpCongestionOps> Fork ();
 
@@ -123,18 +123,18 @@ private:
   void EstimateBW (const Time& rtt, Ptr<TcpSocketState> tcb);
 
 protected:
-  TracedValue<DataRate>  m_currentBW;              //!< Current value of the estimated BW
-  DataRate               m_lastSampleBW;           //!< Last bandwidth sample
-  DataRate               m_lastBW;                 //!< Last bandwidth sample after being filtered
-  enum ProtocolType      m_pType;                  //!< 0 for Westwood, 1 for Westwood+
-  enum FilterType        m_fType;                  //!< 0 for none, 1 for Tustin
+  TracedValue<DataRate> m_currentBW;  //!< Current value of the estimated BW
+  DataRate m_lastSampleBW;  //!< Last bandwidth sample
+  DataRate m_lastBW;  //!< Last bandwidth sample after being filtered
+  enum ProtocolType m_pType;  //!< 0 for Westwood, 1 for Westwood+
+  enum FilterType m_fType;  //!< 0 for none, 1 for Tustin
 
-  uint32_t               m_ackedSegments;          //!< The number of segments ACKed between RTTs
-  bool                   m_IsCount;                //!< Start keeping track of m_ackedSegments for Westwood+ if TRUE
-  EventId                m_bwEstimateEvent;        //!< The BW estimation event for Westwood+
-  Time                   m_lastAck;                //!< The last ACK time
+  uint32_t m_ackedSegments;  //!< The number of segments ACKed between RTTs
+  bool m_IsCount;  //!< Start keeping track of m_ackedSegments for Westwood+ if TRUE
+  EventId m_bwEstimateEvent;  //!< The BW estimation event for Westwood+
+  Time m_lastAck;  //!< The last ACK time
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TCP_WESTWOOD_H */

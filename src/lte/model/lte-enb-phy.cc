@@ -19,33 +19,35 @@
  *         Marco Miozzo <mmiozzo@cttc.es>
  */
 
-#include <ns3/object-factory.h>
-#include <ns3/log.h>
-#include <cfloat>
-#include <cmath>
-#include <ns3/simulator.h>
-#include <ns3/attribute-accessor-helper.h>
-#include <ns3/double.h>
-
-
 #include "lte-enb-phy.h"
-#include "lte-ue-phy.h"
+
+#include "lte-control-messages.h"
+#include "lte-enb-mac.h"
+#include "lte-enb-net-device.h"
 #include "lte-net-device.h"
 #include "lte-spectrum-value-helper.h"
-#include "lte-control-messages.h"
-#include "lte-enb-net-device.h"
+#include "lte-ue-phy.h"
 #include "lte-ue-rrc.h"
-#include "lte-enb-mac.h"
+
+#include <ns3/attribute-accessor-helper.h>
+#include <ns3/double.h>
+#include <ns3/log.h>
 #include <ns3/lte-common.h>
 #include <ns3/lte-vendor-specific-parameters.h>
+#include <ns3/object-factory.h>
+#include <ns3/simulator.h>
+
+#include <cfloat>
+#include <cmath>
 
 // WILD HACK for the inizialization of direct eNB-UE ctrl messaging
+#include <ns3/lte-ue-net-device.h>
 #include <ns3/node-list.h>
 #include <ns3/node.h>
-#include <ns3/lte-ue-net-device.h>
 #include <ns3/pointer.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteEnbPhy");
 
@@ -100,11 +102,13 @@ public:
   virtual void SetCellId (uint16_t cellId);
 
 private:
-  LteEnbPhy* m_phy; ///< the ENB Phy
+  LteEnbPhy* m_phy;  ///< the ENB Phy
 };
 
-EnbMemberLteEnbPhySapProvider::EnbMemberLteEnbPhySapProvider (LteEnbPhy* phy) : m_phy (phy)
-{}
+EnbMemberLteEnbPhySapProvider::EnbMemberLteEnbPhySapProvider (LteEnbPhy* phy)
+    : m_phy (phy)
+{
+}
 
 void
 EnbMemberLteEnbPhySapProvider::SendMacPdu (Ptr<Packet> p)
@@ -136,12 +140,9 @@ EnbMemberLteEnbPhySapProvider::GetMacChTtiDelay ()
   return (m_phy->DoGetMacChTtiDelay ());
 }
 
-
 ////////////////////////////////////////
 // generic LteEnbPhy methods
 ////////////////////////////////////////
-
-
 
 LteEnbPhy::LteEnbPhy ()
 {
@@ -150,19 +151,19 @@ LteEnbPhy::LteEnbPhy ()
 }
 
 LteEnbPhy::LteEnbPhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy)
-  : LtePhy (dlPhy, ulPhy),
-    m_enbPhySapUser (0),
-    m_enbCphySapUser (0),
-    m_nrFrames (0),
-    m_nrSubFrames (0),
-    m_srsPeriodicity (0),
-    m_srsStartTime (Seconds (0)),
-    m_currentSrsOffset (0),
-    m_interferenceSampleCounter (0)
+    : LtePhy (dlPhy, ulPhy),
+      m_enbPhySapUser (0),
+      m_enbCphySapUser (0),
+      m_nrFrames (0),
+      m_nrSubFrames (0),
+      m_srsPeriodicity (0),
+      m_srsStartTime (Seconds (0)),
+      m_currentSrsOffset (0),
+      m_interferenceSampleCounter (0)
 {
   m_enbPhySapProvider = new EnbMemberLteEnbPhySapProvider (this);
   m_enbCphySapProvider = new MemberLteEnbCphySapProvider<LteEnbPhy> (this);
-  m_harqPhyModule = Create <LteHarqPhy> ();
+  m_harqPhyModule = Create<LteHarqPhy> ();
   m_downlinkSpectrumPhy->SetHarqPhyModule (m_harqPhyModule);
   m_uplinkSpectrumPhy->SetHarqPhyModule (m_harqPhyModule);
 }
@@ -170,81 +171,80 @@ LteEnbPhy::LteEnbPhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy)
 TypeId
 LteEnbPhy::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteEnbPhy")
-    .SetParent<LtePhy> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<LteEnbPhy> ()
-    .AddAttribute ("TxPower",
-                   "Transmission power in dBm",
-                   DoubleValue (30.0),
-                   MakeDoubleAccessor (&LteEnbPhy::SetTxPower,
-                                       &LteEnbPhy::GetTxPower),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("NoiseFigure",
-                   "Loss (dB) in the Signal-to-Noise-Ratio due to "
-                   "non-idealities in the receiver.  According to Wikipedia "
-                   "(http://en.wikipedia.org/wiki/Noise_figure), this is "
-                   "\"the difference in decibels (dB) between"
-                   " the noise output of the actual receiver to "
-                   "the noise output of an ideal receiver with "
-                   "the same overall gain and bandwidth when the receivers "
-                   "are connected to sources at the standard noise "
-                   "temperature T0.\"  In this model, we consider T0 = 290K.",
-                   DoubleValue (5.0),
-                   MakeDoubleAccessor (&LteEnbPhy::SetNoiseFigure,
-                                       &LteEnbPhy::GetNoiseFigure),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MacToChannelDelay",
-                   "The delay in TTI units that occurs between "
-                   "a scheduling decision in the MAC and the actual "
-                   "start of the transmission by the PHY. This is "
-                   "intended to be used to model the latency of real PHY "
-                   "and MAC implementations.",
-                   UintegerValue (2),
-                   MakeUintegerAccessor (&LteEnbPhy::SetMacChDelay,
-                                         &LteEnbPhy::GetMacChDelay),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddTraceSource ("ReportUeSinr",
-                     "Report UEs' averaged linear SINR",
-                     MakeTraceSourceAccessor (&LteEnbPhy::m_reportUeSinr),
-                     "ns3::LteEnbPhy::ReportUeSinrTracedCallback")
-    .AddAttribute ("UeSinrSamplePeriod",
-                   "The sampling period for reporting UEs' SINR stats.",
-                   UintegerValue (1),  /// \todo In what unit is this?
-                   MakeUintegerAccessor (&LteEnbPhy::m_srsSamplePeriod),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddTraceSource ("ReportInterference",
-                     "Report linear interference power per PHY RB",
-                     MakeTraceSourceAccessor (&LteEnbPhy::m_reportInterferenceTrace),
-                     "ns3::LteEnbPhy::ReportInterferenceTracedCallback")
-    .AddAttribute ("InterferenceSamplePeriod",
-                   "The sampling period for reporting interference stats",
-                   UintegerValue (1),  /// \todo In what unit is this?
-                   MakeUintegerAccessor (&LteEnbPhy::m_interferenceSamplePeriod),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddTraceSource ("DlPhyTransmission",
-                     "DL transmission PHY layer statistics.",
-                     MakeTraceSourceAccessor (&LteEnbPhy::m_dlPhyTransmission),
-                     "ns3::PhyTransmissionStatParameters::TracedCallback")
-    .AddAttribute ("DlSpectrumPhy",
-                   "The downlink LteSpectrumPhy associated to this LtePhy",
-                   TypeId::ATTR_GET,
-                   PointerValue (),
-                   MakePointerAccessor (&LteEnbPhy::GetDlSpectrumPhy),
-                   MakePointerChecker <LteSpectrumPhy> ())
-    .AddAttribute ("UlSpectrumPhy",
-                   "The uplink LteSpectrumPhy associated to this LtePhy",
-                   TypeId::ATTR_GET,
-                   PointerValue (),
-                   MakePointerAccessor (&LteEnbPhy::GetUlSpectrumPhy),
-                   MakePointerChecker <LteSpectrumPhy> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteEnbPhy")
+            .SetParent<LtePhy> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<LteEnbPhy> ()
+            .AddAttribute ("TxPower",
+                           "Transmission power in dBm",
+                           DoubleValue (30.0),
+                           MakeDoubleAccessor (&LteEnbPhy::SetTxPower, &LteEnbPhy::GetTxPower),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "NoiseFigure",
+                "Loss (dB) in the Signal-to-Noise-Ratio due to "
+                "non-idealities in the receiver.  According to Wikipedia "
+                "(http://en.wikipedia.org/wiki/Noise_figure), this is "
+                "\"the difference in decibels (dB) between"
+                " the noise output of the actual receiver to "
+                "the noise output of an ideal receiver with "
+                "the same overall gain and bandwidth when the receivers "
+                "are connected to sources at the standard noise "
+                "temperature T0.\"  In this model, we consider T0 = 290K.",
+                DoubleValue (5.0),
+                MakeDoubleAccessor (&LteEnbPhy::SetNoiseFigure, &LteEnbPhy::GetNoiseFigure),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "MacToChannelDelay",
+                "The delay in TTI units that occurs between "
+                "a scheduling decision in the MAC and the actual "
+                "start of the transmission by the PHY. This is "
+                "intended to be used to model the latency of real PHY "
+                "and MAC implementations.",
+                UintegerValue (2),
+                MakeUintegerAccessor (&LteEnbPhy::SetMacChDelay, &LteEnbPhy::GetMacChDelay),
+                MakeUintegerChecker<uint8_t> ())
+            .AddTraceSource ("ReportUeSinr",
+                             "Report UEs' averaged linear SINR",
+                             MakeTraceSourceAccessor (&LteEnbPhy::m_reportUeSinr),
+                             "ns3::LteEnbPhy::ReportUeSinrTracedCallback")
+            .AddAttribute ("UeSinrSamplePeriod",
+                           "The sampling period for reporting UEs' SINR stats.",
+                           UintegerValue (1),  /// \todo In what unit is this?
+                           MakeUintegerAccessor (&LteEnbPhy::m_srsSamplePeriod),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddTraceSource ("ReportInterference",
+                             "Report linear interference power per PHY RB",
+                             MakeTraceSourceAccessor (&LteEnbPhy::m_reportInterferenceTrace),
+                             "ns3::LteEnbPhy::ReportInterferenceTracedCallback")
+            .AddAttribute ("InterferenceSamplePeriod",
+                           "The sampling period for reporting interference stats",
+                           UintegerValue (1),  /// \todo In what unit is this?
+                           MakeUintegerAccessor (&LteEnbPhy::m_interferenceSamplePeriod),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddTraceSource ("DlPhyTransmission",
+                             "DL transmission PHY layer statistics.",
+                             MakeTraceSourceAccessor (&LteEnbPhy::m_dlPhyTransmission),
+                             "ns3::PhyTransmissionStatParameters::TracedCallback")
+            .AddAttribute ("DlSpectrumPhy",
+                           "The downlink LteSpectrumPhy associated to this LtePhy",
+                           TypeId::ATTR_GET,
+                           PointerValue (),
+                           MakePointerAccessor (&LteEnbPhy::GetDlSpectrumPhy),
+                           MakePointerChecker<LteSpectrumPhy> ())
+            .AddAttribute ("UlSpectrumPhy",
+                           "The uplink LteSpectrumPhy associated to this LtePhy",
+                           TypeId::ATTR_GET,
+                           PointerValue (),
+                           MakePointerAccessor (&LteEnbPhy::GetUlSpectrumPhy),
+                           MakePointerChecker<LteSpectrumPhy> ());
   return tid;
 }
 
-
 LteEnbPhy::~LteEnbPhy ()
-{}
+{
+}
 
 void
 LteEnbPhy::DoDispose ()
@@ -267,16 +267,16 @@ LteEnbPhy::DoInitialize ()
   NS_ABORT_MSG_IF (!node, "Node is not available in the LteNetDevice of LteEnbPhy");
   uint32_t nodeId = node->GetId ();
 
-  //ScheduleWithContext() is needed here to set context for logs,
-  //because Initialize() is called outside of Node::AddDevice().
+  // ScheduleWithContext() is needed here to set context for logs,
+  // because Initialize() is called outside of Node::AddDevice().
 
   Simulator::ScheduleWithContext (nodeId, Seconds (0), &LteEnbPhy::StartFrame, this);
 
-  Ptr<SpectrumValue> noisePsd = LteSpectrumValueHelper::CreateNoisePowerSpectralDensity (m_ulEarfcn, m_ulBandwidth, m_noiseFigure);
+  Ptr<SpectrumValue> noisePsd = LteSpectrumValueHelper::CreateNoisePowerSpectralDensity (
+      m_ulEarfcn, m_ulBandwidth, m_noiseFigure);
   m_uplinkSpectrumPhy->SetNoisePowerSpectralDensity (noisePsd);
   LtePhy::DoInitialize ();
 }
-
 
 void
 LteEnbPhy::SetLteEnbPhySapUser (LteEnbPhySapUser* s)
@@ -346,9 +346,9 @@ LteEnbPhy::SetMacChDelay (uint8_t delay)
   m_macChTtiDelay = delay;
   for (int i = 0; i < m_macChTtiDelay; i++)
     {
-      Ptr<PacketBurst> pb = CreateObject <PacketBurst> ();
+      Ptr<PacketBurst> pb = CreateObject<PacketBurst> ();
       m_packetBurstQueue.push_back (pb);
-      std::list<Ptr<LteControlMessage> > l;
+      std::list<Ptr<LteControlMessage>> l;
       m_controlMessagesQueue.push_back (l);
       std::list<UlDciLteControlMessage> l1;
       m_ulDciQueue.push_back (l1);
@@ -382,7 +382,7 @@ bool
 LteEnbPhy::AddUePhy (uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << rnti);
-  std::set <uint16_t>::iterator it;
+  std::set<uint16_t>::iterator it;
   it = m_ueAttached.find (rnti);
   if (it == m_ueAttached.end ())
     {
@@ -400,7 +400,7 @@ bool
 LteEnbPhy::DeleteUePhy (uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << rnti);
-  std::set <uint16_t>::iterator it;
+  std::set<uint16_t>::iterator it;
   it = m_ueAttached.find (rnti);
   if (it == m_ueAttached.end ())
     {
@@ -414,8 +414,6 @@ LteEnbPhy::DeleteUePhy (uint16_t rnti)
     }
 }
 
-
-
 void
 LteEnbPhy::DoSendMacPdu (Ptr<Packet> p)
 {
@@ -428,7 +426,6 @@ LteEnbPhy::DoGetMacChTtiDelay ()
 {
   return (m_macChTtiDelay);
 }
-
 
 void
 LteEnbPhy::PhyPduReceived (Ptr<Packet> p)
@@ -482,7 +479,8 @@ LteEnbPhy::CreateTxPowerSpectralDensity ()
 {
   NS_LOG_FUNCTION (this);
 
-  Ptr<SpectrumValue> psd = LteSpectrumValueHelper::CreateTxPowerSpectralDensity (m_dlEarfcn, m_dlBandwidth, m_txPower, GetDownlinkSubChannels ());
+  Ptr<SpectrumValue> psd = LteSpectrumValueHelper::CreateTxPowerSpectralDensity (
+      m_dlEarfcn, m_dlBandwidth, m_txPower, GetDownlinkSubChannels ());
 
   return psd;
 }
@@ -492,18 +490,17 @@ LteEnbPhy::CreateTxPowerSpectralDensityWithPowerAllocation ()
 {
   NS_LOG_FUNCTION (this);
 
-  Ptr<SpectrumValue> psd = LteSpectrumValueHelper::CreateTxPowerSpectralDensity (m_dlEarfcn, m_dlBandwidth, m_txPower, m_dlPowerAllocationMap, GetDownlinkSubChannels ());
+  Ptr<SpectrumValue> psd = LteSpectrumValueHelper::CreateTxPowerSpectralDensity (
+      m_dlEarfcn, m_dlBandwidth, m_txPower, m_dlPowerAllocationMap, GetDownlinkSubChannels ());
 
   return psd;
 }
 
-
 void
-LteEnbPhy::CalcChannelQualityForUe (std::vector <double> sinr, Ptr<LteSpectrumPhy> ue)
+LteEnbPhy::CalcChannelQualityForUe (std::vector<double> sinr, Ptr<LteSpectrumPhy> ue)
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 void
 LteEnbPhy::DoSendLteControlMessage (Ptr<LteControlMessage> msg)
@@ -512,8 +509,6 @@ LteEnbPhy::DoSendLteControlMessage (Ptr<LteControlMessage> msg)
   // queues the message (wait for MAC-PHY delay)
   SetControlMessages (msg);
 }
-
-
 
 void
 LteEnbPhy::ReceiveLteControlMessage (Ptr<LteControlMessage> msg)
@@ -524,61 +519,61 @@ LteEnbPhy::ReceiveLteControlMessage (Ptr<LteControlMessage> msg)
 }
 
 void
-LteEnbPhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgList)
+LteEnbPhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage>> msgList)
 {
   NS_LOG_FUNCTION (this);
-  std::list<Ptr<LteControlMessage> >::iterator it;
+  std::list<Ptr<LteControlMessage>>::iterator it;
   for (it = msgList.begin (); it != msgList.end (); it++)
     {
       switch ((*it)->GetMessageType ())
         {
-          case LteControlMessage::RACH_PREAMBLE:
-            {
-              Ptr<RachPreambleLteControlMessage> rachPreamble = DynamicCast<RachPreambleLteControlMessage> (*it);
-              m_enbPhySapUser->ReceiveRachPreamble (rachPreamble->GetRapId ());
-            }
-            break;
-          case LteControlMessage::DL_CQI:
-            {
-              Ptr<DlCqiLteControlMessage> dlcqiMsg = DynamicCast<DlCqiLteControlMessage> (*it);
-              CqiListElement_s dlcqi = dlcqiMsg->GetDlCqi ();
-              // check whether the UE is connected
-              if (m_ueAttached.find (dlcqi.m_rnti) != m_ueAttached.end ())
-                {
-                  m_enbPhySapUser->ReceiveLteControlMessage (*it);
-                }
-            }
-            break;
-          case LteControlMessage::BSR:
-            {
-              Ptr<BsrLteControlMessage> bsrMsg = DynamicCast<BsrLteControlMessage> (*it);
-              MacCeListElement_s bsr = bsrMsg->GetBsr ();
-              // check whether the UE is connected
-              if (m_ueAttached.find (bsr.m_rnti) != m_ueAttached.end ())
-                {
-                  m_enbPhySapUser->ReceiveLteControlMessage (*it);
-                }
-            }
-            break;
-          case LteControlMessage::DL_HARQ:
-            {
-              Ptr<DlHarqFeedbackLteControlMessage> dlharqMsg = DynamicCast<DlHarqFeedbackLteControlMessage> (*it);
-              DlInfoListElement_s dlharq = dlharqMsg->GetDlHarqFeedback ();
-              // check whether the UE is connected
-              if (m_ueAttached.find (dlharq.m_rnti) != m_ueAttached.end ())
-                {
-                  m_enbPhySapUser->ReceiveLteControlMessage (*it);
-                }
-            }
-            break;
-          default:
-            NS_FATAL_ERROR ("Unexpected LteControlMessage type");
-            break;
+        case LteControlMessage::RACH_PREAMBLE:
+          {
+            Ptr<RachPreambleLteControlMessage> rachPreamble
+                = DynamicCast<RachPreambleLteControlMessage> (*it);
+            m_enbPhySapUser->ReceiveRachPreamble (rachPreamble->GetRapId ());
+          }
+          break;
+        case LteControlMessage::DL_CQI:
+          {
+            Ptr<DlCqiLteControlMessage> dlcqiMsg = DynamicCast<DlCqiLteControlMessage> (*it);
+            CqiListElement_s dlcqi = dlcqiMsg->GetDlCqi ();
+            // check whether the UE is connected
+            if (m_ueAttached.find (dlcqi.m_rnti) != m_ueAttached.end ())
+              {
+                m_enbPhySapUser->ReceiveLteControlMessage (*it);
+              }
+          }
+          break;
+        case LteControlMessage::BSR:
+          {
+            Ptr<BsrLteControlMessage> bsrMsg = DynamicCast<BsrLteControlMessage> (*it);
+            MacCeListElement_s bsr = bsrMsg->GetBsr ();
+            // check whether the UE is connected
+            if (m_ueAttached.find (bsr.m_rnti) != m_ueAttached.end ())
+              {
+                m_enbPhySapUser->ReceiveLteControlMessage (*it);
+              }
+          }
+          break;
+        case LteControlMessage::DL_HARQ:
+          {
+            Ptr<DlHarqFeedbackLteControlMessage> dlharqMsg
+                = DynamicCast<DlHarqFeedbackLteControlMessage> (*it);
+            DlInfoListElement_s dlharq = dlharqMsg->GetDlHarqFeedback ();
+            // check whether the UE is connected
+            if (m_ueAttached.find (dlharq.m_rnti) != m_ueAttached.end ())
+              {
+                m_enbPhySapUser->ReceiveLteControlMessage (*it);
+              }
+          }
+          break;
+        default:
+          NS_FATAL_ERROR ("Unexpected LteControlMessage type");
+          break;
         }
     }
 }
-
-
 
 void
 LteEnbPhy::StartFrame (void)
@@ -597,7 +592,6 @@ LteEnbPhy::StartFrame (void)
 
   StartSubFrame ();
 }
-
 
 void
 LteEnbPhy::StartSubFrame (void)
@@ -624,7 +618,8 @@ LteEnbPhy::StartSubFrame (void)
     {
       // might be 0 in case the eNB has no UEs attached
       NS_ASSERT_MSG (m_nrFrames > 1, "the SRS index check code assumes that frameNo starts at 1");
-      NS_ASSERT_MSG (m_nrSubFrames > 0 && m_nrSubFrames <= 10, "the SRS index check code assumes that subframeNo starts at 1");
+      NS_ASSERT_MSG (m_nrSubFrames > 0 && m_nrSubFrames <= 10,
+                     "the SRS index check code assumes that subframeNo starts at 1");
       m_currentSrsOffset = (((m_nrFrames - 1) * 10 + (m_nrSubFrames - 1)) % m_srsPeriodicity);
     }
   NS_LOG_INFO ("-----sub frame " << m_nrSubFrames << "-----");
@@ -636,7 +631,7 @@ LteEnbPhy::StartSubFrame (void)
   NS_LOG_DEBUG (this << " eNB Expected TBs " << uldcilist.size ());
   for (dciIt = uldcilist.begin (); dciIt != uldcilist.end (); dciIt++)
     {
-      std::set <uint16_t>::iterator it2;
+      std::set<uint16_t>::iterator it2;
       it2 = m_ueAttached.find ((*dciIt).GetDci ().m_rnti);
 
       if (it2 == m_ueAttached.end ())
@@ -647,12 +642,22 @@ LteEnbPhy::StartSubFrame (void)
         {
           // send info of TB to LteSpectrumPhy
           // translate to allocation map
-          std::vector <int> rbMap;
-          for (int i = (*dciIt).GetDci ().m_rbStart; i < (*dciIt).GetDci ().m_rbStart + (*dciIt).GetDci ().m_rbLen; i++)
+          std::vector<int> rbMap;
+          for (int i = (*dciIt).GetDci ().m_rbStart;
+               i < (*dciIt).GetDci ().m_rbStart + (*dciIt).GetDci ().m_rbLen;
+               i++)
             {
               rbMap.push_back (i);
             }
-          m_uplinkSpectrumPhy->AddExpectedTb ((*dciIt).GetDci ().m_rnti, (*dciIt).GetDci ().m_ndi, (*dciIt).GetDci ().m_tbSize, (*dciIt).GetDci ().m_mcs, rbMap, 0 /* always SISO*/, 0 /* no HARQ proc id in UL*/, 0 /*evaluated by LteSpectrumPhy*/, false /* UL*/);
+          m_uplinkSpectrumPhy->AddExpectedTb ((*dciIt).GetDci ().m_rnti,
+                                              (*dciIt).GetDci ().m_ndi,
+                                              (*dciIt).GetDci ().m_tbSize,
+                                              (*dciIt).GetDci ().m_mcs,
+                                              rbMap,
+                                              0 /* always SISO*/,
+                                              0 /* no HARQ proc id in UL*/,
+                                              0 /*evaluated by LteSpectrumPhy*/,
+                                              false /* UL*/);
           if ((*dciIt).GetDci ().m_ndi == 1)
             {
               NS_LOG_DEBUG (this << " RNTI " << (*dciIt).GetDci ().m_rnti << " NEW TB");
@@ -665,12 +670,12 @@ LteEnbPhy::StartSubFrame (void)
     }
 
   // process the current burst of control messages
-  std::list<Ptr<LteControlMessage> > ctrlMsg = GetControlMessages ();
+  std::list<Ptr<LteControlMessage>> ctrlMsg = GetControlMessages ();
   m_dlDataRbMap.clear ();
   m_dlPowerAllocationMap.clear ();
   if (ctrlMsg.size () > 0)
     {
-      std::list<Ptr<LteControlMessage> >::iterator it;
+      std::list<Ptr<LteControlMessage>>::iterator it;
       it = ctrlMsg.begin ();
       while (it != ctrlMsg.end ())
         {
@@ -688,8 +693,10 @@ LteEnbPhy::StartSubFrame (void)
                       for (int k = 0; k < GetRbgSize (); k++)
                         {
                           m_dlDataRbMap.push_back ((i * GetRbgSize ()) + k);
-                          //NS_LOG_DEBUG(this << " [enb]DL-DCI allocated PRB " << (i*GetRbgSize()) + k);
-                          GeneratePowerAllocationMap (dci->GetDci ().m_rnti, (i * GetRbgSize ()) + k );
+                          // NS_LOG_DEBUG(this << " [enb]DL-DCI allocated PRB " << (i*GetRbgSize())
+                          // + k);
+                          GeneratePowerAllocationMap (dci->GetDci ().m_rnti,
+                                                      (i * GetRbgSize ()) + k);
                         }
                     }
                   mask = (mask << 1);
@@ -699,10 +706,10 @@ LteEnbPhy::StartSubFrame (void)
                 {
                   PhyTransmissionStatParameters params;
                   params.m_cellId = m_cellId;
-                  params.m_imsi = 0; // it will be set by DlPhyTransmissionCallback in LteHelper
+                  params.m_imsi = 0;  // it will be set by DlPhyTransmissionCallback in LteHelper
                   params.m_timestamp = Simulator::Now ().GetMilliSeconds ();
                   params.m_rnti = dci->GetDci ().m_rnti;
-                  params.m_txMode = 0; // TBD
+                  params.m_txMode = 0;  // TBD
                   params.m_layer = i;
                   params.m_mcs = dci->GetDci ().m_mcs.at (i);
                   params.m_size = dci->GetDci ().m_tbsSize.at (i);
@@ -711,7 +718,6 @@ LteEnbPhy::StartSubFrame (void)
                   params.m_ccId = m_componentCarrierId;
                   m_dlPhyTransmission (params);
                 }
-
             }
           else if (msg->GetMessageType () == LteControlMessage::UL_DCI)
             {
@@ -721,7 +727,10 @@ LteEnbPhy::StartSubFrame (void)
           else if (msg->GetMessageType () == LteControlMessage::RAR)
             {
               Ptr<RarLteControlMessage> rarMsg = DynamicCast<RarLteControlMessage> (msg);
-              for (std::list<RarLteControlMessage::Rar>::const_iterator it = rarMsg->RarListBegin (); it != rarMsg->RarListEnd (); ++it)
+              for (std::list<RarLteControlMessage::Rar>::const_iterator it
+                   = rarMsg->RarListBegin ();
+                   it != rarMsg->RarListEnd ();
+                   ++it)
                 {
                   if (it->rarPayload.m_grant.m_ulDelay == true)
                     {
@@ -745,7 +754,6 @@ LteEnbPhy::StartSubFrame (void)
                 }
             }
           it++;
-
         }
     }
 
@@ -755,26 +763,24 @@ LteEnbPhy::StartSubFrame (void)
   Ptr<PacketBurst> pb = GetPacketBurst ();
   if (pb)
     {
-      Simulator::Schedule (DL_CTRL_DELAY_FROM_SUBFRAME_START, // ctrl frame fixed to 3 symbols
+      Simulator::Schedule (DL_CTRL_DELAY_FROM_SUBFRAME_START,  // ctrl frame fixed to 3 symbols
                            &LteEnbPhy::SendDataChannels,
-                           this,pb);
+                           this,
+                           pb);
     }
 
   // trigger the MAC
   m_enbPhySapUser->SubframeIndication (m_nrFrames, m_nrSubFrames);
 
-  Simulator::Schedule (Seconds (GetTti ()),
-                       &LteEnbPhy::EndSubFrame,
-                       this);
-
+  Simulator::Schedule (Seconds (GetTti ()), &LteEnbPhy::EndSubFrame, this);
 }
 
 void
-LteEnbPhy::SendControlChannels (std::list<Ptr<LteControlMessage> > ctrlMsgList)
+LteEnbPhy::SendControlChannels (std::list<Ptr<LteControlMessage>> ctrlMsgList)
 {
   NS_LOG_FUNCTION (this << " eNB " << m_cellId << " start tx ctrl frame");
   // set the current tx power spectral density (full bandwidth)
-  std::vector <int> dlRb;
+  std::vector<int> dlRb;
   for (uint8_t i = 0; i < m_dlBandwidth; i++)
     {
       dlRb.push_back (i);
@@ -787,7 +793,6 @@ LteEnbPhy::SendControlChannels (std::list<Ptr<LteControlMessage> > ctrlMsgList)
       pss = true;
     }
   m_downlinkSpectrumPhy->StartTxDlCtrlFrame (ctrlMsgList, pss);
-
 }
 
 void
@@ -797,11 +802,10 @@ LteEnbPhy::SendDataChannels (Ptr<PacketBurst> pb)
   SetDownlinkSubChannelsWithPowerAllocation (m_dlDataRbMap);
   // send the current burts of packets
   NS_LOG_LOGIC (this << " eNB start TX DATA");
-  std::list<Ptr<LteControlMessage> > ctrlMsgList;
+  std::list<Ptr<LteControlMessage>> ctrlMsgList;
   ctrlMsgList.clear ();
   m_downlinkSpectrumPhy->StartTxDataFrame (pb, ctrlMsgList, DL_DATA_DURATION);
 }
-
 
 void
 LteEnbPhy::EndSubFrame (void)
@@ -817,14 +821,12 @@ LteEnbPhy::EndSubFrame (void)
     }
 }
 
-
 void
 LteEnbPhy::EndFrame (void)
 {
   NS_LOG_FUNCTION (this << Simulator::Now ().As (Time::S));
   Simulator::ScheduleNow (&LteEnbPhy::StartFrame, this);
 }
-
 
 void
 LteEnbPhy::GenerateCtrlCqiReport (const SpectrumValue& sinr)
@@ -865,8 +867,6 @@ LteEnbPhy::ReportRsReceivedPower (const SpectrumValue& power)
   // not used by eNB
 }
 
-
-
 FfMacSchedSapProvider::SchedUlCqiInfoReqParameters
 LteEnbPhy::CreatePuschCqiReport (const SpectrumValue& sinr)
 {
@@ -878,29 +878,27 @@ LteEnbPhy::CreatePuschCqiReport (const SpectrumValue& sinr)
   for (it = sinr.ConstValuesBegin (); it != sinr.ConstValuesEnd (); it++)
     {
       double sinrdb = 10 * std::log10 ((*it));
-//       NS_LOG_DEBUG ("ULCQI RB " << i << " value " << sinrdb);
+      //       NS_LOG_DEBUG ("ULCQI RB " << i << " value " << sinrdb);
       // convert from double to fixed point notation Sxxxxxxxxxxx.xxx
       int16_t sinrFp = LteFfConverter::double2fpS11dot3 (sinrdb);
       ulcqi.m_ulCqi.m_sinr.push_back (sinrFp);
       i++;
     }
   return (ulcqi);
-
 }
-
 
 void
 LteEnbPhy::DoSetBandwidth (uint16_t ulBandwidth, uint16_t dlBandwidth)
 {
-  NS_LOG_FUNCTION (this << (uint32_t) ulBandwidth << (uint32_t) dlBandwidth);
+  NS_LOG_FUNCTION (this << (uint32_t)ulBandwidth << (uint32_t)dlBandwidth);
   m_ulBandwidth = ulBandwidth;
   m_dlBandwidth = dlBandwidth;
 
   static const int Type0AllocationRbg[4] = {
-    10,     // RGB size 1
-    26,     // RGB size 2
-    63,     // RGB size 3
-    110     // RGB size 4
+    10,  // RGB size 1
+    26,  // RGB size 2
+    63,  // RGB size 3
+    110  // RGB size 4
   };  // see table 7.1.6.1-1 of 36.213
   for (int i = 0; i < 4; i++)
     {
@@ -919,7 +917,6 @@ LteEnbPhy::DoSetEarfcn (uint32_t ulEarfcn, uint32_t dlEarfcn)
   m_ulEarfcn = ulEarfcn;
   m_dlEarfcn = dlEarfcn;
 }
-
 
 void
 LteEnbPhy::DoAddUe (uint16_t rnti)
@@ -948,20 +945,20 @@ LteEnbPhy::DoRemoveUe (uint16_t rnti)
       m_paMap.erase (it);
     }
 
-  //additional data to be removed
+  // additional data to be removed
   m_uplinkSpectrumPhy->RemoveExpectedTb (rnti);
-  //remove srs info to avoid trace errors
+  // remove srs info to avoid trace errors
   std::map<uint16_t, uint16_t>::iterator sit = m_srsSampleCounterMap.find (rnti);
   if (sit != m_srsSampleCounterMap.end ())
     {
       m_srsSampleCounterMap.erase (rnti);
     }
-  //remove DL_DCI message otherwise errors occur for m_dlPhyTransmission trace
-  //remove also any UL_DCI message for the UE to be removed
+  // remove DL_DCI message otherwise errors occur for m_dlPhyTransmission trace
+  // remove also any UL_DCI message for the UE to be removed
 
-  for (auto & ctrlMessageList : m_controlMessagesQueue)
+  for (auto& ctrlMessageList : m_controlMessagesQueue)
     {
-      std::list<Ptr<LteControlMessage> >::iterator ctrlMsgListIt = ctrlMessageList.begin ();
+      std::list<Ptr<LteControlMessage>>::iterator ctrlMsgListIt = ctrlMessageList.begin ();
       while (ctrlMsgListIt != ctrlMessageList.end ())
         {
           Ptr<LteControlMessage> msg = (*ctrlMsgListIt);
@@ -970,8 +967,8 @@ LteEnbPhy::DoRemoveUe (uint16_t rnti)
               auto dci = DynamicCast<DlDciLteControlMessage> (msg);
               if (dci->GetDci ().m_rnti == rnti)
                 {
-                  NS_LOG_INFO ("DL_DCI to be sent from cell id : "
-                               << m_cellId << " to RNTI : " << rnti << " is deleted");
+                  NS_LOG_INFO ("DL_DCI to be sent from cell id : " << m_cellId << " to RNTI : "
+                                                                   << rnti << " is deleted");
                   ctrlMsgListIt = ctrlMessageList.erase (ctrlMsgListIt);
                 }
               else
@@ -984,8 +981,8 @@ LteEnbPhy::DoRemoveUe (uint16_t rnti)
               auto dci = DynamicCast<UlDciLteControlMessage> (msg);
               if (dci->GetDci ().m_rnti == rnti)
                 {
-                  NS_LOG_INFO ("UL_DCI to be sent from cell id : "
-                               << m_cellId << " to RNTI : " << rnti << " is deleted");
+                  NS_LOG_INFO ("UL_DCI to be sent from cell id : " << m_cellId << " to RNTI : "
+                                                                   << rnti << " is deleted");
                   ctrlMsgListIt = ctrlMessageList.erase (ctrlMsgListIt);
                 }
               else
@@ -999,7 +996,6 @@ LteEnbPhy::DoRemoveUe (uint16_t rnti)
             }
         }
     }
-
 }
 
 void
@@ -1017,7 +1013,6 @@ LteEnbPhy::DoSetPa (uint16_t rnti, double pa)
     {
       it->second = pa;
     }
-
 }
 
 FfMacSchedSapProvider::SchedUlCqiInfoReqParameters
@@ -1043,39 +1038,36 @@ LteEnbPhy::CreateSrsCqiReport (const SpectrumValue& sinr)
   NS_LOG_DEBUG (this << " ENB RX UL-CQI of " << m_srsUeOffset.at (m_currentSrsOffset));
   VendorSpecificListElement_s vsp;
   vsp.m_type = SRS_CQI_RNTI_VSP;
-  vsp.m_length = sizeof(SrsCqiRntiVsp);
-  Ptr<SrsCqiRntiVsp> rnti  = Create <SrsCqiRntiVsp> (m_srsUeOffset.at (m_currentSrsOffset));
+  vsp.m_length = sizeof (SrsCqiRntiVsp);
+  Ptr<SrsCqiRntiVsp> rnti = Create<SrsCqiRntiVsp> (m_srsUeOffset.at (m_currentSrsOffset));
   vsp.m_value = rnti;
   ulcqi.m_vendorSpecificList.push_back (vsp);
   // call SRS tracing method
-  CreateSrsReport (m_srsUeOffset.at (m_currentSrsOffset),
-                   (i > 0) ? (srsSum / i) : DBL_MAX);
+  CreateSrsReport (m_srsUeOffset.at (m_currentSrsOffset), (i > 0) ? (srsSum / i) : DBL_MAX);
   return (ulcqi);
-
 }
-
 
 void
 LteEnbPhy::CreateSrsReport (uint16_t rnti, double srs)
 {
   NS_LOG_FUNCTION (this << rnti << srs);
-  std::map <uint16_t,uint16_t>::iterator it = m_srsSampleCounterMap.find (rnti);
+  std::map<uint16_t, uint16_t>::iterator it = m_srsSampleCounterMap.find (rnti);
   if (it == m_srsSampleCounterMap.end ())
     {
       // create new entry
-      m_srsSampleCounterMap.insert (std::pair <uint16_t,uint16_t> (rnti, 0));
+      m_srsSampleCounterMap.insert (std::pair<uint16_t, uint16_t> (rnti, 0));
       it = m_srsSampleCounterMap.find (rnti);
     }
   (*it).second++;
   if ((*it).second == m_srsSamplePeriod)
     {
-      m_reportUeSinr (m_cellId, rnti, srs, (uint16_t) m_componentCarrierId);
+      m_reportUeSinr (m_cellId, rnti, srs, (uint16_t)m_componentCarrierId);
       (*it).second = 0;
     }
 }
 
 void
-LteEnbPhy::DoSetTransmissionMode (uint16_t  rnti, uint8_t txMode)
+LteEnbPhy::DoSetTransmissionMode (uint16_t rnti, uint8_t txMode)
 {
   NS_LOG_FUNCTION (this << rnti << (uint16_t)txMode);
   // UL supports only SISO MODE
@@ -1111,7 +1103,7 @@ LteEnbPhy::DequeueUlDci (void)
 }
 
 void
-LteEnbPhy::DoSetSrsConfigurationIndex (uint16_t  rnti, uint16_t srcCi)
+LteEnbPhy::DoSetSrsConfigurationIndex (uint16_t rnti, uint16_t srcCi)
 {
   NS_LOG_FUNCTION (this);
   uint16_t p = GetSrsPeriodicity (srcCi);
@@ -1128,8 +1120,9 @@ LteEnbPhy::DoSetSrsConfigurationIndex (uint16_t  rnti, uint16_t srcCi)
       m_srsStartTime = Simulator::Now () + MilliSeconds (m_macChTtiDelay) + MilliSeconds (0);
     }
 
-  NS_LOG_DEBUG (this << " ENB SRS P " << m_srsPeriodicity << " RNTI " << rnti << " offset " << GetSrsSubframeOffset (srcCi) << " CI " << srcCi);
-  std::map <uint16_t,uint16_t>::iterator it = m_srsCounter.find (rnti);
+  NS_LOG_DEBUG (this << " ENB SRS P " << m_srsPeriodicity << " RNTI " << rnti << " offset "
+                     << GetSrsSubframeOffset (srcCi) << " CI " << srcCi);
+  std::map<uint16_t, uint16_t>::iterator it = m_srsCounter.find (rnti);
   if (it != m_srsCounter.end ())
     {
       (*it).second = GetSrsSubframeOffset (srcCi) + 1;
@@ -1139,9 +1132,7 @@ LteEnbPhy::DoSetSrsConfigurationIndex (uint16_t  rnti, uint16_t srcCi)
       m_srsCounter.insert (std::pair<uint16_t, uint16_t> (rnti, GetSrsSubframeOffset (srcCi) + 1));
     }
   m_srsUeOffset.at (GetSrsSubframeOffset (srcCi)) = rnti;
-
 }
-
 
 void
 LteEnbPhy::DoSetMasterInformationBlock (LteRrcSap::MasterInformationBlock mib)
@@ -1150,7 +1141,6 @@ LteEnbPhy::DoSetMasterInformationBlock (LteRrcSap::MasterInformationBlock mib)
   m_mib = mib;
 }
 
-
 void
 LteEnbPhy::DoSetSystemInformationBlockType1 (LteRrcSap::SystemInformationBlockType1 sib1)
 {
@@ -1158,13 +1148,11 @@ LteEnbPhy::DoSetSystemInformationBlockType1 (LteRrcSap::SystemInformationBlockTy
   m_sib1 = sib1;
 }
 
-
 void
 LteEnbPhy::SetHarqPhyModule (Ptr<LteHarqPhy> harq)
 {
   m_harqPhyModule = harq;
 }
-
 
 void
 LteEnbPhy::ReportUlHarqFeedback (UlInfoListElement_s mes)
@@ -1174,4 +1162,4 @@ LteEnbPhy::ReportUlHarqFeedback (UlInfoListElement_s mes)
   m_enbPhySapUser->UlInfoListElementHarqFeeback (mes);
 }
 
-}
+}  // namespace ns3

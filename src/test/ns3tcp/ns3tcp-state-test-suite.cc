@@ -16,32 +16,33 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#include "ns3tcp-socket-writer.h"
+
+#include "ns3/abort.h"
+#include "ns3/boolean.h"
+#include "ns3/config.h"
+#include "ns3/data-rate.h"
+#include "ns3/error-model.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/log.h"
+#include "ns3/node-container.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/pcap-file.h"
+#include "ns3/point-to-point-helper.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/tcp-header.h"
+#include "ns3/tcp-socket-factory.h"
+#include "ns3/test.h"
+#include "ns3/traffic-control-helper.h"
+#include "ns3/uinteger.h"
+
 #include <iomanip>
 #include <string>
-
-#include "ns3/log.h"
-#include "ns3/abort.h"
-#include "ns3/test.h"
-#include "ns3/pcap-file.h"
-#include "ns3/config.h"
-#include "ns3/string.h"
-#include "ns3/uinteger.h"
-#include "ns3/boolean.h"
-#include "ns3/data-rate.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/point-to-point-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/traffic-control-helper.h"
-#include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/tcp-socket-factory.h"
-#include "ns3/node-container.h"
-#include "ns3/simulator.h"
-#include "ns3/error-model.h"
-#include "ns3/pointer.h"
-#include "ns3tcp-socket-writer.h"
-#include "ns3/tcp-header.h"
 
 using namespace ns3;
 
@@ -56,12 +57,12 @@ NS_LOG_COMPONENT_DEFINE ("Ns3TcpStateTest");
 // revised vectors are the correct ones.  In other words, don't simply
 // enable this to true to clear a failing test without looking at the
 // results closely.
-const bool WRITE_VECTORS = false;           //!< Set to true to write response vectors.
-const bool WRITE_PCAP = false;              //!< Set to true to write out pcap.
-const bool WRITE_LOGGING = false;           //!< Set to true to write logging.
-const uint32_t PCAP_LINK_TYPE = 1187373554; //!< Some large random number -- we use to verify data was written by this program.
-const uint32_t PCAP_SNAPLEN   = 64;         //!< Don't bother to save much data.
-
+const bool WRITE_VECTORS = false;  //!< Set to true to write response vectors.
+const bool WRITE_PCAP = false;  //!< Set to true to write out pcap.
+const bool WRITE_LOGGING = false;  //!< Set to true to write logging.
+const uint32_t PCAP_LINK_TYPE = 1187373554;  //!< Some large random number -- we use to verify data
+                                             //!< was written by this program.
+const uint32_t PCAP_SNAPLEN = 64;  //!< Don't bother to save much data.
 
 /**
  * \ingroup system-tests-tcp
@@ -77,23 +78,25 @@ public:
    * \param testCase Testcase number.
    */
   Ns3TcpStateTestCase (uint32_t testCase);
+
   virtual ~Ns3TcpStateTestCase ()
-  {}
+  {
+  }
 
 private:
   virtual void DoSetup (void);
   virtual void DoRun (void);
   virtual void DoTeardown (void);
 
-  std::string m_pcapFilename;     //!< The PCAP filename.
-  PcapFile m_pcapFile;            //!< The PCAP ffile.
-  uint32_t m_testCase;            //!< Testcase number.
-  uint32_t m_totalTxBytes;        //!< Total number of bytes to send.
-  uint32_t m_currentTxBytes;      //!< Current number of bytes sent.
-  bool m_writeVectors;            //!< True if response vectors have to be written (and not read).
-  bool m_writeResults;            //!< True if write PCAP files.
-  bool m_writeLogging;            //!< True if write logging.
-  bool m_needToClose;             //!< Check if the sending socket need to be closed.
+  std::string m_pcapFilename;  //!< The PCAP filename.
+  PcapFile m_pcapFile;  //!< The PCAP ffile.
+  uint32_t m_testCase;  //!< Testcase number.
+  uint32_t m_totalTxBytes;  //!< Total number of bytes to send.
+  uint32_t m_currentTxBytes;  //!< Current number of bytes sent.
+  bool m_writeVectors;  //!< True if response vectors have to be written (and not read).
+  bool m_writeResults;  //!< True if write PCAP files.
+  bool m_writeLogging;  //!< True if write logging.
+  bool m_needToClose;  //!< Check if the sending socket need to be closed.
 
   /**
    * Check that the transmitted packets are consitent with the trace.
@@ -129,33 +132,32 @@ private:
    * \param servAddress The IPv4 address of the server (i.e., the destination address).
    * \param servPort The TCP port of the server (i.e., the destination port).
    */
-  void StartFlow (Ptr<Socket> localSocket,
-                  Ipv4Address servAddress,
-                  uint16_t servPort);
-
+  void StartFlow (Ptr<Socket> localSocket, Ipv4Address servAddress, uint16_t servPort);
 };
 
 Ns3TcpStateTestCase::Ns3TcpStateTestCase ()
-  : TestCase ("Check the operation of the TCP state machine for several cases"),
-    m_testCase (0),
-    m_totalTxBytes (20000),
-    m_currentTxBytes (0),
-    m_writeVectors (WRITE_VECTORS),
-    m_writeResults (WRITE_PCAP),
-    m_writeLogging (WRITE_LOGGING),
-    m_needToClose (true)
-{}
+    : TestCase ("Check the operation of the TCP state machine for several cases"),
+      m_testCase (0),
+      m_totalTxBytes (20000),
+      m_currentTxBytes (0),
+      m_writeVectors (WRITE_VECTORS),
+      m_writeResults (WRITE_PCAP),
+      m_writeLogging (WRITE_LOGGING),
+      m_needToClose (true)
+{
+}
 
 Ns3TcpStateTestCase::Ns3TcpStateTestCase (uint32_t testCase)
-  : TestCase ("Check the operation of the TCP state machine for several cases"),
-    m_testCase (testCase),
-    m_totalTxBytes (20000),
-    m_currentTxBytes (0),
-    m_writeVectors (WRITE_VECTORS),
-    m_writeResults (WRITE_PCAP),
-    m_writeLogging (WRITE_LOGGING),
-    m_needToClose (true)
-{}
+    : TestCase ("Check the operation of the TCP state machine for several cases"),
+      m_testCase (testCase),
+      m_totalTxBytes (20000),
+      m_currentTxBytes (0),
+      m_writeVectors (WRITE_VECTORS),
+      m_writeResults (WRITE_PCAP),
+      m_writeLogging (WRITE_LOGGING),
+      m_needToClose (true)
+{
+}
 
 void
 Ns3TcpStateTestCase::DoSetup (void)
@@ -178,8 +180,7 @@ Ns3TcpStateTestCase::DoSetup (void)
     {
       m_pcapFile.Open (m_pcapFilename, std::ios::in | std::ios::binary);
       NS_ABORT_MSG_UNLESS (m_pcapFile.GetDataLinkType () == PCAP_LINK_TYPE,
-                           "Wrong response vectors in directory: opening " <<
-                           m_pcapFilename);
+                           "Wrong response vectors in directory: opening " << m_pcapFilename);
     }
 }
 
@@ -225,9 +226,8 @@ Ns3TcpStateTestCase::Ipv4L3Tx (std::string, Ptr<const Packet> packet, Ptr<Ipv4>,
       Time tNow = Simulator::Now ();
       int64_t tMicroSeconds = tNow.GetMicroSeconds ();
 
-      m_pcapFile.Write (uint32_t (tMicroSeconds / 1000000),
-                        uint32_t (tMicroSeconds % 1000000),
-                        received);
+      m_pcapFile.Write (
+          uint32_t (tMicroSeconds / 1000000), uint32_t (tMicroSeconds % 1000000), received);
     }
   else
     {
@@ -237,11 +237,12 @@ Ns3TcpStateTestCase::Ipv4L3Tx (std::string, Ptr<const Packet> packet, Ptr<Ipv4>,
       //
       uint8_t expectedBuffer[PCAP_SNAPLEN];
       uint32_t tsSec, tsUsec, inclLen, origLen, readLen;
-      m_pcapFile.Read (expectedBuffer, sizeof(expectedBuffer), tsSec, tsUsec, inclLen, origLen, readLen);
+      m_pcapFile.Read (
+          expectedBuffer, sizeof (expectedBuffer), tsSec, tsUsec, inclLen, origLen, readLen);
 
       NS_LOG_INFO ("read " << readLen << " bytes");
 
-      uint8_t *actual = new uint8_t[readLen];
+      uint8_t* actual = new uint8_t[readLen];
       received->CopyData (actual, readLen);
 
       int result = memcmp (actual, expectedBuffer, readLen);
@@ -254,7 +255,7 @@ Ns3TcpStateTestCase::Ipv4L3Tx (std::string, Ptr<const Packet> packet, Ptr<Ipv4>,
 
       NS_LOG_DEBUG ("Expected " << expectedHeader << " received: " << receivedHeader);
 
-      delete [] actual;
+      delete[] actual;
 
       //
       // Avoid streams of errors -- only report the first.
@@ -285,8 +286,7 @@ Ns3TcpStateTestCase::WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t txS
         }
       if (m_writeLogging)
         {
-          std::clog << "Submitting "
-                    << toWrite << " bytes to TCP socket" << std::endl;
+          std::clog << "Submitting " << toWrite << " bytes to TCP socket" << std::endl;
         }
       int amountSent = localSocket->Send (0, toWrite, 0);
       NS_ASSERT (amountSent > 0);  // Given GetTxAvailable() non-zero, amountSent should not be zero
@@ -296,9 +296,7 @@ Ns3TcpStateTestCase::WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t txS
     {
       if (m_writeLogging)
         {
-          std::clog << "Close socket at "
-                    <<  Simulator::Now ().GetSeconds ()
-                    << std::endl;
+          std::clog << "Close socket at " << Simulator::Now ().GetSeconds () << std::endl;
         }
       localSocket->Close ();
       m_needToClose = false;
@@ -306,24 +304,18 @@ Ns3TcpStateTestCase::WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t txS
 }
 
 void
-Ns3TcpStateTestCase::StartFlow (Ptr<Socket> localSocket,
-                                Ipv4Address servAddress,
-                                uint16_t servPort)
+Ns3TcpStateTestCase::StartFlow (Ptr<Socket> localSocket, Ipv4Address servAddress, uint16_t servPort)
 {
   if (m_writeLogging)
     {
-      std::clog << "Starting flow at time "
-                <<  Simulator::Now ().GetSeconds ()
-                << std::endl;
+      std::clog << "Starting flow at time " << Simulator::Now ().GetSeconds () << std::endl;
     }
 
-  localSocket->Connect (InetSocketAddress (servAddress, servPort)); // connect
+  localSocket->Connect (InetSocketAddress (servAddress, servPort));  // connect
 
   // tell the tcp implementation to call WriteUntilBufferFull again
   // if we blocked and new tx buffer space becomes available
-  localSocket->SetSendCallback (MakeCallback
-                                  (&Ns3TcpStateTestCase::WriteUntilBufferFull,
-                                  this));
+  localSocket->SetSendCallback (MakeCallback (&Ns3TcpStateTestCase::WriteUntilBufferFull, this));
   WriteUntilBufferFull (localSocket, localSocket->GetTxAvailable ());
 }
 
@@ -397,8 +389,9 @@ Ns3TcpStateTestCase::DoRun (void)
   //
 
   // Create a packet sink to receive packets on node n2
-  uint16_t servPort = 50000; // Destination port number
-  PacketSinkHelper sink ("ns3::TcpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), servPort));
+  uint16_t servPort = 50000;  // Destination port number
+  PacketSinkHelper sink ("ns3::TcpSocketFactory",
+                         InetSocketAddress (Ipv4Address::GetAny (), servPort));
   ApplicationContainer sinkApps = sink.Install (n1n2.Get (1));
   sinkApps.Start (Seconds (0.0));
   sinkApps.Stop (Seconds (100.0));
@@ -406,11 +399,10 @@ Ns3TcpStateTestCase::DoRun (void)
   // Create a data source to send packets on node n0
   // Instead of full application, here use the socket directly by
   // registering callbacks in function StarFlow().
-  Ptr<Socket> localSocket = Socket::CreateSocket (n0n1.Get (0),
-                                                  TcpSocketFactory::GetTypeId ());
+  Ptr<Socket> localSocket = Socket::CreateSocket (n0n1.Get (0), TcpSocketFactory::GetTypeId ());
   localSocket->Bind ();
-  Simulator::ScheduleNow (&Ns3TcpStateTestCase::StartFlow, this,
-                          localSocket, ipInterfs.GetAddress (1), servPort);
+  Simulator::ScheduleNow (
+      &Ns3TcpStateTestCase::StartFlow, this, localSocket, ipInterfs.GetAddress (1), servPort);
 
   Config::Connect ("/NodeList/0/$ns3::Ipv4L3Protocol/Tx",
                    MakeCallback (&Ns3TcpStateTestCase::Ipv4L3Tx, this));
@@ -427,57 +419,57 @@ Ns3TcpStateTestCase::DoRun (void)
   std::string caseDescription;
   switch (m_testCase)
     {
-      case 0:
-        m_totalTxBytes = 1000;
-        caseDescription = "Verify connection establishment";
-        break;
-      case 1:
-        m_totalTxBytes = 100 * 1000;
-        caseDescription = "Verify a bigger (100 pkts) transfer: Sliding window operation, etc.";
-        break;
-      case 2:
-        m_totalTxBytes = 1000;
-        caseDescription = "Survive a SYN lost";
-        dropListN0.push_back (0);
-        break;
-      case 3:
-        m_totalTxBytes = 2000;
-        caseDescription = "Survive a SYN+ACK lost";
-        dropListN1.push_back (0);
-        break;
-      case 4:
-        m_totalTxBytes = 2000;
-        caseDescription = "Survive a ACK (last packet in 3-way handshake) lost";
-        dropListN0.push_back (1);
-        break;
-      case 5:
-        m_totalTxBytes = 0;
-        caseDescription = "Immediate FIN upon SYN_RCVD";
-        m_needToClose = false;
-        dropListN0.push_back (1); // Hide the ACK in 3WHS
-        Simulator::Schedule (Seconds (0.002), &Socket::Close, localSocket);
-        break;
-      case 6:
-        m_totalTxBytes = 5000;
-        caseDescription = "Simulated simultaneous close";
-        dropListN1.push_back (5); // Hide the ACK-to-FIN from n2
-        break;
-      case 7:
-        m_totalTxBytes = 5000;
-        caseDescription = "FIN check 1: Loss of initiator's FIN. Wait until app close";
-        m_needToClose = false;
-        dropListN0.push_back (7); // Hide the FIN from n0
-        Simulator::Schedule (Seconds (0.04), &Socket::Close, localSocket);
-        break;
-      case 8:
-        m_totalTxBytes = 5000;
-        caseDescription = "FIN check 2: Loss responder's FIN. FIN will be resent after last ack timeout";
-        dropListN1.push_back (6); // Hide the FIN from n2
-        break;
-      default:
-        NS_FATAL_ERROR ("Program fatal error: specified test case not supported: "
-                        << m_testCase);
-        break;
+    case 0:
+      m_totalTxBytes = 1000;
+      caseDescription = "Verify connection establishment";
+      break;
+    case 1:
+      m_totalTxBytes = 100 * 1000;
+      caseDescription = "Verify a bigger (100 pkts) transfer: Sliding window operation, etc.";
+      break;
+    case 2:
+      m_totalTxBytes = 1000;
+      caseDescription = "Survive a SYN lost";
+      dropListN0.push_back (0);
+      break;
+    case 3:
+      m_totalTxBytes = 2000;
+      caseDescription = "Survive a SYN+ACK lost";
+      dropListN1.push_back (0);
+      break;
+    case 4:
+      m_totalTxBytes = 2000;
+      caseDescription = "Survive a ACK (last packet in 3-way handshake) lost";
+      dropListN0.push_back (1);
+      break;
+    case 5:
+      m_totalTxBytes = 0;
+      caseDescription = "Immediate FIN upon SYN_RCVD";
+      m_needToClose = false;
+      dropListN0.push_back (1);  // Hide the ACK in 3WHS
+      Simulator::Schedule (Seconds (0.002), &Socket::Close, localSocket);
+      break;
+    case 6:
+      m_totalTxBytes = 5000;
+      caseDescription = "Simulated simultaneous close";
+      dropListN1.push_back (5);  // Hide the ACK-to-FIN from n2
+      break;
+    case 7:
+      m_totalTxBytes = 5000;
+      caseDescription = "FIN check 1: Loss of initiator's FIN. Wait until app close";
+      m_needToClose = false;
+      dropListN0.push_back (7);  // Hide the FIN from n0
+      Simulator::Schedule (Seconds (0.04), &Socket::Close, localSocket);
+      break;
+    case 8:
+      m_totalTxBytes = 5000;
+      caseDescription
+          = "FIN check 2: Loss responder's FIN. FIN will be resent after last ack timeout";
+      dropListN1.push_back (6);  // Hide the FIN from n2
+      break;
+    default:
+      NS_FATAL_ERROR ("Program fatal error: specified test case not supported: " << m_testCase);
+      break;
     }
 
   Ptr<ReceiveListErrorModel> errN0 = CreateObject<ReceiveListErrorModel> ();
@@ -502,8 +494,8 @@ Ns3TcpStateTestCase::DoRun (void)
       *(osw->GetStream ()) << std::setprecision (9) << std::fixed;
       p2p.EnableAsciiAll (osw);
 
-      std::clog << std::endl << "Running TCP test-case " << m_testCase << ": "
-                << caseDescription << std::endl;
+      std::clog << std::endl
+                << "Running TCP test-case " << m_testCase << ": " << caseDescription << std::endl;
     }
 
   // Finally, set up the simulator to run.  The 1000 second hard limit is a
@@ -525,7 +517,7 @@ public:
 };
 
 Ns3TcpStateTestSuite::Ns3TcpStateTestSuite ()
-  : TestSuite ("ns3-tcp-state", SYSTEM)
+    : TestSuite ("ns3-tcp-state", SYSTEM)
 {
   // We can't use NS_TEST_SOURCEDIR variable here because we use subdirectories
   SetDataDir ("src/test/ns3tcp/response-vectors");

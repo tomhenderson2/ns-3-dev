@@ -21,12 +21,15 @@
 #ifndef IPV4_END_POINT_DEMUX_H
 #define IPV4_END_POINT_DEMUX_H
 
-#include <stdint.h>
-#include <list>
-#include "ns3/ipv4-address.h"
 #include "ipv4-interface.h"
 
-namespace ns3 {
+#include "ns3/ipv4-address.h"
+
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Ipv4EndPoint;
 
@@ -48,12 +51,12 @@ public:
   /**
    * \brief Container of the IPv4 endpoints.
    */
-  typedef std::list<Ipv4EndPoint *> EndPoints;
+  typedef std::list<Ipv4EndPoint*> EndPoints;
 
   /**
    * \brief Iterator to the container of the IPv4 endpoints.
    */
-  typedef std::list<Ipv4EndPoint *>::iterator EndPointsI;
+  typedef std::list<Ipv4EndPoint*>::iterator EndPointsI;
 
   Ipv4EndPointDemux ();
   ~Ipv4EndPointDemux ();
@@ -112,23 +115,20 @@ public:
    * \param sport source port to test
    * \return IPv4EndPoint (0 if not found)
    */
-  Ipv4EndPoint * SimpleLookup (Ipv4Address daddr,
-                               uint16_t dport,
-                               Ipv4Address saddr,
-                               uint16_t sport);
+  Ipv4EndPoint* SimpleLookup (Ipv4Address daddr, uint16_t dport, Ipv4Address saddr, uint16_t sport);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
    * \return an empty Ipv4EndPoint instance
    */
-  Ipv4EndPoint * Allocate (void);
+  Ipv4EndPoint* Allocate (void);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
    * \param address IPv4 address
    * \return an Ipv4EndPoint instance
    */
-  Ipv4EndPoint * Allocate (Ipv4Address address);
+  Ipv4EndPoint* Allocate (Ipv4Address address);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
@@ -136,7 +136,7 @@ public:
    * \param port local port
    * \return an Ipv4EndPoint instance
    */
-  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
+  Ipv4EndPoint* Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
@@ -145,7 +145,7 @@ public:
    * \param port local port
    * \return an Ipv4EndPoint instance
    */
-  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
+  Ipv4EndPoint* Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port);
 
   /**
    * \brief Allocate a Ipv4EndPoint.
@@ -156,18 +156,19 @@ public:
    * \param peerPort peer port
    * \return an Ipv4EndPoint instance
    */
-  Ipv4EndPoint * Allocate (Ptr<NetDevice> boundNetDevice,
-                           Ipv4Address localAddress, uint16_t localPort,
-                           Ipv4Address peerAddress, uint16_t peerPort);
+  Ipv4EndPoint* Allocate (Ptr<NetDevice> boundNetDevice,
+                          Ipv4Address localAddress,
+                          uint16_t localPort,
+                          Ipv4Address peerAddress,
+                          uint16_t peerPort);
 
   /**
    * \brief Remove a end point.
    * \param endPoint the end point to remove
    */
-  void DeAllocate (Ipv4EndPoint *endPoint);
+  void DeAllocate (Ipv4EndPoint* endPoint);
 
 private:
-
   /**
    * \brief Allocate an ephemeral port.
    * \returns the ephemeral port
@@ -195,6 +196,6 @@ private:
   EndPoints m_endPoints;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPV4_END_POINTS_H */

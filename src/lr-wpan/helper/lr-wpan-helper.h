@@ -22,12 +22,13 @@
 #ifndef LR_WPAN_HELPER_H
 #define LR_WPAN_HELPER_H
 
-#include <ns3/node-container.h>
-#include <ns3/lr-wpan-phy.h>
 #include <ns3/lr-wpan-mac.h>
+#include <ns3/lr-wpan-phy.h>
+#include <ns3/node-container.h>
 #include <ns3/trace-helper.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class SpectrumChannel;
 class MobilityModel;
@@ -46,8 +47,7 @@ class MobilityModel;
  * or else the channel object must be replaced.
  */
 
-class LrWpanHelper : public PcapHelperForDevice,
-                     public AsciiTraceHelperForDevice
+class LrWpanHelper : public PcapHelperForDevice, public AsciiTraceHelperForDevice
 {
 public:
   /**
@@ -63,7 +63,8 @@ public:
   /**
    * \brief Create a LrWpan helper in an empty state with either a
    * SingleModelSpectrumChannel or a MultiModelSpectrumChannel.
-   * \param useMultiModelSpectrumChannel use a MultiModelSpectrumChannel if true, a SingleModelSpectrumChannel otherwise
+   * \param useMultiModelSpectrumChannel use a MultiModelSpectrumChannel if true, a
+   * SingleModelSpectrumChannel otherwise
    *
    * A LogDistancePropagationLossModel and a
    * ConstantSpeedPropagationDelayModel are added to the channel.
@@ -73,8 +74,8 @@ public:
   virtual ~LrWpanHelper (void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  LrWpanHelper (const LrWpanHelper &) = delete;
-  LrWpanHelper &operator= (const LrWpanHelper &) = delete;
+  LrWpanHelper (const LrWpanHelper&) = delete;
+  LrWpanHelper& operator= (const LrWpanHelper&) = delete;
 
   /**
    * \brief Get the channel associated to this helper
@@ -127,7 +128,8 @@ public:
    * \param sfrmOrd indicates the length of the superframe.
    *                The value must be an int between 0 and 14 and less or equal to the bcnOrd
    */
-  void AssociateToBeaconPan (NetDeviceContainer c, uint16_t panId, Mac16Address coor, uint8_t bcnOrd, uint8_t sfrmOrd);
+  void AssociateToBeaconPan (
+      NetDeviceContainer c, uint16_t panId, Mac16Address coor, uint8_t bcnOrd, uint8_t sfrmOrd);
 
   /**
    * Helper to enable all LrWpan log components with one statement
@@ -173,7 +175,10 @@ private:
    * \param promiscuous If true capture all possible packets available at the device.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename);
+  virtual void EnablePcapInternal (std::string prefix,
+                                   Ptr<NetDevice> nd,
+                                   bool promiscuous,
+                                   bool explicitFilename);
 
   /**
    * \brief Enable ascii trace output on the indicated net device.
@@ -192,10 +197,9 @@ private:
                                     bool explicitFilename);
 
 private:
-  Ptr<SpectrumChannel> m_channel; //!< channel to be used for the devices
-
+  Ptr<SpectrumChannel> m_channel;  //!< channel to be used for the devices
 };
 
-}
+}  // namespace ns3
 
 #endif /* LR_WPAN_HELPER_H */

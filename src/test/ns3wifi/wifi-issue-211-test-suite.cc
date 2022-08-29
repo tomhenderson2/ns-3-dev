@@ -19,25 +19,24 @@
  *          Rémy Grünblatt <remy@grunblatt.org>
  */
 
-#include "ns3/test.h"
-#include "ns3/string.h"
-#include "ns3/boolean.h"
-#include "ns3/qos-utils.h"
-#include "ns3/packet.h"
-#include "ns3/wifi-net-device.h"
 #include "ns3/ap-wifi-mac.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/spectrum-wifi-helper.h"
-#include "ns3/multi-model-spectrum-channel.h"
-#include "ns3/udp-client-server-helper.h"
+#include "ns3/boolean.h"
+#include "ns3/config.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/rng-seed-manager.h"
-#include "ns3/config.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/multi-model-spectrum-channel.h"
+#include "ns3/packet.h"
+#include "ns3/qos-utils.h"
 #include "ns3/queue-size.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/spectrum-wifi-helper.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
+#include "ns3/udp-client-server-helper.h"
+#include "ns3/wifi-net-device.h"
 
 using namespace ns3;
-
 
 /**
  * \ingroup wifi-test
@@ -74,27 +73,30 @@ private:
    */
   void CalcThroughput (Ptr<UdpServer> server);
 
-  std::vector<double> m_tputValues;   ///< throughput in sub-intervals
-  uint64_t m_lastRxBytes;             ///< RX bytes at last check-point
-  Time m_lastCheckPointTime;          ///< time of last check-point
-  uint32_t m_payloadSize;             ///< payload size in bytes
+  std::vector<double> m_tputValues;  ///< throughput in sub-intervals
+  uint64_t m_lastRxBytes;  ///< RX bytes at last check-point
+  Time m_lastCheckPointTime;  ///< time of last check-point
+  uint32_t m_payloadSize;  ///< payload size in bytes
 };
 
 Issue211Test::Issue211Test ()
-  : TestCase ("Test case for resuming data transmission when the recipient moves back"),
-    m_lastRxBytes (0),
-    m_lastCheckPointTime (Seconds (0)),
-    m_payloadSize (2000)
-{}
+    : TestCase ("Test case for resuming data transmission when the recipient moves back"),
+      m_lastRxBytes (0),
+      m_lastCheckPointTime (Seconds (0)),
+      m_payloadSize (2000)
+{
+}
 
 Issue211Test::~Issue211Test ()
-{}
+{
+}
 
 void
 Issue211Test::CalcThroughput (Ptr<UdpServer> server)
 {
   uint64_t rxBytes = m_payloadSize * server->GetReceived ();
-  double tput = (rxBytes - m_lastRxBytes) * 8. / (Simulator::Now () - m_lastCheckPointTime).ToDouble (Time::US);  // Mb/s
+  double tput = (rxBytes - m_lastRxBytes) * 8.
+                / (Simulator::Now () - m_lastCheckPointTime).ToDouble (Time::US);  // Mb/s
   m_tputValues.push_back (tput);
   m_lastRxBytes = rxBytes;
   m_lastCheckPointTime = Simulator::Now ();
@@ -120,7 +122,8 @@ Issue211Test::DoRun (void)
   Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();
   Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
   spectrumChannel->AddPropagationLossModel (lossModel);
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   spectrumChannel->SetPropagationDelayModel (delayModel);
 
   SpectrumWifiPhyHelper phy;
@@ -129,20 +132,23 @@ Issue211Test::DoRun (void)
   WifiHelper wifi;
   wifi.SetStandard (WIFI_STANDARD_80211n);
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("HtMcs0"),
-                                "ControlMode", StringValue ("HtMcs0"));
+                                "DataMode",
+                                StringValue ("HtMcs0"),
+                                "ControlMode",
+                                StringValue ("HtMcs0"));
 
   Config::SetDefault ("ns3::WifiMacQueue::MaxSize", QueueSizeValue (QueueSize ("50p")));
 
   WifiMacHelper mac;
-  mac.SetType ("ns3::StaWifiMac",
-               "Ssid", SsidValue (Ssid ("issue211-test")));
+  mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (Ssid ("issue211-test")));
 
   NetDeviceContainer staDevices = wifi.Install (phy, mac, wifiStaNode);
 
   mac.SetType ("ns3::ApWifiMac",
-               "Ssid", SsidValue (Ssid ("issue211-test")),
-               "EnableBeaconJitter", BooleanValue (false));
+               "Ssid",
+               SsidValue (Ssid ("issue211-test")),
+               "EnableBeaconJitter",
+               BooleanValue (false));
 
   NetDeviceContainer apDevices = wifi.Install (phy, mac, wifiApNode);
 
@@ -193,28 +199,36 @@ Issue211Test::DoRun (void)
   Ptr<MobilityModel> staMobility = wifiStaNode.Get (0)->GetObject<MobilityModel> ();
 
   // First check-point: station moves away
-  Simulator::Schedule (warmup + moveAwayTime, &MobilityModel::SetPosition, staMobility,
-                       Vector (10000.0, 0.0, 0.0));
-  Simulator::Schedule (warmup + moveAwayTime + MilliSeconds (10), &Issue211Test::CalcThroughput, this,
+  Simulator::Schedule (
+      warmup + moveAwayTime, &MobilityModel::SetPosition, staMobility, Vector (10000.0, 0.0, 0.0));
+  Simulator::Schedule (warmup + moveAwayTime + MilliSeconds (10),
+                       &Issue211Test::CalcThroughput,
+                       this,
                        DynamicCast<UdpServer> (serverApp.Get (0)));
 
   // Second check-point: station moves back
-  Simulator::Schedule (warmup + moveBackTime, &MobilityModel::SetPosition, staMobility,
-                       Vector (5.0, 0.0, 0.0));
-  Simulator::Schedule (warmup + moveBackTime, &Issue211Test::CalcThroughput, this,
+  Simulator::Schedule (
+      warmup + moveBackTime, &MobilityModel::SetPosition, staMobility, Vector (5.0, 0.0, 0.0));
+  Simulator::Schedule (warmup + moveBackTime,
+                       &Issue211Test::CalcThroughput,
+                       this,
                        DynamicCast<UdpServer> (serverApp.Get (0)));
 
   // Last check-point: simulation finish time
-  Simulator::Schedule (warmup + simulationTime, &Issue211Test::CalcThroughput, this,
+  Simulator::Schedule (warmup + simulationTime,
+                       &Issue211Test::CalcThroughput,
+                       this,
                        DynamicCast<UdpServer> (serverApp.Get (0)));
 
   Simulator::Stop (warmup + simulationTime);
   Simulator::Run ();
 
   NS_TEST_EXPECT_MSG_EQ (m_tputValues.size (), 3, "Unexpected number of throughput values");
-  NS_TEST_EXPECT_MSG_GT (m_tputValues[0], 0, "Throughput must be non null before station moves away");
-  NS_TEST_EXPECT_MSG_EQ (m_tputValues[1], 0,"Throughput must be null while the station is away");
-  NS_TEST_EXPECT_MSG_GT (m_tputValues[2], 0, "Throughput must be non null when the station is back");
+  NS_TEST_EXPECT_MSG_GT (
+      m_tputValues[0], 0, "Throughput must be non null before station moves away");
+  NS_TEST_EXPECT_MSG_EQ (m_tputValues[1], 0, "Throughput must be null while the station is away");
+  NS_TEST_EXPECT_MSG_GT (
+      m_tputValues[2], 0, "Throughput must be non null when the station is back");
 
   // Print throughput values when the test is run through test-runner
   for (const auto& t : m_tputValues)
@@ -238,9 +252,9 @@ public:
 };
 
 Issue211TestSuite::Issue211TestSuite ()
-  : TestSuite ("wifi-issue-211", UNIT)
+    : TestSuite ("wifi-issue-211", UNIT)
 {
   AddTestCase (new Issue211Test, TestCase::QUICK);
 }
 
-static Issue211TestSuite g_issue211TestSuite; ///< the test suite
+static Issue211TestSuite g_issue211TestSuite;  ///< the test suite

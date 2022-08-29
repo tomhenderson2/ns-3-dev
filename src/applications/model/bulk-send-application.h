@@ -25,10 +25,11 @@
 #include "ns3/application.h"
 #include "ns3/event-id.h"
 #include "ns3/ptr.h"
-#include "ns3/traced-callback.h"
 #include "ns3/seq-ts-size-header.h"
+#include "ns3/traced-callback.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Address;
 class Socket;
@@ -111,33 +112,35 @@ protected:
 
 private:
   // inherited from Application base class.
-  virtual void StartApplication (void);    // Called at time specified by Start
-  virtual void StopApplication (void);     // Called at time specified by Stop
+  virtual void StartApplication (void);  // Called at time specified by Start
+  virtual void StopApplication (void);  // Called at time specified by Stop
 
   /**
    * \brief Send data until the L4 transmission buffer is full.
    * \param from From address
    * \param to To address
    */
-  void SendData (const Address &from, const Address &to);
+  void SendData (const Address& from, const Address& to);
 
-  Ptr<Socket>     m_socket;       //!< Associated socket
-  Address         m_peer;         //!< Peer address
-  Address         m_local;        //!< Local address to bind to
-  bool            m_connected;    //!< True if connected
-  uint32_t        m_sendSize;     //!< Size of data to send each time
-  uint64_t        m_maxBytes;     //!< Limit total number of bytes sent
-  uint64_t        m_totBytes;     //!< Total bytes sent so far
-  TypeId          m_tid;          //!< The type of protocol to use.
-  uint32_t        m_seq {0};      //!< Sequence
-  Ptr<Packet>     m_unsentPacket; //!< Variable to cache unsent packet
-  bool            m_enableSeqTsSizeHeader {false}; //!< Enable or disable the SeqTsSizeHeader
+  Ptr<Socket> m_socket;  //!< Associated socket
+  Address m_peer;  //!< Peer address
+  Address m_local;  //!< Local address to bind to
+  bool m_connected;  //!< True if connected
+  uint32_t m_sendSize;  //!< Size of data to send each time
+  uint64_t m_maxBytes;  //!< Limit total number of bytes sent
+  uint64_t m_totBytes;  //!< Total bytes sent so far
+  TypeId m_tid;  //!< The type of protocol to use.
+  uint32_t m_seq{ 0 };  //!< Sequence
+  Ptr<Packet> m_unsentPacket;  //!< Variable to cache unsent packet
+  bool m_enableSeqTsSizeHeader{ false };  //!< Enable or disable the SeqTsSizeHeader
 
   /// Traced Callback: sent packets
-  TracedCallback<Ptr<const Packet> > m_txTrace;
+  TracedCallback<Ptr<const Packet>> m_txTrace;
 
-  /// Callback for tracing the packet Tx events, includes source, destination,  the packet sent, and header
-  TracedCallback<Ptr<const Packet>, const Address &, const Address &, const SeqTsSizeHeader &> m_txTraceWithSeqTsSize;
+  /// Callback for tracing the packet Tx events, includes source, destination,  the packet sent, and
+  /// header
+  TracedCallback<Ptr<const Packet>, const Address&, const Address&, const SeqTsSizeHeader&>
+      m_txTraceWithSeqTsSize;
 
 private:
   /**
@@ -161,6 +164,6 @@ private:
   void DataSend (Ptr<Socket> socket, uint32_t unused);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* BULK_SEND_APPLICATION_H */

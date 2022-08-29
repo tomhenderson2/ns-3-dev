@@ -22,10 +22,11 @@
 #define GNUPLOT_H
 
 #include <string>
-#include <vector>
 #include <utility>
+#include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup gnuplot
@@ -38,7 +39,6 @@ namespace ns3 {
 class GnuplotDataset
 {
 public:
-
   /**
    * Reference-counting copy constructor.
    * \param original Original GnuPlotDataset
@@ -80,7 +80,6 @@ public:
   void SetExtra (const std::string& extra);
 
 protected:
-
   /// Friend because it accesses m_data and it's virtual functions directly in
   /// GenerateOutput().
   friend class Gnuplot;
@@ -104,7 +103,7 @@ protected:
   /**
    * Reference counted data object.
    */
-  struct Data*  m_data;
+  struct Data* m_data;
 };
 
 /**
@@ -212,23 +211,22 @@ public:
   void AddEmptyLine ();
 
 private:
-
   /**
    * A point in a 2D plot
    */
   struct Point
   {
-    bool empty; //!< the point is empty
-    double x; //!< X coordinate
-    double y; //!< Y coordinate
-    double dx; //!< X error delta
-    double dy; //!< Y error delta
+    bool empty;  //!< the point is empty
+    double x;  //!< X coordinate
+    double y;  //!< Y coordinate
+    double dx;  //!< X error delta
+    double dy;  //!< Y error delta
   };
 
   /// The set of points in the dataset
   typedef std::vector<struct Point> PointSet;
 
-  static enum Style m_defaultStyle; //!< default plot style
+  static enum Style m_defaultStyle;  //!< default plot style
   static enum ErrorBars m_defaultErrorBars;  //!< default error bars type
 
   /// Forward declaration of the internal data class.
@@ -261,7 +259,6 @@ public:
   void SetFunction (const std::string& function);
 
 private:
-
   /// Forward declaration of the internal data class.
   struct Function2d;
 };
@@ -310,22 +307,21 @@ public:
   void AddEmptyLine ();
 
 private:
-
   /**
    * A point in a 3D plot
    */
   struct Point
   {
-    bool empty; //!< the point is empty
-    double x; //!< X coordinate
-    double y; //!< Y coordinate
-    double z; //!< Z coordinate
+    bool empty;  //!< the point is empty
+    double x;  //!< X coordinate
+    double y;  //!< Y coordinate
+    double z;  //!< Z coordinate
   };
 
   /// The set of points in the dataset
   typedef std::vector<struct Point> PointSet;
 
-  static std::string m_defaultStyle; //!< default plot style
+  static std::string m_defaultStyle;  //!< default plot style
 
   /// Forward declaration of the internal data class.
   struct Data3d;
@@ -358,7 +354,6 @@ public:
   void SetFunction (const std::string& function);
 
 private:
-
   /// Forward declaration of the internal data class.
   struct Function3d;
 };
@@ -438,7 +433,7 @@ public:
    * \brief Writes gnuplot commands and data values to a single
    * output stream.
    */
-  void GenerateOutput (std::ostream &os);
+  void GenerateOutput (std::ostream& os);
 
   /**
    * \param osControl the output stream on which the relevant gnuplot
@@ -452,9 +447,7 @@ public:
    * \brief Writes gnuplot commands and data values to two
    * different outputs streams.
    */
-  void GenerateOutput (std::ostream &osControl,
-                       std::ostream &osData,
-                       std::string dataFileName);
+  void GenerateOutput (std::ostream& osControl, std::ostream& osData, std::string dataFileName);
 
   /**
    * \param index the index for the data stream in the data file.
@@ -467,19 +460,19 @@ private:
   /// Type for Datasets to be used in plots
   typedef std::vector<GnuplotDataset> Datasets;
 
-  std::string m_outputFilename; //!< Output file name
-  std::string m_terminal; //!< Gnuplot "terminal" to use
+  std::string m_outputFilename;  //!< Output file name
+  std::string m_terminal;  //!< Gnuplot "terminal" to use
 
-  Datasets m_datasets; //!< Data sets
+  Datasets m_datasets;  //!< Data sets
 
-  std::string m_title; //!< Plot title
-  std::string m_xLegend; //!< X axis legend
-  std::string m_yLegend; //!< Y axis legend
-  std::string m_extra; //!< extra parameters for the plot
+  std::string m_title;  //!< Plot title
+  std::string m_xLegend;  //!< X axis legend
+  std::string m_yLegend;  //!< Y axis legend
+  std::string m_extra;  //!< extra parameters for the plot
 
-  bool m_generateOneOutputFile; //!< true if only one plot will be generated
+  bool m_generateOneOutputFile;  //!< true if only one plot will be generated
 
-  unsigned int m_dataFileDatasetIndex; //!< Data set index to plot
+  unsigned int m_dataFileDatasetIndex;  //!< Data set index to plot
 };
 
 /**
@@ -520,7 +513,7 @@ public:
    * \param os the output stream on which the relevant gnuplot commands should
    * be generated.
    */
-  void GenerateOutput (std::ostream &os);
+  void GenerateOutput (std::ostream& os);
 
   /**
    * \param osControl the output stream on which the relevant gnuplot
@@ -531,20 +524,18 @@ public:
    * \param dataFileName the name for the data file that will be
    * written.
    */
-  void GenerateOutput (std::ostream &osControl,
-                       std::ostream &osData,
-                       std::string dataFileName);
+  void GenerateOutput (std::ostream& osControl, std::ostream& osData, std::string dataFileName);
 
 private:
   /// Type of the Gnuplot collection
   typedef std::vector<Gnuplot> Plots;
 
-  std::string m_outputFilename; //!< Output file name
-  std::string m_terminal; //!< Gnuplot "terminal" to use
+  std::string m_outputFilename;  //!< Output file name
+  std::string m_terminal;  //!< Gnuplot "terminal" to use
 
-  Plots       m_plots; //!< Plots in the collection
+  Plots m_plots;  //!< Plots in the collection
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* GNUPLOT_H */

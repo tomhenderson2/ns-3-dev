@@ -23,17 +23,19 @@
 #ifndef DCD_CHANNEL_ENCODINGS_H
 #define DCD_CHANNEL_ENCODINGS_H
 
-#include <stdint.h>
 #include "ns3/buffer.h"
-#include <list>
 
-namespace ns3 {
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
  * This class implements the DCD channel encodings as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 11.4.1 DCD channel encodings, page 659
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 11.4.1 DCD channel encodings, page 659
  */
 class DcdChannelEncodings
 {
@@ -106,13 +108,12 @@ private:
    */
   virtual Buffer::Iterator DoRead (Buffer::Iterator start) = 0;
 
-  uint16_t m_bsEirp; ///< BS EIRP
-  uint16_t m_eirXPIrMax; ///< EIRX IR MAX
-  uint32_t m_frequency; ///< frequency
-
+  uint16_t m_bsEirp;  ///< BS EIRP
+  uint16_t m_eirXPIrMax;  ///< EIRX IR MAX
+  uint32_t m_frequency;  ///< frequency
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* DCD_CHANNEL_ENCODINGS_H */
 
@@ -121,14 +122,17 @@ private:
 #ifndef OFDM_DCD_CHANNEL_ENCODINGS_H
 #define OFDM_DCD_CHANNEL_ENCODINGS_H
 
-#include <stdint.h>
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * This class implements the OFDM DCD channel encodings as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems"
  */
 class OfdmDcdChannelEncodings : public DcdChannelEncodings
 {
@@ -220,16 +224,16 @@ private:
    */
   virtual Buffer::Iterator DoRead (Buffer::Iterator start);
 
-  uint8_t m_channelNr; ///< channel number
-  uint8_t m_ttg; ///< TTG
-  uint8_t m_rtg; ///< RTG
+  uint8_t m_channelNr;  ///< channel number
+  uint8_t m_ttg;  ///< TTG
+  uint8_t m_rtg;  ///< RTG
 
-  Mac48Address m_baseStationId; ///< base station ID
-  uint8_t m_frameDurationCode; ///< frame duration code
-  uint32_t m_frameNumber; ///< frame number
+  Mac48Address m_baseStationId;  ///< base station ID
+  uint8_t m_frameDurationCode;  ///< frame duration code
+  uint32_t m_frameNumber;  ///< frame number
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* OFDM_DCD_CHANNEL_ENCODINGS_H */
 
@@ -238,15 +242,17 @@ private:
 #ifndef OFDM_DL_BURST_PROFILE_H
 #define OFDM_DL_BURST_PROFILE_H
 
-#include <stdint.h>
 #include "ns3/buffer.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
- * This class implements the OFDM Downlink burst profile descriptor as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 8.2.1.10 Burst profile formats page 416
+ * This class implements the OFDM Downlink burst profile descriptor as described by "IEEE Standard
+ * for Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless
+ * Access Systems" 8.2.1.10 Burst profile formats page 416
  *
  */
 class OfdmDlBurstProfile
@@ -327,15 +333,15 @@ public:
   Buffer::Iterator Read (Buffer::Iterator start);
 
 private:
-  uint8_t m_type; ///< type
-  uint8_t m_length; ///< length
-  uint8_t m_diuc; ///< diuc
+  uint8_t m_type;  ///< type
+  uint8_t m_length;  ///< length
+  uint8_t m_diuc;  ///< diuc
 
   // TLV Encoded information
-  uint8_t m_fecCodeType; ///< FEC code type
+  uint8_t m_fecCodeType;  ///< FEC code type
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* OFDM_DL_BURST_PROFILE_H */
 
@@ -344,16 +350,18 @@ private:
 #ifndef DCD_H
 #define DCD_H
 
-#include <stdint.h>
 #include "ns3/header.h"
+
+#include <stdint.h>
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * This class implements Downlink channel descriptor as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 6.3.2.3.1 Downlink Channel Descriptor (DCD) message, page 45
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 6.3.2.3.1 Downlink Channel Descriptor (DCD) message, page 45
  */
 class Dcd : public Header
 {
@@ -414,21 +422,21 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-  uint8_t m_reserved; ///< changed as per the amendment 802.16e-2005
-  uint8_t m_configurationChangeCount; ///< configuration change count
-  OfdmDcdChannelEncodings m_channelEncodings; ///< TLV Encoded information for the overall channel
-  std::vector<OfdmDlBurstProfile> m_dlBurstProfiles; ///< vector of download burst profiles
+  uint8_t m_reserved;  ///< changed as per the amendment 802.16e-2005
+  uint8_t m_configurationChangeCount;  ///< configuration change count
+  OfdmDcdChannelEncodings m_channelEncodings;  ///< TLV Encoded information for the overall channel
+  std::vector<OfdmDlBurstProfile> m_dlBurstProfiles;  ///< vector of download burst profiles
 
-  uint8_t m_nrDlBurstProfiles; ///< number DL purst profiles
+  uint8_t m_nrDlBurstProfiles;  ///< number DL purst profiles
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* DCD_H */
 
@@ -437,15 +445,17 @@ private:
 #ifndef OFDM_DL_MAP_IE_H
 #define OFDM_DL_MAP_IE_H
 
-#include <stdint.h>
 #include "cid.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * This class implements the OFDM DL-MAP information element as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 6.3.2.3.43.6 Compact DL-MAP IE page 109
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 6.3.2.3.43.6 Compact DL-MAP IE page 109
  */
 class OfdmDlMapIe
 {
@@ -515,14 +525,13 @@ public:
   Buffer::Iterator Read (Buffer::Iterator start);
 
 private:
-  Cid m_cid; ///< CID
-  uint8_t m_diuc; ///< DIUC
-  uint8_t m_preamblePresent; ///< preamble present
-  uint16_t m_startTime; ///< start time
-
+  Cid m_cid;  ///< CID
+  uint8_t m_diuc;  ///< DIUC
+  uint8_t m_preamblePresent;  ///< preamble present
+  uint16_t m_startTime;  ///< start time
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* OFDM_DL_MAP_IE_H */
 
@@ -531,17 +540,19 @@ private:
 #ifndef DL_MAP_H
 #define DL_MAP_H
 
-#include <stdint.h>
-#include <vector>
 #include "ns3/header.h"
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <vector>
+
+namespace ns3
+{
 
 /**
  * This class implements DL-MAP as described by "IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems"
- * 8.2.1.8.1 Compressed DL-MAP, page 402
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems" 8.2.1.8.1 Compressed DL-MAP, page 402
  */
 class DlMap : public Header
 {
@@ -592,18 +603,18 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-  uint8_t m_dcdCount; ///< DCD count
-  Mac48Address m_baseStationId; ///< base station ID
-  std::list<OfdmDlMapIe> m_dlMapElements; ///< DL Map elements
+  uint8_t m_dcdCount;  ///< DCD count
+  Mac48Address m_baseStationId;  ///< base station ID
+  std::list<OfdmDlMapIe> m_dlMapElements;  ///< DL Map elements
   // m_paddingNibble; //fields to be implemented later on:
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* DL_MAP_H */

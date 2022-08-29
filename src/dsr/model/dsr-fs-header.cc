@@ -29,110 +29,129 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 
-#include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/header.h"
 #include "dsr-fs-header.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/header.h"
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DsrFsHeader");
 
-namespace dsr {
+namespace dsr
+{
 
 NS_OBJECT_ENSURE_REGISTERED (DsrFsHeader);
 
-TypeId DsrFsHeader::GetTypeId ()
+TypeId
+DsrFsHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrFsHeader")
-    .AddConstructor<DsrFsHeader> ()
-    .SetParent<Header> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrFsHeader> ()
+                          .SetParent<Header> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrFsHeader::GetInstanceTypeId () const
+TypeId
+DsrFsHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrFsHeader::DsrFsHeader ()
-  : m_nextHeader (0),
-    m_messageType (0),
-    m_payloadLen (0),
-    m_sourceId (0),
-    m_destId (0),
-    m_data (0)
-{}
+    : m_nextHeader (0),
+      m_messageType (0),
+      m_payloadLen (0),
+      m_sourceId (0),
+      m_destId (0),
+      m_data (0)
+{
+}
 
 DsrFsHeader::~DsrFsHeader ()
-{}
+{
+}
 
-void DsrFsHeader::SetNextHeader (uint8_t protocol)
+void
+DsrFsHeader::SetNextHeader (uint8_t protocol)
 {
   m_nextHeader = protocol;
 }
 
-uint8_t DsrFsHeader::GetNextHeader () const
+uint8_t
+DsrFsHeader::GetNextHeader () const
 {
   return m_nextHeader;
 }
 
-void DsrFsHeader::SetMessageType (uint8_t messageType)
+void
+DsrFsHeader::SetMessageType (uint8_t messageType)
 {
   m_messageType = messageType;
 }
 
-uint8_t DsrFsHeader::GetMessageType () const
+uint8_t
+DsrFsHeader::GetMessageType () const
 {
   return m_messageType;
 }
 
-void DsrFsHeader::SetPayloadLength (uint16_t length)
+void
+DsrFsHeader::SetPayloadLength (uint16_t length)
 {
   m_payloadLen = length;
 }
 
-uint16_t DsrFsHeader::GetPayloadLength () const
+uint16_t
+DsrFsHeader::GetPayloadLength () const
 {
   return m_payloadLen;
 }
 
-void DsrFsHeader::SetSourceId (uint16_t sourceId)
+void
+DsrFsHeader::SetSourceId (uint16_t sourceId)
 {
   m_sourceId = sourceId;
 }
 
-uint16_t DsrFsHeader::GetSourceId () const
+uint16_t
+DsrFsHeader::GetSourceId () const
 {
   return m_sourceId;
 }
 
-void DsrFsHeader::SetDestId (uint16_t destId)
+void
+DsrFsHeader::SetDestId (uint16_t destId)
 {
   m_destId = destId;
 }
 
-uint16_t DsrFsHeader::GetDestId () const
+uint16_t
+DsrFsHeader::GetDestId () const
 {
   return m_destId;
 }
 
-void DsrFsHeader::Print (std::ostream &os) const
+void
+DsrFsHeader::Print (std::ostream& os) const
 {
-  os
-    << "nextHeader: " << (uint32_t)GetNextHeader () << " messageType: " << (uint32_t)GetMessageType ()
-    << " sourceId: " << (uint32_t)GetSourceId () << " destinationId: " << (uint32_t)GetDestId ()
-    << " length: " << (uint32_t)GetPayloadLength ();
+  os << "nextHeader: " << (uint32_t)GetNextHeader ()
+     << " messageType: " << (uint32_t)GetMessageType () << " sourceId: " << (uint32_t)GetSourceId ()
+     << " destinationId: " << (uint32_t)GetDestId ()
+     << " length: " << (uint32_t)GetPayloadLength ();
 }
 
-uint32_t DsrFsHeader::GetSerializedSize () const
+uint32_t
+DsrFsHeader::GetSerializedSize () const
 {
   return 8;
 }
 
-void DsrFsHeader::Serialize (Buffer::Iterator start) const
+void
+DsrFsHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -145,7 +164,8 @@ void DsrFsHeader::Serialize (Buffer::Iterator start) const
   i.Write (m_data.PeekData (), m_data.GetSize ());
 }
 
-uint32_t DsrFsHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrFsHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -175,39 +195,44 @@ uint32_t DsrFsHeader::Deserialize (Buffer::Iterator start)
 }
 
 DsrOptionField::DsrOptionField (uint32_t optionsOffset)
-  : m_optionData (0),
-    m_optionsOffset (optionsOffset)
-{}
+    : m_optionData (0),
+      m_optionsOffset (optionsOffset)
+{
+}
 
 DsrOptionField::~DsrOptionField ()
-{}
-
-uint32_t DsrOptionField::GetSerializedSize () const
 {
-  DsrOptionHeader::Alignment align = {4,0};
+}
+
+uint32_t
+DsrOptionField::GetSerializedSize () const
+{
+  DsrOptionHeader::Alignment align = { 4, 0 };
   return m_optionData.GetSize () + CalculatePad (align);
 }
 
-void DsrOptionField::Serialize (Buffer::Iterator start) const
+void
+DsrOptionField::Serialize (Buffer::Iterator start) const
 {
   start.Write (m_optionData.Begin (), m_optionData.End ());
-  DsrOptionHeader::Alignment align = {4,0};
+  DsrOptionHeader::Alignment align = { 4, 0 };
   uint32_t fill = CalculatePad (align);
   NS_LOG_LOGIC ("fill with " << fill << " bytes padding");
   switch (fill)
     {
-      case 0:
-        return;
-      case 1:
-        DsrOptionPad1Header ().Serialize (start);
-        return;
-      default:
-        DsrOptionPadnHeader (fill).Serialize (start);
-        return;
+    case 0:
+      return;
+    case 1:
+      DsrOptionPad1Header ().Serialize (start);
+      return;
+    default:
+      DsrOptionPadnHeader (fill).Serialize (start);
+      return;
     }
 }
 
-uint32_t DsrOptionField::Deserialize (Buffer::Iterator start, uint32_t length)
+uint32_t
+DsrOptionField::Deserialize (Buffer::Iterator start, uint32_t length)
 {
   uint8_t buf[length];
   start.Read (buf, length);
@@ -217,7 +242,8 @@ uint32_t DsrOptionField::Deserialize (Buffer::Iterator start, uint32_t length)
   return length;
 }
 
-void DsrOptionField::AddDsrOption (DsrOptionHeader const& option)
+void
+DsrOptionField::AddDsrOption (const DsrOptionHeader& option)
 {
   NS_LOG_FUNCTION_NOARGS ();
 
@@ -225,14 +251,14 @@ void DsrOptionField::AddDsrOption (DsrOptionHeader const& option)
   NS_LOG_LOGIC ("need " << pad << " bytes padding");
   switch (pad)
     {
-      case 0:
-        break;     // no padding needed
-      case 1:
-        AddDsrOption (DsrOptionPad1Header ());
-        break;
-      default:
-        AddDsrOption (DsrOptionPadnHeader (pad));
-        break;
+    case 0:
+      break;  // no padding needed
+    case 1:
+      AddDsrOption (DsrOptionPad1Header ());
+      break;
+    default:
+      AddDsrOption (DsrOptionPadnHeader (pad));
+      break;
     }
 
   m_optionData.AddAtEnd (option.GetSerializedSize ());
@@ -241,59 +267,68 @@ void DsrOptionField::AddDsrOption (DsrOptionHeader const& option)
   option.Serialize (it);
 }
 
-uint32_t DsrOptionField::CalculatePad (DsrOptionHeader::Alignment alignment) const
+uint32_t
+DsrOptionField::CalculatePad (DsrOptionHeader::Alignment alignment) const
 {
   return (alignment.offset - (m_optionData.GetSize () + m_optionsOffset)) % alignment.factor;
 }
 
-uint32_t DsrOptionField::GetDsrOptionsOffset ()
+uint32_t
+DsrOptionField::GetDsrOptionsOffset ()
 {
   return m_optionsOffset;
 }
 
-Buffer DsrOptionField::GetDsrOptionBuffer ()
+Buffer
+DsrOptionField::GetDsrOptionBuffer ()
 {
   return m_optionData;
 }
 
 NS_OBJECT_ENSURE_REGISTERED (DsrRoutingHeader);
 
-TypeId DsrRoutingHeader::GetTypeId ()
+TypeId
+DsrRoutingHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::DsrRoutingHeader")
-    .AddConstructor<DsrRoutingHeader> ()
-    .SetParent<DsrFsHeader> ()
-  ;
+                          .AddConstructor<DsrRoutingHeader> ()
+                          .SetParent<DsrFsHeader> ();
   return tid;
 }
 
-TypeId DsrRoutingHeader::GetInstanceTypeId () const
+TypeId
+DsrRoutingHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrRoutingHeader::DsrRoutingHeader ()
-  : DsrOptionField (8)
-{}
-
-DsrRoutingHeader::~DsrRoutingHeader ()
-{}
-
-void DsrRoutingHeader::Print (std::ostream &os) const
+    : DsrOptionField (8)
 {
-  os
-    << " nextHeader: " << (uint32_t)GetNextHeader () << " messageType: " << (uint32_t)GetMessageType ()
-    << " sourceId: " << (uint32_t)GetSourceId () << " destinationId: " << (uint32_t)GetDestId ()
-    << " length: " << (uint32_t)GetPayloadLength ();
 }
 
-uint32_t DsrRoutingHeader::GetSerializedSize () const
+DsrRoutingHeader::~DsrRoutingHeader ()
+{
+}
+
+void
+DsrRoutingHeader::Print (std::ostream& os) const
+{
+  os << " nextHeader: " << (uint32_t)GetNextHeader ()
+     << " messageType: " << (uint32_t)GetMessageType () << " sourceId: " << (uint32_t)GetSourceId ()
+     << " destinationId: " << (uint32_t)GetDestId ()
+     << " length: " << (uint32_t)GetPayloadLength ();
+}
+
+uint32_t
+DsrRoutingHeader::GetSerializedSize () const
 {
   // 8 bytes is the DsrFsHeader length
   return 8 + DsrOptionField::GetSerializedSize ();
 }
 
-void DsrRoutingHeader::Serialize (Buffer::Iterator start) const
+void
+DsrRoutingHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -306,7 +341,8 @@ void DsrRoutingHeader::Serialize (Buffer::Iterator start) const
   DsrOptionField::Serialize (i);
 }
 
-uint32_t DsrRoutingHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrRoutingHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -321,5 +357,5 @@ uint32_t DsrRoutingHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-}  /* namespace dsr */
-}  /* namespace ns3 */
+} /* namespace dsr */
+} /* namespace ns3 */

@@ -18,47 +18,48 @@
  * Author: Marco Miozzo <marco.miozzo@cttc.es>
  */
 
+#include "lte-test-mimo.h"
+
+#include "ns3/double.h"
+#include "ns3/radio-bearer-stats-calculator.h"
+#include "ns3/string.h"
+#include <ns3/boolean.h>
+#include <ns3/buildings-helper.h>
+#include <ns3/buildings-propagation-loss-model.h>
+#include <ns3/enum.h>
+#include <ns3/eps-bearer.h>
+#include <ns3/log.h>
+#include <ns3/lte-enb-net-device.h>
+#include <ns3/lte-enb-phy.h>
+#include <ns3/lte-helper.h>
+#include <ns3/lte-ue-net-device.h>
+#include <ns3/lte-ue-phy.h>
+#include <ns3/lte-ue-rrc.h>
+#include <ns3/mobility-building-info.h>
+#include <ns3/mobility-helper.h>
+#include <ns3/net-device-container.h>
+#include <ns3/node-container.h>
+#include <ns3/object.h>
+#include <ns3/packet.h>
+#include <ns3/pf-ff-mac-scheduler.h>
+#include <ns3/pointer.h>
+#include <ns3/ptr.h>
+#include <ns3/rr-ff-mac-scheduler.h>
+#include <ns3/simulator.h>
+#include <ns3/spectrum-error-model.h>
+#include <ns3/spectrum-interference.h>
+#include <ns3/test.h>
+
 #include <iostream>
 #include <sstream>
 #include <string>
-#include <ns3/object.h>
-#include <ns3/spectrum-interference.h>
-#include <ns3/spectrum-error-model.h>
-#include <ns3/log.h>
-#include <ns3/test.h>
-#include <ns3/simulator.h>
-#include <ns3/packet.h>
-#include <ns3/ptr.h>
-#include "ns3/radio-bearer-stats-calculator.h"
-#include <ns3/mobility-building-info.h>
-#include <ns3/buildings-propagation-loss-model.h>
-#include <ns3/eps-bearer.h>
-#include <ns3/node-container.h>
-#include <ns3/mobility-helper.h>
-#include <ns3/net-device-container.h>
-#include <ns3/lte-ue-net-device.h>
-#include <ns3/lte-enb-net-device.h>
-#include <ns3/lte-ue-rrc.h>
-#include <ns3/lte-helper.h>
-#include "ns3/string.h"
-#include "ns3/double.h"
-#include <ns3/lte-enb-phy.h>
-#include <ns3/lte-ue-phy.h>
-#include <ns3/boolean.h>
-#include <ns3/rr-ff-mac-scheduler.h>
-#include <ns3/pf-ff-mac-scheduler.h>
-#include <ns3/pointer.h>
-#include <ns3/enum.h>
-#include <ns3/buildings-helper.h>
-#include "lte-test-mimo.h"
-
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("LteTestMimo");
 
 LenaTestMimoSuite::LenaTestMimoSuite ()
-  : TestSuite ("lte-mimo", SYSTEM)
+    : TestSuite ("lte-mimo", SYSTEM)
 {
   NS_LOG_INFO ("creating LenaMimoTestCase");
 
@@ -68,14 +69,17 @@ LenaTestMimoSuite::LenaTestMimoSuite ()
   // interval 3 : [0.5, 0.6) sec TxMode 2: MCS 18 -> TB size  967 bytes (x2 layers)
   // -->
   std::vector<uint32_t> estThrDl;
-  estThrDl.push_back (119100); // interval 1 : estimated throughput for TxMode 1
-  estThrDl.push_back (183600); // interval 2 : estimated throughput for TxMode 2
-  estThrDl.push_back (193400); // interval 3 : estimated throughput for TxMode 3
-  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::RrFfMacScheduler", true), TestCase::QUICK);
-  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::PfFfMacScheduler", true), TestCase::QUICK);
-  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::RrFfMacScheduler", false), TestCase::QUICK);
-  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::PfFfMacScheduler", false), TestCase::QUICK);
-
+  estThrDl.push_back (119100);  // interval 1 : estimated throughput for TxMode 1
+  estThrDl.push_back (183600);  // interval 2 : estimated throughput for TxMode 2
+  estThrDl.push_back (193400);  // interval 3 : estimated throughput for TxMode 3
+  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::RrFfMacScheduler", true),
+               TestCase::QUICK);
+  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::PfFfMacScheduler", true),
+               TestCase::QUICK);
+  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::RrFfMacScheduler", false),
+               TestCase::QUICK);
+  AddTestCase (new LenaMimoTestCase (300, estThrDl, "ns3::PfFfMacScheduler", false),
+               TestCase::QUICK);
 }
 
 static LenaTestMimoSuite lenaTestMimoSuite;
@@ -84,7 +88,8 @@ std::string
 LenaMimoTestCase::BuildNameString (uint16_t dist, std::string schedulerType, bool useIdealRrc)
 {
   std::ostringstream oss;
-  oss << " UE distance " << dist << " m" << " Scheduler " << schedulerType;
+  oss << " UE distance " << dist << " m"
+      << " Scheduler " << schedulerType;
   if (useIdealRrc)
     {
       oss << ", ideal RRC";
@@ -96,16 +101,21 @@ LenaMimoTestCase::BuildNameString (uint16_t dist, std::string schedulerType, boo
   return oss.str ();
 }
 
-LenaMimoTestCase::LenaMimoTestCase (uint16_t dist, std::vector<uint32_t> estThrDl, std::string schedulerType, bool useIdealRrc)
-  : TestCase (BuildNameString (dist, schedulerType, useIdealRrc)),
-    m_dist (dist),
-    m_estThrDl (estThrDl),
-    m_schedulerType (schedulerType),
-    m_useIdealRrc (useIdealRrc)
-{}
+LenaMimoTestCase::LenaMimoTestCase (uint16_t dist,
+                                    std::vector<uint32_t> estThrDl,
+                                    std::string schedulerType,
+                                    bool useIdealRrc)
+    : TestCase (BuildNameString (dist, schedulerType, useIdealRrc)),
+      m_dist (dist),
+      m_estThrDl (estThrDl),
+      m_schedulerType (schedulerType),
+      m_useIdealRrc (useIdealRrc)
+{
+}
 
 LenaMimoTestCase::~LenaMimoTestCase ()
-{}
+{
+}
 
 void
 LenaMimoTestCase::DoRun (void)
@@ -114,32 +124,35 @@ LenaMimoTestCase::DoRun (void)
   Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled", BooleanValue (false));
   Config::SetDefault ("ns3::LteAmc::AmcModel", EnumValue (LteAmc::PiroEW2010));
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (m_useIdealRrc));
-  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename", StringValue (CreateTempDirFilename ("DlMacStats.txt")));
-  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename", StringValue (CreateTempDirFilename ("UlMacStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename", StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename", StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlMacStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlMacStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
 
-  //Disable Uplink Power Control
+  // Disable Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (false));
 
   /**
    * Initialize Simulation Scenario: 1 eNB and m_nUser UEs
    */
 
-
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   Config::SetDefault ("ns3::RrFfMacScheduler::HarqEnabled", BooleanValue (false));
   Config::SetDefault ("ns3::PfFfMacScheduler::HarqEnabled", BooleanValue (false));
 
-//   lteHelper->SetSchedulerAttribute ("HarqEnabled", BooleanValue (false));
+  //   lteHelper->SetSchedulerAttribute ("HarqEnabled", BooleanValue (false));
 
-
-  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::HybridBuildingsPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel",
+                           StringValue ("ns3::HybridBuildingsPropagationLossModel"));
   lteHelper->SetPathlossModelAttribute ("ShadowSigmaOutdoor", DoubleValue (0.0));
   lteHelper->SetPathlossModelAttribute ("ShadowSigmaIndoor", DoubleValue (0.0));
   lteHelper->SetPathlossModelAttribute ("ShadowSigmaExtWalls", DoubleValue (0.0));
 
-//   lteHelper->EnableLogComponents ();
+  //   lteHelper->EnableLogComponents ();
 
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
@@ -170,7 +183,6 @@ LenaMimoTestCase::DoRun (void)
   enum EpsBearer::Qci q = EpsBearer::GBR_CONV_VOICE;
   EpsBearer bearer (q);
   lteHelper->ActivateDataRadioBearer (ueDevs, bearer);
-
 
   Ptr<LteEnbNetDevice> lteEnbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
   Ptr<LteEnbPhy> enbPhy = lteEnbDev->GetPhy ();
@@ -207,8 +219,10 @@ LenaMimoTestCase::DoRun (void)
         {
           NS_FATAL_ERROR ("No RR Scheduler available");
         }
-      Simulator::Schedule (Seconds (0.2), &RrFfMacScheduler::TransmissionModeConfigurationUpdate, rrsched, rnti, 1);
-      Simulator::Schedule (Seconds (0.4), &RrFfMacScheduler::TransmissionModeConfigurationUpdate, rrsched, rnti, 2);
+      Simulator::Schedule (
+          Seconds (0.2), &RrFfMacScheduler::TransmissionModeConfigurationUpdate, rrsched, rnti, 1);
+      Simulator::Schedule (
+          Seconds (0.4), &RrFfMacScheduler::TransmissionModeConfigurationUpdate, rrsched, rnti, 2);
     }
   else if (m_schedulerType.compare ("ns3::PfFfMacScheduler") == 0)
     {
@@ -218,20 +232,21 @@ LenaMimoTestCase::DoRun (void)
           NS_FATAL_ERROR ("No Pf Scheduler available");
         }
 
-      Simulator::Schedule (Seconds (0.2), &PfFfMacScheduler::TransmissionModeConfigurationUpdate, pfsched, rnti, 1);
-      Simulator::Schedule (Seconds (0.4), &PfFfMacScheduler::TransmissionModeConfigurationUpdate, pfsched, rnti, 2);
+      Simulator::Schedule (
+          Seconds (0.2), &PfFfMacScheduler::TransmissionModeConfigurationUpdate, pfsched, rnti, 1);
+      Simulator::Schedule (
+          Seconds (0.4), &PfFfMacScheduler::TransmissionModeConfigurationUpdate, pfsched, rnti, 2);
     }
   else
     {
       NS_FATAL_ERROR ("Scheduler not supported by this test");
     }
 
-
   Ptr<RadioBearerStatsCalculator> rlcStats = lteHelper->GetRlcStats ();
   rlcStats->SetAttribute ("EpochDuration", TimeValue (Seconds (0.1)));
 
   NS_LOG_INFO (m_schedulerType << " MIMO test:");
-  double sampleTime = 0.199999; // at 0.2 RlcStats are reset
+  double sampleTime = 0.199999;  // at 0.2 RlcStats are reset
   for (uint8_t j = 0; j < m_estThrDl.size (); j++)
     {
       NS_LOG_INFO ("\t test with user at distance " << m_dist << " time " << sampleTime);
@@ -249,15 +264,19 @@ LenaMimoTestCase::DoRun (void)
   NS_LOG_INFO ("Check consistency");
   for (uint8_t i = 0; i < m_estThrDl.size (); i++)
     {
-      NS_LOG_INFO ("interval " << i + 1 << ": bytes rxed " << (double)m_dlDataRxed.at (i) << " ref " << m_estThrDl.at (i));
-      NS_TEST_ASSERT_MSG_EQ_TOL ((double)m_dlDataRxed.at (i), m_estThrDl.at (i), m_estThrDl.at (i) * tolerance, " Unfair Throughput!");
+      NS_LOG_INFO ("interval " << i + 1 << ": bytes rxed " << (double)m_dlDataRxed.at (i) << " ref "
+                               << m_estThrDl.at (i));
+      NS_TEST_ASSERT_MSG_EQ_TOL ((double)m_dlDataRxed.at (i),
+                                 m_estThrDl.at (i),
+                                 m_estThrDl.at (i) * tolerance,
+                                 " Unfair Throughput!");
     }
-
 }
 
-
 void
-LenaMimoTestCase::GetRlcBufferSample (Ptr<RadioBearerStatsCalculator> rlcStats, uint64_t imsi, uint8_t lcId)
+LenaMimoTestCase::GetRlcBufferSample (Ptr<RadioBearerStatsCalculator> rlcStats,
+                                      uint64_t imsi,
+                                      uint8_t lcId)
 {
   m_dlDataRxed.push_back (rlcStats->GetDlRxData (imsi, lcId));
   NS_LOG_INFO (Simulator::Now () << "\t get bytes " << m_dlDataRxed.at (m_dlDataRxed.size () - 1));

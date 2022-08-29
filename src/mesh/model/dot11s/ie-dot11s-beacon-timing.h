@@ -21,12 +21,15 @@
 #ifndef WIFI_TIMING_ELEMENT_H
 #define WIFI_TIMING_ELEMENT_H
 
-#include <vector>
-#include "ns3/nstime.h"
 #include "ns3/mesh-information-element-vector.h"
+#include "ns3/nstime.h"
 
-namespace ns3 {
-namespace dot11s {
+#include <vector>
+
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  * \brief Information element describing one unit of beacon timing element
@@ -70,7 +73,8 @@ public:
 private:
   /// Least significant octet of AID:
   uint8_t m_aid;
-  /// Last time we received a beacon in accordance with a local TSF measured in 256 microseconds unit
+  /// Last time we received a beacon in accordance with a local TSF measured in 256 microseconds
+  /// unit
   uint16_t m_lastBeacon;
   /// Beacon interval of remote mesh point
   uint16_t m_beaconInterval;
@@ -81,7 +85,7 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IeBeaconTimingUnit & a, const IeBeaconTimingUnit & b);
+  friend bool operator== (const IeBeaconTimingUnit& a, const IeBeaconTimingUnit& b);
 };
 
 /**
@@ -95,7 +99,7 @@ public:
    * \ingroup dot11s
    * This type is a list of timing elements obtained from neighbours with their beacons:
    */
-  typedef std::vector< Ptr<IeBeaconTimingUnit> > NeighboursTimingUnitsList;
+  typedef std::vector<Ptr<IeBeaconTimingUnit>> NeighboursTimingUnitsList;
 
   IeBeaconTiming ();
   /**
@@ -110,22 +114,14 @@ public:
    * \param last_beacon the last beacon time
    * \param beacon_interval the beacon interval
    */
-  void AddNeighboursTimingElementUnit (
-    uint16_t aid,
-    Time last_beacon,
-    Time beacon_interval
-    );
+  void AddNeighboursTimingElementUnit (uint16_t aid, Time last_beacon, Time beacon_interval);
   /**
    * Delete neighbors timing element unit
    * \param aid the AID
    * \param last_beacon the last beacon time
    * \param beacon_interval the beacon interval
    */
-  void   DelNeighboursTimingElementUnit (
-    uint16_t aid,
-    Time  last_beacon,
-    Time  beacon_interval
-    );
+  void DelNeighboursTimingElementUnit (uint16_t aid, Time last_beacon, Time beacon_interval);
   /// Clear timing element
   void ClearTimingElement ();
 
@@ -142,7 +138,7 @@ public:
    * \param a lhs
    * \returns true if equal
    */
-  bool operator== (WifiInformationElement const & a) const;
+  bool operator== (const WifiInformationElement& a) const;
 
 private:
   // Converters:
@@ -165,14 +161,15 @@ private:
    */
   static uint8_t AidToU8 (uint16_t x);
 
-  NeighboursTimingUnitsList  m_neighbours; ///< the neighbors
+  NeighboursTimingUnitsList m_neighbours;  ///< the neighbors
   /**
    * Timing element parameters:
    */
-  uint16_t  m_numOfUnits;
+  uint16_t m_numOfUnits;
 };
-bool operator== (const IeBeaconTimingUnit & a, const IeBeaconTimingUnit & b);
-std::ostream &operator << (std::ostream &os, const IeBeaconTiming &beaconTiming);
-} // namespace dot11s
-} // namespace ns3
+
+bool operator== (const IeBeaconTimingUnit& a, const IeBeaconTimingUnit& b);
+std::ostream& operator<< (std::ostream& os, const IeBeaconTiming& beaconTiming);
+}  // namespace dot11s
+}  // namespace ns3
 #endif

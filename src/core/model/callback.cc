@@ -19,6 +19,7 @@
  */
 
 #include "callback.h"
+
 #include "log.h"
 
 /**
@@ -27,22 +28,27 @@
  * ns3::CallbackValue implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Callback");
 
 CallbackValue::CallbackValue ()
-  : m_value ()
+    : m_value ()
 {
   NS_LOG_FUNCTION (this);
 }
-CallbackValue::CallbackValue (const CallbackBase &base)
-  : m_value (base)
-{}
+
+CallbackValue::CallbackValue (const CallbackBase& base)
+    : m_value (base)
+{
+}
+
 CallbackValue::~CallbackValue ()
 {
   NS_LOG_FUNCTION (this);
 }
+
 void
 CallbackValue::Set (CallbackBase base)
 {
@@ -50,12 +56,14 @@ CallbackValue::Set (CallbackBase base)
 
   m_value = base;
 }
+
 Ptr<AttributeValue>
 CallbackValue::Copy (void) const
 {
   NS_LOG_FUNCTION (this);
   return Create<CallbackValue> (m_value);
 }
+
 std::string
 CallbackValue::SerializeToString (Ptr<const AttributeChecker> checker) const
 {
@@ -64,6 +72,7 @@ CallbackValue::SerializeToString (Ptr<const AttributeChecker> checker) const
   oss << PeekPointer (m_value.GetImpl ());
   return oss.str ();
 }
+
 bool
 CallbackValue::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker)
 {
@@ -73,15 +82,17 @@ CallbackValue::DeserializeFromString (std::string value, Ptr<const AttributeChec
 
 ATTRIBUTE_CHECKER_IMPLEMENT (Callback);
 
-} // namespace ns3
+}  // namespace ns3
 
 #if (__GNUC__ >= 3)
 
-#include <cstdlib>
-#include <cxxabi.h>
 #include "log.h"
 
-namespace ns3 {
+#include <cstdlib>
+#include <cxxabi.h>
+
+namespace ns3
+{
 
 std::string
 CallbackImplBase::Demangle (const std::string& mangled)
@@ -89,8 +100,7 @@ CallbackImplBase::Demangle (const std::string& mangled)
   NS_LOG_FUNCTION (mangled);
 
   int status;
-  char* demangled = abi::__cxa_demangle (mangled.c_str (),
-                                         NULL, NULL, &status);
+  char* demangled = abi::__cxa_demangle (mangled.c_str (), NULL, NULL, &status);
 
   std::string ret;
   if (status == 0)
@@ -105,7 +115,8 @@ CallbackImplBase::Demangle (const std::string& mangled)
     }
   else if (status == -2)
     {
-      NS_LOG_UNCOND ("Callback demangling failed: Mangled name is not a valid under the C++ ABI mangling rules.");
+      NS_LOG_UNCOND ("Callback demangling failed: Mangled name is not a valid under the C++ ABI "
+                     "mangling rules.");
       ret = mangled;
     }
   else if (status == -3)
@@ -126,7 +137,7 @@ CallbackImplBase::Demangle (const std::string& mangled)
   return ret;
 }
 
-} // namespace ns3
+}  // namespace ns3
 
 #else
 
@@ -138,4 +149,3 @@ ns3::CallbackImplBase::Demangle (const std::string& mangled)
 }
 
 #endif
-

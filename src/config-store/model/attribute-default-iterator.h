@@ -21,9 +21,11 @@
 #define ATTRIBUTE_DEFAULT_ITERATOR_H
 
 #include "ns3/type-id.h"
+
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup configstore
@@ -59,7 +61,8 @@ private:
    * \param defaultValue the attribute default value
    * \param index the index of the Attribute
    */
-  virtual void VisitAttribute (TypeId tid, std::string name, std::string defaultValue, uint32_t index);
+  virtual void
+  VisitAttribute (TypeId tid, std::string name, std::string defaultValue, uint32_t index);
   /**
    * \brief Visit an Attribute
    * \param name the Attribute name
@@ -68,6 +71,6 @@ private:
   virtual void DoVisitAttribute (std::string name, std::string defaultValue);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* ATTRIBUTE_DEFAULT_ITERATOR_H */

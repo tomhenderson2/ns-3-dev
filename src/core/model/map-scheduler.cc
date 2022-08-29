@@ -20,9 +20,11 @@
  */
 
 #include "map-scheduler.h"
-#include "event-impl.h"
+
 #include "assert.h"
+#include "event-impl.h"
 #include "log.h"
+
 #include <string>
 
 /**
@@ -31,7 +33,8 @@
  * ns3::MapScheduler implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("MapScheduler");
 
@@ -41,10 +44,9 @@ TypeId
 MapScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MapScheduler")
-    .SetParent<Scheduler> ()
-    .SetGroupName ("Core")
-    .AddConstructor<MapScheduler> ()
-  ;
+                          .SetParent<Scheduler> ()
+                          .SetGroupName ("Core")
+                          .AddConstructor<MapScheduler> ();
   return tid;
 }
 
@@ -52,16 +54,17 @@ MapScheduler::MapScheduler ()
 {
   NS_LOG_FUNCTION (this);
 }
+
 MapScheduler::~MapScheduler ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-MapScheduler::Insert (const Event &ev)
+MapScheduler::Insert (const Event& ev)
 {
   NS_LOG_FUNCTION (this << ev.impl << ev.key.m_ts << ev.key.m_uid);
-  std::pair<EventMapI,bool> result;
+  std::pair<EventMapI, bool> result;
   result = m_list.insert (std::make_pair (ev.key, ev.impl));
   NS_ASSERT (result.second);
 }
@@ -86,6 +89,7 @@ MapScheduler::PeekNext (void) const
   NS_LOG_DEBUG (this << ev.impl << ev.key.m_ts << ev.key.m_uid);
   return ev;
 }
+
 Scheduler::Event
 MapScheduler::RemoveNext (void)
 {
@@ -101,7 +105,7 @@ MapScheduler::RemoveNext (void)
 }
 
 void
-MapScheduler::Remove (const Event &ev)
+MapScheduler::Remove (const Event& ev)
 {
   NS_LOG_FUNCTION (this << ev.impl << ev.key.m_ts << ev.key.m_uid);
   EventMapI i = m_list.find (ev.key);
@@ -109,4 +113,4 @@ MapScheduler::Remove (const Event &ev)
   m_list.erase (i);
 }
 
-} // namespace ns3
+}  // namespace ns3

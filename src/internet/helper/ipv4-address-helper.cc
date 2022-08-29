@@ -16,21 +16,23 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#include "ipv4-address-helper.h"
+
 #include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/ptr.h"
-#include "ns3/node.h"
-#include "ns3/net-device.h"
-#include "ns3/loopback-net-device.h"
-#include "ns3/ipv4.h"
 #include "ns3/ipv4-address-generator.h"
+#include "ns3/ipv4.h"
+#include "ns3/log.h"
+#include "ns3/loopback-net-device.h"
+#include "ns3/net-device-queue-interface.h"
+#include "ns3/net-device.h"
+#include "ns3/node.h"
+#include "ns3/ptr.h"
 #include "ns3/simulator.h"
 #include "ns3/traffic-control-helper.h"
 #include "ns3/traffic-control-layer.h"
-#include "ns3/net-device-queue-interface.h"
-#include "ipv4-address-helper.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4AddressHelper");
 
@@ -38,11 +40,11 @@ Ipv4AddressHelper::Ipv4AddressHelper ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-//
-// Set the default values to an illegal state.  Do this so the client is
-// forced to think at least briefly about what addresses get used and what
-// is going on here.
-//
+  //
+  // Set the default values to an illegal state.  Do this so the client is
+  // forced to think at least briefly about what addresses get used and what
+  // is going on here.
+  //
   m_network = 0xffffffff;
   m_mask = 0;
   m_address = 0xffffffff;
@@ -51,20 +53,18 @@ Ipv4AddressHelper::Ipv4AddressHelper ()
   m_max = 0xffffffff;
 }
 
-Ipv4AddressHelper::Ipv4AddressHelper (
-  const Ipv4Address network,
-  const Ipv4Mask    mask,
-  const Ipv4Address address)
+Ipv4AddressHelper::Ipv4AddressHelper (const Ipv4Address network,
+                                      const Ipv4Mask mask,
+                                      const Ipv4Address address)
 {
   NS_LOG_FUNCTION_NOARGS ();
   SetBase (network, mask, address);
 }
 
 void
-Ipv4AddressHelper::SetBase (
-  const Ipv4Address network,
-  const Ipv4Mask mask,
-  const Ipv4Address address)
+Ipv4AddressHelper::SetBase (const Ipv4Address network,
+                            const Ipv4Mask mask,
+                            const Ipv4Address address)
 {
   NS_LOG_FUNCTION_NOARGS ();
 
@@ -72,25 +72,24 @@ Ipv4AddressHelper::SetBase (
   m_mask = mask.Get ();
   m_base = m_address = address.Get ();
 
-//
-// Some quick reasonableness testing.
-//
+  //
+  // Some quick reasonableness testing.
+  //
   NS_ASSERT_MSG ((m_network & ~m_mask) == 0,
                  "Ipv4AddressHelper::SetBase(): Inconsistent network and mask");
 
-//
-// Figure out how much to shift network numbers to get them aligned, and what
-// the maximum allowed address is with respect to the current mask.
-//
+  //
+  // Figure out how much to shift network numbers to get them aligned, and what
+  // the maximum allowed address is with respect to the current mask.
+  //
   m_shift = NumAddressBits (m_mask);
   m_max = (1 << m_shift) - 2;
 
-  NS_ASSERT_MSG (m_shift <= 32,
-                 "Ipv4AddressHelper::SetBase(): Unreasonable address length");
+  NS_ASSERT_MSG (m_shift <= 32, "Ipv4AddressHelper::SetBase(): Unreasonable address length");
 
-//
-// Shift the network down into the normalized position.
-//
+  //
+  // Shift the network down into the normalized position.
+  //
   m_network >>= m_shift;
 
   NS_LOG_LOGIC ("m_network == " << m_network);
@@ -101,23 +100,22 @@ Ipv4AddressHelper::SetBase (
 Ipv4Address
 Ipv4AddressHelper::NewAddress (void)
 {
-//
-// The way this is expected to be used is that an address and network number
-// are initialized, and then NewAddress() is called repeatedly to allocate and
-// get new addresses on a given subnet.  The client will expect that the first
-// address she gets back is the one she used to initialize the generator with.
-// This implies that this operation is a post-increment.
-//
-  NS_ASSERT_MSG (m_address <= m_max,
-                 "Ipv4AddressHelper::NewAddress(): Address overflow");
+  //
+  // The way this is expected to be used is that an address and network number
+  // are initialized, and then NewAddress() is called repeatedly to allocate and
+  // get new addresses on a given subnet.  The client will expect that the first
+  // address she gets back is the one she used to initialize the generator with.
+  // This implies that this operation is a post-increment.
+  //
+  NS_ASSERT_MSG (m_address <= m_max, "Ipv4AddressHelper::NewAddress(): Address overflow");
 
   Ipv4Address addr ((m_network << m_shift) | m_address);
   ++m_address;
-//
-// The Ipv4AddressGenerator allows us to keep track of the addresses we have
-// allocated and will assert if we accidentally generate a duplicate.  This
-// avoids some really hard to debug problems.
-//
+  //
+  // The Ipv4AddressGenerator allows us to keep track of the addresses we have
+  // allocated and will assert if we accidentally generate a duplicate.  This
+  // avoids some really hard to debug problems.
+  //
   Ipv4AddressGenerator::AddAllocated (addr);
   return addr;
 }
@@ -132,7 +130,7 @@ Ipv4AddressHelper::NewNetwork (void)
 }
 
 Ipv4InterfaceContainer
-Ipv4AddressHelper::Assign (const NetDeviceContainer &c)
+Ipv4AddressHelper::Assign (const NetDeviceContainer& c)
 {
   NS_LOG_FUNCTION_NOARGS ();
   Ipv4InterfaceContainer retval;
@@ -141,11 +139,13 @@ Ipv4AddressHelper::Assign (const NetDeviceContainer &c)
       Ptr<NetDevice> device = c.Get (i);
 
       Ptr<Node> node = device->GetNode ();
-      NS_ASSERT_MSG (node, "Ipv4AddressHelper::Assign(): NetDevice is not not associated "
+      NS_ASSERT_MSG (node,
+                     "Ipv4AddressHelper::Assign(): NetDevice is not not associated "
                      "with any node -> fail");
 
       Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
-      NS_ASSERT_MSG (ipv4, "Ipv4AddressHelper::Assign(): NetDevice is associated"
+      NS_ASSERT_MSG (ipv4,
+                     "Ipv4AddressHelper::Assign(): NetDevice is associated"
                      " with a node without IPv4 stack installed -> fail "
                      "(maybe need to use InternetStackHelper?)");
 
@@ -154,7 +154,8 @@ Ipv4AddressHelper::Assign (const NetDeviceContainer &c)
         {
           interface = ipv4->AddInterface (device);
         }
-      NS_ASSERT_MSG (interface >= 0, "Ipv4AddressHelper::Assign(): "
+      NS_ASSERT_MSG (interface >= 0,
+                     "Ipv4AddressHelper::Assign(): "
                      "Interface index not found");
 
       Ipv4InterfaceAddress ipv4Addr = Ipv4InterfaceAddress (NewAddress (), m_mask);
@@ -187,7 +188,7 @@ Ipv4AddressHelper::Assign (const NetDeviceContainer &c)
   return retval;
 }
 
-const uint32_t N_BITS = 32; //!< number of bits in a IPv4 address
+const uint32_t N_BITS = 32;  //!< number of bits in a IPv4 address
 
 uint32_t
 Ipv4AddressHelper::NumAddressBits (uint32_t maskbits) const
@@ -207,5 +208,4 @@ Ipv4AddressHelper::NumAddressBits (uint32_t maskbits) const
   return 0;
 }
 
-} // namespace ns3
-
+}  // namespace ns3

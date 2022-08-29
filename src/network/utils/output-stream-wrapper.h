@@ -19,12 +19,14 @@
 #ifndef OUTPUT_STREAM_WRAPPER_H
 #define OUTPUT_STREAM_WRAPPER_H
 
-#include <fstream>
 #include "ns3/object.h"
 #include "ns3/ptr.h"
 #include "ns3/simple-ref-count.h"
 
-namespace ns3 {
+#include <fstream>
+
+namespace ns3
+{
 
 /**
  * @brief A class encapsulating an output stream.
@@ -90,13 +92,13 @@ public:
    *
    * \returns a pointer to the encapsulated std::ostream
    */
-  std::ostream * GetStream (void);
+  std::ostream* GetStream (void);
 
 private:
-  std::ostream *m_ostream; //!< The output stream
-  bool m_destroyable; //!< Can be destroyed
+  std::ostream* m_ostream;  //!< The output stream
+  bool m_destroyable;  //!< Can be destroyed
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* OUTPUT_STREAM_WRAPPER_H */

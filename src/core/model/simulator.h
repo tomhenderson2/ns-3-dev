@@ -25,7 +25,6 @@
 #include "event-impl.h"
 #include "make-event.h"
 #include "nstime.h"
-
 #include "object-factory.h"
 
 #include <stdint.h>
@@ -37,7 +36,8 @@
  * ns3::Simulator declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class SimulatorImpl;
 class Scheduler;
@@ -168,7 +168,7 @@ public:
    * current simulation time.
    * @param [in] delay The stop time, relative to the current time.
    */
-  static void Stop (const Time &delay);
+  static void Stop (const Time& delay);
 
   /**
    * Get the current simulation context.
@@ -209,7 +209,6 @@ public:
    */
   static uint64_t GetEventCount (void);
 
-
   /**
    * @name Schedule events (in the same context) to run at a future time.
    */
@@ -230,11 +229,14 @@ public:
    * @param [in] args Arguments to pass to MakeEvent.
    * @returns The id for the scheduled event.
    */
-  template <typename FUNC,
-            typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl> >::value,int>::type = 0,
-            typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,int>::type = 0,
-            typename... Ts>
-  static EventId Schedule (Time const &delay, FUNC f, Ts&& ... args);
+  template <
+      typename FUNC,
+      typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl>>::value, int>::type = 0,
+      typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,
+                              int>::type
+      = 0,
+      typename... Ts>
+  static EventId Schedule (const Time& delay, FUNC f, Ts&&... args);
 
   /**
    * Schedule an event to expire after @p delay.
@@ -252,7 +254,7 @@ public:
    * @returns The id for the scheduled event.
    */
   template <typename... Us, typename... Ts>
-  static EventId Schedule (Time const &delay, void (*f)(Us...), Ts&& ... args);
+  static EventId Schedule (const Time& delay, void (*f) (Us...), Ts&&... args);
   /** @} */  // Schedule events (in the same context) to run at a future time.
 
   /**
@@ -276,11 +278,14 @@ public:
    * @param [in] f The function to invoke.
    * @param [in] args Arguments to pass to MakeEvent.
    */
-  template <typename FUNC,
-            typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl> >::value,int>::type = 0,
-            typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,int>::type = 0,
-            typename... Ts>
-  static void ScheduleWithContext (uint32_t context, Time const &delay, FUNC f, Ts&& ... args);
+  template <
+      typename FUNC,
+      typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl>>::value, int>::type = 0,
+      typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,
+                              int>::type
+      = 0,
+      typename... Ts>
+  static void ScheduleWithContext (uint32_t context, const Time& delay, FUNC f, Ts&&... args);
 
   /**
    * Schedule an event with the given context.
@@ -295,7 +300,8 @@ public:
    * @param [in] args Arguments to pass to the invoked function.
    */
   template <typename... Us, typename... Ts>
-  static void ScheduleWithContext (uint32_t context, Time const &delay, void (*f)(Us...), Ts&& ... args);
+  static void
+  ScheduleWithContext (uint32_t context, const Time& delay, void (*f) (Us...), Ts&&... args);
   /** @} */  // Schedule events (in a different context) to run now or at a future time.
 
   /**
@@ -316,11 +322,14 @@ public:
    * @param [in] args Arguments to pass to the invoked function.
    * @return The EventId of the scheduled event.
    */
-  template <typename FUNC,
-            typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl> >::value,int>::type = 0,
-            typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,int>::type = 0,
-            typename... Ts>
-  static EventId ScheduleNow (FUNC f, Ts&& ... args);
+  template <
+      typename FUNC,
+      typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl>>::value, int>::type = 0,
+      typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,
+                              int>::type
+      = 0,
+      typename... Ts>
+  static EventId ScheduleNow (FUNC f, Ts&&... args);
 
   /**
    * Schedule an event to expire Now. All events scheduled to
@@ -334,7 +343,7 @@ public:
    * @return The EventId of the scheduled event.
    */
   template <typename... Us, typename... Ts>
-  static EventId ScheduleNow (void (*f)(Us...), Ts&& ... args);
+  static EventId ScheduleNow (void (*f) (Us...), Ts&&... args);
 
   /** @} */  // Schedule events (in the same context) to run now.
 
@@ -357,11 +366,14 @@ public:
    * @param [in] args Arguments to pass to MakeEvent.
    * @return The EventId of the scheduled event.
    */
-  template <typename FUNC,
-            typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl> >::value,int>::type = 0,
-            typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,int>::type = 0,
-            typename... Ts>
-  static EventId ScheduleDestroy (FUNC f, Ts&& ... args);
+  template <
+      typename FUNC,
+      typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl>>::value, int>::type = 0,
+      typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,
+                              int>::type
+      = 0,
+      typename... Ts>
+  static EventId ScheduleDestroy (FUNC f, Ts&&... args);
 
   /**
    * Schedule an event to run at the end of the simulation, when Simulator::Destroy() is called.
@@ -376,7 +388,7 @@ public:
    * @return The EventId of the scheduled event.
    */
   template <typename... Us, typename... Ts>
-  static EventId ScheduleDestroy (void (*f)(Us...), Ts&& ... args);
+  static EventId ScheduleDestroy (void (*f) (Us...), Ts&&... args);
 
   /** @} */  // Schedule events to run when Simulator:Destroy() is called.
 
@@ -392,7 +404,7 @@ public:
    *
    * @param [in] id The event to remove from the list of scheduled events.
    */
-  static void Remove (const EventId &id);
+  static void Remove (const EventId& id);
 
   /**
    * Set the cancel bit on this event: the event's associated function
@@ -407,7 +419,7 @@ public:
    *
    * @param [in] id the event to cancel
    */
-  static void Cancel (const EventId &id);
+  static void Cancel (const EventId& id);
 
   /**
    * Check if an event has already run or been cancelled.
@@ -423,7 +435,7 @@ public:
    * @param [in] id The event to test for expiration.
    * @returns @c true if the event has expired, false otherwise.
    */
-  static bool IsExpired (const EventId &id);
+  static bool IsExpired (const EventId& id);
 
   /**
    * Return the current simulation virtual time.
@@ -440,7 +452,7 @@ public:
    *          if the event is not running, this method returns
    *          zero.
    */
-  static Time GetDelayLeft (const EventId &id);
+  static Time GetDelayLeft (const EventId& id);
 
   /**
    * Get the maximum representable simulation time.
@@ -459,7 +471,7 @@ public:
    * @param [in] event The event to schedule.
    * @returns A unique identifier for the newly-scheduled event.
    */
-  static EventId Schedule (const Time &delay, const Ptr<EventImpl> &event);
+  static EventId Schedule (const Time& delay, const Ptr<EventImpl>& event);
 
   /**
    * Schedule a future event execution (in a different context).
@@ -469,7 +481,7 @@ public:
    * @param [in] context Event context.
    * @param [in] event The event to schedule.
    */
-  static void ScheduleWithContext (uint32_t context, const Time &delay, EventImpl *event);
+  static void ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* event);
 
   /**
    * Schedule an event to run at the end of the simulation, after
@@ -478,7 +490,7 @@ public:
    * @param [in] event The event to schedule.
    * @returns A unique identifier for the newly-scheduled event.
    */
-  static EventId ScheduleDestroy (const Ptr<EventImpl> &event);
+  static EventId ScheduleDestroy (const Ptr<EventImpl>& event);
 
   /**
    * Schedule an event to run at the current virtual time.
@@ -486,7 +498,7 @@ public:
    * @param [in] event The event to schedule.
    * @returns A unique identifier for the newly-scheduled event.
    */
-  static EventId ScheduleNow (const Ptr<EventImpl> &event);
+  static EventId ScheduleNow (const Ptr<EventImpl>& event);
 
   /**
    * Get the system id of this simulator.
@@ -504,19 +516,19 @@ private:
    * @param [in] event The event to execute.
    * @return The EventId.
    */
-  static EventId DoSchedule (Time const &delay, EventImpl *event);
+  static EventId DoSchedule (const Time& delay, EventImpl* event);
   /**
    * Implementation of the various ScheduleNow methods.
    * @param [in] event The event to execute.
    * @return The EventId.
    */
-  static EventId DoScheduleNow (EventImpl *event);
+  static EventId DoScheduleNow (EventImpl* event);
   /**
    * Implementation of the various ScheduleDestroy methods.
    * @param [in] event The event to execute.
    * @return The EventId.
    */
-  static EventId DoScheduleDestroy (EventImpl *event);
+  static EventId DoScheduleDestroy (EventImpl* event);
 
 };  // class Simulator
 
@@ -535,84 +547,98 @@ private:
  */
 Time Now (void);
 
-} // namespace ns3
-
+}  // namespace ns3
 
 /********************************************************************
  *  Implementation of the templates declared above.
  ********************************************************************/
 
-namespace ns3 {
+namespace ns3
+{
 
 // Doxygen has trouble with static template functions in a class:
 // it treats the in-class declaration as different from the
 // out of class definition, so makes two entries in the member list.  Ugh
 
-template <typename FUNC,
-          typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl> >::value,int>::type,
-          typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,int>::type,
-          typename... Ts>
-EventId Simulator::Schedule (Time const &delay, FUNC f, Ts&& ... args)
-{
-  return DoSchedule (delay, MakeEvent (f, std::forward<Ts> (args)...));
-}
-
-template <typename... Us, typename... Ts>
-EventId Simulator::Schedule (Time const &delay, void (*f)(Us...), Ts&& ... args)
-{
-  return DoSchedule (delay, MakeEvent (f, std::forward<Ts> (args)...));
-}
-
-template <typename FUNC,
-          typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl> >::value,int>::type,
-          typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,int>::type,
-          typename... Ts>
-void Simulator::ScheduleWithContext (uint32_t context, Time const &delay, FUNC f, Ts&& ... args)
-{
-  return ScheduleWithContext (context, delay, MakeEvent (f, std::forward<Ts> (args)...));
-}
-
-template <typename... Us, typename... Ts>
-void Simulator::ScheduleWithContext (uint32_t context, Time const &delay, void (*f)(Us...), Ts&& ... args)
-{
-  return ScheduleWithContext (context, delay, MakeEvent (f, std::forward<Ts> (args)...));
-}
-
-template <typename FUNC,
-          typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl> >::value,int>::type,
-          typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,int>::type,
-          typename... Ts>
+template <
+    typename FUNC,
+    typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl>>::value, int>::type,
+    typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,
+                            int>::type,
+    typename... Ts>
 EventId
-Simulator::ScheduleNow (FUNC f, Ts&& ... args)
+Simulator::Schedule (const Time& delay, FUNC f, Ts&&... args)
+{
+  return DoSchedule (delay, MakeEvent (f, std::forward<Ts> (args)...));
+}
+
+template <typename... Us, typename... Ts>
+EventId
+Simulator::Schedule (const Time& delay, void (*f) (Us...), Ts&&... args)
+{
+  return DoSchedule (delay, MakeEvent (f, std::forward<Ts> (args)...));
+}
+
+template <
+    typename FUNC,
+    typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl>>::value, int>::type,
+    typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,
+                            int>::type,
+    typename... Ts>
+void
+Simulator::ScheduleWithContext (uint32_t context, const Time& delay, FUNC f, Ts&&... args)
+{
+  return ScheduleWithContext (context, delay, MakeEvent (f, std::forward<Ts> (args)...));
+}
+
+template <typename... Us, typename... Ts>
+void
+Simulator::ScheduleWithContext (uint32_t context,
+                                const Time& delay,
+                                void (*f) (Us...),
+                                Ts&&... args)
+{
+  return ScheduleWithContext (context, delay, MakeEvent (f, std::forward<Ts> (args)...));
+}
+
+template <
+    typename FUNC,
+    typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl>>::value, int>::type,
+    typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,
+                            int>::type,
+    typename... Ts>
+EventId
+Simulator::ScheduleNow (FUNC f, Ts&&... args)
 {
   return DoScheduleNow (MakeEvent (f, std::forward<Ts> (args)...));
 }
 
 template <typename... Us, typename... Ts>
 EventId
-Simulator::ScheduleNow (void (*f)(Us...), Ts&& ... args)
+Simulator::ScheduleNow (void (*f) (Us...), Ts&&... args)
 {
   return DoScheduleNow (MakeEvent (f, std::forward<Ts> (args)...));
 }
 
-
-template <typename FUNC,
-          typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl> >::value,int>::type,
-          typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,int>::type,
-          typename... Ts>
+template <
+    typename FUNC,
+    typename std::enable_if<!std::is_convertible<FUNC, Ptr<EventImpl>>::value, int>::type,
+    typename std::enable_if<!std::is_function<typename std::remove_pointer<FUNC>::type>::value,
+                            int>::type,
+    typename... Ts>
 EventId
-Simulator::ScheduleDestroy (FUNC f, Ts&& ... args)
+Simulator::ScheduleDestroy (FUNC f, Ts&&... args)
 {
   return DoScheduleDestroy (MakeEvent (f, std::forward<Ts> (args)...));
 }
 
 template <typename... Us, typename... Ts>
 EventId
-Simulator::ScheduleDestroy (void (*f)(Us...), Ts&& ... args)
+Simulator::ScheduleDestroy (void (*f) (Us...), Ts&&... args)
 {
   return DoScheduleDestroy (MakeEvent (f, std::forward<Ts> (args)...));
 }
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* SIMULATOR_H */

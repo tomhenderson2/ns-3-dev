@@ -18,6 +18,7 @@
  */
 
 #include "int64x64-128.h"
+
 #include "abort.h"
 #include "assert.h"
 #include "log.h"
@@ -28,7 +29,8 @@
  * Implementation of the ns3::int64x64_t type using a native int128_t type.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 // Note:  Logging in this file is largely avoided due to the
 // number of calls that are made to these functions and the possibility
@@ -46,12 +48,8 @@ NS_LOG_COMPONENT_DEFINE ("int64x64-128");
  * \param [out] ub The unsigned magnitude of the second operand.
  * \returns \c true if the result will be negative.
  */
-static inline
-bool
-output_sign (const int128_t sa,
-             const int128_t sb,
-             uint128_t & ua,
-             uint128_t & ub)
+static inline bool
+output_sign (const int128_t sa, const int128_t sb, uint128_t& ua, uint128_t& ub)
 {
   bool negA = sa < 0;
   bool negB = sb < 0;
@@ -61,7 +59,7 @@ output_sign (const int128_t sa,
 }
 
 void
-int64x64_t::Mul (const int64x64_t & o)
+int64x64_t::Mul (const int64x64_t& o)
 {
   uint128_t a, b;
   bool negative = output_sign (_v, o._v, a, b);
@@ -110,7 +108,7 @@ int64x64_t::Umul (const uint128_t a, const uint128_t b)
 }
 
 void
-int64x64_t::Div (const int64x64_t & o)
+int64x64_t::Div (const int64x64_t& o)
 {
   uint128_t a, b;
   bool negative = output_sign (_v, o._v, a, b);
@@ -121,7 +119,6 @@ int64x64_t::Div (const int64x64_t & o)
 uint128_t
 int64x64_t::Udiv (const uint128_t a, const uint128_t b)
 {
-
   uint128_t rem = a;
   uint128_t den = b;
   uint128_t quo = rem / den;
@@ -132,24 +129,22 @@ int64x64_t::Udiv (const uint128_t a, const uint128_t b)
   const uint64_t DIGITS = 64;  // Number of fraction digits (bits) we need
   const uint128_t ZERO = 0;
 
-  NS_ASSERT_MSG (rem < den,
-                 "Remainder not less than divisor");
+  NS_ASSERT_MSG (rem < den, "Remainder not less than divisor");
 
-  uint64_t digis = 0;          // Number of digits we have already
-  uint64_t shift = 0;          // Number we are going to get this round
+  uint64_t digis = 0;  // Number of digits we have already
+  uint64_t shift = 0;  // Number we are going to get this round
 
   // Skip trailing zeros in divisor
-  while ( (shift < DIGITS) && !(den & 0x1))
+  while ((shift < DIGITS) && !(den & 0x1))
     {
       ++shift;
       den >>= 1;
     }
 
-  while ( (digis < DIGITS) && (rem != ZERO) )
+  while ((digis < DIGITS) && (rem != ZERO))
     {
       // Skip leading zeros in remainder
-      while ( (digis + shift < DIGITS)
-              && !(rem & HP128_MASK_HI_BIT))
+      while ((digis + shift < DIGITS) && !(rem & HP128_MASK_HI_BIT))
         {
           ++shift;
           rem <<= 1;
@@ -159,8 +154,7 @@ int64x64_t::Udiv (const uint128_t a, const uint128_t b)
       //   Need more digits and
       //     LSB is zero or
       //     rem < den
-      while ( (digis + shift < DIGITS)
-              && ( !(den & 0x1) || (rem < den) ) )
+      while ((digis + shift < DIGITS) && (!(den & 0x1) || (rem < den)))
         {
           ++shift;
           den >>= 1;
@@ -188,7 +182,7 @@ int64x64_t::Udiv (const uint128_t a, const uint128_t b)
 }
 
 void
-int64x64_t::MulByInvert (const int64x64_t & o)
+int64x64_t::MulByInvert (const int64x64_t& o)
 {
   bool negResult = _v < 0;
   uint128_t a = negResult ? -_v : _v;
@@ -231,5 +225,4 @@ int64x64_t::Invert (const uint64_t v)
   return result;
 }
 
-} // namespace ns3
-
+}  // namespace ns3

@@ -29,25 +29,25 @@
  * to "Outside the Context of a BSS")."
  */
 
-#include "ns3/vector.h"
-#include "ns3/string.h"
-#include "ns3/socket.h"
-#include "ns3/double.h"
-#include "ns3/config.h"
-#include "ns3/log.h"
 #include "ns3/command-line.h"
-#include "ns3/mobility-model.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/position-allocator.h"
-#include "ns3/mobility-helper.h"
+#include "ns3/config.h"
+#include "ns3/double.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-interface-container.h"
-#include <iostream>
-
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/mobility-model.h"
 #include "ns3/ocb-wifi-mac.h"
-#include "ns3/wifi-80211p-helper.h"
+#include "ns3/position-allocator.h"
+#include "ns3/socket.h"
+#include "ns3/string.h"
+#include "ns3/vector.h"
 #include "ns3/wave-mac-helper.h"
+#include "ns3/wifi-80211p-helper.h"
+#include "ns3/yans-wifi-helper.h"
+
+#include <iostream>
 
 using namespace ns3;
 
@@ -78,7 +78,8 @@ NS_LOG_COMPONENT_DEFINE ("WifiSimpleOcb");
  * Receive a packet
  * \param socket Rx socket
  */
-void ReceivePacket (Ptr<Socket> socket)
+void
+ReceivePacket (Ptr<Socket> socket)
 {
   while (socket->Recv ())
     {
@@ -93,14 +94,14 @@ void ReceivePacket (Ptr<Socket> socket)
  * \param pktCount number of packets
  * \param pktInterval interval between packet generation
  */
-static void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
-                             uint32_t pktCount, Time pktInterval )
+static void
+GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize, uint32_t pktCount, Time pktInterval)
 {
   if (pktCount > 0)
     {
       socket->Send (Create<Packet> (pktSize));
-      Simulator::Schedule (pktInterval, &GenerateTraffic,
-                           socket, pktSize,pktCount - 1, pktInterval);
+      Simulator::Schedule (
+          pktInterval, &GenerateTraffic, socket, pktSize, pktCount - 1, pktInterval);
     }
   else
     {
@@ -108,12 +109,13 @@ static void GenerateTraffic (Ptr<Socket> socket, uint32_t pktSize,
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string phyMode ("OfdmRate6MbpsBW10MHz");
-  uint32_t packetSize = 1000; // bytes
+  uint32_t packetSize = 1000;  // bytes
   uint32_t numPackets = 1;
-  double interval = 1.0; // seconds
+  double interval = 1.0;  // seconds
   bool verbose = false;
 
   CommandLine cmd (__FILE__);
@@ -126,7 +128,6 @@ int main (int argc, char *argv[])
   cmd.Parse (argc, argv);
   // Convert to time object
   Time interPacketInterval = Seconds (interval);
-
 
   NodeContainer c;
   c.Create (2);
@@ -142,12 +143,14 @@ int main (int argc, char *argv[])
   Wifi80211pHelper wifi80211p = Wifi80211pHelper::Default ();
   if (verbose)
     {
-      wifi80211p.EnableLogComponents ();      // Turn on all Wifi 802.11p logging
+      wifi80211p.EnableLogComponents ();  // Turn on all Wifi 802.11p logging
     }
 
   wifi80211p.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                      "DataMode",StringValue (phyMode),
-                                      "ControlMode",StringValue (phyMode));
+                                      "DataMode",
+                                      StringValue (phyMode),
+                                      "ControlMode",
+                                      StringValue (phyMode));
   NetDeviceContainer devices = wifi80211p.Install (wifiPhy, wifi80211pMac, c);
 
   // Tracing
@@ -181,8 +184,12 @@ int main (int argc, char *argv[])
   source->Connect (remote);
 
   Simulator::ScheduleWithContext (source->GetNode ()->GetId (),
-                                  Seconds (1.0), &GenerateTraffic,
-                                  source, packetSize, numPackets, interPacketInterval);
+                                  Seconds (1.0),
+                                  &GenerateTraffic,
+                                  source,
+                                  packetSize,
+                                  numPackets,
+                                  interPacketInterval);
 
   Simulator::Run ();
   Simulator::Destroy ();

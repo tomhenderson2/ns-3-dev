@@ -27,7 +27,8 @@
 #include "ns3/ipv6-l3-protocol.h"
 #include "ns3/queue-item.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class FlowMonitor;
 class Node;
@@ -41,7 +42,6 @@ class Node;
 /// Ipv6L3Protocol interface of the node.
 class Ipv6FlowProbe : public FlowProbe
 {
-
 public:
   /// \brief Constructor
   /// \param monitor the FlowMonitor this probe is associated with
@@ -75,8 +75,8 @@ public:
     /// Packet dropped by the queue disc
     DROP_QUEUE_DISC,
 
-    DROP_INTERFACE_DOWN,   /**< Interface is down so can not send packet */
-    DROP_ROUTE_ERROR,   /**< Route error */
+    DROP_INTERFACE_DOWN, /**< Interface is down so can not send packet */
+    DROP_ROUTE_ERROR, /**< Route error */
 
     DROP_UNKNOWN_PROTOCOL, /**< Unknown L4 protocol */
     DROP_UNKNOWN_OPTION, /**< Unknown option */
@@ -88,7 +88,6 @@ public:
   };
 
 protected:
-
   virtual void DoDispose (void);
 
 private:
@@ -96,25 +95,30 @@ private:
   /// \param ipHeader IP header
   /// \param ipPayload IP payload
   /// \param interface outgoing interface
-  void SendOutgoingLogger (const Ipv6Header &ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
+  void
+  SendOutgoingLogger (const Ipv6Header& ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
   /// Log a packet being forwarded
   /// \param ipHeader IP header
   /// \param ipPayload IP payload
   /// \param interface incoming interface
-  void ForwardLogger (const Ipv6Header &ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
+  void ForwardLogger (const Ipv6Header& ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
   /// Log a packet being received by the destination
   /// \param ipHeader IP header
   /// \param ipPayload IP payload
   /// \param interface incoming interface
-  void ForwardUpLogger (const Ipv6Header &ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
+  void
+  ForwardUpLogger (const Ipv6Header& ipHeader, Ptr<const Packet> ipPayload, uint32_t interface);
   /// Log a packet being dropped
   /// \param ipHeader IP header
   /// \param ipPayload IP payload
   /// \param reason drop reason
   /// \param ipv6 pointer to the IP object dropping the packet
   /// \param ifIndex interface index
-  void DropLogger (const Ipv6Header &ipHeader, Ptr<const Packet> ipPayload,
-                   Ipv6L3Protocol::DropReason reason, Ptr<Ipv6> ipv6, uint32_t ifIndex);
+  void DropLogger (const Ipv6Header& ipHeader,
+                   Ptr<const Packet> ipPayload,
+                   Ipv6L3Protocol::DropReason reason,
+                   Ptr<Ipv6> ipv6,
+                   uint32_t ifIndex);
   /// Log a packet being dropped by a queue
   /// \param ipPayload IP payload
   void QueueDropLogger (Ptr<const Packet> ipPayload);
@@ -122,10 +126,9 @@ private:
   /// \param item queue disc item
   void QueueDiscDropLogger (Ptr<const QueueDiscItem> item);
 
-  Ptr<Ipv6FlowClassifier> m_classifier; //!< the Ipv6FlowClassifier this probe is associated with
+  Ptr<Ipv6FlowClassifier> m_classifier;  //!< the Ipv6FlowClassifier this probe is associated with
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPV6_FLOW_PROBE_H */

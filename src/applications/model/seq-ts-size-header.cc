@@ -19,17 +19,19 @@
  *
  */
 
-#include "ns3/log.h"
 #include "seq-ts-size-header.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SeqTsSizeHeader");
 
 NS_OBJECT_ENSURE_REGISTERED (SeqTsSizeHeader);
 
 SeqTsSizeHeader::SeqTsSizeHeader ()
-  : SeqTsHeader ()
+    : SeqTsHeader ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -38,10 +40,9 @@ TypeId
 SeqTsSizeHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SeqTsSizeHeader")
-    .SetParent<SeqTsHeader> ()
-    .SetGroupName ("Applications")
-    .AddConstructor<SeqTsSizeHeader> ()
-  ;
+                          .SetParent<SeqTsHeader> ()
+                          .SetGroupName ("Applications")
+                          .AddConstructor<SeqTsSizeHeader> ();
   return tid;
 }
 
@@ -64,7 +65,7 @@ SeqTsSizeHeader::GetSize (void) const
 }
 
 void
-SeqTsSizeHeader::Print (std::ostream &os) const
+SeqTsSizeHeader::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "(size=" << m_size << ") AND ";
@@ -96,4 +97,4 @@ SeqTsSizeHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-} // namespace ns3
+}  // namespace ns3

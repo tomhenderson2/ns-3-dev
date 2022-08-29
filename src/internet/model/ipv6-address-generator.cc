@@ -17,14 +17,17 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <list>
+#include "ipv6-address-generator.h"
+
 #include "ns3/abort.h"
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/simulation-singleton.h"
-#include "ipv6-address-generator.h"
 
-namespace ns3 {
+#include <list>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv6AddressGenerator");
 
@@ -53,8 +56,7 @@ public:
    * \param prefix The prefix of the base Ipv6Address
    * \param interfaceId The base interface ID used for initialization
    */
-  void Init (const Ipv6Address net, const Ipv6Prefix prefix,
-             const Ipv6Address interfaceId);
+  void Init (const Ipv6Address net, const Ipv6Prefix prefix, const Ipv6Address interfaceId);
 
   /**
    * \brief Get the next network according to the given Ipv6Prefix
@@ -151,8 +153,8 @@ public:
   void TestMode (void);
 
 private:
-  static const uint32_t N_BITS = 128; //!< the number of bits in the address
-  static const uint32_t MOST_SIGNIFICANT_BIT = 0x80; //!< MSB set to 1
+  static const uint32_t N_BITS = 128;  //!< the number of bits in the address
+  static const uint32_t MOST_SIGNIFICANT_BIT = 0x80;  //!< MSB set to 1
 
   /**
    * \brief Create an index number for the prefix
@@ -168,13 +170,13 @@ private:
   {
   public:
     uint8_t prefix[16];  //!< the network prefix
-    uint32_t shift;      //!< a shift
-    uint8_t network[16]; //!< the network
-    uint8_t addr[16];    //!< the address
-    uint8_t addrMax[16]; //!< the maximum address
+    uint32_t shift;  //!< a shift
+    uint8_t network[16];  //!< the network
+    uint8_t addr[16];  //!< the address
+    uint8_t addrMax[16];  //!< the maximum address
   };
 
-  NetworkState m_netTable[N_BITS]; //!< the available networks
+  NetworkState m_netTable[N_BITS];  //!< the available networks
 
   /**
    * \brief This class holds the allocated addresses
@@ -183,18 +185,18 @@ private:
   {
   public:
     uint8_t addrLow[16];  //!< the lowest allocated address
-    uint8_t addrHigh[16]; //!< the highest allocated address
+    uint8_t addrHigh[16];  //!< the highest allocated address
   };
 
-  std::list<Entry> m_entries; //!< contained of allocated addresses
-  Ipv6Address m_base; //!< base address
-  bool m_test; //!< test mode (if true)
+  std::list<Entry> m_entries;  //!< contained of allocated addresses
+  Ipv6Address m_base;  //!< base address
+  bool m_test;  //!< test mode (if true)
 };
 
 Ipv6AddressGeneratorImpl::Ipv6AddressGeneratorImpl ()
-  : m_entries (),
-    m_base ("::1"),
-    m_test (false)
+    : m_entries (),
+      m_base ("::1"),
+      m_test (false)
 {
   NS_LOG_FUNCTION (this);
   Reset ();
@@ -205,7 +207,7 @@ Ipv6AddressGeneratorImpl::Reset (void)
 {
   NS_LOG_FUNCTION (this);
 
-  uint8_t prefix[16] = { 0};
+  uint8_t prefix[16] = { 0 };
 
   for (uint32_t i = 0; i < N_BITS; ++i)
     {
@@ -246,10 +248,9 @@ Ipv6AddressGeneratorImpl::~Ipv6AddressGeneratorImpl ()
 }
 
 void
-Ipv6AddressGeneratorImpl::Init (
-  const Ipv6Address net,
-  const Ipv6Prefix prefix,
-  const Ipv6Address interfaceId)
+Ipv6AddressGeneratorImpl::Init (const Ipv6Address net,
+                                const Ipv6Prefix prefix,
+                                const Ipv6Address interfaceId)
 {
   NS_LOG_FUNCTION (this << net << prefix << interfaceId);
 
@@ -297,8 +298,7 @@ Ipv6AddressGeneratorImpl::Init (
 }
 
 Ipv6Address
-Ipv6AddressGeneratorImpl::GetNetwork (
-  const Ipv6Prefix prefix) const
+Ipv6AddressGeneratorImpl::GetNetwork (const Ipv6Prefix prefix) const
 {
   NS_LOG_FUNCTION (this);
   uint8_t nw[16] = { 0 };
@@ -320,8 +320,7 @@ Ipv6AddressGeneratorImpl::GetNetwork (
 }
 
 Ipv6Address
-Ipv6AddressGeneratorImpl::NextNetwork (
-  const Ipv6Prefix prefix)
+Ipv6AddressGeneratorImpl::NextNetwork (const Ipv6Prefix prefix)
 {
   NS_LOG_FUNCTION (this);
 
@@ -366,13 +365,10 @@ Ipv6AddressGeneratorImpl::NextNetwork (
   nw[15] = nw[15] << b;
 
   return Ipv6Address (nw);
-
 }
 
 void
-Ipv6AddressGeneratorImpl::InitAddress (
-  const Ipv6Address interfaceId,
-  const Ipv6Prefix prefix)
+Ipv6AddressGeneratorImpl::InitAddress (const Ipv6Address interfaceId, const Ipv6Prefix prefix)
 {
   NS_LOG_FUNCTION (this);
 
@@ -473,8 +469,8 @@ Ipv6AddressGeneratorImpl::AddAllocated (const Ipv6Address address)
 
   for (i = m_entries.begin (); i != m_entries.end (); ++i)
     {
-      NS_LOG_LOGIC ("examine entry: " << Ipv6Address ((*i).addrLow) <<
-                    " to " << Ipv6Address ((*i).addrHigh));
+      NS_LOG_LOGIC ("examine entry: " << Ipv6Address ((*i).addrLow) << " to "
+                                      << Ipv6Address ((*i).addrHigh));
       //
       // First things first.  Is there an address collision -- that is, does the
       // new address fall in a previously allocated block of addresses.
@@ -483,10 +479,12 @@ Ipv6AddressGeneratorImpl::AddAllocated (const Ipv6Address address)
           && ((Ipv6Address (addr) < Ipv6Address ((*i).addrHigh))
               || (Ipv6Address (addr) == Ipv6Address ((*i).addrHigh))))
         {
-          NS_LOG_LOGIC ("Ipv6AddressGeneratorImpl::Add(): Address Collision: " << Ipv6Address (addr));
+          NS_LOG_LOGIC (
+              "Ipv6AddressGeneratorImpl::Add(): Address Collision: " << Ipv6Address (addr));
           if (!m_test)
             {
-              NS_FATAL_ERROR ("Ipv6AddressGeneratorImpl::Add(): Address Collision: " << Ipv6Address (addr));
+              NS_FATAL_ERROR (
+                  "Ipv6AddressGeneratorImpl::Add(): Address Collision: " << Ipv6Address (addr));
             }
           return false;
         }
@@ -527,10 +525,12 @@ Ipv6AddressGeneratorImpl::AddAllocated (const Ipv6Address address)
               if (Ipv6Address (addr) == Ipv6Address ((*j).addrLow))
                 {
                   NS_LOG_LOGIC ("Ipv6AddressGeneratorImpl::Add(): "
-                                "Address Collision: " << Ipv6Address (addr));
+                                "Address Collision: "
+                                << Ipv6Address (addr));
                   if (!m_test)
                     {
-                      NS_FATAL_ERROR ("Ipv6AddressGeneratorImpl::Add(): Address Collision: " << Ipv6Address (addr));
+                      NS_FATAL_ERROR ("Ipv6AddressGeneratorImpl::Add(): Address Collision: "
+                                      << Ipv6Address (addr));
                     }
                   return false;
                 }
@@ -587,14 +587,15 @@ Ipv6AddressGeneratorImpl::IsAddressAllocated (const Ipv6Address address)
 
   for (i = m_entries.begin (); i != m_entries.end (); ++i)
     {
-      NS_LOG_LOGIC ("examine entry: " << Ipv6Address ((*i).addrLow) <<
-                    " to " << Ipv6Address ((*i).addrHigh));
+      NS_LOG_LOGIC ("examine entry: " << Ipv6Address ((*i).addrLow) << " to "
+                                      << Ipv6Address ((*i).addrHigh));
 
       if (!(Ipv6Address (addr) < Ipv6Address ((*i).addrLow))
           && ((Ipv6Address (addr) < Ipv6Address ((*i).addrHigh))
               || (Ipv6Address (addr) == Ipv6Address ((*i).addrHigh))))
         {
-          NS_LOG_LOGIC ("Ipv6AddressGeneratorImpl::IsAddressAllocated(): Address Collision: " << Ipv6Address (addr));
+          NS_LOG_LOGIC ("Ipv6AddressGeneratorImpl::IsAddressAllocated(): Address Collision: "
+                        << Ipv6Address (addr));
           return false;
         }
     }
@@ -607,28 +608,30 @@ Ipv6AddressGeneratorImpl::IsNetworkAllocated (const Ipv6Address address, const I
   NS_LOG_FUNCTION (this << address << prefix);
 
   Ipv6Address addr = address;
-  NS_ABORT_MSG_UNLESS (address == addr.CombinePrefix (prefix),
-                       "Ipv6AddressGeneratorImpl::IsNetworkAllocated(): network address and mask don't match " << address << " " << prefix);
+  NS_ABORT_MSG_UNLESS (
+      address == addr.CombinePrefix (prefix),
+      "Ipv6AddressGeneratorImpl::IsNetworkAllocated(): network address and mask don't match "
+          << address << " " << prefix);
 
   std::list<Entry>::iterator i;
 
   for (i = m_entries.begin (); i != m_entries.end (); ++i)
     {
-      NS_LOG_LOGIC ("examine entry: " << Ipv6Address ((*i).addrLow) << " to " << Ipv6Address ((*i).addrHigh));
+      NS_LOG_LOGIC ("examine entry: " << Ipv6Address ((*i).addrLow) << " to "
+                                      << Ipv6Address ((*i).addrHigh));
       Ipv6Address low = Ipv6Address ((*i).addrLow);
       Ipv6Address high = Ipv6Address ((*i).addrHigh);
 
       if (address == low.CombinePrefix (prefix) || address == high.CombinePrefix (prefix))
         {
-          NS_LOG_LOGIC ("Ipv6AddressGeneratorImpl::IsNetworkAllocated(): Network already allocated: " <<
-                        address << " " << low << "-" << high);
+          NS_LOG_LOGIC (
+              "Ipv6AddressGeneratorImpl::IsNetworkAllocated(): Network already allocated: "
+              << address << " " << low << "-" << high);
           return false;
         }
-
     }
   return true;
 }
-
 
 void
 Ipv6AddressGeneratorImpl::TestMode (void)
@@ -661,7 +664,8 @@ Ipv6AddressGeneratorImpl::PrefixToIndex (Ipv6Prefix prefix) const
           if (prefixBits[i] & 1)
             {
               uint32_t index = N_BITS - (15 - i) * 8 - j;
-              NS_ABORT_MSG_UNLESS (index > 0 && index < N_BITS, "Ip64AddressGenerator::PrefixToIndex(): Illegal Prefix");
+              NS_ABORT_MSG_UNLESS (index > 0 && index < N_BITS,
+                                   "Ip64AddressGenerator::PrefixToIndex(): Illegal Prefix");
               return index;
             }
           prefixBits[i] >>= 1;
@@ -672,15 +676,13 @@ Ipv6AddressGeneratorImpl::PrefixToIndex (Ipv6Prefix prefix) const
 }
 
 void
-Ipv6AddressGenerator::Init (
-  const Ipv6Address net,
-  const Ipv6Prefix prefix,
-  const Ipv6Address interfaceId)
+Ipv6AddressGenerator::Init (const Ipv6Address net,
+                            const Ipv6Prefix prefix,
+                            const Ipv6Address interfaceId)
 {
   NS_LOG_FUNCTION (net << prefix << interfaceId);
 
-  SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-  ->Init (net, prefix, interfaceId);
+  SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->Init (net, prefix, interfaceId);
 }
 
 Ipv6Address
@@ -688,8 +690,7 @@ Ipv6AddressGenerator::NextNetwork (const Ipv6Prefix prefix)
 {
   NS_LOG_FUNCTION (prefix);
 
-  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-         ->NextNetwork (prefix);
+  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->NextNetwork (prefix);
 }
 
 Ipv6Address
@@ -697,19 +698,15 @@ Ipv6AddressGenerator::GetNetwork (const Ipv6Prefix prefix)
 {
   NS_LOG_FUNCTION (prefix);
 
-  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-         ->GetNetwork (prefix);
+  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->GetNetwork (prefix);
 }
 
 void
-Ipv6AddressGenerator::InitAddress (
-  const Ipv6Address interfaceId,
-  const Ipv6Prefix prefix)
+Ipv6AddressGenerator::InitAddress (const Ipv6Address interfaceId, const Ipv6Prefix prefix)
 {
   NS_LOG_FUNCTION (interfaceId << prefix);
 
-  SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-  ->InitAddress (interfaceId, prefix);
+  SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->InitAddress (interfaceId, prefix);
 }
 
 Ipv6Address
@@ -717,8 +714,7 @@ Ipv6AddressGenerator::GetAddress (const Ipv6Prefix prefix)
 {
   NS_LOG_FUNCTION (prefix);
 
-  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-         ->GetAddress (prefix);
+  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->GetAddress (prefix);
 }
 
 Ipv6Address
@@ -726,8 +722,7 @@ Ipv6AddressGenerator::NextAddress (const Ipv6Prefix prefix)
 {
   NS_LOG_FUNCTION (prefix);
 
-  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-         ->NextAddress (prefix);
+  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->NextAddress (prefix);
 }
 
 void
@@ -735,8 +730,7 @@ Ipv6AddressGenerator::Reset (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-         ->Reset ();
+  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->Reset ();
 }
 
 bool
@@ -744,8 +738,7 @@ Ipv6AddressGenerator::AddAllocated (const Ipv6Address addr)
 {
   NS_LOG_FUNCTION (addr);
 
-  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-         ->AddAllocated (addr);
+  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->AddAllocated (addr);
 }
 
 bool
@@ -753,8 +746,7 @@ Ipv6AddressGenerator::IsAddressAllocated (const Ipv6Address addr)
 {
   NS_LOG_FUNCTION (addr);
 
-  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-         ->IsAddressAllocated (addr);
+  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->IsAddressAllocated (addr);
 }
 
 bool
@@ -762,8 +754,7 @@ Ipv6AddressGenerator::IsNetworkAllocated (const Ipv6Address addr, const Ipv6Pref
 {
   NS_LOG_FUNCTION (addr << prefix);
 
-  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-         ->IsNetworkAllocated (addr, prefix);
+  return SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->IsNetworkAllocated (addr, prefix);
 }
 
 void
@@ -771,9 +762,7 @@ Ipv6AddressGenerator::TestMode (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-  SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()
-  ->TestMode ();
+  SimulationSingleton<Ipv6AddressGeneratorImpl>::Get ()->TestMode ();
 }
 
-} // namespace ns3
-
+}  // namespace ns3

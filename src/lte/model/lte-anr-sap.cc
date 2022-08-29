@@ -21,16 +21,15 @@
 
 #include "lte-anr-sap.h"
 
-
-namespace ns3 {
-
+namespace ns3
+{
 
 LteAnrSapProvider::~LteAnrSapProvider ()
-{}
-
+{
+}
 
 LteAnrSapUser::~LteAnrSapUser ()
-{}
+{
+}
 
-
-} // end of namespace ns3
+}  // end of namespace ns3

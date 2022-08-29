@@ -34,10 +34,11 @@
  * \defgroup global-value-tests GlobalValue test suite
  */
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace tests {
-
+namespace tests
+{
 
 /**
  * \ingroup global-value-tests
@@ -48,17 +49,20 @@ class GlobalValueTestCase : public TestCase
 public:
   /** Constructor. */
   GlobalValueTestCase ();
+
   /** Destructor. */
   virtual ~GlobalValueTestCase ()
-  {}
+  {
+  }
 
 private:
   virtual void DoRun (void);
 };
 
 GlobalValueTestCase::GlobalValueTestCase ()
-  : TestCase ("Check GlobalValue mechanism")
-{}
+    : TestCase ("Check GlobalValue mechanism")
+{
+}
 
 void
 GlobalValueTestCase::DoRun (void)
@@ -67,9 +71,8 @@ GlobalValueTestCase::DoRun (void)
   // Typically these are static globals but we can make one on the stack to
   // keep it hidden from the documentation.
   //
-  GlobalValue uint = GlobalValue ("TestUint", "help text",
-                                  UintegerValue (10),
-                                  MakeUintegerChecker<uint32_t> ());
+  GlobalValue uint
+      = GlobalValue ("TestUint", "help text", UintegerValue (10), MakeUintegerChecker<uint32_t> ());
 
   //
   // Make sure we can get at the value and that it was initialized correctly.
@@ -81,7 +84,7 @@ GlobalValueTestCase::DoRun (void)
   //
   // Remove the global value for a valgrind clean run
   //
-  GlobalValue::Vector *vector = GlobalValue::GetVector ();
+  GlobalValue::Vector* vector = GlobalValue::GetVector ();
   for (GlobalValue::Vector::iterator i = vector->begin (); i != vector->end (); ++i)
     {
       if ((*i) == &uint)
@@ -104,7 +107,7 @@ public:
 };
 
 GlobalValueTestSuite::GlobalValueTestSuite ()
-  : TestSuite ("global-value")
+    : TestSuite ("global-value")
 {
   AddTestCase (new GlobalValueTestCase);
 }
@@ -115,8 +118,6 @@ GlobalValueTestSuite::GlobalValueTestSuite ()
  */
 static GlobalValueTestSuite g_globalValueTestSuite;
 
-
-}    // namespace tests
+}  // namespace tests
 
 }  // namespace ns3
-

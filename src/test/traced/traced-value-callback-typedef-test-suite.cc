@@ -39,7 +39,8 @@ using namespace ns3;
  * Time, and SequenceNumber32.
  */
 
-namespace {
+namespace
+{
 
 /**
  * \ingroup system-tests-traced
@@ -68,12 +69,10 @@ std::string g_Result = "";
  * \param [in] newValue The new value
  */
 template <typename T>
-void TracedValueCbSink (T oldValue, T newValue)
+void
+TracedValueCbSink (T oldValue, T newValue)
 {
-  std::cout << ": "
-            << static_cast<int64_t> (oldValue)
-            << " -> "
-            << static_cast<int64_t> (newValue)
+  std::cout << ": " << static_cast<int64_t> (oldValue) << " -> " << static_cast<int64_t> (newValue)
             << std::endl;
 
   if (oldValue != 0)
@@ -85,7 +84,7 @@ void TracedValueCbSink (T oldValue, T newValue)
     {
       g_Result += std::string (g_Result == "" ? "" : " | ") + "newValue should be 1";
     }
-} // TracedValueCbSink<>()
+}  // TracedValueCbSink<>()
 
 /**
  * \ingroup system-tests-traced
@@ -95,10 +94,10 @@ void TracedValueCbSink (T oldValue, T newValue)
  * \param newValue The new value
  */
 template <>
-void TracedValueCbSink<Time> (Time oldValue, Time newValue)
+void
+TracedValueCbSink<Time> (Time oldValue, Time newValue)
 {
-  TracedValueCbSink<int64_t> (oldValue.GetInteger (),
-                              newValue.GetInteger ());
+  TracedValueCbSink<int64_t> (oldValue.GetInteger (), newValue.GetInteger ());
 }
 
 /**
@@ -109,15 +108,13 @@ void TracedValueCbSink<Time> (Time oldValue, Time newValue)
  * \param newValue The new value
  */
 template <>
-void TracedValueCbSink<SequenceNumber32> (SequenceNumber32 oldValue,
-                                          SequenceNumber32 newValue)
+void
+TracedValueCbSink<SequenceNumber32> (SequenceNumber32 oldValue, SequenceNumber32 newValue)
 {
-  TracedValueCbSink<int64_t> (oldValue.GetValue (),
-                              newValue.GetValue ());
+  TracedValueCbSink<int64_t> (oldValue.GetValue (), newValue.GetValue ());
 }
 
 }  // unnamed namespace
-
 
 /**
  * \ingroup system-tests-traced
@@ -128,11 +125,12 @@ class TracedValueCallbackTestCase : public TestCase
 {
 public:
   TracedValueCallbackTestCase ();
+
   virtual ~TracedValueCallbackTestCase ()
-  {}
+  {
+  }
 
 private:
-
   /**
    * A class to check that the callback function typedef will
    * actually connect to the TracedValue.
@@ -145,23 +143,24 @@ private:
 
   public:
     /** Constructor. */
-    CheckTvCb (void)  : m_value (0)
-    { }
+    CheckTvCb (void)
+        : m_value (0)
+    {
+    }
 
     /**
      * \brief Register this type.
      * \return The object TypeId.
      */
-    static TypeId GetTypeId (void)
+    static TypeId
+    GetTypeId (void)
     {
-      static TypeId tid =
-        TypeId ("CheckTvCb<" + TypeNameGet<T> () + ">")
-        .SetParent <Object> ()
-        .AddTraceSource ("value",
-                         "A value being traced.",
-                         MakeTraceSourceAccessor (&CheckTvCb<T>::m_value),
-                         ("ns3::TracedValueCallback::" + TypeNameGet<T> ()))
-      ;
+      static TypeId tid = TypeId ("CheckTvCb<" + TypeNameGet<T> () + ">")
+                              .SetParent<Object> ()
+                              .AddTraceSource ("value",
+                                               "A value being traced.",
+                                               MakeTraceSourceAccessor (&CheckTvCb<T>::m_value),
+                                               ("ns3::TracedValueCallback::" + TypeNameGet<T> ()));
       return tid;
     }  // GetTypeId ()
 
@@ -177,13 +176,12 @@ private:
      * \param cb Callback.
      */
     template <typename U>
-    void Invoke (U cb)
+    void
+    Invoke (U cb)
     {
       bool ok = TraceConnectWithoutContext ("value", MakeCallback (cb));
-      std::cout << GetTypeId () << ": "
-                << (ok ? "connected " : "failed to connect ")
-                << GetTypeId ().GetTraceSource (0).callback
-      ;
+      std::cout << GetTypeId () << ": " << (ok ? "connected " : "failed to connect ")
+                << GetTypeId ().GetTraceSource (0).callback;
       // The endl is in the sink function.
 
       if (!ok)
@@ -216,10 +214,11 @@ private:
    * \tparam U \explicit The TracedValueCallback sink typedef type.
    */
   template <typename T, typename U>
-  void CheckType (void)
+  void
+  CheckType (void)
   {
     U sink = TracedValueCbSink<T>;
-    CreateObject<CheckTvCb<T> > ()->Invoke (sink);
+    CreateObject<CheckTvCb<T>> ()->Invoke (sink);
 
     NS_TEST_ASSERT_MSG_EQ (g_Result, "", g_Result);
     g_Result = "";
@@ -227,28 +226,28 @@ private:
   }  // CheckType<>()
 
   virtual void DoRun (void);
-
 };
 
 TracedValueCallbackTestCase::TracedValueCallbackTestCase ()
-  : TestCase ("Check basic TracedValue callback operation")
-{}
+    : TestCase ("Check basic TracedValue callback operation")
+{
+}
 
 void
 TracedValueCallbackTestCase::DoRun (void)
 {
-  CheckType< bool,     TracedValueCallback::Bool   > ();
-  CheckType< int8_t,   TracedValueCallback::Int8   > ();
-  CheckType< int16_t,  TracedValueCallback::Int16  > ();
-  CheckType< int32_t,  TracedValueCallback::Int32  > ();
-  CheckType< int64_t,  TracedValueCallback::Int64  > ();
-  CheckType< uint8_t,  TracedValueCallback::Uint8  > ();
-  CheckType< uint16_t, TracedValueCallback::Uint16 > ();
-  CheckType< uint32_t, TracedValueCallback::Uint32 > ();
-  CheckType< uint64_t, TracedValueCallback::Uint64 > ();
-  CheckType< double,   TracedValueCallback::Double > ();
-  CheckType< Time,     TracedValueCallback::Time   > ();
-  CheckType< SequenceNumber32, TracedValueCallback::SequenceNumber32 > ();
+  CheckType<bool, TracedValueCallback::Bool> ();
+  CheckType<int8_t, TracedValueCallback::Int8> ();
+  CheckType<int16_t, TracedValueCallback::Int16> ();
+  CheckType<int32_t, TracedValueCallback::Int32> ();
+  CheckType<int64_t, TracedValueCallback::Int64> ();
+  CheckType<uint8_t, TracedValueCallback::Uint8> ();
+  CheckType<uint16_t, TracedValueCallback::Uint16> ();
+  CheckType<uint32_t, TracedValueCallback::Uint32> ();
+  CheckType<uint64_t, TracedValueCallback::Uint64> ();
+  CheckType<double, TracedValueCallback::Double> ();
+  CheckType<Time, TracedValueCallback::Time> ();
+  CheckType<SequenceNumber32, TracedValueCallback::SequenceNumber32> ();
 }
 
 /**
@@ -263,7 +262,7 @@ public:
 };
 
 TracedValueCallbackTestSuite::TracedValueCallbackTestSuite ()
-  : TestSuite ("traced-value-callback", UNIT)
+    : TestSuite ("traced-value-callback", UNIT)
 {
   AddTestCase (new TracedValueCallbackTestCase, TestCase::QUICK);
 }

@@ -19,23 +19,25 @@
  *          Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/names.h"
-#include "ns3/spectrum-wifi-phy.h"
-#include "ns3/interference-helper.h"
-#include "ns3/error-rate-model.h"
-#include "ns3/frame-capture-model.h"
-#include "ns3/preamble-detection-model.h"
-#include "ns3/mobility-model.h"
-#include "ns3/wifi-net-device.h"
 #include "spectrum-wifi-helper.h"
 
-namespace ns3 {
+#include "ns3/error-rate-model.h"
+#include "ns3/frame-capture-model.h"
+#include "ns3/interference-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
+#include "ns3/names.h"
+#include "ns3/preamble-detection-model.h"
+#include "ns3/spectrum-wifi-phy.h"
+#include "ns3/wifi-net-device.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SpectrumWifiHelper");
 
 SpectrumWifiPhyHelper::SpectrumWifiPhyHelper (uint8_t nLinks)
-  : WifiPhyHelper (nLinks)
+    : WifiPhyHelper (nLinks)
 {
   NS_ABORT_IF (m_phy.size () != nLinks);
   for (auto& phy : m_phy)
@@ -79,10 +81,10 @@ SpectrumWifiPhyHelper::SetChannel (uint8_t linkId, std::string channelName)
   m_channels.at (linkId) = channel;
 }
 
-std::vector<Ptr<WifiPhy> >
+std::vector<Ptr<WifiPhy>>
 SpectrumWifiPhyHelper::Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const
 {
-  std::vector<Ptr<WifiPhy> > ret;
+  std::vector<Ptr<WifiPhy>> ret;
   Ptr<InterferenceHelper> interference = m_interferenceHelper.Create<InterferenceHelper> ();
 
   for (std::size_t i = 0; i < m_phy.size (); i++)
@@ -99,7 +101,8 @@ SpectrumWifiPhyHelper::Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const
         }
       if (m_preambleDetectionModel.at (i).IsTypeIdSet ())
         {
-          auto preambleDetection = m_preambleDetectionModel.at (i).Create<PreambleDetectionModel> ();
+          auto preambleDetection
+              = m_preambleDetectionModel.at (i).Create<PreambleDetectionModel> ();
           phy->SetPreambleDetectionModel (preambleDetection);
         }
       phy->SetChannel (m_channels.at (i));
@@ -111,4 +114,4 @@ SpectrumWifiPhyHelper::Create (Ptr<Node> node, Ptr<WifiNetDevice> device) const
   return ret;
 }
 
-} //namespace ns3
+}  // namespace ns3

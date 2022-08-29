@@ -23,7 +23,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup uan
@@ -54,6 +55,6 @@ public:
 
 };  // class UanNoiseModel
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_NOISE_MODEL_H */

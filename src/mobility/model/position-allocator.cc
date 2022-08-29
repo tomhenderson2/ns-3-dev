@@ -18,17 +18,19 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "position-allocator.h"
+
+#include "ns3/csv-reader.h"
 #include "ns3/double.h"
-#include "ns3/string.h"
-#include "ns3/pointer.h"
-#include "ns3/uinteger.h"
 #include "ns3/enum.h"
 #include "ns3/log.h"
-#include "ns3/csv-reader.h"
+#include "ns3/pointer.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
 
 #include <cmath>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PositionAllocator");
 
@@ -37,18 +39,18 @@ NS_OBJECT_ENSURE_REGISTERED (PositionAllocator);
 TypeId
 PositionAllocator::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PositionAllocator")
-    .SetParent<Object> ()
-    .SetGroupName ("Mobility");
+  static TypeId tid
+      = TypeId ("ns3::PositionAllocator").SetParent<Object> ().SetGroupName ("Mobility");
   return tid;
 }
 
 PositionAllocator::PositionAllocator ()
-{}
+{
+}
 
 PositionAllocator::~PositionAllocator ()
-{}
-
+{
+}
 
 NS_OBJECT_ENSURE_REGISTERED (ListPositionAllocator);
 
@@ -56,15 +58,15 @@ TypeId
 ListPositionAllocator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ListPositionAllocator")
-    .SetParent<PositionAllocator> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<ListPositionAllocator> ()
-  ;
+                          .SetParent<PositionAllocator> ()
+                          .SetGroupName ("Mobility")
+                          .AddConstructor<ListPositionAllocator> ();
   return tid;
 }
 
 ListPositionAllocator::ListPositionAllocator ()
-{}
+{
+}
 
 void
 ListPositionAllocator::Add (Vector v)
@@ -139,53 +141,58 @@ ListPositionAllocator::GetSize (void) const
   return m_positions.size ();
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (GridPositionAllocator);
 
 TypeId
 GridPositionAllocator::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::GridPositionAllocator")
-    .SetParent<PositionAllocator> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<GridPositionAllocator> ()
-    .AddAttribute ("GridWidth", "The number of objects laid out on a line.",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&GridPositionAllocator::m_n),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MinX", "The x coordinate where the grid starts.",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&GridPositionAllocator::m_xMin),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MinY", "The y coordinate where the grid starts.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&GridPositionAllocator::m_yMin),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Z",
-                   "The z coordinate of all the positions allocated.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&GridPositionAllocator::m_z),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("DeltaX", "The x space between objects.",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&GridPositionAllocator::m_deltaX),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("DeltaY", "The y space between objects.",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&GridPositionAllocator::m_deltaY),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("LayoutType", "The type of layout.",
-                   EnumValue (ROW_FIRST),
-                   MakeEnumAccessor (&GridPositionAllocator::m_layoutType),
-                   MakeEnumChecker (ROW_FIRST, "RowFirst",
-                                    COLUMN_FIRST, "ColumnFirst"))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::GridPositionAllocator")
+            .SetParent<PositionAllocator> ()
+            .SetGroupName ("Mobility")
+            .AddConstructor<GridPositionAllocator> ()
+            .AddAttribute ("GridWidth",
+                           "The number of objects laid out on a line.",
+                           UintegerValue (10),
+                           MakeUintegerAccessor (&GridPositionAllocator::m_n),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MinX",
+                           "The x coordinate where the grid starts.",
+                           DoubleValue (1.0),
+                           MakeDoubleAccessor (&GridPositionAllocator::m_xMin),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MinY",
+                           "The y coordinate where the grid starts.",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&GridPositionAllocator::m_yMin),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Z",
+                           "The z coordinate of all the positions allocated.",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&GridPositionAllocator::m_z),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("DeltaX",
+                           "The x space between objects.",
+                           DoubleValue (1.0),
+                           MakeDoubleAccessor (&GridPositionAllocator::m_deltaX),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("DeltaY",
+                           "The y space between objects.",
+                           DoubleValue (1.0),
+                           MakeDoubleAccessor (&GridPositionAllocator::m_deltaY),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("LayoutType",
+                           "The type of layout.",
+                           EnumValue (ROW_FIRST),
+                           MakeEnumAccessor (&GridPositionAllocator::m_layoutType),
+                           MakeEnumChecker (ROW_FIRST, "RowFirst", COLUMN_FIRST, "ColumnFirst"));
   return tid;
 }
 
 GridPositionAllocator::GridPositionAllocator ()
-  : m_current (0)
-{}
+    : m_current (0)
+{
+}
 
 void
 GridPositionAllocator::SetMinX (double xMin)
@@ -271,14 +278,14 @@ GridPositionAllocator::GetNext (void) const
   double x = 0.0, y = 0.0;
   switch (m_layoutType)
     {
-      case ROW_FIRST:
-        x = m_xMin + m_deltaX * (m_current % m_n);
-        y = m_yMin + m_deltaY * (m_current / m_n);
-        break;
-      case COLUMN_FIRST:
-        x = m_xMin + m_deltaX * (m_current / m_n);
-        y = m_yMin + m_deltaY * (m_current % m_n);
-        break;
+    case ROW_FIRST:
+      x = m_xMin + m_deltaX * (m_current % m_n);
+      y = m_yMin + m_deltaY * (m_current / m_n);
+      break;
+    case COLUMN_FIRST:
+      x = m_xMin + m_deltaX * (m_current / m_n);
+      y = m_yMin + m_deltaY * (m_current % m_n);
+      break;
     }
   m_current++;
   return Vector (x, y, m_z);
@@ -290,40 +297,43 @@ GridPositionAllocator::AssignStreams (int64_t stream)
   return 0;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (RandomRectanglePositionAllocator);
 
 TypeId
 RandomRectanglePositionAllocator::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RandomRectanglePositionAllocator")
-    .SetParent<PositionAllocator> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<RandomRectanglePositionAllocator> ()
-    .AddAttribute ("X",
-                   "A random variable which represents the x coordinate of a position in a random rectangle.",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
-                   MakePointerAccessor (&RandomRectanglePositionAllocator::m_x),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("Y",
-                   "A random variable which represents the y coordinate of a position in a random rectangle.",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
-                   MakePointerAccessor (&RandomRectanglePositionAllocator::m_y),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("Z",
-                   "The z coordinate of all the positions allocated.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&RandomRectanglePositionAllocator::m_z),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RandomRectanglePositionAllocator")
+            .SetParent<PositionAllocator> ()
+            .SetGroupName ("Mobility")
+            .AddConstructor<RandomRectanglePositionAllocator> ()
+            .AddAttribute ("X",
+                           "A random variable which represents the x coordinate of a position in a "
+                           "random rectangle.",
+                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
+                           MakePointerAccessor (&RandomRectanglePositionAllocator::m_x),
+                           MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute ("Y",
+                           "A random variable which represents the y coordinate of a position in a "
+                           "random rectangle.",
+                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
+                           MakePointerAccessor (&RandomRectanglePositionAllocator::m_y),
+                           MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute ("Z",
+                           "The z coordinate of all the positions allocated.",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&RandomRectanglePositionAllocator::m_z),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
 
 RandomRectanglePositionAllocator::RandomRectanglePositionAllocator ()
-{}
+{
+}
 
 RandomRectanglePositionAllocator::~RandomRectanglePositionAllocator ()
-{}
+{
+}
 
 void
 RandomRectanglePositionAllocator::SetX (Ptr<RandomVariableStream> x)
@@ -359,40 +369,44 @@ RandomRectanglePositionAllocator::AssignStreams (int64_t stream)
   return 2;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (RandomBoxPositionAllocator);
 
 TypeId
 RandomBoxPositionAllocator::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RandomBoxPositionAllocator")
-    .SetParent<PositionAllocator> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<RandomBoxPositionAllocator> ()
-    .AddAttribute ("X",
-                   "A random variable which represents the x coordinate of a position in a random box.",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
-                   MakePointerAccessor (&RandomBoxPositionAllocator::m_x),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("Y",
-                   "A random variable which represents the y coordinate of a position in a random box.",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
-                   MakePointerAccessor (&RandomBoxPositionAllocator::m_y),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("Z",
-                   "A random variable which represents the z coordinate of a position in a random box.",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
-                   MakePointerAccessor (&RandomBoxPositionAllocator::m_z),
-                   MakePointerChecker<RandomVariableStream> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RandomBoxPositionAllocator")
+            .SetParent<PositionAllocator> ()
+            .SetGroupName ("Mobility")
+            .AddConstructor<RandomBoxPositionAllocator> ()
+            .AddAttribute ("X",
+                           "A random variable which represents the x coordinate of a position in a "
+                           "random box.",
+                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
+                           MakePointerAccessor (&RandomBoxPositionAllocator::m_x),
+                           MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute ("Y",
+                           "A random variable which represents the y coordinate of a position in a "
+                           "random box.",
+                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
+                           MakePointerAccessor (&RandomBoxPositionAllocator::m_y),
+                           MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute ("Z",
+                           "A random variable which represents the z coordinate of a position in a "
+                           "random box.",
+                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1.0]"),
+                           MakePointerAccessor (&RandomBoxPositionAllocator::m_z),
+                           MakePointerChecker<RandomVariableStream> ());
   return tid;
 }
 
 RandomBoxPositionAllocator::RandomBoxPositionAllocator ()
-{}
+{
+}
 
 RandomBoxPositionAllocator::~RandomBoxPositionAllocator ()
-{}
+{
+}
 
 void
 RandomBoxPositionAllocator::SetX (Ptr<RandomVariableStream> x)
@@ -430,50 +444,53 @@ RandomBoxPositionAllocator::AssignStreams (int64_t stream)
   return 3;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (RandomDiscPositionAllocator);
 
 TypeId
 RandomDiscPositionAllocator::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RandomDiscPositionAllocator")
-    .SetParent<PositionAllocator> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<RandomDiscPositionAllocator> ()
-    .AddAttribute ("Theta",
-                   "A random variable which represents the angle (gradients) of a position in a random disc.",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=6.2830]"),
-                   MakePointerAccessor (&RandomDiscPositionAllocator::m_theta),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("Rho",
-                   "A random variable which represents the radius of a position in a random disc.",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=200.0]"),
-                   MakePointerAccessor (&RandomDiscPositionAllocator::m_rho),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddAttribute ("X",
-                   "The x coordinate of the center of the random position disc.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&RandomDiscPositionAllocator::m_x),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Y",
-                   "The y coordinate of the center of the random position disc.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&RandomDiscPositionAllocator::m_y),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Z",
-                   "The z coordinate of all the positions in the disc.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&RandomDiscPositionAllocator::m_z),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RandomDiscPositionAllocator")
+            .SetParent<PositionAllocator> ()
+            .SetGroupName ("Mobility")
+            .AddConstructor<RandomDiscPositionAllocator> ()
+            .AddAttribute ("Theta",
+                           "A random variable which represents the angle (gradients) of a position "
+                           "in a random disc.",
+                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=6.2830]"),
+                           MakePointerAccessor (&RandomDiscPositionAllocator::m_theta),
+                           MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute (
+                "Rho",
+                "A random variable which represents the radius of a position in a random disc.",
+                StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=200.0]"),
+                MakePointerAccessor (&RandomDiscPositionAllocator::m_rho),
+                MakePointerChecker<RandomVariableStream> ())
+            .AddAttribute ("X",
+                           "The x coordinate of the center of the random position disc.",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&RandomDiscPositionAllocator::m_x),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Y",
+                           "The y coordinate of the center of the random position disc.",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&RandomDiscPositionAllocator::m_y),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Z",
+                           "The z coordinate of all the positions in the disc.",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&RandomDiscPositionAllocator::m_z),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
 
 RandomDiscPositionAllocator::RandomDiscPositionAllocator ()
-{}
+{
+}
 
 RandomDiscPositionAllocator::~RandomDiscPositionAllocator ()
-{}
+{
+}
 
 void
 RandomDiscPositionAllocator::SetTheta (Ptr<RandomVariableStream> theta)
@@ -524,37 +541,35 @@ RandomDiscPositionAllocator::AssignStreams (int64_t stream)
   return 2;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (UniformDiscPositionAllocator);
 
 TypeId
 UniformDiscPositionAllocator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UniformDiscPositionAllocator")
-    .SetParent<PositionAllocator> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<UniformDiscPositionAllocator> ()
-    .AddAttribute ("rho",
-                   "The radius of the disc",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&UniformDiscPositionAllocator::m_rho),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("X",
-                   "The x coordinate of the center of the  disc.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&UniformDiscPositionAllocator::m_x),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Y",
-                   "The y coordinate of the center of the  disc.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&UniformDiscPositionAllocator::m_y),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Z",
-                   "The z coordinate of all the positions in the disc.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&UniformDiscPositionAllocator::m_z),
-                   MakeDoubleChecker<double> ())
-  ;
+                          .SetParent<PositionAllocator> ()
+                          .SetGroupName ("Mobility")
+                          .AddConstructor<UniformDiscPositionAllocator> ()
+                          .AddAttribute ("rho",
+                                         "The radius of the disc",
+                                         DoubleValue (0.0),
+                                         MakeDoubleAccessor (&UniformDiscPositionAllocator::m_rho),
+                                         MakeDoubleChecker<double> ())
+                          .AddAttribute ("X",
+                                         "The x coordinate of the center of the  disc.",
+                                         DoubleValue (0.0),
+                                         MakeDoubleAccessor (&UniformDiscPositionAllocator::m_x),
+                                         MakeDoubleChecker<double> ())
+                          .AddAttribute ("Y",
+                                         "The y coordinate of the center of the  disc.",
+                                         DoubleValue (0.0),
+                                         MakeDoubleAccessor (&UniformDiscPositionAllocator::m_y),
+                                         MakeDoubleChecker<double> ())
+                          .AddAttribute ("Z",
+                                         "The z coordinate of all the positions in the disc.",
+                                         DoubleValue (0.0),
+                                         MakeDoubleAccessor (&UniformDiscPositionAllocator::m_z),
+                                         MakeDoubleChecker<double> ());
   return tid;
 }
 
@@ -564,7 +579,8 @@ UniformDiscPositionAllocator::UniformDiscPositionAllocator ()
 }
 
 UniformDiscPositionAllocator::~UniformDiscPositionAllocator ()
-{}
+{
+}
 
 void
 UniformDiscPositionAllocator::SetRho (double rho)
@@ -593,7 +609,7 @@ UniformDiscPositionAllocator::SetZ (double z)
 Vector
 UniformDiscPositionAllocator::GetNext (void) const
 {
-  double x,y;
+  double x, y;
   do
     {
       x = m_rv->GetValue (-m_rho, m_rho);
@@ -614,5 +630,4 @@ UniformDiscPositionAllocator::AssignStreams (int64_t stream)
   return 1;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

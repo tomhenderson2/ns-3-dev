@@ -24,9 +24,8 @@
 
 #include "ns3/uan-phy.h"
 
-
-
-namespace ns3 {
+namespace ns3
+{
 
 class UanTxMode;
 class UanModesList;
@@ -58,8 +57,7 @@ public:
                              double ambNoiseDb,
                              UanTxMode mode,
                              UanPdp pdp,
-                             const UanTransducer::ArrivalList &arrivalList
-                             ) const;
+                             const UanTransducer::ArrivalList& arrivalList) const;
 
 };  // class UanPhyCalcSinrDual
 
@@ -107,7 +105,7 @@ public:
    * messages as underneath there are two generic phys here.
    * Each will notify of state changes independently.
    */
-  virtual void RegisterListener (UanPhyListener *listener);
+  virtual void RegisterListener (UanPhyListener* listener);
   virtual void StartRxPacket (Ptr<Packet> pkt, double rxPowerDb, UanTxMode txMode, UanPdp pdp);
   virtual void SetReceiveOkCallback (RxOkCallback cb);
   virtual void SetReceiveErrorCallback (RxErrCallback cb);
@@ -135,13 +133,15 @@ public:
   virtual uint32_t GetNModes (void);
   virtual UanTxMode GetMode (uint32_t n);
   virtual void Clear (void);
-  virtual void SetSleepMode ([[maybe_unused]] bool sleep)
+
+  virtual void
+  SetSleepMode ([[maybe_unused]] bool sleep)
   {
     /// \todo This method has to be implemented
   }
+
   int64_t AssignStreams (int64_t stream);
   Ptr<Packet> GetPacketRx (void) const;
-
 
   /** \copydoc UanPhy::IsStateIdle */
   bool IsPhy1Idle (void);
@@ -174,7 +174,6 @@ public:
   void SetTxPowerDbPhy1 (double txpwr);
   /** \copydoc UanPhy::SetTxPowerDb */
   void SetTxPowerDbPhy2 (double txpwr);
-
 
   /**
    * Get the list of available modes.
@@ -230,7 +229,6 @@ public:
   /** \copydoc SetSinrModelPhy1 */
   void SetSinrModelPhy2 (Ptr<UanPhyCalcSinr> calcSinr);
 
-
   /** \copydoc UanPhy::GetPacketRx */
   Ptr<Packet> GetPhy1PacketRx (void) const;
   /** \copydoc UanPhy::GetPacketRx */
@@ -243,16 +241,15 @@ private:
   Ptr<UanPhy> m_phy2;
 
   /** A packet was received successfully. */
-  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode > m_rxOkLogger;
+  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode> m_rxOkLogger;
   /** A packet was received unsuccessfully. */
-  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode > m_rxErrLogger;
+  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode> m_rxErrLogger;
   /** A packet was sent from this Phy. */
-  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode > m_txLogger;
+  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode> m_txLogger;
   /** Callback when packet received without errors. */
   RxOkCallback m_recOkCb;
   /** Callback when packet received with errors. */
   RxErrCallback m_recErrCb;
-
 
   /**
    * Handle callback and logger for packets received without error.
@@ -275,6 +272,6 @@ protected:
 
 };  // class UanPhyDual
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_PHY_DUAL_H */

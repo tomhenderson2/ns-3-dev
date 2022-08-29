@@ -19,19 +19,19 @@
  *  Sascha Alexander Jopen <jopen@cs.uni-bonn.de>
  */
 
-#include <ns3/log.h>
+#include "ns3/rng-seed-manager.h"
+#include <ns3/constant-position-mobility-model.h>
 #include <ns3/core-module.h>
+#include <ns3/log.h>
 #include <ns3/lr-wpan-module.h>
-#include <ns3/propagation-loss-model.h>
+#include <ns3/packet.h>
 #include <ns3/propagation-delay-model.h>
+#include <ns3/propagation-loss-model.h>
 #include <ns3/simulator.h>
 #include <ns3/single-model-spectrum-channel.h>
-#include <ns3/constant-position-mobility-model.h>
-#include <ns3/packet.h>
-#include "ns3/rng-seed-manager.h"
 
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 
 using namespace ns3;
 
@@ -55,28 +55,33 @@ private:
    * \param device The LrWpanNetDevice.
    * \param status The device status.
    */
-  static void PlmeCcaConfirm (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, LrWpanPhyEnumeration status);
+  static void PlmeCcaConfirm (LrWpanCcaTestCase* testcase,
+                              Ptr<LrWpanNetDevice> device,
+                              LrWpanPhyEnumeration status);
   /**
    * \brief Function called when PhyTxBegin is hit.
    * \param testcase The TestCase.
    * \param device The LrWpanNetDevice.
    * \param packet The packet.
    */
-  static void PhyTxBegin (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet);
+  static void
+  PhyTxBegin (LrWpanCcaTestCase* testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet);
   /**
    * \brief Function called when PhyTxEnd is hit.
    * \param testcase The TestCase.
    * \param device The LrWpanNetDevice.
    * \param packet The packet.
    */
-  static void PhyTxEnd (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet);
+  static void
+  PhyTxEnd (LrWpanCcaTestCase* testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet);
   /**
    * \brief Function called when PhyRxBegin is hit.
    * \param testcase The TestCase.
    * \param device The LrWpanNetDevice.
    * \param packet The packet.
    */
-  static void PhyRxBegin (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet);
+  static void
+  PhyRxBegin (LrWpanCcaTestCase* testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet);
   /**
    * \brief Function called when PhyRxEnd is hit.
    * \param testcase The TestCase.
@@ -84,75 +89,106 @@ private:
    * \param packet The packet.
    * \param sinr The received SINR.
    */
-  static void PhyRxEnd (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet, double sinr);
+  static void PhyRxEnd (LrWpanCcaTestCase* testcase,
+                        Ptr<LrWpanNetDevice> device,
+                        Ptr<const Packet> packet,
+                        double sinr);
   /**
    * \brief Function called when PhyRxDrop is hit.
    * \param testcase The TestCase.
    * \param device The LrWpanNetDevice.
    * \param packet The packet.
    */
-  static void PhyRxDrop (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet);
+  static void
+  PhyRxDrop (LrWpanCcaTestCase* testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet);
 
   virtual void DoRun (void);
 
-  LrWpanPhyEnumeration m_status; //!< PHY status.
-
+  LrWpanPhyEnumeration m_status;  //!< PHY status.
 };
 
 LrWpanCcaTestCase::LrWpanCcaTestCase ()
-  : TestCase ("Test the 802.15.4 clear channel assessment")
+    : TestCase ("Test the 802.15.4 clear channel assessment")
 {
   m_status = IEEE_802_15_4_PHY_UNSPECIFIED;
 }
 
 void
-LrWpanCcaTestCase::PlmeCcaConfirm (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, LrWpanPhyEnumeration status)
+LrWpanCcaTestCase::PlmeCcaConfirm (LrWpanCcaTestCase* testcase,
+                                   Ptr<LrWpanNetDevice> device,
+                                   LrWpanPhyEnumeration status)
 {
-  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "[" << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress () << " PlmeCcaConfirm: " << LrWpanHelper::LrWpanPhyEnumerationPrinter (status) << std::endl;
+  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "["
+            << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress ()
+            << " PlmeCcaConfirm: " << LrWpanHelper::LrWpanPhyEnumerationPrinter (status)
+            << std::endl;
 
   testcase->m_status = status;
 }
 
 void
-LrWpanCcaTestCase::PhyTxBegin (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet)
+LrWpanCcaTestCase::PhyTxBegin (LrWpanCcaTestCase* testcase,
+                               Ptr<LrWpanNetDevice> device,
+                               Ptr<const Packet> packet)
 {
   std::ostringstream os;
   packet->Print (os);
-  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "[" << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress () << " PhyTxBegin: " << os.str () << std::endl;
+  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "["
+            << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress ()
+            << " PhyTxBegin: " << os.str () << std::endl;
 }
 
 void
-LrWpanCcaTestCase::PhyTxEnd (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet)
+LrWpanCcaTestCase::PhyTxEnd (LrWpanCcaTestCase* testcase,
+                             Ptr<LrWpanNetDevice> device,
+                             Ptr<const Packet> packet)
 {
   std::ostringstream os;
   packet->Print (os);
-  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "[" << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress () << " PhyTxEnd: " << os.str () << std::endl;
+  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "["
+            << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress ()
+            << " PhyTxEnd: " << os.str () << std::endl;
 }
 
 void
-LrWpanCcaTestCase::PhyRxBegin (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet)
+LrWpanCcaTestCase::PhyRxBegin (LrWpanCcaTestCase* testcase,
+                               Ptr<LrWpanNetDevice> device,
+                               Ptr<const Packet> packet)
 {
   std::ostringstream os;
   packet->Print (os);
-  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "[" << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress () << " PhyRxBegin: " << os.str () << std::endl;
+  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "["
+            << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress ()
+            << " PhyRxBegin: " << os.str () << std::endl;
 }
 
 void
-LrWpanCcaTestCase::PhyRxEnd (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet, double sinr)
+LrWpanCcaTestCase::PhyRxEnd (LrWpanCcaTestCase* testcase,
+                             Ptr<LrWpanNetDevice> device,
+                             Ptr<const Packet> packet,
+                             double sinr)
 {
   std::ostringstream os;
   packet->Print (os);
-  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "[" << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress () << " PhyRxEnd (" << sinr << "): " << os.str () << std::endl;
+  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "["
+            << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress ()
+            << " PhyRxEnd (" << sinr << "): " << os.str () << std::endl;
 
-  // The first packet was received. Now start a CCA, to try to detect the second packet which is still being transmitted.
+  // The first packet was received. Now start a CCA, to try to detect the second packet which is
+  // still being transmitted.
   device->GetPhy ()->PlmeCcaRequest ();
 }
 
-void LrWpanCcaTestCase::PhyRxDrop (LrWpanCcaTestCase *testcase, Ptr<LrWpanNetDevice> device, Ptr<const Packet> packet)
+void
+LrWpanCcaTestCase::PhyRxDrop (LrWpanCcaTestCase* testcase,
+                              Ptr<LrWpanNetDevice> device,
+                              Ptr<const Packet> packet)
 {
   std::ostringstream os;
   packet->Print (os);
-  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "[" << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress () << " PhyRxDrop: " << os.str () << std::endl;
+  std::cout << std::setiosflags (std::ios::fixed) << std::setprecision (9) << "["
+            << Simulator::Now ().As (Time::S) << "] " << device->GetMac ()->GetShortAddress ()
+            << " PhyRxDrop: " << os.str () << std::endl;
 }
 
 void
@@ -177,17 +213,17 @@ LrWpanCcaTestCase::DoRun (void)
   // parameters, the distance for the CCA detecting a busy medium is about
   // 669.5685 m.
 
-  // Enable calculation of FCS in the trailers. Only necessary when interacting with real devices or wireshark.
-  // GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
+  // Enable calculation of FCS in the trailers. Only necessary when interacting with real devices or
+  // wireshark. GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
 
   // Set the random seed and run number for this test
   RngSeedManager::SetSeed (1);
   RngSeedManager::SetRun (6);
 
   // Create 3 nodes, and a NetDevice for each one
-  Ptr<Node> n0 = CreateObject <Node> ();
-  Ptr<Node> n1 = CreateObject <Node> ();
-  Ptr<Node> n2 = CreateObject <Node> ();
+  Ptr<Node> n0 = CreateObject<Node> ();
+  Ptr<Node> n1 = CreateObject<Node> ();
+  Ptr<Node> n2 = CreateObject<Node> ();
 
   Ptr<LrWpanNetDevice> dev0 = CreateObject<LrWpanNetDevice> ();
   Ptr<LrWpanNetDevice> dev1 = CreateObject<LrWpanNetDevice> ();
@@ -205,9 +241,11 @@ LrWpanCcaTestCase::DoRun (void)
   // Each device must be attached to the same channel
   Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel> ();
   Ptr<LogDistancePropagationLossModel> propModel = CreateObject<LogDistancePropagationLossModel> ();
-  propModel->SetReference (1.0, 40.0641); // Reference loss at 1m distance for 2405 MHz (channel 11)
-  propModel->SetPathLossExponent (2); // Free space path loss exponent
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  propModel->SetReference (1.0,
+                           40.0641);  // Reference loss at 1m distance for 2405 MHz (channel 11)
+  propModel->SetPathLossExponent (2);  // Free space path loss exponent
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   channel->AddPropagationLossModel (propModel);
   channel->SetPropagationDelayModel (delayModel);
 
@@ -220,13 +258,16 @@ LrWpanCcaTestCase::DoRun (void)
   n1->AddDevice (dev1);
   n2->AddDevice (dev2);
 
-  Ptr<ConstantPositionMobilityModel> sender0Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender0Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   sender0Mobility->SetPosition (Vector (0, 0, 0));
   dev0->GetPhy ()->SetMobility (sender0Mobility);
-  Ptr<ConstantPositionMobilityModel> sender1Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender1Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   sender1Mobility->SetPosition (Vector (0, 669, 0));
   dev1->GetPhy ()->SetMobility (sender1Mobility);
-  Ptr<ConstantPositionMobilityModel> sender2Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender2Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   sender2Mobility->SetPosition (Vector (0, 1338, 0));
   dev2->GetPhy ()->SetMobility (sender2Mobility);
 
@@ -236,20 +277,28 @@ LrWpanCcaTestCase::DoRun (void)
   dev2->GetMac ()->SetMcpsDataConfirmCallback (MakeNullCallback<void, McpsDataConfirmParams> ());
 
   // Set the CCA confirm callback.
-  dev1->GetPhy ()->SetPlmeCcaConfirmCallback (MakeBoundCallback (&LrWpanCcaTestCase::PlmeCcaConfirm, this, dev1));
+  dev1->GetPhy ()->SetPlmeCcaConfirmCallback (
+      MakeBoundCallback (&LrWpanCcaTestCase::PlmeCcaConfirm, this, dev1));
 
   // Start sending without backoff, if the channel is free.
   dev0->GetCsmaCa ()->SetMacMinBE (0);
   dev2->GetCsmaCa ()->SetMacMinBE (0);
 
   // Connect trace sources.
-  dev0->GetPhy ()->TraceConnectWithoutContext ("PhyTxBegin", MakeBoundCallback (&LrWpanCcaTestCase::PhyTxBegin, this, dev0));
-  dev0->GetPhy ()->TraceConnectWithoutContext ("PhyTxEnd", MakeBoundCallback (&LrWpanCcaTestCase::PhyTxEnd, this, dev0));
-  dev2->GetPhy ()->TraceConnectWithoutContext ("PhyTxBegin", MakeBoundCallback (&LrWpanCcaTestCase::PhyTxBegin, this, dev2));
-  dev2->GetPhy ()->TraceConnectWithoutContext ("PhyTxEnd", MakeBoundCallback (&LrWpanCcaTestCase::PhyTxEnd, this, dev2));
-  dev1->GetPhy ()->TraceConnectWithoutContext ("PhyRxBegin", MakeBoundCallback (&LrWpanCcaTestCase::PhyRxBegin, this, dev1));
-  dev1->GetPhy ()->TraceConnectWithoutContext ("PhyRxEnd", MakeBoundCallback (&LrWpanCcaTestCase::PhyRxEnd, this, dev1));
-  dev1->GetPhy ()->TraceConnectWithoutContext ("PhyRxDrop", MakeBoundCallback (&LrWpanCcaTestCase::PhyRxDrop, this, dev1));
+  dev0->GetPhy ()->TraceConnectWithoutContext (
+      "PhyTxBegin", MakeBoundCallback (&LrWpanCcaTestCase::PhyTxBegin, this, dev0));
+  dev0->GetPhy ()->TraceConnectWithoutContext (
+      "PhyTxEnd", MakeBoundCallback (&LrWpanCcaTestCase::PhyTxEnd, this, dev0));
+  dev2->GetPhy ()->TraceConnectWithoutContext (
+      "PhyTxBegin", MakeBoundCallback (&LrWpanCcaTestCase::PhyTxBegin, this, dev2));
+  dev2->GetPhy ()->TraceConnectWithoutContext (
+      "PhyTxEnd", MakeBoundCallback (&LrWpanCcaTestCase::PhyTxEnd, this, dev2));
+  dev1->GetPhy ()->TraceConnectWithoutContext (
+      "PhyRxBegin", MakeBoundCallback (&LrWpanCcaTestCase::PhyRxBegin, this, dev1));
+  dev1->GetPhy ()->TraceConnectWithoutContext (
+      "PhyRxEnd", MakeBoundCallback (&LrWpanCcaTestCase::PhyRxEnd, this, dev1));
+  dev1->GetPhy ()->TraceConnectWithoutContext (
+      "PhyRxDrop", MakeBoundCallback (&LrWpanCcaTestCase::PhyRxDrop, this, dev1));
 
   m_status = IEEE_802_15_4_PHY_UNSPECIFIED;
 
@@ -304,9 +353,9 @@ public:
 };
 
 LrWpanCcaTestSuite::LrWpanCcaTestSuite ()
-  : TestSuite ("lr-wpan-clear-channel-assessment", UNIT)
+    : TestSuite ("lr-wpan-clear-channel-assessment", UNIT)
 {
   AddTestCase (new LrWpanCcaTestCase, TestCase::QUICK);
 }
 
-static LrWpanCcaTestSuite g_lrWpanCcaTestSuite; //!< Static variable for test initialization
+static LrWpanCcaTestSuite g_lrWpanCcaTestSuite;  //!< Static variable for test initialization

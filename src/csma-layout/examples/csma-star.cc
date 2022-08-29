@@ -15,13 +15,13 @@
  *
  */
 
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/csma-star-helper.h"
-#include "ns3/applications-module.h"
 #include "ns3/internet-module.h"
 #include "ns3/ipv6-address-generator.h"
+#include "ns3/network-module.h"
 
 // Network topology (default)
 //
@@ -46,9 +46,8 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("CsmaStar");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   //
   // Set up some default values for the simulation.
   //
@@ -215,11 +214,13 @@ main (int argc, char *argv[])
       AddressValue remoteAddress;
       if (useIpv6 == 0)
         {
-          remoteAddress = AddressValue (InetSocketAddress (star.GetHubIpv4Address (i / nFill), port));
+          remoteAddress
+              = AddressValue (InetSocketAddress (star.GetHubIpv4Address (i / nFill), port));
         }
       else
         {
-          remoteAddress = AddressValue (Inet6SocketAddress (star.GetHubIpv6Address (i / nFill), port));
+          remoteAddress
+              = AddressValue (Inet6SocketAddress (star.GetHubIpv6Address (i / nFill), port));
         }
       onOffHelper.SetAttribute ("Remote", remoteAddress);
       fillApps.Add (onOffHelper.Install (fillNodes.Get (i)));

@@ -32,16 +32,16 @@
 //      n0 = 00:00:00;00:00:01, n1 = 00:00:00:00:00:03, n3 = 00:00:00:00:00:07
 //	and port number corresponds to node number, so port 0 is connected to n0, for example.
 
-#include <iostream>
-#include <fstream>
-
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/applications-module.h"
-#include "ns3/openflow-module.h"
 #include "ns3/log.h"
+#include "ns3/network-module.h"
+#include "ns3/openflow-module.h"
+
+#include <fstream>
+#include <iostream>
 
 using namespace ns3;
 
@@ -68,20 +68,22 @@ SetDrop (std::string value)
 bool
 SetTimeout (std::string value)
 {
-  try {
+  try
+    {
       timeout = ns3::Seconds (atof (value.c_str ()));
       return true;
     }
-  catch (...) {
+  catch (...)
+    {
       return false;
     }
   return false;
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-  #ifdef NS3_OPENFLOW
+#ifdef NS3_OPENFLOW
   //
   // Allow the user to override any of the defaults and the above Bind() at
   // run-time, via command-line arguments
@@ -90,9 +92,14 @@ main (int argc, char *argv[])
   cmd.AddValue ("v", "Verbose (turns on logging).", MakeCallback (&SetVerbose));
   cmd.AddValue ("verbose", "Verbose (turns on logging).", MakeCallback (&SetVerbose));
   cmd.AddValue ("d", "Use Drop Controller (Learning if not specified).", MakeCallback (&SetDrop));
-  cmd.AddValue ("drop", "Use Drop Controller (Learning if not specified).", MakeCallback (&SetDrop));
-  cmd.AddValue ("t", "Learning Controller Timeout (has no effect if drop controller is specified).", MakeCallback ( &SetTimeout));
-  cmd.AddValue ("timeout", "Learning Controller Timeout (has no effect if drop controller is specified).", MakeCallback ( &SetTimeout));
+  cmd.AddValue (
+      "drop", "Use Drop Controller (Learning if not specified).", MakeCallback (&SetDrop));
+  cmd.AddValue ("t",
+                "Learning Controller Timeout (has no effect if drop controller is specified).",
+                MakeCallback (&SetTimeout));
+  cmd.AddValue ("timeout",
+                "Learning Controller Timeout (has no effect if drop controller is specified).",
+                MakeCallback (&SetTimeout));
 
   cmd.Parse (argc, argv);
 
@@ -159,7 +166,7 @@ main (int argc, char *argv[])
 
   // Create an OnOff application to send UDP datagrams from n0 to n1.
   NS_LOG_INFO ("Create Applications.");
-  uint16_t port = 9;   // Discard port (RFC 863)
+  uint16_t port = 9;  // Discard port (RFC 863)
 
   OnOffHelper onoff ("ns3::UdpSocketFactory",
                      Address (InetSocketAddress (Ipv4Address ("10.1.1.2"), port)));
@@ -179,8 +186,7 @@ main (int argc, char *argv[])
   //
   // Create a similar flow from n3 to n0, starting at time 1.1 seconds
   //
-  onoff.SetAttribute ("Remote",
-                      AddressValue (InetSocketAddress (Ipv4Address ("10.1.1.1"), port)));
+  onoff.SetAttribute ("Remote", AddressValue (InetSocketAddress (Ipv4Address ("10.1.1.1"), port)));
   app = onoff.Install (terminals.Get (3));
   app.Start (Seconds (1.1));
   app.Stop (Seconds (10.0));
@@ -213,7 +219,7 @@ main (int argc, char *argv[])
   Simulator::Run ();
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
-  #else
+#else
   NS_LOG_INFO ("NS-3 OpenFlow is not enabled. Cannot run simulation.");
-  #endif // NS3_OPENFLOW
+#endif  // NS3_OPENFLOW
 }

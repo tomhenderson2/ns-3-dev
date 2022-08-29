@@ -22,11 +22,12 @@
 #include "ns3/assert.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
-#include "ns3/simulator.h"
-#include "ns3/pcap-file-wrapper.h"
 #include "ns3/output-stream-wrapper.h"
+#include "ns3/pcap-file-wrapper.h"
+#include "ns3/simulator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Manage pcap files for device models
@@ -81,7 +82,8 @@ public:
    * @param useObjectNames use node and device names instead of indexes
    * @returns file name
    */
-  std::string GetFilenameFromDevice (std::string prefix, Ptr<NetDevice> device, bool useObjectNames = true);
+  std::string
+  GetFilenameFromDevice (std::string prefix, Ptr<NetDevice> device, bool useObjectNames = true);
 
   /**
    * @brief Let the pcap helper figure out a reasonable filename to use for the
@@ -93,8 +95,10 @@ public:
    * @param useObjectNames use node and device names instead of indexes
    * @returns file name
    */
-  std::string GetFilenameFromInterfacePair (std::string prefix, Ptr<Object> object,
-                                            uint32_t interface, bool useObjectNames = true);
+  std::string GetFilenameFromInterfacePair (std::string prefix,
+                                            Ptr<Object> object,
+                                            uint32_t interface,
+                                            bool useObjectNames = true);
 
   /**
    * @brief Create and initialize a pcap file.
@@ -150,9 +154,10 @@ template <typename T>
 void
 PcapHelper::HookDefaultSink (Ptr<T> object, std::string tracename, Ptr<PcapFileWrapper> file)
 {
-  bool result =
-    object->TraceConnectWithoutContext (tracename.c_str (), MakeBoundCallback (&DefaultSink, file));
-  NS_ASSERT_MSG (result == true, "PcapHelper::HookDefaultSink():  Unable to hook \"" << tracename << "\"");
+  bool result = object->TraceConnectWithoutContext (tracename.c_str (),
+                                                    MakeBoundCallback (&DefaultSink, file));
+  NS_ASSERT_MSG (result == true,
+                 "PcapHelper::HookDefaultSink():  Unable to hook \"" << tracename << "\"");
 }
 
 /**
@@ -184,7 +189,8 @@ public:
    * @param useObjectNames use node and device names instead of indexes
    * @returns file name
    */
-  std::string GetFilenameFromDevice (std::string prefix, Ptr<NetDevice> device, bool useObjectNames = true);
+  std::string
+  GetFilenameFromDevice (std::string prefix, Ptr<NetDevice> device, bool useObjectNames = true);
 
   /**
    * @brief Let the ascii trace helper figure out a reasonable filename to use
@@ -196,8 +202,10 @@ public:
    * @param useObjectNames use node and device names instead of indexes
    * @returns file name
    */
-  std::string GetFilenameFromInterfacePair (std::string prefix, Ptr<Object> object,
-                                            uint32_t interface, bool useObjectNames = true);
+  std::string GetFilenameFromInterfacePair (std::string prefix,
+                                            Ptr<Object> object,
+                                            uint32_t interface,
+                                            bool useObjectNames = true);
 
   /**
    * @brief Create and initialize an output stream object we'll use to write the
@@ -235,7 +243,9 @@ public:
    * @param stream output stream wrapper
    */
   template <typename T>
-  void HookDefaultEnqueueSinkWithoutContext (Ptr<T> object, std::string traceName, Ptr<OutputStreamWrapper> stream);
+  void HookDefaultEnqueueSinkWithoutContext (Ptr<T> object,
+                                             std::string traceName,
+                                             Ptr<OutputStreamWrapper> stream);
 
   /**
    * @brief Hook a trace source to the default enqueue operation trace sink that
@@ -248,7 +258,9 @@ public:
    */
   template <typename T>
   void HookDefaultEnqueueSinkWithContext (Ptr<T> object,
-                                          std::string context, std::string traceName, Ptr<OutputStreamWrapper> stream);
+                                          std::string context,
+                                          std::string traceName,
+                                          Ptr<OutputStreamWrapper> stream);
 
   /**
    * @brief Hook a trace source to the default drop operation trace sink that
@@ -259,7 +271,9 @@ public:
    * @param stream output stream wrapper
    */
   template <typename T>
-  void HookDefaultDropSinkWithoutContext (Ptr<T> object, std::string traceName, Ptr<OutputStreamWrapper> stream);
+  void HookDefaultDropSinkWithoutContext (Ptr<T> object,
+                                          std::string traceName,
+                                          Ptr<OutputStreamWrapper> stream);
 
   /**
    * @brief Hook a trace source to the default drop operation trace sink that
@@ -272,7 +286,9 @@ public:
    */
   template <typename T>
   void HookDefaultDropSinkWithContext (Ptr<T> object,
-                                       std::string context, std::string traceName, Ptr<OutputStreamWrapper> stream);
+                                       std::string context,
+                                       std::string traceName,
+                                       Ptr<OutputStreamWrapper> stream);
 
   /**
    * @brief Hook a trace source to the default dequeue operation trace sink
@@ -283,7 +299,9 @@ public:
    * @param stream output stream wrapper
    */
   template <typename T>
-  void HookDefaultDequeueSinkWithoutContext (Ptr<T> object, std::string traceName, Ptr<OutputStreamWrapper> stream);
+  void HookDefaultDequeueSinkWithoutContext (Ptr<T> object,
+                                             std::string traceName,
+                                             Ptr<OutputStreamWrapper> stream);
 
   /**
    * @brief Hook a trace source to the default dequeue operation trace sink
@@ -296,7 +314,9 @@ public:
    */
   template <typename T>
   void HookDefaultDequeueSinkWithContext (Ptr<T> object,
-                                          std::string context, std::string traceName, Ptr<OutputStreamWrapper> stream);
+                                          std::string context,
+                                          std::string traceName,
+                                          Ptr<OutputStreamWrapper> stream);
 
   /**
    * @brief Hook a trace source to the default receive operation trace sink
@@ -307,7 +327,9 @@ public:
    * @param stream output stream wrapper
    */
   template <typename T>
-  void HookDefaultReceiveSinkWithoutContext (Ptr<T> object, std::string traceName, Ptr<OutputStreamWrapper> stream);
+  void HookDefaultReceiveSinkWithoutContext (Ptr<T> object,
+                                             std::string traceName,
+                                             Ptr<OutputStreamWrapper> stream);
 
   /**
    * @brief Hook a trace source to the default receive operation trace sink
@@ -320,7 +342,9 @@ public:
    */
   template <typename T>
   void HookDefaultReceiveSinkWithContext (Ptr<T> object,
-                                          std::string context, std::string traceName, Ptr<OutputStreamWrapper> stream);
+                                          std::string context,
+                                          std::string traceName,
+                                          Ptr<OutputStreamWrapper> stream);
 
   /**
    * @brief Basic Enqueue default trace sink.
@@ -353,7 +377,9 @@ public:
    * @param context the context
    * @param p the packet
    */
-  static void DefaultEnqueueSinkWithContext (Ptr<OutputStreamWrapper> file, std::string context, Ptr<const Packet> p);
+  static void DefaultEnqueueSinkWithContext (Ptr<OutputStreamWrapper> file,
+                                             std::string context,
+                                             Ptr<const Packet> p);
 
   /**
    * @brief Basic Drop default trace sink.
@@ -388,7 +414,9 @@ public:
    * @param context the context
    * @param p the packet
    */
-  static void DefaultDropSinkWithContext (Ptr<OutputStreamWrapper> file, std::string context, Ptr<const Packet> p);
+  static void DefaultDropSinkWithContext (Ptr<OutputStreamWrapper> file,
+                                          std::string context,
+                                          Ptr<const Packet> p);
 
   /**
    * @brief Basic Dequeue default trace sink.
@@ -425,7 +453,9 @@ public:
    * @param context the context
    * @param p the packet
    */
-  static void DefaultDequeueSinkWithContext (Ptr<OutputStreamWrapper> file, std::string context, Ptr<const Packet> p);
+  static void DefaultDequeueSinkWithContext (Ptr<OutputStreamWrapper> file,
+                                             std::string context,
+                                             Ptr<const Packet> p);
 
   /**
    * @brief Basic Receive default trace sink.
@@ -458,103 +488,117 @@ public:
    * @param context the context
    * @param p the packet
    */
-  static void DefaultReceiveSinkWithContext (Ptr<OutputStreamWrapper> file, std::string context, Ptr<const Packet> p);
+  static void DefaultReceiveSinkWithContext (Ptr<OutputStreamWrapper> file,
+                                             std::string context,
+                                             Ptr<const Packet> p);
 };
 
 template <typename T>
 void
-AsciiTraceHelper::HookDefaultEnqueueSinkWithoutContext (Ptr<T> object, std::string tracename, Ptr<OutputStreamWrapper> file)
+AsciiTraceHelper::HookDefaultEnqueueSinkWithoutContext (Ptr<T> object,
+                                                        std::string tracename,
+                                                        Ptr<OutputStreamWrapper> file)
 {
-  bool result =
-    object->TraceConnectWithoutContext (tracename, MakeBoundCallback (&DefaultEnqueueSinkWithoutContext, file));
-  NS_ASSERT_MSG (result == true, "AsciiTraceHelper::HookDefaultEnqueueSinkWithoutContext():  Unable to hook \""
-                 << tracename << "\"");
+  bool result = object->TraceConnectWithoutContext (
+      tracename, MakeBoundCallback (&DefaultEnqueueSinkWithoutContext, file));
+  NS_ASSERT_MSG (result == true,
+                 "AsciiTraceHelper::HookDefaultEnqueueSinkWithoutContext():  Unable to hook \""
+                     << tracename << "\"");
 }
 
 template <typename T>
 void
-AsciiTraceHelper::HookDefaultEnqueueSinkWithContext (
-  Ptr<T> object,
-  std::string context,
-  std::string tracename,
-  Ptr<OutputStreamWrapper> stream)
+AsciiTraceHelper::HookDefaultEnqueueSinkWithContext (Ptr<T> object,
+                                                     std::string context,
+                                                     std::string tracename,
+                                                     Ptr<OutputStreamWrapper> stream)
 {
-  bool result =
-    object->TraceConnect (tracename, context, MakeBoundCallback (&DefaultEnqueueSinkWithContext, stream));
-  NS_ASSERT_MSG (result == true, "AsciiTraceHelper::HookDefaultEnqueueSinkWithContext():  Unable to hook \""
-                 << tracename << "\"");
+  bool result = object->TraceConnect (
+      tracename, context, MakeBoundCallback (&DefaultEnqueueSinkWithContext, stream));
+  NS_ASSERT_MSG (result == true,
+                 "AsciiTraceHelper::HookDefaultEnqueueSinkWithContext():  Unable to hook \""
+                     << tracename << "\"");
 }
 
 template <typename T>
 void
-AsciiTraceHelper::HookDefaultDropSinkWithoutContext (Ptr<T> object, std::string tracename, Ptr<OutputStreamWrapper> file)
+AsciiTraceHelper::HookDefaultDropSinkWithoutContext (Ptr<T> object,
+                                                     std::string tracename,
+                                                     Ptr<OutputStreamWrapper> file)
 {
-  bool result =
-    object->TraceConnectWithoutContext (tracename, MakeBoundCallback (&DefaultDropSinkWithoutContext, file));
-  NS_ASSERT_MSG (result == true, "AsciiTraceHelper::HookDefaultDropSinkWithoutContext():  Unable to hook \""
-                 << tracename << "\"");
+  bool result = object->TraceConnectWithoutContext (
+      tracename, MakeBoundCallback (&DefaultDropSinkWithoutContext, file));
+  NS_ASSERT_MSG (result == true,
+                 "AsciiTraceHelper::HookDefaultDropSinkWithoutContext():  Unable to hook \""
+                     << tracename << "\"");
 }
 
 template <typename T>
 void
-AsciiTraceHelper::HookDefaultDropSinkWithContext (
-  Ptr<T> object,
-  std::string context,
-  std::string tracename,
-  Ptr<OutputStreamWrapper> stream)
+AsciiTraceHelper::HookDefaultDropSinkWithContext (Ptr<T> object,
+                                                  std::string context,
+                                                  std::string tracename,
+                                                  Ptr<OutputStreamWrapper> stream)
 {
-  bool result =
-    object->TraceConnect (tracename, context, MakeBoundCallback (&DefaultDropSinkWithContext, stream));
-  NS_ASSERT_MSG (result == true, "AsciiTraceHelper::HookDefaultDropSinkWithContext():  Unable to hook \""
-                 << tracename << "\"");
+  bool result = object->TraceConnect (
+      tracename, context, MakeBoundCallback (&DefaultDropSinkWithContext, stream));
+  NS_ASSERT_MSG (result == true,
+                 "AsciiTraceHelper::HookDefaultDropSinkWithContext():  Unable to hook \""
+                     << tracename << "\"");
 }
 
 template <typename T>
 void
-AsciiTraceHelper::HookDefaultDequeueSinkWithoutContext (Ptr<T> object, std::string tracename, Ptr<OutputStreamWrapper> file)
+AsciiTraceHelper::HookDefaultDequeueSinkWithoutContext (Ptr<T> object,
+                                                        std::string tracename,
+                                                        Ptr<OutputStreamWrapper> file)
 {
-  bool result =
-    object->TraceConnectWithoutContext (tracename, MakeBoundCallback (&DefaultDequeueSinkWithoutContext, file));
-  NS_ASSERT_MSG (result == true, "AsciiTraceHelper::HookDefaultDequeueSinkWithoutContext():  Unable to hook \""
-                 << tracename << "\"");
+  bool result = object->TraceConnectWithoutContext (
+      tracename, MakeBoundCallback (&DefaultDequeueSinkWithoutContext, file));
+  NS_ASSERT_MSG (result == true,
+                 "AsciiTraceHelper::HookDefaultDequeueSinkWithoutContext():  Unable to hook \""
+                     << tracename << "\"");
 }
 
 template <typename T>
 void
-AsciiTraceHelper::HookDefaultDequeueSinkWithContext (
-  Ptr<T> object,
-  std::string context,
-  std::string tracename,
-  Ptr<OutputStreamWrapper> stream)
+AsciiTraceHelper::HookDefaultDequeueSinkWithContext (Ptr<T> object,
+                                                     std::string context,
+                                                     std::string tracename,
+                                                     Ptr<OutputStreamWrapper> stream)
 {
-  bool result =
-    object->TraceConnect (tracename, context, MakeBoundCallback (&DefaultDequeueSinkWithContext, stream));
-  NS_ASSERT_MSG (result == true, "AsciiTraceHelper::HookDefaultDequeueSinkWithContext():  Unable to hook \""
-                 << tracename << "\"");
+  bool result = object->TraceConnect (
+      tracename, context, MakeBoundCallback (&DefaultDequeueSinkWithContext, stream));
+  NS_ASSERT_MSG (result == true,
+                 "AsciiTraceHelper::HookDefaultDequeueSinkWithContext():  Unable to hook \""
+                     << tracename << "\"");
 }
 
 template <typename T>
 void
-AsciiTraceHelper::HookDefaultReceiveSinkWithoutContext (Ptr<T> object, std::string tracename, Ptr<OutputStreamWrapper> file)
+AsciiTraceHelper::HookDefaultReceiveSinkWithoutContext (Ptr<T> object,
+                                                        std::string tracename,
+                                                        Ptr<OutputStreamWrapper> file)
 {
-  bool result =
-    object->TraceConnectWithoutContext (tracename, MakeBoundCallback (&DefaultReceiveSinkWithoutContext, file));
-  NS_ASSERT_MSG (result == true, "AsciiTraceHelper::HookDefaultReceiveSinkWithoutContext():  Unable to hook \""
-                 << tracename << "\"");
+  bool result = object->TraceConnectWithoutContext (
+      tracename, MakeBoundCallback (&DefaultReceiveSinkWithoutContext, file));
+  NS_ASSERT_MSG (result == true,
+                 "AsciiTraceHelper::HookDefaultReceiveSinkWithoutContext():  Unable to hook \""
+                     << tracename << "\"");
 }
 
 template <typename T>
 void
-AsciiTraceHelper::HookDefaultReceiveSinkWithContext (
-  Ptr<T> object,
-  std::string context,
-  std::string tracename,
-  Ptr<OutputStreamWrapper> stream)
+AsciiTraceHelper::HookDefaultReceiveSinkWithContext (Ptr<T> object,
+                                                     std::string context,
+                                                     std::string tracename,
+                                                     Ptr<OutputStreamWrapper> stream)
 {
-  bool result =
-    object->TraceConnect (tracename, context, MakeBoundCallback (&DefaultReceiveSinkWithContext, stream));
-  NS_ASSERT_MSG (result == true, "AsciiTraceHelper::HookDefaultReceiveSinkWithContext():  Unable to hook \""
-                 << tracename << "\"");
+  bool result = object->TraceConnect (
+      tracename, context, MakeBoundCallback (&DefaultReceiveSinkWithContext, stream));
+  NS_ASSERT_MSG (result == true,
+                 "AsciiTraceHelper::HookDefaultReceiveSinkWithContext():  Unable to hook \""
+                     << tracename << "\"");
 }
 
 /**
@@ -568,13 +612,15 @@ public:
    * @brief Construct a PcapHelperForDevice
    */
   PcapHelperForDevice ()
-  {}
+  {
+  }
 
   /**
    * @brief Destroy a PcapHelperForDevice
    */
   virtual ~PcapHelperForDevice ()
-  {}
+  {
+  }
 
   /**
    * @brief Enable pcap output the indicated net device.
@@ -584,7 +630,11 @@ public:
    * @param promiscuous If true capture all possible packets available at the device.
    * @param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename) = 0;
+  virtual void EnablePcapInternal (std::string prefix,
+                                   Ptr<NetDevice> nd,
+                                   bool promiscuous,
+                                   bool explicitFilename)
+      = 0;
 
   /**
    * @brief Enable pcap output the indicated net device.
@@ -594,7 +644,10 @@ public:
    * @param promiscuous If true capture all possible packets available at the device.
    * @param explicitFilename Treat the prefix as an explicit filename if true
    */
-  void EnablePcap (std::string prefix, Ptr<NetDevice> nd, bool promiscuous = false, bool explicitFilename = false);
+  void EnablePcap (std::string prefix,
+                   Ptr<NetDevice> nd,
+                   bool promiscuous = false,
+                   bool explicitFilename = false);
 
   /**
    * @brief Enable pcap output the indicated net device using a device previously
@@ -605,7 +658,10 @@ public:
    * @param promiscuous If true capture all possible packets available at the device.
    * @param explicitFilename Treat the prefix as an explicit filename if true
    */
-  void EnablePcap (std::string prefix, std::string ndName, bool promiscuous = false, bool explicitFilename = false);
+  void EnablePcap (std::string prefix,
+                   std::string ndName,
+                   bool promiscuous = false,
+                   bool explicitFilename = false);
 
   /**
    * @brief Enable pcap output on each device in the container which is of the
@@ -636,7 +692,8 @@ public:
    * @param deviceid the device id
    * @param promiscuous If true capture all possible packets available at the device.
    */
-  void EnablePcap (std::string prefix, uint32_t nodeid, uint32_t deviceid, bool promiscuous = false);
+  void
+  EnablePcap (std::string prefix, uint32_t nodeid, uint32_t deviceid, bool promiscuous = false);
 
   /**
    * @brief Enable pcap output on each device (which is of the appropriate type)
@@ -659,13 +716,15 @@ public:
    * @brief Construct an AsciiTraceHelperForDevice.
    */
   AsciiTraceHelperForDevice ()
-  {}
+  {
+  }
 
   /**
    * @brief Destroy an AsciiTraceHelperForDevice.
    */
   virtual ~AsciiTraceHelperForDevice ()
-  {}
+  {
+  }
 
   /**
    * @brief Enable ascii trace output on the indicated net device.
@@ -693,7 +752,8 @@ public:
   virtual void EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
                                     std::string prefix,
                                     Ptr<NetDevice> nd,
-                                    bool explicitFilename) = 0;
+                                    bool explicitFilename)
+      = 0;
 
   /**
    * @brief Enable ascii trace output on the indicated net device.
@@ -867,7 +927,10 @@ private:
    * @param ndName The name of the net device in which you want to enable tracing.
    * @param explicitFilename Treat the prefix as an explicit filename if true
    */
-  void EnableAsciiImpl (Ptr<OutputStreamWrapper> stream, std::string prefix, std::string ndName, bool explicitFilename);
+  void EnableAsciiImpl (Ptr<OutputStreamWrapper> stream,
+                        std::string prefix,
+                        std::string ndName,
+                        bool explicitFilename);
 
   /**
    * @brief Enable ascii trace output the indicated net device (implementation).
@@ -878,9 +941,12 @@ private:
    * @param nd Net device for which you want to enable tracing
    * @param explicitFilename Treat the prefix as an explicit filename if true
    */
-  void EnableAsciiImpl (Ptr<OutputStreamWrapper> stream, std::string prefix, Ptr<NetDevice> nd, bool explicitFilename);
+  void EnableAsciiImpl (Ptr<OutputStreamWrapper> stream,
+                        std::string prefix,
+                        Ptr<NetDevice> nd,
+                        bool explicitFilename);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TRACE_HELPER_H */

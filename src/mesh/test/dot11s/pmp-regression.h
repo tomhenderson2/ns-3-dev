@@ -20,11 +20,12 @@
 
 #ifndef PMP_REGRESSION_H
 #define PMP_REGRESSION_H
-#include "ns3/test.h"
 #include "ns3/node-container.h"
 #include "ns3/nstime.h"
+#include "ns3/test.h"
 
 using namespace ns3;
+
 /**
  * \ingroup dot11s-test
  * \ingroup tests
@@ -51,7 +52,7 @@ public:
 
 private:
   /// \internal It is important to have pointers here
-  NodeContainer * m_nodes;
+  NodeContainer* m_nodes;
   /// Simulation time
   Time m_time;
 
@@ -64,4 +65,3 @@ private:
   void DoRun ();
 };
 #endif /* PMP_REGRESSION_H */
-

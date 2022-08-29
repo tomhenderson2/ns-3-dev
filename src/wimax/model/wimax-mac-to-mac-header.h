@@ -21,10 +21,12 @@
 #ifndef WIMAX_MAC_TO_MAC_HEADER_H
 #define WIMAX_MAC_TO_MAC_HEADER_H
 
-#include <stdint.h>
 #include "ns3/header.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
@@ -58,11 +60,10 @@ public:
    * \returns the size of length field
    */
   uint8_t GetSizeOfLen (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
-  uint32_t m_len; ///< length
+  uint32_t m_len;  ///< length
 };
-}
+}  // namespace ns3
 #endif
-

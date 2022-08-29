@@ -20,13 +20,15 @@
 #ifndef PACKET_SOCKET_ADDRESS_H
 #define PACKET_SOCKET_ADDRESS_H
 
-#include "ns3/ptr.h"
-#include "ns3/address.h"
 #include "mac48-address.h"
 #include "mac64-address.h"
-#include "ns3/net-device.h"
 
-namespace ns3 {
+#include "ns3/address.h"
+#include "ns3/net-device.h"
+#include "ns3/ptr.h"
+
+namespace ns3
+{
 
 class NetDevice;
 
@@ -100,16 +102,15 @@ public:
    * Convert a polymorphic address to an Mac48Address instance.
    * The conversion performs a type check.
    */
-  static PacketSocketAddress ConvertFrom (const Address &address);
+  static PacketSocketAddress ConvertFrom (const Address& address);
 
   /**
    * \param address address to test
    * \returns true if the address matches, false otherwise.
    */
-  static bool IsMatchingType (const Address &address);
+  static bool IsMatchingType (const Address& address);
 
 private:
-
   /**
    * \brief Return the Type of address.
    * \return type of address
@@ -122,13 +123,12 @@ private:
    */
   Address ConvertTo (void) const;
 
-  uint16_t m_protocol;    //!< Protocol
+  uint16_t m_protocol;  //!< Protocol
   bool m_isSingleDevice;  //!< True if directed to a specific outgoing NetDevice
-  uint32_t m_device;      //!< Outgoing NetDevice index
-  Address m_address;      //!< Destination address
+  uint32_t m_device;  //!< Outgoing NetDevice index
+  Address m_address;  //!< Destination address
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PACKET_SOCKET_ADDRESS_H */

@@ -35,15 +35,15 @@
 
 #include <chrono>
 #include <iomanip>
-#include <thread>
 #include <string>
-
+#include <thread>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("SampleShowProgress");
 
-namespace {
+namespace
+{
 
 /**
  * Execute a function periodically,
@@ -54,7 +54,6 @@ namespace {
 class Hold : public SimpleRefCount<Hold>
 {
 public:
-
   /**
    * Create a Hold with mean inter-event time \pname{wait},
    * changing workload every \pname{interval}.
@@ -77,11 +76,13 @@ public:
    * \param rng The random variable generator to use for the inter-event time.
    */
   Hold (Ptr<RandomVariableStream> rng)
-    : m_rng (rng)
-  {}
+      : m_rng (rng)
+  {
+  }
 
   /** The Hold event. */
-  void Event (void)
+  void
+  Event (void)
   {
     double delta = m_rng->GetValue ();
     Time delay = Seconds (delta);
@@ -108,9 +109,8 @@ private:
 
 }  // unnamed namespace
 
-
 int
-main (int argc, char ** argv)
+main (int argc, char** argv)
 {
   Time stop = Seconds (100);
   Time interval = Seconds (10);
@@ -129,9 +129,8 @@ main (int argc, char ** argv)
             << "\n"
             << "verbose progress message:  " << (verbose ? "on\n" : "off\n")
             << "target reporting interval: " << interval.As (Time::S) << "\n"
-            << "average event sleep time:  " << wait.As (Time::MS)    << "\n"
-            << "total simulation run time: " << stop.As (Time::S)
-            << std::endl;
+            << "average event sleep time:  " << wait.As (Time::MS) << "\n"
+            << "total simulation run time: " << stop.As (Time::S) << std::endl;
 
   Ptr<Hold> h = Create<Hold> (wait, interval);
   h->Event ();

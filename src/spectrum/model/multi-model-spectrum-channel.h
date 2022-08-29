@@ -18,20 +18,20 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef MULTI_MODEL_SPECTRUM_CHANNEL_H
 #define MULTI_MODEL_SPECTRUM_CHANNEL_H
 
-#include <ns3/spectrum-value.h>
-#include <ns3/spectrum-converter.h>
-#include <ns3/spectrum-channel.h>
-#include <ns3/spectrum-propagation-loss-model.h>
 #include <ns3/propagation-delay-model.h>
+#include <ns3/spectrum-channel.h>
+#include <ns3/spectrum-converter.h>
+#include <ns3/spectrum-propagation-loss-model.h>
+#include <ns3/spectrum-value.h>
+
 #include <map>
 #include <set>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \ingroup spectrum
@@ -53,17 +53,15 @@ public:
    */
   TxSpectrumModelInfo (Ptr<const SpectrumModel> txSpectrumModel);
 
-  Ptr<const SpectrumModel> m_txSpectrumModel;     //!< Tx Spectrum model.
+  Ptr<const SpectrumModel> m_txSpectrumModel;  //!< Tx Spectrum model.
   SpectrumConverterMap_t m_spectrumConverterMap;  //!< Spectrum converter.
 };
-
 
 /**
  * \ingroup spectrum
  * Container: SpectrumModelUid_t, TxSpectrumModelInfo
  */
 typedef std::map<SpectrumModelUid_t, TxSpectrumModelInfo> TxSpectrumModelInfoMap_t;
-
 
 /**
  * \ingroup spectrum
@@ -80,7 +78,7 @@ public:
   RxSpectrumModelInfo (Ptr<const SpectrumModel> rxSpectrumModel);
 
   Ptr<const SpectrumModel> m_rxSpectrumModel;  //!< Rx Spectrum model.
-  std::vector<Ptr<SpectrumPhy> > m_rxPhys;     //!< Container of the Rx Spectrum phy objects.
+  std::vector<Ptr<SpectrumPhy>> m_rxPhys;  //!< Container of the Rx Spectrum phy objects.
 };
 
 /**
@@ -88,7 +86,6 @@ public:
  * Container: SpectrumModelUid_t, RxSpectrumModelInfo
  */
 typedef std::map<SpectrumModelUid_t, RxSpectrumModelInfo> RxSpectrumModelInfoMap_t;
-
 
 /**
  * \ingroup spectrum
@@ -105,7 +102,6 @@ typedef std::map<SpectrumModelUid_t, RxSpectrumModelInfo> RxSpectrumModelInfoMap
  */
 class MultiModelSpectrumChannel : public SpectrumChannel
 {
-
 public:
   MultiModelSpectrumChannel ();
 
@@ -119,7 +115,6 @@ public:
   virtual void RemoveRx (Ptr<SpectrumPhy> phy);
   virtual void AddRx (Ptr<SpectrumPhy> phy);
   virtual void StartTx (Ptr<SpectrumSignalParameters> params);
-
 
   // inherited from Channel
   virtual std::size_t GetNDevices (void) const;
@@ -139,7 +134,8 @@ private:
    *
    * \return An iterator pointing to the corresponding entry in m_txSpectrumModelInfoMap
    */
-  TxSpectrumModelInfoMap_t::const_iterator FindAndEventuallyAddTxSpectrumModel (Ptr<const SpectrumModel> txSpectrumModel);
+  TxSpectrumModelInfoMap_t::const_iterator
+  FindAndEventuallyAddTxSpectrumModel (Ptr<const SpectrumModel> txSpectrumModel);
 
   /**
    * Used internally to reschedule transmission after the propagation delay.
@@ -157,7 +153,6 @@ private:
    */
   TxSpectrumModelInfoMap_t m_txSpectrumModelInfoMap;
 
-
   /**
    * Data structure holding, for each RX spectrum model, all the
    * corresponding SpectrumPhy instances.
@@ -168,13 +163,8 @@ private:
    * Number of devices connected to the channel.
    */
   std::size_t m_numDevices;
-
 };
 
-
-
-}
-
-
+}  // namespace ns3
 
 #endif /* MULTI_MODEL_SPECTRUM_CHANNEL_H */

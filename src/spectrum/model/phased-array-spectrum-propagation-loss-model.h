@@ -20,13 +20,13 @@
 #ifndef PHASED_ARRAY_SPECTRUM_PROPAGATION_LOSS_MODEL_H
 #define PHASED_ARRAY_SPECTRUM_PROPAGATION_LOSS_MODEL_H
 
-
-#include <ns3/object.h>
 #include <ns3/mobility-model.h>
-#include <ns3/spectrum-value.h>
+#include <ns3/object.h>
 #include <ns3/phased-array-model.h>
+#include <ns3/spectrum-value.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 struct SpectrumSignalParameters;
 
@@ -73,11 +73,12 @@ public:
    * @return set of values Vs frequency representing the received
    * power in the same units used for the txPower parameter.
    */
-  Ptr<SpectrumValue> CalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> txPsd,
-                                                 Ptr<const MobilityModel> a,
-                                                 Ptr<const MobilityModel> b,
-                                                 Ptr<const PhasedArrayModel> aPhasedArrayModel,
-                                                 Ptr<const PhasedArrayModel> bPhasedArrayModel) const;
+  Ptr<SpectrumValue>
+  CalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> txPsd,
+                              Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b,
+                              Ptr<const PhasedArrayModel> aPhasedArrayModel,
+                              Ptr<const PhasedArrayModel> bPhasedArrayModel) const;
 
 protected:
   virtual void DoDispose ();
@@ -94,20 +95,17 @@ private:
    * @return set of values Vs frequency representing the received
    * power in the same units used for the txPower parameter.
    */
-  virtual Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                           Ptr<const MobilityModel> a,
-                                                           Ptr<const MobilityModel> b,
-                                                           Ptr<const PhasedArrayModel> aPhasedArrayModel,
-                                                           Ptr<const PhasedArrayModel> bPhasedArrayModel) const = 0;
+  virtual Ptr<SpectrumValue>
+  DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
+                                Ptr<const MobilityModel> a,
+                                Ptr<const MobilityModel> b,
+                                Ptr<const PhasedArrayModel> aPhasedArrayModel,
+                                Ptr<const PhasedArrayModel> bPhasedArrayModel) const = 0;
 
-  Ptr<PhasedArraySpectrumPropagationLossModel> m_next; //!< PhasedArraySpectrumPropagationLossModel chained to this one.
+  Ptr<PhasedArraySpectrumPropagationLossModel>
+      m_next;  //!< PhasedArraySpectrumPropagationLossModel chained to this one.
 };
 
-
-
-
-
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PHASED_ARRAY_SPECTRUM_PROPAGATION_LOSS_MODEL_H */

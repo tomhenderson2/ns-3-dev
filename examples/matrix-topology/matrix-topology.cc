@@ -38,57 +38,57 @@
  */
 
 // ---------- Header Includes -------------------------------------------------
-#include <iostream>
+#include "ns3/applications-module.h"
+#include "ns3/assert.h"
+#include "ns3/core-module.h"
+#include "ns3/global-route-manager.h"
+#include "ns3/internet-module.h"
+#include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/mobility-module.h"
+#include "ns3/netanim-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <cstdlib>
 #include <fstream>
+#include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
-#include <cstdlib>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/applications-module.h"
-#include "ns3/global-route-manager.h"
-#include "ns3/mobility-module.h"
-#include "ns3/netanim-module.h"
-#include "ns3/assert.h"
-#include "ns3/ipv4-global-routing-helper.h"
 
 using namespace ns3;
 
 // ---------- Prototypes ------------------------------------------------------
 
-std::vector<std::vector<bool> > readNxNMatrix (std::string adj_mat_file_name);
-std::vector<std::vector<double> > readCordinatesFile (std::string node_coordinates_file_name);
-void printCoordinateArray (const char* description, std::vector<std::vector<double> > coord_array);
-void printMatrix (const char* description, std::vector<std::vector<bool> > array);
+std::vector<std::vector<bool>> readNxNMatrix (std::string adj_mat_file_name);
+std::vector<std::vector<double>> readCordinatesFile (std::string node_coordinates_file_name);
+void printCoordinateArray (const char* description, std::vector<std::vector<double>> coord_array);
+void printMatrix (const char* description, std::vector<std::vector<bool>> array);
 
 NS_LOG_COMPONENT_DEFINE ("GenericTopologyCreation");
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-
   // ---------- Simulation Variables ------------------------------------------
 
   // Change the variables and file names only in this block!
 
-  double SimTime        = 3.00;
-  double SinkStartTime  = 1.0001;
-  double SinkStopTime   = 2.90001;
-  double AppStartTime   = 2.0001;
-  double AppStopTime    = 2.80001;
+  double SimTime = 3.00;
+  double SinkStartTime = 1.0001;
+  double SinkStopTime = 2.90001;
+  double AppStartTime = 2.0001;
+  double AppStopTime = 2.80001;
 
   std::string AppPacketRate ("40Kbps");
-  Config::SetDefault  ("ns3::OnOffApplication::PacketSize",StringValue ("1000"));
-  Config::SetDefault ("ns3::OnOffApplication::DataRate",  StringValue (AppPacketRate));
+  Config::SetDefault ("ns3::OnOffApplication::PacketSize", StringValue ("1000"));
+  Config::SetDefault ("ns3::OnOffApplication::DataRate", StringValue (AppPacketRate));
   std::string LinkRate ("10Mbps");
   std::string LinkDelay ("2ms");
   //  DropTailQueue::MaxPackets affects the # of dropped packets, default value:100
   //  Config::SetDefault ("ns3::DropTailQueue::MaxPackets", UintegerValue (1000));
 
-  srand ( (unsigned)time ( NULL ) );   // generate different seed each time
+  srand ((unsigned)time (NULL));  // generate different seed each time
 
   std::string tr_name ("n-node-ppp.tr");
   std::string pcap_name ("n-node-ppp");
@@ -105,7 +105,7 @@ int main (int argc, char *argv[])
 
   // ---------- Read Adjacency Matrix ----------------------------------------
 
-  std::vector<std::vector<bool> > Adj_Matrix;
+  std::vector<std::vector<bool>> Adj_Matrix;
   Adj_Matrix = readNxNMatrix (adj_mat_file_name);
 
   // Optionally display 2-dimensional adjacency matrix (Adj_Matrix) array
@@ -115,7 +115,7 @@ int main (int argc, char *argv[])
 
   // ---------- Read Node Coordinates File -----------------------------------
 
-  std::vector<std::vector<double> > coord_array;
+  std::vector<std::vector<double>> coord_array;
   coord_array = readCordinatesFile (node_coordinates_file_name);
 
   // Optionally display node co-ordinates file
@@ -126,7 +126,9 @@ int main (int argc, char *argv[])
 
   if (matrixDimension != n_nodes)
     {
-      NS_FATAL_ERROR ("The number of lines in coordinate file is: " << n_nodes << " not equal to the number of nodes in adjacency matrix size " << matrixDimension);
+      NS_FATAL_ERROR ("The number of lines in coordinate file is: "
+                      << n_nodes << " not equal to the number of nodes in adjacency matrix size "
+                      << matrixDimension);
     }
 
   // ---------- End of Read Node Coordinates File ----------------------------
@@ -135,7 +137,7 @@ int main (int argc, char *argv[])
 
   NS_LOG_INFO ("Create Nodes.");
 
-  NodeContainer nodes;   // Declare nodes objects
+  NodeContainer nodes;  // Declare nodes objects
   nodes.Create (n_nodes);
 
   NS_LOG_INFO ("Create P2P Link Attributes.");
@@ -162,7 +164,6 @@ int main (int argc, char *argv[])
     {
       for (size_t j = 0; j < Adj_Matrix[i].size (); j++)
         {
-
           if (Adj_Matrix[i][j] == 1)
             {
               NodeContainer n_links = NodeContainer (nodes.Get (i), nodes.Get (j));
@@ -197,7 +198,7 @@ int main (int argc, char *argv[])
     {
       positionAlloc_n->Add (Vector (coord_array[m][0], coord_array[m][1], 0));
       Ptr<Node> n0 = nodes.Get (m);
-      Ptr<ConstantPositionMobilityModel> nLoc =  n0->GetObject<ConstantPositionMobilityModel> ();
+      Ptr<ConstantPositionMobilityModel> nLoc = n0->GetObject<ConstantPositionMobilityModel> ();
       if (!nLoc)
         {
           nLoc = CreateObject<ConstantPositionMobilityModel> ();
@@ -209,7 +210,6 @@ int main (int argc, char *argv[])
       // to the bottom left corner
       Vector nVec (coord_array[m][0], -coord_array[m][1], 0);
       nLoc->SetPosition (nVec);
-
     }
   mobility_n.SetPositionAllocator (positionAlloc_n);
   mobility_n.Install (nodes);
@@ -224,8 +224,10 @@ int main (int argc, char *argv[])
 
   for (int i = 0; i < n_nodes; i++)
     {
-      PacketSinkHelper sink ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), port));
-      ApplicationContainer apps_sink = sink.Install (nodes.Get (i));   // sink is installed on all nodes
+      PacketSinkHelper sink ("ns3::UdpSocketFactory",
+                             InetSocketAddress (Ipv4Address::GetAny (), port));
+      ApplicationContainer apps_sink
+          = sink.Install (nodes.Get (i));  // sink is installed on all nodes
       apps_sink.Start (Seconds (SinkStartTime));
       apps_sink.Stop (Seconds (SinkStopTime));
     }
@@ -238,7 +240,6 @@ int main (int argc, char *argv[])
         {
           if (i != j)
             {
-
               // We needed to generate a random number (rn) to be used to eliminate
               // the artificial congestion caused by sending the packets at the
               // same time. This rn is added to AppStartTime to have the sources
@@ -252,9 +253,12 @@ int main (int argc, char *argv[])
               Ptr<Ipv4> ipv4 = n->GetObject<Ipv4> ();
               Ipv4InterfaceAddress ipv4_int_addr = ipv4->GetAddress (1, 0);
               Ipv4Address ip_addr = ipv4_int_addr.GetLocal ();
-              OnOffHelper onoff ("ns3::UdpSocketFactory", InetSocketAddress (ip_addr, port)); // traffic flows from node[i] to node[j]
+              OnOffHelper onoff (
+                  "ns3::UdpSocketFactory",
+                  InetSocketAddress (ip_addr, port));  // traffic flows from node[i] to node[j]
               onoff.SetConstantRate (DataRate (AppPacketRate));
-              ApplicationContainer apps = onoff.Install (nodes.Get (i));  // traffic sources are installed on all nodes
+              ApplicationContainer apps
+                  = onoff.Install (nodes.Get (i));  // traffic sources are installed on all nodes
               apps.Start (Seconds (AppStartTime + rn));
               apps.Stop (Seconds (AppStopTime));
             }
@@ -288,12 +292,12 @@ int main (int argc, char *argv[])
   // ---------- End of Simulation Monitoring ---------------------------------
 
   return 0;
-
 }
 
 // ---------- Function Definitions -------------------------------------------
 
-std::vector<std::vector<bool> > readNxNMatrix (std::string adj_mat_file_name)
+std::vector<std::vector<bool>>
+readNxNMatrix (std::string adj_mat_file_name)
 {
   std::ifstream adj_mat_file;
   adj_mat_file.open (adj_mat_file_name.c_str (), std::ios::in);
@@ -301,7 +305,7 @@ std::vector<std::vector<bool> > readNxNMatrix (std::string adj_mat_file_name)
     {
       NS_FATAL_ERROR ("File " << adj_mat_file_name.c_str () << " not found");
     }
-  std::vector<std::vector<bool> > array;
+  std::vector<std::vector<bool>> array;
   int i = 0;
   int n_nodes = 0;
 
@@ -331,10 +335,13 @@ std::vector<std::vector<bool> > readNxNMatrix (std::string adj_mat_file_name)
           n_nodes = j;
         }
 
-      if (j != n_nodes )
+      if (j != n_nodes)
         {
-          NS_LOG_ERROR ("ERROR: Number of elements in line " << i << ": " << j << " not equal to number of elements in line 0: " << n_nodes);
-          NS_FATAL_ERROR ("ERROR: The number of rows is not equal to the number of columns! in the adjacency matrix");
+          NS_LOG_ERROR ("ERROR: Number of elements in line "
+                        << i << ": " << j
+                        << " not equal to number of elements in line 0: " << n_nodes);
+          NS_FATAL_ERROR ("ERROR: The number of rows is not equal to the number of columns! in the "
+                          "adjacency matrix");
         }
       else
         {
@@ -346,15 +353,16 @@ std::vector<std::vector<bool> > readNxNMatrix (std::string adj_mat_file_name)
   if (i != n_nodes)
     {
       NS_LOG_ERROR ("There are " << i << " rows and " << n_nodes << " columns.");
-      NS_FATAL_ERROR ("ERROR: The number of rows is not equal to the number of columns! in the adjacency matrix");
+      NS_FATAL_ERROR ("ERROR: The number of rows is not equal to the number of columns! in the "
+                      "adjacency matrix");
     }
 
   adj_mat_file.close ();
   return array;
-
 }
 
-std::vector<std::vector<double> > readCordinatesFile (std::string node_coordinates_file_name)
+std::vector<std::vector<double>>
+readCordinatesFile (std::string node_coordinates_file_name)
 {
   std::ifstream node_coordinates_file;
   node_coordinates_file.open (node_coordinates_file_name.c_str (), std::ios::in);
@@ -362,7 +370,7 @@ std::vector<std::vector<double> > readCordinatesFile (std::string node_coordinat
     {
       NS_FATAL_ERROR ("File " << node_coordinates_file_name.c_str () << " not found");
     }
-  std::vector<std::vector<double> > coord_array;
+  std::vector<std::vector<double>> coord_array;
   int m = 0;
 
   while (!node_coordinates_file.eof ())
@@ -388,7 +396,9 @@ std::vector<std::vector<double> > readCordinatesFile (std::string node_coordinat
 
       if (n != 2)
         {
-          NS_LOG_ERROR ("ERROR: Number of elements at line#" << m << " is "  << n << " which is not equal to 2 for node coordinates file");
+          NS_LOG_ERROR ("ERROR: Number of elements at line#"
+                        << m << " is " << n
+                        << " which is not equal to 2 for node coordinates file");
           exit (1);
         }
 
@@ -400,10 +410,10 @@ std::vector<std::vector<double> > readCordinatesFile (std::string node_coordinat
     }
   node_coordinates_file.close ();
   return coord_array;
-
 }
 
-void printMatrix (const char* description, std::vector<std::vector<bool> > array)
+void
+printMatrix (const char* description, std::vector<std::vector<bool>> array)
 {
   std::cout << "**** Start " << description << "********" << std::endl;
   for (size_t m = 0; m < array.size (); m++)
@@ -415,10 +425,10 @@ void printMatrix (const char* description, std::vector<std::vector<bool> > array
       std::cout << std::endl;
     }
   std::cout << "**** End " << description << "********" << std::endl;
-
 }
 
-void printCoordinateArray (const char* description, std::vector<std::vector<double> > coord_array)
+void
+printCoordinateArray (const char* description, std::vector<std::vector<double>> coord_array)
 {
   std::cout << "**** Start " << description << "********" << std::endl;
   for (size_t m = 0; m < coord_array.size (); m++)
@@ -430,7 +440,6 @@ void printCoordinateArray (const char* description, std::vector<std::vector<doub
       std::cout << std::endl;
     }
   std::cout << "**** End " << description << "********" << std::endl;
-
 }
 
 // ---------- End of Function Definitions ------------------------------------

@@ -20,16 +20,17 @@
 #ifndef RANDOM_WALK_2D_MOBILITY_MODEL_H
 #define RANDOM_WALK_2D_MOBILITY_MODEL_H
 
-#include "ns3/object.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
-#include "ns3/rectangle.h"
-#include "ns3/random-variable-stream.h"
-#include "mobility-model.h"
 #include "constant-velocity-helper.h"
+#include "mobility-model.h"
 
-namespace ns3 {
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rectangle.h"
 
+namespace ns3
+{
 
 /**
  * \ingroup mobility
@@ -51,6 +52,7 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
+
   /** An enum representing the different working modes of this module. */
   enum Mode
   {
@@ -77,21 +79,20 @@ private:
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
   virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   virtual Vector DoGetVelocity (void) const;
   virtual int64_t DoAssignStreams (int64_t);
 
-  ConstantVelocityHelper m_helper; //!< helper for this object
-  EventId m_event; //!< stored event ID
-  enum Mode m_mode; //!< whether in time or distance mode
-  double m_modeDistance; //!< Change direction and speed after this distance
-  Time m_modeTime; //!< Change current direction and speed after this delay
-  Ptr<RandomVariableStream> m_speed; //!< rv for picking speed
-  Ptr<RandomVariableStream> m_direction; //!< rv for picking direction
-  Rectangle m_bounds; //!< Bounds of the area to cruise
+  ConstantVelocityHelper m_helper;  //!< helper for this object
+  EventId m_event;  //!< stored event ID
+  enum Mode m_mode;  //!< whether in time or distance mode
+  double m_modeDistance;  //!< Change direction and speed after this distance
+  Time m_modeTime;  //!< Change current direction and speed after this delay
+  Ptr<RandomVariableStream> m_speed;  //!< rv for picking speed
+  Ptr<RandomVariableStream> m_direction;  //!< rv for picking direction
+  Rectangle m_bounds;  //!< Bounds of the area to cruise
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* RANDOM_WALK_2D_MOBILITY_MODEL_H */

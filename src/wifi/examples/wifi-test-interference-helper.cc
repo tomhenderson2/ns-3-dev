@@ -49,24 +49,24 @@
 // logs associated to the chosen scenario.
 //
 
+#include "ns3/command-line.h"
+#include "ns3/config.h"
+#include "ns3/constant-position-mobility-model.h"
+#include "ns3/double.h"
+#include "ns3/interference-helper.h"
 #include "ns3/log.h"
+#include "ns3/nist-error-rate-model.h"
 #include "ns3/node.h"
 #include "ns3/packet.h"
-#include "ns3/config.h"
-#include "ns3/double.h"
+#include "ns3/propagation-delay-model.h"
+#include "ns3/propagation-loss-model.h"
+#include "ns3/simple-frame-capture-model.h"
 #include "ns3/simulator.h"
-#include "ns3/command-line.h"
 #include "ns3/single-model-spectrum-channel.h"
 #include "ns3/spectrum-wifi-phy.h"
-#include "ns3/propagation-loss-model.h"
-#include "ns3/propagation-delay-model.h"
-#include "ns3/interference-helper.h"
-#include "ns3/nist-error-rate-model.h"
-#include "ns3/constant-position-mobility-model.h"
-#include "ns3/simple-frame-capture-model.h"
-#include "ns3/wifi-psdu.h"
 #include "ns3/wifi-mac-trailer.h"
 #include "ns3/wifi-net-device.h"
+#include "ns3/wifi-psdu.h"
 
 using namespace ns3;
 
@@ -84,24 +84,24 @@ public:
   struct Input
   {
     Input ();
-    Time interval; ///< interval
-    double xA; ///< x A
-    double xB; ///< x B
-    std::string txModeA; ///< transmit mode A
-    std::string txModeB; ///< transmit mode B
-    double txPowerLevelA; ///< transmit power level A
-    double txPowerLevelB; ///< transmit power level B
-    uint32_t packetSizeA; ///< packet size A
-    uint32_t packetSizeB; ///< packet size B
-    uint16_t channelA; ///< channel number A
-    uint16_t channelB; ///< channel number B
-    uint16_t widthA; ///< channel width A
-    uint16_t widthB; ///< channel width B
-    WifiStandard standard; ///< standard
-    WifiPhyBand band; ///< band
-    WifiPreamble preamble; ///< preamble
-    bool captureEnabled; ///< whether physical layer capture is enabled
-    double captureMargin; ///< margin used for physical layer capture
+    Time interval;  ///< interval
+    double xA;  ///< x A
+    double xB;  ///< x B
+    std::string txModeA;  ///< transmit mode A
+    std::string txModeB;  ///< transmit mode B
+    double txPowerLevelA;  ///< transmit power level A
+    double txPowerLevelB;  ///< transmit power level B
+    uint32_t packetSizeA;  ///< packet size A
+    uint32_t packetSizeB;  ///< packet size B
+    uint16_t channelA;  ///< channel number A
+    uint16_t channelB;  ///< channel number B
+    uint16_t widthA;  ///< channel width A
+    uint16_t widthB;  ///< channel width B
+    WifiStandard standard;  ///< standard
+    WifiPhyBand band;  ///< band
+    WifiPreamble preamble;  ///< preamble
+    bool captureEnabled;  ///< whether physical layer capture is enabled
+    double captureMargin;  ///< margin used for physical layer capture
   };
 
   InterferenceExperiment ();
@@ -122,25 +122,26 @@ private:
   void SendA (void) const;
   /// Send B function
   void SendB (void) const;
-  Ptr<SpectrumWifiPhy> m_txA; ///< transmit A function
-  Ptr<SpectrumWifiPhy> m_txB; ///< transmit B function
-  struct Input m_input; ///< input
-  bool m_droppedA; ///< flag to indicate whether packet A has been dropped
-  bool m_droppedB; ///< flag to indicate whether packet B has been dropped
-  mutable uint64_t m_uidA; ///< UID to use for packet A
-  mutable uint64_t m_uidB; ///< UID to use for packet B
+  Ptr<SpectrumWifiPhy> m_txA;  ///< transmit A function
+  Ptr<SpectrumWifiPhy> m_txB;  ///< transmit B function
+  struct Input m_input;  ///< input
+  bool m_droppedA;  ///< flag to indicate whether packet A has been dropped
+  bool m_droppedB;  ///< flag to indicate whether packet B has been dropped
+  mutable uint64_t m_uidA;  ///< UID to use for packet A
+  mutable uint64_t m_uidB;  ///< UID to use for packet B
 };
 
 void
 InterferenceExperiment::SendA (void) const
 {
   WifiMacHeader hdr;
-  hdr.SetType (WIFI_MAC_CTL_ACK); //so that size may not be empty while being as short as possible
-  Ptr<Packet> p = Create<Packet> (m_input.packetSizeA - hdr.GetSerializedSize () - WIFI_MAC_FCS_LENGTH);
+  hdr.SetType (WIFI_MAC_CTL_ACK);  // so that size may not be empty while being as short as possible
+  Ptr<Packet> p
+      = Create<Packet> (m_input.packetSizeA - hdr.GetSerializedSize () - WIFI_MAC_FCS_LENGTH);
   m_uidA = p->GetUid ();
   Ptr<WifiPsdu> psdu = Create<WifiPsdu> (p, hdr);
   WifiTxVector txVector;
-  txVector.SetTxPowerLevel (0); //only one TX power level
+  txVector.SetTxPowerLevel (0);  // only one TX power level
   txVector.SetMode (WifiMode (m_input.txModeA));
   txVector.SetChannelWidth (m_input.widthA);
   txVector.SetPreambleType (m_input.preamble);
@@ -151,12 +152,13 @@ void
 InterferenceExperiment::SendB (void) const
 {
   WifiMacHeader hdr;
-  hdr.SetType (WIFI_MAC_CTL_ACK); //so that size may not be empty while being as short as possible
-  Ptr<Packet> p = Create<Packet> (m_input.packetSizeB - hdr.GetSerializedSize () - WIFI_MAC_FCS_LENGTH);
+  hdr.SetType (WIFI_MAC_CTL_ACK);  // so that size may not be empty while being as short as possible
+  Ptr<Packet> p
+      = Create<Packet> (m_input.packetSizeB - hdr.GetSerializedSize () - WIFI_MAC_FCS_LENGTH);
   m_uidB = p->GetUid ();
   Ptr<WifiPsdu> psdu = Create<WifiPsdu> (p, hdr);
   WifiTxVector txVector;
-  txVector.SetTxPowerLevel (0); //only one TX power level
+  txVector.SetTxPowerLevel (0);  // only one TX power level
   txVector.SetMode (WifiMode (m_input.txModeB));
   txVector.SetChannelWidth (m_input.widthB);
   txVector.SetPreambleType (m_input.preamble);
@@ -182,32 +184,34 @@ InterferenceExperiment::PacketDropped (Ptr<const Packet> packet, WifiPhyRxfailur
 }
 
 InterferenceExperiment::InterferenceExperiment ()
-  : m_droppedA (false),
-    m_droppedB (false),
-    m_uidA (0),
-    m_uidB (0)
-{}
+    : m_droppedA (false),
+      m_droppedB (false),
+      m_uidA (0),
+      m_uidB (0)
+{
+}
 
 InterferenceExperiment::Input::Input ()
-  : interval (MicroSeconds (0)),
-    xA (-5),
-    xB (5),
-    txModeA ("OfdmRate54Mbps"),
-    txModeB ("OfdmRate54Mbps"),
-    txPowerLevelA (16.0206),
-    txPowerLevelB (16.0206),
-    packetSizeA (1500),
-    packetSizeB (1500),
-    channelA (36),
-    channelB (36),
-    widthA (20),
-    widthB (20),
-    standard (WIFI_STANDARD_80211a),
-    band (WIFI_PHY_BAND_5GHZ),
-    preamble (WIFI_PREAMBLE_LONG),
-    captureEnabled (false),
-    captureMargin (0)
-{}
+    : interval (MicroSeconds (0)),
+      xA (-5),
+      xB (5),
+      txModeA ("OfdmRate54Mbps"),
+      txModeB ("OfdmRate54Mbps"),
+      txPowerLevelA (16.0206),
+      txPowerLevelB (16.0206),
+      packetSizeA (1500),
+      packetSizeB (1500),
+      channelA (36),
+      channelB (36),
+      widthA (20),
+      widthB (20),
+      standard (WIFI_STANDARD_80211a),
+      band (WIFI_PHY_BAND_5GHZ),
+      preamble (WIFI_PREAMBLE_LONG),
+      captureEnabled (false),
+      captureMargin (0)
+{
+}
 
 void
 InterferenceExperiment::Run (struct InterferenceExperiment::Input input)
@@ -287,12 +291,13 @@ InterferenceExperiment::Run (struct InterferenceExperiment::Input input)
   devRx->SetPhy (rx);
   nodeRx->AddDevice (devRx);
 
-  m_txA->SetOperatingChannel (WifiPhy::ChannelTuple {input.channelA, 0, (int)(input.band), 0});
-  m_txB->SetOperatingChannel (WifiPhy::ChannelTuple {input.channelB, 0, (int)(input.band), 0});
-  rx->SetOperatingChannel (WifiPhy::ChannelTuple {std::max (input.channelA, input.channelB), 0,
-                                                  (int)(input.band), 0});
+  m_txA->SetOperatingChannel (WifiPhy::ChannelTuple{ input.channelA, 0, (int)(input.band), 0 });
+  m_txB->SetOperatingChannel (WifiPhy::ChannelTuple{ input.channelB, 0, (int)(input.band), 0 });
+  rx->SetOperatingChannel (
+      WifiPhy::ChannelTuple{ std::max (input.channelA, input.channelB), 0, (int)(input.band), 0 });
 
-  rx->TraceConnectWithoutContext ("PhyRxDrop", MakeCallback (&InterferenceExperiment::PacketDropped, this));
+  rx->TraceConnectWithoutContext ("PhyRxDrop",
+                                  MakeCallback (&InterferenceExperiment::PacketDropped, this));
 
   Simulator::Schedule (Seconds (0), &InterferenceExperiment::SendA, this);
   Simulator::Schedule (Seconds (0) + input.interval, &InterferenceExperiment::SendB, this);
@@ -310,15 +315,19 @@ InterferenceExperiment::Run (struct InterferenceExperiment::Input input)
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   InterferenceExperiment::Input input;
   std::string str_standard = "WIFI_PHY_STANDARD_80211a";
   std::string str_preamble = "WIFI_PREAMBLE_LONG";
-  uint64_t delay = 0; //microseconds
+  uint64_t delay = 0;  // microseconds
 
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("delay", "Delay in microseconds between frame transmission from sender A and frame transmission from sender B", delay);
+  cmd.AddValue ("delay",
+                "Delay in microseconds between frame transmission from sender A and frame "
+                "transmission from sender B",
+                delay);
   cmd.AddValue ("xA", "The position of transmitter A (< 0)", input.xA);
   cmd.AddValue ("xB", "The position of transmitter B (> 0)", input.xB);
   cmd.AddValue ("packetSizeA", "Packet size in bytes of transmitter A", input.packetSizeA);
@@ -336,15 +345,20 @@ int main (int argc, char *argv[])
   cmd.AddValue ("enableCapture", "Enable/disable physical layer capture", input.captureEnabled);
   cmd.AddValue ("captureMargin", "Margin used for physical layer capture", input.captureMargin);
   cmd.AddValue ("checkResults", "Used to check results at the end of the test", checkResults);
-  cmd.AddValue ("expectRxASuccessfull", "Indicate whether packet A is expected to be successfully received", expectRxASuccessfull);
-  cmd.AddValue ("expectRxBSuccessfull", "Indicate whether packet B is expected to be successfully received", expectRxBSuccessfull);
+  cmd.AddValue ("expectRxASuccessfull",
+                "Indicate whether packet A is expected to be successfully received",
+                expectRxASuccessfull);
+  cmd.AddValue ("expectRxBSuccessfull",
+                "Indicate whether packet B is expected to be successfully received",
+                expectRxBSuccessfull);
   cmd.Parse (argc, argv);
 
   input.interval = MicroSeconds (delay);
 
   if (input.xA >= 0 || input.xB <= 0)
     {
-      std::cout << "Value of xA must be smaller than 0 and value of xB must be bigger than 0!" << std::endl;
+      std::cout << "Value of xA must be smaller than 0 and value of xB must be bigger than 0!"
+                << std::endl;
       return 0;
     }
 
@@ -389,11 +403,14 @@ int main (int argc, char *argv[])
       input.band = WIFI_PHY_BAND_5GHZ;
     }
 
-  if (str_preamble == "WIFI_PREAMBLE_LONG" && (input.standard == WIFI_STANDARD_80211a || input.standard == WIFI_STANDARD_80211b || input.standard == WIFI_STANDARD_80211g))
+  if (str_preamble == "WIFI_PREAMBLE_LONG"
+      && (input.standard == WIFI_STANDARD_80211a || input.standard == WIFI_STANDARD_80211b
+          || input.standard == WIFI_STANDARD_80211g))
     {
       input.preamble = WIFI_PREAMBLE_LONG;
     }
-  else if (str_preamble == "WIFI_PREAMBLE_SHORT" && (input.standard == WIFI_STANDARD_80211b || input.standard == WIFI_STANDARD_80211g))
+  else if (str_preamble == "WIFI_PREAMBLE_SHORT"
+           && (input.standard == WIFI_STANDARD_80211b || input.standard == WIFI_STANDARD_80211g))
     {
       input.preamble = WIFI_PREAMBLE_SHORT;
     }
@@ -411,7 +428,8 @@ int main (int argc, char *argv[])
     }
   else
     {
-      std::cout << "Preamble does not exist or is not compatible with the selected standard!" << std::endl;
+      std::cout << "Preamble does not exist or is not compatible with the selected standard!"
+                << std::endl;
       return 0;
     }
 

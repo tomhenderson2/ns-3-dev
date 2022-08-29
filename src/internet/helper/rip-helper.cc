@@ -18,21 +18,23 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/node.h"
-#include "ns3/node-list.h"
-#include "ns3/ipv4-list-routing.h"
-#include "ns3/rip.h"
 #include "rip-helper.h"
 
-namespace ns3 {
+#include "ns3/ipv4-list-routing.h"
+#include "ns3/node-list.h"
+#include "ns3/node.h"
+#include "ns3/rip.h"
+
+namespace ns3
+{
 
 RipHelper::RipHelper ()
 {
   m_factory.SetTypeId ("ns3::Rip");
 }
 
-RipHelper::RipHelper (const RipHelper &o)
-  : m_factory (o.m_factory)
+RipHelper::RipHelper (const RipHelper& o)
+    : m_factory (o.m_factory)
 {
   m_interfaceExclusions = o.m_interfaceExclusions;
   m_interfaceMetrics = o.m_interfaceMetrics;
@@ -55,14 +57,15 @@ RipHelper::Create (Ptr<Node> node) const
 {
   Ptr<Rip> rip = m_factory.Create<Rip> ();
 
-  std::map<Ptr<Node>, std::set<uint32_t> >::const_iterator it = m_interfaceExclusions.find (node);
+  std::map<Ptr<Node>, std::set<uint32_t>>::const_iterator it = m_interfaceExclusions.find (node);
 
   if (it != m_interfaceExclusions.end ())
     {
       rip->SetInterfaceExclusions (it->second);
     }
 
-  std::map< Ptr<Node>, std::map<uint32_t, uint8_t> >::const_iterator iter = m_interfaceMetrics.find (node);
+  std::map<Ptr<Node>, std::map<uint32_t, uint8_t>>::const_iterator iter
+      = m_interfaceMetrics.find (node);
 
   if (iter != m_interfaceMetrics.end ())
     {
@@ -78,11 +81,10 @@ RipHelper::Create (Ptr<Node> node) const
 }
 
 void
-RipHelper::Set (std::string name, const AttributeValue &value)
+RipHelper::Set (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
-
 
 int64_t
 RipHelper::AssignStreams (NodeContainer c, int64_t stream)
@@ -124,7 +126,8 @@ RipHelper::AssignStreams (NodeContainer c, int64_t stream)
   return (currentStream - stream);
 }
 
-void RipHelper::SetDefaultRouter (Ptr<Node> node, Ipv4Address nextHop, uint32_t interface)
+void
+RipHelper::SetDefaultRouter (Ptr<Node> node, Ipv4Address nextHop, uint32_t interface)
 {
   Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
   NS_ASSERT_MSG (ipv4, "Ipv4 not installed on node");
@@ -158,7 +161,7 @@ void RipHelper::SetDefaultRouter (Ptr<Node> node, Ipv4Address nextHop, uint32_t 
 void
 RipHelper::ExcludeInterface (Ptr<Node> node, uint32_t interface)
 {
-  std::map< Ptr<Node>, std::set<uint32_t> >::iterator it = m_interfaceExclusions.find (node);
+  std::map<Ptr<Node>, std::set<uint32_t>>::iterator it = m_interfaceExclusions.find (node);
 
   if (it == m_interfaceExclusions.end ())
     {
@@ -173,10 +176,10 @@ RipHelper::ExcludeInterface (Ptr<Node> node, uint32_t interface)
     }
 }
 
-void RipHelper::SetInterfaceMetric (Ptr<Node> node, uint32_t interface, uint8_t metric)
+void
+RipHelper::SetInterfaceMetric (Ptr<Node> node, uint32_t interface, uint8_t metric)
 {
   m_interfaceMetrics[node][interface] = metric;
 }
 
-}
-
+}  // namespace ns3

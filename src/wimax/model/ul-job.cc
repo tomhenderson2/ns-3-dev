@@ -19,30 +19,37 @@
  * S. da Fonseca - wimaxgroup@lrc.ic.unicamp.br
  */
 
-#include <stdint.h>
 #include "ul-job.h"
 
-namespace ns3 {
+#include <stdint.h>
 
-UlJob::UlJob (void) : m_deadline (Seconds (0)), m_size (0)
-{}
+namespace ns3
+{
+
+UlJob::UlJob (void)
+    : m_deadline (Seconds (0)),
+      m_size (0)
+{
+}
 
 UlJob::~UlJob (void)
-{}
+{
+}
 
 SSRecord*
 UlJob::GetSsRecord (void)
 {
   return m_ssRecord;
 }
+
 void
 UlJob::SetSsRecord (SSRecord* ssRecord)
 {
   m_ssRecord = ssRecord;
 }
 
-enum
-ServiceFlow::SchedulingType UlJob::GetSchedulingType (void)
+enum ServiceFlow::SchedulingType
+UlJob::GetSchedulingType (void)
 {
   return m_schedulingType;
 }
@@ -65,14 +72,14 @@ UlJob::SetType (ReqType type)
   m_type = type;
 }
 
-ServiceFlow *
+ServiceFlow*
 UlJob::GetServiceFlow (void)
 {
   return m_serviceFlow;
 }
 
 void
-UlJob::SetServiceFlow (ServiceFlow *serviceFlow)
+UlJob::SetServiceFlow (ServiceFlow* serviceFlow)
 {
   m_serviceFlow = serviceFlow;
 }
@@ -94,6 +101,7 @@ UlJob::GetPeriod (void)
 {
   return m_period;
 }
+
 void
 UlJob::SetPeriod (Time period)
 {
@@ -105,6 +113,7 @@ UlJob::GetDeadline (void)
 {
   return m_deadline;
 }
+
 void
 UlJob::SetDeadline (Time deadline)
 {
@@ -129,7 +138,8 @@ UlJob::SetSize (uint32_t size)
  * \param b second ULJob
  * \returns true if equal
  */
-bool operator == (const UlJob &a, const UlJob &b)
+bool
+operator== (const UlJob& a, const UlJob& b)
 {
   UlJob A = a;
   UlJob B = b;
@@ -142,7 +152,8 @@ bool operator == (const UlJob &a, const UlJob &b)
 }
 
 PriorityUlJob::PriorityUlJob (void)
-{}
+{
+}
 
 int
 PriorityUlJob::GetPriority (void)
@@ -161,10 +172,11 @@ PriorityUlJob::GetUlJob (void)
 {
   return m_job;
 }
+
 void
 PriorityUlJob::SetUlJob (Ptr<UlJob> job)
 {
   m_job = job;
 }
 
-} // namespace ns3
+}  // namespace ns3

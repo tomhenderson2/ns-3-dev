@@ -28,14 +28,15 @@
 #include "ns3/aodv-id-cache.h"
 #include "ns3/test.h"
 
-namespace ns3 {
-namespace aodv {
+namespace ns3
+{
+namespace aodv
+{
 
 /**
  * \ingroup aodv
  * \defgroup aodv-test AODV module tests
  */
-
 
 /**
  * \ingroup aodv-test
@@ -46,9 +47,12 @@ namespace aodv {
 class IdCacheTest : public TestCase
 {
 public:
-  IdCacheTest () : TestCase ("Id Cache"),
-                   cache (Seconds (10))
-  {}
+  IdCacheTest ()
+      : TestCase ("Id Cache"),
+        cache (Seconds (10))
+  {
+  }
+
   virtual void DoRun ();
 
 private:
@@ -67,10 +71,12 @@ void
 IdCacheTest::DoRun ()
 {
   NS_TEST_EXPECT_MSG_EQ (cache.GetLifeTime (), Seconds (10), "Lifetime");
-  NS_TEST_EXPECT_MSG_EQ (cache.IsDuplicate (Ipv4Address ("1.2.3.4"), 3), false, "Unknown ID & address");
+  NS_TEST_EXPECT_MSG_EQ (
+      cache.IsDuplicate (Ipv4Address ("1.2.3.4"), 3), false, "Unknown ID & address");
   NS_TEST_EXPECT_MSG_EQ (cache.IsDuplicate (Ipv4Address ("1.2.3.4"), 4), false, "Unknown ID");
   NS_TEST_EXPECT_MSG_EQ (cache.IsDuplicate (Ipv4Address ("4.3.2.1"), 3), false, "Unknown address");
-  NS_TEST_EXPECT_MSG_EQ (cache.IsDuplicate (Ipv4Address ("1.2.3.4"), 3), true, "Known address & ID");
+  NS_TEST_EXPECT_MSG_EQ (
+      cache.IsDuplicate (Ipv4Address ("1.2.3.4"), 3), true, "Known address & ID");
   cache.SetLifetime (Seconds (15));
   NS_TEST_EXPECT_MSG_EQ (cache.GetLifeTime (), Seconds (15), "New lifetime");
   cache.IsDuplicate (Ipv4Address ("1.1.1.1"), 4);
@@ -113,11 +119,12 @@ IdCacheTest::CheckTimeout3 ()
 class IdCacheTestSuite : public TestSuite
 {
 public:
-  IdCacheTestSuite () : TestSuite ("aodv-routing-id-cache", UNIT)
+  IdCacheTestSuite ()
+      : TestSuite ("aodv-routing-id-cache", UNIT)
   {
     AddTestCase (new IdCacheTest, TestCase::QUICK);
   }
-} g_idCacheTestSuite; ///< the test suite
+} g_idCacheTestSuite;  ///< the test suite
 
 }  // namespace aodv
 }  // namespace ns3

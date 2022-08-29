@@ -18,8 +18,8 @@
  * Author: Pavel Boyko <boyko@iitp.ru>
  */
 
-#include "ns3/test.h"
 #include "ns3/mesh-information-element-vector.h"
+#include "ns3/test.h"
 // All information elements:
 #include "ns3/ie-dot11s-beacon-timing.h"
 #include "ns3/ie-dot11s-configuration.h"
@@ -47,9 +47,11 @@ using namespace ns3;
  */
 struct MeshInformationElementVectorBist : public TestCase
 {
-  MeshInformationElementVectorBist () :
-    TestCase ("Serialization test for all mesh information elements")
-  {}
+  MeshInformationElementVectorBist ()
+      : TestCase ("Serialization test for all mesh information elements")
+  {
+  }
+
   void DoRun ();
 };
 
@@ -58,7 +60,7 @@ MeshInformationElementVectorBist::DoRun ()
 {
   MeshInformationElementVector vector;
   {
-    //Mesh ID test
+    // Mesh ID test
     Ptr<dot11s::IeMeshId> meshId = Create<dot11s::IeMeshId> ("qwerty");
     vector.AddInformationElement (meshId);
   }
@@ -82,7 +84,7 @@ MeshInformationElementVectorBist::DoRun ()
     vector.AddInformationElement (peerMan3);
   }
   {
-    Ptr<dot11s::IeBeaconTiming>  beaconTiming = Create<dot11s::IeBeaconTiming> ();
+    Ptr<dot11s::IeBeaconTiming> beaconTiming = Create<dot11s::IeBeaconTiming> ();
     beaconTiming->AddNeighboursTimingElementUnit (1, Seconds (1.0), Seconds (4.0));
     beaconTiming->AddNeighboursTimingElementUnit (2, Seconds (2.0), Seconds (3.0));
     beaconTiming->AddNeighboursTimingElementUnit (3, Seconds (3.0), Seconds (2.0));
@@ -147,7 +149,8 @@ MeshInformationElementVectorBist::DoRun ()
   uint32_t size = vector.GetSerializedSize ();
   MeshInformationElementVector resultVector;
   packet->RemoveHeader (resultVector, size);
-  NS_TEST_ASSERT_MSG_EQ (vector, resultVector, "Roundtrip serialization of all known information elements works");
+  NS_TEST_ASSERT_MSG_EQ (
+      vector, resultVector, "Roundtrip serialization of all known information elements works");
 }
 
 /**
@@ -163,10 +166,9 @@ public:
 };
 
 MeshTestSuite::MeshTestSuite ()
-  : TestSuite ("devices-mesh", UNIT)
+    : TestSuite ("devices-mesh", UNIT)
 {
   AddTestCase (new MeshInformationElementVectorBist, TestCase::QUICK);
 }
 
-static MeshTestSuite g_meshTestSuite; ///< the test suite
-
+static MeshTestSuite g_meshTestSuite;  ///< the test suite

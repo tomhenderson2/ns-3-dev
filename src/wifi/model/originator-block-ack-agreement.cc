@@ -19,22 +19,27 @@
  *          Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/log.h"
 #include "originator-block-ack-agreement.h"
+
 #include "wifi-mac-queue-item.h"
 #include "wifi-utils.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("OriginatorBlockAckAgreement");
 
 OriginatorBlockAckAgreement::OriginatorBlockAckAgreement (Mac48Address recipient, uint8_t tid)
-  : BlockAckAgreement (recipient, tid),
-    m_state (PENDING)
-{}
+    : BlockAckAgreement (recipient, tid),
+      m_state (PENDING)
+{
+}
 
 OriginatorBlockAckAgreement::~OriginatorBlockAckAgreement ()
-{}
+{
+}
 
 void
 OriginatorBlockAckAgreement::SetState (State state)
@@ -100,7 +105,7 @@ OriginatorBlockAckAgreement::AdvanceTxWindow (void)
 {
   while (m_txWindow.At (0))
     {
-      m_txWindow.Advance (1); // reset the current head -- ensures loop termination
+      m_txWindow.Advance (1);  // reset the current head -- ensures loop termination
     }
 }
 
@@ -124,8 +129,9 @@ OriginatorBlockAckAgreement::NotifyTransmittedMpdu (Ptr<const WifiMacQueueItem> 
       m_txWindow.Advance (count);
       // transmit window may advance further
       AdvanceTxWindow ();
-      NS_LOG_DEBUG ("Transmitted MPDU beyond current transmit window. New starting sequence number: "
-                    << m_txWindow.GetWinStart ());
+      NS_LOG_DEBUG (
+          "Transmitted MPDU beyond current transmit window. New starting sequence number: "
+          << m_txWindow.GetWinStart ());
     }
 }
 
@@ -171,4 +177,4 @@ OriginatorBlockAckAgreement::NotifyDiscardedMpdu (Ptr<const WifiMacQueueItem> mp
                 << m_txWindow.GetWinStart ());
 }
 
-} //namespace ns3
+}  // namespace ns3

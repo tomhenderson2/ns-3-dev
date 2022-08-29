@@ -19,21 +19,20 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-
-#include "ns3/lte-rlc-am-header.h"
 #include "ns3/lte-rlc-am.h"
+
+#include "ns3/log.h"
+#include "ns3/lte-rlc-am-header.h"
 #include "ns3/lte-rlc-sdu-status-tag.h"
 #include "ns3/lte-rlc-tag.h"
+#include "ns3/simulator.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteRlcAm");
 
 NS_OBJECT_ENSURE_REGISTERED (LteRlcAm);
-
 
 LteRlcAm::LteRlcAm ()
 {
@@ -51,20 +50,20 @@ LteRlcAm::LteRlcAm ()
 
   // State variables: transmitting side
   m_windowSize = 512;
-  m_vtA  = 0;
+  m_vtA = 0;
   m_vtMs = m_vtA + m_windowSize;
-  m_vtS  = 0;
+  m_vtS = 0;
   m_pollSn = 0;
 
   // State variables: receiving side
-  m_vrR  = 0;
+  m_vrR = 0;
   m_vrMr = m_vrR + m_windowSize;
-  m_vrX  = 0;
+  m_vrX = 0;
   m_vrMs = 0;
-  m_vrH  = 0;
+  m_vrH = 0;
 
   // Counters
-  m_pduWithoutPoll  = 0;
+  m_pduWithoutPoll = 0;
   m_byteWithoutPoll = 0;
 
   // Configurable parameters
@@ -87,44 +86,48 @@ LteRlcAm::~LteRlcAm ()
 TypeId
 LteRlcAm::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteRlcAm")
-    .SetParent<LteRlc> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<LteRlcAm> ()
-    .AddAttribute ("PollRetransmitTimer",
-                   "Value of the t-PollRetransmit timer (See section 7.3 of 3GPP TS 36.322)",
-                   TimeValue (MilliSeconds (20)),
-                   MakeTimeAccessor (&LteRlcAm::m_pollRetransmitTimerValue),
-                   MakeTimeChecker ())
-    .AddAttribute ("ReorderingTimer",
-                   "Value of the t-Reordering timer (See section 7.3 of 3GPP TS 36.322)",
-                   TimeValue (MilliSeconds (10)),
-                   MakeTimeAccessor (&LteRlcAm::m_reorderingTimerValue),
-                   MakeTimeChecker ())
-    .AddAttribute ("StatusProhibitTimer",
-                   "Value of the t-StatusProhibit timer (See section 7.3 of 3GPP TS 36.322)",
-                   TimeValue (MilliSeconds (10)),
-                   MakeTimeAccessor (&LteRlcAm::m_statusProhibitTimerValue),
-                   MakeTimeChecker ())
-    .AddAttribute ("ReportBufferStatusTimer",
-                   "How much to wait to issue a new Report Buffer Status since the last time "
-                   "a new SDU was received",
-                   TimeValue (MilliSeconds (20)),
-                   MakeTimeAccessor (&LteRlcAm::m_rbsTimerValue),
-                   MakeTimeChecker ())
-    .AddAttribute ("TxOpportunityForRetxAlwaysBigEnough",
-                   "If true, always pretend that the size of a TxOpportunity is big enough "
-                   "for retransmission. If false (default and realistic behavior), no retx "
-                   "is performed unless the corresponding TxOpportunity is big enough.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&LteRlcAm::m_txOpportunityForRetxAlwaysBigEnough),
-                   MakeBooleanChecker ())
-    .AddAttribute ("MaxTxBufferSize",
-                   "Maximum Size of the Transmission Buffer (in Bytes).  If zero is configured, the buffer is unlimited.",
-                   UintegerValue (10 * 1024),
-                   MakeUintegerAccessor (&LteRlcAm::m_maxTxBufferSize),
-                   MakeUintegerChecker<uint32_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteRlcAm")
+            .SetParent<LteRlc> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<LteRlcAm> ()
+            .AddAttribute (
+                "PollRetransmitTimer",
+                "Value of the t-PollRetransmit timer (See section 7.3 of 3GPP TS 36.322)",
+                TimeValue (MilliSeconds (20)),
+                MakeTimeAccessor (&LteRlcAm::m_pollRetransmitTimerValue),
+                MakeTimeChecker ())
+            .AddAttribute ("ReorderingTimer",
+                           "Value of the t-Reordering timer (See section 7.3 of 3GPP TS 36.322)",
+                           TimeValue (MilliSeconds (10)),
+                           MakeTimeAccessor (&LteRlcAm::m_reorderingTimerValue),
+                           MakeTimeChecker ())
+            .AddAttribute (
+                "StatusProhibitTimer",
+                "Value of the t-StatusProhibit timer (See section 7.3 of 3GPP TS 36.322)",
+                TimeValue (MilliSeconds (10)),
+                MakeTimeAccessor (&LteRlcAm::m_statusProhibitTimerValue),
+                MakeTimeChecker ())
+            .AddAttribute (
+                "ReportBufferStatusTimer",
+                "How much to wait to issue a new Report Buffer Status since the last time "
+                "a new SDU was received",
+                TimeValue (MilliSeconds (20)),
+                MakeTimeAccessor (&LteRlcAm::m_rbsTimerValue),
+                MakeTimeChecker ())
+            .AddAttribute ("TxOpportunityForRetxAlwaysBigEnough",
+                           "If true, always pretend that the size of a TxOpportunity is big enough "
+                           "for retransmission. If false (default and realistic behavior), no retx "
+                           "is performed unless the corresponding TxOpportunity is big enough.",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&LteRlcAm::m_txOpportunityForRetxAlwaysBigEnough),
+                           MakeBooleanChecker ())
+            .AddAttribute ("MaxTxBufferSize",
+                           "Maximum Size of the Transmission Buffer (in Bytes).  If zero is "
+                           "configured, the buffer is unlimited.",
+                           UintegerValue (10 * 1024),
+                           MakeUintegerAccessor (&LteRlcAm::m_maxTxBufferSize),
+                           MakeUintegerChecker<uint32_t> ());
   return tid;
 }
 
@@ -152,7 +155,6 @@ LteRlcAm::DoDispose ()
   LteRlc::DoDispose ();
 }
 
-
 /**
  * RLC SAP
  */
@@ -160,7 +162,7 @@ LteRlcAm::DoDispose ()
 void
 LteRlcAm::DoTransmitPdcpPdu (Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << m_rnti << (uint32_t) m_lcid << p->GetSize ());
+  NS_LOG_FUNCTION (this << m_rnti << (uint32_t)m_lcid << p->GetSize ());
 
   if (m_txonBufferSize + p->GetSize () <= m_maxTxBufferSize || (m_maxTxBufferSize == 0))
     {
@@ -172,7 +174,7 @@ LteRlcAm::DoTransmitPdcpPdu (Ptr<Packet> p)
       NS_LOG_LOGIC ("Txon Buffer: New packet added");
       m_txonBuffer.push_back (TxPdu (p, Simulator::Now ()));
       m_txonBufferSize += p->GetSize ();
-      NS_LOG_LOGIC ("NumOfBuffers = " << m_txonBuffer.size () );
+      NS_LOG_LOGIC ("NumOfBuffers = " << m_txonBuffer.size ());
       NS_LOG_LOGIC ("txonBufferSize = " << m_txonBufferSize);
     }
   else
@@ -191,7 +193,6 @@ LteRlcAm::DoTransmitPdcpPdu (Ptr<Packet> p)
   m_rbsTimer = Simulator::Schedule (m_rbsTimerValue, &LteRlcAm::ExpireRbsTimer, this);
 }
 
-
 /**
  * MAC SAP
  */
@@ -199,26 +200,33 @@ LteRlcAm::DoTransmitPdcpPdu (Ptr<Packet> p)
 void
 LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams)
 {
-  NS_LOG_FUNCTION (this << m_rnti << (uint32_t) m_lcid << txOpParams.bytes);
+  NS_LOG_FUNCTION (this << m_rnti << (uint32_t)m_lcid << txOpParams.bytes);
 
   if (txOpParams.bytes < 4)
     {
       // Stingy MAC: In general, we need more bytes.
       // There are a more restrictive test for each particular case
       NS_LOG_LOGIC ("TxOpportunity (size = " << txOpParams.bytes << ") too small");
-      NS_ASSERT_MSG (false, "TxOpportunity (size = " << txOpParams.bytes << ") too small.\n"
-                                                     << "Your MAC scheduler is assigned too few resource blocks.");
+      NS_ASSERT_MSG (false,
+                     "TxOpportunity (size = "
+                         << txOpParams.bytes << ") too small.\n"
+                         << "Your MAC scheduler is assigned too few resource blocks.");
       return;
     }
 
-  if ( m_statusPduRequested && !m_statusProhibitTimer.IsRunning () )
+  if (m_statusPduRequested && !m_statusProhibitTimer.IsRunning ())
     {
       if (txOpParams.bytes < m_statusPduBufferSize)
         {
           // Stingy MAC: We need more bytes for the STATUS PDU
-          NS_LOG_LOGIC ("TxOpportunity (size = " << txOpParams.bytes << ") too small for the STATUS PDU (size = " << m_statusPduBufferSize << ")");
-          NS_ASSERT_MSG (false, "TxOpportunity (size = " << txOpParams.bytes << ") too small for the STATUS PDU (size = " << m_statusPduBufferSize << ")\n"
-                                                         << "Your MAC scheduler is assigned too few resource blocks.");
+          NS_LOG_LOGIC ("TxOpportunity (size = " << txOpParams.bytes
+                                                 << ") too small for the STATUS PDU (size = "
+                                                 << m_statusPduBufferSize << ")");
+          NS_ASSERT_MSG (false,
+                         "TxOpportunity (size = "
+                             << txOpParams.bytes << ") too small for the STATUS PDU (size = "
+                             << m_statusPduBufferSize << ")\n"
+                             << "Your MAC scheduler is assigned too few resource blocks.");
           return;
         }
 
@@ -228,7 +236,8 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
       LteRlcAmHeader rlcAmHeader;
       rlcAmHeader.SetControlPdu (LteRlcAmHeader::STATUS_PDU);
 
-      NS_LOG_LOGIC ("Check for SNs to NACK from " << m_vrR.GetValue () << " to " << m_vrMs.GetValue ());
+      NS_LOG_LOGIC ("Check for SNs to NACK from " << m_vrR.GetValue () << " to "
+                                                  << m_vrMs.GetValue ());
       SequenceNumber10 sn;
       sn.SetModulusBase (m_vrR);
       std::map<uint16_t, PduBuffer>::iterator pduIt;
@@ -260,9 +269,9 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
           pduIt = m_rxonBuffer.find (sn.GetValue ());
         }
 
-      NS_ASSERT_MSG (sn <= m_vrMs, "first SN not reported as missing = " << sn << ", VR(MS) = " << m_vrMs);
+      NS_ASSERT_MSG (sn <= m_vrMs,
+                     "first SN not reported as missing = " << sn << ", VR(MS) = " << m_vrMs);
       rlcAmHeader.SetAckSn (sn);
-
 
       NS_LOG_LOGIC ("RLC header: " << rlcAmHeader);
       packet->AddHeader (rlcAmHeader);
@@ -285,11 +294,11 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
 
       m_statusPduRequested = false;
       m_statusPduBufferSize = 0;
-      m_statusProhibitTimer = Simulator::Schedule (m_statusProhibitTimerValue,
-                                                   &LteRlcAm::ExpireStatusProhibitTimer, this);
+      m_statusProhibitTimer = Simulator::Schedule (
+          m_statusProhibitTimerValue, &LteRlcAm::ExpireStatusProhibitTimer, this);
       return;
     }
-  else if ( m_retxBufferSize > 0 )
+  else if (m_retxBufferSize > 0)
     {
       NS_LOG_LOGIC ("retxBufferSize = " << m_retxBufferSize);
       NS_LOG_LOGIC ("Sending data from Retransmission Buffer");
@@ -299,14 +308,14 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
       for (sn = m_vtA; sn < m_vtS; sn++)
         {
           uint16_t seqNumberValue = sn.GetValue ();
-          NS_LOG_LOGIC ("SN = " << seqNumberValue << " m_pdu " << m_retxBuffer.at (seqNumberValue).m_pdu);
+          NS_LOG_LOGIC ("SN = " << seqNumberValue << " m_pdu "
+                                << m_retxBuffer.at (seqNumberValue).m_pdu);
 
           if (m_retxBuffer.at (seqNumberValue).m_pdu)
             {
               Ptr<Packet> packet = m_retxBuffer.at (seqNumberValue).m_pdu->Copy ();
 
-              if (( packet->GetSize () <= txOpParams.bytes )
-                  || m_txOpportunityForRetxAlwaysBigEnough)
+              if ((packet->GetSize () <= txOpParams.bytes) || m_txOpportunityForRetxAlwaysBigEnough)
                 {
                   // According to 5.2.1, the data field is left as is, but we rebuild the header
                   LteRlcAmHeader rlcAmHeader;
@@ -316,12 +325,13 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
                   // Calculate the Polling Bit (5.2.2.1)
                   rlcAmHeader.SetPollingBit (LteRlcAmHeader::STATUS_REPORT_NOT_REQUESTED);
 
-                  NS_LOG_LOGIC ("polling conditions: m_txonBuffer.empty=" << m_txonBuffer.empty ()
-                                                                          << " retxBufferSize="  << m_retxBufferSize
-                                                                          << " packet->GetSize ()=" << packet->GetSize ());
-                  if (((m_txonBuffer.empty ()) && (m_retxBufferSize == packet->GetSize () + rlcAmHeader.GetSerializedSize ()))
-                      || (m_vtS >= m_vtMs)
-                      || m_pollRetransmitTimerJustExpired)
+                  NS_LOG_LOGIC ("polling conditions: m_txonBuffer.empty="
+                                << m_txonBuffer.empty () << " retxBufferSize=" << m_retxBufferSize
+                                << " packet->GetSize ()=" << packet->GetSize ());
+                  if (((m_txonBuffer.empty ())
+                       && (m_retxBufferSize
+                           == packet->GetSize () + rlcAmHeader.GetSerializedSize ()))
+                      || (m_vtS >= m_vtMs) || m_pollRetransmitTimerJustExpired)
                     {
                       m_pollRetransmitTimerJustExpired = false;
                       rlcAmHeader.SetPollingBit (LteRlcAmHeader::STATUS_REPORT_IS_REQUESTED);
@@ -331,20 +341,24 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
                       m_pollSn = m_vtS - 1;
                       NS_LOG_LOGIC ("New POLL_SN = " << m_pollSn);
 
-                      if (!m_pollRetransmitTimer.IsRunning () )
+                      if (!m_pollRetransmitTimer.IsRunning ())
                         {
                           NS_LOG_LOGIC ("Start PollRetransmit timer");
 
-                          m_pollRetransmitTimer = Simulator::Schedule (m_pollRetransmitTimerValue,
-                                                                       &LteRlcAm::ExpirePollRetransmitTimer, this);
+                          m_pollRetransmitTimer
+                              = Simulator::Schedule (m_pollRetransmitTimerValue,
+                                                     &LteRlcAm::ExpirePollRetransmitTimer,
+                                                     this);
                         }
                       else
                         {
                           NS_LOG_LOGIC ("Restart PollRetransmit timer");
 
                           m_pollRetransmitTimer.Cancel ();
-                          m_pollRetransmitTimer = Simulator::Schedule (m_pollRetransmitTimerValue,
-                                                                       &LteRlcAm::ExpirePollRetransmitTimer, this);
+                          m_pollRetransmitTimer
+                              = Simulator::Schedule (m_pollRetransmitTimerValue,
+                                                     &LteRlcAm::ExpirePollRetransmitTimer,
+                                                     this);
                         }
                     }
 
@@ -379,9 +393,12 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
                     }
 
                   NS_LOG_INFO ("Move SN = " << seqNumberValue << " back to txedBuffer");
-                  m_txedBuffer.at (seqNumberValue).m_pdu = m_retxBuffer.at (seqNumberValue).m_pdu->Copy ();
-                  m_txedBuffer.at (seqNumberValue).m_retxCount = m_retxBuffer.at (seqNumberValue).m_retxCount;
-                  m_txedBuffer.at (seqNumberValue).m_waitingSince = m_retxBuffer.at (seqNumberValue).m_waitingSince;
+                  m_txedBuffer.at (seqNumberValue).m_pdu
+                      = m_retxBuffer.at (seqNumberValue).m_pdu->Copy ();
+                  m_txedBuffer.at (seqNumberValue).m_retxCount
+                      = m_retxBuffer.at (seqNumberValue).m_retxCount;
+                  m_txedBuffer.at (seqNumberValue).m_waitingSince
+                      = m_retxBuffer.at (seqNumberValue).m_waitingSince;
                   m_txedBufferSize += m_txedBuffer.at (seqNumberValue).m_pdu->GetSize ();
 
                   m_retxBufferSize -= m_retxBuffer.at (seqNumberValue).m_pdu->GetSize ();
@@ -395,7 +412,10 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
                 }
               else
                 {
-                  NS_LOG_LOGIC ("TxOpportunity (size = " << txOpParams.bytes << ") too small for retransmission of the packet (size = " << packet->GetSize () << ")");
+                  NS_LOG_LOGIC ("TxOpportunity (size = "
+                                << txOpParams.bytes
+                                << ") too small for retransmission of the packet (size = "
+                                << packet->GetSize () << ")");
                   NS_LOG_LOGIC ("Waiting for bigger TxOpportunity");
                   return;
                 }
@@ -403,14 +423,16 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
         }
       NS_ASSERT_MSG (false, "m_retxBufferSize > 0, but no PDU considered for retx found");
     }
-  else if ( m_txonBufferSize > 0 )
+  else if (m_txonBufferSize > 0)
     {
       if (txOpParams.bytes < 7)
         {
           // Stingy MAC: We need more bytes for new DATA PDUs.
           NS_LOG_LOGIC ("TxOpportunity (size = " << txOpParams.bytes << ") too small for DATA PDU");
-          NS_ASSERT_MSG (false, "TxOpportunity (size = " << txOpParams.bytes << ") too small for DATA PDU\n"
-                                                         << "Your MAC scheduler is assigned too few resource blocks.");
+          NS_ASSERT_MSG (false,
+                         "TxOpportunity (size = "
+                             << txOpParams.bytes << ") too small for DATA PDU\n"
+                             << "Your MAC scheduler is assigned too few resource blocks.");
           return;
         }
 
@@ -443,11 +465,11 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
   uint32_t nextSegmentSize = txOpParams.bytes - 4;
   uint32_t nextSegmentId = 1;
   uint32_t dataFieldAddedSize = 0;
-  std::vector < Ptr<Packet> > dataField;
+  std::vector<Ptr<Packet>> dataField;
 
   // Remove the first packet from the transmission buffer.
   // If only a segment of the packet is taken, then the remaining is given back later
-  if ( m_txonBuffer.size () == 0 )
+  if (m_txonBuffer.size () == 0)
     {
       NS_LOG_LOGIC ("No data pending");
       return;
@@ -461,18 +483,17 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
   Time firstSegmentTime = m_txonBuffer.begin ()->m_waitingSince;
   Ptr<Packet> firstSegment = m_txonBuffer.begin ()->m_pdu->Copy ();
   m_txonBufferSize -= m_txonBuffer.begin ()->m_pdu->GetSize ();
-  NS_LOG_LOGIC ("txBufferSize      = " << m_txonBufferSize );
+  NS_LOG_LOGIC ("txBufferSize      = " << m_txonBufferSize);
   m_txonBuffer.erase (m_txonBuffer.begin ());
 
-  while ( firstSegment && (firstSegment->GetSize () > 0) && (nextSegmentSize > 0) )
+  while (firstSegment && (firstSegment->GetSize () > 0) && (nextSegmentSize > 0))
     {
       NS_LOG_LOGIC ("WHILE ( firstSegment && firstSegment->GetSize > 0 && nextSegmentSize > 0 )");
       NS_LOG_LOGIC ("    firstSegment size = " << firstSegment->GetSize ());
       NS_LOG_LOGIC ("    nextSegmentSize   = " << nextSegmentSize);
-      if ( (firstSegment->GetSize () > nextSegmentSize)
-           ||// Segment larger than 2047 octets can only be mapped to the end of the Data field
-           (firstSegment->GetSize () > 2047)
-           )
+      if ((firstSegment->GetSize () > nextSegmentSize)
+          ||  // Segment larger than 2047 octets can only be mapped to the end of the Data field
+          (firstSegment->GetSize () > 2047))
         {
           // Take the minimum size, due to the 2047-bytes 3GPP exception
           // This exception is due to the length of the LI field (just 11 bits)
@@ -500,12 +521,13 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
           else if (oldTag.GetStatus () == LteRlcSduStatusTag::LAST_SEGMENT)
             {
               newTag.SetStatus (LteRlcSduStatusTag::MIDDLE_SEGMENT);
-              //oldTag.SetStatus (LteRlcSduStatusTag::LAST_SEGMENT);
+              // oldTag.SetStatus (LteRlcSduStatusTag::LAST_SEGMENT);
             }
 
           // Give back the remaining segment to the transmission buffer
           firstSegment->RemoveAtStart (currSegmentSize);
-          NS_LOG_LOGIC ("    firstSegment size (after RemoveAtStart) = " << firstSegment->GetSize ());
+          NS_LOG_LOGIC (
+              "    firstSegment size (after RemoveAtStart) = " << firstSegment->GetSize ());
           if (firstSegment->GetSize () > 0)
             {
               firstSegment->AddPacketTag (oldTag);
@@ -516,7 +538,7 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
               NS_LOG_LOGIC ("    Txon buffer: Give back the remaining segment");
               NS_LOG_LOGIC ("    Txon buffers = " << m_txonBuffer.size ());
               NS_LOG_LOGIC ("    Front buffer size = " << m_txonBuffer.begin ()->m_pdu->GetSize ());
-              NS_LOG_LOGIC ("    txonBufferSize = " << m_txonBufferSize );
+              NS_LOG_LOGIC ("    txonBufferSize = " << m_txonBufferSize);
             }
           else
             {
@@ -555,9 +577,10 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
           // (NO more segments) ? exit
           // break;
         }
-      else if ( (nextSegmentSize - firstSegment->GetSize () <= 2) || (m_txonBuffer.size () == 0) )
+      else if ((nextSegmentSize - firstSegment->GetSize () <= 2) || (m_txonBuffer.size () == 0))
         {
-          NS_LOG_LOGIC ("    IF nextSegmentSize - firstSegment->GetSize () <= 2 || txonBuffer.size == 0");
+          NS_LOG_LOGIC (
+              "    IF nextSegmentSize - firstSegment->GetSize () <= 2 || txonBuffer.size == 0");
 
           // Add txBuffer.FirstBuffer to DataField
           dataFieldAddedSize = firstSegment->GetSize ();
@@ -576,7 +599,8 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
           if (m_txonBuffer.size () > 0)
             {
               NS_LOG_LOGIC ("        First SDU buffer  = " << m_txonBuffer.begin ()->m_pdu);
-              NS_LOG_LOGIC ("        First SDU size    = " << m_txonBuffer.begin ()->m_pdu->GetSize ());
+              NS_LOG_LOGIC (
+                  "        First SDU size    = " << m_txonBuffer.begin ()->m_pdu->GetSize ());
             }
           NS_LOG_LOGIC ("        Next segment size = " << nextSegmentSize);
 
@@ -585,7 +609,7 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
           // (NO more segments) ? exit
           // break;
         }
-      else // (firstSegment->GetSize () < m_nextSegmentSize) && (m_txBuffer.size () > 0)
+      else  // (firstSegment->GetSize () < m_nextSegmentSize) && (m_txBuffer.size () > 0)
         {
           NS_LOG_LOGIC ("    IF firstSegment < NextSegmentSize && txonBuffer.size > 0");
           // Add txBuffer.FirstBuffer to DataField
@@ -605,7 +629,8 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
           if (m_txonBuffer.size () > 0)
             {
               NS_LOG_LOGIC ("        First SDU buffer  = " << m_txonBuffer.begin ()->m_pdu);
-              NS_LOG_LOGIC ("        First SDU size    = " << m_txonBuffer.begin ()->m_pdu->GetSize ());
+              NS_LOG_LOGIC (
+                  "        First SDU size    = " << m_txonBuffer.begin ()->m_pdu->GetSize ());
             }
           NS_LOG_LOGIC ("        Next segment size = " << nextSegmentSize);
           NS_LOG_LOGIC ("        Remove SDU from TxBuffer");
@@ -615,16 +640,15 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
           firstSegmentTime = m_txonBuffer.begin ()->m_waitingSince;
           m_txonBufferSize -= m_txonBuffer.begin ()->m_pdu->GetSize ();
           m_txonBuffer.erase (m_txonBuffer.begin ());
-          NS_LOG_LOGIC ("        txBufferSize = " << m_txonBufferSize );
+          NS_LOG_LOGIC ("        txBufferSize = " << m_txonBufferSize);
         }
-
     }
 
   //
   // Build RLC header
   //
 
-  rlcAmHeader.SetSequenceNumber ( m_vtS++ );
+  rlcAmHeader.SetSequenceNumber (m_vtS++);
   rlcAmHeader.SetResegmentationFlag (LteRlcAmHeader::PDU);
   rlcAmHeader.SetLastSegmentFlag (LteRlcAmHeader::LAST_PDU_SEGMENT);
   rlcAmHeader.SetSegmentOffset (0);
@@ -634,16 +658,15 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
 
   // Calculate FramingInfo flag according the status of the SDUs in the DataField
   uint8_t framingInfo = 0;
-  std::vector< Ptr<Packet> >::iterator it;
+  std::vector<Ptr<Packet>>::iterator it;
   it = dataField.begin ();
 
   // FIRST SEGMENT
   LteRlcSduStatusTag tag;
   NS_ASSERT_MSG ((*it)->PeekPacketTag (tag), "LteRlcSduStatusTag is missing");
   (*it)->PeekPacketTag (tag);
-  if ( (tag.GetStatus () == LteRlcSduStatusTag::FULL_SDU)
-       || (tag.GetStatus () == LteRlcSduStatusTag::FIRST_SEGMENT)
-       )
+  if ((tag.GetStatus () == LteRlcSduStatusTag::FULL_SDU)
+      || (tag.GetStatus () == LteRlcSduStatusTag::FIRST_SEGMENT))
     {
       framingInfo |= LteRlcAmHeader::FIRST_BYTE;
     }
@@ -672,8 +695,8 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
 
   // LAST SEGMENT (Note: There could be only one and be the first one)
   it--;
-  if ( (tag.GetStatus () == LteRlcSduStatusTag::FULL_SDU)
-       || (tag.GetStatus () == LteRlcSduStatusTag::LAST_SEGMENT) )
+  if ((tag.GetStatus () == LteRlcSduStatusTag::FULL_SDU)
+      || (tag.GetStatus () == LteRlcSduStatusTag::LAST_SEGMENT))
     {
       framingInfo |= LteRlcAmHeader::LAST_BYTE;
     }
@@ -685,7 +708,6 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
   // Set the FramingInfo flag after the calculation
   rlcAmHeader.SetFramingInfo (framingInfo);
 
-
   // Calculate the Polling Bit (5.2.2.1)
   rlcAmHeader.SetPollingBit (LteRlcAmHeader::STATUS_REPORT_NOT_REQUESTED);
 
@@ -694,11 +716,9 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
   m_byteWithoutPoll += packet->GetSize ();
   NS_LOG_LOGIC ("BYTE_WITHOUT_POLL = " << m_byteWithoutPoll);
 
-  if ( (m_pduWithoutPoll >= m_pollPdu) || (m_byteWithoutPoll >= m_pollByte)
-       || ( (m_txonBuffer.empty ()) && (m_retxBufferSize == 0) )
-       || (m_vtS >= m_vtMs)
-       || m_pollRetransmitTimerJustExpired
-       )
+  if ((m_pduWithoutPoll >= m_pollPdu) || (m_byteWithoutPoll >= m_pollByte)
+      || ((m_txonBuffer.empty ()) && (m_retxBufferSize == 0)) || (m_vtS >= m_vtMs)
+      || m_pollRetransmitTimerJustExpired)
     {
       m_pollRetransmitTimerJustExpired = false;
       rlcAmHeader.SetPollingBit (LteRlcAmHeader::STATUS_REPORT_IS_REQUESTED);
@@ -708,23 +728,22 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
       m_pollSn = m_vtS - 1;
       NS_LOG_LOGIC ("New POLL_SN = " << m_pollSn);
 
-      if (!m_pollRetransmitTimer.IsRunning () )
+      if (!m_pollRetransmitTimer.IsRunning ())
         {
           NS_LOG_LOGIC ("Start PollRetransmit timer");
 
-          m_pollRetransmitTimer = Simulator::Schedule (m_pollRetransmitTimerValue,
-                                                       &LteRlcAm::ExpirePollRetransmitTimer, this);
+          m_pollRetransmitTimer = Simulator::Schedule (
+              m_pollRetransmitTimerValue, &LteRlcAm::ExpirePollRetransmitTimer, this);
         }
       else
         {
           NS_LOG_LOGIC ("Restart PollRetransmit timer");
 
           m_pollRetransmitTimer.Cancel ();
-          m_pollRetransmitTimer = Simulator::Schedule (m_pollRetransmitTimerValue,
-                                                       &LteRlcAm::ExpirePollRetransmitTimer, this);
+          m_pollRetransmitTimer = Simulator::Schedule (
+              m_pollRetransmitTimerValue, &LteRlcAm::ExpirePollRetransmitTimer, this);
         }
     }
-
 
   // Build RLC PDU with DataField and Header
   NS_LOG_LOGIC ("AM RLC header: " << rlcAmHeader);
@@ -738,9 +757,9 @@ LteRlcAm::DoNotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpPara
   // Store new PDU into the Transmitted PDU Buffer
   NS_LOG_LOGIC ("Put transmitted PDU in the txedBuffer");
   m_txedBufferSize += packet->GetSize ();
-  m_txedBuffer.at ( rlcAmHeader.GetSequenceNumber ().GetValue () ).m_pdu = packet->Copy ();
-  m_txedBuffer.at ( rlcAmHeader.GetSequenceNumber ().GetValue () ).m_retxCount = 0;
-  m_txedBuffer.at ( rlcAmHeader.GetSequenceNumber ().GetValue () ).m_waitingSince = Simulator::Now ();
+  m_txedBuffer.at (rlcAmHeader.GetSequenceNumber ().GetValue ()).m_pdu = packet->Copy ();
+  m_txedBuffer.at (rlcAmHeader.GetSequenceNumber ().GetValue ()).m_retxCount = 0;
+  m_txedBuffer.at (rlcAmHeader.GetSequenceNumber ().GetValue ()).m_waitingSince = Simulator::Now ();
 
   m_txPdu (m_rnti, m_lcid, packet->GetSize ());
 
@@ -762,11 +781,10 @@ LteRlcAm::DoNotifyHarqDeliveryFailure ()
   NS_LOG_FUNCTION (this);
 }
 
-
 void
 LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 {
-  NS_LOG_FUNCTION (this << m_rnti << (uint32_t) m_lcid << rxPduParams.p->GetSize ());
+  NS_LOG_FUNCTION (this << m_rnti << (uint32_t)m_lcid << rxPduParams.p->GetSize ());
 
   // Get RLC header parameters
   LteRlcAmHeader rlcAmHeader;
@@ -784,16 +802,15 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 
   m_rxPdu (m_rnti, m_lcid, rxPduParams.p->GetSize (), delay.GetNanoSeconds ());
 
-  if ( rlcAmHeader.IsDataPdu () )
+  if (rlcAmHeader.IsDataPdu ())
     {
-
       // 5.1.3.1   Transmit operations
 
       // 5.1.3.1.1       General
       //
       // The transmitting side of an AM RLC entity shall prioritize transmission of RLC control PDUs
-      // over RLC data PDUs. The transmitting side of an AM RLC entity shall prioritize retransmission
-      // of RLC data PDUs over transmission of new AMD PDUs.
+      // over RLC data PDUs. The transmitting side of an AM RLC entity shall prioritize
+      // retransmission of RLC data PDUs over transmission of new AMD PDUs.
       //
       // The transmitting side of an AM RLC entity shall maintain a transmitting window according to
       // state variables VT(A) and VT(MS) as follows:
@@ -803,21 +820,23 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
       // The transmitting side of an AM RLC entity shall not deliver to lower layer any RLC data PDU
       // whose SN falls outside of the transmitting window.
       //
-      // When delivering a new AMD PDU to lower layer, the transmitting side of an AM RLC entity shall:
+      // When delivering a new AMD PDU to lower layer, the transmitting side of an AM RLC entity
+      // shall:
       // - set the SN of the AMD PDU to VT(S), and then increment VT(S) by one.
       //
-      // The transmitting side of an AM RLC entity can receive a positive acknowledgement (confirmation
-      // of successful reception by its peer AM RLC entity) for a RLC data PDU by the following:
+      // The transmitting side of an AM RLC entity can receive a positive acknowledgement
+      // (confirmation of successful reception by its peer AM RLC entity) for a RLC data PDU by the
+      // following:
       // - STATUS PDU from its peer AM RLC entity.
       //
       // When receiving a positive acknowledgement for an AMD PDU with SN = VT(A), the transmitting
       // side of an AM RLC entity shall:
       // - set VT(A) equal to the SN of the AMD PDU with the smallest SN, whose SN falls within the
-      //   range VT(A) <= SN <= VT(S) and for which a positive acknowledgment has not been received yet.
+      //   range VT(A) <= SN <= VT(S) and for which a positive acknowledgment has not been received
+      //   yet.
       // - if positive acknowledgements have been received for all AMD PDUs associated with
       //   a transmitted RLC SDU:
       // - send an indication to the upper layers of successful delivery of the RLC SDU.
-
 
       // 5.1.3.2 Receive operations
       //
@@ -828,23 +847,25 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
       // - a SN falls within the receiving window if VR(R) <= SN < VR(MR);
       // - a SN falls outside of the receiving window otherwise.
       //
-      // When receiving a RLC data PDU from lower layer, the receiving side of an AM RLC entity shall:
-      // - either discard the received RLC data PDU or place it in the reception buffer (see sub clause 5.1.3.2.2);
+      // When receiving a RLC data PDU from lower layer, the receiving side of an AM RLC entity
+      // shall:
+      // - either discard the received RLC data PDU or place it in the reception buffer (see sub
+      // clause 5.1.3.2.2);
       // - if the received RLC data PDU was placed in the reception buffer:
-      // - update state variables, reassemble and deliver RLC SDUs to upper layer and start/stop t-Reordering as needed (see sub clause 5.1.3.2.3).
+      // - update state variables, reassemble and deliver RLC SDUs to upper layer and start/stop
+      // t-Reordering as needed (see sub clause 5.1.3.2.3).
       //
       // When t-Reordering expires, the receiving side of an AM RLC entity shall:
       // - update state variables and start t-Reordering as needed (see sub clause 5.1.3.2.4).
 
-
       SequenceNumber10 seqNumber = rlcAmHeader.GetSequenceNumber ();
       seqNumber.SetModulusBase (m_vrR);
 
-      if ( rlcAmHeader.GetResegmentationFlag () == LteRlcAmHeader::SEGMENT )
+      if (rlcAmHeader.GetResegmentationFlag () == LteRlcAmHeader::SEGMENT)
         {
           NS_LOG_LOGIC ("PDU segment received ( SN = " << seqNumber << " )");
         }
-      else if ( rlcAmHeader.GetResegmentationFlag () == LteRlcAmHeader::PDU )
+      else if (rlcAmHeader.GetResegmentationFlag () == LteRlcAmHeader::PDU)
         {
           NS_LOG_LOGIC ("PDU received ( SN = " << seqNumber << " )");
         }
@@ -855,7 +876,7 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
         }
 
       // STATUS PDU is requested
-      if ( rlcAmHeader.GetPollingBit () == LteRlcAmHeader::STATUS_REPORT_IS_REQUESTED )
+      if (rlcAmHeader.GetPollingBit () == LteRlcAmHeader::STATUS_REPORT_IS_REQUESTED)
         {
           m_statusPduRequested = true;
           m_statusPduBufferSize = 4;
@@ -869,13 +890,15 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
       // 5.1.3.2.2 Actions when a RLC data PDU is received from lower layer
       //
       // When a RLC data PDU is received from lower layer, where the RLC data PDU contains
-      // byte segment numbers y to z of an AMD PDU with SN = x, the receiving side of an AM RLC entity shall:
+      // byte segment numbers y to z of an AMD PDU with SN = x, the receiving side of an AM RLC
+      // entity shall:
       // - if x falls outside of the receiving window; or
       // - if byte segment numbers y to z of the AMD PDU with SN = x have been received before:
       //     - discard the received RLC data PDU;
       // - else:
       //     - place the received RLC data PDU in the reception buffer;
-      //     - if some byte segments of the AMD PDU contained in the RLC data PDU have been received before:
+      //     - if some byte segments of the AMD PDU contained in the RLC data PDU have been received
+      //     before:
       //         - discard the duplicate byte segments.
 
       NS_LOG_LOGIC ("VR(R)  = " << m_vrR);
@@ -886,32 +909,32 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 
       // - if x falls outside of the receiving window; or
       // - if byte segment numbers y to z of the AMD PDU with SN = x have been received before:
-      if ( !IsInsideReceivingWindow (seqNumber) )
+      if (!IsInsideReceivingWindow (seqNumber))
         {
           NS_LOG_LOGIC ("PDU discarded");
           return;
         }
       else
         {
-          // - if some byte segments of the AMD PDU contained in the RLC data PDU have been received before:
+          // - if some byte segments of the AMD PDU contained in the RLC data PDU have been received
+          // before:
           //         - discard the duplicate byte segments.
           // note: re-segmentation of AMD PDU is currently not supported,
           // so we just check that the segment was not received before
-          std::map <uint16_t, PduBuffer>::iterator it = m_rxonBuffer.find (seqNumber.GetValue ());
-          if (it != m_rxonBuffer.end () )
+          std::map<uint16_t, PduBuffer>::iterator it = m_rxonBuffer.find (seqNumber.GetValue ());
+          if (it != m_rxonBuffer.end ())
             {
               NS_ASSERT (it->second.m_byteSegments.size () > 0);
-              NS_ASSERT_MSG (it->second.m_byteSegments.size () == 1, "re-segmentation not supported");
+              NS_ASSERT_MSG (it->second.m_byteSegments.size () == 1,
+                             "re-segmentation not supported");
               NS_LOG_LOGIC ("PDU segment already received, discarded");
             }
           else
             {
               NS_LOG_LOGIC ("Place PDU in the reception buffer ( SN = " << seqNumber << " )");
-              m_rxonBuffer[ seqNumber.GetValue () ].m_byteSegments.push_back (rxPduParams.p);
-              m_rxonBuffer[ seqNumber.GetValue () ].m_pduComplete = true;
+              m_rxonBuffer[seqNumber.GetValue ()].m_byteSegments.push_back (rxPduParams.p);
+              m_rxonBuffer[seqNumber.GetValue ()].m_pduComplete = true;
             }
-
-
         }
 
       // 5.1.3.2.3 Actions when a RLC data PDU is placed in the reception buffer
@@ -921,7 +944,7 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
       // - if x >= VR(H)
       //     - update VR(H) to x+ 1;
 
-      if ( seqNumber >= m_vrH )
+      if (seqNumber >= m_vrH)
         {
           m_vrH = seqNumber + 1;
           NS_LOG_LOGIC ("New VR(H)  = " << m_vrH);
@@ -931,13 +954,11 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
       //     - update VR(MS) to the SN of the first AMD PDU with SN > current VR(MS) for
       //       which not all byte segments have been received;
 
-      std::map <uint16_t, PduBuffer>::iterator it = m_rxonBuffer.find (m_vrMs.GetValue ());
-      if ( it != m_rxonBuffer.end ()
-           && it->second.m_pduComplete )
+      std::map<uint16_t, PduBuffer>::iterator it = m_rxonBuffer.find (m_vrMs.GetValue ());
+      if (it != m_rxonBuffer.end () && it->second.m_pduComplete)
         {
           int firstVrMs = m_vrMs.GetValue ();
-          while ( it != m_rxonBuffer.end ()
-                  && it->second.m_pduComplete )
+          while (it != m_rxonBuffer.end () && it->second.m_pduComplete)
             {
               m_vrMs++;
               it = m_rxonBuffer.find (m_vrMs.GetValue ());
@@ -950,20 +971,22 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 
       // - if x = VR(R):
       //     - if all byte segments of the AMD PDU with SN = VR(R) are received:
-      //         - update VR(R) to the SN of the first AMD PDU with SN > current VR(R) for which not all byte segments have been received;
+      //         - update VR(R) to the SN of the first AMD PDU with SN > current VR(R) for which not
+      //         all byte segments have been received;
       //         - update VR(MR) to the updated VR(R) + AM_Window_Size;
-      //     - reassemble RLC SDUs from any byte segments of AMD PDUs with SN that falls outside of the receiving window and in-sequence byte segments of the AMD PDU with SN = VR(R), remove RLC headers when doing so and deliver the reassembled RLC SDUs to upper layer in sequence if not delivered before;
+      //     - reassemble RLC SDUs from any byte segments of AMD PDUs with SN that falls outside of
+      //     the receiving window and in-sequence byte segments of the AMD PDU with SN = VR(R),
+      //     remove RLC headers when doing so and deliver the reassembled RLC SDUs to upper layer in
+      //     sequence if not delivered before;
 
-      if ( seqNumber == m_vrR )
+      if (seqNumber == m_vrR)
         {
-          std::map <uint16_t, PduBuffer>::iterator it = m_rxonBuffer.find (seqNumber.GetValue ());
-          if ( it != m_rxonBuffer.end ()
-               && it->second.m_pduComplete )
+          std::map<uint16_t, PduBuffer>::iterator it = m_rxonBuffer.find (seqNumber.GetValue ());
+          if (it != m_rxonBuffer.end () && it->second.m_pduComplete)
             {
               it = m_rxonBuffer.find (m_vrR.GetValue ());
               int firstVrR = m_vrR.GetValue ();
-              while ( it != m_rxonBuffer.end ()
-                      && it->second.m_pduComplete )
+              while (it != m_rxonBuffer.end () && it->second.m_pduComplete)
                 {
                   NS_LOG_LOGIC ("Reassemble and Deliver ( SN = " << m_vrR << " )");
                   NS_ASSERT_MSG (it->second.m_byteSegments.size () == 1,
@@ -985,7 +1008,6 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 
               NS_LOG_LOGIC ("New VR(MR) = " << m_vrMr);
             }
-
         }
 
       // - if t-Reordering is running:
@@ -993,12 +1015,10 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
       //     - if VR(X) falls outside of the receiving window and VR(X) is not equal to VR(MR):
       //         - stop and reset t-Reordering;
 
-      if ( m_reorderingTimer.IsRunning () )
+      if (m_reorderingTimer.IsRunning ())
         {
           NS_LOG_LOGIC ("Reordering timer is running");
-          if ( (m_vrX == m_vrR)
-               || ( (!IsInsideReceivingWindow (m_vrX)) && (m_vrX != m_vrMr) )
-               )
+          if ((m_vrX == m_vrR) || ((!IsInsideReceivingWindow (m_vrX)) && (m_vrX != m_vrMr)))
             {
               /// \todo stop and reset the t-Reordering
               NS_LOG_LOGIC ("Stop reordering timer");
@@ -1006,25 +1026,26 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
             }
         }
 
-      // - if t-Reordering is not running (includes the case t-Reordering is stopped due to actions above):
+      // - if t-Reordering is not running (includes the case t-Reordering is stopped due to actions
+      // above):
       //     - if VR (H) > VR(R):
       //         - start t-Reordering;
       //         - set VR(X) to VR(H).
 
-      if ( !m_reorderingTimer.IsRunning () )
+      if (!m_reorderingTimer.IsRunning ())
         {
           NS_LOG_LOGIC ("Reordering timer is not running");
-          if ( m_vrH > m_vrR )
+          if (m_vrH > m_vrR)
             {
               NS_LOG_LOGIC ("Start reordering timer");
-              m_reorderingTimer = Simulator::Schedule (m_reorderingTimerValue,
-                                                       &LteRlcAm::ExpireReorderingTimer,this);
+              m_reorderingTimer = Simulator::Schedule (
+                  m_reorderingTimerValue, &LteRlcAm::ExpireReorderingTimer, this);
               m_vrX = m_vrH;
               NS_LOG_LOGIC ("New VR(X) = " << m_vrX);
             }
         }
     }
-  else if ( rlcAmHeader.IsControlPdu () )
+  else if (rlcAmHeader.IsControlPdu ())
     {
       NS_LOG_INFO ("Control AM RLC PDU");
 
@@ -1051,8 +1072,7 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 
           uint16_t seqNumberValue = sn.GetValue ();
 
-          if (m_pollRetransmitTimer.IsRunning ()
-              && (seqNumberValue == m_pollSn.GetValue ()))
+          if (m_pollRetransmitTimer.IsRunning () && (seqNumberValue == m_pollSn.GetValue ()))
             {
               m_pollRetransmitTimer.Cancel ();
             }
@@ -1066,9 +1086,12 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
               if (m_txedBuffer.at (seqNumberValue).m_pdu)
                 {
                   NS_LOG_INFO ("Move SN = " << seqNumberValue << " to retxBuffer");
-                  m_retxBuffer.at (seqNumberValue).m_pdu = m_txedBuffer.at (seqNumberValue).m_pdu->Copy ();
-                  m_retxBuffer.at (seqNumberValue).m_retxCount = m_txedBuffer.at (seqNumberValue).m_retxCount;
-                  m_retxBuffer.at (seqNumberValue).m_waitingSince = m_txedBuffer.at (seqNumberValue).m_waitingSince;
+                  m_retxBuffer.at (seqNumberValue).m_pdu
+                      = m_txedBuffer.at (seqNumberValue).m_pdu->Copy ();
+                  m_retxBuffer.at (seqNumberValue).m_retxCount
+                      = m_txedBuffer.at (seqNumberValue).m_retxCount;
+                  m_retxBuffer.at (seqNumberValue).m_waitingSince
+                      = m_txedBuffer.at (seqNumberValue).m_waitingSince;
                   m_retxBufferSize += m_retxBuffer.at (seqNumberValue).m_pdu->GetSize ();
 
                   m_txedBufferSize -= m_txedBuffer.at (seqNumberValue).m_pdu->GetSize ();
@@ -1078,7 +1101,6 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
                 }
 
               NS_ASSERT (m_retxBuffer.at (seqNumberValue).m_pdu);
-
             }
           else
             {
@@ -1087,7 +1109,8 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
               if (m_txedBuffer.at (seqNumberValue).m_pdu)
                 {
                   NS_LOG_INFO ("ACKed SN = " << seqNumberValue << " from txedBuffer");
-                  //               NS_LOG_INFO ("m_txedBuffer( " << m_vtA << " )->GetSize = " << m_txedBuffer.at (m_vtA.GetValue ())->GetSize ());
+                  //               NS_LOG_INFO ("m_txedBuffer( " << m_vtA << " )->GetSize = " <<
+                  //               m_txedBuffer.at (m_vtA.GetValue ())->GetSize ());
                   m_txedBufferSize -= m_txedBuffer.at (seqNumberValue).m_pdu->GetSize ();
                   m_txedBuffer.at (seqNumberValue).m_pdu = 0;
                   m_txedBuffer.at (seqNumberValue).m_waitingSince = MilliSeconds (0);
@@ -1102,7 +1125,6 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
                   m_retxBuffer.at (seqNumberValue).m_retxCount = 0;
                   m_retxBuffer.at (seqNumberValue).m_waitingSince = MilliSeconds (0);
                 }
-
             }
 
           NS_LOG_LOGIC ("retxBufferSize = " << m_retxBufferSize);
@@ -1120,32 +1142,28 @@ LteRlcAm::DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
               sn.SetModulusBase (m_vtA);
             }
 
-        } // loop over SN : VT(A) <= SN < ACK SN
+        }  // loop over SN : VT(A) <= SN < ACK SN
 
       return;
-
     }
   else
     {
       NS_LOG_WARN ("Wrong AM RLC PDU type");
       return;
     }
-
 }
-
 
 bool
 LteRlcAm::IsInsideReceivingWindow (SequenceNumber10 seqNumber)
 {
   NS_LOG_FUNCTION (this << seqNumber);
-  NS_LOG_LOGIC ("Receiving Window: " <<
-                m_vrR << " <= " << seqNumber << " <= " << m_vrMr);
+  NS_LOG_LOGIC ("Receiving Window: " << m_vrR << " <= " << seqNumber << " <= " << m_vrMr);
 
   m_vrR.SetModulusBase (m_vrR);
   m_vrMr.SetModulusBase (m_vrR);
   seqNumber.SetModulusBase (m_vrR);
 
-  if ( (m_vrR <= seqNumber) && (seqNumber < m_vrMr ) )
+  if ((m_vrR <= seqNumber) && (seqNumber < m_vrMr))
     {
       NS_LOG_LOGIC (seqNumber << " is INSIDE the receiving window");
       return true;
@@ -1156,7 +1174,6 @@ LteRlcAm::IsInsideReceivingWindow (SequenceNumber10 seqNumber)
       return false;
     }
 }
-
 
 void
 LteRlcAm::ReassembleAndDeliver (Ptr<Packet> packet)
@@ -1172,16 +1189,18 @@ LteRlcAm::ReassembleAndDeliver (Ptr<Packet> packet)
   SequenceNumber10 currSeqNumber = rlcAmHeader.GetSequenceNumber ();
   bool expectedSnLost;
 
-  if ( currSeqNumber != m_expectedSeqNumber )
+  if (currSeqNumber != m_expectedSeqNumber)
     {
       expectedSnLost = true;
-      NS_LOG_LOGIC ("There are losses. Expected SN = " << m_expectedSeqNumber << ". Current SN = " << currSeqNumber);
+      NS_LOG_LOGIC ("There are losses. Expected SN = " << m_expectedSeqNumber
+                                                       << ". Current SN = " << currSeqNumber);
       m_expectedSeqNumber = currSeqNumber + 1;
     }
   else
     {
       expectedSnLost = false;
-      NS_LOG_LOGIC ("No losses. Expected SN = " << m_expectedSeqNumber << ". Current SN = " << currSeqNumber);
+      NS_LOG_LOGIC ("No losses. Expected SN = " << m_expectedSeqNumber
+                                                << ". Current SN = " << currSeqNumber);
       m_expectedSeqNumber = m_expectedSeqNumber + 1;
     }
 
@@ -1193,19 +1212,20 @@ LteRlcAm::ReassembleAndDeliver (Ptr<Packet> packet)
       extensionBit = rlcAmHeader.PopExtensionBit ();
       NS_LOG_LOGIC ("E = " << (uint16_t)extensionBit);
 
-      if ( extensionBit == 0 )
+      if (extensionBit == 0)
         {
           m_sdusBuffer.push_back (packet);
         }
-      else // extensionBit == 1
+      else  // extensionBit == 1
         {
           lengthIndicator = rlcAmHeader.PopLengthIndicator ();
           NS_LOG_LOGIC ("LI = " << lengthIndicator);
 
           // Check if there is enough data in the packet
-          if ( lengthIndicator >= packet->GetSize () )
+          if (lengthIndicator >= packet->GetSize ())
             {
-              NS_LOG_LOGIC ("INTERNAL ERROR: Not enough data in the packet (" << packet->GetSize () << "). Needed LI=" << lengthIndicator);
+              NS_LOG_LOGIC ("INTERNAL ERROR: Not enough data in the packet ("
+                            << packet->GetSize () << "). Needed LI=" << lengthIndicator);
               /// \todo What to do in this case? Discard packet and continue? Or Assert?
             }
 
@@ -1216,9 +1236,9 @@ LteRlcAm::ReassembleAndDeliver (Ptr<Packet> packet)
           m_sdusBuffer.push_back (data_field);
         }
     }
-  while ( extensionBit == 1 );
+  while (extensionBit == 1);
 
-  std::list < Ptr<Packet> >::iterator it;
+  std::list<Ptr<Packet>>::iterator it;
 
   // Current reassembling state
   if (m_reassemblingState == WAITING_S0_FULL)
@@ -1234,7 +1254,6 @@ LteRlcAm::ReassembleAndDeliver (Ptr<Packet> packet)
       NS_LOG_LOGIC ("Reassembling State = Unknown state");
     }
 
-
   // Received framing Info
   NS_LOG_LOGIC ("Framing Info = " << (uint16_t)framingInfo);
   NS_LOG_LOGIC ("m_sdusBuffer = " << m_sdusBuffer.size ());
@@ -1244,155 +1263,210 @@ LteRlcAm::ReassembleAndDeliver (Ptr<Packet> packet)
     {
       switch (m_reassemblingState)
         {
-          case WAITING_S0_FULL:
-            switch (framingInfo)
-              {
-                case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
-                  m_reassemblingState = WAITING_S0_FULL;
+        case WAITING_S0_FULL:
+          switch (framingInfo)
+            {
+            case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+              m_reassemblingState = WAITING_S0_FULL;
 
-                  /**
-                  * Deliver one or multiple PDUs
-                  */
-                  for ( it = m_sdusBuffer.begin (); it != m_sdusBuffer.end (); it++ )
-                    {
-                      m_rlcSapUser->ReceivePdcpPdu (*it);
-                    }
-                  m_sdusBuffer.clear ();
-                  break;
+              /**
+               * Deliver one or multiple PDUs
+               */
+              for (it = m_sdusBuffer.begin (); it != m_sdusBuffer.end (); it++)
+                {
+                  m_rlcSapUser->ReceivePdcpPdu (*it);
+                }
+              m_sdusBuffer.clear ();
+              break;
 
-                case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
-                  m_reassemblingState = WAITING_SI_SF;
+            case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+              m_reassemblingState = WAITING_SI_SF;
 
-                  /**
-                  * Deliver full PDUs
-                  */
-                  while ( m_sdusBuffer.size () > 1 )
-                    {
-                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                      m_sdusBuffer.pop_front ();
-                    }
-
-                  /**
-                  * Keep S0
-                  */
-                  m_keepS0 = m_sdusBuffer.front ();
+              /**
+               * Deliver full PDUs
+               */
+              while (m_sdusBuffer.size () > 1)
+                {
+                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
                   m_sdusBuffer.pop_front ();
-                  break;
+                }
 
-                case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
-                case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
-                default:
+              /**
+               * Keep S0
+               */
+              m_keepS0 = m_sdusBuffer.front ();
+              m_sdusBuffer.pop_front ();
+              break;
+
+            case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+            case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+            default:
+              /**
+               * ERROR: Transition not possible
+               */
+              NS_LOG_LOGIC (
+                  "INTERNAL ERROR: Transition not possible. FI = " << (uint32_t)framingInfo);
+              break;
+            }
+          break;
+
+        case WAITING_SI_SF:
+          switch (framingInfo)
+            {
+            case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+              m_reassemblingState = WAITING_S0_FULL;
+
+              /**
+               * Deliver (Kept)S0 + SN
+               */
+              m_keepS0->AddAtEnd (m_sdusBuffer.front ());
+              m_sdusBuffer.pop_front ();
+              m_rlcSapUser->ReceivePdcpPdu (m_keepS0);
+
+              /**
+               * Deliver zero, one or multiple PDUs
+               */
+              while (!m_sdusBuffer.empty ())
+                {
+                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                  m_sdusBuffer.pop_front ();
+                }
+              break;
+
+            case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+              m_reassemblingState = WAITING_SI_SF;
+
+              /**
+               * Keep SI
+               */
+              if (m_sdusBuffer.size () == 1)
+                {
+                  m_keepS0->AddAtEnd (m_sdusBuffer.front ());
+                  m_sdusBuffer.pop_front ();
+                }
+              else  // m_sdusBuffer.size () > 1
+                {
                   /**
-                  * ERROR: Transition not possible
-                  */
-                  NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
-                  break;
-              }
-            break;
-
-          case WAITING_SI_SF:
-            switch (framingInfo)
-              {
-                case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
-                  m_reassemblingState = WAITING_S0_FULL;
-
-                  /**
-                  * Deliver (Kept)S0 + SN
-                  */
+                   * Deliver (Kept)S0 + SN
+                   */
                   m_keepS0->AddAtEnd (m_sdusBuffer.front ());
                   m_sdusBuffer.pop_front ();
                   m_rlcSapUser->ReceivePdcpPdu (m_keepS0);
 
                   /**
-                    * Deliver zero, one or multiple PDUs
-                    */
-                  while ( !m_sdusBuffer.empty () )
+                   * Deliver zero, one or multiple PDUs
+                   */
+                  while (m_sdusBuffer.size () > 1)
                     {
                       m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
                       m_sdusBuffer.pop_front ();
                     }
-                  break;
-
-                case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
-                  m_reassemblingState = WAITING_SI_SF;
 
                   /**
-                  * Keep SI
-                  */
-                  if ( m_sdusBuffer.size () == 1 )
-                    {
-                      m_keepS0->AddAtEnd (m_sdusBuffer.front ());
-                      m_sdusBuffer.pop_front ();
-                    }
-                  else             // m_sdusBuffer.size () > 1
-                    {
-                      /**
-                      * Deliver (Kept)S0 + SN
-                      */
-                      m_keepS0->AddAtEnd (m_sdusBuffer.front ());
-                      m_sdusBuffer.pop_front ();
-                      m_rlcSapUser->ReceivePdcpPdu (m_keepS0);
+                   * Keep S0
+                   */
+                  m_keepS0 = m_sdusBuffer.front ();
+                  m_sdusBuffer.pop_front ();
+                }
+              break;
 
-                      /**
-                      * Deliver zero, one or multiple PDUs
-                      */
-                      while ( m_sdusBuffer.size () > 1 )
-                        {
-                          m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                          m_sdusBuffer.pop_front ();
-                        }
+            case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+            case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+            default:
+              /**
+               * ERROR: Transition not possible
+               */
+              NS_LOG_LOGIC (
+                  "INTERNAL ERROR: Transition not possible. FI = " << (uint32_t)framingInfo);
+              break;
+            }
+          break;
 
-                      /**
-                      * Keep S0
-                      */
-                      m_keepS0 = m_sdusBuffer.front ();
-                      m_sdusBuffer.pop_front ();
-                    }
-                  break;
-
-                case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
-                case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
-                default:
-                  /**
-                    * ERROR: Transition not possible
-                    */
-                  NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
-                  break;
-              }
-            break;
-
-          default:
-            NS_LOG_LOGIC ("INTERNAL ERROR: Wrong reassembling state = " << (uint32_t) m_reassemblingState);
-            break;
+        default:
+          NS_LOG_LOGIC (
+              "INTERNAL ERROR: Wrong reassembling state = " << (uint32_t)m_reassemblingState);
+          break;
         }
     }
-  else // Reassemble the list of SDUs (when there are losses, i.e. the received SN is not the expected one)
+  else  // Reassemble the list of SDUs (when there are losses, i.e. the received SN is not the
+        // expected one)
     {
       switch (m_reassemblingState)
         {
-          case WAITING_S0_FULL:
-            switch (framingInfo)
-              {
-                case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+        case WAITING_S0_FULL:
+          switch (framingInfo)
+            {
+            case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+              m_reassemblingState = WAITING_S0_FULL;
+
+              /**
+               * Deliver one or multiple PDUs
+               */
+              for (it = m_sdusBuffer.begin (); it != m_sdusBuffer.end (); it++)
+                {
+                  m_rlcSapUser->ReceivePdcpPdu (*it);
+                }
+              m_sdusBuffer.clear ();
+              break;
+
+            case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+              m_reassemblingState = WAITING_SI_SF;
+
+              /**
+               * Deliver full PDUs
+               */
+              while (m_sdusBuffer.size () > 1)
+                {
+                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                  m_sdusBuffer.pop_front ();
+                }
+
+              /**
+               * Keep S0
+               */
+              m_keepS0 = m_sdusBuffer.front ();
+              m_sdusBuffer.pop_front ();
+              break;
+
+            case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+              m_reassemblingState = WAITING_S0_FULL;
+
+              /**
+               * Discard SN
+               */
+              m_sdusBuffer.pop_front ();
+
+              /**
+               * Deliver zero, one or multiple PDUs
+               */
+              while (!m_sdusBuffer.empty ())
+                {
+                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                  m_sdusBuffer.pop_front ();
+                }
+              break;
+
+            case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+              if (m_sdusBuffer.size () == 1)
+                {
                   m_reassemblingState = WAITING_S0_FULL;
-
-                  /**
-                   * Deliver one or multiple PDUs
-                   */
-                  for ( it = m_sdusBuffer.begin (); it != m_sdusBuffer.end (); it++ )
-                    {
-                      m_rlcSapUser->ReceivePdcpPdu (*it);
-                    }
-                  m_sdusBuffer.clear ();
-                  break;
-
-                case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+                }
+              else
+                {
                   m_reassemblingState = WAITING_SI_SF;
+                }
 
+              /**
+               * Discard SI or SN
+               */
+              m_sdusBuffer.pop_front ();
+
+              if (m_sdusBuffer.size () > 0)
+                {
                   /**
-                   * Deliver full PDUs
+                   * Deliver zero, one or multiple PDUs
                    */
-                  while ( m_sdusBuffer.size () > 1 )
+                  while (m_sdusBuffer.size () > 1)
                     {
                       m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
                       m_sdusBuffer.pop_front ();
@@ -1403,102 +1477,114 @@ LteRlcAm::ReassembleAndDeliver (Ptr<Packet> packet)
                    */
                   m_keepS0 = m_sdusBuffer.front ();
                   m_sdusBuffer.pop_front ();
-                  break;
+                }
+              break;
 
-                case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
-                  m_reassemblingState = WAITING_S0_FULL;
+            default:
+              /**
+               * ERROR: Transition not possible
+               */
+              NS_LOG_LOGIC (
+                  "INTERNAL ERROR: Transition not possible. FI = " << (uint32_t)framingInfo);
+              break;
+            }
+          break;
 
-                  /**
-                   * Discard SN
-                   */
+        case WAITING_SI_SF:
+          switch (framingInfo)
+            {
+            case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+              m_reassemblingState = WAITING_S0_FULL;
+
+              /**
+               * Discard S0
+               */
+              m_keepS0 = 0;
+
+              /**
+               * Deliver one or multiple PDUs
+               */
+              while (!m_sdusBuffer.empty ())
+                {
+                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
                   m_sdusBuffer.pop_front ();
+                }
+              break;
 
-                  /**
-                   * Deliver zero, one or multiple PDUs
-                   */
-                  while ( !m_sdusBuffer.empty () )
-                    {
-                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                      m_sdusBuffer.pop_front ();
-                    }
-                  break;
+            case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+              m_reassemblingState = WAITING_SI_SF;
 
-                case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
-                  if ( m_sdusBuffer.size () == 1 )
-                    {
-                      m_reassemblingState = WAITING_S0_FULL;
-                    }
-                  else
-                    {
-                      m_reassemblingState = WAITING_SI_SF;
-                    }
+              /**
+               * Discard S0
+               */
+              m_keepS0 = 0;
 
-                  /**
-                   * Discard SI or SN
-                   */
+              /**
+               * Deliver zero, one or multiple PDUs
+               */
+              while (m_sdusBuffer.size () > 1)
+                {
+                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
                   m_sdusBuffer.pop_front ();
+                }
 
-                  if ( m_sdusBuffer.size () > 0 )
-                    {
-                      /**
-                      * Deliver zero, one or multiple PDUs
-                      */
-                      while ( m_sdusBuffer.size () > 1 )
-                        {
-                          m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                          m_sdusBuffer.pop_front ();
-                        }
+              /**
+               * Keep S0
+               */
+              m_keepS0 = m_sdusBuffer.front ();
+              m_sdusBuffer.pop_front ();
 
-                      /**
-                      * Keep S0
-                      */
-                      m_keepS0 = m_sdusBuffer.front ();
-                      m_sdusBuffer.pop_front ();
-                    }
-                  break;
+              break;
 
-                default:
-                  /**
-                   * ERROR: Transition not possible
-                   */
-                  NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
-                  break;
-              }
-            break;
+            case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+              m_reassemblingState = WAITING_S0_FULL;
 
-          case WAITING_SI_SF:
-            switch (framingInfo)
-              {
-                case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
+              /**
+               * Discard S0
+               */
+              m_keepS0 = 0;
+
+              /**
+               * Discard SI or SN
+               */
+              m_sdusBuffer.pop_front ();
+
+              /**
+               * Deliver zero, one or multiple PDUs
+               */
+              while (!m_sdusBuffer.empty ())
+                {
+                  m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
+                  m_sdusBuffer.pop_front ();
+                }
+              break;
+
+            case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+              if (m_sdusBuffer.size () == 1)
+                {
                   m_reassemblingState = WAITING_S0_FULL;
-
-                  /**
-                   * Discard S0
-                   */
-                  m_keepS0 = 0;
-
-                  /**
-                   * Deliver one or multiple PDUs
-                   */
-                  while ( !m_sdusBuffer.empty () )
-                    {
-                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                      m_sdusBuffer.pop_front ();
-                    }
-                  break;
-
-                case (LteRlcAmHeader::FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
+                }
+              else
+                {
                   m_reassemblingState = WAITING_SI_SF;
+                }
 
-                  /**
-                   * Discard S0
-                   */
-                  m_keepS0 = 0;
+              /**
+               * Discard S0
+               */
+              m_keepS0 = 0;
 
+              /**
+               * Discard SI or SN
+               */
+              m_sdusBuffer.pop_front ();
+
+              if (m_sdusBuffer.size () > 0)
+                {
                   /**
                    * Deliver zero, one or multiple PDUs
                    */
-                  while ( m_sdusBuffer.size () > 1 )
+                  while (m_sdusBuffer.size () > 1)
                     {
                       m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
                       m_sdusBuffer.pop_front ();
@@ -1509,86 +1595,25 @@ LteRlcAm::ReassembleAndDeliver (Ptr<Packet> packet)
                    */
                   m_keepS0 = m_sdusBuffer.front ();
                   m_sdusBuffer.pop_front ();
+                }
+              break;
 
-                  break;
+            default:
+              /**
+               * ERROR: Transition not possible
+               */
+              NS_LOG_LOGIC (
+                  "INTERNAL ERROR: Transition not possible. FI = " << (uint32_t)framingInfo);
+              break;
+            }
+          break;
 
-                case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::LAST_BYTE):
-                  m_reassemblingState = WAITING_S0_FULL;
-
-                  /**
-                   * Discard S0
-                   */
-                  m_keepS0 = 0;
-
-                  /**
-                   * Discard SI or SN
-                   */
-                  m_sdusBuffer.pop_front ();
-
-                  /**
-                   * Deliver zero, one or multiple PDUs
-                   */
-                  while ( !m_sdusBuffer.empty () )
-                    {
-                      m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                      m_sdusBuffer.pop_front ();
-                    }
-                  break;
-
-                case (LteRlcAmHeader::NO_FIRST_BYTE | LteRlcAmHeader::NO_LAST_BYTE):
-                  if ( m_sdusBuffer.size () == 1 )
-                    {
-                      m_reassemblingState = WAITING_S0_FULL;
-                    }
-                  else
-                    {
-                      m_reassemblingState = WAITING_SI_SF;
-                    }
-
-                  /**
-                   * Discard S0
-                   */
-                  m_keepS0 = 0;
-
-                  /**
-                   * Discard SI or SN
-                   */
-                  m_sdusBuffer.pop_front ();
-
-                  if ( m_sdusBuffer.size () > 0 )
-                    {
-                      /**
-                       * Deliver zero, one or multiple PDUs
-                       */
-                      while ( m_sdusBuffer.size () > 1 )
-                        {
-                          m_rlcSapUser->ReceivePdcpPdu (m_sdusBuffer.front ());
-                          m_sdusBuffer.pop_front ();
-                        }
-
-                      /**
-                       * Keep S0
-                       */
-                      m_keepS0 = m_sdusBuffer.front ();
-                      m_sdusBuffer.pop_front ();
-                    }
-                  break;
-
-                default:
-                  /**
-                    * ERROR: Transition not possible
-                    */
-                  NS_LOG_LOGIC ("INTERNAL ERROR: Transition not possible. FI = " << (uint32_t) framingInfo);
-                  break;
-              }
-            break;
-
-          default:
-            NS_LOG_LOGIC ("INTERNAL ERROR: Wrong reassembling state = " << (uint32_t) m_reassemblingState);
-            break;
+        default:
+          NS_LOG_LOGIC (
+              "INTERNAL ERROR: Wrong reassembling state = " << (uint32_t)m_reassemblingState);
+          break;
         }
     }
-
 }
 
 void
@@ -1606,14 +1631,14 @@ LteRlcAm::DoReportBufferStatus (void)
 
   // Transmission Queue HOL time
   Time txonQueueHolDelay (0);
-  if ( m_txonBufferSize > 0 )
+  if (m_txonBufferSize > 0)
     {
       txonQueueHolDelay = now - m_txonBuffer.front ().m_waitingSince;
     }
 
   // Retransmission Queue HOL time
   Time retxQueueHolDelay;
-  if ( m_retxBufferSize > 0 )
+  if (m_retxBufferSize > 0)
     {
       Time senderTimestamp;
       if (m_retxBuffer.at (m_vtA.GetValue ()).m_pdu)
@@ -1639,7 +1664,7 @@ LteRlcAm::DoReportBufferStatus (void)
   r.retxQueueSize = m_retxBufferSize + m_txedBufferSize;
   r.retxQueueHolDelay = retxQueueHolDelay.GetMilliSeconds ();
 
-  if ( m_statusPduRequested && !m_statusProhibitTimer.IsRunning () )
+  if (m_statusPduRequested && !m_statusProhibitTimer.IsRunning ())
     {
       r.statusPduSize = m_statusPduBufferSize;
     }
@@ -1648,11 +1673,11 @@ LteRlcAm::DoReportBufferStatus (void)
       r.statusPduSize = 0;
     }
 
-  if ( r.txQueueSize != 0 || r.retxQueueSize != 0 || r.statusPduSize != 0 )
+  if (r.txQueueSize != 0 || r.retxQueueSize != 0 || r.statusPduSize != 0)
     {
       NS_LOG_INFO ("Send ReportBufferStatus: " << r.txQueueSize << ", " << r.txQueueHolDelay << ", "
-                                               << r.retxQueueSize << ", " << r.retxQueueHolDelay << ", "
-                                               << r.statusPduSize);
+                                               << r.retxQueueSize << ", " << r.retxQueueHolDelay
+                                               << ", " << r.statusPduSize);
       m_macSapProvider->ReportBufferStatus (r);
     }
   else
@@ -1660,7 +1685,6 @@ LteRlcAm::DoReportBufferStatus (void)
       NS_LOG_INFO ("ReportBufferStatus don't needed");
     }
 }
-
 
 void
 LteRlcAm::ExpireReorderingTimer (void)
@@ -1678,9 +1702,8 @@ LteRlcAm::ExpireReorderingTimer (void)
 
   m_vrMs = m_vrX;
   int firstVrMs = m_vrMs.GetValue ();
-  std::map <uint16_t, PduBuffer>::iterator it = m_rxonBuffer.find (m_vrMs.GetValue ());
-  while ( it != m_rxonBuffer.end ()
-          && it->second.m_pduComplete )
+  std::map<uint16_t, PduBuffer>::iterator it = m_rxonBuffer.find (m_vrMs.GetValue ());
+  while (it != m_rxonBuffer.end () && it->second.m_pduComplete)
     {
       m_vrMs++;
       it = m_rxonBuffer.find (m_vrMs.GetValue ());
@@ -1689,11 +1712,11 @@ LteRlcAm::ExpireReorderingTimer (void)
     }
   NS_LOG_LOGIC ("New VR(MS) = " << m_vrMs);
 
-  if ( m_vrH > m_vrMs )
+  if (m_vrH > m_vrMs)
     {
       NS_LOG_LOGIC ("Start reordering timer");
-      m_reorderingTimer = Simulator::Schedule (m_reorderingTimerValue,
-                                               &LteRlcAm::ExpireReorderingTimer,this);
+      m_reorderingTimer
+          = Simulator::Schedule (m_reorderingTimerValue, &LteRlcAm::ExpireReorderingTimer, this);
       m_vrX = m_vrH;
       NS_LOG_LOGIC ("New VR(MS) = " << m_vrMs);
     }
@@ -1720,15 +1743,15 @@ LteRlcAm::ExpirePollRetransmitTimer (void)
   // see section 5.2.2.3
   // note the difference between Rel 8 and Rel 11 specs; we follow Rel 11 here
   NS_ASSERT (m_vtS <= m_vtMs);
-  if ((m_txonBufferSize == 0 && m_retxBufferSize == 0)
-      || (m_vtS == m_vtMs))
+  if ((m_txonBufferSize == 0 && m_retxBufferSize == 0) || (m_vtS == m_vtMs))
     {
-      NS_LOG_INFO ("txonBuffer and retxBuffer empty. Move PDUs up to = " << m_vtS.GetValue () - 1 << " to retxBuffer");
+      NS_LOG_INFO ("txonBuffer and retxBuffer empty. Move PDUs up to = " << m_vtS.GetValue () - 1
+                                                                         << " to retxBuffer");
       for (SequenceNumber10 sn = m_vtA; sn < m_vtS; sn++)
         {
           bool pduAvailable = (bool)m_txedBuffer.at (sn.GetValue ()).m_pdu;
 
-          if ( pduAvailable )
+          if (pduAvailable)
             {
               uint16_t snValue = sn.GetValue ();
               NS_LOG_INFO ("Move PDU " << sn << " from txedBuffer to retxBuffer");
@@ -1748,7 +1771,6 @@ LteRlcAm::ExpirePollRetransmitTimer (void)
   DoReportBufferStatus ();
 }
 
-
 void
 LteRlcAm::ExpireStatusProhibitTimer (void)
 {
@@ -1767,4 +1789,4 @@ LteRlcAm::ExpireRbsTimer (void)
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

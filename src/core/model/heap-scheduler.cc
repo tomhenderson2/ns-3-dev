@@ -21,8 +21,9 @@
  */
 
 #include "heap-scheduler.h"
-#include "event-impl.h"
+
 #include "assert.h"
+#include "event-impl.h"
 #include "log.h"
 
 /**
@@ -31,7 +32,8 @@
  * Implementation of ns3::HeapScheduler class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("HeapScheduler");
 
@@ -41,10 +43,9 @@ TypeId
 HeapScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::HeapScheduler")
-    .SetParent<Scheduler> ()
-    .SetGroupName ("Core")
-    .AddConstructor<HeapScheduler> ()
-  ;
+                          .SetParent<Scheduler> ()
+                          .SetGroupName ("Core")
+                          .AddConstructor<HeapScheduler> ();
   return tid;
 }
 
@@ -54,7 +55,7 @@ HeapScheduler::HeapScheduler ()
   // we purposely waste an item at the start of
   // the array to make sure the indexes in the
   // array start at one.
-  Scheduler::Event empty = { 0,{ 0,0}};
+  Scheduler::Event empty = { 0, { 0, 0 } };
   m_heap.push_back (empty);
 }
 
@@ -69,18 +70,21 @@ HeapScheduler::Parent (std::size_t id) const
   NS_LOG_FUNCTION (this << id);
   return id / 2;
 }
+
 std::size_t
 HeapScheduler::Sibling (std::size_t id) const
 {
   NS_LOG_FUNCTION (this << id);
   return id + 1;
 }
+
 std::size_t
 HeapScheduler::LeftChild (std::size_t id) const
 {
   NS_LOG_FUNCTION (this << id);
   return id * 2;
 }
+
 std::size_t
 HeapScheduler::RightChild (std::size_t id) const
 {
@@ -108,7 +112,6 @@ HeapScheduler::Last (void) const
   NS_LOG_FUNCTION (this);
   return m_heap.size () - 1;
 }
-
 
 bool
 HeapScheduler::IsBottom (std::size_t id) const
@@ -139,7 +142,7 @@ std::size_t
 HeapScheduler::Smallest (std::size_t a, std::size_t b) const
 {
   NS_LOG_FUNCTION (this << a << b);
-  return IsLessStrictly (a,b) ? a : b;
+  return IsLessStrictly (a, b) ? a : b;
 }
 
 bool
@@ -154,8 +157,7 @@ HeapScheduler::BottomUp (void)
 {
   NS_LOG_FUNCTION (this);
   std::size_t index = Last ();
-  while (!IsRoot (index)
-         && IsLessStrictly (index, Parent (index)))
+  while (!IsRoot (index) && IsLessStrictly (index, Parent (index)))
     {
       Exch (index, Parent (index));
       index = Parent (index);
@@ -197,9 +199,8 @@ HeapScheduler::TopDown (std::size_t start)
   Exch (index, left);
 }
 
-
 void
-HeapScheduler::Insert (const Event &ev)
+HeapScheduler::Insert (const Event& ev)
 {
   NS_LOG_FUNCTION (this << &ev);
   m_heap.push_back (ev);
@@ -212,6 +213,7 @@ HeapScheduler::PeekNext (void) const
   NS_LOG_FUNCTION (this);
   return m_heap[Root ()];
 }
+
 Scheduler::Event
 HeapScheduler::RemoveNext (void)
 {
@@ -223,9 +225,8 @@ HeapScheduler::RemoveNext (void)
   return next;
 }
 
-
 void
-HeapScheduler::Remove (const Event &ev)
+HeapScheduler::Remove (const Event& ev)
 {
   NS_LOG_FUNCTION (this << &ev);
   std::size_t uid = ev.key.m_uid;
@@ -243,5 +244,4 @@ HeapScheduler::Remove (const Event &ev)
   NS_ASSERT (false);
 }
 
-} // namespace ns3
-
+}  // namespace ns3

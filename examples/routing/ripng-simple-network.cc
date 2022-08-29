@@ -50,26 +50,28 @@
 //    the Echo Reply is unable to reach the sender.
 // Examining the .pcap files with Wireshark can confirm this effect.
 
-
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
-#include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv6-routing-table-entry.h"
+#include "ns3/ipv6-static-routing-helper.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("RipNgSimpleRouting");
 
-void TearDownLink (Ptr<Node> nodeA, Ptr<Node> nodeB, uint32_t interfaceA, uint32_t interfaceB)
+void
+TearDownLink (Ptr<Node> nodeA, Ptr<Node> nodeB, uint32_t interfaceA, uint32_t interfaceB)
 {
   nodeA->GetObject<Ipv6> ()->SetDown (interfaceA);
   nodeB->GetObject<Ipv6> ()->SetDown (interfaceB);
 }
 
-int main (int argc, char **argv)
+int
+main (int argc, char** argv)
 {
   bool verbose = false;
   bool printRoutingTables = false;
@@ -78,9 +80,12 @@ int main (int argc, char **argv)
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("verbose", "turn on log components", verbose);
-  cmd.AddValue ("printRoutingTables", "Print routing tables at 30, 60 and 90 seconds", printRoutingTables);
+  cmd.AddValue (
+      "printRoutingTables", "Print routing tables at 30, 60 and 90 seconds", printRoutingTables);
   cmd.AddValue ("showPings", "Show Ping6 reception", showPings);
-  cmd.AddValue ("splitHorizonStrategy", "Split Horizon strategy to use (NoSplitHorizon, SplitHorizon, PoisonReverse)", SplitHorizon);
+  cmd.AddValue ("splitHorizonStrategy",
+                "Split Horizon strategy to use (NoSplitHorizon, SplitHorizon, PoisonReverse)",
+                SplitHorizon);
   cmd.Parse (argc, argv);
 
   if (verbose)
@@ -134,7 +139,6 @@ int main (int argc, char **argv)
   NodeContainer net7 (d, dst);
   NodeContainer routers (a, b, c, d);
   NodeContainer nodes (src, dst);
-
 
   NS_LOG_INFO ("Create channels.");
   CsmaHelper csma;
@@ -267,4 +271,3 @@ int main (int argc, char **argv)
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
 }
-

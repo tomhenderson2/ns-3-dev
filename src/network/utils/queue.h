@@ -23,19 +23,21 @@
 #ifndef QUEUE_H
 #define QUEUE_H
 
-#include "ns3/packet.h"
+#include "ns3/log.h"
 #include "ns3/object.h"
+#include "ns3/packet.h"
+#include "ns3/queue-fwd.h"
+#include "ns3/queue-item.h"
+#include "ns3/queue-size.h"
 #include "ns3/traced-callback.h"
 #include "ns3/traced-value.h"
-#include "ns3/log.h"
-#include "ns3/queue-size.h"
-#include "ns3/queue-item.h"
-#include "ns3/queue-fwd.h"
-#include <string>
+
 #include <sstream>
+#include <string>
 #include <type_traits>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup network
@@ -213,20 +215,19 @@ public:
 #endif
 
 protected:
-  TracedValue<uint32_t> m_nBytes;               //!< Number of bytes in the queue
-  uint32_t m_nTotalReceivedBytes;               //!< Total received bytes
-  TracedValue<uint32_t> m_nPackets;             //!< Number of packets in the queue
-  uint32_t m_nTotalReceivedPackets;             //!< Total received packets
-  uint32_t m_nTotalDroppedBytes;                //!< Total dropped bytes
-  uint32_t m_nTotalDroppedBytesBeforeEnqueue;   //!< Total dropped bytes before enqueue
-  uint32_t m_nTotalDroppedBytesAfterDequeue;    //!< Total dropped bytes after dequeue
-  uint32_t m_nTotalDroppedPackets;              //!< Total dropped packets
-  uint32_t m_nTotalDroppedPacketsBeforeEnqueue; //!< Total dropped packets before enqueue
+  TracedValue<uint32_t> m_nBytes;  //!< Number of bytes in the queue
+  uint32_t m_nTotalReceivedBytes;  //!< Total received bytes
+  TracedValue<uint32_t> m_nPackets;  //!< Number of packets in the queue
+  uint32_t m_nTotalReceivedPackets;  //!< Total received packets
+  uint32_t m_nTotalDroppedBytes;  //!< Total dropped bytes
+  uint32_t m_nTotalDroppedBytesBeforeEnqueue;  //!< Total dropped bytes before enqueue
+  uint32_t m_nTotalDroppedBytesAfterDequeue;  //!< Total dropped bytes after dequeue
+  uint32_t m_nTotalDroppedPackets;  //!< Total dropped packets
+  uint32_t m_nTotalDroppedPacketsBeforeEnqueue;  //!< Total dropped packets before enqueue
   uint32_t m_nTotalDroppedPacketsAfterDequeue;  //!< Total dropped packets after dequeue
 
-  QueueSize m_maxSize;                //!< max queue size
+  QueueSize m_maxSize;  //!< max queue size
 };
-
 
 /**
  * \ingroup queue
@@ -294,7 +295,7 @@ public:
    * counting it and tracing it as both dequeued and dropped
    * \return 0 if the operation was not successful; the item otherwise.
    */
-  virtual Ptr<Item>  Remove (void) = 0;
+  virtual Ptr<Item> Remove (void) = 0;
 
   /**
    * Get a copy of an item in the queue (each subclass defines the position)
@@ -402,7 +403,8 @@ private:
      * \param it the given const iterator
      * \return the item included in the element pointed to by the given iterator
      */
-    static Ptr<Item> GetItem (const Container&, const ConstIterator it)
+    static Ptr<Item>
+    GetItem (const Container&, const ConstIterator it)
     {
       return *it;
     }
@@ -415,34 +417,36 @@ private:
    * wrapper to invoke such a method.
    */
   template <class T>
-  struct MakeGetItem<T, std::void_t<decltype (std::declval<T> ().GetItem (std::declval<ConstIterator> ()))> >
+  struct MakeGetItem<
+      T,
+      std::void_t<decltype (std::declval<T> ().GetItem (std::declval<ConstIterator> ()))>>
   {
     /**
      * \param container the container
      * \param it the given const iterator
      * \return the item included in the element pointed to by the given iterator
      */
-    static Ptr<Item> GetItem (const Container& container, const ConstIterator it)
+    static Ptr<Item>
+    GetItem (const Container& container, const ConstIterator it)
     {
       return container.GetItem (it);
     }
   };
 
-  Container m_packets;                      //!< the items in the queue
-  NS_LOG_TEMPLATE_DECLARE;                  //!< the log component
+  Container m_packets;  //!< the items in the queue
+  NS_LOG_TEMPLATE_DECLARE;  //!< the log component
 
   /// Traced callback: fired when a packet is enqueued
-  TracedCallback<Ptr<const Item> > m_traceEnqueue;
+  TracedCallback<Ptr<const Item>> m_traceEnqueue;
   /// Traced callback: fired when a packet is dequeued
-  TracedCallback<Ptr<const Item> > m_traceDequeue;
+  TracedCallback<Ptr<const Item>> m_traceDequeue;
   /// Traced callback: fired when a packet is dropped
-  TracedCallback<Ptr<const Item> > m_traceDrop;
+  TracedCallback<Ptr<const Item>> m_traceDrop;
   /// Traced callback: fired when a packet is dropped before enqueue
-  TracedCallback<Ptr<const Item> > m_traceDropBeforeEnqueue;
+  TracedCallback<Ptr<const Item>> m_traceDropBeforeEnqueue;
   /// Traced callback: fired when a packet is dropped after dequeue
-  TracedCallback<Ptr<const Item> > m_traceDropAfterDequeue;
+  TracedCallback<Ptr<const Item>> m_traceDropAfterDequeue;
 };
-
 
 /**
  * Implementation of the templates declared above.
@@ -452,41 +456,50 @@ template <typename Item, typename Container>
 TypeId
 Queue<Item, Container>::GetTypeId (void)
 {
-  std::string name = GetTemplateClassName<Queue<Item, Container> > ();
+  std::string name = GetTemplateClassName<Queue<Item, Container>> ();
   auto startPos = name.find ('<') + 1;
   auto endPos = name.find_first_of (",>", startPos);
   std::string tcbName = "ns3::" + name.substr (startPos, endPos - startPos) + "::TracedCallback";
 
-  static TypeId tid = TypeId (name)
-    .SetParent<QueueBase> ()
-    .SetGroupName ("Network")
-    .AddTraceSource ("Enqueue", "Enqueue a packet in the queue.",
-                     MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceEnqueue),
-                     tcbName)
-    .AddTraceSource ("Dequeue", "Dequeue a packet from the queue.",
-                     MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceDequeue),
-                     tcbName)
-    .AddTraceSource ("Drop", "Drop a packet (for whatever reason).",
-                     MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceDrop),
-                     tcbName)
-    .AddTraceSource ("DropBeforeEnqueue", "Drop a packet before enqueue.",
-                     MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceDropBeforeEnqueue),
-                     tcbName)
-    .AddTraceSource ("DropAfterDequeue", "Drop a packet after dequeue.",
-                     MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceDropAfterDequeue),
-                     tcbName)
-  ;
+  static TypeId tid
+      = TypeId (name)
+            .SetParent<QueueBase> ()
+            .SetGroupName ("Network")
+            .AddTraceSource ("Enqueue",
+                             "Enqueue a packet in the queue.",
+                             MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceEnqueue),
+                             tcbName)
+            .AddTraceSource ("Dequeue",
+                             "Dequeue a packet from the queue.",
+                             MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceDequeue),
+                             tcbName)
+            .AddTraceSource ("Drop",
+                             "Drop a packet (for whatever reason).",
+                             MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceDrop),
+                             tcbName)
+            .AddTraceSource (
+                "DropBeforeEnqueue",
+                "Drop a packet before enqueue.",
+                MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceDropBeforeEnqueue),
+                tcbName)
+            .AddTraceSource (
+                "DropAfterDequeue",
+                "Drop a packet after dequeue.",
+                MakeTraceSourceAccessor (&Queue<Item, Container>::m_traceDropAfterDequeue),
+                tcbName);
   return tid;
 }
 
 template <typename Item, typename Container>
 Queue<Item, Container>::Queue ()
-  : NS_LOG_TEMPLATE_DEFINE ("Queue")
-{}
+    : NS_LOG_TEMPLATE_DEFINE ("Queue")
+{
+}
 
 template <typename Item, typename Container>
 Queue<Item, Container>::~Queue ()
-{}
+{
+}
 
 template <typename Item, typename Container>
 const Container&
@@ -668,6 +681,6 @@ Queue<Item, Container>::DropAfterDequeue (Ptr<Item> item)
 extern template class Queue<Packet>;
 extern template class Queue<QueueDiscItem>;
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* QUEUE_H */

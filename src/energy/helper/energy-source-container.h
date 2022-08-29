@@ -25,10 +25,12 @@
 
 #include "ns3/energy-source.h"
 #include "ns3/object.h"
-#include <vector>
-#include <stdint.h>
 
-namespace ns3 {
+#include <stdint.h>
+#include <vector>
+
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -45,7 +47,7 @@ class EnergySourceContainer : public Object
 {
 public:
   /// Const iterator for EnergySource container
-  typedef std::vector< Ptr<EnergySource> >::const_iterator Iterator;
+  typedef std::vector<Ptr<EnergySource>>::const_iterator Iterator;
 
 public:
   /**
@@ -86,8 +88,7 @@ public:
    * \note Can be used to concatenate 2 Ptr<EnergySource> directly. C++ will be
    * calling EnergySourceContainer constructor with Ptr<EnergySource> first.
    */
-  EnergySourceContainer (const EnergySourceContainer &a,
-                         const EnergySourceContainer &b);
+  EnergySourceContainer (const EnergySourceContainer& a, const EnergySourceContainer& b);
 
   /**
    * \brief Get an iterator which refers to the first EnergySource pointer in
@@ -178,10 +179,9 @@ private:
   virtual void DoInitialize (void);
 
 private:
-  std::vector< Ptr<EnergySource> > m_sources; //!< Energy source container
-
+  std::vector<Ptr<EnergySource>> m_sources;  //!< Energy source container
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* ENERGY_SOURCE_CONTAINER_H */

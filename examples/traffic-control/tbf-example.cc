@@ -22,11 +22,11 @@
  *         RedQueueDisc traffic-control example to accommodate TbfQueueDisc example.
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/traffic-control-module.h"
 
 // This simple example shows how to use TrafficControlHelper to install a
@@ -64,10 +64,9 @@ SecondBucketTokensTrace (uint32_t oldValue, uint32_t newValue)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
-  double simulationTime = 10; //seconds
+  double simulationTime = 10;  // seconds
   uint32_t burst = 10000;
   uint32_t mtu = 0;
   DataRate rate = DataRate ("1Mbps");
@@ -96,10 +95,14 @@ main (int argc, char *argv[])
 
   TrafficControlHelper tch;
   tch.SetRootQueueDisc ("ns3::TbfQueueDisc",
-                        "Burst", UintegerValue (burst),
-                        "Mtu", UintegerValue (mtu),
-                        "Rate", DataRateValue (DataRate (rate)),
-                        "PeakRate", DataRateValue (DataRate (peakRate)));
+                        "Burst",
+                        UintegerValue (burst),
+                        "Mtu",
+                        UintegerValue (mtu),
+                        "Rate",
+                        DataRateValue (DataRate (rate)),
+                        "PeakRate",
+                        DataRateValue (DataRate (peakRate)));
   QueueDiscContainer qdiscs = tch.Install (devices);
 
   Ptr<QueueDisc> q = qdiscs.Get (1);
@@ -111,7 +114,7 @@ main (int argc, char *argv[])
 
   Ipv4InterfaceContainer interfaces = address.Assign (devices);
 
-  //Flow
+  // Flow
   uint16_t port = 7;
   Address localAddress (InetSocketAddress (Ipv4Address::GetAny (), port));
   PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory", localAddress);
@@ -124,10 +127,10 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (payloadSize));
 
   OnOffHelper onoff ("ns3::TcpSocketFactory", Ipv4Address::GetAny ());
-  onoff.SetAttribute ("OnTime",  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+  onoff.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
   onoff.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0.2]"));
   onoff.SetAttribute ("PacketSize", UintegerValue (payloadSize));
-  onoff.SetAttribute ("DataRate", StringValue ("1.1Mb/s")); //bit/s
+  onoff.SetAttribute ("DataRate", StringValue ("1.1Mb/s"));  // bit/s
   ApplicationContainer apps;
 
   InetSocketAddress rmt (interfaces.GetAddress (0), port);

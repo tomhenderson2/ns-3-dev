@@ -23,7 +23,8 @@
 
 #include "ns3/spectrum-phy.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class SpectrumWifiPhy;
 
@@ -65,11 +66,11 @@ public:
 private:
   void DoDispose (void) override;
 
-  Ptr<SpectrumWifiPhy> m_spectrumWifiPhy; ///< spectrum PHY
-  Ptr<NetDevice> m_netDevice; ///< the device
-  Ptr<SpectrumChannel> m_channel; ///< spectrum channel
+  Ptr<SpectrumWifiPhy> m_spectrumWifiPhy;  ///< spectrum PHY
+  Ptr<NetDevice> m_netDevice;  ///< the device
+  Ptr<SpectrumChannel> m_channel;  ///< spectrum channel
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif  /* WIFI_SPECTRUM_PHY_INTERFACE_H */
+#endif /* WIFI_SPECTRUM_PHY_INTERFACE_H */

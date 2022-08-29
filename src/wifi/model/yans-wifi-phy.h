@@ -25,7 +25,8 @@
 
 #include "wifi-phy.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class YansWifiChannel;
 
@@ -73,9 +74,9 @@ protected:
   void DoDispose (void) override;
 
 private:
-  Ptr<YansWifiChannel> m_channel; //!< YansWifiChannel that this YansWifiPhy is connected to
+  Ptr<YansWifiChannel> m_channel;  //!< YansWifiChannel that this YansWifiPhy is connected to
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* YANS_WIFI_PHY_H */

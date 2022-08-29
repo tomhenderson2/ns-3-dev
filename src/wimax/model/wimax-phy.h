@@ -21,18 +21,21 @@
 #ifndef WIMAX_PHY_H
 #define WIMAX_PHY_H
 
-#include <stdint.h>
-#include <list>
-#include "ns3/callback.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
 #include "bvec.h"
 #include "send-params.h"
+
+#include "ns3/callback.h"
+#include "ns3/event-id.h"
 #include "ns3/log.h"
+#include "ns3/nstime.h"
 #include "ns3/object.h"
 #include "ns3/traced-callback.h"
 
-namespace ns3 {
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class WimaxChannel;
 class WimaxNetDevice;
@@ -48,7 +51,7 @@ class WimaxPhy : public Object
 {
 public:
   /// ModulationType enumeration
-  enum ModulationType // Table 356 and 362
+  enum ModulationType  // Table 356 and 362
   {
     MODULATION_TYPE_BPSK_12,
     MODULATION_TYPE_QPSK_12,
@@ -104,16 +107,16 @@ public:
    * \brief set the callback function to call when a burst is received
    * \param callback the callback function to call when a burst is received
    */
-  void SetReceiveCallback (Callback<void, Ptr<const PacketBurst> > callback);
+  void SetReceiveCallback (Callback<void, Ptr<const PacketBurst>> callback);
   /**
    * \return the receive callback
    */
-  Callback<void, Ptr<const PacketBurst> > GetReceiveCallback (void) const;
+  Callback<void, Ptr<const PacketBurst>> GetReceiveCallback (void) const;
   /**
    * \brief send a packet on the channel
    * \param params the parameters used to send the packet
    */
-  virtual void Send (SendParams *params) = 0;
+  virtual void Send (SendParams* params) = 0;
   /**
    * \brief Get the type of the physical layer
    * \returns the phy type
@@ -270,19 +273,20 @@ public:
   bool IsDuplex (void) const;
   /**
    * \brief set the state of the device
-   * \param state the state to be set (PHY_STATE_IDLE, PHY_STATE_SCANNING, PHY_STATE_TX, PHY_STATE_RX)
+   * \param state the state to be set (PHY_STATE_IDLE, PHY_STATE_SCANNING, PHY_STATE_TX,
+   * PHY_STATE_RX)
    */
   void SetState (PhyState state);
   /**
    * Get the state of the device
-   * \return the state of the device (PHY_STATE_IDLE, PHY_STATE_SCANNING, PHY_STATE_TX, PHY_STATE_RX)
+   * \return the state of the device (PHY_STATE_IDLE, PHY_STATE_SCANNING, PHY_STATE_TX,
+   * PHY_STATE_RX)
    */
   PhyState GetState (void) const;
   /**
-   * \brief scan a frequency for maximum timeout seconds and call the callback if the frequency can be used
-   * \param frequency the frequency to scan
-   * \param timeout the timeout before considering the channel as unusable
-   * \param callback the function to call if the channel could be used
+   * \brief scan a frequency for maximum timeout seconds and call the callback if the frequency can
+   * be used \param frequency the frequency to scan \param timeout the timeout before considering
+   * the channel as unusable \param callback the function to call if the channel could be used
    */
   void StartScanning (uint64_t frequency, Time timeout, Callback<void, bool, uint64_t> callback);
 
@@ -320,9 +324,8 @@ public:
    */
   uint64_t GetNrSymbols (uint32_t size, ModulationType modulationType) const;
   /**
-   * Get the maximum number of bytes that could be carried by symbols symbols using the modulation modulationType
-   * \return the maximum number of bytes
-   * \param symbols the number of symbols to use
+   * Get the maximum number of bytes that could be carried by symbols symbols using the modulation
+   * modulationType \return the maximum number of bytes \param symbols the number of symbols to use
    * \param modulationType the modulation that will be used
    */
   uint64_t GetNrBytes (uint32_t symbols, ModulationType modulationType) const;
@@ -380,7 +383,9 @@ private:
    * \param bitsPerSymbol the number of bits per symbol page
    * \param fecCode the FEC code
    */
-  void GetModulationFecParams (ModulationType modulationType, uint8_t &bitsPerSymbol, double &fecCode) const;
+  void GetModulationFecParams (ModulationType modulationType,
+                               uint8_t& bitsPerSymbol,
+                               double& fecCode) const;
   /// End scanning
   void EndScanning (void);
   /**
@@ -464,31 +469,31 @@ private:
    */
   virtual double DoGetGValue (void) const = 0;
 
-  Ptr<WimaxNetDevice> m_device; ///< the device
-  Ptr<WimaxChannel> m_channel; ///< channel
+  Ptr<WimaxNetDevice> m_device;  ///< the device
+  Ptr<WimaxChannel> m_channel;  ///< channel
 
-  uint64_t m_txFrequency; ///< transmit frequency
-  uint64_t m_rxFrequency; ///< receive frequency
-  uint64_t m_scanningFrequency; ///< scanning frequency
-  EventId m_dlChnlSrchTimeoutEvent; ///< DL channel search timeout event
-  bool m_duplex; ///< duplex
-  PhyState m_state; ///< state
+  uint64_t m_txFrequency;  ///< transmit frequency
+  uint64_t m_rxFrequency;  ///< receive frequency
+  uint64_t m_scanningFrequency;  ///< scanning frequency
+  EventId m_dlChnlSrchTimeoutEvent;  ///< DL channel search timeout event
+  bool m_duplex;  ///< duplex
+  PhyState m_state;  ///< state
 
-  Callback<void, Ptr<const PacketBurst> > m_rxCallback; ///< receive callback function
-  Callback<void, bool, uint64_t> m_scanningCallback; ///< scanning callback function
+  Callback<void, Ptr<const PacketBurst>> m_rxCallback;  ///< receive callback function
+  Callback<void, bool, uint64_t> m_scanningCallback;  ///< scanning callback function
 
-  uint8_t m_nrCarriers; ///< number of carriers
-  Time m_frameDuration; ///< in seconds
-  uint32_t m_frequency; ///< in KHz
-  uint32_t m_channelBandwidth; ///< in Hz
-  Time m_psDuration; ///< in seconds
-  Time m_symbolDuration; ///< in seconds
-  uint16_t m_psPerSymbol; ///< ps per sumbol
-  uint16_t m_psPerFrame; ///< ps per framce
-  uint32_t m_symbolsPerFrame; ///< symbols per frame
-  Ptr<Object> m_mobility; ///< modility model
+  uint8_t m_nrCarriers;  ///< number of carriers
+  Time m_frameDuration;  ///< in seconds
+  uint32_t m_frequency;  ///< in KHz
+  uint32_t m_channelBandwidth;  ///< in Hz
+  Time m_psDuration;  ///< in seconds
+  Time m_symbolDuration;  ///< in seconds
+  uint16_t m_psPerSymbol;  ///< ps per sumbol
+  uint16_t m_psPerFrame;  ///< ps per framce
+  uint32_t m_symbolsPerFrame;  ///< symbols per frame
+  Ptr<Object> m_mobility;  ///< modility model
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* WIMAX_PHY_H */

@@ -19,8 +19,8 @@
  */
 
 #include <iomanip>
-#include <sstream>
 #include <ios>
+#include <sstream>
 
 /**
  * \file
@@ -39,13 +39,13 @@
  * be excluded for regression comparisons.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 template <typename T>
 class Ptr;
 class Address;
 class Packet;
-
 
 /**
  * \ingroup mpi
@@ -55,16 +55,16 @@ class Packet;
  *
  * \param x The output operators.
  */
-#define RANK0COUT(x)                                                                   \
-  do                                                                                   \
-  if (SinkTracer::GetWorldRank () == 0)                                              \
-    {                                                                                \
-      std::cout << "TEST : ";                                                        \
-      std::ios_base::fmtflags f ( std::cout.flags () );                                \
-      std::cout << std::setfill ('0') << std::setw (5) << SinkTracer::GetLineCount (); \
-      std::cout.flags ( f );                                                          \
-      std::cout << " : " << x;                                                       \
-    }                                                                                \
+#define RANK0COUT(x)                                                                     \
+  do                                                                                     \
+    if (SinkTracer::GetWorldRank () == 0)                                                \
+      {                                                                                  \
+        std::cout << "TEST : ";                                                          \
+        std::ios_base::fmtflags f (std::cout.flags ());                                  \
+        std::cout << std::setfill ('0') << std::setw (5) << SinkTracer::GetLineCount (); \
+        std::cout.flags (f);                                                             \
+        std::cout << " : " << x;                                                         \
+      }                                                                                  \
   while (false)
 
 /**
@@ -75,12 +75,12 @@ class Packet;
  *
  * \param x The output operators.
  */
-#define RANK0COUTAPPEND(x)                      \
-  do                                            \
-  if (SinkTracer::GetWorldRank () == 0)       \
-    {                                         \
-      std::cout << x;                        \
-    }                                         \
+#define RANK0COUTAPPEND(x)                \
+  do                                      \
+    if (SinkTracer::GetWorldRank () == 0) \
+      {                                   \
+        std::cout << x;                   \
+      }                                   \
   while (false)
 
 /**
@@ -90,7 +90,6 @@ class Packet;
  */
 class SinkTracer
 {
-
 public:
   /**
    * PacketSink Init.
@@ -102,8 +101,8 @@ public:
    * \copydetails ns3::Packet::TwoAddressTracedCallback
    */
   static void SinkTrace (const ns3::Ptr<const ns3::Packet> packet,
-                         const ns3::Address &srcAddress,
-                         const ns3::Address &destAddress);
+                         const ns3::Address& srcAddress,
+                         const ns3::Address& destAddress);
 
   /**
    * Verify the sink trace count observed matches the expected count.
@@ -126,7 +125,8 @@ public:
    *
    * \return MPI world rank.
    */
-  static int GetWorldRank (void)
+  static int
+  GetWorldRank (void)
   {
     return m_worldRank;
   }
@@ -136,7 +136,8 @@ public:
    *
    * \return MPI world size.
    */
-  static int GetWorldSize (void)
+  static int
+  GetWorldSize (void)
   {
     return m_worldSize;
   }
@@ -145,16 +146,17 @@ public:
    * Get current line count and increment it.
    * \return the line count.
    */
-  static int GetLineCount (void)
+  static int
+  GetLineCount (void)
   {
     return m_line++;
   }
 
 private:
-  static unsigned long m_sinkCount; //!< Running sum of number of SinkTrace calls observed
-  static unsigned long m_line; //!< Current output line number for ordering output
-  static int m_worldRank; //!< MPI CommWorld rank
-  static int m_worldSize; //!< MPI CommWorld size
+  static unsigned long m_sinkCount;  //!< Running sum of number of SinkTrace calls observed
+  static unsigned long m_line;  //!< Current output line number for ordering output
+  static int m_worldRank;  //!< MPI CommWorld rank
+  static int m_worldSize;  //!< MPI CommWorld size
 };
 
 }  // namespace ns3

@@ -16,12 +16,15 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/log.h"
-#include "ns3/integer.h"
-#include "queue-disc.h"
 #include "packet-filter.h"
 
-namespace ns3 {
+#include "queue-disc.h"
+
+#include "ns3/integer.h"
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PacketFilter");
 
@@ -30,10 +33,8 @@ NS_OBJECT_ENSURE_REGISTERED (PacketFilter);
 TypeId
 PacketFilter::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PacketFilter")
-    .SetParent<Object> ()
-    .SetGroupName ("TrafficControl")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PacketFilter").SetParent<Object> ().SetGroupName ("TrafficControl");
   return tid;
 }
 
@@ -61,4 +62,4 @@ PacketFilter::Classify (Ptr<QueueDiscItem> item) const
   return DoClassify (item);
 }
 
-} // namespace ns3
+}  // namespace ns3

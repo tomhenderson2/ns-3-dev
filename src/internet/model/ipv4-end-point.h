@@ -21,14 +21,16 @@
 #ifndef IPV4_END_POINT_H
 #define IPV4_END_POINT_H
 
-#include <stdint.h>
-#include "ns3/ipv4-address.h"
 #include "ns3/callback.h"
-#include "ns3/net-device.h"
+#include "ns3/ipv4-address.h"
 #include "ns3/ipv4-header.h"
 #include "ns3/ipv4-interface.h"
+#include "ns3/net-device.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Header;
 class Packet;
@@ -130,12 +132,13 @@ public:
    * \brief Set the reception callback.
    * \param callback callback function
    */
-  void SetRxCallback (Callback<void,Ptr<Packet>, Ipv4Header, uint16_t, Ptr<Ipv4Interface> > callback);
+  void
+  SetRxCallback (Callback<void, Ptr<Packet>, Ipv4Header, uint16_t, Ptr<Ipv4Interface>> callback);
   /**
    * \brief Set the ICMP callback.
    * \param callback callback function
    */
-  void SetIcmpCallback (Callback<void,Ipv4Address,uint8_t,uint8_t,uint8_t,uint32_t> callback);
+  void SetIcmpCallback (Callback<void, Ipv4Address, uint8_t, uint8_t, uint8_t, uint32_t> callback);
   /**
    * \brief Set the default destroy callback.
    * \param callback callback function
@@ -152,7 +155,9 @@ public:
    * \param sport source port
    * \param incomingInterface incoming interface
    */
-  void ForwardUp (Ptr<Packet> p, const Ipv4Header& header, uint16_t sport,
+  void ForwardUp (Ptr<Packet> p,
+                  const Ipv4Header& header,
+                  uint16_t sport,
                   Ptr<Ipv4Interface> incomingInterface);
 
   /**
@@ -167,8 +172,10 @@ public:
    * \param icmpCode ICMP code
    * \param icmpInfo ICMP info
    */
-  void ForwardIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
-                    uint8_t icmpType, uint8_t icmpCode,
+  void ForwardIcmp (Ipv4Address icmpSource,
+                    uint8_t icmpTtl,
+                    uint8_t icmpType,
+                    uint8_t icmpCode,
                     uint32_t icmpInfo);
 
   /**
@@ -212,12 +219,12 @@ private:
   /**
    * \brief The RX callback.
    */
-  Callback<void,Ptr<Packet>, Ipv4Header, uint16_t, Ptr<Ipv4Interface> > m_rxCallback;
+  Callback<void, Ptr<Packet>, Ipv4Header, uint16_t, Ptr<Ipv4Interface>> m_rxCallback;
 
   /**
    * \brief The ICMPv6 callback.
    */
-  Callback<void,Ipv4Address,uint8_t,uint8_t,uint8_t,uint32_t> m_icmpCallback;
+  Callback<void, Ipv4Address, uint8_t, uint8_t, uint8_t, uint32_t> m_icmpCallback;
 
   /**
    * \brief The destroy callback.
@@ -230,7 +237,6 @@ private:
   bool m_rxEnabled;
 };
 
-} // namespace ns3
-
+}  // namespace ns3
 
 #endif /* IPV4_END_POINT_H */

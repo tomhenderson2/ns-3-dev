@@ -20,16 +20,17 @@
 
 #include "mpi-test-fixtures.h"
 
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/inet6-socket-address.h"
-#include "ns3/address.h"
-#include "ns3/ptr.h"
-
 #include "mpi.h"
 
-namespace ns3 {
+#include "ns3/address.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/inet6-socket-address.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 unsigned long SinkTracer::m_sinkCount = 0;
 unsigned long SinkTracer::m_line = 0;
@@ -45,11 +46,10 @@ SinkTracer::Init (void)
   MPI_Comm_size (MPI_COMM_WORLD, &m_worldSize);
 }
 
-
 void
 SinkTracer::SinkTrace (const ns3::Ptr<const ns3::Packet> packet,
-                       const ns3::Address &srcAddress,
-                       const ns3::Address &destAddress)
+                       const ns3::Address& srcAddress,
+                       const ns3::Address& destAddress)
 {
   m_sinkCount++;
 }
@@ -57,7 +57,6 @@ SinkTracer::SinkTrace (const ns3::Ptr<const ns3::Packet> packet,
 void
 SinkTracer::Verify (unsigned long expectedCount)
 {
-
   unsigned long globalCount;
 
 #ifdef NS3_MPI
@@ -72,7 +71,8 @@ SinkTracer::Verify (unsigned long expectedCount)
     }
   else
     {
-      RANK0COUT ("FAILED  Observed sink traces (" << globalCount << ") not equal to expected (" << expectedCount << ")\n");
+      RANK0COUT ("FAILED  Observed sink traces (" << globalCount << ") not equal to expected ("
+                                                  << expectedCount << ")\n");
     }
 }
 
@@ -83,14 +83,12 @@ SinkTracer::FormatAddress (const ns3::Address address)
 
   if (InetSocketAddress::IsMatchingType (address))
     {
-      ss << InetSocketAddress::ConvertFrom (address).GetIpv4 ()
-         << ":"
+      ss << InetSocketAddress::ConvertFrom (address).GetIpv4 () << ":"
          << InetSocketAddress::ConvertFrom (address).GetPort ();
     }
   else if (Inet6SocketAddress::IsMatchingType (address))
     {
-      ss << Inet6SocketAddress::ConvertFrom (address).GetIpv6 ()
-         << ":"
+      ss << Inet6SocketAddress::ConvertFrom (address).GetIpv6 () << ":"
          << Inet6SocketAddress::ConvertFrom (address).GetPort ();
     }
   return ss.str ();

@@ -18,11 +18,11 @@
  * Authors: Kirill Andreev  <andreev@iitp.ru>
  */
 
-#include "ns3/test.h"
+#include "ns3/ipv4-interface-container.h"
 #include "ns3/node-container.h"
 #include "ns3/nstime.h"
-#include "ns3/ipv4-interface-container.h"
 #include "ns3/pcap-file.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -71,10 +71,10 @@ public:
 
 private:
   /// \internal It is important to have pointers here
-  NodeContainer * m_nodes;
+  NodeContainer* m_nodes;
   /// Simulation time
   Time m_time;
-  Ipv4InterfaceContainer m_interfaces; ///< interfaces
+  Ipv4InterfaceContainer m_interfaces;  ///< interfaces
 
   /// Create nodes function
   void CreateNodes ();
@@ -117,4 +117,3 @@ private:
    */
   void HandleReadClient (Ptr<Socket> socket);
 };
-

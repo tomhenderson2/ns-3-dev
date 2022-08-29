@@ -22,11 +22,12 @@
  * (MANET) Packet/PbbMessage Format
  * See: https://datatracker.ietf.org/doc/html/rfc5444 for details */
 
+#include "packetbb.h"
+
+#include "ns3/assert.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/ipv6-address.h"
-#include "ns3/assert.h"
 #include "ns3/log.h"
-#include "packetbb.h"
 
 static const uint8_t VERSION = 0;
 /* Packet flags */
@@ -54,7 +55,8 @@ static const uint8_t THAS_VALUE = 0x10;
 static const uint8_t THAS_EXT_LEN = 0x08;
 static const uint8_t TIS_MULTIVALUE = 0x04;
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PacketBB");
 
@@ -202,7 +204,7 @@ PbbTlvBlock::GetSerializedSize (void) const
 }
 
 void
-PbbTlvBlock::Serialize (Buffer::Iterator &start) const
+PbbTlvBlock::Serialize (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   if (Empty ())
@@ -225,7 +227,7 @@ PbbTlvBlock::Serialize (Buffer::Iterator &start) const
 }
 
 void
-PbbTlvBlock::Deserialize (Buffer::Iterator &start)
+PbbTlvBlock::Deserialize (Buffer::Iterator& start)
 {
   NS_LOG_FUNCTION (this << &start);
   uint16_t size = start.ReadNtohU16 ();
@@ -243,14 +245,14 @@ PbbTlvBlock::Deserialize (Buffer::Iterator &start)
 }
 
 void
-PbbTlvBlock::Print (std::ostream &os) const
+PbbTlvBlock::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   Print (os, 0);
 }
 
 void
-PbbTlvBlock::Print (std::ostream &os, int level) const
+PbbTlvBlock::Print (std::ostream& os, int level) const
 {
   NS_LOG_FUNCTION (this << &os << level);
   std::string prefix = "";
@@ -273,7 +275,7 @@ PbbTlvBlock::Print (std::ostream &os, int level) const
 }
 
 bool
-PbbTlvBlock::operator== (const PbbTlvBlock &other) const
+PbbTlvBlock::operator== (const PbbTlvBlock& other) const
 {
   if (Size () != other.Size ())
     {
@@ -281,9 +283,7 @@ PbbTlvBlock::operator== (const PbbTlvBlock &other) const
     }
 
   ConstIterator ti, oi;
-  for (ti = Begin (), oi = other.Begin ();
-       ti != End () && oi != other.End ();
-       ti++, oi++)
+  for (ti = Begin (), oi = other.Begin (); ti != End () && oi != other.End (); ti++, oi++)
     {
       if (**ti != **oi)
         {
@@ -294,7 +294,7 @@ PbbTlvBlock::operator== (const PbbTlvBlock &other) const
 }
 
 bool
-PbbTlvBlock::operator!= (const PbbTlvBlock &other) const
+PbbTlvBlock::operator!= (const PbbTlvBlock& other) const
 {
   return !(*this == other);
 }
@@ -443,7 +443,7 @@ PbbAddressTlvBlock::GetSerializedSize (void) const
 }
 
 void
-PbbAddressTlvBlock::Serialize (Buffer::Iterator &start) const
+PbbAddressTlvBlock::Serialize (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   if (Empty ())
@@ -466,7 +466,7 @@ PbbAddressTlvBlock::Serialize (Buffer::Iterator &start) const
 }
 
 void
-PbbAddressTlvBlock::Deserialize (Buffer::Iterator &start)
+PbbAddressTlvBlock::Deserialize (Buffer::Iterator& start)
 {
   NS_LOG_FUNCTION (this << &start);
   uint16_t size = start.ReadNtohU16 ();
@@ -484,14 +484,14 @@ PbbAddressTlvBlock::Deserialize (Buffer::Iterator &start)
 }
 
 void
-PbbAddressTlvBlock::Print (std::ostream &os) const
+PbbAddressTlvBlock::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   Print (os, 0);
 }
 
 void
-PbbAddressTlvBlock::Print (std::ostream &os, int level) const
+PbbAddressTlvBlock::Print (std::ostream& os, int level) const
 {
   NS_LOG_FUNCTION (this << &os << level);
   std::string prefix = "";
@@ -514,7 +514,7 @@ PbbAddressTlvBlock::Print (std::ostream &os, int level) const
 }
 
 bool
-PbbAddressTlvBlock::operator== (const PbbAddressTlvBlock &other) const
+PbbAddressTlvBlock::operator== (const PbbAddressTlvBlock& other) const
 {
   if (Size () != other.Size ())
     {
@@ -522,9 +522,7 @@ PbbAddressTlvBlock::operator== (const PbbAddressTlvBlock &other) const
     }
 
   ConstIterator it, ot;
-  for (it = Begin (), ot = other.Begin ();
-       it != End () && ot != other.End ();
-       it++, ot++)
+  for (it = Begin (), ot = other.Begin (); it != End () && ot != other.End (); it++, ot++)
     {
       if (**it != **ot)
         {
@@ -535,11 +533,10 @@ PbbAddressTlvBlock::operator== (const PbbAddressTlvBlock &other) const
 }
 
 bool
-PbbAddressTlvBlock::operator!= (const PbbAddressTlvBlock &other) const
+PbbAddressTlvBlock::operator!= (const PbbAddressTlvBlock& other) const
 {
   return !(*this == other);
 }
-
 
 /* End PbbAddressTlvBlock Class */
 
@@ -815,8 +812,7 @@ PbbPacket::Erase (PbbPacket::MessageIterator position)
 }
 
 PbbPacket::MessageIterator
-PbbPacket::Erase (PbbPacket::MessageIterator first,
-                  PbbPacket::MessageIterator last)
+PbbPacket::Erase (PbbPacket::MessageIterator first, PbbPacket::MessageIterator last)
 {
   NS_LOG_FUNCTION (this << &first << &last);
   return m_messageList.erase (first, last);
@@ -833,15 +829,13 @@ PbbPacket::MessageClear (void)
   m_messageList.clear ();
 }
 
-
 TypeId
 PbbPacket::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::PbbPacket")
-    .SetParent<Header> ()
-    .SetGroupName ("Network")
-    .AddConstructor<PbbPacket> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<PbbPacket> ();
   return tid;
 }
 
@@ -868,9 +862,7 @@ PbbPacket::GetSerializedSize (void) const
       size += m_tlvList.GetSerializedSize ();
     }
 
-  for (ConstMessageIterator iter = MessageBegin ();
-       iter != MessageEnd ();
-       iter++)
+  for (ConstMessageIterator iter = MessageBegin (); iter != MessageEnd (); iter++)
     {
       size += (*iter)->GetSerializedSize ();
     }
@@ -905,9 +897,7 @@ PbbPacket::Serialize (Buffer::Iterator start) const
 
   bufref.WriteU8 (flags);
 
-  for (ConstMessageIterator iter = MessageBegin ();
-       iter != MessageEnd ();
-       iter++)
+  for (ConstMessageIterator iter = MessageBegin (); iter != MessageEnd (); iter++)
     {
       (*iter)->Serialize (start);
     }
@@ -948,7 +938,7 @@ PbbPacket::Deserialize (Buffer::Iterator start)
 }
 
 void
-PbbPacket::Print (std::ostream &os) const
+PbbPacket::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "PbbPacket {" << std::endl;
@@ -962,9 +952,7 @@ PbbPacket::Print (std::ostream &os) const
 
   m_tlvList.Print (os, 1);
 
-  for (ConstMessageIterator iter = MessageBegin ();
-       iter != MessageEnd ();
-       iter++)
+  for (ConstMessageIterator iter = MessageBegin (); iter != MessageEnd (); iter++)
     {
       (*iter)->Print (os, 1);
     }
@@ -973,7 +961,7 @@ PbbPacket::Print (std::ostream &os) const
 }
 
 bool
-PbbPacket::operator== (const PbbPacket &other) const
+PbbPacket::operator== (const PbbPacket& other) const
 {
   if (GetVersion () != other.GetVersion ())
     {
@@ -1017,7 +1005,7 @@ PbbPacket::operator== (const PbbPacket &other) const
 }
 
 bool
-PbbPacket::operator!= (const PbbPacket &other) const
+PbbPacket::operator!= (const PbbPacket& other) const
 {
   return !(*this == other);
 }
@@ -1394,9 +1382,7 @@ void
 PbbMessage::AddressBlockClear (void)
 {
   NS_LOG_FUNCTION (this);
-  for (AddressBlockIterator iter = AddressBlockBegin ();
-       iter != AddressBlockEnd ();
-       iter++)
+  for (AddressBlockIterator iter = AddressBlockBegin (); iter != AddressBlockEnd (); iter++)
     {
       *iter = 0;
     }
@@ -1432,9 +1418,7 @@ PbbMessage::GetSerializedSize (void) const
 
   size += m_tlvList.GetSerializedSize ();
 
-  for (ConstAddressBlockIterator iter = AddressBlockBegin ();
-       iter != AddressBlockEnd ();
-       iter++)
+  for (ConstAddressBlockIterator iter = AddressBlockBegin (); iter != AddressBlockEnd (); iter++)
     {
       size += (*iter)->GetSerializedSize ();
     }
@@ -1443,7 +1427,7 @@ PbbMessage::GetSerializedSize (void) const
 }
 
 void
-PbbMessage::Serialize (Buffer::Iterator &start) const
+PbbMessage::Serialize (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator front = start;
@@ -1489,9 +1473,7 @@ PbbMessage::Serialize (Buffer::Iterator &start) const
 
   m_tlvList.Serialize (start);
 
-  for (ConstAddressBlockIterator iter = AddressBlockBegin ();
-       iter != AddressBlockEnd ();
-       iter++)
+  for (ConstAddressBlockIterator iter = AddressBlockBegin (); iter != AddressBlockEnd (); iter++)
     {
       (*iter)->Serialize (start);
     }
@@ -1500,7 +1482,7 @@ PbbMessage::Serialize (Buffer::Iterator &start) const
 }
 
 Ptr<PbbMessage>
-PbbMessage::DeserializeMessage (Buffer::Iterator &start)
+PbbMessage::DeserializeMessage (Buffer::Iterator& start)
 {
   NS_LOG_FUNCTION (&start);
   /* We need to read the msg-addr-len field to determine what kind of object to
@@ -1517,23 +1499,23 @@ PbbMessage::DeserializeMessage (Buffer::Iterator &start)
 
   switch (addrlen)
     {
-      case 0:
-      case IPV4:
-        newmsg = Create<PbbMessageIpv4> ();
-        break;
-      case IPV6:
-        newmsg = Create<PbbMessageIpv6> ();
-        break;
-      default:
-        return 0;
-        break;
+    case 0:
+    case IPV4:
+      newmsg = Create<PbbMessageIpv4> ();
+      break;
+    case IPV6:
+      newmsg = Create<PbbMessageIpv6> ();
+      break;
+    default:
+      return 0;
+      break;
     }
   newmsg->Deserialize (start);
   return newmsg;
 }
 
 void
-PbbMessage::Deserialize (Buffer::Iterator &start)
+PbbMessage::Deserialize (Buffer::Iterator& start)
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator front = start;
@@ -1575,14 +1557,14 @@ PbbMessage::Deserialize (Buffer::Iterator &start)
 }
 
 void
-PbbMessage::Print (std::ostream &os) const
+PbbMessage::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   Print (os, 0);
 }
 
 void
-PbbMessage::Print (std::ostream &os, int level) const
+PbbMessage::Print (std::ostream& os, int level) const
 {
   NS_LOG_FUNCTION (this << &os << level);
   std::string prefix = "";
@@ -1620,9 +1602,7 @@ PbbMessage::Print (std::ostream &os, int level) const
 
   m_tlvList.Print (os, level + 1);
 
-  for (ConstAddressBlockIterator iter = AddressBlockBegin ();
-       iter != AddressBlockEnd ();
-       iter++)
+  for (ConstAddressBlockIterator iter = AddressBlockBegin (); iter != AddressBlockEnd (); iter++)
     {
       (*iter)->Print (os, level + 1);
     }
@@ -1630,7 +1610,7 @@ PbbMessage::Print (std::ostream &os, int level) const
 }
 
 bool
-PbbMessage::operator== (const PbbMessage &other) const
+PbbMessage::operator== (const PbbMessage& other) const
 {
   if (GetAddressLength () != other.GetAddressLength ())
     {
@@ -1718,7 +1698,7 @@ PbbMessage::operator== (const PbbMessage &other) const
 }
 
 bool
-PbbMessage::operator!= (const PbbMessage &other) const
+PbbMessage::operator!= (const PbbMessage& other) const
 {
   return !(*this == other);
 }
@@ -1738,7 +1718,7 @@ PbbMessageIpv4::GetAddressLength (void) const
 }
 
 void
-PbbMessageIpv4::SerializeOriginatorAddress (Buffer::Iterator &start) const
+PbbMessageIpv4::SerializeOriginatorAddress (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t* buffer = new uint8_t[GetAddressLength () + 1];
@@ -1748,7 +1728,7 @@ PbbMessageIpv4::SerializeOriginatorAddress (Buffer::Iterator &start) const
 }
 
 Address
-PbbMessageIpv4::DeserializeOriginatorAddress (Buffer::Iterator &start) const
+PbbMessageIpv4::DeserializeOriginatorAddress (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t* buffer = new uint8_t[GetAddressLength () + 1];
@@ -1759,14 +1739,14 @@ PbbMessageIpv4::DeserializeOriginatorAddress (Buffer::Iterator &start) const
 }
 
 void
-PbbMessageIpv4::PrintOriginatorAddress (std::ostream &os) const
+PbbMessageIpv4::PrintOriginatorAddress (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   Ipv4Address::ConvertFrom (GetOriginatorAddress ()).Print (os);
 }
 
 Ptr<PbbAddressBlock>
-PbbMessageIpv4::AddressBlockDeserialize (Buffer::Iterator &start) const
+PbbMessageIpv4::AddressBlockDeserialize (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   Ptr<PbbAddressBlock> newab = Create<PbbAddressBlockIpv4> ();
@@ -1789,7 +1769,7 @@ PbbMessageIpv6::GetAddressLength (void) const
 }
 
 void
-PbbMessageIpv6::SerializeOriginatorAddress (Buffer::Iterator &start) const
+PbbMessageIpv6::SerializeOriginatorAddress (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t* buffer = new uint8_t[GetAddressLength () + 1];
@@ -1799,7 +1779,7 @@ PbbMessageIpv6::SerializeOriginatorAddress (Buffer::Iterator &start) const
 }
 
 Address
-PbbMessageIpv6::DeserializeOriginatorAddress (Buffer::Iterator &start) const
+PbbMessageIpv6::DeserializeOriginatorAddress (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t* buffer = new uint8_t[GetAddressLength () + 1];
@@ -1810,14 +1790,14 @@ PbbMessageIpv6::DeserializeOriginatorAddress (Buffer::Iterator &start) const
 }
 
 void
-PbbMessageIpv6::PrintOriginatorAddress (std::ostream &os) const
+PbbMessageIpv6::PrintOriginatorAddress (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   Ipv6Address::ConvertFrom (GetOriginatorAddress ()).Print (os);
 }
 
 Ptr<PbbAddressBlock>
-PbbMessageIpv6::AddressBlockDeserialize (Buffer::Iterator &start) const
+PbbMessageIpv6::AddressBlockDeserialize (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   Ptr<PbbAddressBlock> newab = Create<PbbAddressBlockIpv6> ();
@@ -2046,7 +2026,8 @@ PbbAddressBlock::PrefixErase (PbbAddressBlock::PrefixIterator position)
 }
 
 PbbAddressBlock::PrefixIterator
-PbbAddressBlock::PrefixErase (PbbAddressBlock::PrefixIterator first, PbbAddressBlock::PrefixIterator last)
+PbbAddressBlock::PrefixErase (PbbAddressBlock::PrefixIterator first,
+                              PbbAddressBlock::PrefixIterator last)
 {
   NS_LOG_FUNCTION (this << &first << &last);
   return m_prefixList.erase (first, last);
@@ -2167,8 +2148,7 @@ PbbAddressBlock::TlvErase (PbbAddressBlock::TlvIterator position)
 }
 
 PbbAddressBlock::TlvIterator
-PbbAddressBlock::TlvErase (PbbAddressBlock::TlvIterator first,
-                           PbbAddressBlock::TlvIterator last)
+PbbAddressBlock::TlvErase (PbbAddressBlock::TlvIterator first, PbbAddressBlock::TlvIterator last)
 {
   NS_LOG_FUNCTION (this << &first << &last);
   return m_addressTlvList.Erase (first, last);
@@ -2180,6 +2160,7 @@ PbbAddressBlock::TlvClear (void)
   NS_LOG_FUNCTION (this);
   m_addressTlvList.Clear ();
 }
+
 uint32_t
 PbbAddressBlock::GetSerializedSize (void) const
 {
@@ -2229,7 +2210,7 @@ PbbAddressBlock::GetSerializedSize (void) const
 }
 
 void
-PbbAddressBlock::Serialize (Buffer::Iterator &start) const
+PbbAddressBlock::Serialize (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   start.WriteU8 (AddressSize ());
@@ -2285,8 +2266,7 @@ PbbAddressBlock::Serialize (Buffer::Iterator &start) const
       if (headlen + taillen < GetAddressLength ())
         {
           uint8_t* mid = new uint8_t[GetAddressLength ()];
-          for (PbbAddressBlock::ConstAddressIterator iter = AddressBegin ();
-               iter != AddressEnd ();
+          for (PbbAddressBlock::ConstAddressIterator iter = AddressBegin (); iter != AddressEnd ();
                iter++)
             {
               SerializeAddress (mid, iter);
@@ -2298,9 +2278,7 @@ PbbAddressBlock::Serialize (Buffer::Iterator &start) const
       flags |= GetPrefixFlags ();
       bufref.WriteU8 (flags);
 
-      for (ConstPrefixIterator iter = PrefixBegin ();
-           iter != PrefixEnd ();
-           iter++)
+      for (ConstPrefixIterator iter = PrefixBegin (); iter != PrefixEnd (); iter++)
         {
           start.WriteU8 (*iter);
         }
@@ -2313,7 +2291,7 @@ PbbAddressBlock::Serialize (Buffer::Iterator &start) const
 }
 
 void
-PbbAddressBlock::Deserialize (Buffer::Iterator &start)
+PbbAddressBlock::Deserialize (Buffer::Iterator& start)
 {
   NS_LOG_FUNCTION (this << &start);
   uint8_t numaddr = start.ReadU8 ();
@@ -2367,14 +2345,14 @@ PbbAddressBlock::Deserialize (Buffer::Iterator &start)
 }
 
 void
-PbbAddressBlock::Print (std::ostream &os) const
+PbbAddressBlock::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   Print (os, 0);
 }
 
 void
-PbbAddressBlock::Print (std::ostream &os, int level) const
+PbbAddressBlock::Print (std::ostream& os, int level) const
 {
   NS_LOG_FUNCTION (this << &os << level);
   std::string prefix = "";
@@ -2385,9 +2363,7 @@ PbbAddressBlock::Print (std::ostream &os, int level) const
 
   os << prefix << "PbbAddressBlock {" << std::endl;
   os << prefix << "\taddresses = " << std::endl;
-  for (ConstAddressIterator iter = AddressBegin ();
-       iter != AddressEnd ();
-       iter++)
+  for (ConstAddressIterator iter = AddressBegin (); iter != AddressEnd (); iter++)
     {
       os << prefix << "\t\t";
       PrintAddress (os, iter);
@@ -2395,9 +2371,7 @@ PbbAddressBlock::Print (std::ostream &os, int level) const
     }
 
   os << prefix << "\tprefixes = " << std::endl;
-  for (ConstPrefixIterator iter = PrefixBegin ();
-       iter != PrefixEnd ();
-       iter++)
+  for (ConstPrefixIterator iter = PrefixBegin (); iter != PrefixEnd (); iter++)
     {
       os << prefix << "\t\t" << (int)(*iter) << std::endl;
     }
@@ -2406,7 +2380,7 @@ PbbAddressBlock::Print (std::ostream &os, int level) const
 }
 
 bool
-PbbAddressBlock::operator== (const PbbAddressBlock &other) const
+PbbAddressBlock::operator== (const PbbAddressBlock& other) const
 {
   if (AddressSize () != other.AddressSize ())
     {
@@ -2449,7 +2423,7 @@ PbbAddressBlock::operator== (const PbbAddressBlock &other) const
 }
 
 bool
-PbbAddressBlock::operator!= (const PbbAddressBlock &other) const
+PbbAddressBlock::operator!= (const PbbAddressBlock& other) const
 {
   return !(*this == other);
 }
@@ -2460,15 +2434,15 @@ PbbAddressBlock::GetPrefixFlags (void) const
   NS_LOG_FUNCTION (this);
   switch (PrefixSize ())
     {
-      case 0:
-        return 0;
-        break;
-      case 1:
-        return AHAS_SINGLE_PRE_LEN;
-        break;
-      default:
-        return AHAS_MULTI_PRE_LEN;
-        break;
+    case 0:
+      return 0;
+      break;
+    case 1:
+      return AHAS_SINGLE_PRE_LEN;
+      break;
+    default:
+      return AHAS_MULTI_PRE_LEN;
+      break;
     }
 
   /* Quiet compiler */
@@ -2476,24 +2450,25 @@ PbbAddressBlock::GetPrefixFlags (void) const
 }
 
 void
-PbbAddressBlock::GetHeadTail (uint8_t *head, uint8_t &headlen,
-                              uint8_t *tail, uint8_t &taillen) const
+PbbAddressBlock::GetHeadTail (uint8_t* head,
+                              uint8_t& headlen,
+                              uint8_t* tail,
+                              uint8_t& taillen) const
 {
-  NS_LOG_FUNCTION (this << &head << static_cast<uint32_t> (headlen)
-                        << &tail << static_cast<uint32_t> (taillen));
+  NS_LOG_FUNCTION (this << &head << static_cast<uint32_t> (headlen) << &tail
+                        << static_cast<uint32_t> (taillen));
   headlen = GetAddressLength ();
   taillen = headlen;
 
   /* Temporary automatic buffers to store serialized addresses */
-  uint8_t * buflast = new uint8_t[GetAddressLength ()];
-  uint8_t * bufcur = new uint8_t[GetAddressLength ()];
-  uint8_t * tmp;
+  uint8_t* buflast = new uint8_t[GetAddressLength ()];
+  uint8_t* bufcur = new uint8_t[GetAddressLength ()];
+  uint8_t* tmp;
 
   SerializeAddress (buflast, AddressBegin ());
 
   /* Skip the first item */
-  for (PbbAddressBlock::ConstAddressIterator iter = AddressBegin ()++;
-       iter != AddressEnd ();
+  for (PbbAddressBlock::ConstAddressIterator iter = AddressBegin ()++; iter != AddressEnd ();
        iter++)
     {
       SerializeAddress (bufcur, iter);
@@ -2511,8 +2486,7 @@ PbbAddressBlock::GetHeadTail (uint8_t *head, uint8_t &headlen,
       /* If headlen == fulllen - 1, then tail is 0 */
       if (GetAddressLength () - headlen > 0)
         {
-          for (i = GetAddressLength () - 1;
-               GetAddressLength () - 1 - i <= taillen && i > headlen;
+          for (i = GetAddressLength () - 1; GetAddressLength () - 1 - i <= taillen && i > headlen;
                i--)
             {
               if (buflast[i] != bufcur[i])
@@ -2541,7 +2515,7 @@ PbbAddressBlock::GetHeadTail (uint8_t *head, uint8_t &headlen,
 }
 
 bool
-PbbAddressBlock::HasZeroTail (const uint8_t *tail, uint8_t taillen) const
+PbbAddressBlock::HasZeroTail (const uint8_t* tail, uint8_t taillen) const
 {
   NS_LOG_FUNCTION (this << &tail << static_cast<uint32_t> (taillen));
   int i;
@@ -2575,21 +2549,21 @@ PbbAddressBlockIpv4::GetAddressLength (void) const
 }
 
 void
-PbbAddressBlockIpv4::SerializeAddress (uint8_t *buffer, ConstAddressIterator iter) const
+PbbAddressBlockIpv4::SerializeAddress (uint8_t* buffer, ConstAddressIterator iter) const
 {
   NS_LOG_FUNCTION (this << &buffer << &iter);
   Ipv4Address::ConvertFrom (*iter).Serialize (buffer);
 }
 
 Address
-PbbAddressBlockIpv4::DeserializeAddress (uint8_t *buffer) const
+PbbAddressBlockIpv4::DeserializeAddress (uint8_t* buffer) const
 {
   NS_LOG_FUNCTION (this << &buffer);
   return Ipv4Address::Deserialize (buffer);
 }
 
 void
-PbbAddressBlockIpv4::PrintAddress (std::ostream &os, ConstAddressIterator iter) const
+PbbAddressBlockIpv4::PrintAddress (std::ostream& os, ConstAddressIterator iter) const
 {
   NS_LOG_FUNCTION (this << &os << &iter);
   Ipv4Address::ConvertFrom (*iter).Print (os);
@@ -2615,21 +2589,21 @@ PbbAddressBlockIpv6::GetAddressLength (void) const
 }
 
 void
-PbbAddressBlockIpv6::SerializeAddress (uint8_t *buffer, ConstAddressIterator iter) const
+PbbAddressBlockIpv6::SerializeAddress (uint8_t* buffer, ConstAddressIterator iter) const
 {
   NS_LOG_FUNCTION (this << &buffer << &iter);
   Ipv6Address::ConvertFrom (*iter).Serialize (buffer);
 }
 
 Address
-PbbAddressBlockIpv6::DeserializeAddress (uint8_t *buffer) const
+PbbAddressBlockIpv6::DeserializeAddress (uint8_t* buffer) const
 {
   NS_LOG_FUNCTION (this << &buffer);
   return Ipv6Address::Deserialize (buffer);
 }
 
 void
-PbbAddressBlockIpv6::PrintAddress (std::ostream &os, ConstAddressIterator iter) const
+PbbAddressBlockIpv6::PrintAddress (std::ostream& os, ConstAddressIterator iter) const
 {
   NS_LOG_FUNCTION (this << &os << &iter);
   Ipv6Address::ConvertFrom (*iter).Print (os);
@@ -2759,7 +2733,7 @@ PbbTlv::SetValue (Buffer start)
 }
 
 void
-PbbTlv::SetValue (const uint8_t * buffer, uint32_t size)
+PbbTlv::SetValue (const uint8_t* buffer, uint32_t size)
 {
   NS_LOG_FUNCTION (this << &buffer << size);
   m_hasValue = true;
@@ -2821,7 +2795,7 @@ PbbTlv::GetSerializedSize (void) const
 }
 
 void
-PbbTlv::Serialize (Buffer::Iterator &start) const
+PbbTlv::Serialize (Buffer::Iterator& start) const
 {
   NS_LOG_FUNCTION (this << &start);
   start.WriteU8 (GetType ());
@@ -2878,7 +2852,7 @@ PbbTlv::Serialize (Buffer::Iterator &start) const
 }
 
 void
-PbbTlv::Deserialize (Buffer::Iterator &start)
+PbbTlv::Deserialize (Buffer::Iterator& start)
 {
   NS_LOG_FUNCTION (this << &start);
   SetType (start.ReadU8 ());
@@ -2923,14 +2897,14 @@ PbbTlv::Deserialize (Buffer::Iterator &start)
 }
 
 void
-PbbTlv::Print (std::ostream &os) const
+PbbTlv::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   Print (os, 0);
 }
 
 void
-PbbTlv::Print (std::ostream &os, int level) const
+PbbTlv::Print (std::ostream& os, int level) const
 {
   NS_LOG_FUNCTION (this << &os << level);
   std::string prefix = "";
@@ -2968,7 +2942,7 @@ PbbTlv::Print (std::ostream &os, int level) const
 }
 
 bool
-PbbTlv::operator== (const PbbTlv &other) const
+PbbTlv::operator== (const PbbTlv& other) const
 {
   if (GetType () != other.GetType ())
     {
@@ -3013,7 +2987,7 @@ PbbTlv::operator== (const PbbTlv &other) const
 }
 
 bool
-PbbTlv::operator!= (const PbbTlv &other) const
+PbbTlv::operator!= (const PbbTlv& other) const
 {
   return !(*this == other);
 }

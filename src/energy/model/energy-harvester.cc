@@ -20,9 +20,11 @@
  */
 
 #include "energy-harvester.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EnergyHarvester");
 
@@ -31,10 +33,7 @@ NS_OBJECT_ENSURE_REGISTERED (EnergyHarvester);
 TypeId
 EnergyHarvester::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::EnergyHarvester")
-    .SetParent<Object> ()
-    .SetGroupName ("Energy")
-  ;
+  static TypeId tid = TypeId ("ns3::EnergyHarvester").SetParent<Object> ().SetGroupName ("Energy");
   return tid;
 }
 
@@ -78,7 +77,6 @@ EnergyHarvester::GetEnergySource (void) const
   return m_energySource;
 }
 
-
 double
 EnergyHarvester::GetPower (void) const
 {
@@ -103,4 +101,4 @@ EnergyHarvester::DoGetPower (void) const
   return 0.0;
 }
 
-}
+}  // namespace ns3

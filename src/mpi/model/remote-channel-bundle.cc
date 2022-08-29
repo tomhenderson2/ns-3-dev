@@ -32,29 +32,32 @@
 
 #include <ns3/simulator.h>
 
-namespace ns3 {
+namespace ns3
+{
 
-
-TypeId RemoteChannelBundle::GetTypeId (void)
+TypeId
+RemoteChannelBundle::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RemoteChannelBundle")
-    .SetParent<Object> ()
-    .SetGroupName ("Mpi")
-    .AddConstructor <RemoteChannelBundle> ();
+                          .SetParent<Object> ()
+                          .SetGroupName ("Mpi")
+                          .AddConstructor<RemoteChannelBundle> ();
   return tid;
 }
 
 RemoteChannelBundle::RemoteChannelBundle ()
-  : m_remoteSystemId (UINT32_MAX),
-    m_guaranteeTime (0),
-    m_delay (Time::Max ())
-{}
+    : m_remoteSystemId (UINT32_MAX),
+      m_guaranteeTime (0),
+      m_delay (Time::Max ())
+{
+}
 
 RemoteChannelBundle::RemoteChannelBundle (const uint32_t remoteSystemId)
-  : m_remoteSystemId (remoteSystemId),
-    m_guaranteeTime (0),
-    m_delay (Time::Max ())
-{}
+    : m_remoteSystemId (remoteSystemId),
+      m_guaranteeTime (0),
+      m_delay (Time::Max ())
+{
+}
 
 void
 RemoteChannelBundle::AddChannel (Ptr<Channel> channel, Time delay)
@@ -113,11 +116,12 @@ RemoteChannelBundle::Send (Time time)
   NullMessageMpiInterface::SendNullMessage (time, this);
 }
 
-std::ostream& operator<< (std::ostream& out, ns3::RemoteChannelBundle& bundle )
+std::ostream&
+operator<< (std::ostream& out, ns3::RemoteChannelBundle& bundle)
 {
   out << "RemoteChannelBundle Rank = " << bundle.m_remoteSystemId
-      << ", GuaranteeTime = "  << bundle.m_guaranteeTime
-      << ", Delay = " << bundle.m_delay << std::endl;
+      << ", GuaranteeTime = " << bundle.m_guaranteeTime << ", Delay = " << bundle.m_delay
+      << std::endl;
 
   for (auto element : bundle.m_channels)
     {
@@ -127,6 +131,4 @@ std::ostream& operator<< (std::ostream& out, ns3::RemoteChannelBundle& bundle )
   return out;
 }
 
-
-} // namespace ns3
-
+}  // namespace ns3

@@ -23,7 +23,8 @@
 
 #include <ns3/lte-helper.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup lte
@@ -45,7 +46,6 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual void DoDispose (void);
-
 
   /**
    * Set the LteHelper to be used to actually create the EnbNetDevices
@@ -108,12 +108,8 @@ private:
    * The height [m] of each site
    */
   uint32_t m_siteHeight;
-
 };
 
+}  // namespace ns3
 
-} // namespace ns3
-
-
-
-#endif // LTE_HEX_GRID_ENB_TOPOLOGY_HELPER_H
+#endif  // LTE_HEX_GRID_ENB_TOPOLOGY_HELPER_H

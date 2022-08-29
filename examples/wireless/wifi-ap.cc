@@ -18,19 +18,19 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
+#include "ns3/athstats-helper.h"
+#include "ns3/boolean.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/boolean.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
 #include "ns3/mobility-helper.h"
-#include "ns3/on-off-helper.h"
-#include "ns3/yans-wifi-channel.h"
 #include "ns3/mobility-model.h"
-#include "ns3/packet-socket-helper.h"
+#include "ns3/on-off-helper.h"
 #include "ns3/packet-socket-address.h"
-#include "ns3/athstats-helper.h"
+#include "ns3/packet-socket-helper.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
@@ -44,6 +44,7 @@ DevTxTrace (std::string context, Ptr<const Packet> p)
       std::cout << " TX p: " << *p << std::endl;
     }
 }
+
 void
 DevRxTrace (std::string context, Ptr<const Packet> p)
 {
@@ -52,14 +53,17 @@ DevRxTrace (std::string context, Ptr<const Packet> p)
       std::cout << " RX p: " << *p << std::endl;
     }
 }
+
 void
-PhyRxOkTrace (std::string context, Ptr<const Packet> packet, double snr, WifiMode mode, WifiPreamble preamble)
+PhyRxOkTrace (
+    std::string context, Ptr<const Packet> packet, double snr, WifiMode mode, WifiPreamble preamble)
 {
   if (g_verbose)
     {
       std::cout << "PHYRXOK mode=" << mode << " snr=" << snr << " " << *packet << std::endl;
     }
 }
+
 void
 PhyRxErrorTrace (std::string context, Ptr<const Packet> packet, double snr)
 {
@@ -68,20 +72,27 @@ PhyRxErrorTrace (std::string context, Ptr<const Packet> packet, double snr)
       std::cout << "PHYRXERROR snr=" << snr << " " << *packet << std::endl;
     }
 }
+
 void
-PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode, WifiPreamble preamble, uint8_t txPower)
+PhyTxTrace (std::string context,
+            Ptr<const Packet> packet,
+            WifiMode mode,
+            WifiPreamble preamble,
+            uint8_t txPower)
 {
   if (g_verbose)
     {
       std::cout << "PHYTX mode=" << mode << " " << *packet << std::endl;
     }
 }
+
 void
 PhyStateTrace (std::string context, Time start, Time duration, WifiPhyState state)
 {
   if (g_verbose)
     {
-      std::cout << " state=" << state << " start=" << start << " duration=" << duration << std::endl;
+      std::cout << " state=" << state << " start=" << start << " duration=" << duration
+                << std::endl;
     }
 }
 
@@ -113,7 +124,8 @@ AdvancePosition (Ptr<Node> node)
   Simulator::Schedule (Seconds (1.0), &AdvancePosition, node);
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.AddValue ("verbose", "Print trace information if true", g_verbose);
@@ -141,13 +153,11 @@ int main (int argc, char *argv[])
   wifiPhy.SetChannel (wifiChannel.Create ());
   Ssid ssid = Ssid ("wifi-default");
   // setup stas.
-  wifiMac.SetType ("ns3::StaWifiMac",
-                   "ActiveProbing", BooleanValue (true),
-                   "Ssid", SsidValue (ssid));
+  wifiMac.SetType (
+      "ns3::StaWifiMac", "ActiveProbing", BooleanValue (true), "Ssid", SsidValue (ssid));
   staDevs = wifi.Install (wifiPhy, wifiMac, stas);
   // setup ap.
-  wifiMac.SetType ("ns3::ApWifiMac",
-                   "Ssid", SsidValue (ssid));
+  wifiMac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
   wifi.Install (wifiPhy, wifiMac, ap);
 
   // mobility.

@@ -23,7 +23,8 @@
 
 #include "ns3/packet.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * Service Access Point (SAP) offered by the PDCP entity to the RRC entity
@@ -42,9 +43,9 @@ public:
    */
   struct TransmitPdcpSduParameters
   {
-    Ptr<Packet> pdcpSdu;  /**< the RRC PDU */
-    uint16_t    rnti; /**< the C-RNTI identifying the UE */
-    uint8_t     lcid; /**< the logical channel id corresponding to the sending RLC instance */
+    Ptr<Packet> pdcpSdu; /**< the RRC PDU */
+    uint16_t rnti; /**< the C-RNTI identifying the UE */
+    uint8_t lcid; /**< the logical channel id corresponding to the sending RLC instance */
   };
 
   /**
@@ -57,7 +58,6 @@ public:
    */
   virtual void TransmitPdcpSdu (TransmitPdcpSduParameters params) = 0;
 };
-
 
 /**
  * Service Access Point (SAP) offered by the PDCP entity to the RRC entity
@@ -76,19 +76,18 @@ public:
    */
   struct ReceivePdcpSduParameters
   {
-    Ptr<Packet> pdcpSdu;  /**< the RRC PDU */
-    uint16_t    rnti; /**< the C-RNTI identifying the UE */
-    uint8_t     lcid; /**< the logical channel id corresponding to the sending RLC instance */
+    Ptr<Packet> pdcpSdu; /**< the RRC PDU */
+    uint16_t rnti; /**< the C-RNTI identifying the UE */
+    uint8_t lcid; /**< the logical channel id corresponding to the sending RLC instance */
   };
 
   /**
-  * Called by the PDCP entity to notify the RRC entity of the reception of a new RRC PDU
-  *
-  * \param params
-  */
+   * Called by the PDCP entity to notify the RRC entity of the reception of a new RRC PDU
+   *
+   * \param params
+   */
   virtual void ReceivePdcpSdu (ReceivePdcpSduParameters params) = 0;
 };
-
 
 /// LtePdcpSpecificLtePdcpSapProvider class
 template <class C>
@@ -107,24 +106,26 @@ public:
 
 private:
   LtePdcpSpecificLtePdcpSapProvider ();
-  C* m_pdcp; ///< the PDCP
+  C* m_pdcp;  ///< the PDCP
 };
 
 template <class C>
 LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider (C* pdcp)
-  : m_pdcp (pdcp)
-{}
+    : m_pdcp (pdcp)
+{
+}
 
 template <class C>
 LtePdcpSpecificLtePdcpSapProvider<C>::LtePdcpSpecificLtePdcpSapProvider ()
-{}
+{
+}
 
 template <class C>
-void LtePdcpSpecificLtePdcpSapProvider<C>::TransmitPdcpSdu (TransmitPdcpSduParameters params)
+void
+LtePdcpSpecificLtePdcpSapProvider<C>::TransmitPdcpSdu (TransmitPdcpSduParameters params)
 {
   m_pdcp->DoTransmitPdcpSdu (params);
 }
-
 
 /// LtePdcpSpecificLtePdcpSapUser class
 template <class C>
@@ -143,25 +144,27 @@ public:
 
 private:
   LtePdcpSpecificLtePdcpSapUser ();
-  C* m_rrc; ///< RRC
+  C* m_rrc;  ///< RRC
 };
 
 template <class C>
 LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser (C* rrc)
-  : m_rrc (rrc)
-{}
+    : m_rrc (rrc)
+{
+}
 
 template <class C>
 LtePdcpSpecificLtePdcpSapUser<C>::LtePdcpSpecificLtePdcpSapUser ()
-{}
+{
+}
 
 template <class C>
-void LtePdcpSpecificLtePdcpSapUser<C>::ReceivePdcpSdu (ReceivePdcpSduParameters params)
+void
+LtePdcpSpecificLtePdcpSapUser<C>::ReceivePdcpSdu (ReceivePdcpSduParameters params)
 {
   m_rrc->DoReceivePdcpSdu (params);
 }
 
+}  // namespace ns3
 
-} // namespace ns3
-
-#endif // LTE_PDCP_SAP_H
+#endif  // LTE_PDCP_SAP_H

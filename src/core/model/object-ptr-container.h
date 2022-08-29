@@ -20,10 +20,11 @@
 #ifndef OBJECT_PTR_CONTAINER_H
 #define OBJECT_PTR_CONTAINER_H
 
-#include <map>
+#include "attribute.h"
 #include "object.h"
 #include "ptr.h"
-#include "attribute.h"
+
+#include <map>
 
 /**
  * \file
@@ -31,8 +32,8 @@
  * ns3::ObjectPtrContainerValue attribute value declarations and template implementations.
  */
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup attribute_ObjectPtrContainer
@@ -46,7 +47,7 @@ class ObjectPtrContainerValue : public AttributeValue
 {
 public:
   /** Iterator type for traversing this container. */
-  typedef std::map<std::size_t, Ptr<Object> >::const_iterator Iterator;
+  typedef std::map<std::size_t, Ptr<Object>>::const_iterator Iterator;
 
   /** Default constructor. */
   ObjectPtrContainerValue ();
@@ -105,7 +106,7 @@ private:
   /** ObjectPtrContainerAccessor::Get() needs access. */
   friend class ObjectPtrContainerAccessor;
   /** The container implementation. */
-  std::map<std::size_t, Ptr<Object> > m_objects;
+  std::map<std::size_t, Ptr<Object>> m_objects;
 };
 
 /**
@@ -124,9 +125,8 @@ private:
  * \return The AttributeAccessor.
  */
 template <typename T, typename U, typename INDEX>
-Ptr<const AttributeAccessor>
-MakeObjectPtrContainerAccessor (Ptr<U> (T::*get)(INDEX) const,
-                                INDEX (T::*getN)(void) const);
+Ptr<const AttributeAccessor> MakeObjectPtrContainerAccessor (Ptr<U> (T::*get) (INDEX) const,
+                                                             INDEX (T::*getN) (void) const);
 
 /**
  * \ingroup attribute_ObjectPtrContainer
@@ -144,9 +144,8 @@ MakeObjectPtrContainerAccessor (Ptr<U> (T::*get)(INDEX) const,
  * \return The AttributeAccessor.
  */
 template <typename T, typename U, typename INDEX>
-Ptr<const AttributeAccessor>
-MakeObjectPtrContainerAccessor (INDEX (T::*getN)(void) const,
-                                Ptr<U> (T::*get)(INDEX) const);
+Ptr<const AttributeAccessor> MakeObjectPtrContainerAccessor (INDEX (T::*getN) (void) const,
+                                                             Ptr<U> (T::*get) (INDEX) const);
 
 class ObjectPtrContainerChecker : public AttributeChecker
 {
@@ -161,50 +160,64 @@ public:
 template <typename T>
 Ptr<const AttributeChecker> MakeObjectPtrContainerChecker (void);
 
-} // namespace ns3
-
+}  // namespace ns3
 
 /***************************************************************
  *        The implementation of the above functions.
  ***************************************************************/
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace internal {
+namespace internal
+{
 
 /** ObjectPtrContainerChecker implementation class. */
 template <typename T>
 class ObjectPtrContainerChecker : public ns3::ObjectPtrContainerChecker
 {
 public:
-  virtual TypeId GetItemTypeId (void) const
+  virtual TypeId
+  GetItemTypeId (void) const
   {
     return T::GetTypeId ();
   }
-  virtual bool Check (const AttributeValue &value) const
+
+  virtual bool
+  Check (const AttributeValue& value) const
   {
-    return dynamic_cast<const ObjectPtrContainerValue *> (&value) != 0;
+    return dynamic_cast<const ObjectPtrContainerValue*> (&value) != 0;
   }
-  virtual std::string GetValueTypeName (void) const
+
+  virtual std::string
+  GetValueTypeName (void) const
   {
     return "ns3::ObjectPtrContainerValue";
   }
-  virtual bool HasUnderlyingTypeInformation (void) const
+
+  virtual bool
+  HasUnderlyingTypeInformation (void) const
   {
     return true;
   }
-  virtual std::string GetUnderlyingTypeInformation (void) const
+
+  virtual std::string
+  GetUnderlyingTypeInformation (void) const
   {
     return "ns3::Ptr< " + T::GetTypeId ().GetName () + " >";
   }
-  virtual Ptr<AttributeValue> Create (void) const
+
+  virtual Ptr<AttributeValue>
+  Create (void) const
   {
     return ns3::Create<ObjectPtrContainerValue> ();
   }
-  virtual bool Copy (const AttributeValue &source, AttributeValue &destination) const
+
+  virtual bool
+  Copy (const AttributeValue& source, AttributeValue& destination) const
   {
-    const ObjectPtrContainerValue *src = dynamic_cast<const ObjectPtrContainerValue *> (&source);
-    ObjectPtrContainerValue *dst = dynamic_cast<ObjectPtrContainerValue *> (&destination);
+    const ObjectPtrContainerValue* src = dynamic_cast<const ObjectPtrContainerValue*> (&source);
+    ObjectPtrContainerValue* dst = dynamic_cast<ObjectPtrContainerValue*> (&destination);
     if (src == 0 || dst == 0)
       {
         return false;
@@ -214,8 +227,7 @@ public:
   }
 };
 
-} // namespace internal
-
+}  // namespace internal
 
 /**
  * \ingroup attribute_ObjectPtrContainer
@@ -224,8 +236,8 @@ public:
 class ObjectPtrContainerAccessor : public AttributeAccessor
 {
 public:
-  virtual bool Set (ObjectBase * object, const AttributeValue &value) const;
-  virtual bool Get (const ObjectBase * object, AttributeValue &value) const;
+  virtual bool Set (ObjectBase* object, const AttributeValue& value) const;
+  virtual bool Get (const ObjectBase* object, AttributeValue& value) const;
   virtual bool HasGetter (void) const;
   virtual bool HasSetter (void) const;
 
@@ -237,7 +249,7 @@ private:
    * \param [out] n The number of instances in the container.
    * \returns true if the value could be obtained successfully.
    */
-  virtual bool DoGetN (const ObjectBase *object, std::size_t *n) const = 0;
+  virtual bool DoGetN (const ObjectBase* object, std::size_t* n) const = 0;
   /**
    * Get an instance from the container, identified by index.
    *
@@ -246,35 +258,39 @@ private:
    * \param [out] index The index retrieved.
    * \returns The index requested.
    */
-  virtual Ptr<Object> DoGet (const ObjectBase *object, std::size_t i, std::size_t *index) const = 0;
+  virtual Ptr<Object> DoGet (const ObjectBase* object, std::size_t i, std::size_t* index) const = 0;
 };
 
 template <typename T, typename U, typename INDEX>
 Ptr<const AttributeAccessor>
-MakeObjectPtrContainerAccessor (Ptr<U> (T::*get)(INDEX) const,
-                                INDEX (T::*getN)(void) const)
+MakeObjectPtrContainerAccessor (Ptr<U> (T::*get) (INDEX) const, INDEX (T::*getN) (void) const)
 {
   struct MemberGetters : public ObjectPtrContainerAccessor
   {
-    virtual bool DoGetN (const ObjectBase *object, std::size_t *n) const
+    virtual bool
+    DoGetN (const ObjectBase* object, std::size_t* n) const
     {
-      const T *obj = dynamic_cast<const T *> (object);
+      const T* obj = dynamic_cast<const T*> (object);
       if (obj == 0)
         {
           return false;
         }
-      *n = (obj->*m_getN)();
+      *n = (obj->*m_getN) ();
       return true;
     }
-    virtual Ptr<Object> DoGet (const ObjectBase *object, std::size_t i, std::size_t *index) const
+
+    virtual Ptr<Object>
+    DoGet (const ObjectBase* object, std::size_t i, std::size_t* index) const
     {
-      const T *obj = static_cast<const T *> (object);
+      const T* obj = static_cast<const T*> (object);
       *index = i;
-      return (obj->*m_get)(i);
+      return (obj->*m_get) (i);
     }
-    Ptr<U> (T::*m_get)(INDEX) const;
-    INDEX (T::*m_getN)(void) const;
-  } *spec = new MemberGetters ();
+
+    Ptr<U> (T::*m_get) (INDEX) const;
+    INDEX (T::*m_getN) (void) const;
+  }* spec = new MemberGetters ();
+
   spec->m_get = get;
   spec->m_getN = getN;
   return Ptr<const AttributeAccessor> (spec, false);
@@ -282,19 +298,18 @@ MakeObjectPtrContainerAccessor (Ptr<U> (T::*get)(INDEX) const,
 
 template <typename T, typename U, typename INDEX>
 Ptr<const AttributeAccessor>
-MakeObjectPtrContainerAccessor (INDEX (T::*getN)(void) const,
-                                Ptr<U> (T::*get)(INDEX) const)
+MakeObjectPtrContainerAccessor (INDEX (T::*getN) (void) const, Ptr<U> (T::*get) (INDEX) const)
 {
   return MakeObjectPtrContainerAccessor (get, getN);
 }
 
 template <typename T>
-Ptr<const AttributeChecker> MakeObjectPtrContainerChecker (void)
+Ptr<const AttributeChecker>
+MakeObjectPtrContainerChecker (void)
 {
-  return Create<internal::ObjectPtrContainerChecker<T> > ();
+  return Create<internal::ObjectPtrContainerChecker<T>> ();
 }
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* OBJECT_PTR_CONTAINER_H */

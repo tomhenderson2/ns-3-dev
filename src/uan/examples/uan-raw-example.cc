@@ -17,18 +17,18 @@
  * Author: Hossam Khader <hossamkhader@gmail.com>
  */
 
+#include "ns3/acoustic-modem-energy-model-helper.h"
+#include "ns3/basic-energy-source-helper.h"
 #include "ns3/core-module.h"
+#include "ns3/energy-source-container.h"
 #include "ns3/internet-module.h"
-#include "ns3/node-container.h"
 #include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
-#include "ns3/basic-energy-source-helper.h"
-#include "ns3/energy-source-container.h"
-#include "ns3/uan-helper.h"
-#include "ns3/uan-channel.h"
-#include "ns3/acoustic-modem-energy-model-helper.h"
-#include "ns3/packet-socket-helper.h"
+#include "ns3/node-container.h"
 #include "ns3/packet-socket-address.h"
+#include "ns3/packet-socket-helper.h"
+#include "ns3/uan-channel.h"
+#include "ns3/uan-helper.h"
 
 using namespace ns3;
 
@@ -42,7 +42,6 @@ using namespace ns3;
  */
 
 NS_LOG_COMPONENT_DEFINE ("UanRawExample");
-
 
 class UanExperiment
 {
@@ -99,13 +98,13 @@ public:
   void Teardown ();
 
 private:
-  NodeContainer m_nodes; //!< UAN nodes
-  std::map<Ptr<Node>, Ptr<Socket> > m_sockets; //!< send and receive sockets
+  NodeContainer m_nodes;  //!< UAN nodes
+  std::map<Ptr<Node>, Ptr<Socket>> m_sockets;  //!< send and receive sockets
 };
 
-
 UanExperiment::UanExperiment ()
-{}
+{
+}
 
 void
 UanExperiment::SetupPositions ()
@@ -157,9 +156,9 @@ UanExperiment::PrintReceivedPacket (Ptr<Socket> socket)
 
       if (Mac8Address::IsMatchingType (srcAddress))
         {
-          NS_LOG_UNCOND ( "Time: " << Simulator::Now ().GetHours () << "h" << " | Node: " <<
-                          Mac8Address::ConvertFrom (srcAddress) << " | Energy: " <<
-                          +energyReading << "%");
+          NS_LOG_UNCOND ("Time: " << Simulator::Now ().GetHours () << "h"
+                                  << " | Node: " << Mac8Address::ConvertFrom (srcAddress)
+                                  << " | Energy: " << +energyReading << "%");
         }
     }
 }
@@ -175,7 +174,8 @@ UanExperiment::SetupApplications ()
       PacketSocketAddress socketAddress;
       socketAddress.SetSingleDevice ((*node)->GetDevice (0)->GetIfIndex ());
       socketAddress.SetProtocol (0);
-      m_sockets[*node] = Socket::CreateSocket (*node, TypeId::LookupByName ("ns3::PacketSocketFactory"));
+      m_sockets[*node]
+          = Socket::CreateSocket (*node, TypeId::LookupByName ("ns3::PacketSocketFactory"));
       m_sockets[*node]->Bind ();
       m_sockets[*node]->Connect (socketAddress);
       m_sockets[*node]->SetRecvCallback (MakeCallback (&UanExperiment::PrintReceivedPacket, this));
@@ -193,7 +193,8 @@ UanExperiment::SendPackets ()
   node++;
   while (node != m_nodes.End ())
     {
-      uint8_t energy = ((*node)->GetObject<EnergySourceContainer> ()->Get (0)->GetEnergyFraction ()) * 100;
+      uint8_t energy
+          = ((*node)->GetObject<EnergySourceContainer> ()->Get (0)->GetEnergyFraction ()) * 100;
 
       Ptr<Packet> pkt = Create<Packet> (&energy, 1);
 
@@ -207,7 +208,8 @@ UanExperiment::SendPackets ()
 void
 UanExperiment::SendSinglePacket (Ptr<Node> node, Ptr<Packet> pkt, Mac8Address dst)
 {
-  NS_LOG_UNCOND ( Simulator::Now ().GetHours () << "h" << " packet sent to " << dst );
+  NS_LOG_UNCOND (Simulator::Now ().GetHours () << "h"
+                                               << " packet sent to " << dst);
   PacketSocketAddress socketAddress;
   socketAddress.SetSingleDevice (node->GetDevice (0)->GetIfIndex ());
   socketAddress.SetPhysicalAddress (dst);
@@ -229,7 +231,7 @@ UanExperiment::Prepare ()
 void
 UanExperiment::Teardown ()
 {
-  std::map<Ptr<Node>, Ptr<Socket> >::iterator socket;
+  std::map<Ptr<Node>, Ptr<Socket>>::iterator socket;
 
   for (socket = m_sockets.begin (); socket != m_sockets.end (); socket++)
     {
@@ -238,7 +240,7 @@ UanExperiment::Teardown ()
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);

@@ -54,20 +54,20 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-apps-module.h"
-#include "ns3/csma-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/csma-module.h"
+#include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("DhcpExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
 
@@ -130,25 +130,30 @@ main (int argc, char *argv[])
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
   Ptr<Ipv4> ipv4Ptr = p2pNodes.Get (1)->GetObject<Ipv4> ();
   Ptr<Ipv4StaticRouting> staticRoutingA = ipv4RoutingHelper.GetStaticRouting (ipv4Ptr);
-  staticRoutingA->AddNetworkRouteTo (Ipv4Address ("172.30.0.0"), Ipv4Mask ("/24"),
-                                     Ipv4Address ("172.30.1.1"), 1);
+  staticRoutingA->AddNetworkRouteTo (
+      Ipv4Address ("172.30.0.0"), Ipv4Mask ("/24"), Ipv4Address ("172.30.1.1"), 1);
 
   NS_LOG_INFO ("Setup the IP addresses and create DHCP applications.");
   DhcpHelper dhcpHelper;
 
   // The router must have a fixed IP.
-  Ipv4InterfaceContainer fixedNodes = dhcpHelper.InstallFixedAddress (devNet.Get (4), Ipv4Address ("172.30.0.17"), Ipv4Mask ("/24"));
+  Ipv4InterfaceContainer fixedNodes = dhcpHelper.InstallFixedAddress (
+      devNet.Get (4), Ipv4Address ("172.30.0.17"), Ipv4Mask ("/24"));
   // Not really necessary, IP forwarding is enabled by default in IPv4.
   fixedNodes.Get (0).first->SetAttribute ("IpForward", BooleanValue (true));
 
   // DHCP server
-  ApplicationContainer dhcpServerApp = dhcpHelper.InstallDhcpServer (devNet.Get (3), Ipv4Address ("172.30.0.12"),
-                                                                     Ipv4Address ("172.30.0.0"), Ipv4Mask ("/24"),
-                                                                     Ipv4Address ("172.30.0.10"), Ipv4Address ("172.30.0.15"),
+  ApplicationContainer dhcpServerApp = dhcpHelper.InstallDhcpServer (devNet.Get (3),
+                                                                     Ipv4Address ("172.30.0.12"),
+                                                                     Ipv4Address ("172.30.0.0"),
+                                                                     Ipv4Mask ("/24"),
+                                                                     Ipv4Address ("172.30.0.10"),
+                                                                     Ipv4Address ("172.30.0.15"),
                                                                      Ipv4Address ("172.30.0.17"));
 
   // This is just to show how it can be done.
-  DynamicCast<DhcpServer> (dhcpServerApp.Get (0))->AddStaticDhcpEntry (devNet.Get (2)->GetAddress (), Ipv4Address ("172.30.0.14"));
+  DynamicCast<DhcpServer> (dhcpServerApp.Get (0))
+      ->AddStaticDhcpEntry (devNet.Get (2)->GetAddress (), Ipv4Address ("172.30.0.14"));
 
   dhcpServerApp.Start (Seconds (0.0));
   dhcpServerApp.Stop (stopTime);

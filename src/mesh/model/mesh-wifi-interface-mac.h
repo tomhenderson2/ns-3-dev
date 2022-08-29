@@ -22,24 +22,28 @@
 #ifndef MESH_WIFI_INTERFACE_MAC_H
 #define MESH_WIFI_INTERFACE_MAC_H
 
-#include <stdint.h>
-#include <map>
-#include "ns3/mac48-address.h"
-#include "ns3/mgt-headers.h"
 #include "ns3/callback.h"
-#include "ns3/packet.h"
-#include "ns3/nstime.h"
-#include "ns3/wifi-mac.h"
-#include "ns3/mesh-wifi-interface-mac-plugin.h"
 #include "ns3/event-id.h"
+#include "ns3/mac48-address.h"
+#include "ns3/mesh-wifi-interface-mac-plugin.h"
+#include "ns3/mgt-headers.h"
+#include "ns3/nstime.h"
+#include "ns3/packet.h"
+#include "ns3/wifi-mac.h"
 
-namespace ns3 {
+#include <map>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class UniformRandomVariable;
+
 /**
  * \ingroup mesh
  *
- * \brief Basic MAC of mesh point Wi-Fi interface. Its function is extendable through plugins mechanism.
+ * \brief Basic MAC of mesh point Wi-Fi interface. Its function is extendable through plugins
+ * mechanism.
  *
  * Now only three output queues are used:
  *  - beacons (PIFS and no backoff),
@@ -61,10 +65,10 @@ public:
   virtual ~MeshWifiInterfaceMac ();
 
   // Inherited from WifiMac
-  virtual void  Enqueue (Ptr<Packet> packet, Mac48Address to, Mac48Address from);
-  virtual void  Enqueue (Ptr<Packet> packet, Mac48Address to);
-  virtual bool  SupportsSendFrom () const;
-  virtual void  SetLinkUpCallback (Callback<void> linkUp);
+  virtual void Enqueue (Ptr<Packet> packet, Mac48Address to, Mac48Address from);
+  virtual void Enqueue (Ptr<Packet> packet, Mac48Address to);
+  virtual bool SupportsSendFrom () const;
+  virtual void SetLinkUpCallback (Callback<void> linkUp);
   virtual bool CanForwardPacketsTo (Mac48Address to) const;
 
   /// \name Each mesh point interface must know the mesh point address
@@ -99,14 +103,16 @@ public:
    * \brief Next beacon frame time
    * \return TBTT time
    *
-   * This is supposed to be used by any entity managing beacon collision avoidance (e.g. Peer management protocol in 802.11s)
+   * This is supposed to be used by any entity managing beacon collision avoidance (e.g. Peer
+   * management protocol in 802.11s)
    */
   Time GetTbtt () const;
   /**
    * \brief Shift TBTT.
    * \param shift
    *
-   * This is supposed to be used by any entity managing beacon collision avoidance (e.g. Peer management protocol in 802.11s)
+   * This is supposed to be used by any entity managing beacon collision avoidance (e.g. Peer
+   * management protocol in 802.11s)
    *
    * \attention User of ShiftTbtt () must take care to not shift it to the past.
    */
@@ -124,7 +130,8 @@ public:
 
   /*
    * Channel center frequency = Channel starting frequency + 5 * channel_id (MHz),
-   * where Starting channel frequency is standard-dependent as defined in IEEE 802.11-2007 17.3.8.3.2.
+   * where Starting channel frequency is standard-dependent as defined in IEEE
+   * 802.11-2007 17.3.8.3.2.
    *
    * Number of channels to use must be limited elsewhere.
    */
@@ -164,7 +171,7 @@ public:
    * Set the link metric callback
    * \param cb the callback
    */
-  void SetLinkMetricCallback (Callback<uint32_t, Mac48Address, Ptr<MeshWifiInterfaceMac> > cb);
+  void SetLinkMetricCallback (Callback<uint32_t, Mac48Address, Ptr<MeshWifiInterfaceMac>> cb);
   /**
    * Get the link metric
    * \param peerAddress the peer address
@@ -177,7 +184,7 @@ public:
    * \brief Report statistics
    * \param os the output stream
    */
-  void Report (std::ostream & os) const;
+  void Report (std::ostream& os) const;
   /// Reset statistics function
   void ResetStats ();
 
@@ -242,7 +249,7 @@ private:
   virtual void DoDispose ();
 
 private:
-  typedef std::vector<Ptr<MeshWifiInterfaceMacPlugin> > PluginList; ///< PluginList typedef
+  typedef std::vector<Ptr<MeshWifiInterfaceMacPlugin>> PluginList;  ///< PluginList typedef
 
   virtual void DoInitialize ();
 
@@ -265,25 +272,28 @@ private:
   EventId m_beaconSendEvent;
   /// List of all installed plugins
   PluginList m_plugins;
-  Callback<uint32_t, Mac48Address, Ptr<MeshWifiInterfaceMac> > m_linkMetricCallback; ///< linkMetricCallback
+  Callback<uint32_t, Mac48Address, Ptr<MeshWifiInterfaceMac>>
+      m_linkMetricCallback;  ///< linkMetricCallback
+
   /// Statistics:
   struct Statistics
   {
-    uint16_t recvBeacons; ///< receive beacons
-    uint32_t sentFrames; ///< sent frames
-    uint32_t sentBytes; ///< sent bytes
-    uint32_t recvFrames; ///< receive frames
-    uint32_t recvBytes; ///< receive bytes
+    uint16_t recvBeacons;  ///< receive beacons
+    uint32_t sentFrames;  ///< sent frames
+    uint32_t sentBytes;  ///< sent bytes
+    uint32_t recvFrames;  ///< receive frames
+    uint32_t recvBytes;  ///< receive bytes
     /**
      * Print statistics.
      *
      * \param os
      */
-    void Print (std::ostream & os) const;
+    void Print (std::ostream& os) const;
     /// constructor
     Statistics ();
   };
-  Statistics m_stats; ///< statistics
+
+  Statistics m_stats;  ///< statistics
 
   /// Current standard: needed to configure metric
   WifiStandard m_standard;
@@ -292,6 +302,6 @@ private:
   Ptr<UniformRandomVariable> m_coefficient;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* MESH_WIFI_INTERFACE_MAC_H */

@@ -22,13 +22,15 @@
  */
 
 #include "ns3/double-probe.h"
-#include "ns3/object.h"
+
+#include "ns3/config.h"
 #include "ns3/log.h"
 #include "ns3/names.h"
-#include "ns3/config.h"
+#include "ns3/object.h"
 #include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DoubleProbe");
 
@@ -38,14 +40,13 @@ TypeId
 DoubleProbe::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::DoubleProbe")
-    .SetParent<Probe> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<DoubleProbe> ()
-    .AddTraceSource ( "Output",
-                      "The double that serves as output for this probe",
-                      MakeTraceSourceAccessor (&DoubleProbe::m_output),
-                      "ns3::TracedValueCallback::Double")
-  ;
+                          .SetParent<Probe> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<DoubleProbe> ()
+                          .AddTraceSource ("Output",
+                                           "The double that serves as output for this probe",
+                                           MakeTraceSourceAccessor (&DoubleProbe::m_output),
+                                           "ns3::TracedValueCallback::Double");
   return tid;
 }
 
@@ -66,6 +67,7 @@ DoubleProbe::GetValue (void) const
   NS_LOG_FUNCTION (this);
   return m_output;
 }
+
 void
 DoubleProbe::SetValue (double newVal)
 {
@@ -87,7 +89,8 @@ DoubleProbe::ConnectByObject (std::string traceSource, Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (this << traceSource << obj);
   NS_LOG_DEBUG ("Name of trace source (if any) in names database: " << Names::FindPath (obj));
-  bool connected = obj->TraceConnectWithoutContext (traceSource, MakeCallback (&ns3::DoubleProbe::TraceSink, this));
+  bool connected = obj->TraceConnectWithoutContext (
+      traceSource, MakeCallback (&ns3::DoubleProbe::TraceSink, this));
   return connected;
 }
 
@@ -109,4 +112,4 @@ DoubleProbe::TraceSink (double oldData, double newData)
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

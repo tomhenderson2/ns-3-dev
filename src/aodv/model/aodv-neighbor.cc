@@ -26,18 +26,22 @@
  *          Pavel Boyko <boyko@iitp.ru>
  */
 
-#include <algorithm>
-#include "ns3/log.h"
-#include "ns3/wifi-mac-header.h"
 #include "aodv-neighbor.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/wifi-mac-header.h"
+
+#include <algorithm>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("AodvNeighbors");
 
-namespace aodv {
+namespace aodv
+{
 Neighbors::Neighbors (Time delay)
-  : m_ntimer (Timer::CANCEL_ON_DESTROY)
+    : m_ntimer (Timer::CANCEL_ON_DESTROY)
 {
   m_ntimer.SetDelay (delay);
   m_ntimer.SetFunction (&Neighbors::Purge, this);
@@ -48,8 +52,7 @@ bool
 Neighbors::IsNeighbor (Ipv4Address addr)
 {
   Purge ();
-  for (std::vector<Neighbor>::const_iterator i = m_nb.begin ();
-       i != m_nb.end (); ++i)
+  for (std::vector<Neighbor>::const_iterator i = m_nb.begin (); i != m_nb.end (); ++i)
     {
       if (i->m_neighborAddress == addr)
         {
@@ -63,8 +66,7 @@ Time
 Neighbors::GetExpireTime (Ipv4Address addr)
 {
   Purge ();
-  for (std::vector<Neighbor>::const_iterator i = m_nb.begin (); i
-       != m_nb.end (); ++i)
+  for (std::vector<Neighbor>::const_iterator i = m_nb.begin (); i != m_nb.end (); ++i)
     {
       if (i->m_neighborAddress == addr)
         {
@@ -81,8 +83,7 @@ Neighbors::Update (Ipv4Address addr, Time expire)
     {
       if (i->m_neighborAddress == addr)
         {
-          i->m_expireTime
-            = std::max (expire + Simulator::Now (), i->m_expireTime);
+          i->m_expireTime = std::max (expire + Simulator::Now (), i->m_expireTime);
           if (i->m_hardwareAddress == Mac48Address ())
             {
               i->m_hardwareAddress = LookupMacAddress (i->m_neighborAddress);
@@ -108,7 +109,8 @@ struct CloseNeighbor
    * \param nb Neighbors::Neighbor entry
    * \return true if expired, false otherwise
    */
-  bool operator() (const Neighbors::Neighbor & nb) const
+  bool
+  operator() (const Neighbors::Neighbor& nb) const
   {
     return ((nb.m_expireTime < Simulator::Now ()) || nb.close);
   }
@@ -162,10 +164,9 @@ Mac48Address
 Neighbors::LookupMacAddress (Ipv4Address addr)
 {
   Mac48Address hwaddr;
-  for (std::vector<Ptr<ArpCache> >::const_iterator i = m_arp.begin ();
-       i != m_arp.end (); ++i)
+  for (std::vector<Ptr<ArpCache>>::const_iterator i = m_arp.begin (); i != m_arp.end (); ++i)
     {
-      ArpCache::Entry * entry = (*i)->Lookup (addr);
+      ArpCache::Entry* entry = (*i)->Lookup (addr);
       if (entry != 0 && (entry->IsAlive () || entry->IsPermanent ()) && !entry->IsExpired ())
         {
           hwaddr = Mac48Address::ConvertFrom (entry->GetMacAddress ());
@@ -176,7 +177,7 @@ Neighbors::LookupMacAddress (Ipv4Address addr)
 }
 
 void
-Neighbors::ProcessTxError (WifiMacHeader const & hdr)
+Neighbors::ProcessTxError (const WifiMacHeader& hdr)
 {
   Mac48Address addr = hdr.GetAddr1 ();
 
@@ -192,4 +193,3 @@ Neighbors::ProcessTxError (WifiMacHeader const & hdr)
 
 }  // namespace aodv
 }  // namespace ns3
-

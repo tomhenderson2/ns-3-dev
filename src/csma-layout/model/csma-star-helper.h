@@ -19,17 +19,18 @@
 #ifndef CSMA_STAR_HELPER_H
 #define CSMA_STAR_HELPER_H
 
+#include "ns3/csma-helper.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-interface-container.h"
+#include "ns3/ipv6-address-generator.h"
+#include "ns3/ipv6-address-helper.h"
+#include "ns3/ipv6-interface-container.h"
+
 #include <string>
 
-#include "ns3/csma-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/ipv6-address-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv4-interface-container.h"
-#include "ns3/ipv6-interface-container.h"
-#include "ns3/ipv6-address-generator.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \defgroup csmalayout CSMA Layout Helpers
@@ -56,8 +57,7 @@ public:
    * \param csmaHelper the link helper for Csma links,
    *        used to link nodes together
    */
-  CsmaStarHelper (uint32_t numSpokes,
-                  CsmaHelper csmaHelper);
+  CsmaStarHelper (uint32_t numSpokes, CsmaHelper csmaHelper);
 
   ~CsmaStarHelper ();
 
@@ -141,16 +141,18 @@ public:
   void AssignIpv6Addresses (Ipv6Address network, Ipv6Prefix prefix);
 
 private:
-  NodeContainer m_hub;                        //!< NodeContainer for the hub node
-  NetDeviceContainer m_hubDevices;            //!< NetDeviceContainer for the hub node NetDevices
-  NodeContainer m_spokes;                     //!< NodeContainer for the spokes nodes
-  NetDeviceContainer m_spokeDevices;          //!< NetDeviceContainer for the spokes nodes NetDevices
-  Ipv4InterfaceContainer m_hubInterfaces;     //!< Ipv4InterfaceContainer for the hub IPv4 interfaces
-  Ipv4InterfaceContainer m_spokeInterfaces;   //!< Ipv4InterfaceContainer for the spokes IPv4 interfaces
-  Ipv6InterfaceContainer m_hubInterfaces6;    //!< Ipv6InterfaceContainer for the hub IPv6 interfaces
-  Ipv6InterfaceContainer m_spokeInterfaces6;  //!< Ipv6InterfaceContainer for the spokes IPv6 interfaces
+  NodeContainer m_hub;  //!< NodeContainer for the hub node
+  NetDeviceContainer m_hubDevices;  //!< NetDeviceContainer for the hub node NetDevices
+  NodeContainer m_spokes;  //!< NodeContainer for the spokes nodes
+  NetDeviceContainer m_spokeDevices;  //!< NetDeviceContainer for the spokes nodes NetDevices
+  Ipv4InterfaceContainer m_hubInterfaces;  //!< Ipv4InterfaceContainer for the hub IPv4 interfaces
+  Ipv4InterfaceContainer
+      m_spokeInterfaces;  //!< Ipv4InterfaceContainer for the spokes IPv4 interfaces
+  Ipv6InterfaceContainer m_hubInterfaces6;  //!< Ipv6InterfaceContainer for the hub IPv6 interfaces
+  Ipv6InterfaceContainer
+      m_spokeInterfaces6;  //!< Ipv6InterfaceContainer for the spokes IPv6 interfaces
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* CSMA_STAR_HELPER_H */

@@ -21,12 +21,14 @@
 #ifndef BASIC_ENERGY_SOURCE_H
 #define BASIC_ENERGY_SOURCE_H
 
-#include "ns3/traced-value.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
 #include "energy-source.h"
 
-namespace ns3 {
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/traced-value.h"
+
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -139,22 +141,21 @@ private:
   void CalculateRemainingEnergy (void);
 
 private:
-  double m_initialEnergyJ;                //!< initial energy, in Joules
-  double m_supplyVoltageV;                //!< supply voltage, in Volts
-  double m_lowBatteryTh;                  //!< low battery threshold, as a fraction of the initial energy
-  double m_highBatteryTh;                 //!< high battery threshold, as a fraction of the initial energy
+  double m_initialEnergyJ;  //!< initial energy, in Joules
+  double m_supplyVoltageV;  //!< supply voltage, in Volts
+  double m_lowBatteryTh;  //!< low battery threshold, as a fraction of the initial energy
+  double m_highBatteryTh;  //!< high battery threshold, as a fraction of the initial energy
   /**
    * set to true when the remaining energy goes below the low threshold,
    * set to false again when the remaining energy exceeds the high threshold
    */
   bool m_depleted;
-  TracedValue<double> m_remainingEnergyJ; //!< remaining energy, in Joules
-  EventId m_energyUpdateEvent;            //!< energy update event
-  Time m_lastUpdateTime;                  //!< last update time
-  Time m_energyUpdateInterval;            //!< energy update interval
-
+  TracedValue<double> m_remainingEnergyJ;  //!< remaining energy, in Joules
+  EventId m_energyUpdateEvent;  //!< energy update event
+  Time m_lastUpdateTime;  //!< last update time
+  Time m_energyUpdateInterval;  //!< energy update interval
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* BASIC_ENERGY_SOURCE_H */

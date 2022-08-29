@@ -20,17 +20,15 @@
 
 #include "chunk.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (Chunk);
 
 TypeId
 Chunk::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Chunk")
-    .SetParent<ObjectBase> ()
-    .SetGroupName ("Network")
-  ;
+  static TypeId tid = TypeId ("ns3::Chunk").SetParent<ObjectBase> ().SetGroupName ("Network");
   return tid;
 }
 
@@ -42,4 +40,4 @@ Chunk::Deserialize (Buffer::Iterator start, Buffer::Iterator end)
   return Deserialize (start);
 }
 
-} // namespace ns3
+}  // namespace ns3

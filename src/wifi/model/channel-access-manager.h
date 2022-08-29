@@ -21,15 +21,18 @@
 #ifndef CHANNEL_ACCESS_MANAGER_H
 #define CHANNEL_ACCESS_MANAGER_H
 
-#include <map>
-#include <vector>
-#include <algorithm>
+#include "wifi-phy-common.h"
+
 #include "ns3/event-id.h"
 #include "ns3/nstime.h"
 #include "ns3/object.h"
-#include "wifi-phy-common.h"
 
-namespace ns3 {
+#include <algorithm>
+#include <map>
+#include <vector>
+
+namespace ns3
+{
 
 class WifiPhy;
 class PhyListener;
@@ -176,9 +179,9 @@ public:
    * \param duration expected duration of CCA busy period
    * \param channelType the channel type for which the CCA busy state is reported.
    * \param per20MhzDurations vector that indicates for how long each 20 MHz subchannel
-   *        (corresponding to the index of the element in the vector) is busy and where a zero duration
-   *        indicates that the subchannel is idle. The vector is non-empty if  the PHY supports 802.11ax
-   *        or later and if the operational channel width is larger than 20 MHz.
+   *        (corresponding to the index of the element in the vector) is busy and where a zero
+   * duration indicates that the subchannel is idle. The vector is non-empty if  the PHY supports
+   * 802.11ax or later and if the operational channel width is larger than 20 MHz.
    *
    * Notify the Txop that a CCA busy period has just started.
    */
@@ -329,37 +332,39 @@ private:
    */
   struct Timespan
   {
-    Time start {0};     //!< start time
-    Time end {0};       //!< end time
+    Time start{ 0 };  //!< start time
+    Time end{ 0 };  //!< end time
   };
 
   /**
    * typedef for a vector of Txops
    */
-  typedef std::vector<Ptr<Txop> > Txops;
+  typedef std::vector<Ptr<Txop>> Txops;
 
-  Txops m_txops;                                      //!< the vector of managed Txops
-  Time m_lastAckTimeoutEnd;                           //!< the last Ack timeout end time
-  Time m_lastCtsTimeoutEnd;                           //!< the last CTS timeout end time
-  Time m_lastNavEnd;                                  //!< the last NAV end time
-  Timespan m_lastRx;                                  //!< the last receive start and end time
-  bool m_lastRxReceivedOk;                            //!< the last receive OK
-  Time m_lastTxEnd;                                   //!< the last transmit end time
-  std::map<WifiChannelListType, Time> m_lastBusyEnd;  //!< the last busy end time for each channel type
-  std::vector<Time> m_lastPer20MHzBusyEnd;            /**< the last busy end time per 20 MHz channel
-                                                           (HE stations and channel width > 20 MHz only) */
-  std::map<WifiChannelListType, Timespan> m_lastIdle; //!< the last idle start and end time for each channel type
-  Time m_lastSwitchingEnd;                            //!< the last switching end time
-  bool m_sleeping;                                    //!< flag whether it is in sleeping state
-  bool m_off;                                         //!< flag whether it is in off state
-  Time m_eifsNoDifs;                                  //!< EIFS no DIFS time
-  EventId m_accessTimeout;                            //!< the access timeout ID
-  PhyListener* m_phyListener;                         //!< the PHY listener
-  Ptr<WifiPhy> m_phy;                                 //!< pointer to the PHY
-  Ptr<FrameExchangeManager> m_feManager;              //!< pointer to the Frame Exchange Manager
-  uint8_t m_linkId;                                   //!< the ID of the link this object is associated with
+  Txops m_txops;  //!< the vector of managed Txops
+  Time m_lastAckTimeoutEnd;  //!< the last Ack timeout end time
+  Time m_lastCtsTimeoutEnd;  //!< the last CTS timeout end time
+  Time m_lastNavEnd;  //!< the last NAV end time
+  Timespan m_lastRx;  //!< the last receive start and end time
+  bool m_lastRxReceivedOk;  //!< the last receive OK
+  Time m_lastTxEnd;  //!< the last transmit end time
+  std::map<WifiChannelListType, Time>
+      m_lastBusyEnd;  //!< the last busy end time for each channel type
+  std::vector<Time> m_lastPer20MHzBusyEnd; /**< the last busy end time per 20 MHz channel
+                                                (HE stations and channel width > 20 MHz only) */
+  std::map<WifiChannelListType, Timespan>
+      m_lastIdle;  //!< the last idle start and end time for each channel type
+  Time m_lastSwitchingEnd;  //!< the last switching end time
+  bool m_sleeping;  //!< flag whether it is in sleeping state
+  bool m_off;  //!< flag whether it is in off state
+  Time m_eifsNoDifs;  //!< EIFS no DIFS time
+  EventId m_accessTimeout;  //!< the access timeout ID
+  PhyListener* m_phyListener;  //!< the PHY listener
+  Ptr<WifiPhy> m_phy;  //!< pointer to the PHY
+  Ptr<FrameExchangeManager> m_feManager;  //!< pointer to the Frame Exchange Manager
+  uint8_t m_linkId;  //!< the ID of the link this object is associated with
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* CHANNEL_ACCESS_MANAGER_H */

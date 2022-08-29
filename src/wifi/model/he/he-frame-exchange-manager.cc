@@ -18,23 +18,27 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/abort.h"
 #include "he-frame-exchange-manager.h"
+
 #include "he-configuration.h"
-#include "ns3/recipient-block-ack-agreement.h"
-#include "ns3/ap-wifi-mac.h"
-#include "ns3/sta-wifi-mac.h"
-#include "multi-user-scheduler.h"
-#include "ns3/snr-tag.h"
 #include "he-phy.h"
+#include "multi-user-scheduler.h"
+
+#include "ns3/abort.h"
+#include "ns3/ap-wifi-mac.h"
+#include "ns3/log.h"
+#include "ns3/recipient-block-ack-agreement.h"
+#include "ns3/snr-tag.h"
+#include "ns3/sta-wifi-mac.h"
+
 #include <algorithm>
 #include <functional>
 
 #undef NS_LOG_APPEND_CONTEXT
 #define NS_LOG_APPEND_CONTEXT std::clog << "[link=" << +m_linkId << "][mac=" << m_self << "] "
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("HeFrameExchangeManager");
 
@@ -44,15 +48,14 @@ TypeId
 HeFrameExchangeManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::HeFrameExchangeManager")
-    .SetParent<VhtFrameExchangeManager> ()
-    .AddConstructor<HeFrameExchangeManager> ()
-    .SetGroupName ("Wifi")
-  ;
+                          .SetParent<VhtFrameExchangeManager> ()
+                          .AddConstructor<HeFrameExchangeManager> ()
+                          .SetGroupName ("Wifi");
   return tid;
 }
 
 HeFrameExchangeManager::HeFrameExchangeManager ()
-  : m_triggerFrameInAmpdu (false)
+    : m_triggerFrameInAmpdu (false)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -98,15 +101,16 @@ void
 HeFrameExchangeManager::SetMultiUserScheduler (const Ptr<MultiUserScheduler> muScheduler)
 {
   NS_ASSERT (m_mac);
-  NS_ABORT_MSG_IF (!m_apMac,
-                   "A Multi-User Scheduler can only be aggregated to an AP");
+  NS_ABORT_MSG_IF (!m_apMac, "A Multi-User Scheduler can only be aggregated to an AP");
   NS_ABORT_MSG_IF (!m_apMac->GetHeConfiguration (),
                    "A Multi-User Scheduler can only be aggregated to an HE AP");
   m_muScheduler = muScheduler;
 }
 
 bool
-HeFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca, Time availableTime, bool initialFrame)
+HeFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca,
+                                            Time availableTime,
+                                            bool initialFrame)
 {
   NS_LOG_FUNCTION (this << edca << availableTime << initialFrame);
 
@@ -120,14 +124,14 @@ HeFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca, Time availableTim
    *   or the next frame in the AC queue is a non-broadcast QoS data frame addressed to
    *   a receiver with which a BA agreement has been already established
    */
-  if (m_muScheduler
-      && !edca->GetBaManager ()->GetBar (false)
+  if (m_muScheduler && !edca->GetBaManager ()->GetBar (false)
       && (!(mpdu = edca->PeekNextMpdu ())
-          || (mpdu->GetHeader ().IsQosData ()
-              && !mpdu->GetHeader ().GetAddr1 ().IsGroup ()
-              && edca->GetBaAgreementEstablished (mpdu->GetHeader ().GetAddr1 (), mpdu->GetHeader ().GetQosTid ()))))
+          || (mpdu->GetHeader ().IsQosData () && !mpdu->GetHeader ().GetAddr1 ().IsGroup ()
+              && edca->GetBaAgreementEstablished (mpdu->GetHeader ().GetAddr1 (),
+                                                  mpdu->GetHeader ().GetQosTid ()))))
     {
-      txFormat = m_muScheduler->NotifyAccessGranted (edca, availableTime, initialFrame, m_allowedWidth);
+      txFormat
+          = m_muScheduler->NotifyAccessGranted (edca, availableTime, initialFrame, m_allowedWidth);
     }
 
   if (txFormat == MultiUserScheduler::SU_TX)
@@ -139,7 +143,8 @@ HeFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca, Time availableTim
     {
       if (m_muScheduler->GetDlMuInfo ().psduMap.empty ())
         {
-          NS_LOG_DEBUG ("The Multi-user Scheduler returned DL_MU_TX with empty psduMap, do not transmit");
+          NS_LOG_DEBUG (
+              "The Multi-user Scheduler returned DL_MU_TX with empty psduMap, do not transmit");
           return false;
         }
 
@@ -153,9 +158,11 @@ HeFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca, Time availableTim
       auto packet = Create<Packet> ();
       packet->AddHeader (m_muScheduler->GetUlMuInfo ().trigger);
       auto trigger = Create<WifiMacQueueItem> (packet, m_muScheduler->GetUlMuInfo ().macHdr);
-      SendPsduMapWithProtection (WifiPsduMap {{SU_STA_ID, GetWifiPsdu (trigger,
-                                                                       m_muScheduler->GetUlMuInfo ().txParams.m_txVector)}},
-                                 m_muScheduler->GetUlMuInfo ().txParams);
+      SendPsduMapWithProtection (
+          WifiPsduMap{
+              { SU_STA_ID,
+                GetWifiPsdu (trigger, m_muScheduler->GetUlMuInfo ().txParams.m_txVector) } },
+          m_muScheduler->GetUlMuInfo ().txParams);
       return true;
     }
 
@@ -163,14 +170,16 @@ HeFrameExchangeManager::StartFrameExchange (Ptr<QosTxop> edca, Time availableTim
 }
 
 bool
-HeFrameExchangeManager::SendMpduFromBaManager (Ptr<QosTxop> edca, Time availableTime, bool initialFrame)
+HeFrameExchangeManager::SendMpduFromBaManager (Ptr<QosTxop> edca,
+                                               Time availableTime,
+                                               bool initialFrame)
 {
   NS_LOG_FUNCTION (this << edca << availableTime << initialFrame);
 
   // First, check if there is a BAR to be transmitted
   Ptr<const WifiMacQueueItem> peekedItem = edca->GetBaManager ()->GetBar (false);
 
-  if (!peekedItem )
+  if (!peekedItem)
     {
       NS_LOG_DEBUG ("Block Ack Manager returned no frame to send");
       return false;
@@ -206,7 +215,8 @@ HeFrameExchangeManager::SendPsduMapWithProtection (WifiPsduMap psduMap, WifiTxPa
         {
           for (const auto& mpdu : *PeekPointer (psdu.second))
             {
-              NS_ASSERT (mpdu->GetHeader ().IsCtl () || !mpdu->GetHeader ().HasData () || mpdu->IsQueued ());
+              NS_ASSERT (mpdu->GetHeader ().IsCtl () || !mpdu->GetHeader ().HasData ()
+                         || mpdu->IsQueued ());
             }
         }
     }
@@ -245,9 +255,10 @@ HeFrameExchangeManager::SendPsduMapWithProtection (WifiPsduMap psduMap, WifiTxPa
 Ptr<WifiPsdu>
 HeFrameExchangeManager::GetPsduTo (Mac48Address to, const WifiPsduMap& psduMap)
 {
-  auto it = std::find_if (psduMap.begin (), psduMap.end (),
-                          [&to] (std::pair<uint16_t, Ptr<WifiPsdu> > psdu)
-                          { return psdu.second->GetAddr1 () == to; });
+  auto it = std::find_if (
+      psduMap.begin (), psduMap.end (), [&to] (std::pair<uint16_t, Ptr<WifiPsdu>> psdu) {
+        return psdu.second->GetAddr1 () == to;
+      });
   if (it != psduMap.end ())
     {
       return it->second;
@@ -294,7 +305,8 @@ HeFrameExchangeManager::SendPsduMap (void)
    */
   if (m_txParams.m_acknowledgment->method == WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE)
     {
-      WifiDlMuBarBaSequence* acknowledgment = static_cast<WifiDlMuBarBaSequence*> (m_txParams.m_acknowledgment.get ());
+      WifiDlMuBarBaSequence* acknowledgment
+          = static_cast<WifiDlMuBarBaSequence*> (m_txParams.m_acknowledgment.get ());
 
       // schedule the transmission of required BlockAckReq frames
       for (const auto& psdu : m_psduMap)
@@ -304,11 +316,13 @@ HeFrameExchangeManager::SendPsduMap (void)
             {
               // the receiver of this PSDU will receive a BlockAckReq
               std::set<uint8_t> tids = psdu.second->GetTids ();
-              NS_ABORT_MSG_IF (tids.size () > 1, "Acknowledgment method incompatible with a Multi-TID A-MPDU");
+              NS_ABORT_MSG_IF (tids.size () > 1,
+                               "Acknowledgment method incompatible with a Multi-TID A-MPDU");
               uint8_t tid = *tids.begin ();
 
               NS_ASSERT (m_edca);
-              m_edca->ScheduleBar (m_mac->GetQosTxop (tid)->PrepareBlockAckRequest (psdu.second->GetAddr1 (), tid));
+              m_edca->ScheduleBar (
+                  m_mac->GetQosTxop (tid)->PrepareBlockAckRequest (psdu.second->GetAddr1 (), tid));
             }
         }
 
@@ -316,8 +330,10 @@ HeFrameExchangeManager::SendPsduMap (void)
         {
           // a station will reply immediately with a Normal Ack
           timerType = WifiTxTimer::WAIT_NORMAL_ACK_AFTER_DL_MU_PPDU;
-          responseTxVector = &acknowledgment->stationsReplyingWithNormalAck.begin ()->second.ackTxVector;
-          psdu = GetPsduTo (acknowledgment->stationsReplyingWithNormalAck.begin ()->first, m_psduMap);
+          responseTxVector
+              = &acknowledgment->stationsReplyingWithNormalAck.begin ()->second.ackTxVector;
+          psdu = GetPsduTo (acknowledgment->stationsReplyingWithNormalAck.begin ()->first,
+                            m_psduMap);
           NS_ASSERT (psdu->GetNMpdus () == 1);
           mpdu = *psdu->begin ();
         }
@@ -325,8 +341,10 @@ HeFrameExchangeManager::SendPsduMap (void)
         {
           // a station will reply immediately with a Block Ack
           timerType = WifiTxTimer::WAIT_BLOCK_ACK;
-          responseTxVector = &acknowledgment->stationsReplyingWithBlockAck.begin ()->second.blockAckTxVector;
-          psdu = GetPsduTo (acknowledgment->stationsReplyingWithBlockAck.begin ()->first, m_psduMap);
+          responseTxVector
+              = &acknowledgment->stationsReplyingWithBlockAck.begin ()->second.blockAckTxVector;
+          psdu
+              = GetPsduTo (acknowledgment->stationsReplyingWithBlockAck.begin ()->first, m_psduMap);
         }
       // else no station will reply immediately
     }
@@ -335,7 +353,8 @@ HeFrameExchangeManager::SendPsduMap (void)
    */
   else if (m_txParams.m_acknowledgment->method == WifiAcknowledgment::DL_MU_TF_MU_BAR)
     {
-      WifiDlMuTfMuBar* acknowledgment = static_cast<WifiDlMuTfMuBar*> (m_txParams.m_acknowledgment.get ());
+      WifiDlMuTfMuBar* acknowledgment
+          = static_cast<WifiDlMuTfMuBar*> (m_txParams.m_acknowledgment.get ());
 
       if (!m_triggerFrame)
         {
@@ -352,7 +371,8 @@ HeFrameExchangeManager::SendPsduMap (void)
               NS_ASSERT (m_apMac);
               uint16_t staId = m_apMac->GetAssociationId (staIt->first);
 
-              m_trigVector.SetHeMuUserInfo (staId, staIt->second.blockAckTxVector.GetHeMuUserInfo (staId));
+              m_trigVector.SetHeMuUserInfo (staId,
+                                            staIt->second.blockAckTxVector.GetHeMuUserInfo (staId));
               recipients.emplace (staId, staIt->second.barHeader);
 
               staIt++;
@@ -376,20 +396,24 @@ HeFrameExchangeManager::SendPsduMap (void)
             }
 
           Ptr<WifiPsdu> triggerPsdu = GetWifiPsdu (m_triggerFrame, acknowledgment->muBarTxVector);
-          Time txDuration = m_phy->CalculateTxDuration (triggerPsdu->GetSize (),
-                                                        acknowledgment->muBarTxVector,
-                                                        m_phy->GetPhyBand ());
+          Time txDuration = m_phy->CalculateTxDuration (
+              triggerPsdu->GetSize (), acknowledgment->muBarTxVector, m_phy->GetPhyBand ());
           // update acknowledgmentTime to correctly set the Duration/ID
           acknowledgment->acknowledgmentTime -= (m_phy->GetSifs () + txDuration);
           m_triggerFrame->GetHeader ().SetDuration (GetPsduDurationId (txDuration, m_txParams));
 
-          responseTxVector = &acknowledgment->stationsReplyingWithBlockAck.begin ()->second.blockAckTxVector;
+          responseTxVector
+              = &acknowledgment->stationsReplyingWithBlockAck.begin ()->second.blockAckTxVector;
           Time timeout = txDuration + m_phy->GetSifs () + m_phy->GetSlot ()
-            + m_phy->CalculatePhyPreambleAndHeaderDuration (*responseTxVector);
+                         + m_phy->CalculatePhyPreambleAndHeaderDuration (*responseTxVector);
 
-          m_txTimer.Set (WifiTxTimer::WAIT_BLOCK_ACKS_IN_TB_PPDU, timeout,
-                         &HeFrameExchangeManager::BlockAcksInTbPpduTimeout, this, &m_psduMap,
-                         &m_staExpectTbPpduFrom, m_staExpectTbPpduFrom.size ());
+          m_txTimer.Set (WifiTxTimer::WAIT_BLOCK_ACKS_IN_TB_PPDU,
+                         timeout,
+                         &HeFrameExchangeManager::BlockAcksInTbPpduTimeout,
+                         this,
+                         &m_psduMap,
+                         &m_staExpectTbPpduFrom,
+                         m_staExpectTbPpduFrom.size ());
           m_channelAccessManager->NotifyAckTimeoutStartNow (timeout);
 
           ForwardPsduDown (triggerPsdu, acknowledgment->muBarTxVector);
@@ -406,7 +430,8 @@ HeFrameExchangeManager::SendPsduMap (void)
    */
   else if (m_txParams.m_acknowledgment->method == WifiAcknowledgment::DL_MU_AGGREGATE_TF)
     {
-      WifiDlMuAggregateTf* acknowledgment = static_cast<WifiDlMuAggregateTf*> (m_txParams.m_acknowledgment.get ());
+      WifiDlMuAggregateTf* acknowledgment
+          = static_cast<WifiDlMuAggregateTf*> (m_txParams.m_acknowledgment.get ());
 
       // record the set of stations expected to send a BlockAck frame
       m_staExpectTbPpduFrom.clear ();
@@ -418,26 +443,30 @@ HeFrameExchangeManager::SendPsduMap (void)
           m_staExpectTbPpduFrom.insert (station.first);
           // check that the station that is expected to send a BlockAck frame is
           // actually the receiver of a PSDU
-          auto psduMapIt = std::find_if (m_psduMap.begin (), m_psduMap.end (),
-                                         [&station] (std::pair<uint16_t, Ptr<WifiPsdu> > psdu)
-                                         { return psdu.second->GetAddr1 () == station.first; });
+          auto psduMapIt = std::find_if (m_psduMap.begin (),
+                                         m_psduMap.end (),
+                                         [&station] (std::pair<uint16_t, Ptr<WifiPsdu>> psdu) {
+                                           return psdu.second->GetAddr1 () == station.first;
+                                         });
 
           NS_ASSERT (psduMapIt != m_psduMap.end ());
           // add a MU-BAR Trigger Frame to the PSDU
-          std::vector<Ptr<WifiMacQueueItem> > mpduList (psduMapIt->second->begin (), psduMapIt->second->end ());
+          std::vector<Ptr<WifiMacQueueItem>> mpduList (psduMapIt->second->begin (),
+                                                       psduMapIt->second->end ());
           NS_ASSERT (mpduList.size () == psduMapIt->second->GetNMpdus ());
           // set the Length field of the response TXVECTOR, which is needed to correctly
           // set the UL Length field of the MU-BAR Trigger Frame
           station.second.blockAckTxVector.SetLength (acknowledgment->ulLength);
           mpduList.push_back (PrepareMuBar (station.second.blockAckTxVector,
-                                            {{psduMapIt->first, station.second.barHeader}}));
+                                            { { psduMapIt->first, station.second.barHeader } }));
           psduMapIt->second = Create<WifiPsdu> (std::move (mpduList));
-          m_trigVector.SetHeMuUserInfo (psduMapIt->first,
-                                        station.second.blockAckTxVector.GetHeMuUserInfo (psduMapIt->first));
+          m_trigVector.SetHeMuUserInfo (
+              psduMapIt->first, station.second.blockAckTxVector.GetHeMuUserInfo (psduMapIt->first));
         }
 
       timerType = WifiTxTimer::WAIT_BLOCK_ACKS_IN_TB_PPDU;
-      responseTxVector = &acknowledgment->stationsReplyingWithBlockAck.begin ()->second.blockAckTxVector;
+      responseTxVector
+          = &acknowledgment->stationsReplyingWithBlockAck.begin ()->second.blockAckTxVector;
       m_trigVector.SetLength (acknowledgment->ulLength);
     }
   /*
@@ -449,7 +478,8 @@ HeFrameExchangeManager::SendPsduMap (void)
       NS_ASSERT (m_psduMap.size () == 1 && m_psduMap.begin ()->first == SU_STA_ID
                  && (mpdu = *m_psduMap.begin ()->second->begin ())->GetHeader ().IsTrigger ());
 
-      WifiUlMuMultiStaBa* acknowledgment = static_cast<WifiUlMuMultiStaBa*> (m_txParams.m_acknowledgment.get ());
+      WifiUlMuMultiStaBa* acknowledgment
+          = static_cast<WifiUlMuMultiStaBa*> (m_txParams.m_acknowledgment.get ());
 
       // record the set of stations solicited by this Trigger Frame
       m_staExpectTbPpduFrom.clear ();
@@ -467,11 +497,11 @@ HeFrameExchangeManager::SendPsduMap (void)
       // Add a SIFS and the TB PPDU duration to the acknowledgment time of the
       // Trigger Frame, so that its Duration/ID is correctly computed
       NS_ASSERT (m_muScheduler);
-      Time tbPpduDuration = HePhy::ConvertLSigLengthToHeTbPpduDuration (m_muScheduler->GetUlMuInfo ().trigger.GetUlLength (),
-                                                                        acknowledgment->tbPpduTxVector,
-                                                                        m_phy->GetPhyBand ());
-      acknowledgment->acknowledgmentTime += m_mac->GetWifiPhy ()->GetSifs ()
-        + tbPpduDuration;
+      Time tbPpduDuration = HePhy::ConvertLSigLengthToHeTbPpduDuration (
+          m_muScheduler->GetUlMuInfo ().trigger.GetUlLength (),
+          acknowledgment->tbPpduTxVector,
+          m_phy->GetPhyBand ());
+      acknowledgment->acknowledgmentTime += m_mac->GetWifiPhy ()->GetSifs () + tbPpduDuration;
 
       timerType = WifiTxTimer::WAIT_TB_PPDU_AFTER_BASIC_TF;
       responseTxVector = &acknowledgment->tbPpduTxVector;
@@ -481,8 +511,8 @@ HeFrameExchangeManager::SendPsduMap (void)
    * BSRP Trigger Frame
    */
   else if (m_txParams.m_acknowledgment->method == WifiAcknowledgment::NONE
-           && !m_txParams.m_txVector.IsUlMu ()
-           && m_psduMap.size () == 1 && m_psduMap.begin ()->first == SU_STA_ID
+           && !m_txParams.m_txVector.IsUlMu () && m_psduMap.size () == 1
+           && m_psduMap.begin ()->first == SU_STA_ID
            && (*m_psduMap.begin ()->second->begin ())->GetHeader ().IsTrigger ())
     {
       CtrlTriggerHeader& trigger = m_muScheduler->GetUlMuInfo ().trigger;
@@ -503,10 +533,10 @@ HeFrameExchangeManager::SendPsduMap (void)
       // Trigger Frame, so that its Duration/ID is correctly computed
       WifiNoAck* acknowledgment = static_cast<WifiNoAck*> (m_txParams.m_acknowledgment.get ());
       txVector = trigger.GetHeTbTxVector (trigger.begin ()->GetAid12 ());
-      acknowledgment->acknowledgmentTime += m_mac->GetWifiPhy ()->GetSifs ()
-        + HePhy::ConvertLSigLengthToHeTbPpduDuration (trigger.GetUlLength (),
-                                                      txVector,
-                                                      m_phy->GetPhyBand ());
+      acknowledgment->acknowledgmentTime
+          += m_mac->GetWifiPhy ()->GetSifs ()
+             + HePhy::ConvertLSigLengthToHeTbPpduDuration (
+                 trigger.GetUlLength (), txVector, m_phy->GetPhyBand ());
 
       timerType = WifiTxTimer::WAIT_QOS_NULL_AFTER_BSRP_TF;
       responseTxVector = &txVector;
@@ -521,8 +551,8 @@ HeFrameExchangeManager::SendPsduMap (void)
       NS_ASSERT (m_psduMap.size () == 1);
       timerType = WifiTxTimer::WAIT_BLOCK_ACK_AFTER_TB_PPDU;
       NS_ASSERT (m_staMac && m_staMac->IsAssociated ());
-      txVector = m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (m_psduMap.begin ()->second->GetAddr1 (),
-                                                                             m_txParams.m_txVector);
+      txVector = m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (
+          m_psduMap.begin ()->second->GetAddr1 (), m_txParams.m_txVector);
       responseTxVector = &txVector;
     }
   /*
@@ -549,13 +579,13 @@ HeFrameExchangeManager::SendPsduMap (void)
   Time txDuration;
   if (m_txParams.m_txVector.IsUlMu ())
     {
-      txDuration = HePhy::ConvertLSigLengthToHeTbPpduDuration (m_txParams.m_txVector.GetLength (),
-                                                               m_txParams.m_txVector,
-                                                               m_phy->GetPhyBand ());
+      txDuration = HePhy::ConvertLSigLengthToHeTbPpduDuration (
+          m_txParams.m_txVector.GetLength (), m_txParams.m_txVector, m_phy->GetPhyBand ());
     }
   else
     {
-      txDuration = m_phy->CalculateTxDuration (psduMap, m_txParams.m_txVector, m_phy->GetPhyBand ());
+      txDuration
+          = m_phy->CalculateTxDuration (psduMap, m_txParams.m_txVector, m_phy->GetPhyBand ());
 
       // Set Duration/ID
       Time durationId = GetPsduDurationId (txDuration, m_txParams);
@@ -575,38 +605,60 @@ HeFrameExchangeManager::SendPsduMap (void)
   else
     {
       Time timeout = txDuration + m_phy->GetSifs () + m_phy->GetSlot ()
-        + m_phy->CalculatePhyPreambleAndHeaderDuration (*responseTxVector);
+                     + m_phy->CalculatePhyPreambleAndHeaderDuration (*responseTxVector);
       m_channelAccessManager->NotifyAckTimeoutStartNow (timeout);
 
       // start timer
       switch (timerType)
         {
-          case WifiTxTimer::WAIT_NORMAL_ACK_AFTER_DL_MU_PPDU:
-            NS_ASSERT (mpdu);
-            m_txTimer.Set (timerType, timeout, &HeFrameExchangeManager::NormalAckTimeout,
-                           this, mpdu, m_txParams.m_txVector);
-            break;
-          case WifiTxTimer::WAIT_BLOCK_ACK:
-            NS_ASSERT (psdu);
-            m_txTimer.Set (timerType, timeout, &HeFrameExchangeManager::BlockAckTimeout,
-                           this, psdu, m_txParams.m_txVector);
-            break;
-          case WifiTxTimer::WAIT_BLOCK_ACKS_IN_TB_PPDU:
-            m_txTimer.Set (timerType, timeout, &HeFrameExchangeManager::BlockAcksInTbPpduTimeout, this,
-                           &m_psduMap, &m_staExpectTbPpduFrom, m_staExpectTbPpduFrom.size ());
-            break;
-          case WifiTxTimer::WAIT_TB_PPDU_AFTER_BASIC_TF:
-          case WifiTxTimer::WAIT_QOS_NULL_AFTER_BSRP_TF:
-            m_txTimer.Set (timerType, timeout, &HeFrameExchangeManager::TbPpduTimeout, this,
-                           &m_psduMap, &m_staExpectTbPpduFrom, m_staExpectTbPpduFrom.size ());
-            break;
-          case WifiTxTimer::WAIT_BLOCK_ACK_AFTER_TB_PPDU:
-            m_txTimer.Set (timerType, timeout, &HeFrameExchangeManager::BlockAckAfterTbPpduTimeout,
-                           this, m_psduMap.begin ()->second, m_txParams.m_txVector);
-            break;
-          default:
-            NS_ABORT_MSG ("Unknown timer type: " << timerType);
-            break;
+        case WifiTxTimer::WAIT_NORMAL_ACK_AFTER_DL_MU_PPDU:
+          NS_ASSERT (mpdu);
+          m_txTimer.Set (timerType,
+                         timeout,
+                         &HeFrameExchangeManager::NormalAckTimeout,
+                         this,
+                         mpdu,
+                         m_txParams.m_txVector);
+          break;
+        case WifiTxTimer::WAIT_BLOCK_ACK:
+          NS_ASSERT (psdu);
+          m_txTimer.Set (timerType,
+                         timeout,
+                         &HeFrameExchangeManager::BlockAckTimeout,
+                         this,
+                         psdu,
+                         m_txParams.m_txVector);
+          break;
+        case WifiTxTimer::WAIT_BLOCK_ACKS_IN_TB_PPDU:
+          m_txTimer.Set (timerType,
+                         timeout,
+                         &HeFrameExchangeManager::BlockAcksInTbPpduTimeout,
+                         this,
+                         &m_psduMap,
+                         &m_staExpectTbPpduFrom,
+                         m_staExpectTbPpduFrom.size ());
+          break;
+        case WifiTxTimer::WAIT_TB_PPDU_AFTER_BASIC_TF:
+        case WifiTxTimer::WAIT_QOS_NULL_AFTER_BSRP_TF:
+          m_txTimer.Set (timerType,
+                         timeout,
+                         &HeFrameExchangeManager::TbPpduTimeout,
+                         this,
+                         &m_psduMap,
+                         &m_staExpectTbPpduFrom,
+                         m_staExpectTbPpduFrom.size ());
+          break;
+        case WifiTxTimer::WAIT_BLOCK_ACK_AFTER_TB_PPDU:
+          m_txTimer.Set (timerType,
+                         timeout,
+                         &HeFrameExchangeManager::BlockAckAfterTbPpduTimeout,
+                         this,
+                         m_psduMap.begin ()->second,
+                         m_txParams.m_txVector);
+          break;
+        default:
+          NS_ABORT_MSG ("Unknown timer type: " << timerType);
+          break;
         }
     }
 
@@ -621,8 +673,7 @@ HeFrameExchangeManager::SendPsduMap (void)
       auto hePhy = StaticCast<HePhy> (m_phy->GetPhyEntity (WIFI_MOD_CLASS_HE));
       hePhy->SetTrigVector (m_trigVector, m_txTimer.GetDelayLeft ());
     }
-  else if (timerType == WifiTxTimer::NOT_RUNNING
-           && m_txParams.m_txVector.IsUlMu ())
+  else if (timerType == WifiTxTimer::NOT_RUNNING && m_txParams.m_txVector.IsUlMu ())
     {
       // clear m_psduMap after sending QoS Null frames following a BSRP Trigger Frame
       Simulator::Schedule (txDuration, &WifiPsduMap::clear, &m_psduMap);
@@ -643,7 +694,8 @@ HeFrameExchangeManager::ForwardPsduMapDown (WifiConstPsduMap psduMap, WifiTxVect
     {
       NotifyTxToEdca (psdu.second);
     }
-  if (psduMap.size () > 1 || psduMap.begin ()->second->IsAggregate () || psduMap.begin ()->second->IsSingle ())
+  if (psduMap.size () > 1 || psduMap.begin ()->second->IsAggregate ()
+      || psduMap.begin ()->second->IsSingle ())
     {
       txVector.SetAggregation (true);
     }
@@ -715,38 +767,45 @@ HeFrameExchangeManager::CalculateAcknowledgmentTime (WifiAcknowledgment* acknowl
    */
   if (acknowledgment->method == WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE)
     {
-      WifiDlMuBarBaSequence* dlMuBarBaAcknowledgment = static_cast<WifiDlMuBarBaSequence*> (acknowledgment);
+      WifiDlMuBarBaSequence* dlMuBarBaAcknowledgment
+          = static_cast<WifiDlMuBarBaSequence*> (acknowledgment);
 
       Time duration = Seconds (0);
 
       // normal ack or implicit BAR policy can be used for (no more than) one receiver
       NS_ABORT_IF (dlMuBarBaAcknowledgment->stationsReplyingWithNormalAck.size ()
-                   + dlMuBarBaAcknowledgment->stationsReplyingWithBlockAck.size () > 1);
+                       + dlMuBarBaAcknowledgment->stationsReplyingWithBlockAck.size ()
+                   > 1);
 
       if (!dlMuBarBaAcknowledgment->stationsReplyingWithNormalAck.empty ())
         {
-          const auto& info = dlMuBarBaAcknowledgment->stationsReplyingWithNormalAck.begin ()->second;
+          const auto& info
+              = dlMuBarBaAcknowledgment->stationsReplyingWithNormalAck.begin ()->second;
           duration += m_phy->GetSifs ()
-            + m_phy->CalculateTxDuration (GetAckSize (), info.ackTxVector, m_phy->GetPhyBand ());
+                      + m_phy->CalculateTxDuration (
+                          GetAckSize (), info.ackTxVector, m_phy->GetPhyBand ());
         }
 
       if (!dlMuBarBaAcknowledgment->stationsReplyingWithBlockAck.empty ())
         {
           const auto& info = dlMuBarBaAcknowledgment->stationsReplyingWithBlockAck.begin ()->second;
           duration += m_phy->GetSifs ()
-            + m_phy->CalculateTxDuration (GetBlockAckSize (info.baType),
-                                          info.blockAckTxVector, m_phy->GetPhyBand ());
+                      + m_phy->CalculateTxDuration (GetBlockAckSize (info.baType),
+                                                    info.blockAckTxVector,
+                                                    m_phy->GetPhyBand ());
         }
 
       for (const auto& stations : dlMuBarBaAcknowledgment->stationsSendBlockAckReqTo)
         {
           const auto& info = stations.second;
           duration += m_phy->GetSifs ()
-            + m_phy->CalculateTxDuration (GetBlockAckRequestSize (info.barType),
-                                          info.blockAckReqTxVector, m_phy->GetPhyBand ())
-            + m_phy->GetSifs ()
-            + m_phy->CalculateTxDuration (GetBlockAckSize (info.baType),
-                                          info.blockAckTxVector, m_phy->GetPhyBand ());
+                      + m_phy->CalculateTxDuration (GetBlockAckRequestSize (info.barType),
+                                                    info.blockAckReqTxVector,
+                                                    m_phy->GetPhyBand ())
+                      + m_phy->GetSifs ()
+                      + m_phy->CalculateTxDuration (GetBlockAckSize (info.baType),
+                                                    info.blockAckTxVector,
+                                                    m_phy->GetPhyBand ());
         }
 
       dlMuBarBaAcknowledgment->acknowledgmentTime = duration;
@@ -766,10 +825,8 @@ HeFrameExchangeManager::CalculateAcknowledgmentTime (WifiAcknowledgment* acknowl
           const auto& info = stations.second;
           NS_ASSERT (info.blockAckTxVector.GetHeMuUserInfoMap ().size () == 1);
           uint16_t staId = info.blockAckTxVector.GetHeMuUserInfoMap ().begin ()->first;
-          Time currBlockAckDuration = m_phy->CalculateTxDuration (GetBlockAckSize (info.baType),
-                                                                  info.blockAckTxVector,
-                                                                  m_phy->GetPhyBand (),
-                                                                  staId);
+          Time currBlockAckDuration = m_phy->CalculateTxDuration (
+              GetBlockAckSize (info.baType), info.blockAckTxVector, m_phy->GetPhyBand (), staId);
           // update the max duration among all the Block Ack responses
           if (currBlockAckDuration > duration)
             {
@@ -779,8 +836,10 @@ HeFrameExchangeManager::CalculateAcknowledgmentTime (WifiAcknowledgment* acknowl
 
       // The computed duration may not be coded exactly in the L-SIG length, hence determine
       // the exact duration corresponding to the value that will be coded in this field.
-      WifiTxVector& txVector = dlMuTfMuBarAcknowledgment->stationsReplyingWithBlockAck.begin ()->second.blockAckTxVector;
-      std::tie (dlMuTfMuBarAcknowledgment->ulLength, duration) = HePhy::ConvertHeTbPpduDurationToLSigLength (duration, txVector, m_phy->GetPhyBand ());
+      WifiTxVector& txVector = dlMuTfMuBarAcknowledgment->stationsReplyingWithBlockAck.begin ()
+                                   ->second.blockAckTxVector;
+      std::tie (dlMuTfMuBarAcknowledgment->ulLength, duration)
+          = HePhy::ConvertHeTbPpduDurationToLSigLength (duration, txVector, m_phy->GetPhyBand ());
 
       uint32_t muBarSize = GetMuBarSize (dlMuTfMuBarAcknowledgment->barTypes);
       if (dlMuTfMuBarAcknowledgment->muBarTxVector.GetModulationClass () >= WIFI_MOD_CLASS_VHT)
@@ -788,18 +847,19 @@ HeFrameExchangeManager::CalculateAcknowledgmentTime (WifiAcknowledgment* acknowl
           // MU-BAR TF will be sent as an S-MPDU
           muBarSize = MpduAggregator::GetSizeIfAggregated (muBarSize, 0);
         }
-      dlMuTfMuBarAcknowledgment->acknowledgmentTime = m_phy->GetSifs ()
-        + m_phy->CalculateTxDuration (muBarSize,
-                                      dlMuTfMuBarAcknowledgment->muBarTxVector,
-                                      m_phy->GetPhyBand ())
-        + m_phy->GetSifs () + duration;
+      dlMuTfMuBarAcknowledgment->acknowledgmentTime
+          = m_phy->GetSifs ()
+            + m_phy->CalculateTxDuration (
+                muBarSize, dlMuTfMuBarAcknowledgment->muBarTxVector, m_phy->GetPhyBand ())
+            + m_phy->GetSifs () + duration;
     }
   /*
    * Acknowledgment requested by MU-BAR TFs aggregated to PSDUs in the DL MU PPDU
    */
   else if (acknowledgment->method == WifiAcknowledgment::DL_MU_AGGREGATE_TF)
     {
-      WifiDlMuAggregateTf* dlMuAggrTfAcknowledgment = static_cast<WifiDlMuAggregateTf*> (acknowledgment);
+      WifiDlMuAggregateTf* dlMuAggrTfAcknowledgment
+          = static_cast<WifiDlMuAggregateTf*> (acknowledgment);
 
       Time duration = Seconds (0);
 
@@ -809,10 +869,8 @@ HeFrameExchangeManager::CalculateAcknowledgmentTime (WifiAcknowledgment* acknowl
           const auto& info = stations.second;
           NS_ASSERT (info.blockAckTxVector.GetHeMuUserInfoMap ().size () == 1);
           uint16_t staId = info.blockAckTxVector.GetHeMuUserInfoMap ().begin ()->first;
-          Time currBlockAckDuration = m_phy->CalculateTxDuration (GetBlockAckSize (info.baType),
-                                                                  info.blockAckTxVector,
-                                                                  m_phy->GetPhyBand (),
-                                                                  staId);
+          Time currBlockAckDuration = m_phy->CalculateTxDuration (
+              GetBlockAckSize (info.baType), info.blockAckTxVector, m_phy->GetPhyBand (), staId);
           // update the max duration among all the Block Ack responses
           if (currBlockAckDuration > duration)
             {
@@ -822,8 +880,10 @@ HeFrameExchangeManager::CalculateAcknowledgmentTime (WifiAcknowledgment* acknowl
 
       // The computed duration may not be coded exactly in the L-SIG length, hence determine
       // the exact duration corresponding to the value that will be coded in this field.
-      WifiTxVector& txVector = dlMuAggrTfAcknowledgment->stationsReplyingWithBlockAck.begin ()->second.blockAckTxVector;
-      std::tie (dlMuAggrTfAcknowledgment->ulLength, duration) = HePhy::ConvertHeTbPpduDurationToLSigLength (duration, txVector, m_phy->GetPhyBand ());
+      WifiTxVector& txVector = dlMuAggrTfAcknowledgment->stationsReplyingWithBlockAck.begin ()
+                                   ->second.blockAckTxVector;
+      std::tie (dlMuAggrTfAcknowledgment->ulLength, duration)
+          = HePhy::ConvertHeTbPpduDurationToLSigLength (duration, txVector, m_phy->GetPhyBand ());
       dlMuAggrTfAcknowledgment->acknowledgmentTime = m_phy->GetSifs () + duration;
     }
   /*
@@ -855,7 +915,8 @@ HeFrameExchangeManager::CalculateAcknowledgmentTime (WifiAcknowledgment* acknowl
 }
 
 Time
-HeFrameExchangeManager::GetTxDuration (uint32_t ppduPayloadSize, Mac48Address receiver,
+HeFrameExchangeManager::GetTxDuration (uint32_t ppduPayloadSize,
+                                       Mac48Address receiver,
                                        const WifiTxParameters& txParams) const
 {
   if (!txParams.m_txVector.IsMu ())
@@ -870,18 +931,20 @@ HeFrameExchangeManager::GetTxDuration (uint32_t ppduPayloadSize, Mac48Address re
       && txParams.m_acknowledgment->method == WifiAcknowledgment::DL_MU_AGGREGATE_TF)
     {
       // we need to account for the size of the aggregated MU-BAR Trigger Frame
-      WifiDlMuAggregateTf* acknowledgment = static_cast<WifiDlMuAggregateTf*> (txParams.m_acknowledgment.get ());
+      WifiDlMuAggregateTf* acknowledgment
+          = static_cast<WifiDlMuAggregateTf*> (txParams.m_acknowledgment.get ());
 
       const auto& info = acknowledgment->stationsReplyingWithBlockAck.find (receiver);
       NS_ASSERT (info != acknowledgment->stationsReplyingWithBlockAck.end ());
 
-      ppduPayloadSize = MpduAggregator::GetSizeIfAggregated (info->second.muBarSize, ppduPayloadSize);
+      ppduPayloadSize
+          = MpduAggregator::GetSizeIfAggregated (info->second.muBarSize, ppduPayloadSize);
     }
 
   uint16_t staId = (txParams.m_txVector.IsDlMu () ? m_apMac->GetAssociationId (receiver)
-                    : m_staMac->GetAssociationId ());
-  Time psduDuration = m_phy->CalculateTxDuration (ppduPayloadSize, txParams.m_txVector,
-                                                  m_phy->GetPhyBand (), staId);
+                                                  : m_staMac->GetAssociationId ());
+  Time psduDuration = m_phy->CalculateTxDuration (
+      ppduPayloadSize, txParams.m_txVector, m_phy->GetPhyBand (), staId);
 
   return std::max (psduDuration, txParams.m_txDuration);
 }
@@ -918,9 +981,10 @@ HeFrameExchangeManager::TbPpduTimeout (WifiPsduMap* psduMap,
 }
 
 void
-HeFrameExchangeManager::BlockAcksInTbPpduTimeout (WifiPsduMap* psduMap,
-                                                  const std::set<Mac48Address>* staMissedBlockAckFrom,
-                                                  std::size_t nSolicitedStations)
+HeFrameExchangeManager::BlockAcksInTbPpduTimeout (
+    WifiPsduMap* psduMap,
+    const std::set<Mac48Address>* staMissedBlockAckFrom,
+    std::size_t nSolicitedStations)
 {
   NS_LOG_FUNCTION (this << psduMap << nSolicitedStations);
 
@@ -938,7 +1002,8 @@ HeFrameExchangeManager::BlockAcksInTbPpduTimeout (WifiPsduMap* psduMap,
     {
       // no station replied, the transmission failed
       // call ReportDataFailed to increase SRC/LRC
-      m_mac->GetWifiRemoteStationManager ()->ReportDataFailed (*psduMap->begin ()->second->begin ());
+      m_mac->GetWifiRemoteStationManager ()->ReportDataFailed (
+          *psduMap->begin ()->second->begin ());
       resetCw = false;
     }
   else
@@ -986,7 +1051,8 @@ HeFrameExchangeManager::BlockAcksInTbPpduTimeout (WifiPsduMap* psduMap,
 }
 
 void
-HeFrameExchangeManager::BlockAckAfterTbPpduTimeout (Ptr<WifiPsdu> psdu, const WifiTxVector& txVector)
+HeFrameExchangeManager::BlockAckAfterTbPpduTimeout (Ptr<WifiPsdu> psdu,
+                                                    const WifiTxVector& txVector)
 {
   NS_LOG_FUNCTION (this << *psdu << txVector);
 
@@ -1062,17 +1128,20 @@ HeFrameExchangeManager::GetTrigVector (const CtrlTriggerHeader& trigger) const
   for (const auto& userInfoField : trigger)
     {
       v.SetHeMuUserInfo (userInfoField.GetAid12 (),
-                         {userInfoField.GetRuAllocation (),
-                          HePhy::GetHeMcs (userInfoField.GetUlMcs ()),
-                          userInfoField.GetNss ()});
+                         { userInfoField.GetRuAllocation (),
+                           HePhy::GetHeMcs (userInfoField.GetUlMcs ()),
+                           userInfoField.GetNss () });
     }
   return v;
 }
 
 WifiTxVector
-HeFrameExchangeManager::GetHeTbTxVector (CtrlTriggerHeader trigger, Mac48Address triggerSender) const
+HeFrameExchangeManager::GetHeTbTxVector (CtrlTriggerHeader trigger,
+                                         Mac48Address triggerSender) const
 {
-  NS_ASSERT (triggerSender != m_self); //TxPower information is used only by STAs, it is useless for the sending AP (which can directly use CtrlTriggerHeader::GetHeTbTxVector)
+  NS_ASSERT (triggerSender
+             != m_self);  // TxPower information is used only by STAs, it is useless for the sending
+                          // AP (which can directly use CtrlTriggerHeader::GetHeTbTxVector)
   NS_ASSERT (m_staMac);
   uint16_t staId = m_staMac->GetAssociationId ();
   auto userInfoIt = trigger.FindUserInfoWithAid (staId);
@@ -1086,7 +1155,8 @@ HeFrameExchangeManager::GetHeTbTxVector (CtrlTriggerHeader trigger, Mac48Address
 
   if (userInfoIt->IsUlTargetRssiMaxTxPower ())
     {
-      NS_LOG_LOGIC ("AP requested using the max transmit power (" << m_phy->GetTxPowerEnd () << " dBm)");
+      NS_LOG_LOGIC ("AP requested using the max transmit power (" << m_phy->GetTxPowerEnd ()
+                                                                  << " dBm)");
       v.SetTxPowerLevel (m_phy->GetNTxPower ());
       return v;
     }
@@ -1109,29 +1179,38 @@ HeFrameExchangeManager::GetHeTbTxVector (CtrlTriggerHeader trigger, Mac48Address
    *
    * Refer to section 27.3.14.2 (Power pre-correction) of 802.11ax Draft 4.0 for more details.
    */
-  int8_t pathLossDb = trigger.GetApTxPower () - static_cast<int8_t> (m_mac->GetWifiRemoteStationManager ()->GetMostRecentRssi (triggerSender)); //cast RSSI to be on equal footing with AP Tx power information
+  int8_t pathLossDb
+      = trigger.GetApTxPower ()
+        - static_cast<int8_t> (m_mac->GetWifiRemoteStationManager ()->GetMostRecentRssi (
+            triggerSender));  // cast RSSI to be on equal footing with AP Tx power information
   double reqTxPowerDbm = static_cast<double> (userInfoIt->GetUlTargetRssi () + pathLossDb);
 
-  //Convert the transmit power to a power level
+  // Convert the transmit power to a power level
   uint8_t numPowerLevels = m_phy->GetNTxPower ();
   if (numPowerLevels > 1)
     {
       double stepDbm = (m_phy->GetTxPowerEnd () - m_phy->GetTxPowerStart ()) / (numPowerLevels - 1);
-      powerLevel = static_cast<uint8_t> (ceil ((reqTxPowerDbm - m_phy->GetTxPowerStart ()) / stepDbm)); //better be slightly above so as to satisfy target UL RSSI
+      powerLevel = static_cast<uint8_t> (
+          ceil ((reqTxPowerDbm - m_phy->GetTxPowerStart ())
+                / stepDbm));  // better be slightly above so as to satisfy target UL RSSI
       if (powerLevel > numPowerLevels)
         {
-          powerLevel = numPowerLevels; //capping will trigger warning below
+          powerLevel = numPowerLevels;  // capping will trigger warning below
         }
     }
   if (reqTxPowerDbm > m_phy->GetPowerDbm (powerLevel))
     {
-      NS_LOG_WARN ("The requested power level (" << reqTxPowerDbm << "dBm) cannot be satisfied (max: " << m_phy->GetTxPowerEnd () << "dBm)");
+      NS_LOG_WARN ("The requested power level ("
+                   << reqTxPowerDbm << "dBm) cannot be satisfied (max: " << m_phy->GetTxPowerEnd ()
+                   << "dBm)");
     }
   v.SetTxPowerLevel (powerLevel);
   NS_LOG_LOGIC ("UL power control: "
                 << "input {pathLoss=" << pathLossDb << "dB, reqTxPower=" << reqTxPowerDbm << "dBm}"
-                << " output {powerLevel=" << +powerLevel << " -> " << m_phy->GetPowerDbm (powerLevel) << "dBm}"
-                << " PHY power capa {min=" << m_phy->GetTxPowerStart () << "dBm, max=" << m_phy->GetTxPowerEnd () << "dBm, levels:" << +numPowerLevels << "}");
+                << " output {powerLevel=" << +powerLevel << " -> "
+                << m_phy->GetPowerDbm (powerLevel) << "dBm}"
+                << " PHY power capa {min=" << m_phy->GetTxPowerStart () << "dBm, max="
+                << m_phy->GetTxPowerEnd () << "dBm, levels:" << +numPowerLevels << "}");
 
   return v;
 }
@@ -1142,14 +1221,18 @@ HeFrameExchangeManager::SetTargetRssi (CtrlTriggerHeader& trigger) const
   NS_LOG_FUNCTION (this);
   NS_ASSERT (m_apMac);
 
-  trigger.SetApTxPower (static_cast<int8_t> (m_phy->GetPowerDbm (m_mac->GetWifiRemoteStationManager ()->GetDefaultTxPowerLevel ())));
+  trigger.SetApTxPower (static_cast<int8_t> (
+      m_phy->GetPowerDbm (m_mac->GetWifiRemoteStationManager ()->GetDefaultTxPowerLevel ())));
   for (auto& userInfo : trigger)
     {
       const auto staList = m_apMac->GetStaList ();
       auto itAidAddr = staList.find (userInfo.GetAid12 ());
       NS_ASSERT (itAidAddr != staList.end ());
-      int8_t rssi = static_cast<int8_t> (m_mac->GetWifiRemoteStationManager ()->GetMostRecentRssi (itAidAddr->second));
-      rssi = (rssi >= -20) ? -20 : ((rssi <= -110) ? -110 : rssi); //cap so as to keep within [-110; -20] dBm
+      int8_t rssi = static_cast<int8_t> (
+          m_mac->GetWifiRemoteStationManager ()->GetMostRecentRssi (itAidAddr->second));
+      rssi = (rssi >= -20)
+                 ? -20
+                 : ((rssi <= -110) ? -110 : rssi);  // cap so as to keep within [-110; -20] dBm
       userInfo.SetUlTargetRssi (rssi);
     }
 }
@@ -1162,7 +1245,8 @@ HeFrameExchangeManager::SendMultiStaBlockAck (const WifiTxParameters& txParams)
   NS_ASSERT (m_apMac);
   NS_ASSERT (txParams.m_acknowledgment
              && txParams.m_acknowledgment->method == WifiAcknowledgment::UL_MU_MULTI_STA_BA);
-  WifiUlMuMultiStaBa* acknowledgment = static_cast<WifiUlMuMultiStaBa*> (txParams.m_acknowledgment.get ());
+  WifiUlMuMultiStaBa* acknowledgment
+      = static_cast<WifiUlMuMultiStaBa*> (txParams.m_acknowledgment.get ());
 
   NS_ASSERT (!acknowledgment->stationsReceivingMultiStaBa.empty ());
 
@@ -1203,22 +1287,25 @@ HeFrameExchangeManager::SendMultiStaBlockAck (const WifiTxParameters& txParams)
           auto agreementIt = m_agreements.find (addressTidPair);
           NS_ASSERT (agreementIt != m_agreements.end ());
           agreementIt->second.FillBlockAckBitmap (&blockAck, index);
-          NS_LOG_DEBUG ("Multi-STA Block Ack: Sending Block Ack with seq=" << blockAck.GetStartingSequence (index)
-                                                                           << " to=" << receiver << " tid=" << +tid);
+          NS_LOG_DEBUG ("Multi-STA Block Ack: Sending Block Ack with seq="
+                        << blockAck.GetStartingSequence (index) << " to=" << receiver
+                        << " tid=" << +tid);
         }
     }
 
   WifiMacHeader hdr;
   hdr.SetType (WIFI_MAC_CTL_BACKRESP);
-  hdr.SetAddr1 (acknowledgment->stationsReceivingMultiStaBa.size () == 1 ? receiver : Mac48Address::GetBroadcast ());
+  hdr.SetAddr1 (acknowledgment->stationsReceivingMultiStaBa.size () == 1
+                    ? receiver
+                    : Mac48Address::GetBroadcast ());
   hdr.SetAddr2 (m_self);
   hdr.SetDsNotFrom ();
   hdr.SetDsNotTo ();
 
   Ptr<Packet> packet = Create<Packet> ();
   packet->AddHeader (blockAck);
-  Ptr<WifiPsdu> psdu = GetWifiPsdu (Create<WifiMacQueueItem> (packet, hdr),
-                                    acknowledgment->multiStaBaTxVector);
+  Ptr<WifiPsdu> psdu
+      = GetWifiPsdu (Create<WifiMacQueueItem> (packet, hdr), acknowledgment->multiStaBaTxVector);
 
   // The Duration/ID field in a BlockAck frame transmitted in response to a frame
   // carried in HE TB PPDU is set according to the multiple protection settings
@@ -1244,7 +1331,8 @@ HeFrameExchangeManager::SendMultiStaBlockAck (const WifiTxParameters& txParams)
 }
 
 void
-HeFrameExchangeManager::ReceiveBasicTrigger (const CtrlTriggerHeader& trigger, const WifiMacHeader& hdr)
+HeFrameExchangeManager::ReceiveBasicTrigger (const CtrlTriggerHeader& trigger,
+                                             const WifiMacHeader& hdr)
 {
   NS_LOG_FUNCTION (this << trigger << hdr);
   NS_ASSERT (trigger.IsBasic ());
@@ -1285,9 +1373,8 @@ HeFrameExchangeManager::ReceiveBasicTrigger (const CtrlTriggerHeader& trigger, c
   Ptr<WifiPsdu> psdu;
   WifiTxParameters txParams;
   WifiTxVector tbTxVector = GetHeTbTxVector (trigger, hdr.GetAddr2 ());
-  Time ppduDuration = HePhy::ConvertLSigLengthToHeTbPpduDuration (trigger.GetUlLength (),
-                                                                  tbTxVector,
-                                                                  m_phy->GetPhyBand ());
+  Time ppduDuration = HePhy::ConvertLSigLengthToHeTbPpduDuration (
+      trigger.GetUlLength (), tbTxVector, m_phy->GetPhyBand ());
 
   for (const auto& tid : tids)
     {
@@ -1307,7 +1394,8 @@ HeFrameExchangeManager::ReceiveBasicTrigger (const CtrlTriggerHeader& trigger, c
           && TryAddMpdu (mpdu, txParams, ppduDuration))
         {
           NS_LOG_DEBUG ("Sending a BAR within a TB PPDU");
-          psdu = Create<WifiPsdu> (edca->GetBaManager ()->GetBar (true, tid, hdr.GetAddr2 ()), true);
+          psdu
+              = Create<WifiPsdu> (edca->GetBaManager ()->GetBar (true, tid, hdr.GetAddr2 ()), true);
           break;
         }
 
@@ -1319,10 +1407,10 @@ HeFrameExchangeManager::ReceiveBasicTrigger (const CtrlTriggerHeader& trigger, c
           if (item)
             {
               // try A-MPDU aggregation
-              std::vector<Ptr<WifiMacQueueItem> > mpduList = m_mpduAggregator->GetNextAmpdu (item, txParams,
-                                                                                             ppduDuration);
+              std::vector<Ptr<WifiMacQueueItem>> mpduList
+                  = m_mpduAggregator->GetNextAmpdu (item, txParams, ppduDuration);
               psdu = (mpduList.size () > 1 ? Create<WifiPsdu> (std::move (mpduList))
-                      : Create<WifiPsdu> (item, true));
+                                           : Create<WifiPsdu> (item, true));
               break;
             }
         }
@@ -1331,7 +1419,7 @@ HeFrameExchangeManager::ReceiveBasicTrigger (const CtrlTriggerHeader& trigger, c
   if (psdu)
     {
       psdu->SetDuration (hdr.GetDuration () - m_phy->GetSifs () - ppduDuration);
-      SendPsduMapWithProtection (WifiPsduMap {{staId, psdu}}, txParams);
+      SendPsduMapWithProtection (WifiPsduMap{ { staId, psdu } }, txParams);
     }
   else
     {
@@ -1341,7 +1429,8 @@ HeFrameExchangeManager::ReceiveBasicTrigger (const CtrlTriggerHeader& trigger, c
 }
 
 void
-HeFrameExchangeManager::SendQosNullFramesInTbPpdu (const CtrlTriggerHeader& trigger, const WifiMacHeader& hdr)
+HeFrameExchangeManager::SendQosNullFramesInTbPpdu (const CtrlTriggerHeader& trigger,
+                                                   const WifiMacHeader& hdr)
 {
   NS_LOG_FUNCTION (this << trigger << hdr);
   NS_ASSERT (trigger.IsBasic () || trigger.IsBsrp ());
@@ -1351,9 +1440,9 @@ HeFrameExchangeManager::SendQosNullFramesInTbPpdu (const CtrlTriggerHeader& trig
 
   if (trigger.GetCsRequired () && hdr.GetAddr2 () != m_txopHolder && m_navEnd > Simulator::Now ())
     {
-      NS_LOG_DEBUG ("Carrier Sensing required and channel busy (TA=" << hdr.GetAddr2 ()
-                                                                     << ", TxopHolder=" << m_txopHolder << ", NAV end=" << m_navEnd.As (Time::S)
-                                                                     << "), do nothing");
+      NS_LOG_DEBUG ("Carrier Sensing required and channel busy (TA="
+                    << hdr.GetAddr2 () << ", TxopHolder=" << m_txopHolder
+                    << ", NAV end=" << m_navEnd.As (Time::S) << "), do nothing");
       return;
     }
 
@@ -1375,20 +1464,21 @@ HeFrameExchangeManager::SendQosNullFramesInTbPpdu (const CtrlTriggerHeader& trig
   txParams.m_protection = std::unique_ptr<WifiProtection> (new WifiNoProtection);
   txParams.m_acknowledgment = std::unique_ptr<WifiAcknowledgment> (new WifiNoAck);
 
-  Time ppduDuration = HePhy::ConvertLSigLengthToHeTbPpduDuration (trigger.GetUlLength (),
-                                                                  txParams.m_txVector,
-                                                                  m_phy->GetPhyBand ());
+  Time ppduDuration = HePhy::ConvertLSigLengthToHeTbPpduDuration (
+      trigger.GetUlLength (), txParams.m_txVector, m_phy->GetPhyBand ());
   header.SetDuration (hdr.GetDuration () - m_phy->GetSifs () - ppduDuration);
 
   Ptr<WifiMacQueueItem> mpdu;
-  std::vector<Ptr<WifiMacQueueItem> > mpduList;
+  std::vector<Ptr<WifiMacQueueItem>> mpduList;
   uint8_t tid = 0;
   header.SetQosTid (tid);
 
   while (tid < 8
-         && IsWithinSizeAndTimeLimits (txParams.GetSizeIfAddMpdu (mpdu = Create<WifiMacQueueItem> (Create<Packet> (),
-                                                                                                   header)),
-                                       hdr.GetAddr2 (), txParams, ppduDuration))
+         && IsWithinSizeAndTimeLimits (txParams.GetSizeIfAddMpdu (mpdu = Create<WifiMacQueueItem> (
+                                                                      Create<Packet> (), header)),
+                                       hdr.GetAddr2 (),
+                                       txParams,
+                                       ppduDuration))
     {
       if (!m_mac->GetQosTxop (tid)->GetBaAgreementEstablished (hdr.GetAddr2 (), tid))
         {
@@ -1417,9 +1507,9 @@ HeFrameExchangeManager::SendQosNullFramesInTbPpdu (const CtrlTriggerHeader& trig
     }
 
   Ptr<WifiPsdu> psdu = (mpduList.size () > 1 ? Create<WifiPsdu> (std::move (mpduList))
-                        : Create<WifiPsdu> (mpduList.front (), true));
+                                             : Create<WifiPsdu> (mpduList.front (), true));
   uint16_t staId = m_staMac->GetAssociationId ();
-  SendPsduMapWithProtection (WifiPsduMap {{staId, psdu}}, txParams);
+  SendPsduMapWithProtection (WifiPsduMap{ { staId, psdu } }, txParams);
 }
 
 void
@@ -1438,12 +1528,13 @@ HeFrameExchangeManager::SetTxopHolder (Ptr<const WifiPsdu> psdu, const WifiTxVec
 }
 
 void
-HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rxSignalInfo,
-                                     const WifiTxVector& txVector, bool inAmpdu)
+HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu,
+                                     RxSignalInfo rxSignalInfo,
+                                     const WifiTxVector& txVector,
+                                     bool inAmpdu)
 {
   // The received MPDU is either broadcast or addressed to this station
-  NS_ASSERT (mpdu->GetHeader ().GetAddr1 ().IsGroup ()
-             || mpdu->GetHeader ().GetAddr1 () == m_self);
+  NS_ASSERT (mpdu->GetHeader ().GetAddr1 ().IsGroup () || mpdu->GetHeader ().GetAddr1 () == m_self);
 
   const WifiMacHeader& hdr = mpdu->GetHeader ();
 
@@ -1453,7 +1544,8 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
       Mac48Address sender = hdr.GetAddr2 ();
       NS_ASSERT (m_txParams.m_acknowledgment
                  && m_txParams.m_acknowledgment->method == WifiAcknowledgment::UL_MU_MULTI_STA_BA);
-      WifiUlMuMultiStaBa* acknowledgment = static_cast<WifiUlMuMultiStaBa*> (m_txParams.m_acknowledgment.get ());
+      WifiUlMuMultiStaBa* acknowledgment
+          = static_cast<WifiUlMuMultiStaBa*> (m_txParams.m_acknowledgment.get ());
       std::size_t index = acknowledgment->baType.m_bitmapLen.size ();
 
       if (m_staExpectTbPpduFrom.find (sender) == m_staExpectTbPpduFrom.end ())
@@ -1470,13 +1562,14 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
           mpdu->GetPacket ()->PeekHeader (blockAckReq);
           NS_ABORT_MSG_IF (blockAckReq.IsMultiTid (), "Multi-TID BlockAckReq not supported");
           uint8_t tid = blockAckReq.GetTidInfo ();
-          auto agreementIt = m_agreements.find ({sender, tid});
+          auto agreementIt = m_agreements.find ({ sender, tid });
           NS_ASSERT (agreementIt != m_agreements.end ());
           agreementIt->second.NotifyReceivedBar (blockAckReq.GetStartingSequence ());
 
           // Block Acknowledgment context
           acknowledgment->stationsReceivingMultiStaBa.emplace (std::make_pair (sender, tid), index);
-          acknowledgment->baType.m_bitmapLen.push_back (GetBlockAckType (sender, tid).m_bitmapLen.at (0));
+          acknowledgment->baType.m_bitmapLen.push_back (
+              GetBlockAckType (sender, tid).m_bitmapLen.at (0));
           uint16_t staId = txVector.GetHeMuUserInfoMap ().begin ()->first;
           m_muSnrTag.Set (staId, rxSignalInfo.snr);
         }
@@ -1485,7 +1578,7 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
           NS_LOG_DEBUG ("Received an S-MPDU in a TB PPDU from " << sender << " (" << *mpdu << ")");
 
           uint8_t tid = hdr.GetQosTid ();
-          auto agreementIt = m_agreements.find ({sender, tid});
+          auto agreementIt = m_agreements.find ({ sender, tid });
           NS_ASSERT (agreementIt != m_agreements.end ());
           agreementIt->second.NotifyReceivedMpdu (mpdu);
 
@@ -1511,7 +1604,8 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
         {
           m_multiStaBaEvent = Simulator::Schedule (m_phy->GetSifs (),
                                                    &HeFrameExchangeManager::SendMultiStaBlockAck,
-                                                   this, std::cref (m_txParams));
+                                                   this,
+                                                   std::cref (m_txParams));
         }
 
       // remove the sender from the set of stations that are expected to send a TB PPDU
@@ -1539,7 +1633,7 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
 
   if (txVector.IsUlMu () && m_txTimer.IsRunning ()
       && m_txTimer.GetReason () == WifiTxTimer::WAIT_QOS_NULL_AFTER_BSRP_TF
-      && !inAmpdu) // if in A-MPDU, processing is done at the end of A-MPDU reception
+      && !inAmpdu)  // if in A-MPDU, processing is done at the end of A-MPDU reception
     {
       Mac48Address sender = hdr.GetAddr2 ();
 
@@ -1589,8 +1683,11 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
           SnrTag tag;
           mpdu->GetPacket ()->PeekPacketTag (tag);
           m_mac->GetWifiRemoteStationManager ()->ReportRxOk (sender, rxSignalInfo, txVector);
-          m_mac->GetWifiRemoteStationManager ()->ReportRtsOk (m_psduMap.begin ()->second->GetHeader (0),
-                                                              rxSignalInfo.snr, txVector.GetMode (), tag.Get ());
+          m_mac->GetWifiRemoteStationManager ()->ReportRtsOk (
+              m_psduMap.begin ()->second->GetHeader (0),
+              rxSignalInfo.snr,
+              txVector.GetMode (),
+              tag.Get ());
 
           m_txTimer.Cancel ();
           m_channelAccessManager->NotifyCtsTimeoutResetNow ();
@@ -1601,18 +1698,23 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
         {
           NS_ASSERT (hdr.GetAddr1 () == m_self);
           NS_ASSERT (m_txParams.m_acknowledgment);
-          NS_ASSERT (m_txParams.m_acknowledgment->method == WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE);
+          NS_ASSERT (m_txParams.m_acknowledgment->method
+                     == WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE);
 
-          WifiDlMuBarBaSequence* acknowledgment = static_cast<WifiDlMuBarBaSequence*> (m_txParams.m_acknowledgment.get ());
+          WifiDlMuBarBaSequence* acknowledgment
+              = static_cast<WifiDlMuBarBaSequence*> (m_txParams.m_acknowledgment.get ());
           NS_ASSERT (acknowledgment->stationsReplyingWithNormalAck.size () == 1);
           NS_ASSERT (m_apMac);
-          uint16_t staId = m_apMac->GetAssociationId (acknowledgment->stationsReplyingWithNormalAck.begin ()->first);
+          uint16_t staId = m_apMac->GetAssociationId (
+              acknowledgment->stationsReplyingWithNormalAck.begin ()->first);
           auto it = m_psduMap.find (staId);
           NS_ASSERT (it != m_psduMap.end ());
-          NS_ASSERT (it->second->GetAddr1 () == acknowledgment->stationsReplyingWithNormalAck.begin ()->first);
+          NS_ASSERT (it->second->GetAddr1 ()
+                     == acknowledgment->stationsReplyingWithNormalAck.begin ()->first);
           SnrTag tag;
           mpdu->GetPacket ()->PeekPacketTag (tag);
-          ReceivedNormalAck (*it->second->begin (), m_txParams.m_txVector, txVector, rxSignalInfo, tag.Get ());
+          ReceivedNormalAck (
+              *it->second->begin (), m_txParams.m_txVector, txVector, rxSignalInfo, tag.Get ());
           m_psduMap.clear ();
         }
       // TODO the PHY should not pass us a non-TB PPDU if we are waiting for a
@@ -1634,10 +1736,14 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
           CtrlBAckResponseHeader blockAck;
           mpdu->GetPacket ()->PeekHeader (blockAck);
           uint8_t tid = blockAck.GetTidInfo ();
-          std::pair<uint16_t,uint16_t> ret = GetBaManager (tid)->NotifyGotBlockAck (blockAck, hdr.GetAddr2 (),
-                                                                                    {tid});
-          m_mac->GetWifiRemoteStationManager ()->ReportAmpduTxStatus (hdr.GetAddr2 (), ret.first, ret.second,
-                                                                      rxSignalInfo.snr, tag.Get (), m_txParams.m_txVector);
+          std::pair<uint16_t, uint16_t> ret
+              = GetBaManager (tid)->NotifyGotBlockAck (blockAck, hdr.GetAddr2 (), { tid });
+          m_mac->GetWifiRemoteStationManager ()->ReportAmpduTxStatus (hdr.GetAddr2 (),
+                                                                      ret.first,
+                                                                      ret.second,
+                                                                      rxSignalInfo.snr,
+                                                                      tag.Get (),
+                                                                      m_txParams.m_txVector);
 
           // remove the sender from the set of stations that are expected to send a BlockAck
           if (m_staExpectTbPpduFrom.erase (sender) == 0)
@@ -1711,19 +1817,22 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
                       tid = *tids.begin ();
                     }
 
-                  std::pair<uint16_t,uint16_t> ret = GetBaManager (tid)->NotifyGotBlockAck (blockAck,
-                                                                                            hdr.GetAddr2 (),
-                                                                                            {tid}, index);
-                  m_mac->GetWifiRemoteStationManager ()->ReportAmpduTxStatus (hdr.GetAddr2 (), ret.first,
-                                                                              ret.second, rxSignalInfo.snr,
-                                                                              tag.Get (staId),  m_txParams.m_txVector);
+                  std::pair<uint16_t, uint16_t> ret = GetBaManager (tid)->NotifyGotBlockAck (
+                      blockAck, hdr.GetAddr2 (), { tid }, index);
+                  m_mac->GetWifiRemoteStationManager ()->ReportAmpduTxStatus (
+                      hdr.GetAddr2 (),
+                      ret.first,
+                      ret.second,
+                      rxSignalInfo.snr,
+                      tag.Get (staId),
+                      m_txParams.m_txVector);
                 }
 
               if (m_psduMap.at (staId)->GetHeader (0).IsQosData ()
                   && (blockAck.GetAckType (index)  // Ack or All-ack context
                       || std::any_of (blockAck.GetBitmap (index).begin (),
                                       blockAck.GetBitmap (index).end (),
-                                      [](uint8_t b) { return b != 0; })))
+                                      [] (uint8_t b) { return b != 0; })))
                 {
                   NS_ASSERT (m_psduMap.at (staId)->GetHeader (0).HasData ());
                   NS_ASSERT (m_psduMap.at (staId)->GetHeader (0).GetQosTid () == tid);
@@ -1768,9 +1877,8 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
           mpdu->GetPacket ()->PeekHeader (trigger);
 
           if (hdr.GetAddr1 () != m_self
-              && (!hdr.GetAddr1 ().IsBroadcast ()
-                  || !m_staMac->IsAssociated ()
-                  || hdr.GetAddr2 () != m_bssid     // not sent by the AP this STA is associated with
+              && (!hdr.GetAddr1 ().IsBroadcast () || !m_staMac->IsAssociated ()
+                  || hdr.GetAddr2 () != m_bssid  // not sent by the AP this STA is associated with
                   || trigger.FindUserInfoWithAid (m_staMac->GetAssociationId ()) == trigger.end ()))
             {
               // not addressed to us
@@ -1791,7 +1899,7 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
               NS_ABORT_MSG_IF (blockAckReq.IsMultiTid (), "Multi-TID BlockAckReq not supported");
               uint8_t tid = blockAckReq.GetTidInfo ();
 
-              auto agreementIt = m_agreements.find ({sender, tid});
+              auto agreementIt = m_agreements.find ({ sender, tid });
 
               if (agreementIt == m_agreements.end ())
                 {
@@ -1802,19 +1910,29 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
               agreementIt->second.NotifyReceivedBar (blockAckReq.GetStartingSequence ());
 
               NS_LOG_DEBUG ("Schedule Block Ack in TB PPDU");
-              Simulator::Schedule (m_phy->GetSifs (), &HeFrameExchangeManager::SendBlockAck, this,
-                                   agreementIt->second, hdr.GetDuration (),
-                                   GetHeTbTxVector (trigger, hdr.GetAddr2 ()), rxSignalInfo.snr);
+              Simulator::Schedule (m_phy->GetSifs (),
+                                   &HeFrameExchangeManager::SendBlockAck,
+                                   this,
+                                   agreementIt->second,
+                                   hdr.GetDuration (),
+                                   GetHeTbTxVector (trigger, hdr.GetAddr2 ()),
+                                   rxSignalInfo.snr);
             }
           else if (trigger.IsBasic ())
             {
-              Simulator::Schedule (m_phy->GetSifs (), &HeFrameExchangeManager::ReceiveBasicTrigger,
-                                   this, trigger, hdr);
+              Simulator::Schedule (m_phy->GetSifs (),
+                                   &HeFrameExchangeManager::ReceiveBasicTrigger,
+                                   this,
+                                   trigger,
+                                   hdr);
             }
           else if (trigger.IsBsrp ())
             {
-              Simulator::Schedule (m_phy->GetSifs (), &HeFrameExchangeManager::SendQosNullFramesInTbPpdu,
-                                   this, trigger, hdr);
+              Simulator::Schedule (m_phy->GetSifs (),
+                                   &HeFrameExchangeManager::SendQosNullFramesInTbPpdu,
+                                   this,
+                                   trigger,
+                                   hdr);
             }
         }
       else
@@ -1832,8 +1950,10 @@ HeFrameExchangeManager::ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rx
 }
 
 void
-HeFrameExchangeManager::EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSignalInfo& rxSignalInfo,
-                                         const WifiTxVector& txVector, const std::vector<bool>& perMpduStatus)
+HeFrameExchangeManager::EndReceiveAmpdu (Ptr<const WifiPsdu> psdu,
+                                         const RxSignalInfo& rxSignalInfo,
+                                         const WifiTxVector& txVector,
+                                         const std::vector<bool>& perMpduStatus)
 {
   std::set<uint8_t> tids = psdu->GetTids ();
 
@@ -1843,7 +1963,8 @@ HeFrameExchangeManager::EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSigna
       Mac48Address sender = psdu->GetAddr2 ();
       NS_ASSERT (m_txParams.m_acknowledgment
                  && m_txParams.m_acknowledgment->method == WifiAcknowledgment::UL_MU_MULTI_STA_BA);
-      WifiUlMuMultiStaBa* acknowledgment = static_cast<WifiUlMuMultiStaBa*> (m_txParams.m_acknowledgment.get ());
+      WifiUlMuMultiStaBa* acknowledgment
+          = static_cast<WifiUlMuMultiStaBa*> (m_txParams.m_acknowledgment.get ());
       std::size_t index = acknowledgment->baType.m_bitmapLen.size ();
 
       if (m_staExpectTbPpduFrom.find (sender) == m_staExpectTbPpduFrom.end ())
@@ -1854,14 +1975,16 @@ HeFrameExchangeManager::EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSigna
 
       NS_LOG_DEBUG ("Received an A-MPDU in a TB PPDU from " << sender << " (" << *psdu << ")");
 
-      if (std::any_of (tids.begin (), tids.end (),
-                       [&psdu](uint8_t tid)
-                       { return psdu->GetAckPolicyForTid (tid) == WifiMacHeader::NORMAL_ACK; }))
+      if (std::any_of (tids.begin (), tids.end (), [&psdu] (uint8_t tid) {
+            return psdu->GetAckPolicyForTid (tid) == WifiMacHeader::NORMAL_ACK;
+          }))
         {
-          if (std::all_of (perMpduStatus.cbegin (), perMpduStatus.cend (), [](bool v) { return v; }))
+          if (std::all_of (
+                  perMpduStatus.cbegin (), perMpduStatus.cend (), [] (bool v) { return v; }))
             {
               // All-ack context
-              acknowledgment->stationsReceivingMultiStaBa.emplace (std::make_pair (sender, 14), index);
+              acknowledgment->stationsReceivingMultiStaBa.emplace (std::make_pair (sender, 14),
+                                                                   index);
               acknowledgment->baType.m_bitmapLen.push_back (0);
             }
           else
@@ -1870,8 +1993,10 @@ HeFrameExchangeManager::EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSigna
               std::size_t i = 0;
               for (const auto& tid : tids)
                 {
-                  acknowledgment->stationsReceivingMultiStaBa.emplace (std::make_pair (sender, tid), index + i++);
-                  acknowledgment->baType.m_bitmapLen.push_back (GetBlockAckType (sender, tid).m_bitmapLen.at (0));
+                  acknowledgment->stationsReceivingMultiStaBa.emplace (std::make_pair (sender, tid),
+                                                                       index + i++);
+                  acknowledgment->baType.m_bitmapLen.push_back (
+                      GetBlockAckType (sender, tid).m_bitmapLen.at (0));
                 }
             }
           uint16_t staId = txVector.GetHeMuUserInfoMap ().begin ()->first;
@@ -1883,7 +2008,8 @@ HeFrameExchangeManager::EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSigna
         {
           m_multiStaBaEvent = Simulator::Schedule (m_phy->GetSifs (),
                                                    &HeFrameExchangeManager::SendMultiStaBlockAck,
-                                                   this, std::cref (m_txParams));
+                                                   this,
+                                                   std::cref (m_txParams));
         }
 
       // remove the sender from the set of stations that are expected to send a TB PPDU
@@ -1919,11 +2045,9 @@ HeFrameExchangeManager::EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSigna
           NS_LOG_WARN ("Received a TB PPDU from an unexpected station: " << sender);
           return;
         }
-      if (std::none_of (psdu->begin (), psdu->end (), [](Ptr<WifiMacQueueItem> mpdu)
-      {
-        return mpdu->GetHeader ().IsQosData ()
-        && !mpdu->GetHeader ().HasData ();
-      }))
+      if (std::none_of (psdu->begin (), psdu->end (), [] (Ptr<WifiMacQueueItem> mpdu) {
+            return mpdu->GetHeader ().IsQosData () && !mpdu->GetHeader ().HasData ();
+          }))
         {
           NS_LOG_WARN ("No QoS Null frame in the received PSDU");
           return;
@@ -1971,4 +2095,4 @@ HeFrameExchangeManager::EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSigna
   VhtFrameExchangeManager::EndReceiveAmpdu (psdu, rxSignalInfo, txVector, perMpduStatus);
 }
 
-} //namespace ns3
+}  // namespace ns3

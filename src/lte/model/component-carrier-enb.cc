@@ -19,52 +19,53 @@
  */
 
 #include "component-carrier-enb.h"
-#include <ns3/uinteger.h>
-#include <ns3/boolean.h>
-#include <ns3/simulator.h>
-#include <ns3/log.h>
-#include <ns3/abort.h>
-#include <ns3/lte-enb-phy.h>
-#include <ns3/pointer.h>
-#include <ns3/lte-enb-mac.h>
-#include <ns3/lte-ffr-algorithm.h>
-#include <ns3/ff-mac-scheduler.h>
 
-namespace ns3 {
+#include <ns3/abort.h>
+#include <ns3/boolean.h>
+#include <ns3/ff-mac-scheduler.h>
+#include <ns3/log.h>
+#include <ns3/lte-enb-mac.h>
+#include <ns3/lte-enb-phy.h>
+#include <ns3/lte-ffr-algorithm.h>
+#include <ns3/pointer.h>
+#include <ns3/simulator.h>
+#include <ns3/uinteger.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ComponentCarrierEnb");
 NS_OBJECT_ENSURE_REGISTERED (ComponentCarrierEnb);
 
-TypeId ComponentCarrierEnb::GetTypeId (void)
+TypeId
+ComponentCarrierEnb::GetTypeId (void)
 {
-  static TypeId
-    tid =
-    TypeId ("ns3::ComponentCarrierEnb")
-    .SetParent<ComponentCarrier> ()
-    .AddConstructor<ComponentCarrierEnb> ()
-    .AddAttribute ("LteEnbPhy",
-                   "The PHY associated to this EnbNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&ComponentCarrierEnb::m_phy),
-                   MakePointerChecker <LteEnbPhy> ())
-    .AddAttribute ("LteEnbMac",
-                   "The MAC associated to this EnbNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&ComponentCarrierEnb::m_mac),
-                   MakePointerChecker <LteEnbMac> ())
-    .AddAttribute ("FfMacScheduler",
-                   "The scheduler associated to this EnbNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&ComponentCarrierEnb::m_scheduler),
-                   MakePointerChecker <FfMacScheduler> ())
-    .AddAttribute ("LteFfrAlgorithm",
-                   "The FFR algorithm associated to this EnbNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&ComponentCarrierEnb::m_ffrAlgorithm),
-                   MakePointerChecker <LteFfrAlgorithm> ())
-  ;
+  static TypeId tid = TypeId ("ns3::ComponentCarrierEnb")
+                          .SetParent<ComponentCarrier> ()
+                          .AddConstructor<ComponentCarrierEnb> ()
+                          .AddAttribute ("LteEnbPhy",
+                                         "The PHY associated to this EnbNetDevice",
+                                         PointerValue (),
+                                         MakePointerAccessor (&ComponentCarrierEnb::m_phy),
+                                         MakePointerChecker<LteEnbPhy> ())
+                          .AddAttribute ("LteEnbMac",
+                                         "The MAC associated to this EnbNetDevice",
+                                         PointerValue (),
+                                         MakePointerAccessor (&ComponentCarrierEnb::m_mac),
+                                         MakePointerChecker<LteEnbMac> ())
+                          .AddAttribute ("FfMacScheduler",
+                                         "The scheduler associated to this EnbNetDevice",
+                                         PointerValue (),
+                                         MakePointerAccessor (&ComponentCarrierEnb::m_scheduler),
+                                         MakePointerChecker<FfMacScheduler> ())
+                          .AddAttribute ("LteFfrAlgorithm",
+                                         "The FFR algorithm associated to this EnbNetDevice",
+                                         PointerValue (),
+                                         MakePointerAccessor (&ComponentCarrierEnb::m_ffrAlgorithm),
+                                         MakePointerChecker<LteFfrAlgorithm> ());
   return tid;
 }
+
 ComponentCarrierEnb::ComponentCarrierEnb ()
 {
   NS_LOG_FUNCTION (this);
@@ -103,7 +104,6 @@ ComponentCarrierEnb::DoDispose ()
   Object::DoDispose ();
 }
 
-
 void
 ComponentCarrierEnb::DoInitialize (void)
 {
@@ -112,7 +112,6 @@ ComponentCarrierEnb::DoInitialize (void)
   m_mac->Initialize ();
   m_ffrAlgorithm->Initialize ();
   m_scheduler->Initialize ();
-
 }
 
 Ptr<LteEnbPhy>
@@ -121,7 +120,6 @@ ComponentCarrierEnb::GetPhy ()
   NS_LOG_FUNCTION (this);
   return m_phy;
 }
-
 
 void
 ComponentCarrierEnb::SetPhy (Ptr<LteEnbPhy> s)
@@ -136,6 +134,7 @@ ComponentCarrierEnb::GetMac ()
   NS_LOG_FUNCTION (this);
   return m_mac;
 }
+
 void
 ComponentCarrierEnb::SetMac (Ptr<LteEnbMac> s)
 {
@@ -171,6 +170,4 @@ ComponentCarrierEnb::SetFfMacScheduler (Ptr<FfMacScheduler> s)
   m_scheduler = s;
 }
 
-} // namespace ns3
-
-
+}  // namespace ns3

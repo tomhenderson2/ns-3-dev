@@ -22,14 +22,10 @@
 #define LTE_TEST_PATHLOSS_MODEL_H
 
 #include "ns3/spectrum-value.h"
-
 #include "ns3/test.h"
-
 #include <ns3/buildings-propagation-loss-model.h>
 
-
 using namespace ns3;
-
 
 /**
  * \ingroup lte-test
@@ -42,7 +38,6 @@ class LtePathlossModelTestSuite : public TestSuite
 public:
   LtePathlossModelTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -76,10 +71,9 @@ public:
 private:
   virtual void DoRun (void);
 
-  double m_snrDb;   ///< the SNR in dB
-  double m_distance;   ///< the distance
-  uint16_t m_mcsIndex;   ///< the MCS index
+  double m_snrDb;  ///< the SNR in dB
+  double m_distance;  ///< the distance
+  uint16_t m_mcsIndex;  ///< the MCS index
 };
 
 #endif /* LTE_TEST_PATHLOSS_MODEL_H */
-

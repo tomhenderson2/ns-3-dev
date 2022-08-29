@@ -21,14 +21,15 @@
 #ifndef OBJECT_H
 #define OBJECT_H
 
+#include "attribute-construction-list.h"
+#include "attribute.h"
+#include "object-base.h"
+#include "ptr.h"
+#include "simple-ref-count.h"
+
 #include <stdint.h>
 #include <string>
 #include <vector>
-#include "ptr.h"
-#include "attribute.h"
-#include "object-base.h"
-#include "attribute-construction-list.h"
-#include "simple-ref-count.h"
 
 /**
  * \file
@@ -37,7 +38,8 @@
  * and Aggregation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class Object;
 class AttributeAccessor;
@@ -66,7 +68,7 @@ struct ObjectDeleter
    *
    * \param [in] object The Object to delete.
    */
-  inline static void Delete (Object *object);
+  inline static void Delete (Object* object);
 };
 
 /**
@@ -134,8 +136,8 @@ public:
      * \param [in] object The Object whose Aggregates should be iterated over.
      */
     AggregateIterator (Ptr<const Object> object);
-    Ptr<const Object> m_object;                    //!< Parent Object.
-    uint32_t m_current;                            //!< Current position in parent's aggregates.
+    Ptr<const Object> m_object;  //!< Parent Object.
+    uint32_t m_current;  //!< Current position in parent's aggregates.
   };
 
   /** Constructor. */
@@ -293,10 +295,9 @@ protected:
    * (if it is needed) to ensure that the Object stays in a
    * valid state.
    */
-  Object (const Object &o);
+  Object (const Object& o);
 
 private:
-
   /**
    * Copy an Object.
    *
@@ -322,12 +323,13 @@ private:
    * \return The derived object.
    */
   template <typename T>
-  friend Ptr<T> CompleteConstruct (T *object);
+  friend Ptr<T> CompleteConstruct (T* object);
 
   /** Friends. @{*/
   friend class ObjectFactory;
   friend class AggregateIterator;
   friend struct ObjectDeleter;
+
   /**@}*/
 
   /**
@@ -347,7 +349,7 @@ private:
     /** The number of entries in \c buffer. */
     uint32_t n;
     /** The array of Objects. */
-    Object *buffer[1];
+    Object* buffer[1];
   };
 
   /**
@@ -394,8 +396,8 @@ private:
    * Invoked from ns3::ObjectFactory::Create and ns3::CreateObject only.
    * Initialize all the member variables which were
    * registered with the associated TypeId.
-  */
-  void Construct (const AttributeConstructionList &attributes);
+   */
+  void Construct (const AttributeConstructionList& attributes);
 
   /**
    * Keep the list of aggregates in most-recently-used order
@@ -403,7 +405,7 @@ private:
    * \param [in,out] aggregates The list of aggregated Objects.
    * \param [in] i The most recently used entry in the list.
    */
-  void UpdateSortedArray (struct Aggregates *aggregates, uint32_t i) const;
+  void UpdateSortedArray (struct Aggregates* aggregates, uint32_t i) const;
   /**
    * Attempt to delete this Object.
    *
@@ -434,7 +436,7 @@ private:
    * array.  The array is shared by all aggregated Objects
    * so the size of the array is indirectly a reference count.
    */
-  struct Aggregates * m_aggregates;
+  struct Aggregates* m_aggregates;
   /**
    * The number of times the Object was accessed with a
    * call to GetObject().
@@ -450,17 +452,17 @@ Ptr<T> CopyObject (Ptr<const T> object);
 template <typename T>
 Ptr<T> CopyObject (Ptr<T> object);
 
-} // namespace ns3
+}  // namespace ns3
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /*************************************************************************
  *   The Object implementation which depends on templates
  *************************************************************************/
 
 void
-ObjectDeleter::Delete (Object *object)
+ObjectDeleter::Delete (Object* object)
 {
   object->DoDelete ();
 }
@@ -471,7 +473,7 @@ Object::GetObject () const
 {
   // This is an optimization: if the cast works (which is likely),
   // things will be pretty fast.
-  T *result = dynamic_cast<T *> (m_aggregates->buffer[0]);
+  T* result = dynamic_cast<T*> (m_aggregates->buffer[0]);
   if (result != 0)
     {
       return Ptr<T> (result);
@@ -480,7 +482,7 @@ Object::GetObject () const
   Ptr<Object> found = DoGetObject (T::GetTypeId ());
   if (found)
     {
-      return Ptr<T> (static_cast<T *> (PeekPointer (found)));
+      return Ptr<T> (static_cast<T*> (PeekPointer (found)));
     }
   return 0;
 }
@@ -491,12 +493,11 @@ Object::GetObject () const
  *
  * \returns A Ptr to the calling object.
  */
-template
-<>
+template <>
 inline Ptr<Object>
 Object::GetObject () const
 {
-  return Ptr<Object> (const_cast<Object *> (this));
+  return Ptr<Object> (const_cast<Object*> (this));
 }
 
 template <typename T>
@@ -506,7 +507,7 @@ Object::GetObject (TypeId tid) const
   Ptr<Object> found = DoGetObject (tid);
   if (found)
     {
-      return Ptr<T> (static_cast<T *> (PeekPointer (found)));
+      return Ptr<T> (static_cast<T*> (PeekPointer (found)));
     }
   return 0;
 }
@@ -518,14 +519,13 @@ Object::GetObject (TypeId tid) const
  * \param [in] tid The TypeId of the requested Object.
  * \returns A Ptr to the calling object.
  */
-template
-<>
+template <>
 inline Ptr<Object>
 Object::GetObject (TypeId tid) const
 {
   if (tid == Object::GetTypeId ())
     {
-      return Ptr<Object> (const_cast<Object *> (this));
+      return Ptr<Object> (const_cast<Object*> (this));
     }
   else
     {
@@ -538,7 +538,8 @@ Object::GetObject (TypeId tid) const
  *************************************************************************/
 
 template <typename T>
-Ptr<T> CopyObject (Ptr<T> object)
+Ptr<T>
+CopyObject (Ptr<T> object)
 {
   Ptr<T> p = Ptr<T> (new T (*PeekPointer (object)), false);
   NS_ASSERT (p->GetInstanceTypeId () == object->GetInstanceTypeId ());
@@ -546,7 +547,8 @@ Ptr<T> CopyObject (Ptr<T> object)
 }
 
 template <typename T>
-Ptr<T> CopyObject (Ptr<const T> object)
+Ptr<T>
+CopyObject (Ptr<const T> object)
 {
   Ptr<T> p = Ptr<T> (new T (*PeekPointer (object)), false);
   NS_ASSERT (p->GetInstanceTypeId () == object->GetInstanceTypeId ());
@@ -554,7 +556,8 @@ Ptr<T> CopyObject (Ptr<const T> object)
 }
 
 template <typename T>
-Ptr<T> CompleteConstruct (T *object)
+Ptr<T>
+CompleteConstruct (T* object)
 {
   object->SetTypeId (T::GetTypeId ());
   object->Object::Construct (AttributeConstructionList ());
@@ -573,13 +576,14 @@ Ptr<T> CompleteConstruct (T *object)
  * \return The derived object.
  */
 template <typename T, typename... Args>
-Ptr<T> CreateObject (Args&& ... args)
+Ptr<T>
+CreateObject (Args&&... args)
 {
   return CompleteConstruct (new T (std::forward<Args> (args)...));
 }
+
 /**@}*/
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* OBJECT_H */
-

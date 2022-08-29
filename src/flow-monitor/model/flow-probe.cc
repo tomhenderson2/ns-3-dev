@@ -19,28 +19,29 @@
 //
 
 #include "ns3/flow-probe.h"
+
 #include "ns3/flow-monitor.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /* static */
-TypeId FlowProbe::GetTypeId (void)
+TypeId
+FlowProbe::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::FlowProbe")
-    .SetParent<Object> ()
-    .SetGroupName ("FlowMonitor")
-    // No AddConstructor because this class has no default constructor.
-  ;
+  static TypeId tid = TypeId ("ns3::FlowProbe").SetParent<Object> ().SetGroupName ("FlowMonitor")
+      // No AddConstructor because this class has no default constructor.
+      ;
 
   return tid;
 }
 
 FlowProbe::~FlowProbe ()
-{}
-
+{
+}
 
 FlowProbe::FlowProbe (Ptr<FlowMonitor> flowMonitor)
-  : m_flowMonitor (flowMonitor)
+    : m_flowMonitor (flowMonitor)
 {
   m_flowMonitor->AddProbe (this);
 }
@@ -55,7 +56,7 @@ FlowProbe::DoDispose (void)
 void
 FlowProbe::AddPacketStats (FlowId flowId, uint32_t packetSize, Time delayFromFirstProbe)
 {
-  FlowStats &flow = m_stats[flowId];
+  FlowStats& flow = m_stats[flowId];
   flow.delayFromFirstProbeSum += delayFromFirstProbe;
   flow.bytes += packetSize;
   ++flow.packets;
@@ -64,7 +65,7 @@ FlowProbe::AddPacketStats (FlowId flowId, uint32_t packetSize, Time delayFromFir
 void
 FlowProbe::AddPacketDropStats (FlowId flowId, uint32_t packetSize, uint32_t reasonCode)
 {
-  FlowStats &flow = m_stats[flowId];
+  FlowStats& flow = m_stats[flowId];
 
   if (flow.packetsDropped.size () < reasonCode + 1)
     {
@@ -82,15 +83,15 @@ FlowProbe::GetStats () const
 }
 
 void
-FlowProbe::SerializeToXmlStream (std::ostream &os, uint16_t indent, uint32_t index) const
+FlowProbe::SerializeToXmlStream (std::ostream& os, uint16_t indent, uint32_t index) const
 {
-  os << std::string ( indent, ' ' ) << "<FlowProbe index=\"" << index << "\">\n";
+  os << std::string (indent, ' ') << "<FlowProbe index=\"" << index << "\">\n";
 
   indent += 2;
 
   for (Stats::const_iterator iter = m_stats.begin (); iter != m_stats.end (); iter++)
     {
-      os << std::string ( indent, ' ' );
+      os << std::string (indent, ' ');
       os << "<FlowStats "
          << " flowId=\"" << iter->first << "\""
          << " packets=\"" << iter->second.packets << "\""
@@ -100,27 +101,21 @@ FlowProbe::SerializeToXmlStream (std::ostream &os, uint16_t indent, uint32_t ind
       indent += 2;
       for (uint32_t reasonCode = 0; reasonCode < iter->second.packetsDropped.size (); reasonCode++)
         {
-          os << std::string ( indent, ' ' );
+          os << std::string (indent, ' ');
           os << "<packetsDropped reasonCode=\"" << reasonCode << "\""
-             << " number=\"" << iter->second.packetsDropped[reasonCode]
-             << "\" />\n";
+             << " number=\"" << iter->second.packetsDropped[reasonCode] << "\" />\n";
         }
       for (uint32_t reasonCode = 0; reasonCode < iter->second.bytesDropped.size (); reasonCode++)
         {
-          os << std::string ( indent, ' ' );
+          os << std::string (indent, ' ');
           os << "<bytesDropped reasonCode=\"" << reasonCode << "\""
-             << " bytes=\"" << iter->second.bytesDropped[reasonCode]
-             << "\" />\n";
+             << " bytes=\"" << iter->second.bytesDropped[reasonCode] << "\" />\n";
         }
       indent -= 2;
-      os << std::string ( indent, ' ' ) << "</FlowStats>\n";
+      os << std::string (indent, ' ') << "</FlowStats>\n";
     }
   indent -= 2;
-  os << std::string ( indent, ' ' ) << "</FlowProbe>\n";
+  os << std::string (indent, ' ') << "</FlowProbe>\n";
 }
 
-
-
-} // namespace ns3
-
-
+}  // namespace ns3

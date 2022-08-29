@@ -22,7 +22,8 @@
 
 #include "mobility-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup mobility
@@ -101,7 +102,7 @@ public:
 
 private:
   virtual Vector DoGetPosition (void) const;
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   virtual Vector DoGetVelocity (void) const;
   virtual void DoInitialize (void);
   virtual int64_t DoAssignStreams (int64_t);
@@ -117,11 +118,10 @@ private:
    */
   void ChildChanged (Ptr<const MobilityModel> model);
 
-  Ptr<MobilityModel> m_child; //!< pointer to child mobility model
-  Ptr<MobilityModel> m_parent; //!< pointer to parent mobility model
+  Ptr<MobilityModel> m_child;  //!< pointer to child mobility model
+  Ptr<MobilityModel> m_parent;  //!< pointer to parent mobility model
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* HIERARCHICAL_MOBILITY_MODEL_H */

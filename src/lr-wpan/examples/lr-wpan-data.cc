@@ -25,15 +25,15 @@
  * Trace Phy state changes, and Mac DataIndication and DataConfirm events
  * to stdout
  */
-#include <ns3/log.h>
+#include <ns3/constant-position-mobility-model.h>
 #include <ns3/core-module.h>
+#include <ns3/log.h>
 #include <ns3/lr-wpan-module.h>
-#include <ns3/propagation-loss-model.h>
+#include <ns3/packet.h>
 #include <ns3/propagation-delay-model.h>
+#include <ns3/propagation-loss-model.h>
 #include <ns3/simulator.h>
 #include <ns3/single-model-spectrum-channel.h>
-#include <ns3/constant-position-mobility-model.h>
-#include <ns3/packet.h>
 
 #include <iostream>
 
@@ -44,7 +44,8 @@ using namespace ns3;
  * \param params MCPS data indication parameters
  * \param p packet
  */
-static void DataIndication (McpsDataIndicationParams params, Ptr<Packet> p)
+static void
+DataIndication (McpsDataIndicationParams params, Ptr<Packet> p)
 {
   NS_LOG_UNCOND ("Received packet of size " << p->GetSize ());
 }
@@ -53,7 +54,8 @@ static void DataIndication (McpsDataIndicationParams params, Ptr<Packet> p)
  * Function called when a Data confirm is invoked
  * \param params MCPS data confirm parameters
  */
-static void DataConfirm (McpsDataConfirmParams params)
+static void
+DataConfirm (McpsDataConfirmParams params)
 {
   NS_LOG_UNCOND ("LrWpanMcpsDataConfirmStatus = " << params.m_status);
 }
@@ -65,14 +67,19 @@ static void DataConfirm (McpsDataConfirmParams params)
  * \param oldState old PHY state
  * \param newState new PHY state
  */
-static void StateChangeNotification (std::string context, Time now, LrWpanPhyEnumeration oldState, LrWpanPhyEnumeration newState)
+static void
+StateChangeNotification (std::string context,
+                         Time now,
+                         LrWpanPhyEnumeration oldState,
+                         LrWpanPhyEnumeration newState)
 {
-  NS_LOG_UNCOND (context << " state change at " << now.As (Time::S)
-                         << " from " << LrWpanHelper::LrWpanPhyEnumerationPrinter (oldState)
-                         << " to " << LrWpanHelper::LrWpanPhyEnumerationPrinter (newState));
+  NS_LOG_UNCOND (context << " state change at " << now.As (Time::S) << " from "
+                         << LrWpanHelper::LrWpanPhyEnumerationPrinter (oldState) << " to "
+                         << LrWpanHelper::LrWpanPhyEnumerationPrinter (newState));
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   bool verbose = false;
   bool extended = false;
@@ -90,12 +97,12 @@ int main (int argc, char *argv[])
       lrWpanHelper.EnableLogComponents ();
     }
 
-  // Enable calculation of FCS in the trailers. Only necessary when interacting with real devices or wireshark.
-  // GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
+  // Enable calculation of FCS in the trailers. Only necessary when interacting with real devices or
+  // wireshark. GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
 
   // Create 2 nodes, and a NetDevice for each one
-  Ptr<Node> n0 = CreateObject <Node> ();
-  Ptr<Node> n1 = CreateObject <Node> ();
+  Ptr<Node> n0 = CreateObject<Node> ();
+  Ptr<Node> n1 = CreateObject<Node> ();
 
   Ptr<LrWpanNetDevice> dev0 = CreateObject<LrWpanNetDevice> ();
   Ptr<LrWpanNetDevice> dev1 = CreateObject<LrWpanNetDevice> ();
@@ -116,7 +123,8 @@ int main (int argc, char *argv[])
   // Each device must be attached to the same channel
   Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel> ();
   Ptr<LogDistancePropagationLossModel> propModel = CreateObject<LogDistancePropagationLossModel> ();
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   channel->AddPropagationLossModel (propModel);
   channel->SetPropagationDelayModel (delayModel);
 
@@ -128,15 +136,19 @@ int main (int argc, char *argv[])
   n1->AddDevice (dev1);
 
   // Trace state changes in the phy
-  dev0->GetPhy ()->TraceConnect ("TrxState", std::string ("phy0"), MakeCallback (&StateChangeNotification));
-  dev1->GetPhy ()->TraceConnect ("TrxState", std::string ("phy1"), MakeCallback (&StateChangeNotification));
+  dev0->GetPhy ()->TraceConnect (
+      "TrxState", std::string ("phy0"), MakeCallback (&StateChangeNotification));
+  dev1->GetPhy ()->TraceConnect (
+      "TrxState", std::string ("phy1"), MakeCallback (&StateChangeNotification));
 
-  Ptr<ConstantPositionMobilityModel> sender0Mobility = CreateObject<ConstantPositionMobilityModel> ();
-  sender0Mobility->SetPosition (Vector (0,0,0));
+  Ptr<ConstantPositionMobilityModel> sender0Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
+  sender0Mobility->SetPosition (Vector (0, 0, 0));
   dev0->GetPhy ()->SetMobility (sender0Mobility);
-  Ptr<ConstantPositionMobilityModel> sender1Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender1Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   // Configure position 10 m distance
-  sender1Mobility->SetPosition (Vector (0,10,0));
+  sender1Mobility->SetPosition (Vector (0, 10, 0));
   dev1->GetPhy ()->SetMobility (sender1Mobility);
 
   McpsDataConfirmCallback cb0;
@@ -181,10 +193,9 @@ int main (int argc, char *argv[])
     }
   params.m_msduHandle = 0;
   params.m_txOptions = TX_OPTION_ACK;
-//  dev0->GetMac ()->McpsDataRequest (params, p0);
-  Simulator::ScheduleWithContext (1, Seconds (0.0),
-                                  &LrWpanMac::McpsDataRequest,
-                                  dev0->GetMac (), params, p0);
+  //  dev0->GetMac ()->McpsDataRequest (params, p0);
+  Simulator::ScheduleWithContext (
+      1, Seconds (0.0), &LrWpanMac::McpsDataRequest, dev0->GetMac (), params, p0);
 
   // Send a packet back at time 2 seconds
   Ptr<Packet> p2 = Create<Packet> (60);  // 60 bytes of dummy data
@@ -196,9 +207,8 @@ int main (int argc, char *argv[])
     {
       params.m_dstExtAddr = Mac64Address ("00:00:00:00:00:00:00:01");
     }
-  Simulator::ScheduleWithContext (2, Seconds (2.0),
-                                  &LrWpanMac::McpsDataRequest,
-                                  dev1->GetMac (), params, p2);
+  Simulator::ScheduleWithContext (
+      2, Seconds (2.0), &LrWpanMac::McpsDataRequest, dev1->GetMac (), params, p2);
 
   Simulator::Run ();
 

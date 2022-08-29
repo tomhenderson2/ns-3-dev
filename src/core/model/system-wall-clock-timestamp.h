@@ -27,11 +27,11 @@
  * ns3::SystemWallClockTimestamp declaration.
  */
 
-#include <string>
 #include <ctime>  // ctime, time_t
+#include <string>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * Utility class to record the difference between two wall-clock times.
@@ -64,7 +64,6 @@ public:
   std::time_t GetInterval (void) const;
 
 private:
-
   /** The last time stamp. */
   std::time_t m_last;
 
@@ -75,4 +74,4 @@ private:
 
 }  // namespace ns3
 
-#endif  /* SYSTEM_WALL_CLOCK_TIMESTAMP_H */
+#endif /* SYSTEM_WALL_CLOCK_TIMESTAMP_H */

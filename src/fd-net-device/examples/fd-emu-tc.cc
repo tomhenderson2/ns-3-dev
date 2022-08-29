@@ -42,11 +42,11 @@
 
 #include "ns3/abort.h"
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/network-module.h"
 #include "ns3/fd-net-device-module.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/network-module.h"
 #include "ns3/traffic-control-module.h"
 
 using namespace ns3;
@@ -57,8 +57,10 @@ void
 TcPacketsInQueue (Ptr<QueueDisc> q, Ptr<OutputStreamWrapper> stream)
 {
   Simulator::Schedule (Seconds (0.001), &TcPacketsInQueue, q, stream);
-  *stream->GetStream () << Simulator::Now ().GetSeconds () << " backlog " << q->GetNPackets () << "p " << q->GetNBytes () << "b " << " dropped "
-                        << q->GetStats ().nTotalDroppedPackets << "p " << q->GetStats ().nTotalDroppedBytes << "b " << std::endl;
+  *stream->GetStream () << Simulator::Now ().GetSeconds () << " backlog " << q->GetNPackets ()
+                        << "p " << q->GetNBytes () << "b "
+                        << " dropped " << q->GetStats ().nTotalDroppedPackets << "p "
+                        << q->GetStats ().nTotalDroppedBytes << "b " << std::endl;
 }
 
 #ifdef HAVE_NETMAP_USER_H
@@ -71,7 +73,7 @@ Inflight (Ptr<NetmapNetDevice> dev, Ptr<OutputStreamWrapper> stream)
 #endif
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   NS_LOG_INFO ("Traffic Control Emulation Example");
 
@@ -90,7 +92,7 @@ main (int argc, char *argv[])
   bool writer = true;
 #ifdef HAVE_PACKET_H
   std::string emuMode ("raw");
-#else        // HAVE_NETMAP_USER_H is true (otherwise this example is not compiled)
+#else  // HAVE_NETMAP_USER_H is true (otherwise this example is not compiled)
   std::string emuMode ("netmap");
 #endif
 
@@ -104,7 +106,9 @@ main (int argc, char *argv[])
   cmd.AddValue ("m0", "Mac address", m0);
   cmd.AddValue ("m1", "Mac address", m1);
   cmd.AddValue ("writer", "Enable write stats", writer);
-  cmd.AddValue ("queueDiscType", "Bottleneck queue disc type in {PfifoFast, ARED, CoDel, FqCoDel, PIE}", queueDiscType);
+  cmd.AddValue ("queueDiscType",
+                "Bottleneck queue disc type in {PfifoFast, ARED, CoDel, FqCoDel, PIE}",
+                queueDiscType);
   cmd.AddValue ("bql", "Enable byte queue limits on bottleneck netdevice", bql);
   cmd.AddValue ("index", "Experiment index", index);
   cmd.AddValue ("emuMode", "Emulation mode in {raw, netmap}", emuMode);
@@ -159,17 +163,17 @@ main (int argc, char *argv[])
 
   NS_LOG_INFO ("Create Devices");
 
-  FdNetDeviceHelper *helper0 = nullptr;
-  FdNetDeviceHelper *helper1 = nullptr;
+  FdNetDeviceHelper* helper0 = nullptr;
+  FdNetDeviceHelper* helper1 = nullptr;
 
 #ifdef HAVE_PACKET_H
   if (emuMode == "raw")
     {
-      EmuFdNetDeviceHelper *raw0 = new EmuFdNetDeviceHelper;
+      EmuFdNetDeviceHelper* raw0 = new EmuFdNetDeviceHelper;
       raw0->SetDeviceName (deviceName0);
       helper0 = raw0;
 
-      EmuFdNetDeviceHelper *raw1 = new EmuFdNetDeviceHelper;
+      EmuFdNetDeviceHelper* raw1 = new EmuFdNetDeviceHelper;
       raw1->SetDeviceName (deviceName1);
       helper1 = raw1;
     }
@@ -177,11 +181,11 @@ main (int argc, char *argv[])
 #ifdef HAVE_NETMAP_USER_H
   if (emuMode == "netmap")
     {
-      NetmapNetDeviceHelper *netmap0 = new NetmapNetDeviceHelper;
+      NetmapNetDeviceHelper* netmap0 = new NetmapNetDeviceHelper;
       netmap0->SetDeviceName (deviceName0);
       helper0 = netmap0;
 
-      NetmapNetDeviceHelper *netmap1 = new NetmapNetDeviceHelper;
+      NetmapNetDeviceHelper* netmap1 = new NetmapNetDeviceHelper;
       netmap1->SetDeviceName (deviceName1);
       helper1 = netmap1;
     }
@@ -287,20 +291,23 @@ main (int argc, char *argv[])
   if (writer)
     {
       AsciiTraceHelper ascii;
-      Ptr<OutputStreamWrapper> stream = ascii.CreateFileStream ("exp-" + std::to_string (index) + "-router-tc-stats.txt");
+      Ptr<OutputStreamWrapper> stream
+          = ascii.CreateFileStream ("exp-" + std::to_string (index) + "-router-tc-stats.txt");
       Simulator::Schedule (Seconds (0.001), &TcPacketsInQueue, q, stream);
 
 #ifdef HAVE_NETMAP_USER_H
       if (emuMode.compare ("netmap") == 0)
         {
-          Ptr<NetmapNetDevice> dev = StaticCast <NetmapNetDevice> (device1);
-          Ptr<OutputStreamWrapper> stream2 = ascii.CreateFileStream ("exp-" + std::to_string (index) + "-router-inflight.txt");
+          Ptr<NetmapNetDevice> dev = StaticCast<NetmapNetDevice> (device1);
+          Ptr<OutputStreamWrapper> stream2
+              = ascii.CreateFileStream ("exp-" + std::to_string (index) + "-router-inflight.txt");
           Simulator::Schedule (Seconds (0.001), &Inflight, dev, stream2);
         }
 #endif
 
       Ipv4GlobalRoutingHelper g;
-      Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> ("router-routes.txt", std::ios::out);
+      Ptr<OutputStreamWrapper> routingStream
+          = Create<OutputStreamWrapper> ("router-routes.txt", std::ios::out);
       g.PrintRoutingTableAllAt (Seconds (3), routingStream);
     }
 

@@ -17,16 +17,19 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include "test.h"
+#include "int64x64-cairo.h"
+
 #include "abort.h"
 #include "assert.h"
 #include "log.h"
+#include "test.h"
+
 #include <cmath>
 #include <iostream>
-#include "int64x64-cairo.h"
 
 // Include directly to allow optimizations within this compilation unit.
-extern "C" {
+extern "C"
+{
 #include "cairo-wideint.c"
 }
 
@@ -36,7 +39,8 @@ extern "C" {
  * Implementation of the ns3::int64x64_t type using the Cairo implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 // Note:  Logging in this file is largely avoided due to the
 // number of calls that are made to these functions and the possibility
@@ -54,12 +58,11 @@ NS_LOG_COMPONENT_DEFINE ("int64x64-cairo");
  * \param [out] ub The unsigned magnitude of the second operand.
  * \returns True if the result will be negative.
  */
-static inline
-bool
+static inline bool
 output_sign (const cairo_int128_t sa,
              const cairo_int128_t sb,
-             cairo_uint128_t & ua,
-             cairo_uint128_t & ub)
+             cairo_uint128_t& ua,
+             cairo_uint128_t& ub)
 {
   bool negA = _cairo_int128_negative (sa);
   bool negB = _cairo_int128_negative (sb);
@@ -71,7 +74,7 @@ output_sign (const cairo_int128_t sa,
 }
 
 void
-int64x64_t::Mul (const int64x64_t & o)
+int64x64_t::Mul (const int64x64_t& o)
 {
   cairo_uint128_t a, b;
   bool sign = output_sign (_v, o._v, a, b);
@@ -103,20 +106,20 @@ int64x64_t::Umul (const cairo_uint128_t a, const cairo_uint128_t b)
   // Adding 64-bit terms to get 128-bit results, with carries
   res1 = _cairo_uint64_to_uint128 (loPart.hi);
   res2 = _cairo_uint64_to_uint128 (midPart.lo);
-  result  = _cairo_uint128_add (res1, res2);
+  result = _cairo_uint128_add (res1, res2);
 
   res1 = _cairo_uint64_to_uint128 (midPart.hi);
   res2 = _cairo_uint64_to_uint128 (hiPart.lo);
   res1 = _cairo_uint128_add (res1, res2);
   res1 = _cairo_uint128_lsl (res1, 64);
 
-  result  = _cairo_uint128_add (result, res1);
+  result = _cairo_uint128_add (result, res1);
 
   return result;
 }
 
 void
-int64x64_t::Div (const int64x64_t & o)
+int64x64_t::Div (const int64x64_t& o)
 {
   cairo_uint128_t a, b;
   bool sign = output_sign (_v, o._v, a, b);
@@ -136,24 +139,22 @@ int64x64_t::Udiv (const cairo_uint128_t a, const cairo_uint128_t b)
   const uint64_t DIGITS = 64;  // Number of fraction digits (bits) we need
   const cairo_uint128_t ZERO = _cairo_uint32_to_uint128 ((uint32_t)0);
 
-  NS_ASSERT_MSG (_cairo_uint128_lt (rem, den),
-                 "Remainder not less than divisor");
+  NS_ASSERT_MSG (_cairo_uint128_lt (rem, den), "Remainder not less than divisor");
 
-  uint64_t digis = 0;          // Number of digits we have already
-  uint64_t shift = 0;          // Number we are going to get this round
+  uint64_t digis = 0;  // Number of digits we have already
+  uint64_t shift = 0;  // Number we are going to get this round
 
   // Skip trailing zeros in divisor
-  while ( (shift < DIGITS) && !(den.lo & 0x1))
+  while ((shift < DIGITS) && !(den.lo & 0x1))
     {
       ++shift;
       den = _cairo_uint128_rsl (den, 1);
     }
 
-  while ( (digis < DIGITS) && !(_cairo_uint128_eq (rem, ZERO)) )
+  while ((digis < DIGITS) && !(_cairo_uint128_eq (rem, ZERO)))
     {
       // Skip leading zeros in remainder
-      while ( (digis + shift < DIGITS)
-              && !(rem.hi & HPCAIRO_MASK_HI_BIT) )
+      while ((digis + shift < DIGITS) && !(rem.hi & HPCAIRO_MASK_HI_BIT))
         {
           ++shift;
           rem = _cairo_int128_lsl (rem, 1);
@@ -163,8 +164,7 @@ int64x64_t::Udiv (const cairo_uint128_t a, const cairo_uint128_t b)
       //   Need more digits and
       //     LSB is zero or
       //     rem < den
-      while ( (digis + shift < DIGITS)
-              && ( !(den.lo & 0x1) || _cairo_uint128_lt (rem, den) ) )
+      while ((digis + shift < DIGITS) && (!(den.lo & 0x1) || _cairo_uint128_lt (rem, den)))
         {
           ++shift;
           den = _cairo_uint128_rsl (den, 1);
@@ -191,7 +191,7 @@ int64x64_t::Udiv (const cairo_uint128_t a, const cairo_uint128_t b)
 }
 
 void
-int64x64_t::MulByInvert (const int64x64_t & o)
+int64x64_t::MulByInvert (const int64x64_t& o)
 {
   bool sign = _cairo_int128_negative (_v);
   cairo_uint128_t a = sign ? _cairo_int128_negate (_v) : _v;
@@ -210,7 +210,7 @@ int64x64_t::UmulByInvert (const cairo_uint128_t a, const cairo_uint128_t b)
                             _cairo_uint64x64_128_mul (a.lo, b.hi));
   mid.lo = mid.hi;
   mid.hi = 0;
-  result = _cairo_uint128_add (hi,mid);
+  result = _cairo_uint128_add (hi, mid);
   return result;
 }
 
@@ -229,11 +229,10 @@ int64x64_t::Invert (const uint64_t v)
   tmp.MulByInvert (result);
   if (tmp.GetHigh () != 1)
     {
-      cairo_uint128_t one = { 1, 0};
+      cairo_uint128_t one = { 1, 0 };
       result._v = _cairo_uint128_add (result._v, one);
     }
   return result;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

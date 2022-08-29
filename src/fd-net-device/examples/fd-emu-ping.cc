@@ -83,12 +83,12 @@
 
 #include "ns3/abort.h"
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/network-module.h"
 #include "ns3/fd-net-device-module.h"
 #include "ns3/internet-apps-module.h"
-#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/network-module.h"
 
 using namespace ns3;
 
@@ -101,7 +101,7 @@ PingRtt (std::string context, Time rtt)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   NS_LOG_INFO ("Ping Emulation Example");
 
@@ -113,7 +113,7 @@ main (int argc, char *argv[])
   std::string emuMode ("raw");
 #elif HAVE_NETMAP_USER_H
   std::string emuMode ("netmap");
-#else        // HAVE_DPDK_USER_H is true (otherwise this example is not compiled)
+#else  // HAVE_DPDK_USER_H is true (otherwise this example is not compiled)
   std::string emuMode ("dpdk");
 #endif
 
@@ -122,7 +122,10 @@ main (int argc, char *argv[])
   // command-line arguments
   //
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("deviceName", "Device name (in raw, netmap mode) or Device address (in dpdk mode, eg: 0000:00:1f.6). Use `lspci` to find device address.", deviceName);
+  cmd.AddValue ("deviceName",
+                "Device name (in raw, netmap mode) or Device address (in dpdk mode, eg: "
+                "0000:00:1f.6). Use `lspci` to find device address.",
+                deviceName);
   cmd.AddValue ("remote", "Remote IP address (dotted decimal only please)", remote);
   cmd.AddValue ("localIp", "Local IP address (dotted decimal only please)", localAddress);
   cmd.AddValue ("gateway", "Gateway address (dotted decimal only please)", localGateway);
@@ -131,7 +134,8 @@ main (int argc, char *argv[])
 
   Ipv4Address remoteIp (remote.c_str ());
   Ipv4Address localIp (localAddress.c_str ());
-  NS_ABORT_MSG_IF (localIp == "1.2.3.4", "You must change the local IP address before running this example");
+  NS_ABORT_MSG_IF (localIp == "1.2.3.4",
+                   "You must change the local IP address before running this example");
 
   Ipv4Mask localMask ("255.255.255.0");
 
@@ -219,9 +223,9 @@ main (int argc, char *argv[])
   Ptr<NetDevice> device = devices.Get (0);
   device->SetAttribute ("Address", Mac48AddressValue (Mac48Address::Allocate ()));
 
-  //Ptr<Queue> queue = CreateObject<DropTailQueue> ();
-  //device->SetQueue (queue);
-  //node->AddDevice (device);
+  // Ptr<Queue> queue = CreateObject<DropTailQueue> ();
+  // device->SetQueue (queue);
+  // node->AddDevice (device);
 
   //
   // Add a default internet stack to the node.  This gets us the ns-3 versions
@@ -253,7 +257,8 @@ main (int argc, char *argv[])
   // "1.2.3.4" string.
   //
   Ipv4Address gateway (localGateway.c_str ());
-  NS_ABORT_MSG_IF (gateway == "1.2.3.4", "You must change the gateway IP address before running this example");
+  NS_ABORT_MSG_IF (gateway == "1.2.3.4",
+                   "You must change the gateway IP address before running this example");
 
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
   Ptr<Ipv4StaticRouting> staticRouting = ipv4RoutingHelper.GetStaticRouting (ipv4);
@@ -268,7 +273,7 @@ main (int argc, char *argv[])
   NS_LOG_INFO ("Create V4Ping Appliation");
   Ptr<V4Ping> app = CreateObject<V4Ping> ();
   app->SetAttribute ("Remote", Ipv4AddressValue (remoteIp));
-  app->SetAttribute ("Verbose", BooleanValue (true) );
+  app->SetAttribute ("Verbose", BooleanValue (true));
   node->AddApplication (app);
   app->SetStartTime (Seconds (1.0));
   app->SetStopTime (Seconds (22.0));

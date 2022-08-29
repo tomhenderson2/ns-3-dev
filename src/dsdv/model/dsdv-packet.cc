@@ -29,30 +29,35 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 #include "dsdv-packet.h"
+
 #include "ns3/address-utils.h"
 #include "ns3/packet.h"
 
-namespace ns3 {
-namespace dsdv {
+namespace ns3
+{
+namespace dsdv
+{
 
 NS_OBJECT_ENSURE_REGISTERED (DsdvHeader);
 
 DsdvHeader::DsdvHeader (Ipv4Address dst, uint32_t hopCount, uint32_t dstSeqNo)
-  : m_dst (dst),
-    m_hopCount (hopCount),
-    m_dstSeqNo (dstSeqNo)
-{}
+    : m_dst (dst),
+      m_hopCount (hopCount),
+      m_dstSeqNo (dstSeqNo)
+{
+}
 
 DsdvHeader::~DsdvHeader ()
-{}
+{
+}
 
 TypeId
 DsdvHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::dsdv::DsdvHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Dsdv")
-    .AddConstructor<DsdvHeader> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Dsdv")
+                          .AddConstructor<DsdvHeader> ();
   return tid;
 }
 
@@ -74,7 +79,6 @@ DsdvHeader::Serialize (Buffer::Iterator i) const
   WriteTo (i, m_dst);
   i.WriteHtonU32 (m_hopCount);
   i.WriteHtonU32 (m_dstSeqNo);
-
 }
 
 uint32_t
@@ -92,11 +96,10 @@ DsdvHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-DsdvHeader::Print (std::ostream &os) const
+DsdvHeader::Print (std::ostream& os) const
 {
-  os << "DestinationIpv4: " << m_dst
-     << " Hopcount: " << m_hopCount
+  os << "DestinationIpv4: " << m_dst << " Hopcount: " << m_hopCount
      << " SequenceNumber: " << m_dstSeqNo;
 }
-}
-}
+}  // namespace dsdv
+}  // namespace ns3

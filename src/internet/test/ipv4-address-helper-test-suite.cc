@@ -16,10 +16,10 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/test.h"
 #include "ns3/ipv4-address-generator.h"
 #include "ns3/ipv4-address-helper.h"
 #include "ns3/simulator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -40,8 +40,9 @@ private:
 };
 
 NetworkAllocatorHelperTestCase::NetworkAllocatorHelperTestCase ()
-  : TestCase ("Make sure the network allocator part is working on some common network prefixes.")
-{}
+    : TestCase ("Make sure the network allocator part is working on some common network prefixes.")
+{
+}
 
 void
 NetworkAllocatorHelperTestCase::DoTeardown (void)
@@ -49,6 +50,7 @@ NetworkAllocatorHelperTestCase::DoTeardown (void)
   Ipv4AddressGenerator::Reset ();
   Simulator::Destroy ();
 }
+
 void
 NetworkAllocatorHelperTestCase::DoRun (void)
 {
@@ -92,8 +94,9 @@ private:
 };
 
 AddressAllocatorHelperTestCase::AddressAllocatorHelperTestCase ()
-  : TestCase ("Make sure the address allocator part is working")
-{}
+    : TestCase ("Make sure the address allocator part is working")
+{
+}
 
 void
 AddressAllocatorHelperTestCase::DoTeardown (void)
@@ -143,8 +146,9 @@ public:
 };
 
 ResetAllocatorHelperTestCase::ResetAllocatorHelperTestCase ()
-  : TestCase ("Make sure the reset to base behavior is working")
-{}
+    : TestCase ("Make sure the reset to base behavior is working")
+{
+}
 
 void
 ResetAllocatorHelperTestCase::DoRun (void)
@@ -214,11 +218,13 @@ private:
 };
 
 IpAddressHelperTestCasev4::IpAddressHelperTestCasev4 ()
-  : TestCase ("IpAddressHelper Ipv4 test case (similar to IPv6)")
-{}
+    : TestCase ("IpAddressHelper Ipv4 test case (similar to IPv6)")
+{
+}
 
 IpAddressHelperTestCasev4::~IpAddressHelperTestCasev4 ()
-{}
+{
+}
 
 void
 IpAddressHelperTestCasev4::DoRun (void)
@@ -240,9 +246,9 @@ IpAddressHelperTestCasev4::DoRun (void)
   ip1.NewNetwork ();  // 192.168.2
   ip1.NewNetwork ();  // 192.168.3
   ip1.NewNetwork ();  // 192.168.4
-  ipAddr1 = ip1.NewAddress (); // 4.1
-  ipAddr1 = ip1.NewAddress (); // 4.2
-  ipAddr1 = ip1.NewAddress (); // 4.3
+  ipAddr1 = ip1.NewAddress ();  // 4.1
+  ipAddr1 = ip1.NewAddress ();  // 4.2
+  ipAddr1 = ip1.NewAddress ();  // 4.3
   NS_TEST_ASSERT_MSG_EQ (ipAddr1, Ipv4Address ("192.168.4.3"), "Ipv4AddressHelper failure");
 
   // reset base to start at 192.168.0.100
@@ -252,7 +258,7 @@ IpAddressHelperTestCasev4::DoRun (void)
 
   // rollover
   ip1.SetBase ("192.168.0.0", "255.255.255.0", "0.0.0.254");
-  ipAddr1 = ip1.NewAddress (); // .254
+  ipAddr1 = ip1.NewAddress ();  // .254
   NS_TEST_ASSERT_MSG_EQ (ipAddr1, Ipv4Address ("192.168.0.254"), "Ipv4AddressHelper failure");
   // The below will overflow and assert, so it is commented out
   // ipAddr1 = ip1.NewAddress (); // .255
@@ -265,7 +271,6 @@ IpAddressHelperTestCasev4::DoRun (void)
   ip2.NewNetwork ();  // 192.168.4
   // Uncomment below, and 192.168.4.1 will crash since it was allocated above
   // ipAddr1 = ip2.NewAddress (); // 4.1
-
 }
 
 void
@@ -274,7 +279,6 @@ IpAddressHelperTestCasev4::DoTeardown (void)
   Ipv4AddressGenerator::Reset ();
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup internet-test
@@ -291,7 +295,7 @@ private:
 };
 
 Ipv4AddressHelperTestSuite::Ipv4AddressHelperTestSuite ()
-  : TestSuite ("ipv4-address-helper", UNIT)
+    : TestSuite ("ipv4-address-helper", UNIT)
 {
   AddTestCase (new NetworkAllocatorHelperTestCase (), TestCase::QUICK);
   AddTestCase (new AddressAllocatorHelperTestCase (), TestCase::QUICK);
@@ -299,6 +303,5 @@ Ipv4AddressHelperTestSuite::Ipv4AddressHelperTestSuite ()
   AddTestCase (new IpAddressHelperTestCasev4 (), TestCase::QUICK);
 }
 
-static Ipv4AddressHelperTestSuite g_ipv4AddressHelperTestSuite; //!< Static variable for test initialization
-
-
+static Ipv4AddressHelperTestSuite
+    g_ipv4AddressHelperTestSuite;  //!< Static variable for test initialization

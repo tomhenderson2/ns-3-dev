@@ -19,49 +19,52 @@
  *          Mohamed Amine Ismail <amine.ismail@sophia.inria.fr>
  */
 
-#include <stdint.h>
-#include "ns3/node.h"
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "service-flow.h"
-#include "service-flow-manager.h"
-#include "ns3/log.h"
 #include "bs-net-device.h"
-#include "ss-record.h"
-#include "ns3/pointer.h"
-#include "ns3/enum.h"
-#include "wimax-connection.h"
-#include "ss-manager.h"
-#include "connection-manager.h"
 #include "bs-uplink-scheduler.h"
-#include "ss-scheduler.h"
-#include "ns3/buffer.h"
+#include "connection-manager.h"
+#include "service-flow-manager.h"
 #include "service-flow-record.h"
+#include "service-flow.h"
+#include "ss-manager.h"
+#include "ss-record.h"
+#include "ss-scheduler.h"
+#include "wimax-connection.h"
 
-namespace ns3 {
+#include "ns3/buffer.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BsServiceFlowManager");
 
 BsServiceFlowManager::BsServiceFlowManager (Ptr<BaseStationNetDevice> device)
-  : m_device (device),
-    m_sfidIndex (100),
-    m_maxDsaRspRetries (100)                                     // default value
+    : m_device (device),
+      m_sfidIndex (100),
+      m_maxDsaRspRetries (100)  // default value
 {
   m_inuseScheduleDsaRspCid = Cid::InitialRanging ();
 }
 
 BsServiceFlowManager::~BsServiceFlowManager (void)
-{}
+{
+}
 
 /* static */
 TypeId
 BsServiceFlowManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::BsServiceFlowManager")
-    .SetParent<ServiceFlowManager> ()
-    .SetGroupName ("Wifi")
-    // No AddConstructor because this class has no default constructor.
-  ;
+  static TypeId tid
+      = TypeId ("ns3::BsServiceFlowManager").SetParent<ServiceFlowManager> ().SetGroupName ("Wifi")
+      // No AddConstructor because this class has no default constructor.
+      ;
   return tid;
 }
 
@@ -90,7 +93,7 @@ BsServiceFlowManager::GetDsaAckTimeoutEvent (void) const
 }
 
 void
-BsServiceFlowManager::AddServiceFlow (ServiceFlow *serviceFlow)
+BsServiceFlowManager::AddServiceFlow (ServiceFlow* serviceFlow)
 {
   ServiceFlowManager::AddServiceFlow (serviceFlow);
 }
@@ -114,7 +117,7 @@ BsServiceFlowManager::GetServiceFlows (ServiceFlow::SchedulingType schedulingTyp
 }
 
 DsaRsp
-BsServiceFlowManager::CreateDsaRsp (const ServiceFlow *serviceFlow, uint16_t transactionId)
+BsServiceFlowManager::CreateDsaRsp (const ServiceFlow* serviceFlow, uint16_t transactionId)
 {
   DsaRsp dsaRsp;
   dsaRsp.SetTransactionId (transactionId);
@@ -126,11 +129,11 @@ BsServiceFlowManager::CreateDsaRsp (const ServiceFlow *serviceFlow, uint16_t tra
 }
 
 void
-BsServiceFlowManager::ScheduleDsaRsp (ServiceFlow *serviceFlow, Cid cid)
+BsServiceFlowManager::ScheduleDsaRsp (ServiceFlow* serviceFlow, Cid cid)
 {
   Ptr<BaseStationNetDevice> bs = m_device->GetObject<BaseStationNetDevice> ();
 
-  SSRecord *ssRecord = bs->GetSSManager ()->GetSSRecord (cid);
+  SSRecord* ssRecord = bs->GetSSManager ()->GetSSRecord (cid);
   if (ssRecord == 0)
     {
       NS_LOG_INFO ("SS not registered with the BS CID:" << cid);
@@ -140,7 +143,6 @@ BsServiceFlowManager::ScheduleDsaRsp (ServiceFlow *serviceFlow, Cid cid)
   serviceFlow->SetIsEnabled (true);
   serviceFlow->SetType (ServiceFlow::SF_TYPE_ACTIVE);
   ssRecord->AddServiceFlow (serviceFlow);
-
 
   bs->GetUplinkScheduler ()->SetupServiceFlow (ssRecord, serviceFlow);
 
@@ -175,27 +177,25 @@ BsServiceFlowManager::ScheduleDsaRsp (ServiceFlow *serviceFlow, Cid cid)
 
   m_inuseScheduleDsaRspCid = cid;
 
-  m_dsaAckTimeoutEvent = Simulator::Schedule (bs->GetIntervalT8 (),
-                                              &BsServiceFlowManager::ScheduleDsaRsp,
-                                              this,
-                                              serviceFlow,
-                                              cid);
+  m_dsaAckTimeoutEvent = Simulator::Schedule (
+      bs->GetIntervalT8 (), &BsServiceFlowManager::ScheduleDsaRsp, this, serviceFlow, cid);
   m_device->Enqueue (p, MacHeaderType (), bs->GetConnection (ssRecord->GetPrimaryCid ()));
 }
 
 ServiceFlow*
-BsServiceFlowManager::ProcessDsaReq (const DsaReq &dsaReq, Cid cid)
+BsServiceFlowManager::ProcessDsaReq (const DsaReq& dsaReq, Cid cid)
 {
-  ServiceFlow * serviceFlow;
+  ServiceFlow* serviceFlow;
   Ptr<BaseStationNetDevice> bs = m_device->GetObject<BaseStationNetDevice> ();
-  SSRecord *ssRecord = bs->GetSSManager ()->GetSSRecord (cid);
+  SSRecord* ssRecord = bs->GetSSManager ()->GetSSRecord (cid);
 
   NS_LOG_INFO ("BsServiceFlowManager: Processing DSA-REQ...");
   if (ssRecord->GetSfTransactionId () != 0)
     {
       // had already received DSA-REQ. DSA-RSP was lost
-      NS_ASSERT_MSG (dsaReq.GetTransactionId () == ssRecord->GetSfTransactionId (),
-                     "Error while processing DSA request:the received transaction ID is not expected");
+      NS_ASSERT_MSG (
+          dsaReq.GetTransactionId () == ssRecord->GetSfTransactionId (),
+          "Error while processing DSA request:the received transaction ID is not expected");
       serviceFlow = GetServiceFlow (ssRecord->GetDsaRsp ().GetSfid ());
     }
   else
@@ -212,19 +212,21 @@ BsServiceFlowManager::ProcessDsaReq (const DsaReq &dsaReq, Cid cid)
       serviceFlow->SetConvergenceSublayerParam (sf.GetConvergenceSublayerParam ());
       AddServiceFlow (serviceFlow);
       ssRecord->SetSfTransactionId (dsaReq.GetTransactionId ());
-      NS_LOG_INFO ("BsServiceFlowManager: Creating a new Service flow: SFID = " << serviceFlow->GetSfid () << " CID = "
-                                                                                << serviceFlow->GetCid ());
+      NS_LOG_INFO ("BsServiceFlowManager: Creating a new Service flow: SFID = "
+                   << serviceFlow->GetSfid () << " CID = " << serviceFlow->GetCid ());
     }
   return serviceFlow;
 }
 
 void
-BsServiceFlowManager::AddMulticastServiceFlow (ServiceFlow  sf, enum WimaxPhy::ModulationType modulation)
+BsServiceFlowManager::AddMulticastServiceFlow (ServiceFlow sf,
+                                               enum WimaxPhy::ModulationType modulation)
 {
-  ServiceFlow * serviceFlow = new ServiceFlow ();
+  ServiceFlow* serviceFlow = new ServiceFlow ();
   serviceFlow->CopyParametersFrom (sf);
   Ptr<BaseStationNetDevice> bs = m_device->GetObject<BaseStationNetDevice> ();
-  Ptr<WimaxConnection> multicastConnection = bs->GetConnectionManager ()->CreateConnection (Cid::MULTICAST);
+  Ptr<WimaxConnection> multicastConnection
+      = bs->GetConnectionManager ()->CreateConnection (Cid::MULTICAST);
   serviceFlow->SetConnection (multicastConnection);
   AddServiceFlow (serviceFlow);
   serviceFlow->SetIsEnabled (true);
@@ -235,9 +237,9 @@ BsServiceFlowManager::AddMulticastServiceFlow (ServiceFlow  sf, enum WimaxPhy::M
 }
 
 void
-BsServiceFlowManager::AllocateServiceFlows (const DsaReq &dsaReq, Cid cid)
+BsServiceFlowManager::AllocateServiceFlows (const DsaReq& dsaReq, Cid cid)
 {
-  ServiceFlow *serviceFlow = ProcessDsaReq (dsaReq, cid);
+  ServiceFlow* serviceFlow = ProcessDsaReq (dsaReq, cid);
   if (serviceFlow)
     {
       ScheduleDsaRsp (serviceFlow, cid);
@@ -249,10 +251,10 @@ BsServiceFlowManager::AllocateServiceFlows (const DsaReq &dsaReq, Cid cid)
 }
 
 void
-BsServiceFlowManager::ProcessDsaAck (const DsaAck &dsaAck, Cid cid)
+BsServiceFlowManager::ProcessDsaAck (const DsaAck& dsaAck, Cid cid)
 {
   Ptr<BaseStationNetDevice> bs = m_device->GetObject<BaseStationNetDevice> ();
-  SSRecord *ssRecord = bs->GetSSManager ()->GetSSRecord (cid);
+  SSRecord* ssRecord = bs->GetSSManager ()->GetSSRecord (cid);
 
   if (dsaAck.GetTransactionId () != ssRecord->GetSfTransactionId ())
     {
@@ -268,4 +270,4 @@ BsServiceFlowManager::ProcessDsaAck (const DsaAck &dsaAck, Cid cid)
       ssRecord->SetAreServiceFlowsAllocated (true);
     }
 }
-} // namespace ns3
+}  // namespace ns3

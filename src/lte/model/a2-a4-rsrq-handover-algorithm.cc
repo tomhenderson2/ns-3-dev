@@ -26,64 +26,64 @@
  */
 
 #include "a2-a4-rsrq-handover-algorithm.h"
+
 #include <ns3/log.h>
 #include <ns3/uinteger.h>
+
 #include <algorithm>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("A2A4RsrqHandoverAlgorithm");
 
 NS_OBJECT_ENSURE_REGISTERED (A2A4RsrqHandoverAlgorithm);
 
-
 ///////////////////////////////////////////
 // Handover Management SAP forwarder
 ///////////////////////////////////////////
 
-
 A2A4RsrqHandoverAlgorithm::A2A4RsrqHandoverAlgorithm ()
-  : m_servingCellThreshold (30),
-    m_neighbourCellOffset (1),
-    m_handoverManagementSapUser (0)
+    : m_servingCellThreshold (30),
+      m_neighbourCellOffset (1),
+      m_handoverManagementSapUser (0)
 {
   NS_LOG_FUNCTION (this);
-  m_handoverManagementSapProvider = new MemberLteHandoverManagementSapProvider<A2A4RsrqHandoverAlgorithm> (this);
+  m_handoverManagementSapProvider
+      = new MemberLteHandoverManagementSapProvider<A2A4RsrqHandoverAlgorithm> (this);
 }
-
 
 A2A4RsrqHandoverAlgorithm::~A2A4RsrqHandoverAlgorithm ()
 {
   NS_LOG_FUNCTION (this);
 }
 
-
 TypeId
 A2A4RsrqHandoverAlgorithm::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::A2A4RsrqHandoverAlgorithm")
-    .SetParent<LteHandoverAlgorithm> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<A2A4RsrqHandoverAlgorithm> ()
-    .AddAttribute ("ServingCellThreshold",
-                   "If the RSRQ of the serving cell is worse than this "
-                   "threshold, neighbour cells are consider for handover. "
-                   "Expressed in quantized range of [0..34] as per Section "
-                   "9.1.7 of 3GPP TS 36.133.",
-                   UintegerValue (30),
-                   MakeUintegerAccessor (&A2A4RsrqHandoverAlgorithm::m_servingCellThreshold),
-                   MakeUintegerChecker<uint8_t> (0, 34))
-    .AddAttribute ("NeighbourCellOffset",
-                   "Minimum offset between the serving and the best neighbour "
-                   "cell to trigger the handover. Expressed in quantized "
-                   "range of [0..34] as per Section 9.1.7 of 3GPP TS 36.133.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&A2A4RsrqHandoverAlgorithm::m_neighbourCellOffset),
-                   MakeUintegerChecker<uint8_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::A2A4RsrqHandoverAlgorithm")
+            .SetParent<LteHandoverAlgorithm> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<A2A4RsrqHandoverAlgorithm> ()
+            .AddAttribute (
+                "ServingCellThreshold",
+                "If the RSRQ of the serving cell is worse than this "
+                "threshold, neighbour cells are consider for handover. "
+                "Expressed in quantized range of [0..34] as per Section "
+                "9.1.7 of 3GPP TS 36.133.",
+                UintegerValue (30),
+                MakeUintegerAccessor (&A2A4RsrqHandoverAlgorithm::m_servingCellThreshold),
+                MakeUintegerChecker<uint8_t> (0, 34))
+            .AddAttribute ("NeighbourCellOffset",
+                           "Minimum offset between the serving and the best neighbour "
+                           "cell to trigger the handover. Expressed in quantized "
+                           "range of [0..34] as per Section 9.1.7 of 3GPP TS 36.133.",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&A2A4RsrqHandoverAlgorithm::m_neighbourCellOffset),
+                           MakeUintegerChecker<uint8_t> ());
   return tid;
 }
-
 
 void
 A2A4RsrqHandoverAlgorithm::SetLteHandoverManagementSapUser (LteHandoverManagementSapUser* s)
@@ -92,7 +92,6 @@ A2A4RsrqHandoverAlgorithm::SetLteHandoverManagementSapUser (LteHandoverManagemen
   m_handoverManagementSapUser = s;
 }
 
-
 LteHandoverManagementSapProvider*
 A2A4RsrqHandoverAlgorithm::GetLteHandoverManagementSapProvider ()
 {
@@ -100,14 +99,13 @@ A2A4RsrqHandoverAlgorithm::GetLteHandoverManagementSapProvider ()
   return m_handoverManagementSapProvider;
 }
 
-
 void
 A2A4RsrqHandoverAlgorithm::DoInitialize ()
 {
   NS_LOG_FUNCTION (this);
 
   NS_LOG_LOGIC (this << " requesting Event A2 measurements"
-                     << " (threshold=" << (uint16_t) m_servingCellThreshold << ")");
+                     << " (threshold=" << (uint16_t)m_servingCellThreshold << ")");
   LteRrcSap::ReportConfigEutra reportConfigA2;
   reportConfigA2.eventId = LteRrcSap::ReportConfigEutra::EVENT_A2;
   reportConfigA2.threshold1.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
@@ -121,14 +119,13 @@ A2A4RsrqHandoverAlgorithm::DoInitialize ()
   LteRrcSap::ReportConfigEutra reportConfigA4;
   reportConfigA4.eventId = LteRrcSap::ReportConfigEutra::EVENT_A4;
   reportConfigA4.threshold1.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
-  reportConfigA4.threshold1.range = 0; // intentionally very low threshold
+  reportConfigA4.threshold1.range = 0;  // intentionally very low threshold
   reportConfigA4.triggerQuantity = LteRrcSap::ReportConfigEutra::RSRQ;
   reportConfigA4.reportInterval = LteRrcSap::ReportConfigEutra::MS480;
   m_a4MeasIds = m_handoverManagementSapUser->AddUeMeasReportConfigForHandover (reportConfigA4);
 
   LteHandoverAlgorithm::DoInitialize ();
 }
-
 
 void
 A2A4RsrqHandoverAlgorithm::DoDispose ()
@@ -137,25 +134,25 @@ A2A4RsrqHandoverAlgorithm::DoDispose ()
   delete m_handoverManagementSapProvider;
 }
 
-
 void
-A2A4RsrqHandoverAlgorithm::DoReportUeMeas (uint16_t rnti,
-                                           LteRrcSap::MeasResults measResults)
+A2A4RsrqHandoverAlgorithm::DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults)
 {
-  NS_LOG_FUNCTION (this << rnti << (uint16_t) measResults.measId);
+  NS_LOG_FUNCTION (this << rnti << (uint16_t)measResults.measId);
 
-  if (std::find (begin (m_a2MeasIds), end (m_a2MeasIds), measResults.measId) != std::end (m_a2MeasIds))
+  if (std::find (begin (m_a2MeasIds), end (m_a2MeasIds), measResults.measId)
+      != std::end (m_a2MeasIds))
     {
       NS_ASSERT_MSG (measResults.measResultPCell.rsrqResult <= m_servingCellThreshold,
                      "Invalid UE measurement report");
       EvaluateHandover (rnti, measResults.measResultPCell.rsrqResult);
     }
-  else if (std::find (begin (m_a4MeasIds), end (m_a4MeasIds), measResults.measId) != std::end (m_a4MeasIds))
+  else if (std::find (begin (m_a4MeasIds), end (m_a4MeasIds), measResults.measId)
+           != std::end (m_a4MeasIds))
     {
-      if (measResults.haveMeasResultNeighCells
-          && !measResults.measResultListEutra.empty ())
+      if (measResults.haveMeasResultNeighCells && !measResults.measResultListEutra.empty ())
         {
-          for (std::list <LteRrcSap::MeasResultEutra>::iterator it = measResults.measResultListEutra.begin ();
+          for (std::list<LteRrcSap::MeasResultEutra>::iterator it
+               = measResults.measResultListEutra.begin ();
                it != measResults.measResultListEutra.end ();
                ++it)
             {
@@ -166,29 +163,29 @@ A2A4RsrqHandoverAlgorithm::DoReportUeMeas (uint16_t rnti,
         }
       else
         {
-          NS_LOG_WARN (this << " Event A4 received without measurement results from neighbouring cells");
+          NS_LOG_WARN (
+              this << " Event A4 received without measurement results from neighbouring cells");
         }
     }
   else
     {
-      NS_LOG_WARN ("Ignoring measId " << (uint16_t) measResults.measId);
+      NS_LOG_WARN ("Ignoring measId " << (uint16_t)measResults.measId);
     }
 
-} // end of DoReportUeMeas
-
+}  // end of DoReportUeMeas
 
 void
-A2A4RsrqHandoverAlgorithm::EvaluateHandover (uint16_t rnti,
-                                             uint8_t servingCellRsrq)
+A2A4RsrqHandoverAlgorithm::EvaluateHandover (uint16_t rnti, uint8_t servingCellRsrq)
 {
-  NS_LOG_FUNCTION (this << rnti << (uint16_t) servingCellRsrq);
+  NS_LOG_FUNCTION (this << rnti << (uint16_t)servingCellRsrq);
 
   MeasurementTable_t::iterator it1;
   it1 = m_neighbourCellMeasures.find (rnti);
 
   if (it1 == m_neighbourCellMeasures.end ())
     {
-      NS_LOG_WARN ("Skipping handover evaluation for RNTI " << rnti << " because neighbour cells information is not found");
+      NS_LOG_WARN ("Skipping handover evaluation for RNTI "
+                   << rnti << " because neighbour cells information is not found");
     }
   else
     {
@@ -199,8 +196,7 @@ A2A4RsrqHandoverAlgorithm::EvaluateHandover (uint16_t rnti,
       MeasurementRow_t::iterator it2;
       for (it2 = it1->second.begin (); it2 != it1->second.end (); ++it2)
         {
-          if ((it2->second->m_rsrq > bestNeighbourRsrq)
-              && IsValidNeighbour (it2->first))
+          if ((it2->second->m_rsrq > bestNeighbourRsrq) && IsValidNeighbour (it2->first))
             {
               bestNeighbourCellId = it2->first;
               bestNeighbourRsrq = it2->second->m_rsrq;
@@ -215,19 +211,17 @@ A2A4RsrqHandoverAlgorithm::EvaluateHandover (uint16_t rnti,
           if ((bestNeighbourRsrq - servingCellRsrq) >= m_neighbourCellOffset)
             {
               NS_LOG_LOGIC ("Trigger Handover to cellId " << bestNeighbourCellId);
-              NS_LOG_LOGIC ("target cell RSRQ " << (uint16_t) bestNeighbourRsrq);
-              NS_LOG_LOGIC ("serving cell RSRQ " << (uint16_t) servingCellRsrq);
+              NS_LOG_LOGIC ("target cell RSRQ " << (uint16_t)bestNeighbourRsrq);
+              NS_LOG_LOGIC ("serving cell RSRQ " << (uint16_t)servingCellRsrq);
 
               // Inform eNodeB RRC about handover
-              m_handoverManagementSapUser->TriggerHandover (rnti,
-                                                            bestNeighbourCellId);
+              m_handoverManagementSapUser->TriggerHandover (rnti, bestNeighbourCellId);
             }
         }
 
-    } // end of else of if (it1 == m_neighbourCellMeasures.end ())
+    }  // end of else of if (it1 == m_neighbourCellMeasures.end ())
 
-} // end of EvaluateMeasurementReport
-
+}  // end of EvaluateMeasurementReport
 
 bool
 A2A4RsrqHandoverAlgorithm::IsValidNeighbour (uint16_t cellId)
@@ -243,13 +237,12 @@ A2A4RsrqHandoverAlgorithm::IsValidNeighbour (uint16_t cellId)
   return true;
 }
 
-
 void
 A2A4RsrqHandoverAlgorithm::UpdateNeighbourMeasurements (uint16_t rnti,
                                                         uint16_t cellId,
                                                         uint8_t rsrq)
 {
-  NS_LOG_FUNCTION (this << rnti << cellId << (uint16_t) rsrq);
+  NS_LOG_FUNCTION (this << rnti << cellId << (uint16_t)rsrq);
   MeasurementTable_t::iterator it1;
   it1 = m_neighbourCellMeasures.find (rnti);
 
@@ -265,7 +258,7 @@ A2A4RsrqHandoverAlgorithm::UpdateNeighbourMeasurements (uint16_t rnti,
 
   NS_ASSERT (it1 != m_neighbourCellMeasures.end ());
   Ptr<UeMeasure> neighbourCellMeasures;
-  std::map<uint16_t, Ptr<UeMeasure> >::iterator it2;
+  std::map<uint16_t, Ptr<UeMeasure>>::iterator it2;
   it2 = it1->second.find (cellId);
 
   if (it2 != it1->second.end ())
@@ -285,7 +278,6 @@ A2A4RsrqHandoverAlgorithm::UpdateNeighbourMeasurements (uint16_t rnti,
       it1->second[cellId] = neighbourCellMeasures;
     }
 
-} // end of UpdateNeighbourMeasurements
+}  // end of UpdateNeighbourMeasurements
 
-
-} // end of namespace ns3
+}  // end of namespace ns3

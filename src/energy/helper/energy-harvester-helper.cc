@@ -20,16 +20,19 @@
  */
 
 #include "energy-harvester-helper.h"
+
 #include "ns3/config.h"
 #include "ns3/names.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /*
  * EnergyHarvesterHelper
  */
 EnergyHarvesterHelper::~EnergyHarvesterHelper ()
-{}
+{
+}
 
 EnergyHarvesterContainer
 EnergyHarvesterHelper::Install (Ptr<EnergySource> source) const
@@ -41,7 +44,8 @@ EnergyHarvesterContainer
 EnergyHarvesterHelper::Install (EnergySourceContainer sourceContainer) const
 {
   EnergyHarvesterContainer container;
-  for (EnergySourceContainer::Iterator i = sourceContainer.Begin (); i != sourceContainer.End (); ++i)
+  for (EnergySourceContainer::Iterator i = sourceContainer.Begin (); i != sourceContainer.End ();
+       ++i)
     {
       Ptr<EnergyHarvester> harvester = DoInstall (*i);
       container.Add (harvester);
@@ -50,8 +54,8 @@ EnergyHarvesterHelper::Install (EnergySourceContainer sourceContainer) const
        * Check if EnergyHarvesterContainer is already aggregated to target node. If
        * not, create a new EnergyHarvesterContainer and aggregate it to the node.
        */
-      Ptr<EnergyHarvesterContainer> EnergyHarvesterContainerOnNode =
-        node->GetObject<EnergyHarvesterContainer> ();
+      Ptr<EnergyHarvesterContainer> EnergyHarvesterContainerOnNode
+          = node->GetObject<EnergyHarvesterContainer> ();
       if (!EnergyHarvesterContainerOnNode)
         {
           ObjectFactory fac;
@@ -62,7 +66,7 @@ EnergyHarvesterHelper::Install (EnergySourceContainer sourceContainer) const
         }
       else
         {
-          EnergyHarvesterContainerOnNode->Add (harvester); // append new EnergyHarvester
+          EnergyHarvesterContainerOnNode->Add (harvester);  // append new EnergyHarvester
         }
     }
   return container;
@@ -71,8 +75,8 @@ EnergyHarvesterHelper::Install (EnergySourceContainer sourceContainer) const
 EnergyHarvesterContainer
 EnergyHarvesterHelper::Install (std::string sourceName) const
 {
-  Ptr<EnergySource> source  = Names::Find<EnergySource> (sourceName);
+  Ptr<EnergySource> source = Names::Find<EnergySource> (sourceName);
   return Install (source);
 }
 
-} // namespace ns3
+}  // namespace ns3

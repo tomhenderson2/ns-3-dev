@@ -21,14 +21,16 @@
 #ifndef HELLO_REGRESSION_TEST_H
 #define HELLO_REGRESSION_TEST_H
 
-#include "ns3/test.h"
-#include "ns3/nstime.h"
-#include "ns3/socket.h"
 #include "ns3/ipv4-raw-socket-impl.h"
 #include "ns3/node-container.h"
+#include "ns3/nstime.h"
+#include "ns3/socket.h"
+#include "ns3/test.h"
 
-namespace ns3 {
-namespace olsr {
+namespace ns3
+{
+namespace olsr
+{
 /**
  * \ingroup olsr-test
  * \ingroup tests
@@ -82,7 +84,7 @@ private:
   Ptr<Ipv4RawSocketImpl> m_rxSocketB;
 };
 
-}
-}
+}  // namespace olsr
+}  // namespace ns3
 
 #endif /* HELLO_REGRESSION_TEST_H */

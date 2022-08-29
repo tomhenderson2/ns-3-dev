@@ -19,16 +19,18 @@
 #ifndef TRAFFICCONTROLLAYER_H
 #define TRAFFICCONTROLLAYER_H
 
-#include "ns3/object.h"
 #include "ns3/address.h"
 #include "ns3/net-device.h"
-#include "ns3/traced-callback.h"
 #include "ns3/node.h"
+#include "ns3/object.h"
 #include "ns3/queue-item.h"
+#include "ns3/traced-callback.h"
+
 #include <map>
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 class QueueDisc;
@@ -72,9 +74,8 @@ class NetDeviceQueueInterface;
 
   tc->RegisterProtocolHandler (MakeCallback (&Ipv4L3Protocol::Receive, this),
                                Ipv4L3Protocol::PROT_NUMBER, device);
-  tc->RegisterProtocolHandler (MakeCallback (&ArpL3Protocol::Receive, PeekPointer (GetObject<ArpL3Protocol> ())),
-                               ArpL3Protocol::PROT_NUMBER, device);
-  \endverbatim
+  tc->RegisterProtocolHandler (MakeCallback (&ArpL3Protocol::Receive, PeekPointer
+ (GetObject<ArpL3Protocol> ())), ArpL3Protocol::PROT_NUMBER, device); \endverbatim
  * On the node, for IPv4 and ARP packet, is registered the
  * TrafficControlLayer::Receive callback. At the same time, on the TrafficControlLayer
  * object, is registered the callbacks associated to the upper layers (IPv4 or ARP).
@@ -110,8 +111,8 @@ public:
   virtual ~TrafficControlLayer ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  TrafficControlLayer (TrafficControlLayer const &) = delete;
-  TrafficControlLayer & operator = (TrafficControlLayer const &) = delete;
+  TrafficControlLayer (const TrafficControlLayer&) = delete;
+  TrafficControlLayer& operator= (const TrafficControlLayer&) = delete;
 
   /**
    * \brief Register an IN handler
@@ -135,7 +136,7 @@ public:
                                 Ptr<NetDevice> device);
 
   /// Typedef for queue disc vector
-  typedef std::vector<Ptr<QueueDisc> > QueueDiscVector;
+  typedef std::vector<Ptr<QueueDisc>> QueueDiscVector;
 
   /**
    * \brief Collect information needed to determine how to handle packets
@@ -189,9 +190,12 @@ public:
    * \param to address of the destination
    * \param packetType type of the packet
    */
-  virtual void Receive (Ptr<NetDevice> device, Ptr<const Packet> p,
-                        uint16_t protocol, const Address &from,
-                        const Address &to, NetDevice::PacketType packetType);
+  virtual void Receive (Ptr<NetDevice> device,
+                        Ptr<const Packet> p,
+                        uint16_t protocol,
+                        const Address& from,
+                        const Address& to,
+                        NetDevice::PacketType packetType);
   /**
    * \brief Called from upper layer to queue a packet for the transmission.
    *
@@ -201,7 +205,6 @@ public:
   virtual void Send (Ptr<NetDevice> device, Ptr<QueueDiscItem> item);
 
 protected:
-
   virtual void DoDispose (void);
   virtual void DoInitialize (void);
   virtual void NotifyNewAggregate (void);
@@ -213,10 +216,10 @@ private:
    */
   struct ProtocolHandlerEntry
   {
-    Node::ProtocolHandler handler; //!< the protocol handler
-    Ptr<NetDevice> device;         //!< the NetDevice
-    uint16_t protocol;             //!< the protocol number
-    bool promiscuous;              //!< true if it is a promiscuous handler
+    Node::ProtocolHandler handler;  //!< the protocol handler
+    Ptr<NetDevice> device;  //!< the NetDevice
+    uint16_t protocol;  //!< the protocol number
+    bool promiscuous;  //!< true if it is a promiscuous handler
   };
 
   /**
@@ -224,9 +227,9 @@ private:
    */
   struct NetDeviceInfo
   {
-    Ptr<QueueDisc> m_rootQueueDisc;       //!< the root queue disc on the device
+    Ptr<QueueDisc> m_rootQueueDisc;  //!< the root queue disc on the device
     Ptr<NetDeviceQueueInterface> m_ndqi;  //!< the netdevice queue interface
-    QueueDiscVector m_queueDiscsToWake;   //!< the vector of queue discs to wake
+    QueueDiscVector m_queueDiscsToWake;  //!< the vector of queue discs to wake
   };
 
   /// Typedef for protocol handlers container
@@ -255,9 +258,9 @@ private:
    * no queue disc is installed on the device, the device supports flow control and
    * the device queue is stopped
    */
-  TracedCallback<Ptr<const Packet> > m_dropped;
+  TracedCallback<Ptr<const Packet>> m_dropped;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // TRAFFICCONTROLLAYER_H
+#endif  // TRAFFICCONTROLLAYER_H

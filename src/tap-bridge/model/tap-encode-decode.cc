@@ -16,13 +16,14 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <string>
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 #include <sstream>
 #include <stdint.h>
+#include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Convert a byte buffer to a string containing a hex representation
@@ -34,7 +35,7 @@ namespace ns3 {
  * \returns A string containing a hex representation of the data in buffer.
  */
 std::string
-TapBufferToString (uint8_t *buffer, uint32_t len)
+TapBufferToString (uint8_t* buffer, uint32_t len)
 {
   std::ostringstream oss;
   //
@@ -64,7 +65,7 @@ TapBufferToString (uint8_t *buffer, uint32_t len)
  * \returns True indicates a successful conversion.
  */
 bool
-TapStringToBuffer (std::string s, uint8_t *buffer, uint32_t *len)
+TapStringToBuffer (std::string s, uint8_t* buffer, uint32_t* len)
 {
   //
   // If the string was made by our inverse function, the string length must
@@ -108,4 +109,4 @@ TapStringToBuffer (std::string s, uint8_t *buffer, uint32_t *len)
   return true;
 }
 
-} // namespace ns3
+}  // namespace ns3

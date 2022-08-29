@@ -30,7 +30,8 @@
  * ns3::WallClockSynchronizer declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * @ingroup realtime
@@ -174,6 +175,6 @@ protected:
   bool m_condition;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* WALL_CLOCK_SYNCHRONIZER_H */

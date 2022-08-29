@@ -1,31 +1,32 @@
 /* -*-  Mode: C++; c-file-style: "gnu"; indent-tabs-mode:nil; -*- */
 /*
-*   Copyright (c) 2020 University of Padova, Dep. of Information Engineering, SIGNET lab.
-*
-*   This program is free software; you can redistribute it and/or modify
-*   it under the terms of the GNU General Public License version 2 as
-*   published by the Free Software Foundation;
-*
-*   This program is distributed in the hope that it will be useful,
-*   but WITHOUT ANY WARRANTY; without even the implied warranty of
-*   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-*   GNU General Public License for more details.
-*
-*   You should have received a copy of the GNU General Public License
-*   along with this program; if not, write to the Free Software
-*   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-*/
+ *   Copyright (c) 2020 University of Padova, Dep. of Information Engineering, SIGNET lab.
+ *
+ *   This program is free software; you can redistribute it and/or modify
+ *   it under the terms of the GNU General Public License version 2 as
+ *   published by the Free Software Foundation;
+ *
+ *   This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU General Public License for more details.
+ *
+ *   You should have received a copy of the GNU General Public License
+ *   along with this program; if not, write to the Free Software
+ *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+ */
 
 #ifndef PHASED_ARRAY_MODEL_H
 #define PHASED_ARRAY_MODEL_H
 
-#include <ns3/object.h>
 #include <ns3/angles.h>
-#include <complex>
 #include <ns3/antenna-model.h>
+#include <ns3/object.h>
 
-namespace ns3 {
+#include <complex>
 
+namespace ns3
+{
 
 /**
  * \ingroup antenna
@@ -40,12 +41,10 @@ public:
    */
   PhasedArrayModel (void);
 
-
   /**
    * Destructor
    */
   virtual ~PhasedArrayModel (void);
-
 
   /**
    * \brief Get the type ID.
@@ -53,8 +52,7 @@ public:
    */
   static TypeId GetTypeId (void);
 
-
-  typedef std::vector<std::complex<double> > ComplexVector; //!< type definition for complex vectors
+  typedef std::vector<std::complex<double>> ComplexVector;  //!< type definition for complex vectors
 
   /**
    * Returns the horizontal and vertical components of the antenna element field
@@ -66,7 +64,6 @@ public:
    */
   virtual std::pair<double, double> GetElementFieldPattern (Angles a) const = 0;
 
-
   /**
    * Returns the location of the antenna element with the specified
    * index, normalized with respect to the wavelength.
@@ -75,27 +72,23 @@ public:
    */
   virtual Vector GetElementLocation (uint64_t index) const = 0;
 
-
   /**
    * Returns the number of antenna elements
    * \return the number of antenna elements
    */
   virtual uint64_t GetNumberOfElements (void) const = 0;
 
-
   /**
    * Sets the beamforming vector to be used
    * \param beamformingVector the beamforming vector
    */
-  void SetBeamformingVector (const ComplexVector &beamformingVector);
-
+  void SetBeamformingVector (const ComplexVector& beamformingVector);
 
   /**
    * Returns the beamforming vector that is currently being used
    * \return the current beamforming vector
    */
   ComplexVector GetBeamformingVector (void) const;
-
 
   /**
    * Returns the beamforming vector that points towards the specified position
@@ -104,7 +97,6 @@ public:
    */
   ComplexVector GetBeamformingVector (Angles a) const;
 
-
   /**
    * Returns the steering vector that points toward the specified position
    * \param a the steering angle
@@ -112,13 +104,11 @@ public:
    */
   ComplexVector GetSteeringVector (Angles a) const;
 
-
   /**
    * Sets the antenna model to be used
    * \param antennaElement the antenna model
    */
   void SetAntennaElement (Ptr<AntennaModel> antennaElement);
-
 
   /**
    * Returns a pointer to the AntennaModel instance used to model the elements of the array
@@ -138,13 +128,14 @@ protected:
    * \param vector the ComplexVector
    * \return the euclidean norm
    */
-  static double ComputeNorm (const ComplexVector &vector);
+  static double ComputeNorm (const ComplexVector& vector);
 
-  ComplexVector m_beamformingVector; //!< the beamforming vector in use
-  Ptr<AntennaModel> m_antennaElement; //!< the model of the antenna element in use
-  bool m_isBfVectorValid; //!< ensures the validity of the beamforming vector
-  static uint32_t m_idCounter; //!< the ID counter that is used to determine the unique antenna array ID
-  uint32_t m_id {0}; //!< the ID of this antenna array instance
+  ComplexVector m_beamformingVector;  //!< the beamforming vector in use
+  Ptr<AntennaModel> m_antennaElement;  //!< the model of the antenna element in use
+  bool m_isBfVectorValid;  //!< ensures the validity of the beamforming vector
+  static uint32_t
+      m_idCounter;  //!< the ID counter that is used to determine the unique antenna array ID
+  uint32_t m_id{ 0 };  //!< the ID of this antenna array instance
 };
 
 /**

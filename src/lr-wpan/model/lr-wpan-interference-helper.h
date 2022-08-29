@@ -21,11 +21,13 @@
 #ifndef LR_WPAN_INTERFERENCE_HELPER_H
 #define LR_WPAN_INTERFERENCE_HELPER_H
 
-#include <ns3/simple-ref-count.h>
 #include <ns3/ptr.h>
+#include <ns3/simple-ref-count.h>
+
 #include <set>
 
-namespace ns3 {
+namespace ns3
+{
 
 class SpectrumValue;
 class SpectrumModel;
@@ -91,12 +93,12 @@ private:
   /**
    * \brief Copy constructor - defined and not implemented.
    */
-  LrWpanInterferenceHelper (LrWpanInterferenceHelper const &);
+  LrWpanInterferenceHelper (const LrWpanInterferenceHelper&);
   /**
    * \brief Copy constructor - defined and not implemented.
    * \returns
    */
-  LrWpanInterferenceHelper& operator= (LrWpanInterferenceHelper const &);
+  LrWpanInterferenceHelper& operator= (const LrWpanInterferenceHelper&);
   /**
    * The helpers SpectrumModel.
    */
@@ -105,7 +107,7 @@ private:
   /**
    * The set of accumulated signals.
    */
-  std::set<Ptr<const SpectrumValue> > m_signals;
+  std::set<Ptr<const SpectrumValue>> m_signals;
 
   /**
    * The precomputed sum of all accumulated signals.
@@ -119,6 +121,6 @@ private:
   mutable bool m_dirty;
 };
 
-}
+}  // namespace ns3
 
 #endif /* LR_WPAN_INTERFERENCE_HELPER_H */

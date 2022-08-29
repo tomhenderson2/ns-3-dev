@@ -21,12 +21,13 @@
 #ifndef EPC_ENB_S1_SAP_H
 #define EPC_ENB_S1_SAP_H
 
-#include <list>
 #include <ns3/eps-bearer.h>
 #include <ns3/ipv4-address.h>
 
-namespace ns3 {
+#include <list>
 
+namespace ns3
+{
 
 /**
  * This class implements the Service Access Point (SAP) between the
@@ -59,17 +60,17 @@ public:
   /// BearerToBeSwitched structure
   struct BearerToBeSwitched
   {
-    uint8_t epsBearerId; ///< Bearer ID
-    uint32_t teid; ///< TEID
+    uint8_t epsBearerId;  ///< Bearer ID
+    uint32_t teid;  ///< TEID
   };
 
   /// PathSwitchRequestParameters structure
   struct PathSwitchRequestParameters
   {
-    uint16_t rnti; ///< RNTI
-    uint16_t cellId; ///< cell ID
-    uint32_t mmeUeS1Id; ///< mmeUeS1Id in practice, we use the IMSI
-    std::list<BearerToBeSwitched> bearersToBeSwitched; ///< list of bearers to be switched
+    uint16_t rnti;  ///< RNTI
+    uint16_t cellId;  ///< cell ID
+    uint32_t mmeUeS1Id;  ///< mmeUeS1Id in practice, we use the IMSI
+    std::list<BearerToBeSwitched> bearersToBeSwitched;  ///< list of bearers to be switched
   };
 
   /**
@@ -79,7 +80,6 @@ public:
    */
   virtual void PathSwitchRequest (PathSwitchRequestParameters params) = 0;
 
-
   /**
    * release UE context at the S1 Application of the source eNB after
    * reception of the UE CONTEXT RELEASE X2 message from the target eNB
@@ -88,10 +88,7 @@ public:
    * \param rnti
    */
   virtual void UeContextRelease (uint16_t rnti) = 0;
-
 };
-
-
 
 /**
  * This class implements the Service Access Point (SAP) between the
@@ -110,7 +107,7 @@ public:
    */
   struct InitialContextSetupRequestParameters
   {
-    uint16_t rnti;   /**< the RNTI identifying the UE */
+    uint16_t rnti; /**< the RNTI identifying the UE */
   };
 
   /**
@@ -125,11 +122,11 @@ public:
    */
   struct DataRadioBearerSetupRequestParameters
   {
-    uint16_t rnti;   /**< the RNTI identifying the UE for which the
-                          DataRadioBearer is to be created */
+    uint16_t rnti; /**< the RNTI identifying the UE for which the
+                        DataRadioBearer is to be created */
     EpsBearer bearer; /**< the characteristics of the bearer to be setup */
     uint8_t bearerId; /**< the EPS Bearer Identifier */
-    uint32_t    gtpTeid; /**< S1-bearer GTP tunnel endpoint identifier, see 36.423 9.2.1 */
+    uint32_t gtpTeid; /**< S1-bearer GTP tunnel endpoint identifier, see 36.423 9.2.1 */
     Ipv4Address transportLayerAddress; /**< IP Address of the SGW, see 36.423 9.2.1 */
   };
 
@@ -140,11 +137,10 @@ public:
    */
   virtual void DataRadioBearerSetupRequest (DataRadioBearerSetupRequestParameters params) = 0;
 
-
   /// PathSwitchRequestAcknowledgeParameters structure
   struct PathSwitchRequestAcknowledgeParameters
   {
-    uint16_t rnti; ///< RNTI
+    uint16_t rnti;  ///< RNTI
   };
 
   /**
@@ -153,11 +149,7 @@ public:
    *  \param params
    */
   virtual void PathSwitchRequestAcknowledge (PathSwitchRequestAcknowledgeParameters params) = 0;
-
 };
-
-
-
 
 /**
  * Template for the implementation of the EpcEnbS1SapProvider as a member
@@ -184,39 +176,46 @@ public:
 
 private:
   MemberEpcEnbS1SapProvider ();
-  C* m_owner; ///< owner class
+  C* m_owner;  ///< owner class
 };
 
 template <class C>
 MemberEpcEnbS1SapProvider<C>::MemberEpcEnbS1SapProvider (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
 MemberEpcEnbS1SapProvider<C>::MemberEpcEnbS1SapProvider ()
-{}
-
+{
+}
 
 template <class C>
-void MemberEpcEnbS1SapProvider<C>::InitialUeMessage (uint64_t imsi, uint16_t rnti)
+void
+MemberEpcEnbS1SapProvider<C>::InitialUeMessage (uint64_t imsi, uint16_t rnti)
 {
   m_owner->DoInitialUeMessage (imsi, rnti);
 }
 
 template <class C>
-void MemberEpcEnbS1SapProvider<C>::DoSendReleaseIndication (uint64_t imsi, uint16_t rnti, uint8_t bearerId)
+void
+MemberEpcEnbS1SapProvider<C>::DoSendReleaseIndication (uint64_t imsi,
+                                                       uint16_t rnti,
+                                                       uint8_t bearerId)
 {
   m_owner->DoReleaseIndication (imsi, rnti, bearerId);
 }
 
 template <class C>
-void MemberEpcEnbS1SapProvider<C>::PathSwitchRequest (PathSwitchRequestParameters params)
+void
+MemberEpcEnbS1SapProvider<C>::PathSwitchRequest (PathSwitchRequestParameters params)
 {
   m_owner->DoPathSwitchRequest (params);
 }
 
 template <class C>
-void MemberEpcEnbS1SapProvider<C>::UeContextRelease (uint16_t rnti)
+void
+MemberEpcEnbS1SapProvider<C>::UeContextRelease (uint16_t rnti)
 {
   m_owner->DoUeContextRelease (rnti);
 }
@@ -244,36 +243,42 @@ public:
 
 private:
   MemberEpcEnbS1SapUser ();
-  C* m_owner; ///< owner class
+  C* m_owner;  ///< owner class
 };
 
 template <class C>
 MemberEpcEnbS1SapUser<C>::MemberEpcEnbS1SapUser (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
 MemberEpcEnbS1SapUser<C>::MemberEpcEnbS1SapUser ()
-{}
+{
+}
 
 template <class C>
-void MemberEpcEnbS1SapUser<C>::InitialContextSetupRequest (InitialContextSetupRequestParameters params)
+void
+MemberEpcEnbS1SapUser<C>::InitialContextSetupRequest (InitialContextSetupRequestParameters params)
 {
   m_owner->DoInitialContextSetupRequest (params);
 }
 
 template <class C>
-void MemberEpcEnbS1SapUser<C>::DataRadioBearerSetupRequest (DataRadioBearerSetupRequestParameters params)
+void
+MemberEpcEnbS1SapUser<C>::DataRadioBearerSetupRequest (DataRadioBearerSetupRequestParameters params)
 {
   m_owner->DoDataRadioBearerSetupRequest (params);
 }
 
 template <class C>
-void MemberEpcEnbS1SapUser<C>::PathSwitchRequestAcknowledge (PathSwitchRequestAcknowledgeParameters params)
+void
+MemberEpcEnbS1SapUser<C>::PathSwitchRequestAcknowledge (
+    PathSwitchRequestAcknowledgeParameters params)
 {
   m_owner->DoPathSwitchRequestAcknowledge (params);
 }
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // EPC_ENB_S1_SAP_H
+#endif  // EPC_ENB_S1_SAP_H

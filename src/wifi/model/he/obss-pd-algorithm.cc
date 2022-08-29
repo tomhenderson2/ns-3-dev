@@ -18,15 +18,18 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/double.h"
 #include "obss-pd-algorithm.h"
+
+#include "he-phy.h"
+
+#include "ns3/double.h"
+#include "ns3/log.h"
 #include "ns3/wifi-net-device.h"
 #include "ns3/wifi-phy.h"
-#include "he-phy.h"
 #include "ns3/wifi-utils.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ObssPdAlgorithm");
 NS_OBJECT_ENSURE_REGISTERED (ObssPdAlgorithm);
@@ -34,39 +37,40 @@ NS_OBJECT_ENSURE_REGISTERED (ObssPdAlgorithm);
 TypeId
 ObssPdAlgorithm::GetTypeId (void)
 {
-  static ns3::TypeId tid = ns3::TypeId ("ns3::ObssPdAlgorithm")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddAttribute ("ObssPdLevel",
-                   "The current OBSS PD level (dBm).",
-                   DoubleValue (-82.0),
-                   MakeDoubleAccessor (&ObssPdAlgorithm::SetObssPdLevel,
-                                       &ObssPdAlgorithm::GetObssPdLevel),
-                   MakeDoubleChecker<double> (-101, -62))
-    .AddAttribute ("ObssPdLevelMin",
-                   "Minimum value (dBm) of OBSS PD level.",
-                   DoubleValue (-82.0),
-                   MakeDoubleAccessor (&ObssPdAlgorithm::m_obssPdLevelMin),
-                   MakeDoubleChecker<double> (-101, -62))
-    .AddAttribute ("ObssPdLevelMax",
-                   "Maximum value (dBm) of OBSS PD level.",
-                   DoubleValue (-62.0),
-                   MakeDoubleAccessor (&ObssPdAlgorithm::m_obssPdLevelMax),
-                   MakeDoubleChecker<double> (-101, -62))
-    .AddAttribute ("TxPowerRefSiso",
-                   "The SISO reference TX power level (dBm).",
-                   DoubleValue (21),
-                   MakeDoubleAccessor (&ObssPdAlgorithm::m_txPowerRefSiso),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxPowerRefMimo",
-                   "The MIMO reference TX power level (dBm).",
-                   DoubleValue (25),
-                   MakeDoubleAccessor (&ObssPdAlgorithm::m_txPowerRefMimo),
-                   MakeDoubleChecker<double> ())
-    .AddTraceSource ("Reset", "Trace CCA Reset event",
-                     MakeTraceSourceAccessor (&ObssPdAlgorithm::m_resetEvent),
-                     "ns3::ObssPdAlgorithm::ResetTracedCallback")
-  ;
+  static ns3::TypeId tid
+      = ns3::TypeId ("ns3::ObssPdAlgorithm")
+            .SetParent<Object> ()
+            .SetGroupName ("Wifi")
+            .AddAttribute ("ObssPdLevel",
+                           "The current OBSS PD level (dBm).",
+                           DoubleValue (-82.0),
+                           MakeDoubleAccessor (&ObssPdAlgorithm::SetObssPdLevel,
+                                               &ObssPdAlgorithm::GetObssPdLevel),
+                           MakeDoubleChecker<double> (-101, -62))
+            .AddAttribute ("ObssPdLevelMin",
+                           "Minimum value (dBm) of OBSS PD level.",
+                           DoubleValue (-82.0),
+                           MakeDoubleAccessor (&ObssPdAlgorithm::m_obssPdLevelMin),
+                           MakeDoubleChecker<double> (-101, -62))
+            .AddAttribute ("ObssPdLevelMax",
+                           "Maximum value (dBm) of OBSS PD level.",
+                           DoubleValue (-62.0),
+                           MakeDoubleAccessor (&ObssPdAlgorithm::m_obssPdLevelMax),
+                           MakeDoubleChecker<double> (-101, -62))
+            .AddAttribute ("TxPowerRefSiso",
+                           "The SISO reference TX power level (dBm).",
+                           DoubleValue (21),
+                           MakeDoubleAccessor (&ObssPdAlgorithm::m_txPowerRefSiso),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxPowerRefMimo",
+                           "The MIMO reference TX power level (dBm).",
+                           DoubleValue (25),
+                           MakeDoubleAccessor (&ObssPdAlgorithm::m_txPowerRefMimo),
+                           MakeDoubleChecker<double> ())
+            .AddTraceSource ("Reset",
+                             "Trace CCA Reset event",
+                             MakeTraceSourceAccessor (&ObssPdAlgorithm::m_resetEvent),
+                             "ns3::ObssPdAlgorithm::ResetTracedCallback");
   return tid;
 }
 
@@ -97,7 +101,8 @@ ObssPdAlgorithm::ResetPhy (HeSigAParameters params)
   Ptr<HeConfiguration> heConfiguration = m_device->GetHeConfiguration ();
   NS_ASSERT (heConfiguration);
   uint8_t bssColor = heConfiguration->GetBssColor ();
-  NS_LOG_DEBUG ("My BSS color " << (uint16_t) bssColor << " received frame " << (uint16_t) params.bssColor);
+  NS_LOG_DEBUG ("My BSS color " << (uint16_t)bssColor << " received frame "
+                                << (uint16_t)params.bssColor);
 
   Ptr<WifiPhy> phy = m_device->GetPhy ();
   if ((m_obssPdLevel > m_obssPdLevelMin) && (m_obssPdLevel <= m_obssPdLevelMax))
@@ -123,4 +128,4 @@ ObssPdAlgorithm::GetObssPdLevel (void) const
   return m_obssPdLevel;
 }
 
-} //namespace ns3
+}  // namespace ns3

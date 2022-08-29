@@ -25,7 +25,8 @@
  * ns3::IntToType template class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * Convert an integer into a type.
@@ -45,10 +46,10 @@ struct IntToType
   /** Enumeration holding the type-specific value. */
   enum v_e
   {
-    value = v  /**< The integer value distinguishing this type. */
+    value = v /**< The integer value distinguishing this type. */
   };
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* INT_TO_TYPE_H */

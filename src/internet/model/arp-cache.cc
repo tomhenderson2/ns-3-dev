@@ -17,21 +17,23 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
+#include "arp-cache.h"
+
+#include "arp-header.h"
+#include "ipv4-header.h"
+#include "ipv4-interface.h"
+
 #include "ns3/assert.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/node.h"
 #include "ns3/packet.h"
 #include "ns3/simulator.h"
-#include "ns3/uinteger.h"
-#include "ns3/log.h"
-#include "ns3/node.h"
 #include "ns3/trace-source-accessor.h"
-#include "ns3/names.h"
+#include "ns3/uinteger.h"
 
-#include "arp-cache.h"
-#include "arp-header.h"
-#include "ipv4-interface.h"
-#include "ipv4-header.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ArpCache");
 
@@ -41,52 +43,51 @@ TypeId
 ArpCache::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ArpCache")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("AliveTimeout",
-                   "When this timeout expires, "
-                   "the matching cache entry needs refreshing",
-                   TimeValue (Seconds (120)),
-                   MakeTimeAccessor (&ArpCache::m_aliveTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("DeadTimeout",
-                   "When this timeout expires, "
-                   "a new attempt to resolve the matching entry is made",
-                   TimeValue (Seconds (100)),
-                   MakeTimeAccessor (&ArpCache::m_deadTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("WaitReplyTimeout",
-                   "When this timeout expires, "
-                   "the cache entries will be scanned and "
-                   "entries in WaitReply state will resend ArpRequest "
-                   "unless MaxRetries has been exceeded, "
-                   "in which case the entry is marked dead",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&ArpCache::m_waitReplyTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxRetries",
-                   "Number of retransmissions of ArpRequest "
-                   "before marking dead",
-                   UintegerValue (3),
-                   MakeUintegerAccessor (&ArpCache::m_maxRetries),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("PendingQueueSize",
-                   "The size of the queue for packets pending an arp reply.",
-                   UintegerValue (3),
-                   MakeUintegerAccessor (&ArpCache::m_pendingQueueSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddTraceSource ("Drop",
-                     "Packet dropped due to ArpCache entry "
-                     "in WaitReply expiring.",
-                     MakeTraceSourceAccessor (&ArpCache::m_dropTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Internet")
+                          .AddAttribute ("AliveTimeout",
+                                         "When this timeout expires, "
+                                         "the matching cache entry needs refreshing",
+                                         TimeValue (Seconds (120)),
+                                         MakeTimeAccessor (&ArpCache::m_aliveTimeout),
+                                         MakeTimeChecker ())
+                          .AddAttribute ("DeadTimeout",
+                                         "When this timeout expires, "
+                                         "a new attempt to resolve the matching entry is made",
+                                         TimeValue (Seconds (100)),
+                                         MakeTimeAccessor (&ArpCache::m_deadTimeout),
+                                         MakeTimeChecker ())
+                          .AddAttribute ("WaitReplyTimeout",
+                                         "When this timeout expires, "
+                                         "the cache entries will be scanned and "
+                                         "entries in WaitReply state will resend ArpRequest "
+                                         "unless MaxRetries has been exceeded, "
+                                         "in which case the entry is marked dead",
+                                         TimeValue (Seconds (1)),
+                                         MakeTimeAccessor (&ArpCache::m_waitReplyTimeout),
+                                         MakeTimeChecker ())
+                          .AddAttribute ("MaxRetries",
+                                         "Number of retransmissions of ArpRequest "
+                                         "before marking dead",
+                                         UintegerValue (3),
+                                         MakeUintegerAccessor (&ArpCache::m_maxRetries),
+                                         MakeUintegerChecker<uint32_t> ())
+                          .AddAttribute ("PendingQueueSize",
+                                         "The size of the queue for packets pending an arp reply.",
+                                         UintegerValue (3),
+                                         MakeUintegerAccessor (&ArpCache::m_pendingQueueSize),
+                                         MakeUintegerChecker<uint32_t> ())
+                          .AddTraceSource ("Drop",
+                                           "Packet dropped due to ArpCache entry "
+                                           "in WaitReply expiring.",
+                                           MakeTraceSourceAccessor (&ArpCache::m_dropTrace),
+                                           "ns3::Packet::TracedCallback");
   return tid;
 }
 
 ArpCache::ArpCache ()
-  : m_device (0),
-    m_interface (0)
+    : m_device (0),
+      m_interface (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -138,12 +139,14 @@ ArpCache::SetAliveTimeout (Time aliveTimeout)
   NS_LOG_FUNCTION (this << aliveTimeout);
   m_aliveTimeout = aliveTimeout;
 }
+
 void
 ArpCache::SetDeadTimeout (Time deadTimeout)
 {
   NS_LOG_FUNCTION (this << deadTimeout);
   m_deadTimeout = deadTimeout;
 }
+
 void
 ArpCache::SetWaitReplyTimeout (Time waitReplyTimeout)
 {
@@ -157,12 +160,14 @@ ArpCache::GetAliveTimeout (void) const
   NS_LOG_FUNCTION (this);
   return m_aliveTimeout;
 }
+
 Time
 ArpCache::GetDeadTimeout (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_deadTimeout;
 }
+
 Time
 ArpCache::GetWaitReplyTimeout (void) const
 {
@@ -171,8 +176,8 @@ ArpCache::GetWaitReplyTimeout (void) const
 }
 
 void
-ArpCache::SetArpRequestCallback (Callback<void, Ptr<const ArpCache>,
-                                          Ipv4Address> arpRequestCallback)
+ArpCache::SetArpRequestCallback (
+    Callback<void, Ptr<const ArpCache>, Ipv4Address> arpRequestCallback)
 {
   NS_LOG_FUNCTION (this << &arpRequestCallback);
   m_arpRequestCallback = arpRequestCallback;
@@ -184,10 +189,10 @@ ArpCache::StartWaitReplyTimer (void)
   NS_LOG_FUNCTION (this);
   if (!m_waitReplyTimer.IsRunning ())
     {
-      NS_LOG_LOGIC ("Starting WaitReplyTimer at " << Simulator::Now () << " for " <<
-                    m_waitReplyTimeout);
-      m_waitReplyTimer = Simulator::Schedule (m_waitReplyTimeout,
-                                              &ArpCache::HandleWaitReplyTimeout, this);
+      NS_LOG_LOGIC ("Starting WaitReplyTimer at " << Simulator::Now () << " for "
+                                                  << m_waitReplyTimeout);
+      m_waitReplyTimer
+          = Simulator::Schedule (m_waitReplyTimeout, &ArpCache::HandleWaitReplyTimeout, this);
     }
 }
 
@@ -204,20 +209,20 @@ ArpCache::HandleWaitReplyTimeout (void)
         {
           if (entry->GetRetries () < m_maxRetries)
             {
-              NS_LOG_LOGIC ("node=" << m_device->GetNode ()->GetId () <<
-                            ", ArpWaitTimeout for " << entry->GetIpv4Address () <<
-                            " expired -- retransmitting arp request since retries = " <<
-                            entry->GetRetries ());
+              NS_LOG_LOGIC ("node=" << m_device->GetNode ()->GetId () << ", ArpWaitTimeout for "
+                                    << entry->GetIpv4Address ()
+                                    << " expired -- retransmitting arp request since retries = "
+                                    << entry->GetRetries ());
               m_arpRequestCallback (this, entry->GetIpv4Address ());
               restartWaitReplyTimer = true;
               entry->IncrementRetries ();
             }
           else
             {
-              NS_LOG_LOGIC ("node=" << m_device->GetNode ()->GetId () <<
-                            ", wait reply for " << entry->GetIpv4Address () <<
-                            " expired -- drop since max retries exceeded: " <<
-                            entry->GetRetries ());
+              NS_LOG_LOGIC ("node=" << m_device->GetNode ()->GetId () << ", wait reply for "
+                                    << entry->GetIpv4Address ()
+                                    << " expired -- drop since max retries exceeded: "
+                                    << entry->GetRetries ());
               entry->MarkDead ();
               entry->ClearRetries ();
               Ipv4PayloadHeaderPair pending = entry->DequeuePending ();
@@ -230,13 +235,12 @@ ArpCache::HandleWaitReplyTimeout (void)
                 }
             }
         }
-
     }
   if (restartWaitReplyTimer)
     {
       NS_LOG_LOGIC ("Restarting WaitReplyTimer at " << Simulator::Now ().GetSeconds ());
-      m_waitReplyTimer = Simulator::Schedule (m_waitReplyTimeout,
-                                              &ArpCache::HandleWaitReplyTimeout, this);
+      m_waitReplyTimer
+          = Simulator::Schedule (m_waitReplyTimeout, &ArpCache::HandleWaitReplyTimeout, this);
     }
 }
 
@@ -251,7 +255,8 @@ ArpCache::Flush (void)
   m_arpCache.erase (m_arpCache.begin (), m_arpCache.end ());
   if (m_waitReplyTimer.IsRunning ())
     {
-      NS_LOG_LOGIC ("Stopping WaitReplyTimer at " << Simulator::Now ().GetSeconds () << " due to ArpCache flush");
+      NS_LOG_LOGIC ("Stopping WaitReplyTimer at " << Simulator::Now ().GetSeconds ()
+                                                  << " due to ArpCache flush");
       m_waitReplyTimer.Cancel ();
     }
 }
@@ -296,15 +301,15 @@ ArpCache::PrintArpCache (Ptr<OutputStreamWrapper> stream)
     }
 }
 
-std::list<ArpCache::Entry *>
+std::list<ArpCache::Entry*>
 ArpCache::LookupInverse (Address to)
 {
   NS_LOG_FUNCTION (this << to);
 
-  std::list<ArpCache::Entry *> entryList;
+  std::list<ArpCache::Entry*> entryList;
   for (CacheI i = m_arpCache.begin (); i != m_arpCache.end (); i++)
     {
-      ArpCache::Entry *entry = (*i).second;
+      ArpCache::Entry* entry = (*i).second;
       if (entry->GetMacAddress () == to)
         {
           entryList.push_back (entry);
@@ -313,8 +318,7 @@ ArpCache::LookupInverse (Address to)
   return entryList;
 }
 
-
-ArpCache::Entry *
+ArpCache::Entry*
 ArpCache::Lookup (Ipv4Address to)
 {
   NS_LOG_FUNCTION (this << to);
@@ -326,20 +330,20 @@ ArpCache::Lookup (Ipv4Address to)
   return 0;
 }
 
-ArpCache::Entry *
+ArpCache::Entry*
 ArpCache::Add (Ipv4Address to)
 {
   NS_LOG_FUNCTION (this << to);
   NS_ASSERT (m_arpCache.find (to) == m_arpCache.end ());
 
-  ArpCache::Entry *entry = new ArpCache::Entry (this);
+  ArpCache::Entry* entry = new ArpCache::Entry (this);
   m_arpCache[to] = entry;
   entry->SetIpv4Address (to);
   return entry;
 }
 
 void
-ArpCache::Remove (ArpCache::Entry *entry)
+ArpCache::Remove (ArpCache::Entry* entry)
 {
   NS_LOG_FUNCTION (this << entry);
 
@@ -348,7 +352,7 @@ ArpCache::Remove (ArpCache::Entry *entry)
       if ((*i).second == entry)
         {
           m_arpCache.erase (i);
-          entry->ClearPendingPacket (); //clear the pending packets for entry's ipaddress
+          entry->ClearPendingPacket ();  // clear the pending packets for entry's ipaddress
           delete entry;
           return;
         }
@@ -356,14 +360,13 @@ ArpCache::Remove (ArpCache::Entry *entry)
   NS_LOG_WARN ("Entry not found in this ARP Cache");
 }
 
-ArpCache::Entry::Entry (ArpCache *arp)
-  : m_arp (arp),
-    m_state (ALIVE),
-    m_retries (0)
+ArpCache::Entry::Entry (ArpCache* arp)
+    : m_arp (arp),
+      m_state (ALIVE),
+      m_retries (0)
 {
   NS_LOG_FUNCTION (this << arp);
 }
-
 
 bool
 ArpCache::Entry::IsDead (void)
@@ -371,25 +374,27 @@ ArpCache::Entry::IsDead (void)
   NS_LOG_FUNCTION (this);
   return (m_state == DEAD);
 }
+
 bool
 ArpCache::Entry::IsAlive (void)
 {
   NS_LOG_FUNCTION (this);
   return (m_state == ALIVE);
 }
+
 bool
 ArpCache::Entry::IsWaitReply (void)
 {
   NS_LOG_FUNCTION (this);
   return (m_state == WAIT_REPLY);
 }
+
 bool
 ArpCache::Entry::IsPermanent (void)
 {
   NS_LOG_FUNCTION (this);
   return (m_state == PERMANENT);
 }
-
 
 void
 ArpCache::Entry::MarkDead (void)
@@ -400,6 +405,7 @@ ArpCache::Entry::MarkDead (void)
   ClearRetries ();
   UpdateSeen ();
 }
+
 void
 ArpCache::Entry::MarkAlive (Address macAddress)
 {
@@ -410,6 +416,7 @@ ArpCache::Entry::MarkAlive (Address macAddress)
   ClearRetries ();
   UpdateSeen ();
 }
+
 void
 ArpCache::Entry::MarkPermanent (void)
 {
@@ -420,6 +427,7 @@ ArpCache::Entry::MarkPermanent (void)
   ClearRetries ();
   UpdateSeen ();
 }
+
 bool
 ArpCache::Entry::UpdateWaitReply (Ipv4PayloadHeaderPair waiting)
 {
@@ -436,6 +444,7 @@ ArpCache::Entry::UpdateWaitReply (Ipv4PayloadHeaderPair waiting)
   m_pending.push_back (waiting);
   return true;
 }
+
 void
 ArpCache::Entry::MarkWaitReply (Ipv4PayloadHeaderPair waiting)
 {
@@ -456,44 +465,49 @@ ArpCache::Entry::GetMacAddress (void) const
   NS_LOG_FUNCTION (this);
   return m_macAddress;
 }
+
 void
 ArpCache::Entry::SetMacAddress (Address macAddress)
 {
   NS_LOG_FUNCTION (this);
   m_macAddress = macAddress;
 }
+
 Ipv4Address
 ArpCache::Entry::GetIpv4Address (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_ipv4Address;
 }
+
 void
 ArpCache::Entry::SetIpv4Address (Ipv4Address destination)
 {
   NS_LOG_FUNCTION (this << destination);
   m_ipv4Address = destination;
 }
+
 Time
 ArpCache::Entry::GetTimeout (void) const
 {
   NS_LOG_FUNCTION (this);
   switch (m_state)
     {
-      case ArpCache::Entry::WAIT_REPLY:
-        return m_arp->GetWaitReplyTimeout ();
-      case ArpCache::Entry::DEAD:
-        return m_arp->GetDeadTimeout ();
-      case ArpCache::Entry::ALIVE:
-        return m_arp->GetAliveTimeout ();
-      case ArpCache::Entry::PERMANENT:
-        return Time::Max ();
-      default:
-        NS_ASSERT (false);
-        return Seconds (0);
-        /* NOTREACHED */
+    case ArpCache::Entry::WAIT_REPLY:
+      return m_arp->GetWaitReplyTimeout ();
+    case ArpCache::Entry::DEAD:
+      return m_arp->GetDeadTimeout ();
+    case ArpCache::Entry::ALIVE:
+      return m_arp->GetAliveTimeout ();
+    case ArpCache::Entry::PERMANENT:
+      return Time::Max ();
+    default:
+      NS_ASSERT (false);
+      return Seconds (0);
+      /* NOTREACHED */
     }
 }
+
 bool
 ArpCache::Entry::IsExpired (void) const
 {
@@ -507,6 +521,7 @@ ArpCache::Entry::IsExpired (void) const
     }
   return false;
 }
+
 ArpCache::Ipv4PayloadHeaderPair
 ArpCache::Entry::DequeuePending (void)
 {
@@ -523,24 +538,28 @@ ArpCache::Entry::DequeuePending (void)
       return p;
     }
 }
+
 void
 ArpCache::Entry::ClearPendingPacket (void)
 {
   NS_LOG_FUNCTION (this);
   m_pending.clear ();
 }
+
 void
 ArpCache::Entry::UpdateSeen (void)
 {
   NS_LOG_FUNCTION (this);
   m_lastSeen = Simulator::Now ();
 }
+
 uint32_t
 ArpCache::Entry::GetRetries (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_retries;
 }
+
 void
 ArpCache::Entry::IncrementRetries (void)
 {
@@ -548,6 +567,7 @@ ArpCache::Entry::IncrementRetries (void)
   m_retries++;
   UpdateSeen ();
 }
+
 void
 ArpCache::Entry::ClearRetries (void)
 {
@@ -555,5 +575,4 @@ ArpCache::Entry::ClearRetries (void)
   m_retries = 0;
 }
 
-} // namespace ns3
-
+}  // namespace ns3

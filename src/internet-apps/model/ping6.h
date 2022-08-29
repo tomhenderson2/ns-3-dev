@@ -193,4 +193,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* PING6_H */
-

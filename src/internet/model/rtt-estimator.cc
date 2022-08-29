@@ -25,14 +25,16 @@
 // Base class allows variations of round trip time estimators to be
 // implemented
 
-#include <iostream>
-#include <cmath>
-
 #include "rtt-estimator.h"
+
 #include "ns3/double.h"
 #include "ns3/log.h"
 
-namespace ns3 {
+#include <cmath>
+#include <iostream>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RttEstimator");
 
@@ -45,14 +47,13 @@ TypeId
 RttEstimator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::RttEstimator")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("InitialEstimation",
-                   "Initial RTT estimate",
-                   TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&RttEstimator::m_initialEstimatedRtt),
-                   MakeTimeChecker ())
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Internet")
+                          .AddAttribute ("InitialEstimation",
+                                         "Initial RTT estimate",
+                                         TimeValue (Seconds (1.0)),
+                                         MakeTimeAccessor (&RttEstimator::m_initialEstimatedRtt),
+                                         MakeTimeChecker ());
   return tid;
 }
 
@@ -68,11 +69,10 @@ RttEstimator::GetVariation (void) const
   return m_estimatedVariation;
 }
 
-
 // Base class methods
 
 RttEstimator::RttEstimator ()
-  : m_nSamples (0)
+    : m_nSamples (0)
 {
   NS_LOG_FUNCTION (this);
 
@@ -85,11 +85,11 @@ RttEstimator::RttEstimator ()
 }
 
 RttEstimator::RttEstimator (const RttEstimator& c)
-  : Object (c),
-    m_initialEstimatedRtt (c.m_initialEstimatedRtt),
-    m_estimatedRtt (c.m_estimatedRtt),
-    m_estimatedVariation (c.m_estimatedVariation),
-    m_nSamples (c.m_nSamples)
+    : Object (c),
+      m_initialEstimatedRtt (c.m_initialEstimatedRtt),
+      m_estimatedRtt (c.m_estimatedRtt),
+      m_estimatedVariation (c.m_estimatedVariation),
+      m_nSamples (c.m_nSamples)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -105,7 +105,8 @@ RttEstimator::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 
-void RttEstimator::Reset ()
+void
+RttEstimator::Reset ()
 {
   NS_LOG_FUNCTION (this);
   // Reset to initial state
@@ -129,21 +130,21 @@ NS_OBJECT_ENSURE_REGISTERED (RttMeanDeviation);
 TypeId
 RttMeanDeviation::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RttMeanDeviation")
-    .SetParent<RttEstimator> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<RttMeanDeviation> ()
-    .AddAttribute ("Alpha",
-                   "Gain used in estimating the RTT, must be 0 <= alpha <= 1",
-                   DoubleValue (0.125),
-                   MakeDoubleAccessor (&RttMeanDeviation::m_alpha),
-                   MakeDoubleChecker<double> (0, 1))
-    .AddAttribute ("Beta",
-                   "Gain used in estimating the RTT variation, must be 0 <= beta <= 1",
-                   DoubleValue (0.25),
-                   MakeDoubleAccessor (&RttMeanDeviation::m_beta),
-                   MakeDoubleChecker<double> (0, 1))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RttMeanDeviation")
+            .SetParent<RttEstimator> ()
+            .SetGroupName ("Internet")
+            .AddConstructor<RttMeanDeviation> ()
+            .AddAttribute ("Alpha",
+                           "Gain used in estimating the RTT, must be 0 <= alpha <= 1",
+                           DoubleValue (0.125),
+                           MakeDoubleAccessor (&RttMeanDeviation::m_alpha),
+                           MakeDoubleChecker<double> (0, 1))
+            .AddAttribute ("Beta",
+                           "Gain used in estimating the RTT variation, must be 0 <= beta <= 1",
+                           DoubleValue (0.25),
+                           MakeDoubleAccessor (&RttMeanDeviation::m_beta),
+                           MakeDoubleChecker<double> (0, 1));
   return tid;
 }
 
@@ -153,7 +154,9 @@ RttMeanDeviation::RttMeanDeviation ()
 }
 
 RttMeanDeviation::RttMeanDeviation (const RttMeanDeviation& c)
-  : RttEstimator (c), m_alpha (c.m_alpha), m_beta (c.m_beta)
+    : RttEstimator (c),
+      m_alpha (c.m_alpha),
+      m_beta (c.m_beta)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -257,8 +260,8 @@ RttMeanDeviation::Measurement (Time m)
         }
     }
   else
-    { // First sample
-      m_estimatedRtt = m;               // Set estimate to current
+    {  // First sample
+      m_estimatedRtt = m;  // Set estimate to current
       m_estimatedVariation = m / 2;  // And variation to current / 2
       NS_LOG_DEBUG ("(first sample) m_estimatedVariation += " << m);
     }
@@ -279,4 +282,4 @@ RttMeanDeviation::Reset ()
   RttEstimator::Reset ();
 }
 
-} //namespace ns3
+}  // namespace ns3

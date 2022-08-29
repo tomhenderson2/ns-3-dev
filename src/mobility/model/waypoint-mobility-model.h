@@ -20,15 +20,18 @@
 #ifndef WAYPOINT_MOBILITY_MODEL_H
 #define WAYPOINT_MOBILITY_MODEL_H
 
-#include <stdint.h>
-#include <deque>
 #include "mobility-model.h"
-#include "ns3/vector.h"
 #include "waypoint.h"
+
+#include "ns3/vector.h"
+
+#include <deque>
+#include <stdint.h>
 
 class WaypointMobilityModelNotifyTest;
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup mobility
@@ -107,7 +110,7 @@ public:
    * current position with a velocity of zero.
    *
    */
-  void AddWaypoint (const Waypoint &waypoint);
+  void AddWaypoint (const Waypoint& waypoint);
 
   /**
    * Get the waypoint that this object is traveling towards.
@@ -131,7 +134,8 @@ public:
   void EndMobility (void);
 
 private:
-  friend class ::WaypointMobilityModelNotifyTest; // To allow Update() calls and access to m_current
+  friend class ::WaypointMobilityModelNotifyTest;  // To allow Update() calls and access to
+                                                   // m_current
 
   /**
    * Update the underlying state corresponding to the stored waypoints
@@ -152,7 +156,7 @@ private:
    * \brief Sets a new position for the node
    * \param position A vector to be added as the new position
    */
-  virtual void DoSetPosition (const Vector &position);
+  virtual void DoSetPosition (const Vector& position);
   /**
    * \brief Returns the current velocity of a node
    * \return The velocity vector of a node.
@@ -191,7 +195,6 @@ protected:
   mutable Vector m_velocity;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* WAYPOINT_MOBILITY_MODEL_H */
-

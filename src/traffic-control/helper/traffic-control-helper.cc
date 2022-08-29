@@ -18,22 +18,25 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/abort.h"
-#include "ns3/queue-limits.h"
-#include "ns3/net-device-queue-interface.h"
-#include "ns3/uinteger.h"
-#include "ns3/pointer.h"
-#include "ns3/traffic-control-layer.h"
 #include "traffic-control-helper.h"
 
-namespace ns3 {
+#include "ns3/abort.h"
+#include "ns3/log.h"
+#include "ns3/net-device-queue-interface.h"
+#include "ns3/pointer.h"
+#include "ns3/queue-limits.h"
+#include "ns3/traffic-control-layer.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TrafficControlHelper");
 
 QueueDiscFactory::QueueDiscFactory (ObjectFactory factory)
-  : m_queueDiscFactory (factory)
-{}
+    : m_queueDiscFactory (factory)
+{
+}
 
 void
 QueueDiscFactory::AddInternalQueue (ObjectFactory factory)
@@ -63,21 +66,23 @@ QueueDiscFactory::SetChildQueueDisc (uint16_t classId, uint16_t handle)
 }
 
 Ptr<QueueDisc>
-QueueDiscFactory::CreateQueueDisc (const std::vector<Ptr<QueueDisc> > & queueDiscs)
+QueueDiscFactory::CreateQueueDisc (const std::vector<Ptr<QueueDisc>>& queueDiscs)
 {
   // create the queue disc
   Ptr<QueueDisc> qd = m_queueDiscFactory.Create<QueueDisc> ();
 
   // create and add the internal queues
   for (std::vector<ObjectFactory>::iterator i = m_internalQueuesFactory.begin ();
-       i != m_internalQueuesFactory.end (); i++ )
+       i != m_internalQueuesFactory.end ();
+       i++)
     {
       qd->AddInternalQueue (i->Create<QueueDisc::InternalQueue> ());
     }
 
   // create and add the packet filters
   for (std::vector<ObjectFactory>::iterator i = m_packetFiltersFactory.begin ();
-       i != m_packetFiltersFactory.end (); i++ )
+       i != m_packetFiltersFactory.end ();
+       i++)
     {
       qd->AddPacketFilter (i->Create<PacketFilter> ());
     }
@@ -100,9 +105,9 @@ QueueDiscFactory::CreateQueueDisc (const std::vector<Ptr<QueueDisc> > & queueDis
   return qd;
 }
 
-
 TrafficControlHelper::TrafficControlHelper ()
-{}
+{
+}
 
 TrafficControlHelper
 TrafficControlHelper::Default (std::size_t nTxQueues)
@@ -127,7 +132,8 @@ TrafficControlHelper::Default (std::size_t nTxQueues)
 uint16_t
 TrafficControlHelper::DoSetRootQueueDisc (ObjectFactory factory)
 {
-  NS_ABORT_MSG_UNLESS (m_queueDiscFactory.empty (), "A root queue disc has been already added to this factory");
+  NS_ABORT_MSG_UNLESS (m_queueDiscFactory.empty (),
+                       "A root queue disc has been already added to this factory");
 
   m_queueDiscFactory.push_back (QueueDiscFactory (factory));
   return 0;
@@ -136,8 +142,8 @@ TrafficControlHelper::DoSetRootQueueDisc (ObjectFactory factory)
 void
 TrafficControlHelper::DoAddInternalQueues (uint16_t handle, uint16_t count, ObjectFactory factory)
 {
-  NS_ABORT_MSG_IF (handle >= m_queueDiscFactory.size (), "A queue disc with handle "
-                   << handle << " does not exist");
+  NS_ABORT_MSG_IF (handle >= m_queueDiscFactory.size (),
+                   "A queue disc with handle " << handle << " does not exist");
 
   for (int i = 0; i < count; i++)
     {
@@ -148,8 +154,8 @@ TrafficControlHelper::DoAddInternalQueues (uint16_t handle, uint16_t count, Obje
 void
 TrafficControlHelper::DoAddPacketFilter (uint16_t handle, ObjectFactory factory)
 {
-  NS_ABORT_MSG_IF (handle >= m_queueDiscFactory.size (), "A queue disc with handle "
-                   << handle << " does not exist");
+  NS_ABORT_MSG_IF (handle >= m_queueDiscFactory.size (),
+                   "A queue disc with handle " << handle << " does not exist");
 
   m_queueDiscFactory[handle].AddPacketFilter (factory);
 }
@@ -157,8 +163,8 @@ TrafficControlHelper::DoAddPacketFilter (uint16_t handle, ObjectFactory factory)
 TrafficControlHelper::ClassIdList
 TrafficControlHelper::DoAddQueueDiscClasses (uint16_t handle, uint16_t count, ObjectFactory factory)
 {
-  NS_ABORT_MSG_IF (handle >= m_queueDiscFactory.size (), "A queue disc with handle "
-                   << handle << " does not exist");
+  NS_ABORT_MSG_IF (handle >= m_queueDiscFactory.size (),
+                   "A queue disc with handle " << handle << " does not exist");
 
   ClassIdList list;
   uint16_t classId;
@@ -174,8 +180,8 @@ TrafficControlHelper::DoAddQueueDiscClasses (uint16_t handle, uint16_t count, Ob
 uint16_t
 TrafficControlHelper::DoAddChildQueueDisc (uint16_t handle, uint16_t classId, ObjectFactory factory)
 {
-  NS_ABORT_MSG_IF (handle >= m_queueDiscFactory.size (), "A queue disc with handle "
-                   << handle << " does not exist");
+  NS_ABORT_MSG_IF (handle >= m_queueDiscFactory.size (),
+                   "A queue disc with handle " << handle << " does not exist");
 
   uint16_t childHandle = static_cast<uint16_t> (m_queueDiscFactory.size ());
   m_queueDiscFactory.push_back (QueueDiscFactory (factory));
@@ -185,7 +191,8 @@ TrafficControlHelper::DoAddChildQueueDisc (uint16_t handle, uint16_t classId, Ob
 }
 
 TrafficControlHelper::HandleList
-TrafficControlHelper::DoAddChildQueueDiscs (uint16_t handle, const TrafficControlHelper::ClassIdList &classes,
+TrafficControlHelper::DoAddChildQueueDiscs (uint16_t handle,
+                                            const TrafficControlHelper::ClassIdList& classes,
                                             ObjectFactory factory)
 {
   HandleList list;
@@ -212,7 +219,7 @@ TrafficControlHelper::Install (Ptr<NetDevice> d)
   m_queueDiscs.resize (m_queueDiscFactory.size ());
 
   // Create queue discs (from leaves to root)
-  for (auto i = m_queueDiscFactory.size (); i-- > 0; )
+  for (auto i = m_queueDiscFactory.size (); i-- > 0;)
     {
       m_queueDiscs[i] = m_queueDiscFactory[i].CreateQueueDisc (m_queueDiscs);
     }
@@ -230,7 +237,8 @@ TrafficControlHelper::Install (Ptr<NetDevice> d)
   if (m_queueLimitsFactory.GetTypeId ().GetUid ())
     {
       Ptr<NetDeviceQueueInterface> ndqi = d->GetObject<NetDeviceQueueInterface> ();
-      NS_ABORT_MSG_IF (!ndqi, "A NetDeviceQueueInterface object has not been"
+      NS_ABORT_MSG_IF (!ndqi,
+                       "A NetDeviceQueueInterface object has not been"
                        "aggregated to the NetDevice");
       for (uint8_t i = 0; i < ndqi->GetNTxQueues (); i++)
         {
@@ -282,5 +290,4 @@ TrafficControlHelper::Uninstall (NetDeviceContainer c)
     }
 }
 
-
-} // namespace ns3
+}  // namespace ns3

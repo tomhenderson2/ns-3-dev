@@ -19,20 +19,22 @@
  *                      <amine.ismail@udcast.com>
  */
 
+#include "packet-loss-counter.h"
+
 #include "ns3/log.h"
 #include "ns3/simulator.h"
 #include "ns3/uinteger.h"
-#include "packet-loss-counter.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PacketLossCounter");
 
 PacketLossCounter::PacketLossCounter (uint8_t bitmapSize)
-  : m_lost (0),
-    m_bitMapSize (0),
-    m_lastMaxSeqNum (0),
-    m_receiveBitMap (0)
+    : m_lost (0),
+      m_bitMapSize (0),
+      m_lastMaxSeqNum (0),
+      m_receiveBitMap (0)
 {
   NS_LOG_FUNCTION (this << bitmapSize);
   SetBitMapSize (bitmapSize);
@@ -41,7 +43,7 @@ PacketLossCounter::PacketLossCounter (uint8_t bitmapSize)
 PacketLossCounter::~PacketLossCounter ()
 {
   NS_LOG_FUNCTION (this);
-  delete [] m_receiveBitMap;
+  delete[] m_receiveBitMap;
 }
 
 uint16_t
@@ -56,14 +58,14 @@ PacketLossCounter::SetBitMapSize (uint16_t winSize)
 {
   NS_LOG_FUNCTION (this << winSize);
 
-  NS_ASSERT_MSG (winSize % 8 == 0,"The packet window size should be a multiple of 8");
+  NS_ASSERT_MSG (winSize % 8 == 0, "The packet window size should be a multiple of 8");
   m_bitMapSize = winSize / 8;
   if (m_receiveBitMap != 0)
     {
-      delete [] m_receiveBitMap;
+      delete[] m_receiveBitMap;
     }
-  m_receiveBitMap = new uint8_t [m_bitMapSize] ();
-  memset (m_receiveBitMap,0xFF,m_bitMapSize);
+  m_receiveBitMap = new uint8_t[m_bitMapSize]();
+  memset (m_receiveBitMap, 0xFF, m_bitMapSize);
 }
 
 uint32_t
@@ -126,4 +128,4 @@ PacketLossCounter::NotifyReceived (uint32_t seqNum)
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

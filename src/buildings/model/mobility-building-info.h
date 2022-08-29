@@ -21,21 +21,18 @@
 #ifndef MOBILITY_BUILDING_INFO_H
 #define MOBILITY_BUILDING_INFO_H
 
-
-
-#include <ns3/simple-ref-count.h>
-#include <ns3/ptr.h>
-#include <ns3/object.h>
 #include <ns3/box.h>
-#include <map>
 #include <ns3/building.h>
 #include <ns3/constant-velocity-helper.h>
 #include <ns3/mobility-model.h>
+#include <ns3/object.h>
+#include <ns3/ptr.h>
+#include <ns3/simple-ref-count.h>
 
+#include <map>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \ingroup buildings
@@ -74,18 +71,20 @@ public:
    * \brief Mark this MobilityBuildingInfo instance as indoor
    *
    * \param building the building into which the MobilityBuildingInfo instance is located
-   * \param nfloor the floor number 1...nFloors at which the  MobilityBuildingInfo instance is located
-   * \param nroomx the X room number 1...nRoomsX at which the  MobilityBuildingInfo instance is located
-   * \param nroomy the Y room number 1...nRoomsY at which the  MobilityBuildingInfo instance is located
+   * \param nfloor the floor number 1...nFloors at which the  MobilityBuildingInfo instance is
+   * located \param nroomx the X room number 1...nRoomsX at which the  MobilityBuildingInfo instance
+   * is located \param nroomy the Y room number 1...nRoomsY at which the  MobilityBuildingInfo
+   * instance is located
    */
   void SetIndoor (Ptr<Building> building, uint8_t nfloor, uint8_t nroomx, uint8_t nroomy);
 
   /**
    * \brief Mark this MobilityBuildingInfo instance as indoor
    *
-   * \param nfloor the floor number 1...nFloors at which the MobilityBuildingInfo instance is located
-   * \param nroomx the X room number 1...nRoomsX at which the MobilityBuildingInfo instance is located
-   * \param nroomy the Y room number 1...nRoomsY at which the MobilityBuildingInfo instance is located
+   * \param nfloor the floor number 1...nFloors at which the MobilityBuildingInfo instance is
+   * located \param nroomx the X room number 1...nRoomsX at which the MobilityBuildingInfo instance
+   * is located \param nroomy the Y room number 1...nRoomsY at which the MobilityBuildingInfo
+   * instance is located
    */
 
   void SetIndoor (uint8_t nfloor, uint8_t nroomx, uint8_t nroomy);
@@ -136,19 +135,16 @@ protected:
   virtual void DoInitialize ();
 
 private:
-
-  Ptr<Building> m_myBuilding; ///< Building
-  bool m_indoor; ///< Node position (indoor/outdoor) ?
-  uint8_t m_nFloor; ///< The floor number at which the MobilityBuildingInfo instance is located
-  uint8_t m_roomX; ///< The room number along x-axis at which the MobilityBuildingInfo instance is located
-  uint8_t m_roomY; ///< The room number along y-axis at which the MobilityBuildingInfo instance is located
-  Vector m_cachedPosition; ///< The node position cached after making its mobility model consistent
-
+  Ptr<Building> m_myBuilding;  ///< Building
+  bool m_indoor;  ///< Node position (indoor/outdoor) ?
+  uint8_t m_nFloor;  ///< The floor number at which the MobilityBuildingInfo instance is located
+  uint8_t m_roomX;  ///< The room number along x-axis at which the MobilityBuildingInfo instance is
+                    ///< located
+  uint8_t m_roomY;  ///< The room number along y-axis at which the MobilityBuildingInfo instance is
+                    ///< located
+  Vector m_cachedPosition;  ///< The node position cached after making its mobility model consistent
 };
 
+}  // namespace ns3
 
-
-} // namespace ns3
-
-
-#endif // MOBILITY_BUILDING_INFO_H
+#endif  // MOBILITY_BUILDING_INFO_H

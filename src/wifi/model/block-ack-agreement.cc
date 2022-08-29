@@ -18,21 +18,24 @@
  * Author: Mirko Banchi <mk.banchi@gmail.com>
  */
 
-#include "ns3/log.h"
 #include "block-ack-agreement.h"
+
 #include "wifi-utils.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BlockAckAgreement");
 
 BlockAckAgreement::BlockAckAgreement (Mac48Address peer, uint8_t tid)
-  : m_peer (peer),
-    m_amsduSupported (0),
-    m_blockAckPolicy (1),
-    m_tid (tid),
-    m_htSupported (0),
-    m_inactivityEvent ()
+    : m_peer (peer),
+      m_amsduSupported (0),
+      m_blockAckPolicy (1),
+      m_tid (tid),
+      m_htSupported (0),
+      m_inactivityEvent ()
 {
   NS_LOG_FUNCTION (this << peer << +tid);
 }
@@ -175,9 +178,9 @@ BlockAckAgreement::GetBlockAckType (void) const
   // Multi-TID Block Ack is not currently supported
   if (m_bufferSize > 64)
     {
-      return {BlockAckType::COMPRESSED, {32}};
+      return { BlockAckType::COMPRESSED, { 32 } };
     }
-  return {BlockAckType::COMPRESSED, {8}};
+  return { BlockAckType::COMPRESSED, { 8 } };
 }
 
 BlockAckReqType
@@ -198,4 +201,4 @@ BlockAckAgreement::GetDistance (uint16_t seqNumber, uint16_t startingSeqNumber)
   return (seqNumber - startingSeqNumber + SEQNO_SPACE_SIZE) % SEQNO_SPACE_SIZE;
 }
 
-} //namespace ns3
+}  // namespace ns3

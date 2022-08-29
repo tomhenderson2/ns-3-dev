@@ -19,15 +19,20 @@
  */
 
 #include "reduced-neighbor-report.h"
+
 #include "wifi-phy-operating-channel.h"
+
 #include "ns3/abort.h"
 #include "ns3/address-utils.h"
+
 #include <iterator>
 
-namespace ns3 {
+namespace ns3
+{
 
 ReducedNeighborReport::ReducedNeighborReport ()
-{}
+{
+}
 
 WifiInformationElementId
 ReducedNeighborReport::ElementId () const
@@ -59,125 +64,126 @@ ReducedNeighborReport::SetOperatingChannel (std::size_t nbrApInfoId,
   // Information taken from Table E-4 of 802.11-2020
   switch (channel.GetPhyBand ())
     {
-      case WIFI_PHY_BAND_2_4GHZ:
-        if (channel.GetWidth () == 20)
-          {
-            operatingClass = 81;
-          }
-        else if (channel.GetWidth () == 40)
-          {
-            operatingClass = 83;
-          }
-        break;
-      case WIFI_PHY_BAND_5GHZ:
-        if (channel.GetWidth () == 20)
-          {
-            if (channelNumber == 36 || channelNumber == 40
-                || channelNumber == 44 || channelNumber == 48)
-              {
-                operatingClass = 115;
-              }
-            else if (channelNumber == 52 || channelNumber == 56
-                     || channelNumber == 60 || channelNumber == 64)
-              {
-                operatingClass = 118;
-              }
-            else if (channelNumber == 100 || channelNumber == 104 || channelNumber == 108
-                     || channelNumber == 112 || channelNumber == 116 || channelNumber == 120
-                     || channelNumber == 124 || channelNumber == 128 || channelNumber == 132
-                     || channelNumber == 136 || channelNumber == 140 || channelNumber == 144)
-              {
-                operatingClass = 121;
-              }
-            else if (channelNumber == 149 || channelNumber == 153 || channelNumber == 157
-                     || channelNumber == 161 || channelNumber == 165 || channelNumber == 169
-                     || channelNumber == 173 || channelNumber == 177 || channelNumber == 181)
-              {
-                operatingClass = 125;
-              }
-          }
-        else if (channel.GetWidth () == 40)
-          {
-            if (channelNumber == 38 || channelNumber == 46)
-              {
-                operatingClass = 116;
-              }
-            else if (channelNumber == 54 || channelNumber == 62)
-              {
-                operatingClass = 119;
-              }
-            else if (channelNumber == 102 || channelNumber == 110 || channelNumber == 118
-                     || channelNumber == 126 || channelNumber == 134 || channelNumber == 142)
-              {
-                operatingClass = 122;
-              }
-            else if (channelNumber == 151 || channelNumber == 159
-                     || channelNumber == 167 || channelNumber == 175)
-              {
-                operatingClass = 126;
-              }
-          }
-        else if (channel.GetWidth () == 80)
-          {
-            if (channelNumber == 42 || channelNumber == 58 || channelNumber == 106
-                || channelNumber == 122 || channelNumber == 138 || channelNumber == 155
-                || channelNumber == 171)
-              {
-                operatingClass = 128;
-              }
-          }
-        else if (channel.GetWidth () == 160)
-          {
-            if (channelNumber == 50 || channelNumber == 114 || channelNumber == 163)
-              {
-                operatingClass = 129;
-              }
-          }
-        break;
-      case WIFI_PHY_BAND_6GHZ:
-        if (channel.GetWidth () == 20)
-          {
-            operatingClass = 131;
-          }
-        else if (channel.GetWidth () == 40)
-          {
-            operatingClass = 132;
-          }
-        else if (channel.GetWidth () == 80)
-          {
-            operatingClass = 133;
-          }
-        else if (channel.GetWidth () == 160)
-          {
-            operatingClass = 134;
-          }
-        break;
-      case WIFI_PHY_BAND_UNSPECIFIED:
-        NS_ABORT_MSG ("The provided channel has an unspecified PHY band");
-        break;
+    case WIFI_PHY_BAND_2_4GHZ:
+      if (channel.GetWidth () == 20)
+        {
+          operatingClass = 81;
+        }
+      else if (channel.GetWidth () == 40)
+        {
+          operatingClass = 83;
+        }
+      break;
+    case WIFI_PHY_BAND_5GHZ:
+      if (channel.GetWidth () == 20)
+        {
+          if (channelNumber == 36 || channelNumber == 40 || channelNumber == 44
+              || channelNumber == 48)
+            {
+              operatingClass = 115;
+            }
+          else if (channelNumber == 52 || channelNumber == 56 || channelNumber == 60
+                   || channelNumber == 64)
+            {
+              operatingClass = 118;
+            }
+          else if (channelNumber == 100 || channelNumber == 104 || channelNumber == 108
+                   || channelNumber == 112 || channelNumber == 116 || channelNumber == 120
+                   || channelNumber == 124 || channelNumber == 128 || channelNumber == 132
+                   || channelNumber == 136 || channelNumber == 140 || channelNumber == 144)
+            {
+              operatingClass = 121;
+            }
+          else if (channelNumber == 149 || channelNumber == 153 || channelNumber == 157
+                   || channelNumber == 161 || channelNumber == 165 || channelNumber == 169
+                   || channelNumber == 173 || channelNumber == 177 || channelNumber == 181)
+            {
+              operatingClass = 125;
+            }
+        }
+      else if (channel.GetWidth () == 40)
+        {
+          if (channelNumber == 38 || channelNumber == 46)
+            {
+              operatingClass = 116;
+            }
+          else if (channelNumber == 54 || channelNumber == 62)
+            {
+              operatingClass = 119;
+            }
+          else if (channelNumber == 102 || channelNumber == 110 || channelNumber == 118
+                   || channelNumber == 126 || channelNumber == 134 || channelNumber == 142)
+            {
+              operatingClass = 122;
+            }
+          else if (channelNumber == 151 || channelNumber == 159 || channelNumber == 167
+                   || channelNumber == 175)
+            {
+              operatingClass = 126;
+            }
+        }
+      else if (channel.GetWidth () == 80)
+        {
+          if (channelNumber == 42 || channelNumber == 58 || channelNumber == 106
+              || channelNumber == 122 || channelNumber == 138 || channelNumber == 155
+              || channelNumber == 171)
+            {
+              operatingClass = 128;
+            }
+        }
+      else if (channel.GetWidth () == 160)
+        {
+          if (channelNumber == 50 || channelNumber == 114 || channelNumber == 163)
+            {
+              operatingClass = 129;
+            }
+        }
+      break;
+    case WIFI_PHY_BAND_6GHZ:
+      if (channel.GetWidth () == 20)
+        {
+          operatingClass = 131;
+        }
+      else if (channel.GetWidth () == 40)
+        {
+          operatingClass = 132;
+        }
+      else if (channel.GetWidth () == 80)
+        {
+          operatingClass = 133;
+        }
+      else if (channel.GetWidth () == 160)
+        {
+          operatingClass = 134;
+        }
+      break;
+    case WIFI_PHY_BAND_UNSPECIFIED:
+      NS_ABORT_MSG ("The provided channel has an unspecified PHY band");
+      break;
     }
 
-  NS_ABORT_MSG_IF (operatingClass == 0, "Operating class not found for channel number "
-                   << channelNumber << " width " << channel.GetWidth () << " MHz "
-                   << "band " << channel.GetPhyBand ());
+  NS_ABORT_MSG_IF (operatingClass == 0,
+                   "Operating class not found for channel number "
+                       << channelNumber << " width " << channel.GetWidth () << " MHz "
+                       << "band " << channel.GetPhyBand ());
 
   // find the primary channel number
   uint16_t startingFreq = 0;
 
   switch (channel.GetPhyBand ())
     {
-      case WIFI_PHY_BAND_2_4GHZ:
-        startingFreq = 2407;
-        break;
-      case WIFI_PHY_BAND_5GHZ:
-        startingFreq = 5000;
-        break;
-      case WIFI_PHY_BAND_6GHZ:
-        startingFreq = 5940;
-        break;
-      case WIFI_PHY_BAND_UNSPECIFIED:
-        NS_ABORT_MSG ("The provided channel has an unspecified PHY band");
-        break;
+    case WIFI_PHY_BAND_2_4GHZ:
+      startingFreq = 2407;
+      break;
+    case WIFI_PHY_BAND_5GHZ:
+      startingFreq = 5000;
+      break;
+    case WIFI_PHY_BAND_6GHZ:
+      startingFreq = 5940;
+      break;
+    case WIFI_PHY_BAND_UNSPECIFIED:
+      NS_ABORT_MSG ("The provided channel has an unspecified PHY band");
+      break;
     }
 
   uint8_t primaryChannelNumber = (channel.GetPrimaryChannelCenterFrequency (20) - startingFreq) / 5;
@@ -196,54 +202,54 @@ ReducedNeighborReport::GetOperatingChannel (std::size_t nbrApInfoId) const
 
   switch (m_nbrApInfoFields.at (nbrApInfoId).operatingClass)
     {
-      case 81:
-        band = WIFI_PHY_BAND_2_4GHZ;
-        width = 20;
-        break;
-      case 83:
-        band = WIFI_PHY_BAND_2_4GHZ;
-        width = 40;
-        break;
-      case 115:
-      case 118:
-      case 121:
-      case 125:
-        band = WIFI_PHY_BAND_5GHZ;
-        width = 20;
-        break;
-      case 116:
-      case 119:
-      case 122:
-      case 126:
-        band = WIFI_PHY_BAND_5GHZ;
-        width = 40;
-        break;
-      case 128:
-        band = WIFI_PHY_BAND_5GHZ;
-        width = 80;
-        break;
-      case 129:
-        band = WIFI_PHY_BAND_5GHZ;
-        width = 160;
-        break;
-      case 131:
-        band = WIFI_PHY_BAND_6GHZ;
-        width = 20;
-        break;
-      case 132:
-        band = WIFI_PHY_BAND_6GHZ;
-        width = 40;
-        break;
-      case 133:
-        band = WIFI_PHY_BAND_6GHZ;
-        width = 80;
-        break;
-      case 134:
-        band = WIFI_PHY_BAND_6GHZ;
-        width = 160;
-        break;
-      default:
-        break;
+    case 81:
+      band = WIFI_PHY_BAND_2_4GHZ;
+      width = 20;
+      break;
+    case 83:
+      band = WIFI_PHY_BAND_2_4GHZ;
+      width = 40;
+      break;
+    case 115:
+    case 118:
+    case 121:
+    case 125:
+      band = WIFI_PHY_BAND_5GHZ;
+      width = 20;
+      break;
+    case 116:
+    case 119:
+    case 122:
+    case 126:
+      band = WIFI_PHY_BAND_5GHZ;
+      width = 40;
+      break;
+    case 128:
+      band = WIFI_PHY_BAND_5GHZ;
+      width = 80;
+      break;
+    case 129:
+      band = WIFI_PHY_BAND_5GHZ;
+      width = 160;
+      break;
+    case 131:
+      band = WIFI_PHY_BAND_6GHZ;
+      width = 20;
+      break;
+    case 132:
+      band = WIFI_PHY_BAND_6GHZ;
+      width = 40;
+      break;
+    case 133:
+      band = WIFI_PHY_BAND_6GHZ;
+      width = 80;
+      break;
+    case 134:
+      band = WIFI_PHY_BAND_6GHZ;
+      width = 160;
+      break;
+    default:
+      break;
     }
 
   NS_ABORT_IF (band == WIFI_PHY_BAND_UNSPECIFIED || width == 0);
@@ -252,18 +258,18 @@ ReducedNeighborReport::GetOperatingChannel (std::size_t nbrApInfoId) const
 
   switch (band)
     {
-      case WIFI_PHY_BAND_2_4GHZ:
-        startingFreq = 2407;
-        break;
-      case WIFI_PHY_BAND_5GHZ:
-        startingFreq = 5000;
-        break;
-      case WIFI_PHY_BAND_6GHZ:
-        startingFreq = 5940;
-        break;
-      case WIFI_PHY_BAND_UNSPECIFIED:
-        NS_ABORT_MSG ("Unspecified band");
-        break;
+    case WIFI_PHY_BAND_2_4GHZ:
+      startingFreq = 2407;
+      break;
+    case WIFI_PHY_BAND_5GHZ:
+      startingFreq = 5000;
+      break;
+    case WIFI_PHY_BAND_6GHZ:
+      startingFreq = 5940;
+      break;
+    case WIFI_PHY_BAND_UNSPECIFIED:
+      NS_ABORT_MSG ("Unspecified band");
+      break;
     }
 
   uint8_t primaryChannelNumber = m_nbrApInfoFields.at (nbrApInfoId).channelNumber;
@@ -274,8 +280,7 @@ ReducedNeighborReport::GetOperatingChannel (std::size_t nbrApInfoId) const
 
   for (const auto& channel : WifiPhyOperatingChannel::m_frequencyChannels)
     {
-      if (std::get<2> (channel) == width
-          && std::get<3> (channel) == WIFI_PHY_OFDM_CHANNEL
+      if (std::get<2> (channel) == width && std::get<3> (channel) == WIFI_PHY_OFDM_CHANNEL
           && std::get<4> (channel) == band
           && primaryChannelCenterFrequency > std::get<1> (channel) - width / 2
           && primaryChannelCenterFrequency < std::get<1> (channel) + width / 2)
@@ -312,7 +317,8 @@ ReducedNeighborReport::AddTbttInformationField (std::size_t nbrApInfoId)
   m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.push_back (TbttInformation ());
 
   // set the TBTT Information Count field
-  m_nbrApInfoFields.at (nbrApInfoId).tbttInfoHdr.tbttInfoCount = m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size () - 1;
+  m_nbrApInfoFields.at (nbrApInfoId).tbttInfoHdr.tbttInfoCount
+      = m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size () - 1;
 }
 
 void
@@ -324,18 +330,12 @@ ReducedNeighborReport::WriteTbttInformationLength (std::size_t nbrApInfoId) cons
 
   auto it = std::next (m_nbrApInfoFields.begin (), nbrApInfoId);
 
-  if (it->hasBssid
-      && !it->hasShortSsid
-      && !it->hasBssParams
-      && !it->has20MHzPsd
+  if (it->hasBssid && !it->hasShortSsid && !it->hasBssParams && !it->has20MHzPsd
       && !it->hasMldParams)
     {
       length = 7;
     }
-  else if (it->hasBssid
-           && it->hasShortSsid
-           && it->hasBssParams
-           && it->has20MHzPsd
+  else if (it->hasBssid && it->hasShortSsid && it->hasBssParams && it->has20MHzPsd
            && it->hasMldParams)
     {
       length = 16;
@@ -358,23 +358,23 @@ ReducedNeighborReport::ReadTbttInformationLength (std::size_t nbrApInfoId)
 
   switch (it->tbttInfoHdr.tbttInfoLength)
     {
-      case 7:
-        it->hasBssid = true;
-        it->hasShortSsid = false;
-        it->hasBssParams = false;
-        it->has20MHzPsd = false;
-        it->hasMldParams = false;
-        break;
-      case 16:
-        it->hasBssid = true;
-        it->hasShortSsid = true;
-        it->hasBssParams = true;
-        it->has20MHzPsd = true;
-        it->hasMldParams = true;
-        break;
-      default:
-        NS_ABORT_MSG ("Unsupported TBTT Information Length value: "
-                      << it->tbttInfoHdr.tbttInfoLength);
+    case 7:
+      it->hasBssid = true;
+      it->hasShortSsid = false;
+      it->hasBssParams = false;
+      it->has20MHzPsd = false;
+      it->hasMldParams = false;
+      break;
+    case 16:
+      it->hasBssid = true;
+      it->hasShortSsid = true;
+      it->hasBssParams = true;
+      it->has20MHzPsd = true;
+      it->hasMldParams = true;
+      break;
+    default:
+      NS_ABORT_MSG (
+          "Unsupported TBTT Information Length value: " << it->tbttInfoHdr.tbttInfoLength);
     }
 }
 
@@ -435,7 +435,9 @@ ReducedNeighborReport::GetShortSsid (std::size_t nbrApInfoId, std::size_t index)
 }
 
 void
-ReducedNeighborReport::SetBssParameters (std::size_t nbrApInfoId, std::size_t index, uint8_t bssParameters)
+ReducedNeighborReport::SetBssParameters (std::size_t nbrApInfoId,
+                                         std::size_t index,
+                                         uint8_t bssParameters)
 {
   NS_ASSERT (nbrApInfoId < m_nbrApInfoFields.size ());
   NS_ASSERT (index < m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size ());
@@ -491,8 +493,8 @@ ReducedNeighborReport::GetPsd20MHz (std::size_t nbrApInfoId, std::size_t index) 
 }
 
 void
-ReducedNeighborReport::SetMldParameters (std::size_t nbrApInfoId, std::size_t index,
-                                         uint8_t mldId, uint8_t linkId, uint8_t changeCount)
+ReducedNeighborReport::SetMldParameters (
+    std::size_t nbrApInfoId, std::size_t index, uint8_t mldId, uint8_t linkId, uint8_t changeCount)
 {
   NS_ASSERT (nbrApInfoId < m_nbrApInfoFields.size ());
   NS_ASSERT (index < m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size ());
@@ -528,7 +530,8 @@ ReducedNeighborReport::GetLinkId (std::size_t nbrApInfoId, std::size_t index) co
   NS_ASSERT (HasMldParameters (nbrApInfoId));
   NS_ASSERT (index < m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.size ());
 
-  return m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.at (index).mldParameters.linkId & 0x0f;
+  return m_nbrApInfoFields.at (nbrApInfoId).tbttInformationSet.at (index).mldParameters.linkId
+         & 0x0f;
 }
 
 uint8_t
@@ -680,11 +683,16 @@ ReducedNeighborReport::DeserializeInformationField (Buffer::Iterator start, uint
             }
           if (m_nbrApInfoFields.back ().hasMldParams)
             {
-              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.mldId = i.ReadU8 ();
+              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.mldId
+                  = i.ReadU8 ();
               uint16_t other = i.ReadLsbtohU16 ();
               count += 3;
-              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.linkId = other & 0x000f;
-              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.bssParamsChangeCount = (other >> 4) & 0x00ff;
+              m_nbrApInfoFields.back ().tbttInformationSet.back ().mldParameters.linkId
+                  = other & 0x000f;
+              m_nbrApInfoFields.back ()
+                  .tbttInformationSet.back ()
+                  .mldParameters.bssParamsChangeCount
+                  = (other >> 4) & 0x00ff;
             }
         }
     }
@@ -692,4 +700,4 @@ ReducedNeighborReport::DeserializeInformationField (Buffer::Iterator start, uint
   return count;
 }
 
-} //namespace ns3
+}  // namespace ns3

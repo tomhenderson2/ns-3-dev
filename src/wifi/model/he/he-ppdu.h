@@ -31,7 +31,8 @@
  * Declaration of ns3::HePpdu class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiPsdu;
 
@@ -44,7 +45,6 @@ class WifiPsdu;
 class HePpdu : public OfdmPpdu
 {
 public:
-
   /**
    * HE-SIG PHY header (HE-SIG-A1/A2/B)
    */
@@ -61,7 +61,7 @@ public:
     static TypeId GetTypeId (void);
 
     TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream &os) const override;
+    void Print (std::ostream& os) const override;
     uint32_t GetSerializedSize (void) const override;
     void Serialize (Buffer::Iterator start) const override;
     uint32_t Deserialize (Buffer::Iterator start) override;
@@ -136,19 +136,19 @@ public:
     uint8_t GetNStreams (void) const;
 
   private:
-    //HE-SIG-A1 fields
-    uint8_t m_format;       ///< Format bit
-    uint8_t m_bssColor;     ///< BSS color field
-    uint8_t m_ul_dl;        ///< UL/DL bit
-    uint8_t m_mcs;          ///< MCS field
-    uint8_t m_spatialReuse; ///< Spatial Reuse field
-    uint8_t m_bandwidth;    ///< Bandwidth field
+    // HE-SIG-A1 fields
+    uint8_t m_format;  ///< Format bit
+    uint8_t m_bssColor;  ///< BSS color field
+    uint8_t m_ul_dl;  ///< UL/DL bit
+    uint8_t m_mcs;  ///< MCS field
+    uint8_t m_spatialReuse;  ///< Spatial Reuse field
+    uint8_t m_bandwidth;  ///< Bandwidth field
     uint8_t m_gi_ltf_size;  ///< GI+LTF Size field
-    uint8_t m_nsts;         ///< NSTS
+    uint8_t m_nsts;  ///< NSTS
 
     /// This is used to decide whether MU SIG-B should be added or not
     bool m_mu;
-  }; //class HeSigHeader
+  };  // class HeSigHeader
 
   /**
    * The transmit power spectral density flag, namely used
@@ -157,9 +157,10 @@ public:
    */
   enum TxPsdFlag
   {
-    PSD_NON_HE_TB = 0,           //!< non-HE TB PPDU transmissions
-    PSD_HE_TB_NON_OFDMA_PORTION, //!< preamble of HE TB PPDU, which should only be sent on minimum subset of 20 MHz channels containing RU
-    PSD_HE_TB_OFDMA_PORTION      //!< OFDMA portion of HE TB PPDU, which should only be sent on RU
+    PSD_NON_HE_TB = 0,  //!< non-HE TB PPDU transmissions
+    PSD_HE_TB_NON_OFDMA_PORTION,  //!< preamble of HE TB PPDU, which should only be sent on minimum
+                                  //!< subset of 20 MHz channels containing RU
+    PSD_HE_TB_OFDMA_PORTION  //!< OFDMA portion of HE TB PPDU, which should only be sent on RU
   };
 
   /**
@@ -172,8 +173,12 @@ public:
    * \param band the WifiPhyBand used for the transmission of this PPDU
    * \param uid the unique ID of this PPDU
    */
-  HePpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t txCenterFreq,
-          Time ppduDuration, WifiPhyBand band, uint64_t uid);
+  HePpdu (Ptr<const WifiPsdu> psdu,
+          const WifiTxVector& txVector,
+          uint16_t txCenterFreq,
+          Time ppduDuration,
+          WifiPhyBand band,
+          uint64_t uid);
   /**
    * Create an MU HE PPDU, storing a map of PSDUs.
    *
@@ -188,8 +193,14 @@ public:
    * \param flag the flag indicating the type of Tx PSD to build
    * \param p20Index the index of the primary 20 MHz channel
    */
-  HePpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, uint16_t txCenterFreq,
-          Time ppduDuration, WifiPhyBand band, uint64_t uid, TxPsdFlag flag, uint8_t p20Index);
+  HePpdu (const WifiConstPsduMap& psdus,
+          const WifiTxVector& txVector,
+          uint16_t txCenterFreq,
+          Time ppduDuration,
+          WifiPhyBand band,
+          uint64_t uid,
+          TxPsdFlag flag,
+          uint8_t p20Index);
   /**
    * Destructor for HePpdu.
    */
@@ -253,21 +264,22 @@ protected:
    */
   virtual void SetPhyHeaders (const WifiTxVector& txVector, Time ppduDuration);
 
-  HeSigHeader m_heSig;   //!< the HE-SIG PHY header
-  TxPsdFlag m_txPsdFlag; //!< the transmit power spectral density flag
+  HeSigHeader m_heSig;  //!< the HE-SIG PHY header
+  TxPsdFlag m_txPsdFlag;  //!< the transmit power spectral density flag
 
-  WifiTxVector::HeMuUserInfoMap m_muUserInfos; //!< the HE MU specific per-user information (to be removed once HE-SIG-B headers are implemented)
-}; //class HePpdu
+  WifiTxVector::HeMuUserInfoMap m_muUserInfos;  //!< the HE MU specific per-user information (to be
+                                                //!< removed once HE-SIG-B headers are implemented)
+};  // class HePpdu
 
 /**
-* \brief Stream insertion operator.
-*
-* \param os the stream
-* \param flag the transmit power spectral density flag
-* \returns a reference to the stream
-*/
-std::ostream& operator<< (std::ostream& os, const HePpdu::TxPsdFlag &flag);
+ * \brief Stream insertion operator.
+ *
+ * \param os the stream
+ * \param flag the transmit power spectral density flag
+ * \returns a reference to the stream
+ */
+std::ostream& operator<< (std::ostream& os, const HePpdu::TxPsdFlag& flag);
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* HE_PPDU_H */

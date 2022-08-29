@@ -79,19 +79,20 @@
 // TCP Prague and ACK-filtering, which may show a stronger performance
 // impact for TCP pacing.
 
+#include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/flow-monitor-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/packet-sink.h"
+#include "ns3/point-to-point-module.h"
+#include "ns3/traffic-control-module.h"
+
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <string>
-#include <fstream>
-#include "ns3/core-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/applications-module.h"
-#include "ns3/network-module.h"
-#include "ns3/packet-sink.h"
-#include "ns3/flow-monitor-module.h"
-#include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/traffic-control-module.h"
 
 using namespace ns3;
 
@@ -105,49 +106,57 @@ std::ofstream packetTraceStream;
 static void
 CwndTracer (uint32_t oldval, uint32_t newval)
 {
-  cwndStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds () << std::setw (12) << newval << std::endl;
+  cwndStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds ()
+             << std::setw (12) << newval << std::endl;
 }
 
 static void
 PacingRateTracer (DataRate oldval, DataRate newval)
 {
-  pacingRateStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds () << std::setw (12) << newval.GetBitRate () / 1e6 << std::endl;
+  pacingRateStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds ()
+                   << std::setw (12) << newval.GetBitRate () / 1e6 << std::endl;
 }
 
 static void
 SsThreshTracer (uint32_t oldval, uint32_t newval)
 {
-  ssThreshStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds () << std::setw (12) << newval << std::endl;
+  ssThreshStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds ()
+                 << std::setw (12) << newval << std::endl;
 }
 
 static void
 TxTracer (Ptr<const Packet> p, Ptr<Ipv4> ipv4, uint32_t interface)
 {
-  packetTraceStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds () << " tx " << p->GetSize () << std::endl;
+  packetTraceStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds ()
+                    << " tx " << p->GetSize () << std::endl;
 }
 
 static void
 RxTracer (Ptr<const Packet> p, Ptr<Ipv4> ipv4, uint32_t interface)
 {
-  packetTraceStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds () << " rx " << p->GetSize () << std::endl;
+  packetTraceStream << std::fixed << std::setprecision (6) << Simulator::Now ().GetSeconds ()
+                    << " rx " << p->GetSize () << std::endl;
 }
 
 void
 ConnectSocketTraces (void)
 {
-  Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeCallback (&CwndTracer));
-  Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/PacingRate", MakeCallback (&PacingRateTracer));
-  Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/SlowStartThreshold", MakeCallback (&SsThreshTracer));
+  Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+                                 MakeCallback (&CwndTracer));
+  Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/PacingRate",
+                                 MakeCallback (&PacingRateTracer));
+  Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/SlowStartThreshold",
+                                 MakeCallback (&SsThreshTracer));
   Config::ConnectWithoutContext ("/NodeList/0/$ns3::Ipv4L3Protocol/Tx", MakeCallback (&TxTracer));
   Config::ConnectWithoutContext ("/NodeList/0/$ns3::Ipv4L3Protocol/Rx", MakeCallback (&RxTracer));
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   bool tracing = false;
 
-  uint32_t maxBytes = 0; // value of zero corresponds to unlimited send
+  uint32_t maxBytes = 0;  // value of zero corresponds to unlimited send
   std::string transportProtocol = "ns3::TcpCubic";
 
   Time simulationEndTime = Seconds (5);
@@ -164,7 +173,8 @@ main (int argc, char *argv[])
 
   // Configure defaults that are not based on explicit command-line arguments
   // They may be overridden by general attribute configuration of command line
-  Config::SetDefault ("ns3::TcpL4Protocol::SocketType", TypeIdValue (TypeId::LookupByName (transportProtocol)));
+  Config::SetDefault ("ns3::TcpL4Protocol::SocketType",
+                      TypeIdValue (TypeId::LookupByName (transportProtocol)));
   Config::SetDefault ("ns3::TcpSocket::InitialCwnd", UintegerValue (10));
 
   CommandLine cmd (__FILE__);
@@ -174,14 +184,18 @@ main (int argc, char *argv[])
   cmd.AddValue ("maxPacingRate", "Max Pacing Rate", maxPacingRate);
   cmd.AddValue ("useEcn", "Flag to enable/disable ECN", useEcn);
   cmd.AddValue ("useQueueDisc", "Flag to enable/disable queue disc on bottleneck", useQueueDisc);
-  cmd.AddValue ("shouldPaceInitialWindow", "Flag to enable/disable pacing of TCP initial window", shouldPaceInitialWindow);
+  cmd.AddValue ("shouldPaceInitialWindow",
+                "Flag to enable/disable pacing of TCP initial window",
+                shouldPaceInitialWindow);
   cmd.AddValue ("simulationEndTime", "Simulation end time", simulationEndTime);
   cmd.Parse (argc, argv);
 
   // Configure defaults based on command-line arguments
   Config::SetDefault ("ns3::TcpSocketState::EnablePacing", BooleanValue (isPacingEnabled));
-  Config::SetDefault ("ns3::TcpSocketState::PaceInitialWindow", BooleanValue (shouldPaceInitialWindow));
-  Config::SetDefault ("ns3::TcpSocketBase::UseEcn", (useEcn ? EnumValue (TcpSocketState::On) : EnumValue (TcpSocketState::Off)));
+  Config::SetDefault ("ns3::TcpSocketState::PaceInitialWindow",
+                      BooleanValue (shouldPaceInitialWindow));
+  Config::SetDefault ("ns3::TcpSocketBase::UseEcn",
+                      (useEcn ? EnumValue (TcpSocketState::On) : EnumValue (TcpSocketState::Off)));
   Config::SetDefault ("ns3::TcpSocketState::MaxPacingRate", DataRateValue (maxPacingRate));
 
   NS_LOG_INFO ("Create nodes.");
@@ -197,7 +211,7 @@ main (int argc, char *argv[])
   NodeContainer n3n4 = NodeContainer (c.Get (3), c.Get (4));
   NodeContainer n3n5 = NodeContainer (c.Get (3), c.Get (5));
 
-  //Define Node link properties
+  // Define Node link properties
   PointToPointHelper regLink;
   regLink.SetDeviceAttribute ("DataRate", DataRateValue (regLinkBandwidth));
   regLink.SetChannelAttribute ("Delay", TimeValue (regLinkDelay));
@@ -213,7 +227,7 @@ main (int argc, char *argv[])
 
   NetDeviceContainer d2d3 = bottleNeckLink.Install (n2n3);
 
-  //Install Internet stack
+  // Install Internet stack
   InternetStackHelper stack;
   stack.Install (c);
 
@@ -248,11 +262,14 @@ main (int argc, char *argv[])
 
   // Two Sink Applications at n4 and n5
   uint16_t sinkPort = 8080;
-  Address sinkAddress4 (InetSocketAddress (regLinkInterface4.GetAddress (1), sinkPort)); // interface of n4
-  Address sinkAddress5 (InetSocketAddress (regLinkInterface5.GetAddress (1), sinkPort)); // interface of n5
-  PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), sinkPort));
-  ApplicationContainer sinkApps4 = packetSinkHelper.Install (c.Get (4)); //n4 as sink
-  ApplicationContainer sinkApps5 = packetSinkHelper.Install (c.Get (5)); //n5 as sink
+  Address sinkAddress4 (
+      InetSocketAddress (regLinkInterface4.GetAddress (1), sinkPort));  // interface of n4
+  Address sinkAddress5 (
+      InetSocketAddress (regLinkInterface5.GetAddress (1), sinkPort));  // interface of n5
+  PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory",
+                                     InetSocketAddress (Ipv4Address::GetAny (), sinkPort));
+  ApplicationContainer sinkApps4 = packetSinkHelper.Install (c.Get (4));  // n4 as sink
+  ApplicationContainer sinkApps5 = packetSinkHelper.Install (c.Get (5));  // n5 as sink
 
   sinkApps4.Start (Seconds (0));
   sinkApps4.Stop (simulationEndTime);
@@ -308,19 +325,25 @@ main (int argc, char *argv[])
   monitor->CheckForLostPackets ();
   Ptr<Ipv4FlowClassifier> classifier = DynamicCast<Ipv4FlowClassifier> (flowmon.GetClassifier ());
   FlowMonitor::FlowStatsContainer stats = monitor->GetFlowStats ();
-  for (std::map<FlowId, FlowMonitor::FlowStats>::const_iterator i = stats.begin (); i != stats.end (); ++i)
+  for (std::map<FlowId, FlowMonitor::FlowStats>::const_iterator i = stats.begin ();
+       i != stats.end ();
+       ++i)
     {
       Ipv4FlowClassifier::FiveTuple t = classifier->FindFlow (i->first);
 
-      std::cout << "Flow " << i->first  << " (" << t.sourceAddress << " -> " << t.destinationAddress << ")\n";
+      std::cout << "Flow " << i->first << " (" << t.sourceAddress << " -> " << t.destinationAddress
+                << ")\n";
       std::cout << "  Tx Packets: " << i->second.txPackets << "\n";
       std::cout << "  Tx Bytes:   " << i->second.txBytes << "\n";
-      std::cout << "  TxOffered:  " << i->second.txBytes * 8.0 / simulationEndTime.GetSeconds () / 1000 / 1000  << " Mbps\n";
+      std::cout << "  TxOffered:  "
+                << i->second.txBytes * 8.0 / simulationEndTime.GetSeconds () / 1000 / 1000
+                << " Mbps\n";
       std::cout << "  Rx Packets: " << i->second.rxPackets << "\n";
       std::cout << "  Rx Bytes:   " << i->second.rxBytes << "\n";
-      std::cout << "  Throughput: " << i->second.rxBytes * 8.0 / simulationEndTime.GetSeconds () / 1000 / 1000  << " Mbps\n";
+      std::cout << "  Throughput: "
+                << i->second.rxBytes * 8.0 / simulationEndTime.GetSeconds () / 1000 / 1000
+                << " Mbps\n";
     }
-
 
   cwndStream.close ();
   pacingRateStream.close ();

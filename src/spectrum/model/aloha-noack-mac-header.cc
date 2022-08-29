@@ -18,11 +18,12 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include <ns3/log.h>
 #include "aloha-noack-mac-header.h"
 
+#include <ns3/log.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("AlohaNoackMacHeader");
 
@@ -32,10 +33,9 @@ TypeId
 AlohaNoackMacHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::AlohaNoackMacHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<AlohaNoackMacHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Spectrum")
+                          .AddConstructor<AlohaNoackMacHeader> ();
   return tid;
 }
 
@@ -45,15 +45,11 @@ AlohaNoackMacHeader::GetInstanceTypeId (void) const
   return GetTypeId ();
 }
 
-
-
 uint32_t
 AlohaNoackMacHeader::GetSerializedSize (void) const
 {
   return 12;
 }
-
-
 
 void
 AlohaNoackMacHeader::Serialize (Buffer::Iterator start) const
@@ -70,14 +66,11 @@ AlohaNoackMacHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-
 void
-AlohaNoackMacHeader::Print (std::ostream &os) const
+AlohaNoackMacHeader::Print (std::ostream& os) const
 {
-  os << "src="  << m_source
-     << "dst="  << m_destination;
+  os << "src=" << m_source << "dst=" << m_destination;
 }
-
 
 void
 AlohaNoackMacHeader::SetSource (Mac48Address source)
@@ -103,9 +96,4 @@ AlohaNoackMacHeader::GetDestination () const
   return m_destination;
 }
 
-
-
-
-} // namespace ns3
-
-
+}  // namespace ns3

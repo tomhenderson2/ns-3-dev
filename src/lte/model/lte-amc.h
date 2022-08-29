@@ -23,11 +23,13 @@
 #ifndef AMCMODULE_H
 #define AMCMODULE_H
 
-#include <vector>
-#include <ns3/ptr.h>
 #include <ns3/object.h>
+#include <ns3/ptr.h>
 
-namespace ns3 {
+#include <vector>
+
+namespace ns3
+{
 
 class SpectrumValue;
 
@@ -39,7 +41,6 @@ class SpectrumValue;
  */
 class LteAmc : public Object
 {
-
 public:
   /**
    * \brief Get the type ID.
@@ -76,18 +77,16 @@ public:
   int GetMcsFromCqi (int cqi);
 
   /**
-  * \brief Get the Transport Block Size for a selected MCS and number of PRB (table 7.1.7.2.1-1 of 36.213)
-  * \param mcs the MCS index
-  * \param nprb the no. of PRB
-  * \return the Transport Block Size in bits
-  */
+   * \brief Get the Transport Block Size for a selected MCS and number of PRB (table 7.1.7.2.1-1
+   * of 36.213) \param mcs the MCS index \param nprb the no. of PRB \return the Transport Block Size
+   * in bits
+   */
   int GetDlTbSizeFromMcs (int mcs, int nprb);
 
   /**
-   * \brief Get the Transport Block Size for a selected MCS and number of PRB (table 8.6.1-1 of 36.213)
-   * \param mcs the MCS index
-   * \param nprb the no. of PRB
-   * \return the Transport Block Size in bits
+   * \brief Get the Transport Block Size for a selected MCS and number of PRB (table 8.6.1-1
+   * of 36.213) \param mcs the MCS index \param nprb the no. of PRB \return the Transport Block Size
+   * in bits
    */
   int GetUlTbSizeFromMcs (int mcs, int nprb);
 
@@ -105,8 +104,7 @@ public:
    * \param rbgSize size of RB group (in RBs) for evaluating subband/wideband CQI
    * \return a vector of CQI feedbacks
    */
-  std::vector<int> CreateCqiFeedbacks (const SpectrumValue& sinr,
-                                       uint8_t rbgSize = 0);
+  std::vector<int> CreateCqiFeedbacks (const SpectrumValue& sinr, uint8_t rbgSize = 0);
 
   /**
    * \brief Get a proper CQI for the spectral efficiency value.
@@ -118,7 +116,6 @@ public:
   int GetCqiFromSpectralEfficiency (double s);
 
 private:
-
   /**
    * The `Ber` attribute.
    *
@@ -133,9 +130,8 @@ private:
    */
   AmcModel m_amcModel;
 
-}; // end of `class LteAmc`
+};  // end of `class LteAmc`
 
-
-}
+}  // namespace ns3
 
 #endif /* AMCMODULE_H */

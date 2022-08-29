@@ -48,25 +48,25 @@
 #include "mpi-test-fixtures.h"
 
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mpi-interface.h"
-#include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/point-to-point-helper.h"
 #include "ns3/internet-stack-helper.h"
-#include "ns3/nix-vector-helper.h"
 #include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/mpi-interface.h"
+#include "ns3/network-module.h"
+#include "ns3/nix-vector-helper.h"
 #include "ns3/on-off-helper.h"
 #include "ns3/packet-sink-helper.h"
-#include <mpi.h>
+#include "ns3/point-to-point-helper.h"
 
 #include <iomanip>
+#include <mpi.h>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("SimpleDistributed");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   bool nix = true;
   bool nullmsg = false;
@@ -102,7 +102,8 @@ main (int argc, char *argv[])
 
   if (verbose)
     {
-      LogComponentEnable ("PacketSink", (LogLevel)(LOG_LEVEL_INFO | LOG_PREFIX_NODE | LOG_PREFIX_TIME));
+      LogComponentEnable ("PacketSink",
+                          (LogLevel)(LOG_LEVEL_INFO | LOG_PREFIX_NODE | LOG_PREFIX_TIME));
     }
 
   uint32_t systemId = MpiInterface::GetSystemId ();
@@ -174,7 +175,7 @@ main (int argc, char *argv[])
   if (nix)
     {
       Ipv4NixVectorHelper nixRouting;
-      stack.SetRoutingHelper (nixRouting); // has effect on the next Install ()
+      stack.SetRoutingHelper (nixRouting);  // has effect on the next Install ()
     }
 
   stack.InstallAll ();
@@ -254,7 +255,8 @@ main (int argc, char *argv[])
           sinkApp.Add (sinkHelper.Install (rightLeafNodes.Get (i)));
           if (testing)
             {
-              sinkApp.Get (i)->TraceConnectWithoutContext ("RxWithAddresses", MakeCallback (&SinkTracer::SinkTrace));
+              sinkApp.Get (i)->TraceConnectWithoutContext ("RxWithAddresses",
+                                                           MakeCallback (&SinkTracer::SinkTrace));
             }
         }
       sinkApp.Start (Seconds (1.0));
@@ -265,16 +267,14 @@ main (int argc, char *argv[])
   if (systemId == 0)
     {
       OnOffHelper clientHelper ("ns3::UdpSocketFactory", Address ());
-      clientHelper.SetAttribute
-        ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper.SetAttribute
-        ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+      clientHelper.SetAttribute ("OffTime",
+                                 StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
 
       ApplicationContainer clientApps;
       for (uint32_t i = 0; i < 4; ++i)
         {
-          AddressValue remoteAddress
-            (InetSocketAddress (rightLeafInterfaces.GetAddress (i), port));
+          AddressValue remoteAddress (InetSocketAddress (rightLeafInterfaces.GetAddress (i), port));
           clientHelper.SetAttribute ("Remote", remoteAddress);
           clientApps.Add (clientHelper.Install (leftLeafNodes.Get (i)));
         }

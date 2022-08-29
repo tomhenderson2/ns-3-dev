@@ -21,15 +21,17 @@
 #ifndef TCP_RX_BUFFER_H
 #define TCP_RX_BUFFER_H
 
-#include <map>
-#include "ns3/traced-value.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/sequence-number.h"
 #include "ns3/ptr.h"
+#include "ns3/sequence-number.h"
 #include "ns3/tcp-header.h"
 #include "ns3/tcp-option-sack.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
+#include <map>
+
+namespace ns3
+{
 class Packet;
 
 /**
@@ -147,7 +149,7 @@ public:
    * \param tcph packet's TCP header
    * \return True when success, false otherwise.
    */
-  bool Add (Ptr<Packet> p, TcpHeader const& tcph);
+  bool Add (Ptr<Packet> p, const TcpHeader& tcph);
 
   /**
    * Extract data from the head of the buffer as indicated by nextRxSeq.
@@ -179,7 +181,8 @@ public:
    * \brief Says if a FIN bit has been received
    * \return true if we received a FIN bit
    */
-  bool GotFin () const
+  bool
+  GotFin () const
   {
     return m_gotFin;
   }
@@ -203,7 +206,7 @@ private:
    * \param head sequence number of the block at the beginning
    * \param tail sequence number of the block at the end
    */
-  void UpdateSackList (const SequenceNumber32 &head, const SequenceNumber32 &tail);
+  void UpdateSackList (const SequenceNumber32& head, const SequenceNumber32& tail);
 
   /**
    * \brief Remove old blocks from the sack list
@@ -216,21 +219,22 @@ private:
    *
    * \param seq Last sequence to remove
    */
-  void ClearSackList (const SequenceNumber32 &seq);
+  void ClearSackList (const SequenceNumber32& seq);
 
-  TcpOptionSack::SackList m_sackList; //!< Sack list (updated constantly)
+  TcpOptionSack::SackList m_sackList;  //!< Sack list (updated constantly)
 
   /// container for data stored in the buffer
-  typedef std::map<SequenceNumber32, Ptr<Packet> >::iterator BufIterator;
-  TracedValue<SequenceNumber32> m_nextRxSeq; //!< Seqnum of the first missing byte in data (RCV.NXT)
-  SequenceNumber32 m_finSeq;                 //!< Seqnum of the FIN packet
-  bool m_gotFin;                             //!< Did I received FIN packet?
-  uint32_t m_size;                           //!< Number of total data bytes in the buffer, not necessarily contiguous
-  uint32_t m_maxBuffer;                      //!< Upper bound of the number of data bytes in buffer (RCV.WND)
-  uint32_t m_availBytes;                     //!< Number of bytes available to read, i.e. contiguous block at head
-  std::map<SequenceNumber32, Ptr<Packet> > m_data; //!< Corresponding data (may be null)
+  typedef std::map<SequenceNumber32, Ptr<Packet>>::iterator BufIterator;
+  TracedValue<SequenceNumber32>
+      m_nextRxSeq;  //!< Seqnum of the first missing byte in data (RCV.NXT)
+  SequenceNumber32 m_finSeq;  //!< Seqnum of the FIN packet
+  bool m_gotFin;  //!< Did I received FIN packet?
+  uint32_t m_size;  //!< Number of total data bytes in the buffer, not necessarily contiguous
+  uint32_t m_maxBuffer;  //!< Upper bound of the number of data bytes in buffer (RCV.WND)
+  uint32_t m_availBytes;  //!< Number of bytes available to read, i.e. contiguous block at head
+  std::map<SequenceNumber32, Ptr<Packet>> m_data;  //!< Corresponding data (may be null)
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* TCP_RX_BUFFER_H */

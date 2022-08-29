@@ -29,77 +29,90 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 
-#include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/header.h"
 #include "dsr-option-header.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/address-utils.h"
-#include "ns3/packet.h"
-#include "ns3/enum.h"
 
-namespace ns3 {
+#include "ns3/address-utils.h"
+#include "ns3/assert.h"
+#include "ns3/enum.h"
+#include "ns3/header.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DsrOptionHeader");
 
-namespace dsr {
+namespace dsr
+{
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionHeader);
 
-TypeId DsrOptionHeader::GetTypeId ()
+TypeId
+DsrOptionHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionHeader")
-    .AddConstructor<DsrOptionHeader> ()
-    .SetParent<Header> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionHeader> ()
+                          .SetParent<Header> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrOptionHeader::DsrOptionHeader ()
-  : m_type (0),
-    m_length (0)
-{}
+    : m_type (0),
+      m_length (0)
+{
+}
 
 DsrOptionHeader::~DsrOptionHeader ()
-{}
+{
+}
 
-void DsrOptionHeader::SetType (uint8_t type)
+void
+DsrOptionHeader::SetType (uint8_t type)
 {
   m_type = type;
 }
 
-uint8_t DsrOptionHeader::GetType () const
+uint8_t
+DsrOptionHeader::GetType () const
 {
   return m_type;
 }
 
-void DsrOptionHeader::SetLength (uint8_t length)
+void
+DsrOptionHeader::SetLength (uint8_t length)
 {
   m_length = length;
 }
 
-uint8_t DsrOptionHeader::GetLength () const
+uint8_t
+DsrOptionHeader::GetLength () const
 {
   return m_length;
 }
 
-void DsrOptionHeader::Print (std::ostream &os) const
+void
+DsrOptionHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)m_type << " length = " << (uint32_t)m_length << " )";
 }
 
-uint32_t DsrOptionHeader::GetSerializedSize () const
+uint32_t
+DsrOptionHeader::GetSerializedSize () const
 {
   return m_length + 2;
 }
 
-void DsrOptionHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -108,7 +121,8 @@ void DsrOptionHeader::Serialize (Buffer::Iterator start) const
   i.Write (m_data.Begin (), m_data.End ());
 }
 
-uint32_t DsrOptionHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -125,7 +139,8 @@ uint32_t DsrOptionHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-DsrOptionHeader::Alignment DsrOptionHeader::GetAlignment () const
+DsrOptionHeader::Alignment
+DsrOptionHeader::GetAlignment () const
 {
   Alignment retVal = { 1, 0 };
   return retVal;
@@ -133,17 +148,18 @@ DsrOptionHeader::Alignment DsrOptionHeader::GetAlignment () const
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionPad1Header);
 
-TypeId DsrOptionPad1Header::GetTypeId ()
+TypeId
+DsrOptionPad1Header::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionPad1Header")
-    .AddConstructor<DsrOptionPad1Header> ()
-    .SetParent<DsrOptionHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionPad1Header> ()
+                          .SetParent<DsrOptionHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionPad1Header::GetInstanceTypeId () const
+TypeId
+DsrOptionPad1Header::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
@@ -154,26 +170,31 @@ DsrOptionPad1Header::DsrOptionPad1Header ()
 }
 
 DsrOptionPad1Header::~DsrOptionPad1Header ()
-{}
+{
+}
 
-void DsrOptionPad1Header::Print (std::ostream &os) const
+void
+DsrOptionPad1Header::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " )";
 }
 
-uint32_t DsrOptionPad1Header::GetSerializedSize () const
+uint32_t
+DsrOptionPad1Header::GetSerializedSize () const
 {
   return 1;
 }
 
-void DsrOptionPad1Header::Serialize (Buffer::Iterator start) const
+void
+DsrOptionPad1Header::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
   i.WriteU8 (GetType ());
 }
 
-uint32_t DsrOptionPad1Header::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionPad1Header::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -184,17 +205,18 @@ uint32_t DsrOptionPad1Header::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionPadnHeader);
 
-TypeId DsrOptionPadnHeader::GetTypeId ()
+TypeId
+DsrOptionPadnHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionPadnHeader")
-    .AddConstructor<DsrOptionPadnHeader> ()
-    .SetParent<DsrOptionHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionPadnHeader> ()
+                          .SetParent<DsrOptionHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionPadnHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionPadnHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
@@ -207,19 +229,23 @@ DsrOptionPadnHeader::DsrOptionPadnHeader (uint32_t pad)
 }
 
 DsrOptionPadnHeader::~DsrOptionPadnHeader ()
-{}
+{
+}
 
-void DsrOptionPadnHeader::Print (std::ostream &os) const
+void
+DsrOptionPadnHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << " )";
 }
 
-uint32_t DsrOptionPadnHeader::GetSerializedSize () const
+uint32_t
+DsrOptionPadnHeader::GetSerializedSize () const
 {
   return GetLength () + 2;
 }
 
-void DsrOptionPadnHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionPadnHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -232,7 +258,8 @@ void DsrOptionPadnHeader::Serialize (Buffer::Iterator start) const
     }
 }
 
-uint32_t DsrOptionPadnHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionPadnHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -244,94 +271,110 @@ uint32_t DsrOptionPadnHeader::Deserialize (Buffer::Iterator start)
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionRreqHeader);
 
-TypeId DsrOptionRreqHeader::GetTypeId ()
+TypeId
+DsrOptionRreqHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionRreqHeader")
-    .AddConstructor<DsrOptionRreqHeader> ()
-    .SetParent<DsrOptionHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionRreqHeader> ()
+                          .SetParent<DsrOptionHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionRreqHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionRreqHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrOptionRreqHeader::DsrOptionRreqHeader ()
-  : m_ipv4Address (0)
+    : m_ipv4Address (0)
 {
   SetType (1);
   SetLength (6 + m_ipv4Address.size () * 4);
 }
 
 DsrOptionRreqHeader::~DsrOptionRreqHeader ()
-{}
+{
+}
 
-void DsrOptionRreqHeader::SetNumberAddress (uint8_t n)
+void
+DsrOptionRreqHeader::SetNumberAddress (uint8_t n)
 {
   m_ipv4Address.clear ();
   m_ipv4Address.assign (n, Ipv4Address ());
 }
 
-Ipv4Address DsrOptionRreqHeader::GetTarget ()
+Ipv4Address
+DsrOptionRreqHeader::GetTarget ()
 {
   return m_target;
 }
 
-void DsrOptionRreqHeader::SetTarget (Ipv4Address target)
+void
+DsrOptionRreqHeader::SetTarget (Ipv4Address target)
 {
   m_target = target;
 }
 
-void DsrOptionRreqHeader::AddNodeAddress (Ipv4Address ipv4)
+void
+DsrOptionRreqHeader::AddNodeAddress (Ipv4Address ipv4)
 {
   m_ipv4Address.push_back (ipv4);
   SetLength (6 + m_ipv4Address.size () * 4);
 }
 
-void DsrOptionRreqHeader::SetNodesAddress (std::vector<Ipv4Address> ipv4Address)
+void
+DsrOptionRreqHeader::SetNodesAddress (std::vector<Ipv4Address> ipv4Address)
 {
   m_ipv4Address = ipv4Address;
   SetLength (6 + m_ipv4Address.size () * 4);
 }
 
-std::vector<Ipv4Address> DsrOptionRreqHeader::GetNodesAddresses () const
+std::vector<Ipv4Address>
+DsrOptionRreqHeader::GetNodesAddresses () const
 {
   return m_ipv4Address;
 }
 
-uint32_t DsrOptionRreqHeader::GetNodesNumber () const
+uint32_t
+DsrOptionRreqHeader::GetNodesNumber () const
 {
   return m_ipv4Address.size ();
 }
 
-void DsrOptionRreqHeader::SetNodeAddress (uint8_t index, Ipv4Address addr)
+void
+DsrOptionRreqHeader::SetNodeAddress (uint8_t index, Ipv4Address addr)
 {
   m_ipv4Address.at (index) = addr;
 }
 
-Ipv4Address DsrOptionRreqHeader::GetNodeAddress (uint8_t index) const
+Ipv4Address
+DsrOptionRreqHeader::GetNodeAddress (uint8_t index) const
 {
   return m_ipv4Address.at (index);
 }
 
-void DsrOptionRreqHeader::SetId (uint16_t identification)
+void
+DsrOptionRreqHeader::SetId (uint16_t identification)
 {
   m_identification = identification;
 }
 
-uint16_t DsrOptionRreqHeader::GetId () const
+uint16_t
+DsrOptionRreqHeader::GetId () const
 {
   return m_identification;
 }
 
-void DsrOptionRreqHeader::Print (std::ostream &os) const
+void
+DsrOptionRreqHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << "";
 
-  for (std::vector<Ipv4Address>::const_iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end (); it++)
+  for (std::vector<Ipv4Address>::const_iterator it = m_ipv4Address.begin ();
+       it != m_ipv4Address.end ();
+       it++)
     {
       os << *it << " ";
     }
@@ -339,12 +382,14 @@ void DsrOptionRreqHeader::Print (std::ostream &os) const
   os << ")";
 }
 
-uint32_t DsrOptionRreqHeader::GetSerializedSize () const
+uint32_t
+DsrOptionRreqHeader::GetSerializedSize () const
 {
   return 8 + m_ipv4Address.size () * 4;
 }
 
-void DsrOptionRreqHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionRreqHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
   uint8_t buff[4];
@@ -354,14 +399,16 @@ void DsrOptionRreqHeader::Serialize (Buffer::Iterator start) const
   i.WriteHtonU16 (m_identification);
   WriteTo (i, m_target);
 
-  for (VectorIpv4Address_t::const_iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end (); it++)
+  for (VectorIpv4Address_t::const_iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end ();
+       it++)
     {
       it->Serialize (buff);
       i.Write (buff, 4);
     }
 }
 
-uint32_t DsrOptionRreqHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionRreqHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   uint8_t buff[4];
@@ -372,7 +419,8 @@ uint32_t DsrOptionRreqHeader::Deserialize (Buffer::Iterator start)
   ReadFrom (i, m_target);
 
   uint8_t index = 0;
-  for (std::vector<Ipv4Address>::iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end (); it++)
+  for (std::vector<Ipv4Address>::iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end ();
+       it++)
     {
       i.Read (buff, 4);
       m_address = it->Deserialize (buff);
@@ -383,7 +431,8 @@ uint32_t DsrOptionRreqHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-DsrOptionHeader::Alignment DsrOptionRreqHeader::GetAlignment () const
+DsrOptionHeader::Alignment
+DsrOptionRreqHeader::GetAlignment () const
 {
   Alignment retVal = { 4, 0 };
   return retVal;
@@ -391,68 +440,79 @@ DsrOptionHeader::Alignment DsrOptionRreqHeader::GetAlignment () const
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionRrepHeader);
 
-TypeId DsrOptionRrepHeader::GetTypeId ()
+TypeId
+DsrOptionRrepHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionRrepHeader")
-    .AddConstructor<DsrOptionRrepHeader> ()
-    .SetParent<DsrOptionHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionRrepHeader> ()
+                          .SetParent<DsrOptionHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionRrepHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionRrepHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrOptionRrepHeader::DsrOptionRrepHeader ()
-  : m_ipv4Address (0)
+    : m_ipv4Address (0)
 {
   SetType (2);
   SetLength (2 + m_ipv4Address.size () * 4);
 }
 
 DsrOptionRrepHeader::~DsrOptionRrepHeader ()
-{}
+{
+}
 
-void DsrOptionRrepHeader::SetNumberAddress (uint8_t n)
+void
+DsrOptionRrepHeader::SetNumberAddress (uint8_t n)
 {
   m_ipv4Address.clear ();
   m_ipv4Address.assign (n, Ipv4Address ());
 }
 
-void DsrOptionRrepHeader::SetNodesAddress (std::vector<Ipv4Address> ipv4Address)
+void
+DsrOptionRrepHeader::SetNodesAddress (std::vector<Ipv4Address> ipv4Address)
 {
   m_ipv4Address = ipv4Address;
   SetLength (2 + m_ipv4Address.size () * 4);
 }
 
-std::vector<Ipv4Address> DsrOptionRrepHeader::GetNodesAddress () const
+std::vector<Ipv4Address>
+DsrOptionRrepHeader::GetNodesAddress () const
 {
   return m_ipv4Address;
 }
 
-void DsrOptionRrepHeader::SetNodeAddress (uint8_t index, Ipv4Address addr)
+void
+DsrOptionRrepHeader::SetNodeAddress (uint8_t index, Ipv4Address addr)
 {
   m_ipv4Address.at (index) = addr;
 }
 
-Ipv4Address DsrOptionRrepHeader::GetNodeAddress (uint8_t index) const
+Ipv4Address
+DsrOptionRrepHeader::GetNodeAddress (uint8_t index) const
 {
   return m_ipv4Address.at (index);
 }
 
-Ipv4Address DsrOptionRrepHeader::GetTargetAddress (std::vector<Ipv4Address> ipv4Address) const
+Ipv4Address
+DsrOptionRrepHeader::GetTargetAddress (std::vector<Ipv4Address> ipv4Address) const
 {
   return m_ipv4Address.at (ipv4Address.size () - 1);
 }
 
-void DsrOptionRrepHeader::Print (std::ostream &os) const
+void
+DsrOptionRrepHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << "";
 
-  for (std::vector<Ipv4Address>::const_iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end (); it++)
+  for (std::vector<Ipv4Address>::const_iterator it = m_ipv4Address.begin ();
+       it != m_ipv4Address.end ();
+       it++)
     {
       os << *it << " ";
     }
@@ -460,12 +520,14 @@ void DsrOptionRrepHeader::Print (std::ostream &os) const
   os << ")";
 }
 
-uint32_t DsrOptionRrepHeader::GetSerializedSize () const
+uint32_t
+DsrOptionRrepHeader::GetSerializedSize () const
 {
   return 4 + m_ipv4Address.size () * 4;
 }
 
-void DsrOptionRrepHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionRrepHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
   uint8_t buff[4];
@@ -475,14 +537,16 @@ void DsrOptionRrepHeader::Serialize (Buffer::Iterator start) const
   i.WriteU8 (0);
   i.WriteU8 (0);
 
-  for (VectorIpv4Address_t::const_iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end (); it++)
+  for (VectorIpv4Address_t::const_iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end ();
+       it++)
     {
       it->Serialize (buff);
       i.Write (buff, 4);
     }
 }
 
-uint32_t DsrOptionRrepHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionRrepHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   uint8_t buff[4];
@@ -493,7 +557,8 @@ uint32_t DsrOptionRrepHeader::Deserialize (Buffer::Iterator start)
   i.ReadU8 ();
 
   uint8_t index = 0;
-  for (std::vector<Ipv4Address>::iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end (); it++)
+  for (std::vector<Ipv4Address>::iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end ();
+       it++)
     {
       i.Read (buff, 4);
       m_address = it->Deserialize (buff);
@@ -504,7 +569,8 @@ uint32_t DsrOptionRrepHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-DsrOptionHeader::Alignment DsrOptionRrepHeader::GetAlignment () const
+DsrOptionHeader::Alignment
+DsrOptionRrepHeader::GetAlignment () const
 {
   Alignment retVal = { 4, 0 };
   return retVal;
@@ -512,89 +578,104 @@ DsrOptionHeader::Alignment DsrOptionRrepHeader::GetAlignment () const
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionSRHeader);
 
-TypeId DsrOptionSRHeader::GetTypeId ()
+TypeId
+DsrOptionSRHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionSRHeader")
-    .AddConstructor<DsrOptionSRHeader> ()
-    .SetParent<DsrOptionHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionSRHeader> ()
+                          .SetParent<DsrOptionHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionSRHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionSRHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrOptionSRHeader::DsrOptionSRHeader ()
-  : m_segmentsLeft (0),
-    m_ipv4Address (0)
+    : m_segmentsLeft (0),
+      m_ipv4Address (0)
 {
   SetType (96);
   SetLength (2 + m_ipv4Address.size () * 4);
 }
 
 DsrOptionSRHeader::~DsrOptionSRHeader ()
-{}
+{
+}
 
-void DsrOptionSRHeader::SetSegmentsLeft (uint8_t segmentsLeft)
+void
+DsrOptionSRHeader::SetSegmentsLeft (uint8_t segmentsLeft)
 {
   m_segmentsLeft = segmentsLeft;
 }
 
-uint8_t DsrOptionSRHeader::GetSegmentsLeft () const
+uint8_t
+DsrOptionSRHeader::GetSegmentsLeft () const
 {
   return m_segmentsLeft;
 }
 
-void DsrOptionSRHeader::SetSalvage (uint8_t salvage)
+void
+DsrOptionSRHeader::SetSalvage (uint8_t salvage)
 {
   m_salvage = salvage;
 }
 
-uint8_t DsrOptionSRHeader::GetSalvage () const
+uint8_t
+DsrOptionSRHeader::GetSalvage () const
 {
   return m_salvage;
 }
 
-void DsrOptionSRHeader::SetNumberAddress (uint8_t n)
+void
+DsrOptionSRHeader::SetNumberAddress (uint8_t n)
 {
   m_ipv4Address.clear ();
   m_ipv4Address.assign (n, Ipv4Address ());
 }
 
-void DsrOptionSRHeader::SetNodesAddress (std::vector<Ipv4Address> ipv4Address)
+void
+DsrOptionSRHeader::SetNodesAddress (std::vector<Ipv4Address> ipv4Address)
 {
   m_ipv4Address = ipv4Address;
   SetLength (2 + m_ipv4Address.size () * 4);
 }
 
-std::vector<Ipv4Address> DsrOptionSRHeader::GetNodesAddress () const
+std::vector<Ipv4Address>
+DsrOptionSRHeader::GetNodesAddress () const
 {
   return m_ipv4Address;
 }
 
-void DsrOptionSRHeader::SetNodeAddress (uint8_t index, Ipv4Address addr)
+void
+DsrOptionSRHeader::SetNodeAddress (uint8_t index, Ipv4Address addr)
 {
   m_ipv4Address.at (index) = addr;
 }
 
-Ipv4Address DsrOptionSRHeader::GetNodeAddress (uint8_t index) const
+Ipv4Address
+DsrOptionSRHeader::GetNodeAddress (uint8_t index) const
 {
   return m_ipv4Address.at (index);
 }
 
-uint8_t DsrOptionSRHeader::GetNodeListSize () const
+uint8_t
+DsrOptionSRHeader::GetNodeListSize () const
 {
   return m_ipv4Address.size ();
 }
 
-void DsrOptionSRHeader::Print (std::ostream &os) const
+void
+DsrOptionSRHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength () << "";
 
-  for (std::vector<Ipv4Address>::const_iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end (); it++)
+  for (std::vector<Ipv4Address>::const_iterator it = m_ipv4Address.begin ();
+       it != m_ipv4Address.end ();
+       it++)
     {
       os << *it << " ";
     }
@@ -602,12 +683,14 @@ void DsrOptionSRHeader::Print (std::ostream &os) const
   os << ")";
 }
 
-uint32_t DsrOptionSRHeader::GetSerializedSize () const
+uint32_t
+DsrOptionSRHeader::GetSerializedSize () const
 {
   return 4 + m_ipv4Address.size () * 4;
 }
 
-void DsrOptionSRHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionSRHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
   uint8_t buff[4];
@@ -617,14 +700,16 @@ void DsrOptionSRHeader::Serialize (Buffer::Iterator start) const
   i.WriteU8 (m_salvage);
   i.WriteU8 (m_segmentsLeft);
 
-  for (VectorIpv4Address_t::const_iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end (); it++)
+  for (VectorIpv4Address_t::const_iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end ();
+       it++)
     {
       it->Serialize (buff);
       i.Write (buff, 4);
     }
 }
 
-uint32_t DsrOptionSRHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionSRHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
   uint8_t buff[4];
@@ -635,7 +720,8 @@ uint32_t DsrOptionSRHeader::Deserialize (Buffer::Iterator start)
   m_segmentsLeft = i.ReadU8 ();
 
   uint8_t index = 0;
-  for (std::vector<Ipv4Address>::iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end (); it++)
+  for (std::vector<Ipv4Address>::iterator it = m_ipv4Address.begin (); it != m_ipv4Address.end ();
+       it++)
     {
       i.Read (buff, 4);
       m_address = it->Deserialize (buff);
@@ -646,7 +732,8 @@ uint32_t DsrOptionSRHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-DsrOptionHeader::Alignment DsrOptionSRHeader::GetAlignment () const
+DsrOptionHeader::Alignment
+DsrOptionSRHeader::GetAlignment () const
 {
   Alignment retVal = { 4, 0 };
   return retVal;
@@ -654,87 +741,99 @@ DsrOptionHeader::Alignment DsrOptionSRHeader::GetAlignment () const
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionRerrHeader);
 
-TypeId DsrOptionRerrHeader::GetTypeId ()
+TypeId
+DsrOptionRerrHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionRerrHeader")
-    .AddConstructor<DsrOptionRerrHeader> ()
-    .SetParent<DsrOptionHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionRerrHeader> ()
+                          .SetParent<DsrOptionHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionRerrHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionRerrHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrOptionRerrHeader::DsrOptionRerrHeader ()
-  : m_errorType (0),
-    m_salvage (0),
-    m_errorLength (4)
+    : m_errorType (0),
+      m_salvage (0),
+      m_errorLength (4)
 {
   SetType (3);
   SetLength (18);
 }
 
 DsrOptionRerrHeader::~DsrOptionRerrHeader ()
-{}
+{
+}
 
-void DsrOptionRerrHeader::SetErrorType (uint8_t errorType)
+void
+DsrOptionRerrHeader::SetErrorType (uint8_t errorType)
 {
   m_errorType = errorType;
 }
 
-uint8_t DsrOptionRerrHeader::GetErrorType () const
+uint8_t
+DsrOptionRerrHeader::GetErrorType () const
 {
   return m_errorType;
 }
 
-void DsrOptionRerrHeader::SetSalvage (uint8_t salvage)
+void
+DsrOptionRerrHeader::SetSalvage (uint8_t salvage)
 {
   m_salvage = salvage;
 }
 
-uint8_t DsrOptionRerrHeader::GetSalvage () const
+uint8_t
+DsrOptionRerrHeader::GetSalvage () const
 {
   return m_salvage;
 }
 
-void DsrOptionRerrHeader::SetErrorSrc (Ipv4Address errorSrcAddress)
+void
+DsrOptionRerrHeader::SetErrorSrc (Ipv4Address errorSrcAddress)
 {
   m_errorSrcAddress = errorSrcAddress;
 }
 
-Ipv4Address DsrOptionRerrHeader::GetErrorSrc () const
+Ipv4Address
+DsrOptionRerrHeader::GetErrorSrc () const
 {
   return m_errorSrcAddress;
 }
 
-void DsrOptionRerrHeader::SetErrorDst (Ipv4Address errorDstAddress)
+void
+DsrOptionRerrHeader::SetErrorDst (Ipv4Address errorDstAddress)
 {
   m_errorDstAddress = errorDstAddress;
 }
 
-Ipv4Address DsrOptionRerrHeader::GetErrorDst () const
+Ipv4Address
+DsrOptionRerrHeader::GetErrorDst () const
 {
   return m_errorDstAddress;
 }
 
-void DsrOptionRerrHeader::Print (std::ostream &os) const
+void
+DsrOptionRerrHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength ()
      << " errorType = " << (uint32_t)m_errorType << " salvage = " << (uint32_t)m_salvage
      << " error source = " << m_errorSrcAddress << " error dst = " << m_errorDstAddress << " )";
-
 }
 
-uint32_t DsrOptionRerrHeader::GetSerializedSize () const
+uint32_t
+DsrOptionRerrHeader::GetSerializedSize () const
 {
   return 20;
 }
 
-void DsrOptionRerrHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionRerrHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -747,7 +846,8 @@ void DsrOptionRerrHeader::Serialize (Buffer::Iterator start) const
   i.Write (m_errorData.Begin (), m_errorData.End ());
 }
 
-uint32_t DsrOptionRerrHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionRerrHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -768,7 +868,8 @@ uint32_t DsrOptionRerrHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-DsrOptionHeader::Alignment DsrOptionRerrHeader::GetAlignment () const
+DsrOptionHeader::Alignment
+DsrOptionRerrHeader::GetAlignment () const
 {
   Alignment retVal = { 4, 0 };
   return retVal;
@@ -776,23 +877,24 @@ DsrOptionHeader::Alignment DsrOptionRerrHeader::GetAlignment () const
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionRerrUnreachHeader);
 
-TypeId DsrOptionRerrUnreachHeader::GetTypeId ()
+TypeId
+DsrOptionRerrUnreachHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionRerrUnreachHeader")
-    .AddConstructor<DsrOptionRerrUnreachHeader> ()
-    .SetParent<DsrOptionRerrHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionRerrUnreachHeader> ()
+                          .SetParent<DsrOptionRerrHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionRerrUnreachHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionRerrUnreachHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrOptionRerrUnreachHeader::DsrOptionRerrUnreachHeader ()
-  : m_salvage (0)
+    : m_salvage (0)
 {
   SetType (3);
   SetLength (18);
@@ -800,72 +902,86 @@ DsrOptionRerrUnreachHeader::DsrOptionRerrUnreachHeader ()
 }
 
 DsrOptionRerrUnreachHeader::~DsrOptionRerrUnreachHeader ()
-{}
+{
+}
 
-void DsrOptionRerrUnreachHeader::SetSalvage (uint8_t salvage)
+void
+DsrOptionRerrUnreachHeader::SetSalvage (uint8_t salvage)
 {
   m_salvage = salvage;
 }
 
-uint8_t DsrOptionRerrUnreachHeader::GetSalvage () const
+uint8_t
+DsrOptionRerrUnreachHeader::GetSalvage () const
 {
   return m_salvage;
 }
 
-void DsrOptionRerrUnreachHeader::SetErrorSrc (Ipv4Address errorSrcAddress)
+void
+DsrOptionRerrUnreachHeader::SetErrorSrc (Ipv4Address errorSrcAddress)
 {
   m_errorSrcAddress = errorSrcAddress;
 }
 
-Ipv4Address DsrOptionRerrUnreachHeader::GetErrorSrc () const
+Ipv4Address
+DsrOptionRerrUnreachHeader::GetErrorSrc () const
 {
   return m_errorSrcAddress;
 }
 
-void DsrOptionRerrUnreachHeader::SetErrorDst (Ipv4Address errorDstAddress)
+void
+DsrOptionRerrUnreachHeader::SetErrorDst (Ipv4Address errorDstAddress)
 {
   m_errorDstAddress = errorDstAddress;
 }
 
-Ipv4Address DsrOptionRerrUnreachHeader::GetErrorDst () const
+Ipv4Address
+DsrOptionRerrUnreachHeader::GetErrorDst () const
 {
   return m_errorDstAddress;
 }
 
-void DsrOptionRerrUnreachHeader::SetUnreachNode (Ipv4Address unreachNode)
+void
+DsrOptionRerrUnreachHeader::SetUnreachNode (Ipv4Address unreachNode)
 {
   m_unreachNode = unreachNode;
 }
 
-Ipv4Address DsrOptionRerrUnreachHeader::GetUnreachNode () const
+Ipv4Address
+DsrOptionRerrUnreachHeader::GetUnreachNode () const
 {
   return m_unreachNode;
 }
 
-void DsrOptionRerrUnreachHeader::SetOriginalDst (Ipv4Address originalDst)
+void
+DsrOptionRerrUnreachHeader::SetOriginalDst (Ipv4Address originalDst)
 {
   m_originalDst = originalDst;
 }
 
-Ipv4Address DsrOptionRerrUnreachHeader::GetOriginalDst () const
+Ipv4Address
+DsrOptionRerrUnreachHeader::GetOriginalDst () const
 {
   return m_originalDst;
 }
 
-void DsrOptionRerrUnreachHeader::Print (std::ostream &os) const
+void
+DsrOptionRerrUnreachHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength ()
      << " errorType = " << (uint32_t)m_errorType << " salvage = " << (uint32_t)m_salvage
      << " error source = " << m_errorSrcAddress << " error dst = " << m_errorDstAddress
-     << " unreach node = " <<  m_unreachNode << " )";
+     << " unreach node = " << m_unreachNode << " )";
 }
 
-uint32_t DsrOptionRerrUnreachHeader::GetSerializedSize () const
+uint32_t
+DsrOptionRerrUnreachHeader::GetSerializedSize () const
 {
   return 20;
 }
 
-void DsrOptionRerrUnreachHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionRerrUnreachHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -879,7 +995,8 @@ void DsrOptionRerrUnreachHeader::Serialize (Buffer::Iterator start) const
   WriteTo (i, m_originalDst);
 }
 
-uint32_t DsrOptionRerrUnreachHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionRerrUnreachHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -895,7 +1012,8 @@ uint32_t DsrOptionRerrUnreachHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-DsrOptionHeader::Alignment DsrOptionRerrUnreachHeader::GetAlignment () const
+DsrOptionHeader::Alignment
+DsrOptionRerrUnreachHeader::GetAlignment () const
 {
   Alignment retVal = { 4, 0 };
   return retVal;
@@ -903,23 +1021,24 @@ DsrOptionHeader::Alignment DsrOptionRerrUnreachHeader::GetAlignment () const
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionRerrUnsupportHeader);
 
-TypeId DsrOptionRerrUnsupportHeader::GetTypeId ()
+TypeId
+DsrOptionRerrUnsupportHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionRerrUnsupportHeader")
-    .AddConstructor<DsrOptionRerrUnsupportHeader> ()
-    .SetParent<DsrOptionRerrHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionRerrUnsupportHeader> ()
+                          .SetParent<DsrOptionRerrHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionRerrUnsupportHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionRerrUnsupportHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrOptionRerrUnsupportHeader::DsrOptionRerrUnsupportHeader ()
-  : m_salvage (0)
+    : m_salvage (0)
 {
   SetType (3);
   SetLength (14);
@@ -927,63 +1046,74 @@ DsrOptionRerrUnsupportHeader::DsrOptionRerrUnsupportHeader ()
 }
 
 DsrOptionRerrUnsupportHeader::~DsrOptionRerrUnsupportHeader ()
-{}
+{
+}
 
-void DsrOptionRerrUnsupportHeader::SetSalvage (uint8_t salvage)
+void
+DsrOptionRerrUnsupportHeader::SetSalvage (uint8_t salvage)
 {
   m_salvage = salvage;
 }
 
-uint8_t DsrOptionRerrUnsupportHeader::GetSalvage () const
+uint8_t
+DsrOptionRerrUnsupportHeader::GetSalvage () const
 {
   return m_salvage;
 }
 
-void DsrOptionRerrUnsupportHeader::SetErrorSrc (Ipv4Address errorSrcAddress)
+void
+DsrOptionRerrUnsupportHeader::SetErrorSrc (Ipv4Address errorSrcAddress)
 {
   m_errorSrcAddress = errorSrcAddress;
 }
 
-Ipv4Address DsrOptionRerrUnsupportHeader::GetErrorSrc () const
+Ipv4Address
+DsrOptionRerrUnsupportHeader::GetErrorSrc () const
 {
   return m_errorSrcAddress;
 }
 
-void DsrOptionRerrUnsupportHeader::SetErrorDst (Ipv4Address errorDstAddress)
+void
+DsrOptionRerrUnsupportHeader::SetErrorDst (Ipv4Address errorDstAddress)
 {
   m_errorDstAddress = errorDstAddress;
 }
 
-Ipv4Address DsrOptionRerrUnsupportHeader::GetErrorDst () const
+Ipv4Address
+DsrOptionRerrUnsupportHeader::GetErrorDst () const
 {
   return m_errorDstAddress;
 }
 
-void DsrOptionRerrUnsupportHeader::SetUnsupported (uint16_t unsupport)
+void
+DsrOptionRerrUnsupportHeader::SetUnsupported (uint16_t unsupport)
 {
   m_unsupport = unsupport;
 }
 
-uint16_t DsrOptionRerrUnsupportHeader::GetUnsupported () const
+uint16_t
+DsrOptionRerrUnsupportHeader::GetUnsupported () const
 {
   return m_unsupport;
 }
 
-void DsrOptionRerrUnsupportHeader::Print (std::ostream &os) const
+void
+DsrOptionRerrUnsupportHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength ()
      << " errorType = " << (uint32_t)m_errorType << " salvage = " << (uint32_t)m_salvage
      << " error source = " << m_errorSrcAddress << " error dst = " << m_errorDstAddress
-     << " unsupported option = " <<  m_unsupport << " )";
-
+     << " unsupported option = " << m_unsupport << " )";
 }
 
-uint32_t DsrOptionRerrUnsupportHeader::GetSerializedSize () const
+uint32_t
+DsrOptionRerrUnsupportHeader::GetSerializedSize () const
 {
   return 16;
 }
 
-void DsrOptionRerrUnsupportHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionRerrUnsupportHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -994,10 +1124,10 @@ void DsrOptionRerrUnsupportHeader::Serialize (Buffer::Iterator start) const
   WriteTo (i, m_errorSrcAddress);
   WriteTo (i, m_errorDstAddress);
   i.WriteU16 (m_unsupport);
-
 }
 
-uint32_t DsrOptionRerrUnsupportHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionRerrUnsupportHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -1012,7 +1142,8 @@ uint32_t DsrOptionRerrUnsupportHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-DsrOptionHeader::Alignment DsrOptionRerrUnsupportHeader::GetAlignment () const
+DsrOptionHeader::Alignment
+DsrOptionRerrUnsupportHeader::GetAlignment () const
 {
   Alignment retVal = { 4, 0 };
   return retVal;
@@ -1020,23 +1151,24 @@ DsrOptionHeader::Alignment DsrOptionRerrUnsupportHeader::GetAlignment () const
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionAckReqHeader);
 
-TypeId DsrOptionAckReqHeader::GetTypeId ()
+TypeId
+DsrOptionAckReqHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionAckReqHeader")
-    .AddConstructor<DsrOptionAckReqHeader> ()
-    .SetParent<DsrOptionHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionAckReqHeader> ()
+                          .SetParent<DsrOptionHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionAckReqHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionAckReqHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrOptionAckReqHeader::DsrOptionAckReqHeader ()
-  : m_identification (0)
+    : m_identification (0)
 
 {
   SetType (160);
@@ -1044,30 +1176,36 @@ DsrOptionAckReqHeader::DsrOptionAckReqHeader ()
 }
 
 DsrOptionAckReqHeader::~DsrOptionAckReqHeader ()
-{}
+{
+}
 
-void DsrOptionAckReqHeader::SetAckId (uint16_t identification)
+void
+DsrOptionAckReqHeader::SetAckId (uint16_t identification)
 {
   m_identification = identification;
 }
 
-uint16_t DsrOptionAckReqHeader::GetAckId () const
+uint16_t
+DsrOptionAckReqHeader::GetAckId () const
 {
   return m_identification;
 }
 
-void DsrOptionAckReqHeader::Print (std::ostream &os) const
+void
+DsrOptionAckReqHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength ()
      << " id = " << m_identification << " )";
 }
 
-uint32_t DsrOptionAckReqHeader::GetSerializedSize () const
+uint32_t
+DsrOptionAckReqHeader::GetSerializedSize () const
 {
   return 4;
 }
 
-void DsrOptionAckReqHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionAckReqHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -1076,7 +1214,8 @@ void DsrOptionAckReqHeader::Serialize (Buffer::Iterator start) const
   i.WriteU16 (m_identification);
 }
 
-uint32_t DsrOptionAckReqHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionAckReqHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -1087,7 +1226,8 @@ uint32_t DsrOptionAckReqHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-DsrOptionHeader::Alignment DsrOptionAckReqHeader::GetAlignment () const
+DsrOptionHeader::Alignment
+DsrOptionAckReqHeader::GetAlignment () const
 {
   Alignment retVal = { 4, 0 };
   return retVal;
@@ -1095,75 +1235,85 @@ DsrOptionHeader::Alignment DsrOptionAckReqHeader::GetAlignment () const
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionAckHeader);
 
-TypeId DsrOptionAckHeader::GetTypeId ()
+TypeId
+DsrOptionAckHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionAckHeader")
-    .AddConstructor<DsrOptionAckHeader> ()
-    .SetParent<DsrOptionHeader> ()
-    .SetGroupName ("Dsr")
-  ;
+                          .AddConstructor<DsrOptionAckHeader> ()
+                          .SetParent<DsrOptionHeader> ()
+                          .SetGroupName ("Dsr");
   return tid;
 }
 
-TypeId DsrOptionAckHeader::GetInstanceTypeId () const
+TypeId
+DsrOptionAckHeader::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
 DsrOptionAckHeader::DsrOptionAckHeader ()
-  :    m_identification (0)
+    : m_identification (0)
 {
   SetType (32);
   SetLength (10);
 }
 
 DsrOptionAckHeader::~DsrOptionAckHeader ()
-{}
+{
+}
 
-void DsrOptionAckHeader::SetAckId (uint16_t identification)
+void
+DsrOptionAckHeader::SetAckId (uint16_t identification)
 {
   m_identification = identification;
 }
 
-uint16_t DsrOptionAckHeader::GetAckId () const
+uint16_t
+DsrOptionAckHeader::GetAckId () const
 {
   return m_identification;
 }
 
-void DsrOptionAckHeader::SetRealSrc (Ipv4Address realSrcAddress)
+void
+DsrOptionAckHeader::SetRealSrc (Ipv4Address realSrcAddress)
 {
   m_realSrcAddress = realSrcAddress;
 }
 
-Ipv4Address DsrOptionAckHeader::GetRealSrc () const
+Ipv4Address
+DsrOptionAckHeader::GetRealSrc () const
 {
   return m_realSrcAddress;
 }
 
-void DsrOptionAckHeader::SetRealDst (Ipv4Address realDstAddress)
+void
+DsrOptionAckHeader::SetRealDst (Ipv4Address realDstAddress)
 {
   m_realDstAddress = realDstAddress;
 }
 
-Ipv4Address DsrOptionAckHeader::GetRealDst () const
+Ipv4Address
+DsrOptionAckHeader::GetRealDst () const
 {
   return m_realDstAddress;
 }
 
-void DsrOptionAckHeader::Print (std::ostream &os) const
+void
+DsrOptionAckHeader::Print (std::ostream& os) const
 {
   os << "( type = " << (uint32_t)GetType () << " length = " << (uint32_t)GetLength ()
      << " id = " << m_identification << " real src = " << m_realSrcAddress
      << " real dst = " << m_realDstAddress << " )";
-
 }
 
-uint32_t DsrOptionAckHeader::GetSerializedSize () const
+uint32_t
+DsrOptionAckHeader::GetSerializedSize () const
 {
   return 12;
 }
 
-void DsrOptionAckHeader::Serialize (Buffer::Iterator start) const
+void
+DsrOptionAckHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
@@ -1174,7 +1324,8 @@ void DsrOptionAckHeader::Serialize (Buffer::Iterator start) const
   WriteTo (i, m_realDstAddress);
 }
 
-uint32_t DsrOptionAckHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DsrOptionAckHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
@@ -1187,7 +1338,8 @@ uint32_t DsrOptionAckHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-DsrOptionHeader::Alignment DsrOptionAckHeader::GetAlignment () const
+DsrOptionHeader::Alignment
+DsrOptionAckHeader::GetAlignment () const
 {
   Alignment retVal = { 4, 0 };
   return retVal;

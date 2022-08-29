@@ -30,22 +30,23 @@
 
 #include <ns3/nstime.h>
 #include <ns3/ptr.h>
+
 #include <unordered_map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class RemoteChannelBundle;
 
 /**
-* \ingroup mpi
-*
-* \brief Singleton for managing the RemoteChannelBundles for each process.
-*
-* Manages collective tasks associated with the bundle collection.
-*/
+ * \ingroup mpi
+ *
+ * \brief Singleton for managing the RemoteChannelBundles for each process.
+ *
+ * Manages collective tasks associated with the bundle collection.
+ */
 class RemoteChannelBundleManager
 {
-
 public:
   /**
    * Get the bundle corresponding to a remote rank.
@@ -87,24 +88,25 @@ public:
   static void Destroy (void);
 
 private:
-
   /**
    * Private ctor to prevent creation outside of singleton pattern.
    */
   RemoteChannelBundleManager ()
-  {}
+  {
+  }
 
   /**
    * Private dtor to prevent destruction outside of singleton pattern.
    */
   ~RemoteChannelBundleManager ()
-  {}
+  {
+  }
 
   /**
    * Container for all remote channel bundles for this task.
    *
    */
-  typedef std::unordered_map<uint32_t, Ptr<RemoteChannelBundle> > RemoteChannelMap;
+  typedef std::unordered_map<uint32_t, Ptr<RemoteChannelBundle>> RemoteChannelMap;
   /** The remote channel bundles. */
   static RemoteChannelMap g_remoteChannelBundles;
 
@@ -115,6 +117,6 @@ private:
   static bool g_initialized;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif

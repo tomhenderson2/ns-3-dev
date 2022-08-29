@@ -25,10 +25,10 @@
  * ns3::GnuplotHelper.
  */
 
-#include <string>
-
 #include "ns3/core-module.h"
 #include "ns3/stats-module.h"
+
+#include <string>
 
 using namespace ns3;
 
@@ -54,8 +54,8 @@ private:
   /// Counts how many time this function is called.
   void Count (void);
 
-  TracedValue<uint32_t> m_counter; //!< Simple counter
-  Ptr<ExponentialRandomVariable> m_var; //!< Random number generator.
+  TracedValue<uint32_t> m_counter;  //!< Simple counter
+  Ptr<ExponentialRandomVariable> m_var;  //!< Random number generator.
 };
 
 NS_OBJECT_ENSURE_REGISTERED (Emitter);
@@ -64,14 +64,13 @@ TypeId
 Emitter::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Emitter")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<Emitter> ()
-    .AddTraceSource ("Counter",
-                     "sample counter",
-                     MakeTraceSourceAccessor (&Emitter::m_counter),
-                     "ns3::TracedValueCallback::Double")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<Emitter> ()
+                          .AddTraceSource ("Counter",
+                                           "sample counter",
+                                           MakeTraceSourceAccessor (&Emitter::m_counter),
+                                           "ns3::TracedValueCallback::Double");
   return tid;
 }
 
@@ -98,7 +97,8 @@ Emitter::Count (void)
   Simulator::Schedule (Seconds (m_var->GetValue ()), &Emitter::Count, this);
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -121,11 +121,8 @@ int main (int argc, char *argv[])
 
   // Configure the plot.  Arguments include file prefix, plot title,
   // x-label, y-label, and output file type
-  plotHelper.ConfigurePlot ("gnuplot-helper-example",
-                            "Emitter Count vs. Time",
-                            "Time (Seconds)",
-                            "Emitter Count",
-                            "png");
+  plotHelper.ConfigurePlot (
+      "gnuplot-helper-example", "Emitter Count vs. Time", "Time (Seconds)", "Emitter Count", "png");
 
   // Create a probe.  Because the trace source we are interested in is
   // of type uint32_t, we specify the type of probe to use by the first

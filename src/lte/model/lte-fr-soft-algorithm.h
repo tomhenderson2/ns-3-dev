@@ -23,13 +23,14 @@
 #define LTE_FR_SOFT_ALGORITHM_H
 
 #include <ns3/lte-ffr-algorithm.h>
-#include <ns3/lte-ffr-sap.h>
 #include <ns3/lte-ffr-rrc-sap.h>
+#include <ns3/lte-ffr-sap.h>
 #include <ns3/lte-rrc-sap.h>
+
 #include <map>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \brief Soft Frequency Reuse algorithm implementation
@@ -70,13 +71,15 @@ protected:
   virtual void Reconfigure ();
 
   // FFR SAP PROVIDER IMPLEMENTATION
-  virtual std::vector <bool> DoGetAvailableDlRbg ();
+  virtual std::vector<bool> DoGetAvailableDlRbg ();
   virtual bool DoIsDlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual std::vector <bool> DoGetAvailableUlRbg ();
+  virtual std::vector<bool> DoGetAvailableUlRbg ();
   virtual bool DoIsUlRbgAvailableForUe (int i, uint16_t rnti);
-  virtual void DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
-  virtual void DoReportUlCqiInfo ( std::map <uint16_t, std::vector <double> > ulCqiMap );
+  virtual void
+  DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params);
+  virtual void
+  DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params);
+  virtual void DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap);
   virtual uint8_t DoGetTpc (uint16_t rnti);
   virtual uint16_t DoGetMinContinuousUlBandwidth ();
 
@@ -109,26 +112,26 @@ private:
   void InitializeUplinkRbgMaps ();
 
   // FFR SAP
-  LteFfrSapUser* m_ffrSapUser; ///< FFR SAP user
-  LteFfrSapProvider* m_ffrSapProvider; ///< FFR SAP provider
+  LteFfrSapUser* m_ffrSapUser;  ///< FFR SAP user
+  LteFfrSapProvider* m_ffrSapProvider;  ///< FFR SAP provider
 
   // FFR RRF SAP
-  LteFfrRrcSapUser* m_ffrRrcSapUser; ///< FFR RRC SAP user
-  LteFfrRrcSapProvider* m_ffrRrcSapProvider; ///< FFR RRC SAP provider
+  LteFfrRrcSapUser* m_ffrRrcSapUser;  ///< FFR RRC SAP user
+  LteFfrRrcSapProvider* m_ffrRrcSapProvider;  ///< FFR RRC SAP provider
 
-  bool m_isEdgeSubBandForCenterUe; ///< is edge subband for center UE?
+  bool m_isEdgeSubBandForCenterUe;  ///< is edge subband for center UE?
 
-  uint8_t m_dlEdgeSubBandOffset; ///< DL edge subband offset
-  uint8_t m_dlEdgeSubBandwidth; ///< DL edge subbandwidth
+  uint8_t m_dlEdgeSubBandOffset;  ///< DL edge subband offset
+  uint8_t m_dlEdgeSubBandwidth;  ///< DL edge subbandwidth
 
-  uint8_t m_ulEdgeSubBandOffset; ///< UL edge subband offset
-  uint8_t m_ulEdgeSubBandwidth; ///< UL edge subbandwidth
+  uint8_t m_ulEdgeSubBandOffset;  ///< UL edge subband offset
+  uint8_t m_ulEdgeSubBandwidth;  ///< UL edge subbandwidth
 
-  std::vector <bool> m_dlRbgMap; ///< DL RBG map
-  std::vector <bool> m_ulRbgMap; ///< UL RBG map
+  std::vector<bool> m_dlRbgMap;  ///< DL RBG map
+  std::vector<bool> m_ulRbgMap;  ///< UL RBG map
 
-  std::vector <bool> m_dlEdgeRbgMap; ///< DL edge RBG map
-  std::vector <bool> m_ulEdgeRbgMap; ///< UL edge RBG map
+  std::vector<bool> m_dlEdgeRbgMap;  ///< DL edge RBG map
+  std::vector<bool> m_ulEdgeRbgMap;  ///< UL edge RBG map
 
   /// SubBand enumeration
   enum SubBand
@@ -138,24 +141,22 @@ private:
     CellEdge
   };
 
-  std::map< uint16_t, uint8_t > m_ues; ///< UEs
-  std::vector<uint16_t> m_edgeUes; ///< Edge UEs
+  std::map<uint16_t, uint8_t> m_ues;  ///< UEs
+  std::vector<uint16_t> m_edgeUes;  ///< Edge UEs
 
-  uint8_t m_edgeSubBandThreshold; ///< Edge subband threshold
+  uint8_t m_edgeSubBandThreshold;  ///< Edge subband threshold
 
-  uint8_t m_centerPowerOffset; ///< center power offset
-  uint8_t m_edgePowerOffset; ///< edge power offset
+  uint8_t m_centerPowerOffset;  ///< center power offset
+  uint8_t m_edgePowerOffset;  ///< edge power offset
 
-  uint8_t m_centerAreaTpc; ///< center area tpc
-  uint8_t m_edgeAreaTpc; ///< edge area tpc
+  uint8_t m_centerAreaTpc;  ///< center area tpc
+  uint8_t m_edgeAreaTpc;  ///< edge area tpc
 
   /// The expected measurement identity
   uint8_t m_measId;
 
-}; // end of class LteFrSoftAlgorithm
+};  // end of class LteFrSoftAlgorithm
 
-
-} // end of namespace ns3
-
+}  // end of namespace ns3
 
 #endif /* LTE_FR_SOFT_ALGORITHM_H */

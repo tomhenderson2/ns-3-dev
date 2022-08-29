@@ -16,15 +16,15 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/ipv6-address-helper.h"
-#include "ns3/ipv6-address-generator.h"
+#include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/simple-net-device.h"
+#include "ns3/ipv6-address-generator.h"
+#include "ns3/ipv6-address-helper.h"
+#include "ns3/log.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
-#include "ns3/internet-stack-helper.h"
+#include "ns3/simple-net-device.h"
 #include "ns3/test.h"
-#include "ns3/log.h"
 
 using namespace ns3;
 
@@ -46,11 +46,13 @@ private:
 };
 
 IpAddressHelperTestCasev6::IpAddressHelperTestCasev6 ()
-  : TestCase ("IpAddressHelper Ipv6 test case")
-{}
+    : TestCase ("IpAddressHelper Ipv6 test case")
+{
+}
 
 IpAddressHelperTestCasev6::~IpAddressHelperTestCasev6 ()
-{}
+{
+}
 
 void
 IpAddressHelperTestCasev6::DoRun (void)
@@ -64,7 +66,8 @@ IpAddressHelperTestCasev6::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ipAddr1, Ipv6Address ("2001:db8::2"), "Ipv6AddressHelper failure");
   ip1.NewNetwork ();
   ipAddr1 = ip1.NewAddress ();
-  NS_TEST_ASSERT_MSG_EQ (ipAddr1, Ipv6Address ("2001:db8:0:1:0:0:0:1"), "Ipv6AddressHelper failure");
+  NS_TEST_ASSERT_MSG_EQ (
+      ipAddr1, Ipv6Address ("2001:db8:0:1:0:0:0:1"), "Ipv6AddressHelper failure");
 
   // Reset
   ip1.SetBase (Ipv6Address ("2001:db81::"), Ipv6Prefix (32), Ipv6Address ("::1"));
@@ -89,12 +92,12 @@ IpAddressHelperTestCasev6::DoRun (void)
 
   // Reset
   ip1.SetBase (Ipv6Address ("2001:dddd::"), Ipv6Prefix (64), Ipv6Address ("::1"));
-  ipAddr1 = ip1.NewAddress (); // ::1
-  ipAddr1 = ip1.NewAddress (); // ::2
-  ipAddr1 = ip1.NewAddress (); // ::3
-  ip1.NewNetwork (); // 0:1
-  ip1.NewNetwork (); // 0:2
-  ipAddr1 = ip1.NewAddress (); // ::1 again
+  ipAddr1 = ip1.NewAddress ();  // ::1
+  ipAddr1 = ip1.NewAddress ();  // ::2
+  ipAddr1 = ip1.NewAddress ();  // ::3
+  ip1.NewNetwork ();  // 0:1
+  ip1.NewNetwork ();  // 0:2
+  ipAddr1 = ip1.NewAddress ();  // ::1 again
   NS_TEST_ASSERT_MSG_EQ (ipAddr1, Ipv6Address ("2001:dddd:0:2::1"), "Ipv6AddressHelper failure");
 
   // Set again
@@ -104,9 +107,10 @@ IpAddressHelperTestCasev6::DoRun (void)
 
   // Reset again
   ip1.SetBase (Ipv6Address ("2001:f00d:cafe:00ff::"), Ipv6Prefix (64), Ipv6Address ("::1"));
-  ip1.NewNetwork (); // "2001:f00d:cafe:0100::"
-  ipAddr1 = ip1.NewAddress (); // ::1 again
-  NS_TEST_ASSERT_MSG_EQ (ipAddr1, Ipv6Address ("2001:f00d:cafe:0100::1"), "Ipv6AddressHelper failure");
+  ip1.NewNetwork ();  // "2001:f00d:cafe:0100::"
+  ipAddr1 = ip1.NewAddress ();  // ::1 again
+  NS_TEST_ASSERT_MSG_EQ (
+      ipAddr1, Ipv6Address ("2001:f00d:cafe:0100::1"), "Ipv6AddressHelper failure");
 
   // Test container assignment
   NodeContainer n;
@@ -137,15 +141,23 @@ IpAddressHelperTestCasev6::DoRun (void)
   Ipv6InterfaceAddress d2addr;
   // Interface 0 is loopback, interface 1 is s1, and the 0th addr is linklocal
   // so we look at address (1,1)
-  d1addr = n.Get (0)->GetObject <Ipv6> ()->GetAddress (1, 1);
-  NS_TEST_ASSERT_MSG_EQ (d1addr.GetAddress (), Ipv6Address ("2001:00aa:0000:0000:0200:00ff:fe00:0001"), "Ipv6AddressHelper failure");
+  d1addr = n.Get (0)->GetObject<Ipv6> ()->GetAddress (1, 1);
+  NS_TEST_ASSERT_MSG_EQ (d1addr.GetAddress (),
+                         Ipv6Address ("2001:00aa:0000:0000:0200:00ff:fe00:0001"),
+                         "Ipv6AddressHelper failure");
   // Look also at the interface container (device 0, address 1)
-  NS_TEST_ASSERT_MSG_EQ (ic.GetAddress (0,1), Ipv6Address ("2001:00aa:0000:0000:0200:00ff:fe00:0001"), "Ipv6AddressHelper failure");
-  d2addr = n.Get (1)->GetObject <Ipv6> ()->GetAddress (1, 1);
+  NS_TEST_ASSERT_MSG_EQ (ic.GetAddress (0, 1),
+                         Ipv6Address ("2001:00aa:0000:0000:0200:00ff:fe00:0001"),
+                         "Ipv6AddressHelper failure");
+  d2addr = n.Get (1)->GetObject<Ipv6> ()->GetAddress (1, 1);
   // Look at second container
-  NS_TEST_ASSERT_MSG_EQ (d2addr.GetAddress (), Ipv6Address ("2001:00aa:0000:0000:0200:00ff:fe00:0002"), "Ipv6AddressHelper failure");
+  NS_TEST_ASSERT_MSG_EQ (d2addr.GetAddress (),
+                         Ipv6Address ("2001:00aa:0000:0000:0200:00ff:fe00:0002"),
+                         "Ipv6AddressHelper failure");
   // Look also at the interface container (device 0, address 1)
-  NS_TEST_ASSERT_MSG_EQ (ic.GetAddress (1,1), Ipv6Address ("2001:00aa:0000:0000:0200:00ff:fe00:0002"), "Ipv6AddressHelper failure");
+  NS_TEST_ASSERT_MSG_EQ (ic.GetAddress (1, 1),
+                         Ipv6Address ("2001:00aa:0000:0000:0200:00ff:fe00:0002"),
+                         "Ipv6AddressHelper failure");
 }
 
 void
@@ -154,7 +166,6 @@ IpAddressHelperTestCasev6::DoTeardown (void)
   Ipv6AddressGenerator::Reset ();
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup internet-test
@@ -169,9 +180,10 @@ public:
 };
 
 Ipv6AddressHelperTestSuite::Ipv6AddressHelperTestSuite ()
-  : TestSuite ("ipv6-address-helper", UNIT)
+    : TestSuite ("ipv6-address-helper", UNIT)
 {
   AddTestCase (new IpAddressHelperTestCasev6, TestCase::QUICK);
 }
 
-static Ipv6AddressHelperTestSuite ipv6AddressHelperTestSuite; //!< Static variable for test initialization
+static Ipv6AddressHelperTestSuite
+    ipv6AddressHelperTestSuite;  //!< Static variable for test initialization

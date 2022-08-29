@@ -19,16 +19,16 @@
  *         Pavel Boyko <boyko@iitp.ru>
  */
 
-
 #ifndef MESH_HELPER_H
 #define MESH_HELPER_H
 
 #include "ns3/mesh-stack-installer.h"
-#include "ns3/wifi-standards.h"
-#include "ns3/qos-utils.h"
 #include "ns3/object-factory.h"
+#include "ns3/qos-utils.h"
+#include "ns3/wifi-standards.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class NetDeviceContainer;
 class WifiPhyHelper;
@@ -81,14 +81,22 @@ public:
    * All the attributes specified in this method should exist
    * in the requested mac.
    */
-  void SetMacType (std::string n0 = "", const AttributeValue &v0 = EmptyAttributeValue (),
-                   std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                   std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                   std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                   std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                   std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                   std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                   std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue ());
+  void SetMacType (std::string n0 = "",
+                   const AttributeValue& v0 = EmptyAttributeValue (),
+                   std::string n1 = "",
+                   const AttributeValue& v1 = EmptyAttributeValue (),
+                   std::string n2 = "",
+                   const AttributeValue& v2 = EmptyAttributeValue (),
+                   std::string n3 = "",
+                   const AttributeValue& v3 = EmptyAttributeValue (),
+                   std::string n4 = "",
+                   const AttributeValue& v4 = EmptyAttributeValue (),
+                   std::string n5 = "",
+                   const AttributeValue& v5 = EmptyAttributeValue (),
+                   std::string n6 = "",
+                   const AttributeValue& v6 = EmptyAttributeValue (),
+                   std::string n7 = "",
+                   const AttributeValue& v7 = EmptyAttributeValue ());
   /**
    * \param type the type of ns3::WifiRemoteStationManager to create.
    * \param n0 the name of the attribute to set
@@ -111,23 +119,31 @@ public:
    * All the attributes specified in this method should exist
    * in the requested station manager.
    */
-  void
-  SetRemoteStationManager (std::string type,
-                           std::string n0 = "", const AttributeValue &v0 = EmptyAttributeValue (),
-                           std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                           std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                           std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                           std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                           std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                           std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                           std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue ());
+  void SetRemoteStationManager (std::string type,
+                                std::string n0 = "",
+                                const AttributeValue& v0 = EmptyAttributeValue (),
+                                std::string n1 = "",
+                                const AttributeValue& v1 = EmptyAttributeValue (),
+                                std::string n2 = "",
+                                const AttributeValue& v2 = EmptyAttributeValue (),
+                                std::string n3 = "",
+                                const AttributeValue& v3 = EmptyAttributeValue (),
+                                std::string n4 = "",
+                                const AttributeValue& v4 = EmptyAttributeValue (),
+                                std::string n5 = "",
+                                const AttributeValue& v5 = EmptyAttributeValue (),
+                                std::string n6 = "",
+                                const AttributeValue& v6 = EmptyAttributeValue (),
+                                std::string n7 = "",
+                                const AttributeValue& v7 = EmptyAttributeValue ());
   /**
    * Set standard
    * \param standard the wifi phy standard
    */
   void SetStandard (enum WifiStandard standard);
+
   /// \todo SetMeshId
-  //void SetMeshId (std::string s);
+  // void SetMeshId (std::string s);
   /**
    *  \brief Spread/not spread frequency channels of MP interfaces.
    *
@@ -159,8 +175,7 @@ public:
    *
    * \return list of created mesh point devices, see MeshPointDevice
    */
-  NetDeviceContainer
-  Install (const WifiPhyHelper &phyHelper, NodeContainer c) const;
+  NetDeviceContainer Install (const WifiPhyHelper& phyHelper, NodeContainer c) const;
   /**
    * \param type the type of ns3::MeshStack.
    * \param n0 the name of the attribute to set
@@ -181,14 +196,22 @@ public:
    * \param v7 the value of the attribute to set
    */
   void SetStackInstaller (std::string type,
-                          std::string n0 = "", const AttributeValue &v0 = EmptyAttributeValue (),
-                          std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                          std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                          std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                          std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                          std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                          std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                          std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue ());
+                          std::string n0 = "",
+                          const AttributeValue& v0 = EmptyAttributeValue (),
+                          std::string n1 = "",
+                          const AttributeValue& v1 = EmptyAttributeValue (),
+                          std::string n2 = "",
+                          const AttributeValue& v2 = EmptyAttributeValue (),
+                          std::string n3 = "",
+                          const AttributeValue& v3 = EmptyAttributeValue (),
+                          std::string n4 = "",
+                          const AttributeValue& v4 = EmptyAttributeValue (),
+                          std::string n5 = "",
+                          const AttributeValue& v5 = EmptyAttributeValue (),
+                          std::string n6 = "",
+                          const AttributeValue& v6 = EmptyAttributeValue (),
+                          std::string n7 = "",
+                          const AttributeValue& v7 = EmptyAttributeValue ());
 
   /**
    * \brief Print statistics.
@@ -228,20 +251,19 @@ private:
    * \param channelId
    * \returns a WifiNetDevice with ready-to-use interface
    */
-  Ptr<WifiNetDevice> CreateInterface (const WifiPhyHelper &phyHelper, Ptr<Node> node, uint16_t channelId) const;
-  uint32_t m_nInterfaces; ///< number of interfaces
-  ChannelPolicy m_spreadChannelPolicy; ///< spread channel policy
-  Ptr<MeshStack> m_stack; ///< stack
-  ObjectFactory m_stackFactory; ///< stack factory
+  Ptr<WifiNetDevice>
+  CreateInterface (const WifiPhyHelper& phyHelper, Ptr<Node> node, uint16_t channelId) const;
+  uint32_t m_nInterfaces;  ///< number of interfaces
+  ChannelPolicy m_spreadChannelPolicy;  ///< spread channel policy
+  Ptr<MeshStack> m_stack;  ///< stack
+  ObjectFactory m_stackFactory;  ///< stack factory
 
   // Interface factory
-  ObjectFactory m_mac; ///< the MAC
-  ObjectFactory m_stationManager; ///< the station manager
-  ObjectFactory m_ackPolicySelector[4]; ///< ack policy selector for all ACs
-  enum WifiStandard m_standard; ///< standard
-
+  ObjectFactory m_mac;  ///< the MAC
+  ObjectFactory m_stationManager;  ///< the station manager
+  ObjectFactory m_ackPolicySelector[4];  ///< ack policy selector for all ACs
+  enum WifiStandard m_standard;  ///< standard
 };
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* MESH_HELPER_H */
-

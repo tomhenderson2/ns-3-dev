@@ -22,13 +22,12 @@
 #ifndef THREE_GPP_HTTP_VARIABLES_H
 #define THREE_GPP_HTTP_VARIABLES_H
 
-#include <ns3/object.h>
 #include <ns3/nstime.h>
+#include <ns3/object.h>
 #include <ns3/random-variable-stream.h>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \ingroup http
@@ -278,33 +277,33 @@ private:
    */
   void UpdateEmbeddedObjectMuAndSigma (void);
 
-  void DoInitialize (void);   // overridden from base class
+  void DoInitialize (void);  // overridden from base class
 
   /**
    * Random variable for determining MTU size (in bytes).
    */
-  Ptr<UniformRandomVariable>      m_mtuSizeRng;
+  Ptr<UniformRandomVariable> m_mtuSizeRng;
   /**
    * Random variable for determining request size (in bytes).
    */
-  Ptr<ConstantRandomVariable>     m_requestSizeRng;
+  Ptr<ConstantRandomVariable> m_requestSizeRng;
   /**
    * Random variable for determining the delay needed to generate a main object
    * (in seconds).
    */
-  Ptr<ConstantRandomVariable>     m_mainObjectGenerationDelayRng;
+  Ptr<ConstantRandomVariable> m_mainObjectGenerationDelayRng;
   /**
    * Random variable for determining main object size (in bytes).
    */
-  Ptr<LogNormalRandomVariable>    m_mainObjectSizeRng;
+  Ptr<LogNormalRandomVariable> m_mainObjectSizeRng;
   /// Mean parameter for #m_mainObjectSizeRng;
-  uint32_t                        m_mainObjectSizeMean;
+  uint32_t m_mainObjectSizeMean;
   /// Standard deviation parameter for #m_mainObjectSizeRng;
-  uint32_t                        m_mainObjectSizeStdDev;
+  uint32_t m_mainObjectSizeStdDev;
   /// Lower bound parameter for #m_mainObjectSizeRng;
-  uint32_t                        m_mainObjectSizeMin;
+  uint32_t m_mainObjectSizeMin;
   /// Upper bound parameter for #m_mainObjectSizeRng;
-  uint32_t                        m_mainObjectSizeMax;
+  uint32_t m_mainObjectSizeMax;
   /// Lower MTU size
   uint32_t m_lowMtu;
   /// Higher MTU size
@@ -315,38 +314,36 @@ private:
    * Random variable for determining the delay needed to generate an embedded
    * object (in seconds).
    */
-  Ptr<ConstantRandomVariable>     m_embeddedObjectGenerationDelayRng;
+  Ptr<ConstantRandomVariable> m_embeddedObjectGenerationDelayRng;
   /**
    * Random variable for determining embedded object size (in bytes).
    */
-  Ptr<LogNormalRandomVariable>    m_embeddedObjectSizeRng;
+  Ptr<LogNormalRandomVariable> m_embeddedObjectSizeRng;
   /// Mean parameter for #m_embeddedObjectSizeRng.
-  uint32_t                        m_embeddedObjectSizeMean;
+  uint32_t m_embeddedObjectSizeMean;
   /// Standard deviation parameter for #m_embeddedObjectSizeRng.
-  uint32_t                        m_embeddedObjectSizeStdDev;
+  uint32_t m_embeddedObjectSizeStdDev;
   /// Lower bound parameter for #m_embeddedObjectSizeRng.
-  uint32_t                        m_embeddedObjectSizeMin;
+  uint32_t m_embeddedObjectSizeMin;
   /// Upper bound parameter for #m_embeddedObjectSizeRng.
-  uint32_t                        m_embeddedObjectSizeMax;
+  uint32_t m_embeddedObjectSizeMax;
   /**
    * Random variable for determining the number of embedded objects.
    */
-  Ptr<ParetoRandomVariable>       m_numOfEmbeddedObjectsRng;
+  Ptr<ParetoRandomVariable> m_numOfEmbeddedObjectsRng;
   /// Scale parameter for #m_numOfEmbeddedObjectsRng.
-  uint32_t                        m_numOfEmbeddedObjectsScale;
+  uint32_t m_numOfEmbeddedObjectsScale;
   /**
    * Random variable for determining the length of reading time (in seconds).
    */
-  Ptr<ExponentialRandomVariable>  m_readingTimeRng;
+  Ptr<ExponentialRandomVariable> m_readingTimeRng;
   /**
    * Random variable for determining the length of parsing time (in seconds).
    */
-  Ptr<ExponentialRandomVariable>  m_parsingTimeRng;
+  Ptr<ExponentialRandomVariable> m_parsingTimeRng;
 
-}; // end of `class ThreeGppHttpVariables`
+};  // end of `class ThreeGppHttpVariables`
 
-
-} // end of `namespace ns3`
+}  // namespace ns3
 
 #endif /* THREE_GPP_HTTP_VARIABLES_H */
-

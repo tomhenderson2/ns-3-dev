@@ -18,13 +18,16 @@
  * Author: Benjamin Cizdziel <ben.cizdziel@gmail.com>
  */
 
-#include <ns3/log.h>
-#include <cmath>
 #include "geographic-positions.h"
+
+#include <ns3/log.h>
+
+#include <cmath>
 
 NS_LOG_COMPONENT_DEFINE ("GeographicPositions");
 
-namespace ns3 {
+namespace ns3
+{
 
 /// Earth's radius in meters if modeled as a perfect sphere
 static constexpr double EARTH_RADIUS = 6371e3;
@@ -64,8 +67,8 @@ GeographicPositions::GeographicToCartesianCoordinates (double latitude,
   NS_LOG_FUNCTION_NOARGS ();
   double latitudeRadians = DEG2RAD * latitude;
   double longitudeRadians = DEG2RAD * longitude;
-  double a; // semi-major axis of earth
-  double e; // first eccentricity of earth
+  double a;  // semi-major axis of earth
+  double e;  // first eccentricity of earth
   if (sphType == SPHERE)
     {
       a = EARTH_RADIUS;
@@ -76,14 +79,14 @@ GeographicPositions::GeographicToCartesianCoordinates (double latitude,
       a = EARTH_SEMIMAJOR_AXIS;
       e = EARTH_GRS80_ECCENTRICITY;
     }
-  else // if sphType == WGS84
+  else  // if sphType == WGS84
     {
       a = EARTH_SEMIMAJOR_AXIS;
       e = EARTH_WGS84_ECCENTRICITY;
     }
 
-  double Rn = a / (sqrt (1 - pow (e, 2) * pow (sin (latitudeRadians), 2))); // radius of
-                                                                            // curvature
+  double Rn = a / (sqrt (1 - pow (e, 2) * pow (sin (latitudeRadians), 2)));  // radius of
+                                                                             // curvature
   double x = (Rn + altitude) * cos (latitudeRadians) * cos (longitudeRadians);
   double y = (Rn + altitude) * cos (latitudeRadians) * sin (longitudeRadians);
   double z = ((1 - pow (e, 2)) * Rn + altitude) * sin (latitudeRadians);
@@ -96,8 +99,8 @@ GeographicPositions::CartesianToGeographicCoordinates (Vector pos, EarthSpheroid
 {
   NS_LOG_FUNCTION (pos << sphType);
 
-  double a; // semi-major axis of earth
-  double e; // first eccentricity of earth
+  double a;  // semi-major axis of earth
+  double e;  // first eccentricity of earth
   if (sphType == SPHERE)
     {
       a = EARTH_RADIUS;
@@ -108,18 +111,18 @@ GeographicPositions::CartesianToGeographicCoordinates (Vector pos, EarthSpheroid
       a = EARTH_SEMIMAJOR_AXIS;
       e = EARTH_GRS80_ECCENTRICITY;
     }
-  else // if sphType == WGS84
+  else  // if sphType == WGS84
     {
       a = EARTH_SEMIMAJOR_AXIS;
       e = EARTH_WGS84_ECCENTRICITY;
     }
 
   Vector lla, tmp;
-  lla.y = atan2 (pos.y, pos.x); // longitude (rad), in +/- pi
+  lla.y = atan2 (pos.y, pos.x);  // longitude (rad), in +/- pi
 
   double e2 = e * e;
   // sqrt (pos.x^2 + pos.y^2)
-  double p = CalculateDistance (pos, {0, 0, pos.z});
+  double p = CalculateDistance (pos, { 0, 0, pos.z });
   lla.x = atan2 (pos.z, p * (1 - e2));  // init latitude (rad), in +/- pi
 
   do
@@ -193,14 +196,14 @@ GeographicPositions::RandCartesianPointsAroundGeographicPoint (double originLati
 
   double originLatitudeRadians = originLatitude * DEG2RAD;
   double originLongitudeRadians = originLongitude * DEG2RAD;
-  double originColatitude = (M_PI_2) -originLatitudeRadians;
+  double originColatitude = (M_PI_2)-originLatitudeRadians;
 
-  double a = maxDistFromOrigin / EARTH_RADIUS; // maximum alpha allowed
-                                               // (arc length formula)
+  double a = maxDistFromOrigin / EARTH_RADIUS;  // maximum alpha allowed
+                                                // (arc length formula)
   if (a > M_PI)
     {
-      a = M_PI; // pi is largest alpha possible (polar angle from origin that
-                // points can be generated within)
+      a = M_PI;  // pi is largest alpha possible (polar angle from origin that
+                 // points can be generated within)
     }
 
   std::list<Vector> generatedPoints;
@@ -215,19 +218,19 @@ GeographicPositions::RandCartesianPointsAroundGeographicPoint (double originLati
 
       // shift coordinate system from North Pole referred to origin point referred
       // reference: http://en.wikibooks.org/wiki/General_Astronomy/Coordinate_Systems
-      double theta = M_PI_2 - alpha;   // angle of elevation of new point wrt
-                                       // origin point (latitude in coordinate
-                                       // system referred to origin point)
-      double randPointLatitude = asin (sin (theta) * cos (originColatitude) +
-                                       cos (theta) * sin (originColatitude) * sin (phi));
+      double theta = M_PI_2 - alpha;  // angle of elevation of new point wrt
+                                      // origin point (latitude in coordinate
+                                      // system referred to origin point)
+      double randPointLatitude = asin (sin (theta) * cos (originColatitude)
+                                       + cos (theta) * sin (originColatitude) * sin (phi));
       // declination
-      double intermedLong = asin ((sin (randPointLatitude) * cos (originColatitude) -
-                                   sin (theta)) / (cos (randPointLatitude) * sin (originColatitude)));
+      double intermedLong = asin ((sin (randPointLatitude) * cos (originColatitude) - sin (theta))
+                                  / (cos (randPointLatitude) * sin (originColatitude)));
       // right ascension
-      intermedLong = intermedLong + M_PI_2; // shift to longitude 0
+      intermedLong = intermedLong + M_PI_2;  // shift to longitude 0
 
-      //flip / mirror point if it has phi in quadrant II or III (wasn't
-      //resolved correctly by arcsin) across longitude 0
+      // flip / mirror point if it has phi in quadrant II or III (wasn't
+      // resolved correctly by arcsin) across longitude 0
       if (phi > (M_PI_2) && phi <= (3 * M_PI_2))
         {
           intermedLong = -intermedLong;
@@ -239,19 +242,15 @@ GeographicPositions::RandCartesianPointsAroundGeographicPoint (double originLati
       // random altitude above earth's surface
       double randAltitude = uniRand->GetValue (0, maxAltitude);
 
-      Vector pointPosition = GeographicPositions::GeographicToCartesianCoordinates
-          (randPointLatitude * RAD2DEG,
-          randPointLongitude * RAD2DEG,
-          randAltitude,
-          SPHERE);
+      Vector pointPosition = GeographicPositions::GeographicToCartesianCoordinates (
+          randPointLatitude * RAD2DEG, randPointLongitude * RAD2DEG, randAltitude, SPHERE);
       // convert coordinates
       // from geographic to cartesian
 
-      generatedPoints.push_back (pointPosition); //add generated coordinate
-      //points to list
+      generatedPoints.push_back (pointPosition);  // add generated coordinate
+      // points to list
     }
   return generatedPoints;
 }
 
-} // namespace ns3
-
+}  // namespace ns3

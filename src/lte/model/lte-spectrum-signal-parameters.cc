@@ -20,13 +20,13 @@
  */
 
 #include <ns3/log.h>
+#include <ns3/lte-control-messages.h>
+#include <ns3/lte-spectrum-signal-parameters.h>
 #include <ns3/packet-burst.h>
 #include <ns3/ptr.h>
-#include <ns3/lte-spectrum-signal-parameters.h>
-#include <ns3/lte-control-messages.h>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteSpectrumSignalParameters");
 
@@ -36,7 +36,7 @@ LteSpectrumSignalParameters::LteSpectrumSignalParameters ()
 }
 
 LteSpectrumSignalParameters::LteSpectrumSignalParameters (const LteSpectrumSignalParameters& p)
-  : SpectrumSignalParameters (p)
+    : SpectrumSignalParameters (p)
 {
   NS_LOG_FUNCTION (this << &p);
   packetBurst = p.packetBurst->Copy ();
@@ -54,8 +54,9 @@ LteSpectrumSignalParametersDataFrame::LteSpectrumSignalParametersDataFrame ()
   NS_LOG_FUNCTION (this);
 }
 
-LteSpectrumSignalParametersDataFrame::LteSpectrumSignalParametersDataFrame (const LteSpectrumSignalParametersDataFrame& p)
-  : SpectrumSignalParameters (p)
+LteSpectrumSignalParametersDataFrame::LteSpectrumSignalParametersDataFrame (
+    const LteSpectrumSignalParametersDataFrame& p)
+    : SpectrumSignalParameters (p)
 {
   NS_LOG_FUNCTION (this << &p);
   cellId = p.cellId;
@@ -73,15 +74,14 @@ LteSpectrumSignalParametersDataFrame::Copy () const
   return Create<LteSpectrumSignalParametersDataFrame> (*this);
 }
 
-
-
 LteSpectrumSignalParametersDlCtrlFrame::LteSpectrumSignalParametersDlCtrlFrame ()
 {
   NS_LOG_FUNCTION (this);
 }
 
-LteSpectrumSignalParametersDlCtrlFrame::LteSpectrumSignalParametersDlCtrlFrame (const LteSpectrumSignalParametersDlCtrlFrame& p)
-  : SpectrumSignalParameters (p)
+LteSpectrumSignalParametersDlCtrlFrame::LteSpectrumSignalParametersDlCtrlFrame (
+    const LteSpectrumSignalParametersDlCtrlFrame& p)
+    : SpectrumSignalParameters (p)
 {
   NS_LOG_FUNCTION (this << &p);
   cellId = p.cellId;
@@ -96,14 +96,14 @@ LteSpectrumSignalParametersDlCtrlFrame::Copy () const
   return Create<LteSpectrumSignalParametersDlCtrlFrame> (*this);
 }
 
-
 LteSpectrumSignalParametersUlSrsFrame::LteSpectrumSignalParametersUlSrsFrame ()
 {
   NS_LOG_FUNCTION (this);
 }
 
-LteSpectrumSignalParametersUlSrsFrame::LteSpectrumSignalParametersUlSrsFrame (const LteSpectrumSignalParametersUlSrsFrame& p)
-  : SpectrumSignalParameters (p)
+LteSpectrumSignalParametersUlSrsFrame::LteSpectrumSignalParametersUlSrsFrame (
+    const LteSpectrumSignalParametersUlSrsFrame& p)
+    : SpectrumSignalParameters (p)
 {
   NS_LOG_FUNCTION (this << &p);
   cellId = p.cellId;
@@ -116,4 +116,4 @@ LteSpectrumSignalParametersUlSrsFrame::Copy () const
   return Create<LteSpectrumSignalParametersUlSrsFrame> (*this);
 }
 
-} // namespace ns3
+}  // namespace ns3

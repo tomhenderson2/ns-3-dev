@@ -17,12 +17,14 @@
 #ifndef NS3_CHANNEL_H
 #define NS3_CHANNEL_H
 
-#include <string>
-#include <stdint.h>
 #include "ns3/object.h"
 #include "ns3/ptr.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <string>
+
+namespace ns3
+{
 
 class NetDevice;
 
@@ -75,9 +77,9 @@ public:
   virtual Ptr<NetDevice> GetDevice (std::size_t i) const = 0;
 
 private:
-  uint32_t m_id; //!< Channel id for this channel
+  uint32_t m_id;  //!< Channel id for this channel
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* NS3_CHANNEL_H */

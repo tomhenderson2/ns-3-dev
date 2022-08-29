@@ -18,15 +18,16 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef LTE_AS_SAP_H
 #define LTE_AS_SAP_H
 
-#include <stdint.h>
-#include <ns3/ptr.h>
 #include <ns3/packet.h>
+#include <ns3/ptr.h>
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * This class implements the Access Stratum (AS) Service Access Point
@@ -82,15 +83,12 @@ public:
    */
   virtual void SendData (Ptr<Packet> packet, uint8_t bid) = 0;
 
-
   /**
    * \brief Tell the RRC entity to release the connection.
    *
    */
   virtual void Disconnect () = 0;
-
 };
-
 
 /**
  * This class implements the Access Stratum (AS) Service Access Point
@@ -117,7 +115,6 @@ public:
    */
   virtual void NotifyConnectionFailed () = 0;
 
-
   /**
    * Notify the NAS that RRC Connection was released
    *
@@ -130,11 +127,7 @@ public:
    * \param packet the packet
    */
   virtual void RecvData (Ptr<Packet> packet) = 0;
-
 };
-
-
-
 
 /**
  * Template for the implementation of the LteAsSapProvider as a member
@@ -162,17 +155,19 @@ public:
 
 private:
   MemberLteAsSapProvider ();
-  C* m_owner; ///< the owner class
+  C* m_owner;  ///< the owner class
 };
 
 template <class C>
 MemberLteAsSapProvider<C>::MemberLteAsSapProvider (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
 MemberLteAsSapProvider<C>::MemberLteAsSapProvider ()
-{}
+{
+}
 
 template <class C>
 void
@@ -216,7 +211,6 @@ MemberLteAsSapProvider<C>::Disconnect ()
   m_owner->DoDisconnect ();
 }
 
-
 /**
  * Template for the implementation of the LteAsSapUser as a member
  * of an owner class of type C to which all methods are forwarded
@@ -241,17 +235,19 @@ public:
 
 private:
   MemberLteAsSapUser ();
-  C* m_owner; ///< the owner class
+  C* m_owner;  ///< the owner class
 };
 
 template <class C>
 MemberLteAsSapUser<C>::MemberLteAsSapUser (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
 MemberLteAsSapUser<C>::MemberLteAsSapUser ()
-{}
+{
+}
 
 template <class C>
 void
@@ -281,7 +277,6 @@ MemberLteAsSapUser<C>::NotifyConnectionReleased ()
   m_owner->DoNotifyConnectionReleased ();
 }
 
+}  // namespace ns3
 
-} // namespace ns3
-
-#endif // LTE_AS_SAP_H
+#endif  // LTE_AS_SAP_H

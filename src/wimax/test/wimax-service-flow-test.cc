@@ -19,16 +19,16 @@
  *                              <amine.ismail@udcast.com>
  *
  */
-#include "ns3/test.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/ipv4-interface-container.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/simulator.h"
-#include "ns3/wimax-helper.h"
 #include "ns3/cs-parameters.h"
+#include "ns3/internet-stack-helper.h"
 #include "ns3/ipcs-classifier-record.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4-interface-container.h"
 #include "ns3/service-flow.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
+#include "ns3/wimax-helper.h"
 
 using namespace ns3;
 
@@ -46,20 +46,20 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 Ns3WimaxSfCreationTestCase::Ns3WimaxSfCreationTestCase ()
-  : TestCase ("Test the service flow tlv implementation.")
-{}
+    : TestCase ("Test the service flow tlv implementation.")
+{
+}
 
 Ns3WimaxSfCreationTestCase::~Ns3WimaxSfCreationTestCase ()
-{}
+{
+}
 
 void
 Ns3WimaxSfCreationTestCase::DoRun (void)
 {
-
   // default values
   int duration = 2;
   WimaxHelper::SchedulerType scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
@@ -78,9 +78,11 @@ Ns3WimaxSfCreationTestCase::DoRun (void)
                           WimaxHelper::DEVICE_TYPE_SUBSCRIBER_STATION,
                           WimaxHelper::SIMPLE_PHY_TYPE_OFDM,
                           scheduler);
-  bsDevs = wimax.Install (bsNodes, WimaxHelper::DEVICE_TYPE_BASE_STATION, WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
+  bsDevs = wimax.Install (
+      bsNodes, WimaxHelper::DEVICE_TYPE_BASE_STATION, WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
 
-  ssDevs.Get (0)->GetObject<SubscriberStationNetDevice> ()->SetModulationType (WimaxPhy::MODULATION_TYPE_QAM16_12);
+  ssDevs.Get (0)->GetObject<SubscriberStationNetDevice> ()->SetModulationType (
+      WimaxPhy::MODULATION_TYPE_QAM16_12);
   bsDevs.Get (0)->GetObject<BaseStationNetDevice> ();
 
   InternetStackHelper stack;
@@ -94,7 +96,7 @@ Ns3WimaxSfCreationTestCase::DoRun (void)
   Ipv4InterfaceContainer BSinterface = address.Assign (bsDevs);
 
   // Create one UGS Downlink service flow between the ss and the bs
-  ServiceFlow * DlServiceFlowUgs = new ServiceFlow (ServiceFlow::SF_DIRECTION_DOWN);
+  ServiceFlow* DlServiceFlowUgs = new ServiceFlow (ServiceFlow::SF_DIRECTION_DOWN);
   IpcsClassifierRecord DlClassifierUgs (Ipv4Address ("0.0.0.0"),
                                         Ipv4Mask ("0.0.0.0"),
                                         Ipv4Address ("0.0.0.0"),
@@ -117,7 +119,7 @@ Ns3WimaxSfCreationTestCase::DoRun (void)
   DlServiceFlowUgs->SetTrafficPriority (1);
 
   // Create one UGS Uplink service flow between the ss and the bs
-  ServiceFlow * UlServiceFlowUgs = new ServiceFlow (ServiceFlow::SF_DIRECTION_UP);
+  ServiceFlow* UlServiceFlowUgs = new ServiceFlow (ServiceFlow::SF_DIRECTION_UP);
   IpcsClassifierRecord UlClassifierUgs (Ipv4Address ("0.0.0.0"),
                                         Ipv4Mask ("0.0.0.0"),
                                         Ipv4Address ("0.0.0.0"),
@@ -159,9 +161,9 @@ public:
 };
 
 Ns3WimaxServiceFlowTestSuite::Ns3WimaxServiceFlowTestSuite ()
-  : TestSuite ("wimax-service-flow", UNIT)
+    : TestSuite ("wimax-service-flow", UNIT)
 {
   AddTestCase (new Ns3WimaxSfCreationTestCase, TestCase::QUICK);
 }
 
-static Ns3WimaxServiceFlowTestSuite ns3WimaxServiceFlowTestSuite; ///< the test suite
+static Ns3WimaxServiceFlowTestSuite ns3WimaxServiceFlowTestSuite;  ///< the test suite

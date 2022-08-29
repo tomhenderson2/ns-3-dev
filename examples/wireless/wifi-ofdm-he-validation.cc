@@ -21,24 +21,26 @@
 // It outputs plots of the Frame Success Rate versus the Signal-to-noise ratio for
 // Nist, Yans and Table-based error rate models and for every HE MCS value.
 
-#include <fstream>
-#include <cmath>
-#include "ns3/gnuplot.h"
 #include "ns3/command-line.h"
-#include "ns3/yans-error-rate-model.h"
+#include "ns3/gnuplot.h"
 #include "ns3/nist-error-rate-model.h"
 #include "ns3/table-based-error-rate-model.h"
 #include "ns3/wifi-tx-vector.h"
+#include "ns3/yans-error-rate-model.h"
+
+#include <cmath>
+#include <fstream>
 
 using namespace ns3;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-  uint32_t FrameSize = 1500; //bytes
+  uint32_t FrameSize = 1500;  // bytes
   std::ofstream yansfile ("yans-frame-success-rate-ax.plt");
   std::ofstream nistfile ("nist-frame-success-rate-ax.plt");
   std::ofstream tablefile ("table-frame-success-rate-ax.plt");
-  std::vector <std::string> modes;
+  std::vector<std::string> modes;
 
   modes.push_back ("HeMcs0");
   modes.push_back ("HeMcs1");
@@ -61,9 +63,9 @@ int main (int argc, char *argv[])
   Gnuplot nistplot = Gnuplot ("nist-frame-success-rate-ax.eps");
   Gnuplot tableplot = Gnuplot ("table-frame-success-rate-ax.eps");
 
-  Ptr <YansErrorRateModel> yans = CreateObject<YansErrorRateModel> ();
-  Ptr <NistErrorRateModel> nist = CreateObject<NistErrorRateModel> ();
-  Ptr <TableBasedErrorRateModel> table = CreateObject<TableBasedErrorRateModel> ();
+  Ptr<YansErrorRateModel> yans = CreateObject<YansErrorRateModel> ();
+  Ptr<NistErrorRateModel> nist = CreateObject<NistErrorRateModel> ();
+  Ptr<TableBasedErrorRateModel> table = CreateObject<TableBasedErrorRateModel> ();
   WifiTxVector txVector;
 
   for (uint32_t i = 0; i < modes.size (); i++)
@@ -76,26 +78,29 @@ int main (int argc, char *argv[])
 
       for (double snr = -5.0; snr <= 40.0; snr += 0.1)
         {
-          double ps = yans->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
+          double ps = yans->GetChunkSuccessRate (
+              WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (ps < 0.0 || ps > 1.0)
             {
-              //error
+              // error
               exit (1);
             }
           yansdataset.Add (snr, ps);
 
-          ps = nist->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
+          ps = nist->GetChunkSuccessRate (
+              WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (ps < 0.0 || ps > 1.0)
             {
-              //error
+              // error
               exit (1);
             }
           nistdataset.Add (snr, ps);
 
-          ps = table->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
+          ps = table->GetChunkSuccessRate (
+              WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), FrameSize * 8);
           if (ps < 0.0 || ps > 1.0)
             {
-              //error
+              // error
               exit (1);
             }
           tabledataset.Add (snr, ps);
@@ -108,7 +113,7 @@ int main (int argc, char *argv[])
 
   yansplot.SetTerminal ("postscript eps color enh \"Times-BoldItalic\"");
   yansplot.SetLegend ("SNR(dB)", "Frame Success Rate");
-  yansplot.SetExtra  ("set xrange [-5:55]\n\
+  yansplot.SetExtra ("set xrange [-5:55]\n\
 set yrange [0:1]\n\
 set style line 1 linewidth 5\n\
 set style line 2 linewidth 5\n\
@@ -128,7 +133,7 @@ set style increment user");
 
   nistplot.SetTerminal ("postscript eps color enh \"Times-BoldItalic\"");
   nistplot.SetLegend ("SNR(dB)", "Frame Success Rate");
-  nistplot.SetExtra  ("set xrange [-5:55]\n\
+  nistplot.SetExtra ("set xrange [-5:55]\n\
 set yrange [0:1]\n\
 set style line 1 linewidth 5\n\
 set style line 2 linewidth 5\n\
@@ -149,7 +154,7 @@ set style increment user");
 
   tableplot.SetTerminal ("postscript eps color enh \"Times-BoldItalic\"");
   tableplot.SetLegend ("SNR(dB)", "Frame Success Rate");
-  tableplot.SetExtra  ("set xrange [-5:55]\n\
+  tableplot.SetExtra ("set xrange [-5:55]\n\
 set yrange [0:1]\n\
 set style line 1 linewidth 5\n\
 set style line 2 linewidth 5\n\

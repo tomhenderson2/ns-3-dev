@@ -17,33 +17,33 @@
  *
  */
 #define __STDC_LIMIT_MACROS
-#include "ns3/test.h"
-#include "ns3/node-container.h"
-#include "ns3/tcp-socket-base.h"
-#include "ns3/simple-net-device-helper.h"
-#include "ns3/ipv4-address-helper.h"
+#include "tcp-general-test.h"
+
 #include "ns3/internet-stack-helper.h"
-#include "ns3/log.h"
-#include "ns3/queue.h"
-#include "ns3/tcp-l4-protocol.h"
+#include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-end-point.h"
 #include "ns3/ipv6-end-point.h"
-#include "ns3/tcp-header.h"
-#include "ns3/tcp-tx-buffer.h"
-#include "ns3/tcp-rx-buffer.h"
+#include "ns3/log.h"
+#include "ns3/node-container.h"
+#include "ns3/queue.h"
 #include "ns3/rtt-estimator.h"
-
-#include "tcp-general-test.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/tcp-header.h"
+#include "ns3/tcp-l4-protocol.h"
+#include "ns3/tcp-rx-buffer.h"
+#include "ns3/tcp-socket-base.h"
+#include "ns3/tcp-tx-buffer.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("TcpGeneralTest");
 
-TcpGeneralTest::TcpGeneralTest (const std::string &desc)
-  : TestCase (desc),
-    m_congControlTypeId (TcpNewReno::GetTypeId ()),
-    m_recoveryTypeId (TcpClassicRecovery::GetTypeId ()),
-    m_remoteAddr (Ipv4Address::GetAny (), 4477)
+TcpGeneralTest::TcpGeneralTest (const std::string& desc)
+    : TestCase (desc),
+      m_congControlTypeId (TcpNewReno::GetTypeId ()),
+      m_recoveryTypeId (TcpClassicRecovery::GetTypeId ()),
+      m_remoteAddr (Ipv4Address::GetAny (), 4477)
 {
   NS_LOG_FUNCTION (this << desc);
 }
@@ -63,23 +63,29 @@ TcpGeneralTest::ReceivePacket (Ptr<Socket> socket)
   while ((packet = socket->RecvFrom (from)))
     {
       if (packet->GetSize () == 0)
-        { //EOF
+        {  // EOF
           break;
         }
     }
 }
 
 void
-TcpGeneralTest::SendPacket (Ptr<Socket> socket, uint32_t pktSize,
-                            uint32_t pktCount, Time pktInterval )
+TcpGeneralTest::SendPacket (Ptr<Socket> socket,
+                            uint32_t pktSize,
+                            uint32_t pktCount,
+                            Time pktInterval)
 {
-  NS_LOG_FUNCTION (this << " " << pktSize << " " << pktCount << " " <<
-                   pktInterval.GetSeconds ());
+  NS_LOG_FUNCTION (this << " " << pktSize << " " << pktCount << " " << pktInterval.GetSeconds ());
   if (pktCount > 0)
     {
       socket->Send (Create<Packet> (pktSize));
-      Simulator::Schedule (pktInterval, &TcpGeneralTest::SendPacket, this,
-                           socket, pktSize, pktCount - 1, pktInterval);
+      Simulator::Schedule (pktInterval,
+                           &TcpGeneralTest::SendPacket,
+                           this,
+                           socket,
+                           pktSize,
+                           pktCount - 1,
+                           pktInterval);
     }
   else
     {
@@ -143,22 +149,21 @@ TcpGeneralTest::DoRun (void)
   NetDeviceContainer net = helperChannel.Install (nodes, channel);
 
   Ptr<ErrorModel> receiverEM = CreateReceiverErrorModel ();
-  Ptr<ErrorModel> senderEM   = CreateSenderErrorModel ();
+  Ptr<ErrorModel> senderEM = CreateSenderErrorModel ();
 
   Ptr<SimpleNetDevice> senderDev = DynamicCast<SimpleNetDevice> (net.Get (0));
   Ptr<SimpleNetDevice> receiverDev = DynamicCast<SimpleNetDevice> (net.Get (1));
 
   senderDev->SetMtu (m_mtu);
-  senderDev->GetQueue ()->TraceConnect ("Drop", "SENDER",
-                                        MakeCallback (&TcpGeneralTest::QueueDropCb, this));
-  senderDev->TraceConnect ("PhyRxDrop", "sender",
-                           MakeCallback (&TcpGeneralTest::PhyDropCb, this));
+  senderDev->GetQueue ()->TraceConnect (
+      "Drop", "SENDER", MakeCallback (&TcpGeneralTest::QueueDropCb, this));
+  senderDev->TraceConnect ("PhyRxDrop", "sender", MakeCallback (&TcpGeneralTest::PhyDropCb, this));
 
   receiverDev->SetMtu (m_mtu);
-  receiverDev->GetQueue ()->TraceConnect ("Drop", "RECEIVER",
-                                          MakeCallback (&TcpGeneralTest::QueueDropCb, this));
-  receiverDev->TraceConnect ("PhyRxDrop", "RECEIVER",
-                             MakeCallback (&TcpGeneralTest::PhyDropCb, this));
+  receiverDev->GetQueue ()->TraceConnect (
+      "Drop", "RECEIVER", MakeCallback (&TcpGeneralTest::QueueDropCb, this));
+  receiverDev->TraceConnect (
+      "PhyRxDrop", "RECEIVER", MakeCallback (&TcpGeneralTest::PhyDropCb, this));
 
   senderDev->SetReceiveErrorModel (senderEM);
   receiverDev->SetReceiveErrorModel (receiverEM);
@@ -167,24 +172,25 @@ TcpGeneralTest::DoRun (void)
   ipv4.SetBase ("10.1.1.0", "255.255.255.0");
   Ipv4InterfaceContainer i = ipv4.Assign (net);
   Ipv4Address serverAddress = i.GetAddress (1);
-  //Ipv4Address clientAddress = i.GetAddress (0);
+  // Ipv4Address clientAddress = i.GetAddress (0);
 
   NS_LOG_INFO ("Create sockets.");
-  //Receiver socket on n1
+  // Receiver socket on n1
   m_receiverSocket = CreateReceiverSocket (nodes.Get (1));
 
   m_receiverSocket->SetRecvCallback (MakeCallback (&TcpGeneralTest::ReceivePacket, this));
-  m_receiverSocket->SetAcceptCallback (
-    MakeNullCallback<bool, Ptr<Socket>, const Address &> (),
-    MakeCallback (&TcpGeneralTest::HandleAccept, this));
+  m_receiverSocket->SetAcceptCallback (MakeNullCallback<bool, Ptr<Socket>, const Address&> (),
+                                       MakeCallback (&TcpGeneralTest::HandleAccept, this));
   m_receiverSocket->SetCloseCallbacks (MakeCallback (&TcpGeneralTest::NormalCloseCb, this),
                                        MakeCallback (&TcpGeneralTest::ErrorCloseCb, this));
   m_receiverSocket->SetRcvAckCb (MakeCallback (&TcpGeneralTest::RcvAckCb, this));
   m_receiverSocket->SetProcessedAckCb (MakeCallback (&TcpGeneralTest::ProcessedAckCb, this));
   m_receiverSocket->SetAfterRetransmitCb (MakeCallback (&TcpGeneralTest::AfterRetransmitCb, this));
-  m_receiverSocket->SetBeforeRetransmitCb (MakeCallback (&TcpGeneralTest::BeforeRetransmitCb, this));
+  m_receiverSocket->SetBeforeRetransmitCb (
+      MakeCallback (&TcpGeneralTest::BeforeRetransmitCb, this));
   m_receiverSocket->SetForkCb (MakeCallback (&TcpGeneralTest::ForkCb, this));
-  m_receiverSocket->SetUpdateRttHistoryCb (MakeCallback (&TcpGeneralTest::UpdateRttHistoryCb, this));
+  m_receiverSocket->SetUpdateRttHistoryCb (
+      MakeCallback (&TcpGeneralTest::UpdateRttHistoryCb, this));
   m_receiverSocket->TraceConnectWithoutContext ("Tx",
                                                 MakeCallback (&TcpGeneralTest::TxPacketCb, this));
   m_receiverSocket->TraceConnectWithoutContext ("Rx",
@@ -216,19 +222,18 @@ TcpGeneralTest::DoRun (void)
                                               MakeCallback (&TcpGeneralTest::RxPacketCb, this));
   m_senderSocket->TraceConnectWithoutContext ("RTT",
                                               MakeCallback (&TcpGeneralTest::RttTrace, this));
-  m_senderSocket->TraceConnectWithoutContext ("BytesInFlight",
-                                              MakeCallback (&TcpGeneralTest::BytesInFlightTrace, this));
+  m_senderSocket->TraceConnectWithoutContext (
+      "BytesInFlight", MakeCallback (&TcpGeneralTest::BytesInFlightTrace, this));
   m_senderSocket->TraceConnectWithoutContext ("RTO",
                                               MakeCallback (&TcpGeneralTest::RtoTrace, this));
   m_senderSocket->TraceConnectWithoutContext ("NextTxSequence",
                                               MakeCallback (&TcpGeneralTest::NextTxSeqTrace, this));
-  m_senderSocket->TraceConnectWithoutContext ("HighestSequence",
-                                              MakeCallback (&TcpGeneralTest::HighestTxSeqTrace, this));
-  m_senderSocket->m_rateOps->TraceConnectWithoutContext ("TcpRateUpdated",
-                                                         MakeCallback (&TcpGeneralTest::RateUpdatedTrace, this));
-  m_senderSocket->m_rateOps->TraceConnectWithoutContext ("TcpRateSampleUpdated",
-                                                         MakeCallback (&TcpGeneralTest::RateSampleUpdatedTrace, this));
-
+  m_senderSocket->TraceConnectWithoutContext (
+      "HighestSequence", MakeCallback (&TcpGeneralTest::HighestTxSeqTrace, this));
+  m_senderSocket->m_rateOps->TraceConnectWithoutContext (
+      "TcpRateUpdated", MakeCallback (&TcpGeneralTest::RateUpdatedTrace, this));
+  m_senderSocket->m_rateOps->TraceConnectWithoutContext (
+      "TcpRateSampleUpdated", MakeCallback (&TcpGeneralTest::RateSampleUpdatedTrace, this));
 
   m_remoteAddr = InetSocketAddress (serverAddress, 4477);
 
@@ -237,11 +242,15 @@ TcpGeneralTest::DoRun (void)
   m_receiverSocket->Listen ();
   m_receiverSocket->ShutdownSend ();
 
-  Simulator::Schedule (Seconds (0.0),
-                       &TcpGeneralTest::DoConnect, this);
+  Simulator::Schedule (Seconds (0.0), &TcpGeneralTest::DoConnect, this);
   Simulator::ScheduleWithContext (nodes.Get (0)->GetId (),
-                                  m_startTime, &TcpGeneralTest::SendPacket, this,
-                                  m_senderSocket, m_pktSize, m_pktCount, m_interPacketInterval);
+                                  m_startTime,
+                                  &TcpGeneralTest::SendPacket,
+                                  this,
+                                  m_senderSocket,
+                                  m_pktSize,
+                                  m_pktCount,
+                                  m_interPacketInterval);
 
   NS_LOG_INFO ("Run Simulation.");
   Simulator::Run ();
@@ -257,17 +266,16 @@ TcpGeneralTest::DoConnect ()
 void
 TcpGeneralTest::HandleAccept (Ptr<Socket> socket, const Address& from)
 {
-  (void) from;
+  (void)from;
   socket->SetRecvCallback (MakeCallback (&TcpGeneralTest::ReceivePacket, this));
   socket->SetCloseCallbacks (MakeCallback (&TcpGeneralTest::NormalCloseCb, this),
                              MakeCallback (&TcpGeneralTest::ErrorCloseCb, this));
-
 }
 
 Ptr<SimpleChannel>
 TcpGeneralTest::CreateChannel ()
 {
-  Ptr<SimpleChannel> ch = CreateObject <SimpleChannel> ();
+  Ptr<SimpleChannel> ch = CreateObject<SimpleChannel> ();
 
   ch->SetAttribute ("Delay", TimeValue (m_propagationDelay));
 
@@ -275,15 +283,16 @@ TcpGeneralTest::CreateChannel ()
 }
 
 Ptr<TcpSocketMsgBase>
-TcpGeneralTest::CreateSocket (Ptr<Node> node, TypeId socketType,
-                              TypeId congControl)
+TcpGeneralTest::CreateSocket (Ptr<Node> node, TypeId socketType, TypeId congControl)
 {
   return CreateSocket (node, socketType, congControl, m_recoveryTypeId);
 }
 
 Ptr<TcpSocketMsgBase>
-TcpGeneralTest::CreateSocket (Ptr<Node> node, TypeId socketType,
-                              TypeId congControl, TypeId recoveryAlgorithm)
+TcpGeneralTest::CreateSocket (Ptr<Node> node,
+                              TypeId socketType,
+                              TypeId congControl,
+                              TypeId recoveryAlgorithm)
 {
   ObjectFactory rttFactory;
   ObjectFactory congestionAlgorithmFactory;
@@ -333,7 +342,7 @@ TcpGeneralTest::CreateReceiverSocket (Ptr<Node> node)
 }
 
 void
-TcpGeneralTest::QueueDropCb ( std::string context, Ptr<const Packet> p)
+TcpGeneralTest::QueueDropCb (std::string context, Ptr<const Packet> p)
 {
   if (context.compare ("SENDER") == 0)
     {
@@ -369,7 +378,7 @@ TcpGeneralTest::PhyDropCb (std::string context, [[maybe_unused]] Ptr<const Packe
 void
 TcpGeneralTest::NormalCloseCb (Ptr<Socket> socket)
 {
-  if (socket->GetNode () ==  m_receiverSocket->GetNode ())
+  if (socket->GetNode () == m_receiverSocket->GetNode ())
     {
       NormalClose (RECEIVER);
     }
@@ -385,7 +394,8 @@ TcpGeneralTest::NormalCloseCb (Ptr<Socket> socket)
 
 void
 TcpGeneralTest::UpdateRttHistoryCb (Ptr<const TcpSocketBase> tcp,
-                                    const SequenceNumber32 & seq, uint32_t sz,
+                                    const SequenceNumber32& seq,
+                                    uint32_t sz,
                                     bool isRetransmission)
 {
   if (tcp->GetNode () == m_receiverSocket->GetNode ())
@@ -473,19 +483,20 @@ TcpGeneralTest::ErrorCloseCb (Ptr<Socket> socket)
 }
 
 void
-TcpGeneralTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
+TcpGeneralTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 }
 
 void
-TcpGeneralTest::Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
+TcpGeneralTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 }
 
 void
-TcpGeneralTest::RcvAckCb (const Ptr<const Packet> p, const TcpHeader& h,
+TcpGeneralTest::RcvAckCb (const Ptr<const Packet> p,
+                          const TcpHeader& h,
                           const Ptr<const TcpSocketBase> tcp)
 {
   if (tcp->GetNode () == m_receiverSocket->GetNode ())
@@ -504,7 +515,8 @@ TcpGeneralTest::RcvAckCb (const Ptr<const Packet> p, const TcpHeader& h,
 
 void
 TcpGeneralTest::TxPacketCb (const Ptr<const Packet> p,
-                            const TcpHeader &h, const Ptr<const TcpSocketBase> tcp)
+                            const TcpHeader& h,
+                            const Ptr<const TcpSocketBase> tcp)
 {
   if (tcp->GetNode () == m_receiverSocket->GetNode ())
     {
@@ -521,7 +533,8 @@ TcpGeneralTest::TxPacketCb (const Ptr<const Packet> p,
 }
 
 void
-TcpGeneralTest::RxPacketCb (const Ptr<const Packet> p, const TcpHeader &h,
+TcpGeneralTest::RxPacketCb (const Ptr<const Packet> p,
+                            const TcpHeader& h,
                             const Ptr<const TcpSocketBase> tcp)
 {
   if (tcp->GetNode () == m_receiverSocket->GetNode ())
@@ -539,7 +552,8 @@ TcpGeneralTest::RxPacketCb (const Ptr<const Packet> p, const TcpHeader &h,
 }
 
 void
-TcpGeneralTest::ProcessedAckCb (Ptr<const Packet> p, const TcpHeader& h,
+TcpGeneralTest::ProcessedAckCb (Ptr<const Packet> p,
+                                const TcpHeader& h,
                                 Ptr<const TcpSocketBase> tcp)
 {
   if (tcp->GetNode () == m_receiverSocket->GetNode ())
@@ -783,7 +797,6 @@ TcpGeneralTest::GetTcpState (SocketWho who)
     }
   else if (who == RECEIVER)
     {
-
       return DynamicCast<TcpSocketMsgBase> (m_receiverSocket)->m_state.Get ();
     }
   else
@@ -801,7 +814,6 @@ TcpGeneralTest::GetRWnd (SocketWho who)
     }
   else if (who == RECEIVER)
     {
-
       return DynamicCast<TcpSocketMsgBase> (m_receiverSocket)->m_rWnd.Get ();
     }
   else
@@ -819,7 +831,6 @@ TcpGeneralTest::GetPersistentEvent (SocketWho who)
     }
   else if (who == RECEIVER)
     {
-
       return DynamicCast<TcpSocketMsgBase> (m_receiverSocket)->m_persistEvent;
     }
   else
@@ -837,7 +848,6 @@ TcpGeneralTest::GetPersistentTimeout (SocketWho who)
     }
   else if (who == RECEIVER)
     {
-
       return DynamicCast<TcpSocketMsgBase> (m_receiverSocket)->m_persistTimeout;
     }
   else
@@ -855,7 +865,6 @@ TcpGeneralTest::GetTcb (SocketWho who)
     }
   else if (who == RECEIVER)
     {
-
       return DynamicCast<TcpSocketMsgBase> (m_receiverSocket)->m_tcb;
     }
   else
@@ -873,7 +882,6 @@ TcpGeneralTest::GetRxBuffer (SocketWho who)
     }
   else if (who == RECEIVER)
     {
-
       return DynamicCast<TcpSocketMsgBase> (m_receiverSocket)->m_tcb->m_rxBuffer;
     }
   else
@@ -898,7 +906,6 @@ TcpGeneralTest::GetTxBuffer (SocketWho who)
       NS_FATAL_ERROR ("Not defined");
     }
 }
-
 
 void
 TcpGeneralTest::SetRcvBufSize (SocketWho who, uint32_t size)
@@ -950,6 +957,7 @@ TcpGeneralTest::SetInitialCwnd (SocketWho who, uint32_t initialCwnd)
       NS_FATAL_ERROR ("Not defined");
     }
 }
+
 void
 TcpGeneralTest::SetDelAckMaxCount (SocketWho who, uint32_t count)
 {
@@ -966,6 +974,7 @@ TcpGeneralTest::SetDelAckMaxCount (SocketWho who, uint32_t count)
       NS_FATAL_ERROR ("Not defined");
     }
 }
+
 void
 TcpGeneralTest::SetUseEcn (SocketWho who, TcpSocketState::UseEcn_t useEcn)
 {
@@ -1040,10 +1049,9 @@ TypeId
 TcpSocketMsgBase::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpSocketMsgBase")
-    .SetParent<TcpSocketBase> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpSocketMsgBase> ()
-  ;
+                          .SetParent<TcpSocketBase> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpSocketMsgBase> ();
   return tid;
 }
 
@@ -1101,7 +1109,7 @@ TcpSocketMsgBase::ReTxTimeout ()
 }
 
 void
-TcpSocketMsgBase::SetForkCb (Callback<void, Ptr<TcpSocketMsgBase> > cb)
+TcpSocketMsgBase::SetForkCb (Callback<void, Ptr<TcpSocketMsgBase>> cb)
 {
   NS_ASSERT (!cb.IsNull ());
   m_forkCb = cb;
@@ -1115,8 +1123,7 @@ TcpSocketMsgBase::SetUpdateRttHistoryCb (UpdateRttCallback cb)
 }
 
 void
-TcpSocketMsgBase::UpdateRttHistory (const SequenceNumber32 &seq, uint32_t sz,
-                                    bool isRetransmission)
+TcpSocketMsgBase::UpdateRttHistory (const SequenceNumber32& seq, uint32_t sz, bool isRetransmission)
 {
   TcpSocketBase::UpdateRttHistory (seq, sz, isRetransmission);
   if (!m_updateRttCb.IsNull ())
@@ -1126,8 +1133,10 @@ TcpSocketMsgBase::UpdateRttHistory (const SequenceNumber32 &seq, uint32_t sz,
 }
 
 void
-TcpSocketMsgBase::CompleteFork (Ptr<Packet> p, const TcpHeader &tcpHeader,
-                                const Address &fromAddress, const Address &toAddress)
+TcpSocketMsgBase::CompleteFork (Ptr<Packet> p,
+                                const TcpHeader& tcpHeader,
+                                const Address& fromAddress,
+                                const Address& toAddress)
 {
   TcpSocketBase::CompleteFork (p, tcpHeader, fromAddress, toAddress);
 
@@ -1143,10 +1152,9 @@ TypeId
 TcpSocketSmallAcks::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpSocketSmallAcks")
-    .SetParent<TcpSocketMsgBase> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpSocketSmallAcks> ()
-  ;
+                          .SetParent<TcpSocketMsgBase> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpSocketSmallAcks> ();
   return tid;
 }
 
@@ -1232,7 +1240,8 @@ TcpSocketSmallAcks::SendEmptyPacket (uint8_t flags)
 
       if (m_bytesLeftToBeAcked == 0 && m_tcb->m_rxBuffer->NextRxSequence () > m_lastAckedSeq)
         {
-          m_bytesLeftToBeAcked = m_tcb->m_rxBuffer->NextRxSequence ().GetValue () - m_lastAckedSeq.GetValue ();
+          m_bytesLeftToBeAcked
+              = m_tcb->m_rxBuffer->NextRxSequence ().GetValue () - m_lastAckedSeq.GetValue ();
           m_bytesLeftToBeAcked -= m_bytesToAck;
           NS_LOG_DEBUG ("Setting m_bytesLeftToBeAcked to " << m_bytesLeftToBeAcked);
         }
@@ -1264,19 +1273,20 @@ TcpSocketSmallAcks::SendEmptyPacket (uint8_t flags)
   header.SetWindowSize (AdvertisedWindowSize ());
 
   // RFC 6298, clause 2.4
-  m_rto = Max (m_rtt->GetEstimate () + Max (m_clockGranularity, m_rtt->GetVariation () * 4), m_minRto);
+  m_rto = Max (m_rtt->GetEstimate () + Max (m_clockGranularity, m_rtt->GetVariation () * 4),
+               m_minRto);
 
   if (hasSyn)
     {
       if (m_synCount == 0)
-        { // No more connection retries, give up
+        {  // No more connection retries, give up
           NS_LOG_LOGIC ("Connection failed.");
-          m_rtt->Reset (); //According to recommendation -> RFC 6298
+          m_rtt->Reset ();  // According to recommendation -> RFC 6298
           CloseAndNotify ();
           return;
         }
       else
-        { // Exponential backoff of connection time out
+        {  // Exponential backoff of connection time out
           int backoffCount = 0x1 << (m_synRetries - m_synCount);
           m_rto = m_cnTimeout * backoffCount;
           m_synCount--;
@@ -1284,24 +1294,30 @@ TcpSocketSmallAcks::SendEmptyPacket (uint8_t flags)
     }
   if (m_endPoint != nullptr)
     {
-      m_tcp->SendPacket (p, header, m_endPoint->GetLocalAddress (),
-                         m_endPoint->GetPeerAddress (), m_boundnetdevice);
+      m_tcp->SendPacket (p,
+                         header,
+                         m_endPoint->GetLocalAddress (),
+                         m_endPoint->GetPeerAddress (),
+                         m_boundnetdevice);
     }
   else
     {
-      m_tcp->SendPacket (p, header, m_endPoint6->GetLocalAddress (),
-                         m_endPoint6->GetPeerAddress (), m_boundnetdevice);
+      m_tcp->SendPacket (p,
+                         header,
+                         m_endPoint6->GetLocalAddress (),
+                         m_endPoint6->GetPeerAddress (),
+                         m_boundnetdevice);
     }
 
   m_txTrace (p, header, this);
 
   if (flags & TcpHeader::ACK)
-    { // If sending an ACK, cancel the delay ACK as well
+    {  // If sending an ACK, cancel the delay ACK as well
       m_delAckEvent.Cancel ();
       m_delAckCount = 0;
     }
-  if (m_retxEvent.IsExpired () && (hasSyn || hasFin) && !isAck )
-    { // Retransmit SYN / SYN+ACK / FIN / FIN+ACK to guard against lost
+  if (m_retxEvent.IsExpired () && (hasSyn || hasFin) && !isAck)
+    {  // Retransmit SYN / SYN+ACK / FIN / FIN+ACK to guard against lost
       NS_LOG_LOGIC ("Schedule retransmission timeout at time "
                     << Simulator::Now ().GetSeconds () << " to expire at time "
                     << (Simulator::Now () + m_rto.Get ()).GetSeconds ());
@@ -1309,9 +1325,11 @@ TcpSocketSmallAcks::SendEmptyPacket (uint8_t flags)
     }
 
   // send another ACK if bytes remain
-  if (m_bytesLeftToBeAcked > m_bytesToAck && m_tcb->m_rxBuffer->NextRxSequence () > m_lastAckedSeq && !hasFin)
+  if (m_bytesLeftToBeAcked > m_bytesToAck && m_tcb->m_rxBuffer->NextRxSequence () > m_lastAckedSeq
+      && !hasFin)
     {
-      NS_LOG_DEBUG ("Recursing to call SendEmptyPacket() again with m_bytesLeftToBeAcked = " << m_bytesLeftToBeAcked);
+      NS_LOG_DEBUG ("Recursing to call SendEmptyPacket() again with m_bytesLeftToBeAcked = "
+                    << m_bytesLeftToBeAcked);
       SendEmptyPacket (flags);
     }
 }
@@ -1321,4 +1339,3 @@ TcpSocketSmallAcks::Fork (void)
 {
   return CopyObject<TcpSocketSmallAcks> (this);
 }
-

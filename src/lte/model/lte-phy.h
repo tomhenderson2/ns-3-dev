@@ -23,25 +23,23 @@
 #ifndef LTE_PHY_H
 #define LTE_PHY_H
 
-
-#include <ns3/spectrum-value.h>
-#include <ns3/mobility-model.h>
-#include <ns3/packet.h>
-#include <ns3/nstime.h>
-#include <ns3/spectrum-phy.h>
-#include <ns3/spectrum-channel.h>
-#include <ns3/spectrum-signal-parameters.h>
-#include <ns3/spectrum-interference.h>
 #include <ns3/generic-phy.h>
 #include <ns3/lte-spectrum-phy.h>
+#include <ns3/mobility-model.h>
+#include <ns3/nstime.h>
+#include <ns3/packet.h>
+#include <ns3/spectrum-channel.h>
+#include <ns3/spectrum-interference.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-signal-parameters.h>
+#include <ns3/spectrum-value.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class PacketBurst;
 class LteNetDevice;
 class LteControlMessage;
-
-
 
 /**
  * \ingroup lte
@@ -51,7 +49,6 @@ class LteControlMessage;
  */
 class LtePhy : public Object
 {
-
 public:
   /**
    * @warning the default constructor should not be used
@@ -90,7 +87,6 @@ public:
    */
   Ptr<LteSpectrumPhy> GetDownlinkSpectrumPhy ();
 
-
   /**
    *
    * \return a pointer to the LteSpectrumPhy instance that manages the uplink
@@ -98,9 +94,9 @@ public:
   Ptr<LteSpectrumPhy> GetUplinkSpectrumPhy ();
 
   /**
-  * \brief Queue the MAC PDU to be sent (according to m_macChTtiDelay)
-  * \param p the MAC PDU to sent
-  */
+   * \brief Queue the MAC PDU to be sent (according to m_macChTtiDelay)
+   * \param p the MAC PDU to sent
+   */
   virtual void DoSendMacPdu (Ptr<Packet> p) = 0;
 
   /**
@@ -115,10 +111,10 @@ public:
    */
   void SetUplinkChannel (Ptr<SpectrumChannel> c);
 
-
   /**
    * \brief Compute the TX Power Spectral Density
-   * \return a pointer to a newly allocated SpectrumValue representing the TX Power Spectral Density in W/Hz for each Resource Block
+   * \return a pointer to a newly allocated SpectrumValue representing the TX Power Spectral Density
+   * in W/Hz for each Resource Block
    */
   virtual Ptr<SpectrumValue> CreateTxPowerSpectralDensity () = 0;
 
@@ -139,46 +135,42 @@ public:
    */
   void DoSetCellId (uint16_t cellId);
 
-
   /**
-  * \returns the RB group size according to the bandwidth
-  */
+   * \returns the RB group size according to the bandwidth
+   */
   uint8_t GetRbgSize (void) const;
 
-
   /**
-  * \returns the SRS periodicity (see Table 8.2-1 of 36.213)
-  * \param srcCi the SRS Configuration Index
-  */
+   * \returns the SRS periodicity (see Table 8.2-1 of 36.213)
+   * \param srcCi the SRS Configuration Index
+   */
   uint16_t GetSrsPeriodicity (uint16_t srcCi) const;
 
   /**
-  * \returns the SRS Subframe offset (see Table 8.2-1 of 36.213)
-  * \param srcCi the SRS Configuration Index
-  */
+   * \returns the SRS Subframe offset (see Table 8.2-1 of 36.213)
+   * \param srcCi the SRS Configuration Index
+   */
   uint16_t GetSrsSubframeOffset (uint16_t srcCi) const;
 
-
   /**
-  * \param p queue MAC PDU to be sent
-  */
+   * \param p queue MAC PDU to be sent
+   */
   void SetMacPdu (Ptr<Packet> p);
 
   /**
-  * \returns the packet burst to be sent
-  */
+   * \returns the packet burst to be sent
+   */
   Ptr<PacketBurst> GetPacketBurst (void);
 
   /**
-  * \param m the control message to be sent
-  */
+   * \param m the control message to be sent
+   */
   void SetControlMessages (Ptr<LteControlMessage> m);
 
   /**
-  * \returns the list of control messages to be sent
-  */
-  std::list<Ptr<LteControlMessage> > GetControlMessages (void);
-
+   * \returns the list of control messages to be sent
+   */
+  std::list<Ptr<LteControlMessage>> GetControlMessages (void);
 
   /**
    * generate a CQI report based on the given SINR of Ctrl frame
@@ -188,43 +180,43 @@ public:
   virtual void GenerateCtrlCqiReport (const SpectrumValue& sinr) = 0;
 
   /**
-  * generate a CQI report based on the given SINR of Data frame
-  * (used for PUSCH CQIs)
-  *
-  * \param sinr the SINR vs frequency measured by the device
-  */
+   * generate a CQI report based on the given SINR of Data frame
+   * (used for PUSCH CQIs)
+   *
+   * \param sinr the SINR vs frequency measured by the device
+   */
   virtual void GenerateDataCqiReport (const SpectrumValue& sinr) = 0;
 
   /**
-  * generate a report based on the linear interference and noise power
-  * perceived during DATA frame
-  * NOTE: used only by eNB
-  *
-  * \param interf the interference + noise power measured by the device
-  */
+   * generate a report based on the linear interference and noise power
+   * perceived during DATA frame
+   * NOTE: used only by eNB
+   *
+   * \param interf the interference + noise power measured by the device
+   */
   virtual void ReportInterference (const SpectrumValue& interf) = 0;
 
   /**
-  * generate a report based on the linear RS power perceived during CTRL
-  * frame
-  * NOTE: used only by UE for evaluating RSRP
-  *
-  * \param power the RS power measured by the device
-  */
+   * generate a report based on the linear RS power perceived during CTRL
+   * frame
+   * NOTE: used only by UE for evaluating RSRP
+   *
+   * \param power the RS power measured by the device
+   */
   virtual void ReportRsReceivedPower (const SpectrumValue& power) = 0;
 
   /**
-  * Set the component carrier ID
-  *
-  * \param index the component carrier ID index
-  */
+   * Set the component carrier ID
+   *
+   * \param index the component carrier ID index
+   */
   void SetComponentCarrierId (uint8_t index);
 
   /**
-  * Get the component carrier ID
-  *
-  * \returns the component carrier ID index
-  */
+   * Get the component carrier ID
+   *
+   * \returns the component carrier ID index
+   */
   uint8_t GetComponentCarrierId ();
 
 protected:
@@ -286,9 +278,9 @@ protected:
   uint32_t m_ulEarfcn;
 
   /// A queue of packet bursts to be sent.
-  std::vector< Ptr<PacketBurst> > m_packetBurstQueue;
+  std::vector<Ptr<PacketBurst>> m_packetBurstQueue;
   /// A queue of control messages to be sent.
-  std::vector< std::list<Ptr<LteControlMessage> > > m_controlMessagesQueue;
+  std::vector<std::list<Ptr<LteControlMessage>>> m_controlMessagesQueue;
   /**
    * Delay between MAC and channel layer in terms of TTIs. It is the delay that
    * occurs between a scheduling decision in the MAC and the actual start of
@@ -310,9 +302,8 @@ protected:
   /// component carrier Id used to address sap
   uint8_t m_componentCarrierId;
 
-}; // end of `class LtePhy`
+};  // end of `class LtePhy`
 
-
-}
+}  // namespace ns3
 
 #endif /* LTE_PHY_H */

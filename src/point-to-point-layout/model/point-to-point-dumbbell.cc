@@ -23,16 +23,16 @@
 #include <sstream>
 
 // ns3 includes
-#include "ns3/log.h"
-#include "ns3/point-to-point-dumbbell.h"
 #include "ns3/constant-position-mobility-model.h"
-
+#include "ns3/ipv6-address-generator.h"
+#include "ns3/log.h"
 #include "ns3/node-list.h"
+#include "ns3/point-to-point-dumbbell.h"
 #include "ns3/point-to-point-net-device.h"
 #include "ns3/vector.h"
-#include "ns3/ipv6-address-generator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PointToPointDumbbellHelper");
 
@@ -53,84 +53,95 @@ PointToPointDumbbellHelper::PointToPointDumbbellHelper (uint32_t nLeftLeaf,
   // Add the left side links
   for (uint32_t i = 0; i < nLeftLeaf; ++i)
     {
-      NetDeviceContainer c = leftHelper.Install (m_routers.Get (0),
-                                                 m_leftLeaf.Get (i));
+      NetDeviceContainer c = leftHelper.Install (m_routers.Get (0), m_leftLeaf.Get (i));
       m_leftRouterDevices.Add (c.Get (0));
       m_leftLeafDevices.Add (c.Get (1));
     }
   // Add the right side links
   for (uint32_t i = 0; i < nRightLeaf; ++i)
     {
-      NetDeviceContainer c = rightHelper.Install (m_routers.Get (1),
-                                                  m_rightLeaf.Get (i));
+      NetDeviceContainer c = rightHelper.Install (m_routers.Get (1), m_rightLeaf.Get (i));
       m_rightRouterDevices.Add (c.Get (0));
       m_rightLeafDevices.Add (c.Get (1));
     }
 }
 
 PointToPointDumbbellHelper::~PointToPointDumbbellHelper ()
-{}
+{
+}
 
-Ptr<Node> PointToPointDumbbellHelper::GetLeft () const
-{ // Get the left side bottleneck router
+Ptr<Node>
+PointToPointDumbbellHelper::GetLeft () const
+{  // Get the left side bottleneck router
   return m_routers.Get (0);
 }
 
-Ptr<Node> PointToPointDumbbellHelper::GetLeft (uint32_t i) const
-{ // Get the i'th left side leaf
+Ptr<Node>
+PointToPointDumbbellHelper::GetLeft (uint32_t i) const
+{  // Get the i'th left side leaf
   return m_leftLeaf.Get (i);
 }
 
-Ptr<Node> PointToPointDumbbellHelper::GetRight () const
-{ // Get the right side bottleneck router
+Ptr<Node>
+PointToPointDumbbellHelper::GetRight () const
+{  // Get the right side bottleneck router
   return m_routers.Get (1);
 }
 
-Ptr<Node> PointToPointDumbbellHelper::GetRight (uint32_t i) const
-{ // Get the i'th right side leaf
+Ptr<Node>
+PointToPointDumbbellHelper::GetRight (uint32_t i) const
+{  // Get the i'th right side leaf
   return m_rightLeaf.Get (i);
 }
 
-Ipv4Address PointToPointDumbbellHelper::GetLeftIpv4Address (uint32_t i) const
+Ipv4Address
+PointToPointDumbbellHelper::GetLeftIpv4Address (uint32_t i) const
 {
   return m_leftLeafInterfaces.GetAddress (i);
 }
 
-Ipv4Address PointToPointDumbbellHelper::GetRightIpv4Address (uint32_t i) const
+Ipv4Address
+PointToPointDumbbellHelper::GetRightIpv4Address (uint32_t i) const
 {
   return m_rightLeafInterfaces.GetAddress (i);
 }
 
-Ipv6Address PointToPointDumbbellHelper::GetLeftIpv6Address (uint32_t i) const
+Ipv6Address
+PointToPointDumbbellHelper::GetLeftIpv6Address (uint32_t i) const
 {
   return m_leftLeafInterfaces6.GetAddress (i, 1);
 }
 
-Ipv6Address PointToPointDumbbellHelper::GetRightIpv6Address (uint32_t i) const
+Ipv6Address
+PointToPointDumbbellHelper::GetRightIpv6Address (uint32_t i) const
 {
   return m_rightLeafInterfaces6.GetAddress (i, 1);
 }
 
-uint32_t  PointToPointDumbbellHelper::LeftCount () const
-{ // Number of left side nodes
+uint32_t
+PointToPointDumbbellHelper::LeftCount () const
+{  // Number of left side nodes
   return m_leftLeaf.GetN ();
 }
 
-uint32_t  PointToPointDumbbellHelper::RightCount () const
-{ // Number of right side nodes
+uint32_t
+PointToPointDumbbellHelper::RightCount () const
+{  // Number of right side nodes
   return m_rightLeaf.GetN ();
 }
 
-void PointToPointDumbbellHelper::InstallStack (InternetStackHelper stack)
+void
+PointToPointDumbbellHelper::InstallStack (InternetStackHelper stack)
 {
   stack.Install (m_routers);
   stack.Install (m_leftLeaf);
   stack.Install (m_rightLeaf);
 }
 
-void PointToPointDumbbellHelper::AssignIpv4Addresses (Ipv4AddressHelper leftIp,
-                                                      Ipv4AddressHelper rightIp,
-                                                      Ipv4AddressHelper routerIp)
+void
+PointToPointDumbbellHelper::AssignIpv4Addresses (Ipv4AddressHelper leftIp,
+                                                 Ipv4AddressHelper rightIp,
+                                                 Ipv4AddressHelper routerIp)
 {
   // Assign the router network
   m_routerInterfaces = routerIp.Assign (m_routerDevices);
@@ -158,7 +169,8 @@ void PointToPointDumbbellHelper::AssignIpv4Addresses (Ipv4AddressHelper leftIp,
     }
 }
 
-void PointToPointDumbbellHelper::AssignIpv6Addresses (Ipv6Address addrBase, Ipv6Prefix prefix)
+void
+PointToPointDumbbellHelper::AssignIpv6Addresses (Ipv6Address addrBase, Ipv6Prefix prefix)
 {
   // Assign the router network
   Ipv6AddressGenerator::Init (addrBase, prefix);
@@ -204,9 +216,11 @@ void PointToPointDumbbellHelper::AssignIpv6Addresses (Ipv6Address addrBase, Ipv6
     }
 }
 
-
-void PointToPointDumbbellHelper::BoundingBox (double ulx, double uly, // Upper left x/y
-                                              double lrx, double lry) // Lower right x/y
+void
+PointToPointDumbbellHelper::BoundingBox (double ulx,
+                                         double uly,  // Upper left x/y
+                                         double lrx,
+                                         double lry)  // Lower right x/y
 {
   double xDist;
   double yDist;
@@ -228,8 +242,8 @@ void PointToPointDumbbellHelper::BoundingBox (double ulx, double uly, // Upper l
     }
 
   double xAdder = xDist / 3.0;
-  double  thetaL = M_PI / (LeftCount () + 1.0);
-  double  thetaR = M_PI / (RightCount () + 1.0);
+  double thetaL = M_PI / (LeftCount () + 1.0);
+  double thetaR = M_PI / (RightCount () + 1.0);
 
   // Place the left router
   Ptr<Node> lr = GetLeft ();
@@ -250,7 +264,7 @@ void PointToPointDumbbellHelper::BoundingBox (double ulx, double uly, // Upper l
       loc = CreateObject<ConstantPositionMobilityModel> ();
       rr->AggregateObject (loc);
     }
-  Vector rrl (ulx + xAdder * 2, uly + yDist / 2.0, 0); // Right router location
+  Vector rrl (ulx + xAdder * 2, uly + yDist / 2.0, 0);  // Right router location
   loc->SetPosition (rrl);
 
   // Place the left leaf nodes
@@ -260,7 +274,7 @@ void PointToPointDumbbellHelper::BoundingBox (double ulx, double uly, // Upper l
       // Make them in a circular pattern to make all line lengths the same
       // Special case when theta = 0, to be sure we get a straight line
       if ((LeftCount () % 2) == 1)
-        { // Count is odd, see if we are in middle
+        {  // Count is odd, see if we are in middle
           if (l == (LeftCount () / 2))
             {
               theta = 0.0;
@@ -274,15 +288,16 @@ void PointToPointDumbbellHelper::BoundingBox (double ulx, double uly, // Upper l
           ln->AggregateObject (loc);
         }
       Vector lnl (lrl.x - std::cos (theta) * xAdder,
-                  lrl.y + std::sin (theta) * xAdder, 0);   // Left Node Location
+                  lrl.y + std::sin (theta) * xAdder,
+                  0);  // Left Node Location
       // Insure did not exceed bounding box
       if (lnl.y < uly)
         {
-          lnl.y = uly; // Set to upper left y
+          lnl.y = uly;  // Set to upper left y
         }
       if (lnl.y > lry)
         {
-          lnl.y = lry; // Set to lower right y
+          lnl.y = lry;  // Set to lower right y
         }
       loc->SetPosition (lnl);
       theta += thetaL;
@@ -293,7 +308,7 @@ void PointToPointDumbbellHelper::BoundingBox (double ulx, double uly, // Upper l
     {
       // Special case when theta = 0, to be sure we get a straight line
       if ((RightCount () % 2) == 1)
-        { // Count is odd, see if we are in middle
+        {  // Count is odd, see if we are in middle
           if (r == (RightCount () / 2))
             {
               theta = 0.0;
@@ -306,20 +321,21 @@ void PointToPointDumbbellHelper::BoundingBox (double ulx, double uly, // Upper l
           loc = CreateObject<ConstantPositionMobilityModel> ();
           rn->AggregateObject (loc);
         }
-      Vector rnl (rrl.x + std::cos (theta) * xAdder, // Right node location
-                  rrl.y + std::sin (theta) * xAdder, 0);
+      Vector rnl (rrl.x + std::cos (theta) * xAdder,  // Right node location
+                  rrl.y + std::sin (theta) * xAdder,
+                  0);
       // Insure did not exceed bounding box
       if (rnl.y < uly)
         {
-          rnl.y = uly; // Set to upper left y
+          rnl.y = uly;  // Set to upper left y
         }
       if (rnl.y > lry)
         {
-          rnl.y = lry; // Set to lower right y
+          rnl.y = lry;  // Set to lower right y
         }
       loc->SetPosition (rnl);
       theta += thetaR;
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

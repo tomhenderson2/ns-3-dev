@@ -18,26 +18,28 @@
  * Author: Mitch Watrous (watrous@u.washington.edu)
  */
 
-#include <iostream>
-#include <fstream>
-#include <string>
-
 #include "file-helper.h"
+
 #include "ns3/abort.h"
-#include "ns3/log.h"
 #include "ns3/config.h"
 #include "ns3/get-wildcard-matches.h"
+#include "ns3/log.h"
 
-namespace ns3 {
+#include <fstream>
+#include <iostream>
+#include <string>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("FileHelper");
 
 FileHelper::FileHelper ()
-  : m_aggregator                     (0),
-    m_fileProbeCount                 (0),
-    m_fileType                       (FileAggregator::SPACE_SEPARATED),
-    m_outputFileNameWithoutExtension ("file-helper"),
-    m_hasHeadingBeenSet              (false)
+    : m_aggregator (0),
+      m_fileProbeCount (0),
+      m_fileType (FileAggregator::SPACE_SEPARATED),
+      m_outputFileNameWithoutExtension ("file-helper"),
+      m_hasHeadingBeenSet (false)
 {
   NS_LOG_FUNCTION (this);
 
@@ -45,13 +47,13 @@ FileHelper::FileHelper ()
   // constructed later when needed.
 }
 
-FileHelper::FileHelper (const std::string &outputFileNameWithoutExtension,
+FileHelper::FileHelper (const std::string& outputFileNameWithoutExtension,
                         enum FileAggregator::FileType fileType)
-  : m_aggregator                     (0),
-    m_fileProbeCount                 (0),
-    m_fileType                       (fileType),
-    m_outputFileNameWithoutExtension (outputFileNameWithoutExtension),
-    m_hasHeadingBeenSet              (false)
+    : m_aggregator (0),
+      m_fileProbeCount (0),
+      m_fileType (fileType),
+      m_outputFileNameWithoutExtension (outputFileNameWithoutExtension),
+      m_hasHeadingBeenSet (false)
 {
   NS_LOG_FUNCTION (this);
 
@@ -65,7 +67,7 @@ FileHelper::~FileHelper ()
 }
 
 void
-FileHelper::ConfigureFile (const std::string &outputFileNameWithoutExtension,
+FileHelper::ConfigureFile (const std::string& outputFileNameWithoutExtension,
                            enum FileAggregator::FileType fileType)
 {
   NS_LOG_FUNCTION (this << outputFileNameWithoutExtension << fileType);
@@ -73,8 +75,8 @@ FileHelper::ConfigureFile (const std::string &outputFileNameWithoutExtension,
   // See if an aggregator has already been constructed.
   if (m_aggregator)
     {
-      NS_LOG_WARN ("An existing aggregator object " << m_aggregator <<
-                   " may be destroyed if no references remain.");
+      NS_LOG_WARN ("An existing aggregator object "
+                   << m_aggregator << " may be destroyed if no references remain.");
     }
 
   // Store these so that they can be used to construct the aggregator.
@@ -87,9 +89,9 @@ FileHelper::ConfigureFile (const std::string &outputFileNameWithoutExtension,
 }
 
 void
-FileHelper::WriteProbe (const std::string &typeId,
-                        const std::string &path,
-                        const std::string &probeTraceSource)
+FileHelper::WriteProbe (const std::string& typeId,
+                        const std::string& path,
+                        const std::string& probeTraceSource)
 {
   NS_LOG_FUNCTION (this << typeId << path << probeTraceSource);
 
@@ -156,9 +158,7 @@ FileHelper::WriteProbe (const std::string &typeId,
           // of the wildcards.
           std::string wildcardSeparator = "-";
           std::string matchedPath = matches.GetMatchedPath (i) + lastToken;
-          std::string wildcardMatches = GetWildcardMatches (path,
-                                                            matchedPath,
-                                                            wildcardSeparator);
+          std::string wildcardMatches = GetWildcardMatches (path, matchedPath, wildcardSeparator);
 
           // Connect the probe to the aggregator for this match.
           ConnectProbeToAggregator (typeId,
@@ -177,9 +177,9 @@ FileHelper::WriteProbe (const std::string &typeId,
 }
 
 void
-FileHelper::AddProbe (const std::string &typeId,
-                      const std::string &probeName,
-                      const std::string &path)
+FileHelper::AddProbe (const std::string& typeId,
+                      const std::string& probeName,
+                      const std::string& path)
 {
   NS_LOG_FUNCTION (this << typeId << probeName << path);
 
@@ -213,7 +213,7 @@ FileHelper::AddProbe (const std::string &typeId,
 }
 
 void
-FileHelper::AddTimeSeriesAdaptor (const std::string &adaptorName)
+FileHelper::AddTimeSeriesAdaptor (const std::string& adaptorName)
 {
   NS_LOG_FUNCTION (this << adaptorName);
 
@@ -234,8 +234,8 @@ FileHelper::AddTimeSeriesAdaptor (const std::string &adaptorName)
 }
 
 void
-FileHelper::AddAggregator (const std::string &aggregatorName,
-                           const std::string &outputFileName,
+FileHelper::AddAggregator (const std::string& aggregatorName,
+                           const std::string& outputFileName,
                            bool onlyOneAggregator)
 {
   NS_LOG_FUNCTION (this << aggregatorName << outputFileName << onlyOneAggregator);
@@ -258,8 +258,8 @@ FileHelper::AddAggregator (const std::string &aggregatorName,
     }
 
   // Create the file aggregator with the proper file type.
-  Ptr<FileAggregator> multipleAggregator =
-    CreateObject<FileAggregator> (outputFileName, m_fileType);
+  Ptr<FileAggregator> multipleAggregator
+      = CreateObject<FileAggregator> (outputFileName, m_fileType);
 
   // Set all of the format strings for the aggregator.
   multipleAggregator->Set1dFormat (m_1dFormat);
@@ -289,7 +289,8 @@ FileHelper::GetProbe (std::string probeName) const
   NS_LOG_FUNCTION (this << probeName);
 
   // Look for the probe.
-  std::map<std::string, std::pair <Ptr<Probe>, std::string> >::const_iterator mapIterator = m_probeMap.find (probeName);
+  std::map<std::string, std::pair<Ptr<Probe>, std::string>>::const_iterator mapIterator
+      = m_probeMap.find (probeName);
 
   // Return the probe if it has been added.
   if (mapIterator != m_probeMap.end ())
@@ -337,8 +338,8 @@ FileHelper::GetAggregatorSingle ()
 }
 
 Ptr<FileAggregator>
-FileHelper::GetAggregatorMultiple (const std::string &aggregatorName,
-                                   const std::string &outputFileName)
+FileHelper::GetAggregatorMultiple (const std::string& aggregatorName,
+                                   const std::string& outputFileName)
 {
   NS_LOG_FUNCTION (this);
 
@@ -351,15 +352,13 @@ FileHelper::GetAggregatorMultiple (const std::string &aggregatorName,
   // Do a lazy construction of the aggregator if it hasn't already
   // been constructed.
   bool onlyOneAggregator = false;
-  AddAggregator (aggregatorName,
-                 outputFileName,
-                 onlyOneAggregator);
+  AddAggregator (aggregatorName, outputFileName, onlyOneAggregator);
 
   return m_aggregatorMap[aggregatorName];
 }
 
 void
-FileHelper::SetHeading (const std::string &heading)
+FileHelper::SetHeading (const std::string& heading)
 {
   NS_LOG_FUNCTION (this << heading);
 
@@ -368,7 +367,7 @@ FileHelper::SetHeading (const std::string &heading)
 }
 
 void
-FileHelper::Set1dFormat (const std::string &format)
+FileHelper::Set1dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -376,7 +375,7 @@ FileHelper::Set1dFormat (const std::string &format)
 }
 
 void
-FileHelper::Set2dFormat (const std::string &format)
+FileHelper::Set2dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -384,7 +383,7 @@ FileHelper::Set2dFormat (const std::string &format)
 }
 
 void
-FileHelper::Set3dFormat (const std::string &format)
+FileHelper::Set3dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -392,7 +391,7 @@ FileHelper::Set3dFormat (const std::string &format)
 }
 
 void
-FileHelper::Set4dFormat (const std::string &format)
+FileHelper::Set4dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -400,7 +399,7 @@ FileHelper::Set4dFormat (const std::string &format)
 }
 
 void
-FileHelper::Set5dFormat (const std::string &format)
+FileHelper::Set5dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -408,7 +407,7 @@ FileHelper::Set5dFormat (const std::string &format)
 }
 
 void
-FileHelper::Set6dFormat (const std::string &format)
+FileHelper::Set6dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -416,7 +415,7 @@ FileHelper::Set6dFormat (const std::string &format)
 }
 
 void
-FileHelper::Set7dFormat (const std::string &format)
+FileHelper::Set7dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -424,7 +423,7 @@ FileHelper::Set7dFormat (const std::string &format)
 }
 
 void
-FileHelper::Set8dFormat (const std::string &format)
+FileHelper::Set8dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -432,7 +431,7 @@ FileHelper::Set8dFormat (const std::string &format)
 }
 
 void
-FileHelper::Set9dFormat (const std::string &format)
+FileHelper::Set9dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -440,7 +439,7 @@ FileHelper::Set9dFormat (const std::string &format)
 }
 
 void
-FileHelper::Set10dFormat (const std::string &format)
+FileHelper::Set10dFormat (const std::string& format)
 {
   NS_LOG_FUNCTION (this << format);
 
@@ -448,11 +447,11 @@ FileHelper::Set10dFormat (const std::string &format)
 }
 
 void
-FileHelper::ConnectProbeToAggregator (const std::string &typeId,
-                                      const std::string &matchIdentifier,
-                                      const std::string &path,
-                                      const std::string &probeTraceSource,
-                                      const std::string &outputFileNameWithoutExtension,
+FileHelper::ConnectProbeToAggregator (const std::string& typeId,
+                                      const std::string& matchIdentifier,
+                                      const std::string& path,
+                                      const std::string& probeTraceSource,
+                                      const std::string& outputFileNameWithoutExtension,
                                       bool onlyOneAggregator)
 {
   NS_LOG_FUNCTION (this << typeId << matchIdentifier << path << probeTraceSource
@@ -467,8 +466,7 @@ FileHelper::ConnectProbeToAggregator (const std::string &typeId,
   std::string probeName = probeNameStream.str ();
 
   // Create a unique dataset context string for this probe.
-  std::string probeContext = probeName
-    + "/" + matchIdentifier + "/" + probeTraceSource;
+  std::string probeContext = probeName + "/" + matchIdentifier + "/" + probeTraceSource;
 
   // Add the probe to the map of probes, which will keep the probe in
   // memory after this function ends.
@@ -482,77 +480,76 @@ FileHelper::ConnectProbeToAggregator (const std::string &typeId,
   // Connect the probe to the adaptor.
   if (m_probeMap[probeName].second == "ns3::DoubleProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkDouble,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkDouble, m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::BooleanProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkBoolean,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkBoolean,
+                        m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::PacketProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                        m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::ApplicationPacketProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                        m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Ipv4PacketProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                        m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Ipv6PacketProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                        m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Uinteger8Probe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger8,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger8,
+                        m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Uinteger16Probe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger16,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger16,
+                        m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::Uinteger32Probe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkUinteger32,
+                        m_timeSeriesAdaptorMap[probeContext]));
     }
   else if (m_probeMap[probeName].second == "ns3::TimeProbe")
     {
-      m_probeMap[probeName].first->TraceConnectWithoutContext
-        (probeTraceSource,
-        MakeCallback (&TimeSeriesAdaptor::TraceSinkDouble,
-                      m_timeSeriesAdaptorMap[probeContext]));
+      m_probeMap[probeName].first->TraceConnectWithoutContext (
+          probeTraceSource,
+          MakeCallback (&TimeSeriesAdaptor::TraceSinkDouble, m_timeSeriesAdaptorMap[probeContext]));
     }
   else
     {
-      NS_FATAL_ERROR ("Unknown probe type " << m_probeMap[probeName].second << "; need to add support in the helper for this");
+      NS_FATAL_ERROR ("Unknown probe type " << m_probeMap[probeName].second
+                                            << "; need to add support in the helper for this");
     }
 
   // Add the aggregator to the map of aggregators, which will keep the
@@ -562,12 +559,10 @@ FileHelper::ConnectProbeToAggregator (const std::string &typeId,
 
   // Connect the adaptor to the aggregator.
   std::string adaptorTraceSource = "Output";
-  m_timeSeriesAdaptorMap[probeContext]->TraceConnect
-    (adaptorTraceSource,
-    probeContext,
-    MakeCallback (&FileAggregator::Write2d,
-                  m_aggregatorMap[probeContext]));
+  m_timeSeriesAdaptorMap[probeContext]->TraceConnect (
+      adaptorTraceSource,
+      probeContext,
+      MakeCallback (&FileAggregator::Write2d, m_aggregatorMap[probeContext]));
 }
 
-} // namespace ns3
-
+}  // namespace ns3

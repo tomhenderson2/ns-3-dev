@@ -22,33 +22,36 @@
 #ifndef WIFI_TX_VECTOR_H
 #define WIFI_TX_VECTOR_H
 
-#include <list>
 #include "wifi-mode.h"
 #include "wifi-phy-common.h"
+
 #include "ns3/he-ru.h"
 
-namespace ns3 {
+#include <list>
+
+namespace ns3
+{
 
 /// HE MU specific user transmission parameters.
 struct HeMuUserInfo
 {
-  HeRu::RuSpec ru; ///< RU specification
-  WifiMode mcs;    ///< MCS
-  uint8_t nss;     ///< number of spatial streams
+  HeRu::RuSpec ru;  ///< RU specification
+  WifiMode mcs;  ///< MCS
+  uint8_t nss;  ///< number of spatial streams
 
   /**
-    * Compare this user info to the given user info.
-    *
-    * \param other the given user info
-    * \return true if this user info compares equal to the given user info, false otherwise
-    */
+   * Compare this user info to the given user info.
+   *
+   * \param other the given user info
+   * \return true if this user info compares equal to the given user info, false otherwise
+   */
   bool operator== (const HeMuUserInfo& other) const;
   /**
-    * Compare this user info to the given user info.
-    *
-    * \param other the given user info
-    * \return true if this user info differs from the given user info, false otherwise
-    */
+   * Compare this user info to the given user info.
+   *
+   * \param other the given user info
+   * \return true if this user info differs from the given user info, false otherwise
+   */
   bool operator!= (const HeMuUserInfo& other) const;
 };
 
@@ -86,7 +89,8 @@ class WifiTxVector
 {
 public:
   /// map of HE MU specific user info paramters indexed by STA-ID
-  typedef std::map <uint16_t /* staId */, HeMuUserInfo /* HE MU specific user info */> HeMuUserInfoMap;
+  typedef std::map<uint16_t /* staId */, HeMuUserInfo /* HE MU specific user info */>
+      HeMuUserInfoMap;
 
   WifiTxVector ();
   ~WifiTxVector ();
@@ -196,10 +200,10 @@ public:
    */
   uint16_t GetGuardInterval (void) const;
   /**
-  * Sets the guard interval duration (in nanoseconds)
-  *
-  * \param guardInterval the guard interval duration (in nanoseconds)
-  */
+   * Sets the guard interval duration (in nanoseconds)
+   *
+   * \param guardInterval the guard interval duration (in nanoseconds)
+   */
   void SetGuardInterval (uint16_t guardInterval);
   /**
    * \returns the number of TX antennas
@@ -315,30 +319,30 @@ public:
    */
   bool IsValid (void) const;
   /**
-  * Return true if this TX vector is used for a multi-user transmission.
-  *
-  * \return true if this TX vector is used for a multi-user transmission
-  */
+   * Return true if this TX vector is used for a multi-user transmission.
+   *
+   * \return true if this TX vector is used for a multi-user transmission
+   */
   bool IsMu (void) const;
   /**
-  * Return true if this TX vector is used for a downlink multi-user transmission.
-  *
-  * \return true if this TX vector is used for a downlink multi-user transmission
-  */
+   * Return true if this TX vector is used for a downlink multi-user transmission.
+   *
+   * \return true if this TX vector is used for a downlink multi-user transmission
+   */
   bool IsDlMu (void) const;
   /**
-  * Return true if this TX vector is used for an uplink multi-user transmission.
-  *
-  * \return true if this TX vector is used for an uplink multi-user transmission
-  */
+   * Return true if this TX vector is used for an uplink multi-user transmission.
+   *
+   * \return true if this TX vector is used for an uplink multi-user transmission
+   */
   bool IsUlMu (void) const;
   /**
-    * Get the RU specification for the STA-ID.
-    * This is applicable only for MU.
-    *
-    * \param staId the station ID
-    * \return the RU specification for the STA-ID
-    */
+   * Get the RU specification for the STA-ID.
+   * This is applicable only for MU.
+   *
+   * \param staId the station ID
+   * \return the RU specification for the STA-ID
+   */
   HeRu::RuSpec GetRu (uint16_t staId) const;
   /**
    * Set the RU specification for the STA-ID.
@@ -365,8 +369,8 @@ public:
    */
   void SetHeMuUserInfo (uint16_t staId, HeMuUserInfo userInfo);
   /**
-   * Get a const reference to the map HE MU user-specific transmission information indexed by STA-ID.
-   * This is applicable only for HE MU.
+   * Get a const reference to the map HE MU user-specific transmission information indexed by
+   * STA-ID. This is applicable only for HE MU.
    *
    * \return a const reference to the map of HE MU user-specific information indexed by STA-ID
    */
@@ -389,27 +393,27 @@ public:
   std::pair<std::size_t, std::size_t> GetNumRusPerHeSigBContentChannel (void) const;
 
 private:
-  WifiMode m_mode;               /**< The DATARATE parameter in Table 15-4.
-                                 It is the value that will be passed
-                                 to PMD_RATE.request */
-  uint8_t  m_txPowerLevel;       /**< The TXPWR_LEVEL parameter in Table 15-4.
-                                 It is the value that will be passed
-                                 to PMD_TXPWRLVL.request */
-  WifiPreamble m_preamble;       /**< preamble */
-  uint16_t m_channelWidth;       /**< channel width in MHz */
-  uint16_t m_guardInterval;      /**< guard interval duration in nanoseconds */
-  uint8_t  m_nTx;                /**< number of TX antennas */
-  uint8_t  m_nss;                /**< number of spatial streams */
-  uint8_t  m_ness;               /**< number of spatial streams in beamforming */
-  bool     m_aggregation;        /**< Flag whether the PSDU contains A-MPDU. */
-  bool     m_stbc;               /**< STBC used or not */
-  bool     m_ldpc;               /**< LDPC FEC coding if true, BCC otherwise*/
-  uint8_t  m_bssColor;           /**< BSS color */
-  uint16_t m_length;             /**< LENGTH field of the L-SIG */
+  WifiMode m_mode; /**< The DATARATE parameter in Table 15-4.
+                   It is the value that will be passed
+                   to PMD_RATE.request */
+  uint8_t m_txPowerLevel; /**< The TXPWR_LEVEL parameter in Table 15-4.
+                          It is the value that will be passed
+                          to PMD_TXPWRLVL.request */
+  WifiPreamble m_preamble; /**< preamble */
+  uint16_t m_channelWidth; /**< channel width in MHz */
+  uint16_t m_guardInterval; /**< guard interval duration in nanoseconds */
+  uint8_t m_nTx; /**< number of TX antennas */
+  uint8_t m_nss; /**< number of spatial streams */
+  uint8_t m_ness; /**< number of spatial streams in beamforming */
+  bool m_aggregation; /**< Flag whether the PSDU contains A-MPDU. */
+  bool m_stbc; /**< STBC used or not */
+  bool m_ldpc; /**< LDPC FEC coding if true, BCC otherwise*/
+  uint8_t m_bssColor; /**< BSS color */
+  uint16_t m_length; /**< LENGTH field of the L-SIG */
 
-  bool     m_modeInitialized;         /**< Internal initialization flag */
+  bool m_modeInitialized; /**< Internal initialization flag */
 
-  //MU information
+  // MU information
   HeMuUserInfoMap m_muUserInfos; /**< HE MU specific per-user information
                                       indexed by station ID (STA-ID) corresponding
                                       to the 11 LSBs of the AID of the recipient STA
@@ -424,8 +428,8 @@ private:
  *
  * \return ouput stream
  */
-std::ostream & operator << (std::ostream & os,const WifiTxVector &v);
+std::ostream& operator<< (std::ostream& os, const WifiTxVector& v);
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* WIFI_TX_VECTOR_H */

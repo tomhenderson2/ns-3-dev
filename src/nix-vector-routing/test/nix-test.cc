@@ -18,24 +18,24 @@
  * Author: Ameya Deshpande <ameyanrd@outlook.com>
  */
 
-#include "ns3/test.h"
-#include "ns3/socket-factory.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/simulator.h"
-#include "ns3/socket.h"
-
+#include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/icmpv6-l4-protocol.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-l3-protocol.h"
-#include "ns3/icmpv4-l4-protocol.h"
 #include "ns3/ipv6-address-helper.h"
 #include "ns3/ipv6-l3-protocol.h"
-#include "ns3/icmpv6-l4-protocol.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/simple-net-device-helper.h"
 #include "ns3/nix-vector-helper.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
+#include "ns3/test.h"
+#include "ns3/udp-l4-protocol.h"
+#include "ns3/udp-socket-factory.h"
 
 using namespace ns3;
+
 /**
  * \defgroup nix-vector-routing-test Nix-Vector Routing Tests
  */
@@ -65,7 +65,7 @@ using namespace ns3;
  */
 class NixVectorRoutingTest : public TestCase
 {
-  Ptr<Packet> m_receivedPacket; //!< Received packet
+  Ptr<Packet> m_receivedPacket;  //!< Received packet
 
   /**
    * \brief Send data immediately after being called.
@@ -107,18 +107,21 @@ public:
    */
   void ReceivePkt (Ptr<Socket> socket);
 
-  std::vector<uint32_t> m_receivedPacketSizes; //!< Received packet sizes
+  std::vector<uint32_t> m_receivedPacketSizes;  //!< Received packet sizes
 };
 
 NixVectorRoutingTest::NixVectorRoutingTest ()
-  : TestCase ("three router, two path test")
-{}
+    : TestCase ("three router, two path test")
+{
+}
 
-void NixVectorRoutingTest::ReceivePkt (Ptr<Socket> socket)
+void
+NixVectorRoutingTest::ReceivePkt (Ptr<Socket> socket)
 {
   [[maybe_unused]] uint32_t availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (),
+  NS_TEST_ASSERT_MSG_EQ (availableData,
+                         m_receivedPacket->GetSize (),
                          "availableData should be equal to the size of packet received.");
   m_receivedPacketSizes.push_back (m_receivedPacket->GetSize ());
 }
@@ -141,16 +144,16 @@ void
 NixVectorRoutingTest::SendData (Time delay, Ptr<Socket> socket, Ipv4Address to)
 {
   m_receivedPacket = Create<Packet> ();
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), delay,
-                                  &NixVectorRoutingTest::DoSendDatav4, this, socket, to);
+  Simulator::ScheduleWithContext (
+      socket->GetNode ()->GetId (), delay, &NixVectorRoutingTest::DoSendDatav4, this, socket, to);
 }
 
 void
 NixVectorRoutingTest::SendData (Time delay, Ptr<Socket> socket, Ipv6Address to)
 {
   m_receivedPacket = Create<Packet> ();
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), delay,
-                                  &NixVectorRoutingTest::DoSendDatav6, this, socket, to);
+  Simulator::ScheduleWithContext (
+      socket->GetNode ()->GetId (), delay, &NixVectorRoutingTest::DoSendDatav6, this, socket, to);
 }
 
 void
@@ -199,8 +202,8 @@ NixVectorRoutingTest::DoRun (void)
   Ipv4NixVectorHelper ipv4NixRouting;
   Ipv6NixVectorHelper ipv6NixRouting;
   InternetStackHelper stack;
-  stack.SetRoutingHelper (ipv4NixRouting); // has effect on the next Install ()
-  stack.SetRoutingHelper (ipv6NixRouting); // has effect on the next Install ()
+  stack.SetRoutingHelper (ipv4NixRouting);  // has effect on the next Install ()
+  stack.SetRoutingHelper (ipv6NixRouting);  // has effect on the next Install ()
   stack.Install (allNodes);
 
   NetDeviceContainer dSrcdA;
@@ -252,8 +255,10 @@ NixVectorRoutingTest::DoRun (void)
   Ptr<SocketFactory> rxSocketFactory = nCnDst.Get (1)->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocketv4 = rxSocketFactory->CreateSocket ();
   Ptr<Socket> rxSocketv6 = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocketv4->Bind (InetSocketAddress (iCiDstv4.GetAddress (1), 1234)), 0, "trivial");
-  NS_TEST_EXPECT_MSG_EQ (rxSocketv6->Bind (Inet6SocketAddress (iCiDstv6.GetAddress (1, 1), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (
+      rxSocketv4->Bind (InetSocketAddress (iCiDstv4.GetAddress (1), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (
+      rxSocketv6->Bind (Inet6SocketAddress (iCiDstv6.GetAddress (1, 1), 1234)), 0, "trivial");
   rxSocketv4->SetRecvCallback (MakeCallback (&NixVectorRoutingTest::ReceivePkt, this));
   rxSocketv6->SetRecvCallback (MakeCallback (&NixVectorRoutingTest::ReceivePkt, this));
 
@@ -264,8 +269,10 @@ NixVectorRoutingTest::DoRun (void)
   SendData (Seconds (2), txSocket, Ipv4Address ("10.1.3.2"));
   SendData (Seconds (2), txSocket, Ipv6Address ("2001:3::200:ff:fe00:8"));
 
-  ipv4NixRouting.PrintRoutingPathAt (Seconds (3), nSrcnA.Get (0), iCiDstv4.GetAddress (1), routingStream1v4);
-  ipv6NixRouting.PrintRoutingPathAt (Seconds (3), nSrcnA.Get (0), iCiDstv6.GetAddress (1, 1), routingStream1v6);
+  ipv4NixRouting.PrintRoutingPathAt (
+      Seconds (3), nSrcnA.Get (0), iCiDstv4.GetAddress (1), routingStream1v4);
+  ipv6NixRouting.PrintRoutingPathAt (
+      Seconds (3), nSrcnA.Get (0), iCiDstv6.GetAddress (1, 1), routingStream1v6);
 
   // Set the IPv4 nA interface on nA - nC channel down.
   Ptr<Ipv4> ipv4 = nAnC.Get (0)->GetObject<Ipv4> ();
@@ -283,8 +290,10 @@ NixVectorRoutingTest::DoRun (void)
   SendData (Seconds (8), txSocket, Ipv4Address ("10.1.3.2"));
   SendData (Seconds (8), txSocket, Ipv6Address ("2001:3::200:ff:fe00:8"));
 
-  ipv4NixRouting.PrintRoutingPathAt (Seconds (9), nSrcnA.Get (0), iCiDstv4.GetAddress (1), routingStream3v4);
-  ipv6NixRouting.PrintRoutingPathAt (Seconds (9), nSrcnA.Get (0), iCiDstv6.GetAddress (1, 1), routingStream3v6);
+  ipv4NixRouting.PrintRoutingPathAt (
+      Seconds (9), nSrcnA.Get (0), iCiDstv4.GetAddress (1), routingStream3v4);
+  ipv6NixRouting.PrintRoutingPathAt (
+      Seconds (9), nSrcnA.Get (0), iCiDstv6.GetAddress (1, 1), routingStream3v6);
 
   // Set the IPv4 nC interface on nB - nC channel down.
   ipv4 = nBnC.Get (1)->GetObject<Ipv4> ();
@@ -307,54 +316,60 @@ NixVectorRoutingTest::DoRun (void)
   // Test the Routing
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacketSizes[0], 123, "IPv4 Nix-Vector Routing should work.");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacketSizes[1], 123, "IPv6 Nix-Vector Routing should work.");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacketSizes.size (), 4, "IPv4 and IPv6 Nix-Vector Routing should have received only 1 packet.");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacketSizes.size (),
+                         4,
+                         "IPv4 and IPv6 Nix-Vector Routing should have received only 1 packet.");
 
   // Test the Path
-  const std::string p_nSrcnAnCnDstv4 = "Time: +3s, Nix Routing\n"
-    "Route path from Node 0 to Node 4, Nix Vector: 01001 (5 bits left)\n"
-    "10.1.0.1                 (Node 0)  ---->   10.1.0.2                 (Node 1)\n"
-    "10.1.4.1                 (Node 1)  ---->   10.1.4.2                 (Node 3)\n"
-    "10.1.3.1                 (Node 3)  ---->   10.1.3.2                 (Node 4)\n\n";
+  const std::string p_nSrcnAnCnDstv4
+      = "Time: +3s, Nix Routing\n"
+        "Route path from Node 0 to Node 4, Nix Vector: 01001 (5 bits left)\n"
+        "10.1.0.1                 (Node 0)  ---->   10.1.0.2                 (Node 1)\n"
+        "10.1.4.1                 (Node 1)  ---->   10.1.4.2                 (Node 3)\n"
+        "10.1.3.1                 (Node 3)  ---->   10.1.3.2                 (Node 4)\n\n";
   NS_TEST_EXPECT_MSG_EQ (stringStream1v4.str (), p_nSrcnAnCnDstv4, "Routing Path is incorrect.");
 
-  const std::string p_nSrcnAnCnDstv6 = "Time: +3s, Nix Routing\n"
-    "Route path from Node 0 to Node 4, Nix Vector: 01001 (5 bits left)\n"
-    "2001::200:ff:fe00:1      (Node 0)  ---->   fe80::200:ff:fe00:2      (Node 1)\n"
-    "fe80::200:ff:fe00:9      (Node 1)  ---->   fe80::200:ff:fe00:a      (Node 3)\n"
-    "fe80::200:ff:fe00:7      (Node 3)  ---->   2001:3::200:ff:fe00:8    (Node 4)\n\n";
+  const std::string p_nSrcnAnCnDstv6
+      = "Time: +3s, Nix Routing\n"
+        "Route path from Node 0 to Node 4, Nix Vector: 01001 (5 bits left)\n"
+        "2001::200:ff:fe00:1      (Node 0)  ---->   fe80::200:ff:fe00:2      (Node 1)\n"
+        "fe80::200:ff:fe00:9      (Node 1)  ---->   fe80::200:ff:fe00:a      (Node 3)\n"
+        "fe80::200:ff:fe00:7      (Node 3)  ---->   2001:3::200:ff:fe00:8    (Node 4)\n\n";
   NS_TEST_EXPECT_MSG_EQ (stringStream1v6.str (), p_nSrcnAnCnDstv6, "Routing Path is incorrect.");
 
-  const std::string p_nSrcnAnBnCnDstv4 = "Time: +9s, Nix Routing\n"
-    "Route path from Node 0 to Node 4, Nix Vector: 0111 (4 bits left)\n"
-    "10.1.0.1                 (Node 0)  ---->   10.1.0.2                 (Node 1)\n"
-    "10.1.1.1                 (Node 1)  ---->   10.1.1.2                 (Node 2)\n"
-    "10.1.2.1                 (Node 2)  ---->   10.1.2.2                 (Node 3)\n"
-    "10.1.3.1                 (Node 3)  ---->   10.1.3.2                 (Node 4)\n\n";
+  const std::string p_nSrcnAnBnCnDstv4
+      = "Time: +9s, Nix Routing\n"
+        "Route path from Node 0 to Node 4, Nix Vector: 0111 (4 bits left)\n"
+        "10.1.0.1                 (Node 0)  ---->   10.1.0.2                 (Node 1)\n"
+        "10.1.1.1                 (Node 1)  ---->   10.1.1.2                 (Node 2)\n"
+        "10.1.2.1                 (Node 2)  ---->   10.1.2.2                 (Node 3)\n"
+        "10.1.3.1                 (Node 3)  ---->   10.1.3.2                 (Node 4)\n\n";
   NS_TEST_EXPECT_MSG_EQ (stringStream3v4.str (), p_nSrcnAnBnCnDstv4, "Routing Path is incorrect.");
 
-  const std::string p_nSrcnAnBnCnDstv6 = "Time: +9s, Nix Routing\n"
-    "Route path from Node 0 to Node 4, Nix Vector: 0111 (4 bits left)\n"
-    "2001::200:ff:fe00:1      (Node 0)  ---->   fe80::200:ff:fe00:2      (Node 1)\n"
-    "fe80::200:ff:fe00:3      (Node 1)  ---->   fe80::200:ff:fe00:4      (Node 2)\n"
-    "fe80::200:ff:fe00:5      (Node 2)  ---->   fe80::200:ff:fe00:6      (Node 3)\n"
-    "fe80::200:ff:fe00:7      (Node 3)  ---->   2001:3::200:ff:fe00:8    (Node 4)\n\n";
+  const std::string p_nSrcnAnBnCnDstv6
+      = "Time: +9s, Nix Routing\n"
+        "Route path from Node 0 to Node 4, Nix Vector: 0111 (4 bits left)\n"
+        "2001::200:ff:fe00:1      (Node 0)  ---->   fe80::200:ff:fe00:2      (Node 1)\n"
+        "fe80::200:ff:fe00:3      (Node 1)  ---->   fe80::200:ff:fe00:4      (Node 2)\n"
+        "fe80::200:ff:fe00:5      (Node 2)  ---->   fe80::200:ff:fe00:6      (Node 3)\n"
+        "fe80::200:ff:fe00:7      (Node 3)  ---->   2001:3::200:ff:fe00:8    (Node 4)\n\n";
   NS_TEST_EXPECT_MSG_EQ (stringStream3v6.str (), p_nSrcnAnBnCnDstv6, "Routing Path is incorrect.");
 
   const std::string emptyCaches = "Node: 0, Time: +7s, Local time: +7s, Nix Routing\n"
-    "NixCache:\n"
-    "IpRouteCache:\n\n"
-    "Node: 1, Time: +7s, Local time: +7s, Nix Routing\n"
-    "NixCache:\n"
-    "IpRouteCache:\n\n"
-    "Node: 2, Time: +7s, Local time: +7s, Nix Routing\n"
-    "NixCache:\n"
-    "IpRouteCache:\n\n"
-    "Node: 3, Time: +7s, Local time: +7s, Nix Routing\n"
-    "NixCache:\n"
-    "IpRouteCache:\n\n"
-    "Node: 4, Time: +7s, Local time: +7s, Nix Routing\n"
-    "NixCache:\n"
-    "IpRouteCache:\n\n";
+                                  "NixCache:\n"
+                                  "IpRouteCache:\n\n"
+                                  "Node: 1, Time: +7s, Local time: +7s, Nix Routing\n"
+                                  "NixCache:\n"
+                                  "IpRouteCache:\n\n"
+                                  "Node: 2, Time: +7s, Local time: +7s, Nix Routing\n"
+                                  "NixCache:\n"
+                                  "IpRouteCache:\n\n"
+                                  "Node: 3, Time: +7s, Local time: +7s, Nix Routing\n"
+                                  "NixCache:\n"
+                                  "IpRouteCache:\n\n"
+                                  "Node: 4, Time: +7s, Local time: +7s, Nix Routing\n"
+                                  "NixCache:\n"
+                                  "IpRouteCache:\n\n";
   NS_TEST_EXPECT_MSG_EQ (stringStream2v4.str (), emptyCaches, "The caches should have been empty.");
   NS_TEST_EXPECT_MSG_EQ (stringStream2v6.str (), emptyCaches, "The caches should have been empty.");
 
@@ -370,7 +385,8 @@ NixVectorRoutingTest::DoRun (void)
 class NixVectorRoutingTestSuite : public TestSuite
 {
 public:
-  NixVectorRoutingTestSuite () : TestSuite ("nix-vector-routing", UNIT)
+  NixVectorRoutingTestSuite ()
+      : TestSuite ("nix-vector-routing", UNIT)
   {
     AddTestCase (new NixVectorRoutingTest (), TestCase::QUICK);
   }

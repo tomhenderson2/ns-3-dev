@@ -23,7 +23,8 @@
 #include "ns3/object.h"
 #include "ns3/ptr.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Socket;
 
@@ -64,7 +65,6 @@ public:
   virtual Ptr<Socket> CreateSocket (void) = 0;
 };
 
-} // namespace ns3
-
+}  // namespace ns3
 
 #endif /* SOCKET_FACTORY_H */

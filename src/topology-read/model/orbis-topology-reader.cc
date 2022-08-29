@@ -19,13 +19,14 @@
  * Author: Valerio Sartini (valesar@gmail.com)
  */
 
-#include <fstream>
-#include <cstdlib>
-#include <sstream>
-#include "ns3/node-container.h"
-#include "ns3/log.h"
 #include "orbis-topology-reader.h"
 
+#include "ns3/log.h"
+#include "ns3/node-container.h"
+
+#include <cstdlib>
+#include <fstream>
+#include <sstream>
 
 /**
  * \file
@@ -33,19 +34,20 @@
  * ns3::OrbisTopologyReader implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("OrbisTopologyReader");
 
 NS_OBJECT_ENSURE_REGISTERED (OrbisTopologyReader);
 
-TypeId OrbisTopologyReader::GetTypeId (void)
+TypeId
+OrbisTopologyReader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::OrbisTopologyReader")
-    .SetParent<TopologyReader> ()
-    .SetGroupName ("TopologyReader")
-    .AddConstructor<OrbisTopologyReader> ()
-  ;
+                          .SetParent<TopologyReader> ()
+                          .SetGroupName ("TopologyReader")
+                          .AddConstructor<OrbisTopologyReader> ();
   return tid;
 }
 
@@ -64,10 +66,10 @@ OrbisTopologyReader::Read (void)
 {
   std::ifstream topgen;
   topgen.open (GetFileName ().c_str ());
-  std::map<std::string, Ptr<Node> > nodeMap;
+  std::map<std::string, Ptr<Node>> nodeMap;
   NodeContainer nodes;
 
-  if ( !topgen.is_open () )
+  if (!topgen.is_open ())
     {
       return nodes;
     }
@@ -87,15 +89,15 @@ OrbisTopologyReader::Read (void)
       from.clear ();
       to.clear ();
 
-      getline (topgen,line);
+      getline (topgen, line);
       lineBuffer.str (line);
       lineBuffer >> from;
       lineBuffer >> to;
 
-      if ( (!from.empty ()) && (!to.empty ()) )
+      if ((!from.empty ()) && (!to.empty ()))
         {
-          NS_LOG_INFO ( linksNumber << " From: " << from << " to: " << to );
-          if ( !nodeMap[from] )
+          NS_LOG_INFO (linksNumber << " From: " << from << " to: " << to);
+          if (!nodeMap[from])
             {
               Ptr<Node> tmpNode = CreateObject<Node> ();
               nodeMap[from] = tmpNode;
@@ -111,17 +113,17 @@ OrbisTopologyReader::Read (void)
               nodesNumber++;
             }
 
-          Link link ( nodeMap[from], from, nodeMap[to], to );
+          Link link (nodeMap[from], from, nodeMap[to], to);
           AddLink (link);
 
           linksNumber++;
         }
     }
-  NS_LOG_INFO ("Orbis topology created with " << nodesNumber << " nodes and " << linksNumber << " links");
+  NS_LOG_INFO ("Orbis topology created with " << nodesNumber << " nodes and " << linksNumber
+                                              << " links");
   topgen.close ();
 
   return nodes;
 }
 
 } /* namespace ns3 */
-

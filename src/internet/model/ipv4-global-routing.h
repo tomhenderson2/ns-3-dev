@@ -20,16 +20,18 @@
 #ifndef IPV4_GLOBAL_ROUTING_H
 #define IPV4_GLOBAL_ROUTING_H
 
-#include <list>
-#include <stdint.h>
 #include "ns3/ipv4-address.h"
 #include "ns3/ipv4-header.h"
-#include "ns3/ptr.h"
-#include "ns3/ipv4.h"
 #include "ns3/ipv4-routing-protocol.h"
+#include "ns3/ipv4.h"
+#include "ns3/ptr.h"
 #include "ns3/random-variable-stream.h"
 
-namespace ns3 {
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Packet;
 class NetDevice;
@@ -39,7 +41,6 @@ class Ipv4Header;
 class Ipv4RoutingTableEntry;
 class Ipv4MulticastRoutingTableEntry;
 class Node;
-
 
 /**
  * \ingroup ipv4
@@ -88,11 +89,18 @@ public:
   virtual ~Ipv4GlobalRouting ();
 
   // These methods inherited from base class
-  virtual Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr);
+  virtual Ptr<Ipv4Route> RouteOutput (Ptr<Packet> p,
+                                      const Ipv4Header& header,
+                                      Ptr<NetDevice> oif,
+                                      Socket::SocketErrno& sockerr);
 
-  virtual bool RouteInput  (Ptr<const Packet> p, const Ipv4Header &header, Ptr<const NetDevice> idev,
-                            UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                            LocalDeliverCallback lcb, ErrorCallback ecb);
+  virtual bool RouteInput (Ptr<const Packet> p,
+                           const Ipv4Header& header,
+                           Ptr<const NetDevice> idev,
+                           UnicastForwardCallback ucb,
+                           MulticastForwardCallback mcb,
+                           LocalDeliverCallback lcb,
+                           ErrorCallback ecb);
   virtual void NotifyInterfaceUp (uint32_t interface);
   virtual void NotifyInterfaceDown (uint32_t interface);
   virtual void NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address);
@@ -110,9 +118,7 @@ public:
    *
    * \see Ipv4Address
    */
-  void AddHostRouteTo (Ipv4Address dest,
-                       Ipv4Address nextHop,
-                       uint32_t interface);
+  void AddHostRouteTo (Ipv4Address dest, Ipv4Address nextHop, uint32_t interface);
   /**
    * \brief Add a host route to the global routing table.
    *
@@ -122,8 +128,7 @@ public:
    *
    * \see Ipv4Address
    */
-  void AddHostRouteTo (Ipv4Address dest,
-                       uint32_t interface);
+  void AddHostRouteTo (Ipv4Address dest, uint32_t interface);
 
   /**
    * \brief Add a network route to the global routing table.
@@ -151,9 +156,7 @@ public:
    *
    * \see Ipv4Address
    */
-  void AddNetworkRouteTo (Ipv4Address network,
-                          Ipv4Mask networkMask,
-                          uint32_t interface);
+  void AddNetworkRouteTo (Ipv4Address network, Ipv4Mask networkMask, uint32_t interface);
 
   /**
    * \brief Add an external route to the global routing table.
@@ -198,7 +201,7 @@ public:
    * \see Ipv4RoutingTableEntry
    * \see Ipv4GlobalRouting::RemoveRoute
    */
-  Ipv4RoutingTableEntry * GetRoute (uint32_t i) const;
+  Ipv4RoutingTableEntry* GetRoute (uint32_t i) const;
 
   /**
    * \brief Remove a route from the global unicast routing table.
@@ -232,33 +235,35 @@ protected:
   void DoDispose (void);
 
 private:
-  /// Set to true if packets are randomly routed among ECMP; set to false for using only one route consistently
+  /// Set to true if packets are randomly routed among ECMP; set to false for using only one route
+  /// consistently
   bool m_randomEcmpRouting;
-  /// Set to true if this interface should respond to interface events by globallly recomputing routes
+  /// Set to true if this interface should respond to interface events by globallly recomputing
+  /// routes
   bool m_respondToInterfaceEvents;
   /// A uniform random number generator for randomly routing packets among ECMP
   Ptr<UniformRandomVariable> m_rand;
 
   /// container of Ipv4RoutingTableEntry (routes to hosts)
-  typedef std::list<Ipv4RoutingTableEntry *> HostRoutes;
+  typedef std::list<Ipv4RoutingTableEntry*> HostRoutes;
   /// const iterator of container of Ipv4RoutingTableEntry (routes to hosts)
-  typedef std::list<Ipv4RoutingTableEntry *>::const_iterator HostRoutesCI;
+  typedef std::list<Ipv4RoutingTableEntry*>::const_iterator HostRoutesCI;
   /// iterator of container of Ipv4RoutingTableEntry (routes to hosts)
-  typedef std::list<Ipv4RoutingTableEntry *>::iterator HostRoutesI;
+  typedef std::list<Ipv4RoutingTableEntry*>::iterator HostRoutesI;
 
   /// container of Ipv4RoutingTableEntry (routes to networks)
-  typedef std::list<Ipv4RoutingTableEntry *> NetworkRoutes;
+  typedef std::list<Ipv4RoutingTableEntry*> NetworkRoutes;
   /// const iterator of container of Ipv4RoutingTableEntry (routes to networks)
-  typedef std::list<Ipv4RoutingTableEntry *>::const_iterator NetworkRoutesCI;
+  typedef std::list<Ipv4RoutingTableEntry*>::const_iterator NetworkRoutesCI;
   /// iterator of container of Ipv4RoutingTableEntry (routes to networks)
-  typedef std::list<Ipv4RoutingTableEntry *>::iterator NetworkRoutesI;
+  typedef std::list<Ipv4RoutingTableEntry*>::iterator NetworkRoutesI;
 
   /// container of Ipv4RoutingTableEntry (routes to external AS)
-  typedef std::list<Ipv4RoutingTableEntry *> ASExternalRoutes;
+  typedef std::list<Ipv4RoutingTableEntry*> ASExternalRoutes;
   /// const iterator of container of Ipv4RoutingTableEntry (routes to external AS)
-  typedef std::list<Ipv4RoutingTableEntry *>::const_iterator ASExternalRoutesCI;
+  typedef std::list<Ipv4RoutingTableEntry*>::const_iterator ASExternalRoutesCI;
   /// iterator of container of Ipv4RoutingTableEntry (routes to external AS)
-  typedef std::list<Ipv4RoutingTableEntry *>::iterator ASExternalRoutesI;
+  typedef std::list<Ipv4RoutingTableEntry*>::iterator ASExternalRoutesI;
 
   /**
    * \brief Lookup in the forwarding table for destination.
@@ -268,13 +273,13 @@ private:
    */
   Ptr<Ipv4Route> LookupGlobal (Ipv4Address dest, Ptr<NetDevice> oif = 0);
 
-  HostRoutes m_hostRoutes;             //!< Routes to hosts
-  NetworkRoutes m_networkRoutes;       //!< Routes to networks
-  ASExternalRoutes m_ASexternalRoutes; //!< External routes imported
+  HostRoutes m_hostRoutes;  //!< Routes to hosts
+  NetworkRoutes m_networkRoutes;  //!< Routes to networks
+  ASExternalRoutes m_ASexternalRoutes;  //!< External routes imported
 
-  Ptr<Ipv4> m_ipv4; //!< associated IPv4 instance
+  Ptr<Ipv4> m_ipv4;  //!< associated IPv4 instance
 };
 
-} // Namespace ns3
+}  // Namespace ns3
 
 #endif /* IPV4_GLOBAL_ROUTING_H */

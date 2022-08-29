@@ -21,15 +21,16 @@
 #ifndef IPV6_PMTU_CACHE_H
 #define IPV6_PMTU_CACHE_H
 
-#include <map>
-
-#include "ns3/object.h"
-#include "ns3/nstime.h"
-#include "ns3/type-id.h"
 #include "ns3/event-id.h"
 #include "ns3/ipv6-address.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/type-id.h"
 
-namespace ns3 {
+#include <map>
+
+namespace ns3
+{
 
 /**
  * \ingroup ipv6
@@ -125,6 +126,6 @@ private:
   Time m_validityTime;
 };
 
-}
+}  // namespace ns3
 
 #endif /* IPV6_PMTU_CACHE_H */

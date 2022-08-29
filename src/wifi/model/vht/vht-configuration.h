@@ -21,11 +21,13 @@
 #ifndef VHT_CONFIGURATION_H
 #define VHT_CONFIGURATION_H
 
-#include <map>
-#include <tuple>
 #include "ns3/object.h"
 
-namespace ns3 {
+#include <map>
+#include <tuple>
+
+namespace ns3
+{
 
 /**
  * \brief VHT configuration
@@ -60,7 +62,9 @@ public:
    */
   bool Get160MHzOperationSupported (void) const;
 
-  using SecondaryCcaSensitivityThresholds = std::tuple<double, double, double>; //!< Tuple identifying CCA sensitivity thresholds for secondary channels
+  using SecondaryCcaSensitivityThresholds
+      = std::tuple<double, double, double>;  //!< Tuple identifying CCA sensitivity thresholds for
+                                             //!< secondary channels
 
   /**
    * Sets the CCA sensitivity thresholds for PPDUs that do not occupy the primary channel.
@@ -82,10 +86,13 @@ public:
   const std::map<uint16_t, double>& GetSecondaryCcaSensitivityThresholdsPerBw (void) const;
 
 private:
-  bool m_160MHzSupported;     ///< whether 160 MHz operation is supported
-  std::map<uint16_t, double> m_secondaryCcaSensitivityThresholds; ///< CCA sensitivity thresholds for signals that do not occupy the primary channel, indexed by signal bandwidth (MHz)
+  bool m_160MHzSupported;  ///< whether 160 MHz operation is supported
+  std::map<uint16_t, double>
+      m_secondaryCcaSensitivityThresholds;  ///< CCA sensitivity thresholds for signals that do not
+                                            ///< occupy the primary channel, indexed by signal
+                                            ///< bandwidth (MHz)
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* VHT_CONFIGURATION_H */

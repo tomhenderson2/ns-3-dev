@@ -113,13 +113,15 @@
 // validation cases (and syntax of how to run):
 // ------------
 // Case 'dctcp-10ms':  DCTCP single flow, 10ms base RTT, 50 Mbps link, ECN enabled, CoDel:
-//     ./ns3 run 'tcp-validation --firstTcpType=dctcp --linkRate=50Mbps --baseRtt=10ms --queueUseEcn=1 --stopTime=15s --validate=1 --validation=dctcp-10ms'
+//     ./ns3 run 'tcp-validation --firstTcpType=dctcp --linkRate=50Mbps --baseRtt=10ms
+//     --queueUseEcn=1 --stopTime=15s --validate=1 --validation=dctcp-10ms'
 //    - Throughput between 48 Mbps and 49 Mbps for time greater than 5.6s
 //    - DCTCP alpha below 0.1 for time greater than 5.4s
 //    - DCTCP alpha between 0.06 and 0.085 for time greater than 7s
 //
 // Case 'dctcp-80ms': DCTCP single flow, 80ms base RTT, 50 Mbps link, ECN enabled, CoDel:
-//     ./ns3 run 'tcp-validation --firstTcpType=dctcp --linkRate=50Mbps --baseRtt=80ms --queueUseEcn=1 --stopTime=40s --validate=1 --validation=dctcp-80ms'
+//     ./ns3 run 'tcp-validation --firstTcpType=dctcp --linkRate=50Mbps --baseRtt=80ms
+//     --queueUseEcn=1 --stopTime=40s --validate=1 --validation=dctcp-80ms'
 //    - Throughput less than 20 Mbps for time less than 14s
 //    - Throughput less than 48 Mbps for time less than 30s
 //    - Throughput between 47.5 Mbps and 48.5 for time greater than 32s
@@ -128,29 +130,32 @@
 //    - DCTCP alpha between 0.015 and 0.025 for time greater than 34
 //
 // Case 'cubic-50ms-no-ecn': CUBIC single flow, 50ms base RTT, 50 Mbps link, ECN disabled, CoDel:
-//     ./ns3 run 'tcp-validation --firstTcpType=cubic --linkRate=50Mbps --baseRtt=50ms --queueUseEcn=0 --stopTime=20s --validate=1 --validation=cubic-50ms-no-ecn'
+//     ./ns3 run 'tcp-validation --firstTcpType=cubic --linkRate=50Mbps --baseRtt=50ms
+//     --queueUseEcn=0 --stopTime=20s --validate=1 --validation=cubic-50ms-no-ecn'
 //    - Maximum value of cwnd is 511 segments at 5.4593 seconds
 //    - cwnd decreases to 173 segments at 5.80304 seconds
 //    - cwnd reaches another local maxima around 14.2815 seconds of 236 segments
 //    - cwnd reaches a second maximum around 18.048 seconds of 234 segments
 //
 // Case 'cubic-50ms-ecn': CUBIC single flow, 50ms base RTT, 50 Mbps link, ECN enabled, CoDel:
-//     ./ns3 run 'tcp-validation --firstTcpType=cubic --linkRate=50Mbps --baseRtt=50ms --queueUseEcn=0 --stopTime=20s --validate=1 --validation=cubic-50ms-no-ecn'
+//     ./ns3 run 'tcp-validation --firstTcpType=cubic --linkRate=50Mbps --baseRtt=50ms
+//     --queueUseEcn=0 --stopTime=20s --validate=1 --validation=cubic-50ms-no-ecn'
 //    - Maximum value of cwnd is 511 segments at 5.4593 seconds
 //    - cwnd decreases to 173 segments at 5.7939 seconds
 //    - cwnd reaches another local maxima around 14.3477 seconds of 236 segments
 //    - cwnd reaches a second maximum around 18.064 seconds of 234 segments
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/traffic-control-module.h"
-#include "ns3/internet-module.h"
+#include "ns3/core-module.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-module.h"
+#include "ns3/traffic-control-module.h"
+
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
@@ -172,7 +177,8 @@ TraceFirstCwnd (std::ofstream* ofStream, uint32_t oldCwnd, uint32_t newCwnd)
   // so that we can report cwnd in units of segments
   if (g_validate == "")
     {
-      *ofStream << Simulator::Now ().GetSeconds () << " " << static_cast<double> (newCwnd) / 1448 << std::endl;
+      *ofStream << Simulator::Now ().GetSeconds () << " " << static_cast<double> (newCwnd) / 1448
+                << std::endl;
     }
   // Validation checks; both the ECN enabled and disabled cases are similar
   if (g_validate == "cubic-50ms-no-ecn" || g_validate == "cubic-50ms-ecn")
@@ -220,12 +226,14 @@ TraceFirstDctcp (std::ofstream* ofStream, uint32_t bytesMarked, uint32_t bytesAc
         }
       else if ((now > 11) && (now < 30) && (alpha > 0.01))
         {
-          NS_LOG_WARN ("now " << Now ().As (Time::S) << " alpha " << alpha << " (expected <= 0.01)");
+          NS_LOG_WARN ("now " << Now ().As (Time::S) << " alpha " << alpha
+                              << " (expected <= 0.01)");
           g_validationFailed = true;
         }
       else if ((now > 34) && (alpha < 0.015) && (alpha > 0.025))
         {
-          NS_LOG_WARN ("now " << Now ().As (Time::S) << " alpha " << alpha << " (expected 0.015 <= alpha <= 0.025)");
+          NS_LOG_WARN ("now " << Now ().As (Time::S) << " alpha " << alpha
+                              << " (expected 0.015 <= alpha <= 0.025)");
           g_validationFailed = true;
         }
     }
@@ -239,7 +247,8 @@ TraceFirstDctcp (std::ofstream* ofStream, uint32_t bytesMarked, uint32_t bytesAc
         }
       if ((now > 7) && ((alpha > 0.09) || (alpha < 0.055)))
         {
-          NS_LOG_WARN ("now " << Now ().As (Time::S) << " alpha " << alpha << " (expected 0.09 <= alpha <= 0.055)");
+          NS_LOG_WARN ("now " << Now ().As (Time::S) << " alpha " << alpha
+                              << " (expected 0.09 <= alpha <= 0.055)");
           g_validationFailed = true;
         }
     }
@@ -250,7 +259,8 @@ TraceFirstRtt (std::ofstream* ofStream, Time oldRtt, Time newRtt)
 {
   if (g_validate == "")
     {
-      *ofStream << Simulator::Now ().GetSeconds () << " " << newRtt.GetSeconds () * 1000 << std::endl;
+      *ofStream << Simulator::Now ().GetSeconds () << " " << newRtt.GetSeconds () * 1000
+                << std::endl;
     }
 }
 
@@ -261,7 +271,8 @@ TraceSecondCwnd (std::ofstream* ofStream, uint32_t oldCwnd, uint32_t newCwnd)
   // so that we can report cwnd in units of segments
   if (g_validate == "")
     {
-      *ofStream << Simulator::Now ().GetSeconds () << " " << static_cast<double> (newCwnd) / 1448 << std::endl;
+      *ofStream << Simulator::Now ().GetSeconds () << " " << static_cast<double> (newCwnd) / 1448
+                << std::endl;
     }
 }
 
@@ -270,7 +281,8 @@ TraceSecondRtt (std::ofstream* ofStream, Time oldRtt, Time newRtt)
 {
   if (g_validate == "")
     {
-      *ofStream << Simulator::Now ().GetSeconds () << " " << newRtt.GetSeconds () * 1000 << std::endl;
+      *ofStream << Simulator::Now ().GetSeconds () << " " << newRtt.GetSeconds () * 1000
+                << std::endl;
     }
 }
 
@@ -293,13 +305,13 @@ TracePingRtt (std::ofstream* ofStream, Time rtt)
 }
 
 void
-TraceFirstRx (Ptr<const Packet> packet, const Address &address)
+TraceFirstRx (Ptr<const Packet> packet, const Address& address)
 {
   g_firstBytesReceived += packet->GetSize ();
 }
 
 void
-TraceSecondRx (Ptr<const Packet> packet, const Address &address)
+TraceSecondRx (Ptr<const Packet> packet, const Address& address)
 {
   g_secondBytesReceived += packet->GetSize ();
 }
@@ -330,7 +342,9 @@ TraceQueueLength (std::ofstream* ofStream, DataRate queueLinkRate, uint32_t oldV
   // output in units of ms
   if (g_validate == "")
     {
-      *ofStream << Simulator::Now ().GetSeconds () << " " << std::fixed << static_cast<double> (newVal * 8) / (queueLinkRate.GetBitRate () / 1000) << std::endl;
+      *ofStream << Simulator::Now ().GetSeconds () << " " << std::fixed
+                << static_cast<double> (newVal * 8) / (queueLinkRate.GetBitRate () / 1000)
+                << std::endl;
     }
 }
 
@@ -342,7 +356,8 @@ TraceMarksFrequency (std::ofstream* ofStream, Time marksSamplingInterval)
       *ofStream << Simulator::Now ().GetSeconds () << " " << g_marksObserved << std::endl;
     }
   g_marksObserved = 0;
-  Simulator::Schedule (marksSamplingInterval, &TraceMarksFrequency, ofStream, marksSamplingInterval);
+  Simulator::Schedule (
+      marksSamplingInterval, &TraceMarksFrequency, ofStream, marksSamplingInterval);
 }
 
 void
@@ -360,17 +375,20 @@ TraceFirstThroughput (std::ofstream* ofStream, Time throughputInterval)
       double now = Simulator::Now ().GetSeconds ();
       if ((now < 14) && (throughput > 20))
         {
-          NS_LOG_WARN ("now " << Now ().As (Time::S) << " throughput " << throughput << " (expected <= 20)");
+          NS_LOG_WARN ("now " << Now ().As (Time::S) << " throughput " << throughput
+                              << " (expected <= 20)");
           g_validationFailed = true;
         }
       if ((now < 30) && (throughput > 48))
         {
-          NS_LOG_WARN ("now " << Now ().As (Time::S) << " throughput " << throughput << " (expected <= 48)");
+          NS_LOG_WARN ("now " << Now ().As (Time::S) << " throughput " << throughput
+                              << " (expected <= 48)");
           g_validationFailed = true;
         }
       if ((now > 32) && ((throughput < 47.5) || (throughput > 48.5)))
         {
-          NS_LOG_WARN ("now " << Now ().As (Time::S) << " throughput " << throughput << " (expected 47.5 <= throughput <= 48.5)");
+          NS_LOG_WARN ("now " << Now ().As (Time::S) << " throughput " << throughput
+                              << " (expected 47.5 <= throughput <= 48.5)");
           g_validationFailed = true;
         }
     }
@@ -379,7 +397,8 @@ TraceFirstThroughput (std::ofstream* ofStream, Time throughputInterval)
       double now = Simulator::Now ().GetSeconds ();
       if ((now > 5.6) && ((throughput < 48) || (throughput > 49)))
         {
-          NS_LOG_WARN ("now " << Now ().As (Time::S) << " throughput " << throughput << " (expected 48 <= throughput <= 49)");
+          NS_LOG_WARN ("now " << Now ().As (Time::S) << " throughput " << throughput
+                              << " (expected 48 <= throughput <= 49)");
           g_validationFailed = true;
         }
     }
@@ -390,7 +409,8 @@ TraceSecondThroughput (std::ofstream* ofStream, Time throughputInterval)
 {
   if (g_validate == "")
     {
-      *ofStream << Simulator::Now ().GetSeconds () << " " << g_secondBytesReceived * 8 / throughputInterval.GetSeconds () / 1e6 << std::endl;
+      *ofStream << Simulator::Now ().GetSeconds () << " "
+                << g_secondBytesReceived * 8 / throughputInterval.GetSeconds () / 1e6 << std::endl;
     }
   g_secondBytesReceived = 0;
   Simulator::Schedule (throughputInterval, &TraceSecondThroughput, ofStream, throughputInterval);
@@ -399,58 +419,69 @@ TraceSecondThroughput (std::ofstream* ofStream, Time throughputInterval)
 void
 ScheduleFirstTcpCwndTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContextFailSafe ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeBoundCallback (&TraceFirstCwnd, ofStream));
+  Config::ConnectWithoutContextFailSafe (
+      "/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+      MakeBoundCallback (&TraceFirstCwnd, ofStream));
 }
 
 void
 ScheduleFirstTcpRttTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContextFailSafe ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/RTT", MakeBoundCallback (&TraceFirstRtt, ofStream));
+  Config::ConnectWithoutContextFailSafe ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/RTT",
+                                         MakeBoundCallback (&TraceFirstRtt, ofStream));
 }
 
 void
 ScheduleFirstDctcpTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContextFailSafe ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/CongestionOps/$ns3::TcpDctcp/CongestionEstimate", MakeBoundCallback (&TraceFirstDctcp, ofStream));
+  Config::ConnectWithoutContextFailSafe ("/NodeList/1/$ns3::TcpL4Protocol/SocketList/0/"
+                                         "CongestionOps/$ns3::TcpDctcp/CongestionEstimate",
+                                         MakeBoundCallback (&TraceFirstDctcp, ofStream));
 }
 
 void
 ScheduleSecondDctcpTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContextFailSafe ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/CongestionOps/$ns3::TcpDctcp/CongestionEstimate", MakeBoundCallback (&TraceSecondDctcp, ofStream));
+  Config::ConnectWithoutContextFailSafe ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/"
+                                         "CongestionOps/$ns3::TcpDctcp/CongestionEstimate",
+                                         MakeBoundCallback (&TraceSecondDctcp, ofStream));
 }
 
 void
 ScheduleFirstPacketSinkConnection (void)
 {
-  Config::ConnectWithoutContextFailSafe ("/NodeList/6/ApplicationList/*/$ns3::PacketSink/Rx", MakeCallback (&TraceFirstRx));
+  Config::ConnectWithoutContextFailSafe ("/NodeList/6/ApplicationList/*/$ns3::PacketSink/Rx",
+                                         MakeCallback (&TraceFirstRx));
 }
 
 void
 ScheduleSecondTcpCwndTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow", MakeBoundCallback (&TraceSecondCwnd, ofStream));
+  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+                                 MakeBoundCallback (&TraceSecondCwnd, ofStream));
 }
 
 void
 ScheduleSecondTcpRttTraceConnection (std::ofstream* ofStream)
 {
-  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/RTT", MakeBoundCallback (&TraceSecondRtt, ofStream));
+  Config::ConnectWithoutContext ("/NodeList/2/$ns3::TcpL4Protocol/SocketList/0/RTT",
+                                 MakeBoundCallback (&TraceSecondRtt, ofStream));
 }
 
 void
 ScheduleSecondPacketSinkConnection (void)
 {
-  Config::ConnectWithoutContext ("/NodeList/7/ApplicationList/*/$ns3::PacketSink/Rx", MakeCallback (&TraceSecondRx));
+  Config::ConnectWithoutContext ("/NodeList/7/ApplicationList/*/$ns3::PacketSink/Rx",
+                                 MakeCallback (&TraceSecondRx));
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   ////////////////////////////////////////////////////////////
   // variables not configured at command line               //
   ////////////////////////////////////////////////////////////
-  uint32_t pingSize = 100; // bytes
+  uint32_t pingSize = 100;  // bytes
   bool enableSecondTcp = false;
   bool enableLogging = false;
   Time pingInterval = MilliSeconds (100);
@@ -488,12 +519,13 @@ main (int argc, char *argv[])
   ////////////////////////////////////////////////////////////
   Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (1448));
   // Increase default buffer sizes to improve throughput over long delay paths
-  //Config::SetDefault ("ns3::TcpSocket::SndBufSize",UintegerValue (8192000));
-  //Config::SetDefault ("ns3::TcpSocket::RcvBufSize",UintegerValue (8192000));
-  Config::SetDefault ("ns3::TcpSocket::SndBufSize",UintegerValue (32768000));
-  Config::SetDefault ("ns3::TcpSocket::RcvBufSize",UintegerValue (32768000));
+  // Config::SetDefault ("ns3::TcpSocket::SndBufSize",UintegerValue (8192000));
+  // Config::SetDefault ("ns3::TcpSocket::RcvBufSize",UintegerValue (8192000));
+  Config::SetDefault ("ns3::TcpSocket::SndBufSize", UintegerValue (32768000));
+  Config::SetDefault ("ns3::TcpSocket::RcvBufSize", UintegerValue (32768000));
   Config::SetDefault ("ns3::TcpSocket::InitialCwnd", UintegerValue (10));
-  Config::SetDefault ("ns3::TcpL4Protocol::RecoveryType", TypeIdValue (TcpPrrRecovery::GetTypeId ()));
+  Config::SetDefault ("ns3::TcpL4Protocol::RecoveryType",
+                      TypeIdValue (TcpPrrRecovery::GetTypeId ()));
 
   ////////////////////////////////////////////////////////////
   // command-line argument parsing                          //
@@ -514,10 +546,10 @@ main (int argc, char *argv[])
   // If validation is selected, perform some configuration checks
   if (g_validate != "")
     {
-      NS_ABORT_MSG_UNLESS (g_validate == "dctcp-10ms"
-                           || g_validate == "dctcp-80ms"
-                           || g_validate == "cubic-50ms-no-ecn"
-                           || g_validate == "cubic-50ms-ecn", "Unknown test");
+      NS_ABORT_MSG_UNLESS (g_validate == "dctcp-10ms" || g_validate == "dctcp-80ms"
+                               || g_validate == "cubic-50ms-no-ecn"
+                               || g_validate == "cubic-50ms-ecn",
+                           "Unknown test");
       if (g_validate == "dctcp-10ms" || g_validate == "dctcp-80ms")
         {
           NS_ABORT_MSG_UNLESS (firstTcpType == "dctcp", "Incorrect TCP");
@@ -554,8 +586,12 @@ main (int argc, char *argv[])
 
   if (enableLogging)
     {
-      LogComponentEnable ("TcpSocketBase", (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_NODE | LOG_PREFIX_TIME | LOG_LEVEL_ALL));
-      LogComponentEnable ("TcpDctcp", (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_NODE | LOG_PREFIX_TIME | LOG_LEVEL_ALL));
+      LogComponentEnable (
+          "TcpSocketBase",
+          (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_NODE | LOG_PREFIX_TIME | LOG_LEVEL_ALL));
+      LogComponentEnable (
+          "TcpDctcp",
+          (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_NODE | LOG_PREFIX_TIME | LOG_LEVEL_ALL));
     }
 
   Time oneWayDelay = baseRtt / 2;
@@ -643,11 +679,16 @@ main (int argc, char *argv[])
   // Report on configuration
   if (enableSecondTcp)
     {
-      NS_LOG_DEBUG ("first TCP: " << firstTcpTypeId.GetName () << "; second TCP: " << secondTcpTypeId.GetName () << "; queue: " << queueTypeId.GetName () << "; ceThreshold: " << ceThreshold.GetSeconds () * 1000 << "ms");
+      NS_LOG_DEBUG ("first TCP: " << firstTcpTypeId.GetName ()
+                                  << "; second TCP: " << secondTcpTypeId.GetName ()
+                                  << "; queue: " << queueTypeId.GetName ()
+                                  << "; ceThreshold: " << ceThreshold.GetSeconds () * 1000 << "ms");
     }
   else
     {
-      NS_LOG_DEBUG ("first TCP: " << firstTcpTypeId.GetName () << "; queue: " << queueTypeId.GetName () << "; ceThreshold: " << ceThreshold.GetSeconds () * 1000 << "ms");
+      NS_LOG_DEBUG ("first TCP: " << firstTcpTypeId.GetName ()
+                                  << "; queue: " << queueTypeId.GetName ()
+                                  << "; ceThreshold: " << ceThreshold.GetSeconds () * 1000 << "ms");
     }
 
   // Write traces only if we are not in validation mode (g_validate == "")
@@ -678,7 +719,8 @@ main (int argc, char *argv[])
         {
           secondTcpRttOfStream.open (secondTcpRttTraceFile.c_str (), std::ofstream::out);
           secondTcpCwndOfStream.open (secondTcpCwndTraceFile.c_str (), std::ofstream::out);
-          secondTcpThroughputOfStream.open (secondTcpThroughputTraceFile.c_str (), std::ofstream::out);
+          secondTcpThroughputOfStream.open (secondTcpThroughputTraceFile.c_str (),
+                                            std::ofstream::out);
           if (secondTcpType == "dctcp")
             {
               secondTcpDctcpOfStream.open (secondDctcpTraceFile.c_str (), std::ofstream::out);
@@ -854,30 +896,51 @@ main (int argc, char *argv[])
   qd = tc->GetRootQueueDiscOnDevice (wanLanDevices.Get (0));
   qd->TraceConnectWithoutContext ("Drop", MakeBoundCallback (&TraceQueueDrop, &queueDropOfStream));
   qd->TraceConnectWithoutContext ("Mark", MakeBoundCallback (&TraceQueueMark, &queueMarkOfStream));
-  qd->TraceConnectWithoutContext ("BytesInQueue", MakeBoundCallback (&TraceQueueLength, &queueLengthOfStream, linkRate));
+  qd->TraceConnectWithoutContext (
+      "BytesInQueue", MakeBoundCallback (&TraceQueueLength, &queueLengthOfStream, linkRate));
 
   // Setup scheduled traces; TCP traces must be hooked after socket creation
-  Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleFirstTcpRttTraceConnection, &firstTcpRttOfStream);
-  Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleFirstTcpCwndTraceConnection, &firstTcpCwndOfStream);
+  Simulator::Schedule (
+      Seconds (5) + MilliSeconds (100), &ScheduleFirstTcpRttTraceConnection, &firstTcpRttOfStream);
+  Simulator::Schedule (Seconds (5) + MilliSeconds (100),
+                       &ScheduleFirstTcpCwndTraceConnection,
+                       &firstTcpCwndOfStream);
   Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleFirstPacketSinkConnection);
   if (firstTcpType == "dctcp")
     {
-      Simulator::Schedule (Seconds (5) + MilliSeconds (100), &ScheduleFirstDctcpTraceConnection, &firstTcpDctcpOfStream);
+      Simulator::Schedule (Seconds (5) + MilliSeconds (100),
+                           &ScheduleFirstDctcpTraceConnection,
+                           &firstTcpDctcpOfStream);
     }
-  Simulator::Schedule (throughputSamplingInterval, &TraceFirstThroughput, &firstTcpThroughputOfStream, throughputSamplingInterval);
+  Simulator::Schedule (throughputSamplingInterval,
+                       &TraceFirstThroughput,
+                       &firstTcpThroughputOfStream,
+                       throughputSamplingInterval);
   if (enableSecondTcp)
     {
       // Setup scheduled traces; TCP traces must be hooked after socket creation
-      Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondTcpRttTraceConnection, &secondTcpRttOfStream);
-      Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondTcpCwndTraceConnection, &secondTcpCwndOfStream);
+      Simulator::Schedule (Seconds (15) + MilliSeconds (100),
+                           &ScheduleSecondTcpRttTraceConnection,
+                           &secondTcpRttOfStream);
+      Simulator::Schedule (Seconds (15) + MilliSeconds (100),
+                           &ScheduleSecondTcpCwndTraceConnection,
+                           &secondTcpCwndOfStream);
       Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondPacketSinkConnection);
-      Simulator::Schedule (throughputSamplingInterval, &TraceSecondThroughput, &secondTcpThroughputOfStream, throughputSamplingInterval);
+      Simulator::Schedule (throughputSamplingInterval,
+                           &TraceSecondThroughput,
+                           &secondTcpThroughputOfStream,
+                           throughputSamplingInterval);
       if (secondTcpType == "dctcp")
         {
-          Simulator::Schedule (Seconds (15) + MilliSeconds (100), &ScheduleSecondDctcpTraceConnection, &secondTcpDctcpOfStream);
+          Simulator::Schedule (Seconds (15) + MilliSeconds (100),
+                               &ScheduleSecondDctcpTraceConnection,
+                               &secondTcpDctcpOfStream);
         }
     }
-  Simulator::Schedule (marksSamplingInterval, &TraceMarksFrequency, &queueMarksFrequencyOfStream, marksSamplingInterval);
+  Simulator::Schedule (marksSamplingInterval,
+                       &TraceMarksFrequency,
+                       &queueMarksFrequencyOfStream,
+                       marksSamplingInterval);
 
   if (enablePcap)
     {
@@ -919,4 +982,3 @@ main (int argc, char *argv[])
       NS_FATAL_ERROR ("Validation failed");
     }
 }
-

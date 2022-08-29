@@ -23,7 +23,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief EHT configuration
@@ -44,9 +45,8 @@ public:
    * \return the object TypeId
    */
   static TypeId GetTypeId (void);
-
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* EHT_CONFIGURATION_H */

@@ -16,26 +16,31 @@
  * Author: Gustavo Carneiro  <gjc@inescporto.pt>
  */
 #include "constant-acceleration-mobility-model.h"
+
 #include "ns3/simulator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (ConstantAccelerationMobilityModel);
 
-TypeId ConstantAccelerationMobilityModel::GetTypeId (void)
+TypeId
+ConstantAccelerationMobilityModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ConstantAccelerationMobilityModel")
-    .SetParent<MobilityModel> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<ConstantAccelerationMobilityModel> ();
+                          .SetParent<MobilityModel> ()
+                          .SetGroupName ("Mobility")
+                          .AddConstructor<ConstantAccelerationMobilityModel> ();
   return tid;
 }
 
 ConstantAccelerationMobilityModel::ConstantAccelerationMobilityModel ()
-{}
+{
+}
 
 ConstantAccelerationMobilityModel::~ConstantAccelerationMobilityModel ()
-{}
+{
+}
 
 inline Vector
 ConstantAccelerationMobilityModel::DoGetVelocity (void) const
@@ -57,7 +62,7 @@ ConstantAccelerationMobilityModel::DoGetPosition (void) const
 }
 
 void
-ConstantAccelerationMobilityModel::DoSetPosition (const Vector &position)
+ConstantAccelerationMobilityModel::DoSetPosition (const Vector& position)
 {
   m_baseVelocity = DoGetVelocity ();
   m_baseTime = Simulator::Now ();
@@ -66,8 +71,8 @@ ConstantAccelerationMobilityModel::DoSetPosition (const Vector &position)
 }
 
 void
-ConstantAccelerationMobilityModel::SetVelocityAndAcceleration (const Vector &velocity,
-                                                               const Vector &acceleration)
+ConstantAccelerationMobilityModel::SetVelocityAndAcceleration (const Vector& velocity,
+                                                               const Vector& acceleration)
 {
   m_basePosition = DoGetPosition ();
   m_baseTime = Simulator::Now ();
@@ -76,5 +81,4 @@ ConstantAccelerationMobilityModel::SetVelocityAndAcceleration (const Vector &vel
   NotifyCourseChange ();
 }
 
-
-} // namespace ns3
+}  // namespace ns3

@@ -21,23 +21,22 @@
 #ifndef NON_COMMUNICATING_NET_DEVICE_H
 #define NON_COMMUNICATING_NET_DEVICE_H
 
-#include <cstring>
-#include <ns3/node.h>
 #include <ns3/address.h>
-#include <ns3/net-device.h>
 #include <ns3/callback.h>
+#include <ns3/net-device.h>
+#include <ns3/node.h>
 #include <ns3/packet.h>
-#include <ns3/traced-callback.h>
 #include <ns3/ptr.h>
+#include <ns3/traced-callback.h>
 
-namespace ns3 {
+#include <cstring>
 
+namespace ns3
+{
 
 class SpectrumChannel;
 class Channel;
 class SpectrumErrorModel;
-
-
 
 /**
  * \ingroup spectrum
@@ -62,7 +61,6 @@ public:
   NonCommunicatingNetDevice ();
   virtual ~NonCommunicatingNetDevice ();
 
-
   /**
    * This class doesn't talk directly with the underlying channel (a
    * dedicated PHY class is expected to do it), however the NetDevice
@@ -73,7 +71,6 @@ public:
    * @param c the underlying channel
    */
   void SetChannel (Ptr<Channel> c);
-
 
   /**
    * Set the Phy object which is attached to this device.
@@ -88,8 +85,6 @@ public:
    * @return a reference to the PHY object embedded in this NetDevice.
    */
   Ptr<Object> GetPhy () const;
-
-
 
   // inherited from NetDevice
   virtual void SetIfIndex (const uint32_t index);
@@ -106,9 +101,10 @@ public:
   virtual bool IsMulticast (void) const;
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest,
-                     uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
                          uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
@@ -122,13 +118,12 @@ public:
 private:
   virtual void DoDispose (void);
 
-  Ptr<Node>    m_node;    //!< node this NetDevice is associated to
-  Ptr<Channel> m_channel; //!< Channel used by the NetDevice
-  uint32_t m_ifIndex;     //!< Interface index
-  Ptr<Object> m_phy;      //!< Phy object
+  Ptr<Node> m_node;  //!< node this NetDevice is associated to
+  Ptr<Channel> m_channel;  //!< Channel used by the NetDevice
+  uint32_t m_ifIndex;  //!< Interface index
+  Ptr<Object> m_phy;  //!< Phy object
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* NON_COMMUNICATING_NET_DEVICE_H */

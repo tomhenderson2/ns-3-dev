@@ -17,9 +17,11 @@
  *
  */
 #include "tcp-congestion-ops.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpCongestionOps");
 
@@ -28,21 +30,24 @@ NS_OBJECT_ENSURE_REGISTERED (TcpCongestionOps);
 TypeId
 TcpCongestionOps::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpCongestionOps")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TcpCongestionOps").SetParent<Object> ().SetGroupName ("Internet");
   return tid;
 }
 
-TcpCongestionOps::TcpCongestionOps () : Object ()
-{}
+TcpCongestionOps::TcpCongestionOps ()
+    : Object ()
+{
+}
 
-TcpCongestionOps::TcpCongestionOps (const TcpCongestionOps &other) : Object (other)
-{}
+TcpCongestionOps::TcpCongestionOps (const TcpCongestionOps& other)
+    : Object (other)
+{
+}
 
 TcpCongestionOps::~TcpCongestionOps ()
-{}
+{
+}
 
 void
 TcpCongestionOps::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
@@ -51,8 +56,7 @@ TcpCongestionOps::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcke
 }
 
 void
-TcpCongestionOps::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                             const Time& rtt)
+TcpCongestionOps::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt)
 {
   NS_LOG_FUNCTION (this << tcb << segmentsAcked << rtt);
 }
@@ -65,8 +69,7 @@ TcpCongestionOps::CongestionStateSet (Ptr<TcpSocketState> tcb,
 }
 
 void
-TcpCongestionOps::CwndEvent (Ptr<TcpSocketState> tcb,
-                             const TcpSocketState::TcpCAEvent_t event)
+TcpCongestionOps::CwndEvent (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCAEvent_t event)
 {
   NS_LOG_FUNCTION (this << tcb << event);
 }
@@ -79,8 +82,8 @@ TcpCongestionOps::HasCongControl () const
 
 void
 TcpCongestionOps::CongControl (Ptr<TcpSocketState> tcb,
-                               [[maybe_unused]] const TcpRateOps::TcpRateConnection &rc,
-                               [[maybe_unused]] const TcpRateOps::TcpRateSample &rs)
+                               [[maybe_unused]] const TcpRateOps::TcpRateConnection& rc,
+                               [[maybe_unused]] const TcpRateOps::TcpRateSample& rs)
 {
   NS_LOG_FUNCTION (this << tcb);
 }
@@ -93,26 +96,27 @@ TypeId
 TcpNewReno::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpNewReno")
-    .SetParent<TcpCongestionOps> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpNewReno> ()
-  ;
+                          .SetParent<TcpCongestionOps> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpNewReno> ();
   return tid;
 }
 
-TcpNewReno::TcpNewReno (void) : TcpCongestionOps ()
+TcpNewReno::TcpNewReno (void)
+    : TcpCongestionOps ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpNewReno::TcpNewReno (const TcpNewReno& sock)
-  : TcpCongestionOps (sock)
+    : TcpCongestionOps (sock)
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpNewReno::~TcpNewReno (void)
-{}
+{
+}
 
 /**
  * \brief Tcp NewReno slow start algorithm
@@ -164,7 +168,8 @@ TcpNewReno::SlowStart (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
   if (segmentsAcked >= 1)
     {
       tcb->m_cWnd += tcb->m_segmentSize;
-      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd << " ssthresh " << tcb->m_ssThresh);
+      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd << " ssthresh "
+                                                    << tcb->m_ssThresh);
       return segmentsAcked - 1;
     }
 
@@ -187,11 +192,12 @@ TcpNewReno::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked
 
   if (segmentsAcked > 0)
     {
-      double adder = static_cast<double> (tcb->m_segmentSize * tcb->m_segmentSize) / tcb->m_cWnd.Get ();
+      double adder
+          = static_cast<double> (tcb->m_segmentSize * tcb->m_segmentSize) / tcb->m_cWnd.Get ();
       adder = std::max (1.0, adder);
       tcb->m_cWnd += static_cast<uint32_t> (adder);
-      NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd <<
-                   " ssthresh " << tcb->m_ssThresh);
+      NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd << " ssthresh "
+                                                    << tcb->m_ssThresh);
     }
 }
 
@@ -236,8 +242,7 @@ TcpNewReno::GetName () const
 }
 
 uint32_t
-TcpNewReno::GetSsThresh (Ptr<const TcpSocketState> state,
-                         uint32_t bytesInFlight)
+TcpNewReno::GetSsThresh (Ptr<const TcpSocketState> state, uint32_t bytesInFlight)
 {
   NS_LOG_FUNCTION (this << state << bytesInFlight);
 
@@ -250,5 +255,4 @@ TcpNewReno::Fork ()
   return CopyObject<TcpNewReno> (this);
 }
 
-} // namespace ns3
-
+}  // namespace ns3

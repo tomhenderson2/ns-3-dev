@@ -16,15 +16,18 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/simulator.h"
-#include "ns3/object-vector.h"
-#include "ns3/config.h"
-#include "ns3/log.h"
-#include "ns3/assert.h"
 #include "channel-list.h"
+
 #include "channel.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/object-vector.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ChannelList");
 
@@ -86,7 +89,7 @@ private:
    * \brief Get the channel list object
    * \returns the channel list
    */
-  static Ptr<ChannelListPriv> * DoGet (void);
+  static Ptr<ChannelListPriv>* DoGet (void);
 
   /**
    * \brief Delete the channel list object
@@ -98,7 +101,7 @@ private:
    */
   virtual void DoDispose (void);
 
-  std::vector<Ptr<Channel> > m_channels; //!< channel objects container
+  std::vector<Ptr<Channel>> m_channels;  //!< channel objects container
 };
 
 NS_OBJECT_ENSURE_REGISTERED (ChannelListPriv);
@@ -107,13 +110,13 @@ TypeId
 ChannelListPriv::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ChannelListPriv")
-    .SetParent<Object> ()
-    .SetGroupName ("Network")
-    .AddAttribute ("ChannelList", "The list of all channels created during the simulation.",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&ChannelListPriv::m_channels),
-                   MakeObjectVectorChecker<Channel> ())
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Network")
+                          .AddAttribute ("ChannelList",
+                                         "The list of all channels created during the simulation.",
+                                         ObjectVectorValue (),
+                                         MakeObjectVectorAccessor (&ChannelListPriv::m_channels),
+                                         MakeObjectVectorChecker<Channel> ());
   return tid;
 }
 
@@ -124,7 +127,7 @@ ChannelListPriv::Get (void)
   return *DoGet ();
 }
 
-Ptr<ChannelListPriv> *
+Ptr<ChannelListPriv>*
 ChannelListPriv::DoGet (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
@@ -155,12 +158,12 @@ ChannelListPriv::~ChannelListPriv ()
 {
   NS_LOG_FUNCTION (this);
 }
+
 void
 ChannelListPriv::DoDispose (void)
 {
   NS_LOG_FUNCTION (this);
-  for (std::vector<Ptr<Channel> >::iterator i = m_channels.begin ();
-       i != m_channels.end (); i++)
+  for (std::vector<Ptr<Channel>>::iterator i = m_channels.begin (); i != m_channels.end (); i++)
     {
       Ptr<Channel> channel = *i;
       channel->Dispose ();
@@ -177,7 +180,6 @@ ChannelListPriv::Add (Ptr<Channel> channel)
   uint32_t index = m_channels.size ();
   m_channels.push_back (channel);
   return index;
-
 }
 
 ChannelList::Iterator
@@ -205,8 +207,9 @@ Ptr<Channel>
 ChannelListPriv::GetChannel (uint32_t n)
 {
   NS_LOG_FUNCTION (this << n);
-  NS_ASSERT_MSG (n < m_channels.size (), "Channel index " << n <<
-                 " is out of range (only have " << m_channels.size () << " channels).");
+  NS_ASSERT_MSG (n < m_channels.size (),
+                 "Channel index " << n << " is out of range (only have " << m_channels.size ()
+                                  << " channels).");
   return m_channels[n];
 }
 
@@ -245,4 +248,4 @@ ChannelList::GetNChannels (void)
   return ChannelListPriv::Get ()->GetNChannels ();
 }
 
-} // namespace ns3
+}  // namespace ns3

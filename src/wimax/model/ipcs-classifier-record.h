@@ -22,11 +22,14 @@
 #ifndef IPCS_CLASSIFIER_RECORD_H
 #define IPCS_CLASSIFIER_RECORD_H
 
-#include <stdint.h>
-#include "ns3/ipv4-address.h"
 #include "wimax-tlv.h"
 
-namespace ns3 {
+#include "ns3/ipv4-address.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
@@ -51,10 +54,14 @@ public:
    * \param priority the priority of this classifier
    *
    */
-  IpcsClassifierRecord (Ipv4Address srcAddress, Ipv4Mask srcMask,
-                        Ipv4Address dstAddress, Ipv4Mask dstMask,
-                        uint16_t srcPortLow, uint16_t srcPortHigh,
-                        uint16_t dstPortLow, uint16_t dstPortHigh,
+  IpcsClassifierRecord (Ipv4Address srcAddress,
+                        Ipv4Mask srcMask,
+                        Ipv4Address dstAddress,
+                        Ipv4Mask dstMask,
+                        uint16_t srcPortLow,
+                        uint16_t srcPortHigh,
+                        uint16_t dstPortLow,
+                        uint16_t dstPortHigh,
                         uint8_t protocol,
                         uint8_t priority);
   /**
@@ -74,23 +81,23 @@ public:
    */
   void AddSrcAddr (Ipv4Address srcAddress, Ipv4Mask srcMask);
   /**
-    * \brief add a new destination ip address to the classifier
-    * \param dstAddress the destination ip address
-    * \param dstMask the mask to apply on the destination ip address
-    */
+   * \brief add a new destination ip address to the classifier
+   * \param dstAddress the destination ip address
+   * \param dstMask the mask to apply on the destination ip address
+   */
   void AddDstAddr (Ipv4Address dstAddress, Ipv4Mask dstMask);
   /**
    * \brief add a range of source port to the classifier
    * \param srcPortLow the lower boundary of the source port range
    * \param srcPortHigh the higher boundary of the source port range
    */
-  void AddSrcPortRange ( uint16_t srcPortLow, uint16_t srcPortHigh);
+  void AddSrcPortRange (uint16_t srcPortLow, uint16_t srcPortHigh);
   /**
    * \brief add a range of destination port to the classifier
    * \param dstPortLow the lower boundary of the destination port range
    * \param dstPortHigh the higher boundary of the destination port range
    */
-  void AddDstPortRange ( uint16_t dstPortLow, uint16_t dstPortHigh);
+  void AddDstPortRange (uint16_t dstPortLow, uint16_t dstPortHigh);
   /**
    * \brief add a protocol to the classifier
    * \param proto the L4 protocol to add
@@ -115,8 +122,10 @@ public:
    * \param proto The L4 protocol of the packet
    * \return true if there is a match
    */
-  bool CheckMatch (Ipv4Address srcAddress, Ipv4Address dstAddress,
-                   uint16_t srcPort, uint16_t dstPort,
+  bool CheckMatch (Ipv4Address srcAddress,
+                   Ipv4Address dstAddress,
+                   uint16_t srcPort,
+                   uint16_t dstPort,
                    uint8_t proto) const;
   /**
    * \return the cid associated with this classifier
@@ -167,32 +176,34 @@ private:
    * \returns true if a match
    */
   bool CheckMatchProtocol (uint8_t proto) const;
+
   /// PortRange structure
   struct PortRange
   {
-    uint16_t PortLow; ///< port low
-    uint16_t PortHigh; ///< port high
+    uint16_t PortLow;  ///< port low
+    uint16_t PortHigh;  ///< port high
   };
+
   /// ipv4Addr structure
   struct ipv4Addr
   {
-    Ipv4Address Address; ///< IP address
-    Ipv4Mask Mask; ///< net mask
+    Ipv4Address Address;  ///< IP address
+    Ipv4Mask Mask;  ///< net mask
   };
 
-  uint8_t m_priority; ///< priority
-  uint16_t m_index; ///< index
-  uint8_t m_tosLow; ///< TOS low
-  uint8_t m_tosHigh; ///< TOS high
-  uint8_t m_tosMask; ///< TOS mask
-  std::vector<uint8_t> m_protocol; ///< protocol
-  std::vector<struct ipv4Addr> m_srcAddr; ///< source address
-  std::vector<struct ipv4Addr> m_dstAddr; ///< destination address
-  std::vector<struct PortRange> m_srcPortRange; ///< surce port range
-  std::vector<struct PortRange> m_dstPortRange; ///< destination port range
+  uint8_t m_priority;  ///< priority
+  uint16_t m_index;  ///< index
+  uint8_t m_tosLow;  ///< TOS low
+  uint8_t m_tosHigh;  ///< TOS high
+  uint8_t m_tosMask;  ///< TOS mask
+  std::vector<uint8_t> m_protocol;  ///< protocol
+  std::vector<struct ipv4Addr> m_srcAddr;  ///< source address
+  std::vector<struct ipv4Addr> m_dstAddr;  ///< destination address
+  std::vector<struct PortRange> m_srcPortRange;  ///< surce port range
+  std::vector<struct PortRange> m_dstPortRange;  ///< destination port range
 
-  uint16_t m_cid; ///< the CID
+  uint16_t m_cid;  ///< the CID
 };
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* IPCS_CLASSIFIER_RECORD_H */

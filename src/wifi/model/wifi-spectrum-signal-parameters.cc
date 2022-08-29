@@ -19,22 +19,25 @@
  * Modified by Marco Miozzo <mmiozzo@cttc.es> (add data and ctrl diversity)
  */
 
-#include "ns3/log.h"
-#include "wifi-ppdu.h"
 #include "wifi-spectrum-signal-parameters.h"
 
-namespace ns3 {
+#include "wifi-ppdu.h"
+
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiSpectrumSignalParameters");
 
 WifiSpectrumSignalParameters::WifiSpectrumSignalParameters ()
-  : txCenterFreq (0)
+    : txCenterFreq (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 WifiSpectrumSignalParameters::WifiSpectrumSignalParameters (const WifiSpectrumSignalParameters& p)
-  : SpectrumSignalParameters (p)
+    : SpectrumSignalParameters (p)
 {
   NS_LOG_FUNCTION (this << &p);
   ppdu = p.ppdu;
@@ -55,5 +58,4 @@ WifiSpectrumSignalParameters::Copy () const
   return wssp;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

@@ -21,11 +21,11 @@
 #ifndef PARABOLIC_ANTENNA_MODEL_H
 #define PARABOLIC_ANTENNA_MODEL_H
 
-
-#include <ns3/object.h>
 #include <ns3/antenna-model.h>
+#include <ns3/object.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup antenna
@@ -46,7 +46,6 @@ namespace ns3 {
 class ParabolicAntennaModel : public AntennaModel
 {
 public:
-
   /**
    * \brief Get the type ID.
    * \return The object TypeId.
@@ -55,7 +54,6 @@ public:
 
   // inherited from AntennaModel
   virtual double GetGainDb (Angles a);
-
 
   // attribute getters/setters
   /**
@@ -80,15 +78,11 @@ public:
   double GetOrientation () const;
 
 private:
-
-  double m_beamwidthRadians; //!< Beam width in radians
-  double m_orientationRadians; //!< Antenna orientation in radians
-  double m_maxAttenuation; //!< Max attenuation
+  double m_beamwidthRadians;  //!< Beam width in radians
+  double m_orientationRadians;  //!< Antenna orientation in radians
+  double m_maxAttenuation;  //!< Max attenuation
 };
 
+}  // namespace ns3
 
-
-} // namespace ns3
-
-
-#endif // PARABOLIC_ANTENNA_MODEL_H
+#endif  // PARABOLIC_ANTENNA_MODEL_H

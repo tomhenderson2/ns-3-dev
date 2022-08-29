@@ -21,13 +21,15 @@
 #ifndef UAN_NET_DEVICE_H
 #define UAN_NET_DEVICE_H
 
+#include "ns3/mac8-address.h"
 #include "ns3/net-device.h"
 #include "ns3/pointer.h"
 #include "ns3/traced-callback.h"
-#include "ns3/mac8-address.h"
+
 #include <list>
 
-namespace ns3 {
+namespace ns3
+{
 
 class UanChannel;
 class UanPhy;
@@ -36,7 +38,8 @@ class UanTransducer;
 
 /**
  * \defgroup uan UAN Models
- * This section documents the API of the ns-3 UAN module. For a generic functional description, please refer to the ns-3 manual.
+ * This section documents the API of the ns-3 UAN module. For a generic functional description,
+ * please refer to the ns-3 manual.
  */
 
 /**
@@ -48,9 +51,9 @@ class UanNetDevice : public NetDevice
 {
 public:
   /** List of UanPhy objects. */
-  typedef std::list<Ptr<UanPhy> > UanPhyList;
+  typedef std::list<Ptr<UanPhy>> UanPhyList;
   /** List of UanTransducer objects. */
-  typedef std::list<Ptr<UanTransducer> > UanTransducerList;
+  typedef std::list<Ptr<UanTransducer>> UanTransducerList;
 
   /**
    * Register this type.
@@ -137,7 +140,10 @@ public:
   virtual bool IsBridge (void) const;
   virtual bool IsPointToPoint (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -165,7 +171,7 @@ public:
    * \param [in] packet The Packet.
    * \param [in] address The source address.
    */
-  typedef void (* RxTxTracedCallback)(Ptr<const Packet> packet, Mac8Address address);
+  typedef void (*RxTxTracedCallback) (Ptr<const Packet> packet, Mac8Address address);
 
 private:
   /**
@@ -175,23 +181,23 @@ private:
    * \param src The source address.
    * \param protocolNumber The layer 3 protocol number.
    */
-  virtual void ForwardUp (Ptr<Packet> pkt, uint16_t protocolNumber, const Mac8Address &src);
+  virtual void ForwardUp (Ptr<Packet> pkt, uint16_t protocolNumber, const Mac8Address& src);
 
   /** \return The channel attached to this device. */
   Ptr<UanChannel> DoGetChannel (void) const;
 
-  Ptr<UanTransducer> m_trans;      //!< The Transducer attached to this device.
-  Ptr<Node> m_node;                //!< The node hosting this device.
-  Ptr<UanChannel> m_channel;       //!< The channel attached to this device.
-  Ptr<UanMac> m_mac;               //!< The MAC layer attached to this device.
-  Ptr<UanPhy> m_phy;               //!< The PHY layer attached to this device.
+  Ptr<UanTransducer> m_trans;  //!< The Transducer attached to this device.
+  Ptr<Node> m_node;  //!< The node hosting this device.
+  Ptr<UanChannel> m_channel;  //!< The channel attached to this device.
+  Ptr<UanMac> m_mac;  //!< The MAC layer attached to this device.
+  Ptr<UanPhy> m_phy;  //!< The PHY layer attached to this device.
 
-  //unused: std::string m_name;
-  uint32_t m_ifIndex;              //!< The interface index of this device.
-  uint16_t m_mtu;                  //!< The device MTU value, in bytes.
-  bool m_linkup;                   //!< The link state, true if up.
+  // unused: std::string m_name;
+  uint32_t m_ifIndex;  //!< The interface index of this device.
+  uint16_t m_mtu;  //!< The device MTU value, in bytes.
+  bool m_linkup;  //!< The link state, true if up.
   TracedCallback<> m_linkChanges;  //!< Callback to invoke when the link state changes to UP.
-  ReceiveCallback m_forwardUp;     //!< The receive callback.
+  ReceiveCallback m_forwardUp;  //!< The receive callback.
 
   /** Trace source triggered when forwarding up received payload from the MAC layer. */
   TracedCallback<Ptr<const Packet>, Mac8Address> m_rxLogger;
@@ -206,6 +212,6 @@ protected:
   virtual void DoInitialize (void);
 };  // class UanNetDevice
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UAN_NET_DEVICE_H */

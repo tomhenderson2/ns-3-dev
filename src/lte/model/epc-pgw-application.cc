@@ -19,22 +19,23 @@
  *         (based on epc-sgw-pgw-application.cc)
  */
 
-#include "ns3/log.h"
-#include "ns3/abort.h"
-#include "ns3/mac48-address.h"
-#include "ns3/ipv4.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/ipv6.h"
-#include "ns3/ipv6-header.h"
-#include "ns3/ipv6-l3-protocol.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/epc-gtpu-header.h"
 #include "ns3/epc-pgw-application.h"
 
-namespace ns3 {
+#include "ns3/abort.h"
+#include "ns3/epc-gtpu-header.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv4.h"
+#include "ns3/ipv6-header.h"
+#include "ns3/ipv6-l3-protocol.h"
+#include "ns3/ipv6.h"
+#include "ns3/log.h"
+#include "ns3/mac48-address.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EpcPgwApplication");
-
 
 /////////////////////////
 // UeInfo
@@ -48,7 +49,7 @@ EpcPgwApplication::UeInfo::UeInfo ()
 void
 EpcPgwApplication::UeInfo::AddBearer (uint8_t bearerId, uint32_t teid, Ptr<EpcTft> tft)
 {
-  NS_LOG_FUNCTION (this << (uint16_t) bearerId << teid << tft);
+  NS_LOG_FUNCTION (this << (uint16_t)bearerId << teid << tft);
   m_teidByBearerIdMap[bearerId] = teid;
   return m_tftClassifier.Add (tft, teid);
 }
@@ -56,9 +57,9 @@ EpcPgwApplication::UeInfo::AddBearer (uint8_t bearerId, uint32_t teid, Ptr<EpcTf
 void
 EpcPgwApplication::UeInfo::RemoveBearer (uint8_t bearerId)
 {
-  NS_LOG_FUNCTION (this << (uint16_t) bearerId);
-  std::map<uint8_t, uint32_t >::iterator it = m_teidByBearerIdMap.find (bearerId);
-  m_tftClassifier.Delete (it->second); //delete tft
+  NS_LOG_FUNCTION (this << (uint16_t)bearerId);
+  std::map<uint8_t, uint32_t>::iterator it = m_teidByBearerIdMap.find (bearerId);
+  m_tftClassifier.Delete (it->second);  // delete tft
   m_teidByBearerIdMap.erase (bearerId);
 }
 
@@ -115,18 +116,18 @@ EpcPgwApplication::UeInfo::SetUeAddr6 (Ipv6Address ueAddr)
 TypeId
 EpcPgwApplication::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::EpcPgwApplication")
-    .SetParent<Object> ()
-    .SetGroupName ("Lte")
-    .AddTraceSource ("RxFromTun",
-                     "Receive data packets from internet in Tunnel NetDevice",
-                     MakeTraceSourceAccessor (&EpcPgwApplication::m_rxTunPktTrace),
-                     "ns3::EpcPgwApplication::RxTracedCallback")
-    .AddTraceSource ("RxFromS1u",
-                     "Receive data packets from S5 Socket",
-                     MakeTraceSourceAccessor (&EpcPgwApplication::m_rxS5PktTrace),
-                     "ns3::EpcPgwApplication::RxTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::EpcPgwApplication")
+            .SetParent<Object> ()
+            .SetGroupName ("Lte")
+            .AddTraceSource ("RxFromTun",
+                             "Receive data packets from internet in Tunnel NetDevice",
+                             MakeTraceSourceAccessor (&EpcPgwApplication::m_rxTunPktTrace),
+                             "ns3::EpcPgwApplication::RxTracedCallback")
+            .AddTraceSource ("RxFromS1u",
+                             "Receive data packets from S5 Socket",
+                             MakeTraceSourceAccessor (&EpcPgwApplication::m_rxS5PktTrace),
+                             "ns3::EpcPgwApplication::RxTracedCallback");
   return tid;
 }
 
@@ -134,20 +135,22 @@ void
 EpcPgwApplication::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
-  m_s5uSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_s5uSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_s5uSocket = 0;
-  m_s5cSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_s5cSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_s5cSocket = 0;
 }
 
-EpcPgwApplication::EpcPgwApplication (const Ptr<VirtualNetDevice> tunDevice, Ipv4Address s5Addr,
-                                      const Ptr<Socket> s5uSocket, const Ptr<Socket> s5cSocket)
-  : m_pgwS5Addr (s5Addr),
-    m_s5uSocket (s5uSocket),
-    m_s5cSocket (s5cSocket),
-    m_tunDevice (tunDevice),
-    m_gtpuUdpPort (2152), // fixed by the standard
-    m_gtpcUdpPort (2123)  // fixed by the standard
+EpcPgwApplication::EpcPgwApplication (const Ptr<VirtualNetDevice> tunDevice,
+                                      Ipv4Address s5Addr,
+                                      const Ptr<Socket> s5uSocket,
+                                      const Ptr<Socket> s5cSocket)
+    : m_pgwS5Addr (s5Addr),
+      m_s5uSocket (s5uSocket),
+      m_s5cSocket (s5cSocket),
+      m_tunDevice (tunDevice),
+      m_gtpuUdpPort (2152),  // fixed by the standard
+      m_gtpcUdpPort (2123)  // fixed by the standard
 {
   NS_LOG_FUNCTION (this << tunDevice << s5Addr << s5uSocket << s5cSocket);
   m_s5uSocket->SetRecvCallback (MakeCallback (&EpcPgwApplication::RecvFromS5uSocket, this));
@@ -160,7 +163,10 @@ EpcPgwApplication::~EpcPgwApplication ()
 }
 
 bool
-EpcPgwApplication::RecvFromTunDevice (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+EpcPgwApplication::RecvFromTunDevice (Ptr<Packet> packet,
+                                      const Address& source,
+                                      const Address& dest,
+                                      uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (this << source << dest << protocolNumber << packet << packet->GetSize ());
   m_rxTunPktTrace (packet->Copy ());
@@ -174,7 +180,7 @@ EpcPgwApplication::RecvFromTunDevice (Ptr<Packet> packet, const Address& source,
       NS_LOG_LOGIC ("packet addressed to UE " << ueAddr);
 
       // find corresponding UeInfo address
-      std::map<Ipv4Address, Ptr<UeInfo> >::iterator it = m_ueInfoByAddrMap.find (ueAddr);
+      std::map<Ipv4Address, Ptr<UeInfo>>::iterator it = m_ueInfoByAddrMap.find (ueAddr);
       if (it == m_ueInfoByAddrMap.end ())
         {
           NS_LOG_WARN ("unknown UE address " << ueAddr);
@@ -197,11 +203,11 @@ EpcPgwApplication::RecvFromTunDevice (Ptr<Packet> packet, const Address& source,
     {
       Ipv6Header ipv6Header;
       packet->PeekHeader (ipv6Header);
-      Ipv6Address ueAddr =  ipv6Header.GetDestination ();
+      Ipv6Address ueAddr = ipv6Header.GetDestination ();
       NS_LOG_LOGIC ("packet addressed to UE " << ueAddr);
 
       // find corresponding UeInfo address
-      std::map<Ipv6Address, Ptr<UeInfo> >::iterator it = m_ueInfoByAddrMap6.find (ueAddr);
+      std::map<Ipv6Address, Ptr<UeInfo>>::iterator it = m_ueInfoByAddrMap6.find (ueAddr);
       if (it == m_ueInfoByAddrMap6.end ())
         {
           NS_LOG_WARN ("unknown UE address " << ueAddr);
@@ -259,25 +265,25 @@ EpcPgwApplication::RecvFromS5cSocket (Ptr<Socket> socket)
 
   switch (msgType)
     {
-      case GtpcHeader::CreateSessionRequest:
-        DoRecvCreateSessionRequest (packet);
-        break;
+    case GtpcHeader::CreateSessionRequest:
+      DoRecvCreateSessionRequest (packet);
+      break;
 
-      case GtpcHeader::ModifyBearerRequest:
-        DoRecvModifyBearerRequest (packet);
-        break;
+    case GtpcHeader::ModifyBearerRequest:
+      DoRecvModifyBearerRequest (packet);
+      break;
 
-      case GtpcHeader::DeleteBearerCommand:
-        DoRecvDeleteBearerCommand (packet);
-        break;
+    case GtpcHeader::DeleteBearerCommand:
+      DoRecvDeleteBearerCommand (packet);
+      break;
 
-      case GtpcHeader::DeleteBearerResponse:
-        DoRecvDeleteBearerResponse (packet);
-        break;
+    case GtpcHeader::DeleteBearerResponse:
+      DoRecvDeleteBearerResponse (packet);
+      break;
 
-      default:
-        NS_FATAL_ERROR ("GTP-C message not supported");
-        break;
+    default:
+      NS_FATAL_ERROR ("GTP-C message not supported");
+      break;
     }
 }
 
@@ -292,13 +298,12 @@ EpcPgwApplication::DoRecvCreateSessionRequest (Ptr<Packet> packet)
   uint16_t cellId = msg.GetUliEcgi ();
   NS_LOG_DEBUG ("cellId " << cellId << " IMSI " << imsi);
 
-  std::map<uint64_t, Ptr<UeInfo> >::iterator ueit = m_ueInfoByImsiMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator ueit = m_ueInfoByImsiMap.find (imsi);
   NS_ASSERT_MSG (ueit != m_ueInfoByImsiMap.end (), "unknown IMSI " << imsi);
   ueit->second->SetSgwAddr (m_sgwS5Addr);
 
   GtpcHeader::Fteid_t sgwS5cFteid = msg.GetSenderCpFteid ();
-  NS_ASSERT_MSG (sgwS5cFteid.interfaceType == GtpcHeader::S5_SGW_GTPC,
-                 "Wrong interface type");
+  NS_ASSERT_MSG (sgwS5cFteid.interfaceType == GtpcHeader::S5_SGW_GTPC, "Wrong interface type");
 
   GtpcCreateSessionResponseMessage msgOut;
   msgOut.SetTeid (sgwS5cFteid.teid);
@@ -310,16 +315,16 @@ EpcPgwApplication::DoRecvCreateSessionRequest (Ptr<Packet> packet)
   pgwS5cFteid.addr = m_pgwS5Addr;
   msgOut.SetSenderCpFteid (pgwS5cFteid);
 
-  std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContexts =
-    msg.GetBearerContextsToBeCreated ();
+  std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContexts
+      = msg.GetBearerContextsToBeCreated ();
   NS_LOG_DEBUG ("BearerContextsToBeCreated size = " << bearerContexts.size ());
 
   std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContextsCreated;
-  for (auto &bearerContext : bearerContexts)
+  for (auto& bearerContext : bearerContexts)
     {
       uint32_t teid = bearerContext.sgwS5uFteid.teid;
-      NS_LOG_DEBUG ("bearerId " << (uint16_t)bearerContext.epsBearerId <<
-                    " SGW " << bearerContext.sgwS5uFteid.addr << " TEID " << teid);
+      NS_LOG_DEBUG ("bearerId " << (uint16_t)bearerContext.epsBearerId << " SGW "
+                                << bearerContext.sgwS5uFteid.addr << " TEID " << teid);
 
       ueit->second->AddBearer (bearerContext.epsBearerId, teid, bearerContext.tft);
 
@@ -338,7 +343,7 @@ EpcPgwApplication::DoRecvCreateSessionRequest (Ptr<Packet> packet)
   msgOut.SetTeid (sgwS5cFteid.teid);
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send CreateSessionResponse to SGW " << sgwS5cFteid.addr);
   m_s5cSocket->SendTo (packetOut, 0, InetSocketAddress (sgwS5cFteid.addr, m_gtpcUdpPort));
@@ -355,20 +360,20 @@ EpcPgwApplication::DoRecvModifyBearerRequest (Ptr<Packet> packet)
   uint16_t cellId = msg.GetUliEcgi ();
   NS_LOG_DEBUG ("cellId " << cellId << " IMSI " << imsi);
 
-  std::map<uint64_t, Ptr<UeInfo> >::iterator ueit = m_ueInfoByImsiMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator ueit = m_ueInfoByImsiMap.find (imsi);
   NS_ASSERT_MSG (ueit != m_ueInfoByImsiMap.end (), "unknown IMSI " << imsi);
   ueit->second->SetSgwAddr (m_sgwS5Addr);
 
-  std::list<GtpcModifyBearerRequestMessage::BearerContextToBeModified> bearerContexts =
-    msg.GetBearerContextsToBeModified ();
+  std::list<GtpcModifyBearerRequestMessage::BearerContextToBeModified> bearerContexts
+      = msg.GetBearerContextsToBeModified ();
   NS_LOG_DEBUG ("BearerContextsToBeModified size = " << bearerContexts.size ());
 
-  for (auto &bearerContext : bearerContexts)
+  for (auto& bearerContext : bearerContexts)
     {
       Ipv4Address sgwAddr = bearerContext.fteid.addr;
       uint32_t teid = bearerContext.fteid.teid;
-      NS_LOG_DEBUG ("bearerId " << (uint16_t)bearerContext.epsBearerId <<
-                    " SGW " << sgwAddr << " TEID " << teid);
+      NS_LOG_DEBUG ("bearerId " << (uint16_t)bearerContext.epsBearerId << " SGW " << sgwAddr
+                                << " TEID " << teid);
     }
 
   GtpcModifyBearerResponseMessage msgOut;
@@ -376,7 +381,7 @@ EpcPgwApplication::DoRecvModifyBearerRequest (Ptr<Packet> packet)
   msgOut.SetTeid (imsi);
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send ModifyBearerResponse to SGW " << m_sgwS5Addr);
   m_s5cSocket->SendTo (packetOut, 0, InetSocketAddress (m_sgwS5Addr, m_gtpcUdpPort));
@@ -391,9 +396,9 @@ EpcPgwApplication::DoRecvDeleteBearerCommand (Ptr<Packet> packet)
   packet->RemoveHeader (msg);
 
   std::list<uint8_t> epsBearerIds;
-  for (auto &bearerContext : msg.GetBearerContexts ())
+  for (auto& bearerContext : msg.GetBearerContexts ())
     {
-      NS_LOG_DEBUG ("ebid " << (uint16_t) bearerContext.m_epsBearerId);
+      NS_LOG_DEBUG ("ebid " << (uint16_t)bearerContext.m_epsBearerId);
       epsBearerIds.push_back (bearerContext.m_epsBearerId);
     }
 
@@ -402,7 +407,7 @@ EpcPgwApplication::DoRecvDeleteBearerCommand (Ptr<Packet> packet)
   msgOut.SetTeid (msg.GetTeid ());
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send DeleteBearerRequest to SGW " << m_sgwS5Addr);
   m_s5cSocket->SendTo (packetOut, 0, InetSocketAddress (m_sgwS5Addr, m_gtpcUdpPort));
@@ -417,17 +422,16 @@ EpcPgwApplication::DoRecvDeleteBearerResponse (Ptr<Packet> packet)
   packet->RemoveHeader (msg);
 
   uint64_t imsi = msg.GetTeid ();
-  std::map<uint64_t, Ptr<UeInfo> >::iterator ueit = m_ueInfoByImsiMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator ueit = m_ueInfoByImsiMap.find (imsi);
   NS_ASSERT_MSG (ueit != m_ueInfoByImsiMap.end (), "unknown IMSI " << imsi);
 
-  for (auto &epsBearerId : msg.GetEpsBearerIds ())
+  for (auto& epsBearerId : msg.GetEpsBearerIds ())
     {
       // Remove de-activated bearer contexts from PGW side
-      NS_LOG_INFO ("PGW removing bearer " << (uint16_t) epsBearerId << " of IMSI " << imsi);
+      NS_LOG_INFO ("PGW removing bearer " << (uint16_t)epsBearerId << " of IMSI " << imsi);
       ueit->second->RemoveBearer (epsBearerId);
     }
 }
-
 
 void
 EpcPgwApplication::SendToTunDevice (Ptr<Packet> packet, uint32_t teid)
@@ -453,7 +457,11 @@ EpcPgwApplication::SendToTunDevice (Ptr<Packet> packet, uint32_t teid)
       NS_ABORT_MSG ("Unknown IP type");
     }
 
-  m_tunDevice->Receive (packet, protocol, m_tunDevice->GetAddress (), m_tunDevice->GetAddress (), NetDevice::PACKET_HOST);
+  m_tunDevice->Receive (packet,
+                        protocol,
+                        m_tunDevice->GetAddress (),
+                        m_tunDevice->GetAddress (),
+                        NetDevice::PACKET_HOST);
 }
 
 void
@@ -470,7 +478,6 @@ EpcPgwApplication::SendToS5uSocket (Ptr<Packet> packet, Ipv4Address sgwAddr, uin
   uint32_t flags = 0;
   m_s5uSocket->SendTo (packet, flags, InetSocketAddress (sgwAddr, m_gtpuUdpPort));
 }
-
 
 void
 EpcPgwApplication::AddSgw (Ipv4Address sgwS5Addr)
@@ -491,7 +498,7 @@ void
 EpcPgwApplication::SetUeAddress (uint64_t imsi, Ipv4Address ueAddr)
 {
   NS_LOG_FUNCTION (this << imsi << ueAddr);
-  std::map<uint64_t, Ptr<UeInfo> >::iterator ueit = m_ueInfoByImsiMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator ueit = m_ueInfoByImsiMap.find (imsi);
   NS_ASSERT_MSG (ueit != m_ueInfoByImsiMap.end (), "unknown IMSI" << imsi);
   ueit->second->SetUeAddr (ueAddr);
   m_ueInfoByAddrMap[ueAddr] = ueit->second;
@@ -501,7 +508,7 @@ void
 EpcPgwApplication::SetUeAddress6 (uint64_t imsi, Ipv6Address ueAddr)
 {
   NS_LOG_FUNCTION (this << imsi << ueAddr);
-  std::map<uint64_t, Ptr<UeInfo> >::iterator ueit = m_ueInfoByImsiMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator ueit = m_ueInfoByImsiMap.find (imsi);
   NS_ASSERT_MSG (ueit != m_ueInfoByImsiMap.end (), "unknown IMSI " << imsi);
   m_ueInfoByAddrMap6[ueAddr] = ueit->second;
   ueit->second->SetUeAddr6 (ueAddr);

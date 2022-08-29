@@ -18,6 +18,7 @@
  * Authors: Mathieu Lacage <mathieu.lacage@gmail.com>
  */
 #include "attribute-construction-list.h"
+
 #include "log.h"
 
 /**
@@ -26,7 +27,8 @@
  * ns3::AttributeConstructionList implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("AttributeConstructionList");
 
@@ -36,7 +38,9 @@ AttributeConstructionList::AttributeConstructionList ()
 }
 
 void
-AttributeConstructionList::Add (std::string name, Ptr<const AttributeChecker> checker, Ptr<AttributeValue> value)
+AttributeConstructionList::Add (std::string name,
+                                Ptr<const AttributeChecker> checker,
+                                Ptr<AttributeValue> value)
 {
   // get rid of any previous value stored in this
   // vector of values.
@@ -56,8 +60,8 @@ AttributeConstructionList::Add (std::string name, Ptr<const AttributeChecker> ch
   attr.value = value;
   attr.name = name;
   m_list.push_back (attr);
-
 }
+
 Ptr<AttributeValue>
 AttributeConstructionList::Find (Ptr<const AttributeChecker> checker) const
 {
@@ -79,6 +83,7 @@ AttributeConstructionList::Begin (void) const
   NS_LOG_FUNCTION (this);
   return m_list.begin ();
 }
+
 AttributeConstructionList::CIterator
 AttributeConstructionList::End (void) const
 {
@@ -86,4 +91,4 @@ AttributeConstructionList::End (void) const
   return m_list.end ();
 }
 
-} // namespace ns3
+}  // namespace ns3

@@ -28,7 +28,8 @@
 
 #include "ns3/tcp-option.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Defines the TCP option of kind 4 (selective acknowledgment permitted
@@ -52,7 +53,7 @@ public:
   TcpOptionSackPermitted ();
   virtual ~TcpOptionSackPermitted ();
 
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
@@ -60,6 +61,6 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* TCP_OPTION_SACK_PERMITTED */

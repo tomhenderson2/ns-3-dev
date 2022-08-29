@@ -16,8 +16,9 @@
  * Author: Gustavo Carneiro  <gjc@inescporto.pt>
  */
 
-#include "ns3/log.h"
 #include "bridge-channel.h"
+
+#include "ns3/log.h"
 
 /**
  * \file
@@ -25,7 +26,8 @@
  * ns3::BridgeChannel implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BridgeChannel");
 
@@ -35,15 +37,14 @@ TypeId
 BridgeChannel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BridgeChannel")
-    .SetParent<Channel> ()
-    .SetGroupName ("Bridge")
-    .AddConstructor<BridgeChannel> ()
-  ;
+                          .SetParent<Channel> ()
+                          .SetGroupName ("Bridge")
+                          .AddConstructor<BridgeChannel> ();
   return tid;
 }
 
 BridgeChannel::BridgeChannel ()
-  : Channel ()
+    : Channel ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -52,14 +53,14 @@ BridgeChannel::~BridgeChannel ()
 {
   NS_LOG_FUNCTION_NOARGS ();
 
-  for (std::vector< Ptr<Channel> >::iterator iter = m_bridgedChannels.begin ();
-       iter != m_bridgedChannels.end (); iter++)
+  for (std::vector<Ptr<Channel>>::iterator iter = m_bridgedChannels.begin ();
+       iter != m_bridgedChannels.end ();
+       iter++)
     {
       *iter = 0;
     }
   m_bridgedChannels.clear ();
 }
-
 
 void
 BridgeChannel::AddChannel (Ptr<Channel> bridgedChannel)
@@ -71,21 +72,22 @@ std::size_t
 BridgeChannel::GetNDevices (void) const
 {
   uint32_t ndevices = 0;
-  for (std::vector< Ptr<Channel> >::const_iterator iter = m_bridgedChannels.begin ();
-       iter != m_bridgedChannels.end (); iter++)
+  for (std::vector<Ptr<Channel>>::const_iterator iter = m_bridgedChannels.begin ();
+       iter != m_bridgedChannels.end ();
+       iter++)
     {
       ndevices += (*iter)->GetNDevices ();
     }
   return ndevices;
 }
 
-
 Ptr<NetDevice>
 BridgeChannel::GetDevice (std::size_t i) const
 {
   std::size_t ndevices = 0;
-  for (std::vector< Ptr<Channel> >::const_iterator iter = m_bridgedChannels.begin ();
-       iter != m_bridgedChannels.end (); iter++)
+  for (std::vector<Ptr<Channel>>::const_iterator iter = m_bridgedChannels.begin ();
+       iter != m_bridgedChannels.end ();
+       iter++)
     {
       if ((i - ndevices) < (*iter)->GetNDevices ())
         {
@@ -96,5 +98,4 @@ BridgeChannel::GetDevice (std::size_t i) const
   return NULL;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

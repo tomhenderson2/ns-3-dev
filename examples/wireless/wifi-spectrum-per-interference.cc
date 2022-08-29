@@ -23,27 +23,28 @@
  * Adapted from wifi-ht-network.cc example
  */
 
-#include <iomanip>
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/spectrum-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/udp-client-server-helper.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/on-off-helper.h"
-#include "ns3/packet-sink.h"
-#include "ns3/yans-wifi-channel.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/multi-model-spectrum-channel.h"
-#include "ns3/propagation-loss-model.h"
-#include "ns3/waveform-generator.h"
-#include "ns3/waveform-generator-helper.h"
 #include "ns3/non-communicating-net-device.h"
+#include "ns3/on-off-helper.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/packet-sink.h"
+#include "ns3/propagation-loss-model.h"
+#include "ns3/spectrum-wifi-helper.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/udp-client-server-helper.h"
+#include "ns3/waveform-generator-helper.h"
+#include "ns3/waveform-generator.h"
 #include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
+
+#include <iomanip>
 
 // This is a simple example of an IEEE 802.11n Wi-Fi network with a
 // non-Wi-Fi interferer.  It is an adaptation of the wifi-spectrum-per-example
@@ -73,7 +74,8 @@
 //    --distance:        meters separation between nodes [50]
 //    --index:           restrict index to single value between 0 and 31 [256]
 //    --wifiType:        select ns3::SpectrumWifiPhy or ns3::YansWifiPhy [ns3::SpectrumWifiPhy]
-//    --errorModelType:  select ns3::NistErrorRateModel or ns3::YansErrorRateModel [ns3::NistErrorRateModel]
+//    --errorModelType:  select ns3::NistErrorRateModel or ns3::YansErrorRateModel
+//    [ns3::NistErrorRateModel]
 //    --enablePcap:      enable pcap output [false]
 //    --waveformPower:   Waveform power (linear W) [0]
 //
@@ -103,12 +105,13 @@ double g_signalDbmAvg;
 double g_noiseDbmAvg;
 uint32_t g_samples;
 
-void MonitorSniffRx (Ptr<const Packet> packet,
-                     uint16_t channelFreqMhz,
-                     WifiTxVector txVector,
-                     MpduInfo aMpdu,
-                     SignalNoiseDbm signalNoise,
-                     uint16_t staId)
+void
+MonitorSniffRx (Ptr<const Packet> packet,
+                uint16_t channelFreqMhz,
+                WifiTxVector txVector,
+                MpduInfo aMpdu,
+                SignalNoiseDbm signalNoise,
+                uint16_t staId)
 
 {
   g_samples++;
@@ -158,11 +161,12 @@ public:
 
 } static_SpectrumModelWifi5190MHz_initializer_instance;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   bool udp = true;
   double distance = 50;
-  double simulationTime = 10; //seconds
+  double simulationTime = 10;  // seconds
   uint16_t index = 256;
   std::string wifiType = "ns3::SpectrumWifiPhy";
   std::string errorModelType = "ns3::NistErrorRateModel";
@@ -176,10 +180,12 @@ int main (int argc, char *argv[])
   cmd.AddValue ("distance", "meters separation between nodes", distance);
   cmd.AddValue ("index", "restrict index to single value between 0 and 31", index);
   cmd.AddValue ("wifiType", "select ns3::SpectrumWifiPhy or ns3::YansWifiPhy", wifiType);
-  cmd.AddValue ("errorModelType", "select ns3::NistErrorRateModel or ns3::YansErrorRateModel", errorModelType);
+  cmd.AddValue ("errorModelType",
+                "select ns3::NistErrorRateModel or ns3::YansErrorRateModel",
+                errorModelType);
   cmd.AddValue ("enablePcap", "enable pcap output", enablePcap);
   cmd.AddValue ("waveformPower", "Waveform power (linear W)", waveformPower);
-  cmd.Parse (argc,argv);
+  cmd.Parse (argc, argv);
 
   uint16_t startIndex = 0;
   uint16_t stopIndex = 31;
@@ -189,26 +195,22 @@ int main (int argc, char *argv[])
       stopIndex = index;
     }
 
-  std::cout << "wifiType: " << wifiType << " distance: " << distance << "m; time: " << simulationTime << "; TxPower: 16 dBm (40 mW)" << std::endl;
-  std::cout << std::setw (5) << "index" <<
-    std::setw (6) << "MCS" <<
-    std::setw (13) << "Rate (Mb/s)" <<
-    std::setw (12) << "Tput (Mb/s)" <<
-    std::setw (10) << "Received " <<
-    std::setw (12) << "Signal (dBm)" <<
-    std::setw (12) << "Noi+Inf(dBm)" <<
-    std::setw (9) << "SNR (dB)" <<
-    std::endl;
+  std::cout << "wifiType: " << wifiType << " distance: " << distance
+            << "m; time: " << simulationTime << "; TxPower: 16 dBm (40 mW)" << std::endl;
+  std::cout << std::setw (5) << "index" << std::setw (6) << "MCS" << std::setw (13) << "Rate (Mb/s)"
+            << std::setw (12) << "Tput (Mb/s)" << std::setw (10) << "Received " << std::setw (12)
+            << "Signal (dBm)" << std::setw (12) << "Noi+Inf(dBm)" << std::setw (9) << "SNR (dB)"
+            << std::endl;
   for (uint16_t i = startIndex; i <= stopIndex; i++)
     {
       uint32_t payloadSize;
       if (udp)
         {
-          payloadSize = 972; // 1000 bytes IPv4
+          payloadSize = 972;  // 1000 bytes IPv4
         }
       else
         {
-          payloadSize = 1448; // 1500 bytes IPv6
+          payloadSize = 1448;  // 1500 bytes IPv6
           Config::SetDefault ("ns3::TcpSocket::SegmentSize", UintegerValue (payloadSize));
         }
 
@@ -226,32 +228,31 @@ int main (int argc, char *argv[])
       if (wifiType == "ns3::YansWifiPhy")
         {
           YansWifiChannelHelper channel;
-          channel.AddPropagationLoss ("ns3::FriisPropagationLossModel",
-                                      "Frequency", DoubleValue (frequency * 1e6));
+          channel.AddPropagationLoss (
+              "ns3::FriisPropagationLossModel", "Frequency", DoubleValue (frequency * 1e6));
           channel.SetPropagationDelay ("ns3::ConstantSpeedPropagationDelayModel");
           phy.SetChannel (channel.Create ());
-          phy.Set ("ChannelSettings", StringValue (std::string ("{") + (frequency == 5180 ? "36" : "38")
-                                                   + ", 0, BAND_5GHZ, 0}"));
+          phy.Set ("ChannelSettings",
+                   StringValue (std::string ("{") + (frequency == 5180 ? "36" : "38")
+                                + ", 0, BAND_5GHZ, 0}"));
         }
       else if (wifiType == "ns3::SpectrumWifiPhy")
         {
-          spectrumChannel
-            = CreateObject<MultiModelSpectrumChannel> ();
-          Ptr<FriisPropagationLossModel> lossModel
-            = CreateObject<FriisPropagationLossModel> ();
+          spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();
+          Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
           lossModel->SetFrequency (frequency * 1e6);
           spectrumChannel->AddPropagationLossModel (lossModel);
 
           Ptr<ConstantSpeedPropagationDelayModel> delayModel
-            = CreateObject<ConstantSpeedPropagationDelayModel> ();
+              = CreateObject<ConstantSpeedPropagationDelayModel> ();
           spectrumChannel->SetPropagationDelayModel (delayModel);
 
           spectrumPhy.SetChannel (spectrumChannel);
           spectrumPhy.SetErrorRateModel (errorModelType);
           // channel 36 at 20 MHz, 38 at 40 MHz
-          spectrumPhy.Set ("ChannelSettings", StringValue (std::string ("{")
-                                                           + (frequency == 5180 ? "36" : "38")
-                                                           + ", 0, BAND_5GHZ, 0}"));
+          spectrumPhy.Set ("ChannelSettings",
+                           StringValue (std::string ("{") + (frequency == 5180 ? "36" : "38")
+                                        + ", 0, BAND_5GHZ, 0}"));
         }
       else
         {
@@ -427,47 +428,50 @@ int main (int argc, char *argv[])
           datarate = 150;
         }
 
-      wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager","DataMode", DataRate,
-                                    "ControlMode", DataRate);
+      wifi.SetRemoteStationManager (
+          "ns3::ConstantRateWifiManager", "DataMode", DataRate, "ControlMode", DataRate);
 
       NetDeviceContainer staDevice;
       NetDeviceContainer apDevice;
 
       if (wifiType == "ns3::YansWifiPhy")
         {
-          mac.SetType ("ns3::StaWifiMac",
-                       "Ssid", SsidValue (ssid));
+          mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
           staDevice = wifi.Install (phy, mac, wifiStaNode);
-          mac.SetType ("ns3::ApWifiMac",
-                       "Ssid", SsidValue (ssid));
+          mac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
           apDevice = wifi.Install (phy, mac, wifiApNode);
-
         }
       else if (wifiType == "ns3::SpectrumWifiPhy")
         {
-          mac.SetType ("ns3::StaWifiMac",
-                       "Ssid", SsidValue (ssid));
+          mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
           staDevice = wifi.Install (spectrumPhy, mac, wifiStaNode);
-          mac.SetType ("ns3::ApWifiMac",
-                       "Ssid", SsidValue (ssid));
+          mac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
           apDevice = wifi.Install (spectrumPhy, mac, wifiApNode);
         }
 
       if (i <= 7)
         {
-          Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/ShortGuardIntervalSupported", BooleanValue (false));
+          Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/"
+                       "ShortGuardIntervalSupported",
+                       BooleanValue (false));
         }
       else if (i > 7 && i <= 15)
         {
-          Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/ShortGuardIntervalSupported", BooleanValue (true));
+          Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/"
+                       "ShortGuardIntervalSupported",
+                       BooleanValue (true));
         }
       else if (i > 15 && i <= 23)
         {
-          Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/ShortGuardIntervalSupported", BooleanValue (false));
+          Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/"
+                       "ShortGuardIntervalSupported",
+                       BooleanValue (false));
         }
       else
         {
-          Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/ShortGuardIntervalSupported", BooleanValue (true));
+          Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/"
+                       "ShortGuardIntervalSupported",
+                       BooleanValue (true));
         }
 
       // mobility.
@@ -502,7 +506,7 @@ int main (int argc, char *argv[])
       ApplicationContainer serverApp;
       if (udp)
         {
-          //UDP flow
+          // UDP flow
           uint16_t port = 9;
           UdpServerHelper server (port);
           serverApp = server.Install (wifiStaNode.Get (0));
@@ -511,7 +515,7 @@ int main (int argc, char *argv[])
 
           UdpClientHelper client (staNodeInterface.GetAddress (0), port);
           client.SetAttribute ("MaxPackets", UintegerValue (4294967295u));
-          client.SetAttribute ("Interval", TimeValue (Time ("0.0001"))); //packets/s
+          client.SetAttribute ("Interval", TimeValue (Time ("0.0001")));  // packets/s
           client.SetAttribute ("PacketSize", UintegerValue (payloadSize));
           ApplicationContainer clientApp = client.Install (wifiApNode.Get (0));
           clientApp.Start (Seconds (1.0));
@@ -519,7 +523,7 @@ int main (int argc, char *argv[])
         }
       else
         {
-          //TCP flow
+          // TCP flow
           uint16_t port = 50000;
           Address localAddress (InetSocketAddress (Ipv4Address::GetAny (), port));
           PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory", localAddress);
@@ -528,10 +532,10 @@ int main (int argc, char *argv[])
           serverApp.Stop (Seconds (simulationTime + 1));
 
           OnOffHelper onoff ("ns3::TcpSocketFactory", Ipv4Address::GetAny ());
-          onoff.SetAttribute ("OnTime",  StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
+          onoff.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
           onoff.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
           onoff.SetAttribute ("PacketSize", UintegerValue (payloadSize));
-          onoff.SetAttribute ("DataRate", DataRateValue (1000000000)); //bit/s
+          onoff.SetAttribute ("DataRate", DataRateValue (1000000000));  // bit/s
           AddressValue remoteAddress (InetSocketAddress (staNodeInterface.GetAddress (0), port));
           onoff.SetAttribute ("Remote", remoteAddress);
           ApplicationContainer clientApp = onoff.Install (wifiApNode.Get (0));
@@ -540,10 +544,11 @@ int main (int argc, char *argv[])
         }
 
       // Configure waveform generator
-      Ptr<SpectrumValue> wgPsd = Create<SpectrumValue> (i <= 15 ? SpectrumModelWifi5180MHz
-                                                        : SpectrumModelWifi5190MHz);
+      Ptr<SpectrumValue> wgPsd
+          = Create<SpectrumValue> (i <= 15 ? SpectrumModelWifi5180MHz : SpectrumModelWifi5190MHz);
       *wgPsd = waveformPower / 20e6;  // PSD spread across 20 MHz
-      NS_LOG_INFO ("wgPsd : " << *wgPsd << " integrated power: " << Integral (*(GetPointer (wgPsd))));
+      NS_LOG_INFO ("wgPsd : " << *wgPsd
+                              << " integrated power: " << Integral (*(GetPointer (wgPsd))));
 
       if (wifiType == "ns3::SpectrumWifiPhy")
         {
@@ -553,13 +558,19 @@ int main (int argc, char *argv[])
 
           waveformGeneratorHelper.SetPhyAttribute ("Period", TimeValue (Seconds (0.0007)));
           waveformGeneratorHelper.SetPhyAttribute ("DutyCycle", DoubleValue (1));
-          NetDeviceContainer waveformGeneratorDevices = waveformGeneratorHelper.Install (interferingNode);
+          NetDeviceContainer waveformGeneratorDevices
+              = waveformGeneratorHelper.Install (interferingNode);
 
-          Simulator::Schedule (Seconds (0.002), &WaveformGenerator::Start,
-                               waveformGeneratorDevices.Get (0)->GetObject<NonCommunicatingNetDevice> ()->GetPhy ()->GetObject<WaveformGenerator> ());
+          Simulator::Schedule (Seconds (0.002),
+                               &WaveformGenerator::Start,
+                               waveformGeneratorDevices.Get (0)
+                                   ->GetObject<NonCommunicatingNetDevice> ()
+                                   ->GetPhy ()
+                                   ->GetObject<WaveformGenerator> ());
         }
 
-      Config::ConnectWithoutContext ("/NodeList/0/DeviceList/*/Phy/MonitorSnifferRx", MakeCallback (&MonitorSniffRx));
+      Config::ConnectWithoutContext ("/NodeList/0/DeviceList/*/Phy/MonitorSnifferRx",
+                                     MakeCallback (&MonitorSniffRx));
 
       if (enablePcap)
         {
@@ -575,20 +586,22 @@ int main (int argc, char *argv[])
       // Make sure we are tuned to 5180 MHz; if not, the example will
       // not work properly
       Ptr<NetDevice> staDevicePtr = staDevice.Get (0);
-      Ptr<WifiPhy> wifiPhyPtr = staDevicePtr->GetObject <WifiNetDevice> ()->GetPhy ();
+      Ptr<WifiPhy> wifiPhyPtr = staDevicePtr->GetObject<WifiNetDevice> ()->GetPhy ();
       if (i <= 15)
         {
           NS_ABORT_MSG_IF (wifiPhyPtr->GetChannelWidth () != 20,
                            "Error: Channel width must be 20 MHz if MCS index <= 15");
-          NS_ABORT_MSG_IF (wifiPhyPtr->GetFrequency () != 5180,
-                           "Error:  Wi-Fi nodes must be tuned to 5180 MHz to match the waveform generator");
+          NS_ABORT_MSG_IF (
+              wifiPhyPtr->GetFrequency () != 5180,
+              "Error:  Wi-Fi nodes must be tuned to 5180 MHz to match the waveform generator");
         }
       else
         {
           NS_ABORT_MSG_IF (wifiPhyPtr->GetChannelWidth () != 40,
                            "Error: Channel width must be 40 MHz if MCS index > 15");
-          NS_ABORT_MSG_IF (wifiPhyPtr->GetFrequency () != 5190,
-                           "Error:  Wi-Fi nodes must be tuned to 5190 MHz to match the waveform generator");
+          NS_ABORT_MSG_IF (
+              wifiPhyPtr->GetFrequency () != 5190,
+              "Error:  Wi-Fi nodes must be tuned to 5190 MHz to match the waveform generator");
         }
 
       Simulator::Stop (Seconds (simulationTime + 1));
@@ -598,36 +611,30 @@ int main (int argc, char *argv[])
       uint64_t totalPacketsThrough = 0;
       if (udp)
         {
-          //UDP
+          // UDP
           totalPacketsThrough = DynamicCast<UdpServer> (serverApp.Get (0))->GetReceived ();
-          throughput = totalPacketsThrough * payloadSize * 8 / (simulationTime * 1000000.0); //Mbit/s
+          throughput
+              = totalPacketsThrough * payloadSize * 8 / (simulationTime * 1000000.0);  // Mbit/s
         }
       else
         {
-          //TCP
+          // TCP
           uint64_t totalBytesRx = DynamicCast<PacketSink> (serverApp.Get (0))->GetTotalRx ();
           totalPacketsThrough = totalBytesRx / tcpPacketSize;
-          throughput = totalBytesRx * 8 / (simulationTime * 1000000.0); //Mbit/s
+          throughput = totalBytesRx * 8 / (simulationTime * 1000000.0);  // Mbit/s
         }
-      std::cout << std::setw (5) << i <<
-        std::setw (6) << (i % 8) <<
-        std::setprecision (2) << std::fixed <<
-        std::setw (10) << datarate <<
-        std::setw (12) << throughput <<
-        std::setw (8) << totalPacketsThrough;
+      std::cout << std::setw (5) << i << std::setw (6) << (i % 8) << std::setprecision (2)
+                << std::fixed << std::setw (10) << datarate << std::setw (12) << throughput
+                << std::setw (8) << totalPacketsThrough;
       if (totalPacketsThrough > 0)
         {
-          std::cout << std::setw (12) << g_signalDbmAvg <<
-            std::setw (12) << g_noiseDbmAvg <<
-            std::setw (12) << (g_signalDbmAvg - g_noiseDbmAvg) <<
-            std::endl;
+          std::cout << std::setw (12) << g_signalDbmAvg << std::setw (12) << g_noiseDbmAvg
+                    << std::setw (12) << (g_signalDbmAvg - g_noiseDbmAvg) << std::endl;
         }
       else
         {
-          std::cout << std::setw (12) << "N/A" <<
-            std::setw (12) << "N/A" <<
-            std::setw (12) << "N/A" <<
-            std::endl;
+          std::cout << std::setw (12) << "N/A" << std::setw (12) << "N/A" << std::setw (12) << "N/A"
+                    << std::endl;
         }
       Simulator::Destroy ();
     }

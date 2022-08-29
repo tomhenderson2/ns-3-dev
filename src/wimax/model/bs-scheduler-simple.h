@@ -23,14 +23,17 @@
 #ifndef BS_SCHEDULER_SIMPLE_H
 #define BS_SCHEDULER_SIMPLE_H
 
-#include <list>
-#include "ns3/packet.h"
-#include "wimax-phy.h"
-#include "ns3/packet-burst.h"
-#include "dl-mac-messages.h"
 #include "bs-scheduler.h"
+#include "dl-mac-messages.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include "ns3/packet-burst.h"
+#include "ns3/packet.h"
+
+#include <list>
+
+namespace ns3
+{
 
 class BaseStationNetDevice;
 class GenericMacHeader;
@@ -65,8 +68,7 @@ public:
    * downlink sub-frame
    * \returns  all the downlink bursts scheduled for the next downlink sub-frame
    */
-  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > >*
-  GetDownlinkBursts (void) const;
+  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>* GetDownlinkBursts (void) const;
   /**
    * \brief This function adds a downlink burst to the list of downlink bursts
    * scheduled for the next downlink sub-frame
@@ -75,8 +77,10 @@ public:
    * \param modulationType the modulation type of the burst
    * \param burst the downlink burst to add to the downlink sub frame
    */
-  void AddDownlinkBurst (Ptr<const WimaxConnection> connection, uint8_t diuc,
-                         WimaxPhy::ModulationType modulationType, Ptr<PacketBurst> burst);
+  void AddDownlinkBurst (Ptr<const WimaxConnection> connection,
+                         uint8_t diuc,
+                         WimaxPhy::ModulationType modulationType,
+                         Ptr<PacketBurst> burst);
 
   /**
    * \brief the scheduling function for the downlink subframe.
@@ -87,7 +91,7 @@ public:
    * \param connection will point to a connection that have packets to be sent
    * \returns false if no connection has packets to be sent, true otherwise
    */
-  bool SelectConnection (Ptr<WimaxConnection> &connection);
+  bool SelectConnection (Ptr<WimaxConnection>& connection);
   /**
    * \brief Creates a downlink UGS burst
    * \param serviceFlow the service flow of the burst
@@ -95,13 +99,14 @@ public:
    * \param availableSymbols maximum number of OFDM symbols to be used by the burst
    * \returns a Burst (list of packets)
    */
-  Ptr<PacketBurst> CreateUgsBurst (ServiceFlow *serviceFlow,
-                                   WimaxPhy::ModulationType modulationType, uint32_t availableSymbols);
+  Ptr<PacketBurst> CreateUgsBurst (ServiceFlow* serviceFlow,
+                                   WimaxPhy::ModulationType modulationType,
+                                   uint32_t availableSymbols);
 
 private:
-  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > *m_downlinkBursts; ///< down link bursts
+  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>* m_downlinkBursts;  ///< down link bursts
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* BS_SCHEDULER_SIMPLE_H */

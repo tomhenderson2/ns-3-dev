@@ -18,22 +18,25 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/log.h"
-#include "ns3/epc-gtpc-header.h"
 #include "ns3/epc-mme-application.h"
 
-namespace ns3 {
+#include "ns3/epc-gtpc-header.h"
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EpcMmeApplication");
 
 NS_OBJECT_ENSURE_REGISTERED (EpcMmeApplication);
 
 EpcMmeApplication::EpcMmeApplication ()
-  : m_gtpcUdpPort (2123) //fixed by the standard
+    : m_gtpcUdpPort (2123)  // fixed by the standard
 {
   NS_LOG_FUNCTION (this);
   m_s1apSapMme = new MemberEpcS1apSapMme<EpcMmeApplication> (this);
 }
+
 EpcMmeApplication::~EpcMmeApplication ()
 {
   NS_LOG_FUNCTION (this);
@@ -50,9 +53,9 @@ TypeId
 EpcMmeApplication::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcMmeApplication")
-    .SetParent<Object> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EpcMmeApplication> ();
+                          .SetParent<Object> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<EpcMmeApplication> ();
   return tid;
 }
 
@@ -98,9 +101,10 @@ uint8_t
 EpcMmeApplication::AddBearer (uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer)
 {
   NS_LOG_FUNCTION (this << imsi);
-  std::map<uint64_t, Ptr<UeInfo> >::iterator it = m_ueInfoMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator it = m_ueInfoMap.find (imsi);
   NS_ASSERT_MSG (it != m_ueInfoMap.end (), "could not find any UE with IMSI " << imsi);
-  NS_ASSERT_MSG (it->second->bearerCounter < 11, "too many bearers already! " << it->second->bearerCounter);
+  NS_ASSERT_MSG (it->second->bearerCounter < 11,
+                 "too many bearers already! " << it->second->bearerCounter);
   BearerInfo bearerInfo;
   bearerInfo.bearerId = ++(it->second->bearerCounter);
   bearerInfo.tft = tft;
@@ -109,14 +113,16 @@ EpcMmeApplication::AddBearer (uint64_t imsi, Ptr<EpcTft> tft, EpsBearer bearer)
   return bearerInfo.bearerId;
 }
 
-
 // S1-AP SAP MME forwarded methods
 
 void
-EpcMmeApplication::DoInitialUeMessage (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, uint64_t imsi, uint16_t gci)
+EpcMmeApplication::DoInitialUeMessage (uint64_t mmeUeS1Id,
+                                       uint16_t enbUeS1Id,
+                                       uint64_t imsi,
+                                       uint16_t gci)
 {
   NS_LOG_FUNCTION (this << mmeUeS1Id << enbUeS1Id << imsi << gci);
-  std::map<uint64_t, Ptr<UeInfo> >::iterator it = m_ueInfoMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator it = m_ueInfoMap.find (imsi);
   NS_ASSERT_MSG (it != m_ueInfoMap.end (), "could not find any UE with IMSI " << imsi);
   it->second->cellId = gci;
 
@@ -128,7 +134,7 @@ EpcMmeApplication::DoInitialUeMessage (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, u
   mmeS11Fteid.interfaceType = GtpcHeader::S11_MME_GTPC;
   mmeS11Fteid.teid = imsi;
   mmeS11Fteid.addr = m_mmeS11Addr;
-  msg.SetSenderCpFteid (mmeS11Fteid); // S11 MME GTP-C F-TEID
+  msg.SetSenderCpFteid (mmeS11Fteid);  // S11 MME GTP-C F-TEID
 
   std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContexts;
   for (std::list<BearerInfo>::iterator bit = it->second->bearersToBeActivated.begin ();
@@ -136,7 +142,7 @@ EpcMmeApplication::DoInitialUeMessage (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, u
        ++bit)
     {
       GtpcCreateSessionRequestMessage::BearerContextToBeCreated bearerContext;
-      bearerContext.epsBearerId =  bit->bearerId;
+      bearerContext.epsBearerId = bit->bearerId;
       bearerContext.tft = bit->tft;
       bearerContext.bearerLevelQos = bit->bearer;
       bearerContexts.push_back (bearerContext);
@@ -147,25 +153,30 @@ EpcMmeApplication::DoInitialUeMessage (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, u
   msg.SetTeid (0);
   msg.ComputeMessageLength ();
 
-  Ptr<Packet> packet = Create <Packet> ();
+  Ptr<Packet> packet = Create<Packet> ();
   packet->AddHeader (msg);
   NS_LOG_DEBUG ("Send CreateSessionRequest to SGW " << m_sgwS11Addr);
   m_s11Socket->SendTo (packet, 0, InetSocketAddress (m_sgwS11Addr, m_gtpcUdpPort));
 }
 
 void
-EpcMmeApplication::DoInitialContextSetupResponse (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, std::list<EpcS1apSapMme::ErabSetupItem> erabSetupList)
+EpcMmeApplication::DoInitialContextSetupResponse (
+    uint64_t mmeUeS1Id, uint16_t enbUeS1Id, std::list<EpcS1apSapMme::ErabSetupItem> erabSetupList)
 {
   NS_LOG_FUNCTION (this << mmeUeS1Id << enbUeS1Id);
   NS_FATAL_ERROR ("unimplemented");
 }
 
 void
-EpcMmeApplication::DoPathSwitchRequest (uint64_t enbUeS1Id, uint64_t mmeUeS1Id, uint16_t gci, std::list<EpcS1apSapMme::ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList)
+EpcMmeApplication::DoPathSwitchRequest (
+    uint64_t enbUeS1Id,
+    uint64_t mmeUeS1Id,
+    uint16_t gci,
+    std::list<EpcS1apSapMme::ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList)
 {
   NS_LOG_FUNCTION (this << mmeUeS1Id << enbUeS1Id << gci);
   uint64_t imsi = mmeUeS1Id;
-  std::map<uint64_t, Ptr<UeInfo> >::iterator it = m_ueInfoMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator it = m_ueInfoMap.find (imsi);
   NS_ASSERT_MSG (it != m_ueInfoMap.end (), "could not find any UE with IMSI " << imsi);
   NS_LOG_INFO ("IMSI " << imsi << " old eNB: " << it->second->cellId << ", new eNB: " << gci);
   it->second->cellId = gci;
@@ -176,11 +187,10 @@ EpcMmeApplication::DoPathSwitchRequest (uint64_t enbUeS1Id, uint64_t mmeUeS1Id, 
   msg.SetUliEcgi (gci);
 
   std::list<GtpcModifyBearerRequestMessage::BearerContextToBeModified> bearerContexts;
-  for (auto &erab : erabToBeSwitchedInDownlinkList)
+  for (auto& erab : erabToBeSwitchedInDownlinkList)
     {
-      NS_LOG_DEBUG ("erabId " << erab.erabId <<
-                    " eNB " << erab.enbTransportLayerAddress <<
-                    " TEID " << erab.enbTeid);
+      NS_LOG_DEBUG ("erabId " << erab.erabId << " eNB " << erab.enbTransportLayerAddress << " TEID "
+                              << erab.enbTeid);
 
       GtpcModifyBearerRequestMessage::BearerContextToBeModified bearerContext;
       bearerContext.epsBearerId = erab.erabId;
@@ -193,23 +203,26 @@ EpcMmeApplication::DoPathSwitchRequest (uint64_t enbUeS1Id, uint64_t mmeUeS1Id, 
   msg.SetTeid (imsi);
   msg.ComputeMessageLength ();
 
-  Ptr<Packet> packet = Create <Packet> ();
+  Ptr<Packet> packet = Create<Packet> ();
   packet->AddHeader (msg);
   NS_LOG_DEBUG ("Send ModifyBearerRequest to SGW " << m_sgwS11Addr);
   m_s11Socket->SendTo (packet, 0, InetSocketAddress (m_sgwS11Addr, m_gtpcUdpPort));
 }
 
 void
-EpcMmeApplication::DoErabReleaseIndication (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, std::list<EpcS1apSapMme::ErabToBeReleasedIndication> erabToBeReleaseIndication)
+EpcMmeApplication::DoErabReleaseIndication (
+    uint64_t mmeUeS1Id,
+    uint16_t enbUeS1Id,
+    std::list<EpcS1apSapMme::ErabToBeReleasedIndication> erabToBeReleaseIndication)
 {
   NS_LOG_FUNCTION (this << mmeUeS1Id << enbUeS1Id);
   uint64_t imsi = mmeUeS1Id;
-  std::map<uint64_t, Ptr<UeInfo> >::iterator it = m_ueInfoMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator it = m_ueInfoMap.find (imsi);
   NS_ASSERT_MSG (it != m_ueInfoMap.end (), "could not find any UE with IMSI " << imsi);
 
   GtpcDeleteBearerCommandMessage msg;
   std::list<GtpcDeleteBearerCommandMessage::BearerContext> bearerContexts;
-  for (auto &erab : erabToBeReleaseIndication)
+  for (auto& erab : erabToBeReleaseIndication)
     {
       NS_LOG_DEBUG ("erabId " << (uint16_t)erab.erabId);
       GtpcDeleteBearerCommandMessage::BearerContext bearerContext;
@@ -220,7 +233,7 @@ EpcMmeApplication::DoErabReleaseIndication (uint64_t mmeUeS1Id, uint16_t enbUeS1
   msg.SetTeid (imsi);
   msg.ComputeMessageLength ();
 
-  Ptr<Packet> packet = Create <Packet> ();
+  Ptr<Packet> packet = Create<Packet> ();
   packet->AddHeader (msg);
   NS_LOG_DEBUG ("Send DeleteBearerCommand to SGW " << m_sgwS11Addr);
   m_s11Socket->SendTo (packet, 0, InetSocketAddress (m_sgwS11Addr, m_gtpcUdpPort));
@@ -243,7 +256,6 @@ EpcMmeApplication::RemoveBearer (Ptr<UeInfo> ueInfo, uint8_t epsBearerId)
     }
 }
 
-
 void
 EpcMmeApplication::RecvFromS11Socket (Ptr<Socket> socket)
 {
@@ -256,52 +268,52 @@ EpcMmeApplication::RecvFromS11Socket (Ptr<Socket> socket)
 
   switch (msgType)
     {
-      case GtpcHeader::CreateSessionResponse:
-        DoRecvCreateSessionResponse (header, packet);
-        break;
+    case GtpcHeader::CreateSessionResponse:
+      DoRecvCreateSessionResponse (header, packet);
+      break;
 
-      case GtpcHeader::ModifyBearerResponse:
-        DoRecvModifyBearerResponse (header, packet);
-        break;
+    case GtpcHeader::ModifyBearerResponse:
+      DoRecvModifyBearerResponse (header, packet);
+      break;
 
-      case GtpcHeader::DeleteBearerRequest:
-        DoRecvDeleteBearerRequest (header, packet);
-        break;
+    case GtpcHeader::DeleteBearerRequest:
+      DoRecvDeleteBearerRequest (header, packet);
+      break;
 
-      default:
-        NS_FATAL_ERROR ("GTP-C message not supported");
-        break;
+    default:
+      NS_FATAL_ERROR ("GTP-C message not supported");
+      break;
     }
 }
 
 void
-EpcMmeApplication::DoRecvCreateSessionResponse (GtpcHeader &header, Ptr<Packet> packet)
+EpcMmeApplication::DoRecvCreateSessionResponse (GtpcHeader& header, Ptr<Packet> packet)
 {
   NS_LOG_FUNCTION (this << header);
   uint64_t imsi = header.GetTeid ();
   NS_LOG_DEBUG ("TEID/IMSI " << imsi);
-  std::map<uint64_t, Ptr<UeInfo> >::iterator it = m_ueInfoMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator it = m_ueInfoMap.find (imsi);
   NS_ASSERT_MSG (it != m_ueInfoMap.end (), "could not find any UE with IMSI " << imsi);
   uint16_t cellId = it->second->cellId;
   uint16_t enbUeS1Id = it->second->enbUeS1Id;
   uint64_t mmeUeS1Id = it->second->mmeUeS1Id;
   NS_LOG_DEBUG ("cellId " << cellId << " mmeUeS1Id " << mmeUeS1Id << " enbUeS1Id " << enbUeS1Id);
-  std::map<uint16_t, Ptr<EnbInfo> >::iterator jt = m_enbInfoMap.find (cellId);
+  std::map<uint16_t, Ptr<EnbInfo>>::iterator jt = m_enbInfoMap.find (cellId);
   NS_ASSERT_MSG (jt != m_enbInfoMap.end (), "could not find any eNB with CellId " << cellId);
 
   GtpcCreateSessionResponseMessage msg;
   packet->RemoveHeader (msg);
 
   std::list<EpcS1apSapEnb::ErabToBeSetupItem> erabToBeSetupList;
-  std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContexts =
-    msg.GetBearerContextsCreated ();
+  std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContexts
+      = msg.GetBearerContextsCreated ();
   NS_LOG_DEBUG ("BearerContextsCreated size = " << bearerContexts.size ());
-  for (auto &bearerContext : bearerContexts)
+  for (auto& bearerContext : bearerContexts)
     {
       EpcS1apSapEnb::ErabToBeSetupItem erab;
       erab.erabId = bearerContext.epsBearerId;
       erab.erabLevelQosParameters = bearerContext.bearerLevelQos;
-      erab.transportLayerAddress = bearerContext.fteid.addr; // SGW S1U address
+      erab.transportLayerAddress = bearerContext.fteid.addr;  // SGW S1U address
       erab.sgwTeid = bearerContext.fteid.teid;
       NS_LOG_DEBUG ("SGW " << erab.transportLayerAddress << " TEID " << erab.sgwTeid);
       erabToBeSetupList.push_back (erab);
@@ -312,7 +324,7 @@ EpcMmeApplication::DoRecvCreateSessionResponse (GtpcHeader &header, Ptr<Packet> 
 }
 
 void
-EpcMmeApplication::DoRecvModifyBearerResponse (GtpcHeader &header, Ptr<Packet> packet)
+EpcMmeApplication::DoRecvModifyBearerResponse (GtpcHeader& header, Ptr<Packet> packet)
 {
   NS_LOG_FUNCTION (this << header);
   GtpcModifyBearerResponseMessage msg;
@@ -321,27 +333,29 @@ EpcMmeApplication::DoRecvModifyBearerResponse (GtpcHeader &header, Ptr<Packet> p
 
   uint64_t imsi = header.GetTeid ();
   NS_LOG_DEBUG ("TEID/IMSI " << imsi);
-  std::map<uint64_t, Ptr<UeInfo> >::iterator it = m_ueInfoMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator it = m_ueInfoMap.find (imsi);
   NS_ASSERT_MSG (it != m_ueInfoMap.end (), "could not find any UE with IMSI " << imsi);
   uint16_t cellId = it->second->cellId;
   uint16_t enbUeS1Id = it->second->enbUeS1Id;
   uint64_t mmeUeS1Id = it->second->mmeUeS1Id;
   NS_LOG_DEBUG ("cellId " << cellId << " mmeUeS1Id " << mmeUeS1Id << " enbUeS1Id " << enbUeS1Id);
-  std::list<EpcS1apSapEnb::ErabSwitchedInUplinkItem> erabToBeSwitchedInUplinkList; // unused for now
-  std::map<uint16_t, Ptr<EnbInfo> >::iterator jt = m_enbInfoMap.find (cellId);
+  std::list<EpcS1apSapEnb::ErabSwitchedInUplinkItem>
+      erabToBeSwitchedInUplinkList;  // unused for now
+  std::map<uint16_t, Ptr<EnbInfo>>::iterator jt = m_enbInfoMap.find (cellId);
   NS_ASSERT_MSG (jt != m_enbInfoMap.end (), "could not find any eNB with CellId " << cellId);
 
   NS_LOG_DEBUG ("Send PathSwitchRequestAcknowledge to eNB " << jt->second->s1apSapEnb);
-  jt->second->s1apSapEnb->PathSwitchRequestAcknowledge (enbUeS1Id, mmeUeS1Id, cellId, erabToBeSwitchedInUplinkList);
+  jt->second->s1apSapEnb->PathSwitchRequestAcknowledge (
+      enbUeS1Id, mmeUeS1Id, cellId, erabToBeSwitchedInUplinkList);
 }
 
 void
-EpcMmeApplication::DoRecvDeleteBearerRequest (GtpcHeader &header, Ptr<Packet> packet)
+EpcMmeApplication::DoRecvDeleteBearerRequest (GtpcHeader& header, Ptr<Packet> packet)
 {
   NS_LOG_FUNCTION (this << header);
   uint64_t imsi = header.GetTeid ();
   NS_LOG_DEBUG ("TEID/IMSI " << imsi);
-  std::map<uint64_t, Ptr<UeInfo> >::iterator it = m_ueInfoMap.find (imsi);
+  std::map<uint64_t, Ptr<UeInfo>>::iterator it = m_ueInfoMap.find (imsi);
   NS_ASSERT_MSG (it != m_ueInfoMap.end (), "could not find any UE with IMSI " << imsi);
 
   GtpcDeleteBearerRequestMessage msg;
@@ -350,7 +364,7 @@ EpcMmeApplication::DoRecvDeleteBearerRequest (GtpcHeader &header, Ptr<Packet> pa
   GtpcDeleteBearerResponseMessage msgOut;
 
   std::list<uint8_t> epsBearerIds;
-  for (auto &ebid : msg.GetEpsBearerIds ())
+  for (auto& ebid : msg.GetEpsBearerIds ())
     {
       epsBearerIds.push_back (ebid);
       /*
@@ -363,17 +377,18 @@ EpcMmeApplication::DoRecvDeleteBearerRequest (GtpcHeader &header, Ptr<Packet> pa
        */
       if (it->second->cellId == 0)
         {
-          RemoveBearer (it->second, ebid); //schedules function to erase, context of de-activated bearer
+          RemoveBearer (it->second,
+                        ebid);  // schedules function to erase, context of de-activated bearer
         }
     }
   msgOut.SetEpsBearerIds (epsBearerIds);
   msgOut.SetTeid (imsi);
   msgOut.ComputeMessageLength ();
 
-  Ptr<Packet> packetOut = Create <Packet> ();
+  Ptr<Packet> packetOut = Create<Packet> ();
   packetOut->AddHeader (msgOut);
   NS_LOG_DEBUG ("Send DeleteBearerResponse to SGW " << m_sgwS11Addr);
   m_s11Socket->SendTo (packetOut, 0, InetSocketAddress (m_sgwS11Addr, m_gtpcUdpPort));
 }
 
-} // namespace ns3
+}  // namespace ns3

@@ -24,13 +24,13 @@
  *
  *    Headers Frames  : Fields
  *    -------------------------------------------------------------------------------------------
- *    Beacon          : Frame Control, Sequence Number, Address Fields+, Auxiliary Security Header++.
- *    Data            : Frame Control, Sequence Number, Address Fields++, Auxiliary Security Header++.
- *    Acknowledgment  : Frame Control, Sequence Number.
- *    Command         : Frame Control, Sequence Number, Address Fields++, Auxiliary Security Header++.
+ *    Beacon          : Frame Control, Sequence Number, Address Fields+, Auxiliary Security
+ * Header++. Data            : Frame Control, Sequence Number, Address Fields++, Auxiliary Security
+ * Header++. Acknowledgment  : Frame Control, Sequence Number. Command         : Frame Control,
+ * Sequence Number, Address Fields++, Auxiliary Security Header++.
  *
- *    + - The Address fields in Beacon frame is made up of the Source PAN Id and address only and size
- *        is  4 or 8 octets whereas the other frames may contain the Destination PAN Id and address as
+ *    + - The Address fields in Beacon frame is made up of the Source PAN Id and address only and
+ * size is  4 or 8 octets whereas the other frames may contain the Destination PAN Id and address as
  *        well. (see specs).
  *    ++ - These fields are optional and of variable size
  */
@@ -42,9 +42,8 @@
 #include <ns3/mac16-address.h>
 #include <ns3/mac64-address.h>
 
-
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \ingroup lr-wpan
@@ -52,18 +51,17 @@ namespace ns3 {
  */
 class LrWpanMacHeader : public Header
 {
-
 public:
   /**
    * The possible MAC types, see IEEE 802.15.4-2006, Table 79.
    */
   enum LrWpanMacType
   {
-    LRWPAN_MAC_BEACON = 0,         //!< LRWPAN_MAC_BEACON
-    LRWPAN_MAC_DATA = 1,           //!< LRWPAN_MAC_DATA
-    LRWPAN_MAC_ACKNOWLEDGMENT = 2, //!< LRWPAN_MAC_ACKNOWLEDGMENT
-    LRWPAN_MAC_COMMAND = 3,        //!< LRWPAN_MAC_COMMAND
-    LRWPAN_MAC_RESERVED            //!< LRWPAN_MAC_RESERVED
+    LRWPAN_MAC_BEACON = 0,  //!< LRWPAN_MAC_BEACON
+    LRWPAN_MAC_DATA = 1,  //!< LRWPAN_MAC_DATA
+    LRWPAN_MAC_ACKNOWLEDGMENT = 2,  //!< LRWPAN_MAC_ACKNOWLEDGMENT
+    LRWPAN_MAC_COMMAND = 3,  //!< LRWPAN_MAC_COMMAND
+    LRWPAN_MAC_RESERVED  //!< LRWPAN_MAC_RESERVED
   };
 
   /**
@@ -95,10 +93,10 @@ public:
    * \param wpanMacType the header MAC type
    * \param seqNum the sequence number
    */
-  LrWpanMacHeader (enum LrWpanMacType wpanMacType,      // Data, ACK, Control MAC Header must have
-                   uint8_t seqNum);                     // frame control and sequence number.
-                                                        // Beacon MAC Header must have frame control,
-                                                        // sequence number, source PAN Id, source address.
+  LrWpanMacHeader (enum LrWpanMacType wpanMacType,  // Data, ACK, Control MAC Header must have
+                   uint8_t seqNum);  // frame control and sequence number.
+                                     // Beacon MAC Header must have frame control,
+                                     // sequence number, source PAN Id, source address.
 
   ~LrWpanMacHeader (void);
 
@@ -392,7 +390,7 @@ public:
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
 
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -400,52 +398,58 @@ public:
 private:
   /* Frame Control 2 Octets */
   /* Frame Control field - see 7.2.1.1 */
-  uint8_t m_fctrlFrmType;               //!< Frame Control field Bit 0-2    = 0 - Beacon, 1 - Data, 2 - Ack, 3 - Command
-  uint8_t m_fctrlSecU;                  //!< Frame Control field Bit 3      = 0 - no AuxSecHdr ,  1 - security enabled AuxSecHdr present
-  uint8_t m_fctrlFrmPending;            //!< Frame Control field Bit 4
-  uint8_t m_fctrlAckReq;                //!< Frame Control field Bit 5
-  uint8_t m_fctrlPanIdComp;             //!< Frame Control field Bit 6      = 0 - no compression, 1 - using only DstPanId for both Src and DstPanId
-  uint8_t m_fctrlReserved;              //!< Frame Control field Bit 7-9
-  uint8_t m_fctrlDstAddrMode;           //!< Frame Control field Bit 10-11  = 0 - No DstAddr, 2 - ShtDstAddr, 3 - ExtDstAddr
-  uint8_t m_fctrlFrmVer;                //!< Frame Control field Bit 12-13
-  uint8_t m_fctrlSrcAddrMode;           //!< Frame Control field Bit 14-15  = 0 - No SrcAddr, 2 - ShtSrcAddr, 3 - ExtSrcAddr
+  uint8_t m_fctrlFrmType;  //!< Frame Control field Bit 0-2    = 0 - Beacon, 1 - Data, 2 - Ack, 3 -
+                           //!< Command
+  uint8_t m_fctrlSecU;  //!< Frame Control field Bit 3      = 0 - no AuxSecHdr ,  1 - security
+                        //!< enabled AuxSecHdr present
+  uint8_t m_fctrlFrmPending;  //!< Frame Control field Bit 4
+  uint8_t m_fctrlAckReq;  //!< Frame Control field Bit 5
+  uint8_t m_fctrlPanIdComp;  //!< Frame Control field Bit 6      = 0 - no compression, 1 - using
+                             //!< only DstPanId for both Src and DstPanId
+  uint8_t m_fctrlReserved;  //!< Frame Control field Bit 7-9
+  uint8_t m_fctrlDstAddrMode;  //!< Frame Control field Bit 10-11  = 0 - No DstAddr, 2 - ShtDstAddr,
+                               //!< 3 - ExtDstAddr
+  uint8_t m_fctrlFrmVer;  //!< Frame Control field Bit 12-13
+  uint8_t m_fctrlSrcAddrMode;  //!< Frame Control field Bit 14-15  = 0 - No SrcAddr, 2 - ShtSrcAddr,
+                               //!< 3 - ExtSrcAddr
 
   /* Sequence Number */
-  uint8_t m_SeqNum;                     //!< Sequence Number (1 Octet)
+  uint8_t m_SeqNum;  //!< Sequence Number (1 Octet)
 
   /* Addressing fields */
-  uint16_t m_addrDstPanId;              //!< Dst PAN id (0 or 2 Octets)
-  Mac16Address m_addrShortDstAddr;      //!< Dst Short addr (0 or 2 Octets)
-  Mac64Address m_addrExtDstAddr;        //!< Dst Ext addr (0 or 8 Octets)
-  uint16_t m_addrSrcPanId;              //!< Src PAN id (0 or 2 Octets)
-  Mac16Address m_addrShortSrcAddr;      //!< Src Short addr (0 or 2 Octets)
-  Mac64Address m_addrExtSrcAddr;        //!< Src Ext addr (0 or 8 Octets)
+  uint16_t m_addrDstPanId;  //!< Dst PAN id (0 or 2 Octets)
+  Mac16Address m_addrShortDstAddr;  //!< Dst Short addr (0 or 2 Octets)
+  Mac64Address m_addrExtDstAddr;  //!< Dst Ext addr (0 or 8 Octets)
+  uint16_t m_addrSrcPanId;  //!< Src PAN id (0 or 2 Octets)
+  Mac16Address m_addrShortSrcAddr;  //!< Src Short addr (0 or 2 Octets)
+  Mac64Address m_addrExtSrcAddr;  //!< Src Ext addr (0 or 8 Octets)
 
   /* Auxiliary Security Header - See 7.6.2 - 0, 5, 6, 10 or 14 Octets */
   // uint8_t m_auxSecCtrl;              // 1 Octet see below
-  uint32_t m_auxFrmCntr;                //!< Auxiliary security header - Frame Counter (4 Octets)
+  uint32_t m_auxFrmCntr;  //!< Auxiliary security header - Frame Counter (4 Octets)
 
   /* Security Control fields - See 7.6.2.2 */
-  uint8_t m_secctrlSecLevel;            //!< Auxiliary security header - Security Control field - Bit 0-2
-  uint8_t m_secctrlKeyIdMode;           //!< Auxiliary security header - Security Control field - Bit 3-4 will indicate size of Key Id
+  uint8_t m_secctrlSecLevel;  //!< Auxiliary security header - Security Control field - Bit 0-2
+  uint8_t m_secctrlKeyIdMode;  //!< Auxiliary security header - Security Control field - Bit 3-4
+                               //!< will indicate size of Key Id
   // = 0 - Key is determined implicitly
   //       from originator and recipient
   // = 1 - 1 Octet Key Index
   // = 2 - 1 Octet Key Index and 4 oct Key src
   // = 3 - 1 Octet Key Index and 8 oct Key src
 
-  uint8_t m_secctrlReserved;            //!< Auxiliary security header - Security Control field - Bit 5-7
+  uint8_t m_secctrlReserved;  //!< Auxiliary security header - Security Control field - Bit 5-7
 
   union
   {
-    uint32_t m_auxKeyIdKeySrc32;        //!< Auxiliary security header - Key Source (4 Octets)
-    uint64_t m_auxKeyIdKeySrc64;        //!< Auxiliary security header - Key Source (8 Octets)
-  }; //!< Auxiliary security header
+    uint32_t m_auxKeyIdKeySrc32;  //!< Auxiliary security header - Key Source (4 Octets)
+    uint64_t m_auxKeyIdKeySrc64;  //!< Auxiliary security header - Key Source (8 Octets)
+  };  //!< Auxiliary security header
 
-  uint8_t m_auxKeyIdKeyIndex;           //!< Auxiliary security header - Key Index (1 Octet)
+  uint8_t m_auxKeyIdKeyIndex;  //!< Auxiliary security header - Key Index (1 Octet)
 
-}; //LrWpanMacHeader
+};  // LrWpanMacHeader
 
-}  // namespace ns-3
+}  // namespace ns3
 
 #endif /* LR_WPAN_MAC_HEADER_H */

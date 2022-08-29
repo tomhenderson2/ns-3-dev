@@ -19,19 +19,16 @@
  */
 #include "tag.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (Tag);
 
 TypeId
 Tag::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Tag")
-    .SetParent<ObjectBase> ()
-    .SetGroupName ("Network")
-  ;
+  static TypeId tid = TypeId ("ns3::Tag").SetParent<ObjectBase> ().SetGroupName ("Network");
   return tid;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

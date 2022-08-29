@@ -23,8 +23,8 @@
 #include "ns3/tcp-congestion-ops.h"
 #include "ns3/tcp-socket-base.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief The Cubic Congestion Control Algorithm
@@ -99,41 +99,41 @@ private:
    */
   enum HybridSSDetectionMode
   {
-    PACKET_TRAIN = 0x1, //!< Detection by trains of packet
-    DELAY        = 0x2  //!< Detection by delay value
+    PACKET_TRAIN = 0x1,  //!< Detection by trains of packet
+    DELAY = 0x2  //!< Detection by delay value
   };
 
-  bool     m_fastConvergence;  //!< Enable or disable fast convergence algorithm
-  double   m_beta;             //!< Beta for cubic multiplicative increase
+  bool m_fastConvergence;  //!< Enable or disable fast convergence algorithm
+  double m_beta;  //!< Beta for cubic multiplicative increase
 
-  bool     m_hystart;          //!< Enable or disable HyStart algorithm
-  int      m_hystartDetect;    //!< Detect way for HyStart algorithm \see HybridSSDetectionMode
-  uint32_t m_hystartLowWindow; //!< Lower bound cWnd for hybrid slow start (segments)
-  Time     m_hystartAckDelta;  //!< Spacing between ack's indicating train
-  Time     m_hystartDelayMin;  //!< Minimum time for hystart algorithm
-  Time     m_hystartDelayMax;  //!< Maximum time for hystart algorithm
-  uint8_t  m_hystartMinSamples; //!< Number of delay samples for detecting the increase of delay
+  bool m_hystart;  //!< Enable or disable HyStart algorithm
+  int m_hystartDetect;  //!< Detect way for HyStart algorithm \see HybridSSDetectionMode
+  uint32_t m_hystartLowWindow;  //!< Lower bound cWnd for hybrid slow start (segments)
+  Time m_hystartAckDelta;  //!< Spacing between ack's indicating train
+  Time m_hystartDelayMin;  //!< Minimum time for hystart algorithm
+  Time m_hystartDelayMax;  //!< Maximum time for hystart algorithm
+  uint8_t m_hystartMinSamples;  //!< Number of delay samples for detecting the increase of delay
 
-  uint32_t m_initialCwnd;      //!< Initial cWnd
-  uint8_t  m_cntClamp;         //!< Modulo of the (avoided) float division for cWnd
+  uint32_t m_initialCwnd;  //!< Initial cWnd
+  uint8_t m_cntClamp;  //!< Modulo of the (avoided) float division for cWnd
 
-  double   m_c;                //!< Cubic Scaling factor
+  double m_c;  //!< Cubic Scaling factor
 
   // Cubic parameters
-  uint32_t     m_cWndCnt;         //!<  cWnd integer-to-float counter
-  uint32_t     m_lastMaxCwnd;     //!<  Last maximum cWnd
-  uint32_t     m_bicOriginPoint;  //!<  Origin point of bic function
-  double       m_bicK;            //!<  Time to origin point from the beginning
+  uint32_t m_cWndCnt;  //!<  cWnd integer-to-float counter
+  uint32_t m_lastMaxCwnd;  //!<  Last maximum cWnd
+  uint32_t m_bicOriginPoint;  //!<  Origin point of bic function
+  double m_bicK;  //!<  Time to origin point from the beginning
   //    of the current epoch (in s)
-  Time         m_delayMin;        //!<  Min delay
-  Time         m_epochStart;      //!<  Beginning of an epoch
-  bool         m_found;           //!<  The exit point is found?
-  Time         m_roundStart;      //!<  Beginning of each round
-  SequenceNumber32   m_endSeq;    //!<  End sequence of the round
-  Time         m_lastAck;         //!<  Last time when the ACK spacing is close
-  Time         m_cubicDelta;      //!<  Time to wait after recovery before update
-  Time         m_currRtt;         //!<  Current Rtt
-  uint32_t     m_sampleCnt;       //!<  Count of samples for HyStart
+  Time m_delayMin;  //!<  Min delay
+  Time m_epochStart;  //!<  Beginning of an epoch
+  bool m_found;  //!<  The exit point is found?
+  Time m_roundStart;  //!<  Beginning of each round
+  SequenceNumber32 m_endSeq;  //!<  End sequence of the round
+  Time m_lastAck;  //!<  Last time when the ACK spacing is close
+  Time m_cubicDelta;  //!<  Time to wait after recovery before update
+  Time m_currRtt;  //!<  Current Rtt
+  uint32_t m_sampleCnt;  //!<  Count of samples for HyStart
 
 private:
   /**
@@ -161,7 +161,7 @@ private:
    * \param tcb Transmission Control Block of the connection
    * \param delay Delay for HyStart algorithm
    */
-  void HystartUpdate (Ptr<TcpSocketState> tcb, const Time &delay);
+  void HystartUpdate (Ptr<TcpSocketState> tcb, const Time& delay);
 
   /**
    * \brief Clamp time value in a range
@@ -173,9 +173,9 @@ private:
    * \return t itself if it is in range, otherwise the min or max
    * value
    */
-  Time HystartDelayThresh (const Time &t) const;
+  Time HystartDelayThresh (const Time& t) const;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // TCPCUBIC_H
+#endif  // TCPCUBIC_H

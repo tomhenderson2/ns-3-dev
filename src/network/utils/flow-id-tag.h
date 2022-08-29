@@ -22,7 +22,8 @@
 
 #include "ns3/tag.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class FlowIdTag : public Tag
 {
@@ -36,7 +37,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (TagBuffer buf) const;
   virtual void Deserialize (TagBuffer buf);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   FlowIdTag ();
 
   /**
@@ -62,9 +63,9 @@ public:
   static uint32_t AllocateFlowId (void);
 
 private:
-  uint32_t m_flowId; //!< Flow ID
+  uint32_t m_flowId;  //!< Flow ID
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* FLOW_ID_TAG_H */

@@ -23,10 +23,12 @@
 #ifndef WAVE_FRAME_EXCHANGE_MANAGER_H
 #define WAVE_FRAME_EXCHANGE_MANAGER_H
 
-#include "ns3/qos-frame-exchange-manager.h"
 #include "wave-net-device.h"
 
-namespace ns3 {
+#include "ns3/qos-frame-exchange-manager.h"
+
+namespace ns3
+{
 
 /**
  * \ingroup wave
@@ -78,10 +80,10 @@ private:
    */
   virtual WifiTxVector GetDataTxVector (Ptr<const WifiMacQueueItem> item) const;
 
-  Ptr<ChannelScheduler> m_scheduler;     ///< the channel scheduler
-  Ptr<ChannelCoordinator> m_coordinator; ///< the channel coordinator
+  Ptr<ChannelScheduler> m_scheduler;  ///< the channel scheduler
+  Ptr<ChannelCoordinator> m_coordinator;  ///< the channel coordinator
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* VHT_FRAME_EXCHANGE_MANAGER_H */

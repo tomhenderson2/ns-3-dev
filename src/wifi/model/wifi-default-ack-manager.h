@@ -23,8 +23,8 @@
 
 #include "wifi-ack-manager.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 class WifiTxParameters;
 class WifiMacQueueItem;
@@ -46,10 +46,10 @@ public:
   WifiDefaultAckManager ();
   virtual ~WifiDefaultAckManager ();
 
-  virtual std::unique_ptr<WifiAcknowledgment> TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
-                                                          const WifiTxParameters& txParams) override;
-  virtual std::unique_ptr<WifiAcknowledgment> TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu,
-                                                                const WifiTxParameters& txParams) override;
+  virtual std::unique_ptr<WifiAcknowledgment>
+  TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams) override;
+  virtual std::unique_ptr<WifiAcknowledgment>
+  TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu, const WifiTxParameters& txParams) override;
 
   /**
    * Get the maximum distance between the starting sequence number of the Block
@@ -77,8 +77,7 @@ protected:
    * \param txParams the given TX parameters.
    * \return true if the given PSDU requires an immediate response
    */
-  bool IsResponseNeeded (Ptr<const WifiMacQueueItem> mpdu,
-                         const WifiTxParameters& txParams) const;
+  bool IsResponseNeeded (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams) const;
 
 private:
   /**
@@ -94,8 +93,8 @@ private:
    * \return the new acknowledgment method or a null pointer if the acknowledgment method
    *         is unchanged
    */
-  virtual std::unique_ptr<WifiAcknowledgment> GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mpdu,
-                                                                         const WifiTxParameters& txParams);
+  virtual std::unique_ptr<WifiAcknowledgment>
+  GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams);
   /**
    * Compute the information about the acknowledgment of the current multi-user frame
    * (as described by the given TX parameters) if the given MPDU is added. If the
@@ -109,8 +108,8 @@ private:
    * \return the new acknowledgment method or a null pointer if the acknowledgment method
    *         is unchanged
    */
-  virtual std::unique_ptr<WifiAcknowledgment> GetAckInfoIfTfMuBar (Ptr<const WifiMacQueueItem> mpdu,
-                                                                   const WifiTxParameters& txParams);
+  virtual std::unique_ptr<WifiAcknowledgment>
+  GetAckInfoIfTfMuBar (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams);
   /**
    * Compute the information about the acknowledgment of the current multi-user frame
    * (as described by the given TX parameters) if the given MPDU is added. If the
@@ -125,8 +124,8 @@ private:
    * \return the new acknowledgment method or a null pointer if the acknowledgment method
    *         is unchanged
    */
-  virtual std::unique_ptr<WifiAcknowledgment> GetAckInfoIfAggregatedMuBar (Ptr<const WifiMacQueueItem> mpdu,
-                                                                           const WifiTxParameters& txParams);
+  virtual std::unique_ptr<WifiAcknowledgment>
+  GetAckInfoIfAggregatedMuBar (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams);
 
   /**
    * Calculate the acknowledgment method for the TB PPDUs solicited by the given
@@ -136,17 +135,15 @@ private:
    * \param txParams the current TX parameters (just the TXVECTOR needs to be set)
    * \return the acknowledgment method for the TB PPDUs solicited by the given Trigger Frame
    */
-  virtual std::unique_ptr<WifiAcknowledgment> TryUlMuTransmission (Ptr<const WifiMacQueueItem> mpdu,
-                                                                   const WifiTxParameters& txParams);
+  virtual std::unique_ptr<WifiAcknowledgment>
+  TryUlMuTransmission (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams);
 
-  bool m_useExplicitBar;                    //!< true for sending BARs, false for using Implicit BAR policy
-  double m_baThreshold;                     //!< Threshold to determine when a BlockAck must be requested
-  WifiAcknowledgment::Method m_dlMuAckType; //!< Type of the ack sequence for DL MU PPDUs
-  uint8_t m_maxMcsForBlockAckInTbPpdu;      //!< Max MCS used to send a BlockAck in a TB PPDU
+  bool m_useExplicitBar;  //!< true for sending BARs, false for using Implicit BAR policy
+  double m_baThreshold;  //!< Threshold to determine when a BlockAck must be requested
+  WifiAcknowledgment::Method m_dlMuAckType;  //!< Type of the ack sequence for DL MU PPDUs
+  uint8_t m_maxMcsForBlockAckInTbPpdu;  //!< Max MCS used to send a BlockAck in a TB PPDU
 };
 
-
-
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* WIFI_DEFAULT_ACK_MANAGER_H */

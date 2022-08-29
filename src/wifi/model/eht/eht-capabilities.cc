@@ -20,11 +20,13 @@
 
 #include "eht-capabilities.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 EhtCapabilities::EhtCapabilities ()
-  : m_ehtSupported (0)
-{}
+    : m_ehtSupported (0)
+{
+}
 
 WifiInformationElementId
 EhtCapabilities::ElementId () const
@@ -47,9 +49,9 @@ EhtCapabilities::SetEhtSupported (uint8_t ehtSupported)
 uint8_t
 EhtCapabilities::GetInformationFieldSize () const
 {
-  //we should not be here if EHT is not supported
+  // we should not be here if EHT is not supported
   NS_ASSERT (m_ehtSupported > 0);
-  return 0; //FIXME
+  return 0;  // FIXME
 }
 
 Buffer::Iterator
@@ -77,22 +79,22 @@ EhtCapabilities::SerializeInformationField (Buffer::Iterator start) const
 {
   if (m_ehtSupported == 1)
     {
-      //TODO
+      // TODO
     }
 }
 
 uint8_t
 EhtCapabilities::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
 {
-  //TODO
+  // TODO
   return length;
 }
 
-std::ostream &
-operator << (std::ostream &os, const EhtCapabilities &ehtCapabilities)
+std::ostream&
+operator<< (std::ostream& os, const EhtCapabilities& ehtCapabilities)
 {
-  //TODO
+  // TODO
   return os;
 }
 
-} //namespace ns3
+}  // namespace ns3

@@ -23,12 +23,14 @@
 #ifndef GROUP_MOBILITY_HELPER_H
 #define GROUP_MOBILITY_HELPER_H
 
-#include <vector>
-#include "ns3/object-factory.h"
 #include "ns3/attribute.h"
 #include "ns3/node-container.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+#include <vector>
+
+namespace ns3
+{
 
 class PositionAllocator;
 class MobilityModel;
@@ -89,15 +91,24 @@ public:
    * \param v9 the value of the attribute to set in the mobility model.
    */
   void SetReferencePositionAllocator (std::string type,
-                                      std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                                      std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                                      std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                                      std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                                      std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                                      std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                                      std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                                      std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                                      std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                                      std::string n1 = "",
+                                      const AttributeValue& v1 = EmptyAttributeValue (),
+                                      std::string n2 = "",
+                                      const AttributeValue& v2 = EmptyAttributeValue (),
+                                      std::string n3 = "",
+                                      const AttributeValue& v3 = EmptyAttributeValue (),
+                                      std::string n4 = "",
+                                      const AttributeValue& v4 = EmptyAttributeValue (),
+                                      std::string n5 = "",
+                                      const AttributeValue& v5 = EmptyAttributeValue (),
+                                      std::string n6 = "",
+                                      const AttributeValue& v6 = EmptyAttributeValue (),
+                                      std::string n7 = "",
+                                      const AttributeValue& v7 = EmptyAttributeValue (),
+                                      std::string n8 = "",
+                                      const AttributeValue& v8 = EmptyAttributeValue (),
+                                      std::string n9 = "",
+                                      const AttributeValue& v9 = EmptyAttributeValue ());
 
   /**
    * Set the position allocator which will be used to allocate the initial
@@ -132,15 +143,24 @@ public:
    * \param v9 the value of the attribute to set in the mobility model.
    */
   void SetMemberPositionAllocator (std::string type,
-                                   std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                                   std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                                   std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                                   std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                                   std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                                   std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                                   std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                                   std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                                   std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                                   std::string n1 = "",
+                                   const AttributeValue& v1 = EmptyAttributeValue (),
+                                   std::string n2 = "",
+                                   const AttributeValue& v2 = EmptyAttributeValue (),
+                                   std::string n3 = "",
+                                   const AttributeValue& v3 = EmptyAttributeValue (),
+                                   std::string n4 = "",
+                                   const AttributeValue& v4 = EmptyAttributeValue (),
+                                   std::string n5 = "",
+                                   const AttributeValue& v5 = EmptyAttributeValue (),
+                                   std::string n6 = "",
+                                   const AttributeValue& v6 = EmptyAttributeValue (),
+                                   std::string n7 = "",
+                                   const AttributeValue& v7 = EmptyAttributeValue (),
+                                   std::string n8 = "",
+                                   const AttributeValue& v8 = EmptyAttributeValue (),
+                                   std::string n9 = "",
+                                   const AttributeValue& v9 = EmptyAttributeValue ());
 
   /**
    * Set the reference mobility model which will be installed as the parent
@@ -175,15 +195,24 @@ public:
    * \param v9 the value of the attribute to set in the mobility model.
    */
   void SetReferenceMobilityModel (std::string type,
-                                  std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                                  std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                                  std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                                  std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                                  std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                                  std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                                  std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                                  std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                                  std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                                  std::string n1 = "",
+                                  const AttributeValue& v1 = EmptyAttributeValue (),
+                                  std::string n2 = "",
+                                  const AttributeValue& v2 = EmptyAttributeValue (),
+                                  std::string n3 = "",
+                                  const AttributeValue& v3 = EmptyAttributeValue (),
+                                  std::string n4 = "",
+                                  const AttributeValue& v4 = EmptyAttributeValue (),
+                                  std::string n5 = "",
+                                  const AttributeValue& v5 = EmptyAttributeValue (),
+                                  std::string n6 = "",
+                                  const AttributeValue& v6 = EmptyAttributeValue (),
+                                  std::string n7 = "",
+                                  const AttributeValue& v7 = EmptyAttributeValue (),
+                                  std::string n8 = "",
+                                  const AttributeValue& v8 = EmptyAttributeValue (),
+                                  std::string n9 = "",
+                                  const AttributeValue& v9 = EmptyAttributeValue ());
 
   /**
    * Configure the mobility model which will be installed as the
@@ -213,15 +242,24 @@ public:
    * mobility model for each node.
    */
   void SetMemberMobilityModel (std::string type,
-                               std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                               std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                               std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                               std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                               std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                               std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                               std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                               std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                               std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                               std::string n1 = "",
+                               const AttributeValue& v1 = EmptyAttributeValue (),
+                               std::string n2 = "",
+                               const AttributeValue& v2 = EmptyAttributeValue (),
+                               std::string n3 = "",
+                               const AttributeValue& v3 = EmptyAttributeValue (),
+                               std::string n4 = "",
+                               const AttributeValue& v4 = EmptyAttributeValue (),
+                               std::string n5 = "",
+                               const AttributeValue& v5 = EmptyAttributeValue (),
+                               std::string n6 = "",
+                               const AttributeValue& v6 = EmptyAttributeValue (),
+                               std::string n7 = "",
+                               const AttributeValue& v7 = EmptyAttributeValue (),
+                               std::string n8 = "",
+                               const AttributeValue& v8 = EmptyAttributeValue (),
+                               std::string n9 = "",
+                               const AttributeValue& v9 = EmptyAttributeValue ());
 
   /**
    * \brief Install and configure a hierarchical mobility model to the
@@ -276,14 +314,17 @@ public:
   int64_t AssignStreams (NodeContainer c, int64_t stream);
 
 private:
-
-  bool m_referencePositionSet {false}; //!< flag for avoiding multiple SetPosition calls on the reference model
-  Ptr<MobilityModel> m_referenceMobility; //!< Reference mobility model
-  Ptr<PositionAllocator> m_referencePosition; //!< Position allocator for use as reference position allocator
-  ObjectFactory  m_memberMobilityFactory; //!< Object factory to create member mobility models
-  Ptr<PositionAllocator> m_memberPosition; //!< Position allocator for use as member position allocator
+  bool m_referencePositionSet{
+    false
+  };  //!< flag for avoiding multiple SetPosition calls on the reference model
+  Ptr<MobilityModel> m_referenceMobility;  //!< Reference mobility model
+  Ptr<PositionAllocator>
+      m_referencePosition;  //!< Position allocator for use as reference position allocator
+  ObjectFactory m_memberMobilityFactory;  //!< Object factory to create member mobility models
+  Ptr<PositionAllocator>
+      m_memberPosition;  //!< Position allocator for use as member position allocator
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* GROUP_MOBILITY_HELPER_H */

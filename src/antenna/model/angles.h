@@ -21,12 +21,12 @@
 #ifndef ANGLES_H
 #define ANGLES_H
 
-
 #include <ns3/vector.h>
+
 #include <vector>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \brief converts degrees to radians
@@ -42,7 +42,7 @@ double DegreesToRadians (double degrees);
  * \param degrees the angles in degrees
  * \return the angles in radians
  */
-std::vector<double> DegreesToRadians (const std::vector<double> &degrees);
+std::vector<double> DegreesToRadians (const std::vector<double>& degrees);
 
 /**
  * \brief converts radians to degrees
@@ -58,7 +58,7 @@ double RadiansToDegrees (double radians);
  * \param radians the angles in radians
  * \return the angles in degrees
  */
-std::vector<double> RadiansToDegrees (const std::vector<double> &radians);
+std::vector<double> RadiansToDegrees (const std::vector<double>& radians);
 
 /**
  * \brief Wrap angle in [0, 360)
@@ -195,7 +195,7 @@ public:
    */
   friend std::istream& operator>> (std::istream& is, Angles& a);
 
-  static bool m_printDeg; //!< flag for printing in radians or degrees units
+  static bool m_printDeg;  //!< flag for printing in radians or degrees units
 
 private:
   /**
@@ -204,29 +204,27 @@ private:
   Angles ();
 
   /**
-    * Normalize the angle azimuth angle range between in [-M_PI, M_PI)
-    * while checking if the angle is valid, i.e., finite and within
-    * the bounds.
-    *
-    * Note: while an arbitrary value for the azimuth angle is valid
-    * and can be wrapped in [-M_PI, M_PI), an inclination angle outside
-    * the [0, M_PI] range can be ambiguos and is thus not valid.
-    */
+   * Normalize the angle azimuth angle range between in [-M_PI, M_PI)
+   * while checking if the angle is valid, i.e., finite and within
+   * the bounds.
+   *
+   * Note: while an arbitrary value for the azimuth angle is valid
+   * and can be wrapped in [-M_PI, M_PI), an inclination angle outside
+   * the [0, M_PI] range can be ambiguos and is thus not valid.
+   */
   void NormalizeAngles (void);
 
   /**
-    * Check if Angle is valid or not
-    * Warns the user if the Angle is undefined (non-finite azimuth or inclination),
-    * throws an assert if the inclination angle is invalid (not in [0, M_PI])
-    */
+   * Check if Angle is valid or not
+   * Warns the user if the Angle is undefined (non-finite azimuth or inclination),
+   * throws an assert if the inclination angle is invalid (not in [0, M_PI])
+   */
   void CheckIfValid (void) const;
 
-
-  double m_azimuth; //!< the azimuth angle in radians
-  double m_inclination; //!< the inclination angle in radians
+  double m_azimuth;  //!< the azimuth angle in radians
+  double m_inclination;  //!< the inclination angle in radians
 };
 
+}  // namespace ns3
 
-} // namespace ns3
-
-#endif // ANGLES_H
+#endif  // ANGLES_H

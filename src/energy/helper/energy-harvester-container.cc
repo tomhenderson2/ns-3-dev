@@ -21,10 +21,11 @@
 
 #include "energy-harvester-container.h"
 
-#include "ns3/names.h"
 #include "ns3/log.h"
+#include "ns3/names.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EnergyHarvesterContainer");
 
@@ -34,10 +35,9 @@ TypeId
 EnergyHarvesterContainer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EnergyHarvesterContainer")
-    .SetParent<Object> ()
-    .SetGroupName ("Energy")
-    .AddConstructor<EnergyHarvesterContainer> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Energy")
+                          .AddConstructor<EnergyHarvesterContainer> ();
   return tid;
 }
 
@@ -66,8 +66,8 @@ EnergyHarvesterContainer::EnergyHarvesterContainer (std::string harvesterName)
   m_harvesters.push_back (harvester);
 }
 
-EnergyHarvesterContainer::EnergyHarvesterContainer (const EnergyHarvesterContainer &a,
-                                                    const EnergyHarvesterContainer &b)
+EnergyHarvesterContainer::EnergyHarvesterContainer (const EnergyHarvesterContainer& a,
+                                                    const EnergyHarvesterContainer& b)
 {
   NS_LOG_FUNCTION (this << &a << &b);
   *this = a;
@@ -136,7 +136,6 @@ EnergyHarvesterContainer::Clear (void)
   m_harvesters.clear ();
 }
 
-
 /*
  * Private functions start here.
  */
@@ -145,8 +144,9 @@ void
 EnergyHarvesterContainer::DoDispose (void)
 {
   // call Object::Dispose for all EnergyHarvester objects
-  for (std::vector< Ptr<EnergyHarvester> >::iterator i = m_harvesters.begin ();
-       i != m_harvesters.end (); i++)
+  for (std::vector<Ptr<EnergyHarvester>>::iterator i = m_harvesters.begin ();
+       i != m_harvesters.end ();
+       i++)
     {
       (*i)->Dispose ();
     }
@@ -157,11 +157,12 @@ void
 EnergyHarvesterContainer::DoInitialize (void)
 {
   // call Object::Initialize for all EnergyHarvester objects
-  for (std::vector< Ptr<EnergyHarvester> >::iterator i = m_harvesters.begin ();
-       i != m_harvesters.end (); i++)
+  for (std::vector<Ptr<EnergyHarvester>>::iterator i = m_harvesters.begin ();
+       i != m_harvesters.end ();
+       i++)
     {
       (*i)->Initialize ();
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

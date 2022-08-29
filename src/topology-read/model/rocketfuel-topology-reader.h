@@ -29,8 +29,8 @@
  * ns3::RocketfuelTopologyReader declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 
 // ------------------------------------------------------------
 // --------------------------------------------
@@ -58,8 +58,8 @@ public:
   virtual ~RocketfuelTopologyReader ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  RocketfuelTopologyReader (const RocketfuelTopologyReader &) = delete;
-  RocketfuelTopologyReader & operator = (const RocketfuelTopologyReader &) = delete;
+  RocketfuelTopologyReader (const RocketfuelTopologyReader&) = delete;
+  RocketfuelTopologyReader& operator= (const RocketfuelTopologyReader&) = delete;
 
   /**
    * \brief Main topology reading function.
@@ -106,7 +106,6 @@ private:
     RF_UNKNOWN
   };
 
-
   /**
    * \brief Classifies the file type according to its content.
    *
@@ -115,17 +114,14 @@ private:
    */
   enum RF_FileType GetFileType (const std::string& buf);
 
-  int m_linksNumber; //!< Number of links.
-  int m_nodesNumber; //!< Number of nodes.
-  std::map<std::string, Ptr<Node> > m_nodeMap; //!< Map of the nodes (name, node).
+  int m_linksNumber;  //!< Number of links.
+  int m_nodesNumber;  //!< Number of nodes.
+  std::map<std::string, Ptr<Node>> m_nodeMap;  //!< Map of the nodes (name, node).
 
   // end class RocketfuelTopologyReader
 };
 
 // end namespace ns3
-}
-
+}  // namespace ns3
 
 #endif /* ROCKETFUEL_TOPOLOGY_READER_H */
-
-

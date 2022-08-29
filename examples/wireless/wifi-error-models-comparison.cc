@@ -24,20 +24,22 @@
 // It outputs plots of the Frame Error Rate versus the Signal-to-noise ratio for
 // Nist, Yans and Table-based error rate models and for MCS 0, 4 and 7 value.
 
-#include <fstream>
-#include <cmath>
-#include "ns3/gnuplot.h"
 #include "ns3/command-line.h"
-#include "ns3/yans-error-rate-model.h"
+#include "ns3/gnuplot.h"
 #include "ns3/nist-error-rate-model.h"
 #include "ns3/table-based-error-rate-model.h"
 #include "ns3/wifi-tx-vector.h"
+#include "ns3/yans-error-rate-model.h"
+
+#include <cmath>
+#include <fstream>
 
 using namespace ns3;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-  uint32_t size = 1500 * 8; //bits
+  uint32_t size = 1500 * 8;  // bits
   bool tableErrorModelEnabled = true;
   bool yansErrorModelEnabled = true;
   bool nistErrorModelEnabled = true;
@@ -52,19 +54,23 @@ int main (int argc, char *argv[])
   cmd.AddValue ("beginMcs", "The first MCS to test", beginMcs);
   cmd.AddValue ("endMcs", "The last MCS to test", endMcs);
   cmd.AddValue ("stepMcs", "The step between two MCSs to test", stepMcs);
-  cmd.AddValue ("includeTableErrorModel", "Flag to include/exclude Table-based error model", tableErrorModelEnabled);
-  cmd.AddValue ("includeYansErrorModel", "Flag to include/exclude Yans error model", yansErrorModelEnabled);
-  cmd.AddValue ("includeNistErrorModel", "Flag to include/exclude Nist error model", nistErrorModelEnabled);
+  cmd.AddValue ("includeTableErrorModel",
+                "Flag to include/exclude Table-based error model",
+                tableErrorModelEnabled);
+  cmd.AddValue (
+      "includeYansErrorModel", "Flag to include/exclude Yans error model", yansErrorModelEnabled);
+  cmd.AddValue (
+      "includeNistErrorModel", "Flag to include/exclude Nist error model", nistErrorModelEnabled);
   cmd.Parse (argc, argv);
 
   std::ofstream errormodelfile ("wifi-error-rate-models.plt");
   Gnuplot plot = Gnuplot ("wifi-error-rate-models.eps");
 
-  Ptr <YansErrorRateModel> yans = CreateObject<YansErrorRateModel> ();
-  Ptr <NistErrorRateModel> nist = CreateObject<NistErrorRateModel> ();
-  Ptr <TableBasedErrorRateModel> table = CreateObject<TableBasedErrorRateModel> ();
+  Ptr<YansErrorRateModel> yans = CreateObject<YansErrorRateModel> ();
+  Ptr<NistErrorRateModel> nist = CreateObject<NistErrorRateModel> ();
+  Ptr<TableBasedErrorRateModel> table = CreateObject<TableBasedErrorRateModel> ();
   WifiTxVector txVector;
-  std::vector <std::string> modes;
+  std::vector<std::string> modes;
 
   std::stringstream mode;
   mode << format << "Mcs" << +beginMcs;
@@ -89,24 +95,27 @@ int main (int argc, char *argv[])
 
       for (double snr = -5.0; snr <= (endMcs * 5); snr += 0.1)
         {
-          double ps = yans->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), size);
+          double ps = yans->GetChunkSuccessRate (
+              WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), size);
           if (ps < 0 || ps > 1)
             {
-              //error
+              // error
               exit (1);
             }
           yansdataset.Add (snr, 1 - ps);
-          ps = nist->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), size);
+          ps = nist->GetChunkSuccessRate (
+              WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), size);
           if (ps < 0 || ps > 1)
             {
-              //error
+              // error
               exit (1);
             }
           nistdataset.Add (snr, 1 - ps);
-          ps = table->GetChunkSuccessRate (WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), size);
+          ps = table->GetChunkSuccessRate (
+              WifiMode (modes[i]), txVector, std::pow (10.0, snr / 10.0), size);
           if (ps < 0 || ps > 1)
             {
-              //error
+              // error
               exit (1);
             }
           tabledataset.Add (snr, 1 - ps);
@@ -148,15 +157,18 @@ set yrange [0.0001:1]\n";
     {
       if (tableErrorModelEnabled)
         {
-          plotExtra << "set style line " << +lineNumber++ << " linewidth 5 linecolor rgb \"red\" \n";
+          plotExtra << "set style line " << +lineNumber++
+                    << " linewidth 5 linecolor rgb \"red\" \n";
         }
       if (yansErrorModelEnabled)
         {
-          plotExtra << "set style line " << +lineNumber++ << " linewidth 5 linecolor rgb \"green\" \n";
+          plotExtra << "set style line " << +lineNumber++
+                    << " linewidth 5 linecolor rgb \"green\" \n";
         }
       if (nistErrorModelEnabled)
         {
-          plotExtra << "set style line " << +lineNumber++ << " linewidth 5 linecolor rgb \"blue\" \n";
+          plotExtra << "set style line " << +lineNumber++
+                    << " linewidth 5 linecolor rgb \"blue\" \n";
         }
     }
 

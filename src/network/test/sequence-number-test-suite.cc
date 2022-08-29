@@ -18,16 +18,16 @@
 // Author: Gustavo J. A. M. Carneiro  <gjc@inescporto.pt> <gjcarneiro@gmail.com>
 //
 
+#include "ns3/object.h"
 #include "ns3/sequence-number.h"
 #include "ns3/test.h"
-#include "ns3/object.h"
-#include "ns3/traced-value.h"
 #include "ns3/trace-source-accessor.h"
+#include "ns3/traced-value.h"
 
 using namespace ns3;
 
-namespace {
-
+namespace
+{
 
 /**
  * \ingroup network-test
@@ -43,7 +43,6 @@ class SequenceNumberTestObj : public Object
   TracedValue<SequenceNumber32> m_testTracedSequenceNumber;
 
 public:
-
   SequenceNumberTestObj ()
   {
     m_testTracedSequenceNumber = SequenceNumber32 (0);
@@ -53,32 +52,36 @@ public:
    * \brief Get the type ID.
    * \return The object TypeId.
    */
-  static TypeId GetTypeId (void)
+  static TypeId
+  GetTypeId (void)
   {
-    static TypeId tid = TypeId ("ns3::SequenceNumberTestObj")
-      .SetParent<Object> ()
-      .AddTraceSource ("TestTracedSequenceNumber",
-                       "A traceable sequence number",
-                       MakeTraceSourceAccessor (&SequenceNumberTestObj::m_testTracedSequenceNumber),
-                       "ns3::SequenceNumber32TracedValueCallback")
-      .AddConstructor<SequenceNumberTestObj> ()
-    ;
+    static TypeId tid
+        = TypeId ("ns3::SequenceNumberTestObj")
+              .SetParent<Object> ()
+              .AddTraceSource (
+                  "TestTracedSequenceNumber",
+                  "A traceable sequence number",
+                  MakeTraceSourceAccessor (&SequenceNumberTestObj::m_testTracedSequenceNumber),
+                  "ns3::SequenceNumber32TracedValueCallback")
+              .AddConstructor<SequenceNumberTestObj> ();
     return tid;
   }
 
-  TypeId GetInstanceTypeId (void) const
+  TypeId
+  GetInstanceTypeId (void) const
   {
     return GetTypeId ();
   }
 
   /// Increment the sequence number.
-  void IncSequenceNumber ()
+  void
+  IncSequenceNumber ()
   {
     m_testTracedSequenceNumber += 1;
   }
 };
 
-}
+}  // namespace
 
 /**
  * \ingroup network-test
@@ -99,21 +102,21 @@ class SequenceNumberTestCase : public TestCase
   void SequenceNumberTracer (SequenceNumber32 oldval, SequenceNumber32 newval);
 
 public:
-
   SequenceNumberTestCase ();
   virtual ~SequenceNumberTestCase ();
   virtual void DoRun (void);
 };
 
 SequenceNumberTestCase::SequenceNumberTestCase ()
-  : TestCase ("Sequence number test case")
+    : TestCase ("Sequence number test case")
 {
   m_oldval = 0;
   m_newval = 0;
 }
 
 SequenceNumberTestCase::~SequenceNumberTestCase ()
-{}
+{
+}
 
 void
 SequenceNumberTestCase::SequenceNumberTracer (SequenceNumber32 oldval, SequenceNumber32 newval)
@@ -122,10 +125,11 @@ SequenceNumberTestCase::SequenceNumberTracer (SequenceNumber32 oldval, SequenceN
   m_newval = newval;
 }
 
-void SequenceNumberTestCase::DoRun (void)
+void
+SequenceNumberTestCase::DoRun (void)
 {
-#define SEQ_TEST_ASSERT_EQUAL(a,b) NS_TEST_ASSERT_MSG_EQ (a,b, "foo")
-#define SEQ_TEST_ASSERT(a) NS_TEST_ASSERT_MSG_EQ (bool(a), true, "foo")
+#define SEQ_TEST_ASSERT_EQUAL(a, b) NS_TEST_ASSERT_MSG_EQ (a, b, "foo")
+#define SEQ_TEST_ASSERT(a) NS_TEST_ASSERT_MSG_EQ (bool (a), true, "foo")
 
   {
     SequenceNumber32 num1 (3), num2 (5);
@@ -148,7 +152,6 @@ void SequenceNumberTestCase::DoRun (void)
 
     num1--;
     SEQ_TEST_ASSERT_EQUAL (num1, SequenceNumber32 (8));
-
   }
 
   {
@@ -180,10 +183,13 @@ void SequenceNumberTestCase::DoRun (void)
   }
 
   {
-    SEQ_TEST_ASSERT_EQUAL ((SequenceNumber16 (1000) + SequenceNumber16 (6000)) - SequenceNumber16 (1000), 6000);
-    SEQ_TEST_ASSERT_EQUAL ((SequenceNumber16 (60000) + SequenceNumber16 (6000)) - SequenceNumber16 (60000), 6000);
+    SEQ_TEST_ASSERT_EQUAL (
+        (SequenceNumber16 (1000) + SequenceNumber16 (6000)) - SequenceNumber16 (1000), 6000);
+    SEQ_TEST_ASSERT_EQUAL (
+        (SequenceNumber16 (60000) + SequenceNumber16 (6000)) - SequenceNumber16 (60000), 6000);
     SEQ_TEST_ASSERT_EQUAL (SequenceNumber16 (1000) - SequenceNumber16 (6000), -5000);
-    SEQ_TEST_ASSERT_EQUAL ((SequenceNumber16 (60000) + SequenceNumber16 (1000)) - SequenceNumber16 (65000), -4000);
+    SEQ_TEST_ASSERT_EQUAL (
+        (SequenceNumber16 (60000) + SequenceNumber16 (1000)) - SequenceNumber16 (65000), -4000);
   }
 
   {
@@ -198,13 +204,14 @@ void SequenceNumberTestCase::DoRun (void)
 
   {
     Ptr<SequenceNumberTestObj> obj = CreateObject<SequenceNumberTestObj> ();
-    obj->TraceConnectWithoutContext ("TestTracedSequenceNumber", MakeCallback (&SequenceNumberTestCase::SequenceNumberTracer, this));
+    obj->TraceConnectWithoutContext (
+        "TestTracedSequenceNumber",
+        MakeCallback (&SequenceNumberTestCase::SequenceNumberTracer, this));
     obj->IncSequenceNumber ();
     SEQ_TEST_ASSERT_EQUAL (m_oldval, SequenceNumber32 (0));
     SEQ_TEST_ASSERT_EQUAL (m_newval, SequenceNumber32 (1));
     obj->Dispose ();
   }
-
 }
 
 /**
@@ -217,10 +224,10 @@ class SequenceNumberTestSuite : public TestSuite
 {
 public:
   SequenceNumberTestSuite ()
-    : TestSuite ("sequence-number", UNIT)
+      : TestSuite ("sequence-number", UNIT)
   {
     AddTestCase (new SequenceNumberTestCase (), TestCase::QUICK);
   }
 };
 
-static SequenceNumberTestSuite g_seqNumTests; //!< Static variable for test initialization
+static SequenceNumberTestSuite g_seqNumTests;  //!< Static variable for test initialization

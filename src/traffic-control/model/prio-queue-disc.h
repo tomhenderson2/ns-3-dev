@@ -22,9 +22,11 @@
 #define PRIO_QUEUE_DISC_H
 
 #include "ns3/queue-disc.h"
+
 #include <array>
 
-namespace ns3 {
+namespace ns3
+{
 
 /// Priority map
 typedef std::array<uint16_t, 16> Priomap;
@@ -85,7 +87,7 @@ private:
   virtual bool CheckConfig (void);
   virtual void InitializeParams (void);
 
-  Priomap m_prio2band;    //!< Priority to band mapping
+  Priomap m_prio2band;  //!< Priority to band mapping
 };
 
 /**
@@ -96,7 +98,7 @@ private:
  *
  * \return std::ostream
  */
-std::ostream &operator << (std::ostream &os, const Priomap &priomap);
+std::ostream& operator<< (std::ostream& os, const Priomap& priomap);
 
 /**
  * Serialize from the given istream to this priomap.
@@ -106,11 +108,10 @@ std::ostream &operator << (std::ostream &os, const Priomap &priomap);
  *
  * \return std::istream
  */
-std::istream &operator >> (std::istream &is, Priomap &priomap);
-
+std::istream& operator>> (std::istream& is, Priomap& priomap);
 
 ATTRIBUTE_HELPER_HEADER (Priomap);
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PRIO_QUEUE_DISC_H */

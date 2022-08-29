@@ -21,14 +21,17 @@
 #ifndef CTRL_HEADERS_H
 #define CTRL_HEADERS_H
 
-#include <list>
-#include <vector>
-#include "ns3/header.h"
 #include "block-ack-type.h"
+
 #include "ns3/he-ru.h"
+#include "ns3/header.h"
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
+#include <list>
+#include <vector>
+
+namespace ns3
+{
 
 class WifiTxVector;
 enum AcIndex : uint8_t;
@@ -57,7 +60,7 @@ public:
   static TypeId GetTypeId (void);
 
   TypeId GetInstanceTypeId (void) const override;
-  void Print (std::ostream &os) const override;
+  void Print (std::ostream& os) const override;
   uint32_t GetSerializedSize (void) const override;
   void Serialize (Buffer::Iterator start) const override;
   uint32_t Deserialize (Buffer::Iterator start) override;
@@ -178,12 +181,11 @@ private:
    * For now only non HT immediate BlockAck is implemented so this field
    * is here only for a future implementation of HT delayed variant.
    */
-  bool m_barAckPolicy;       ///< bar ack policy
-  BlockAckReqType m_barType; ///< BAR type
-  uint16_t m_tidInfo;        ///< TID info
-  uint16_t m_startingSeq;    ///< starting seq
+  bool m_barAckPolicy;  ///< bar ack policy
+  BlockAckReqType m_barType;  ///< BAR type
+  uint16_t m_tidInfo;  ///< TID info
+  uint16_t m_startingSeq;  ///< starting seq
 };
-
 
 /**
  * \ingroup wifi
@@ -208,7 +210,7 @@ public:
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -524,9 +526,9 @@ private:
    * For now only non HT immediate block ack is implemented so this field
    * is here only for a future implementation of HT delayed variant.
    */
-  bool m_baAckPolicy;             ///< BA Ack Policy
-  BlockAckType m_baType;          ///< BA type
-  uint16_t m_tidInfo;             ///< TID info (reserved if Multi-STA Block Ack)
+  bool m_baAckPolicy;  ///< BA Ack Policy
+  BlockAckType m_baType;  ///< BA type
+  uint16_t m_tidInfo;  ///< TID info (reserved if Multi-STA Block Ack)
 
   /**
    * The following structure can hold the BA Information field for the Basic and
@@ -538,18 +540,17 @@ private:
    */
   struct BaInfoInstance
   {
-    uint16_t m_aidTidInfo;            //!< Reserved for Basic and Compressed
-                                      //!< Per TID Info subfield for Multi-TID
-                                      //!< AID TID Info subfield for Multi-STA
-    uint16_t m_startingSeq;           //!< Block Ack Starting Sequence Control subfield
-    std::vector<uint8_t> m_bitmap;    //!< block ack bitmap
-    Mac48Address m_ra;                //!< RA subfield (address of an unassociated station)
-                                      //!< for Multi-STA; reserved for other variants
+    uint16_t m_aidTidInfo;  //!< Reserved for Basic and Compressed
+                            //!< Per TID Info subfield for Multi-TID
+                            //!< AID TID Info subfield for Multi-STA
+    uint16_t m_startingSeq;  //!< Block Ack Starting Sequence Control subfield
+    std::vector<uint8_t> m_bitmap;  //!< block ack bitmap
+    Mac48Address m_ra;  //!< RA subfield (address of an unassociated station)
+                        //!< for Multi-STA; reserved for other variants
   };
 
-  std::vector<BaInfoInstance> m_baInfo;    //!< BA Information field
+  std::vector<BaInfoInstance> m_baInfo;  //!< BA Information field
 };
-
 
 /**
  * \ingroup wifi
@@ -557,16 +558,15 @@ private:
  */
 enum TriggerFrameType : uint8_t
 {
-  BASIC_TRIGGER = 0,       // Basic
-  BFRP_TRIGGER = 1,        // Beamforming Report Poll
-  MU_BAR_TRIGGER = 2,      // Multi-User Block Ack Request
-  MU_RTS_TRIGGER = 3,      // Multi-User Request To Send
-  BSRP_TRIGGER = 4,        // Buffer Status Report Poll
+  BASIC_TRIGGER = 0,  // Basic
+  BFRP_TRIGGER = 1,  // Beamforming Report Poll
+  MU_BAR_TRIGGER = 2,  // Multi-User Block Ack Request
+  MU_RTS_TRIGGER = 3,  // Multi-User Request To Send
+  BSRP_TRIGGER = 4,  // Buffer Status Report Poll
   GCR_MU_BAR_TRIGGER = 5,  // Groupcast with Retries MU-BAR
-  BQRP_TRIGGER = 6,        // Bandwidth Query Report Poll
-  NFRP_TRIGGER = 7         // NDP Feedback Report Poll
+  BQRP_TRIGGER = 6,  // Bandwidth Query Report Poll
+  NFRP_TRIGGER = 7  // NDP Feedback Report Poll
 };
-
 
 /**
  * \ingroup wifi
@@ -604,7 +604,7 @@ public:
    *
    * \param os output stream
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   /**
    * Get the expected size of this User Info field
    *
@@ -832,30 +832,34 @@ public:
   const CtrlBAckRequestHeader& GetMuBarTriggerDepUserInfo (void) const;
 
 private:
-  uint16_t m_aid12;   //!< Association ID of the addressed station
-  uint8_t m_ruAllocation;   //!< RU Allocation
-  bool m_ulFecCodingType;   //!< UL FEC Coding Type
-  uint8_t m_ulMcs;   //!< MCS to be used by the addressed station
-  bool m_ulDcm;   //!< whether or not to use Dual Carrier Modulation
+  uint16_t m_aid12;  //!< Association ID of the addressed station
+  uint8_t m_ruAllocation;  //!< RU Allocation
+  bool m_ulFecCodingType;  //!< UL FEC Coding Type
+  uint8_t m_ulMcs;  //!< MCS to be used by the addressed station
+  bool m_ulDcm;  //!< whether or not to use Dual Carrier Modulation
+
   union
   {
     struct
     {
-      uint8_t startingSs;   //!< Starting spatial stream
-      uint8_t nSs;   //!< Number of spatial streams
-    } ssAllocation;   //!< Used when AID12 is neither 0 nor 2045
+      uint8_t startingSs;  //!< Starting spatial stream
+      uint8_t nSs;  //!< Number of spatial streams
+    } ssAllocation;  //!< Used when AID12 is neither 0 nor 2045
+
     struct
     {
-      uint8_t nRaRu;   //!< Number of Random Access RUs
-      bool moreRaRu;   //!< More RA-RU in subsequent Trigger frames
-    } raRuInformation;   //!< Used when AID12 is 0 or 2045
-  } m_bits26To31;   //!< Fields occupying bits 26-31 in the User Info field
-  uint8_t m_ulTargetRssi;   //!< Expected receive signal power
-  uint8_t m_triggerType; //!< Trigger frame type
-  uint8_t m_basicTriggerDependentUserInfo;   //!< Basic Trigger variant of Trigger Dependent User Info subfield
-  CtrlBAckRequestHeader m_muBarTriggerDependentUserInfo;   //!< MU-BAR variant of Trigger Dependent User Info subfield
-};
+      uint8_t nRaRu;  //!< Number of Random Access RUs
+      bool moreRaRu;  //!< More RA-RU in subsequent Trigger frames
+    } raRuInformation;  //!< Used when AID12 is 0 or 2045
+  } m_bits26To31;  //!< Fields occupying bits 26-31 in the User Info field
 
+  uint8_t m_ulTargetRssi;  //!< Expected receive signal power
+  uint8_t m_triggerType;  //!< Trigger frame type
+  uint8_t m_basicTriggerDependentUserInfo;  //!< Basic Trigger variant of Trigger Dependent User
+                                            //!< Info subfield
+  CtrlBAckRequestHeader
+      m_muBarTriggerDependentUserInfo;  //!< MU-BAR variant of Trigger Dependent User Info subfield
+};
 
 /**
  * \ingroup wifi
@@ -917,7 +921,7 @@ public:
    */
   static TypeId GetTypeId (void);
   TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -939,14 +943,14 @@ public:
    *
    * \returns a string corresponding to the Trigger Frame type.
    */
-  const char * GetTypeString (void) const;
+  const char* GetTypeString (void) const;
   /**
    * Return a string corresponding to the given Trigger Frame type.
    *
    * \param type the Trigger Frame type
    * \returns a string corresponding to the Trigger Frame type.
    */
-  static const char * GetTypeString (TriggerFrameType type);
+  static const char* GetTypeString (TriggerFrameType type);
   /**
    * Check if this is a Basic Trigger frame.
    *
@@ -1242,20 +1246,20 @@ private:
   /**
    * Common Info field
    */
-  uint8_t m_triggerType;       //!< Trigger type
-  uint16_t m_ulLength;         //!< Value for the L-SIG Length field
-  bool m_moreTF;               //!< True if a subsequent Trigger frame follows
-  bool m_csRequired;           //!< Carrier Sense required
-  uint8_t m_ulBandwidth;       //!< UL BW subfield
-  uint8_t m_giAndLtfType;      //!< GI And LTF Type subfield
-  uint8_t m_apTxPower;         //!< Tx Power used by AP to transmit the Trigger Frame
-  uint16_t m_ulSpatialReuse;   //!< Value for the Spatial Reuse field in HE-SIG-A
+  uint8_t m_triggerType;  //!< Trigger type
+  uint16_t m_ulLength;  //!< Value for the L-SIG Length field
+  bool m_moreTF;  //!< True if a subsequent Trigger frame follows
+  bool m_csRequired;  //!< Carrier Sense required
+  uint8_t m_ulBandwidth;  //!< UL BW subfield
+  uint8_t m_giAndLtfType;  //!< GI And LTF Type subfield
+  uint8_t m_apTxPower;  //!< Tx Power used by AP to transmit the Trigger Frame
+  uint16_t m_ulSpatialReuse;  //!< Value for the Spatial Reuse field in HE-SIG-A
   /**
    * List of User Info fields
    */
-  std::list<CtrlTriggerUserInfoField> m_userInfoFields;   //!< list of User Info fields
+  std::list<CtrlTriggerUserInfoField> m_userInfoFields;  //!< list of User Info fields
 };
 
-} //namespace ns3
+}  // namespace ns3
 
 #endif /* CTRL_HEADERS_H */

@@ -23,17 +23,20 @@
 #ifndef BANDWIDTH_MANAGER_H
 #define BANDWIDTH_MANAGER_H
 
-#include <stdint.h>
-#include "wimax-net-device.h"
-#include "ul-job.h"
 #include "bs-uplink-scheduler.h"
 #include "cid.h"
+#include "ul-job.h"
+#include "wimax-net-device.h"
+
+#include <stdint.h>
 
 /*
- The same bandwidth manager class serves both for BS and SS though some functions are exclusive to only one of them.
+ The same bandwidth manager class serves both for BS and SS though some functions are exclusive to
+ only one of them.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class SSRecord;
 class ServiceFlow;
@@ -68,8 +71,8 @@ public:
   ~BandwidthManager (void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BandwidthManager (const BandwidthManager &) = delete;
-  BandwidthManager &operator= (const BandwidthManager &) = delete;
+  BandwidthManager (const BandwidthManager&) = delete;
+  BandwidthManager& operator= (const BandwidthManager&) = delete;
 
   void DoDispose (void);
 
@@ -79,13 +82,13 @@ public:
    * \param serviceFlow the service flow
    * \returns the allocation size
    */
-  uint32_t CalculateAllocationSize (const SSRecord *ssRecord, const ServiceFlow *serviceFlow);
+  uint32_t CalculateAllocationSize (const SSRecord* ssRecord, const ServiceFlow* serviceFlow);
   /**
    * Select flow for request function
    * \param bytesToRequest bytes to request
    * \returns a service flow
    */
-  ServiceFlow* SelectFlowForRequest (uint32_t &bytesToRequest);
+  ServiceFlow* SelectFlowForRequest (uint32_t& bytesToRequest);
   /**
    * Send bandwidth request
    * \param uiuc the UIUC
@@ -96,7 +99,7 @@ public:
    * Process bandwidth request
    * \param bwRequestHdr the bandwidth request
    */
-  void ProcessBandwidthRequest (const BandwidthRequestHeader &bwRequestHdr);
+  void ProcessBandwidthRequest (const BandwidthRequestHeader& bwRequestHdr);
   /// Set subframe ratio
   void SetSubframeRatio (void);
   /**
@@ -106,10 +109,10 @@ public:
   uint32_t GetSymbolsPerFrameAllocated (void);
 
 private:
-  Ptr<WimaxNetDevice> m_device; ///< the device
-  uint16_t m_nrBwReqsSent; ///< bandwidth requests sent
+  Ptr<WimaxNetDevice> m_device;  ///< the device
+  uint16_t m_nrBwReqsSent;  ///< bandwidth requests sent
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* BANDWIDTH_MANAGER_H */

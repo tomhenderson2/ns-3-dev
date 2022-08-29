@@ -21,35 +21,38 @@
  */
 
 #include "bs-link-manager.h"
-#include <stdint.h>
+
+#include "bs-uplink-scheduler.h"
+#include "burst-profile-manager.h"
+#include "connection-manager.h"
+#include "ss-manager.h"
+#include "ss-record.h"
+
+#include "ns3/log.h"
 #include "ns3/node.h"
 #include "ns3/packet.h"
 #include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "burst-profile-manager.h"
-#include "ss-record.h"
-#include "ss-manager.h"
-#include "bs-uplink-scheduler.h"
-#include "connection-manager.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BSLinkManager");
 
 NS_OBJECT_ENSURE_REGISTERED (BSLinkManager);
 
-TypeId BSLinkManager::GetTypeId (void)
+TypeId
+BSLinkManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::BSLinkManager")
-    .SetParent<Object> ()
-    .SetGroupName ("Wimax");
+  static TypeId tid = TypeId ("ns3::BSLinkManager").SetParent<Object> ().SetGroupName ("Wimax");
   return tid;
 }
 
 BSLinkManager::BSLinkManager (Ptr<BaseStationNetDevice> bs)
-  : m_bs (bs),
-    m_signalQuality (10),
-    m_signalQualityThreshold (10)                                  // arbitrary value
+    : m_bs (bs),
+      m_signalQuality (10),
+      m_signalQualityThreshold (10)  // arbitrary value
 {
   tries = 0;
 }
@@ -81,29 +84,34 @@ BSLinkManager::ProcessRangingRequest (Cid cid, RngReq rngreq)
     {
       if (m_bs->GetUplinkScheduler ()->GetIsIrIntrvlAllocated ())
         {
-          irIntervalBoundary = m_bs->GetUlSubframeStartTime ()
-            + Seconds ((m_bs->GetUplinkScheduler ()->GetNrIrOppsAllocated () + 1) * m_bs->GetRangReqOppSize ()
-                       * m_bs->GetSymbolDuration ().GetSeconds ());
+          irIntervalBoundary
+              = m_bs->GetUlSubframeStartTime ()
+                + Seconds ((m_bs->GetUplinkScheduler ()->GetNrIrOppsAllocated () + 1)
+                           * m_bs->GetRangReqOppSize () * m_bs->GetSymbolDuration ().GetSeconds ());
         }
       else
         {
-          irIntervalBoundary = m_bs->GetUlSubframeStartTime () + Seconds (m_bs->GetRangReqOppSize ()
-                                                                          * m_bs->GetSymbolDuration ().GetSeconds ());
+          irIntervalBoundary
+              = m_bs->GetUlSubframeStartTime ()
+                + Seconds (m_bs->GetRangReqOppSize () * m_bs->GetSymbolDuration ().GetSeconds ());
         }
     }
   else
     {
-      NS_ASSERT_MSG (m_bs->GetUplinkScheduler ()->GetIsIrIntrvlAllocated (),
-                     "Base station: Error while processing ranging request: IR interval not allocated");
+      NS_ASSERT_MSG (
+          m_bs->GetUplinkScheduler ()->GetIsIrIntrvlAllocated (),
+          "Base station: Error while processing ranging request: IR interval not allocated");
 
-      irIntervalBoundary = m_bs->GetUlSubframeStartTime ()
-        + Seconds (m_bs->GetUplinkScheduler ()->GetNrIrOppsAllocated () * m_bs->GetRangReqOppSize ()
-                   * m_bs->GetSymbolDuration ().GetSeconds ());
+      irIntervalBoundary
+          = m_bs->GetUlSubframeStartTime ()
+            + Seconds (m_bs->GetUplinkScheduler ()->GetNrIrOppsAllocated ()
+                       * m_bs->GetRangReqOppSize () * m_bs->GetSymbolDuration ().GetSeconds ());
     }
 
   tries++;
 
-  if (Simulator::Now () >= m_bs->GetUlSubframeStartTime () && Simulator::Now () < irIntervalBoundary)
+  if (Simulator::Now () >= m_bs->GetUlSubframeStartTime ()
+      && Simulator::Now () < irIntervalBoundary)
     {
       PerformRanging (cid, rngreq);
     }
@@ -134,7 +142,7 @@ BSLinkManager::PerformRanging (Cid cid, RngReq rngreq)
       rngrsp.SetInitRangOppNumber (m_bs->GetRangingOppNumber ());
 
       SetParametersToAdjust (&rngrsp);
-      rngrsp.SetRangStatus (WimaxNetDevice::RANGING_STATUS_CONTINUE); // see Figure 64
+      rngrsp.SetRangStatus (WimaxNetDevice::RANGING_STATUS_CONTINUE);  // see Figure 64
       ScheduleRngRspMessage (cid, &rngrsp);
     }
   else
@@ -152,10 +160,9 @@ BSLinkManager::PerformRanging (Cid cid, RngReq rngreq)
 }
 
 void
-BSLinkManager::PerformInitialRanging (Cid cid, RngReq *rngreq, RngRsp *rngrsp)
+BSLinkManager::PerformInitialRanging (Cid cid, RngReq* rngreq, RngRsp* rngrsp)
 {
-
-  SSRecord *ssRecord = 0;
+  SSRecord* ssRecord = 0;
   bool isOldSS = m_bs->GetSSManager ()->IsInRecord (rngreq->GetMacAddress ());
   if (isOldSS)
     {
@@ -185,7 +192,8 @@ BSLinkManager::PerformInitialRanging (Cid cid, RngReq *rngreq, RngRsp *rngrsp)
       m_bs->GetConnectionManager ()->AllocateManagementConnections (ssRecord, rngrsp);
 
       WimaxPhy::ModulationType modulationType;
-      uint8_t diuc = m_bs->GetBurstProfileManager ()->GetBurstProfileForSS (ssRecord, rngreq, modulationType);
+      uint8_t diuc = m_bs->GetBurstProfileManager ()->GetBurstProfileForSS (
+          ssRecord, rngreq, modulationType);
       ssRecord->SetModulationType (modulationType);
 
       // specify in RNG-RSP only if different than what SS requested
@@ -200,7 +208,7 @@ BSLinkManager::PerformInitialRanging (Cid cid, RngReq *rngreq, RngRsp *rngrsp)
 
   rngrsp->SetMacAddress (rngreq->GetMacAddress ());
 
-  if (isOldSS) // CIDs had already been allocated
+  if (isOldSS)  // CIDs had already been allocated
     {
       cid = ssRecord->GetBasicCid ();
     }
@@ -216,9 +224,9 @@ BSLinkManager::PerformInitialRanging (Cid cid, RngReq *rngreq, RngRsp *rngrsp)
 }
 
 void
-BSLinkManager::PerformInvitedRanging (Cid cid, RngRsp *rngrsp)
+BSLinkManager::PerformInvitedRanging (Cid cid, RngRsp* rngrsp)
 {
-  SSRecord *ssRecord = m_bs->GetSSManager ()->GetSSRecord (cid);
+  SSRecord* ssRecord = m_bs->GetSSManager ()->GetSSRecord (cid);
   ssRecord->IncrementRangingCorrectionRetries ();
   ssRecord->ResetInvitedRangingRetries ();
 
@@ -244,22 +252,22 @@ BSLinkManager::VerifyInvitedRanging (Cid cid, uint8_t uiuc)
 {
   if (uiuc == OfdmUlBurstProfile::UIUC_INITIAL_RANGING)
     {
-      SSRecord *ssRecord = m_bs->GetSSManager ()->GetSSRecord (cid);
+      SSRecord* ssRecord = m_bs->GetSSManager ()->GetSSRecord (cid);
       if (ssRecord->GetInvitedRangRetries () > 0)
         {
           ssRecord->IncrementInvitedRangingRetries ();
 
           if (ssRecord->GetInvitedRangRetries () == m_bs->GetMaxInvitedRangRetries ())
             {
-              RngRsp *rngrsp = new RngRsp ();
+              RngRsp* rngrsp = new RngRsp ();
               AbortRanging (ssRecord->GetBasicCid (), rngrsp, ssRecord, true);
-            } // else keep polling
+            }  // else keep polling
         }
     }
 }
 
 void
-BSLinkManager::SetParametersToAdjust (RngRsp *rngrsp)
+BSLinkManager::SetParametersToAdjust (RngRsp* rngrsp)
 {
   // code to calculate parameter adjustment values goes here
   rngrsp->SetTimingAdjust (40);
@@ -268,7 +276,7 @@ BSLinkManager::SetParametersToAdjust (RngRsp *rngrsp)
 }
 
 void
-BSLinkManager::AbortRanging (Cid cid, RngRsp *rngrsp, SSRecord *ssRecord, bool isOldSS)
+BSLinkManager::AbortRanging (Cid cid, RngRsp* rngrsp, SSRecord* ssRecord, bool isOldSS)
 {
   rngrsp->SetRangStatus (WimaxNetDevice::RANGING_STATUS_ABORT);
   ScheduleRngRspMessage (cid, rngrsp);
@@ -283,21 +291,21 @@ BSLinkManager::AbortRanging (Cid cid, RngRsp *rngrsp, SSRecord *ssRecord, bool i
 }
 
 void
-BSLinkManager::AcceptRanging (Cid cid, RngRsp *rngrsp, SSRecord *ssRecord)
+BSLinkManager::AcceptRanging (Cid cid, RngRsp* rngrsp, SSRecord* ssRecord)
 {
   rngrsp->SetRangStatus (WimaxNetDevice::RANGING_STATUS_SUCCESS);
   ScheduleRngRspMessage (cid, rngrsp);
 
   /*Shall not be set until the SS receives the RNG-RSP, as it may be lost etc. may be state field
-   is also added to SSRecord which then set to SS_STATE_REGISTERED once confirmed that SS has received
-   this RNG-RSP, but how to determine that, may be as a data packet is received by the SS*/
+   is also added to SSRecord which then set to SS_STATE_REGISTERED once confirmed that SS has
+   received this RNG-RSP, but how to determine that, may be as a data packet is received by the SS*/
   ssRecord->SetRangingStatus (WimaxNetDevice::RANGING_STATUS_SUCCESS);
 
   ssRecord->DisablePollForRanging ();
 }
 
 void
-BSLinkManager::ContinueRanging (Cid cid, RngRsp *rngrsp, SSRecord *ssRecord)
+BSLinkManager::ContinueRanging (Cid cid, RngRsp* rngrsp, SSRecord* ssRecord)
 {
   rngrsp->SetRangStatus (WimaxNetDevice::RANGING_STATUS_CONTINUE);
   ScheduleRngRspMessage (cid, rngrsp);
@@ -305,10 +313,10 @@ BSLinkManager::ContinueRanging (Cid cid, RngRsp *rngrsp, SSRecord *ssRecord)
 }
 
 void
-BSLinkManager::ScheduleRngRspMessage (Cid cid, RngRsp *rngrsp)
+BSLinkManager::ScheduleRngRspMessage (Cid cid, RngRsp* rngrsp)
 {
-  if (rngrsp->GetRangStatus () == WimaxNetDevice::RANGING_STATUS_SUCCESS || rngrsp->GetRangStatus ()
-      == WimaxNetDevice::RANGING_STATUS_CONTINUE)
+  if (rngrsp->GetRangStatus () == WimaxNetDevice::RANGING_STATUS_SUCCESS
+      || rngrsp->GetRangStatus () == WimaxNetDevice::RANGING_STATUS_CONTINUE)
     {
       SetParametersToAdjust (rngrsp);
     }
@@ -332,8 +340,9 @@ BSLinkManager::SelectDlChannel (void)
   // Values according to WirelessMAN-OFDM RF profile for 10 MHz channelization
   // Section 12.3.3.1 from IEEE 802.16-2004 standard
   // profR10_3 :
-  // channels: 5000 + n â‹… 5 MHz, âˆ€n âˆˆ { 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167 }
-  // temporarily set to 1 for quick scanning. To be standard compliant, use a value in the list above
+  // channels: 5000 + n â‹… 5 MHz, âˆ€n âˆˆ { 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167
+  // } temporarily set to 1 for quick scanning. To be standard compliant, use a value in the list
+  // above
   return m_bs->GetChannel (1);
 }
 
@@ -366,4 +375,4 @@ BSLinkManager::IsRangingAcceptable (void)
   return GetSignalQuality () > m_signalQualityThreshold;
 }
 
-} // namespace ns3
+}  // namespace ns3

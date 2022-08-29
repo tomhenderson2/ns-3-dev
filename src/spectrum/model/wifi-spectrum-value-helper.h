@@ -23,10 +23,10 @@
 #ifndef WIFI_SPECTRUM_VALUE_HELPER_H
 #define WIFI_SPECTRUM_VALUE_HELPER_H
 
-
 #include <ns3/spectrum-value.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * typedef for a pair of start and stop sub-band indexes
@@ -62,7 +62,10 @@ public:
    * \return the static SpectrumModel instance corresponding to the
    * given carrier frequency and channel width configuration.
    */
-  static Ptr<SpectrumModel> GetSpectrumModel (uint32_t centerFrequency, uint16_t channelWidth, uint32_t bandBandwidth, uint16_t guardBandwidth);
+  static Ptr<SpectrumModel> GetSpectrumModel (uint32_t centerFrequency,
+                                              uint16_t channelWidth,
+                                              uint32_t bandBandwidth,
+                                              uint16_t guardBandwidth);
 
   /**
    * Create a transmit power spectral density corresponding to DSSS
@@ -75,9 +78,12 @@ public:
    * \param centerFrequency center frequency (MHz)
    * \param txPowerW  transmit power (W) to allocate
    * \param guardBandwidth width of the guard band (MHz)
-   * \returns a pointer to a newly allocated SpectrumValue representing the DSSS Transmit Power Spectral Density in W/Hz
+   * \returns a pointer to a newly allocated SpectrumValue representing the DSSS Transmit Power
+   * Spectral Density in W/Hz
    */
-  static Ptr<SpectrumValue> CreateDsssTxPowerSpectralDensity (uint32_t centerFrequency, double txPowerW, uint16_t guardBandwidth);
+  static Ptr<SpectrumValue> CreateDsssTxPowerSpectralDensity (uint32_t centerFrequency,
+                                                              double txPowerW,
+                                                              uint16_t guardBandwidth);
 
   /**
    * Create a transmit power spectral density corresponding to OFDM
@@ -90,11 +96,17 @@ public:
    * \param guardBandwidth width of the guard band (MHz)
    * \param minInnerBandDbr the minimum relative power in the inner band (in dBr)
    * \param minOuterbandDbr the minimum relative power in the outer band (in dBr)
-   * \param lowestPointDbr maximum relative power of the outermost subcarriers of the guard band (in dBr)
-   * \return a pointer to a newly allocated SpectrumValue representing the OFDM Transmit Power Spectral Density in W/Hz for each Band
+   * \param lowestPointDbr maximum relative power of the outermost subcarriers of the guard band (in
+   * dBr) \return a pointer to a newly allocated SpectrumValue representing the OFDM Transmit Power
+   * Spectral Density in W/Hz for each Band
    */
-  static Ptr<SpectrumValue> CreateOfdmTxPowerSpectralDensity (uint32_t centerFrequency, uint16_t channelWidth, double txPowerW, uint16_t guardBandwidth,
-                                                              double minInnerBandDbr = -20, double minOuterbandDbr = -28, double lowestPointDbr = -40);
+  static Ptr<SpectrumValue> CreateOfdmTxPowerSpectralDensity (uint32_t centerFrequency,
+                                                              uint16_t channelWidth,
+                                                              double txPowerW,
+                                                              uint16_t guardBandwidth,
+                                                              double minInnerBandDbr = -20,
+                                                              double minOuterbandDbr = -28,
+                                                              double lowestPointDbr = -40);
 
   /**
    * Create a transmit power spectral density corresponding to OFDM
@@ -107,11 +119,17 @@ public:
    * \param guardBandwidth width of the guard band (MHz)
    * \param minInnerBandDbr the minimum relative power in the inner band (in dBr)
    * \param minOuterbandDbr the minimum relative power in the outer band (in dBr)
-   * \param lowestPointDbr maximum relative power of the outermost subcarriers of the guard band (in dBr)
-   * \return a pointer to a newly allocated SpectrumValue representing the HT OFDM Transmit Power Spectral Density in W/Hz for each Band
+   * \param lowestPointDbr maximum relative power of the outermost subcarriers of the guard band (in
+   * dBr) \return a pointer to a newly allocated SpectrumValue representing the HT OFDM Transmit
+   * Power Spectral Density in W/Hz for each Band
    */
-  static Ptr<SpectrumValue> CreateHtOfdmTxPowerSpectralDensity (uint32_t centerFrequency, uint16_t channelWidth, double txPowerW, uint16_t guardBandwidth,
-                                                                double minInnerBandDbr = -20, double minOuterbandDbr = -28, double lowestPointDbr = -40);
+  static Ptr<SpectrumValue> CreateHtOfdmTxPowerSpectralDensity (uint32_t centerFrequency,
+                                                                uint16_t channelWidth,
+                                                                double txPowerW,
+                                                                uint16_t guardBandwidth,
+                                                                double minInnerBandDbr = -20,
+                                                                double minOuterbandDbr = -28,
+                                                                double lowestPointDbr = -40);
 
   /**
    * Create a transmit power spectral density corresponding to OFDM
@@ -124,11 +142,17 @@ public:
    * \param guardBandwidth width of the guard band (MHz)
    * \param minInnerBandDbr the minimum relative power in the inner band (in dBr)
    * \param minOuterbandDbr the minimum relative power in the outer band (in dBr)
-   * \param lowestPointDbr maximum relative power of the outermost subcarriers of the guard band (in dBr)
-   * \return a pointer to a newly allocated SpectrumValue representing the HE OFDM Transmit Power Spectral Density in W/Hz for each Band
+   * \param lowestPointDbr maximum relative power of the outermost subcarriers of the guard band (in
+   * dBr) \return a pointer to a newly allocated SpectrumValue representing the HE OFDM Transmit
+   * Power Spectral Density in W/Hz for each Band
    */
-  static Ptr<SpectrumValue> CreateHeOfdmTxPowerSpectralDensity (uint32_t centerFrequency, uint16_t channelWidth, double txPowerW, uint16_t guardBandwidth,
-                                                                double minInnerBandDbr = -20, double minOuterbandDbr = -28, double lowestPointDbr = -40);
+  static Ptr<SpectrumValue> CreateHeOfdmTxPowerSpectralDensity (uint32_t centerFrequency,
+                                                                uint16_t channelWidth,
+                                                                double txPowerW,
+                                                                uint16_t guardBandwidth,
+                                                                double minInnerBandDbr = -20,
+                                                                double minOuterbandDbr = -28,
+                                                                double lowestPointDbr = -40);
 
   /**
    * Create a transmit power spectral density corresponding to the OFDMA part
@@ -140,9 +164,14 @@ public:
    * \param txPowerW  transmit power (W) to allocate
    * \param guardBandwidth width of the guard band (MHz)
    * \param ru the RU band used by the STA
-   * \return a pointer to a newly allocated SpectrumValue representing the HE OFDM Transmit Power Spectral Density on the RU used by the STA in W/Hz for each Band
+   * \return a pointer to a newly allocated SpectrumValue representing the HE OFDM Transmit Power
+   * Spectral Density on the RU used by the STA in W/Hz for each Band
    */
-  static Ptr<SpectrumValue> CreateHeMuOfdmTxPowerSpectralDensity (uint32_t centerFrequency, uint16_t channelWidth, double txPowerW, uint16_t guardBandwidth, WifiSpectrumBand ru);
+  static Ptr<SpectrumValue> CreateHeMuOfdmTxPowerSpectralDensity (uint32_t centerFrequency,
+                                                                  uint16_t channelWidth,
+                                                                  double txPowerW,
+                                                                  uint16_t guardBandwidth,
+                                                                  WifiSpectrumBand ru);
 
   /**
    * Create a power spectral density corresponding to the noise
@@ -152,18 +181,25 @@ public:
    * \param bandBandwidth width of each band (Hz)
    * \param noiseFigure the noise figure in dB w.r.t. a reference temperature of 290K
    * \param guardBandwidth width of the guard band (MHz)
-   * \return a pointer to a newly allocated SpectrumValue representing the noise Power Spectral Density in W/Hz for each Band
+   * \return a pointer to a newly allocated SpectrumValue representing the noise Power Spectral
+   * Density in W/Hz for each Band
    */
-  static Ptr<SpectrumValue> CreateNoisePowerSpectralDensity (uint32_t centerFrequency, uint16_t channelWidth, uint32_t bandBandwidth, double noiseFigure, uint16_t guardBandwidth);
+  static Ptr<SpectrumValue> CreateNoisePowerSpectralDensity (uint32_t centerFrequency,
+                                                             uint16_t channelWidth,
+                                                             uint32_t bandBandwidth,
+                                                             double noiseFigure,
+                                                             uint16_t guardBandwidth);
 
   /**
    * Create a thermal noise power spectral density
    *
    * \param noiseFigure the noise figure
    * \param spectrumModel the spectrum model
-   * \return a pointer to a newly allocated SpectrumValue representing the noise Power Spectral Density in W/Hz corresponding to thermal noise, for each Band
+   * \return a pointer to a newly allocated SpectrumValue representing the noise Power Spectral
+   * Density in W/Hz corresponding to thermal noise, for each Band
    */
-  static Ptr<SpectrumValue> CreateNoisePowerSpectralDensity (double noiseFigure, Ptr<SpectrumModel> spectrumModel);
+  static Ptr<SpectrumValue> CreateNoisePowerSpectralDensity (double noiseFigure,
+                                                             Ptr<SpectrumModel> spectrumModel);
 
   /**
    * Create a spectral density corresponding to the RF filter
@@ -177,7 +213,11 @@ public:
    * \return a pointer to a SpectrumValue representing the RF filter applied
    * to an received power spectral density
    */
-  static Ptr<SpectrumValue> CreateRfFilter (uint32_t centerFrequency, uint16_t totalChannelWidth, uint32_t bandBandwidth, uint16_t guardBandwidth, WifiSpectrumBand band);
+  static Ptr<SpectrumValue> CreateRfFilter (uint32_t centerFrequency,
+                                            uint16_t totalChannelWidth,
+                                            uint32_t bandBandwidth,
+                                            uint16_t guardBandwidth,
+                                            WifiSpectrumBand band);
 
   /**
    * Create a transmit power spectral density corresponding to OFDM
@@ -206,19 +246,27 @@ public:
    * shifted inwards and a flat junction band (at -20 dBr) had to be added
    * between the inner and the middle bands.
    *
-   * \param c spectrumValue to allocate according to transmit power spectral density mask (in W/Hz for each band)
-   * \param allocatedSubBands vector of start and stop subcarrier indexes of the allocated sub bands
-   * \param maskBand start and stop subcarrier indexes of transmit mask (in case signal doesn't cover whole SpectrumModel)
-   * \param txPowerPerBandW power allocated to each subcarrier in the allocated sub bands
-   * \param nGuardBands size (in number of subcarriers) of the guard band (left and right)
-   * \param innerSlopeWidth size (in number of subcarriers) of the inner band (i.e. slope going from 0 dBr to -20 dBr in the figure above)
-   * \param minInnerBandDbr the minimum relative power in the inner band (i.e. -20 dBr in the figure above)
-   * \param minOuterbandDbr the minimum relative power in the outer band (i.e. -28 dBr in the figure above)
-   * \param lowestPointDbr maximum relative power of the outermost subcarriers of the guard band (in dBr)
+   * \param c spectrumValue to allocate according to transmit power spectral density mask (in W/Hz
+   * for each band) \param allocatedSubBands vector of start and stop subcarrier indexes of the
+   * allocated sub bands \param maskBand start and stop subcarrier indexes of transmit mask (in case
+   * signal doesn't cover whole SpectrumModel) \param txPowerPerBandW power allocated to each
+   * subcarrier in the allocated sub bands \param nGuardBands size (in number of subcarriers) of the
+   * guard band (left and right) \param innerSlopeWidth size (in number of subcarriers) of the inner
+   * band (i.e. slope going from 0 dBr to -20 dBr in the figure above) \param minInnerBandDbr the
+   * minimum relative power in the inner band (i.e. -20 dBr in the figure above) \param
+   * minOuterbandDbr the minimum relative power in the outer band (i.e. -28 dBr in the figure above)
+   * \param lowestPointDbr maximum relative power of the outermost subcarriers of the guard band (in
+   * dBr)
    */
-  static void CreateSpectrumMaskForOfdm (Ptr<SpectrumValue> c, std::vector <WifiSpectrumBand> allocatedSubBands, WifiSpectrumBand maskBand,
-                                         double txPowerPerBandW, uint32_t nGuardBands, uint32_t innerSlopeWidth,
-                                         double minInnerBandDbr, double minOuterbandDbr, double lowestPointDbr);
+  static void CreateSpectrumMaskForOfdm (Ptr<SpectrumValue> c,
+                                         std::vector<WifiSpectrumBand> allocatedSubBands,
+                                         WifiSpectrumBand maskBand,
+                                         double txPowerPerBandW,
+                                         uint32_t nGuardBands,
+                                         uint32_t innerSlopeWidth,
+                                         double minInnerBandDbr,
+                                         double minOuterbandDbr,
+                                         double lowestPointDbr);
 
   /**
    * Normalize the transmit spectrum mask generated by CreateSpectrumMaskForOfdm
@@ -248,7 +296,7 @@ public:
    *
    * \return band power in W
    */
-  static double GetBandPowerW (Ptr<SpectrumValue> psd, const WifiSpectrumBand &band);
+  static double GetBandPowerW (Ptr<SpectrumValue> psd, const WifiSpectrumBand& band);
 };
 
 /**
@@ -305,6 +353,6 @@ public:
   virtual Ptr<SpectrumValue> CreateRfFilter (uint8_t channel);
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /*  WIFI_SPECTRUM_VALUE_HELPER_H */

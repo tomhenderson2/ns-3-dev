@@ -19,17 +19,17 @@
 
 // ns3 includes
 #include "ns3/csma-star-helper.h"
+#include "ns3/log.h"
 #include "ns3/node-list.h"
 #include "ns3/point-to-point-net-device.h"
 #include "ns3/vector.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("CsmaStarHelper");
 
-CsmaStarHelper::CsmaStarHelper (uint32_t numSpokes,
-                                CsmaHelper csmaHelper)
+CsmaStarHelper::CsmaStarHelper (uint32_t numSpokes, CsmaHelper csmaHelper)
 {
   m_hub.Create (1);
   m_spokes.Create (numSpokes);
@@ -44,7 +44,8 @@ CsmaStarHelper::CsmaStarHelper (uint32_t numSpokes,
 }
 
 CsmaStarHelper::~CsmaStarHelper ()
-{}
+{
+}
 
 Ptr<Node>
 CsmaStarHelper::GetHub () const
@@ -139,4 +140,4 @@ CsmaStarHelper::AssignIpv6Addresses (Ipv6Address network, Ipv6Prefix prefix)
     }
 }
 
-} // namespace ns3
+}  // namespace ns3

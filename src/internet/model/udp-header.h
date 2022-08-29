@@ -21,13 +21,15 @@
 #ifndef UDP_HEADER_H
 #define UDP_HEADER_H
 
-#include <stdint.h>
-#include <string>
 #include "ns3/header.h"
 #include "ns3/ipv4-address.h"
 #include "ns3/ipv6-address.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <string>
+
+namespace ns3
+{
 /**
  * \ingroup udp
  * \brief Packet header for UDP packets
@@ -39,7 +41,6 @@ namespace ns3 {
 class UdpHeader : public Header
 {
 public:
-
   /**
    * \brief Constructor
    *
@@ -80,9 +81,7 @@ public:
    * If you want to use udp checksums, you should call this
    * method prior to adding the header to a packet.
    */
-  void InitializeChecksum (Address source,
-                           Address destination,
-                           uint8_t protocol);
+  void InitializeChecksum (Address source, Address destination, uint8_t protocol);
 
   /**
    * \param source the ip source to use in the underlying
@@ -95,9 +94,7 @@ public:
    * If you want to use udp checksums, you should call this
    * method prior to adding the header to a packet.
    */
-  void InitializeChecksum (Ipv4Address source,
-                           Ipv4Address destination,
-                           uint8_t protocol);
+  void InitializeChecksum (Ipv4Address source, Ipv4Address destination, uint8_t protocol);
 
   /**
    * \param source the ip source to use in the underlying
@@ -110,9 +107,7 @@ public:
    * If you want to use udp checksums, you should call this
    * method prior to adding the header to a packet.
    */
-  void InitializeChecksum (Ipv6Address source,
-                           Ipv6Address destination,
-                           uint8_t protocol);
+  void InitializeChecksum (Ipv6Address source, Ipv6Address destination, uint8_t protocol);
 
   /**
    * \brief Get the type ID.
@@ -120,7 +115,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -173,18 +168,18 @@ private:
    * \returns the checksum
    */
   uint16_t CalculateHeaderChecksum (uint16_t size) const;
-  uint16_t m_sourcePort;      //!< Source port
-  uint16_t m_destinationPort; //!< Destination port
-  uint16_t m_payloadSize;     //!< Payload size
+  uint16_t m_sourcePort;  //!< Source port
+  uint16_t m_destinationPort;  //!< Destination port
+  uint16_t m_payloadSize;  //!< Payload size
 
-  Address m_source;           //!< Source IP address
-  Address m_destination;      //!< Destination IP address
-  uint8_t m_protocol;         //!< Protocol number
-  uint16_t m_checksum;        //!< Forced Checksum value
-  bool m_calcChecksum;        //!< Flag to calculate checksum
-  bool m_goodChecksum;        //!< Flag to indicate that checksum is correct
+  Address m_source;  //!< Source IP address
+  Address m_destination;  //!< Destination IP address
+  uint8_t m_protocol;  //!< Protocol number
+  uint16_t m_checksum;  //!< Forced Checksum value
+  bool m_calcChecksum;  //!< Flag to calculate checksum
+  bool m_goodChecksum;  //!< Flag to indicate that checksum is correct
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* UDP_HEADER */

@@ -21,9 +21,9 @@
 #ifndef IPV6_INTERFACE_ADDRESS_H
 #define IPV6_INTERFACE_ADDRESS_H
 
-#include <stdint.h>
-
 #include "ns3/ipv6-address.h"
+
+#include <stdint.h>
 
 namespace ns3
 {
@@ -48,7 +48,8 @@ public:
     PREFERRED, /**< Preferred address */
     PERMANENT, /**< Permanent address */
     HOMEADDRESS, /**< Address is a HomeAddress */
-    TENTATIVE_OPTIMISTIC, /**< Address is tentative but we are optimistic so we can send packet even if DAD is not yet finished */
+    TENTATIVE_OPTIMISTIC, /**< Address is tentative but we are optimistic so we can send packet even
+                             if DAD is not yet finished */
     INVALID, /**< Invalid state (after a DAD failed) */
   };
 
@@ -219,7 +220,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are equal
    */
-  friend bool operator == (Ipv6InterfaceAddress const& a, Ipv6InterfaceAddress const& b);
+  friend bool operator== (const Ipv6InterfaceAddress& a, const Ipv6InterfaceAddress& b);
 
   /**
    * \brief Not equal to operator.
@@ -228,7 +229,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are not equal
    */
-  friend bool operator != (Ipv6InterfaceAddress const& a, Ipv6InterfaceAddress const& b);
+  friend bool operator!= (const Ipv6InterfaceAddress& a, const Ipv6InterfaceAddress& b);
 
   /**
    * \brief Last DAD probe packet UID.
@@ -243,22 +244,23 @@ private:
  * \param addr the Ipv6InterfaceAddress
  * \returns the reference to the output stream
  */
-std::ostream& operator<< (std::ostream& os, const Ipv6InterfaceAddress &addr);
+std::ostream& operator<< (std::ostream& os, const Ipv6InterfaceAddress& addr);
 
 /* follow Ipv4InterfaceAddress way, maybe not inline them */
-inline bool operator == (const Ipv6InterfaceAddress& a, const Ipv6InterfaceAddress& b)
+inline bool
+operator== (const Ipv6InterfaceAddress& a, const Ipv6InterfaceAddress& b)
 {
-  return (a.m_address == b.m_address && a.m_prefix == b.m_prefix
-          && a.m_state == b.m_state && a.m_scope == b.m_scope);
+  return (a.m_address == b.m_address && a.m_prefix == b.m_prefix && a.m_state == b.m_state
+          && a.m_scope == b.m_scope);
 }
 
-inline bool operator != (const Ipv6InterfaceAddress& a, const Ipv6InterfaceAddress& b)
+inline bool
+operator!= (const Ipv6InterfaceAddress& a, const Ipv6InterfaceAddress& b)
 {
-  return (a.m_address != b.m_address || a.m_prefix != b.m_prefix
-          || a.m_state != b.m_state || a.m_scope != b.m_scope);
+  return (a.m_address != b.m_address || a.m_prefix != b.m_prefix || a.m_state != b.m_state
+          || a.m_scope != b.m_scope);
 }
 
 } /* namespace ns3 */
 
 #endif /* IPV6_INTERFACE_ADDRESS_H */
-

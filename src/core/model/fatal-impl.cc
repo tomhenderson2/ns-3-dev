@@ -18,15 +18,14 @@
  * Author: Quincy Tse <quincy.tse@nicta.com.au>
  */
 #include "fatal-impl.h"
+
 #include "log.h"
 
+#include <csignal>
+#include <cstdio>
+#include <cstdlib>
 #include <iostream>
 #include <list>
-
-#include <cstdlib>
-#include <cstdio>
-
-#include <csignal>
 
 /**
  * \file
@@ -50,18 +49,21 @@
  * This is why we go through all the painful hoops below.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("FatalImpl");
 
-namespace FatalImpl {
+namespace FatalImpl
+{
 
 /**
  * \ingroup fatalimpl
  * Unnamed namespace for fatal streams memory implementation
  * and signal handler.
  */
-namespace {
+namespace
+{
 
 /**
  * \ingroup fatalimpl
@@ -70,10 +72,11 @@ namespace {
  *
  * \returns The address of the static pointer.
  */
-std::list<std::ostream*> ** PeekStreamList (void)
+std::list<std::ostream*>**
+PeekStreamList (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  static std::list<std::ostream*> *streams = 0;
+  static std::list<std::ostream*>* streams = 0;
   return &streams;
 }
 
@@ -83,10 +86,11 @@ std::list<std::ostream*> ** PeekStreamList (void)
  *
  * \returns The stream list.
  */
-std::list<std::ostream*> * GetStreamList (void)
+std::list<std::ostream*>*
+GetStreamList (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  std::list<std::ostream*> **pstreams = PeekStreamList ();
+  std::list<std::ostream*>** pstreams = PeekStreamList ();
   if (*pstreams == 0)
     {
       *pstreams = new std::list<std::ostream*> ();
@@ -107,7 +111,7 @@ void
 UnregisterStream (std::ostream* stream)
 {
   NS_LOG_FUNCTION (stream);
-  std::list<std::ostream*> **pl = PeekStreamList ();
+  std::list<std::ostream*>** pl = PeekStreamList ();
   if (*pl == 0)
     {
       return;
@@ -126,7 +130,8 @@ UnregisterStream (std::ostream* stream)
  *
  * This is private to the fatal implementation.
  */
-namespace {
+namespace
+{
 
 /**
  * \ingroup fatalimpl
@@ -137,7 +142,8 @@ namespace {
  *
  * \param [in] sig The signal condition.
  */
-void sigHandler (int sig)
+void
+sigHandler (int sig)
 {
   NS_LOG_FUNCTION (sig);
   FlushStreams ();
@@ -149,12 +155,11 @@ void
 FlushStreams (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  std::list<std::ostream*> **pl = PeekStreamList ();
+  std::list<std::ostream*>** pl = PeekStreamList ();
   if (*pl == 0)
     {
       return;
     }
-
 
   /* Override default SIGSEGV handler - will flush subsequent
    * streams even if one of the stream pointers is bad.
@@ -164,7 +169,7 @@ FlushStreams (void)
   hdl.sa_handler = sigHandler;
   sigaction (SIGSEGV, &hdl, 0);
 
-  std::list<std::ostream*> *l = *pl;
+  std::list<std::ostream*>* l = *pl;
 
   /* Need to do it this way in case any of the ostream* causes SIGSEGV */
   while (!l->empty ())
@@ -190,6 +195,6 @@ FlushStreams (void)
   *pl = 0;
 }
 
-} // namespace FatalImpl
+}  // namespace FatalImpl
 
-} // namespace ns3
+}  // namespace ns3

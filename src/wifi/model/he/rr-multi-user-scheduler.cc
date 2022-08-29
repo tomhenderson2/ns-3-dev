@@ -18,18 +18,22 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
 #include "rr-multi-user-scheduler.h"
-#include "ns3/wifi-protection.h"
-#include "ns3/wifi-acknowledgment.h"
-#include "ns3/wifi-psdu.h"
-#include "he-frame-exchange-manager.h"
+
 #include "he-configuration.h"
+#include "he-frame-exchange-manager.h"
 #include "he-phy.h"
+
+#include "ns3/log.h"
+#include "ns3/wifi-acknowledgment.h"
+#include "ns3/wifi-protection.h"
+#include "ns3/wifi-psdu.h"
+
 #include <algorithm>
 #include <numeric>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RrMultiUserScheduler");
 
@@ -38,56 +42,60 @@ NS_OBJECT_ENSURE_REGISTERED (RrMultiUserScheduler);
 TypeId
 RrMultiUserScheduler::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RrMultiUserScheduler")
-    .SetParent<MultiUserScheduler> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<RrMultiUserScheduler> ()
-    .AddAttribute ("NStations",
-                   "The maximum number of stations that can be granted an RU in a DL MU OFDMA transmission",
-                   UintegerValue (4),
-                   MakeUintegerAccessor (&RrMultiUserScheduler::m_nStations),
-                   MakeUintegerChecker<uint8_t> (1, 74))
-    .AddAttribute ("EnableTxopSharing",
-                   "If enabled, allow A-MPDUs of different TIDs in a DL MU PPDU.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&RrMultiUserScheduler::m_enableTxopSharing),
-                   MakeBooleanChecker ())
-    .AddAttribute ("ForceDlOfdma",
-                   "If enabled, return DL_MU_TX even if no DL MU PPDU could be built.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&RrMultiUserScheduler::m_forceDlOfdma),
-                   MakeBooleanChecker ())
-    .AddAttribute ("EnableUlOfdma",
-                   "If enabled, return UL_MU_TX if DL_MU_TX was returned the previous time.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&RrMultiUserScheduler::m_enableUlOfdma),
-                   MakeBooleanChecker ())
-    .AddAttribute ("EnableBsrp",
-                   "If enabled, send a BSRP Trigger Frame before an UL MU transmission.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&RrMultiUserScheduler::m_enableBsrp),
-                   MakeBooleanChecker ())
-    .AddAttribute ("UlPsduSize",
-                   "The default size in bytes of the solicited PSDU (to be sent in a TB PPDU)",
-                   UintegerValue (500),
-                   MakeUintegerAccessor (&RrMultiUserScheduler::m_ulPsduSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("UseCentral26TonesRus",
-                   "If enabled, central 26-tone RUs are allocated, too, when the "
-                   "selected RU type is at least 52 tones.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&RrMultiUserScheduler::m_useCentral26TonesRus),
-                   MakeBooleanChecker ())
-    .AddAttribute ("MaxCredits",
-                   "Maximum amount of credits a station can have. When transmitting a DL MU PPDU, "
-                   "the amount of credits received by each station equals the TX duration (in "
-                   "microseconds) divided by the total number of stations. Stations that are the "
-                   "recipient of the DL MU PPDU have to pay a number of credits equal to the TX "
-                   "duration (in microseconds) times the allocated bandwidth share",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&RrMultiUserScheduler::m_maxCredits),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RrMultiUserScheduler")
+            .SetParent<MultiUserScheduler> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<RrMultiUserScheduler> ()
+            .AddAttribute ("NStations",
+                           "The maximum number of stations that can be granted an RU in a DL MU "
+                           "OFDMA transmission",
+                           UintegerValue (4),
+                           MakeUintegerAccessor (&RrMultiUserScheduler::m_nStations),
+                           MakeUintegerChecker<uint8_t> (1, 74))
+            .AddAttribute ("EnableTxopSharing",
+                           "If enabled, allow A-MPDUs of different TIDs in a DL MU PPDU.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&RrMultiUserScheduler::m_enableTxopSharing),
+                           MakeBooleanChecker ())
+            .AddAttribute ("ForceDlOfdma",
+                           "If enabled, return DL_MU_TX even if no DL MU PPDU could be built.",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&RrMultiUserScheduler::m_forceDlOfdma),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "EnableUlOfdma",
+                "If enabled, return UL_MU_TX if DL_MU_TX was returned the previous time.",
+                BooleanValue (true),
+                MakeBooleanAccessor (&RrMultiUserScheduler::m_enableUlOfdma),
+                MakeBooleanChecker ())
+            .AddAttribute ("EnableBsrp",
+                           "If enabled, send a BSRP Trigger Frame before an UL MU transmission.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&RrMultiUserScheduler::m_enableBsrp),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "UlPsduSize",
+                "The default size in bytes of the solicited PSDU (to be sent in a TB PPDU)",
+                UintegerValue (500),
+                MakeUintegerAccessor (&RrMultiUserScheduler::m_ulPsduSize),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("UseCentral26TonesRus",
+                           "If enabled, central 26-tone RUs are allocated, too, when the "
+                           "selected RU type is at least 52 tones.",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&RrMultiUserScheduler::m_useCentral26TonesRus),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "MaxCredits",
+                "Maximum amount of credits a station can have. When transmitting a DL MU PPDU, "
+                "the amount of credits received by each station equals the TX duration (in "
+                "microseconds) divided by the total number of stations. Stations that are the "
+                "recipient of the DL MU PPDU have to pay a number of credits equal to the TX "
+                "duration (in microseconds) times the allocated bandwidth share",
+                TimeValue (Seconds (1)),
+                MakeTimeAccessor (&RrMultiUserScheduler::m_maxCredits),
+                MakeTimeChecker ());
   return tid;
 }
 
@@ -106,13 +114,13 @@ RrMultiUserScheduler::DoInitialize (void)
 {
   NS_LOG_FUNCTION (this);
   NS_ASSERT (m_apMac);
-  m_apMac->TraceConnectWithoutContext ("AssociatedSta",
-                                       MakeCallback (&RrMultiUserScheduler::NotifyStationAssociated, this));
-  m_apMac->TraceConnectWithoutContext ("DeAssociatedSta",
-                                       MakeCallback (&RrMultiUserScheduler::NotifyStationDeassociated, this));
+  m_apMac->TraceConnectWithoutContext (
+      "AssociatedSta", MakeCallback (&RrMultiUserScheduler::NotifyStationAssociated, this));
+  m_apMac->TraceConnectWithoutContext (
+      "DeAssociatedSta", MakeCallback (&RrMultiUserScheduler::NotifyStationDeassociated, this));
   for (const auto& ac : wifiAcList)
     {
-      m_staListDl.insert ({ac.first, {}});
+      m_staListDl.insert ({ ac.first, {} });
     }
   MultiUserScheduler::DoInitialize ();
 }
@@ -125,10 +133,10 @@ RrMultiUserScheduler::DoDispose (void)
   m_staListUl.clear ();
   m_candidates.clear ();
   m_txParams.Clear ();
-  m_apMac->TraceDisconnectWithoutContext ("AssociatedSta",
-                                          MakeCallback (&RrMultiUserScheduler::NotifyStationAssociated, this));
-  m_apMac->TraceDisconnectWithoutContext ("DeAssociatedSta",
-                                          MakeCallback (&RrMultiUserScheduler::NotifyStationDeassociated, this));
+  m_apMac->TraceDisconnectWithoutContext (
+      "AssociatedSta", MakeCallback (&RrMultiUserScheduler::NotifyStationAssociated, this));
+  m_apMac->TraceDisconnectWithoutContext (
+      "DeAssociatedSta", MakeCallback (&RrMultiUserScheduler::NotifyStationDeassociated, this));
   MultiUserScheduler::DoDispose ();
 }
 
@@ -153,9 +161,9 @@ RrMultiUserScheduler::SelectTxFormat (void)
           return txFormat;
         }
     }
-  else if (m_enableUlOfdma && ((GetLastTxFormat () == DL_MU_TX)
-                               || (m_trigger.GetType () == TriggerFrameType::BSRP_TRIGGER)
-                               || !mpdu))
+  else if (m_enableUlOfdma
+           && ((GetLastTxFormat () == DL_MU_TX)
+               || (m_trigger.GetType () == TriggerFrameType::BSRP_TRIGGER) || !mpdu))
     {
       TxFormat txFormat = TrySendingBasicTf ();
 
@@ -199,7 +207,8 @@ RrMultiUserScheduler::GetTxVectorForUlMu (Func canbeSolicited)
   m_candidates.clear ();
 
   while (staIt != m_staListUl.end ()
-         && txVector.GetHeMuUserInfoMap ().size () < std::min<std::size_t> (m_nStations, count + nCentral26TonesRus))
+         && txVector.GetHeMuUserInfoMap ().size ()
+                < std::min<std::size_t> (m_nStations, count + nCentral26TonesRus))
     {
       NS_LOG_DEBUG ("Next candidate STA (MAC=" << staIt->address << ", AID=" << staIt->aid << ")");
 
@@ -233,12 +242,13 @@ RrMultiUserScheduler::GetTxVectorForUlMu (Func canbeSolicited)
       WifiMacHeader hdr (WIFI_MAC_QOSDATA);
       hdr.SetAddr1 (staIt->address);
       hdr.SetAddr2 (m_apMac->GetAddress ());
-      WifiTxVector suTxVector = GetWifiRemoteStationManager ()->GetDataTxVector (hdr, m_allowedWidth);
+      WifiTxVector suTxVector
+          = GetWifiRemoteStationManager ()->GetDataTxVector (hdr, m_allowedWidth);
       txVector.SetHeMuUserInfo (staIt->aid,
-                                {HeRu::RuSpec (), // assigned later by FinalizeTxVector
-                                 suTxVector.GetMode (),
-                                 suTxVector.GetNss ()});
-      m_candidates.push_back ({staIt, nullptr});
+                                { HeRu::RuSpec (),  // assigned later by FinalizeTxVector
+                                  suTxVector.GetMode (),
+                                  suTxVector.GetNss () });
+      m_candidates.push_back ({ staIt, nullptr });
 
       // move to the next station in the list
       staIt++;
@@ -265,7 +275,7 @@ RrMultiUserScheduler::TrySendingBsrpTf (void)
       return TxFormat::SU_TX;
     }
 
-  WifiTxVector txVector = GetTxVectorForUlMu ([](const MasterInfo&){ return true; });
+  WifiTxVector txVector = GetTxVectorForUlMu ([] (const MasterInfo&) { return true; });
 
   if (txVector.GetHeMuUserInfoMap ().empty ())
     {
@@ -281,7 +291,8 @@ RrMultiUserScheduler::TrySendingBsrpTf (void)
 
   m_txParams.Clear ();
   // set the TXVECTOR used to send the Trigger Frame
-  m_txParams.m_txVector = m_apMac->GetWifiRemoteStationManager ()->GetRtsTxVector (m_triggerMacHdr.GetAddr1 ());
+  m_txParams.m_txVector
+      = m_apMac->GetWifiRemoteStationManager ()->GetRtsTxVector (m_triggerMacHdr.GetAddr1 ());
 
   if (!m_heFem->TryAddMpdu (item, m_txParams, m_availableTime))
     {
@@ -306,14 +317,14 @@ RrMultiUserScheduler::TrySendingBsrpTf (void)
   if (m_availableTime != Time::Min ())
     {
       // TryAddMpdu only considers the time to transmit the Trigger Frame
-      NS_ASSERT (m_txParams.m_protection && m_txParams.m_protection->protectionTime != Time::Min ());
-      NS_ASSERT (m_txParams.m_acknowledgment && m_txParams.m_acknowledgment->acknowledgmentTime.IsZero ());
+      NS_ASSERT (m_txParams.m_protection
+                 && m_txParams.m_protection->protectionTime != Time::Min ());
+      NS_ASSERT (m_txParams.m_acknowledgment
+                 && m_txParams.m_acknowledgment->acknowledgmentTime.IsZero ());
       NS_ASSERT (m_txParams.m_txDuration != Time::Min ());
 
-      if (m_txParams.m_protection->protectionTime
-          + m_txParams.m_txDuration     // BSRP TF tx time
-          + m_apMac->GetWifiPhy ()->GetSifs ()
-          + qosNullTxDuration
+      if (m_txParams.m_protection->protectionTime + m_txParams.m_txDuration  // BSRP TF tx time
+              + m_apMac->GetWifiPhy ()->GetSifs () + qosNullTxDuration
           > m_availableTime)
         {
           NS_LOG_DEBUG ("Remaining TXOP duration is not enough for BSRP TF exchange");
@@ -322,9 +333,10 @@ RrMultiUserScheduler::TrySendingBsrpTf (void)
     }
 
   uint16_t ulLength;
-  std::tie (ulLength, qosNullTxDuration) = HePhy::ConvertHeTbPpduDurationToLSigLength (qosNullTxDuration,
-                                                                                       m_trigger.GetHeTbTxVector (m_trigger.begin ()->GetAid12 ()),
-                                                                                       m_apMac->GetWifiPhy ()->GetPhyBand ());
+  std::tie (ulLength, qosNullTxDuration) = HePhy::ConvertHeTbPpduDurationToLSigLength (
+      qosNullTxDuration,
+      m_trigger.GetHeTbTxVector (m_trigger.begin ()->GetAid12 ()),
+      m_apMac->GetWifiPhy ()->GetPhyBand ());
   NS_LOG_DEBUG ("Duration of QoS Null frames: " << qosNullTxDuration.As (Time::MS));
   m_trigger.SetUlLength (ulLength);
 
@@ -346,8 +358,8 @@ RrMultiUserScheduler::TrySendingBasicTf (void)
   NS_ABORT_MSG_IF (m_ulPsduSize == 0, "The UlPsduSize attribute must be set to a non-null value");
 
   // only consider stations that do not have reported a null queue size
-  WifiTxVector txVector = GetTxVectorForUlMu ([this](const MasterInfo& info)
-                                              { return m_apMac->GetMaxBufferStatus (info.address) > 0; });
+  WifiTxVector txVector = GetTxVectorForUlMu (
+      [this] (const MasterInfo& info) { return m_apMac->GetMaxBufferStatus (info.address) > 0; });
 
   if (txVector.GetHeMuUserInfoMap ().empty ())
     {
@@ -396,7 +408,8 @@ RrMultiUserScheduler::TrySendingBasicTf (void)
 
   m_txParams.Clear ();
   // set the TXVECTOR used to send the Trigger Frame
-  m_txParams.m_txVector = m_apMac->GetWifiRemoteStationManager ()->GetRtsTxVector (m_triggerMacHdr.GetAddr1 ());
+  m_txParams.m_txVector
+      = m_apMac->GetWifiRemoteStationManager ()->GetRtsTxVector (m_triggerMacHdr.GetAddr1 ());
 
   if (!m_heFem->TryAddMpdu (item, m_txParams, m_availableTime))
     {
@@ -410,15 +423,16 @@ RrMultiUserScheduler::TrySendingBasicTf (void)
   if (m_availableTime != Time::Min ())
     {
       // TryAddMpdu only considers the time to transmit the Trigger Frame
-      NS_ASSERT (m_txParams.m_protection && m_txParams.m_protection->protectionTime != Time::Min ());
-      NS_ASSERT (m_txParams.m_acknowledgment && m_txParams.m_acknowledgment->acknowledgmentTime != Time::Min ());
+      NS_ASSERT (m_txParams.m_protection
+                 && m_txParams.m_protection->protectionTime != Time::Min ());
+      NS_ASSERT (m_txParams.m_acknowledgment
+                 && m_txParams.m_acknowledgment->acknowledgmentTime != Time::Min ());
       NS_ASSERT (m_txParams.m_txDuration != Time::Min ());
 
-      maxDuration = Min (maxDuration, m_availableTime
-                         - m_txParams.m_protection->protectionTime
-                         - m_txParams.m_txDuration
-                         - m_apMac->GetWifiPhy ()->GetSifs ()
-                         - m_txParams.m_acknowledgment->acknowledgmentTime);
+      maxDuration = Min (maxDuration,
+                         m_availableTime - m_txParams.m_protection->protectionTime
+                             - m_txParams.m_txDuration - m_apMac->GetWifiPhy ()->GetSifs ()
+                             - m_txParams.m_acknowledgment->acknowledgmentTime);
       if (maxDuration.IsNegative ())
         {
           NS_LOG_DEBUG ("Remaining TXOP duration is not enough for UL MU exchange");
@@ -430,9 +444,8 @@ RrMultiUserScheduler::TrySendingBasicTf (void)
   Time bufferTxTime = Seconds (0);
   for (const auto& userInfo : m_trigger)
     {
-      Time duration = WifiPhy::CalculateTxDuration (maxBufferSize, txVector,
-                                                    m_apMac->GetWifiPhy ()->GetPhyBand (),
-                                                    userInfo.GetAid12 ());
+      Time duration = WifiPhy::CalculateTxDuration (
+          maxBufferSize, txVector, m_apMac->GetWifiPhy ()->GetPhyBand (), userInfo.GetAid12 ());
       bufferTxTime = Max (bufferTxTime, duration);
     }
 
@@ -448,9 +461,8 @@ RrMultiUserScheduler::TrySendingBasicTf (void)
       Time minDuration = Seconds (0);
       for (const auto& userInfo : m_trigger)
         {
-          Time duration = WifiPhy::CalculateTxDuration (m_ulPsduSize, txVector,
-                                                        m_apMac->GetWifiPhy ()->GetPhyBand (),
-                                                        userInfo.GetAid12 ());
+          Time duration = WifiPhy::CalculateTxDuration (
+              m_ulPsduSize, txVector, m_apMac->GetWifiPhy ()->GetPhyBand (), userInfo.GetAid12 ());
           minDuration = (minDuration.IsZero () ? duration : Min (minDuration, duration));
         }
 
@@ -466,9 +478,8 @@ RrMultiUserScheduler::TrySendingBasicTf (void)
 
   // maxDuration is the time to grant to the stations. Finalize the Trigger Frame
   uint16_t ulLength;
-  std::tie (ulLength, maxDuration) = HePhy::ConvertHeTbPpduDurationToLSigLength (maxDuration,
-                                                                                 txVector,
-                                                                                 m_apMac->GetWifiPhy ()->GetPhyBand ());
+  std::tie (ulLength, maxDuration) = HePhy::ConvertHeTbPpduDurationToLSigLength (
+      maxDuration, txVector, m_apMac->GetWifiPhy ()->GetPhyBand ());
   NS_LOG_DEBUG ("TB PPDU duration: " << maxDuration.As (Time::MS));
   m_trigger.SetUlLength (ulLength);
   // set Preferred AC to the AC that gained channel access
@@ -491,9 +502,9 @@ RrMultiUserScheduler::NotifyStationAssociated (uint16_t aid, Mac48Address addres
     {
       for (auto& staList : m_staListDl)
         {
-          staList.second.push_back (MasterInfo {aid, address, 0.0});
+          staList.second.push_back (MasterInfo{ aid, address, 0.0 });
         }
-      m_staListUl.push_back (MasterInfo {aid, address, 0.0});
+      m_staListUl.push_back (MasterInfo{ aid, address, 0.0 });
     }
 }
 
@@ -506,11 +517,13 @@ RrMultiUserScheduler::NotifyStationDeassociated (uint16_t aid, Mac48Address addr
     {
       for (auto& staList : m_staListDl)
         {
-          staList.second.remove_if ([&aid, &address] (const MasterInfo& info)
-                                    { return info.aid == aid && info.address == address; });
+          staList.second.remove_if ([&aid, &address] (const MasterInfo& info) {
+            return info.aid == aid && info.address == address;
+          });
         }
-      m_staListUl.remove_if ([&aid, &address] (const MasterInfo& info)
-                             { return info.aid == aid && info.address == address; });
+      m_staListUl.remove_if ([&aid, &address] (const MasterInfo& info) {
+        return info.aid == aid && info.address == address;
+      });
     }
 }
 
@@ -527,10 +540,11 @@ RrMultiUserScheduler::TrySendingDlMuPpdu (void)
       return TxFormat::SU_TX;
     }
 
-  std::size_t count = std::min (static_cast<std::size_t> (m_nStations), m_staListDl[primaryAc].size ());
+  std::size_t count
+      = std::min (static_cast<std::size_t> (m_nStations), m_staListDl[primaryAc].size ());
   std::size_t nCentral26TonesRus;
-  HeRu::RuType ruType = HeRu::GetEqualSizedRusForStations (m_allowedWidth, count,
-                                                           nCentral26TonesRus);
+  HeRu::RuType ruType
+      = HeRu::GetEqualSizedRusForStations (m_allowedWidth, count, nCentral26TonesRus);
   NS_ASSERT (count >= 1);
 
   if (!m_useCentral26TonesRus)
@@ -584,7 +598,8 @@ RrMultiUserScheduler::TrySendingDlMuPpdu (void)
   m_candidates.clear ();
 
   while (staIt != m_staListDl[primaryAc].end ()
-         && m_candidates.size () < std::min (static_cast<std::size_t> (m_nStations), count + nCentral26TonesRus))
+         && m_candidates.size ()
+                < std::min (static_cast<std::size_t> (m_nStations), count + nCentral26TonesRus))
     {
       NS_LOG_DEBUG ("Next candidate STA (MAC=" << staIt->address << ", AID=" << staIt->aid << ")");
 
@@ -609,13 +624,13 @@ RrMultiUserScheduler::TrySendingDlMuPpdu (void)
                   // candidate station to check if the MPDU meets the size and time limits.
                   // An RU of the computed size is tentatively assigned to the candidate
                   // station, so that the TX duration can be correctly computed.
-                  WifiTxVector suTxVector = GetWifiRemoteStationManager ()->GetDataTxVector (mpdu->GetHeader (), m_allowedWidth),
+                  WifiTxVector suTxVector = GetWifiRemoteStationManager ()->GetDataTxVector (
+                                   mpdu->GetHeader (), m_allowedWidth),
                                txVectorCopy = m_txParams.m_txVector;
 
-                  m_txParams.m_txVector.SetHeMuUserInfo (staIt->aid,
-                                                         {{currRuType, 1, false},
-                                                           suTxVector.GetMode (),
-                                                           suTxVector.GetNss ()});
+                  m_txParams.m_txVector.SetHeMuUserInfo (
+                      staIt->aid,
+                      { { currRuType, 1, false }, suTxVector.GetMode (), suTxVector.GetNss () });
 
                   if (!m_heFem->TryAddMpdu (mpdu, m_txParams, actualAvailableTime))
                     {
@@ -627,8 +642,8 @@ RrMultiUserScheduler::TrySendingDlMuPpdu (void)
                       // the frame meets the constraints
                       NS_LOG_DEBUG ("Adding candidate STA (MAC=" << staIt->address << ", AID="
                                                                  << staIt->aid << ") TID=" << +tid);
-                      m_candidates.push_back ({staIt, mpdu});
-                      break;    // terminate the for loop
+                      m_candidates.push_back ({ staIt, mpdu });
+                      break;  // terminate the for loop
                     }
                 }
               else
@@ -667,8 +682,8 @@ RrMultiUserScheduler::FinalizeTxVector (WifiTxVector& txVector)
   // compute how many stations can be granted an RU and the RU size
   std::size_t nRusAssigned = m_candidates.size ();
   std::size_t nCentral26TonesRus;
-  HeRu::RuType ruType = HeRu::GetEqualSizedRusForStations (m_allowedWidth, nRusAssigned,
-                                                           nCentral26TonesRus);
+  HeRu::RuType ruType
+      = HeRu::GetEqualSizedRusForStations (m_allowedWidth, nRusAssigned, nCentral26TonesRus);
 
   NS_LOG_DEBUG (nRusAssigned << " stations are being assigned a " << ruType << " RU");
 
@@ -686,7 +701,7 @@ RrMultiUserScheduler::FinalizeTxVector (WifiTxVector& txVector)
   WifiTxVector::HeMuUserInfoMap heMuUserInfoMap;
   std::swap (heMuUserInfoMap, txVector.GetHeMuUserInfoMap ());
 
-  auto candidateIt = m_candidates.begin (); // iterator over the list of candidate receivers
+  auto candidateIt = m_candidates.begin ();  // iterator over the list of candidate receivers
   auto ruSet = HeRu::GetRusOfType (m_allowedWidth, ruType);
   auto ruSetIt = ruSet.begin ();
   auto central26TonesRus = HeRu::GetCentral26TonesRus (m_allowedWidth, ruType);
@@ -699,8 +714,9 @@ RrMultiUserScheduler::FinalizeTxVector (WifiTxVector& txVector)
       NS_ASSERT (mapIt != heMuUserInfoMap.end ());
 
       txVector.SetHeMuUserInfo (mapIt->first,
-                                {(i < nRusAssigned ? *ruSetIt++ : *central26TonesRusIt++),
-                                 mapIt->second.mcs, mapIt->second.nss});
+                                { (i < nRusAssigned ? *ruSetIt++ : *central26TonesRusIt++),
+                                  mapIt->second.mcs,
+                                  mapIt->second.nss });
       candidateIt++;
     }
 
@@ -709,7 +725,8 @@ RrMultiUserScheduler::FinalizeTxVector (WifiTxVector& txVector)
 }
 
 void
-RrMultiUserScheduler::UpdateCredits (std::list<MasterInfo>& staList, Time txDuration,
+RrMultiUserScheduler::UpdateCredits (std::list<MasterInfo>& staList,
+                                     Time txDuration,
                                      const WifiTxVector& txVector)
 {
   NS_LOG_FUNCTION (this << txDuration.As (Time::US) << txVector);
@@ -718,7 +735,7 @@ RrMultiUserScheduler::UpdateCredits (std::list<MasterInfo>& staList, Time txDura
   std::map<HeRu::RuType, std::size_t> ruMap;
   for (const auto& userInfo : txVector.GetHeMuUserInfoMap ())
     {
-      ruMap.insert ({userInfo.second.ru.GetRuType (), 0}).first->second++;
+      ruMap.insert ({ userInfo.second.ru.GetRuType (), 0 }).first->second++;
     }
 
   // The amount of credits received by each station equals the TX duration (in
@@ -726,10 +743,11 @@ RrMultiUserScheduler::UpdateCredits (std::list<MasterInfo>& staList, Time txDura
   double creditsPerSta = txDuration.ToDouble (Time::US) / staList.size ();
   // Transmitting stations have to pay a number of credits equal to the TX duration
   // (in microseconds) times the allocated bandwidth share.
-  double debitsPerMhz = txDuration.ToDouble (Time::US)
-    / std::accumulate (ruMap.begin (), ruMap.end (), 0,
-                       [](uint16_t sum, auto pair)
-                       { return sum + pair.second * HeRu::GetBandwidth (pair.first); });
+  double debitsPerMhz
+      = txDuration.ToDouble (Time::US)
+        / std::accumulate (ruMap.begin (), ruMap.end (), 0, [] (uint16_t sum, auto pair) {
+            return sum + pair.second * HeRu::GetBandwidth (pair.first);
+          });
 
   // assign credits to all stations
   for (auto& sta : staList)
@@ -748,9 +766,7 @@ RrMultiUserScheduler::UpdateCredits (std::list<MasterInfo>& staList, Time txDura
     }
 
   // sort the list in decreasing order of credits
-  staList.sort ([] (const MasterInfo& a, const MasterInfo& b)
-                { return a.credits > b.credits; });
-
+  staList.sort ([] (const MasterInfo& a, const MasterInfo& b) { return a.credits > b.credits; });
 }
 
 MultiUserScheduler::DlMuInfo
@@ -778,8 +794,10 @@ RrMultiUserScheduler::ComputeDlMuInfo (void)
       mpdu = candidate.second;
       NS_ASSERT (mpdu);
 
-      [[maybe_unused]] bool ret = m_heFem->TryAddMpdu (mpdu, dlMuInfo.txParams, actualAvailableTime);
-      NS_ASSERT_MSG (ret, "Weird that an MPDU does not meet constraints when "
+      [[maybe_unused]] bool ret
+          = m_heFem->TryAddMpdu (mpdu, dlMuInfo.txParams, actualAvailableTime);
+      NS_ASSERT_MSG (ret,
+                     "Weird that an MPDU does not meet constraints when "
                      "transmitted over a larger RU");
     }
 
@@ -803,7 +821,8 @@ RrMultiUserScheduler::ComputeDlMuInfo (void)
         {
           // this MPDU must have been dequeued from the AC queue and we can try
           // A-MSDU aggregation
-          item = m_heFem->GetMsduAggregator ()->GetNextAmsdu (mpdu, dlMuInfo.txParams, m_availableTime);
+          item = m_heFem->GetMsduAggregator ()->GetNextAmsdu (
+              mpdu, dlMuInfo.txParams, m_availableTime);
 
           if (!item)
             {
@@ -814,7 +833,8 @@ RrMultiUserScheduler::ComputeDlMuInfo (void)
         }
 
       // Now, let's try A-MPDU aggregation if possible
-      std::vector<Ptr<WifiMacQueueItem> > mpduList = m_heFem->GetMpduAggregator ()->GetNextAmpdu (item, dlMuInfo.txParams, m_availableTime);
+      std::vector<Ptr<WifiMacQueueItem>> mpduList
+          = m_heFem->GetMpduAggregator ()->GetNextAmpdu (item, dlMuInfo.txParams, m_availableTime);
 
       if (mpduList.size () > 1)
         {
@@ -828,7 +848,8 @@ RrMultiUserScheduler::ComputeDlMuInfo (void)
     }
 
   AcIndex primaryAc = m_edca->GetAccessCategory ();
-  UpdateCredits (m_staListDl[primaryAc], dlMuInfo.txParams.m_txDuration, dlMuInfo.txParams.m_txVector);
+  UpdateCredits (
+      m_staListDl[primaryAc], dlMuInfo.txParams.m_txDuration, dlMuInfo.txParams.m_txVector);
 
   NS_LOG_DEBUG ("Next station to serve has AID=" << m_staListDl[primaryAc].front ().aid);
 
@@ -838,7 +859,7 @@ RrMultiUserScheduler::ComputeDlMuInfo (void)
 MultiUserScheduler::UlMuInfo
 RrMultiUserScheduler::ComputeUlMuInfo (void)
 {
-  return UlMuInfo {m_trigger, m_triggerMacHdr, std::move (m_txParams)};
+  return UlMuInfo{ m_trigger, m_triggerMacHdr, std::move (m_txParams) };
 }
 
-} //namespace ns3
+}  // namespace ns3

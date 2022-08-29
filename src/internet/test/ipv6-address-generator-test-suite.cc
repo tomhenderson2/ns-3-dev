@@ -17,9 +17,9 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/test.h"
 #include "ns3/ipv6-address-generator.h"
 #include "ns3/simulation-singleton.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -38,39 +38,46 @@ public:
 };
 
 NetworkNumber6AllocatorTestCase::NetworkNumber6AllocatorTestCase ()
-  : TestCase ("Make sure the network number allocator is working on some of network prefixes.")
-{}
+    : TestCase ("Make sure the network number allocator is working on some of network prefixes.")
+{
+}
+
 void
 NetworkNumber6AllocatorTestCase::DoTeardown (void)
 {
   Ipv6AddressGenerator::Reset ();
 }
+
 void
 NetworkNumber6AllocatorTestCase::DoRun (void)
 {
   Ipv6Address network;
 
-  Ipv6AddressGenerator::Init (Ipv6Address ("1::0:0:0"), Ipv6Prefix ("FFFF::0"),
-                              Ipv6Address ("::"));
+  Ipv6AddressGenerator::Init (Ipv6Address ("1::0:0:0"), Ipv6Prefix ("FFFF::0"), Ipv6Address ("::"));
   network = Ipv6AddressGenerator::GetNetwork (Ipv6Prefix ("FFFF::0"));
-  NS_TEST_EXPECT_MSG_EQ (network, Ipv6Address ("1::0:0:0"), "network should equal the initialized network for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (network,
+                         Ipv6Address ("1::0:0:0"),
+                         "network should equal the initialized network for given prefix");
   network = Ipv6AddressGenerator::NextNetwork (Ipv6Prefix ("FFFF::0"));
   NS_TEST_EXPECT_MSG_EQ (network, Ipv6Address ("2::0:0:0"), "network should equal next network");
 
-  Ipv6AddressGenerator::Init (Ipv6Address ("0:1::0:0"),
-                              Ipv6Prefix ("FFFF:FFFF::0"), Ipv6Address ("::"));
+  Ipv6AddressGenerator::Init (
+      Ipv6Address ("0:1::0:0"), Ipv6Prefix ("FFFF:FFFF::0"), Ipv6Address ("::"));
   network = Ipv6AddressGenerator::GetNetwork (Ipv6Prefix ("FFFF:FFFF::0"));
-  NS_TEST_EXPECT_MSG_EQ (network, Ipv6Address ("0:1::0"), "network should equal the initialized network for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (network,
+                         Ipv6Address ("0:1::0"),
+                         "network should equal the initialized network for given prefix");
   network = Ipv6AddressGenerator::NextNetwork (Ipv6Prefix ("FFFF:FFFF::0"));
   NS_TEST_EXPECT_MSG_EQ (network, Ipv6Address ("0:2::0"), "network should equal next network");
 
-  Ipv6AddressGenerator::Init (Ipv6Address ("0:0:1::0"),
-                              Ipv6Prefix ("FFFF:FFFF:FFFF::0"), Ipv6Address ("::0"));
+  Ipv6AddressGenerator::Init (
+      Ipv6Address ("0:0:1::0"), Ipv6Prefix ("FFFF:FFFF:FFFF::0"), Ipv6Address ("::0"));
   network = Ipv6AddressGenerator::GetNetwork (Ipv6Prefix ("FFFF:FFFF:FFFF::0"));
-  NS_TEST_EXPECT_MSG_EQ (network, Ipv6Address ("0:0:1::0"), "network should equal the initialized network for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (network,
+                         Ipv6Address ("0:0:1::0"),
+                         "network should equal the initialized network for given prefix");
   network = Ipv6AddressGenerator::NextNetwork (Ipv6Prefix ("FFFF:FFFF:FFFF::0"));
   NS_TEST_EXPECT_MSG_EQ (network, Ipv6Address ("0:0:2::0"), "network should equal next network");
-
 }
 
 /**
@@ -90,8 +97,9 @@ private:
 };
 
 AddressAllocator6TestCase::AddressAllocator6TestCase ()
-  : TestCase ("Sanity check on allocation of addresses")
-{}
+    : TestCase ("Sanity check on allocation of addresses")
+{
+}
 
 void
 AddressAllocator6TestCase::DoRun (void)
@@ -100,24 +108,33 @@ AddressAllocator6TestCase::DoRun (void)
 
   Ipv6AddressGenerator::Init (Ipv6Address ("2001::0"), Ipv6Prefix (64));
   address = Ipv6AddressGenerator::GetNetwork (Ipv6Prefix (64));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("2001::0"), "address should equal the initialized address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (address,
+                         Ipv6Address ("2001::0"),
+                         "address should equal the initialized address for given prefix");
   Ipv6AddressGenerator::NextNetwork (Ipv6Prefix (64));
   address = Ipv6AddressGenerator::GetNetwork (Ipv6Prefix (64));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("2001:0:0:1::0"), "address should equal the initialized address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (address,
+                         Ipv6Address ("2001:0:0:1::0"),
+                         "address should equal the initialized address for given prefix");
   address = Ipv6AddressGenerator::GetAddress (Ipv6Prefix (64));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("2001:0:0:1::1"), "address should equal the initialized address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (address,
+                         Ipv6Address ("2001:0:0:1::1"),
+                         "address should equal the initialized address for given prefix");
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (64));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("2001:0:0:1::1"), "address should equal the initialized address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (address,
+                         Ipv6Address ("2001:0:0:1::1"),
+                         "address should equal the initialized address for given prefix");
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (64));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("2001:0:0:1::2"), "address should equal the initialized address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (address,
+                         Ipv6Address ("2001:0:0:1::2"),
+                         "address should equal the initialized address for given prefix");
 
-  Ipv6AddressGenerator::Init (Ipv6Address ("1::"), Ipv6Prefix ("FFFF::"),
-                              Ipv6Address ("::3"));
+  Ipv6AddressGenerator::Init (Ipv6Address ("1::"), Ipv6Prefix ("FFFF::"), Ipv6Address ("::3"));
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (16));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("1::3"), "address should equal initialized address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (
+      address, Ipv6Address ("1::3"), "address should equal initialized address for given prefix");
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (16));
   NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("1::4"), "address should equal next address");
-
 }
 
 void
@@ -126,7 +143,6 @@ AddressAllocator6TestCase::DoTeardown (void)
   Ipv6AddressGenerator::Reset ();
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup internet-test
@@ -143,8 +159,9 @@ public:
 };
 
 NetworkAndAddress6TestCase::NetworkAndAddress6TestCase ()
-  : TestCase ("Make sure Network and address allocation play together.")
-{}
+    : TestCase ("Make sure Network and address allocation play together.")
+{
+}
 
 void
 NetworkAndAddress6TestCase::DoTeardown (void)
@@ -159,18 +176,20 @@ NetworkAndAddress6TestCase::DoRun (void)
   Ipv6Address address;
   Ipv6Address network;
 
-  Ipv6AddressGenerator::Init (Ipv6Address ("3::"), Ipv6Prefix ("FFFF::"),
-                              Ipv6Address ("::3"));
+  Ipv6AddressGenerator::Init (Ipv6Address ("3::"), Ipv6Prefix ("FFFF::"), Ipv6Address ("::3"));
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (16));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("3::3"), "address should equal initialized address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (
+      address, Ipv6Address ("3::3"), "address should equal initialized address for given prefix");
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (16));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("3::4"), "address should equal next address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (
+      address, Ipv6Address ("3::4"), "address should equal next address for given prefix");
 
   network = Ipv6AddressGenerator::NextNetwork (Ipv6Prefix ("FFFF::"));
-  NS_TEST_EXPECT_MSG_EQ (network, Ipv6Address ("4::0"), "address should equal next address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (
+      network, Ipv6Address ("4::0"), "address should equal next address for given prefix");
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (16));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("4::3"), "address should equal next address for given prefix");
-
+  NS_TEST_EXPECT_MSG_EQ (
+      address, Ipv6Address ("4::3"), "address should equal next address for given prefix");
 }
 
 /**
@@ -190,8 +209,9 @@ private:
 };
 
 ExampleAddress6GeneratorTestCase::ExampleAddress6GeneratorTestCase ()
-  : TestCase ("A typical real-world example")
-{}
+    : TestCase ("A typical real-world example")
+{
+}
 
 void
 ExampleAddress6GeneratorTestCase::DoTeardown (void)
@@ -204,14 +224,20 @@ ExampleAddress6GeneratorTestCase::DoRun (void)
 {
   Ipv6Address address;
 
-  Ipv6AddressGenerator::Init (Ipv6Address ("2001:0AB8::"),
-                              Ipv6Prefix ("FFFF:FFFF:FFFF::0"), Ipv6Address ("::3"));
+  Ipv6AddressGenerator::Init (
+      Ipv6Address ("2001:0AB8::"), Ipv6Prefix ("FFFF:FFFF:FFFF::0"), Ipv6Address ("::3"));
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (48));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("2001:0AB8::0:3"), "address should equal initialized address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (address,
+                         Ipv6Address ("2001:0AB8::0:3"),
+                         "address should equal initialized address for given prefix");
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (48));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("2001:0AB8::0:4"), "address should equal next address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (address,
+                         Ipv6Address ("2001:0AB8::0:4"),
+                         "address should equal next address for given prefix");
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (48));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("2001:0AB8::0:5"), "address should equal next address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (address,
+                         Ipv6Address ("2001:0AB8::0:5"),
+                         "address should equal next address for given prefix");
   //
   // Allocate the next network based on the prefix passed in, which should
   // be 2001:0AB0:0001
@@ -220,13 +246,14 @@ ExampleAddress6GeneratorTestCase::DoRun (void)
   //
   // reset first address to be allocated back to ::0:3
   //
-  Ipv6AddressGenerator::InitAddress (Ipv6Address ("::3"),
-                                     Ipv6Prefix (48));
+  Ipv6AddressGenerator::InitAddress (Ipv6Address ("::3"), Ipv6Prefix (48));
   //
   // The first address we should get is the network and address ORed
   //
   address = Ipv6AddressGenerator::NextAddress (Ipv6Prefix (48));
-  NS_TEST_EXPECT_MSG_EQ (address, Ipv6Address ("2001:0AB8:1::3"), "address should equal initialized address for given prefix");
+  NS_TEST_EXPECT_MSG_EQ (address,
+                         Ipv6Address ("2001:0AB8:1::3"),
+                         "address should equal initialized address for given prefix");
 }
 
 /**
@@ -246,8 +273,9 @@ private:
 };
 
 AddressCollision6TestCase::AddressCollision6TestCase ()
-  : TestCase ("Make sure that the address collision logic works.")
-{}
+    : TestCase ("Make sure that the address collision logic works.")
+{
+}
 
 void
 AddressCollision6TestCase::DoTeardown (void)
@@ -255,6 +283,7 @@ AddressCollision6TestCase::DoTeardown (void)
   Ipv6AddressGenerator::Reset ();
   Simulator::Destroy ();
 }
+
 void
 AddressCollision6TestCase::DoRun (void)
 {
@@ -300,7 +329,6 @@ AddressCollision6TestCase::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (added, false, "address should not get allocated");
 }
 
-
 /**
  * \ingroup internet-test
  * \ingroup tests
@@ -311,7 +339,7 @@ class Ipv6AddressGeneratorTestSuite : public TestSuite
 {
 public:
   Ipv6AddressGeneratorTestSuite ()
-    : TestSuite ("ipv6-address-generator")
+      : TestSuite ("ipv6-address-generator")
   {
     AddTestCase (new NetworkNumber6AllocatorTestCase (), TestCase::QUICK);
     AddTestCase (new AddressAllocator6TestCase (), TestCase::QUICK);
@@ -321,4 +349,5 @@ public:
   }
 };
 
-static Ipv6AddressGeneratorTestSuite g_ipv6AddressGeneratorTestSuite; //!< Static variable for test initialization
+static Ipv6AddressGeneratorTestSuite
+    g_ipv6AddressGeneratorTestSuite;  //!< Static variable for test initialization

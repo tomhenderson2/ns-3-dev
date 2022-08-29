@@ -17,10 +17,13 @@
  *
  */
 #include "tcp-error-model.h"
+
 #include "ns3/ipv4-header.h"
-#include "ns3/packet.h"
 #include "ns3/log.h"
-namespace ns3 {
+#include "ns3/packet.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpGeneralErrorModel");
 
@@ -29,9 +32,7 @@ NS_OBJECT_ENSURE_REGISTERED (TcpGeneralErrorModel);
 TypeId
 TcpGeneralErrorModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpGeneralErrorModel")
-    .SetParent<ErrorModel> ()
-  ;
+  static TypeId tid = TypeId ("ns3::TcpGeneralErrorModel").SetParent<ErrorModel> ();
   return tid;
 }
 
@@ -75,14 +76,14 @@ TypeId
 TcpSeqErrorModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpSeqErrorModel")
-    .SetParent<TcpGeneralErrorModel> ()
-    .AddConstructor<TcpSeqErrorModel> ()
-  ;
+                          .SetParent<TcpGeneralErrorModel> ()
+                          .AddConstructor<TcpSeqErrorModel> ();
   return tid;
 }
 
 bool
-TcpSeqErrorModel::ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHeader,
+TcpSeqErrorModel::ShouldDrop (const Ipv4Header& ipHeader,
+                              const TcpHeader& tcpHeader,
                               uint32_t packetSize)
 {
   NS_LOG_FUNCTION (this << ipHeader << tcpHeader);
@@ -92,8 +93,7 @@ TcpSeqErrorModel::ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHe
   if (m_seqToKill.begin () != m_seqToKill.end () && packetSize != 0)
     {
       SequenceNumber32 toKill = m_seqToKill.front ();
-      NS_LOG_INFO ("Analyzing seq=" << tcpHeader.GetSequenceNumber () <<
-                   " killing=" << toKill);
+      NS_LOG_INFO ("Analyzing seq=" << tcpHeader.GetSequenceNumber () << " killing=" << toKill);
       if (tcpHeader.GetSequenceNumber () == toKill)
         {
           NS_LOG_INFO ("segment " << toKill << " dropped");
@@ -117,25 +117,26 @@ TypeId
 TcpFlagErrorModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpFlagErrorModel")
-    .SetParent<TcpGeneralErrorModel> ()
-    .AddConstructor<TcpFlagErrorModel> ()
-  ;
+                          .SetParent<TcpGeneralErrorModel> ()
+                          .AddConstructor<TcpFlagErrorModel> ();
   return tid;
 }
 
 TcpFlagErrorModel::TcpFlagErrorModel ()
-  : TcpGeneralErrorModel (),
-    m_flagsToKill (TcpHeader::NONE),
-    m_killNumber (0)
-{}
+    : TcpGeneralErrorModel (),
+      m_flagsToKill (TcpHeader::NONE),
+      m_killNumber (0)
+{
+}
 
 bool
-TcpFlagErrorModel::ShouldDrop (const Ipv4Header &ipHeader, const TcpHeader &tcpHeader,
+TcpFlagErrorModel::ShouldDrop (const Ipv4Header& ipHeader,
+                               const TcpHeader& tcpHeader,
                                uint32_t packetSize)
 {
   NS_LOG_FUNCTION (this << ipHeader << tcpHeader);
 
-  (void) packetSize;
+  (void)packetSize;
 
   bool toDrop = false;
 
@@ -165,5 +166,4 @@ TcpFlagErrorModel::DoReset (void)
   m_killNumber = 0;
 }
 
-} //namespace ns3
-
+}  // namespace ns3

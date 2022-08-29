@@ -22,11 +22,12 @@
 #define PRIORITY_QUEUE_SCHEDULER_H
 
 #include "scheduler.h"
-#include <functional>
+
 #include <algorithm>
+#include <functional>
+#include <queue>
 #include <stdint.h>
 #include <utility>
-#include <queue>
 
 /**
  * \file
@@ -34,7 +35,8 @@
  * Declaration of ns3::PriorityQueueScheduler class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup scheduler
@@ -76,30 +78,27 @@ public:
   virtual ~PriorityQueueScheduler ();
 
   // Inherited
-  virtual void Insert (const Scheduler::Event &ev);
+  virtual void Insert (const Scheduler::Event& ev);
   virtual bool IsEmpty (void) const;
   virtual Scheduler::Event PeekNext (void) const;
   virtual Scheduler::Event RemoveNext (void);
-  virtual void Remove (const Scheduler::Event &ev);
+  virtual void Remove (const Scheduler::Event& ev);
 
 private:
-
   /**
    * Custom priority_queue which supports remove,
    * and returns entries in _increasing_ time order.
    */
-  class EventPriorityQueue
-    : public std::priority_queue<Scheduler::Event,
-                                 std::vector <Scheduler::Event>,
-                                 std::greater<Scheduler::Event> >
+  class EventPriorityQueue : public std::priority_queue<Scheduler::Event,
+                                                        std::vector<Scheduler::Event>,
+                                                        std::greater<Scheduler::Event>>
   {
   public:
-
     /**
      * \copydoc PriorityQueueScheduler::Remove()
      * \returns \c true if the event was found, false otherwise.
      */
-    bool remove (const Scheduler::Event &ev);
+    bool remove (const Scheduler::Event& ev);
 
   };  // class EventPriorityQueue
 
@@ -108,6 +107,6 @@ private:
 
 };  // class PriorityQueueScheduler
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* PRIORITY_QUEUE_SCHEDULER_H */

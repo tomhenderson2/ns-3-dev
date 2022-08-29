@@ -24,34 +24,36 @@
  *                          Mohit P. Tahiliani <tahiliani@nitk.edu.in>
  */
 
+#include "fq-pie-queue-disc.h"
+
+#include "pie-queue-disc.h"
 
 #include "ns3/log.h"
-#include "ns3/string.h"
-#include "ns3/queue.h"
-#include "fq-pie-queue-disc.h"
-#include "pie-queue-disc.h"
 #include "ns3/net-device-queue-interface.h"
+#include "ns3/queue.h"
+#include "ns3/string.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("FqPieQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (FqPieFlow);
 
-TypeId FqPieFlow::GetTypeId (void)
+TypeId
+FqPieFlow::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FqPieFlow")
-    .SetParent<QueueDiscClass> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<FqPieFlow> ()
-  ;
+                          .SetParent<QueueDiscClass> ()
+                          .SetGroupName ("TrafficControl")
+                          .AddConstructor<FqPieFlow> ();
   return tid;
 }
 
 FqPieFlow::FqPieFlow ()
-  : m_deficit (0),
-    m_status (INACTIVE),
-    m_index (0)
+    : m_deficit (0),
+      m_status (INACTIVE),
+      m_index (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -109,128 +111,128 @@ FqPieFlow::GetIndex (void) const
   return m_index;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (FqPieQueueDisc);
 
-TypeId FqPieQueueDisc::GetTypeId (void)
+TypeId
+FqPieQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::FqPieQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<FqPieQueueDisc> ()
-    .AddAttribute ("UseEcn",
-                   "True to use ECN (packets are marked instead of being dropped)",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&FqPieQueueDisc::m_useEcn),
-                   MakeBooleanChecker ())
-    .AddAttribute ("MarkEcnThreshold",
-                   "ECN marking threshold (RFC 8033 suggests 0.1 (i.e., 10%) default)",
-                   DoubleValue (0.1),
-                   MakeDoubleAccessor (&FqPieQueueDisc::m_markEcnTh),
-                   MakeDoubleChecker<double> (0, 1))
-    .AddAttribute ("CeThreshold",
-                   "The FqPie CE threshold for marking packets",
-                   TimeValue (Time::Max ()),
-                   MakeTimeAccessor (&FqPieQueueDisc::m_ceThreshold),
-                   MakeTimeChecker ())
-    .AddAttribute ("UseL4s",
-                   "True to use L4S (only ECT1 packets are marked at CE threshold)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&FqPieQueueDisc::m_useL4s),
-                   MakeBooleanChecker ())
-    .AddAttribute ("MeanPktSize",
-                   "Average of packet size",
-                   UintegerValue (1000),
-                   MakeUintegerAccessor (&FqPieQueueDisc::m_meanPktSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("A",
-                   "Value of alpha",
-                   DoubleValue (0.125),
-                   MakeDoubleAccessor (&FqPieQueueDisc::m_a),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("B",
-                   "Value of beta",
-                   DoubleValue (1.25),
-                   MakeDoubleAccessor (&FqPieQueueDisc::m_b),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Tupdate",
-                   "Time period to calculate drop probability",
-                   TimeValue (Seconds (0.015)),
-                   MakeTimeAccessor (&FqPieQueueDisc::m_tUpdate),
-                   MakeTimeChecker ())
-    .AddAttribute ("Supdate",
-                   "Start time of the update timer",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&FqPieQueueDisc::m_sUpdate),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxSize",
-                   "The maximum number of packets accepted by this queue disc",
-                   QueueSizeValue (QueueSize ("10240p")),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-    .AddAttribute ("DequeueThreshold",
-                   "Minimum queue size in bytes before dequeue rate is measured",
-                   UintegerValue (16384),
-                   MakeUintegerAccessor (&FqPieQueueDisc::m_dqThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("QueueDelayReference",
-                   "Desired queue delay",
-                   TimeValue (Seconds (0.015)),
-                   MakeTimeAccessor (&FqPieQueueDisc::m_qDelayRef),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxBurstAllowance",
-                   "Current max burst allowance before random drop",
-                   TimeValue (Seconds (0.15)),
-                   MakeTimeAccessor (&FqPieQueueDisc::m_maxBurst),
-                   MakeTimeChecker ())
-    .AddAttribute ("UseDequeueRateEstimator",
-                   "Enable/Disable usage of Dequeue Rate Estimator",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&FqPieQueueDisc::m_useDqRateEstimator),
-                   MakeBooleanChecker ())
-    .AddAttribute ("UseCapDropAdjustment",
-                   "Enable/Disable Cap Drop Adjustment feature mentioned in RFC 8033",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&FqPieQueueDisc::m_isCapDropAdjustment),
-                   MakeBooleanChecker ())
-    .AddAttribute ("UseDerandomization",
-                   "Enable/Disable Derandomization feature mentioned in RFC 8033",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&FqPieQueueDisc::m_useDerandomization),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Flows",
-                   "The number of queues into which the incoming packets are classified",
-                   UintegerValue (1024),
-                   MakeUintegerAccessor (&FqPieQueueDisc::m_flows),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("DropBatchSize",
-                   "The maximum number of packets dropped from the fat flow",
-                   UintegerValue (64),
-                   MakeUintegerAccessor (&FqPieQueueDisc::m_dropBatchSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Perturbation",
-                   "The salt used as an additional input to the hash function used to classify packets",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&FqPieQueueDisc::m_perturbation),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("EnableSetAssociativeHash",
-                   "Enable/Disable Set Associative Hash",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&FqPieQueueDisc::m_enableSetAssociativeHash),
-                   MakeBooleanChecker ())
-    .AddAttribute ("SetWays",
-                   "The size of a set of queues (used by set associative hash)",
-                   UintegerValue (8),
-                   MakeUintegerAccessor (&FqPieQueueDisc::m_setWays),
-                   MakeUintegerChecker<uint32_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::FqPieQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<FqPieQueueDisc> ()
+            .AddAttribute ("UseEcn",
+                           "True to use ECN (packets are marked instead of being dropped)",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&FqPieQueueDisc::m_useEcn),
+                           MakeBooleanChecker ())
+            .AddAttribute ("MarkEcnThreshold",
+                           "ECN marking threshold (RFC 8033 suggests 0.1 (i.e., 10%) default)",
+                           DoubleValue (0.1),
+                           MakeDoubleAccessor (&FqPieQueueDisc::m_markEcnTh),
+                           MakeDoubleChecker<double> (0, 1))
+            .AddAttribute ("CeThreshold",
+                           "The FqPie CE threshold for marking packets",
+                           TimeValue (Time::Max ()),
+                           MakeTimeAccessor (&FqPieQueueDisc::m_ceThreshold),
+                           MakeTimeChecker ())
+            .AddAttribute ("UseL4s",
+                           "True to use L4S (only ECT1 packets are marked at CE threshold)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&FqPieQueueDisc::m_useL4s),
+                           MakeBooleanChecker ())
+            .AddAttribute ("MeanPktSize",
+                           "Average of packet size",
+                           UintegerValue (1000),
+                           MakeUintegerAccessor (&FqPieQueueDisc::m_meanPktSize),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("A",
+                           "Value of alpha",
+                           DoubleValue (0.125),
+                           MakeDoubleAccessor (&FqPieQueueDisc::m_a),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("B",
+                           "Value of beta",
+                           DoubleValue (1.25),
+                           MakeDoubleAccessor (&FqPieQueueDisc::m_b),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Tupdate",
+                           "Time period to calculate drop probability",
+                           TimeValue (Seconds (0.015)),
+                           MakeTimeAccessor (&FqPieQueueDisc::m_tUpdate),
+                           MakeTimeChecker ())
+            .AddAttribute ("Supdate",
+                           "Start time of the update timer",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&FqPieQueueDisc::m_sUpdate),
+                           MakeTimeChecker ())
+            .AddAttribute ("MaxSize",
+                           "The maximum number of packets accepted by this queue disc",
+                           QueueSizeValue (QueueSize ("10240p")),
+                           MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                           MakeQueueSizeChecker ())
+            .AddAttribute ("DequeueThreshold",
+                           "Minimum queue size in bytes before dequeue rate is measured",
+                           UintegerValue (16384),
+                           MakeUintegerAccessor (&FqPieQueueDisc::m_dqThreshold),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("QueueDelayReference",
+                           "Desired queue delay",
+                           TimeValue (Seconds (0.015)),
+                           MakeTimeAccessor (&FqPieQueueDisc::m_qDelayRef),
+                           MakeTimeChecker ())
+            .AddAttribute ("MaxBurstAllowance",
+                           "Current max burst allowance before random drop",
+                           TimeValue (Seconds (0.15)),
+                           MakeTimeAccessor (&FqPieQueueDisc::m_maxBurst),
+                           MakeTimeChecker ())
+            .AddAttribute ("UseDequeueRateEstimator",
+                           "Enable/Disable usage of Dequeue Rate Estimator",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&FqPieQueueDisc::m_useDqRateEstimator),
+                           MakeBooleanChecker ())
+            .AddAttribute ("UseCapDropAdjustment",
+                           "Enable/Disable Cap Drop Adjustment feature mentioned in RFC 8033",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&FqPieQueueDisc::m_isCapDropAdjustment),
+                           MakeBooleanChecker ())
+            .AddAttribute ("UseDerandomization",
+                           "Enable/Disable Derandomization feature mentioned in RFC 8033",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&FqPieQueueDisc::m_useDerandomization),
+                           MakeBooleanChecker ())
+            .AddAttribute ("Flows",
+                           "The number of queues into which the incoming packets are classified",
+                           UintegerValue (1024),
+                           MakeUintegerAccessor (&FqPieQueueDisc::m_flows),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("DropBatchSize",
+                           "The maximum number of packets dropped from the fat flow",
+                           UintegerValue (64),
+                           MakeUintegerAccessor (&FqPieQueueDisc::m_dropBatchSize),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Perturbation",
+                           "The salt used as an additional input to the hash function used to "
+                           "classify packets",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&FqPieQueueDisc::m_perturbation),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("EnableSetAssociativeHash",
+                           "Enable/Disable Set Associative Hash",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&FqPieQueueDisc::m_enableSetAssociativeHash),
+                           MakeBooleanChecker ())
+            .AddAttribute ("SetWays",
+                           "The size of a set of queues (used by set associative hash)",
+                           UintegerValue (8),
+                           MakeUintegerAccessor (&FqPieQueueDisc::m_setWays),
+                           MakeUintegerChecker<uint32_t> ());
   return tid;
 }
 
 FqPieQueueDisc::FqPieQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::MULTIPLE_QUEUES, QueueSizeUnit::PACKETS),
-    m_quantum (0)
+    : QueueDisc (QueueDiscSizePolicy::MULTIPLE_QUEUES, QueueSizeUnit::PACKETS),
+      m_quantum (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -266,9 +268,9 @@ FqPieQueueDisc::SetAssociativeHash (uint32_t flowHash)
     {
       auto it = m_flowsIndices.find (i);
 
-      if (it == m_flowsIndices.end ()
-          || (m_tags.find (i) != m_tags.end () && m_tags[i] == flowHash)
-          || StaticCast<FqPieFlow> (GetQueueDiscClass (it->second))->GetStatus () == FqPieFlow::INACTIVE)
+      if (it == m_flowsIndices.end () || (m_tags.find (i) != m_tags.end () && m_tags[i] == flowHash)
+          || StaticCast<FqPieFlow> (GetQueueDiscClass (it->second))->GetStatus ()
+                 == FqPieFlow::INACTIVE)
         {
           // this queue has not been created yet or is associated with this flow
           // or is inactive, hence we can use it
@@ -552,7 +554,8 @@ FqPieQueueDisc::FqPieDrop (void)
 
   do
     {
-      NS_LOG_DEBUG ("Drop packet (overflow); count: " << count << " len: " << len << " threshold: " << threshold);
+      NS_LOG_DEBUG ("Drop packet (overflow); count: " << count << " len: " << len
+                                                      << " threshold: " << threshold);
       item = qd->GetInternalQueue (0)->Dequeue ();
       DropAfterDequeue (item, OVERLIMIT_DROP);
       len += item->GetSize ();
@@ -562,5 +565,4 @@ FqPieQueueDisc::FqPieDrop (void)
   return index;
 }
 
-} // namespace ns3
-
+}  // namespace ns3

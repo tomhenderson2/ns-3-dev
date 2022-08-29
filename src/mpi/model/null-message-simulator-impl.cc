@@ -24,31 +24,31 @@
  * Implementation of class ns3::NullMessageSimulatorImpl.
  */
 
-
 #include "null-message-simulator-impl.h"
 
+#include "mpi-interface.h"
 #include "null-message-mpi-interface.h"
 #include "remote-channel-bundle-manager.h"
 #include "remote-channel-bundle.h"
-#include "mpi-interface.h"
 
-#include <ns3/simulator.h>
-#include <ns3/scheduler.h>
-#include <ns3/event-impl.h>
-#include <ns3/channel.h>
-#include <ns3/node-container.h>
-#include <ns3/double.h>
-#include <ns3/ptr.h>
-#include <ns3/pointer.h>
 #include <ns3/assert.h>
+#include <ns3/channel.h>
+#include <ns3/double.h>
+#include <ns3/event-impl.h>
 #include <ns3/log.h>
+#include <ns3/node-container.h>
+#include <ns3/pointer.h>
+#include <ns3/ptr.h>
+#include <ns3/scheduler.h>
+#include <ns3/simulator.h>
 
 #include <cmath>
-#include <iostream>
 #include <fstream>
 #include <iomanip>
+#include <iostream>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("NullMessageSimulatorImpl");
 
@@ -59,15 +59,16 @@ NullMessageSimulatorImpl* NullMessageSimulatorImpl::g_instance = 0;
 TypeId
 NullMessageSimulatorImpl::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::NullMessageSimulatorImpl")
-    .SetParent<SimulatorImpl> ()
-    .SetGroupName ("Mpi")
-    .AddConstructor<NullMessageSimulatorImpl> ()
-    .AddAttribute ("SchedulerTune", "Null Message scheduler tuning parameter",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&NullMessageSimulatorImpl::m_schedulerTune),
-                   MakeDoubleChecker<double> (0.01,1.0))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::NullMessageSimulatorImpl")
+            .SetParent<SimulatorImpl> ()
+            .SetGroupName ("Mpi")
+            .AddConstructor<NullMessageSimulatorImpl> ()
+            .AddAttribute ("SchedulerTune",
+                           "Null Message scheduler tuning parameter",
+                           DoubleValue (1.0),
+                           MakeDoubleAccessor (&NullMessageSimulatorImpl::m_schedulerTune),
+                           MakeDoubleChecker<double> (0.01, 1.0));
   return tid;
 }
 
@@ -183,17 +184,20 @@ NullMessageSimulatorImpl::CalculateLookAhead (void)
                 }
 
               /**
-               * Add this channel to the remote channel bundle from this task to MPI task on other side of the channel.
+               * Add this channel to the remote channel bundle from this task to MPI task on other
+               * side of the channel.
                */
-              Ptr<RemoteChannelBundle> remoteChannelBundle = RemoteChannelBundleManager::Find (remoteNode->GetSystemId ());
+              Ptr<RemoteChannelBundle> remoteChannelBundle
+                  = RemoteChannelBundleManager::Find (remoteNode->GetSystemId ());
               if (!remoteChannelBundle)
                 {
-                  remoteChannelBundle = RemoteChannelBundleManager::Add (remoteNode->GetSystemId ());
+                  remoteChannelBundle
+                      = RemoteChannelBundleManager::Add (remoteNode->GetSystemId ());
                 }
 
               TimeValue delay;
               channel->GetAttribute ("Delay", delay);
-              remoteChannelBundle->AddChannel (channel, delay.Get () );
+              remoteChannelBundle->AddChannel (channel, delay.Get ());
             }
         }
     }
@@ -230,8 +234,7 @@ NullMessageSimulatorImpl::ProcessOneEvent (void)
 
   Scheduler::Event next = m_events->RemoveNext ();
 
-  PreEventHook (EventId (next.impl, next.key.m_ts,
-                         next.key.m_context, next.key.m_uid));
+  PreEventHook (EventId (next.impl, next.key.m_ts, next.key.m_context, next.key.m_uid));
 
   NS_ASSERT (next.key.m_ts >= m_currentTs);
   m_unscheduledEvents--;
@@ -269,8 +272,8 @@ NullMessageSimulatorImpl::ScheduleNullMessageEvent (Ptr<RemoteChannelBundle> bun
 
   Time delay (m_schedulerTune * bundle->GetDelay ().GetTimeStep ());
 
-  bundle->SetEventId (Simulator::Schedule (delay, &NullMessageSimulatorImpl::NullMessageEventHandler,
-                                           this, PeekPointer (bundle)));
+  bundle->SetEventId (Simulator::Schedule (
+      delay, &NullMessageSimulatorImpl::NullMessageEventHandler, this, PeekPointer (bundle)));
 }
 
 void
@@ -282,8 +285,8 @@ NullMessageSimulatorImpl::RescheduleNullMessageEvent (Ptr<RemoteChannelBundle> b
 
   Time delay (m_schedulerTune * bundle->GetDelay ().GetTimeStep ());
 
-  bundle->SetEventId (Simulator::Schedule (delay, &NullMessageSimulatorImpl::NullMessageEventHandler,
-                                           this, PeekPointer (bundle)));
+  bundle->SetEventId (Simulator::Schedule (
+      delay, &NullMessageSimulatorImpl::NullMessageEventHandler, this, PeekPointer (bundle)));
 }
 
 void
@@ -312,7 +315,7 @@ NullMessageSimulatorImpl::Run (void)
     {
       Time nextTime = Next ();
 
-      if ( nextTime <= GetSafeTime () )
+      if (nextTime <= GetSafeTime ())
         {
           ProcessOneEvent ();
           HandleArrivingMessagesNonBlocking ();
@@ -366,7 +369,6 @@ NullMessageSimulatorImpl::GetSafeTime ()
   return m_safeTime;
 }
 
-
 uint32_t
 NullMessageSimulatorImpl::GetSystemId () const
 {
@@ -382,7 +384,7 @@ NullMessageSimulatorImpl::Stop (void)
 }
 
 void
-NullMessageSimulatorImpl::Stop (Time const &delay)
+NullMessageSimulatorImpl::Stop (const Time& delay)
 {
   NS_LOG_FUNCTION (this << delay.GetTimeStep ());
 
@@ -393,7 +395,7 @@ NullMessageSimulatorImpl::Stop (Time const &delay)
 // Schedule an event for a _relative_ time in the future.
 //
 EventId
-NullMessageSimulatorImpl::Schedule (Time const &delay, EventImpl *event)
+NullMessageSimulatorImpl::Schedule (const Time& delay, EventImpl* event)
 {
   NS_LOG_FUNCTION (this << delay.GetTimeStep () << event);
 
@@ -413,7 +415,9 @@ NullMessageSimulatorImpl::Schedule (Time const &delay, EventImpl *event)
 }
 
 void
-NullMessageSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay, EventImpl *event)
+NullMessageSimulatorImpl::ScheduleWithContext (uint32_t context,
+                                               const Time& delay,
+                                               EventImpl* event)
 {
   NS_LOG_FUNCTION (this << context << delay.GetTimeStep () << m_currentTs << event);
 
@@ -433,14 +437,14 @@ NullMessageSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &del
 }
 
 EventId
-NullMessageSimulatorImpl::ScheduleNow (EventImpl *event)
+NullMessageSimulatorImpl::ScheduleNow (EventImpl* event)
 {
   NS_LOG_FUNCTION (this << event);
   return Schedule (Time (0), event);
 }
 
 EventId
-NullMessageSimulatorImpl::ScheduleDestroy (EventImpl *event)
+NullMessageSimulatorImpl::ScheduleDestroy (EventImpl* event)
 {
   NS_LOG_FUNCTION (this << event);
 
@@ -457,7 +461,7 @@ NullMessageSimulatorImpl::Now (void) const
 }
 
 Time
-NullMessageSimulatorImpl::GetDelayLeft (const EventId &id) const
+NullMessageSimulatorImpl::GetDelayLeft (const EventId& id) const
 {
   if (IsExpired (id))
     {
@@ -470,7 +474,7 @@ NullMessageSimulatorImpl::GetDelayLeft (const EventId &id) const
 }
 
 void
-NullMessageSimulatorImpl::Remove (const EventId &id)
+NullMessageSimulatorImpl::Remove (const EventId& id)
 {
   if (id.GetUid () == EventId::UID::DESTROY)
     {
@@ -503,7 +507,7 @@ NullMessageSimulatorImpl::Remove (const EventId &id)
 }
 
 void
-NullMessageSimulatorImpl::Cancel (const EventId &id)
+NullMessageSimulatorImpl::Cancel (const EventId& id)
 {
   if (!IsExpired (id))
     {
@@ -512,17 +516,17 @@ NullMessageSimulatorImpl::Cancel (const EventId &id)
 }
 
 bool
-NullMessageSimulatorImpl::IsExpired (const EventId &id) const
+NullMessageSimulatorImpl::IsExpired (const EventId& id) const
 {
   if (id.GetUid () == EventId::UID::DESTROY)
     {
-      if (id.PeekEventImpl () == 0
-          || id.PeekEventImpl ()->IsCancelled ())
+      if (id.PeekEventImpl () == 0 || id.PeekEventImpl ()->IsCancelled ())
         {
           return true;
         }
       // destroy events.
-      for (DestroyEvents::const_iterator i = m_destroyEvents.begin (); i != m_destroyEvents.end (); i++)
+      for (DestroyEvents::const_iterator i = m_destroyEvents.begin (); i != m_destroyEvents.end ();
+           i++)
         {
           if (*i == id)
             {
@@ -531,10 +535,8 @@ NullMessageSimulatorImpl::IsExpired (const EventId &id) const
         }
       return true;
     }
-  if (id.PeekEventImpl () == 0
-      || id.GetTs () < m_currentTs
-      || (id.GetTs () == m_currentTs
-          && id.GetUid () <= m_currentUid)
+  if (id.PeekEventImpl () == 0 || id.GetTs () < m_currentTs
+      || (id.GetTs () == m_currentTs && id.GetUid () <= m_currentUid)
       || id.PeekEventImpl ()->IsCancelled ())
     {
       return true;
@@ -565,15 +567,18 @@ NullMessageSimulatorImpl::GetEventCount (void) const
   return m_eventCount;
 }
 
-Time NullMessageSimulatorImpl::CalculateGuaranteeTime (uint32_t nodeSysId)
+Time
+NullMessageSimulatorImpl::CalculateGuaranteeTime (uint32_t nodeSysId)
 {
   Ptr<RemoteChannelBundle> bundle = RemoteChannelBundleManager::Find (nodeSysId);
   NS_ASSERT (bundle);
 
-  return Min (NullMessageSimulatorImpl::GetInstance ()->Next (), GetSafeTime ()) + bundle->GetDelay ();
+  return Min (NullMessageSimulatorImpl::GetInstance ()->Next (), GetSafeTime ())
+         + bundle->GetDelay ();
 }
 
-void NullMessageSimulatorImpl::NullMessageEventHandler (RemoteChannelBundle* bundle)
+void
+NullMessageSimulatorImpl::NullMessageEventHandler (RemoteChannelBundle* bundle)
 {
   NS_LOG_FUNCTION (this << bundle);
 
@@ -583,12 +588,10 @@ void NullMessageSimulatorImpl::NullMessageEventHandler (RemoteChannelBundle* bun
   ScheduleNullMessageEvent (bundle);
 }
 
-
 NullMessageSimulatorImpl*
 NullMessageSimulatorImpl::GetInstance (void)
 {
   NS_ASSERT (g_instance != 0);
   return g_instance;
 }
-} // namespace ns3
-
+}  // namespace ns3

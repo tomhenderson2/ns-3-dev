@@ -18,9 +18,11 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "attribute.h"
-#include "log.h"
+
 #include "fatal-error.h"
+#include "log.h"
 #include "string.h"
+
 #include <sstream>
 
 /**
@@ -30,28 +32,37 @@
  * ns3::AttributeChecker implementations.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("AttributeValue");
 
 AttributeValue::AttributeValue ()
-{}
-AttributeValue::~AttributeValue ()
-{}
+{
+}
 
+AttributeValue::~AttributeValue ()
+{
+}
 
 AttributeAccessor::AttributeAccessor ()
-{}
+{
+}
+
 AttributeAccessor::~AttributeAccessor ()
-{}
+{
+}
 
 AttributeChecker::AttributeChecker ()
-{}
+{
+}
+
 AttributeChecker::~AttributeChecker ()
-{}
+{
+}
 
 Ptr<AttributeValue>
-AttributeChecker::CreateValidValue (const AttributeValue &value) const
+AttributeChecker::CreateValidValue (const AttributeValue& value) const
 {
   NS_LOG_FUNCTION (this << &value);
   if (Check (value))
@@ -59,7 +70,7 @@ AttributeChecker::CreateValidValue (const AttributeValue &value) const
       return value.Copy ();
     }
   // attempt to convert to string.
-  const StringValue *str = dynamic_cast<const StringValue *> (&value);
+  const StringValue* str = dynamic_cast<const StringValue*> (&value);
   if (str == 0)
     {
       return 0;
@@ -83,18 +94,21 @@ EmptyAttributeValue::EmptyAttributeValue ()
 {
   NS_LOG_FUNCTION (this);
 }
+
 Ptr<AttributeValue>
 EmptyAttributeValue::Copy (void) const
 {
   NS_LOG_FUNCTION (this);
   return Create<EmptyAttributeValue> ();
 }
+
 std::string
 EmptyAttributeValue::SerializeToString (Ptr<const AttributeChecker> checker) const
 {
   NS_LOG_FUNCTION (this << checker);
   return "";
 }
+
 bool
 EmptyAttributeValue::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker)
 {
@@ -102,25 +116,28 @@ EmptyAttributeValue::DeserializeFromString (std::string value, Ptr<const Attribu
   return true;
 }
 
-EmptyAttributeAccessor::EmptyAttributeAccessor () : AttributeAccessor ()
-{}
+EmptyAttributeAccessor::EmptyAttributeAccessor ()
+    : AttributeAccessor ()
+{
+}
 
 EmptyAttributeAccessor::~EmptyAttributeAccessor ()
-{}
+{
+}
 
 bool
-EmptyAttributeAccessor::Set (ObjectBase * object, const AttributeValue &value) const
+EmptyAttributeAccessor::Set (ObjectBase* object, const AttributeValue& value) const
 {
-  (void) object;
-  (void) value;
+  (void)object;
+  (void)value;
   return true;
 }
 
 bool
-EmptyAttributeAccessor::Get (const ObjectBase * object, AttributeValue &attribute) const
+EmptyAttributeAccessor::Get (const ObjectBase* object, AttributeValue& attribute) const
 {
-  (void) object;
-  (void) attribute;
+  (void)object;
+  (void)attribute;
   return true;
 }
 
@@ -136,16 +153,19 @@ EmptyAttributeAccessor::HasSetter (void) const
   return false;
 }
 
-EmptyAttributeChecker::EmptyAttributeChecker () : AttributeChecker ()
-{}
+EmptyAttributeChecker::EmptyAttributeChecker ()
+    : AttributeChecker ()
+{
+}
 
 EmptyAttributeChecker::~EmptyAttributeChecker ()
-{}
+{
+}
 
 bool
-EmptyAttributeChecker::Check (const AttributeValue &value) const
+EmptyAttributeChecker::Check (const AttributeValue& value) const
 {
-  (void) value;
+  (void)value;
   return true;
 }
 
@@ -175,12 +195,11 @@ EmptyAttributeChecker::Create (void) const
 }
 
 bool
-EmptyAttributeChecker::Copy (const AttributeValue &source, AttributeValue &destination) const
+EmptyAttributeChecker::Copy (const AttributeValue& source, AttributeValue& destination) const
 {
-  (void) source;
-  (void) destination;
+  (void)source;
+  (void)destination;
   return true;
 }
 
-
-} // namespace ns3
+}  // namespace ns3

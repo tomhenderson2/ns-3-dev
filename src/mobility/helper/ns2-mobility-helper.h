@@ -23,12 +23,14 @@
 #ifndef NS2_MOBILITY_HELPER_H
 #define NS2_MOBILITY_HELPER_H
 
-#include <string>
-#include <stdint.h>
-#include "ns3/ptr.h"
 #include "ns3/object.h"
+#include "ns3/ptr.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <string>
+
+namespace ns3
+{
 
 class ConstantVelocityMobilityModel;
 
@@ -112,7 +114,9 @@ private:
   {
   public:
     virtual ~ObjectStore ()
-    {}
+    {
+    }
+
     /**
      * Return ith object in store
      * \param i index
@@ -120,24 +124,27 @@ private:
      */
     virtual Ptr<Object> Get (uint32_t i) const = 0;
   };
+
   /**
    * Parses ns-2 mobility file to create ns-3 mobility events
    * \param store Object store containing ns-3 mobility models
    */
-  void ConfigNodesMovements (const ObjectStore &store) const;
+  void ConfigNodesMovements (const ObjectStore& store) const;
   /**
    * Get or create a ConstantVelocityMobilityModel corresponding to idString
    * \param idString string name for a node
    * \param store Object store containing ns-3 mobility models
    * \return pointer to a ConstantVelocityMobilityModel
    */
-  Ptr<ConstantVelocityMobilityModel> GetMobilityModel (std::string idString, const ObjectStore &store) const;
-  std::string m_filename; //!< filename of file containing ns-2 mobility trace
+  Ptr<ConstantVelocityMobilityModel> GetMobilityModel (std::string idString,
+                                                       const ObjectStore& store) const;
+  std::string m_filename;  //!< filename of file containing ns-2 mobility trace
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-namespace ns3 {
+namespace ns3
+{
 
 template <typename T>
 void
@@ -147,10 +154,13 @@ Ns2MobilityHelper::Install (T begin, T end) const
   {
   public:
     MyObjectStore (T begin, T end)
-      : m_begin (begin),
-        m_end (end)
-    {}
-    virtual Ptr<Object> Get (uint32_t i) const
+        : m_begin (begin),
+          m_end (end)
+    {
+    }
+
+    virtual Ptr<Object>
+    Get (uint32_t i) const
     {
       T iterator = m_begin;
       iterator += i;
@@ -165,10 +175,10 @@ Ns2MobilityHelper::Install (T begin, T end) const
     T m_begin;
     T m_end;
   };
+
   ConfigNodesMovements (MyObjectStore (begin, end));
 }
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* NS2_MOBILITY_HELPER_H */

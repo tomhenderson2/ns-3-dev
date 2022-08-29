@@ -18,18 +18,17 @@
  * Author: Timo Bingmann <timo.bingmann@student.kit.edu>
  */
 
-#include "ns3/propagation-loss-model.h"
-#include "ns3/jakes-propagation-loss-model.h"
-#include "ns3/constant-position-mobility-model.h"
-
-#include "ns3/config.h"
-#include "ns3/command-line.h"
-#include "ns3/string.h"
 #include "ns3/boolean.h"
+#include "ns3/command-line.h"
+#include "ns3/config.h"
+#include "ns3/constant-position-mobility-model.h"
 #include "ns3/double.h"
-#include "ns3/pointer.h"
 #include "ns3/gnuplot.h"
+#include "ns3/jakes-propagation-loss-model.h"
+#include "ns3/pointer.h"
+#include "ns3/propagation-loss-model.h"
 #include "ns3/simulator.h"
+#include "ns3/string.h"
 
 #include <map>
 
@@ -37,7 +36,8 @@ using namespace ns3;
 
 /// Round a double number to the given precision. e.g. dround(0.234, 0.1) = 0.2
 /// and dround(0.257, 0.1) = 0.3
-static double dround (double number, double precision)
+static double
+dround (double number, double precision)
 {
   number /= precision;
   if (number >= 0)
@@ -64,7 +64,7 @@ TestDeterministic (Ptr<PropagationLossModel> model, double targetDistance, doubl
   plot.AppendExtra ("set ylabel 'rxPower (dBm)'");
   plot.AppendExtra ("set key top right");
 
-  double txPowerDbm = +20; // dBm
+  double txPowerDbm = +20;  // dBm
 
   Gnuplot2dDataset dataset;
 
@@ -93,13 +93,16 @@ TestDeterministic (Ptr<PropagationLossModel> model, double targetDistance, doubl
 
   plot.AddDataset (dataset);
 
-  plot.AddDataset ( Gnuplot2dFunction ("-94 dBm CSThreshold", "-94.0") );
+  plot.AddDataset (Gnuplot2dFunction ("-94 dBm CSThreshold", "-94.0"));
 
   return plot;
 }
 
 static Gnuplot
-TestProbabilistic (Ptr<PropagationLossModel> model, double targetDistance, double step, unsigned int samples)
+TestProbabilistic (Ptr<PropagationLossModel> model,
+                   double targetDistance,
+                   double step,
+                   unsigned int samples)
 {
   Ptr<ConstantPositionMobilityModel> a = CreateObject<ConstantPositionMobilityModel> ();
   Ptr<ConstantPositionMobilityModel> b = CreateObject<ConstantPositionMobilityModel> ();
@@ -117,7 +120,7 @@ TestProbabilistic (Ptr<PropagationLossModel> model, double targetDistance, doubl
   plot.AppendExtra ("set ytics offset 0,-0.5");
   plot.AppendExtra ("set xrange [100:]");
 
-  double txPowerDbm = +20; // dBm
+  double txPowerDbm = +20;  // dBm
 
   Gnuplot3dDataset dataset;
 
@@ -143,14 +146,13 @@ TestProbabilistic (Ptr<PropagationLossModel> model, double targetDistance, doubl
             double rxPowerDbm = model->CalcRxPower (txPowerDbm, a, b);
             rxPowerDbm = dround (rxPowerDbm, 1.0);
 
-            rxPowerMap[ rxPowerDbm ]++;
+            rxPowerMap[rxPowerDbm]++;
 
             Simulator::Stop (Seconds (0.01));
             Simulator::Run ();
           }
 
-        for (rxPowerMapType::const_iterator i = rxPowerMap.begin ();
-             i != rxPowerMap.end (); ++i)
+        for (rxPowerMapType::const_iterator i = rxPowerMap.begin (); i != rxPowerMap.end (); ++i)
           {
             dataset.Add (distance, i->first, (double)i->second / (double)samples);
           }
@@ -182,7 +184,7 @@ TestDeterministicByTime (Ptr<PropagationLossModel> model,
   plot.AppendExtra ("set ylabel 'rxPower (dBm)'");
   plot.AppendExtra ("set key center right");
 
-  double txPowerDbm = +20; // dBm
+  double txPowerDbm = +20;  // dBm
 
   Gnuplot2dDataset dataset;
 
@@ -193,7 +195,7 @@ TestDeterministicByTime (Ptr<PropagationLossModel> model,
     b->SetPosition (Vector (distance, 0.0, 0.0));
 
     Time start = Simulator::Now ();
-    while ( Simulator::Now () < start + timeTotal )
+    while (Simulator::Now () < start + timeTotal)
       {
         // CalcRxPower() returns dBm.
         double rxPowerDbm = model->CalcRxPower (txPowerDbm, a, b);
@@ -212,12 +214,13 @@ TestDeterministicByTime (Ptr<PropagationLossModel> model,
 
   plot.AddDataset (dataset);
 
-  plot.AddDataset ( Gnuplot2dFunction ("-94 dBm CSThreshold", "-94.0") );
+  plot.AddDataset (Gnuplot2dFunction ("-94 dBm CSThreshold", "-94.0"));
 
   return plot;
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   bool test = false;
   CommandLine cmd (__FILE__);
@@ -260,7 +263,8 @@ int main (int argc, char *argv[])
 
   {
     Ptr<RandomPropagationLossModel> random = CreateObject<RandomPropagationLossModel> ();
-    Ptr<ExponentialRandomVariable> expVar = CreateObjectWithAttributes<ExponentialRandomVariable> ("Mean", DoubleValue (50.0));
+    Ptr<ExponentialRandomVariable> expVar
+        = CreateObjectWithAttributes<ExponentialRandomVariable> ("Mean", DoubleValue (50.0));
     random->SetAttribute ("Variable", PointerValue (expVar));
 
     Gnuplot plot = TestDeterministic (random, testDeterministicDistance, 10.0);
@@ -275,7 +279,8 @@ int main (int argc, char *argv[])
     Config::SetDefault ("ns3::JakesProcess::DopplerFrequencyHz", DoubleValue (477.9));
 
     Gnuplot plot = TestDeterministicByTime (jakes, Seconds (0.001), testJakesTimeOneMsRes, 100.0);
-    plot.SetTitle ("ns3::JakesPropagationLossModel (with 477.9 Hz shift and 1 millisec resolution)");
+    plot.SetTitle (
+        "ns3::JakesPropagationLossModel (with 477.9 Hz shift and 1 millisec resolution)");
     gnuplots.AddPlot (plot);
     // Usually objects are aggregated either to a Node or a Channel, and this aggregation ensures
     // a proper call to Dispose.
@@ -289,8 +294,10 @@ int main (int argc, char *argv[])
     // doppler frequency shift for 5.15 GHz at 100 km/h
     Config::SetDefault ("ns3::JakesProcess::DopplerFrequencyHz", DoubleValue (477.9));
 
-    Gnuplot plot = TestDeterministicByTime (jakes, Seconds (0.0001), testJakesTimeZeroDotOneMsRes, 100.0);
-    plot.SetTitle ("ns3::JakesPropagationLossModel (with 477.9 Hz shift and 0.1 millisec resolution)");
+    Gnuplot plot
+        = TestDeterministicByTime (jakes, Seconds (0.0001), testJakesTimeZeroDotOneMsRes, 100.0);
+    plot.SetTitle (
+        "ns3::JakesPropagationLossModel (with 477.9 Hz shift and 0.1 millisec resolution)");
     gnuplots.AddPlot (plot);
     // Usually objects are aggregated either to a Node or a Channel, and this aggregation ensures
     // a proper call to Dispose.
@@ -299,7 +306,8 @@ int main (int argc, char *argv[])
   }
 
   {
-    Ptr<ThreeLogDistancePropagationLossModel> log3 = CreateObject<ThreeLogDistancePropagationLossModel> ();
+    Ptr<ThreeLogDistancePropagationLossModel> log3
+        = CreateObject<ThreeLogDistancePropagationLossModel> ();
 
     Gnuplot plot = TestDeterministic (log3, testDeterministicDistance, 10.0);
     plot.SetTitle ("ns3::ThreeLogDistancePropagationLossModel (Defaults)");
@@ -307,7 +315,8 @@ int main (int argc, char *argv[])
   }
 
   {
-    Ptr<ThreeLogDistancePropagationLossModel> log3 = CreateObject<ThreeLogDistancePropagationLossModel> ();
+    Ptr<ThreeLogDistancePropagationLossModel> log3
+        = CreateObject<ThreeLogDistancePropagationLossModel> ();
     // more prominent example values:
     log3->SetAttribute ("Exponent0", DoubleValue (1.0));
     log3->SetAttribute ("Exponent1", DoubleValue (3.0));
@@ -321,19 +330,23 @@ int main (int argc, char *argv[])
   {
     Ptr<NakagamiPropagationLossModel> nak = CreateObject<NakagamiPropagationLossModel> ();
 
-    Gnuplot plot = TestProbabilistic (nak, testProbabilisticDistance, 100.0, testProbabilisticSamples);
+    Gnuplot plot
+        = TestProbabilistic (nak, testProbabilisticDistance, 100.0, testProbabilisticSamples);
     plot.SetTitle ("ns3::NakagamiPropagationLossModel (Default Parameters)");
     gnuplots.AddPlot (plot);
   }
 
   {
-    Ptr<ThreeLogDistancePropagationLossModel> log3 = CreateObject<ThreeLogDistancePropagationLossModel> ();
+    Ptr<ThreeLogDistancePropagationLossModel> log3
+        = CreateObject<ThreeLogDistancePropagationLossModel> ();
 
     Ptr<NakagamiPropagationLossModel> nak = CreateObject<NakagamiPropagationLossModel> ();
     log3->SetNext (nak);
 
-    Gnuplot plot = TestProbabilistic (log3, testProbabilisticDistance, 100.0, testProbabilisticSamples);
-    plot.SetTitle ("ns3::ThreeLogDistancePropagationLossModel and ns3::NakagamiPropagationLossModel (Default Parameters)");
+    Gnuplot plot
+        = TestProbabilistic (log3, testProbabilisticDistance, 100.0, testProbabilisticSamples);
+    plot.SetTitle ("ns3::ThreeLogDistancePropagationLossModel and "
+                   "ns3::NakagamiPropagationLossModel (Default Parameters)");
     gnuplots.AddPlot (plot);
   }
 

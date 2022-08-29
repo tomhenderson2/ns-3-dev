@@ -18,15 +18,17 @@
  * Author: Mitch Watrous (watrous@u.washington.edu)
  */
 
-#include <iostream>
-#include <fstream>
-#include <string>
-
 #include "gnuplot-aggregator.h"
+
 #include "ns3/abort.h"
 #include "ns3/log.h"
 
-namespace ns3 {
+#include <fstream>
+#include <iostream>
+#include <string>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("GnuplotAggregator");
 
@@ -35,23 +37,21 @@ NS_OBJECT_ENSURE_REGISTERED (GnuplotAggregator);
 TypeId
 GnuplotAggregator::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::GnuplotAggregator")
-    .SetParent<DataCollectionObject> ()
-    .SetGroupName ("Stats")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::GnuplotAggregator").SetParent<DataCollectionObject> ().SetGroupName ("Stats");
 
   return tid;
 }
 
-GnuplotAggregator::GnuplotAggregator (const std::string &outputFileNameWithoutExtension)
-  : m_outputFileNameWithoutExtension (outputFileNameWithoutExtension),
-    m_graphicsFileName               (m_outputFileNameWithoutExtension + ".png"),
-    m_title                          ("Data Values"),
-    m_xLegend                        ("X Values"),
-    m_yLegend                        ("Y Values"),
-    m_titleSet                       (false),
-    m_xAndYLegendsSet                (false),
-    m_gnuplot                        (m_graphicsFileName)
+GnuplotAggregator::GnuplotAggregator (const std::string& outputFileNameWithoutExtension)
+    : m_outputFileNameWithoutExtension (outputFileNameWithoutExtension),
+      m_graphicsFileName (m_outputFileNameWithoutExtension + ".png"),
+      m_title ("Data Values"),
+      m_xLegend ("X Values"),
+      m_yLegend ("Y Values"),
+      m_titleSet (false),
+      m_xAndYLegendsSet (false),
+      m_gnuplot (m_graphicsFileName)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -68,9 +68,9 @@ GnuplotAggregator::~GnuplotAggregator ()
       NS_LOG_WARN ("Warning: The axis legends were not set for the gnuplot aggregator");
     }
 
-  std::string dataFileName     = m_outputFileNameWithoutExtension + ".dat";
-  std::string plotFileName     = m_outputFileNameWithoutExtension + ".plt";
-  std::string scriptFileName   = m_outputFileNameWithoutExtension + ".sh";
+  std::string dataFileName = m_outputFileNameWithoutExtension + ".dat";
+  std::string plotFileName = m_outputFileNameWithoutExtension + ".plt";
+  std::string scriptFileName = m_outputFileNameWithoutExtension + ".sh";
 
   // Open the gnuplot plot and data files.
   std::ofstream plotFile;
@@ -159,11 +159,8 @@ GnuplotAggregator::Write2dWithYErrorDelta (std::string context,
 }
 
 void
-GnuplotAggregator::Write2dWithXYErrorDelta (std::string context,
-                                            double x,
-                                            double y,
-                                            double xErrorDelta,
-                                            double yErrorDelta)
+GnuplotAggregator::Write2dWithXYErrorDelta (
+    std::string context, double x, double y, double xErrorDelta, double yErrorDelta)
 {
   NS_LOG_FUNCTION (this << context << x << y << xErrorDelta << yErrorDelta);
 
@@ -180,7 +177,7 @@ GnuplotAggregator::Write2dWithXYErrorDelta (std::string context,
 }
 
 void
-GnuplotAggregator::SetTerminal (const std::string &terminal)
+GnuplotAggregator::SetTerminal (const std::string& terminal)
 {
   // Change the extension for the graphics file.
   m_graphicsFileName = m_outputFileNameWithoutExtension + "." + terminal;
@@ -191,7 +188,7 @@ GnuplotAggregator::SetTerminal (const std::string &terminal)
 }
 
 void
-GnuplotAggregator::SetTitle (const std::string &title)
+GnuplotAggregator::SetTitle (const std::string& title)
 {
   NS_LOG_FUNCTION (this << title);
   m_gnuplot.SetTitle (title);
@@ -199,7 +196,7 @@ GnuplotAggregator::SetTitle (const std::string &title)
 }
 
 void
-GnuplotAggregator::SetLegend (const std::string &xLegend, const std::string &yLegend)
+GnuplotAggregator::SetLegend (const std::string& xLegend, const std::string& yLegend)
 {
   NS_LOG_FUNCTION (this << xLegend << yLegend);
   m_gnuplot.SetLegend (xLegend, yLegend);
@@ -207,21 +204,21 @@ GnuplotAggregator::SetLegend (const std::string &xLegend, const std::string &yLe
 }
 
 void
-GnuplotAggregator::SetExtra (const std::string &extra)
+GnuplotAggregator::SetExtra (const std::string& extra)
 {
   NS_LOG_FUNCTION (this << extra);
   m_gnuplot.SetExtra (extra);
 }
 
 void
-GnuplotAggregator::AppendExtra (const std::string &extra)
+GnuplotAggregator::AppendExtra (const std::string& extra)
 {
   NS_LOG_FUNCTION (this << extra);
   m_gnuplot.AppendExtra (extra);
 }
 
 void
-GnuplotAggregator::Add2dDataset (const std::string &dataset, const std::string &title)
+GnuplotAggregator::Add2dDataset (const std::string& dataset, const std::string& title)
 {
   NS_LOG_FUNCTION (this << dataset << title);
 
@@ -239,14 +236,14 @@ GnuplotAggregator::Add2dDataset (const std::string &dataset, const std::string &
 }
 
 void
-GnuplotAggregator::Set2dDatasetDefaultExtra (const std::string &extra)
+GnuplotAggregator::Set2dDatasetDefaultExtra (const std::string& extra)
 {
   NS_LOG_FUNCTION (extra);
   Gnuplot2dDataset::SetDefaultExtra (extra);
 }
 
 void
-GnuplotAggregator::Set2dDatasetExtra (const std::string &dataset, const std::string &extra)
+GnuplotAggregator::Set2dDatasetExtra (const std::string& dataset, const std::string& extra)
 {
   NS_LOG_FUNCTION (this << dataset << extra);
   if (m_2dDatasetMap.count (dataset) == 0)
@@ -259,7 +256,7 @@ GnuplotAggregator::Set2dDatasetExtra (const std::string &dataset, const std::str
 }
 
 void
-GnuplotAggregator::Write2dDatasetEmptyLine (const std::string &dataset)
+GnuplotAggregator::Write2dDatasetEmptyLine (const std::string& dataset)
 {
   NS_LOG_FUNCTION (this << dataset);
   if (m_2dDatasetMap.count (dataset) == 0)
@@ -282,7 +279,8 @@ GnuplotAggregator::Set2dDatasetDefaultStyle (enum Gnuplot2dDataset::Style style)
 }
 
 void
-GnuplotAggregator::Set2dDatasetStyle (const std::string &dataset, enum Gnuplot2dDataset::Style style)
+GnuplotAggregator::Set2dDatasetStyle (const std::string& dataset,
+                                      enum Gnuplot2dDataset::Style style)
 {
   NS_LOG_FUNCTION (this << dataset << style);
   if (m_2dDatasetMap.count (dataset) == 0)
@@ -302,7 +300,8 @@ GnuplotAggregator::Set2dDatasetDefaultErrorBars (enum Gnuplot2dDataset::ErrorBar
 }
 
 void
-GnuplotAggregator::Set2dDatasetErrorBars (const std::string &dataset, enum Gnuplot2dDataset::ErrorBars errorBars)
+GnuplotAggregator::Set2dDatasetErrorBars (const std::string& dataset,
+                                          enum Gnuplot2dDataset::ErrorBars errorBars)
 {
   NS_LOG_FUNCTION (this << dataset << errorBars);
   if (m_2dDatasetMap.count (dataset) == 0)
@@ -321,20 +320,19 @@ GnuplotAggregator::SetKeyLocation (enum GnuplotAggregator::KeyLocation keyLocati
   // Set the specified key location.
   switch (keyLocation)
     {
-      case NO_KEY:
-        m_gnuplot.AppendExtra ("set key off");
-        break;
-      case KEY_ABOVE:
-        m_gnuplot.AppendExtra ("set key outside center above");
-        break;
-      case KEY_BELOW:
-        m_gnuplot.AppendExtra ("set key outside center below");
-        break;
-      default:
-        m_gnuplot.AppendExtra ("set key inside");
-        break;
+    case NO_KEY:
+      m_gnuplot.AppendExtra ("set key off");
+      break;
+    case KEY_ABOVE:
+      m_gnuplot.AppendExtra ("set key outside center above");
+      break;
+    case KEY_BELOW:
+      m_gnuplot.AppendExtra ("set key outside center below");
+      break;
+    default:
+      m_gnuplot.AppendExtra ("set key inside");
+      break;
     }
 }
 
-} // namespace ns3
-
+}  // namespace ns3

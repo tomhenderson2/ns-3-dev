@@ -29,22 +29,23 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 
-#include <sstream>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
-#include "ns3/internet-module.h"
+#include "ns3/core-module.h"
 #include "ns3/dsr-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/yans-wifi-helper.h"
+
+#include <sstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("DsrTest");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   //
   // Users may find it convenient to turn on explicit debugging
@@ -82,9 +83,9 @@ main (int argc, char *argv[])
   double dataTime = 500.0;
   double ppers = 1;
   uint32_t packetSize = 64;
-  double dataStart = 100.0; // start sending data at 100s
+  double dataStart = 100.0;  // start sending data at 100s
 
-  //mobility parameters
+  // mobility parameters
   double pauseTime = 0.0;
   double nodeSpeed = 20.0;
   double txpDistance = 250.0;
@@ -93,7 +94,7 @@ main (int argc, char *argv[])
   std::string dataMode ("DsssRate11Mbps");
   std::string phyMode ("DsssRate11Mbps");
 
-  //Allow users to override the default parameters and set it to new ones from CommandLine.
+  // Allow users to override the default parameters and set it to new ones from CommandLine.
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nWifis", "Number of wifi nodes", nWifis);
   cmd.AddValue ("nSinks", "Number of SINK traffic nodes", nSinks);
@@ -115,7 +116,8 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
   Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue ("2200"));
   // disable fragmentation for frames below 2200 bytes
-  Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold", StringValue ("2200"));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold",
+                      StringValue ("2200"));
 
   NS_LOG_INFO ("setting the default phy and channel parameters ");
   WifiHelper wifi;
@@ -124,12 +126,16 @@ main (int argc, char *argv[])
 
   YansWifiChannelHelper wifiChannel;
   wifiChannel.SetPropagationDelay ("ns3::ConstantSpeedPropagationDelayModel");
-  wifiChannel.AddPropagationLoss ("ns3::RangePropagationLossModel", "MaxRange", DoubleValue (txpDistance));
+  wifiChannel.AddPropagationLoss (
+      "ns3::RangePropagationLossModel", "MaxRange", DoubleValue (txpDistance));
   wifiPhy.SetChannel (wifiChannel.Create ());
 
   // Add a mac and disable rate control
   WifiMacHelper wifiMac;
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue (dataMode), "ControlMode",
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
+                                "DataMode",
+                                StringValue (dataMode),
+                                "ControlMode",
                                 StringValue (phyMode));
 
   wifiMac.SetType ("ns3::AdhocWifiMac");
@@ -149,21 +155,21 @@ main (int argc, char *argv[])
   Ptr<PositionAllocator> taPositionAlloc = pos.Create ()->GetObject<PositionAllocator> ();
 
   std::ostringstream speedUniformRandomVariableStream;
-  speedUniformRandomVariableStream << "ns3::UniformRandomVariable[Min=0.0|Max="
-                                   << nodeSpeed
-                                   << "]";
+  speedUniformRandomVariableStream << "ns3::UniformRandomVariable[Min=0.0|Max=" << nodeSpeed << "]";
 
   std::ostringstream pauseConstantRandomVariableStream;
-  pauseConstantRandomVariableStream << "ns3::ConstantRandomVariable[Constant="
-                                    << pauseTime
-                                    << "]";
+  pauseConstantRandomVariableStream << "ns3::ConstantRandomVariable[Constant=" << pauseTime << "]";
 
-  adhocMobility.SetMobilityModel ("ns3::RandomWaypointMobilityModel",
-                                  //                                  "Speed", StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=nodeSpeed]"),
-                                  "Speed", StringValue (speedUniformRandomVariableStream.str ()),
-                                  "Pause", StringValue (pauseConstantRandomVariableStream.str ()),
-                                  "PositionAllocator", PointerValue (taPositionAlloc)
-                                  );
+  adhocMobility.SetMobilityModel (
+      "ns3::RandomWaypointMobilityModel",
+      //                                  "Speed", StringValue
+      //                                  ("ns3::UniformRandomVariable[Min=0.0|Max=nodeSpeed]"),
+      "Speed",
+      StringValue (speedUniformRandomVariableStream.str ()),
+      "Pause",
+      StringValue (pauseConstantRandomVariableStream.str ()),
+      "PositionAllocator",
+      PointerValue (taPositionAlloc));
   adhocMobility.Install (adhocNodes);
 
   InternetStackHelper internet;
@@ -179,16 +185,19 @@ main (int argc, char *argv[])
   allInterfaces = address.Assign (allDevices);
 
   uint16_t port = 9;
-  double randomStartTime = (1 / ppers) / nSinks; //distributed btw 1s evenly as we are sending 4pkt/s
+  double randomStartTime
+      = (1 / ppers) / nSinks;  // distributed btw 1s evenly as we are sending 4pkt/s
 
   for (uint32_t i = 0; i < nSinks; ++i)
     {
-      PacketSinkHelper sink ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), port));
+      PacketSinkHelper sink ("ns3::UdpSocketFactory",
+                             InetSocketAddress (Ipv4Address::GetAny (), port));
       ApplicationContainer apps_sink = sink.Install (adhocNodes.Get (i));
       apps_sink.Start (Seconds (0.0));
       apps_sink.Stop (Seconds (TotalTime));
 
-      OnOffHelper onoff1 ("ns3::UdpSocketFactory", Address (InetSocketAddress (allInterfaces.GetAddress (i), port)));
+      OnOffHelper onoff1 ("ns3::UdpSocketFactory",
+                          Address (InetSocketAddress (allInterfaces.GetAddress (i), port)));
       onoff1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"));
       onoff1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
       onoff1.SetAttribute ("PacketSize", UintegerValue (packetSize));
@@ -204,4 +213,3 @@ main (int argc, char *argv[])
   Simulator::Run ();
   Simulator::Destroy ();
 }
-

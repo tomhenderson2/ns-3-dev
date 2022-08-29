@@ -21,19 +21,21 @@
 #ifndef DATA_CALCULATOR_H
 #define DATA_CALCULATOR_H
 
-#include "ns3/object.h"
 #include "ns3/nstime.h"
+#include "ns3/object.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
-extern const double NaN; //!< Stored representation of NaN
+namespace ns3
+{
+extern const double NaN;  //!< Stored representation of NaN
 
 /**
  * \brief true if x is NaN
  * \param x
  * \return whether x is NaN
  */
-inline bool isNaN (double x)
+inline bool
+isNaN (double x)
 {
   return x != x;
 }
@@ -53,7 +55,9 @@ public:
    * Destructor
    */
   virtual ~StatisticalSummary ()
-  {}
+  {
+  }
+
   /**
    * Returns the number of observations.
    * \return Number of observations
@@ -173,26 +177,24 @@ public:
    * Outputs data based on the provided callback
    * \param callback
    */
-  virtual void Output (DataOutputCallback &callback) const = 0;
+  virtual void Output (DataOutputCallback& callback) const = 0;
 
 protected:
-  bool m_enabled;    //!< Descendant classes *must* check & respect m_enabled!
+  bool m_enabled;  //!< Descendant classes *must* check & respect m_enabled!
 
-  std::string m_key;      //!< Key value
+  std::string m_key;  //!< Key value
   std::string m_context;  //!< Context value
 
   virtual void DoDispose (void);
 
 private:
-  EventId m_startEvent; //!< Start event
+  EventId m_startEvent;  //!< Start event
   EventId m_stopEvent;  //!< Stop event
 
   // end class DataCalculator
 };
 
-
 // end namespace ns3
-}
-
+}  // namespace ns3
 
 #endif /* DATA_CALCULATOR_H */

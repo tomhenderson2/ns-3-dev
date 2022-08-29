@@ -21,11 +21,11 @@
 #ifndef LTE_TEST_UE_PHY_H
 #define LTE_TEST_UE_PHY_H
 
+#include "ns3/lte-control-messages.h"
 #include "ns3/lte-phy.h"
 
-#include "ns3/lte-control-messages.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup lte-test
@@ -91,10 +91,9 @@ public:
   SpectrumValue GetSinr ();
 
 private:
-  SpectrumValue m_sinr; ///< the SINR
+  SpectrumValue m_sinr;  ///< the SINR
 };
 
-
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* LTE_TEST_UE_PHY_H */

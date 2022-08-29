@@ -32,12 +32,15 @@
 #ifndef DSR_SENDBUFF_H
 #define DSR_SENDBUFF_H
 
-#include <vector>
 #include "ns3/ipv4-routing-protocol.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
-namespace dsr {
+#include <vector>
+
+namespace ns3
+{
+namespace dsr
+{
 /**
  * \ingroup dsr
  * \brief DSR Send Buffer Entry
@@ -53,19 +56,24 @@ public:
    * \param exp expiration time
    * \param p protocol number
    */
-  DsrSendBuffEntry (Ptr<const Packet> pa = 0, Ipv4Address d = Ipv4Address (),
-                    Time exp = Simulator::Now (), uint8_t p = 0)
-    : m_packet (pa),
-      m_dst (d),
-      m_expire (exp + Simulator::Now ()),
-      m_protocol (p)
-  {}
+  DsrSendBuffEntry (Ptr<const Packet> pa = 0,
+                    Ipv4Address d = Ipv4Address (),
+                    Time exp = Simulator::Now (),
+                    uint8_t p = 0)
+      : m_packet (pa),
+        m_dst (d),
+        m_expire (exp + Simulator::Now ()),
+        m_protocol (p)
+  {
+  }
+
   /**
    * Compare send buffer entries
    * \param o another DsrSendBuffEntry
    * \return true if equal
    */
-  bool operator== (DsrSendBuffEntry const & o) const
+  bool
+  operator== (const DsrSendBuffEntry& o) const
   {
     return ((m_packet == o.m_packet) && (m_dst == o.m_dst) && (m_expire == o.m_expire));
   }
@@ -75,63 +83,78 @@ public:
    * Get pointer to entry's packet
    * \returns the current packet
    */
-  Ptr<const Packet> GetPacket () const
+  Ptr<const Packet>
+  GetPacket () const
   {
     return m_packet;
   }
+
   /**
    * Set pointer to entry's packet
    * \param p the current packet
    */
-  void SetPacket (Ptr<const Packet> p)
+  void
+  SetPacket (Ptr<const Packet> p)
   {
     m_packet = p;
   }
+
   /**
    * Get destination address of entry
    * \returns the destination IPv4 address
    */
-  Ipv4Address GetDestination () const
+  Ipv4Address
+  GetDestination () const
   {
     return m_dst;
   }
+
   /**
    * Set destination address of entry
    * \param d the destination IP address
    */
-  void SetDestination (Ipv4Address d)
+  void
+  SetDestination (Ipv4Address d)
   {
     m_dst = d;
   }
+
   /**
    * Set expire time for entry
    * \param exp the expire time
    */
-  void SetExpireTime (Time exp)
+  void
+  SetExpireTime (Time exp)
   {
     m_expire = exp + Simulator::Now ();
   }
+
   /**
    * Get expire time for entry
    * \returns the expire time
    */
-  Time GetExpireTime () const
+  Time
+  GetExpireTime () const
   {
     return m_expire - Simulator::Now ();
   }
+
   /**
    * Set protocol value
    * \param p the protocol
    */
-  void SetProtocol (uint8_t p)
+  void
+  SetProtocol (uint8_t p)
   {
     m_protocol = p;
   }
+
   /**
    * Get protocol value
    * \returns the protocol
    */
-  uint8_t GetProtocol () const
+  uint8_t
+  GetProtocol () const
   {
     return m_protocol;
   }
@@ -159,7 +182,9 @@ public:
    * Default constructor
    */
   DsrSendBuffer ()
-  {}
+  {
+  }
+
   /**
    * Push entry in queue, if there is no entry with
    * the same packet and destination address in queue.
@@ -168,7 +193,7 @@ public:
    * \return true if successfully enqueued,
    *         false otherwise
    */
-  bool Enqueue (DsrSendBuffEntry & entry);
+  bool Enqueue (DsrSendBuffEntry& entry);
   /**
    * Return first found (the earliest) entry for
    * the given destination.
@@ -178,7 +203,7 @@ public:
    * \return true if successfully dequeued,
    *         false otherwise
    */
-  bool Dequeue (Ipv4Address dst, DsrSendBuffEntry & entry);
+  bool Dequeue (Ipv4Address dst, DsrSendBuffEntry& entry);
   /**
    * Remove all packets with destination IP address dst
    *
@@ -198,42 +223,51 @@ public:
    * \return the number of entries in the queue
    */
   uint32_t GetSize ();
+
   /**
    * Return the maximum queue length
    *
    * \return the maximum queue length
    */
-  uint32_t GetMaxQueueLen () const
+  uint32_t
+  GetMaxQueueLen () const
   {
     return m_maxLen;
   }
+
   /**
    * Set the maximum queue length
    *
    * \param len the maximum queue length
    */
-  void SetMaxQueueLen (uint32_t len)
+  void
+  SetMaxQueueLen (uint32_t len)
   {
     m_maxLen = len;
   }
+
   /**
    * Return the entry lifetime in the queue
    *
    * \return the entry lifetime in the queue
    */
-  Time GetSendBufferTimeout () const
+  Time
+  GetSendBufferTimeout () const
   {
     return m_sendBufferTimeout;
   }
+
   /**
    * Set the entry lifetime in the queue
    *
    * \param t the entry lifetime in the queue
    */
-  void SetSendBufferTimeout (Time t)
+  void
+  SetSendBufferTimeout (Time t)
   {
     m_sendBufferTimeout = t;
   }
+
   // \}
 
   /**
@@ -241,25 +275,28 @@ public:
    *
    * \return a pointer to the internal queue
    */
-  std::vector<DsrSendBuffEntry> & GetBuffer ()
+  std::vector<DsrSendBuffEntry>&
+  GetBuffer ()
   {
     return m_sendBuffer;
   }
 
 private:
-  std::vector<DsrSendBuffEntry> m_sendBuffer;                   ///< The send buffer to cache unsent packet
-  void Purge ();                                                ///< Remove all expired entries
+  std::vector<DsrSendBuffEntry> m_sendBuffer;  ///< The send buffer to cache unsent packet
+  void Purge ();  ///< Remove all expired entries
 
   /// Notify that packet is dropped from queue by timeout
   /// \param en BuffEntry Buffer entry
   /// \param reason Drop reason
   void Drop (DsrSendBuffEntry en, std::string reason);
 
-  uint32_t m_maxLen;                                            ///< The maximum number of packets that we allow a routing protocol to buffer.
-  Time m_sendBufferTimeout;                                     ///< The maximum period of time that a routing protocol is allowed to buffer a packet for, seconds.
+  uint32_t m_maxLen;  ///< The maximum number of packets that we allow a routing protocol to buffer.
+  Time m_sendBufferTimeout;  ///< The maximum period of time that a routing protocol is allowed to
+                             ///< buffer a packet for, seconds.
 };
+
 /*******************************************************************************************************************************/
-} // namespace dsr
-} // namespace ns3
+}  // namespace dsr
+}  // namespace ns3
 
 #endif /* DSR_SENDBUFF_H */

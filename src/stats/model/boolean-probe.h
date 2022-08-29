@@ -24,14 +24,15 @@
 #ifndef BOOL_PROBE_H
 #define BOOL_PROBE_H
 
-#include "ns3/probe.h"
-#include "ns3/object.h"
-#include "ns3/callback.h"
 #include "ns3/boolean.h"
-#include "ns3/traced-value.h"
+#include "ns3/callback.h"
+#include "ns3/object.h"
+#include "ns3/probe.h"
 #include "ns3/simulator.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup probes
@@ -101,9 +102,9 @@ private:
    */
   void TraceSink (bool oldData, bool newData);
 
-  TracedValue<bool> m_output; //!< Output trace source.
+  TracedValue<bool> m_output;  //!< Output trace source.
 };
 
-} // namespace ns3
+}  // namespace ns3
 
-#endif // BOOL_PROBE_H
+#endif  // BOOL_PROBE_H

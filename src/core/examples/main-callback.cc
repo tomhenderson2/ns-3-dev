@@ -17,9 +17,10 @@
  *
  */
 
-#include "ns3/callback.h"
 #include "ns3/assert.h"
+#include "ns3/callback.h"
 #include "ns3/command-line.h"
+
 #include <iostream>
 
 /**
@@ -33,7 +34,8 @@
 
 using namespace ns3;
 
-namespace {
+namespace
+{
 
 /**
  * Example Callback function.
@@ -59,7 +61,8 @@ public:
    * \param [in] a The argument.
    * \returns -5
    */
-  int CbTwo (double a)
+  int
+  CbTwo (double a)
   {
     std::cout << "invoke cbTwo a=" << a << std::endl;
     return -5;
@@ -68,8 +71,8 @@ public:
 
 }  // unnamed namespace
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -106,7 +109,7 @@ int main (int argc, char *argv[])
   // invoking a null callback is just like
   // invoking a null function pointer:
   // it will crash.
-  //int retTwoNull = two (20.0);
+  // int retTwoNull = two (20.0);
   NS_ASSERT (two.IsNull ());
 
 #if 0

@@ -18,9 +18,12 @@
 #ifndef CHANNEL_SCHEDULER_H
 #define CHANNEL_SCHEDULER_H
 
-#include <map>
 #include "wave-net-device.h"
-namespace ns3 {
+
+#include <map>
+
+namespace ns3
+{
 class WaveNetDevice;
 
 /**
@@ -29,25 +32,26 @@ class WaveNetDevice;
  */
 struct EdcaParameter
 {
-  uint32_t cwmin; ///< minimum
-  uint32_t cwmax; ///< maximum
-  uint32_t aifsn; ///< AIFSN
+  uint32_t cwmin;  ///< minimum
+  uint32_t cwmax;  ///< maximum
+  uint32_t aifsn;  ///< AIFSN
 };
 
 /**
  * \ingroup wave
  * EDCA parameters typedef
  */
-typedef std::map<AcIndex,EdcaParameter> EdcaParameters;
+typedef std::map<AcIndex, EdcaParameter> EdcaParameters;
 
 /**
  * \ingroup wave
  * EDCA parameters iterator typedef
  */
-typedef std::map<AcIndex,EdcaParameter>::const_iterator EdcaParametersI;
+typedef std::map<AcIndex, EdcaParameter>::const_iterator EdcaParametersI;
 
 #define EXTENDED_ALTERNATING 0x00
 #define EXTENDED_CONTINUOUS 0xff
+
 /**
  * \ingroup wave
  *
@@ -64,17 +68,20 @@ typedef std::map<AcIndex,EdcaParameter>::const_iterator EdcaParametersI;
  */
 struct SchInfo
 {
-  uint32_t channelNumber; ///< channel number
-  //OperationalRateSet  operationalRateSet;  // not supported
-  bool immediateAccess; ///< immediate access
-  uint8_t extendedAccess; ///< extended access
-  EdcaParameters edcaParameters; ///< EDCA parameters
+  uint32_t channelNumber;  ///< channel number
+  // OperationalRateSet  operationalRateSet;  // not supported
+  bool immediateAccess;  ///< immediate access
+  uint8_t extendedAccess;  ///< extended access
+  EdcaParameters edcaParameters;  ///< EDCA parameters
+
   /// Initializer
   SchInfo ()
-    : channelNumber (SCH1),
-      immediateAccess (false),
-      extendedAccess (EXTENDED_ALTERNATING)
-  {}
+      : channelNumber (SCH1),
+        immediateAccess (false),
+        extendedAccess (EXTENDED_ALTERNATING)
+  {
+  }
+
   /**
    * Initializer
    * \param channel the channel number
@@ -82,10 +89,12 @@ struct SchInfo
    * \param channelAccess
    */
   SchInfo (uint32_t channel, bool immediate, uint32_t channelAccess)
-    : channelNumber (channel),
-      immediateAccess (immediate),
-      extendedAccess (channelAccess)
-  {}
+      : channelNumber (channel),
+        immediateAccess (immediate),
+        extendedAccess (channelAccess)
+  {
+  }
+
   /**
    * Initializer
    * \param channel the channel number
@@ -94,21 +103,22 @@ struct SchInfo
    * \param edca the EDCA parameters
    */
   SchInfo (uint32_t channel, bool immediate, uint32_t channelAccess, EdcaParameters edca)
-    : channelNumber (channel),
-      immediateAccess (immediate),
-      extendedAccess (channelAccess),
-      edcaParameters (edca)
-  {}
+      : channelNumber (channel),
+        immediateAccess (immediate),
+        extendedAccess (channelAccess),
+        edcaParameters (edca)
+  {
+  }
 };
 
 /// ChannelAccess enumeration
 enum ChannelAccess
 {
-  ContinuousAccess,      // continuous access for SCHs
-  AlternatingAccess,       //alternating CCH and SCH access
-  ExtendedAccess,         // extended access in SCHs
-  DefaultCchAccess,     // default continuous CCH access
-  NoAccess,                    // no channel access assigned
+  ContinuousAccess,  // continuous access for SCHs
+  AlternatingAccess,  // alternating CCH and SCH access
+  ExtendedAccess,  // extended access in SCHs
+  DefaultCchAccess,  // default continuous CCH access
+  NoAccess,  // no channel access assigned
 };
 
 /**
@@ -179,7 +189,7 @@ public:
    *
    * This method is called to assign channel access for sending packets.
    */
-  bool StartSch (const SchInfo & schInfo);
+  bool StartSch (const SchInfo& schInfo);
   /**
    * \param channelNumber indicating which channel should release
    * the assigned channel access resource.
@@ -192,12 +202,12 @@ protected:
   virtual void DoDispose (void);
 
   /**
-     * \param channelNumber the specific channel
-     * \param immediate indicate whether channel switch to channel
-     * \return whether the channel access is assigned successfully
-     *
-     * This method will assign alternating access for SCHs and CCH.
-     */
+   * \param channelNumber the specific channel
+   * \param immediate indicate whether channel switch to channel
+   * \return whether the channel access is assigned successfully
+   *
+   * This method will assign alternating access for SCHs and CCH.
+   */
   virtual bool AssignAlternatingAccess (uint32_t channelNumber, bool immediate) = 0;
   /**
    * \param channelNumber the specific channel
@@ -228,8 +238,8 @@ protected:
    */
   virtual bool ReleaseAccess (uint32_t channelNumber) = 0;
 
-  Ptr<WaveNetDevice> m_device; ///< the device
+  Ptr<WaveNetDevice> m_device;  ///< the device
 };
 
-}
+}  // namespace ns3
 #endif /* CHANNEL_SCHEDULER_H */

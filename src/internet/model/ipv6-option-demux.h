@@ -21,9 +21,10 @@
 #ifndef IPV6_OPTION_DEMUX_H
 #define IPV6_OPTION_DEMUX_H
 
-#include <list>
 #include "ns3/object.h"
 #include "ns3/ptr.h"
+
+#include <list>
 
 namespace ns3
 {
@@ -90,7 +91,7 @@ private:
   /**
    * \brief Container of the IPv6 Options types.
    */
-  typedef std::list<Ptr<Ipv6Option> > Ipv6OptionList_t;
+  typedef std::list<Ptr<Ipv6Option>> Ipv6OptionList_t;
 
   /**
    * \brief List of IPv6 Options supported.
@@ -106,4 +107,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_OPTION_DEMUX_H */
-

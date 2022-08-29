@@ -18,8 +18,8 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/test.h"
 #include "ns3/ptr.h"
+#include "ns3/test.h"
 
 /**
  * \file
@@ -34,10 +34,11 @@
  * \defgroup ptr-tests Smart pointer test suite
  */
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace tests {
-
+namespace tests
+{
 
 class PtrTestCase;
 
@@ -58,7 +59,7 @@ public:
   void Unref (void) const;
 
 private:
-  mutable uint32_t m_count; //!< The reference count.
+  mutable uint32_t m_count;  //!< The reference count.
 };
 
 /**
@@ -73,7 +74,7 @@ public:
    *
    * \param [in] test The object to track.
    */
-  NoCount (PtrTestCase *test);
+  NoCount (PtrTestCase* test);
   /**
    * Destructor.
    * The object being tracked will also be destroyed,
@@ -84,9 +85,8 @@ public:
   void Nothing (void) const;
 
 private:
-  PtrTestCase *m_test; //!< The object being tracked.
+  PtrTestCase* m_test;  //!< The object being tracked.
 };
-
 
 /**
  * \ingroup ptr-tests
@@ -109,21 +109,25 @@ private:
    */
   Ptr<NoCount> CallTest (Ptr<NoCount> p);
   /** \copydoc CallTest(Ptr<NoCount>) */
-  Ptr<NoCount> const CallTestConst (Ptr<NoCount> const p);
-  uint32_t m_nDestroyed; //!< Counter of number of objects destroyed.
+  const Ptr<NoCount> CallTestConst (const Ptr<NoCount> p);
+  uint32_t m_nDestroyed;  //!< Counter of number of objects destroyed.
 };
 
-
 PtrTestBase::PtrTestBase ()
-  : m_count (1)
-{}
+    : m_count (1)
+{
+}
+
 PtrTestBase::~PtrTestBase ()
-{}
+{
+}
+
 void
 PtrTestBase::Ref (void) const
 {
   m_count++;
 }
+
 void
 PtrTestBase::Unref (void) const
 {
@@ -134,39 +138,43 @@ PtrTestBase::Unref (void) const
     }
 }
 
-NoCount::NoCount (PtrTestCase *test)
-  : m_test (test)
-{}
+NoCount::NoCount (PtrTestCase* test)
+    : m_test (test)
+{
+}
+
 NoCount::~NoCount ()
 {
   m_test->DestroyNotify ();
 }
+
 void
 NoCount::Nothing () const
-{}
-
-
+{
+}
 
 PtrTestCase::PtrTestCase (void)
-  : TestCase ("Sanity checking of Ptr<>")
-{}
+    : TestCase ("Sanity checking of Ptr<>")
+{
+}
+
 void
 PtrTestCase::DestroyNotify (void)
 {
   m_nDestroyed++;
 }
+
 Ptr<NoCount>
 PtrTestCase::CallTest (Ptr<NoCount> p)
 {
   return p;
 }
 
-Ptr<NoCount> const
-PtrTestCase::CallTestConst (Ptr<NoCount> const p)
+const Ptr<NoCount>
+PtrTestCase::CallTestConst (const Ptr<NoCount> p)
 {
   return p;
 }
-
 
 void
 PtrTestCase::DoRun (void)
@@ -182,16 +190,16 @@ PtrTestCase::DoRun (void)
     Ptr<NoCount> p;
     p = Create<NoCount> (this);
 #if defined(__clang__)
-  #if __has_warning ("-Wself-assign-overloaded")
-    #pragma clang diagnostic push
-    #pragma clang diagnostic ignored "-Wself-assign-overloaded"
-  #endif
+#if __has_warning("-Wself-assign-overloaded")
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wself-assign-overloaded"
+#endif
 #endif
     p = p;
 #if defined(__clang__)
-  #if __has_warning ("-Wself-assign-overloaded")
-    #pragma clang diagnostic pop
-  #endif
+#if __has_warning("-Wself-assign-overloaded")
+#pragma clang diagnostic pop
+#endif
 #endif
   }
   NS_TEST_EXPECT_MSG_EQ (m_nDestroyed, 1, "002");
@@ -268,36 +276,42 @@ PtrTestCase::DoRun (void)
 
   {
     Ptr<NoCount> p1;
-    Ptr<NoCount> const p2 = CallTest (p1);
-    Ptr<NoCount> const p3 = CallTestConst (p1);
+    const Ptr<NoCount> p2 = CallTest (p1);
+    const Ptr<NoCount> p3 = CallTestConst (p1);
     Ptr<NoCount> p4 = CallTestConst (p1);
-    Ptr<NoCount const> p5 = p4;
-    //p4 = p5; You cannot make a const pointer be a non-const pointer.
-    // but if you use ConstCast, you can.
+    Ptr<const NoCount> p5 = p4;
+    // p4 = p5; You cannot make a const pointer be a non-const pointer.
+    //  but if you use ConstCast, you can.
     p4 = ConstCast<NoCount> (p5);
     p5 = p1;
     Ptr<NoCount> p;
     if (!p)
-      {}
+      {
+      }
     if (p)
-      {}
+      {
+      }
     if (!p)
-      {}
+      {
+      }
     if (p)
-      {}
+      {
+      }
     if (p)
-      {}
+      {
+      }
     if (!p)
-      {}
+      {
+      }
   }
 
   m_nDestroyed = 0;
   {
-    NoCount *raw;
+    NoCount* raw;
     {
       Ptr<NoCount> p = Create<NoCount> (this);
       {
-        Ptr<NoCount const> p1 = p;
+        Ptr<const NoCount> p1 = p;
       }
       raw = GetPointer (p);
       p = 0;
@@ -309,8 +323,8 @@ PtrTestCase::DoRun (void)
   m_nDestroyed = 0;
   {
     Ptr<NoCount> p = Create<NoCount> (this);
-    const NoCount *v1 = PeekPointer (p);
-    NoCount *v2 = PeekPointer (p);
+    const NoCount* v1 = PeekPointer (p);
+    NoCount* v2 = PeekPointer (p);
     v1->Nothing ();
     v2->Nothing ();
   }
@@ -333,7 +347,7 @@ class PtrTestSuite : public TestSuite
 public:
   /** Constructor. */
   PtrTestSuite ()
-    : TestSuite ("ptr")
+      : TestSuite ("ptr")
   {
     AddTestCase (new PtrTestCase ());
   }
@@ -345,7 +359,6 @@ public:
  */
 static PtrTestSuite g_ptrTestSuite;
 
-
-}    // namespace tests
+}  // namespace tests
 
 }  // namespace ns3

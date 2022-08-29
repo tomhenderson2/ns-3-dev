@@ -18,48 +18,48 @@
  * Author: Marco Miozzo <marco.miozzo@cttc.es>
  */
 
-#include <ns3/object.h>
-#include <ns3/spectrum-interference.h>
-#include <ns3/spectrum-error-model.h>
-#include <ns3/log.h>
-#include <ns3/test.h>
-#include <ns3/simulator.h>
-#include <ns3/packet.h>
-#include <ns3/ptr.h>
-#include <iostream>
-#include <cmath>
-#include <ns3/radio-bearer-stats-calculator.h>
-#include <ns3/mobility-building-info.h>
-#include <ns3/hybrid-buildings-propagation-loss-model.h>
+#include "lte-test-harq.h"
+
+#include <ns3/boolean.h>
+#include <ns3/buildings-helper.h>
+#include <ns3/config.h>
+#include <ns3/double.h>
+#include <ns3/enum.h>
 #include <ns3/eps-bearer.h>
-#include <ns3/node-container.h>
+#include <ns3/ff-mac-scheduler.h>
+#include <ns3/hybrid-buildings-propagation-loss-model.h>
+#include <ns3/log.h>
+#include <ns3/lte-enb-net-device.h>
+#include <ns3/lte-enb-phy.h>
+#include <ns3/lte-helper.h>
+#include <ns3/lte-ue-net-device.h>
+#include <ns3/lte-ue-phy.h>
+#include <ns3/lte-ue-rrc.h>
+#include <ns3/mobility-building-info.h>
 #include <ns3/mobility-helper.h>
 #include <ns3/net-device-container.h>
-#include <ns3/lte-ue-net-device.h>
-#include <ns3/lte-enb-net-device.h>
-#include <ns3/lte-ue-rrc.h>
-#include <ns3/lte-helper.h>
+#include <ns3/node-container.h>
+#include <ns3/object.h>
+#include <ns3/packet.h>
+#include <ns3/ptr.h>
+#include <ns3/radio-bearer-stats-calculator.h>
+#include <ns3/simulator.h>
+#include <ns3/spectrum-error-model.h>
+#include <ns3/spectrum-interference.h>
 #include <ns3/string.h>
-#include <ns3/double.h>
-#include <ns3/lte-enb-phy.h>
-#include <ns3/lte-ue-phy.h>
-#include <ns3/config.h>
-#include <ns3/boolean.h>
-#include <ns3/enum.h>
-#include <ns3/ff-mac-scheduler.h>
-#include <ns3/buildings-helper.h>
+#include <ns3/test.h>
 
-#include "lte-test-harq.h"
+#include <cmath>
+#include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("LenaTestHarq");
 
 LenaTestHarqSuite::LenaTestHarqSuite ()
-  : TestSuite ("lte-harq", SYSTEM)
+    : TestSuite ("lte-harq", SYSTEM)
 {
   NS_LOG_INFO ("creating LenaTestHarqTestCase");
-
 
   // Tests on DL/UL Data channels (PDSCH, PUSCH)
   // MCS 0 TB size of 66 bytes SINR -9.91 dB expected throughput 31822 bytes/s
@@ -72,9 +72,6 @@ LenaTestHarqSuite::LenaTestHarqSuite ()
   // TBLER 1st tx 1.0
   // TBLER 2nd tx 0.248
   AddTestCase (new LenaHarqTestCase (1, 770, 472, 0.06, 209964), TestCase::QUICK);
-
-
-
 }
 
 static LenaTestHarqSuite lenaTestHarqSuite;
@@ -87,80 +84,83 @@ LenaHarqTestCase::BuildNameString (uint16_t nUser, uint16_t dist, uint16_t tbSiz
   return oss.str ();
 }
 
-LenaHarqTestCase::LenaHarqTestCase (uint16_t nUser, uint16_t dist, uint16_t tbSize, double amcBer, double thrRef)
-  : TestCase (BuildNameString (nUser, dist, tbSize)),
-    m_nUser (nUser),
-    m_dist (dist),
-    m_amcBer (amcBer),
-    m_throughputRef (thrRef)
-{}
+LenaHarqTestCase::LenaHarqTestCase (
+    uint16_t nUser, uint16_t dist, uint16_t tbSize, double amcBer, double thrRef)
+    : TestCase (BuildNameString (nUser, dist, tbSize)),
+      m_nUser (nUser),
+      m_dist (dist),
+      m_amcBer (amcBer),
+      m_throughputRef (thrRef)
+{
+}
 
 LenaHarqTestCase::~LenaHarqTestCase ()
-{}
+{
+}
 
 void
 LenaHarqTestCase::DoRun (void)
 {
-
   Config::SetDefault ("ns3::LteAmc::Ber", DoubleValue (m_amcBer));
   Config::SetDefault ("ns3::LteAmc::AmcModel", EnumValue (LteAmc::PiroEW2010));
   Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled", BooleanValue (false));
   Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled", BooleanValue (true));
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (true));
-  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename", StringValue (CreateTempDirFilename ("DlMacStats.txt")));
-  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename", StringValue (CreateTempDirFilename ("UlMacStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename", StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename", StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlMacStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlMacStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
 
-
-  //Disable Uplink Power Control
+  // Disable Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (false));
 
-//   Config::SetDefault ("ns3::RrFfMacScheduler::HarqEnabled", BooleanValue (false));
-//   LogComponentEnable ("LteEnbRrc", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteUeRrc", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteEnbMac", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteUeMac", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteRlc", LOG_LEVEL_ALL);
-//
-//   LogComponentEnable ("LtePhy", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteEnbPhy", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteUePhy", LOG_LEVEL_ALL);
+  //   Config::SetDefault ("ns3::RrFfMacScheduler::HarqEnabled", BooleanValue (false));
+  //   LogComponentEnable ("LteEnbRrc", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteUeRrc", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteEnbMac", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteUeMac", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteRlc", LOG_LEVEL_ALL);
+  //
+  //   LogComponentEnable ("LtePhy", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteEnbPhy", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteUePhy", LOG_LEVEL_ALL);
 
-//   LogComponentEnable ("LteSpectrumPhy", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteInterference", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteChunkProcessor", LOG_LEVEL_ALL);
-//
-//   LogComponentEnable ("LtePropagationLossModel", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LossModel", LOG_LEVEL_ALL);
-//   LogComponentEnable ("ShadowingLossModel", LOG_LEVEL_ALL);
-//   LogComponentEnable ("PenetrationLossModel", LOG_LEVEL_ALL);
-//   LogComponentEnable ("MultipathLossModel", LOG_LEVEL_ALL);
-//   LogComponentEnable ("PathLossModel", LOG_LEVEL_ALL);
-//
-//   LogComponentEnable ("LteNetDevice", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteUeNetDevice", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteEnbNetDevice", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteSpectrumPhy", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteInterference", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteChunkProcessor", LOG_LEVEL_ALL);
+  //
+  //   LogComponentEnable ("LtePropagationLossModel", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LossModel", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("ShadowingLossModel", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("PenetrationLossModel", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("MultipathLossModel", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("PathLossModel", LOG_LEVEL_ALL);
+  //
+  //   LogComponentEnable ("LteNetDevice", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteUeNetDevice", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteEnbNetDevice", LOG_LEVEL_ALL);
 
-//   LogComponentEnable ("RrFfMacScheduler", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LenaHelper", LOG_LEVEL_ALL);
-//   LogComponentEnable ("RlcStatsCalculator", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("RrFfMacScheduler", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LenaHelper", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("RlcStatsCalculator", LOG_LEVEL_ALL);
 
+  //   LogComponentEnable ("LteSpectrumPhy", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteEnbMac", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteEnbPhy", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteUePhy", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("RrFfMacScheduler", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LenaHelper", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("BuildingsPropagationLossModel", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteMiErrorModel", LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteAmc", LOG_LEVEL_ALL);
+  //
+  //   LogComponentDisableAll (LOG_LEVEL_ALL);
 
-//   LogComponentEnable ("LteSpectrumPhy", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteEnbMac", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteEnbPhy", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteUePhy", LOG_LEVEL_ALL);
-//   LogComponentEnable ("RrFfMacScheduler", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LenaHelper", LOG_LEVEL_ALL);
-//   LogComponentEnable ("BuildingsPropagationLossModel", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteMiErrorModel", LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteAmc", LOG_LEVEL_ALL);
-//
-//   LogComponentDisableAll (LOG_LEVEL_ALL);
-
-//  LogComponentEnable ("LenaTestHarq", LOG_LEVEL_ALL);
-
+  //  LogComponentEnable ("LenaTestHarq", LOG_LEVEL_ALL);
 
   /**
    * Initialize Simulation Scenario: 1 eNB and m_nUser UEs
@@ -207,7 +207,6 @@ LenaHarqTestCase::DoRun (void)
   EpsBearer bearer (q);
   lena->ActivateDataRadioBearer (ueDevs, bearer);
 
-
   Ptr<LteEnbNetDevice> lteEnbDev = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ();
   Ptr<LteEnbPhy> enbPhy = lteEnbDev->GetPhy ();
   enbPhy->SetAttribute ("TxPower", DoubleValue (43.0));
@@ -227,8 +226,7 @@ LenaHarqTestCase::DoRun (void)
       uePhy->SetAttribute ("NoiseFigure", DoubleValue (9.0));
     }
 
-
-  double statsStartTime = 0.050; // need to allow for RRC connection establishment + SRS
+  double statsStartTime = 0.050;  // need to allow for RRC connection establishment + SRS
   double statsDuration = 2.0;
   Simulator::Stop (Seconds (statsStartTime + statsDuration - 0.0001));
 
@@ -246,7 +244,8 @@ LenaHarqTestCase::DoRun (void)
    * Check that the assignment is done in a RR fashion
    */
   NS_LOG_INFO ("\tTest on downlink data shared channels (PDSCH)");
-  NS_LOG_INFO ("Test with " << m_nUser << " user(s) at distance " << m_dist << " expected Thr " << m_throughputRef);
+  NS_LOG_INFO ("Test with " << m_nUser << " user(s) at distance " << m_dist << " expected Thr "
+                            << m_throughputRef);
   for (int i = 0; i < m_nUser; i++)
     {
       // get the imsi
@@ -256,12 +255,21 @@ LenaHarqTestCase::DoRun (void)
       double rxed = rlcStats->GetDlRxData (imsi, lcId);
       double tolerance = 0.1;
 
-      NS_LOG_INFO (" User " << i << " imsi " << imsi << " bytes rxed/t " << rxed / statsDuration << " txed/t " << txed / statsDuration << " thr Ref " << m_throughputRef << " Err " << (std::abs (txed / statsDuration - m_throughputRef)) / m_throughputRef);
+      NS_LOG_INFO (" User " << i << " imsi " << imsi << " bytes rxed/t " << rxed / statsDuration
+                            << " txed/t " << txed / statsDuration << " thr Ref " << m_throughputRef
+                            << " Err "
+                            << (std::abs (txed / statsDuration - m_throughputRef))
+                                   / m_throughputRef);
 
-      NS_TEST_ASSERT_MSG_EQ_TOL (txed / statsDuration, m_throughputRef, m_throughputRef * tolerance, " Unexpected Throughput!");
-      NS_TEST_ASSERT_MSG_EQ_TOL (rxed / statsDuration, m_throughputRef, m_throughputRef * tolerance, " Unexpected Throughput!");
+      NS_TEST_ASSERT_MSG_EQ_TOL (txed / statsDuration,
+                                 m_throughputRef,
+                                 m_throughputRef * tolerance,
+                                 " Unexpected Throughput!");
+      NS_TEST_ASSERT_MSG_EQ_TOL (rxed / statsDuration,
+                                 m_throughputRef,
+                                 m_throughputRef * tolerance,
+                                 " Unexpected Throughput!");
     }
-
 
   Simulator::Destroy ();
 }

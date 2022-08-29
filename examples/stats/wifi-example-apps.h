@@ -25,10 +25,9 @@
  *
  */
 
+#include "ns3/application.h"
 #include "ns3/core-module.h"
 #include "ns3/network-module.h"
-#include "ns3/application.h"
-
 #include "ns3/stats-module.h"
 
 using namespace ns3;
@@ -59,23 +58,22 @@ private:
    */
   void SendPacket ();
 
-  uint32_t        m_pktSize;    //!< The packet size.
-  Ipv4Address     m_destAddr;   //!< Destination address.
-  uint32_t        m_destPort;   //!< Destination port.
-  Ptr<ConstantRandomVariable> m_interval; //!< Rng for sending packets.
-  uint32_t        m_numPkts;    //!< Number of packets to send.
+  uint32_t m_pktSize;  //!< The packet size.
+  Ipv4Address m_destAddr;  //!< Destination address.
+  uint32_t m_destPort;  //!< Destination port.
+  Ptr<ConstantRandomVariable> m_interval;  //!< Rng for sending packets.
+  uint32_t m_numPkts;  //!< Number of packets to send.
 
-  Ptr<Socket>     m_socket;     //!< Sending socket.
-  EventId         m_sendEvent;  //!< Send packet event.
+  Ptr<Socket> m_socket;  //!< Sending socket.
+  EventId m_sendEvent;  //!< Send packet event.
 
   /// Tx TracedCallback.
-  TracedCallback<Ptr<const Packet> > m_txTrace;
+  TracedCallback<Ptr<const Packet>> m_txTrace;
 
-  uint32_t        m_count;      //!< Number of packets sent.
+  uint32_t m_count;  //!< Number of packets sent.
 
   // end class Sender
 };
-
 
 /**
  * Receiver application.
@@ -95,7 +93,7 @@ public:
    * Set the counter calculator for received packets.
    * \param calc The CounterCalculator.
    */
-  void SetCounter (Ptr<CounterCalculator<> > calc);
+  void SetCounter (Ptr<CounterCalculator<>> calc);
 
   /**
    * Set the delay tracker for received packets.
@@ -116,15 +114,14 @@ private:
    */
   void Receive (Ptr<Socket> socket);
 
-  Ptr<Socket>     m_socket; //!< Receiving socket.
-  uint32_t        m_port;   //!< Listening port.
+  Ptr<Socket> m_socket;  //!< Receiving socket.
+  uint32_t m_port;  //!< Listening port.
 
-  Ptr<CounterCalculator<> > m_calc; //!< Counter of the number of received packets.
+  Ptr<CounterCalculator<>> m_calc;  //!< Counter of the number of received packets.
   Ptr<TimeMinMaxAvgTotalCalculator> m_delay;  //!< Delay calculator.
 
   // end class Receiver
 };
-
 
 /**
  * Timestamp tag - it carries when the packet has been sent.
@@ -158,10 +155,10 @@ public:
    */
   Time GetTimestamp (void) const;
 
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
 private:
-  Time m_timestamp; //!< Timestamp.
+  Time m_timestamp;  //!< Timestamp.
 
   // end class TimestampTag
 };

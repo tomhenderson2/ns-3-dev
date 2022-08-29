@@ -19,36 +19,43 @@
  */
 
 #include "tc-regression-test.h"
-#include "ns3/simulator.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/rng-seed-manager.h"
+
+#include "ns3/abort.h"
 #include "ns3/boolean.h"
 #include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/olsr-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/abort.h"
-#include "ns3/socket-factory.h"
 #include "ns3/ipv4-raw-socket-factory.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/udp-header.h"
 #include "ns3/olsr-header.h"
+#include "ns3/olsr-helper.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/rng-seed-manager.h"
 #include "ns3/simple-net-device-helper.h"
 #include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/string.h"
+#include "ns3/udp-header.h"
+#include "ns3/udp-l4-protocol.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
-namespace olsr {
+namespace ns3
+{
+namespace olsr
+{
 
-TcRegressionTest::TcRegressionTest () :
-  TestCase ("Test OLSR Topology Control message generation"),
-  m_time (Seconds (20)),
-  m_countA (0), m_countB (0), m_countC (0)
-{}
+TcRegressionTest::TcRegressionTest ()
+    : TestCase ("Test OLSR Topology Control message generation"),
+      m_time (Seconds (20)),
+      m_countA (0),
+      m_countB (0),
+      m_countC (0)
+{
+}
 
 TcRegressionTest::~TcRegressionTest ()
-{}
+{
+}
 
 void
 TcRegressionTest::DoRun ()
@@ -136,23 +143,31 @@ TcRegressionTest::ReceivePktProbeA (Ptr<Socket> socket)
     {
       MessageHeader msgHdr;
       receivedPacketProbe->RemoveHeader (msgHdr);
-      const olsr::MessageHeader::Hello &hello = msgHdr.GetHello ();
-      NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
+      const olsr::MessageHeader::Hello& hello = msgHdr.GetHello ();
+      NS_TEST_EXPECT_MSG_EQ (
+          msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
       NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 0, "0 - Hello, No messages.");
     }
   else if (m_countA == 1)
     {
       MessageHeader msgHdr;
       receivedPacketProbe->RemoveHeader (msgHdr);
-      NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
-      const olsr::MessageHeader::Hello &hello = msgHdr.GetHello ();
+      NS_TEST_EXPECT_MSG_EQ (
+          msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
+      const olsr::MessageHeader::Hello& hello = msgHdr.GetHello ();
       NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 2, "1 - Hello, one message.");
       NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].linkCode, 1, "1 - Asymmetric Link.");
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses.size (), 1, "1 - Neighbor.");
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.3"), "1 - Neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (
+          hello.linkMessages[0].neighborInterfaceAddresses.size (), 1, "1 - Neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0],
+                             Ipv4Address ("10.1.1.3"),
+                             "1 - Neighbor.");
       NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].linkCode, 1, "1 - Asymmetric Link.");
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses.size (), 1, "1 - Neighbor.");
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.1"), "1 - Neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (
+          hello.linkMessages[1].neighborInterfaceAddresses.size (), 1, "1 - Neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses[0],
+                             Ipv4Address ("10.1.1.1"),
+                             "1 - Neighbor.");
     }
   else
     {
@@ -160,25 +175,41 @@ TcRegressionTest::ReceivePktProbeA (Ptr<Socket> socket)
         {
           MessageHeader msgHdr;
           receivedPacketProbe->RemoveHeader (msgHdr);
-          const olsr::MessageHeader::Tc &tc = msgHdr.GetTc ();
-          NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
-          NS_TEST_EXPECT_MSG_EQ (tc.neighborAddresses.size (), 2, int(m_countA) << " - TC, one message.");
-          NS_TEST_EXPECT_MSG_EQ (tc.neighborAddresses[0], Ipv4Address ("10.1.1.3"), int(m_countA) << " - Neighbor.");
-          NS_TEST_EXPECT_MSG_EQ (tc.neighborAddresses[1], Ipv4Address ("10.1.1.1"), int(m_countA) << " - Neighbor.");
+          const olsr::MessageHeader::Tc& tc = msgHdr.GetTc ();
+          NS_TEST_EXPECT_MSG_EQ (
+              msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
+          NS_TEST_EXPECT_MSG_EQ (
+              tc.neighborAddresses.size (), 2, int (m_countA) << " - TC, one message.");
+          NS_TEST_EXPECT_MSG_EQ (
+              tc.neighborAddresses[0], Ipv4Address ("10.1.1.3"), int (m_countA) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (
+              tc.neighborAddresses[1], Ipv4Address ("10.1.1.1"), int (m_countA) << " - Neighbor.");
         }
       if (m_countA != 8)
         {
           MessageHeader msgHdr;
           receivedPacketProbe->RemoveHeader (msgHdr);
-          NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
-          const olsr::MessageHeader::Hello &hello = msgHdr.GetHello ();
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 2, int(m_countA) << " - Hello, one message.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].linkCode, 6, int(m_countA) << " - Symmetric Link.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses.size (), 1, int(m_countA) << " - Neighbor.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.3"), int(m_countA) << " - Neighbor.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].linkCode, 6, int(m_countA) << " - Symmetric Link.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses.size (), 1, int(m_countA) << " - Neighbor.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.1"), int(m_countA) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (
+              msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
+          const olsr::MessageHeader::Hello& hello = msgHdr.GetHello ();
+          NS_TEST_EXPECT_MSG_EQ (
+              hello.linkMessages.size (), 2, int (m_countA) << " - Hello, one message.");
+          NS_TEST_EXPECT_MSG_EQ (
+              hello.linkMessages[0].linkCode, 6, int (m_countA) << " - Symmetric Link.");
+          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses.size (),
+                                 1,
+                                 int (m_countA) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0],
+                                 Ipv4Address ("10.1.1.3"),
+                                 int (m_countA) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (
+              hello.linkMessages[1].linkCode, 6, int (m_countA) << " - Symmetric Link.");
+          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses.size (),
+                                 1,
+                                 int (m_countA) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses[0],
+                                 Ipv4Address ("10.1.1.1"),
+                                 int (m_countA) << " - Neighbor.");
         }
     }
   m_countA++;
@@ -201,39 +232,48 @@ TcRegressionTest::ReceivePktProbeB (Ptr<Socket> socket)
 
   MessageHeader msgHdr;
   receivedPacketProbe->RemoveHeader (msgHdr);
-  const olsr::MessageHeader::Hello &hello = msgHdr.GetHello ();
+  const olsr::MessageHeader::Hello& hello = msgHdr.GetHello ();
 
   if (m_countB == 0 || m_countB == 2 || m_countB == 5 || m_countB == 6 || m_countB == 8
       || m_countB == 10 || m_countB == 13 || m_countB == 15 || m_countB == 17 || m_countB == 19)
     {
-      NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.3"), "Originator address.");
+      NS_TEST_EXPECT_MSG_EQ (
+          msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.3"), "Originator address.");
     }
   else
     {
-      NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.1"), "Originator address.");
+      NS_TEST_EXPECT_MSG_EQ (
+          msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.1"), "Originator address.");
     }
 
   if (m_countB == 0 || m_countB == 1)
     {
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 0, int(m_countC) << " - Hello, links announced.");
+      NS_TEST_EXPECT_MSG_EQ (
+          hello.linkMessages.size (), 0, int (m_countC) << " - Hello, links announced.");
     }
   else
     {
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 1, int(m_countC) << " - Hello, links announced.");
+      NS_TEST_EXPECT_MSG_EQ (
+          hello.linkMessages.size (), 1, int (m_countC) << " - Hello, links announced.");
       if (m_countB == 2 || m_countB == 3)
         {
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].linkCode, 1, int(m_countC) << " - Asymmetric Link.");
+          NS_TEST_EXPECT_MSG_EQ (
+              hello.linkMessages[0].linkCode, 1, int (m_countC) << " - Asymmetric Link.");
         }
       else if (m_countB == 4 || m_countB == 5)
         {
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].linkCode, 6, int(m_countC) << " - Symmetric Link.");
+          NS_TEST_EXPECT_MSG_EQ (
+              hello.linkMessages[0].linkCode, 6, int (m_countC) << " - Symmetric Link.");
         }
       else
         {
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].linkCode, 10, int(m_countC) << " - MPR Link.");
+          NS_TEST_EXPECT_MSG_EQ (
+              hello.linkMessages[0].linkCode, 10, int (m_countC) << " - MPR Link.");
         }
 
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.2"), int(m_countC) << " - Neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0],
+                             Ipv4Address ("10.1.1.2"),
+                             int (m_countC) << " - Neighbor.");
     }
 
   m_countB++;
@@ -259,23 +299,31 @@ TcRegressionTest::ReceivePktProbeC (Ptr<Socket> socket)
     {
       MessageHeader msgHdr;
       receivedPacketProbe->RemoveHeader (msgHdr);
-      const olsr::MessageHeader::Hello &hello = msgHdr.GetHello ();
-      NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
+      const olsr::MessageHeader::Hello& hello = msgHdr.GetHello ();
+      NS_TEST_EXPECT_MSG_EQ (
+          msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
       NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 0, "0 - Hello, No messages.");
     }
   else if (m_countC == 1)
     {
       MessageHeader msgHdr;
       receivedPacketProbe->RemoveHeader (msgHdr);
-      NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
-      const olsr::MessageHeader::Hello &hello = msgHdr.GetHello ();
+      NS_TEST_EXPECT_MSG_EQ (
+          msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
+      const olsr::MessageHeader::Hello& hello = msgHdr.GetHello ();
       NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 2, "1 - Hello, one message.");
       NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].linkCode, 1, "1 - Asymmetric Link.");
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses.size (), 1, "1 - Neighbor.");
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.3"), "1 - Neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (
+          hello.linkMessages[0].neighborInterfaceAddresses.size (), 1, "1 - Neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0],
+                             Ipv4Address ("10.1.1.3"),
+                             "1 - Neighbor.");
       NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].linkCode, 1, "1 - Asymmetric Link.");
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses.size (), 1, "1 - Neighbor.");
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.1"), "1 - Neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (
+          hello.linkMessages[1].neighborInterfaceAddresses.size (), 1, "1 - Neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses[0],
+                             Ipv4Address ("10.1.1.1"),
+                             "1 - Neighbor.");
     }
   else
     {
@@ -283,29 +331,45 @@ TcRegressionTest::ReceivePktProbeC (Ptr<Socket> socket)
         {
           MessageHeader msgHdr;
           receivedPacketProbe->RemoveHeader (msgHdr);
-          const olsr::MessageHeader::Tc &tc = msgHdr.GetTc ();
-          NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
-          NS_TEST_EXPECT_MSG_EQ (tc.neighborAddresses.size (), 2, int(m_countC) << " - TC, one message.");
-          NS_TEST_EXPECT_MSG_EQ (tc.neighborAddresses[0], Ipv4Address ("10.1.1.3"), int(m_countC) << " - Neighbor.");
-          NS_TEST_EXPECT_MSG_EQ (tc.neighborAddresses[1], Ipv4Address ("10.1.1.1"), int(m_countC) << " - Neighbor.");
+          const olsr::MessageHeader::Tc& tc = msgHdr.GetTc ();
+          NS_TEST_EXPECT_MSG_EQ (
+              msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
+          NS_TEST_EXPECT_MSG_EQ (
+              tc.neighborAddresses.size (), 2, int (m_countC) << " - TC, one message.");
+          NS_TEST_EXPECT_MSG_EQ (
+              tc.neighborAddresses[0], Ipv4Address ("10.1.1.3"), int (m_countC) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (
+              tc.neighborAddresses[1], Ipv4Address ("10.1.1.1"), int (m_countC) << " - Neighbor.");
         }
       if (m_countC != 8)
         {
           MessageHeader msgHdr;
           receivedPacketProbe->RemoveHeader (msgHdr);
-          NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
-          const olsr::MessageHeader::Hello &hello = msgHdr.GetHello ();
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 2, int(m_countC) << " - Hello, one message.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].linkCode, 6, int(m_countC) << " - Symmetric Link.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses.size (), 1, int(m_countC) << " - Neighbor.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.3"), int(m_countC) << " - Neighbor.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].linkCode, 6, int(m_countC) << " - Symmetric Link.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses.size (), 1, int(m_countC) << " - Neighbor.");
-          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.1"), int(m_countC) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (
+              msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
+          const olsr::MessageHeader::Hello& hello = msgHdr.GetHello ();
+          NS_TEST_EXPECT_MSG_EQ (
+              hello.linkMessages.size (), 2, int (m_countC) << " - Hello, one message.");
+          NS_TEST_EXPECT_MSG_EQ (
+              hello.linkMessages[0].linkCode, 6, int (m_countC) << " - Symmetric Link.");
+          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses.size (),
+                                 1,
+                                 int (m_countC) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[0].neighborInterfaceAddresses[0],
+                                 Ipv4Address ("10.1.1.3"),
+                                 int (m_countC) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (
+              hello.linkMessages[1].linkCode, 6, int (m_countC) << " - Symmetric Link.");
+          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses.size (),
+                                 1,
+                                 int (m_countC) << " - Neighbor.");
+          NS_TEST_EXPECT_MSG_EQ (hello.linkMessages[1].neighborInterfaceAddresses[0],
+                                 Ipv4Address ("10.1.1.1"),
+                                 int (m_countC) << " - Neighbor.");
         }
     }
   m_countC++;
 }
 
-}
-}
+}  // namespace olsr
+}  // namespace ns3

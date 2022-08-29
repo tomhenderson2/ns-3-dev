@@ -20,10 +20,11 @@
 #ifndef GLOBAL_VALUE_H
 #define GLOBAL_VALUE_H
 
+#include "attribute.h"
+#include "ptr.h"
+
 #include <string>
 #include <vector>
-#include "ptr.h"
-#include "attribute.h"
 
 /**
  * \file
@@ -31,10 +32,12 @@
  * ns3::GlobalValue declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /* Forward declaration */
-namespace tests {
+namespace tests
+{
 class GlobalValueTestCase;
 }
 
@@ -73,7 +76,7 @@ class GlobalValueTestCase;
 class GlobalValue
 {
   /** Container type for holding all the GlobalValues. */
-  typedef std::vector<GlobalValue *> Vector;
+  typedef std::vector<GlobalValue*> Vector;
 
 public:
   /** Iterator type for the list of all global values. */
@@ -90,8 +93,9 @@ public:
    *        that any user-supplied value to override the initial
    *        value matches the requested type constraints.
    */
-  GlobalValue (std::string name, std::string help,
-               const AttributeValue &initialValue,
+  GlobalValue (std::string name,
+               std::string help,
+               const AttributeValue& initialValue,
                Ptr<const AttributeChecker> checker);
 
   /**
@@ -109,7 +113,7 @@ public:
    * \param [out] value The AttributeValue to set to the value
    *                    of this GlobalValue
    */
-  void GetValue (AttributeValue &value) const;
+  void GetValue (AttributeValue& value) const;
   /**
    * Get the AttributeChecker.
    * \returns The checker associated to this GlobalValue.
@@ -120,7 +124,7 @@ public:
    * \param [in] value the new value to set in this GlobalValue.
    * \returns \c true if the Global Value was set successfully.
    */
-  bool SetValue (const AttributeValue &value);
+  bool SetValue (const AttributeValue& value);
 
   /** Reset to the initial value. */
   void ResetInitialValue (void);
@@ -134,7 +138,7 @@ public:
    *
    * This method cannot fail. It will crash if the input is not valid.
    */
-  static void Bind (std::string name, const AttributeValue &value);
+  static void Bind (std::string name, const AttributeValue& value);
 
   /**
    * Iterate over the set of GlobalValues until a matching name is found
@@ -145,7 +149,7 @@ public:
    * \returns \c true if the value could be set successfully,
    *          \c false otherwise.
    */
-  static bool BindFailSafe (std::string name, const AttributeValue &value);
+  static bool BindFailSafe (std::string name, const AttributeValue& value);
 
   /**
    * The Begin iterator.
@@ -158,7 +162,6 @@ public:
    */
   static Iterator End (void);
 
-
   /**
    * Finds the GlobalValue with the given name and returns its value
    *
@@ -167,7 +170,7 @@ public:
    *
    * \return \c true if the GlobalValue was found, \c false otherwise
    */
-  static bool GetValueByNameFailSafe (std::string name, AttributeValue &value);
+  static bool GetValueByNameFailSafe (std::string name, AttributeValue& value);
 
   /**
    * Finds the GlobalValue with the given name and returns its
@@ -179,7 +182,7 @@ public:
    * \param [in] name the name of the GlobalValue to be found
    * \param [out] value where to store the value of the found GlobalValue
    */
-  static void GetValueByName (std::string name, AttributeValue &value);
+  static void GetValueByName (std::string name, AttributeValue& value);
 
 private:
   /** Test case needs direct access to GetVector() */
@@ -190,7 +193,7 @@ private:
    *
    * \returns The vector.
    */
-  static Vector * GetVector (void);
+  static Vector* GetVector (void);
   /** Initialize from the \c NS_GLOBAL_VALUE environment variable. */
   void InitializeFromEnv (void);
 
@@ -206,6 +209,6 @@ private:
   Ptr<const AttributeChecker> m_checker;
 };
 
-} // namespace ns3
+}  // namespace ns3
 
 #endif /* GLOBAL_VALUE_H */

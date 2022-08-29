@@ -20,28 +20,30 @@
  *          Mirko Banchi <mk.banchi@gmail.com>
  */
 
-#include "ns3/wifi-net-device.h"
-#include "ns3/ap-wifi-mac.h"
-#include "ns3/ampdu-subframe-header.h"
-#include "ns3/mobility-model.h"
-#include "ns3/log.h"
-#include "ns3/pointer.h"
-#include "ns3/radiotap-header.h"
-#include "ns3/config.h"
-#include "ns3/names.h"
-#include "ns3/net-device-queue-interface.h"
-#include "ns3/wifi-mac-queue.h"
-#include "ns3/qos-utils.h"
-#include "ns3/qos-txop.h"
-#include "ns3/ht-configuration.h"
-#include "ns3/vht-configuration.h"
-#include "ns3/he-configuration.h"
-#include "ns3/eht-configuration.h"
-#include "ns3/obss-pd-algorithm.h"
-#include "ns3/wifi-mac-trailer.h"
 #include "wifi-helper.h"
 
-namespace ns3 {
+#include "ns3/ampdu-subframe-header.h"
+#include "ns3/ap-wifi-mac.h"
+#include "ns3/config.h"
+#include "ns3/eht-configuration.h"
+#include "ns3/he-configuration.h"
+#include "ns3/ht-configuration.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
+#include "ns3/names.h"
+#include "ns3/net-device-queue-interface.h"
+#include "ns3/obss-pd-algorithm.h"
+#include "ns3/pointer.h"
+#include "ns3/qos-txop.h"
+#include "ns3/qos-utils.h"
+#include "ns3/radiotap-header.h"
+#include "ns3/vht-configuration.h"
+#include "ns3/wifi-mac-queue.h"
+#include "ns3/wifi-mac-trailer.h"
+#include "ns3/wifi-net-device.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiHelper");
 
@@ -55,19 +57,19 @@ NS_LOG_COMPONENT_DEFINE ("WifiHelper");
  * \param txLevel the transmit power level
  */
 static void
-AsciiPhyTransmitSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ptr<const Packet> p,
-  WifiMode mode,
-  WifiPreamble preamble,
-  uint8_t txLevel)
+AsciiPhyTransmitSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                 std::string context,
+                                 Ptr<const Packet> p,
+                                 WifiMode mode,
+                                 WifiPreamble preamble,
+                                 uint8_t txLevel)
 {
   NS_LOG_FUNCTION (stream << context << p << mode << preamble << txLevel);
   auto pCopy = p->Copy ();
   WifiMacTrailer fcs;
   pCopy->RemoveTrailer (fcs);
-  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << " " << mode << " " << *pCopy << " " << fcs << std::endl;
+  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << " " << mode
+                        << " " << *pCopy << " " << fcs << std::endl;
 }
 
 /**
@@ -79,18 +81,18 @@ AsciiPhyTransmitSinkWithContext (
  * \param txLevel the transmit power level
  */
 static void
-AsciiPhyTransmitSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ptr<const Packet> p,
-  WifiMode mode,
-  WifiPreamble preamble,
-  uint8_t txLevel)
+AsciiPhyTransmitSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                    Ptr<const Packet> p,
+                                    WifiMode mode,
+                                    WifiPreamble preamble,
+                                    uint8_t txLevel)
 {
   NS_LOG_FUNCTION (stream << p << mode << preamble << txLevel);
   auto pCopy = p->Copy ();
   WifiMacTrailer fcs;
   pCopy->RemoveTrailer (fcs);
-  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << mode << " " << *pCopy << " " << fcs << std::endl;
+  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << mode << " " << *pCopy
+                        << " " << fcs << std::endl;
 }
 
 /**
@@ -103,19 +105,19 @@ AsciiPhyTransmitSinkWithoutContext (
  * \param preamble the wifi preamble
  */
 static void
-AsciiPhyReceiveSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ptr<const Packet> p,
-  double snr,
-  WifiMode mode,
-  WifiPreamble preamble)
+AsciiPhyReceiveSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                std::string context,
+                                Ptr<const Packet> p,
+                                double snr,
+                                WifiMode mode,
+                                WifiPreamble preamble)
 {
   NS_LOG_FUNCTION (stream << context << p << snr << mode << preamble);
   auto pCopy = p->Copy ();
   WifiMacTrailer fcs;
   pCopy->RemoveTrailer (fcs);
-  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << mode << " " << context << " " << *pCopy << " " << fcs << std::endl;
+  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << mode << " " << context
+                        << " " << *pCopy << " " << fcs << std::endl;
 }
 
 /**
@@ -127,22 +129,22 @@ AsciiPhyReceiveSinkWithContext (
  * \param preamble the wifi preamble
  */
 static void
-AsciiPhyReceiveSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ptr<const Packet> p,
-  double snr,
-  WifiMode mode,
-  WifiPreamble preamble)
+AsciiPhyReceiveSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                   Ptr<const Packet> p,
+                                   double snr,
+                                   WifiMode mode,
+                                   WifiPreamble preamble)
 {
   NS_LOG_FUNCTION (stream << p << snr << mode << preamble);
   auto pCopy = p->Copy ();
   WifiMacTrailer fcs;
   pCopy->RemoveTrailer (fcs);
-  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << mode << " " << *pCopy << " " << fcs << std::endl;
+  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << mode << " " << *pCopy
+                        << " " << fcs << std::endl;
 }
 
 WifiPhyHelper::WifiPhyHelper (uint8_t nLinks)
-  : m_pcapDlt (PcapHelper::DLT_IEEE802_11)
+    : m_pcapDlt (PcapHelper::DLT_IEEE802_11)
 {
   NS_ABORT_IF (nLinks == 0);
   m_phy.resize (nLinks);
@@ -154,10 +156,11 @@ WifiPhyHelper::WifiPhyHelper (uint8_t nLinks)
 }
 
 WifiPhyHelper::~WifiPhyHelper ()
-{}
+{
+}
 
 void
-WifiPhyHelper::Set (std::string name, const AttributeValue &v)
+WifiPhyHelper::Set (std::string name, const AttributeValue& v)
 {
   for (auto& phy : m_phy)
     {
@@ -166,7 +169,7 @@ WifiPhyHelper::Set (std::string name, const AttributeValue &v)
 }
 
 void
-WifiPhyHelper::Set (uint8_t linkId, std::string name, const AttributeValue &v)
+WifiPhyHelper::Set (uint8_t linkId, std::string name, const AttributeValue& v)
 {
   m_phy.at (linkId).Set (name, v);
 }
@@ -181,83 +184,80 @@ WifiPhyHelper::DisablePreambleDetectionModel ()
 }
 
 void
-WifiPhyHelper::PcapSniffTxEvent (
-  Ptr<PcapFileWrapper> file,
-  Ptr<const Packet>    packet,
-  uint16_t             channelFreqMhz,
-  WifiTxVector         txVector,
-  MpduInfo             aMpdu,
-  uint16_t             staId)
+WifiPhyHelper::PcapSniffTxEvent (Ptr<PcapFileWrapper> file,
+                                 Ptr<const Packet> packet,
+                                 uint16_t channelFreqMhz,
+                                 WifiTxVector txVector,
+                                 MpduInfo aMpdu,
+                                 uint16_t staId)
 {
   uint32_t dlt = file->GetDataLinkType ();
   switch (dlt)
     {
-      case PcapHelper::DLT_IEEE802_11:
-        file->Write (Simulator::Now (), packet);
+    case PcapHelper::DLT_IEEE802_11:
+      file->Write (Simulator::Now (), packet);
+      return;
+    case PcapHelper::DLT_PRISM_HEADER:
+      {
+        NS_FATAL_ERROR ("PcapSniffTxEvent(): DLT_PRISM_HEADER not implemented");
         return;
-      case PcapHelper::DLT_PRISM_HEADER:
-        {
-          NS_FATAL_ERROR ("PcapSniffTxEvent(): DLT_PRISM_HEADER not implemented");
-          return;
-        }
-      case PcapHelper::DLT_IEEE802_11_RADIO:
-        {
-          Ptr<Packet> p = packet->Copy ();
-          RadiotapHeader header;
-          GetRadiotapHeader (header, p, channelFreqMhz, txVector, aMpdu, staId);
-          p->AddHeader (header);
-          file->Write (Simulator::Now (), p);
-          return;
-        }
-      default:
-        NS_ABORT_MSG ("PcapSniffTxEvent(): Unexpected data link type " << dlt);
+      }
+    case PcapHelper::DLT_IEEE802_11_RADIO:
+      {
+        Ptr<Packet> p = packet->Copy ();
+        RadiotapHeader header;
+        GetRadiotapHeader (header, p, channelFreqMhz, txVector, aMpdu, staId);
+        p->AddHeader (header);
+        file->Write (Simulator::Now (), p);
+        return;
+      }
+    default:
+      NS_ABORT_MSG ("PcapSniffTxEvent(): Unexpected data link type " << dlt);
     }
 }
 
 void
-WifiPhyHelper::PcapSniffRxEvent (
-  Ptr<PcapFileWrapper>  file,
-  Ptr<const Packet>     packet,
-  uint16_t              channelFreqMhz,
-  WifiTxVector          txVector,
-  MpduInfo              aMpdu,
-  SignalNoiseDbm        signalNoise,
-  uint16_t              staId)
+WifiPhyHelper::PcapSniffRxEvent (Ptr<PcapFileWrapper> file,
+                                 Ptr<const Packet> packet,
+                                 uint16_t channelFreqMhz,
+                                 WifiTxVector txVector,
+                                 MpduInfo aMpdu,
+                                 SignalNoiseDbm signalNoise,
+                                 uint16_t staId)
 {
   uint32_t dlt = file->GetDataLinkType ();
   switch (dlt)
     {
-      case PcapHelper::DLT_IEEE802_11:
-        file->Write (Simulator::Now (), packet);
+    case PcapHelper::DLT_IEEE802_11:
+      file->Write (Simulator::Now (), packet);
+      return;
+    case PcapHelper::DLT_PRISM_HEADER:
+      {
+        NS_FATAL_ERROR ("PcapSniffRxEvent(): DLT_PRISM_HEADER not implemented");
         return;
-      case PcapHelper::DLT_PRISM_HEADER:
-        {
-          NS_FATAL_ERROR ("PcapSniffRxEvent(): DLT_PRISM_HEADER not implemented");
-          return;
-        }
-      case PcapHelper::DLT_IEEE802_11_RADIO:
-        {
-          Ptr<Packet> p = packet->Copy ();
-          RadiotapHeader header;
-          GetRadiotapHeader (header, p, channelFreqMhz, txVector, aMpdu, staId, signalNoise);
-          p->AddHeader (header);
-          file->Write (Simulator::Now (), p);
-          return;
-        }
-      default:
-        NS_ABORT_MSG ("PcapSniffRxEvent(): Unexpected data link type " << dlt);
+      }
+    case PcapHelper::DLT_IEEE802_11_RADIO:
+      {
+        Ptr<Packet> p = packet->Copy ();
+        RadiotapHeader header;
+        GetRadiotapHeader (header, p, channelFreqMhz, txVector, aMpdu, staId, signalNoise);
+        p->AddHeader (header);
+        file->Write (Simulator::Now (), p);
+        return;
+      }
+    default:
+      NS_ABORT_MSG ("PcapSniffRxEvent(): Unexpected data link type " << dlt);
     }
 }
 
 void
-WifiPhyHelper::GetRadiotapHeader (
-  RadiotapHeader       &header,
-  Ptr<Packet>          packet,
-  uint16_t             channelFreqMhz,
-  WifiTxVector         txVector,
-  MpduInfo             aMpdu,
-  uint16_t             staId,
-  SignalNoiseDbm       signalNoise)
+WifiPhyHelper::GetRadiotapHeader (RadiotapHeader& header,
+                                  Ptr<Packet> packet,
+                                  uint16_t channelFreqMhz,
+                                  WifiTxVector txVector,
+                                  MpduInfo aMpdu,
+                                  uint16_t staId,
+                                  SignalNoiseDbm signalNoise)
 {
   header.SetAntennaSignalPower (signalNoise.signal);
   header.SetAntennaNoisePower (signalNoise.noise);
@@ -265,20 +265,19 @@ WifiPhyHelper::GetRadiotapHeader (
 }
 
 void
-WifiPhyHelper::GetRadiotapHeader (
-  RadiotapHeader       &header,
-  Ptr<Packet>          packet,
-  uint16_t             channelFreqMhz,
-  WifiTxVector         txVector,
-  MpduInfo             aMpdu,
-  uint16_t             staId)
+WifiPhyHelper::GetRadiotapHeader (RadiotapHeader& header,
+                                  Ptr<Packet> packet,
+                                  uint16_t channelFreqMhz,
+                                  WifiTxVector txVector,
+                                  MpduInfo aMpdu,
+                                  uint16_t staId)
 {
   WifiPreamble preamble = txVector.GetPreambleType ();
 
   uint8_t frameFlags = RadiotapHeader::FRAME_FLAG_NONE;
   header.SetTsft (Simulator::Now ().GetMicroSeconds ());
 
-  //Our capture includes the FCS, so we set the flag to say so.
+  // Our capture includes the FCS, so we set the flag to say so.
   frameFlags |= RadiotapHeader::FRAME_FLAG_FCS_INCLUDED;
 
   if (preamble == WIFI_PREAMBLE_SHORT)
@@ -298,22 +297,24 @@ WifiPhyHelper::GetRadiotapHeader (
       && txVector.GetMode (staId).GetModulationClass () != WIFI_MOD_CLASS_VHT
       && txVector.GetMode (staId).GetModulationClass () != WIFI_MOD_CLASS_HE)
     {
-      rate = txVector.GetMode (staId).GetDataRate (txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1) * txVector.GetNss (staId) / 500000;
+      rate = txVector.GetMode (staId).GetDataRate (
+                 txVector.GetChannelWidth (), txVector.GetGuardInterval (), 1)
+             * txVector.GetNss (staId) / 500000;
       header.SetRate (static_cast<uint8_t> (rate));
     }
 
   uint16_t channelFlags = 0;
   switch (rate)
     {
-      case 2: //1Mbps
-      case 4: //2Mbps
-      case 10: //5Mbps
-      case 22: //11Mbps
-        channelFlags |= RadiotapHeader::CHANNEL_FLAG_CCK;
-        break;
-      default:
-        channelFlags |= RadiotapHeader::CHANNEL_FLAG_OFDM;
-        break;
+    case 2:  // 1Mbps
+    case 4:  // 2Mbps
+    case 10:  // 5Mbps
+    case 22:  // 11Mbps
+      channelFlags |= RadiotapHeader::CHANNEL_FLAG_CCK;
+      break;
+    default:
+      channelFlags |= RadiotapHeader::CHANNEL_FLAG_OFDM;
+      break;
     }
 
   if (channelFreqMhz < 2500)
@@ -349,16 +350,16 @@ WifiPhyHelper::GetRadiotapHeader (
       mcsKnown |= RadiotapHeader::MCS_KNOWN_HT_FORMAT;
 
       mcsKnown |= RadiotapHeader::MCS_KNOWN_NESS;
-      if (txVector.GetNess () & 0x01) //bit 1
+      if (txVector.GetNess () & 0x01)  // bit 1
         {
           mcsFlags |= RadiotapHeader::MCS_FLAGS_NESS_BIT_0;
         }
-      if (txVector.GetNess () & 0x02) //bit 2
+      if (txVector.GetNess () & 0x02)  // bit 2
         {
           mcsKnown |= RadiotapHeader::MCS_KNOWN_NESS_BIT_1;
         }
 
-      mcsKnown |= RadiotapHeader::MCS_KNOWN_FEC_TYPE; //only BCC is currently supported
+      mcsKnown |= RadiotapHeader::MCS_KNOWN_FEC_TYPE;  // only BCC is currently supported
 
       mcsKnown |= RadiotapHeader::MCS_KNOWN_STBC;
       if (txVector.IsStbc ())
@@ -391,7 +392,7 @@ WifiPhyHelper::GetRadiotapHeader (
       uint16_t vhtKnown = RadiotapHeader::VHT_KNOWN_NONE;
       uint8_t vhtFlags = RadiotapHeader::VHT_FLAGS_NONE;
       uint8_t vhtBandwidth = 0;
-      uint8_t vhtMcsNss[4] = {0,0,0,0};
+      uint8_t vhtMcsNss[4] = { 0, 0, 0, 0 };
       uint8_t vhtCoding = 0;
       uint8_t vhtGroupId = 0;
       uint16_t vhtPartialAid = 0;
@@ -408,10 +409,10 @@ WifiPhyHelper::GetRadiotapHeader (
           vhtFlags |= RadiotapHeader::VHT_FLAGS_GUARD_INTERVAL;
         }
 
-      vhtKnown |= RadiotapHeader::VHT_KNOWN_BEAMFORMED; //Beamforming is currently not supported
+      vhtKnown |= RadiotapHeader::VHT_KNOWN_BEAMFORMED;  // Beamforming is currently not supported
 
       vhtKnown |= RadiotapHeader::VHT_KNOWN_BANDWIDTH;
-      //not all bandwidth values are currently supported
+      // not all bandwidth values are currently supported
       if (txVector.GetChannelWidth () == 40)
         {
           vhtBandwidth = 1;
@@ -425,16 +426,19 @@ WifiPhyHelper::GetRadiotapHeader (
           vhtBandwidth = 11;
         }
 
-      //only SU PPDUs are currently supported
+      // only SU PPDUs are currently supported
       vhtMcsNss[0] |= (txVector.GetNss (staId) & 0x0f);
       vhtMcsNss[0] |= ((txVector.GetMode (staId).GetMcsValue () << 4) & 0xf0);
 
-      header.SetVhtFields (vhtKnown, vhtFlags, vhtBandwidth, vhtMcsNss, vhtCoding, vhtGroupId, vhtPartialAid);
+      header.SetVhtFields (
+          vhtKnown, vhtFlags, vhtBandwidth, vhtMcsNss, vhtCoding, vhtGroupId, vhtPartialAid);
     }
 
   if (txVector.GetMode (staId).GetModulationClass () == WIFI_MOD_CLASS_HE)
     {
-      uint16_t data1 = RadiotapHeader::HE_DATA1_BSS_COLOR_KNOWN | RadiotapHeader::HE_DATA1_DATA_MCS_KNOWN | RadiotapHeader::HE_DATA1_BW_RU_ALLOC_KNOWN;
+      uint16_t data1 = RadiotapHeader::HE_DATA1_BSS_COLOR_KNOWN
+                       | RadiotapHeader::HE_DATA1_DATA_MCS_KNOWN
+                       | RadiotapHeader::HE_DATA1_BW_RU_ALLOC_KNOWN;
       if (preamble == WIFI_PREAMBLE_HE_ER_SU)
         {
           data1 |= RadiotapHeader::HE_DATA1_FORMAT_EXT_SU;
@@ -453,7 +457,7 @@ WifiPhyHelper::GetRadiotapHeader (
       if (preamble == WIFI_PREAMBLE_HE_MU || preamble == WIFI_PREAMBLE_HE_TB)
         {
           data2 |= RadiotapHeader::HE_DATA2_RU_OFFSET_KNOWN;
-          //HeRu indices start at 1 whereas RadioTap starts at 0
+          // HeRu indices start at 1 whereas RadioTap starts at 0
           data2 |= (((txVector.GetHeMuUserInfo (staId).ru.GetIndex () - 1) << 8) & 0x3f00);
           data2 |= (((!txVector.GetHeMuUserInfo (staId).ru.GetPrimary80MHz ()) << 15) & 0x8000);
         }
@@ -474,29 +478,29 @@ WifiPhyHelper::GetRadiotapHeader (
           HeRu::RuType ruType = txVector.GetHeMuUserInfo (staId).ru.GetRuType ();
           switch (ruType)
             {
-              case HeRu::RU_26_TONE:
-                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_26T;
-                break;
-              case HeRu::RU_52_TONE:
-                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_52T;
-                break;
-              case HeRu::RU_106_TONE:
-                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_106T;
-                break;
-              case HeRu::RU_242_TONE:
-                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_242T;
-                break;
-              case HeRu::RU_484_TONE:
-                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_484T;
-                break;
-              case HeRu::RU_996_TONE:
-                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_996T;
-                break;
-              case HeRu::RU_2x996_TONE:
-                data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_2x996T;
-                break;
-              default:
-                NS_ABORT_MSG ("Unexpected RU type");
+            case HeRu::RU_26_TONE:
+              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_26T;
+              break;
+            case HeRu::RU_52_TONE:
+              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_52T;
+              break;
+            case HeRu::RU_106_TONE:
+              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_106T;
+              break;
+            case HeRu::RU_242_TONE:
+              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_242T;
+              break;
+            case HeRu::RU_484_TONE:
+              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_484T;
+              break;
+            case HeRu::RU_996_TONE:
+              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_996T;
+              break;
+            case HeRu::RU_2x996_TONE:
+              data5 |= RadiotapHeader::HE_DATA5_DATA_BW_RU_ALLOC_2x996T;
+              break;
+            default:
+              NS_ABORT_MSG ("Unexpected RU type");
             }
         }
       else if (txVector.GetChannelWidth () == 40)
@@ -525,7 +529,7 @@ WifiPhyHelper::GetRadiotapHeader (
 
   if (preamble == WIFI_PREAMBLE_HE_MU)
     {
-      //TODO: fill in fields (everything is set to 0 so far)
+      // TODO: fill in fields (everything is set to 0 so far)
       std::array<uint8_t, 4> ruChannel1, ruChannel2;
       header.SetHeMuFields (0, 0, ruChannel1, ruChannel2);
       header.SetHeMuPerUserFields (0, 0, 0, 0);
@@ -537,17 +541,17 @@ WifiPhyHelper::SetPcapDataLinkType (SupportedPcapDataLinkTypes dlt)
 {
   switch (dlt)
     {
-      case DLT_IEEE802_11:
-        m_pcapDlt = PcapHelper::DLT_IEEE802_11;
-        return;
-      case DLT_PRISM_HEADER:
-        m_pcapDlt = PcapHelper::DLT_PRISM_HEADER;
-        return;
-      case DLT_IEEE802_11_RADIO:
-        m_pcapDlt = PcapHelper::DLT_IEEE802_11_RADIO;
-        return;
-      default:
-        NS_ABORT_MSG ("WifiPhyHelper::SetPcapFormat(): Unexpected format");
+    case DLT_IEEE802_11:
+      m_pcapDlt = PcapHelper::DLT_IEEE802_11;
+      return;
+    case DLT_PRISM_HEADER:
+      m_pcapDlt = PcapHelper::DLT_PRISM_HEADER;
+      return;
+    case DLT_IEEE802_11_RADIO:
+      m_pcapDlt = PcapHelper::DLT_IEEE802_11_RADIO;
+      return;
+    default:
+      NS_ABORT_MSG ("WifiPhyHelper::SetPcapFormat(): Unexpected format");
     }
 }
 
@@ -558,21 +562,26 @@ WifiPhyHelper::GetPcapDataLinkType (void) const
 }
 
 void
-WifiPhyHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename)
+WifiPhyHelper::EnablePcapInternal (std::string prefix,
+                                   Ptr<NetDevice> nd,
+                                   bool promiscuous,
+                                   bool explicitFilename)
 {
   NS_LOG_FUNCTION (this << prefix << nd << promiscuous << explicitFilename);
 
-  //All of the Pcap enable functions vector through here including the ones
-  //that are wandering through all of devices on perhaps all of the nodes in
-  //the system. We can only deal with devices of type WifiNetDevice.
+  // All of the Pcap enable functions vector through here including the ones
+  // that are wandering through all of devices on perhaps all of the nodes in
+  // the system. We can only deal with devices of type WifiNetDevice.
   Ptr<WifiNetDevice> device = nd->GetObject<WifiNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("WifiHelper::EnablePcapInternal(): Device " << &device << " not of type ns3::WifiNetDevice");
+      NS_LOG_INFO ("WifiHelper::EnablePcapInternal(): Device "
+                   << &device << " not of type ns3::WifiNetDevice");
       return;
     }
 
-  NS_ABORT_MSG_IF (device->GetPhys ().empty (), "WifiPhyHelper::EnablePcapInternal(): Phy layer in WifiNetDevice must be set");
+  NS_ABORT_MSG_IF (device->GetPhys ().empty (),
+                   "WifiPhyHelper::EnablePcapInternal(): Phy layer in WifiNetDevice must be set");
 
   PcapHelper pcapHelper;
 
@@ -601,45 +610,47 @@ WifiPhyHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool p
           tmp.insert (pos, "-" + std::to_string (linkId++));
         }
       auto file = pcapHelper.CreateFile (tmp, std::ios::out, m_pcapDlt);
-      phy->TraceConnectWithoutContext ("MonitorSnifferTx", MakeBoundCallback (&WifiPhyHelper::PcapSniffTxEvent, file));
-      phy->TraceConnectWithoutContext ("MonitorSnifferRx", MakeBoundCallback (&WifiPhyHelper::PcapSniffRxEvent, file));
+      phy->TraceConnectWithoutContext ("MonitorSnifferTx",
+                                       MakeBoundCallback (&WifiPhyHelper::PcapSniffTxEvent, file));
+      phy->TraceConnectWithoutContext ("MonitorSnifferRx",
+                                       MakeBoundCallback (&WifiPhyHelper::PcapSniffRxEvent, file));
     }
 }
 
 void
-WifiPhyHelper::EnableAsciiInternal (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  Ptr<NetDevice> nd,
-  bool explicitFilename)
+WifiPhyHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
+                                    std::string prefix,
+                                    Ptr<NetDevice> nd,
+                                    bool explicitFilename)
 {
-  //All of the ASCII enable functions vector through here including the ones
-  //that are wandering through all of devices on perhaps all of the nodes in
-  //the system. We can only deal with devices of type WifiNetDevice.
+  // All of the ASCII enable functions vector through here including the ones
+  // that are wandering through all of devices on perhaps all of the nodes in
+  // the system. We can only deal with devices of type WifiNetDevice.
   Ptr<WifiNetDevice> device = nd->GetObject<WifiNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("WifiHelper::EnableAsciiInternal(): Device " << device << " not of type ns3::WifiNetDevice");
+      NS_LOG_INFO ("WifiHelper::EnableAsciiInternal(): Device "
+                   << device << " not of type ns3::WifiNetDevice");
       return;
     }
 
-  //Our trace sinks are going to use packet printing, so we have to make sure
-  //that is turned on.
+  // Our trace sinks are going to use packet printing, so we have to make sure
+  // that is turned on.
   Packet::EnablePrinting ();
 
   uint32_t nodeid = nd->GetNode ()->GetId ();
   uint32_t deviceid = nd->GetIfIndex ();
   std::ostringstream oss;
 
-  //If we are not provided an OutputStreamWrapper, we are expected to create
-  //one using the usual trace filename conventions and write our traces
-  //without a context since there will be one file per context and therefore
-  //the context would be redundant.
+  // If we are not provided an OutputStreamWrapper, we are expected to create
+  // one using the usual trace filename conventions and write our traces
+  // without a context since there will be one file per context and therefore
+  // the context would be redundant.
   if (!stream)
     {
-      //Set up an output stream object to deal with private ofstream copy
-      //constructor and lifetime issues. Let the helper decide the actual
-      //name of the file given the prefix.
+      // Set up an output stream object to deal with private ofstream copy
+      // constructor and lifetime issues. Let the helper decide the actual
+      // name of the file given the prefix.
       AsciiTraceHelper asciiTraceHelper;
 
       std::string filename;
@@ -666,45 +677,50 @@ WifiPhyHelper::EnableAsciiInternal (
               tmp.insert (pos, "-" + std::to_string (linkId));
             }
           auto theStream = asciiTraceHelper.CreateFileStream (tmp);
-          //We could go poking through the PHY and the state looking for the
-          //correct trace source, but we can let Config deal with that with
-          //some search cost.  Since this is presumably happening at topology
-          //creation time, it doesn't seem much of a price to pay.
+          // We could go poking through the PHY and the state looking for the
+          // correct trace source, but we can let Config deal with that with
+          // some search cost.  Since this is presumably happening at topology
+          // creation time, it doesn't seem much of a price to pay.
           oss.str ("");
-          oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::WifiNetDevice/Phys/"
-              << +linkId << "/State/RxOk";
-          Config::ConnectWithoutContext (oss.str (), MakeBoundCallback (&AsciiPhyReceiveSinkWithoutContext, theStream));
+          oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+              << "/$ns3::WifiNetDevice/Phys/" << +linkId << "/State/RxOk";
+          Config::ConnectWithoutContext (
+              oss.str (), MakeBoundCallback (&AsciiPhyReceiveSinkWithoutContext, theStream));
 
           oss.str ("");
-          oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::WifiNetDevice/Phys/"
-              << +linkId << "/State/Tx";
-          Config::ConnectWithoutContext (oss.str (), MakeBoundCallback (&AsciiPhyTransmitSinkWithoutContext, theStream));
+          oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+              << "/$ns3::WifiNetDevice/Phys/" << +linkId << "/State/Tx";
+          Config::ConnectWithoutContext (
+              oss.str (), MakeBoundCallback (&AsciiPhyTransmitSinkWithoutContext, theStream));
         }
 
       return;
     }
 
-  //If we are provided an OutputStreamWrapper, we are expected to use it, and
-  //to provide a context. We are free to come up with our own context if we
-  //want, and use the AsciiTraceHelper Hook*WithContext functions, but for
-  //compatibility and simplicity, we just use Config::Connect and let it deal
-  //with coming up with a context.
+  // If we are provided an OutputStreamWrapper, we are expected to use it, and
+  // to provide a context. We are free to come up with our own context if we
+  // want, and use the AsciiTraceHelper Hook*WithContext functions, but for
+  // compatibility and simplicity, we just use Config::Connect and let it deal
+  // with coming up with a context.
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::WifiNetDevice/Phy/State/RxOk";
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::WifiNetDevice/Phy/State/RxOk";
   Config::Connect (oss.str (), MakeBoundCallback (&AsciiPhyReceiveSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::WifiNetDevice/Phy/State/Tx";
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::WifiNetDevice/Phy/State/Tx";
   Config::Connect (oss.str (), MakeBoundCallback (&AsciiPhyTransmitSinkWithContext, stream));
 }
 
 WifiHelper::~WifiHelper ()
-{}
+{
+}
 
 WifiHelper::WifiHelper ()
-  : m_standard (WIFI_STANDARD_80211ax),
-    m_selectQueueCallback (&SelectQueueByDSField),
-    m_enableFlowControl (true)
+    : m_standard (WIFI_STANDARD_80211ax),
+      m_selectQueueCallback (&SelectQueueByDSField),
+      m_enableFlowControl (true)
 {
   SetRemoteStationManager ("ns3::IdealWifiManager");
   m_htConfig.SetTypeId ("ns3::HtConfiguration");
@@ -732,8 +748,8 @@ WifiHelper::SetSelectQueueCallback (SelectQueueCallback f)
 }
 
 NetDeviceContainer
-WifiHelper::Install (const WifiPhyHelper &phyHelper,
-                     const WifiMacHelper &macHelper,
+WifiHelper::Install (const WifiPhyHelper& phyHelper,
+                     const WifiMacHelper& macHelper,
                      NodeContainer::Iterator first,
                      NodeContainer::Iterator last) const
 {
@@ -774,8 +790,8 @@ WifiHelper::Install (const WifiPhyHelper &phyHelper,
           auto ehtConfiguration = m_ehtConfig.Create<EhtConfiguration> ();
           device->SetEhtConfiguration (ehtConfiguration);
         }
-      std::vector<Ptr<WifiRemoteStationManager> > managers;
-      std::vector<Ptr<WifiPhy> > phys = phyHelper.Create (node, device);
+      std::vector<Ptr<WifiRemoteStationManager>> managers;
+      std::vector<Ptr<WifiPhy>> phys = phyHelper.Create (node, device);
       device->SetPhys (phys);
       for (std::size_t i = 0; i < phys.size (); i++)
         {
@@ -803,7 +819,7 @@ WifiHelper::Install (const WifiPhyHelper &phyHelper,
             {
               ndqi = CreateObjectWithAttributes<NetDeviceQueueInterface> ("NTxQueues",
                                                                           UintegerValue (4));
-              for (auto& ac : {AC_BE, AC_BK, AC_VI, AC_VO})
+              for (auto& ac : { AC_BE, AC_BK, AC_VI, AC_VO })
                 {
                   Ptr<QosTxop> qosTxop = mac->GetQosTxop (ac);
                   wmq = qosTxop->GetWifiMacQueue ();
@@ -825,22 +841,21 @@ WifiHelper::Install (const WifiPhyHelper &phyHelper,
 }
 
 NetDeviceContainer
-WifiHelper::Install (const WifiPhyHelper &phyHelper,
-                     const WifiMacHelper &macHelper, NodeContainer c) const
+WifiHelper::Install (const WifiPhyHelper& phyHelper,
+                     const WifiMacHelper& macHelper,
+                     NodeContainer c) const
 {
   return Install (phyHelper, macHelper, c.Begin (), c.End ());
 }
 
 NetDeviceContainer
-WifiHelper::Install (const WifiPhyHelper &phy,
-                     const WifiMacHelper &mac, Ptr<Node> node) const
+WifiHelper::Install (const WifiPhyHelper& phy, const WifiMacHelper& mac, Ptr<Node> node) const
 {
   return Install (phy, mac, NodeContainer (node));
 }
 
 NetDeviceContainer
-WifiHelper::Install (const WifiPhyHelper &phy,
-                     const WifiMacHelper &mac, std::string nodeName) const
+WifiHelper::Install (const WifiPhyHelper& phy, const WifiMacHelper& mac, std::string nodeName) const
 {
   Ptr<Node> node = Names::Find<Node> (nodeName);
   return Install (phy, mac, NodeContainer (node));
@@ -941,7 +956,7 @@ WifiHelper::EnableLogComponents (void)
   LogComponentEnable ("YansWifiChannel", LOG_LEVEL_ALL);
   LogComponentEnable ("YansWifiPhy", LOG_LEVEL_ALL);
 
-  //From Spectrum
+  // From Spectrum
   LogComponentEnable ("WifiSpectrumValueHelper", LOG_LEVEL_ALL);
 }
 
@@ -956,13 +971,13 @@ WifiHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
       Ptr<WifiNetDevice> wifi = DynamicCast<WifiNetDevice> (netDevice);
       if (wifi)
         {
-          //Handle any random numbers in the PHY objects.
+          // Handle any random numbers in the PHY objects.
           currentStream += wifi->GetPhy ()->AssignStreams (currentStream);
 
-          //Handle any random numbers in the station managers.
+          // Handle any random numbers in the station managers.
           currentStream += wifi->GetRemoteStationManager ()->AssignStreams (currentStream);
 
-          //Handle any random numbers in the MAC objects.
+          // Handle any random numbers in the MAC objects.
           Ptr<WifiMac> mac = wifi->GetMac ();
           PointerValue ptr;
           if (!mac->GetQosSupported ())
@@ -990,7 +1005,7 @@ WifiHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
               currentStream += bk_txop->AssignStreams (currentStream);
             }
 
-          //if an AP, handle any beacon jitter
+          // if an AP, handle any beacon jitter
           Ptr<ApWifiMac> apmac = DynamicCast<ApWifiMac> (mac);
           if (apmac)
             {
@@ -1001,4 +1016,4 @@ WifiHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
   return (currentStream - stream);
 }
 
-} //namespace ns3
+}  // namespace ns3

@@ -15,18 +15,20 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Authors: Pavel Boyko <boyko@iitp.ru>, written after OlsrHelper by Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
+ * Authors: Pavel Boyko <boyko@iitp.ru>, written after OlsrHelper by Mathieu Lacage
+ * <mathieu.lacage@sophia.inria.fr>
  */
 
 #ifndef AODV_HELPER_H
 #define AODV_HELPER_H
 
-#include "ns3/object-factory.h"
-#include "ns3/node.h"
-#include "ns3/node-container.h"
 #include "ns3/ipv4-routing-helper.h"
+#include "ns3/node-container.h"
+#include "ns3/node.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup aodv
  * \brief Helper class that adds AODV routing to nodes.
@@ -60,7 +62,7 @@ public:
    *
    * This method controls the attributes of ns3::aodv::RoutingProtocol
    */
-  void Set (std::string name, const AttributeValue &value);
+  void Set (std::string name, const AttributeValue& value);
   /**
    * Assign a fixed random variable stream number to the random variables
    * used by this model.  Return the number of streams (possibly zero) that
@@ -79,6 +81,6 @@ private:
   ObjectFactory m_agentFactory;
 };
 
-}
+}  // namespace ns3
 
 #endif /* AODV_HELPER_H */

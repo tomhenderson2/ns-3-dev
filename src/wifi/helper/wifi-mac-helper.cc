@@ -18,19 +18,21 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/wifi-net-device.h"
 #include "wifi-mac-helper.h"
-#include "ns3/frame-exchange-manager.h"
-#include "ns3/wifi-protection-manager.h"
-#include "ns3/wifi-ack-manager.h"
-#include "ns3/multi-user-scheduler.h"
-#include "ns3/boolean.h"
 
-namespace ns3 {
+#include "ns3/boolean.h"
+#include "ns3/frame-exchange-manager.h"
+#include "ns3/multi-user-scheduler.h"
+#include "ns3/wifi-ack-manager.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/wifi-protection-manager.h"
+
+namespace ns3
+{
 
 WifiMacHelper::WifiMacHelper ()
 {
-  //By default, we create an AdHoc MAC layer (without QoS).
+  // By default, we create an AdHoc MAC layer (without QoS).
   SetType ("ns3::AdhocWifiMac");
 
   m_protectionManager.SetTypeId ("ns3::WifiDefaultProtectionManager");
@@ -38,7 +40,8 @@ WifiMacHelper::WifiMacHelper ()
 }
 
 WifiMacHelper::~WifiMacHelper ()
-{}
+{
+}
 
 Ptr<WifiMac>
 WifiMacHelper::Create (Ptr<WifiNetDevice> device, WifiStandard standard) const
@@ -65,7 +68,8 @@ WifiMacHelper::Create (Ptr<WifiNetDevice> device, WifiStandard standard) const
     {
       auto fem = mac->GetFrameExchangeManager (linkId);
 
-      Ptr<WifiProtectionManager> protectionManager = m_protectionManager.Create<WifiProtectionManager> ();
+      Ptr<WifiProtectionManager> protectionManager
+          = m_protectionManager.Create<WifiProtectionManager> ();
       protectionManager->SetWifiMac (mac);
       protectionManager->SetLinkId (linkId);
       fem->SetProtectionManager (protectionManager);
@@ -89,8 +93,7 @@ WifiMacHelper::Create (Ptr<WifiNetDevice> device, WifiStandard standard) const
 
   // create and install the Multi User Scheduler if this is an HE AP
   Ptr<ApWifiMac> apMac;
-  if (standard >= WIFI_STANDARD_80211ax
-      && m_muScheduler.IsTypeIdSet ()
+  if (standard >= WIFI_STANDARD_80211ax && m_muScheduler.IsTypeIdSet ()
       && (apMac = DynamicCast<ApWifiMac> (mac)))
     {
       Ptr<MultiUserScheduler> muScheduler = m_muScheduler.Create<MultiUserScheduler> ();
@@ -100,4 +103,4 @@ WifiMacHelper::Create (Ptr<WifiNetDevice> device, WifiStandard standard) const
   return mac;
 }
 
-} //namespace ns3
+}  // namespace ns3

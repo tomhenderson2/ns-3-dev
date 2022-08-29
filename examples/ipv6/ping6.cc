@@ -29,17 +29,19 @@
 // - DropTail queues
 // - Tracing of queues and packet receptions to file "ping6.tr"
 
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("Ping6Example");
 
-int main (int argc, char **argv)
+int
+main (int argc, char** argv)
 {
   bool verbose = false;
 
@@ -112,4 +114,3 @@ int main (int argc, char **argv)
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
 }
-

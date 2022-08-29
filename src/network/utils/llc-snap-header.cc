@@ -19,11 +19,14 @@
  */
 
 #include "llc-snap-header.h"
+
 #include "ns3/assert.h"
 #include "ns3/log.h"
+
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LlcSnalHeader");
 
@@ -40,6 +43,7 @@ LlcSnapHeader::SetType (uint16_t type)
   NS_LOG_FUNCTION (this);
   m_etherType = type;
 }
+
 uint16_t
 LlcSnapHeader::GetType (void)
 {
@@ -58,19 +62,20 @@ TypeId
 LlcSnapHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LlcSnapHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Network")
-    .AddConstructor<LlcSnapHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<LlcSnapHeader> ();
   return tid;
 }
+
 TypeId
 LlcSnapHeader::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
+
 void
-LlcSnapHeader::Print (std::ostream &os) const
+LlcSnapHeader::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   os << "type 0x";
@@ -84,10 +89,11 @@ LlcSnapHeader::Serialize (Buffer::Iterator start) const
 {
   NS_LOG_FUNCTION (this << &start);
   Buffer::Iterator i = start;
-  uint8_t buf[] = { 0xaa, 0xaa, 0x03, 0, 0, 0};
+  uint8_t buf[] = { 0xaa, 0xaa, 0x03, 0, 0, 0 };
   i.Write (buf, 6);
   i.WriteHtonU16 (m_etherType);
 }
+
 uint32_t
 LlcSnapHeader::Deserialize (Buffer::Iterator start)
 {
@@ -98,5 +104,4 @@ LlcSnapHeader::Deserialize (Buffer::Iterator start)
   return GetSerializedSize ();
 }
 
-
-} // namespace ns3
+}  // namespace ns3

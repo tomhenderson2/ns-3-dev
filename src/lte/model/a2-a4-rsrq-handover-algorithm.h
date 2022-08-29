@@ -31,12 +31,13 @@
 #include <ns3/lte-handover-algorithm.h>
 #include <ns3/lte-handover-management-sap.h>
 #include <ns3/lte-rrc-sap.h>
-#include <ns3/simple-ref-count.h>
 #include <ns3/ptr.h>
+#include <ns3/simple-ref-count.h>
+
 #include <map>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \brief Handover algorithm implementation based on RSRQ measurements, Event
@@ -134,8 +135,7 @@ private:
    * \param cellId The cell ID of the measured cell.
    * \param rsrq The RSRQ of the cell as measured by the UE.
    */
-  void UpdateNeighbourMeasurements (uint16_t rnti, uint16_t cellId,
-                                    uint8_t rsrq);
+  void UpdateNeighbourMeasurements (uint16_t rnti, uint16_t cellId, uint8_t rsrq);
 
   /// The expected measurement identities for A2 measurements.
   std::vector<uint8_t> m_a2MeasIds;
@@ -150,15 +150,15 @@ private:
   {
   public:
     uint16_t m_cellId;  ///< Cell ID.
-    uint8_t m_rsrp;     ///< RSRP in quantized format. \todo Can be removed?
-    uint8_t m_rsrq;     ///< RSRQ in quantized format.
+    uint8_t m_rsrp;  ///< RSRP in quantized format. \todo Can be removed?
+    uint8_t m_rsrq;  ///< RSRQ in quantized format.
   };
 
   /**
    * Measurements reported by a UE for several cells. The structure is a map
    * indexed by the cell ID.
    */
-  typedef std::map<uint16_t, Ptr<UeMeasure> > MeasurementRow_t;
+  typedef std::map<uint16_t, Ptr<UeMeasure>> MeasurementRow_t;
 
   /**
    * Measurements reported by several UEs. The structure is a map indexed by
@@ -189,10 +189,8 @@ private:
   /// Receive API calls from the eNodeB RRC instance.
   LteHandoverManagementSapProvider* m_handoverManagementSapProvider;
 
-}; // end of class A2A4RsrqHandoverAlgorithm
+};  // end of class A2A4RsrqHandoverAlgorithm
 
-
-} // end of namespace ns3
-
+}  // end of namespace ns3
 
 #endif /* A2_A4_RSRQ_HANDOVER_ALGORITHM_H */

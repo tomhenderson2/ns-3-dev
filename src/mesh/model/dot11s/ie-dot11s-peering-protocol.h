@@ -48,8 +48,8 @@ public:
   virtual void Print (std::ostream& os) const;
 
 private:
-  uint8_t m_protocol; ///< the protocol
+  uint8_t m_protocol;  ///< the protocol
 };
-} // namespace dot11s
-} // namespace ns3
+}  // namespace dot11s
+}  // namespace ns3
 #endif
