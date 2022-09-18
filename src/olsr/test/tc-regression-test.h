@@ -21,14 +21,16 @@
 #ifndef TC_REGRESSION_TEST_H
 #define TC_REGRESSION_TEST_H
 
-#include "ns3/test.h"
-#include "ns3/nstime.h"
-#include "ns3/socket.h"
 #include "ns3/ipv4-raw-socket-impl.h"
 #include "ns3/node-container.h"
+#include "ns3/nstime.h"
+#include "ns3/socket.h"
+#include "ns3/test.h"
 
-namespace ns3 {
-namespace olsr {
+namespace ns3
+{
+namespace olsr
+{
 /**
  * \ingroup olsr-test
  * \ingroup tests
@@ -44,35 +46,53 @@ namespace olsr {
          |<------|------>|              HELLO (empty) src = 10.1.1.2
          |       |<------|------>       HELLO (empty) src = 10.1.1.3
   <------|------>|       |              HELLO (empty) src = 10.1.1.1
-  <------|------>|       |              HELLO (Link Type: Asymmetric, Neighbor: 10.1.1.2) src = 10.1.1.1
-         |       |<------|------>       HELLO (Link Type: Asymmetric, Neighbor: 10.1.1.2) src = 10.1.1.3
-         |<------|------>|              HELLO (Link Type: Asymmetric, Neighbor: 10.1.1.3; Link Type: Asymmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
-         |<------|------>|              HELLO (Link Type: Asymmetric, Neighbor: 10.1.1.3; Link Type: Asymmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
-  <------|------>|       |              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.2) src = 10.1.1.1
-         |       |<------|------>       HELLO (Link Type: Symmetric, Neighbor: 10.1.1.2) src = 10.1.1.3
-         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type: Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
-  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.1
-         |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.3
-         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type: Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
-  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.1
-         |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.3
-         |<======|======>|              TC (10.1.1.3; 10.1.1.1) + HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type: Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
-         |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.3
-  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.1
-         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type: Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
-  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.1
-         |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.3
-  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.1
-         |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.3
-         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type: Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
+  <------|------>|       |              HELLO (Link Type: Asymmetric, Neighbor: 10.1.1.2) src
+ = 10.1.1.1 |       |<------|------>       HELLO (Link Type: Asymmetric, Neighbor: 10.1.1.2) src
+ = 10.1.1.3
+         |<------|------>|              HELLO (Link Type: Asymmetric, Neighbor: 10.1.1.3; Link Type:
+ Asymmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
+         |<------|------>|              HELLO (Link Type: Asymmetric, Neighbor: 10.1.1.3; Link Type:
+ Asymmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
+  <------|------>|       |              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.2) src
+ = 10.1.1.1 |       |<------|------>       HELLO (Link Type: Symmetric, Neighbor: 10.1.1.2) src
+ = 10.1.1.3
+         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type:
+ Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
+  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.1 |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.3
+         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type:
+ Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
+  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.1 |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.3
+         |<======|======>|              TC (10.1.1.3; 10.1.1.1) + HELLO (Link Type: Symmetric,
+ Neighbor: 10.1.1.3; Link Type: Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2 | |<------|------>
+ HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.3
+  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.1
+         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type:
+ Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
+  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.1 |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.3
+  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.1 |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.3
+         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type:
+ Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
          |<======|======>|              TC (10.1.1.3; 10.1.1.1) src = 10.1.1.2
-         |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.3
-  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.1
-         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type: Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
-  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.1
-         |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src = 10.1.1.3
-         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type: Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
-   \endverbatim
+         |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.3
+  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.1
+         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type:
+ Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2
+  <------|------>|       |              HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.1 |       |<------|------>       HELLO (Link Type: MPR Link, Neighbor: 10.1.1.2) src
+ = 10.1.1.3
+         |<------|------>|              HELLO (Link Type: Symmetric, Neighbor: 10.1.1.3; Link Type:
+ Symmetric, Neighbor: 10.1.1.1) src = 10.1.1.2 \endverbatim
  */
 class TcRegressionTest : public TestCase
 {
@@ -116,10 +136,9 @@ private:
   uint8_t m_countC;
   /// Receiving socket on node C
   Ptr<Ipv4RawSocketImpl> m_rxSocketC;
-
 };
 
-}
-}
+} // namespace olsr
+} // namespace ns3
 
 #endif /* TC_REGRESSION_TEST_H */

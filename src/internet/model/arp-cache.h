@@ -20,22 +20,24 @@
 #ifndef ARP_CACHE_H
 #define ARP_CACHE_H
 
-#include <stdint.h>
+#include "ns3/address.h"
+#include "ns3/callback.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/net-device.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/output-stream-wrapper.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+#include "ns3/simulator.h"
+#include "ns3/traced-callback.h"
+
 #include <list>
 #include <map>
-#include "ns3/simulator.h"
-#include "ns3/callback.h"
-#include "ns3/packet.h"
-#include "ns3/nstime.h"
-#include "ns3/net-device.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/address.h"
-#include "ns3/ptr.h"
-#include "ns3/object.h"
-#include "ns3/traced-callback.h"
-#include "ns3/output-stream-wrapper.h"
+#include <stdint.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class NetDevice;
 class Ipv4Interface;
@@ -62,8 +64,8 @@ public:
   ~ArpCache ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  ArpCache (ArpCache const &) = delete;
-  ArpCache & operator = (ArpCache const &) = delete;
+  ArpCache (const ArpCache&) = delete;
+  ArpCache& operator= (const ArpCache&) = delete;
 
   /**
    * \brief Set the NetDevice and Ipv4Interface associated with the ArpCache
@@ -122,8 +124,7 @@ public:
    *
    * \param arpRequestCallback Callback for transmitting an Arp request.
    */
-  void SetArpRequestCallback (Callback<void, Ptr<const ArpCache>,
-                                       Ipv4Address> arpRequestCallback);
+  void SetArpRequestCallback (Callback<void, Ptr<const ArpCache>, Ipv4Address> arpRequestCallback);
   /**
    * This method will schedule a timeout at WaitReplyTimeout interval
    * in the future, unless a timer is already running for the cache,
@@ -136,25 +137,25 @@ public:
    * of
    * \return An ArpCache::Entry with info about layer 2
    */
-  ArpCache::Entry * Lookup (Ipv4Address destination);
+  ArpCache::Entry* Lookup (Ipv4Address destination);
   /**
    * \brief Do lookup in the ARP cache against a MAC address
    * \param destination The destination MAC address to lookup
    * of
    * \return A std::list of ArpCache::Entry with info about layer 2
    */
-  std::list<ArpCache::Entry *> LookupInverse (Address destination);
+  std::list<ArpCache::Entry*> LookupInverse (Address destination);
   /**
    * \brief Add an Ipv4Address to this ARP cache
    * \param to the destination address of the ARP entry.
    * \returns A pointer to a new ARP Entry.
    */
-  ArpCache::Entry * Add (Ipv4Address to);
+  ArpCache::Entry* Add (Ipv4Address to);
   /**
    * \brief Remove an entry.
    * \param entry pointer to delete it from the list
    */
-  void Remove (ArpCache::Entry *entry);
+  void Remove (ArpCache::Entry* entry);
   /**
    * \brief Clear the ArpCache of all entries
    */
@@ -182,7 +183,7 @@ public:
      * \brief Constructor
      * \param arp The ArpCache this entry belongs to
      */
-    Entry (ArpCache *arp);
+    Entry (ArpCache* arp);
 
     /**
      * \brief Changes the state of this entry to dead
@@ -292,34 +293,34 @@ public:
      */
     Time GetTimeout (void) const;
 
-    ArpCache *m_arp; //!< pointer to the ARP cache owning the entry
+    ArpCache* m_arp;              //!< pointer to the ARP cache owning the entry
     ArpCacheEntryState_e m_state; //!< state of the entry
-    Time m_lastSeen; //!< last moment a packet from that address has been seen
-    Address m_macAddress; //!< entry's MAC address
-    Ipv4Address m_ipv4Address; //!< entry's IP address
+    Time m_lastSeen;              //!< last moment a packet from that address has been seen
+    Address m_macAddress;         //!< entry's MAC address
+    Ipv4Address m_ipv4Address;    //!< entry's IP address
     std::list<Ipv4PayloadHeaderPair> m_pending; //!< list of pending packets for the entry's IP
-    uint32_t m_retries; //!< rerty counter
+    uint32_t m_retries;                         //!< rerty counter
   };
 
 private:
   /**
    * \brief ARP Cache container
    */
-  typedef std::map<Ipv4Address, ArpCache::Entry *> Cache;
+  typedef std::map<Ipv4Address, ArpCache::Entry*> Cache;
   /**
    * \brief ARP Cache container iterator
    */
-  typedef std::map<Ipv4Address, ArpCache::Entry *>::iterator CacheI;
+  typedef std::map<Ipv4Address, ArpCache::Entry*>::iterator CacheI;
 
   virtual void DoDispose (void);
 
-  Ptr<NetDevice> m_device; //!< NetDevice associated with the cache
+  Ptr<NetDevice> m_device;        //!< NetDevice associated with the cache
   Ptr<Ipv4Interface> m_interface; //!< Ipv4Interface associated with the cache
-  Time m_aliveTimeout; //!< cache alive state timeout
-  Time m_deadTimeout; //!< cache dead state timeout
-  Time m_waitReplyTimeout; //!< cache reply state timeout
-  EventId m_waitReplyTimer;  //!< cache alive state timer
-  Callback<void, Ptr<const ArpCache>, Ipv4Address> m_arpRequestCallback;  //!< reply timeout callback
+  Time m_aliveTimeout;            //!< cache alive state timeout
+  Time m_deadTimeout;             //!< cache dead state timeout
+  Time m_waitReplyTimeout;        //!< cache reply state timeout
+  EventId m_waitReplyTimer;       //!< cache alive state timer
+  Callback<void, Ptr<const ArpCache>, Ipv4Address> m_arpRequestCallback; //!< reply timeout callback
   uint32_t m_maxRetries; //!< max retries for a resolution
 
   /**
@@ -329,10 +330,10 @@ private:
    */
   void HandleWaitReplyTimeout (void);
   uint32_t m_pendingQueueSize; //!< number of packets waiting for a resolution
-  Cache m_arpCache; //!< the ARP cache
-  TracedCallback<Ptr<const Packet> > m_dropTrace; //!< trace for packets dropped by the ARP cache queue
+  Cache m_arpCache;            //!< the ARP cache
+  TracedCallback<Ptr<const Packet>>
+      m_dropTrace; //!< trace for packets dropped by the ARP cache queue
 };
-
 
 } // namespace ns3
 

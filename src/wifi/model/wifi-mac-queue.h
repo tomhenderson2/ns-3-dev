@@ -24,13 +24,16 @@
 #ifndef WIFI_MAC_QUEUE_H
 #define WIFI_MAC_QUEUE_H
 
-#include "wifi-mac-queue-item.h"
-#include "ns3/queue.h"
-#include <unordered_map>
 #include "qos-utils.h"
-#include <functional>
+#include "wifi-mac-queue-item.h"
 
-namespace ns3 {
+#include "ns3/queue.h"
+
+#include <functional>
+#include <unordered_map>
+
+namespace ns3
+{
 
 class QosBlockedDestinations;
 
@@ -40,7 +43,6 @@ class QosBlockedDestinations;
 // following error message: "Trying to allocate twice the same UID:
 // ns3::Queue<WifiMacQueueItem>"
 extern template class Queue<WifiMacQueueItem>;
-
 
 /**
  * \ingroup wifi
@@ -175,20 +177,23 @@ public:
    *
    * \return the peeked packet or nullptr if no packet was found
    */
-  Ptr<const WifiMacQueueItem> PeekByTidAndAddress (uint8_t tid, Mac48Address dest,
-                                                   Ptr<const WifiMacQueueItem> item = nullptr) const;
+  Ptr<const WifiMacQueueItem> PeekByTidAndAddress (uint8_t tid,
+                                                   Mac48Address dest,
+                                                   Ptr<const WifiMacQueueItem> item
+                                                   = nullptr) const;
   /**
    * Return first available packet for transmission. If <i>item</i> is not a null
    * pointer, the search starts from the packet following <i>item</i> in the queue;
    * otherwise, the search starts from the head of the queue.
    * The packet is not removed from queue.
    *
-   * \param blockedPackets the destination address & TID pairs that are waiting for a BlockAck response
-   * \param item the item after which the search starts from
+   * \param blockedPackets the destination address & TID pairs that are waiting for a BlockAck
+   * response \param item the item after which the search starts from
    *
    * \return the peeked packet or nullptr if no packet was found
    */
-  Ptr<const WifiMacQueueItem> PeekFirstAvailable (const Ptr<QosBlockedDestinations> blockedPackets = nullptr,
+  Ptr<const WifiMacQueueItem> PeekFirstAvailable (const Ptr<QosBlockedDestinations> blockedPackets
+                                                  = nullptr,
                                                   Ptr<const WifiMacQueueItem> item = nullptr) const;
   /**
    * Remove the packet in the front of the queue.
@@ -331,7 +336,7 @@ private:
    * \param now a copy of Simulator::Now()
    * \return true if the item is removed, false otherwise
    */
-  inline bool TtlExceeded (ConstIterator &it, const Time& now);
+  inline bool TtlExceeded (ConstIterator& it, const Time& now);
 
   /**
    * Enqueue the given Wifi MAC queue item before the given position.
@@ -370,9 +375,9 @@ private:
    */
   Ptr<WifiMacQueueItem> DoRemove (ConstIterator pos);
 
-  Time m_maxDelay;                          //!< Time to live for packets in the queue
-  DropPolicy m_dropPolicy;                  //!< Drop behavior of queue
-  AcIndex m_ac;                             //!< the access category
+  Time m_maxDelay;         //!< Time to live for packets in the queue
+  DropPolicy m_dropPolicy; //!< Drop behavior of queue
+  AcIndex m_ac;            //!< the access category
 
   /// Per (MAC address, TID) pair queued packets
   std::unordered_map<WifiAddressTidPair, uint32_t, WifiAddressTidHash> m_nQueuedPackets;
@@ -380,19 +385,19 @@ private:
   std::unordered_map<WifiAddressTidPair, uint32_t, WifiAddressTidHash> m_nQueuedBytes;
 
   /// Traced callback: fired when a packet is dropped due to lifetime expiration
-  TracedCallback<Ptr<const WifiMacQueueItem> > m_traceExpired;
+  TracedCallback<Ptr<const WifiMacQueueItem>> m_traceExpired;
 
-  NS_LOG_TEMPLATE_DECLARE;                  //!< redefinition of the log component
+  NS_LOG_TEMPLATE_DECLARE; //!< redefinition of the log component
 };
 
 } // namespace ns3
-
 
 /***************************************************************
  *  Implementation of the templates declared above.
  ***************************************************************/
 
-namespace ns3 {
+namespace ns3
+{
 
 template <class CALLABLE>
 void
@@ -405,13 +410,13 @@ WifiMacQueue::Transform (Ptr<const WifiMacQueueItem> item, CALLABLE func)
   auto pos = std::next (item->m_queueIt);
   Ptr<WifiMacQueueItem> mpdu = DoDequeue (item->m_queueIt);
   NS_ASSERT (mpdu);
-  func (mpdu);     // python bindings scanning does not like std::invoke (func, mpdu);
+  func (mpdu); // python bindings scanning does not like std::invoke (func, mpdu);
   bool ret = Insert (pos, mpdu);
   // The size of a WifiMacQueue is measured as number of packets. We dequeued
   // one packet, so there is certainly room for inserting one packet
   NS_ABORT_IF (!ret);
 }
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_MAC_QUEUE_H */

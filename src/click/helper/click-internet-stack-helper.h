@@ -24,17 +24,19 @@
 #ifndef CLICK_INTERNET_STACK_HELPER_H
 #define CLICK_INTERNET_STACK_HELPER_H
 
-#include "ns3/node-container.h"
-#include "ns3/net-device-container.h"
-#include "ns3/packet.h"
-#include "ns3/ptr.h"
-#include "ns3/object-factory.h"
+#include "ns3/internet-trace-helper.h"
 #include "ns3/ipv4-l3-protocol.h"
 #include "ns3/ipv6-l3-protocol.h"
-#include "ns3/internet-trace-helper.h"
+#include "ns3/net-device-container.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Node;
 class Ipv4RoutingHelper;
@@ -46,8 +48,7 @@ class Ipv4RoutingHelper;
  * nodes will not be able to use Ipv6 functionalities.
  *
  */
-class ClickInternetStackHelper : public PcapHelperForIpv4,
-                                 public AsciiTraceHelperForIpv4
+class ClickInternetStackHelper : public PcapHelperForIpv4, public AsciiTraceHelperForIpv4
 {
 public:
   /**
@@ -59,8 +60,8 @@ public:
    * Destroy the ClickInternetStackHelper
    */
   virtual ~ClickInternetStackHelper (void);
-  ClickInternetStackHelper (const ClickInternetStackHelper &);
-  ClickInternetStackHelper &operator = (const ClickInternetStackHelper &o);
+  ClickInternetStackHelper (const ClickInternetStackHelper&);
+  ClickInternetStackHelper& operator= (const ClickInternetStackHelper& o);
 
   /**
    * Return helper internal state to that of a newly constructed one
@@ -124,9 +125,10 @@ public:
    *
    * \param tid The type id, for the case of nsc it would be "ns3::NscTcpL4Protocol"
    * \param attr The attribute name that must be setup, for example "Library"
-   * \param val The attribute value, which will be in fact the shared library name (example:"liblinux2.6.26.so")
+   * \param val The attribute value, which will be in fact the shared library name
+   * (example:"liblinux2.6.26.so")
    */
-  void SetTcp (std::string tid, std::string attr, const AttributeValue &val);
+  void SetTcp (std::string tid, std::string attr, const AttributeValue& val);
 
   /**
    * \brief Set a Click file to be used for a group of nodes.
@@ -217,17 +219,17 @@ private:
   /**
    * \brief Node to Click file mapping
    */
-  std::map < Ptr<Node>, std::string  > m_nodeToClickFileMap;
+  std::map<Ptr<Node>, std::string> m_nodeToClickFileMap;
 
   /**
    * \brief Node to Click defines mapping
    */
-  std::map < Ptr<Node>, std::map<std::string, std::string>  > m_nodeToDefinesMap;
+  std::map<Ptr<Node>, std::map<std::string, std::string>> m_nodeToDefinesMap;
 
   /**
    * \brief Node to Routing Table Element mapping
    */
-  std::map < Ptr<Node>, std::string  > m_nodeToRoutingTableElementMap;
+  std::map<Ptr<Node>, std::string> m_nodeToRoutingTableElementMap;
 };
 
 } // namespace ns3

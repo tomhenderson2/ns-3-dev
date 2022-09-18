@@ -21,12 +21,14 @@
 #ifndef IPV4_INTERFACE_CONTAINER_H
 #define IPV4_INTERFACE_CONTAINER_H
 
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4.h"
+
 #include <stdint.h>
 #include <vector>
-#include "ns3/ipv4.h"
-#include "ns3/ipv4-address.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup ipv4
@@ -57,7 +59,7 @@ public:
   /**
    * \brief Container Const Iterator for pairs of Ipv4 smart pointer / Interface Index.
    */
-  typedef std::vector<std::pair<Ptr<Ipv4>, uint32_t> >::const_iterator Iterator;
+  typedef std::vector<std::pair<Ptr<Ipv4>, uint32_t>>::const_iterator Iterator;
 
   /**
    * Create an empty Ipv4InterfaceContainer.
@@ -169,7 +171,8 @@ public:
    * Manually add an entry to the container consisting of a previously composed
    * entry std::pair.
    *
-   * \param ipInterfacePair the pair of a pointer to Ipv4 object and interface index of the Ipv4Interface to add to the container
+   * \param ipInterfacePair the pair of a pointer to Ipv4 object and interface index of the
+   * Ipv4Interface to add to the container
    */
   void Add (std::pair<Ptr<Ipv4>, uint32_t> ipInterfacePair);
 
@@ -210,7 +213,7 @@ private:
   /**
    * \brief Container for pairs of Ipv4 smart pointer / Interface Index.
    */
-  typedef std::vector<std::pair<Ptr<Ipv4>,uint32_t> > InterfaceVector;
+  typedef std::vector<std::pair<Ptr<Ipv4>, uint32_t>> InterfaceVector;
 
   /**
    * \brief List of IPv4 stack and interfaces index.

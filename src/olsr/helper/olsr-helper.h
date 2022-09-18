@@ -20,14 +20,16 @@
 #ifndef OLSR_HELPER_H
 #define OLSR_HELPER_H
 
-#include "ns3/object-factory.h"
-#include "ns3/node.h"
-#include "ns3/node-container.h"
 #include "ns3/ipv4-routing-helper.h"
+#include "ns3/node-container.h"
+#include "ns3/node.h"
+#include "ns3/object-factory.h"
+
 #include <map>
 #include <set>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup olsr
@@ -52,10 +54,10 @@ public:
    *
    * \param o object to copy
    */
-  OlsrHelper (const OlsrHelper &o);
+  OlsrHelper (const OlsrHelper& o);
 
   // Delete assignment operator to avoid misuse
-  OlsrHelper &operator= (const OlsrHelper &) = delete;
+  OlsrHelper& operator= (const OlsrHelper&) = delete;
 
   /**
    * \returns pointer to clone of this OlsrHelper
@@ -66,11 +68,11 @@ public:
   OlsrHelper* Copy (void) const;
 
   /**
-    * \param node the node for which an exception is to be defined
-    * \param interface an interface of node on which OLSR is not to be installed
-    *
-    * This method allows the user to specify an interface on which OLSR is not to be installed on
-    */
+   * \param node the node for which an exception is to be defined
+   * \param interface an interface of node on which OLSR is not to be installed
+   *
+   * This method allows the user to specify an interface on which OLSR is not to be installed on
+   */
   void ExcludeInterface (Ptr<Node> node, uint32_t interface);
 
   /**
@@ -87,7 +89,7 @@ public:
    *
    * This method controls the attributes of ns3::olsr::RoutingProtocol
    */
-  void Set (std::string name, const AttributeValue &value);
+  void Set (std::string name, const AttributeValue& value);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -105,7 +107,8 @@ public:
 private:
   ObjectFactory m_agentFactory; //!< Object factory
 
-  std::map< Ptr<Node>, std::set<uint32_t> > m_interfaceExclusions; //!< container of interfaces excluded from OLSR operations
+  std::map<Ptr<Node>, std::set<uint32_t>>
+      m_interfaceExclusions; //!< container of interfaces excluded from OLSR operations
 };
 
 } // namespace ns3

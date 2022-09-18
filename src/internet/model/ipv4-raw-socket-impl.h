@@ -2,13 +2,15 @@
 #ifndef IPV4_RAW_SOCKET_IMPL_H
 #define IPV4_RAW_SOCKET_IMPL_H
 
-#include "ns3/socket.h"
 #include "ns3/ipv4-header.h"
-#include "ns3/ipv4-route.h"
 #include "ns3/ipv4-interface.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/socket.h"
+
 #include <list>
 
-namespace ns3 {
+namespace ns3
+{
 
 class NetDevice;
 class Node;
@@ -50,25 +52,22 @@ public:
   virtual enum Socket::SocketType GetSocketType (void) const;
 
   virtual Ptr<Node> GetNode (void) const;
-  virtual int Bind (const Address &address);
+  virtual int Bind (const Address& address);
   virtual int Bind ();
   virtual int Bind6 ();
-  virtual int GetSockName (Address &address) const;
-  virtual int GetPeerName (Address &address) const;
+  virtual int GetSockName (Address& address) const;
+  virtual int GetPeerName (Address& address) const;
   virtual int Close (void);
   virtual int ShutdownSend (void);
   virtual int ShutdownRecv (void);
-  virtual int Connect (const Address &address);
+  virtual int Connect (const Address& address);
   virtual int Listen (void);
   virtual uint32_t GetTxAvailable (void) const;
   virtual int Send (Ptr<Packet> p, uint32_t flags);
-  virtual int SendTo (Ptr<Packet> p, uint32_t flags,
-                      const Address &toAddress);
+  virtual int SendTo (Ptr<Packet> p, uint32_t flags, const Address& toAddress);
   virtual uint32_t GetRxAvailable (void) const;
   virtual Ptr<Packet> Recv (uint32_t maxSize, uint32_t flags);
-  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags,
-                                Address &fromAddress);
-
+  virtual Ptr<Packet> RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress);
 
   /**
    * \brief Set protocol field.
@@ -96,21 +95,21 @@ private:
    */
   struct Data
   {
-    Ptr<Packet> packet;  /**< Packet data */
-    Ipv4Address fromIp;  /**< Source address */
-    uint16_t fromProtocol;   /**< Protocol used */
+    Ptr<Packet> packet;    /**< Packet data */
+    Ipv4Address fromIp;    /**< Source address */
+    uint16_t fromProtocol; /**< Protocol used */
   };
 
   mutable enum Socket::SocketErrno m_err; //!< Last error number.
-  Ptr<Node> m_node;                 //!< Node
-  Ipv4Address m_src;                //!< Source address.
-  Ipv4Address m_dst;                //!< Destination address.
-  uint16_t m_protocol;              //!< Protocol.
-  std::list<struct Data> m_recv;    //!< Packet waiting to be processed.
-  bool m_shutdownSend;              //!< Flag to shutdown send capability.
-  bool m_shutdownRecv;              //!< Flag to shutdown receive capability.
-  uint32_t m_icmpFilter;            //!< ICMPv4 filter specification
-  bool m_iphdrincl;                 //!< Include IP Header information (a.k.a setsockopt (IP_HDRINCL))
+  Ptr<Node> m_node;                       //!< Node
+  Ipv4Address m_src;                      //!< Source address.
+  Ipv4Address m_dst;                      //!< Destination address.
+  uint16_t m_protocol;                    //!< Protocol.
+  std::list<struct Data> m_recv;          //!< Packet waiting to be processed.
+  bool m_shutdownSend;                    //!< Flag to shutdown send capability.
+  bool m_shutdownRecv;                    //!< Flag to shutdown receive capability.
+  uint32_t m_icmpFilter;                  //!< ICMPv4 filter specification
+  bool m_iphdrincl; //!< Include IP Header information (a.k.a setsockopt (IP_HDRINCL))
 };
 
 } // namespace ns3

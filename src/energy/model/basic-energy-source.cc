@@ -19,13 +19,15 @@
  */
 
 #include "basic-energy-source.h"
-#include "ns3/log.h"
+
 #include "ns3/assert.h"
 #include "ns3/double.h"
-#include "ns3/trace-source-accessor.h"
+#include "ns3/log.h"
 #include "ns3/simulator.h"
+#include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BasicEnergySource");
 
@@ -34,43 +36,43 @@ NS_OBJECT_ENSURE_REGISTERED (BasicEnergySource);
 TypeId
 BasicEnergySource::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::BasicEnergySource")
-    .SetParent<EnergySource> ()
-    .SetGroupName ("Energy")
-    .AddConstructor<BasicEnergySource> ()
-    .AddAttribute ("BasicEnergySourceInitialEnergyJ",
-                   "Initial energy stored in basic energy source.",
-                   DoubleValue (10),  // in Joules
-                   MakeDoubleAccessor (&BasicEnergySource::SetInitialEnergy,
-                                       &BasicEnergySource::GetInitialEnergy),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("BasicEnergySupplyVoltageV",
-                   "Initial supply voltage for basic energy source.",
-                   DoubleValue (3.0), // in Volts
-                   MakeDoubleAccessor (&BasicEnergySource::SetSupplyVoltage,
-                                       &BasicEnergySource::GetSupplyVoltage),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("BasicEnergyLowBatteryThreshold",
-                   "Low battery threshold for basic energy source.",
-                   DoubleValue (0.10), // as a fraction of the initial energy
-                   MakeDoubleAccessor (&BasicEnergySource::m_lowBatteryTh),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("BasicEnergyHighBatteryThreshold",
-                   "High battery threshold for basic energy source.",
-                   DoubleValue (0.15), // as a fraction of the initial energy
-                   MakeDoubleAccessor (&BasicEnergySource::m_highBatteryTh),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("PeriodicEnergyUpdateInterval",
-                   "Time between two consecutive periodic energy updates.",
-                   TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&BasicEnergySource::SetEnergyUpdateInterval,
-                                     &BasicEnergySource::GetEnergyUpdateInterval),
-                   MakeTimeChecker ())
-    .AddTraceSource ("RemainingEnergy",
-                     "Remaining energy at BasicEnergySource.",
-                     MakeTraceSourceAccessor (&BasicEnergySource::m_remainingEnergyJ),
-                     "ns3::TracedValueCallback::Double")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::BasicEnergySource")
+            .SetParent<EnergySource> ()
+            .SetGroupName ("Energy")
+            .AddConstructor<BasicEnergySource> ()
+            .AddAttribute ("BasicEnergySourceInitialEnergyJ",
+                           "Initial energy stored in basic energy source.",
+                           DoubleValue (10), // in Joules
+                           MakeDoubleAccessor (&BasicEnergySource::SetInitialEnergy,
+                                               &BasicEnergySource::GetInitialEnergy),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("BasicEnergySupplyVoltageV",
+                           "Initial supply voltage for basic energy source.",
+                           DoubleValue (3.0), // in Volts
+                           MakeDoubleAccessor (&BasicEnergySource::SetSupplyVoltage,
+                                               &BasicEnergySource::GetSupplyVoltage),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("BasicEnergyLowBatteryThreshold",
+                           "Low battery threshold for basic energy source.",
+                           DoubleValue (0.10), // as a fraction of the initial energy
+                           MakeDoubleAccessor (&BasicEnergySource::m_lowBatteryTh),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("BasicEnergyHighBatteryThreshold",
+                           "High battery threshold for basic energy source.",
+                           DoubleValue (0.15), // as a fraction of the initial energy
+                           MakeDoubleAccessor (&BasicEnergySource::m_highBatteryTh),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("PeriodicEnergyUpdateInterval",
+                           "Time between two consecutive periodic energy updates.",
+                           TimeValue (Seconds (1.0)),
+                           MakeTimeAccessor (&BasicEnergySource::SetEnergyUpdateInterval,
+                                             &BasicEnergySource::GetEnergyUpdateInterval),
+                           MakeTimeChecker ())
+            .AddTraceSource ("RemainingEnergy",
+                             "Remaining energy at BasicEnergySource.",
+                             MakeTraceSourceAccessor (&BasicEnergySource::m_remainingEnergyJ),
+                             "ns3::TracedValueCallback::Double");
   return tid;
 }
 
@@ -190,14 +192,14 @@ void
 BasicEnergySource::DoInitialize (void)
 {
   NS_LOG_FUNCTION (this);
-  UpdateEnergySource ();  // start periodic update
+  UpdateEnergySource (); // start periodic update
 }
 
 void
 BasicEnergySource::DoDispose (void)
 {
   NS_LOG_FUNCTION (this);
-  BreakDeviceEnergyModelRefCycle ();  // break reference cycle
+  BreakDeviceEnergyModelRefCycle (); // break reference cycle
 }
 
 void

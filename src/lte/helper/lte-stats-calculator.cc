@@ -20,25 +20,25 @@
 
 #include "lte-stats-calculator.h"
 
-#include <ns3/log.h>
 #include <ns3/config.h>
-#include <ns3/lte-enb-rrc.h>
-#include <ns3/lte-ue-rrc.h>
+#include <ns3/log.h>
 #include <ns3/lte-enb-net-device.h>
+#include <ns3/lte-enb-rrc.h>
 #include <ns3/lte-ue-net-device.h>
+#include <ns3/lte-ue-rrc.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteStatsCalculator");
 
 NS_OBJECT_ENSURE_REGISTERED (LteStatsCalculator);
 
 LteStatsCalculator::LteStatsCalculator ()
-  : m_dlOutputFilename (""),
-    m_ulOutputFilename ("")
+    : m_dlOutputFilename (""),
+      m_ulOutputFilename ("")
 {
   // Nothing to do here
-
 }
 
 LteStatsCalculator::~LteStatsCalculator ()
@@ -46,18 +46,15 @@ LteStatsCalculator::~LteStatsCalculator ()
   // Nothing to do here
 }
 
-
 TypeId
 LteStatsCalculator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteStatsCalculator")
-    .SetParent<Object> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<LteStatsCalculator> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<LteStatsCalculator> ();
   return tid;
 }
-
 
 void
 LteStatsCalculator::SetUlOutputFilename (std::string outputFilename)
@@ -83,11 +80,10 @@ LteStatsCalculator::GetDlOutputFilename (void)
   return m_dlOutputFilename;
 }
 
-
 bool
 LteStatsCalculator::ExistsImsiPath (std::string path)
 {
-  if (m_pathImsiMap.find (path) == m_pathImsiMap.end () )
+  if (m_pathImsiMap.find (path) == m_pathImsiMap.end ())
     {
       return false;
     }
@@ -113,7 +109,7 @@ LteStatsCalculator::GetImsiPath (std::string path)
 bool
 LteStatsCalculator::ExistsCellIdPath (std::string path)
 {
-  if (m_pathCellIdMap.find (path) == m_pathCellIdMap.end () )
+  if (m_pathCellIdMap.find (path) == m_pathCellIdMap.end ())
     {
       return false;
     }
@@ -136,7 +132,6 @@ LteStatsCalculator::GetCellIdPath (std::string path)
   return m_pathCellIdMap.find (path)->second;
 }
 
-
 uint64_t
 LteStatsCalculator::FindImsiFromEnbRlcPath (std::string path)
 {
@@ -151,7 +146,8 @@ LteStatsCalculator::FindImsiFromEnbRlcPath (std::string path)
   if (match.GetN () != 0)
     {
       Ptr<Object> ueInfo = match.Get (0);
-      NS_LOG_LOGIC ("FindImsiFromEnbRlcPath: " << path << ", " << ueInfo->GetObject<UeManager> ()->GetImsi ());
+      NS_LOG_LOGIC ("FindImsiFromEnbRlcPath: " << path << ", "
+                                               << ueInfo->GetObject<UeManager> ()->GetImsi ());
       return ueInfo->GetObject<UeManager> ()->GetImsi ();
     }
   else
@@ -185,7 +181,6 @@ LteStatsCalculator::FindImsiFromUePhy (std::string path)
   return 0;
 }
 
-
 uint64_t
 LteStatsCalculator::FindImsiFromLteNetDevice (std::string path)
 {
@@ -199,7 +194,8 @@ LteStatsCalculator::FindImsiFromLteNetDevice (std::string path)
   if (match.GetN () != 0)
     {
       Ptr<Object> ueNetDevice = match.Get (0);
-      NS_LOG_LOGIC ("FindImsiFromLteNetDevice: " << path << ", " << ueNetDevice->GetObject<LteUeNetDevice> ()->GetImsi ());
+      NS_LOG_LOGIC ("FindImsiFromLteNetDevice: "
+                    << path << ", " << ueNetDevice->GetObject<LteUeNetDevice> ()->GetImsi ());
       return ueNetDevice->GetObject<LteUeNetDevice> ()->GetImsi ();
     }
   else
@@ -222,7 +218,8 @@ LteStatsCalculator::FindCellIdFromEnbRlcPath (std::string path)
   if (match.GetN () != 0)
     {
       Ptr<Object> enbNetDevice = match.Get (0);
-      NS_LOG_LOGIC ("FindCellIdFromEnbRlcPath: " << path << ", " << enbNetDevice->GetObject<LteEnbNetDevice> ()->GetCellId ());
+      NS_LOG_LOGIC ("FindCellIdFromEnbRlcPath: "
+                    << path << ", " << enbNetDevice->GetObject<LteEnbNetDevice> ()->GetCellId ());
       return enbNetDevice->GetObject<LteEnbNetDevice> ()->GetCellId ();
     }
   else
@@ -261,7 +258,6 @@ LteStatsCalculator::FindCellIdFromEnbMac (std::string path, uint16_t rnti)
   return cellId;
 }
 
-
 uint64_t
 LteStatsCalculator::FindImsiForEnb (std::string path, uint16_t rnti)
 {
@@ -286,7 +282,6 @@ LteStatsCalculator::FindImsiForEnb (std::string path, uint16_t rnti)
   return imsi;
 }
 
-
 uint64_t
 LteStatsCalculator::FindImsiForUe (std::string path, uint16_t rnti)
 {
@@ -310,6 +305,5 @@ LteStatsCalculator::FindImsiForUe (std::string path, uint16_t rnti)
     }
   return imsi;
 }
-
 
 } // namespace ns3

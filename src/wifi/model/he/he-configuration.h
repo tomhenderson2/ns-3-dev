@@ -20,10 +20,11 @@
 #ifndef HE_CONFIGURATION_H
 #define HE_CONFIGURATION_H
 
-#include "ns3/object.h"
 #include "ns3/nstime.h"
+#include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief HE configuration
@@ -100,6 +101,6 @@ private:
   Time m_voMuEdcaTimer;      //!< Timer for VO in MU EDCA Parameter Set
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HE_CONFIGURATION_H */

@@ -18,23 +18,23 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/config.h"
-#include "ns3/simulator.h"
-#include "ns3/pointer.h"
-#include "ns3/log.h"
-#include "ns3/packet.h"
-#include "ns3/node-container.h"
-#include "ns3/net-device-container.h"
-#include "ns3/error-model.h"
-#include "ns3/rng-seed-manager.h"
-#include "ns3/radio-bearer-stats-calculator.h"
-#include "ns3/lte-rlc-header.h"
-#include "ns3/lte-rlc-um.h"
+#include "lte-test-rlc-um-e2e.h"
 
 #include "lte-simple-helper.h"
 #include "lte-test-entities.h"
-#include "lte-test-rlc-um-e2e.h"
 
+#include "ns3/config.h"
+#include "ns3/error-model.h"
+#include "ns3/log.h"
+#include "ns3/lte-rlc-header.h"
+#include "ns3/lte-rlc-um.h"
+#include "ns3/net-device-container.h"
+#include "ns3/node-container.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/radio-bearer-stats-calculator.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/simulator.h"
 
 using namespace ns3;
 
@@ -49,16 +49,16 @@ NS_LOG_COMPONENT_DEFINE ("LteRlcUmE2eTest");
  */
 
 LteRlcUmE2eTestSuite::LteRlcUmE2eTestSuite ()
-  : TestSuite ("lte-rlc-um-e2e", SYSTEM)
+    : TestSuite ("lte-rlc-um-e2e", SYSTEM)
 {
   // NS_LOG_INFO ("Creating LteRlcUmE2eTestSuite");
 
-  double losses[] = {0.0, 0.10, 0.25, 0.50, 0.75, 0.90, 1.00};
-  uint32_t seeds[] = {1111, 2222, 3333, 4444, 5555, 6666, 7777, 8888, 9999, 10101};
+  double losses[] = { 0.0, 0.10, 0.25, 0.50, 0.75, 0.90, 1.00 };
+  uint32_t seeds[] = { 1111, 2222, 3333, 4444, 5555, 6666, 7777, 8888, 9999, 10101 };
 
-  for ( uint32_t l = 0; l < (sizeof (losses) / sizeof (double)); l++ )
+  for (uint32_t l = 0; l < (sizeof (losses) / sizeof (double)); l++)
     {
-      for ( uint32_t s = 0; s < (sizeof (seeds) / sizeof (uint32_t)); s++ )
+      for (uint32_t s = 0; s < (sizeof (seeds) / sizeof (uint32_t)); s++)
         {
           std::ostringstream name;
           name << " Losses = " << losses[l] << "%. Seed = " << seeds[s];
@@ -78,13 +78,12 @@ LteRlcUmE2eTestSuite::LteRlcUmE2eTestSuite ()
 
 static LteRlcUmE2eTestSuite lteRlcUmE2eTestSuite;
 
-
 /**
  * TestCase
  */
 
 LteRlcUmE2eTestCase::LteRlcUmE2eTestCase (std::string name, uint32_t seed, double losses)
-  : TestCase (name)
+    : TestCase (name)
 {
   // NS_LOG_UNCOND ("Creating LteRlcUmTestingTestCase: " + name);
 
@@ -96,8 +95,8 @@ LteRlcUmE2eTestCase::LteRlcUmE2eTestCase (std::string name, uint32_t seed, doubl
 }
 
 LteRlcUmE2eTestCase::~LteRlcUmE2eTestCase ()
-{}
-
+{
+}
 
 void
 LteRlcUmE2eTestCase::DlDropEvent (Ptr<const Packet> p)
@@ -118,12 +117,10 @@ LteRlcUmE2eTestCase::DoRun (void)
 {
   uint16_t numberOfNodes = 1;
 
-  // LogLevel level = (LogLevel) (LOG_LEVEL_ALL | LOG_PREFIX_TIME | LOG_PREFIX_NODE | LOG_PREFIX_FUNC);
-  // LogComponentEnable ("LteRlcUmE2eTest", level);
-  // LogComponentEnable ("ErrorModel", level);
-  // LogComponentEnable ("LteSimpleHelper", level);
-  // LogComponentEnable ("LteSimpleNetDevice", level);
-  // LogComponentEnable ("SimpleNetDevice", level);
+  // LogLevel level = (LogLevel) (LOG_LEVEL_ALL | LOG_PREFIX_TIME | LOG_PREFIX_NODE |
+  // LOG_PREFIX_FUNC); LogComponentEnable ("LteRlcUmE2eTest", level); LogComponentEnable
+  // ("ErrorModel", level); LogComponentEnable ("LteSimpleHelper", level); LogComponentEnable
+  // ("LteSimpleNetDevice", level); LogComponentEnable ("SimpleNetDevice", level);
   // LogComponentEnable ("SimpleChannel", level);
   // LogComponentEnable ("LteTestEntities", level);
   // LogComponentEnable ("LtePdcp", level);
@@ -149,7 +146,8 @@ LteRlcUmE2eTestCase::DoRun (void)
   NetDeviceContainer enbLteDevs = lteSimpleHelper->InstallEnbDevice (enbNodes);
   NetDeviceContainer ueLteDevs = lteSimpleHelper->InstallUeDevice (ueNodes);
 
-  // Note: Just one eNB and UE are supported. Everything is done in InstallEnbDevice and InstallUeDevice
+  // Note: Just one eNB and UE are supported. Everything is done in InstallEnbDevice and
+  // InstallUeDevice
 
   // Attach one UE per eNodeB
   // for (uint16_t i = 0; i < numberOfNodes; i++)
@@ -157,7 +155,8 @@ LteRlcUmE2eTestCase::DoRun (void)
   //     lteSimpleHelper->Attach (ueLteDevs.Get(i), enbLteDevs.Get(i));
   //   }
 
-  // lteSimpleHelper->ActivateEpsBearer (ueLteDevs, EpsBearer (EpsBearer::NGBR_VIDEO_TCP_DEFAULT), EpcTft::Default ());
+  // lteSimpleHelper->ActivateEpsBearer (ueLteDevs, EpsBearer (EpsBearer::NGBR_VIDEO_TCP_DEFAULT),
+  // EpcTft::Default ());
 
   // Error models: downlink and uplink
   Ptr<RateErrorModel> dlEm = CreateObject<RateErrorModel> ();
@@ -170,9 +169,13 @@ LteRlcUmE2eTestCase::DoRun (void)
 
   // The below hooks will cause drops to be counted at simple phy layer
   ueLteDevs.Get (0)->SetAttribute ("ReceiveErrorModel", PointerValue (dlEm));
-  ueLteDevs.Get (0)->TraceConnectWithoutContext ("PhyRxDrop", MakeCallback (&LteRlcUmE2eTestCase::DlDropEvent, this));
+  ueLteDevs.Get (0)->TraceConnectWithoutContext (
+      "PhyRxDrop",
+      MakeCallback (&LteRlcUmE2eTestCase::DlDropEvent, this));
   enbLteDevs.Get (0)->SetAttribute ("ReceiveErrorModel", PointerValue (ulEm));
-  enbLteDevs.Get (0)->TraceConnectWithoutContext ("PhyRxDrop", MakeCallback (&LteRlcUmE2eTestCase::UlDropEvent, this));
+  enbLteDevs.Get (0)->TraceConnectWithoutContext (
+      "PhyRxDrop",
+      MakeCallback (&LteRlcUmE2eTestCase::UlDropEvent, this));
 
   // Sending packets from eNB RRC layer (eNB -> UE)
   lteSimpleHelper->m_enbRrc->SetArrivalTime (Seconds (0.010));
@@ -200,7 +203,6 @@ LteRlcUmE2eTestCase::DoRun (void)
   Simulator::Schedule (Seconds (20.100), &LteTestRrc::Start, lteSimpleHelper->m_ueRrc);
   Simulator::Schedule (Seconds (30.100), &LteTestRrc::Stop, lteSimpleHelper->m_ueRrc);
 
-
   Simulator::Stop (Seconds (31.000));
   Simulator::Run ();
 
@@ -221,13 +223,19 @@ LteRlcUmE2eTestCase::DoRun (void)
   // NS_LOG_INFO ("UE tx RRC count = " << txUeRrcPdus);
   // NS_LOG_INFO ("UE rx RRC count = " << rxUeRrcPdus);
 
-  NS_LOG_INFO (m_seed << "\t" << m_losses << "\t" << txEnbRrcPdus << "\t" << rxUeRrcPdus << "\t" << m_dlDrops);
-  NS_LOG_INFO (m_seed << "\t" << m_losses << "\t" << txUeRrcPdus << "\t" << rxEnbRrcPdus << "\t" << m_ulDrops);
+  NS_LOG_INFO (m_seed << "\t" << m_losses << "\t" << txEnbRrcPdus << "\t" << rxUeRrcPdus << "\t"
+                      << m_dlDrops);
+  NS_LOG_INFO (m_seed << "\t" << m_losses << "\t" << txUeRrcPdus << "\t" << rxEnbRrcPdus << "\t"
+                      << m_ulDrops);
 
-  NS_TEST_ASSERT_MSG_EQ (txEnbRrcPdus, rxUeRrcPdus + m_dlDrops,
-                         "Downlink: TX PDUs (" << txEnbRrcPdus << ") != RX PDUs (" << rxUeRrcPdus << ") + DROPS (" << m_dlDrops << ")");
-  NS_TEST_ASSERT_MSG_EQ (txUeRrcPdus, rxEnbRrcPdus + m_ulDrops,
-                         "Uplink: TX PDUs (" << txUeRrcPdus << ") != RX PDUs (" << rxEnbRrcPdus << ") + DROPS (" << m_ulDrops << ")");
+  NS_TEST_ASSERT_MSG_EQ (txEnbRrcPdus,
+                         rxUeRrcPdus + m_dlDrops,
+                         "Downlink: TX PDUs (" << txEnbRrcPdus << ") != RX PDUs (" << rxUeRrcPdus
+                                               << ") + DROPS (" << m_dlDrops << ")");
+  NS_TEST_ASSERT_MSG_EQ (txUeRrcPdus,
+                         rxEnbRrcPdus + m_ulDrops,
+                         "Uplink: TX PDUs (" << txUeRrcPdus << ") != RX PDUs (" << rxEnbRrcPdus
+                                             << ") + DROPS (" << m_ulDrops << ")");
 
   Simulator::Destroy ();
 }

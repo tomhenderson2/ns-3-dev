@@ -22,14 +22,16 @@
 #ifndef THREE_GPP_SPECTRUM_PROPAGATION_LOSS_H
 #define THREE_GPP_SPECTRUM_PROPAGATION_LOSS_H
 
+#include "ns3/matrix-based-channel-model.h"
+#include "ns3/phased-array-spectrum-propagation-loss-model.h"
+#include "ns3/random-variable-stream.h"
+
 #include <complex.h>
 #include <map>
 #include <unordered_map>
-#include "ns3/matrix-based-channel-model.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/phased-array-spectrum-propagation-loss-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class NetDevice;
 
@@ -86,7 +88,7 @@ public:
    * \param name name of the attribute
    * \param value the attribute value
    */
-  void SetChannelModelAttribute (const std::string &name, const AttributeValue &value);
+  void SetChannelModelAttribute (const std::string& name, const AttributeValue& value);
 
   /**
    * Returns the value of an attribute belonging to the associated
@@ -94,7 +96,7 @@ public:
    * \param name name of the attribute
    * \param value where the result should be stored
    */
-  void GetChannelModelAttribute (const std::string &name, AttributeValue &value) const;
+  void GetChannelModelAttribute (const std::string& name, AttributeValue& value) const;
 
   /**
    * \brief Computes the received PSD.
@@ -117,11 +119,12 @@ public:
    * \param bPhasedArrayModel the antenna array of the second node
    * \return the received PSD
    */
-  Ptr<SpectrumValue> DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                   Ptr<const MobilityModel> a,
-                                                   Ptr<const MobilityModel> b,
-                                                   Ptr<const PhasedArrayModel> aPhasedArrayModel,
-                                                   Ptr<const PhasedArrayModel> bPhasedArrayModel) const override;
+  Ptr<SpectrumValue>
+  DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
+                                Ptr<const MobilityModel> a,
+                                Ptr<const MobilityModel> b,
+                                Ptr<const PhasedArrayModel> aPhasedArrayModel,
+                                Ptr<const PhasedArrayModel> bPhasedArrayModel) const override;
 
 private:
   /**
@@ -129,16 +132,20 @@ private:
    */
   struct LongTerm : public SimpleRefCount<LongTerm>
   {
-    PhasedArrayModel::ComplexVector m_longTerm; //!< vector containing the long term component for each cluster
-    Ptr<const MatrixBasedChannelModel::ChannelMatrix> m_channel; //!< pointer to the channel matrix used to compute the long term
-    PhasedArrayModel::ComplexVector m_sW; //!< the beamforming vector for the node s used to compute the long term
-    PhasedArrayModel::ComplexVector m_uW; //!< the beamforming vector for the node u used to compute the long term
+    PhasedArrayModel::ComplexVector
+        m_longTerm; //!< vector containing the long term component for each cluster
+    Ptr<const MatrixBasedChannelModel::ChannelMatrix>
+        m_channel; //!< pointer to the channel matrix used to compute the long term
+    PhasedArrayModel::ComplexVector
+        m_sW; //!< the beamforming vector for the node s used to compute the long term
+    PhasedArrayModel::ComplexVector
+        m_uW; //!< the beamforming vector for the node u used to compute the long term
   };
 
   /**
    * Get the operating frequency
    * \return the operating frequency in Hz
-  */
+   */
   double GetFrequency () const;
 
   /**
@@ -150,9 +157,10 @@ private:
    * \param bPhasedArrayModel the antenna array of the rx device
    * \return vector containing the long term component for each cluster
    */
-  PhasedArrayModel::ComplexVector GetLongTerm (Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
-                                               Ptr<const PhasedArrayModel> aPhasedArrayModel,
-                                               Ptr<const PhasedArrayModel> bPhasedArrayModel) const;
+  PhasedArrayModel::ComplexVector
+  GetLongTerm (Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
+               Ptr<const PhasedArrayModel> aPhasedArrayModel,
+               Ptr<const PhasedArrayModel> bPhasedArrayModel) const;
   /**
    * Computes the long term component
    * \param channelMatrix the channel matrix H
@@ -160,9 +168,10 @@ private:
    * \param uW the beamforming vector of the u device
    * \return the long term component
    */
-  PhasedArrayModel::ComplexVector CalcLongTerm (Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
-                                                const PhasedArrayModel::ComplexVector &sW,
-                                                const PhasedArrayModel::ComplexVector &uW) const;
+  PhasedArrayModel::ComplexVector
+  CalcLongTerm (Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
+                const PhasedArrayModel::ComplexVector& sW,
+                const PhasedArrayModel::ComplexVector& uW) const;
 
   /**
    * Computes the beamforming gain and applies it to the tx PSD
@@ -174,13 +183,16 @@ private:
    * \param uSpeed speed of the second node
    * \return the rx PSD
    */
-  Ptr<SpectrumValue> CalcBeamformingGain (Ptr<SpectrumValue> txPsd,
-                                          PhasedArrayModel::ComplexVector longTerm,
-                                          Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
-                                          Ptr<const MatrixBasedChannelModel::ChannelParams> channelParams,
-                                          const Vector &sSpeed, const Vector &uSpeed) const;
+  Ptr<SpectrumValue>
+  CalcBeamformingGain (Ptr<SpectrumValue> txPsd,
+                       PhasedArrayModel::ComplexVector longTerm,
+                       Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
+                       Ptr<const MatrixBasedChannelModel::ChannelParams> channelParams,
+                       const Vector& sSpeed,
+                       const Vector& uSpeed) const;
 
-  mutable std::unordered_map < uint64_t, Ptr<const LongTerm> > m_longTermMap; //!< map containing the long term components
+  mutable std::unordered_map<uint64_t, Ptr<const LongTerm>>
+      m_longTermMap;                           //!< map containing the long term components
   Ptr<MatrixBasedChannelModel> m_channelModel; //!< the model to generate the channel matrix
 };
 } // namespace ns3

@@ -19,6 +19,7 @@
  */
 
 #include "event-impl.h"
+
 #include "log.h"
 
 /**
@@ -27,7 +28,8 @@
  * ns3::EventImpl definitions.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EventImpl");
 
@@ -37,7 +39,7 @@ EventImpl::~EventImpl ()
 }
 
 EventImpl::EventImpl ()
-  : m_cancel (false)
+    : m_cancel (false)
 {
   NS_LOG_FUNCTION (this);
 }

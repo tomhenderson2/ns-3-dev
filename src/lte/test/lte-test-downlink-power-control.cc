@@ -19,35 +19,31 @@
  *
  */
 
-#include <ns3/simulator.h>
-#include <ns3/log.h>
+#include "lte-test-downlink-power-control.h"
+
+#include "lte-ffr-simple.h"
+
+#include "ns3/lte-helper.h"
+#include "ns3/mobility-helper.h"
+#include <ns3/boolean.h>
 #include <ns3/callback.h>
 #include <ns3/config.h>
-#include <ns3/string.h>
 #include <ns3/double.h>
 #include <ns3/enum.h>
-#include <ns3/boolean.h>
-#include <ns3/pointer.h>
-
-#include "ns3/mobility-helper.h"
-#include "ns3/lte-helper.h"
-
 #include <ns3/ff-mac-scheduler.h>
+#include <ns3/log.h>
+#include <ns3/lte-chunk-processor.h>
+#include <ns3/lte-common.h>
 #include <ns3/lte-enb-net-device.h>
 #include <ns3/lte-enb-phy.h>
 #include <ns3/lte-enb-rrc.h>
+#include <ns3/lte-rrc-sap.h>
 #include <ns3/lte-ue-net-device.h>
 #include <ns3/lte-ue-phy.h>
 #include <ns3/lte-ue-rrc.h>
-
-#include "lte-ffr-simple.h"
-#include <ns3/lte-common.h>
-
-
-#include <ns3/lte-chunk-processor.h>
-
-#include "lte-test-downlink-power-control.h"
-#include <ns3/lte-rrc-sap.h>
+#include <ns3/pointer.h>
+#include <ns3/simulator.h>
+#include <ns3/string.h>
 
 using namespace ns3;
 
@@ -58,10 +54,10 @@ NS_LOG_COMPONENT_DEFINE ("LteDownlinkPowerControlTest");
  */
 
 LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
-  : TestSuite ("lte-downlink-power-control", SYSTEM)
+    : TestSuite ("lte-downlink-power-control", SYSTEM)
 {
-//  LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_DEBUG);
-//  LogComponentEnable ("LteDownlinkPowerControlTest", logLevel);
+  //  LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_DEBUG);
+  //  LogComponentEnable ("LteDownlinkPowerControlTest", logLevel);
   NS_LOG_INFO ("Creating LteDownlinkPowerControlTestSuite");
 
   // Spectrum helper test
@@ -80,18 +76,19 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     double rbTxPower = powerTx;
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_6);
-    powerTxMap.insert (std::pair<int,double> (0, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (0, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double> (2, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (2, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB0);
-    powerTxMap.insert (std::pair<int,double> (3, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (3, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double> (5, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (5, rbTxPower));
 
-    SpectrumValue spectrumValue_txpowdB30nrb6run1earfcn500 (LteSpectrumValueHelper::GetSpectrumModel (500, 6));
+    SpectrumValue spectrumValue_txpowdB30nrb6run1earfcn500 (
+        LteSpectrumValueHelper::GetSpectrumModel (500, 6));
     spectrumValue_txpowdB30nrb6run1earfcn500[0] = 2.325820769916e-07;
     spectrumValue_txpowdB30nrb6run1earfcn500[1] = 0.000000000000e+00;
     spectrumValue_txpowdB30nrb6run1earfcn500[2] = 4.640622533585e-07;
@@ -99,13 +96,18 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     spectrumValue_txpowdB30nrb6run1earfcn500[4] = 0.000000000000e+00;
     spectrumValue_txpowdB30nrb6run1earfcn500[5] = 1.467493696723e-06;
 
-    AddTestCase (new LteDownlinkPowerControlSpectrumValueTestCase ("txpowdB30nrb6run1earfcn500_allRbPower",
-                                                                   earfcn, bw, powerTx,
-                                                                   powerTxMap, activeRbs_txpowdB30nrb6run1earfcn500,
-                                                                   spectrumValue_txpowdB30nrb6run1earfcn500), TestCase::QUICK);
+    AddTestCase (
+        new LteDownlinkPowerControlSpectrumValueTestCase ("txpowdB30nrb6run1earfcn500_allRbPower",
+                                                          earfcn,
+                                                          bw,
+                                                          powerTx,
+                                                          powerTxMap,
+                                                          activeRbs_txpowdB30nrb6run1earfcn500,
+                                                          spectrumValue_txpowdB30nrb6run1earfcn500),
+        TestCase::QUICK);
   }
   {
-    //if power for RB not present, but RB is active, use powerTx
+    // if power for RB not present, but RB is active, use powerTx
     std::vector<int> activeRbs_txpowdB30nrb6run1earfcn500 (4);
     activeRbs_txpowdB30nrb6run1earfcn500[0] = 0;
     activeRbs_txpowdB30nrb6run1earfcn500[1] = 2;
@@ -120,15 +122,16 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     double rbTxPower = powerTx;
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double> (2, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (2, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB0);
-    powerTxMap.insert (std::pair<int,double> (3, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (3, rbTxPower));
 
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double> (5, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (5, rbTxPower));
 
-    SpectrumValue spectrumValue_txpowdB30nrb6run1earfcn500 (LteSpectrumValueHelper::GetSpectrumModel (500, 6));
+    SpectrumValue spectrumValue_txpowdB30nrb6run1earfcn500 (
+        LteSpectrumValueHelper::GetSpectrumModel (500, 6));
     spectrumValue_txpowdB30nrb6run1earfcn500[0] = 9.259259259259e-07;
     spectrumValue_txpowdB30nrb6run1earfcn500[1] = 0.000000000000e+00;
     spectrumValue_txpowdB30nrb6run1earfcn500[2] = 4.640622533585e-07;
@@ -136,10 +139,15 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     spectrumValue_txpowdB30nrb6run1earfcn500[4] = 0.000000000000e+00;
     spectrumValue_txpowdB30nrb6run1earfcn500[5] = 1.467493696723e-06;
 
-    AddTestCase (new LteDownlinkPowerControlSpectrumValueTestCase ("txpowdB30nrb6run1earfcn500",
-                                                                   earfcn, bw, powerTx,
-                                                                   powerTxMap, activeRbs_txpowdB30nrb6run1earfcn500,
-                                                                   spectrumValue_txpowdB30nrb6run1earfcn500), TestCase::QUICK);
+    AddTestCase (
+        new LteDownlinkPowerControlSpectrumValueTestCase ("txpowdB30nrb6run1earfcn500",
+                                                          earfcn,
+                                                          bw,
+                                                          powerTx,
+                                                          powerTxMap,
+                                                          activeRbs_txpowdB30nrb6run1earfcn500,
+                                                          spectrumValue_txpowdB30nrb6run1earfcn500),
+        TestCase::QUICK);
   }
   {
     std::vector<int> activeRbs_txpowdB30nrb25run1earfcn500 (15);
@@ -166,38 +174,38 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     std::map<int, double> powerTxMap;
     double rbTxPower = powerTx;
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double> (0, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (0, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_4dot77);
-    powerTxMap.insert (std::pair<int,double> (1, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (1, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_6);
-    powerTxMap.insert (std::pair<int,double> (2, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (2, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB1);
-    powerTxMap.insert (std::pair<int,double> (3, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (3, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double> (7, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (7, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double> (8, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (8, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double> (9, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (9, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_1dot77);
-    powerTxMap.insert (std::pair<int,double> (11, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (11, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double> (13, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (13, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double> (14, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (14, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB0);
-    powerTxMap.insert (std::pair<int,double> (18, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (18, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double> (19, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (19, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double> (20, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (20, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_4dot77);
-    powerTxMap.insert (std::pair<int,double> (21, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (21, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB3);
-    powerTxMap.insert (std::pair<int,double> (24, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (24, rbTxPower));
 
-
-    SpectrumValue spectrumValue_txpowdB30nrb25run1earfcn500 (LteSpectrumValueHelper::GetSpectrumModel (500, bw));
+    SpectrumValue spectrumValue_txpowdB30nrb25run1earfcn500 (
+        LteSpectrumValueHelper::GetSpectrumModel (500, bw));
     spectrumValue_txpowdB30nrb25run1earfcn500[0] = 1.113749408060e-07;
     spectrumValue_txpowdB30nrb25run1earfcn500[1] = 7.409475839182e-08;
     spectrumValue_txpowdB30nrb25run1earfcn500[2] = 5.581969847799e-08;
@@ -224,13 +232,18 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     spectrumValue_txpowdB30nrb25run1earfcn500[23] = 0.000000000000e+00;
     spectrumValue_txpowdB30nrb25run1earfcn500[24] = 4.433916255486e-07;
 
-    AddTestCase (new LteDownlinkPowerControlSpectrumValueTestCase ("txpowdB30nrb25run1earfcn500_allRbPower",
-                                                                   earfcn, bw, powerTx,
-                                                                   powerTxMap, activeRbs_txpowdB30nrb25run1earfcn500,
-                                                                   spectrumValue_txpowdB30nrb25run1earfcn500), TestCase::QUICK);
+    AddTestCase (new LteDownlinkPowerControlSpectrumValueTestCase (
+                     "txpowdB30nrb25run1earfcn500_allRbPower",
+                     earfcn,
+                     bw,
+                     powerTx,
+                     powerTxMap,
+                     activeRbs_txpowdB30nrb25run1earfcn500,
+                     spectrumValue_txpowdB30nrb25run1earfcn500),
+                 TestCase::QUICK);
   }
   {
-    //if power for RB not present, but RB is active, use powerTx
+    // if power for RB not present, but RB is active, use powerTx
     std::vector<int> activeRbs_txpowdB30nrb25run1earfcn500 (15);
     activeRbs_txpowdB30nrb25run1earfcn500[0] = 0;
     activeRbs_txpowdB30nrb25run1earfcn500[1] = 1;
@@ -255,28 +268,28 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     std::map<int, double> powerTxMap;
     double rbTxPower = powerTx;
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double> (0, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (0, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_6);
-    powerTxMap.insert (std::pair<int,double> (2, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (2, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB1);
-    powerTxMap.insert (std::pair<int,double> (3, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (3, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double> (7, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (7, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double> (8, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (8, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB2);
-    powerTxMap.insert (std::pair<int,double> (13, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (13, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double> (14, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (14, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB0);
-    powerTxMap.insert (std::pair<int,double> (18, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (18, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB_3);
-    powerTxMap.insert (std::pair<int,double> (19, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (19, rbTxPower));
     rbTxPower = CalculateRbTxPower (powerTx, LteRrcSap::PdschConfigDedicated::dB3);
-    powerTxMap.insert (std::pair<int,double> (24, rbTxPower));
+    powerTxMap.insert (std::pair<int, double> (24, rbTxPower));
 
-
-    SpectrumValue spectrumValue_txpowdB30nrb25run1earfcn500 (LteSpectrumValueHelper::GetSpectrumModel (500, bw));
+    SpectrumValue spectrumValue_txpowdB30nrb25run1earfcn500 (
+        LteSpectrumValueHelper::GetSpectrumModel (500, bw));
     spectrumValue_txpowdB30nrb25run1earfcn500[0] = 1.113749408060e-07;
     spectrumValue_txpowdB30nrb25run1earfcn500[1] = 2.222222222222e-07;
     spectrumValue_txpowdB30nrb25run1earfcn500[2] = 5.581969847799e-08;
@@ -303,39 +316,64 @@ LteDownlinkPowerControlTestSuite::LteDownlinkPowerControlTestSuite ()
     spectrumValue_txpowdB30nrb25run1earfcn500[23] = 0.000000000000e+00;
     spectrumValue_txpowdB30nrb25run1earfcn500[24] = 4.433916255486e-07;
 
-    AddTestCase (new LteDownlinkPowerControlSpectrumValueTestCase ("txpowdB30nrb25run1earfcn500",
-                                                                   earfcn, bw, powerTx,
-                                                                   powerTxMap, activeRbs_txpowdB30nrb25run1earfcn500,
-                                                                   spectrumValue_txpowdB30nrb25run1earfcn500), TestCase::QUICK);
+    AddTestCase (new LteDownlinkPowerControlSpectrumValueTestCase (
+                     "txpowdB30nrb25run1earfcn500",
+                     earfcn,
+                     bw,
+                     powerTx,
+                     powerTxMap,
+                     activeRbs_txpowdB30nrb25run1earfcn500,
+                     spectrumValue_txpowdB30nrb25run1earfcn500),
+                 TestCase::QUICK);
   }
 
-
   // Downlink DATA and CONTROL channels power comparison
-  AddTestCase (new LteDownlinkPowerControlTestCase (false, LteRrcSap::PdschConfigDedicated::dB0,
-                                                    "DataCtrlPowerDifference_noChange"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkPowerControlTestCase (true, LteRrcSap::PdschConfigDedicated::dB_6,
-                                                    "DataCtrlPowerDifference_dB_6"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkPowerControlTestCase (true, LteRrcSap::PdschConfigDedicated::dB_4dot77,
-                                                    "DataCtrlPowerDifference_dB_4dot77"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkPowerControlTestCase (true, LteRrcSap::PdschConfigDedicated::dB_3,
-                                                    "DataCtrlPowerDifference_dB_3"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkPowerControlTestCase (true, LteRrcSap::PdschConfigDedicated::dB_1dot77,
-                                                    "DataCtrlPowerDifference_dB_1dot77"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkPowerControlTestCase (true, LteRrcSap::PdschConfigDedicated::dB0,
-                                                    "DataCtrlPowerDifference_dB0"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkPowerControlTestCase (true, LteRrcSap::PdschConfigDedicated::dB1,
-                                                    "DataCtrlPowerDifference_dB1"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkPowerControlTestCase (true, LteRrcSap::PdschConfigDedicated::dB2,
-                                                    "DataCtrlPowerDifference_dB2"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkPowerControlTestCase (true, LteRrcSap::PdschConfigDedicated::dB3,
-                                                    "DataCtrlPowerDifference_dB3"), TestCase::QUICK);
-
+  AddTestCase (new LteDownlinkPowerControlTestCase (false,
+                                                    LteRrcSap::PdschConfigDedicated::dB0,
+                                                    "DataCtrlPowerDifference_noChange"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkPowerControlTestCase (true,
+                                                    LteRrcSap::PdschConfigDedicated::dB_6,
+                                                    "DataCtrlPowerDifference_dB_6"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkPowerControlTestCase (true,
+                                                    LteRrcSap::PdschConfigDedicated::dB_4dot77,
+                                                    "DataCtrlPowerDifference_dB_4dot77"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkPowerControlTestCase (true,
+                                                    LteRrcSap::PdschConfigDedicated::dB_3,
+                                                    "DataCtrlPowerDifference_dB_3"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkPowerControlTestCase (true,
+                                                    LteRrcSap::PdschConfigDedicated::dB_1dot77,
+                                                    "DataCtrlPowerDifference_dB_1dot77"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkPowerControlTestCase (true,
+                                                    LteRrcSap::PdschConfigDedicated::dB0,
+                                                    "DataCtrlPowerDifference_dB0"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkPowerControlTestCase (true,
+                                                    LteRrcSap::PdschConfigDedicated::dB1,
+                                                    "DataCtrlPowerDifference_dB1"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkPowerControlTestCase (true,
+                                                    LteRrcSap::PdschConfigDedicated::dB2,
+                                                    "DataCtrlPowerDifference_dB2"),
+               TestCase::QUICK);
+  AddTestCase (new LteDownlinkPowerControlTestCase (true,
+                                                    LteRrcSap::PdschConfigDedicated::dB3,
+                                                    "DataCtrlPowerDifference_dB3"),
+               TestCase::QUICK);
 
   // RrcConnectionReconfiguration test
-  AddTestCase (new LteDownlinkPowerControlRrcConnectionReconfigurationTestCase (false, "RrcConnReconf-IdealRrc"), TestCase::QUICK);
-  AddTestCase (new LteDownlinkPowerControlRrcConnectionReconfigurationTestCase (true, "RrcConnReconf-RealRrc"), TestCase::QUICK);
-
-
+  AddTestCase (
+      new LteDownlinkPowerControlRrcConnectionReconfigurationTestCase (false,
+                                                                       "RrcConnReconf-IdealRrc"),
+      TestCase::QUICK);
+  AddTestCase (
+      new LteDownlinkPowerControlRrcConnectionReconfigurationTestCase (true,
+                                                                       "RrcConnReconf-RealRrc"),
+      TestCase::QUICK);
 }
 
 double
@@ -350,36 +388,50 @@ LteDownlinkPowerControlTestSuite::CalculateRbTxPower (double txPower, uint8_t pa
 
 static LteDownlinkPowerControlTestSuite lteDownlinkPowerControlTestSuite;
 
-
 /**
  * TestCase Data
  */
 
-LteDownlinkPowerControlSpectrumValueTestCase::LteDownlinkPowerControlSpectrumValueTestCase (std::string name,
-                                                                                            uint16_t earfcn, uint16_t bw, double powerTx,
-                                                                                            std::map<int, double> powerTxMap, std::vector <int> activeRbs,
-                                                                                            SpectrumValue& expected)
-  : TestCase ("Downlink Power Control: " + name),
-    m_actual (LteSpectrumValueHelper::CreateTxPowerSpectralDensity (earfcn, bw, powerTx, powerTxMap, activeRbs)),
-    m_expected (Create<SpectrumValue> (expected))
+LteDownlinkPowerControlSpectrumValueTestCase::LteDownlinkPowerControlSpectrumValueTestCase (
+    std::string name,
+    uint16_t earfcn,
+    uint16_t bw,
+    double powerTx,
+    std::map<int, double> powerTxMap,
+    std::vector<int> activeRbs,
+    SpectrumValue& expected)
+    : TestCase ("Downlink Power Control: " + name),
+      m_actual (LteSpectrumValueHelper::CreateTxPowerSpectralDensity (earfcn,
+                                                                      bw,
+                                                                      powerTx,
+                                                                      powerTxMap,
+                                                                      activeRbs)),
+      m_expected (Create<SpectrumValue> (expected))
 {
   NS_LOG_INFO ("Creating LteDownlinkPowerControlTestCase");
 }
 
 LteDownlinkPowerControlSpectrumValueTestCase::~LteDownlinkPowerControlSpectrumValueTestCase ()
-{}
+{
+}
 
 void
 LteDownlinkPowerControlSpectrumValueTestCase::DoRun (void)
 {
   NS_LOG_INFO ("Creating LteDownlinkPowerControlSpectrumValueTestCase");
-  NS_TEST_ASSERT_MSG_EQ (m_actual->GetSpectrumModelUid (), m_expected->GetSpectrumModelUid (), "SpectrumModel UID mismatch");
-  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL ((*m_actual), (*m_expected), 0.0000001, "SpectrumValues not equal");
-
+  NS_TEST_ASSERT_MSG_EQ (m_actual->GetSpectrumModelUid (),
+                         m_expected->GetSpectrumModelUid (),
+                         "SpectrumModel UID mismatch");
+  NS_TEST_ASSERT_MSG_SPECTRUM_VALUE_EQ_TOL ((*m_actual),
+                                            (*m_expected),
+                                            0.0000001,
+                                            "SpectrumValues not equal");
 }
 
-LteDownlinkPowerControlTestCase::LteDownlinkPowerControlTestCase (bool changePower, uint8_t pa, std::string name)
-  : TestCase ("Downlink Power Control: " + name)
+LteDownlinkPowerControlTestCase::LteDownlinkPowerControlTestCase (bool changePower,
+                                                                  uint8_t pa,
+                                                                  std::string name)
+    : TestCase ("Downlink Power Control: " + name)
 {
   m_changePdschConfigDedicated = changePower;
   m_pdschConfigDedicated.pa = pa;
@@ -388,7 +440,8 @@ LteDownlinkPowerControlTestCase::LteDownlinkPowerControlTestCase (bool changePow
 }
 
 LteDownlinkPowerControlTestCase::~LteDownlinkPowerControlTestCase ()
-{}
+{
+}
 
 void
 LteDownlinkPowerControlTestCase::DoRun (void)
@@ -397,8 +450,8 @@ LteDownlinkPowerControlTestCase::DoRun (void)
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (false));
 
   /**
-    * Simulation Topology
-    */
+   * Simulation Topology
+   */
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   lteHelper->SetFfrAlgorithmType ("ns3::LteFfrSimple");
@@ -408,7 +461,7 @@ LteDownlinkPowerControlTestCase::DoRun (void)
   NodeContainer ueNodes;
   enbNodes.Create (1);
   ueNodes.Create (1);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes );
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes);
 
   // Install Mobility Model
   MobilityHelper mobility;
@@ -439,16 +492,19 @@ LteDownlinkPowerControlTestCase::DoRun (void)
   // Use testing chunk processor in the PHY layer
   // It will be used to calculate data and ctrl power in downlink
 
-  Ptr<LtePhy> ue1Phy = ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetObject<LtePhy> ();
+  Ptr<LtePhy> ue1Phy
+      = ueDevs.Get (0)->GetObject<LteUeNetDevice> ()->GetPhy ()->GetObject<LtePhy> ();
 
   Ptr<LteChunkProcessor> testDlDataPowerReceived = Create<LteChunkProcessor> ();
   LteSpectrumValueCatcher dlDataPowerReceivedCatcher;
-  testDlDataPowerReceived->AddCallback (MakeCallback (&LteSpectrumValueCatcher::ReportValue, &dlDataPowerReceivedCatcher));
+  testDlDataPowerReceived->AddCallback (
+      MakeCallback (&LteSpectrumValueCatcher::ReportValue, &dlDataPowerReceivedCatcher));
   ue1Phy->GetDownlinkSpectrumPhy ()->AddDataPowerChunkProcessor (testDlDataPowerReceived);
 
   Ptr<LteChunkProcessor> testDlCtrlPowerReceived = Create<LteChunkProcessor> ();
   LteSpectrumValueCatcher dlCtrlPowerReceivedCatcher;
-  testDlCtrlPowerReceived->AddCallback (MakeCallback (&LteSpectrumValueCatcher::ReportValue, &dlCtrlPowerReceivedCatcher));
+  testDlCtrlPowerReceived->AddCallback (
+      MakeCallback (&LteSpectrumValueCatcher::ReportValue, &dlCtrlPowerReceivedCatcher));
   ue1Phy->GetDownlinkSpectrumPhy ()->AddRsPowerChunkProcessor (testDlCtrlPowerReceived);
 
   Simulator::Stop (Seconds (0.400));
@@ -463,47 +519,68 @@ LteDownlinkPowerControlTestCase::DoRun (void)
   NS_LOG_DEBUG ("PowerDifference: " << powerDiff);
   NS_LOG_DEBUG ("ExpectedPowerDifference: " << m_expectedPowerDiff);
 
-  NS_TEST_ASSERT_MSG_EQ_TOL (powerDiff, m_expectedPowerDiff, 0.001,
-                             "Downlink Data and Ctrl Power Difference are not equal within tolerance");
+  NS_TEST_ASSERT_MSG_EQ_TOL (
+      powerDiff,
+      m_expectedPowerDiff,
+      0.001,
+      "Downlink Data and Ctrl Power Difference are not equal within tolerance");
 
   Simulator::Destroy ();
 }
 
 void
-NotifyConnectionReconfigurationUe (LteDownlinkPowerControlRrcConnectionReconfigurationTestCase *testcase,
-                                   std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+NotifyConnectionReconfigurationUe (
+    LteDownlinkPowerControlRrcConnectionReconfigurationTestCase* testcase,
+    std::string context,
+    uint64_t imsi,
+    uint16_t cellId,
+    uint16_t rnti)
 {
   testcase->ConnectionReconfigurationUe (context, imsi, cellId, rnti);
 }
 
 void
-NotifyConnectionReconfigurationEnb (LteDownlinkPowerControlRrcConnectionReconfigurationTestCase *testcase,
-                                    std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+NotifyConnectionReconfigurationEnb (
+    LteDownlinkPowerControlRrcConnectionReconfigurationTestCase* testcase,
+    std::string context,
+    uint64_t imsi,
+    uint16_t cellId,
+    uint16_t rnti)
 {
   testcase->ConnectionReconfigurationEnb (context, imsi, cellId, rnti);
 }
 
 void
-ChangePdschConfigDedicatedCallback (LteDownlinkPowerControlRrcConnectionReconfigurationTestCase *testcase,
-                                    std::string context, uint16_t rnti, uint8_t pa)
+ChangePdschConfigDedicatedCallback (
+    LteDownlinkPowerControlRrcConnectionReconfigurationTestCase* testcase,
+    std::string context,
+    uint16_t rnti,
+    uint8_t pa)
 {
   testcase->ChangePdschConfigDedicated (rnti, pa);
 }
 
+LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::
+    LteDownlinkPowerControlRrcConnectionReconfigurationTestCase (bool useIdealRrc, std::string name)
+    : TestCase ("Downlink Power Control: " + name),
+      m_useIdealRrc (useIdealRrc),
+      m_changePdschConfigDedicatedTriggered (false),
+      m_connectionReconfigurationUeReceived (false),
+      m_connectionReconfigurationEnbCompleted (false)
+{
+}
 
-LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::LteDownlinkPowerControlRrcConnectionReconfigurationTestCase (bool useIdealRrc, std::string name)
-  : TestCase ("Downlink Power Control: " + name),
-    m_useIdealRrc (useIdealRrc),
-    m_changePdschConfigDedicatedTriggered (false),
-    m_connectionReconfigurationUeReceived (false),
-    m_connectionReconfigurationEnbCompleted (false)
-{}
-
-LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::~LteDownlinkPowerControlRrcConnectionReconfigurationTestCase ()
-{}
+LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::
+    ~LteDownlinkPowerControlRrcConnectionReconfigurationTestCase ()
+{
+}
 
 void
-LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::ConnectionReconfigurationEnb (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::ConnectionReconfigurationEnb (
+    std::string context,
+    uint64_t imsi,
+    uint16_t cellid,
+    uint16_t rnti)
 {
   if (Simulator::Now () > MilliSeconds (100))
     {
@@ -513,7 +590,11 @@ LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::ConnectionReconfigu
 }
 
 void
-LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::ConnectionReconfigurationUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
+LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::ConnectionReconfigurationUe (
+    std::string context,
+    uint64_t imsi,
+    uint16_t cellid,
+    uint16_t rnti)
 {
   if (Simulator::Now () > MilliSeconds (100))
     {
@@ -523,7 +604,9 @@ LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::ConnectionReconfigu
 }
 
 void
-LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::ChangePdschConfigDedicated (uint16_t rnti, uint8_t pa)
+LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::ChangePdschConfigDedicated (
+    uint16_t rnti,
+    uint8_t pa)
 {
   NS_LOG_DEBUG ("FFR Algorithm ChangePdschConfigDedicated");
   m_changePdschConfigDedicatedTriggered = true;
@@ -536,8 +619,8 @@ LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::DoRun (void)
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (m_useIdealRrc));
 
   /**
-  * Simulation Topology
-  */
+   * Simulation Topology
+   */
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   lteHelper->SetFfrAlgorithmType ("ns3::LteFfrSimple");
@@ -547,7 +630,7 @@ LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::DoRun (void)
   NodeContainer ueNodes;
   enbNodes.Create (1);
   ueNodes.Create (1);
-  NodeContainer allNodes = NodeContainer ( enbNodes, ueNodes );
+  NodeContainer allNodes = NodeContainer (enbNodes, ueNodes);
 
   // Install Mobility Model
   MobilityHelper mobility;
@@ -587,13 +670,15 @@ LteDownlinkPowerControlRrcConnectionReconfigurationTestCase::DoRun (void)
   Simulator::Stop (Seconds (0.400));
   Simulator::Run ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_changePdschConfigDedicatedTriggered, true,
+  NS_TEST_ASSERT_MSG_EQ (m_changePdschConfigDedicatedTriggered,
+                         true,
                          "Ffr have not changed PdschConfigDedicated for UE");
-  NS_TEST_ASSERT_MSG_EQ (m_connectionReconfigurationUeReceived, true,
+  NS_TEST_ASSERT_MSG_EQ (m_connectionReconfigurationUeReceived,
+                         true,
                          "Ue have not received RrcConnectionReconfiguration");
-  NS_TEST_ASSERT_MSG_EQ (m_connectionReconfigurationEnbCompleted, true,
+  NS_TEST_ASSERT_MSG_EQ (m_connectionReconfigurationEnbCompleted,
+                         true,
                          "Enb have not received RrcConnectionReconfigurationCompleted");
 
   Simulator::Destroy ();
 }
-

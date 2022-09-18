@@ -17,74 +17,78 @@
  *
  * Author: Denis Fakhriev <fakhriev@iitp.ru>
  */
-#include <cmath>
-#include "ns3/simulator.h"
-#include "ns3/double.h"
 #include "steady-state-random-waypoint-mobility-model.h"
+
+#include "ns3/double.h"
+#include "ns3/simulator.h"
 #include "ns3/test.h"
 
-namespace ns3 {
+#include <cmath>
+
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (SteadyStateRandomWaypointMobilityModel);
 
 TypeId
 SteadyStateRandomWaypointMobilityModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SteadyStateRandomWaypointMobilityModel")
-    .SetParent<MobilityModel> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<SteadyStateRandomWaypointMobilityModel> ()
-    .AddAttribute ("MinSpeed",
-                   "Minimum speed value, [m/s]",
-                   DoubleValue (0.3),
-                   MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_minSpeed),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MaxSpeed",
-                   "Maximum speed value, [m/s]",
-                   DoubleValue (0.7),
-                   MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_maxSpeed),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MinPause",
-                   "Minimum pause value, [s]",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_minPause),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MaxPause",
-                   "Maximum pause value, [s]",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_maxPause),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MinX",
-                   "Minimum X value of traveling region, [m]",
-                   DoubleValue (1),
-                   MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_minX),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MaxX",
-                   "Maximum X value of traveling region, [m]",
-                   DoubleValue (1),
-                   MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_maxX),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MinY",
-                   "Minimum Y value of traveling region, [m]",
-                   DoubleValue (1),
-                   MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_minY),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MaxY",
-                   "Maximum Y value of traveling region, [m]",
-                   DoubleValue (1),
-                   MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_maxY),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Z",
-                   "Z value of traveling region (fixed), [m]",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_z),
-                   MakeDoubleChecker<double> ());
+  static TypeId tid
+      = TypeId ("ns3::SteadyStateRandomWaypointMobilityModel")
+            .SetParent<MobilityModel> ()
+            .SetGroupName ("Mobility")
+            .AddConstructor<SteadyStateRandomWaypointMobilityModel> ()
+            .AddAttribute ("MinSpeed",
+                           "Minimum speed value, [m/s]",
+                           DoubleValue (0.3),
+                           MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_minSpeed),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MaxSpeed",
+                           "Maximum speed value, [m/s]",
+                           DoubleValue (0.7),
+                           MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_maxSpeed),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MinPause",
+                           "Minimum pause value, [s]",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_minPause),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MaxPause",
+                           "Maximum pause value, [s]",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_maxPause),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MinX",
+                           "Minimum X value of traveling region, [m]",
+                           DoubleValue (1),
+                           MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_minX),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MaxX",
+                           "Maximum X value of traveling region, [m]",
+                           DoubleValue (1),
+                           MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_maxX),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MinY",
+                           "Minimum Y value of traveling region, [m]",
+                           DoubleValue (1),
+                           MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_minY),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MaxY",
+                           "Maximum Y value of traveling region, [m]",
+                           DoubleValue (1),
+                           MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_maxY),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Z",
+                           "Z value of traveling region (fixed), [m]",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&SteadyStateRandomWaypointMobilityModel::m_z),
+                           MakeDoubleChecker<double> ());
 
   return tid;
 }
 
-SteadyStateRandomWaypointMobilityModel::SteadyStateRandomWaypointMobilityModel () :
-  alreadyStarted (false)
+SteadyStateRandomWaypointMobilityModel::SteadyStateRandomWaypointMobilityModel ()
+    : alreadyStarted (false)
 {
   m_speed = CreateObject<UniformRandomVariable> ();
   m_pause = CreateObject<UniformRandomVariable> ();
@@ -142,8 +146,9 @@ SteadyStateRandomWaypointMobilityModel::DoInitializePrivate (void)
   double log1 = b * b / a * std::log (std::sqrt ((a * a) / (b * b) + 1) + a / b);
   double log2 = a * a / b * std::log (std::sqrt ((b * b) / (a * a) + 1) + b / a);
   double expectedTravelTime = 1.0 / 6.0 * (log1 + log2);
-  expectedTravelTime += 1.0 / 15.0 * ((a * a * a) / (b * b) + (b * b * b) / (a * a)) -
-    1.0 / 15.0 * std::sqrt (a * a + b * b) * ((a * a) / (b * b) + (b * b) / (a * a) - 3);
+  expectedTravelTime
+      += 1.0 / 15.0 * ((a * a * a) / (b * b) + (b * b * b) / (a * a))
+         - 1.0 / 15.0 * std::sqrt (a * a + b * b) * ((a * a) / (b * b) + (b * b) / (a * a) - 3);
   if (v0 == v1)
     {
       expectedTravelTime /= v0;
@@ -171,7 +176,9 @@ SteadyStateRandomWaypointMobilityModel::DoInitializePrivate (void)
             {
               // there is an error in equation 20 in the Tech. Report MCS-03-04
               // this error is corrected in the TMC 2004 paper and below
-              pause = Seconds (m_maxPause - std::sqrt ((1 - u) * (m_maxPause * m_maxPause - m_minPause * m_minPause)));
+              pause = Seconds (
+                  m_maxPause
+                  - std::sqrt ((1 - u) * (m_maxPause * m_maxPause - m_minPause * m_minPause)));
             }
         }
       else // if pause is constant
@@ -179,7 +186,8 @@ SteadyStateRandomWaypointMobilityModel::DoInitializePrivate (void)
           pause = Seconds (u * expectedPauseTime);
         }
       NS_ASSERT (!m_event.IsRunning ());
-      m_event = Simulator::Schedule (pause, &SteadyStateRandomWaypointMobilityModel::BeginWalk, this);
+      m_event
+          = Simulator::Schedule (pause, &SteadyStateRandomWaypointMobilityModel::BeginWalk, this);
     }
   else // node initially moving
     {
@@ -198,16 +206,19 @@ SteadyStateRandomWaypointMobilityModel::DoInitializePrivate (void)
           NS_ASSERT (r <= 1);
         }
       double u2 = m_u_r->GetValue (0, 1);
-      m_helper.SetPosition (Vector (m_minX + u2 * x1 + (1 - u2) * x2, m_minY + u2 * y1 + (1 - u2) * y2, m_z));
+      m_helper.SetPosition (
+          Vector (m_minX + u2 * x1 + (1 - u2) * x2, m_minY + u2 * y1 + (1 - u2) * y2, m_z));
       NS_ASSERT (!m_event.IsRunning ());
-      m_event = Simulator::ScheduleNow (&SteadyStateRandomWaypointMobilityModel::SteadyStateBeginWalk, this,
-                                        Vector (m_minX + x2, m_minY + y2, m_z));
+      m_event
+          = Simulator::ScheduleNow (&SteadyStateRandomWaypointMobilityModel::SteadyStateBeginWalk,
+                                    this,
+                                    Vector (m_minX + x2, m_minY + y2, m_z));
     }
   NotifyCourseChange ();
 }
 
 void
-SteadyStateRandomWaypointMobilityModel::SteadyStateBeginWalk (const Vector &destination)
+SteadyStateRandomWaypointMobilityModel::SteadyStateBeginWalk (const Vector& destination)
 {
   m_helper.Update ();
   Vector m_current = m_helper.GetCurrentPosition ();
@@ -225,8 +236,7 @@ SteadyStateRandomWaypointMobilityModel::SteadyStateBeginWalk (const Vector &dest
   m_helper.SetVelocity (Vector (k * dx, k * dy, k * dz));
   m_helper.Unpause ();
   Time travelDelay = Seconds (CalculateDistance (destination, m_current) / speed);
-  m_event = Simulator::Schedule (travelDelay,
-                                 &SteadyStateRandomWaypointMobilityModel::Start, this);
+  m_event = Simulator::Schedule (travelDelay, &SteadyStateRandomWaypointMobilityModel::Start, this);
   NotifyCourseChange ();
 }
 
@@ -247,8 +257,7 @@ SteadyStateRandomWaypointMobilityModel::BeginWalk (void)
   m_helper.SetVelocity (Vector (k * dx, k * dy, k * dz));
   m_helper.Unpause ();
   Time travelDelay = Seconds (CalculateDistance (destination, m_current) / speed);
-  m_event = Simulator::Schedule (travelDelay,
-                                 &SteadyStateRandomWaypointMobilityModel::Start, this);
+  m_event = Simulator::Schedule (travelDelay, &SteadyStateRandomWaypointMobilityModel::Start, this);
   NotifyCourseChange ();
 }
 
@@ -268,8 +277,9 @@ SteadyStateRandomWaypointMobilityModel::DoGetPosition (void) const
   m_helper.Update ();
   return m_helper.GetCurrentPosition ();
 }
+
 void
-SteadyStateRandomWaypointMobilityModel::DoSetPosition (const Vector &position)
+SteadyStateRandomWaypointMobilityModel::DoSetPosition (const Vector& position)
 {
   if (alreadyStarted)
     {
@@ -278,11 +288,13 @@ SteadyStateRandomWaypointMobilityModel::DoSetPosition (const Vector &position)
       m_event = Simulator::ScheduleNow (&SteadyStateRandomWaypointMobilityModel::Start, this);
     }
 }
+
 Vector
 SteadyStateRandomWaypointMobilityModel::DoGetVelocity (void) const
 {
   return m_helper.GetVelocity ();
 }
+
 int64_t
 SteadyStateRandomWaypointMobilityModel::DoAssignStreams (int64_t stream)
 {

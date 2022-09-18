@@ -26,7 +26,8 @@
 #include "ns3/tcp-congestion-ops.h"
 #include "ns3/tcp-socket-state.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup congestionOps
@@ -58,8 +59,7 @@ public:
   std::string GetName () const;
 
   virtual void IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
   virtual Ptr<TcpCongestionOps> Fork ();
 
 protected:
@@ -78,7 +78,7 @@ protected:
   virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);
 
 private:
-  uint32_t m_cWndCnt {0}; //!< Linear increase counter
+  uint32_t m_cWndCnt{ 0 }; //!< Linear increase counter
 };
 
 } // namespace ns3

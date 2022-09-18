@@ -23,7 +23,8 @@
 
 #include "ns3/channel.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class NetDevice;
 class PropagationLossModel;
@@ -100,7 +101,7 @@ private:
   /**
    * A vector of pointers to YansWifiPhy.
    */
-  typedef std::vector<Ptr<YansWifiPhy> > PhyList;
+  typedef std::vector<Ptr<YansWifiPhy>> PhyList;
 
   /**
    * This method is scheduled by Send for each associated YansWifiPhy.
@@ -113,11 +114,11 @@ private:
    */
   static void Receive (Ptr<YansWifiPhy> receiver, Ptr<const WifiPpdu> ppdu, double txPowerDbm);
 
-  PhyList m_phyList;                   //!< List of YansWifiPhys connected to this YansWifiChannel
-  Ptr<PropagationLossModel> m_loss;    //!< Propagation loss model
-  Ptr<PropagationDelayModel> m_delay;  //!< Propagation delay model
+  PhyList m_phyList;                  //!< List of YansWifiPhys connected to this YansWifiChannel
+  Ptr<PropagationLossModel> m_loss;   //!< Propagation loss model
+  Ptr<PropagationDelayModel> m_delay; //!< Propagation delay model
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* YANS_WIFI_CHANNEL_H */

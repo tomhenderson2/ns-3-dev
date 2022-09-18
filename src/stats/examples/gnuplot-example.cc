@@ -18,24 +18,26 @@
  * Author: Mitch Watrous (watrous@u.washington.edu)
  */
 
-#include <fstream>
-
 #include "ns3/gnuplot.h"
+
+#include <fstream>
 
 using namespace ns3;
 
-namespace {
+namespace
+{
 
 /**
  * This function creates a 2-D plot file.
  */
-void Create2DPlotFile ()
+void
+Create2DPlotFile ()
 {
   std::string fileNameWithNoExtension = "plot-2d";
-  std::string graphicsFileName        = fileNameWithNoExtension + ".png";
-  std::string plotFileName            = fileNameWithNoExtension + ".plt";
-  std::string plotTitle               = "2-D Plot";
-  std::string dataTitle               = "2-D Data";
+  std::string graphicsFileName = fileNameWithNoExtension + ".png";
+  std::string plotFileName = fileNameWithNoExtension + ".plt";
+  std::string plotTitle = "2-D Plot";
+  std::string dataTitle = "2-D Data";
 
   // Instantiate the plot and set its title.
   Gnuplot plot (graphicsFileName);
@@ -87,17 +89,17 @@ void Create2DPlotFile ()
   plotFile.close ();
 }
 
-
 /**
  * This function creates a 2-D plot with error bars file.
  */
-void Create2DPlotWithErrorBarsFile ()
+void
+Create2DPlotWithErrorBarsFile ()
 {
   std::string fileNameWithNoExtension = "plot-2d-with-error-bars";
-  std::string graphicsFileName        = fileNameWithNoExtension + ".png";
-  std::string plotFileName            = fileNameWithNoExtension + ".plt";
-  std::string plotTitle               = "2-D Plot With Error Bars";
-  std::string dataTitle               = "2-D Data With Error Bars";
+  std::string graphicsFileName = fileNameWithNoExtension + ".png";
+  std::string plotFileName = fileNameWithNoExtension + ".plt";
+  std::string plotTitle = "2-D Plot With Error Bars";
+  std::string dataTitle = "2-D Data With Error Bars";
 
   // Instantiate the plot and set its title.
   Gnuplot plot (graphicsFileName);
@@ -161,17 +163,17 @@ void Create2DPlotWithErrorBarsFile ()
   plotFile.close ();
 }
 
-
 /**
  * This function creates a 3-D plot file.
  */
-void Create3DPlotFile ()
+void
+Create3DPlotFile ()
 {
   std::string fileNameWithNoExtension = "plot-3d";
-  std::string graphicsFileName        = fileNameWithNoExtension + ".png";
-  std::string plotFileName            = fileNameWithNoExtension + ".plt";
-  std::string plotTitle               = "3-D Plot";
-  std::string dataTitle               = "3-D Data";
+  std::string graphicsFileName = fileNameWithNoExtension + ".png";
+  std::string plotFileName = fileNameWithNoExtension + ".plt";
+  std::string plotTitle = "3-D Plot";
+  std::string dataTitle = "3-D Data";
 
   // Instantiate the plot and set its title.
   Gnuplot plot (graphicsFileName);
@@ -241,10 +243,10 @@ void Create3DPlotFile ()
   plotFile.close ();
 }
 
-}  // unnamed namespace
+} // unnamed namespace
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   // Create a 2-D plot file.
   Create2DPlotFile ();

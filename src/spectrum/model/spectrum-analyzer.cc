@@ -18,35 +18,33 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include <ns3/object-factory.h>
-#include <ns3/log.h>
-#include <ns3/double.h>
-#include <ns3/simulator.h>
-#include <ns3/trace-source-accessor.h>
-#include <ns3/antenna-model.h>
-
 #include "spectrum-analyzer.h"
 
-namespace ns3 {
+#include <ns3/antenna-model.h>
+#include <ns3/double.h>
+#include <ns3/log.h>
+#include <ns3/object-factory.h>
+#include <ns3/simulator.h>
+#include <ns3/trace-source-accessor.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SpectrumAnalyzer");
 
 NS_OBJECT_ENSURE_REGISTERED (SpectrumAnalyzer);
 
 SpectrumAnalyzer::SpectrumAnalyzer ()
-  : m_mobility (0),
-    m_netDevice (0),
-    m_channel (0),
-    m_spectrumModel (0),
-    m_sumPowerSpectralDensity (0),
-    m_resolution (MilliSeconds (50)),
-    m_active (false)
+    : m_mobility (0),
+      m_netDevice (0),
+      m_channel (0),
+      m_spectrumModel (0),
+      m_sumPowerSpectralDensity (0),
+      m_resolution (MilliSeconds (50)),
+      m_active (false)
 {
   NS_LOG_FUNCTION (this);
 }
-
-
 
 SpectrumAnalyzer::~SpectrumAnalyzer ()
 {
@@ -69,34 +67,33 @@ SpectrumAnalyzer::DoDispose ()
 TypeId
 SpectrumAnalyzer::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SpectrumAnalyzer")
-    .SetParent<SpectrumPhy> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<SpectrumAnalyzer> ()
-    .AddAttribute ("Resolution",
-                   "The length of the time interval over which the "
-                   "power spectral density of incoming signals is averaged",
-                   TimeValue (MilliSeconds (1)),
-                   MakeTimeAccessor (&SpectrumAnalyzer::m_resolution),
-                   MakeTimeChecker ())
-    .AddAttribute ("NoisePowerSpectralDensity",
-                   "The power spectral density of the measuring instrument "
-                   "noise, in Watt/Hz. Mostly useful to make spectrograms "
-                   "look more similar to those obtained by real devices. "
-                   "Defaults to the value for thermal noise at 300K.",
-                   DoubleValue (1.38e-23 * 300),
-                   MakeDoubleAccessor (&SpectrumAnalyzer::m_noisePowerSpectralDensity),
-                   MakeDoubleChecker<double> ())
-    .AddTraceSource ("AveragePowerSpectralDensityReport",
-                     "Trace fired whenever a new value for the average "
-                     "Power Spectral Density is calculated",
-                     MakeTraceSourceAccessor (&SpectrumAnalyzer::m_averagePowerSpectralDensityReportTrace),
-                     "ns3::SpectrumValue::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::SpectrumAnalyzer")
+            .SetParent<SpectrumPhy> ()
+            .SetGroupName ("Spectrum")
+            .AddConstructor<SpectrumAnalyzer> ()
+            .AddAttribute ("Resolution",
+                           "The length of the time interval over which the "
+                           "power spectral density of incoming signals is averaged",
+                           TimeValue (MilliSeconds (1)),
+                           MakeTimeAccessor (&SpectrumAnalyzer::m_resolution),
+                           MakeTimeChecker ())
+            .AddAttribute ("NoisePowerSpectralDensity",
+                           "The power spectral density of the measuring instrument "
+                           "noise, in Watt/Hz. Mostly useful to make spectrograms "
+                           "look more similar to those obtained by real devices. "
+                           "Defaults to the value for thermal noise at 300K.",
+                           DoubleValue (1.38e-23 * 300),
+                           MakeDoubleAccessor (&SpectrumAnalyzer::m_noisePowerSpectralDensity),
+                           MakeDoubleChecker<double> ())
+            .AddTraceSource ("AveragePowerSpectralDensityReport",
+                             "Trace fired whenever a new value for the average "
+                             "Power Spectral Density is calculated",
+                             MakeTraceSourceAccessor (
+                                 &SpectrumAnalyzer::m_averagePowerSpectralDensityReportTrace),
+                             "ns3::SpectrumValue::TracedCallback");
   return tid;
 }
-
-
 
 Ptr<NetDevice>
 SpectrumAnalyzer::GetDevice () const
@@ -104,13 +101,11 @@ SpectrumAnalyzer::GetDevice () const
   return m_netDevice;
 }
 
-
 Ptr<MobilityModel>
 SpectrumAnalyzer::GetMobility () const
 {
   return m_mobility;
 }
-
 
 Ptr<const SpectrumModel>
 SpectrumAnalyzer::GetRxSpectrumModel () const
@@ -125,7 +120,6 @@ SpectrumAnalyzer::SetDevice (Ptr<NetDevice> d)
   m_netDevice = d;
 }
 
-
 void
 SpectrumAnalyzer::SetMobility (Ptr<MobilityModel> m)
 {
@@ -133,14 +127,12 @@ SpectrumAnalyzer::SetMobility (Ptr<MobilityModel> m)
   m_mobility = m;
 }
 
-
 void
 SpectrumAnalyzer::SetChannel (Ptr<SpectrumChannel> c)
 {
   NS_LOG_FUNCTION (this << c);
   m_channel = c;
 }
-
 
 Ptr<Object>
 SpectrumAnalyzer::GetAntenna () const
@@ -155,19 +147,16 @@ SpectrumAnalyzer::SetAntenna (Ptr<AntennaModel> a)
   m_antenna = a;
 }
 
-
-
 void
 SpectrumAnalyzer::StartRx (Ptr<SpectrumSignalParameters> params)
 {
-  NS_LOG_FUNCTION ( this << params);
+  NS_LOG_FUNCTION (this << params);
   AddSignal (params->psd);
   Simulator::Schedule (params->duration, &SpectrumAnalyzer::SubtractSignal, this, params->psd);
 }
 
-
 void
-SpectrumAnalyzer::AddSignal  (Ptr<const SpectrumValue> psd)
+SpectrumAnalyzer::AddSignal (Ptr<const SpectrumValue> psd)
 {
   NS_LOG_FUNCTION (this << *psd);
   UpdateEnergyReceivedSoFar ();
@@ -175,7 +164,7 @@ SpectrumAnalyzer::AddSignal  (Ptr<const SpectrumValue> psd)
 }
 
 void
-SpectrumAnalyzer::SubtractSignal  (Ptr<const SpectrumValue> psd)
+SpectrumAnalyzer::SubtractSignal (Ptr<const SpectrumValue> psd)
 {
   NS_LOG_FUNCTION (this << *psd);
   UpdateEnergyReceivedSoFar ();
@@ -183,12 +172,13 @@ SpectrumAnalyzer::SubtractSignal  (Ptr<const SpectrumValue> psd)
 }
 
 void
-SpectrumAnalyzer::UpdateEnergyReceivedSoFar  ()
+SpectrumAnalyzer::UpdateEnergyReceivedSoFar ()
 {
   NS_LOG_FUNCTION (this);
   if (m_lastChangeTime < Now ())
     {
-      (*m_energySpectralDensity) += (*m_sumPowerSpectralDensity) * ((Now () - m_lastChangeTime).GetSeconds ());
+      (*m_energySpectralDensity)
+          += (*m_sumPowerSpectralDensity) * ((Now () - m_lastChangeTime).GetSeconds ());
       m_lastChangeTime = Now ();
     }
   else
@@ -203,7 +193,8 @@ SpectrumAnalyzer::GenerateReport ()
   NS_LOG_FUNCTION (this);
 
   UpdateEnergyReceivedSoFar ();
-  Ptr<SpectrumValue> avgPowerSpectralDensity = Create<SpectrumValue> (m_sumPowerSpectralDensity->GetSpectrumModel ());
+  Ptr<SpectrumValue> avgPowerSpectralDensity
+      = Create<SpectrumValue> (m_sumPowerSpectralDensity->GetSpectrumModel ());
   (*avgPowerSpectralDensity) = (*m_energySpectralDensity) / m_resolution.GetSeconds ();
   (*avgPowerSpectralDensity) += m_noisePowerSpectralDensity;
   (*m_energySpectralDensity) = 0;
@@ -219,8 +210,6 @@ SpectrumAnalyzer::GenerateReport ()
     }
 }
 
-
-
 void
 SpectrumAnalyzer::SetRxSpectrumModel (Ptr<SpectrumModel> f)
 {
@@ -231,9 +220,6 @@ SpectrumAnalyzer::SetRxSpectrumModel (Ptr<SpectrumModel> f)
   m_energySpectralDensity = Create<SpectrumValue> (f);
   NS_ASSERT (m_sumPowerSpectralDensity);
 }
-
-
-
 
 void
 SpectrumAnalyzer::Start ()
@@ -246,7 +232,6 @@ SpectrumAnalyzer::Start ()
       Simulator::Schedule (m_resolution, &SpectrumAnalyzer::GenerateReport, this);
     }
 }
-
 
 void
 SpectrumAnalyzer::Stop ()

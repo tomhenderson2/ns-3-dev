@@ -17,9 +17,10 @@
  *
  */
 
-#include "ns3/ptr.h"
-#include "ns3/object.h"
 #include "ns3/command-line.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
+
 #include <iostream>
 
 /**
@@ -44,20 +45,22 @@ public:
   /** Example class method. */
   void Method (void);
 };
+
 PtrExample::PtrExample ()
 {
   std::cout << "PtrExample constructor" << std::endl;
 }
+
 PtrExample::~PtrExample ()
 {
   std::cout << "PtrExample destructor" << std::endl;
 }
+
 void
 PtrExample::Method (void)
 {
   std::cout << "PtrExample method" << std::endl;
 }
-
 
 /**
  *  Example Ptr global variable.
@@ -89,9 +92,8 @@ ClearPtr (void)
   g_ptr = 0;
 }
 
-
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -115,12 +117,11 @@ int main (int argc, char *argv[])
     // Clear the currently-stored object
     ClearPtr ();
     // get the raw pointer and release it.
-    PtrExample *raw = GetPointer (prev);
+    PtrExample* raw = GetPointer (prev);
     prev = 0;
     raw->Method ();
     raw->Unref ();
   }
-
 
   return 0;
 }

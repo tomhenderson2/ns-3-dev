@@ -18,30 +18,28 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/test.h"
-#include "ns3/socket-factory.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/simulator.h"
-#include "ns3/simple-channel.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/simple-net-device-helper.h"
-#include "ns3/socket.h"
 #include "ns3/boolean.h"
-
-#include "ns3/log.h"
-#include "ns3/node.h"
-#include "ns3/inet6-socket-address.h"
-
-#include "ns3/ipv6-l3-protocol.h"
 #include "ns3/icmpv6-l4-protocol.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/ipv6-static-routing.h"
+#include "ns3/inet6-socket-address.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv6-address-helper.h"
+#include "ns3/ipv6-l3-protocol.h"
 #include "ns3/ipv6-routing-helper.h"
+#include "ns3/ipv6-static-routing.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/simple-channel.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
+#include "ns3/test.h"
+#include "ns3/udp-l4-protocol.h"
+#include "ns3/udp-socket-factory.h"
 
-#include <string>
 #include <limits>
+#include <string>
 
 using namespace ns3;
 
@@ -53,7 +51,7 @@ using namespace ns3;
  */
 class Ipv6ForwardingTest : public TestCase
 {
-  Ptr<Packet> m_receivedPacket;   //!< Received packet.
+  Ptr<Packet> m_receivedPacket; //!< Received packet.
 
   /**
    * \brief Send data.
@@ -80,34 +78,41 @@ public:
 };
 
 Ipv6ForwardingTest::Ipv6ForwardingTest ()
-  : TestCase ("IPv6 forwarding")
-{}
+    : TestCase ("IPv6 forwarding")
+{
+}
 
-void Ipv6ForwardingTest::ReceivePkt (Ptr<Socket> socket)
+void
+Ipv6ForwardingTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "Received packet size is not equal to Rx buffer size");
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  NS_TEST_ASSERT_MSG_EQ (availableData,
+                         m_receivedPacket->GetSize (),
+                         "Received packet size is not equal to Rx buffer size");
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
 Ipv6ForwardingTest::DoSendData (Ptr<Socket> socket, std::string to)
 {
   Address realTo = Inet6SocketAddress (Ipv6Address (to.c_str ()), 1234);
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                         123, "100");
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "100");
 }
 
 void
 Ipv6ForwardingTest::SendData (Ptr<Socket> socket, std::string to)
 {
   m_receivedPacket = Create<Packet> ();
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0),
-                                  &Ipv6ForwardingTest::DoSendData, this, socket, to);
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &Ipv6ForwardingTest::DoSendData,
+                                  this,
+                                  socket,
+                                  to);
   Simulator::Run ();
 }
 
@@ -175,13 +180,16 @@ Ipv6ForwardingTest::DoRun (void)
   ipv6->AddAddress (ifIndex, ipv6Addr);
 
   // Setup at least a route from the sender.
-  Ptr<Ipv6StaticRouting> ipv6StaticRouting = Ipv6RoutingHelper::GetRouting <Ipv6StaticRouting> (txNode->GetObject<Ipv6> ()->GetRoutingProtocol ());
+  Ptr<Ipv6StaticRouting> ipv6StaticRouting = Ipv6RoutingHelper::GetRouting<Ipv6StaticRouting> (
+      txNode->GetObject<Ipv6> ()->GetRoutingProtocol ());
   ipv6StaticRouting->SetDefaultRoute (Ipv6Address ("2001:2::1"), ifIndex);
 
   // Create the UDP sockets
   Ptr<SocketFactory> rxSocketFactory = rxNode->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("2001:1::2"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("2001:1::2"), 1234)),
+                         0,
+                         "trivial");
   rxSocket->SetRecvCallback (MakeCallback (&Ipv6ForwardingTest::ReceivePkt, this));
 
   Ptr<SocketFactory> txSocketFactory = txNode->GetObject<UdpSocketFactory> ();
@@ -205,9 +213,7 @@ Ipv6ForwardingTest::DoRun (void)
   m_receivedPacket->RemoveAllByteTags ();
 
   Simulator::Destroy ();
-
 }
-
 
 /**
  * \ingroup internet-test
@@ -218,10 +224,12 @@ Ipv6ForwardingTest::DoRun (void)
 class Ipv6ForwardingTestSuite : public TestSuite
 {
 public:
-  Ipv6ForwardingTestSuite () : TestSuite ("ipv6-forwarding", UNIT)
+  Ipv6ForwardingTestSuite ()
+      : TestSuite ("ipv6-forwarding", UNIT)
   {
     AddTestCase (new Ipv6ForwardingTest, TestCase::QUICK);
   }
 };
 
-static Ipv6ForwardingTestSuite g_ipv6forwardingTestSuite; //!< Static variable for test initialization
+static Ipv6ForwardingTestSuite
+    g_ipv6forwardingTestSuite; //!< Static variable for test initialization

@@ -23,7 +23,8 @@
 
 #include "ns3/wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief The HE Operation Information Element
@@ -96,7 +97,7 @@ public:
   uint8_t GetBssColor (void) const;
 
 private:
-  //HE Operation Parameters fields
+  // HE Operation Parameters fields
   uint8_t m_bssColor;                     //!< BSS color
   uint8_t m_defaultPEDuration;            //!< default PE duration
   uint8_t m_twtRequired;                  //!< TWT required
@@ -107,10 +108,10 @@ private:
   uint8_t m_bssColorDisabled;             //!< BSS color disabled
   uint8_t m_dualBeacon;                   //!< Dual Beacon
 
-  //Basic HE-MCS and NSS Set
+  // Basic HE-MCS and NSS Set
   uint16_t m_basicHeMcsAndNssSet; ///< basic HE MCS NSS set
 
-  //TODO: VHT Operation Information subfields not defined in the standard yet.
+  // TODO: VHT Operation Information subfields not defined in the standard yet.
 
   /// This is used to decide whether this element should be added to the frame or not
   uint8_t m_heSupported;
@@ -124,8 +125,8 @@ private:
  *
  * \returns output stream
  */
-std::ostream &operator << (std::ostream &os, const HeOperation &HeOperation);
+std::ostream& operator<< (std::ostream& os, const HeOperation& HeOperation);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HE_OPERATION_H */

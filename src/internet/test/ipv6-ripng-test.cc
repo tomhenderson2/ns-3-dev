@@ -18,31 +18,29 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/test.h"
-#include "ns3/socket-factory.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/simulator.h"
-#include "ns3/simple-channel.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/socket.h"
 #include "ns3/boolean.h"
 #include "ns3/enum.h"
-
-#include "ns3/log.h"
-#include "ns3/node.h"
+#include "ns3/icmpv6-l4-protocol.h"
 #include "ns3/inet6-socket-address.h"
-
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv6-address-helper.h"
 #include "ns3/ipv6-l3-protocol.h"
-#include "ns3/icmpv6-l4-protocol.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/ripng.h"
-#include "ns3/ripng-helper.h"
+#include "ns3/log.h"
 #include "ns3/node-container.h"
+#include "ns3/node.h"
+#include "ns3/ripng-helper.h"
+#include "ns3/ripng.h"
+#include "ns3/simple-channel.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
+#include "ns3/test.h"
+#include "ns3/udp-l4-protocol.h"
+#include "ns3/udp-socket-factory.h"
 
-#include <string>
 #include <limits>
+#include <string>
 
 using namespace ns3;
 
@@ -81,34 +79,41 @@ public:
 };
 
 Ipv6RipngTest::Ipv6RipngTest ()
-  : TestCase ("RIPng")
-{}
+    : TestCase ("RIPng")
+{
+}
 
-void Ipv6RipngTest::ReceivePkt (Ptr<Socket> socket)
+void
+Ipv6RipngTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "Received packet size is not equal to Rx buffer size");
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  NS_TEST_ASSERT_MSG_EQ (availableData,
+                         m_receivedPacket->GetSize (),
+                         "Received packet size is not equal to Rx buffer size");
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
 Ipv6RipngTest::DoSendData (Ptr<Socket> socket, std::string to)
 {
   Address realTo = Inet6SocketAddress (Ipv6Address (to.c_str ()), 1234);
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                         123, "100");
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "100");
 }
 
 void
 Ipv6RipngTest::SendData (Ptr<Socket> socket, std::string to)
 {
   m_receivedPacket = Create<Packet> ();
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (60),
-                                  &Ipv6RipngTest::DoSendData, this, socket, to);
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (60),
+                                  &Ipv6RipngTest::DoSendData,
+                                  this,
+                                  socket,
+                                  to);
   Simulator::Stop (Seconds (66));
   Simulator::Run ();
 }
@@ -248,7 +253,10 @@ Ipv6RipngTest::DoRun (void)
   // Create the UDP sockets
   Ptr<SocketFactory> rxSocketFactory = rxNode->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("2001:2::200:ff:fe00:8"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (
+      rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("2001:2::200:ff:fe00:8"), 1234)),
+      0,
+      "trivial");
   rxSocket->SetRecvCallback (MakeCallback (&Ipv6RipngTest::ReceivePkt, this));
 
   Ptr<SocketFactory> txSocketFactory = txNode->GetObject<UdpSocketFactory> ();
@@ -303,34 +311,41 @@ public:
 };
 
 Ipv6RipngCountToInfinityTest::Ipv6RipngCountToInfinityTest ()
-  : TestCase ("RIPng counting to infinity")
-{}
+    : TestCase ("RIPng counting to infinity")
+{
+}
 
-void Ipv6RipngCountToInfinityTest::ReceivePkt (Ptr<Socket> socket)
+void
+Ipv6RipngCountToInfinityTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "Received packet size is not equal to Rx buffer size");
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  NS_TEST_ASSERT_MSG_EQ (availableData,
+                         m_receivedPacket->GetSize (),
+                         "Received packet size is not equal to Rx buffer size");
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
 Ipv6RipngCountToInfinityTest::DoSendData (Ptr<Socket> socket, std::string to)
 {
   Address realTo = Inet6SocketAddress (Ipv6Address (to.c_str ()), 1234);
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                         123, "100");
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, "100");
 }
 
 void
 Ipv6RipngCountToInfinityTest::SendData (Ptr<Socket> socket, std::string to)
 {
   m_receivedPacket = Create<Packet> ();
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (60),
-                                  &Ipv6RipngCountToInfinityTest::DoSendData, this, socket, to);
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (60),
+                                  &Ipv6RipngCountToInfinityTest::DoSendData,
+                                  this,
+                                  socket,
+                                  to);
   Simulator::Stop (Seconds (66));
   Simulator::Run ();
 }
@@ -477,7 +492,10 @@ Ipv6RipngCountToInfinityTest::DoRun (void)
   // Create the UDP sockets
   Ptr<SocketFactory> rxSocketFactory = rxNode->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("2001:2::200:ff:fe00:8"), 1234)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (
+      rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("2001:2::200:ff:fe00:8"), 1234)),
+      0,
+      "trivial");
   rxSocket->SetRecvCallback (MakeCallback (&Ipv6RipngCountToInfinityTest::ReceivePkt, this));
 
   Ptr<SocketFactory> txSocketFactory = txNode->GetObject<UdpSocketFactory> ();
@@ -518,19 +536,24 @@ public:
   void ReceivePktProbe (Ptr<Socket> socket);
 };
 
-Ipv6RipngSplitHorizonStrategyTest::Ipv6RipngSplitHorizonStrategyTest (RipNg::SplitHorizonType_e strategy)
-  : TestCase ("RIPng Split Horizon strategy")
+Ipv6RipngSplitHorizonStrategyTest::Ipv6RipngSplitHorizonStrategyTest (
+    RipNg::SplitHorizonType_e strategy)
+    : TestCase ("RIPng Split Horizon strategy")
 {
   m_setStrategy = strategy;
 }
 
-void Ipv6RipngSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
+void
+Ipv6RipngSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   Address srcAddr;
-  Ptr<Packet> receivedPacketProbe = socket->RecvFrom (std::numeric_limits<uint32_t>::max (), 0, srcAddr);
-  NS_TEST_ASSERT_MSG_EQ (availableData, receivedPacketProbe->GetSize (), "ReceivedPacketProbe size is not equal to the Rx buffer size");
+  Ptr<Packet> receivedPacketProbe
+      = socket->RecvFrom (std::numeric_limits<uint32_t>::max (), 0, srcAddr);
+  NS_TEST_ASSERT_MSG_EQ (availableData,
+                         receivedPacketProbe->GetSize (),
+                         "ReceivedPacketProbe size is not equal to the Rx buffer size");
   Ipv6Address senderAddress = Inet6SocketAddress::ConvertFrom (srcAddr).GetIpv6 ();
 
   if (senderAddress == "fe80::200:ff:fe00:4")
@@ -540,8 +563,7 @@ void Ipv6RipngSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
       std::list<RipNgRte> rtes = hdr.GetRteList ();
 
       // validate the RTEs before processing
-      for (std::list<RipNgRte>::iterator iter = rtes.begin ();
-           iter != rtes.end (); iter++)
+      for (std::list<RipNgRte>::iterator iter = rtes.begin (); iter != rtes.end (); iter++)
         {
           if (iter->GetPrefix () == "2001:1::")
             {
@@ -556,14 +578,16 @@ void Ipv6RipngSplitHorizonStrategyTest::ReceivePktProbe (Ptr<Socket> socket)
                   correct = true;
                   m_detectedStrategy = RipNg::NO_SPLIT_HORIZON;
                 }
-              NS_TEST_EXPECT_MSG_EQ (correct, true, "RIPng: unexpected metric value: " << iter->GetRouteMetric ());
+              NS_TEST_EXPECT_MSG_EQ (correct,
+                                     true,
+                                     "RIPng: unexpected metric value: " << iter->GetRouteMetric ());
             }
         }
     }
 
-  //cast availableData to void, to suppress 'availableData' set but not used
-  //compiler warning
-  (void) availableData;
+  // cast availableData to void, to suppress 'availableData' set but not used
+  // compiler warning
+  (void)availableData;
 }
 
 void
@@ -661,8 +685,11 @@ Ipv6RipngSplitHorizonStrategyTest::DoRun (void)
   Ptr<SocketFactory> rxSocketFactory = listener->GetObject<UdpSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
   rxSocket->BindToNetDevice (listenerDev);
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("ff02::9"), 521)), 0, "trivial");
-  rxSocket->SetRecvCallback (MakeCallback (&Ipv6RipngSplitHorizonStrategyTest::ReceivePktProbe, this));
+  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (Inet6SocketAddress (Ipv6Address ("ff02::9"), 521)),
+                         0,
+                         "trivial");
+  rxSocket->SetRecvCallback (
+      MakeCallback (&Ipv6RipngSplitHorizonStrategyTest::ReceivePktProbe, this));
 
   // ------ Now the tests ------------
 
@@ -685,7 +712,8 @@ Ipv6RipngSplitHorizonStrategyTest::DoRun (void)
 class Ipv6RipngTestSuite : public TestSuite
 {
 public:
-  Ipv6RipngTestSuite () : TestSuite ("ipv6-ripng", UNIT)
+  Ipv6RipngTestSuite ()
+      : TestSuite ("ipv6-ripng", UNIT)
   {
     AddTestCase (new Ipv6RipngTest, TestCase::QUICK);
     AddTestCase (new Ipv6RipngCountToInfinityTest, TestCase::QUICK);

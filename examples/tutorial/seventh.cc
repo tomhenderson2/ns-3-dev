@@ -14,14 +14,16 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <fstream>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
+#include "tutorial-app.h"
+
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-module.h"
 #include "ns3/stats-module.h"
-#include "tutorial-app.h"
+
+#include <fstream>
 
 using namespace ns3;
 
@@ -65,12 +67,12 @@ NS_LOG_COMPONENT_DEFINE ("SeventhScriptExample");
 // ===========================================================================
 //
 
-
 static void
 CwndChange (Ptr<OutputStreamWrapper> stream, uint32_t oldCwnd, uint32_t newCwnd)
 {
   NS_LOG_UNCOND (Simulator::Now ().GetSeconds () << "\t" << newCwnd);
-  *stream->GetStream () << Simulator::Now ().GetSeconds () << "\t" << oldCwnd << "\t" << newCwnd << std::endl;
+  *stream->GetStream () << Simulator::Now ().GetSeconds () << "\t" << oldCwnd << "\t" << newCwnd
+                        << std::endl;
 }
 
 static void
@@ -81,7 +83,7 @@ RxDrop (Ptr<PcapFileWrapper> file, Ptr<const Packet> p)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   bool useV6 = false;
 
@@ -126,7 +128,7 @@ main (int argc, char *argv[])
       Ipv6AddressHelper address;
       address.SetBase ("2001:0000:f00d:cafe::", Ipv6Prefix (64));
       Ipv6InterfaceContainer interfaces = address.Assign (devices);
-      sinkAddress = Inet6SocketAddress (interfaces.GetAddress (1,1), sinkPort);
+      sinkAddress = Inet6SocketAddress (interfaces.GetAddress (1, 1), sinkPort);
       anyAddress = Inet6SocketAddress (Ipv6Address::GetAny (), sinkPort);
       probeType = "ns3::Ipv6PacketProbe";
       tracePath = "/NodeList/*/$ns3::Ipv6L3Protocol/Tx";
@@ -147,10 +149,12 @@ main (int argc, char *argv[])
 
   AsciiTraceHelper asciiTraceHelper;
   Ptr<OutputStreamWrapper> stream = asciiTraceHelper.CreateFileStream ("seventh.cwnd");
-  ns3TcpSocket->TraceConnectWithoutContext ("CongestionWindow", MakeBoundCallback (&CwndChange, stream));
+  ns3TcpSocket->TraceConnectWithoutContext ("CongestionWindow",
+                                            MakeBoundCallback (&CwndChange, stream));
 
   PcapHelper pcapHelper;
-  Ptr<PcapFileWrapper> file = pcapHelper.CreateFile ("seventh.pcap", std::ios::out, PcapHelper::DLT_PPP);
+  Ptr<PcapFileWrapper> file
+      = pcapHelper.CreateFile ("seventh.pcap", std::ios::out, PcapHelper::DLT_PPP);
   devices.Get (1)->TraceConnectWithoutContext ("PhyRxDrop", MakeBoundCallback (&RxDrop, file));
 
   // Use GnuplotHelper to plot the packet byte count over time
@@ -178,17 +182,14 @@ main (int argc, char *argv[])
   FileHelper fileHelper;
 
   // Configure the file to be written, and the formatting of output data.
-  fileHelper.ConfigureFile ("seventh-packet-byte-count",
-                            FileAggregator::FORMATTED);
+  fileHelper.ConfigureFile ("seventh-packet-byte-count", FileAggregator::FORMATTED);
 
   // Set the labels for this formatted output file.
   fileHelper.Set2dFormat ("Time (Seconds) = %.3e\tPacket Byte Count = %.0f");
 
   // Specify the probe type, trace source path (in configuration namespace), and
   // probe output trace source ("OutputBytes") to write.
-  fileHelper.WriteProbe (probeType,
-                         tracePath,
-                         "OutputBytes");
+  fileHelper.WriteProbe (probeType, tracePath, "OutputBytes");
 
   Simulator::Stop (Seconds (20));
   Simulator::Run ();
@@ -196,4 +197,3 @@ main (int argc, char *argv[])
 
   return 0;
 }
-

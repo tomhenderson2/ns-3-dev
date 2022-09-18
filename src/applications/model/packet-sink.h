@@ -21,17 +21,19 @@
 #ifndef PACKET_SINK_H
 #define PACKET_SINK_H
 
+#include "ns3/address.h"
 #include "ns3/application.h"
 #include "ns3/event-id.h"
-#include "ns3/ptr.h"
-#include "ns3/traced-callback.h"
-#include "ns3/address.h"
 #include "ns3/inet-socket-address.h"
 #include "ns3/inet6-socket-address.h"
+#include "ns3/ptr.h"
 #include "ns3/seq-ts-size-header.h"
+#include "ns3/traced-callback.h"
+
 #include <unordered_map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Address;
 class Socket;
@@ -94,7 +96,7 @@ public:
   /**
    * \return list of pointers to accepted sockets
    */
-  std::list<Ptr<Socket> > GetAcceptedSockets (void) const;
+  std::list<Ptr<Socket>> GetAcceptedSockets (void) const;
 
   /**
    * TracedCallback signature for a reception with addresses and SeqTsSizeHeader
@@ -104,16 +106,18 @@ public:
    * \param to Local address
    * \param header The SeqTsSize header
    */
-  typedef void (* SeqTsSizeCallback)(Ptr<const Packet> p, const Address &from, const Address & to,
-                                     const SeqTsSizeHeader &header);
+  typedef void (*SeqTsSizeCallback) (Ptr<const Packet> p,
+                                     const Address& from,
+                                     const Address& to,
+                                     const SeqTsSizeHeader& header);
 
 protected:
   virtual void DoDispose (void);
 
 private:
   // inherited from Application base class.
-  virtual void StartApplication (void);    // Called at time specified by Start
-  virtual void StopApplication (void);     // Called at time specified by Stop
+  virtual void StartApplication (void); // Called at time specified by Start
+  virtual void StopApplication (void);  // Called at time specified by Stop
 
   /**
    * \brief Handle a packet received by the application
@@ -146,7 +150,7 @@ private:
    * The method assembles a received byte stream and extracts SeqTsSizeHeader
    * instances from the stream to export in a trace source.
    */
-  void PacketReceived (const Ptr<Packet> &p, const Address &from, const Address &localAddress);
+  void PacketReceived (const Ptr<Packet>& p, const Address& from, const Address& localAddress);
 
   /**
    * \brief Hashing for the Address class
@@ -163,21 +167,22 @@ private:
      * It calculates the hash taking the uint32_t hash value of the IPv4 or IPv6 address.
      * It works only for InetSocketAddresses (IPv4 version) or Inet6SocketAddresses (IPv6 version)
      */
-    size_t operator() (const Address &x) const
+    size_t
+    operator() (const Address& x) const
     {
       if (InetSocketAddress::IsMatchingType (x))
         {
           InetSocketAddress a = InetSocketAddress::ConvertFrom (x);
-          return Ipv4AddressHash ()(a.GetIpv4 ());
+          return Ipv4AddressHash () (a.GetIpv4 ());
         }
       else if (Inet6SocketAddress::IsMatchingType (x))
         {
           Inet6SocketAddress a = Inet6SocketAddress::ConvertFrom (x);
-          return Ipv6AddressHash ()(a.GetIpv6 ());
+          return Ipv6AddressHash () (a.GetIpv6 ());
         }
 
       NS_ABORT_MSG ("PacketSink: unexpected address type, neither IPv4 nor IPv6");
-      return 0; //silence the warnings.
+      return 0; // silence the warnings.
     }
   };
 
@@ -185,25 +190,26 @@ private:
 
   // In the case of TCP, each socket accept returns a new socket, so the
   // listening socket is stored separately from the accepted sockets
-  Ptr<Socket>     m_socket;       //!< Listening socket
-  std::list<Ptr<Socket> > m_socketList; //!< the accepted sockets
+  Ptr<Socket> m_socket;                //!< Listening socket
+  std::list<Ptr<Socket>> m_socketList; //!< the accepted sockets
 
-  Address         m_local;        //!< Local address to bind to (address and port)
-  uint16_t        m_localPort;    //!< Local port to bind to
-  uint64_t        m_totalRx;      //!< Total bytes received
-  TypeId          m_tid;          //!< Protocol TypeId
+  Address m_local;      //!< Local address to bind to (address and port)
+  uint16_t m_localPort; //!< Local port to bind to
+  uint64_t m_totalRx;   //!< Total bytes received
+  TypeId m_tid;         //!< Protocol TypeId
 
-  bool            m_enableSeqTsSizeHeader {false}; //!< Enable or disable the export of SeqTsSize header
+  bool m_enableSeqTsSizeHeader{ false }; //!< Enable or disable the export of SeqTsSize header
 
   /// Traced Callback: received packets, source address.
-  TracedCallback<Ptr<const Packet>, const Address &> m_rxTrace;
+  TracedCallback<Ptr<const Packet>, const Address&> m_rxTrace;
   /// Callback for tracing the packet Rx events, includes source and destination addresses
-  TracedCallback<Ptr<const Packet>, const Address &, const Address &> m_rxTraceWithAddresses;
-  /// Callbacks for tracing the packet Rx events, includes source, destination addresses, and headers
-  TracedCallback<Ptr<const Packet>, const Address &, const Address &, const SeqTsSizeHeader&> m_rxTraceWithSeqTsSize;
+  TracedCallback<Ptr<const Packet>, const Address&, const Address&> m_rxTraceWithAddresses;
+  /// Callbacks for tracing the packet Rx events, includes source, destination addresses, and
+  /// headers
+  TracedCallback<Ptr<const Packet>, const Address&, const Address&, const SeqTsSizeHeader&>
+      m_rxTraceWithSeqTsSize;
 };
 
 } // namespace ns3
 
 #endif /* PACKET_SINK_H */
-

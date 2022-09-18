@@ -21,12 +21,14 @@
 #ifndef XML_CONFIG_STORE_H
 #define XML_CONFIG_STORE_H
 
-#include <string>
-#include <libxml/xmlwriter.h>
-#include <libxml/xmlreader.h>
 #include "file-config.h"
 
-namespace ns3 {
+#include <libxml/xmlreader.h>
+#include <libxml/xmlwriter.h>
+#include <string>
+
+namespace ns3
+{
 
 /**
  * \ingroup configstore

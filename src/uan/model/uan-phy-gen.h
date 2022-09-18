@@ -22,16 +22,18 @@
 #ifndef UAN_PHY_GEN_H
 #define UAN_PHY_GEN_H
 
-
 #include "uan-phy.h"
-#include "ns3/traced-callback.h"
-#include "ns3/nstime.h"
+
 #include "ns3/device-energy-model.h"
-#include "ns3/random-variable-stream.h"
 #include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/traced-callback.h"
+
 #include <list>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup uan
@@ -58,10 +60,9 @@ public:
   virtual double CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
 
 private:
-  double m_thresh;  //!< SINR threshold.
+  double m_thresh; //!< SINR threshold.
 
-};  // class UanPhyPerGenDefault
-
+}; // class UanPhyPerGenDefault
 
 /**
  * \ingroup uan
@@ -113,8 +114,7 @@ private:
    */
   double NChooseK (uint32_t n, uint32_t k);
 
-};  // class UanPhyPerUmodem
-
+}; // class UanPhyPerUmodem
 
 /**
  * \ingroup uan
@@ -152,8 +152,7 @@ public:
    */
   virtual double CalcPer (Ptr<Packet> pkt, double sinrDb, UanTxMode mode);
 
-};  // class UanPhyPerCommonModes
-
+}; // class UanPhyPerCommonModes
 
 /**
  * \ingroup uan
@@ -166,7 +165,6 @@ public:
  */
 class UanPhyCalcSinrDefault : public UanPhyCalcSinr
 {
-
 public:
   /** Constructor */
   UanPhyCalcSinrDefault ();
@@ -200,11 +198,9 @@ public:
                              double ambNoiseDb,
                              UanTxMode mode,
                              UanPdp pdp,
-                             const UanTransducer::ArrivalList &arrivalList
-                             ) const;
+                             const UanTransducer::ArrivalList& arrivalList) const;
 
-};  // class UanPhyCalcSinrDefault
-
+}; // class UanPhyCalcSinrDefault
 
 /**
  * \ingroup uan
@@ -220,14 +216,13 @@ public:
  * Thanks to Randall Plate for the latest model revision based on the following
  * papers:
  * <ul>
- * <li>Parrish, "System Design Considerations for Undersea Networks: Link and Multiple Access Protocols"
- * <li>Siderius, "Effects of Ocean Thermocline Variability on Noncoherent Underwater Acoustic Communications"
- * <li>Rao, "Channel Coding Techniques for Wireless Communications", ch 2
+ * <li>Parrish, "System Design Considerations for Undersea Networks: Link and Multiple Access
+ * Protocols" <li>Siderius, "Effects of Ocean Thermocline Variability on Noncoherent Underwater
+ * Acoustic Communications" <li>Rao, "Channel Coding Techniques for Wireless Communications", ch 2
  * </ul>
  */
 class UanPhyCalcSinrFhFsk : public UanPhyCalcSinr
 {
-
 public:
   /** Constructor */
   UanPhyCalcSinrFhFsk ();
@@ -246,14 +241,12 @@ public:
                              double ambNoiseDb,
                              UanTxMode mode,
                              UanPdp pdp,
-                             const UanTransducer::ArrivalList &arrivalList
-                             ) const;
+                             const UanTransducer::ArrivalList& arrivalList) const;
 
 private:
-  uint32_t m_hops;  //!< Number of hops.
+  uint32_t m_hops; //!< Number of hops.
 
-};  // class UanPhyCalcSinrFhFsk
-
+}; // class UanPhyCalcSinrFhFsk
 
 /**
  * \ingroup uan
@@ -290,7 +283,7 @@ public:
   virtual void EnergyDepletionHandler (void);
   virtual void EnergyRechargeHandler (void);
   virtual void SendPacket (Ptr<Packet> pkt, uint32_t modeNum);
-  virtual void RegisterListener (UanPhyListener *listener);
+  virtual void RegisterListener (UanPhyListener* listener);
   virtual void StartRxPacket (Ptr<Packet> pkt, double rxPowerDb, UanTxMode txMode, UanPdp pdp);
   virtual void SetReceiveOkCallback (RxOkCallback cb);
   virtual void SetReceiveErrorCallback (RxErrCallback cb);
@@ -324,37 +317,37 @@ public:
 
 private:
   /** List of Phy Listeners. */
-  typedef std::list<UanPhyListener *> ListenerList;
+  typedef std::list<UanPhyListener*> ListenerList;
 
-  UanModesList m_modes;             //!< List of modes supported by this PHY.
+  UanModesList m_modes; //!< List of modes supported by this PHY.
 
-  State m_state;                    //!< Phy state.
-  ListenerList m_listeners;         //!< List of listeners.
-  RxOkCallback m_recOkCb;           //!< Callback for packets received without error.
-  RxErrCallback m_recErrCb;         //!< Callback for packets received with errors.
-  Ptr<UanChannel> m_channel;        //!< Attached channel.
-  Ptr<UanTransducer> m_transducer;  //!< Associated transducer.
-  Ptr<UanNetDevice> m_device;       //!< Device hosting this Phy.
-  Ptr<UanMac> m_mac;                //!< MAC layer.
-  Ptr<UanPhyPer> m_per;             //!< Error model.
-  Ptr<UanPhyCalcSinr> m_sinr;       //!< SINR calculator.
+  State m_state;                   //!< Phy state.
+  ListenerList m_listeners;        //!< List of listeners.
+  RxOkCallback m_recOkCb;          //!< Callback for packets received without error.
+  RxErrCallback m_recErrCb;        //!< Callback for packets received with errors.
+  Ptr<UanChannel> m_channel;       //!< Attached channel.
+  Ptr<UanTransducer> m_transducer; //!< Associated transducer.
+  Ptr<UanNetDevice> m_device;      //!< Device hosting this Phy.
+  Ptr<UanMac> m_mac;               //!< MAC layer.
+  Ptr<UanPhyPer> m_per;            //!< Error model.
+  Ptr<UanPhyCalcSinr> m_sinr;      //!< SINR calculator.
 
-  double m_txPwrDb;                 //!< Transmit power.
-  double m_rxThreshDb;              //!< Receive SINR threshold.
-  double m_ccaThreshDb;             //!< CCA busy threshold.
+  double m_txPwrDb;     //!< Transmit power.
+  double m_rxThreshDb;  //!< Receive SINR threshold.
+  double m_ccaThreshDb; //!< CCA busy threshold.
 
-  Ptr<Packet> m_pktRx;              //!< Received packet.
-  Ptr<Packet> m_pktTx;              //!< Sent packet.
-  double m_minRxSinrDb;             //!< Minimum receive SINR during packet reception.
-  double m_rxRecvPwrDb;             //!< Receiver power.
-  Time m_pktRxArrTime;              //!< Packet arrival time.
-  UanPdp m_pktRxPdp;                //!< Power delay profile of packet.
-  UanTxMode m_pktRxMode;            //!< Packet transmission mode at receiver.
+  Ptr<Packet> m_pktRx;   //!< Received packet.
+  Ptr<Packet> m_pktTx;   //!< Sent packet.
+  double m_minRxSinrDb;  //!< Minimum receive SINR during packet reception.
+  double m_rxRecvPwrDb;  //!< Receiver power.
+  Time m_pktRxArrTime;   //!< Packet arrival time.
+  UanPdp m_pktRxPdp;     //!< Power delay profile of packet.
+  UanTxMode m_pktRxMode; //!< Packet transmission mode at receiver.
 
-  bool m_cleared;                   //!< Flag when we've been cleared.
+  bool m_cleared; //!< Flag when we've been cleared.
 
-  EventId m_txEndEvent;             //!< Tx event
-  EventId m_rxEndEvent;             //!< Rx event
+  EventId m_txEndEvent; //!< Tx event
+  EventId m_rxEndEvent; //!< Rx event
 
   /** Provides uniform random variables. */
   Ptr<UniformRandomVariable> m_pg;
@@ -362,11 +355,11 @@ private:
   /** Energy model callback. */
   DeviceEnergyModel::ChangeStateCallback m_energyCallback;
   /** A packet destined for this Phy was received without error. */
-  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode > m_rxOkLogger;
+  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode> m_rxOkLogger;
   /** A packet destined for this Phy was received with error. */
-  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode > m_rxErrLogger;
+  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode> m_rxErrLogger;
   /** A packet was sent from this Phy. */
-  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode > m_txLogger;
+  ns3::TracedCallback<Ptr<const Packet>, double, UanTxMode> m_txLogger;
 
   /**
    * Calculate the SINR value for a packet.
@@ -378,8 +371,8 @@ private:
    * \param pdp  Power delay profile of pkt.
    * \return The SINR in dB re 1 uPa.
    */
-  double CalculateSinrDb (Ptr<Packet> pkt, Time arrTime, double rxPowerDb,
-                          UanTxMode mode, UanPdp pdp);
+  double
+  CalculateSinrDb (Ptr<Packet> pkt, Time arrTime, double rxPowerDb, UanTxMode mode, UanPdp pdp);
 
   /**
    * Calculate interference power from overlapping packet arrivals, in dB.
@@ -427,7 +420,6 @@ private:
    */
   void UpdatePowerConsumption (const State state);
 
-
   /** Call UanListener::NotifyRxStart on all listeners. */
   void NotifyListenersRxStart (void);
   /** Call UanListener::NotifyRxEndOk on all listeners. */
@@ -452,7 +444,7 @@ private:
 protected:
   virtual void DoDispose ();
 
-};  // class UanPhyGen
+}; // class UanPhyGen
 
 } // namespace ns3
 

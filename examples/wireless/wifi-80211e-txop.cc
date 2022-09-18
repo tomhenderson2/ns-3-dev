@@ -19,20 +19,20 @@
  */
 
 #include "ns3/command-line.h"
-#include "ns3/string.h"
-#include "ns3/pointer.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/udp-client-server-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/on-off-helper.h"
-#include "ns3/yans-wifi-channel.h"
-#include "ns3/wifi-net-device.h"
+#include "ns3/pointer.h"
 #include "ns3/qos-txop.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/udp-client-server-helper.h"
 #include "ns3/wifi-mac.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 // This is an example that illustrates 802.11 QoS for different Access Categories.
 // It defines 4 independent Wi-Fi networks (working on different logical channels
@@ -53,13 +53,14 @@
 // - STA C sends AC_VI traffic to AP C with default AC_VI TXOP of 4096 us;
 // - STA D sends AC_VI traffic to AP D with non-default AC_VI TXOP value of 0 (1 MSDU);
 //
-// The user can select the distance between the stations and the APs, can enable/disable the RTS/CTS mechanism
-// and can choose the payload size and the simulation duration.
-// Example: ./ns3 run "wifi-80211e-txop --distance=10 --simulationTime=20 --payloadSize=1000"
+// The user can select the distance between the stations and the APs, can enable/disable the RTS/CTS
+// mechanism and can choose the payload size and the simulation duration. Example: ./ns3 run
+// "wifi-80211e-txop --distance=10 --simulationTime=20 --payloadSize=1000"
 //
-// The output prints the throughput measured for the 4 cases/networks described above. When TXOP is enabled, results show
-// increased throughput since the channel is granted for a longer duration. TXOP is enabled by default for AC_VI and AC_VO,
-// so that they can use the channel for a longer duration than AC_BE and AC_BK.
+// The output prints the throughput measured for the 4 cases/networks described above. When TXOP is
+// enabled, results show increased throughput since the channel is granted for a longer duration.
+// TXOP is enabled by default for AC_VI and AC_VO, so that they can use the channel for a longer
+// duration than AC_BE and AC_BK.
 
 using namespace ns3;
 
@@ -78,7 +79,7 @@ struct TxopDurationTracer
    * \param linkId the ID of the link
    */
   void Trace (Time startTime, Time duration, uint8_t linkId);
-  Time m_max {Seconds (0)};     //!< maximum TXOP duration
+  Time m_max{ Seconds (0) }; //!< maximum TXOP duration
 };
 
 void
@@ -90,21 +91,26 @@ TxopDurationTracer::Trace (Time startTime, Time duration, uint8_t linkId)
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-  uint32_t payloadSize = 1472; //bytes
-  double simulationTime = 10; //seconds
-  double distance = 5; //meters
+  uint32_t payloadSize = 1472; // bytes
+  double simulationTime = 10;  // seconds
+  double distance = 5;         // meters
   bool enablePcap = 0;
-  bool verifyResults = 0; //used for regression
+  bool verifyResults = 0; // used for regression
   Time txopLimit = MicroSeconds (4096);
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("payloadSize", "Payload size in bytes", payloadSize);
   cmd.AddValue ("simulationTime", "Simulation time in seconds", simulationTime);
-  cmd.AddValue ("distance", "Distance in meters between the station and the access point", distance);
+  cmd.AddValue ("distance",
+                "Distance in meters between the station and the access point",
+                distance);
   cmd.AddValue ("enablePcap", "Enable/disable pcap file generation", enablePcap);
-  cmd.AddValue ("verifyResults", "Enable/disable results verification at the end of the simulation", verifyResults);
+  cmd.AddValue ("verifyResults",
+                "Enable/disable results verification at the end of the simulation",
+                verifyResults);
   cmd.Parse (argc, argv);
 
   NodeContainer wifiStaNodes;
@@ -122,39 +128,42 @@ int main (int argc, char *argv[])
   wifi.SetRemoteStationManager ("ns3::IdealWifiManager");
   WifiMacHelper mac;
 
-  NetDeviceContainer staDeviceA, staDeviceB, staDeviceC, staDeviceD, apDeviceA, apDeviceB, apDeviceC, apDeviceD;
+  NetDeviceContainer staDeviceA, staDeviceB, staDeviceC, staDeviceD, apDeviceA, apDeviceB,
+      apDeviceC, apDeviceD;
   Ssid ssid;
 
-  //Network A
+  // Network A
   ssid = Ssid ("network-A");
   phy.Set ("ChannelSettings", StringValue ("{36, 20, BAND_5GHZ, 0}"));
-  mac.SetType ("ns3::StaWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid));
+  mac.SetType ("ns3::StaWifiMac", "QosSupported", BooleanValue (true), "Ssid", SsidValue (ssid));
   staDeviceA = wifi.Install (phy, mac, wifiStaNodes.Get (0));
 
   mac.SetType ("ns3::ApWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid),
-               "EnableBeaconJitter", BooleanValue (false));
+               "QosSupported",
+               BooleanValue (true),
+               "Ssid",
+               SsidValue (ssid),
+               "EnableBeaconJitter",
+               BooleanValue (false));
   apDeviceA = wifi.Install (phy, mac, wifiApNodes.Get (0));
 
-  //Network B
+  // Network B
   ssid = Ssid ("network-B");
   phy.Set ("ChannelSettings", StringValue ("{40, 20, BAND_5GHZ, 0}"));
-  mac.SetType ("ns3::StaWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid));
+  mac.SetType ("ns3::StaWifiMac", "QosSupported", BooleanValue (true), "Ssid", SsidValue (ssid));
 
   staDeviceB = wifi.Install (phy, mac, wifiStaNodes.Get (1));
 
   mac.SetType ("ns3::ApWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid),
-               "EnableBeaconJitter", BooleanValue (false));
+               "QosSupported",
+               BooleanValue (true),
+               "Ssid",
+               SsidValue (ssid),
+               "EnableBeaconJitter",
+               BooleanValue (false));
   apDeviceB = wifi.Install (phy, mac, wifiApNodes.Get (1));
 
-  //Modify EDCA configuration (TXOP limit) for AC_BE
+  // Modify EDCA configuration (TXOP limit) for AC_BE
   Ptr<NetDevice> dev = wifiApNodes.Get (1)->GetDevice (0);
   Ptr<WifiNetDevice> wifi_dev = DynamicCast<WifiNetDevice> (dev);
   Ptr<WifiMac> wifi_mac = wifi_dev->GetMac ();
@@ -171,21 +180,23 @@ int main (int argc, char *argv[])
   wifi_mac->GetAttribute ("BE_Txop", ptr);
   edca = ptr.Get<QosTxop> ();
   TxopDurationTracer beTxopTracer;
-  edca->TraceConnectWithoutContext ("TxopTrace", MakeCallback (&TxopDurationTracer::Trace, &beTxopTracer));
+  edca->TraceConnectWithoutContext ("TxopTrace",
+                                    MakeCallback (&TxopDurationTracer::Trace, &beTxopTracer));
 
-  //Network C
+  // Network C
   ssid = Ssid ("network-C");
   phy.Set ("ChannelSettings", StringValue ("{44, 20, BAND_5GHZ, 0}"));
-  mac.SetType ("ns3::StaWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid));
+  mac.SetType ("ns3::StaWifiMac", "QosSupported", BooleanValue (true), "Ssid", SsidValue (ssid));
 
   staDeviceC = wifi.Install (phy, mac, wifiStaNodes.Get (2));
 
   mac.SetType ("ns3::ApWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid),
-               "EnableBeaconJitter", BooleanValue (false));
+               "QosSupported",
+               BooleanValue (true),
+               "Ssid",
+               SsidValue (ssid),
+               "EnableBeaconJitter",
+               BooleanValue (false));
   apDeviceC = wifi.Install (phy, mac, wifiApNodes.Get (2));
 
   // Trace TXOP duration for VI on STA2
@@ -195,24 +206,26 @@ int main (int argc, char *argv[])
   wifi_mac->GetAttribute ("VI_Txop", ptr);
   edca = ptr.Get<QosTxop> ();
   TxopDurationTracer viTxopTracer;
-  edca->TraceConnectWithoutContext ("TxopTrace", MakeCallback (&TxopDurationTracer::Trace, &viTxopTracer));
+  edca->TraceConnectWithoutContext ("TxopTrace",
+                                    MakeCallback (&TxopDurationTracer::Trace, &viTxopTracer));
 
-  //Network D
+  // Network D
   ssid = Ssid ("network-D");
   phy.Set ("ChannelSettings", StringValue ("{48, 20, BAND_5GHZ, 0}"));
-  mac.SetType ("ns3::StaWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid));
+  mac.SetType ("ns3::StaWifiMac", "QosSupported", BooleanValue (true), "Ssid", SsidValue (ssid));
 
   staDeviceD = wifi.Install (phy, mac, wifiStaNodes.Get (3));
 
   mac.SetType ("ns3::ApWifiMac",
-               "QosSupported", BooleanValue (true),
-               "Ssid", SsidValue (ssid),
-               "EnableBeaconJitter", BooleanValue (false));
+               "QosSupported",
+               BooleanValue (true),
+               "Ssid",
+               SsidValue (ssid),
+               "EnableBeaconJitter",
+               BooleanValue (false));
   apDeviceD = wifi.Install (phy, mac, wifiApNodes.Get (3));
 
-  //Modify EDCA configuration (TXOP limit) for AC_VO
+  // Modify EDCA configuration (TXOP limit) for AC_VO
   dev = wifiApNodes.Get (3)->GetDevice (0);
   wifi_dev = DynamicCast<WifiNetDevice> (dev);
   wifi_mac = wifi_dev->GetMac ();
@@ -225,18 +238,18 @@ int main (int argc, char *argv[])
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
 
-  //Set position for APs
+  // Set position for APs
   positionAlloc->Add (Vector (0.0, 0.0, 0.0));
   positionAlloc->Add (Vector (10.0, 0.0, 0.0));
   positionAlloc->Add (Vector (20.0, 0.0, 0.0));
   positionAlloc->Add (Vector (30.0, 0.0, 0.0));
-  //Set position for STAs
+  // Set position for STAs
   positionAlloc->Add (Vector (distance, 0.0, 0.0));
   positionAlloc->Add (Vector (10 + distance, 0.0, 0.0));
   positionAlloc->Add (Vector (20 + distance, 0.0, 0.0));
   positionAlloc->Add (Vector (30 + distance, 0.0, 0.0));
-  //Remark: while we set these positions 10 meters apart, the networks do not interact
-  //and the only variable that affects transmission performance is the distance.
+  // Remark: while we set these positions 10 meters apart, the networks do not interact
+  // and the only variable that affects transmission performance is the distance.
 
   mobility.SetPositionAllocator (positionAlloc);
   mobility.Install (wifiApNodes);
@@ -280,7 +293,7 @@ int main (int argc, char *argv[])
   serverAppA.Stop (Seconds (simulationTime + 1));
 
   InetSocketAddress destA (ApInterfaceA.GetAddress (0), port);
-  destA.SetTos (0x70); //AC_BE
+  destA.SetTos (0x70); // AC_BE
 
   OnOffHelper clientA ("ns3::UdpSocketFactory", destA);
   clientA.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
@@ -298,7 +311,7 @@ int main (int argc, char *argv[])
   serverAppB.Stop (Seconds (simulationTime + 1));
 
   InetSocketAddress destB (ApInterfaceB.GetAddress (0), port);
-  destB.SetTos (0x70); //AC_BE
+  destB.SetTos (0x70); // AC_BE
 
   OnOffHelper clientB ("ns3::UdpSocketFactory", destB);
   clientB.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
@@ -316,7 +329,7 @@ int main (int argc, char *argv[])
   serverAppC.Stop (Seconds (simulationTime + 1));
 
   InetSocketAddress destC (ApInterfaceC.GetAddress (0), port);
-  destC.SetTos (0xb8); //AC_VI
+  destC.SetTos (0xb8); // AC_VI
 
   OnOffHelper clientC ("ns3::UdpSocketFactory", destC);
   clientC.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
@@ -334,7 +347,7 @@ int main (int argc, char *argv[])
   serverAppD.Stop (Seconds (simulationTime + 1));
 
   InetSocketAddress destD (ApInterfaceD.GetAddress (0), port);
-  destD.SetTos (0xb8); //AC_VI
+  destD.SetTos (0xb8); // AC_VI
 
   OnOffHelper clientD ("ns3::UdpSocketFactory", destD);
   clientD.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
@@ -386,10 +399,12 @@ int main (int argc, char *argv[])
       NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
       exit (1);
     }
-  std::cout << "  Maximum TXOP duration = " << beTxopTracer.m_max.GetMicroSeconds () << " us" << '\n';
+  std::cout << "  Maximum TXOP duration = " << beTxopTracer.m_max.GetMicroSeconds () << " us"
+            << '\n';
   if (verifyResults && (beTxopTracer.m_max < MicroSeconds (3008) || beTxopTracer.m_max > txopLimit))
     {
-      NS_LOG_ERROR ("Maximum TXOP duration " << beTxopTracer.m_max << " is not in the expected boundaries!");
+      NS_LOG_ERROR ("Maximum TXOP duration " << beTxopTracer.m_max
+                                             << " is not in the expected boundaries!");
       exit (1);
     }
 
@@ -401,10 +416,12 @@ int main (int argc, char *argv[])
       NS_LOG_ERROR ("Obtained throughput " << throughput << " is not in the expected boundaries!");
       exit (1);
     }
-  std::cout << "  Maximum TXOP duration = " << viTxopTracer.m_max.GetMicroSeconds () << " us" << '\n';
+  std::cout << "  Maximum TXOP duration = " << viTxopTracer.m_max.GetMicroSeconds () << " us"
+            << '\n';
   if (verifyResults && (viTxopTracer.m_max < MicroSeconds (3008) || viTxopTracer.m_max > txopLimit))
     {
-      NS_LOG_ERROR ("Maximum TXOP duration " << viTxopTracer.m_max << " is not in the expected boundaries!");
+      NS_LOG_ERROR ("Maximum TXOP duration " << viTxopTracer.m_max
+                                             << " is not in the expected boundaries!");
       exit (1);
     }
 

@@ -16,9 +16,9 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/test.h"
 #include "ns3/drop-tail-queue.h"
 #include "ns3/string.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -36,13 +36,16 @@ public:
 };
 
 DropTailQueueTestCase::DropTailQueueTestCase ()
-  : TestCase ("Sanity check on the drop tail queue implementation")
-{}
+    : TestCase ("Sanity check on the drop tail queue implementation")
+{
+}
+
 void
 DropTailQueueTestCase::DoRun (void)
 {
-  Ptr<DropTailQueue<Packet> > queue = CreateObject<DropTailQueue<Packet> > ();
-  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("MaxSize", StringValue ("3p")), true,
+  Ptr<DropTailQueue<Packet>> queue = CreateObject<DropTailQueue<Packet>> ();
+  NS_TEST_EXPECT_MSG_EQ (queue->SetAttributeFailSafe ("MaxSize", StringValue ("3p")),
+                         true,
                          "Verify that we can actually set the attribute");
 
   Ptr<Packet> p1, p2, p3, p4;
@@ -92,7 +95,7 @@ class DropTailQueueTestSuite : public TestSuite
 {
 public:
   DropTailQueueTestSuite ()
-    : TestSuite ("drop-tail-queue", UNIT)
+      : TestSuite ("drop-tail-queue", UNIT)
   {
     AddTestCase (new DropTailQueueTestCase (), TestCase::QUICK);
   }

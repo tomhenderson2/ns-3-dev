@@ -61,13 +61,14 @@
 #ifndef RED_QUEUE_DISC_H
 #define RED_QUEUE_DISC_H
 
-#include "ns3/queue-disc.h"
-#include "ns3/nstime.h"
 #include "ns3/boolean.h"
 #include "ns3/data-rate.h"
+#include "ns3/nstime.h"
+#include "ns3/queue-disc.h"
 #include "ns3/random-variable-stream.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class TraceContainer;
 
@@ -103,9 +104,9 @@ public:
    */
   enum FengStatus
   {
-    Above,          //!< When m_qAvg > m_maxTh
-    Between,        //!< When m_maxTh < m_qAvg < m_minTh
-    Below,          //!< When m_qAvg < m_minTh
+    Above,   //!< When m_qAvg > m_maxTh
+    Between, //!< When m_maxTh < m_qAvg < m_minTh
+    Below,   //!< When m_qAvg < m_minTh
   };
 
   /**
@@ -113,9 +114,9 @@ public:
    */
   enum
   {
-    DTYPE_NONE,        //!< Ok, no drop
-    DTYPE_FORCED,      //!< A "forced" drop
-    DTYPE_UNFORCED,    //!< An "unforced" (random) drop
+    DTYPE_NONE,     //!< Ok, no drop
+    DTYPE_FORCED,   //!< A "forced" drop
+    DTYPE_UNFORCED, //!< An "unforced" (random) drop
   };
 
   /**
@@ -193,11 +194,11 @@ public:
   int64_t AssignStreams (int64_t stream);
 
   // Reasons for dropping packets
-  static constexpr const char* UNFORCED_DROP = "Unforced drop";  //!< Early probability drops
-  static constexpr const char* FORCED_DROP = "Forced drop";      //!< Forced drops, m_qAvg > m_maxTh
+  static constexpr const char* UNFORCED_DROP = "Unforced drop"; //!< Early probability drops
+  static constexpr const char* FORCED_DROP = "Forced drop";     //!< Forced drops, m_qAvg > m_maxTh
   // Reasons for marking packets
-  static constexpr const char* UNFORCED_MARK = "Unforced mark";  //!< Early probability marks
-  static constexpr const char* FORCED_MARK = "Forced mark";      //!< Forced marks, m_qAvg > m_maxTh
+  static constexpr const char* UNFORCED_MARK = "Unforced mark"; //!< Early probability marks
+  static constexpr const char* FORCED_MARK = "Forced mark";     //!< Forced marks, m_qAvg > m_maxTh
 
 protected:
   /**
@@ -260,23 +261,23 @@ private:
   double ModifyP (double p, uint32_t size);
 
   // ** Variables supplied by user
-  uint32_t m_meanPktSize;   //!< Avg pkt size
-  uint32_t m_idlePktSize;   //!< Avg pkt size used during idle times
-  bool m_isWait;            //!< True for waiting between dropped packets
-  bool m_isGentle;          //!< True to increase dropping prob. slowly when m_qAvg exceeds m_maxTh
-  bool m_isARED;            //!< True to enable Adaptive RED
-  bool m_isAdaptMaxP;       //!< True to adapt m_curMaxP
-  double m_minTh;           //!< Minimum threshold for m_qAvg (bytes or packets)
-  double m_maxTh;           //!< Maximum threshold for m_qAvg (bytes or packets), should be >= 2 * m_minTh
-  double m_qW;              //!< Queue weight given to cur queue size sample
-  double m_lInterm;         //!< The max probability of dropping a packet
-  Time m_targetDelay;       //!< Target average queuing delay in ARED
-  Time m_interval;          //!< Time interval to update m_curMaxP
-  double m_top;             //!< Upper bound for m_curMaxP in ARED
-  double m_bottom;          //!< Lower bound for m_curMaxP in ARED
-  double m_alpha;           //!< Increment parameter for m_curMaxP in ARED
-  double m_beta;            //!< Decrement parameter for m_curMaxP in ARED
-  Time m_rtt;               //!< Rtt to be considered while automatically setting m_bottom in ARED
+  uint32_t m_meanPktSize; //!< Avg pkt size
+  uint32_t m_idlePktSize; //!< Avg pkt size used during idle times
+  bool m_isWait;          //!< True for waiting between dropped packets
+  bool m_isGentle;        //!< True to increase dropping prob. slowly when m_qAvg exceeds m_maxTh
+  bool m_isARED;          //!< True to enable Adaptive RED
+  bool m_isAdaptMaxP;     //!< True to adapt m_curMaxP
+  double m_minTh;         //!< Minimum threshold for m_qAvg (bytes or packets)
+  double m_maxTh;     //!< Maximum threshold for m_qAvg (bytes or packets), should be >= 2 * m_minTh
+  double m_qW;        //!< Queue weight given to cur queue size sample
+  double m_lInterm;   //!< The max probability of dropping a packet
+  Time m_targetDelay; //!< Target average queuing delay in ARED
+  Time m_interval;    //!< Time interval to update m_curMaxP
+  double m_top;       //!< Upper bound for m_curMaxP in ARED
+  double m_bottom;    //!< Lower bound for m_curMaxP in ARED
+  double m_alpha;     //!< Increment parameter for m_curMaxP in ARED
+  double m_beta;      //!< Decrement parameter for m_curMaxP in ARED
+  Time m_rtt;         //!< Rtt to be considered while automatically setting m_bottom in ARED
   bool m_isFengAdaptive;    //!< True to enable Feng's Adaptive RED
   bool m_isNonlinear;       //!< True to enable Nonlinear RED
   double m_b;               //!< Increment parameter for m_curMaxP in Feng's Adaptive RED
@@ -288,20 +289,20 @@ private:
   bool m_useHardDrop;       //!< True if packets are always dropped above max threshold
 
   // ** Variables maintained by RED
-  double m_vA;              //!< 1.0 / (m_maxTh - m_minTh)
-  double m_vB;              //!< -m_minTh / (m_maxTh - m_minTh)
-  double m_vC;              //!< (1.0 - m_curMaxP) / m_maxTh - used in "gentle" mode
-  double m_vD;              //!< 2.0 * m_curMaxP - 1.0 - used in "gentle" mode
-  double m_curMaxP;         //!< Current max_p
-  Time m_lastSet;           //!< Last time m_curMaxP was updated
-  double m_vProb;           //!< Prob. of packet drop
-  uint32_t m_countBytes;    //!< Number of bytes since last drop
-  uint32_t m_old;           //!< 0 when average queue first exceeds threshold
-  uint32_t m_idle;          //!< 0/1 idle status
-  double m_ptc;             //!< packet time constant in packets/second
-  double m_qAvg;            //!< Average queue length
-  uint32_t m_count;         //!< Number of packets since last random number generation
-  FengStatus m_fengStatus;  //!< For use in Feng's Adaptive RED
+  double m_vA;             //!< 1.0 / (m_maxTh - m_minTh)
+  double m_vB;             //!< -m_minTh / (m_maxTh - m_minTh)
+  double m_vC;             //!< (1.0 - m_curMaxP) / m_maxTh - used in "gentle" mode
+  double m_vD;             //!< 2.0 * m_curMaxP - 1.0 - used in "gentle" mode
+  double m_curMaxP;        //!< Current max_p
+  Time m_lastSet;          //!< Last time m_curMaxP was updated
+  double m_vProb;          //!< Prob. of packet drop
+  uint32_t m_countBytes;   //!< Number of bytes since last drop
+  uint32_t m_old;          //!< 0 when average queue first exceeds threshold
+  uint32_t m_idle;         //!< 0/1 idle status
+  double m_ptc;            //!< packet time constant in packets/second
+  double m_qAvg;           //!< Average queue length
+  uint32_t m_count;        //!< Number of packets since last random number generation
+  FengStatus m_fengStatus; //!< For use in Feng's Adaptive RED
   /**
    * 0 for default RED
    * 1 experimental (see red-queue-disc.cc)
@@ -309,11 +310,11 @@ private:
    * 3 use Idle packet size in the ptc
    */
   uint32_t m_cautious;
-  Time m_idleTime;          //!< Start of current idle period
+  Time m_idleTime; //!< Start of current idle period
 
-  Ptr<UniformRandomVariable> m_uv;  //!< rng stream
+  Ptr<UniformRandomVariable> m_uv; //!< rng stream
 };
 
-}  // namespace ns3
+} // namespace ns3
 
 #endif // RED_QUEUE_DISC_H

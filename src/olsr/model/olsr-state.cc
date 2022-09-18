@@ -28,17 +28,17 @@
 
 #include "olsr-state.h"
 
-
-namespace ns3 {
-namespace olsr {
+namespace ns3
+{
+namespace olsr
+{
 
 /********** MPR Selector Set Manipulation **********/
 
 MprSelectorTuple*
-OlsrState::FindMprSelectorTuple (Ipv4Address const &mainAddr)
+OlsrState::FindMprSelectorTuple (const Ipv4Address& mainAddr)
 {
-  for (MprSelectorSet::iterator it = m_mprSelectorSet.begin ();
-       it != m_mprSelectorSet.end (); it++)
+  for (MprSelectorSet::iterator it = m_mprSelectorSet.begin (); it != m_mprSelectorSet.end (); it++)
     {
       if (it->mainAddr == mainAddr)
         {
@@ -49,10 +49,9 @@ OlsrState::FindMprSelectorTuple (Ipv4Address const &mainAddr)
 }
 
 void
-OlsrState::EraseMprSelectorTuple (const MprSelectorTuple &tuple)
+OlsrState::EraseMprSelectorTuple (const MprSelectorTuple& tuple)
 {
-  for (MprSelectorSet::iterator it = m_mprSelectorSet.begin ();
-       it != m_mprSelectorSet.end (); it++)
+  for (MprSelectorSet::iterator it = m_mprSelectorSet.begin (); it != m_mprSelectorSet.end (); it++)
     {
       if (*it == tuple)
         {
@@ -63,10 +62,9 @@ OlsrState::EraseMprSelectorTuple (const MprSelectorTuple &tuple)
 }
 
 void
-OlsrState::EraseMprSelectorTuples (const Ipv4Address &mainAddr)
+OlsrState::EraseMprSelectorTuples (const Ipv4Address& mainAddr)
 {
-  for (MprSelectorSet::iterator it = m_mprSelectorSet.begin ();
-       it != m_mprSelectorSet.end (); )
+  for (MprSelectorSet::iterator it = m_mprSelectorSet.begin (); it != m_mprSelectorSet.end ();)
     {
       if (it->mainAddr == mainAddr)
         {
@@ -80,7 +78,7 @@ OlsrState::EraseMprSelectorTuples (const Ipv4Address &mainAddr)
 }
 
 void
-OlsrState::InsertMprSelectorTuple (MprSelectorTuple const &tuple)
+OlsrState::InsertMprSelectorTuple (const MprSelectorTuple& tuple)
 {
   m_mprSelectorSet.push_back (tuple);
 }
@@ -91,7 +89,8 @@ OlsrState::PrintMprSelectorSet () const
   std::ostringstream os;
   os << "[";
   for (MprSelectorSet::const_iterator iter = m_mprSelectorSet.begin ();
-       iter != m_mprSelectorSet.end (); iter++)
+       iter != m_mprSelectorSet.end ();
+       iter++)
     {
       MprSelectorSet::const_iterator next = iter;
       next++;
@@ -105,14 +104,12 @@ OlsrState::PrintMprSelectorSet () const
   return os.str ();
 }
 
-
 /********** Neighbor Set Manipulation **********/
 
 NeighborTuple*
-OlsrState::FindNeighborTuple (Ipv4Address const &mainAddr)
+OlsrState::FindNeighborTuple (const Ipv4Address& mainAddr)
 {
-  for (NeighborSet::iterator it = m_neighborSet.begin ();
-       it != m_neighborSet.end (); it++)
+  for (NeighborSet::iterator it = m_neighborSet.begin (); it != m_neighborSet.end (); it++)
     {
       if (it->neighborMainAddr == mainAddr)
         {
@@ -123,10 +120,9 @@ OlsrState::FindNeighborTuple (Ipv4Address const &mainAddr)
 }
 
 const NeighborTuple*
-OlsrState::FindSymNeighborTuple (Ipv4Address const &mainAddr) const
+OlsrState::FindSymNeighborTuple (const Ipv4Address& mainAddr) const
 {
-  for (NeighborSet::const_iterator it = m_neighborSet.begin ();
-       it != m_neighborSet.end (); it++)
+  for (NeighborSet::const_iterator it = m_neighborSet.begin (); it != m_neighborSet.end (); it++)
     {
       if (it->neighborMainAddr == mainAddr && it->status == NeighborTuple::STATUS_SYM)
         {
@@ -137,10 +133,9 @@ OlsrState::FindSymNeighborTuple (Ipv4Address const &mainAddr) const
 }
 
 NeighborTuple*
-OlsrState::FindNeighborTuple (Ipv4Address const &mainAddr, uint8_t willingness)
+OlsrState::FindNeighborTuple (const Ipv4Address& mainAddr, uint8_t willingness)
 {
-  for (NeighborSet::iterator it = m_neighborSet.begin ();
-       it != m_neighborSet.end (); it++)
+  for (NeighborSet::iterator it = m_neighborSet.begin (); it != m_neighborSet.end (); it++)
     {
       if (it->neighborMainAddr == mainAddr && it->willingness == willingness)
         {
@@ -151,10 +146,9 @@ OlsrState::FindNeighborTuple (Ipv4Address const &mainAddr, uint8_t willingness)
 }
 
 void
-OlsrState::EraseNeighborTuple (const NeighborTuple &tuple)
+OlsrState::EraseNeighborTuple (const NeighborTuple& tuple)
 {
-  for (NeighborSet::iterator it = m_neighborSet.begin ();
-       it != m_neighborSet.end (); it++)
+  for (NeighborSet::iterator it = m_neighborSet.begin (); it != m_neighborSet.end (); it++)
     {
       if (*it == tuple)
         {
@@ -165,10 +159,9 @@ OlsrState::EraseNeighborTuple (const NeighborTuple &tuple)
 }
 
 void
-OlsrState::EraseNeighborTuple (const Ipv4Address &mainAddr)
+OlsrState::EraseNeighborTuple (const Ipv4Address& mainAddr)
 {
-  for (NeighborSet::iterator it = m_neighborSet.begin ();
-       it != m_neighborSet.end (); it++)
+  for (NeighborSet::iterator it = m_neighborSet.begin (); it != m_neighborSet.end (); it++)
     {
       if (it->neighborMainAddr == mainAddr)
         {
@@ -179,10 +172,9 @@ OlsrState::EraseNeighborTuple (const Ipv4Address &mainAddr)
 }
 
 void
-OlsrState::InsertNeighborTuple (NeighborTuple const &tuple)
+OlsrState::InsertNeighborTuple (const NeighborTuple& tuple)
 {
-  for (NeighborSet::iterator it = m_neighborSet.begin ();
-       it != m_neighborSet.end (); it++)
+  for (NeighborSet::iterator it = m_neighborSet.begin (); it != m_neighborSet.end (); it++)
     {
       if (it->neighborMainAddr == tuple.neighborMainAddr)
         {
@@ -197,14 +189,14 @@ OlsrState::InsertNeighborTuple (NeighborTuple const &tuple)
 /********** Neighbor 2 Hop Set Manipulation **********/
 
 TwoHopNeighborTuple*
-OlsrState::FindTwoHopNeighborTuple (Ipv4Address const &neighborMainAddr,
-                                    Ipv4Address const &twoHopNeighborAddr)
+OlsrState::FindTwoHopNeighborTuple (const Ipv4Address& neighborMainAddr,
+                                    const Ipv4Address& twoHopNeighborAddr)
 {
   for (TwoHopNeighborSet::iterator it = m_twoHopNeighborSet.begin ();
-       it != m_twoHopNeighborSet.end (); it++)
+       it != m_twoHopNeighborSet.end ();
+       it++)
     {
-      if (it->neighborMainAddr == neighborMainAddr
-          && it->twoHopNeighborAddr == twoHopNeighborAddr)
+      if (it->neighborMainAddr == neighborMainAddr && it->twoHopNeighborAddr == twoHopNeighborAddr)
         {
           return &(*it);
         }
@@ -213,10 +205,11 @@ OlsrState::FindTwoHopNeighborTuple (Ipv4Address const &neighborMainAddr,
 }
 
 void
-OlsrState::EraseTwoHopNeighborTuple (const TwoHopNeighborTuple &tuple)
+OlsrState::EraseTwoHopNeighborTuple (const TwoHopNeighborTuple& tuple)
 {
   for (TwoHopNeighborSet::iterator it = m_twoHopNeighborSet.begin ();
-       it != m_twoHopNeighborSet.end (); it++)
+       it != m_twoHopNeighborSet.end ();
+       it++)
     {
       if (*it == tuple)
         {
@@ -227,14 +220,13 @@ OlsrState::EraseTwoHopNeighborTuple (const TwoHopNeighborTuple &tuple)
 }
 
 void
-OlsrState::EraseTwoHopNeighborTuples (const Ipv4Address &neighborMainAddr,
-                                      const Ipv4Address &twoHopNeighborAddr)
+OlsrState::EraseTwoHopNeighborTuples (const Ipv4Address& neighborMainAddr,
+                                      const Ipv4Address& twoHopNeighborAddr)
 {
   for (TwoHopNeighborSet::iterator it = m_twoHopNeighborSet.begin ();
-       it != m_twoHopNeighborSet.end (); )
+       it != m_twoHopNeighborSet.end ();)
     {
-      if (it->neighborMainAddr == neighborMainAddr
-          && it->twoHopNeighborAddr == twoHopNeighborAddr)
+      if (it->neighborMainAddr == neighborMainAddr && it->twoHopNeighborAddr == twoHopNeighborAddr)
         {
           it = m_twoHopNeighborSet.erase (it);
         }
@@ -246,10 +238,10 @@ OlsrState::EraseTwoHopNeighborTuples (const Ipv4Address &neighborMainAddr,
 }
 
 void
-OlsrState::EraseTwoHopNeighborTuples (const Ipv4Address &neighborMainAddr)
+OlsrState::EraseTwoHopNeighborTuples (const Ipv4Address& neighborMainAddr)
 {
   for (TwoHopNeighborSet::iterator it = m_twoHopNeighborSet.begin ();
-       it != m_twoHopNeighborSet.end (); )
+       it != m_twoHopNeighborSet.end ();)
     {
       if (it->neighborMainAddr == neighborMainAddr)
         {
@@ -263,7 +255,7 @@ OlsrState::EraseTwoHopNeighborTuples (const Ipv4Address &neighborMainAddr)
 }
 
 void
-OlsrState::InsertTwoHopNeighborTuple (TwoHopNeighborTuple const &tuple)
+OlsrState::InsertTwoHopNeighborTuple (const TwoHopNeighborTuple& tuple)
 {
   m_twoHopNeighborSet.push_back (tuple);
 }
@@ -271,7 +263,7 @@ OlsrState::InsertTwoHopNeighborTuple (TwoHopNeighborTuple const &tuple)
 /********** MPR Set Manipulation **********/
 
 bool
-OlsrState::FindMprAddress (Ipv4Address const &addr)
+OlsrState::FindMprAddress (const Ipv4Address& addr)
 {
   MprSet::iterator it = m_mprSet.find (addr);
   return (it != m_mprSet.end ());
@@ -282,6 +274,7 @@ OlsrState::SetMprSet (MprSet mprSet)
 {
   m_mprSet = mprSet;
 }
+
 MprSet
 OlsrState::GetMprSet () const
 {
@@ -291,10 +284,9 @@ OlsrState::GetMprSet () const
 /********** Duplicate Set Manipulation **********/
 
 DuplicateTuple*
-OlsrState::FindDuplicateTuple (Ipv4Address const &addr, uint16_t sequenceNumber)
+OlsrState::FindDuplicateTuple (const Ipv4Address& addr, uint16_t sequenceNumber)
 {
-  for (DuplicateSet::iterator it = m_duplicateSet.begin ();
-       it != m_duplicateSet.end (); it++)
+  for (DuplicateSet::iterator it = m_duplicateSet.begin (); it != m_duplicateSet.end (); it++)
     {
       if (it->address == addr && it->sequenceNumber == sequenceNumber)
         {
@@ -305,10 +297,9 @@ OlsrState::FindDuplicateTuple (Ipv4Address const &addr, uint16_t sequenceNumber)
 }
 
 void
-OlsrState::EraseDuplicateTuple (const DuplicateTuple &tuple)
+OlsrState::EraseDuplicateTuple (const DuplicateTuple& tuple)
 {
-  for (DuplicateSet::iterator it = m_duplicateSet.begin ();
-       it != m_duplicateSet.end (); it++)
+  for (DuplicateSet::iterator it = m_duplicateSet.begin (); it != m_duplicateSet.end (); it++)
     {
       if (*it == tuple)
         {
@@ -319,7 +310,7 @@ OlsrState::EraseDuplicateTuple (const DuplicateTuple &tuple)
 }
 
 void
-OlsrState::InsertDuplicateTuple (DuplicateTuple const &tuple)
+OlsrState::InsertDuplicateTuple (const DuplicateTuple& tuple)
 {
   m_duplicateSet.push_back (tuple);
 }
@@ -327,10 +318,9 @@ OlsrState::InsertDuplicateTuple (DuplicateTuple const &tuple)
 /********** Link Set Manipulation **********/
 
 LinkTuple*
-OlsrState::FindLinkTuple (Ipv4Address const & ifaceAddr)
+OlsrState::FindLinkTuple (const Ipv4Address& ifaceAddr)
 {
-  for (LinkSet::iterator it = m_linkSet.begin ();
-       it != m_linkSet.end (); it++)
+  for (LinkSet::iterator it = m_linkSet.begin (); it != m_linkSet.end (); it++)
     {
       if (it->neighborIfaceAddr == ifaceAddr)
         {
@@ -341,10 +331,9 @@ OlsrState::FindLinkTuple (Ipv4Address const & ifaceAddr)
 }
 
 LinkTuple*
-OlsrState::FindSymLinkTuple (Ipv4Address const &ifaceAddr, Time now)
+OlsrState::FindSymLinkTuple (const Ipv4Address& ifaceAddr, Time now)
 {
-  for (LinkSet::iterator it = m_linkSet.begin ();
-       it != m_linkSet.end (); it++)
+  for (LinkSet::iterator it = m_linkSet.begin (); it != m_linkSet.end (); it++)
     {
       if (it->neighborIfaceAddr == ifaceAddr)
         {
@@ -362,10 +351,9 @@ OlsrState::FindSymLinkTuple (Ipv4Address const &ifaceAddr, Time now)
 }
 
 void
-OlsrState::EraseLinkTuple (const LinkTuple &tuple)
+OlsrState::EraseLinkTuple (const LinkTuple& tuple)
 {
-  for (LinkSet::iterator it = m_linkSet.begin ();
-       it != m_linkSet.end (); it++)
+  for (LinkSet::iterator it = m_linkSet.begin (); it != m_linkSet.end (); it++)
     {
       if (*it == tuple)
         {
@@ -376,7 +364,7 @@ OlsrState::EraseLinkTuple (const LinkTuple &tuple)
 }
 
 LinkTuple&
-OlsrState::InsertLinkTuple (LinkTuple const &tuple)
+OlsrState::InsertLinkTuple (const LinkTuple& tuple)
 {
   m_linkSet.push_back (tuple);
   return m_linkSet.back ();
@@ -385,11 +373,9 @@ OlsrState::InsertLinkTuple (LinkTuple const &tuple)
 /********** Topology Set Manipulation **********/
 
 TopologyTuple*
-OlsrState::FindTopologyTuple (Ipv4Address const &destAddr,
-                              Ipv4Address const &lastAddr)
+OlsrState::FindTopologyTuple (const Ipv4Address& destAddr, const Ipv4Address& lastAddr)
 {
-  for (TopologySet::iterator it = m_topologySet.begin ();
-       it != m_topologySet.end (); it++)
+  for (TopologySet::iterator it = m_topologySet.begin (); it != m_topologySet.end (); it++)
     {
       if (it->destAddr == destAddr && it->lastAddr == lastAddr)
         {
@@ -400,10 +386,9 @@ OlsrState::FindTopologyTuple (Ipv4Address const &destAddr,
 }
 
 TopologyTuple*
-OlsrState::FindNewerTopologyTuple (Ipv4Address const & lastAddr, uint16_t ansn)
+OlsrState::FindNewerTopologyTuple (const Ipv4Address& lastAddr, uint16_t ansn)
 {
-  for (TopologySet::iterator it = m_topologySet.begin ();
-       it != m_topologySet.end (); it++)
+  for (TopologySet::iterator it = m_topologySet.begin (); it != m_topologySet.end (); it++)
     {
       if (it->lastAddr == lastAddr && it->sequenceNumber > ansn)
         {
@@ -414,10 +399,9 @@ OlsrState::FindNewerTopologyTuple (Ipv4Address const & lastAddr, uint16_t ansn)
 }
 
 void
-OlsrState::EraseTopologyTuple (const TopologyTuple &tuple)
+OlsrState::EraseTopologyTuple (const TopologyTuple& tuple)
 {
-  for (TopologySet::iterator it = m_topologySet.begin ();
-       it != m_topologySet.end (); it++)
+  for (TopologySet::iterator it = m_topologySet.begin (); it != m_topologySet.end (); it++)
     {
       if (*it == tuple)
         {
@@ -428,10 +412,9 @@ OlsrState::EraseTopologyTuple (const TopologyTuple &tuple)
 }
 
 void
-OlsrState::EraseOlderTopologyTuples (const Ipv4Address &lastAddr, uint16_t ansn)
+OlsrState::EraseOlderTopologyTuples (const Ipv4Address& lastAddr, uint16_t ansn)
 {
-  for (TopologySet::iterator it = m_topologySet.begin ();
-       it != m_topologySet.end (); )
+  for (TopologySet::iterator it = m_topologySet.begin (); it != m_topologySet.end ();)
     {
       if (it->lastAddr == lastAddr && it->sequenceNumber < ansn)
         {
@@ -445,7 +428,7 @@ OlsrState::EraseOlderTopologyTuples (const Ipv4Address &lastAddr, uint16_t ansn)
 }
 
 void
-OlsrState::InsertTopologyTuple (TopologyTuple const &tuple)
+OlsrState::InsertTopologyTuple (const TopologyTuple& tuple)
 {
   m_topologySet.push_back (tuple);
 }
@@ -453,10 +436,9 @@ OlsrState::InsertTopologyTuple (TopologyTuple const &tuple)
 /********** Interface Association Set Manipulation **********/
 
 IfaceAssocTuple*
-OlsrState::FindIfaceAssocTuple (Ipv4Address const &ifaceAddr)
+OlsrState::FindIfaceAssocTuple (const Ipv4Address& ifaceAddr)
 {
-  for (IfaceAssocSet::iterator it = m_ifaceAssocSet.begin ();
-       it != m_ifaceAssocSet.end (); it++)
+  for (IfaceAssocSet::iterator it = m_ifaceAssocSet.begin (); it != m_ifaceAssocSet.end (); it++)
     {
       if (it->ifaceAddr == ifaceAddr)
         {
@@ -467,10 +449,10 @@ OlsrState::FindIfaceAssocTuple (Ipv4Address const &ifaceAddr)
 }
 
 const IfaceAssocTuple*
-OlsrState::FindIfaceAssocTuple (Ipv4Address const &ifaceAddr) const
+OlsrState::FindIfaceAssocTuple (const Ipv4Address& ifaceAddr) const
 {
-  for (IfaceAssocSet::const_iterator it = m_ifaceAssocSet.begin ();
-       it != m_ifaceAssocSet.end (); it++)
+  for (IfaceAssocSet::const_iterator it = m_ifaceAssocSet.begin (); it != m_ifaceAssocSet.end ();
+       it++)
     {
       if (it->ifaceAddr == ifaceAddr)
         {
@@ -481,10 +463,9 @@ OlsrState::FindIfaceAssocTuple (Ipv4Address const &ifaceAddr) const
 }
 
 void
-OlsrState::EraseIfaceAssocTuple (const IfaceAssocTuple &tuple)
+OlsrState::EraseIfaceAssocTuple (const IfaceAssocTuple& tuple)
 {
-  for (IfaceAssocSet::iterator it = m_ifaceAssocSet.begin ();
-       it != m_ifaceAssocSet.end (); it++)
+  for (IfaceAssocSet::iterator it = m_ifaceAssocSet.begin (); it != m_ifaceAssocSet.end (); it++)
     {
       if (*it == tuple)
         {
@@ -495,17 +476,17 @@ OlsrState::EraseIfaceAssocTuple (const IfaceAssocTuple &tuple)
 }
 
 void
-OlsrState::InsertIfaceAssocTuple (const IfaceAssocTuple &tuple)
+OlsrState::InsertIfaceAssocTuple (const IfaceAssocTuple& tuple)
 {
   m_ifaceAssocSet.push_back (tuple);
 }
 
 std::vector<Ipv4Address>
-OlsrState::FindNeighborInterfaces (const Ipv4Address &neighborMainAddr) const
+OlsrState::FindNeighborInterfaces (const Ipv4Address& neighborMainAddr) const
 {
   std::vector<Ipv4Address> retval;
-  for (IfaceAssocSet::const_iterator it = m_ifaceAssocSet.begin ();
-       it != m_ifaceAssocSet.end (); it++)
+  for (IfaceAssocSet::const_iterator it = m_ifaceAssocSet.begin (); it != m_ifaceAssocSet.end ();
+       it++)
     {
       if (it->mainAddr == neighborMainAddr)
         {
@@ -518,12 +499,14 @@ OlsrState::FindNeighborInterfaces (const Ipv4Address &neighborMainAddr) const
 /********** Host-Network Association Set Manipulation **********/
 
 AssociationTuple*
-OlsrState::FindAssociationTuple (const Ipv4Address &gatewayAddr, const Ipv4Address &networkAddr, const Ipv4Mask &netmask)
+OlsrState::FindAssociationTuple (const Ipv4Address& gatewayAddr,
+                                 const Ipv4Address& networkAddr,
+                                 const Ipv4Mask& netmask)
 {
-  for (AssociationSet::iterator it = m_associationSet.begin ();
-       it != m_associationSet.end (); it++)
+  for (AssociationSet::iterator it = m_associationSet.begin (); it != m_associationSet.end (); it++)
     {
-      if (it->gatewayAddr == gatewayAddr and it->networkAddr == networkAddr and it->netmask == netmask)
+      if (it->gatewayAddr == gatewayAddr and it->networkAddr == networkAddr
+          and it->netmask == netmask)
         {
           return &(*it);
         }
@@ -532,10 +515,9 @@ OlsrState::FindAssociationTuple (const Ipv4Address &gatewayAddr, const Ipv4Addre
 }
 
 void
-OlsrState::EraseAssociationTuple (const AssociationTuple &tuple)
+OlsrState::EraseAssociationTuple (const AssociationTuple& tuple)
 {
-  for (AssociationSet::iterator it = m_associationSet.begin ();
-       it != m_associationSet.end (); it++)
+  for (AssociationSet::iterator it = m_associationSet.begin (); it != m_associationSet.end (); it++)
     {
       if (*it == tuple)
         {
@@ -546,16 +528,15 @@ OlsrState::EraseAssociationTuple (const AssociationTuple &tuple)
 }
 
 void
-OlsrState::InsertAssociationTuple (const AssociationTuple &tuple)
+OlsrState::InsertAssociationTuple (const AssociationTuple& tuple)
 {
   m_associationSet.push_back (tuple);
 }
 
 void
-OlsrState::EraseAssociation (const Association &tuple)
+OlsrState::EraseAssociation (const Association& tuple)
 {
-  for (Associations::iterator it = m_associations.begin ();
-       it != m_associations.end (); it++)
+  for (Associations::iterator it = m_associations.begin (); it != m_associations.end (); it++)
     {
       if (*it == tuple)
         {
@@ -566,10 +547,10 @@ OlsrState::EraseAssociation (const Association &tuple)
 }
 
 void
-OlsrState::InsertAssociation (const Association &tuple)
+OlsrState::InsertAssociation (const Association& tuple)
 {
   m_associations.push_back (tuple);
 }
 
-}
-}  // namespace olsr, ns3
+} // namespace olsr
+} // namespace ns3

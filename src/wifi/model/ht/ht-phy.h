@@ -30,7 +30,8 @@
  * Declaration of ns3::HtPhy class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * This defines the BSS membership value for HT PHY.
@@ -67,12 +68,19 @@ public:
   bool IsMcsSupported (uint8_t index) const override;
   bool HandlesMcsModes (void) const override;
   WifiMode GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const override;
-  const PpduFormats & GetPpduFormats (void) const override;
+  const PpduFormats& GetPpduFormats (void) const override;
   Time GetDuration (WifiPpduField field, const WifiTxVector& txVector) const override;
-  Time GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, MpduType mpdutype,
-                           bool incFlag, uint32_t &totalAmpduSize, double &totalAmpduNumSymbols,
+  Time GetPayloadDuration (uint32_t size,
+                           const WifiTxVector& txVector,
+                           WifiPhyBand band,
+                           MpduType mpdutype,
+                           bool incFlag,
+                           uint32_t& totalAmpduSize,
+                           double& totalAmpduNumSymbols,
                            uint16_t staId) const override;
-  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, Time ppduDuration) override;
+  Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap& psdus,
+                           const WifiTxVector& txVector,
+                           Time ppduDuration) override;
 
   /**
    * \return the WifiMode used for the L-SIG (non-HT header) field
@@ -128,7 +136,8 @@ public:
    * \see WIFI_PPDU_FIELD_TRAINING
    */
   virtual Time GetTrainingDuration (const WifiTxVector& txVector,
-                                    uint8_t nDataLtf, uint8_t nExtensionLtf = 0) const;
+                                    uint8_t nDataLtf,
+                                    uint8_t nExtensionLtf = 0) const;
   /**
    * \return the duration of the HT-SIG field
    */
@@ -391,7 +400,8 @@ public:
    *
    * \return the physical bit rate of this signal in bps.
    */
-  static uint64_t GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t
+  GetPhyRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
   /**
    * Return the PHY rate corresponding to
    * the supplied TXVECTOR.
@@ -426,7 +436,8 @@ public:
    * \param nss the number of spatial streams
    * \return the data bit rate in bps.
    */
-  static uint64_t GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
+  static uint64_t
+  GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInterval, uint8_t nss);
   /**
    * Calculate the rate in bps of the non-HT Reference Rate corresponding
    * to the supplied HT MCS index. This function calls CalculateNonHtReferenceRate
@@ -449,7 +460,8 @@ protected:
   PhyFieldRxStatus DoEndReceiveField (WifiPpduField field, Ptr<Event> event) override;
   bool IsAllConfigSupported (WifiPpduField field, Ptr<const WifiPpdu> ppdu) const override;
   bool IsConfigSupported (Ptr<const WifiPpdu> ppdu) const override;
-  Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW, Ptr<const WifiPpdu> ppdu) const override;
+  Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW,
+                                                Ptr<const WifiPpdu> ppdu) const override;
   uint32_t GetMaxPsduSize (void) const override;
   CcaIndication GetCcaIndication (const Ptr<const WifiPpdu> ppdu) override;
 
@@ -513,9 +525,11 @@ protected:
    *
    * \return the data bit rate of this signal in bps.
    */
-  static uint64_t CalculateDataRate (Time symbolDuration, uint16_t usableSubCarriers,
+  static uint64_t CalculateDataRate (Time symbolDuration,
+                                     uint16_t usableSubCarriers,
                                      uint16_t numberOfBitsPerSubcarrier,
-                                     double codingRate, uint8_t nss);
+                                     double codingRate,
+                                     uint8_t nss);
 
   /**
    * \param channelWidth the channel width in MHz
@@ -535,7 +549,8 @@ protected:
    */
   static Time GetSymbolDuration (Time guardInterval);
 
-  uint8_t m_maxMcsIndexPerSs;          //!< the maximum MCS index per spatial stream as defined by the standard
+  uint8_t
+      m_maxMcsIndexPerSs; //!< the maximum MCS index per spatial stream as defined by the standard
   uint8_t m_maxSupportedMcsIndexPerSs; //!< the maximum supported MCS index per spatial stream
   uint8_t m_bssMembershipSelector;     //!< the BSS membership selector
 
@@ -559,11 +574,12 @@ private:
    */
   static WifiMode CreateHtMcs (uint8_t index);
 
-  uint8_t m_maxSupportedNss; //!< Maximum supported number of spatial streams (used to build HT MCS indices)
+  uint8_t m_maxSupportedNss; //!< Maximum supported number of spatial streams (used to build HT MCS
+                             //!< indices)
 
   static const PpduFormats m_htPpduFormats; //!< HT PPDU formats
-}; //class HtPhy
+};                                          // class HtPhy
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HT_PHY_H */

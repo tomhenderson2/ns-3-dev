@@ -26,7 +26,8 @@
  * ns3::Singleton declaration and template implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup access
@@ -61,8 +62,8 @@ class Singleton
 {
 public:
   // Delete copy constructor and assignment operator to avoid misuse
-  Singleton<T> (const Singleton<T> &) = delete;
-  Singleton<T> & operator = (const Singleton<T> &) = delete;
+  Singleton<T> (const Singleton<T>&) = delete;
+  Singleton<T>& operator= (const Singleton<T>&) = delete;
 
   /**
    * Get a pointer to the singleton instance.
@@ -72,35 +73,36 @@ public:
    *
    * \return A pointer to the singleton instance.
    */
-  static T * Get (void);
+  static T* Get (void);
 
 protected:
   /** Constructor. */
   Singleton<T> ()
-  {}
+  {
+  }
 
   /** Destructor. */
   virtual ~Singleton<T> ()
-  {}
+  {
+  }
 };
 
 } // namespace ns3
-
 
 /********************************************************************
  *  Implementation of the templates declared above.
  ********************************************************************/
 
-namespace ns3 {
+namespace ns3
+{
 
 template <typename T>
-T *
+T*
 Singleton<T>::Get (void)
 {
   static T object;
   return &object;
 }
-
 
 } // namespace ns3
 

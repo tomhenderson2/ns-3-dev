@@ -21,14 +21,14 @@
 #ifndef EPC_X2_SAP_H
 #define EPC_X2_SAP_H
 
-#include "ns3/packet.h"
 #include "ns3/eps-bearer.h"
 #include "ns3/ipv4-address.h"
+#include "ns3/packet.h"
 
 #include <bitset>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 class Node;
 
@@ -58,11 +58,11 @@ public:
    */
   struct ErabToBeSetupItem
   {
-    uint16_t    erabId; ///< E-RAB ID
-    EpsBearer   erabLevelQosParameters; ///< E-RAB level QOS parameters
-    bool        dlForwarding; ///< DL forwarding
+    uint16_t erabId;                   ///< E-RAB ID
+    EpsBearer erabLevelQosParameters;  ///< E-RAB level QOS parameters
+    bool dlForwarding;                 ///< DL forwarding
     Ipv4Address transportLayerAddress; ///< transport layer address
-    uint32_t    gtpTeid; ///< TEID
+    uint32_t gtpTeid;                  ///< TEID
 
     ErabToBeSetupItem ();
   };
@@ -74,9 +74,9 @@ public:
    */
   struct ErabAdmittedItem
   {
-    uint16_t    erabId; ///< E-RAB ID
-    uint32_t    ulGtpTeid; ///< uplink GTP TEID
-    uint32_t    dlGtpTeid; ///< downlink GTP TEID
+    uint16_t erabId;    ///< E-RAB ID
+    uint32_t ulGtpTeid; ///< uplink GTP TEID
+    uint32_t dlGtpTeid; ///< downlink GTP TEID
   };
 
   /**
@@ -86,8 +86,8 @@ public:
    */
   struct ErabNotAdmittedItem
   {
-    uint16_t    erabId; ///< E-RAB ID
-    uint16_t    cause; ///< cause
+    uint16_t erabId; ///< E-RAB ID
+    uint16_t cause;  ///< cause
   };
 
   /**
@@ -100,12 +100,12 @@ public:
   /// ErabsSubjectToStatusTransferItem structure
   struct ErabsSubjectToStatusTransferItem
   {
-    uint16_t            erabId; ///< ERAB ID
+    uint16_t erabId;                                    ///< ERAB ID
     std::bitset<m_maxPdcpSn> receiveStatusOfUlPdcpSdus; ///< receive status of UL PDCP SDUs
-    uint16_t            ulPdcpSn; ///< UL PDCP SN
-    uint32_t            ulHfn; ///< UL HFN
-    uint16_t            dlPdcpSn; ///< DL PDCP SN
-    uint32_t            dlHfn; ///< DL HFN
+    uint16_t ulPdcpSn;                                  ///< UL PDCP SN
+    uint32_t ulHfn;                                     ///< UL HFN
+    uint16_t dlPdcpSn;                                  ///< DL PDCP SN
+    uint32_t dlHfn;                                     ///< DL HFN
   };
 
   /**
@@ -127,8 +127,8 @@ public:
    */
   struct UlHighInterferenceInformationItem
   {
-    uint16_t    targetCellId; ///< target cell ID
-    std::vector <bool> ulHighInterferenceIndicationList; ///< UL high interference indication list
+    uint16_t targetCellId;                              ///< target cell ID
+    std::vector<bool> ulHighInterferenceIndicationList; ///< UL high interference indication list
   };
 
   /**
@@ -141,11 +141,11 @@ public:
    */
   struct RelativeNarrowbandTxBand
   {
-    std::vector <bool> rntpPerPrbList; ///< RNTP per prb list
-    int16_t     rntpThreshold {INT16_MIN}; ///< RNTP threshold
-    uint16_t    antennaPorts {UINT16_MAX}; ///< antenna ports
-    uint16_t    pB {UINT16_MAX}; ///< PB
-    uint16_t    pdcchInterferenceImpact {UINT16_MAX}; ///< PDC channel interference list
+    std::vector<bool> rntpPerPrbList;               ///< RNTP per prb list
+    int16_t rntpThreshold{ INT16_MIN };             ///< RNTP threshold
+    uint16_t antennaPorts{ UINT16_MAX };            ///< antenna ports
+    uint16_t pB{ UINT16_MAX };                      ///< PB
+    uint16_t pdcchInterferenceImpact{ UINT16_MAX }; ///< PDC channel interference list
   };
 
   /**
@@ -155,9 +155,11 @@ public:
    */
   struct CellInformationItem
   {
-    uint16_t    sourceCellId; ///< source cell ID
-    std::vector <UlInterferenceOverloadIndicationItem> ulInterferenceOverloadIndicationList; ///< UL interference overload indication list
-    std::vector <UlHighInterferenceInformationItem> ulHighInterferenceInformationList; ///< UL high interference information list
+    uint16_t sourceCellId; ///< source cell ID
+    std::vector<UlInterferenceOverloadIndicationItem>
+        ulInterferenceOverloadIndicationList; ///< UL interference overload indication list
+    std::vector<UlHighInterferenceInformationItem>
+        ulHighInterferenceInformationList;             ///< UL high interference information list
     RelativeNarrowbandTxBand relativeNarrowbandTxBand; ///< relative narrow transmit band
   };
 
@@ -181,8 +183,8 @@ public:
    */
   struct CompositeAvailCapacity
   {
-    uint16_t    cellCapacityClassValue; ///< cell capacity class value
-    uint16_t    capacityValue; ///< capacity value
+    uint16_t cellCapacityClassValue; ///< cell capacity class value
+    uint16_t capacityValue;          ///< capacity value
   };
 
   /**
@@ -192,25 +194,24 @@ public:
    */
   struct CellMeasurementResultItem
   {
-    uint16_t        sourceCellId; ///< source cell id
+    uint16_t sourceCellId; ///< source cell id
 
-    LoadIndicator   dlHardwareLoadIndicator; ///< DL hardware load indicator
-    LoadIndicator   ulHardwareLoadIndicator; ///< UL hardware load indicator
+    LoadIndicator dlHardwareLoadIndicator; ///< DL hardware load indicator
+    LoadIndicator ulHardwareLoadIndicator; ///< UL hardware load indicator
 
-    LoadIndicator   dlS1TnlLoadIndicator; ///< DL S1 TNL load indicator
-    LoadIndicator   ulS1TnlLoadIndicator; ///< UL S1 TNL load indicator
+    LoadIndicator dlS1TnlLoadIndicator; ///< DL S1 TNL load indicator
+    LoadIndicator ulS1TnlLoadIndicator; ///< UL S1 TNL load indicator
 
-    uint16_t        dlGbrPrbUsage; ///< DL GBR PRB usage
-    uint16_t        ulGbrPrbUsage; ///< UL GBR PRB usage
-    uint16_t        dlNonGbrPrbUsage; ///< DL Non GBR PRB usage
-    uint16_t        ulNonGbrPrbUsage; ///< UL Non GBR PRB usage
-    uint16_t        dlTotalPrbUsage; ///< DL Total PRB usage
-    uint16_t        ulTotalPrbUsage; ///< UL Total PRB usage
+    uint16_t dlGbrPrbUsage;    ///< DL GBR PRB usage
+    uint16_t ulGbrPrbUsage;    ///< UL GBR PRB usage
+    uint16_t dlNonGbrPrbUsage; ///< DL Non GBR PRB usage
+    uint16_t ulNonGbrPrbUsage; ///< UL Non GBR PRB usage
+    uint16_t dlTotalPrbUsage;  ///< DL Total PRB usage
+    uint16_t ulTotalPrbUsage;  ///< UL Total PRB usage
 
-    CompositeAvailCapacity  dlCompositeAvailableCapacity; ///< DL composite available capacity
-    CompositeAvailCapacity  ulCompositeAvailableCapacity; ///< UL composite available capacity
+    CompositeAvailCapacity dlCompositeAvailableCapacity; ///< DL composite available capacity
+    CompositeAvailCapacity ulCompositeAvailableCapacity; ///< UL composite available capacity
   };
-
 
   /// Cause ID enumeration
   enum IdCause
@@ -219,7 +220,6 @@ public:
     TimeCriticalHandover
   };
 
-
   /**
    * \brief Parameters of the HANDOVER REQUEST message.
    *
@@ -227,15 +227,15 @@ public:
    */
   struct HandoverRequestParams
   {
-    uint16_t            oldEnbUeX2apId; ///< old ENB UE X2 AP ID
-    uint16_t            cause; ///< cause
-    uint16_t            sourceCellId; ///< source cell ID
-    uint16_t            targetCellId; ///< target cell ID
-    uint32_t            mmeUeS1apId; ///< MME UE S1 AP ID
-    uint64_t            ueAggregateMaxBitRateDownlink; ///< UE aggregrate max bit rate downlink
-    uint64_t            ueAggregateMaxBitRateUplink; ///< UE aggregrate max bit rate uplink
-    std::vector <ErabToBeSetupItem> bearers; ///< bearers
-    Ptr<Packet>         rrcContext; ///< RRC context
+    uint16_t oldEnbUeX2apId;                ///< old ENB UE X2 AP ID
+    uint16_t cause;                         ///< cause
+    uint16_t sourceCellId;                  ///< source cell ID
+    uint16_t targetCellId;                  ///< target cell ID
+    uint32_t mmeUeS1apId;                   ///< MME UE S1 AP ID
+    uint64_t ueAggregateMaxBitRateDownlink; ///< UE aggregrate max bit rate downlink
+    uint64_t ueAggregateMaxBitRateUplink;   ///< UE aggregrate max bit rate uplink
+    std::vector<ErabToBeSetupItem> bearers; ///< bearers
+    Ptr<Packet> rrcContext;                 ///< RRC context
   };
 
   /**
@@ -245,13 +245,13 @@ public:
    */
   struct HandoverRequestAckParams
   {
-    uint16_t            oldEnbUeX2apId; ///< old ENB UE X2 AP ID
-    uint16_t            newEnbUeX2apId; ///< new ENB UE X2 AP ID
-    uint16_t            sourceCellId; ///< source cell ID
-    uint16_t            targetCellId; ///< target cell ID
-    std::vector <ErabAdmittedItem> admittedBearers; ///< admitted bearers
-    std::vector <ErabNotAdmittedItem> notAdmittedBearers; ///< not admitted bearers
-    Ptr<Packet>         rrcContext; ///< RRC context
+    uint16_t oldEnbUeX2apId;                             ///< old ENB UE X2 AP ID
+    uint16_t newEnbUeX2apId;                             ///< new ENB UE X2 AP ID
+    uint16_t sourceCellId;                               ///< source cell ID
+    uint16_t targetCellId;                               ///< target cell ID
+    std::vector<ErabAdmittedItem> admittedBearers;       ///< admitted bearers
+    std::vector<ErabNotAdmittedItem> notAdmittedBearers; ///< not admitted bearers
+    Ptr<Packet> rrcContext;                              ///< RRC context
   };
 
   /**
@@ -261,11 +261,11 @@ public:
    */
   struct HandoverPreparationFailureParams
   {
-    uint16_t            oldEnbUeX2apId; ///< old ENB UE X2 AP ID
-    uint16_t            sourceCellId; ///< source cell ID
-    uint16_t            targetCellId; ///< target cell ID
-    uint16_t            cause; ///< cause
-    uint16_t            criticalityDiagnostics; ///< criticality diagnostics
+    uint16_t oldEnbUeX2apId;         ///< old ENB UE X2 AP ID
+    uint16_t sourceCellId;           ///< source cell ID
+    uint16_t targetCellId;           ///< target cell ID
+    uint16_t cause;                  ///< cause
+    uint16_t criticalityDiagnostics; ///< criticality diagnostics
   };
 
   /**
@@ -275,11 +275,12 @@ public:
    */
   struct SnStatusTransferParams
   {
-    uint16_t            oldEnbUeX2apId; ///< old ENB UE X2 AP ID
-    uint16_t            newEnbUeX2apId; ///< new ENB UE X2 AP ID
-    uint16_t            sourceCellId; ///< source cell ID
-    uint16_t            targetCellId; ///< target cell ID
-    std::vector <ErabsSubjectToStatusTransferItem> erabsSubjectToStatusTransferList; ///< ERABs subject to status transfer list
+    uint16_t oldEnbUeX2apId; ///< old ENB UE X2 AP ID
+    uint16_t newEnbUeX2apId; ///< new ENB UE X2 AP ID
+    uint16_t sourceCellId;   ///< source cell ID
+    uint16_t targetCellId;   ///< target cell ID
+    std::vector<ErabsSubjectToStatusTransferItem>
+        erabsSubjectToStatusTransferList; ///< ERABs subject to status transfer list
   };
 
   /**
@@ -289,10 +290,10 @@ public:
    */
   struct UeContextReleaseParams
   {
-    uint16_t            oldEnbUeX2apId; ///< old ENB UE X2 AP ID
-    uint16_t            newEnbUeX2apId; ///< new ENB UE X2 AP ID
-    uint16_t            sourceCellId; ///< source cell ID
-    uint16_t            targetCellId; ///< target cell ID
+    uint16_t oldEnbUeX2apId; ///< old ENB UE X2 AP ID
+    uint16_t newEnbUeX2apId; ///< new ENB UE X2 AP ID
+    uint16_t sourceCellId;   ///< source cell ID
+    uint16_t targetCellId;   ///< target cell ID
   };
 
   /**
@@ -302,8 +303,8 @@ public:
    */
   struct LoadInformationParams
   {
-    uint16_t            targetCellId {UINT16_MAX}; ///< target cell ID
-    std::vector <CellInformationItem> cellInformationList; ///< cell information list
+    uint16_t targetCellId{ UINT16_MAX };                  ///< target cell ID
+    std::vector<CellInformationItem> cellInformationList; ///< cell information list
   };
 
   /**
@@ -313,10 +314,11 @@ public:
    */
   struct ResourceStatusUpdateParams
   {
-    uint16_t            targetCellId; ///< target cell ID
-    uint16_t            enb1MeasurementId; ///< ENB1 measurement ID
-    uint16_t            enb2MeasurementId; ///< ENB2 measurement ID
-    std::vector <CellMeasurementResultItem> cellMeasurementResultList; ///< cell measurement result list
+    uint16_t targetCellId;      ///< target cell ID
+    uint16_t enb1MeasurementId; ///< ENB1 measurement ID
+    uint16_t enb2MeasurementId; ///< ENB2 measurement ID
+    std::vector<CellMeasurementResultItem>
+        cellMeasurementResultList; ///< cell measurement result list
   };
 
   /**
@@ -327,14 +329,12 @@ public:
    */
   struct UeDataParams
   {
-    uint16_t    sourceCellId; ///< source cell ID
-    uint16_t    targetCellId; ///< target cell ID
-    uint32_t    gtpTeid; ///< GTP TEID
-    Ptr<Packet> ueData; ///< UE data
+    uint16_t sourceCellId; ///< source cell ID
+    uint16_t targetCellId; ///< target cell ID
+    uint32_t gtpTeid;      ///< GTP TEID
+    Ptr<Packet> ueData;    ///< UE data
   };
-
 };
-
 
 /**
  * These service primitives of this part of the X2 SAP
@@ -397,7 +397,6 @@ public:
    */
   virtual void SendUeData (UeDataParams params) = 0;
 };
-
 
 /**
  * These service primitives of this part of the X2 SAP
@@ -536,12 +535,14 @@ private:
 
 template <class C>
 EpcX2SpecificEpcX2SapProvider<C>::EpcX2SpecificEpcX2SapProvider (C* x2)
-  : m_x2 (x2)
-{}
+    : m_x2 (x2)
+{
+}
 
 template <class C>
 EpcX2SpecificEpcX2SapProvider<C>::EpcX2SpecificEpcX2SapProvider ()
-{}
+{
+}
 
 template <class C>
 void
@@ -559,7 +560,8 @@ EpcX2SpecificEpcX2SapProvider<C>::SendHandoverRequestAck (HandoverRequestAckPara
 
 template <class C>
 void
-EpcX2SpecificEpcX2SapProvider<C>::SendHandoverPreparationFailure (HandoverPreparationFailureParams params)
+EpcX2SpecificEpcX2SapProvider<C>::SendHandoverPreparationFailure (
+    HandoverPreparationFailureParams params)
 {
   m_x2->DoSendHandoverPreparationFailure (params);
 }
@@ -672,12 +674,14 @@ private:
 
 template <class C>
 EpcX2SpecificEpcX2SapUser<C>::EpcX2SpecificEpcX2SapUser (C* rrc)
-  : m_rrc (rrc)
-{}
+    : m_rrc (rrc)
+{
+}
 
 template <class C>
 EpcX2SpecificEpcX2SapUser<C>::EpcX2SpecificEpcX2SapUser ()
-{}
+{
+}
 
 template <class C>
 void
@@ -695,7 +699,8 @@ EpcX2SpecificEpcX2SapUser<C>::RecvHandoverRequestAck (HandoverRequestAckParams p
 
 template <class C>
 void
-EpcX2SpecificEpcX2SapUser<C>::RecvHandoverPreparationFailure (HandoverPreparationFailureParams params)
+EpcX2SpecificEpcX2SapUser<C>::RecvHandoverPreparationFailure (
+    HandoverPreparationFailureParams params)
 {
   m_rrc->DoRecvHandoverPreparationFailure (params);
 }

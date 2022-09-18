@@ -22,7 +22,8 @@
 
 #include <ns3/ptr.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class SpectrumValue;
 
@@ -66,9 +67,8 @@ private:
    * A scaling factor for the noise power.
    */
   double m_noiseFactor;
-
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /*  LR_WPAN_SPECTRUM_VALUE_HELPER_H */

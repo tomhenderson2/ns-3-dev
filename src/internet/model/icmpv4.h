@@ -22,11 +22,13 @@
 #define ICMPV4_H
 
 #include "ns3/header.h"
-#include "ns3/ptr.h"
 #include "ns3/ipv4-header.h"
+#include "ns3/ptr.h"
+
 #include <stdint.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 
@@ -40,7 +42,6 @@ class Packet;
 class Icmpv4Header : public Header
 {
 public:
-
   /**
    * ICMP type code.
    */
@@ -92,12 +93,12 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
-  uint8_t m_type; //!< ICMP type
-  uint8_t m_code; //!< ICMP code
-  bool m_calcChecksum;  //!< true if checksum is calculated
+  uint8_t m_type;      //!< ICMP type
+  uint8_t m_code;      //!< ICMP code
+  bool m_calcChecksum; //!< true if checksum is calculated
 };
 
 /**
@@ -145,7 +146,6 @@ public:
    */
   uint32_t GetData (uint8_t payload[]) const;
 
-
   /**
    * Get ICMP type
    * \returns the ICMP type
@@ -157,12 +157,12 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
   uint16_t m_identifier; //!< identifier
   uint16_t m_sequence;   //!< sequence number
-  uint8_t *m_data;       //!< data
+  uint8_t* m_data;       //!< data
   uint32_t m_dataSize;   //!< data size
 };
 
@@ -233,14 +233,13 @@ private:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
   uint16_t m_nextHopMtu; //!< next hop MTU
   Ipv4Header m_header;   //!< carried IPv4 header
   uint8_t m_data[8];     //!< carried data
 };
-
 
 /**
  * \ingroup icmp
@@ -292,11 +291,11 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
-  Ipv4Header m_header;   //!< carried IPv4 header
-  uint8_t m_data[8];     //!< carried data
+  Ipv4Header m_header; //!< carried IPv4 header
+  uint8_t m_data[8];   //!< carried data
 };
 
 } // namespace ns3

@@ -18,11 +18,13 @@
 #define V4PING_H
 
 #include "ns3/application.h"
-#include "ns3/traced-callback.h"
 #include "ns3/average.h"
+#include "ns3/traced-callback.h"
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Socket;
 
@@ -62,14 +64,14 @@ private:
    * \param buffer the buffer to write to
    * \param data the data to write
    */
-  void Write32 (uint8_t *buffer, const uint32_t data);
+  void Write32 (uint8_t* buffer, const uint32_t data);
   /**
    * \brief Writes data from a little-endian formatted buffer to data.
    *
    * \param buffer the buffer to read from
    * \param data the read data
    */
-  void Read32 (const uint8_t *buffer, uint32_t &data);
+  void Read32 (const uint8_t* buffer, uint32_t& data);
 
   // inherited from Application base class.
   virtual void StartApplication (void);
@@ -98,7 +100,8 @@ private:
   Time m_interval;
   /**
    * Specifies  the number of data bytes to be sent.
-   * The default is 56, which translates into 64 ICMP data bytes when combined with the 8 bytes of ICMP header data.
+   * The default is 56, which translates into 64 ICMP data bytes when combined with the 8 bytes of
+   * ICMP header data.
    */
   uint32_t m_size;
   /// The socket we send packets from

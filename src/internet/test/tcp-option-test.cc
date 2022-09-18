@@ -17,11 +17,11 @@
  *
  */
 
-#include "ns3/test.h"
 #include "ns3/core-module.h"
-#include "ns3/tcp-option.h"
-#include "ns3/tcp-option-winscale.h"
 #include "ns3/tcp-option-ts.h"
+#include "ns3/tcp-option-winscale.h"
+#include "ns3/tcp-option.h"
+#include "ns3/test.h"
 
 #include <string.h>
 
@@ -56,13 +56,12 @@ private:
   virtual void DoRun (void);
   virtual void DoTeardown (void);
 
-  uint8_t m_scale;  //!< Window scaling.
-  Buffer m_buffer;  //!< Buffer.
+  uint8_t m_scale; //!< Window scaling.
+  Buffer m_buffer; //!< Buffer.
 };
 
-
 TcpOptionWSTestCase::TcpOptionWSTestCase (std::string name, uint8_t scale)
-  : TestCase (name)
+    : TestCase (name)
 {
   m_scale = scale;
 }
@@ -104,8 +103,8 @@ TcpOptionWSTestCase::TestDeserialize ()
 
 void
 TcpOptionWSTestCase::DoTeardown ()
-{}
-
+{
+}
 
 /**
  * \ingroup internet-test
@@ -116,7 +115,6 @@ TcpOptionWSTestCase::DoTeardown ()
 class TcpOptionTSTestCase : public TestCase
 {
 public:
-
   /**
    * \brief Constructor.
    * \param name Test description.
@@ -141,9 +139,8 @@ private:
   Buffer m_buffer;      //!< Buffer.
 };
 
-
 TcpOptionTSTestCase::TcpOptionTSTestCase (std::string name)
-  : TestCase (name)
+    : TestCase (name)
 {
   m_timestamp = 0;
   m_echo = 0;
@@ -197,7 +194,8 @@ TcpOptionTSTestCase::TestDeserialize ()
 
 void
 TcpOptionTSTestCase::DoTeardown ()
-{}
+{
+}
 
 /**
  * \ingroup internet-test
@@ -209,15 +207,15 @@ class TcpOptionTestSuite : public TestSuite
 {
 public:
   TcpOptionTestSuite ()
-    : TestSuite ("tcp-option", UNIT)
+      : TestSuite ("tcp-option", UNIT)
   {
     for (uint8_t i = 0; i < 15; ++i)
       {
         AddTestCase (new TcpOptionWSTestCase ("Testing window scale value", i), TestCase::QUICK);
       }
-    AddTestCase (new TcpOptionTSTestCase ("Testing serialization of random values for timestamp"), TestCase::QUICK);
+    AddTestCase (new TcpOptionTSTestCase ("Testing serialization of random values for timestamp"),
+                 TestCase::QUICK);
   }
-
 };
 
 static TcpOptionTestSuite g_TcpOptionTestSuite; //!< Static variable for test initialization

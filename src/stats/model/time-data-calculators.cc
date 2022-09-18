@@ -18,10 +18,10 @@
  * Author: Joe Kopena (tjkopena@cs.drexel.edu)
  */
 
+#include "time-data-calculators.h"
+
 #include "ns3/log.h"
 #include "ns3/nstime.h"
-
-#include "time-data-calculators.h"
 
 using namespace ns3;
 
@@ -35,18 +35,20 @@ TimeMinMaxAvgTotalCalculator::TimeMinMaxAvgTotalCalculator ()
 
   m_count = 0;
 }
+
 TimeMinMaxAvgTotalCalculator::~TimeMinMaxAvgTotalCalculator ()
 {
   NS_LOG_FUNCTION (this);
 }
+
 /* static */
 TypeId
 TimeMinMaxAvgTotalCalculator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TimeMinMaxAvgTotalCalculator")
-    .SetParent<DataCalculator> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<TimeMinMaxAvgTotalCalculator> ();
+                          .SetParent<DataCalculator> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<TimeMinMaxAvgTotalCalculator> ();
   return tid;
 }
 
@@ -79,7 +81,6 @@ TimeMinMaxAvgTotalCalculator::Update (const Time i)
             {
               m_max = i;
             }
-
         }
       else
         {
@@ -88,12 +89,12 @@ TimeMinMaxAvgTotalCalculator::Update (const Time i)
           m_total = i;
         }
       m_count++;
-
     }
   // end TimeMinMaxAvgTotalCalculator::Update
 }
+
 void
-TimeMinMaxAvgTotalCalculator::Output (DataOutputCallback &callback) const
+TimeMinMaxAvgTotalCalculator::Output (DataOutputCallback& callback) const
 {
   NS_LOG_FUNCTION (this << &callback);
 

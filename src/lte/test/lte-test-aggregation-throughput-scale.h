@@ -70,7 +70,7 @@ private:
   double GetThroughput (uint8_t numberOfComponentCarriers);
 
   uint16_t m_expectedCellId; ///< Cell ID UE is expected to attach to
-  uint16_t m_actualCellId; ///< Cell ID UE has attached to
+  uint16_t m_actualCellId;   ///< Cell ID UE has attached to
 };
 
 #endif /* LTE_AGGREGATION_THROUGHPUT_SCALE_H */

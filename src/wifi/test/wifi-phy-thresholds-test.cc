@@ -18,27 +18,27 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/spectrum-wifi-helper.h"
-#include "ns3/wifi-spectrum-value-helper.h"
-#include "ns3/spectrum-wifi-phy.h"
 #include "ns3/interference-helper.h"
+#include "ns3/log.h"
 #include "ns3/nist-error-rate-model.h"
-#include "ns3/wifi-mac-header.h"
-#include "ns3/wifi-spectrum-signal-parameters.h"
-#include "ns3/wifi-utils.h"
-#include "ns3/wifi-psdu.h"
-#include "ns3/ofdm-ppdu.h"
 #include "ns3/ofdm-phy.h"
+#include "ns3/ofdm-ppdu.h"
+#include "ns3/spectrum-wifi-helper.h"
+#include "ns3/spectrum-wifi-phy.h"
+#include "ns3/test.h"
+#include "ns3/wifi-mac-header.h"
+#include "ns3/wifi-psdu.h"
+#include "ns3/wifi-spectrum-signal-parameters.h"
+#include "ns3/wifi-spectrum-value-helper.h"
+#include "ns3/wifi-utils.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("WifiPhyThresholdsTest");
 
 static const uint8_t CHANNEL_NUMBER = 36;
-static const uint32_t FREQUENCY = 5180; //MHz
-static const uint16_t CHANNEL_WIDTH = 20; //MHz
+static const uint32_t FREQUENCY = 5180;   // MHz
+static const uint16_t CHANNEL_WIDTH = 20; // MHz
 
 /**
  * \ingroup wifi-test
@@ -86,8 +86,10 @@ protected:
    * \param txVector the transmit vector
    * \param statusPerMpdu reception status per MPDU
    */
-  virtual void RxSuccess (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                          WifiTxVector txVector, std::vector<bool> statusPerMpdu);
+  virtual void RxSuccess (Ptr<WifiPsdu> psdu,
+                          RxSignalInfo rxSignalInfo,
+                          WifiTxVector txVector,
+                          std::vector<bool> statusPerMpdu);
   /**
    * PHY receive failure callback function
    * \param psdu the PSDU
@@ -107,12 +109,12 @@ protected:
    */
   virtual void PhyStateChanged (Time start, Time duration, WifiPhyState newState);
 
-  Ptr<SpectrumWifiPhy> m_phy; ///< PHY object
-  uint32_t m_rxSuccess;       ///< count number of successfully received packets
-  uint32_t m_rxFailure;       ///< count number of unsuccessfully received packets
-  uint32_t m_rxDropped;       ///< count number of dropped packets
-  uint32_t m_stateChanged;    ///< count number of PHY state change
-  uint32_t m_rxStateCount;    ///< count number of PHY state change to RX state
+  Ptr<SpectrumWifiPhy> m_phy;   ///< PHY object
+  uint32_t m_rxSuccess;         ///< count number of successfully received packets
+  uint32_t m_rxFailure;         ///< count number of unsuccessfully received packets
+  uint32_t m_rxDropped;         ///< count number of dropped packets
+  uint32_t m_stateChanged;      ///< count number of PHY state change
+  uint32_t m_rxStateCount;      ///< count number of PHY state change to RX state
   uint32_t m_idleStateCount;    ///< count number of PHY state change to IDLE state
   uint32_t m_ccabusyStateCount; ///< count number of PHY state change to CCA_BUSY state
 
@@ -122,23 +124,26 @@ private:
 };
 
 WifiPhyThresholdsTest::WifiPhyThresholdsTest (std::string test_name)
-  : TestCase (test_name),
-    m_rxSuccess (0),
-    m_rxFailure (0),
-    m_rxDropped (0),
-    m_stateChanged (0),
-    m_rxStateCount (0),
-    m_idleStateCount (0),
-    m_ccabusyStateCount (0)
-{}
+    : TestCase (test_name),
+      m_rxSuccess (0),
+      m_rxFailure (0),
+      m_rxDropped (0),
+      m_stateChanged (0),
+      m_rxStateCount (0),
+      m_idleStateCount (0),
+      m_ccabusyStateCount (0)
+{
+}
 
 WifiPhyThresholdsTest::~WifiPhyThresholdsTest ()
-{}
+{
+}
 
 Ptr<SpectrumSignalParameters>
 WifiPhyThresholdsTest::MakeWifiSignal (double txPowerWatts)
 {
-  WifiTxVector txVector = WifiTxVector (OfdmPhy::GetOfdmRate6Mbps (), 0, WIFI_PREAMBLE_LONG, 800, 1, 1, 0, 20, false);
+  WifiTxVector txVector
+      = WifiTxVector (OfdmPhy::GetOfdmRate6Mbps (), 0, WIFI_PREAMBLE_LONG, 800, 1, 1, 0, 20, false);
 
   Ptr<Packet> pkt = Create<Packet> (1000);
   WifiMacHeader hdr;
@@ -151,7 +156,11 @@ WifiPhyThresholdsTest::MakeWifiSignal (double txPowerWatts)
 
   Ptr<WifiPpdu> ppdu = Create<OfdmPpdu> (psdu, txVector, FREQUENCY, WIFI_PHY_BAND_5GHZ, 0);
 
-  Ptr<SpectrumValue> txPowerSpectrum = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (FREQUENCY, CHANNEL_WIDTH, txPowerWatts, CHANNEL_WIDTH);
+  Ptr<SpectrumValue> txPowerSpectrum
+      = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (FREQUENCY,
+                                                                     CHANNEL_WIDTH,
+                                                                     txPowerWatts,
+                                                                     CHANNEL_WIDTH);
   Ptr<WifiSpectrumSignalParameters> txParams = Create<WifiSpectrumSignalParameters> ();
   txParams->psd = txPowerSpectrum;
   txParams->txPhy = 0;
@@ -163,7 +172,11 @@ WifiPhyThresholdsTest::MakeWifiSignal (double txPowerWatts)
 Ptr<SpectrumSignalParameters>
 WifiPhyThresholdsTest::MakeForeignSignal (double txPowerWatts)
 {
-  Ptr<SpectrumValue> txPowerSpectrum = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (FREQUENCY, CHANNEL_WIDTH, txPowerWatts, CHANNEL_WIDTH);
+  Ptr<SpectrumValue> txPowerSpectrum
+      = WifiSpectrumValueHelper::CreateHeOfdmTxPowerSpectralDensity (FREQUENCY,
+                                                                     CHANNEL_WIDTH,
+                                                                     txPowerWatts,
+                                                                     CHANNEL_WIDTH);
   Ptr<SpectrumSignalParameters> txParams = Create<SpectrumSignalParameters> ();
   txParams->psd = txPowerSpectrum;
   txParams->txPhy = 0;
@@ -185,8 +198,10 @@ WifiPhyThresholdsTest::SendSignal (double txPowerWatts, bool wifiSignal)
 }
 
 void
-WifiPhyThresholdsTest::RxSuccess (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                                  WifiTxVector txVector, std::vector<bool> statusPerMpdu)
+WifiPhyThresholdsTest::RxSuccess (Ptr<WifiPsdu> psdu,
+                                  RxSignalInfo rxSignalInfo,
+                                  WifiTxVector txVector,
+                                  std::vector<bool> statusPerMpdu)
 {
   NS_LOG_FUNCTION (this << *psdu << rxSignalInfo << txVector);
   m_rxSuccess++;
@@ -234,11 +249,14 @@ WifiPhyThresholdsTest::DoSetup (void)
   m_phy->SetInterferenceHelper (interferenceHelper);
   Ptr<ErrorRateModel> error = CreateObject<NistErrorRateModel> ();
   m_phy->SetErrorRateModel (error);
-  m_phy->SetOperatingChannel (WifiPhy::ChannelTuple {CHANNEL_NUMBER, 0, WIFI_PHY_BAND_5GHZ, 0});
+  m_phy->SetOperatingChannel (WifiPhy::ChannelTuple{ CHANNEL_NUMBER, 0, WIFI_PHY_BAND_5GHZ, 0 });
   m_phy->SetReceiveOkCallback (MakeCallback (&WifiPhyThresholdsTest::RxSuccess, this));
   m_phy->SetReceiveErrorCallback (MakeCallback (&WifiPhyThresholdsTest::RxFailure, this));
-  m_phy->TraceConnectWithoutContext ("PhyRxDrop", MakeCallback (&WifiPhyThresholdsTest::RxDropped, this));
-  m_phy->GetState ()->TraceConnectWithoutContext ("State", MakeCallback (&WifiPhyThresholdsTest::PhyStateChanged, this));
+  m_phy->TraceConnectWithoutContext ("PhyRxDrop",
+                                     MakeCallback (&WifiPhyThresholdsTest::RxDropped, this));
+  m_phy->GetState ()->TraceConnectWithoutContext (
+      "State",
+      MakeCallback (&WifiPhyThresholdsTest::PhyStateChanged, this));
 }
 
 void
@@ -266,24 +284,36 @@ public:
 };
 
 WifiPhyThresholdsWeakWifiSignalTest::WifiPhyThresholdsWeakWifiSignalTest ()
-  : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test weak wifi signal reception")
-{}
+    : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test weak wifi signal reception")
+{
+}
 
 WifiPhyThresholdsWeakWifiSignalTest::~WifiPhyThresholdsWeakWifiSignalTest ()
-{}
+{
+}
 
 void
 WifiPhyThresholdsWeakWifiSignalTest::DoRun (void)
 {
   double txPowerWatts = DbmToW (-110);
 
-  Simulator::Schedule (Seconds (1), &WifiPhyThresholdsWeakWifiSignalTest::SendSignal, this, txPowerWatts, true);
+  Simulator::Schedule (Seconds (1),
+                       &WifiPhyThresholdsWeakWifiSignalTest::SendSignal,
+                       this,
+                       txPowerWatts,
+                       true);
 
   Simulator::Run ();
   Simulator::Destroy ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_rxDropped + m_rxSuccess + m_rxFailure, 0, "Reception should not have been triggered if packet is weaker than RxSensitivity threshold");
-  NS_TEST_ASSERT_MSG_EQ (m_stateChanged, 0, "State should stay idle if reception involves a signal weaker than RxSensitivity threshold");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_rxDropped + m_rxSuccess + m_rxFailure,
+      0,
+      "Reception should not have been triggered if packet is weaker than RxSensitivity threshold");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_stateChanged,
+      0,
+      "State should stay idle if reception involves a signal weaker than RxSensitivity threshold");
 }
 
 /**
@@ -304,24 +334,35 @@ public:
 };
 
 WifiPhyThresholdsWeakForeignSignalTest::WifiPhyThresholdsWeakForeignSignalTest ()
-  : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test weak foreign signal reception")
-{}
+    : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test weak foreign signal reception")
+{
+}
 
 WifiPhyThresholdsWeakForeignSignalTest::~WifiPhyThresholdsWeakForeignSignalTest ()
-{}
+{
+}
 
 void
 WifiPhyThresholdsWeakForeignSignalTest::DoRun (void)
 {
   double txPowerWatts = DbmToW (-90);
 
-  Simulator::Schedule (Seconds (1), &WifiPhyThresholdsWeakForeignSignalTest::SendSignal, this, txPowerWatts, false);
+  Simulator::Schedule (Seconds (1),
+                       &WifiPhyThresholdsWeakForeignSignalTest::SendSignal,
+                       this,
+                       txPowerWatts,
+                       false);
 
   Simulator::Run ();
   Simulator::Destroy ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_rxDropped + m_rxSuccess + m_rxFailure, 0, "Reception of non-wifi packet should not be triggered");
-  NS_TEST_ASSERT_MSG_EQ (m_stateChanged, 0, "State should stay idle if reception involves a signal weaker than RxSensitivity threshold");
+  NS_TEST_ASSERT_MSG_EQ (m_rxDropped + m_rxSuccess + m_rxFailure,
+                         0,
+                         "Reception of non-wifi packet should not be triggered");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_stateChanged,
+      0,
+      "State should stay idle if reception involves a signal weaker than RxSensitivity threshold");
 }
 
 /**
@@ -342,26 +383,37 @@ public:
 };
 
 WifiPhyThresholdsStrongWifiSignalTest::WifiPhyThresholdsStrongWifiSignalTest ()
-  : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test strong wifi signal reception")
-{}
+    : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test strong wifi signal reception")
+{
+}
 
 WifiPhyThresholdsStrongWifiSignalTest::~WifiPhyThresholdsStrongWifiSignalTest ()
-{}
+{
+}
 
 void
 WifiPhyThresholdsStrongWifiSignalTest::DoRun (void)
 {
   double txPowerWatts = DbmToW (-60);
 
-  Simulator::Schedule (Seconds (1), &WifiPhyThresholdsStrongWifiSignalTest::SendSignal, this, txPowerWatts, true);
+  Simulator::Schedule (Seconds (1),
+                       &WifiPhyThresholdsStrongWifiSignalTest::SendSignal,
+                       this,
+                       txPowerWatts,
+                       true);
 
   Simulator::Run ();
   Simulator::Destroy ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_rxDropped + m_rxFailure, 0, "Packet reception should have been successfull");
+  NS_TEST_ASSERT_MSG_EQ (m_rxDropped + m_rxFailure,
+                         0,
+                         "Packet reception should have been successfull");
   NS_TEST_ASSERT_MSG_EQ (m_rxSuccess, 1, "Packet should have been successfully received");
   NS_TEST_ASSERT_MSG_EQ (m_ccabusyStateCount, 2, "State should have moved to CCA_BUSY once");
-  NS_TEST_ASSERT_MSG_EQ (m_stateChanged, 4, "State should have moved to CCA_BUSY, then to RX and finally back to IDLE");
+  NS_TEST_ASSERT_MSG_EQ (
+      m_stateChanged,
+      4,
+      "State should have moved to CCA_BUSY, then to RX and finally back to IDLE");
   NS_TEST_ASSERT_MSG_EQ (m_rxStateCount, 1, "State should have moved to RX once");
   NS_TEST_ASSERT_MSG_EQ (m_idleStateCount, 1, "State should have moved to IDLE once");
 }
@@ -384,24 +436,34 @@ public:
 };
 
 WifiPhyThresholdsStrongForeignSignalTest::WifiPhyThresholdsStrongForeignSignalTest ()
-  : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test weak foreign signal reception")
-{}
+    : WifiPhyThresholdsTest ("WifiPhy reception thresholds: test weak foreign signal reception")
+{
+}
 
 WifiPhyThresholdsStrongForeignSignalTest::~WifiPhyThresholdsStrongForeignSignalTest ()
-{}
+{
+}
 
 void
 WifiPhyThresholdsStrongForeignSignalTest::DoRun (void)
 {
   double txPowerWatts = DbmToW (-60);
 
-  Simulator::Schedule (Seconds (1), &WifiPhyThresholdsStrongForeignSignalTest::SendSignal, this, txPowerWatts, false);
+  Simulator::Schedule (Seconds (1),
+                       &WifiPhyThresholdsStrongForeignSignalTest::SendSignal,
+                       this,
+                       txPowerWatts,
+                       false);
 
   Simulator::Run ();
   Simulator::Destroy ();
 
-  NS_TEST_ASSERT_MSG_EQ (m_rxDropped + m_rxSuccess + m_rxFailure, 0, "Reception of non-wifi packet should not be triggered");
-  NS_TEST_ASSERT_MSG_EQ (m_idleStateCount, 1, "State should have moved to CCA-BUSY then back to IDLE");
+  NS_TEST_ASSERT_MSG_EQ (m_rxDropped + m_rxSuccess + m_rxFailure,
+                         0,
+                         "Reception of non-wifi packet should not be triggered");
+  NS_TEST_ASSERT_MSG_EQ (m_idleStateCount,
+                         1,
+                         "State should have moved to CCA-BUSY then back to IDLE");
 }
 
 /**
@@ -417,7 +479,7 @@ public:
 };
 
 WifiPhyThresholdsTestSuite::WifiPhyThresholdsTestSuite ()
-  : TestSuite ("wifi-phy-thresholds", UNIT)
+    : TestSuite ("wifi-phy-thresholds", UNIT)
 {
   AddTestCase (new WifiPhyThresholdsWeakWifiSignalTest, TestCase::QUICK);
   AddTestCase (new WifiPhyThresholdsWeakForeignSignalTest, TestCase::QUICK);

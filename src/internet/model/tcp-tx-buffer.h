@@ -23,12 +23,13 @@
 #define TCP_TX_BUFFER_H
 
 #include "ns3/object.h"
-#include "ns3/traced-value.h"
 #include "ns3/sequence-number.h"
 #include "ns3/tcp-option-sack.h"
 #include "ns3/tcp-tx-item.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
+namespace ns3
+{
 class Packet;
 
 /**
@@ -286,7 +287,7 @@ public:
    * of an Item (because it was, probably, ACKed)
    */
   void DiscardUpTo (const SequenceNumber32& seq,
-                    const Callback<void, TcpTxItem *> &beforeDelCb = m_nullCb);
+                    const Callback<void, TcpTxItem*>& beforeDelCb = m_nullCb);
 
   /**
    * \brief Update the scoreboard
@@ -295,8 +296,8 @@ public:
    * SACKed by the receiver.
    * \returns the number of bytes newly sacked by the list of blocks
    */
-  uint32_t Update (const TcpOptionSack::SackList &list,
-                   const Callback<void, TcpTxItem *> &sackedCb = m_nullCb);
+  uint32_t Update (const TcpOptionSack::SackList& list,
+                   const Callback<void, TcpTxItem*>& sackedCb = m_nullCb);
 
   /**
    * \brief Check if a segment is lost
@@ -307,7 +308,7 @@ public:
    * \param seq sequence to check
    * \return true if the sequence is supposed to be lost, false otherwise
    */
-  bool IsLost (const SequenceNumber32 &seq) const;
+  bool IsLost (const SequenceNumber32& seq) const;
 
   /**
    * \brief Get the next sequence number to transmit, according to RFC 6675
@@ -317,7 +318,7 @@ public:
    * \param isRecovery true if the socket congestion state is in recovery mode
    * \return true is seq is updated, false otherwise
    */
-  bool NextSeg (SequenceNumber32 *seq, SequenceNumber32 *seqHigh, bool isRecovery) const;
+  bool NextSeg (SequenceNumber32* seq, SequenceNumber32* seqHigh, bool isRecovery) const;
 
   /**
    * \brief Return total bytes in flight
@@ -408,7 +409,7 @@ public:
   void SetRWndCallback (Callback<uint32_t> rWndCallback);
 
 private:
-  friend std::ostream & operator<< (std::ostream & os, TcpTxBuffer const & tcpTxBuf);
+  friend std::ostream& operator<< (std::ostream& os, const TcpTxBuffer& tcpTxBuf);
 
   typedef std::list<TcpTxItem*> PacketList; //!< container for data stored in the buffer
 
@@ -441,7 +442,7 @@ private:
    * \param item Item that will be discarded
    * \param size size to remove (can be different from pktSize because of fragmentation)
    */
-  void RemoveFromCounts (TcpTxItem *item, uint32_t size);
+  void RemoveFromCounts (TcpTxItem* item, uint32_t size);
 
   /**
    * \brief Decide if a segment is lost based on RFC 6675 algorithm.
@@ -449,7 +450,7 @@ private:
    * \param segment Iterator to the sequence
    * \return true if seq is lost per RFC 6675, false otherwise
    */
-  bool IsLostRFC (const SequenceNumber32 &seq, const PacketList::const_iterator &segment) const;
+  bool IsLostRFC (const SequenceNumber32& seq, const PacketList::const_iterator& segment) const;
 
   /**
    * \brief Calculate the number of bytes in flight per RFC 6675
@@ -487,7 +488,7 @@ private:
    * \param seq sequence requested
    * \returns the item that contains the right packet
    */
-  TcpTxItem* GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32 &seq);
+  TcpTxItem* GetTransmittedSegment (uint32_t numBytes, const SequenceNumber32& seq);
 
   /**
    * \brief Get a block (which is returned as Packet) from a list
@@ -559,9 +560,11 @@ private:
    * \param listEdited output parameter which indicates if the list has been edited
    * \return the item that contains the right packet
    */
-  TcpTxItem* GetPacketFromList (PacketList &list, const SequenceNumber32 &startingSeq,
-                                uint32_t numBytes, const SequenceNumber32 &requestedSeq,
-                                bool *listEdited = nullptr) const;
+  TcpTxItem* GetPacketFromList (PacketList& list,
+                                const SequenceNumber32& startingSeq,
+                                uint32_t numBytes,
+                                const SequenceNumber32& requestedSeq,
+                                bool* listEdited = nullptr) const;
 
   /**
    * \brief Merge two TcpTxItem
@@ -573,7 +576,7 @@ private:
    * \param t1 first item
    * \param t2 second item
    */
-  void MergeItems (TcpTxItem *t1, TcpTxItem *t2) const;
+  void MergeItems (TcpTxItem* t1, TcpTxItem* t2) const;
 
   /**
    * \brief Split one TcpTxItem
@@ -585,7 +588,7 @@ private:
    * \param t2 second item
    * \param size Size to split
    */
-  void SplitItems (TcpTxItem *t1, TcpTxItem *t2, uint32_t size) const;
+  void SplitItems (TcpTxItem* t1, TcpTxItem* t2, uint32_t size) const;
 
   /**
    * \brief Check if the values of sacked, lost, retrans, are in sync
@@ -597,29 +600,29 @@ private:
    * \brief Find the highest SACK byte
    * \return a pair with the highest byte and an iterator inside m_sentList
    */
-  std::pair <TcpTxBuffer::PacketList::const_iterator, SequenceNumber32>
-  FindHighestSacked () const;
+  std::pair<TcpTxBuffer::PacketList::const_iterator, SequenceNumber32> FindHighestSacked () const;
 
-  PacketList m_appList;  //!< Buffer for application data
-  PacketList m_sentList; //!< Buffer for sent (but not acked) data
-  uint32_t m_maxBuffer;  //!< Max number of data bytes in buffer (SND.WND)
-  uint32_t m_size;       //!< Size of all data in this buffer
-  uint32_t m_sentSize;   //!< Size of sent (and not discarded) segments
+  PacketList m_appList;              //!< Buffer for application data
+  PacketList m_sentList;             //!< Buffer for sent (but not acked) data
+  uint32_t m_maxBuffer;              //!< Max number of data bytes in buffer (SND.WND)
+  uint32_t m_size;                   //!< Size of all data in this buffer
+  uint32_t m_sentSize;               //!< Size of sent (and not discarded) segments
   Callback<uint32_t> m_rWndCallback; //!< Callback to obtain RCV.WND value
 
-  TracedValue<SequenceNumber32> m_firstByteSeq; //!< Sequence number of the first byte in data (SND.UNA)
-  std::pair <PacketList::const_iterator, SequenceNumber32> m_highestSack; //!< Highest SACK byte
+  TracedValue<SequenceNumber32>
+      m_firstByteSeq; //!< Sequence number of the first byte in data (SND.UNA)
+  std::pair<PacketList::const_iterator, SequenceNumber32> m_highestSack; //!< Highest SACK byte
 
-  uint32_t m_lostOut   {0}; //!< Number of lost bytes
-  uint32_t m_sackedOut {0}; //!< Number of sacked bytes
-  uint32_t m_retrans   {0}; //!< Number of retransmitted bytes
+  uint32_t m_lostOut{ 0 };   //!< Number of lost bytes
+  uint32_t m_sackedOut{ 0 }; //!< Number of sacked bytes
+  uint32_t m_retrans{ 0 };   //!< Number of retransmitted bytes
 
-  uint32_t m_dupAckThresh {0}; //!< Duplicate Ack threshold from TcpSocketBase
-  uint32_t m_segmentSize {0}; //!< Segment size from TcpSocketBase
-  bool     m_renoSack {false}; //!< Indicates if AddRenoSack was called
-  bool     m_sackEnabled {true}; //!< Indicates if SACK is enabled on this connection
+  uint32_t m_dupAckThresh{ 0 }; //!< Duplicate Ack threshold from TcpSocketBase
+  uint32_t m_segmentSize{ 0 };  //!< Segment size from TcpSocketBase
+  bool m_renoSack{ false };     //!< Indicates if AddRenoSack was called
+  bool m_sackEnabled{ true };   //!< Indicates if SACK is enabled on this connection
 
-  static Callback<void, TcpTxItem *> m_nullCb; //!< Null callback for an item
+  static Callback<void, TcpTxItem*> m_nullCb; //!< Null callback for an item
 };
 
 /**
@@ -628,7 +631,7 @@ private:
  * \param tcpTxBuf the TcpTxBuffer to print.
  * \returns The output stream.
  */
-std::ostream & operator<< (std::ostream & os, TcpTxBuffer const & tcpTxBuf);
+std::ostream& operator<< (std::ostream& os, const TcpTxBuffer& tcpTxBuf);
 
 /**
  * \brief Output operator.
@@ -636,7 +639,7 @@ std::ostream & operator<< (std::ostream & os, TcpTxBuffer const & tcpTxBuf);
  * \param item the item to print.
  * \returns The output stream.
  */
-std::ostream & operator<< (std::ostream & os, TcpTxItem const & item);
+std::ostream& operator<< (std::ostream& os, const TcpTxItem& item);
 
 } // namespace ns3
 

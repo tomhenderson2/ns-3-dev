@@ -22,12 +22,11 @@
 #ifndef LTE_TEST_DOWNLINK_FR_H
 #define LTE_TEST_DOWNLINK_FR_H
 
-#include "ns3/test.h"
-#include "ns3/spectrum-value.h"
-#include <ns3/lte-rrc-sap.h>
-
-#include "ns3/spectrum-test.h"
 #include "ns3/lte-spectrum-value-helper.h"
+#include "ns3/spectrum-test.h"
+#include "ns3/spectrum-value.h"
+#include "ns3/test.h"
+#include <ns3/lte-rrc-sap.h>
 
 using namespace ns3;
 
@@ -64,8 +63,11 @@ public:
    * \param availableUlRb the available UL per RB
    */
   LteFrTestCase (std::string name,
-                 uint32_t userNum,uint16_t dlBandwidth,uint16_t ulBandwidth,
-                 std::vector<bool> availableDlRb, std::vector<bool> availableUlRb);
+                 uint32_t userNum,
+                 uint16_t dlBandwidth,
+                 uint16_t ulBandwidth,
+                 std::vector<bool> availableDlRb,
+                 std::vector<bool> availableUlRb);
   virtual ~LteFrTestCase ();
 
   /**
@@ -82,17 +84,16 @@ public:
 protected:
   virtual void DoRun (void);
 
-  uint32_t m_userNum; ///< the number of UE nodes
+  uint32_t m_userNum;     ///< the number of UE nodes
   uint16_t m_dlBandwidth; ///< the DL bandwidth
   uint16_t m_ulBandwidth; ///< the UL bandwidth
 
   std::vector<bool> m_availableDlRb; ///< the available DL for each RB
-  bool m_usedMutedDlRbg; ///< used muted DL RBG?
+  bool m_usedMutedDlRbg;             ///< used muted DL RBG?
 
   std::vector<bool> m_availableUlRb; ///< the available UL for each RB
-  bool m_usedMutedUlRbg; ///< used muted UL RBG?
+  bool m_usedMutedUlRbg;             ///< used muted UL RBG?
 };
-
 
 /**
  * \ingroup lte-test
@@ -119,12 +120,17 @@ public:
    * \param availableDlRb the available DL per RB
    * \param availableUlRb the avaialbel UL per RB
    */
-  LteHardFrTestCase (std::string name, uint32_t userNum,
+  LteHardFrTestCase (std::string name,
+                     uint32_t userNum,
                      std::string schedulerType,
-                     uint16_t dlBandwidth, uint16_t ulBandwidth,
-                     uint8_t dlSubBandOffset, uint16_t dlSubBandwidth,
-                     uint8_t ulSubBandOffset, uint16_t ulSubBandwidth,
-                     std::vector<bool> availableDlRb, std::vector<bool> availableUlRb);
+                     uint16_t dlBandwidth,
+                     uint16_t ulBandwidth,
+                     uint8_t dlSubBandOffset,
+                     uint16_t dlSubBandwidth,
+                     uint8_t ulSubBandOffset,
+                     uint16_t ulSubBandwidth,
+                     std::vector<bool> availableDlRb,
+                     std::vector<bool> availableUlRb);
   virtual ~LteHardFrTestCase ();
 
 private:
@@ -133,10 +139,10 @@ private:
   std::string m_schedulerType; ///< the scheduler type
 
   uint8_t m_dlSubBandOffset; ///< the DL subband offset
-  uint8_t m_dlSubBandwidth; ///< the DL subband width
+  uint8_t m_dlSubBandwidth;  ///< the DL subband width
 
   uint8_t m_ulSubBandOffset; ///< UL subband offset
-  uint8_t m_ulSubBandwidth; ///< UL subband offset
+  uint8_t m_ulSubBandwidth;  ///< UL subband offset
 };
 
 /**
@@ -166,12 +172,19 @@ public:
    * \param availableDlRb the available DL per RB
    * \param availableUlRb the avaialbel UL per RB
    */
-  LteStrictFrTestCase (std::string name, uint32_t userNum,
+  LteStrictFrTestCase (std::string name,
+                       uint32_t userNum,
                        std::string schedulerType,
-                       uint16_t dlBandwidth, uint16_t ulBandwidth,
-                       uint16_t dlCommonSubBandwidth, uint8_t dlEdgeSubBandOffset, uint16_t dlEdgeSubBandwidth,
-                       uint16_t ulCommonSubBandwidth, uint8_t ulEdgeSubBandOffset, uint16_t ulEdgeSubBandwidth,
-                       std::vector<bool> availableDlRb, std::vector<bool> availableUlRb);
+                       uint16_t dlBandwidth,
+                       uint16_t ulBandwidth,
+                       uint16_t dlCommonSubBandwidth,
+                       uint8_t dlEdgeSubBandOffset,
+                       uint16_t dlEdgeSubBandwidth,
+                       uint16_t ulCommonSubBandwidth,
+                       uint8_t ulEdgeSubBandOffset,
+                       uint16_t ulEdgeSubBandwidth,
+                       std::vector<bool> availableDlRb,
+                       std::vector<bool> availableUlRb);
   virtual ~LteStrictFrTestCase ();
 
 private:
@@ -180,12 +193,12 @@ private:
   std::string m_schedulerType; ///< scheduler type
 
   uint16_t m_dlCommonSubBandwidth; ///< DL common subbandwidth
-  uint8_t m_dlEdgeSubBandOffset; ///< DL edge subband offset
-  uint16_t m_dlEdgeSubBandwidth; ///< DL edge subbandwidth
+  uint8_t m_dlEdgeSubBandOffset;   ///< DL edge subband offset
+  uint16_t m_dlEdgeSubBandwidth;   ///< DL edge subbandwidth
 
   uint16_t m_ulCommonSubBandwidth; ///< UL common subbandwidth
-  uint8_t m_ulEdgeSubBandOffset; ///< UL edge subband offset
-  uint16_t m_ulEdgeSubBandwidth; ///< UL edge subbandwidth
+  uint8_t m_ulEdgeSubBandOffset;   ///< UL edge subband offset
+  uint16_t m_ulEdgeSubBandwidth;   ///< UL edge subbandwidth
 };
 
 /**
@@ -242,7 +255,10 @@ public:
    * \param expectedPower the expected power
    * \param expectedDlRb the expected DL pwr RB
    */
-  void TeleportUe2 (Ptr<Node> ueNode, uint32_t x, uint32_t y, double expectedPower,
+  void TeleportUe2 (Ptr<Node> ueNode,
+                    uint32_t x,
+                    uint32_t y,
+                    double expectedPower,
                     std::vector<bool> expectedDlRb);
 
   /**
@@ -266,19 +282,18 @@ protected:
   uint16_t m_dlBandwidth; ///< the DL bandwidth
   uint16_t m_ulBandwidth; ///< the UL bandwidth
 
-  Time m_teleportTime; ///< the telport time
+  Time m_teleportTime;             ///< the telport time
   Ptr<MobilityModel> m_ueMobility; ///< the UE mobility model
 
-  double m_expectedDlPower; ///< the expected DL power
+  double m_expectedDlPower;         ///< the expected DL power
   std::vector<bool> m_expectedDlRb; ///< the expected DL per RB
-  bool m_usedWrongDlRbg; ///< used wrong DL RBG?
-  bool m_usedWrongDlPower; ///< used wrong DL power?
+  bool m_usedWrongDlRbg;            ///< used wrong DL RBG?
+  bool m_usedWrongDlPower;          ///< used wrong DL power?
 
-  double m_expectedUlPower; ///< expected UL power
+  double m_expectedUlPower;         ///< expected UL power
   std::vector<bool> m_expectedUlRb; ///< expected UL per RB
-  bool m_usedWrongUlRbg; ///< used wrong UL RBG?
-  bool m_usedWrongUlPower; ///< used wrong UL power?
-
+  bool m_usedWrongUlRbg;            ///< used wrong UL RBG?
+  bool m_usedWrongUlPower;          ///< used wrong UL power?
 };
 
 /**
@@ -323,7 +338,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 /**
@@ -346,7 +360,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 /**
@@ -369,7 +382,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 /**
@@ -392,7 +404,6 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 #endif /* LTE_TEST_DOWNLINK_FR_H */

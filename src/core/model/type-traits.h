@@ -28,7 +28,8 @@
  *  ns3::TypeTraits introspection declaration and template implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup object
@@ -40,7 +41,10 @@ struct TypeTraits
 {
 private:
   /** Null value type traits. */
-  struct NullType {};
+  struct NullType
+  {
+  };
+
   /**
    *  Not a const type.
    *  \tparam U \deduced The type being inspected.
@@ -48,8 +52,9 @@ private:
   template <typename U>
   struct UnConst
   {
-    typedef U Result;                             /**< Non-const type.       */
+    typedef U Result; /**< Non-const type.       */
   };
+
   /**
    *  Const type.
    *  \tparam U \deduced The type being inspected.
@@ -57,8 +62,9 @@ private:
   template <typename U>
   struct UnConst<const U>
   {
-    typedef U Result;                             /**< Non-const type.       */
+    typedef U Result; /**< Non-const type.       */
   };
+
   /**
    *  Not a reference type.
    *  \tparam U \deduced The type being inspected.
@@ -69,10 +75,12 @@ private:
     /** Value. */
     enum
     {
-      IsReference = 0                             /**< Not a reference type. */
+      IsReference = 0 /**< Not a reference type. */
     };
-    typedef U ReferencedType;                     /**< Base type.            */
+
+    typedef U ReferencedType; /**< Base type.            */
   };
+
   /**
    *  Reference type.
    *  \tparam U \deduced The type being inspected.
@@ -83,10 +91,12 @@ private:
     /** Value. */
     enum
     {
-      IsReference = 1                             /**< Reference type.       */
+      IsReference = 1 /**< Reference type.       */
     };
-    typedef U ReferencedType;                     /**< Base type.            */
+
+    typedef U ReferencedType; /**< Base type.            */
   };
+
   /**
    *  Not a pointer type.
    *  \tparam U \deduced The type being inspected.
@@ -97,41 +107,47 @@ private:
     /** Value. */
     enum
     {
-      IsPointer = 0,                              /**< Not a pointer type.   */
-      IsPtr = 0                                   /**< Not a Ptr type.       */
+      IsPointer = 0, /**< Not a pointer type.   */
+      IsPtr = 0      /**< Not a Ptr type.       */
     };
-    typedef U PointeeType;                        /**< Base type.            */
+
+    typedef U PointeeType; /**< Base type.            */
   };
+
   /**
    *  Pointer type.
    *  \tparam U \deduced The type being inspected.
    */
   template <typename U>
-  struct PointerTraits<U *>
+  struct PointerTraits<U*>
   {
     /** Value. */
     enum
     {
-      IsPointer = 1,                              /**< Pointer type.         */
-      IsPtr = 0                                   /**< Not a Ptr type.       */
+      IsPointer = 1, /**< Pointer type.         */
+      IsPtr = 0      /**< Not a Ptr type.       */
     };
-    typedef U PointeeType;                        /**< Pointee type.         */
+
+    typedef U PointeeType; /**< Pointee type.         */
   };
+
   /**
    *  Ptr type.
    *  \tparam U \deduced The type being inspected.
    */
   template <typename U>
-  struct PointerTraits<ns3::Ptr<U> >
+  struct PointerTraits<ns3::Ptr<U>>
   {
     /** Value. */
     enum
     {
-      IsPointer = 0,                              /**< Not a pointer type.   */
-      IsPtr = 1                                   /**< Ptr type.             */
+      IsPointer = 0, /**< Not a pointer type.   */
+      IsPtr = 1      /**< Ptr type.             */
     };
-    typedef U PointeeType;                        /**< Pointee type.         */
+
+    typedef U PointeeType; /**< Pointee type.         */
   };
+
   /**
    * Base type, after removing \c &, \c * and \c const.
    * \tparam U \deduced The type being inspected.
@@ -139,35 +155,39 @@ private:
   template <typename U>
   struct Base
   {
-    typedef U Type;                               /**< Base type.            */
+    typedef U Type; /**< Base type.            */
   };
+
   /**
    * Base type, after removing \c &.
    * \tparam U \deduced The type being inspected.
    */
   template <typename U>
-  struct Base <U &>
+  struct Base<U&>
   {
-    typedef typename Base<U>::Type Type;          /**< Base type.            */
+    typedef typename Base<U>::Type Type; /**< Base type.            */
   };
+
   /**
    * Base type, after removing \c *.
    * \tparam U \deduced The type being inspected.
    */
   template <typename U>
-  struct Base <U *>
+  struct Base<U*>
   {
-    typedef typename Base<U>::Type  Type;         /**< Base type.            */
+    typedef typename Base<U>::Type Type; /**< Base type.            */
   };
+
   /**
    * Base type, after removing \c const.
    * \tparam U \deduced The type being inspected.
    */
   template <typename U>
-  struct Base <const U >
+  struct Base<const U>
   {
-    typedef typename Base<U>::Type  Type;         /**< Base type.            */
+    typedef typename Base<U>::Type Type; /**< Base type.            */
   };
+
   /**
    * Base type of a Ptr.
    * \tparam U \deduced The type being inspected.
@@ -175,17 +195,19 @@ private:
   template <typename U>
   struct PtrBase
   {
-    typedef U Type;                               /**< Base type.            */
+    typedef U Type; /**< Base type.            */
   };
+
   /**
    * Base type of a Ptr.
    * \tparam U \deduced The type being inspected.
    */
   template <typename U>
-  struct PtrBase <ns3::Ptr<U> >
+  struct PtrBase<ns3::Ptr<U>>
   {
-    typedef U Type;                               /**< Base type.            */
+    typedef U Type; /**< Base type.            */
   };
+
   /**
    *  Not a function pointer type.
    *  \tparam U \deduced The type being inspected.
@@ -196,72 +218,81 @@ private:
     /** Value. */
     enum
     {
-      IsFunctionPointer = 0                       /**< Not a function pointer. */
+      IsFunctionPointer = 0 /**< Not a function pointer. */
     };
-    typedef NullType ReturnType;                  /**< Return type.            */
+
+    typedef NullType ReturnType; /**< Return type.            */
   };
+
   /**
    *  Function pointer type.
    *  \tparam U \deduced Return type.
    */
   template <typename U>
-  struct FunctionPtrTraits <U (*)(void)>
+  struct FunctionPtrTraits<U (*) (void)>
   {
     /** Value. */
     enum
     {
-      IsFunctionPointer = 1                       /**< Function pointer.     */
+      IsFunctionPointer = 1 /**< Function pointer.     */
     };
+
     /** Value. */ enum
     {
-      nArgs = 0                                   /**< Number of arguments.  */
+      nArgs = 0 /**< Number of arguments.  */
     };
-    typedef U ReturnType;                         /**< Return type.          */
+
+    typedef U ReturnType; /**< Return type.          */
   };
+
   /**
    *  Function pointer type.
    *  \tparam U \deduced Return type.
    *  \tparam V1 \deduced Argument type.
    */
-  template <typename U,
-            typename V1>
-  struct FunctionPtrTraits <U (*)(V1)>
+  template <typename U, typename V1>
+  struct FunctionPtrTraits<U (*) (V1)>
   {
     /** Value. */
     enum
     {
-      IsFunctionPointer = 1                       /**< Function pointer.     */
+      IsFunctionPointer = 1 /**< Function pointer.     */
     };
+
     /** Value. */ enum
     {
-      nArgs = 1                                   /**< Number of arguments.  */
+      nArgs = 1 /**< Number of arguments.  */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef V1 Arg1Type;                          /**< First argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef V1 Arg1Type;  /**< First argument type.  */
   };
+
   /**
    *  Function pointer type.
    *  \tparam U \deduced Return type.
    *  \tparam V1 \deduced Argument type.
    *  \tparam V2 \deduced Argument type.
    */
-  template <typename U,
-            typename V1, typename V2>
-  struct FunctionPtrTraits <U (*)(V1,V2)>
+  template <typename U, typename V1, typename V2>
+  struct FunctionPtrTraits<U (*) (V1, V2)>
   {
     /** Value. */
     enum
     {
-      IsFunctionPointer = 1                       /**< Function pointer.     */
+      IsFunctionPointer = 1 /**< Function pointer.     */
     };
+
     /** Value. */ enum
     {
-      nArgs = 2                                   /**< Number of arguments.  */
+      nArgs = 2 /**< Number of arguments.  */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef V1 Arg1Type;                          /**< First argument type.  */
-    typedef V2 Arg2Type;                          /**< Second argument type. */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef V1 Arg1Type;  /**< First argument type.  */
+    typedef V2 Arg2Type;  /**< Second argument type. */
   };
+
   /**
    *  Function pointer type.
    *  \tparam U \deduced Return type.
@@ -269,24 +300,26 @@ private:
    *  \tparam V2 \deduced Argument type.
    *  \tparam V3 \deduced Argument type.
    */
-  template <typename U,
-            typename V1, typename V2, typename V3>
-  struct FunctionPtrTraits <U (*)(V1,V2,V3)>
+  template <typename U, typename V1, typename V2, typename V3>
+  struct FunctionPtrTraits<U (*) (V1, V2, V3)>
   {
     /** Value. */
     enum
     {
-      IsFunctionPointer = 1                       /**< Function pointer.     */
+      IsFunctionPointer = 1 /**< Function pointer.     */
     };
+
     /** Value. */ enum
     {
-      nArgs = 3                                   /**< Number of arguments.  */
+      nArgs = 3 /**< Number of arguments.  */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef V1 Arg1Type;                          /**< First argument type.  */
-    typedef V2 Arg2Type;                          /**< Second argument type. */
-    typedef V3 Arg3Type;                          /**< Third argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef V1 Arg1Type;  /**< First argument type.  */
+    typedef V2 Arg2Type;  /**< Second argument type. */
+    typedef V3 Arg3Type;  /**< Third argument type.  */
   };
+
   /**
    *  Function pointer type.
    *  \tparam U \deduced Return type.
@@ -295,26 +328,27 @@ private:
    *  \tparam V3 \deduced Argument type.
    *  \tparam V4 \deduced Argument type.
    */
-  template <typename U,
-            typename V1, typename V2, typename V3,
-            typename V4>
-  struct FunctionPtrTraits <U (*)(V1,V2,V3,V4)>
+  template <typename U, typename V1, typename V2, typename V3, typename V4>
+  struct FunctionPtrTraits<U (*) (V1, V2, V3, V4)>
   {
     /** Value. */
     enum
     {
-      IsFunctionPointer = 1                       /**< Function pointer.     */
+      IsFunctionPointer = 1 /**< Function pointer.     */
     };
+
     /** Value. */ enum
     {
-      nArgs = 4                                   /**< Number of arguments.  */
+      nArgs = 4 /**< Number of arguments.  */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef V1 Arg1Type;                          /**< First argument type.  */
-    typedef V2 Arg2Type;                          /**< Second argument type. */
-    typedef V3 Arg3Type;                          /**< Third argument type.  */
-    typedef V4 Arg4Type;                          /**< Fourth argument type. */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef V1 Arg1Type;  /**< First argument type.  */
+    typedef V2 Arg2Type;  /**< Second argument type. */
+    typedef V3 Arg3Type;  /**< Third argument type.  */
+    typedef V4 Arg4Type;  /**< Fourth argument type. */
   };
+
   /**
    *  Function pointer type.
    *  \tparam U \deduced Return type.
@@ -324,27 +358,28 @@ private:
    *  \tparam V4 \deduced Argument type.
    *  \tparam V5 \deduced Argument type.
    */
-  template <typename U,
-            typename V1, typename V2, typename V3,
-            typename V4, typename V5>
-  struct FunctionPtrTraits <U (*)(V1,V2,V3,V4,V5)>
+  template <typename U, typename V1, typename V2, typename V3, typename V4, typename V5>
+  struct FunctionPtrTraits<U (*) (V1, V2, V3, V4, V5)>
   {
     /** Value. */
     enum
     {
-      IsFunctionPointer = 1                       /**< Function pointer.     */
+      IsFunctionPointer = 1 /**< Function pointer.     */
     };
+
     /** Value. */ enum
     {
-      nArgs = 5                                   /**< Number of arguments.  */
+      nArgs = 5 /**< Number of arguments.  */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef V1 Arg1Type;                          /**< First argument type.  */
-    typedef V2 Arg2Type;                          /**< Second argument type. */
-    typedef V3 Arg3Type;                          /**< Third argument type.  */
-    typedef V4 Arg4Type;                          /**< Fourth argument type. */
-    typedef V5 Arg5Type;                          /**< Fifth argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef V1 Arg1Type;  /**< First argument type.  */
+    typedef V2 Arg2Type;  /**< Second argument type. */
+    typedef V3 Arg3Type;  /**< Third argument type.  */
+    typedef V4 Arg4Type;  /**< Fourth argument type. */
+    typedef V5 Arg5Type;  /**< Fifth argument type.  */
   };
+
   /**
    *  Function pointer type.
    *  \tparam U \deduced Return type.
@@ -356,27 +391,34 @@ private:
    *  \tparam V6 \deduced Argument type.
    */
   template <typename U,
-            typename V1, typename V2, typename V3,
-            typename V4, typename V5, typename V6>
-  struct FunctionPtrTraits <U (*)(V1,V2,V3,V4,V5,V6)>
+            typename V1,
+            typename V2,
+            typename V3,
+            typename V4,
+            typename V5,
+            typename V6>
+  struct FunctionPtrTraits<U (*) (V1, V2, V3, V4, V5, V6)>
   {
     /** Value. */
     enum
     {
-      IsFunctionPointer = 1                       /**< Function pointer.     */
+      IsFunctionPointer = 1 /**< Function pointer.     */
     };
+
     /** Value. */ enum
     {
-      nArgs = 6                                   /**< Number of arguments.  */
+      nArgs = 6 /**< Number of arguments.  */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef V1 Arg1Type;                          /**< First argument type.  */
-    typedef V2 Arg2Type;                          /**< Second argument type. */
-    typedef V3 Arg3Type;                          /**< Third argument type.  */
-    typedef V4 Arg4Type;                          /**< Fourth argument type. */
-    typedef V5 Arg5Type;                          /**< Fifth argument type.  */
-    typedef V6 Arg6Type;                          /**< Sixth argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef V1 Arg1Type;  /**< First argument type.  */
+    typedef V2 Arg2Type;  /**< Second argument type. */
+    typedef V3 Arg3Type;  /**< Third argument type.  */
+    typedef V4 Arg4Type;  /**< Fourth argument type. */
+    typedef V5 Arg5Type;  /**< Fifth argument type.  */
+    typedef V6 Arg6Type;  /**< Sixth argument type.  */
   };
+
   /**
    *  Not a pointer to member type.
    *  \tparam U \deduced Return type.
@@ -387,191 +429,154 @@ private:
     /** Value. */
     enum
     {
-      IsPointerToMember = 0                       /**< Not a pointer to member.    */
+      IsPointerToMember = 0 /**< Not a pointer to member.    */
     };
   };
+
   /**
    *  Pointer to member function.
    *  \tparam U \deduced Return type.
    *  \tparam V \deduced Class type.
    */
-  template <typename U,  typename V>
-  struct PtrToMemberTraits <U (V::*)(void)>
+  template <typename U, typename V>
+  struct PtrToMemberTraits<U (V::*) (void)>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 0                                   /**< Number of arguments.        */
+      nArgs = 0 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.                */
+
+    typedef U ReturnType; /**< Return type.                */
   };
+
   /**
    *  Pointer to const member function.
    *  \tparam U \deduced Return type.
    *  \tparam V \deduced Class type.
    */
-  template <typename U,  typename V>
-  struct PtrToMemberTraits <U (V::*)(void) const>
+  template <typename U, typename V>
+  struct PtrToMemberTraits<U (V::*) (void) const>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 0                                   /**< Number of arguments.        */
+      nArgs = 0 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.                */
+
+    typedef U ReturnType; /**< Return type.                */
   };
+
   /**
    *  Pointer to member function.
    *  \tparam U \deduced Return type.
    *  \tparam V \deduced Class type.
    *  \tparam W1 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1>
-  struct PtrToMemberTraits <U (V::*)(W1)>
+  template <typename U, typename V, typename W1>
+  struct PtrToMemberTraits<U (V::*) (W1)>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 1                                   /**< Number of arguments.        */
+      nArgs = 1 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
   };
+
   /**
    *  Pointer to const member function.
    *  \tparam U \deduced Return type.
    *  \tparam V \deduced Class type.
    *  \tparam W1 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1>
-  struct PtrToMemberTraits <U (V::*)(W1) const>
+  template <typename U, typename V, typename W1>
+  struct PtrToMemberTraits<U (V::*) (W1) const>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 1                                   /**< Number of arguments.        */
+      nArgs = 1 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
   };
-  /**
-   *  Pointer to member function.
-   *  \tparam U \deduced Return type.
-   *  \tparam V \deduced Class type.
-   *  \tparam W1 \deduced Argument type.
-   *  \tparam W2 \deduced Argument type.
-   */
-  template <typename U,  typename V,
-            typename W1, typename W2>
-  struct PtrToMemberTraits <U (V::*)(W1,W2)>
-  {
-    /** Value. */
-    enum
-    {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
-    };
-    /** Value. */ enum
-    {
-      nArgs = 2                                   /**< Number of arguments.        */
-    };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-  };
-  /**
-   *  Pointer to const member function.
-   *  \tparam U \deduced Return type.
-   *  \tparam V \deduced Class type.
-   *  \tparam W1 \deduced Argument type.
-   *  \tparam W2 \deduced Argument type.
-   */
-  template <typename U,  typename V,
-            typename W1, typename W2>
-  struct PtrToMemberTraits <U (V::*)(W1,W2) const>
-  {
-    /** Value. */
-    enum
-    {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
-    };
-    /** Value. */ enum
-    {
-      nArgs = 2                                   /**< Number of arguments.        */
-    };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-  };
+
   /**
    *  Pointer to member function.
    *  \tparam U \deduced Return type.
    *  \tparam V \deduced Class type.
    *  \tparam W1 \deduced Argument type.
    *  \tparam W2 \deduced Argument type.
-   *  \tparam W3 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1, typename W2, typename W3>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3)>
+  template <typename U, typename V, typename W1, typename W2>
+  struct PtrToMemberTraits<U (V::*) (W1, W2)>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 3                                   /**< Number of arguments.        */
+      nArgs = 2 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-    typedef W3 Arg3Type;                          /**< Third argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
   };
+
   /**
    *  Pointer to const member function.
    *  \tparam U \deduced Return type.
    *  \tparam V \deduced Class type.
    *  \tparam W1 \deduced Argument type.
    *  \tparam W2 \deduced Argument type.
-   *  \tparam W3 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1, typename W2, typename W3>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3) const>
+  template <typename U, typename V, typename W1, typename W2>
+  struct PtrToMemberTraits<U (V::*) (W1, W2) const>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 3                                   /**< Number of arguments.        */
+      nArgs = 2 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-    typedef W3 Arg3Type;                          /**< Third argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
   };
+
   /**
    *  Pointer to member function.
    *  \tparam U \deduced Return type.
@@ -579,28 +584,27 @@ private:
    *  \tparam W1 \deduced Argument type.
    *  \tparam W2 \deduced Argument type.
    *  \tparam W3 \deduced Argument type.
-   *  \tparam W4 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1, typename W2, typename W3,
-            typename W4>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4)>
+  template <typename U, typename V, typename W1, typename W2, typename W3>
+  struct PtrToMemberTraits<U (V::*) (W1, W2, W3)>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 4                                   /**< Number of arguments.        */
+      nArgs = 3 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-    typedef W3 Arg3Type;                          /**< Third argument type.  */
-    typedef W4 Arg4Type;                          /**< Fourth argument type. */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
+    typedef W3 Arg3Type;  /**< Third argument type.  */
   };
+
   /**
    *  Pointer to const member function.
    *  \tparam U \deduced Return type.
@@ -608,28 +612,27 @@ private:
    *  \tparam W1 \deduced Argument type.
    *  \tparam W2 \deduced Argument type.
    *  \tparam W3 \deduced Argument type.
-   *  \tparam W4 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1, typename W2, typename W3,
-            typename W4>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4) const>
+  template <typename U, typename V, typename W1, typename W2, typename W3>
+  struct PtrToMemberTraits<U (V::*) (W1, W2, W3) const>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 4                                   /**< Number of arguments.        */
+      nArgs = 3 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-    typedef W3 Arg3Type;                          /**< Third argument type.  */
-    typedef W4 Arg4Type;                          /**< Fourth argument type. */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
+    typedef W3 Arg3Type;  /**< Third argument type.  */
   };
+
   /**
    *  Pointer to member function.
    *  \tparam U \deduced Return type.
@@ -638,29 +641,28 @@ private:
    *  \tparam W2 \deduced Argument type.
    *  \tparam W3 \deduced Argument type.
    *  \tparam W4 \deduced Argument type.
-   *  \tparam W5 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1, typename W2, typename W3,
-            typename W4, typename W5>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4,W5)>
+  template <typename U, typename V, typename W1, typename W2, typename W3, typename W4>
+  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4)>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 5                                   /**< Number of arguments.        */
+      nArgs = 4 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-    typedef W3 Arg3Type;                          /**< Third argument type.  */
-    typedef W4 Arg4Type;                          /**< Fourth argument type. */
-    typedef W5 Arg5Type;                          /**< Fifth argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
+    typedef W3 Arg3Type;  /**< Third argument type.  */
+    typedef W4 Arg4Type;  /**< Fourth argument type. */
   };
+
   /**
    *  Pointer to const member function.
    *  \tparam U \deduced Return type.
@@ -669,29 +671,28 @@ private:
    *  \tparam W2 \deduced Argument type.
    *  \tparam W3 \deduced Argument type.
    *  \tparam W4 \deduced Argument type.
-   *  \tparam W5 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1, typename W2, typename W3,
-            typename W4, typename W5>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4,W5) const>
+  template <typename U, typename V, typename W1, typename W2, typename W3, typename W4>
+  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4) const>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 5                                   /**< Number of arguments.        */
+      nArgs = 4 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-    typedef W3 Arg3Type;                          /**< Third argument type.  */
-    typedef W4 Arg4Type;                          /**< Fourth argument type. */
-    typedef W5 Arg5Type;                          /**< Fifth argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
+    typedef W3 Arg3Type;  /**< Third argument type.  */
+    typedef W4 Arg4Type;  /**< Fourth argument type. */
   };
+
   /**
    *  Pointer to member function.
    *  \tparam U \deduced Return type.
@@ -701,32 +702,63 @@ private:
    *  \tparam W3 \deduced Argument type.
    *  \tparam W4 \deduced Argument type.
    *  \tparam W5 \deduced Argument type.
-   *  \tparam W6 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1, typename W2, typename W3,
-            typename W4, typename W5, typename W6>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4,W5,W6)>
+  template <typename U, typename V, typename W1, typename W2, typename W3, typename W4, typename W5>
+  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4, W5)>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 6                                   /**< Number of arguments.        */
+      nArgs = 5 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-    typedef W3 Arg3Type;                          /**< Third argument type.  */
-    typedef W4 Arg4Type;                          /**< Fourth argument type. */
-    typedef W5 Arg5Type;                          /**< Fifth argument type.  */
-    typedef W6 Arg6Type;                          /**< Sixth argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
+    typedef W3 Arg3Type;  /**< Third argument type.  */
+    typedef W4 Arg4Type;  /**< Fourth argument type. */
+    typedef W5 Arg5Type;  /**< Fifth argument type.  */
   };
+
   /**
    *  Pointer to const member function.
+   *  \tparam U \deduced Return type.
+   *  \tparam V \deduced Class type.
+   *  \tparam W1 \deduced Argument type.
+   *  \tparam W2 \deduced Argument type.
+   *  \tparam W3 \deduced Argument type.
+   *  \tparam W4 \deduced Argument type.
+   *  \tparam W5 \deduced Argument type.
+   */
+  template <typename U, typename V, typename W1, typename W2, typename W3, typename W4, typename W5>
+  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4, W5) const>
+  {
+    /** Value. */
+    enum
+    {
+      IsPointerToMember = 1 /**< Pointer to member function. */
+    };
+
+    /** Value. */ enum
+    {
+      nArgs = 5 /**< Number of arguments.        */
+    };
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
+    typedef W3 Arg3Type;  /**< Third argument type.  */
+    typedef W4 Arg4Type;  /**< Fourth argument type. */
+    typedef W5 Arg5Type;  /**< Fifth argument type.  */
+  };
+
+  /**
+   *  Pointer to member function.
    *  \tparam U \deduced Return type.
    *  \tparam V \deduced Class type.
    *  \tparam W1 \deduced Argument type.
@@ -736,27 +768,75 @@ private:
    *  \tparam W5 \deduced Argument type.
    *  \tparam W6 \deduced Argument type.
    */
-  template <typename U,  typename V,
-            typename W1, typename W2, typename W3,
-            typename W4, typename W5, typename W6>
-  struct PtrToMemberTraits <U (V::*)(W1,W2,W3,W4,W5,W6) const>
+  template <typename U,
+            typename V,
+            typename W1,
+            typename W2,
+            typename W3,
+            typename W4,
+            typename W5,
+            typename W6>
+  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4, W5, W6)>
   {
     /** Value. */
     enum
     {
-      IsPointerToMember = 1                       /**< Pointer to member function. */
+      IsPointerToMember = 1 /**< Pointer to member function. */
     };
+
     /** Value. */ enum
     {
-      nArgs = 6                                   /**< Number of arguments.        */
+      nArgs = 6 /**< Number of arguments.        */
     };
-    typedef U ReturnType;                         /**< Return type.          */
-    typedef W1 Arg1Type;                          /**< First argument type.  */
-    typedef W2 Arg2Type;                          /**< Second argument type. */
-    typedef W3 Arg3Type;                          /**< Third argument type.  */
-    typedef W4 Arg4Type;                          /**< Fourth argument type. */
-    typedef W5 Arg5Type;                          /**< Fifth argument type.  */
-    typedef W6 Arg6Type;                          /**< Sixth argument type.  */
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
+    typedef W3 Arg3Type;  /**< Third argument type.  */
+    typedef W4 Arg4Type;  /**< Fourth argument type. */
+    typedef W5 Arg5Type;  /**< Fifth argument type.  */
+    typedef W6 Arg6Type;  /**< Sixth argument type.  */
+  };
+
+  /**
+   *  Pointer to const member function.
+   *  \tparam U \deduced Return type.
+   *  \tparam V \deduced Class type.
+   *  \tparam W1 \deduced Argument type.
+   *  \tparam W2 \deduced Argument type.
+   *  \tparam W3 \deduced Argument type.
+   *  \tparam W4 \deduced Argument type.
+   *  \tparam W5 \deduced Argument type.
+   *  \tparam W6 \deduced Argument type.
+   */
+  template <typename U,
+            typename V,
+            typename W1,
+            typename W2,
+            typename W3,
+            typename W4,
+            typename W5,
+            typename W6>
+  struct PtrToMemberTraits<U (V::*) (W1, W2, W3, W4, W5, W6) const>
+  {
+    /** Value. */
+    enum
+    {
+      IsPointerToMember = 1 /**< Pointer to member function. */
+    };
+
+    /** Value. */ enum
+    {
+      nArgs = 6 /**< Number of arguments.        */
+    };
+
+    typedef U ReturnType; /**< Return type.          */
+    typedef W1 Arg1Type;  /**< First argument type.  */
+    typedef W2 Arg2Type;  /**< Second argument type. */
+    typedef W3 Arg3Type;  /**< Third argument type.  */
+    typedef W4 Arg4Type;  /**< Fourth argument type. */
+    typedef W5 Arg5Type;  /**< Fifth argument type.  */
+    typedef W6 Arg6Type;  /**< Sixth argument type.  */
   };
 
 public:
@@ -770,6 +850,7 @@ public:
   typedef typename Base<T>::Type BaseType;
   /** Ptr base type. */
   typedef typename PtrBase<T>::Type PtrBaseType;
+
   /** Predicates. */
   enum
   {
@@ -784,12 +865,13 @@ public:
     /** Function pointer predicate. */
     IsFunctionPointer = FunctionPtrTraits<T>::IsFunctionPointer
   };
+
   /** Pointer to member traits type. */
   typedef PtrToMemberTraits<T> PointerToMemberTraits;
   /** Function pointer traits. */
   typedef FunctionPtrTraits<T> FunctionPointerTraits;
 };
 
-}  // namespace ns3
+} // namespace ns3
 
 #endif /* TYPE_TRAITS_H */

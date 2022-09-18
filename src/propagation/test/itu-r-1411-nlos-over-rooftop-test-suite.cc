@@ -19,15 +19,13 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include <ns3/log.h>
-#include <ns3/test.h>
-#include <ns3/itu-r-1411-nlos-over-rooftop-propagation-loss-model.h>
-#include <ns3/string.h>
-#include <ns3/double.h>
 #include <ns3/constant-position-mobility-model.h>
+#include <ns3/double.h>
 #include <ns3/enum.h>
-
+#include <ns3/itu-r-1411-nlos-over-rooftop-propagation-loss-model.h>
+#include <ns3/log.h>
+#include <ns3/string.h>
+#include <ns3/test.h>
 
 using namespace ns3;
 
@@ -54,7 +52,14 @@ public:
    * \param refValue reference loss value
    * \param name TestCase name
    */
-  ItuR1411NlosOverRooftopPropagationLossModelTestCase (double freq, double dist, double hb, double hm, EnvironmentType env, CitySize city, double refValue, std::string name);
+  ItuR1411NlosOverRooftopPropagationLossModelTestCase (double freq,
+                                                       double dist,
+                                                       double hb,
+                                                       double hm,
+                                                       EnvironmentType env,
+                                                       CitySize city,
+                                                       double refValue,
+                                                       std::string name);
   virtual ~ItuR1411NlosOverRooftopPropagationLossModelTestCase ();
 
 private:
@@ -67,36 +72,44 @@ private:
    */
   Ptr<MobilityModel> CreateMobilityModel (uint16_t index);
 
-  double m_freq;    //!< carrier frequency in Hz
-  double m_dist;    //!< 2D distance between UT and BS in meters
-  double m_hb;      //!< height of BS in meters
-  double m_hm;      //!< height of UT in meters
-  EnvironmentType m_env;  //!< environment type
-  CitySize m_city;        //!< city type
-  double m_lossRef; //!< reference loss
+  double m_freq;         //!< carrier frequency in Hz
+  double m_dist;         //!< 2D distance between UT and BS in meters
+  double m_hb;           //!< height of BS in meters
+  double m_hm;           //!< height of UT in meters
+  EnvironmentType m_env; //!< environment type
+  CitySize m_city;       //!< city type
+  double m_lossRef;      //!< reference loss
 };
 
-ItuR1411NlosOverRooftopPropagationLossModelTestCase::ItuR1411NlosOverRooftopPropagationLossModelTestCase (double freq, double dist, double hb, double hm, EnvironmentType env, CitySize city, double refValue, std::string name)
-  : TestCase (name),
-    m_freq (freq),
-    m_dist (dist),
-    m_hb (hb),
-    m_hm (hm),
-    m_env (env),
-    m_city (city),
-    m_lossRef (refValue)
-{}
+ItuR1411NlosOverRooftopPropagationLossModelTestCase::
+    ItuR1411NlosOverRooftopPropagationLossModelTestCase (double freq,
+                                                         double dist,
+                                                         double hb,
+                                                         double hm,
+                                                         EnvironmentType env,
+                                                         CitySize city,
+                                                         double refValue,
+                                                         std::string name)
+    : TestCase (name),
+      m_freq (freq),
+      m_dist (dist),
+      m_hb (hb),
+      m_hm (hm),
+      m_env (env),
+      m_city (city),
+      m_lossRef (refValue)
+{
+}
 
-ItuR1411NlosOverRooftopPropagationLossModelTestCase::~ItuR1411NlosOverRooftopPropagationLossModelTestCase ()
-{}
-
-
+ItuR1411NlosOverRooftopPropagationLossModelTestCase::
+    ~ItuR1411NlosOverRooftopPropagationLossModelTestCase ()
+{
+}
 
 void
 ItuR1411NlosOverRooftopPropagationLossModelTestCase::DoRun (void)
 {
   NS_LOG_FUNCTION (this);
-
 
   Ptr<MobilityModel> mma = CreateObject<ConstantPositionMobilityModel> ();
   mma->SetPosition (Vector (0.0, 0.0, m_hb));
@@ -104,7 +117,8 @@ ItuR1411NlosOverRooftopPropagationLossModelTestCase::DoRun (void)
   Ptr<MobilityModel> mmb = CreateObject<ConstantPositionMobilityModel> ();
   mmb->SetPosition (Vector (m_dist, 0.0, m_hm));
 
-  Ptr<ItuR1411NlosOverRooftopPropagationLossModel> propagationLossModel = CreateObject<ItuR1411NlosOverRooftopPropagationLossModel> ();
+  Ptr<ItuR1411NlosOverRooftopPropagationLossModel> propagationLossModel
+      = CreateObject<ItuR1411NlosOverRooftopPropagationLossModel> ();
   propagationLossModel->SetAttribute ("Frequency", DoubleValue (m_freq));
   propagationLossModel->SetAttribute ("Environment", EnumValue (m_env));
   propagationLossModel->SetAttribute ("CitySize", EnumValue (m_city));
@@ -115,9 +129,7 @@ ItuR1411NlosOverRooftopPropagationLossModelTestCase::DoRun (void)
   NS_LOG_INFO ("Theoretical loss: " << m_lossRef);
 
   NS_TEST_ASSERT_MSG_EQ_TOL (loss, m_lossRef, 0.1, "Wrong loss!");
-
 }
-
 
 /**
  * \ingroup propagation-tests
@@ -131,15 +143,33 @@ public:
   ItuR1411NlosOverRooftopPropagationLossModelTestSuite ();
 };
 
-
-ItuR1411NlosOverRooftopPropagationLossModelTestSuite::ItuR1411NlosOverRooftopPropagationLossModelTestSuite ()
-  : TestSuite ("itu-r-1411-nlos-over-rooftop", SYSTEM)
+ItuR1411NlosOverRooftopPropagationLossModelTestSuite::
+    ItuR1411NlosOverRooftopPropagationLossModelTestSuite ()
+    : TestSuite ("itu-r-1411-nlos-over-rooftop", SYSTEM)
 {
   LogComponentEnable ("ItuR1411NlosOverRooftopPropagationLossModelTest", LOG_LEVEL_ALL);
 
   // reference values obtained with the octave scripts in src/propagation/test/reference/
-  AddTestCase (new ItuR1411NlosOverRooftopPropagationLossModelTestCase (2.1140e9, 900, 30, 1, UrbanEnvironment, LargeCity, 143.68, "f=2114Mhz, dist=900, urban large city"), TestCase::QUICK);
-  AddTestCase (new ItuR1411NlosOverRooftopPropagationLossModelTestCase (1.865e9, 500, 30, 1, UrbanEnvironment, LargeCity,  132.84, "f=2114Mhz, dist=900, urban large city"), TestCase::QUICK);
+  AddTestCase (new ItuR1411NlosOverRooftopPropagationLossModelTestCase (
+                   2.1140e9,
+                   900,
+                   30,
+                   1,
+                   UrbanEnvironment,
+                   LargeCity,
+                   143.68,
+                   "f=2114Mhz, dist=900, urban large city"),
+               TestCase::QUICK);
+  AddTestCase (new ItuR1411NlosOverRooftopPropagationLossModelTestCase (
+                   1.865e9,
+                   500,
+                   30,
+                   1,
+                   UrbanEnvironment,
+                   LargeCity,
+                   132.84,
+                   "f=2114Mhz, dist=900, urban large city"),
+               TestCase::QUICK);
 }
 
 /// Static variable for test initialization

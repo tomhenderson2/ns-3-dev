@@ -19,17 +19,21 @@
  */
 
 #include "ipv4-end-point-demux.h"
+
 #include "ipv4-end-point.h"
 #include "ipv4-interface-address.h"
+
 #include "ns3/log.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4EndPointDemux");
 
 Ipv4EndPointDemux::Ipv4EndPointDemux ()
-  : m_ephemeral (49152), m_portLast (65535), m_portFirst (49152)
+    : m_ephemeral (49152),
+      m_portLast (65535),
+      m_portFirst (49152)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -39,7 +43,7 @@ Ipv4EndPointDemux::~Ipv4EndPointDemux ()
   NS_LOG_FUNCTION (this);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      Ipv4EndPoint *endPoint = *i;
+      Ipv4EndPoint* endPoint = *i;
       delete endPoint;
     }
   m_endPoints.clear ();
@@ -51,7 +55,7 @@ Ipv4EndPointDemux::LookupPortLocal (uint16_t port)
   NS_LOG_FUNCTION (this << port);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      if ((*i)->GetLocalPort  () == port)
+      if ((*i)->GetLocalPort () == port)
         {
           return true;
         }
@@ -65,8 +69,7 @@ Ipv4EndPointDemux::LookupLocal (Ptr<NetDevice> boundNetDevice, Ipv4Address addr,
   NS_LOG_FUNCTION (this << addr << port);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      if ((*i)->GetLocalPort () == port
-          && (*i)->GetLocalAddress () == addr
+      if ((*i)->GetLocalPort () == port && (*i)->GetLocalAddress () == addr
           && (*i)->GetBoundNetDevice () == boundNetDevice)
         {
           return true;
@@ -75,7 +78,7 @@ Ipv4EndPointDemux::LookupLocal (Ptr<NetDevice> boundNetDevice, Ipv4Address addr,
   return false;
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 Ipv4EndPointDemux::Allocate (void)
 {
   NS_LOG_FUNCTION (this);
@@ -85,13 +88,13 @@ Ipv4EndPointDemux::Allocate (void)
       NS_LOG_WARN ("Ephemeral port allocation failed.");
       return 0;
     }
-  Ipv4EndPoint *endPoint = new Ipv4EndPoint (Ipv4Address::GetAny (), port);
+  Ipv4EndPoint* endPoint = new Ipv4EndPoint (Ipv4Address::GetAny (), port);
   m_endPoints.push_back (endPoint);
   NS_LOG_DEBUG ("Now have >>" << m_endPoints.size () << "<< endpoints.");
   return endPoint;
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 Ipv4EndPointDemux::Allocate (Ipv4Address address)
 {
   NS_LOG_FUNCTION (this << address);
@@ -101,21 +104,21 @@ Ipv4EndPointDemux::Allocate (Ipv4Address address)
       NS_LOG_WARN ("Ephemeral port allocation failed.");
       return 0;
     }
-  Ipv4EndPoint *endPoint = new Ipv4EndPoint (address, port);
+  Ipv4EndPoint* endPoint = new Ipv4EndPoint (address, port);
   m_endPoints.push_back (endPoint);
   NS_LOG_DEBUG ("Now have >>" << m_endPoints.size () << "<< endpoints.");
   return endPoint;
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 Ipv4EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port)
 {
-  NS_LOG_FUNCTION (this <<  port << boundNetDevice);
+  NS_LOG_FUNCTION (this << port << boundNetDevice);
 
   return Allocate (boundNetDevice, Ipv4Address::GetAny (), port);
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 Ipv4EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port)
 {
   NS_LOG_FUNCTION (this << address << port << boundNetDevice);
@@ -124,31 +127,31 @@ Ipv4EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address,
       NS_LOG_WARN ("Duplicated endpoint.");
       return 0;
     }
-  Ipv4EndPoint *endPoint = new Ipv4EndPoint (address, port);
+  Ipv4EndPoint* endPoint = new Ipv4EndPoint (address, port);
   m_endPoints.push_back (endPoint);
   NS_LOG_DEBUG ("Now have >>" << m_endPoints.size () << "<< endpoints.");
   return endPoint;
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 Ipv4EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice,
-                             Ipv4Address localAddress, uint16_t localPort,
-                             Ipv4Address peerAddress, uint16_t peerPort)
+                             Ipv4Address localAddress,
+                             uint16_t localPort,
+                             Ipv4Address peerAddress,
+                             uint16_t peerPort)
 {
   NS_LOG_FUNCTION (this << localAddress << localPort << peerAddress << peerPort << boundNetDevice);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      if ((*i)->GetLocalPort () == localPort
-          && (*i)->GetLocalAddress () == localAddress
-          && (*i)->GetPeerPort () == peerPort
-          && (*i)->GetPeerAddress () == peerAddress
+      if ((*i)->GetLocalPort () == localPort && (*i)->GetLocalAddress () == localAddress
+          && (*i)->GetPeerPort () == peerPort && (*i)->GetPeerAddress () == peerAddress
           && ((*i)->GetBoundNetDevice () == boundNetDevice || !(*i)->GetBoundNetDevice ()))
         {
           NS_LOG_WARN ("Duplicated endpoint.");
           return 0;
         }
     }
-  Ipv4EndPoint *endPoint = new Ipv4EndPoint (localAddress, localPort);
+  Ipv4EndPoint* endPoint = new Ipv4EndPoint (localAddress, localPort);
   endPoint->SetPeer (peerAddress, peerPort);
   m_endPoints.push_back (endPoint);
 
@@ -158,7 +161,7 @@ Ipv4EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice,
 }
 
 void
-Ipv4EndPointDemux::DeAllocate (Ipv4EndPoint *endPoint)
+Ipv4EndPointDemux::DeAllocate (Ipv4EndPoint* endPoint)
 {
   NS_LOG_FUNCTION (this << endPoint);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
@@ -189,15 +192,16 @@ Ipv4EndPointDemux::GetAllEndPoints (void)
   return ret;
 }
 
-
 /*
  * If we have an exact match, we return it.
  * Otherwise, if we find a generic match, we return it.
  * Otherwise, we return 0.
  */
 Ipv4EndPointDemux::EndPoints
-Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
-                           Ipv4Address saddr, uint16_t sport,
+Ipv4EndPointDemux::Lookup (Ipv4Address daddr,
+                           uint16_t dport,
+                           Ipv4Address saddr,
+                           uint16_t sport,
                            Ptr<Ipv4Interface> incomingInterface)
 {
   NS_LOG_FUNCTION (this << daddr << dport << saddr << sport << incomingInterface);
@@ -212,10 +216,9 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
     {
       Ipv4EndPoint* endP = *i;
 
-      NS_LOG_DEBUG ("Looking at endpoint dport=" << endP->GetLocalPort ()
-                                                 << " daddr=" << endP->GetLocalAddress ()
-                                                 << " sport=" << endP->GetPeerPort ()
-                                                 << " saddr=" << endP->GetPeerAddress ());
+      NS_LOG_DEBUG ("Looking at endpoint dport="
+                    << endP->GetLocalPort () << " daddr=" << endP->GetLocalAddress ()
+                    << " sport=" << endP->GetPeerPort () << " saddr=" << endP->GetPeerAddress ());
 
       if (!endP->IsRxEnabled ())
         {
@@ -226,8 +229,7 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
 
       if (endP->GetLocalPort () != dport)
         {
-          NS_LOG_LOGIC ("Skipping endpoint " << &endP
-                                             << " because endpoint dport "
+          NS_LOG_LOGIC ("Skipping endpoint " << &endP << " because endpoint dport "
                                              << endP->GetLocalPort ()
                                              << " does not match packet dport " << dport);
           continue;
@@ -236,10 +238,10 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
         {
           if (endP->GetBoundNetDevice () != incomingInterface->GetDevice ())
             {
-              NS_LOG_LOGIC ("Skipping endpoint " << &endP
-                                                 << " because endpoint is bound to specific device and"
-                                                 << endP->GetBoundNetDevice ()
-                                                 << " does not match packet device " << incomingInterface->GetDevice ());
+              NS_LOG_LOGIC ("Skipping endpoint "
+                            << &endP << " because endpoint is bound to specific device and"
+                            << endP->GetBoundNetDevice () << " does not match packet device "
+                            << incomingInterface->GetDevice ());
               continue;
             }
         }
@@ -251,7 +253,8 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
       // We have 3 cases:
       // 1) Exact local / destination address match
       // 2) Local endpoint bound to Any -> matches anything
-      // 3) Local endpoint bound to x.y.z.0 -> matches Subnet-directed broadcast packet (e.g., x.y.z.255 in a /24 net) and direct destination match.
+      // 3) Local endpoint bound to x.y.z.0 -> matches Subnet-directed broadcast packet (e.g.,
+      // x.y.z.255 in a /24 net) and direct destination match.
 
       if (endP->GetLocalAddress () == daddr)
         {
@@ -273,7 +276,9 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
               Ipv4Address addrNetpart = addr.GetLocal ().CombineMask (addr.GetMask ());
               if (endP->GetLocalAddress () == addrNetpart)
                 {
-                  NS_LOG_LOGIC ("Endpoint is SubnetDirectedAny " << endP->GetLocalAddress () << "/" << addr.GetMask ().GetPrefixLength ());
+                  NS_LOG_LOGIC ("Endpoint is SubnetDirectedAny "
+                                << endP->GetLocalAddress () << "/"
+                                << addr.GetMask ().GetPrefixLength ());
 
                   Ipv4Address daddrNetPart = daddr.CombineMask (addr.GetMask ());
                   if (addrNetpart == daddrNetPart)
@@ -310,22 +315,26 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
 
       if (localAddressMatchesExact && remoteAddressMatchesExact && remotePortMatchesExact)
         { // All 4 match - this is the case of an open TCP connection, for example.
-          NS_LOG_LOGIC ("Found an endpoint for case 4, adding " << endP->GetLocalAddress () << ":" << endP->GetLocalPort ());
+          NS_LOG_LOGIC ("Found an endpoint for case 4, adding " << endP->GetLocalAddress () << ":"
+                                                                << endP->GetLocalPort ());
           retval4.push_back (endP);
         }
       if (localAddressMatchesWildCard && remoteAddressMatchesExact && remotePortMatchesExact)
         { // All but local address - no idea what this case could be.
-          NS_LOG_LOGIC ("Found an endpoint for case 3, adding " << endP->GetLocalAddress () << ":" << endP->GetLocalPort ());
+          NS_LOG_LOGIC ("Found an endpoint for case 3, adding " << endP->GetLocalAddress () << ":"
+                                                                << endP->GetLocalPort ());
           retval3.push_back (endP);
         }
       if (localAddressMatchesExact && remoteAddressMatchesWildCard && remotePortMatchesWildCard)
         { // Only local port and local address matches exactly - Not yet opened connection
-          NS_LOG_LOGIC ("Found an endpoint for case 2, adding " << endP->GetLocalAddress () << ":" << endP->GetLocalPort ());
+          NS_LOG_LOGIC ("Found an endpoint for case 2, adding " << endP->GetLocalAddress () << ":"
+                                                                << endP->GetLocalPort ());
           retval2.push_back (endP);
         }
       if (localAddressMatchesWildCard && remoteAddressMatchesWildCard && remotePortMatchesWildCard)
         { // Only local port matches exactly - Endpoint open to "any" connection
-          NS_LOG_LOGIC ("Found an endpoint for case 1, adding " << endP->GetLocalAddress () << ":" << endP->GetLocalPort ());
+          NS_LOG_LOGIC ("Found an endpoint for case 1, adding " << endP->GetLocalAddress () << ":"
+                                                                << endP->GetLocalPort ());
           retval1.push_back (endP);
         }
     }
@@ -349,11 +358,13 @@ Ipv4EndPointDemux::Lookup (Ipv4Address daddr, uint16_t dport,
       retval = retval1;
     }
 
-  NS_ABORT_MSG_IF (retval.size () > 1, "Too many endpoints - perhaps you created too many sockets without binding them to different NetDevices.");
-  return retval;  // might be empty if no matches
+  NS_ABORT_MSG_IF (retval.size () > 1,
+                   "Too many endpoints - perhaps you created too many sockets without binding them "
+                   "to different NetDevices.");
+  return retval; // might be empty if no matches
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 Ipv4EndPointDemux::SimpleLookup (Ipv4Address daddr,
                                  uint16_t dport,
                                  Ipv4Address saddr,
@@ -364,15 +375,14 @@ Ipv4EndPointDemux::SimpleLookup (Ipv4Address daddr,
   // this code is a copy/paste version of an old BSD ip stack lookup
   // function.
   uint32_t genericity = 3;
-  Ipv4EndPoint *generic = 0;
+  Ipv4EndPoint* generic = 0;
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
       if ((*i)->GetLocalPort () != dport)
         {
           continue;
         }
-      if ((*i)->GetLocalAddress () == daddr
-          && (*i)->GetPeerPort () == sport
+      if ((*i)->GetLocalAddress () == daddr && (*i)->GetPeerPort () == sport
           && (*i)->GetPeerAddress () == saddr)
         {
           /* this is an exact match. */
@@ -395,6 +405,7 @@ Ipv4EndPointDemux::SimpleLookup (Ipv4Address daddr,
     }
   return generic;
 }
+
 uint16_t
 Ipv4EndPointDemux::AllocateEphemeralPort (void)
 {
@@ -420,4 +431,3 @@ Ipv4EndPointDemux::AllocateEphemeralPort (void)
 }
 
 } // namespace ns3
-

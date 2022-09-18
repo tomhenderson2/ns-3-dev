@@ -28,18 +28,21 @@
 #ifndef AODV_RTABLE_H
 #define AODV_RTABLE_H
 
-#include <stdint.h>
-#include <cassert>
-#include <map>
-#include <sys/types.h>
-#include "ns3/ipv4.h"
 #include "ns3/ipv4-route.h"
-#include "ns3/timer.h"
+#include "ns3/ipv4.h"
 #include "ns3/net-device.h"
 #include "ns3/output-stream-wrapper.h"
+#include "ns3/timer.h"
 
-namespace ns3 {
-namespace aodv {
+#include <cassert>
+#include <map>
+#include <stdint.h>
+#include <sys/types.h>
+
+namespace ns3
+{
+namespace aodv
+{
 
 /**
  * \ingroup aodv
@@ -47,9 +50,9 @@ namespace aodv {
  */
 enum RouteFlags
 {
-  VALID = 0,          //!< VALID
-  INVALID = 1,        //!< INVALID
-  IN_SEARCH = 2,      //!< IN_SEARCH
+  VALID = 0,     //!< VALID
+  INVALID = 1,   //!< INVALID
+  IN_SEARCH = 2, //!< IN_SEARCH
 };
 
 /**
@@ -71,9 +74,14 @@ public:
    * \param nextHop the IP address of the next hop
    * \param lifetime the lifetime of the entry
    */
-  RoutingTableEntry (Ptr<NetDevice> dev = 0,Ipv4Address dst = Ipv4Address (), bool vSeqNo = false, uint32_t seqNo = 0,
-                     Ipv4InterfaceAddress iface = Ipv4InterfaceAddress (), uint16_t  hops = 0,
-                     Ipv4Address nextHop = Ipv4Address (), Time lifetime = Simulator::Now ());
+  RoutingTableEntry (Ptr<NetDevice> dev = 0,
+                     Ipv4Address dst = Ipv4Address (),
+                     bool vSeqNo = false,
+                     uint32_t seqNo = 0,
+                     Ipv4InterfaceAddress iface = Ipv4InterfaceAddress (),
+                     uint16_t hops = 0,
+                     Ipv4Address nextHop = Ipv4Address (),
+                     Time lifetime = Simulator::Now ());
 
   ~RoutingTableEntry ();
 
@@ -108,7 +116,7 @@ public:
    * Inserts precursors in output parameter prec if they do not yet exist in vector
    * \param prec vector of precursor addresses
    */
-  void GetPrecursors (std::vector<Ipv4Address> & prec) const;
+  void GetPrecursors (std::vector<Ipv4Address>& prec) const;
   //\}
 
   /**
@@ -122,209 +130,261 @@ public:
    * Get destination address function
    * \returns the IPv4 destination address
    */
-  Ipv4Address GetDestination () const
+  Ipv4Address
+  GetDestination () const
   {
     return m_ipv4Route->GetDestination ();
   }
+
   /**
    * Get route function
    * \returns The IPv4 route
    */
-  Ptr<Ipv4Route> GetRoute () const
+  Ptr<Ipv4Route>
+  GetRoute () const
   {
     return m_ipv4Route;
   }
+
   /**
    * Set route function
    * \param r the IPv4 route
    */
-  void SetRoute (Ptr<Ipv4Route> r)
+  void
+  SetRoute (Ptr<Ipv4Route> r)
   {
     m_ipv4Route = r;
   }
+
   /**
    * Set next hop address
    * \param nextHop the next hop IPv4 address
    */
-  void SetNextHop (Ipv4Address nextHop)
+  void
+  SetNextHop (Ipv4Address nextHop)
   {
     m_ipv4Route->SetGateway (nextHop);
   }
+
   /**
    * Get next hop address
    * \returns the next hop address
    */
-  Ipv4Address GetNextHop () const
+  Ipv4Address
+  GetNextHop () const
   {
     return m_ipv4Route->GetGateway ();
   }
+
   /**
    * Set output device
    * \param dev The output device
    */
-  void SetOutputDevice (Ptr<NetDevice> dev)
+  void
+  SetOutputDevice (Ptr<NetDevice> dev)
   {
     m_ipv4Route->SetOutputDevice (dev);
   }
+
   /**
    * Get output device
    * \returns the output device
    */
-  Ptr<NetDevice> GetOutputDevice () const
+  Ptr<NetDevice>
+  GetOutputDevice () const
   {
     return m_ipv4Route->GetOutputDevice ();
   }
+
   /**
    * Get the Ipv4InterfaceAddress
    * \returns the Ipv4InterfaceAddress
    */
-  Ipv4InterfaceAddress GetInterface () const
+  Ipv4InterfaceAddress
+  GetInterface () const
   {
     return m_iface;
   }
+
   /**
    * Set the Ipv4InterfaceAddress
    * \param iface The Ipv4InterfaceAddress
    */
-  void SetInterface (Ipv4InterfaceAddress iface)
+  void
+  SetInterface (Ipv4InterfaceAddress iface)
   {
     m_iface = iface;
   }
+
   /**
    * Set the valid sequence number
    * \param s the sequence number
    */
-  void SetValidSeqNo (bool s)
+  void
+  SetValidSeqNo (bool s)
   {
     m_validSeqNo = s;
   }
+
   /**
    * Get the valid sequence number
    * \returns the valid sequence number
    */
-  bool GetValidSeqNo () const
+  bool
+  GetValidSeqNo () const
   {
     return m_validSeqNo;
   }
+
   /**
    * Set the sequence number
    * \param sn the sequence number
    */
-  void SetSeqNo (uint32_t sn)
+  void
+  SetSeqNo (uint32_t sn)
   {
     m_seqNo = sn;
   }
+
   /**
    * Get the sequence number
    * \returns the sequence number
    */
-  uint32_t GetSeqNo () const
+  uint32_t
+  GetSeqNo () const
   {
     return m_seqNo;
   }
+
   /**
    * Set the number of hops
    * \param hop the number of hops
    */
-  void SetHop (uint16_t hop)
+  void
+  SetHop (uint16_t hop)
   {
     m_hops = hop;
   }
+
   /**
    * Get the number of hops
    * \returns the number of hops
    */
-  uint16_t GetHop () const
+  uint16_t
+  GetHop () const
   {
     return m_hops;
   }
+
   /**
    * Set the lifetime
    * \param lt The lifetime
    */
-  void SetLifeTime (Time lt)
+  void
+  SetLifeTime (Time lt)
   {
     m_lifeTime = lt + Simulator::Now ();
   }
+
   /**
    * Get the lifetime
    * \returns the lifetime
    */
-  Time GetLifeTime () const
+  Time
+  GetLifeTime () const
   {
     return m_lifeTime - Simulator::Now ();
   }
+
   /**
    * Set the route flags
    * \param flag the route flags
    */
-  void SetFlag (RouteFlags flag)
+  void
+  SetFlag (RouteFlags flag)
   {
     m_flag = flag;
   }
+
   /**
    * Get the route flags
    * \returns the route flags
    */
-  RouteFlags GetFlag () const
+  RouteFlags
+  GetFlag () const
   {
     return m_flag;
   }
+
   /**
    * Set the RREQ count
    * \param n the RREQ count
    */
-  void SetRreqCnt (uint8_t n)
+  void
+  SetRreqCnt (uint8_t n)
   {
     m_reqCount = n;
   }
+
   /**
    * Get the RREQ count
    * \returns the RREQ count
    */
-  uint8_t GetRreqCnt () const
+  uint8_t
+  GetRreqCnt () const
   {
     return m_reqCount;
   }
+
   /**
    * Increment the RREQ count
    */
-  void IncrementRreqCnt ()
+  void
+  IncrementRreqCnt ()
   {
     m_reqCount++;
   }
+
   /**
    * Set the unidirectional flag
    * \param u the uni directional flag
    */
-  void SetUnidirectional (bool u)
+  void
+  SetUnidirectional (bool u)
   {
     m_blackListState = u;
   }
+
   /**
    * Get the unidirectional flag
    * \returns the unidirectional flag
    */
-  bool IsUnidirectional () const
+  bool
+  IsUnidirectional () const
   {
     return m_blackListState;
   }
+
   /**
    * Set the blacklist timeout
    * \param t the blacklist timeout value
    */
-  void SetBlacklistTimeout (Time t)
+  void
+  SetBlacklistTimeout (Time t)
   {
     m_blackListTimeout = t;
   }
+
   /**
    * Get the blacklist timeout value
    * \returns the blacklist timeout value
    */
-  Time GetBlacklistTimeout () const
+  Time
+  GetBlacklistTimeout () const
   {
     return m_blackListTimeout;
   }
+
   /// RREP_ACK timer
   Timer m_ackTimer;
 
@@ -333,10 +393,12 @@ public:
    * \param dst IP address to compare
    * \return true if equal
    */
-  bool operator== (Ipv4Address const  dst) const
+  bool
+  operator== (const Ipv4Address dst) const
   {
     return (m_ipv4Route->GetDestination () == dst);
   }
+
   /**
    * Print packet to trace file
    * \param stream The output stream
@@ -352,11 +414,11 @@ private:
   /// Hop Count (number of hops needed to reach destination)
   uint16_t m_hops;
   /**
-  * \brief Expiration or deletion time of the route
-  *	Lifetime field in the routing table plays dual role:
-  *	for an active route it is the expiration time, and for an invalid route
-  *	it is the deletion time.
-  */
+   * \brief Expiration or deletion time of the route
+   *	Lifetime field in the routing table plays dual role:
+   *	for an active route it is the expiration time, and for an invalid route
+   *	it is the deletion time.
+   */
   Time m_lifeTime;
   /** Ip route, include
    *   - destination address
@@ -394,6 +456,7 @@ public:
    * \param t the routing table entry lifetime
    */
   RoutingTable (Time t);
+
   ///\name Handle lifetime of invalid route
   //\{
   /**
@@ -401,26 +464,30 @@ public:
    *
    * \return the lifetime of a bad link
    */
-  Time GetBadLinkLifetime () const
+  Time
+  GetBadLinkLifetime () const
   {
     return m_badLinkLifetime;
   }
+
   /**
    * Set the lifetime of a bad link
    *
    * \param t the lifetime of a bad link
    */
-  void SetBadLinkLifetime (Time t)
+  void
+  SetBadLinkLifetime (Time t)
   {
     m_badLinkLifetime = t;
   }
+
   //\}
   /**
    * Add routing table entry if it doesn't yet exist in routing table
    * \param r routing table entry
    * \return true in success
    */
-  bool AddRoute (RoutingTableEntry & r);
+  bool AddRoute (RoutingTableEntry& r);
   /**
    * Delete routing table entry with destination address dst, if it exists.
    * \param dst destination address
@@ -433,20 +500,20 @@ public:
    * \param rt entry with destination address dst, if exists
    * \return true on success
    */
-  bool LookupRoute (Ipv4Address dst, RoutingTableEntry & rt);
+  bool LookupRoute (Ipv4Address dst, RoutingTableEntry& rt);
   /**
    * Lookup route in VALID state
    * \param dst destination address
    * \param rt entry with destination address dst, if exists
    * \return true on success
    */
-  bool LookupValidRoute (Ipv4Address dst, RoutingTableEntry & rt);
+  bool LookupValidRoute (Ipv4Address dst, RoutingTableEntry& rt);
   /**
    * Update routing table
    * \param rt entry with destination address dst, if exists
    * \return true on success
    */
-  bool Update (RoutingTableEntry & rt);
+  bool Update (RoutingTableEntry& rt);
   /**
    * Set routing table entry flags
    * \param dst destination address
@@ -460,7 +527,8 @@ public:
    * \param nextHop the next hop IP address
    * \param unreachable
    */
-  void GetListOfDestinationWithNextHop (Ipv4Address nextHop, std::map<Ipv4Address, uint32_t> & unreachable);
+  void GetListOfDestinationWithNextHop (Ipv4Address nextHop,
+                                        std::map<Ipv4Address, uint32_t>& unreachable);
   /**
    *   Update routing entries with this destination as follows:
    *  1. The destination sequence number of this routing entry, if it
@@ -469,23 +537,26 @@ public:
    *  3. The Lifetime field is updated to current time plus DELETE_PERIOD.
    *  \param unreachable routes to invalidate
    */
-  void InvalidateRoutesWithDst (std::map<Ipv4Address, uint32_t> const & unreachable);
+  void InvalidateRoutesWithDst (const std::map<Ipv4Address, uint32_t>& unreachable);
   /**
    * Delete all route from interface with address iface
    * \param iface the interface IP address
    */
   void DeleteAllRoutesFromInterface (Ipv4InterfaceAddress iface);
+
   /// Delete all entries from routing table
-  void Clear ()
+  void
+  Clear ()
   {
     m_ipv4AddressEntry.clear ();
   }
+
   /// Delete all outdated entries and invalidate valid entry if Lifetime is expired
   void Purge ();
-  /** Mark entry as unidirectional (e.g. add this neighbor to "blacklist" for blacklistTimeout period)
-   * \param neighbor - neighbor address link to which assumed to be unidirectional
-   * \param blacklistTimeout - time for which the neighboring node is put into the blacklist
-   * \return true on success
+  /** Mark entry as unidirectional (e.g. add this neighbor to "blacklist" for blacklistTimeout
+   * period) \param neighbor - neighbor address link to which assumed to be unidirectional \param
+   * blacklistTimeout - time for which the neighboring node is put into the blacklist \return true
+   * on success
    */
   bool MarkLinkAsUnidirectional (Ipv4Address neighbor, Time blacklistTimeout);
   /**
@@ -504,10 +575,10 @@ private:
    * const version of Purge, for use by Print() method
    * \param table the routing table entry to purge
    */
-  void Purge (std::map<Ipv4Address, RoutingTableEntry> &table) const;
+  void Purge (std::map<Ipv4Address, RoutingTableEntry>& table) const;
 };
 
-}  // namespace aodv
-}  // namespace ns3
+} // namespace aodv
+} // namespace ns3
 
 #endif /* AODV_RTABLE_H */

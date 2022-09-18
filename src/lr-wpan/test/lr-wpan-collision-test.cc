@@ -18,16 +18,15 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include <ns3/test.h>
-#include <ns3/packet.h>
+#include <ns3/log.h>
 #include <ns3/lr-wpan-module.h>
-#include <ns3/mobility-module.h>
-#include <ns3/propagation-module.h>
-#include <ns3/spectrum-module.h>
 #include <ns3/mac16-address.h>
 #include <ns3/mac64-address.h>
-#include <ns3/log.h>
-
+#include <ns3/mobility-module.h>
+#include <ns3/packet.h>
+#include <ns3/propagation-module.h>
+#include <ns3/spectrum-module.h>
+#include <ns3/test.h>
 
 using namespace ns3;
 
@@ -59,28 +58,28 @@ private:
 };
 
 LrWpanCollisionTestCase::LrWpanCollisionTestCase ()
-  : TestCase ("Test the 802.15.4 collision handling")
+    : TestCase ("Test the 802.15.4 collision handling")
 {
   m_rxPackets = 0;
 }
 
 LrWpanCollisionTestCase::~LrWpanCollisionTestCase ()
-{}
+{
+}
 
-void LrWpanCollisionTestCase::DataIndication (McpsDataIndicationParams params, Ptr<Packet> p)
+void
+LrWpanCollisionTestCase::DataIndication (McpsDataIndicationParams params, Ptr<Packet> p)
 {
   m_rxPackets++;
 }
 
-
 void
 LrWpanCollisionTestCase::DoRun (void)
 {
-
   // Create 3 nodes, and a NetDevice for each one
-  Ptr<Node> n0 = CreateObject <Node> ();
-  Ptr<Node> n1 = CreateObject <Node> ();
-  Ptr<Node> n2 = CreateObject <Node> ();
+  Ptr<Node> n0 = CreateObject<Node> ();
+  Ptr<Node> n1 = CreateObject<Node> ();
+  Ptr<Node> n2 = CreateObject<Node> ();
 
   Ptr<LrWpanNetDevice> dev0 = CreateObject<LrWpanNetDevice> ();
   Ptr<LrWpanNetDevice> dev1 = CreateObject<LrWpanNetDevice> ();
@@ -93,7 +92,8 @@ LrWpanCollisionTestCase::DoRun (void)
   // Each device must be attached to the same channel
   Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel> ();
   Ptr<LogDistancePropagationLossModel> propModel = CreateObject<LogDistancePropagationLossModel> ();
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   channel->AddPropagationLossModel (propModel);
   channel->SetPropagationDelayModel (delayModel);
 
@@ -106,24 +106,28 @@ LrWpanCollisionTestCase::DoRun (void)
   n1->AddDevice (dev1);
   n2->AddDevice (dev2);
 
-  Ptr<ConstantPositionMobilityModel> sender0Mobility = CreateObject<ConstantPositionMobilityModel> ();
-  sender0Mobility->SetPosition (Vector (0,0,0));
+  Ptr<ConstantPositionMobilityModel> sender0Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
+  sender0Mobility->SetPosition (Vector (0, 0, 0));
   dev0->GetPhy ()->SetMobility (sender0Mobility);
   n0->AggregateObject (sender0Mobility);
 
-  Ptr<ConstantPositionMobilityModel> sender1Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender1Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   // Configure position 10 m distance
-  sender1Mobility->SetPosition (Vector (0,1,0));
+  sender1Mobility->SetPosition (Vector (0, 1, 0));
   dev1->GetPhy ()->SetMobility (sender1Mobility);
   n1->AggregateObject (sender1Mobility);
 
-  Ptr<ConstantPositionMobilityModel> sender2Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender2Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
   // Configure position 10 m distance
-  sender2Mobility->SetPosition (Vector (30,0,0));
+  sender2Mobility->SetPosition (Vector (30, 0, 0));
   dev2->GetPhy ()->SetMobility (sender2Mobility);
   n2->AggregateObject (sender2Mobility);
 
-  dev0->GetMac ()->SetMcpsDataIndicationCallback (MakeCallback (&LrWpanCollisionTestCase::DataIndication, this));
+  dev0->GetMac ()->SetMcpsDataIndicationCallback (
+      MakeCallback (&LrWpanCollisionTestCase::DataIndication, this));
 
   // Disable first backoff
   dev0->GetCsmaCa ()->SetMacMinBE (0);
@@ -145,14 +149,10 @@ LrWpanCollisionTestCase::DoRun (void)
   std::cout << "*** First test " << std::endl;
   m_rxPackets = 0;
   params.m_dstAddr = Mac16Address ("00:02");
-  Simulator::Schedule (Seconds (0.1),
-                       &LrWpanMac::McpsDataRequest,
-                       dev0->GetMac (), params, p0);
+  Simulator::Schedule (Seconds (0.1), &LrWpanMac::McpsDataRequest, dev0->GetMac (), params, p0);
 
   params.m_dstAddr = Mac16Address ("00:01");
-  Simulator::Schedule (Seconds (0.1),
-                       &LrWpanMac::McpsDataRequest,
-                       dev1->GetMac (), params, p1);
+  Simulator::Schedule (Seconds (0.1), &LrWpanMac::McpsDataRequest, dev1->GetMac (), params, p1);
 
   Simulator::Run ();
 
@@ -164,14 +164,10 @@ LrWpanCollisionTestCase::DoRun (void)
   params.m_txOptions = TX_OPTION_ACK;
 
   params.m_dstAddr = Mac16Address ("00:02");
-  Simulator::Schedule (Seconds (0.1),
-                       &LrWpanMac::McpsDataRequest,
-                       dev0->GetMac (), params, p0);
+  Simulator::Schedule (Seconds (0.1), &LrWpanMac::McpsDataRequest, dev0->GetMac (), params, p0);
 
   params.m_dstAddr = Mac16Address ("00:01");
-  Simulator::Schedule (Seconds (0.1),
-                       &LrWpanMac::McpsDataRequest,
-                       dev1->GetMac (), params, p1);
+  Simulator::Schedule (Seconds (0.1), &LrWpanMac::McpsDataRequest, dev1->GetMac (), params, p1);
 
   Simulator::Run ();
 
@@ -182,23 +178,19 @@ LrWpanCollisionTestCase::DoRun (void)
   m_rxPackets = 0;
   params.m_txOptions = 0;
 
-//  LogComponentEnable("LrWpanMac",LOG_LEVEL_ALL);
-//  LogComponentEnable("LrWpanPhy",LOG_LEVEL_ALL);
-//  LogComponentEnableAll (LOG_PREFIX_TIME);
+  //  LogComponentEnable("LrWpanMac",LOG_LEVEL_ALL);
+  //  LogComponentEnable("LrWpanPhy",LOG_LEVEL_ALL);
+  //  LogComponentEnableAll (LOG_PREFIX_TIME);
 
   params.m_dstAddr = Mac16Address ("00:01");
-  Simulator::Schedule (Seconds (0.0001),
-                       &LrWpanMac::McpsDataRequest,
-                       dev2->GetMac (), params, p2);
+  Simulator::Schedule (Seconds (0.0001), &LrWpanMac::McpsDataRequest, dev2->GetMac (), params, p2);
 
   params.m_dstAddr = Mac16Address ("00:01");
-  Simulator::Schedule (Seconds (0.0002),
-                       &LrWpanMac::McpsDataRequest,
-                       dev1->GetMac (), params, p0);
+  Simulator::Schedule (Seconds (0.0002), &LrWpanMac::McpsDataRequest, dev1->GetMac (), params, p0);
 
   Simulator::Run ();
 
-  std::cout << "m_rxPackets = " << int(m_rxPackets) << std::endl;
+  std::cout << "m_rxPackets = " << int (m_rxPackets) << std::endl;
   NS_TEST_EXPECT_MSG_EQ (m_rxPackets, 1, "Received a packet (as expected)");
 
   // Fourth case: two concurrent tx and ACKs
@@ -207,18 +199,14 @@ LrWpanCollisionTestCase::DoRun (void)
   params.m_txOptions = TX_OPTION_ACK;
 
   params.m_dstAddr = Mac16Address ("00:01");
-  Simulator::Schedule (Seconds (0.1),
-                       &LrWpanMac::McpsDataRequest,
-                       dev1->GetMac (), params, p0);
+  Simulator::Schedule (Seconds (0.1), &LrWpanMac::McpsDataRequest, dev1->GetMac (), params, p0);
 
   params.m_dstAddr = Mac16Address ("00:01");
-  Simulator::Schedule (Seconds (0.1),
-                       &LrWpanMac::McpsDataRequest,
-                       dev2->GetMac (), params, p1);
+  Simulator::Schedule (Seconds (0.1), &LrWpanMac::McpsDataRequest, dev2->GetMac (), params, p1);
 
   Simulator::Run ();
 
-  std::cout << "m_rxPackets = " << int(m_rxPackets) << std::endl;
+  std::cout << "m_rxPackets = " << int (m_rxPackets) << std::endl;
   NS_TEST_EXPECT_MSG_EQ (m_rxPackets, 2, "Received two packets (as expected)");
 
   Simulator::Destroy ();
@@ -237,9 +225,10 @@ public:
 };
 
 LrWpanCollisionTestSuite::LrWpanCollisionTestSuite ()
-  : TestSuite ("lr-wpan-collision", UNIT)
+    : TestSuite ("lr-wpan-collision", UNIT)
 {
   AddTestCase (new LrWpanCollisionTestCase, TestCase::QUICK);
 }
 
-static LrWpanCollisionTestSuite g_lrWpanCollisionTestSuite; //!< Static variable for test initialization
+static LrWpanCollisionTestSuite
+    g_lrWpanCollisionTestSuite; //!< Static variable for test initialization

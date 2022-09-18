@@ -23,7 +23,8 @@
 
 #include "ns3/buffer.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -158,6 +159,6 @@ private:
   uint16_t m_capability; ///< capability
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* CAPABILITY_INFORMATION_H */

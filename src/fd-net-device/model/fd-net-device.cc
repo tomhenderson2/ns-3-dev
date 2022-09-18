@@ -27,8 +27,8 @@
 #include "ns3/enum.h"
 #include "ns3/ethernet-header.h"
 #include "ns3/ethernet-trailer.h"
-#include "ns3/log.h"
 #include "ns3/llc-snap-header.h"
+#include "ns3/log.h"
 #include "ns3/mac48-address.h"
 #include "ns3/pointer.h"
 #include "ns3/simulator.h"
@@ -36,17 +36,19 @@
 #include "ns3/trace-source-accessor.h"
 #include "ns3/uinteger.h"
 
-#include <unistd.h>
 #include <arpa/inet.h>
 #include <net/ethernet.h>
+#include <unistd.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("FdNetDevice");
 
 FdNetDeviceFdReader::FdNetDeviceFdReader ()
-  : m_bufferSize (65536) // Defaults to maximum TCP window size
-{}
+    : m_bufferSize (65536) // Defaults to maximum TCP window size
+{
+}
 
 void
 FdNetDeviceFdReader::SetBufferSize (uint32_t bufferSize)
@@ -55,11 +57,12 @@ FdNetDeviceFdReader::SetBufferSize (uint32_t bufferSize)
   m_bufferSize = bufferSize;
 }
 
-FdReader::Data FdNetDeviceFdReader::DoRead (void)
+FdReader::Data
+FdNetDeviceFdReader::DoRead (void)
 {
   NS_LOG_FUNCTION (this);
 
-  uint8_t *buf = (uint8_t *)malloc (m_bufferSize);
+  uint8_t* buf = (uint8_t*)malloc (m_bufferSize);
   NS_ABORT_MSG_IF (buf == 0, "malloc() failed");
 
   NS_LOG_LOGIC ("Calling read on fd " << m_fd);
@@ -79,102 +82,101 @@ NS_OBJECT_ENSURE_REGISTERED (FdNetDevice);
 TypeId
 FdNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::FdNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("FdNetDevice")
-    .AddConstructor<FdNetDevice> ()
-    .AddAttribute ("Address",
-                   "The MAC address of this device.",
-                   Mac48AddressValue (Mac48Address ("ff:ff:ff:ff:ff:ff")),
-                   MakeMac48AddressAccessor (&FdNetDevice::m_address),
-                   MakeMac48AddressChecker ())
-    .AddAttribute ("Start",
-                   "The simulation time at which to spin up "
-                   "the device thread.",
-                   TimeValue (Seconds (0.)),
-                   MakeTimeAccessor (&FdNetDevice::m_tStart),
-                   MakeTimeChecker ())
-    .AddAttribute ("Stop",
-                   "The simulation time at which to tear down "
-                   "the device thread.",
-                   TimeValue (Seconds (0.)),
-                   MakeTimeAccessor (&FdNetDevice::m_tStop),
-                   MakeTimeChecker ())
-    .AddAttribute ("EncapsulationMode",
-                   "The link-layer encapsulation type to use.",
-                   EnumValue (DIX),
-                   MakeEnumAccessor (&FdNetDevice::m_encapMode),
-                   MakeEnumChecker (DIX, "Dix",
-                                    LLC, "Llc",
-                                    DIXPI, "DixPi"))
-    .AddAttribute ("RxQueueSize", "Maximum size of the read queue.  "
-                   "This value limits number of packets that have been read "
-                   "from the network into a memory buffer but have not yet "
-                   "been processed by the simulator.",
-                   UintegerValue (1000),
-                   MakeUintegerAccessor (&FdNetDevice::m_maxPendingReads),
-                   MakeUintegerChecker<uint32_t> ())
-    //
-    // Trace sources at the "top" of the net device, where packets transition
-    // to/from higher layers.  These points do not really correspond to the
-    // MAC layer of the underlying operating system, but exist to provide
-    // a consistent tracing environment.  These trace hooks should really be
-    // interpreted as the points at which a packet leaves the ns-3 environment
-    // destined for the underlying operating system or vice-versa.
-    //
-    .AddTraceSource ("MacTx",
-                     "Trace source indicating a packet has "
-                     "arrived for transmission by this device",
-                     MakeTraceSourceAccessor (&FdNetDevice::m_macTxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacTxDrop",
-                     "Trace source indicating a packet has "
-                     "been dropped by the device before transmission",
-                     MakeTraceSourceAccessor (&FdNetDevice::m_macTxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacPromiscRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a promiscuous trace,",
-                     MakeTraceSourceAccessor (&FdNetDevice::m_macPromiscRxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a non-promiscuous trace,",
-                     MakeTraceSourceAccessor (&FdNetDevice::m_macRxTrace),
-                     "ns3::Packet::TracedCallback")
+  static TypeId tid
+      = TypeId ("ns3::FdNetDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("FdNetDevice")
+            .AddConstructor<FdNetDevice> ()
+            .AddAttribute ("Address",
+                           "The MAC address of this device.",
+                           Mac48AddressValue (Mac48Address ("ff:ff:ff:ff:ff:ff")),
+                           MakeMac48AddressAccessor (&FdNetDevice::m_address),
+                           MakeMac48AddressChecker ())
+            .AddAttribute ("Start",
+                           "The simulation time at which to spin up "
+                           "the device thread.",
+                           TimeValue (Seconds (0.)),
+                           MakeTimeAccessor (&FdNetDevice::m_tStart),
+                           MakeTimeChecker ())
+            .AddAttribute ("Stop",
+                           "The simulation time at which to tear down "
+                           "the device thread.",
+                           TimeValue (Seconds (0.)),
+                           MakeTimeAccessor (&FdNetDevice::m_tStop),
+                           MakeTimeChecker ())
+            .AddAttribute ("EncapsulationMode",
+                           "The link-layer encapsulation type to use.",
+                           EnumValue (DIX),
+                           MakeEnumAccessor (&FdNetDevice::m_encapMode),
+                           MakeEnumChecker (DIX, "Dix", LLC, "Llc", DIXPI, "DixPi"))
+            .AddAttribute ("RxQueueSize",
+                           "Maximum size of the read queue.  "
+                           "This value limits number of packets that have been read "
+                           "from the network into a memory buffer but have not yet "
+                           "been processed by the simulator.",
+                           UintegerValue (1000),
+                           MakeUintegerAccessor (&FdNetDevice::m_maxPendingReads),
+                           MakeUintegerChecker<uint32_t> ())
+            //
+            // Trace sources at the "top" of the net device, where packets transition
+            // to/from higher layers.  These points do not really correspond to the
+            // MAC layer of the underlying operating system, but exist to provide
+            // a consistent tracing environment.  These trace hooks should really be
+            // interpreted as the points at which a packet leaves the ns-3 environment
+            // destined for the underlying operating system or vice-versa.
+            //
+            .AddTraceSource ("MacTx",
+                             "Trace source indicating a packet has "
+                             "arrived for transmission by this device",
+                             MakeTraceSourceAccessor (&FdNetDevice::m_macTxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacTxDrop",
+                             "Trace source indicating a packet has "
+                             "been dropped by the device before transmission",
+                             MakeTraceSourceAccessor (&FdNetDevice::m_macTxDropTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacPromiscRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a promiscuous trace,",
+                             MakeTraceSourceAccessor (&FdNetDevice::m_macPromiscRxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a non-promiscuous trace,",
+                             MakeTraceSourceAccessor (&FdNetDevice::m_macRxTrace),
+                             "ns3::Packet::TracedCallback")
 
-    //
-    // Trace sources designed to simulate a packet sniffer facility (tcpdump).
-    //
-    .AddTraceSource ("Sniffer",
-                     "Trace source simulating a non-promiscuous "
-                     "packet sniffer attached to the device",
-                     MakeTraceSourceAccessor (&FdNetDevice::m_snifferTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PromiscSniffer",
-                     "Trace source simulating a promiscuous "
-                     "packet sniffer attached to the device",
-                     MakeTraceSourceAccessor (&FdNetDevice::m_promiscSnifferTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+            //
+            // Trace sources designed to simulate a packet sniffer facility (tcpdump).
+            //
+            .AddTraceSource ("Sniffer",
+                             "Trace source simulating a non-promiscuous "
+                             "packet sniffer attached to the device",
+                             MakeTraceSourceAccessor (&FdNetDevice::m_snifferTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PromiscSniffer",
+                             "Trace source simulating a promiscuous "
+                             "packet sniffer attached to the device",
+                             MakeTraceSourceAccessor (&FdNetDevice::m_promiscSnifferTrace),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
 
 FdNetDevice::FdNetDevice ()
-  : m_node (0),
-    m_ifIndex (0),
-    // Defaults to Ethernet v2 MTU
-    m_mtu (1500),
-    m_fd (-1),
-    m_fdReader (0),
-    m_isBroadcast (true),
-    m_isMulticast (false),
-    m_startEvent (),
-    m_stopEvent ()
+    : m_node (0),
+      m_ifIndex (0),
+      // Defaults to Ethernet v2 MTU
+      m_mtu (1500),
+      m_fd (-1),
+      m_fdReader (0),
+      m_isBroadcast (true),
+      m_isMulticast (false),
+      m_startEvent (),
+      m_stopEvent ()
 {
   NS_LOG_FUNCTION (this);
 }
@@ -297,7 +299,7 @@ FdNetDevice::StopDevice (void)
 
   while (!m_pendingQueue.empty ())
     {
-      std::pair<uint8_t *, ssize_t> next = m_pendingQueue.front ();
+      std::pair<uint8_t*, ssize_t> next = m_pendingQueue.front ();
       m_pendingQueue.pop ();
       FreeBuffer (next.first);
     }
@@ -306,13 +308,13 @@ FdNetDevice::StopDevice (void)
 }
 
 void
-FdNetDevice::ReceiveCallback (uint8_t *buf, ssize_t len)
+FdNetDevice::ReceiveCallback (uint8_t* buf, ssize_t len)
 {
-  NS_LOG_FUNCTION (this << static_cast<void *> (buf) << len);
+  NS_LOG_FUNCTION (this << static_cast<void*> (buf) << len);
   bool skip = false;
 
   {
-    std::unique_lock lock {m_pendingReadMutex};
+    std::unique_lock lock{ m_pendingReadMutex };
     if (m_pendingQueue.size () >= m_maxPendingReads)
       {
         NS_LOG_WARN ("Packet dropped");
@@ -326,14 +328,14 @@ FdNetDevice::ReceiveCallback (uint8_t *buf, ssize_t len)
 
   if (skip)
     {
-      struct timespec time = {
-        0, 100000000L
-      };                                        // 100 ms
+      struct timespec time = { 0, 100000000L }; // 100 ms
       nanosleep (&time, NULL);
     }
   else
     {
-      Simulator::ScheduleWithContext (m_nodeId, Time (0), MakeEvent (&FdNetDevice::ForwardUp, this));
+      Simulator::ScheduleWithContext (m_nodeId,
+                                      Time (0),
+                                      MakeEvent (&FdNetDevice::ForwardUp, this));
     }
 }
 
@@ -348,10 +350,10 @@ FdNetDevice::ReceiveCallback (uint8_t *buf, ssize_t len)
  * to use memmove and avoid the extra mallocs.
  */
 static void
-AddPIHeader (uint8_t *&buf, size_t &len)
+AddPIHeader (uint8_t*& buf, size_t& len)
 {
   // Synthesize PI header for our friend the kernel
-  uint8_t *buf2 = (uint8_t*)malloc (len + 4);
+  uint8_t* buf2 = (uint8_t*)malloc (len + 4);
   memcpy (buf2 + 4, buf, len);
   len += 4;
 
@@ -390,7 +392,7 @@ AddPIHeader (uint8_t *&buf, size_t &len)
  * \param len the buffer length
  */
 static void
-RemovePIHeader (uint8_t *&buf, ssize_t &len)
+RemovePIHeader (uint8_t*& buf, ssize_t& len)
 {
   // strip PI header if present, shrink buffer
   if (len >= 4)
@@ -401,14 +403,14 @@ RemovePIHeader (uint8_t *&buf, ssize_t &len)
     }
 }
 
-uint8_t *
+uint8_t*
 FdNetDevice::AllocateBuffer (size_t len)
 {
-  return (uint8_t*) malloc (len);
+  return (uint8_t*)malloc (len);
 }
 
 void
-FdNetDevice::FreeBuffer (uint8_t *buf)
+FdNetDevice::FreeBuffer (uint8_t* buf)
 {
   free (buf);
 }
@@ -418,7 +420,7 @@ FdNetDevice::ForwardUp (void)
 {
   NS_LOG_FUNCTION (this);
 
-  uint8_t *buf = 0;
+  uint8_t* buf = 0;
   ssize_t len = 0;
 
   if (m_pendingQueue.empty ())
@@ -428,15 +430,15 @@ FdNetDevice::ForwardUp (void)
     }
 
   {
-    std::unique_lock lock {m_pendingReadMutex};
-    std::pair<uint8_t *, ssize_t> next = m_pendingQueue.front ();
+    std::unique_lock lock{ m_pendingReadMutex };
+    std::pair<uint8_t*, ssize_t> next = m_pendingQueue.front ();
     m_pendingQueue.pop ();
 
     buf = next.first;
     len = next.second;
   }
 
-  NS_LOG_LOGIC ("buffer: " << static_cast<void *> (buf) << " length: " << len);
+  NS_LOG_LOGIC ("buffer: " << static_cast<void*> (buf) << " length: " << len);
 
   // We need to remove the PI header and ignore it
   if (m_encapMode == DIXPI)
@@ -447,7 +449,7 @@ FdNetDevice::ForwardUp (void)
   //
   // Create a packet out of the buffer we received and free that buffer.
   //
-  Ptr<Packet> packet = Create<Packet> (reinterpret_cast<const uint8_t *> (buf), len);
+  Ptr<Packet> packet = Create<Packet> (reinterpret_cast<const uint8_t*> (buf), len);
   FreeBuffer (buf);
   buf = 0;
 
@@ -539,8 +541,7 @@ FdNetDevice::ForwardUp (void)
   if (!m_promiscRxCallback.IsNull ())
     {
       m_macPromiscRxTrace (originalPacket);
-      m_promiscRxCallback (this, packet, protocol, source, destination,
-                           packetType);
+      m_promiscRxCallback (this, packet, protocol, source, destination, packetType);
     }
 
   //
@@ -564,7 +565,10 @@ FdNetDevice::Send (Ptr<Packet> packet, const Address& destination, uint16_t prot
 }
 
 bool
-FdNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& dest, uint16_t protocolNumber)
+FdNetDevice::SendFrom (Ptr<Packet> packet,
+                       const Address& src,
+                       const Address& dest,
+                       uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (this << packet << src << dest << protocolNumber);
   NS_LOG_LOGIC ("packet: " << packet << " UID: " << packet->GetUid ());
@@ -586,7 +590,8 @@ FdNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& de
   header.SetSource (source);
   header.SetDestination (destination);
 
-  NS_ASSERT_MSG (packet->GetSize () <= m_mtu, "FdNetDevice::SendFrom(): Packet too big " << packet->GetSize ());
+  NS_ASSERT_MSG (packet->GetSize () <= m_mtu,
+                 "FdNetDevice::SendFrom(): Packet too big " << packet->GetSize ());
 
   if (m_encapMode == LLC)
     {
@@ -615,9 +620,8 @@ FdNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& de
 
   NS_LOG_LOGIC ("calling write");
 
-
-  size_t len =  (size_t) packet->GetSize ();
-  uint8_t *buffer = AllocateBuffer (len);
+  size_t len = (size_t)packet->GetSize ();
+  uint8_t* buffer = AllocateBuffer (len);
   if (!buffer)
     {
       m_macTxDropTrace (packet);
@@ -635,7 +639,7 @@ FdNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& de
   ssize_t written = Write (buffer, len);
   FreeBuffer (buffer);
 
-  if (written == -1 || (size_t) written != len)
+  if (written == -1 || (size_t)written != len)
     {
       m_macTxDropTrace (packet);
       return false;
@@ -645,9 +649,9 @@ FdNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& de
 }
 
 ssize_t
-FdNetDevice::Write (uint8_t *buffer, size_t length)
+FdNetDevice::Write (uint8_t* buffer, size_t length)
 {
-  NS_LOG_FUNCTION (this << static_cast<void *> (buffer) << length);
+  NS_LOG_FUNCTION (this << static_cast<void*> (buffer) << length);
 
   uint32_t ret = write (m_fd, buffer, length);
   return ret;

@@ -24,16 +24,18 @@
 
 #include "wifi-phy-band.h"
 #include "wifi-standards.h"
-#include <tuple>
-#include <set>
 
-namespace ns3 {
+#include <set>
+#include <tuple>
+
+namespace ns3
+{
 
 /**
-  * A tuple (number, frequency, width, type, band) identifying a frequency channel
-  */
-typedef std::tuple<uint8_t, uint16_t, uint16_t, FrequencyChannelType, WifiPhyBand> FrequencyChannelInfo;
-
+ * A tuple (number, frequency, width, type, band) identifying a frequency channel
+ */
+typedef std::tuple<uint8_t, uint16_t, uint16_t, FrequencyChannelType, WifiPhyBand>
+    FrequencyChannelInfo;
 
 /**
  * \ingroup wifi
@@ -50,7 +52,7 @@ public:
 
   virtual ~WifiPhyOperatingChannel ();
 
-  static const std::set<FrequencyChannelInfo> m_frequencyChannels;  //!< Available frequency channels
+  static const std::set<FrequencyChannelInfo> m_frequencyChannels; //!< Available frequency channels
 
   /**
    * Return true if a valid channel has been set, false otherwise.
@@ -71,8 +73,8 @@ public:
    * \param standard the standard
    * \param band the PHY band
    */
-  void Set (uint8_t number, uint16_t frequency, uint16_t width,
-            WifiStandard standard, WifiPhyBand band);
+  void
+  Set (uint8_t number, uint16_t frequency, uint16_t width, WifiStandard standard, WifiPhyBand band);
   /**
    * Set the default channel of the given width and for the given standard and band.
    * If the channel width is a multiple of 20 MHz, the primary 20 MHz channel
@@ -215,7 +217,8 @@ public:
    *         channel corresponding to the given primary channel, if such secondary channel
    *         exists, or an empty set, otherwise
    */
-  std::set<uint8_t> GetAll20MHzChannelIndicesInSecondary (const std::set<uint8_t>& primaryIndices) const;
+  std::set<uint8_t>
+  GetAll20MHzChannelIndicesInSecondary (const std::set<uint8_t>& primaryIndices) const;
 
   /// Typedef for a const iterator pointing to a channel in the set of available channels
   typedef std::set<FrequencyChannelInfo>::const_iterator ConstIterator;
@@ -233,8 +236,11 @@ public:
    * \return an iterator pointing to the found channel, if any, or to past-the-end
    *         of the set of available channels
    */
-  static ConstIterator FindFirst (uint8_t number, uint16_t frequency, uint16_t width,
-                                  WifiStandard standard, WifiPhyBand band,
+  static ConstIterator FindFirst (uint8_t number,
+                                  uint16_t frequency,
+                                  uint16_t width,
+                                  WifiStandard standard,
+                                  WifiPhyBand band,
                                   ConstIterator start = m_frequencyChannels.begin ());
 
   /**
@@ -247,11 +253,11 @@ public:
   uint8_t GetPrimaryChannelNumber (uint16_t primaryChannelWidth, WifiStandard standard) const;
 
 private:
-  ConstIterator m_channelIt;   //!< const iterator pointing to the configured frequency channel
-  uint8_t m_primary20Index;    /**< index of the primary20 channel (0 indicates the 20 MHz
-                                    subchannel with the lowest center frequency) */
+  ConstIterator m_channelIt; //!< const iterator pointing to the configured frequency channel
+  uint8_t m_primary20Index;  /**< index of the primary20 channel (0 indicates the 20 MHz
+                                  subchannel with the lowest center frequency) */
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_PHY_OPERATING_CHANNEL_H */

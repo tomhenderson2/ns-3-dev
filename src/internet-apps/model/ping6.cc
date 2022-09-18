@@ -19,19 +19,19 @@
  */
 
 #include "ping6.h"
+
+#include "ns3/icmpv6-header.h"
+#include "ns3/inet6-socket-address.h"
+#include "ns3/ipv6-extension-header.h"
+#include "ns3/ipv6-header.h"
+#include "ns3/ipv6-raw-socket-factory.h"
 #include "ns3/log.h"
 #include "ns3/nstime.h"
+#include "ns3/packet.h"
 #include "ns3/simulator.h"
 #include "ns3/socket-factory.h"
-#include "ns3/packet.h"
 #include "ns3/socket.h"
 #include "ns3/uinteger.h"
-#include "ns3/inet6-socket-address.h"
-#include "ns3/icmpv6-header.h"
-#include "ns3/ipv6-raw-socket-factory.h"
-#include "ns3/ipv6-header.h"
-#include "ns3/ipv6-extension-header.h"
-
 
 namespace ns3
 {
@@ -40,38 +40,38 @@ NS_LOG_COMPONENT_DEFINE ("Ping6Application");
 
 NS_OBJECT_ENSURE_REGISTERED (Ping6);
 
-TypeId Ping6::GetTypeId ()
+TypeId
+Ping6::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ping6")
-    .SetParent<Application>()
-    .SetGroupName ("Internet-Apps")
-    .AddConstructor<Ping6>()
-    .AddAttribute ("MaxPackets",
-                   "The maximum number of packets the application will send",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&Ping6::m_count),
-                   MakeUintegerChecker<uint32_t>())
-    .AddAttribute ("Interval",
-                   "The time to wait between packets",
-                   TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&Ping6::m_interval),
-                   MakeTimeChecker ())
-    .AddAttribute ("RemoteIpv6",
-                   "The Ipv6Address of the outbound packets",
-                   Ipv6AddressValue (),
-                   MakeIpv6AddressAccessor (&Ping6::m_peerAddress),
-                   MakeIpv6AddressChecker ())
-    .AddAttribute ("LocalIpv6",
-                   "Local Ipv6Address of the sender",
-                   Ipv6AddressValue (),
-                   MakeIpv6AddressAccessor (&Ping6::m_localAddress),
-                   MakeIpv6AddressChecker ())
-    .AddAttribute ("PacketSize",
-                   "Size of packets generated",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&Ping6::m_size),
-                   MakeUintegerChecker<uint32_t>())
-  ;
+                          .SetParent<Application> ()
+                          .SetGroupName ("Internet-Apps")
+                          .AddConstructor<Ping6> ()
+                          .AddAttribute ("MaxPackets",
+                                         "The maximum number of packets the application will send",
+                                         UintegerValue (100),
+                                         MakeUintegerAccessor (&Ping6::m_count),
+                                         MakeUintegerChecker<uint32_t> ())
+                          .AddAttribute ("Interval",
+                                         "The time to wait between packets",
+                                         TimeValue (Seconds (1.0)),
+                                         MakeTimeAccessor (&Ping6::m_interval),
+                                         MakeTimeChecker ())
+                          .AddAttribute ("RemoteIpv6",
+                                         "The Ipv6Address of the outbound packets",
+                                         Ipv6AddressValue (),
+                                         MakeIpv6AddressAccessor (&Ping6::m_peerAddress),
+                                         MakeIpv6AddressChecker ())
+                          .AddAttribute ("LocalIpv6",
+                                         "Local Ipv6Address of the sender",
+                                         Ipv6AddressValue (),
+                                         MakeIpv6AddressAccessor (&Ping6::m_localAddress),
+                                         MakeIpv6AddressChecker ())
+                          .AddAttribute ("PacketSize",
+                                         "Size of packets generated",
+                                         UintegerValue (100),
+                                         MakeUintegerAccessor (&Ping6::m_size),
+                                         MakeUintegerChecker<uint32_t> ());
   return tid;
 }
 
@@ -92,13 +92,15 @@ Ping6::~Ping6 ()
   m_socket = 0;
 }
 
-void Ping6::DoDispose ()
+void
+Ping6::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
   Application::DoDispose ();
 }
 
-void Ping6::StartApplication ()
+void
+Ping6::StartApplication ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -123,47 +125,54 @@ void Ping6::StartApplication ()
   ScheduleTransmit (Seconds (0.));
 }
 
-void Ping6::SetLocal (Ipv6Address ipv6)
+void
+Ping6::SetLocal (Ipv6Address ipv6)
 {
   NS_LOG_FUNCTION (this << ipv6);
   m_localAddress = ipv6;
 }
 
-void Ping6::SetRemote (Ipv6Address ipv6)
+void
+Ping6::SetRemote (Ipv6Address ipv6)
 {
   NS_LOG_FUNCTION (this << ipv6);
   m_peerAddress = ipv6;
 }
 
-void Ping6::StopApplication ()
+void
+Ping6::StopApplication ()
 {
   NS_LOG_FUNCTION (this);
 
   if (m_socket)
     {
-      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> >());
+      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
     }
 
   Simulator::Cancel (m_sendEvent);
 }
 
-void Ping6::SetIfIndex (uint32_t ifIndex)
+void
+Ping6::SetIfIndex (uint32_t ifIndex)
 {
   m_ifIndex = ifIndex;
 }
 
-void Ping6::ScheduleTransmit (Time dt)
+void
+Ping6::ScheduleTransmit (Time dt)
 {
   NS_LOG_FUNCTION (this << dt);
   m_sendEvent = Simulator::Schedule (dt, &Ping6::Send, this);
 }
 
-void Ping6::SetRouters (std::vector<Ipv6Address> routers)
+void
+Ping6::SetRouters (std::vector<Ipv6Address> routers)
 {
   m_routers = routers;
 }
 
-void Ping6::Send ()
+void
+Ping6::Send ()
 {
   NS_LOG_FUNCTION (this);
   NS_ASSERT (m_sendEvent.IsExpired ());
@@ -246,7 +255,8 @@ void Ping6::Send ()
   delete[] data;
 }
 
-void Ping6::HandleRead (Ptr<Socket> socket)
+void
+Ping6::HandleRead (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);
 
@@ -265,45 +275,44 @@ void Ping6::HandleRead (Ptr<Socket> socket)
           packet->RemoveHeader (hdr);
 
           uint8_t type;
-          packet->CopyData (&type, sizeof(type));
+          packet->CopyData (&type, sizeof (type));
 
           switch (type)
             {
-              case Icmpv6Header::ICMPV6_ECHO_REPLY:
-                packet->RemoveHeader (reply);
+            case Icmpv6Header::ICMPV6_ECHO_REPLY:
+              packet->RemoveHeader (reply);
 
-                NS_LOG_INFO ("Received Echo Reply size  = " << std::dec << packet->GetSize () <<
-                             " bytes from " << address.GetIpv6 () <<
-                             " id =  " << (uint16_t)reply.GetId () <<
-                             " seq = " << (uint16_t)reply.GetSeq () <<
-                             " Hop Count = " << (uint16_t) (64 - hdr.GetHopLimit ()));
+              NS_LOG_INFO ("Received Echo Reply size  = "
+                           << std::dec << packet->GetSize () << " bytes from " << address.GetIpv6 ()
+                           << " id =  " << (uint16_t)reply.GetId ()
+                           << " seq = " << (uint16_t)reply.GetSeq ()
+                           << " Hop Count = " << (uint16_t)(64 - hdr.GetHopLimit ()));
 
-                if (m_ifIndex)
-                  {
-                    m_ipv6Protocol->ReachabilityHint (m_ifIndex, address.GetIpv6 ());
-                  }
-                else
-                  {
-                    m_ipv6Protocol->ReachabilityHint (m_ipInterfaceIndex, address.GetIpv6 ());
-                  }
+              if (m_ifIndex)
+                {
+                  m_ipv6Protocol->ReachabilityHint (m_ifIndex, address.GetIpv6 ());
+                }
+              else
+                {
+                  m_ipv6Protocol->ReachabilityHint (m_ipInterfaceIndex, address.GetIpv6 ());
+                }
 
-                break;
-              case Icmpv6Header::ICMPV6_ERROR_DESTINATION_UNREACHABLE:
-                packet->RemoveHeader (destUnreach);
+              break;
+            case Icmpv6Header::ICMPV6_ERROR_DESTINATION_UNREACHABLE:
+              packet->RemoveHeader (destUnreach);
 
-                NS_LOG_INFO ("Received Destination Unreachable from " << address.GetIpv6 ());
-                break;
-              case Icmpv6Header::ICMPV6_ERROR_TIME_EXCEEDED:
-                packet->RemoveHeader (timeExceeded);
+              NS_LOG_INFO ("Received Destination Unreachable from " << address.GetIpv6 ());
+              break;
+            case Icmpv6Header::ICMPV6_ERROR_TIME_EXCEEDED:
+              packet->RemoveHeader (timeExceeded);
 
-                NS_LOG_INFO ("Received Time Exceeded from " << address.GetIpv6 ());
-                break;
-              default:
-                break;
+              NS_LOG_INFO ("Received Time Exceeded from " << address.GetIpv6 ());
+              break;
+            default:
+              break;
             }
         }
     }
 }
 
 } /* namespace ns3 */
-

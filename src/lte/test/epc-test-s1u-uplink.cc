@@ -22,31 +22,30 @@
  *  EpsBearerTagUdpClient) is by Nicola Baldo <nbaldo@cttc.es>
  */
 
+#include "lte-test-entities.h"
 
-
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/point-to-point-epc-helper.h"
-#include "ns3/epc-enb-application.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/point-to-point-helper.h"
-#include "ns3/csma-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/packet-sink.h"
-#include <ns3/ipv4-static-routing-helper.h>
-#include <ns3/ipv4-static-routing.h>
-#include <ns3/ipv4-interface.h>
-#include <ns3/mac48-address.h>
-#include "ns3/seq-ts-header.h"
-#include "ns3/eps-bearer-tag.h"
 #include "ns3/arp-cache.h"
 #include "ns3/boolean.h"
-#include "ns3/uinteger.h"
 #include "ns3/config.h"
-#include "lte-test-entities.h"
+#include "ns3/csma-helper.h"
+#include "ns3/epc-enb-application.h"
+#include "ns3/eps-bearer-tag.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/log.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/packet-sink.h"
+#include "ns3/point-to-point-epc-helper.h"
+#include "ns3/point-to-point-helper.h"
+#include "ns3/seq-ts-header.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
+#include "ns3/uinteger.h"
+#include <ns3/ipv4-interface.h>
+#include <ns3/ipv4-static-routing-helper.h>
+#include <ns3/ipv4-static-routing.h>
+#include <ns3/mac48-address.h>
 
 using namespace ns3;
 
@@ -71,8 +70,7 @@ public:
    * \brief Get the type ID.
    * \return the object TypeId
    */
-  static TypeId
-  GetTypeId (void);
+  static TypeId GetTypeId (void);
 
   EpsBearerTagUdpClient ();
   /**
@@ -108,58 +106,59 @@ private:
   void Send (void);
 
   uint32_t m_count; ///< maximum number of packets to send
-  Time m_interval; ///< the time between packets
-  uint32_t m_size; ///< the size of packets generated
+  Time m_interval;  ///< the time between packets
+  uint32_t m_size;  ///< the size of packets generated
 
-  uint32_t m_sent; ///< number of packets sent
-  Ptr<Socket> m_socket; ///< the socket
+  uint32_t m_sent;           ///< number of packets sent
+  Ptr<Socket> m_socket;      ///< the socket
   Ipv4Address m_peerAddress; ///< the peer address of the outbound packets
-  uint16_t m_peerPort; ///< the destination port of the outbound packets
-  EventId m_sendEvent; ///< the send event
+  uint16_t m_peerPort;       ///< the destination port of the outbound packets
+  EventId m_sendEvent;       ///< the send event
 
   uint16_t m_rnti; ///< the RNTI
-  uint8_t m_bid; ///< the bearer identificator
-
+  uint8_t m_bid;   ///< the bearer identificator
 };
-
-
 
 TypeId
 EpsBearerTagUdpClient::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::EpsBearerTagUdpClient")
-    .SetParent<Application> ()
-    .AddConstructor<EpsBearerTagUdpClient> ()
-    .AddAttribute ("MaxPackets",
-                   "The maximum number of packets the application will send",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&EpsBearerTagUdpClient::m_count),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Interval",
-                   "The time to wait between packets", TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&EpsBearerTagUdpClient::m_interval),
-                   MakeTimeChecker ())
-    .AddAttribute ("RemoteAddress",
-                   "The destination Ipv4Address of the outbound packets",
-                   Ipv4AddressValue (),
-                   MakeIpv4AddressAccessor (&EpsBearerTagUdpClient::m_peerAddress),
-                   MakeIpv4AddressChecker ())
-    .AddAttribute ("RemotePort", "The destination port of the outbound packets",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&EpsBearerTagUdpClient::m_peerPort),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("PacketSize",
-                   "Size of packets generated. The minimum packet size is 12 bytes which is the size of the header carrying the sequence number and the time stamp.",
-                   UintegerValue (1024),
-                   MakeUintegerAccessor (&EpsBearerTagUdpClient::m_size),
-                   MakeUintegerChecker<uint32_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::EpsBearerTagUdpClient")
+            .SetParent<Application> ()
+            .AddConstructor<EpsBearerTagUdpClient> ()
+            .AddAttribute ("MaxPackets",
+                           "The maximum number of packets the application will send",
+                           UintegerValue (100),
+                           MakeUintegerAccessor (&EpsBearerTagUdpClient::m_count),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Interval",
+                           "The time to wait between packets",
+                           TimeValue (Seconds (1.0)),
+                           MakeTimeAccessor (&EpsBearerTagUdpClient::m_interval),
+                           MakeTimeChecker ())
+            .AddAttribute ("RemoteAddress",
+                           "The destination Ipv4Address of the outbound packets",
+                           Ipv4AddressValue (),
+                           MakeIpv4AddressAccessor (&EpsBearerTagUdpClient::m_peerAddress),
+                           MakeIpv4AddressChecker ())
+            .AddAttribute ("RemotePort",
+                           "The destination port of the outbound packets",
+                           UintegerValue (100),
+                           MakeUintegerAccessor (&EpsBearerTagUdpClient::m_peerPort),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute (
+                "PacketSize",
+                "Size of packets generated. The minimum packet size is 12 bytes which is the size "
+                "of the header carrying the sequence number and the time stamp.",
+                UintegerValue (1024),
+                MakeUintegerAccessor (&EpsBearerTagUdpClient::m_size),
+                MakeUintegerChecker<uint32_t> ());
   return tid;
 }
 
 EpsBearerTagUdpClient::EpsBearerTagUdpClient ()
-  : m_rnti (0),
-    m_bid (0)
+    : m_rnti (0),
+      m_bid (0)
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_sent = 0;
@@ -168,8 +167,8 @@ EpsBearerTagUdpClient::EpsBearerTagUdpClient ()
 }
 
 EpsBearerTagUdpClient::EpsBearerTagUdpClient (uint16_t rnti, uint8_t bid)
-  : m_rnti (rnti),
-    m_bid (bid)
+    : m_rnti (rnti),
+      m_bid (bid)
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_sent = 0;
@@ -209,7 +208,7 @@ EpsBearerTagUdpClient::StartApplication (void)
       m_socket->Connect (InetSocketAddress (m_peerAddress, m_peerPort));
     }
 
-  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_sendEvent = Simulator::Schedule (Seconds (0.0), &EpsBearerTagUdpClient::Send, this);
 }
 
@@ -236,15 +235,13 @@ EpsBearerTagUdpClient::Send (void)
   if ((m_socket->Send (p)) >= 0)
     {
       ++m_sent;
-      NS_LOG_INFO ("TraceDelay TX " << m_size << " bytes to "
-                                    << m_peerAddress << " Uid: " << p->GetUid ()
+      NS_LOG_INFO ("TraceDelay TX " << m_size << " bytes to " << m_peerAddress
+                                    << " Uid: " << p->GetUid ()
                                     << " Time: " << (Simulator::Now ()).As (Time::S));
-
     }
   else
     {
-      NS_LOG_INFO ("Error while sending " << m_size << " bytes to "
-                                          << m_peerAddress);
+      NS_LOG_INFO ("Error while sending " << m_size << " bytes to " << m_peerAddress);
     }
 
   if (m_sent < m_count)
@@ -252,8 +249,6 @@ EpsBearerTagUdpClient::Send (void)
       m_sendEvent = Simulator::Schedule (m_interval, &EpsBearerTagUdpClient::Send, this);
     }
 }
-
-
 
 /**
  * \ingroup lte-test
@@ -275,19 +270,20 @@ struct UeUlTestData
 
   uint32_t numPkts; ///< the number of packets sent
   uint32_t pktSize; ///< the packet size
-  uint16_t rnti; ///< the RNTI
-  uint8_t bid; ///< the BID
+  uint16_t rnti;    ///< the RNTI
+  uint8_t bid;      ///< the BID
 
-  Ptr<PacketSink> serverApp; ///< the server application
+  Ptr<PacketSink> serverApp;  ///< the server application
   Ptr<Application> clientApp; ///< the client application
 };
 
 UeUlTestData::UeUlTestData (uint32_t n, uint32_t s, uint16_t r, uint8_t l)
-  : numPkts (n),
-    pktSize (s),
-    rnti (r),
-    bid (l)
-{}
+    : numPkts (n),
+      pktSize (s),
+      rnti (r),
+      bid (l)
+{
+}
 
 /**
  * \ingroup lte-test
@@ -300,7 +296,6 @@ struct EnbUlTestData
 {
   std::vector<UeUlTestData> ues; ///< the list of UEs
 };
-
 
 /**
  * \ingroup lte-test
@@ -325,14 +320,15 @@ private:
   std::vector<EnbUlTestData> m_enbUlTestData; ///< ENB UL test data
 };
 
-
 EpcS1uUlTestCase::EpcS1uUlTestCase (std::string name, std::vector<EnbUlTestData> v)
-  : TestCase (name),
-    m_enbUlTestData (v)
-{}
+    : TestCase (name),
+      m_enbUlTestData (v)
+{
+}
 
 EpcS1uUlTestCase::~EpcS1uUlTestCase ()
-{}
+{
+}
 
 void
 EpcS1uUlTestCase::DoRun ()
@@ -354,7 +350,7 @@ EpcS1uUlTestCase::DoRun ()
 
   // Create the internet
   PointToPointHelper p2ph;
-  p2ph.SetDeviceAttribute ("DataRate",  DataRateValue (DataRate ("100Gb/s")));
+  p2ph.SetDeviceAttribute ("DataRate", DataRateValue (DataRate ("100Gb/s")));
   NetDeviceContainer internetDevices = p2ph.Install (pgw, remoteHost);
   Ipv4AddressHelper ipv4h;
   ipv4h.SetBase ("1.0.0.0", "255.0.0.0");
@@ -362,12 +358,13 @@ EpcS1uUlTestCase::DoRun ()
 
   // setup default gateway for the remote hosts
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
 
   // hardcoded UE addresses for now
-  remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.255.255.0"), 1);
-
-
+  remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"),
+                                              Ipv4Mask ("255.255.255.0"),
+                                              1);
 
   uint16_t udpSinkPort = 1234;
 
@@ -422,7 +419,8 @@ EpcS1uUlTestCase::DoRun ()
       for (uint32_t u = 0; u < ues.GetN (); ++u)
         {
           Ptr<NetDevice> ueLteDevice = cellDevices.Get (u);
-          Ipv4InterfaceContainer ueIpIface = epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueLteDevice));
+          Ipv4InterfaceContainer ueIpIface
+              = epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueLteDevice));
 
           Ptr<Node> ue = ues.Get (u);
 
@@ -452,17 +450,19 @@ EpcS1uUlTestCase::DoRun ()
           arpCacheEntry->SetMacAddress (Mac48Address::GetBroadcast ());
           arpCacheEntry->MarkPermanent ();
 
-
-          PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory",
-                                             InetSocketAddress (Ipv4Address::GetAny (), udpSinkPort));
+          PacketSinkHelper packetSinkHelper (
+              "ns3::UdpSocketFactory",
+              InetSocketAddress (Ipv4Address::GetAny (), udpSinkPort));
           ApplicationContainer sinkApp = packetSinkHelper.Install (remoteHost);
           sinkApp.Start (Seconds (1.0));
           sinkApp.Stop (Seconds (10.0));
           enbit->ues[u].serverApp = sinkApp.Get (0)->GetObject<PacketSink> ();
 
           Time interPacketInterval = Seconds (0.01);
-          Ptr<EpsBearerTagUdpClient> client = CreateObject<EpsBearerTagUdpClient> (enbit->ues[u].rnti, enbit->ues[u].bid);
-          client->SetAttribute ("RemoteAddress", Ipv4AddressValue (internetNodesIpIfaceContainer.GetAddress (1)));
+          Ptr<EpsBearerTagUdpClient> client
+              = CreateObject<EpsBearerTagUdpClient> (enbit->ues[u].rnti, enbit->ues[u].bid);
+          client->SetAttribute ("RemoteAddress",
+                                Ipv4AddressValue (internetNodesIpIfaceContainer.GetAddress (1)));
           client->SetAttribute ("RemotePort", UintegerValue (udpSinkPort));
           client->SetAttribute ("MaxPackets", UintegerValue (enbit->ues[u].numPkts));
           client->SetAttribute ("Interval", TimeValue (interPacketInterval));
@@ -476,14 +476,18 @@ EpcS1uUlTestCase::DoRun ()
 
           uint64_t imsi = ++imsiCounter;
           epcHelper->AddUe (ueLteDevice, imsi);
-          epcHelper->ActivateEpsBearer (ueLteDevice, imsi, EpcTft::Default (), EpsBearer (EpsBearer::NGBR_VIDEO_TCP_DEFAULT));
+          epcHelper->ActivateEpsBearer (ueLteDevice,
+                                        imsi,
+                                        EpcTft::Default (),
+                                        EpsBearer (EpsBearer::NGBR_VIDEO_TCP_DEFAULT));
           Simulator::Schedule (MilliSeconds (10),
                                &EpcEnbS1SapProvider::InitialUeMessage,
-                               enbApp->GetS1SapProvider (), imsi, enbit->ues[u].rnti);
+                               enbApp->GetS1SapProvider (),
+                               imsi,
+                               enbit->ues[u].rnti);
           // need this since all sinks are installed in the same node
           ++udpSinkPort;
         }
-
     }
 
   Simulator::Run ();
@@ -492,20 +496,17 @@ EpcS1uUlTestCase::DoRun ()
        enbit < m_enbUlTestData.end ();
        ++enbit)
     {
-      for (std::vector<UeUlTestData>::iterator ueit = enbit->ues.begin ();
-           ueit < enbit->ues.end ();
+      for (std::vector<UeUlTestData>::iterator ueit = enbit->ues.begin (); ueit < enbit->ues.end ();
            ++ueit)
         {
-          NS_TEST_ASSERT_MSG_EQ (ueit->serverApp->GetTotalRx (), (ueit->numPkts) * (ueit->pktSize), "wrong total received bytes");
+          NS_TEST_ASSERT_MSG_EQ (ueit->serverApp->GetTotalRx (),
+                                 (ueit->numPkts) * (ueit->pktSize),
+                                 "wrong total received bytes");
         }
     }
 
   Simulator::Destroy ();
 }
-
-
-
-
 
 /**
  * Test that the S1-U interface implementation works correctly
@@ -518,7 +519,7 @@ public:
 } g_epcS1uUlTestSuiteInstance;
 
 EpcS1uUlTestSuite::EpcS1uUlTestSuite ()
-  : TestSuite ("epc-s1u-uplink", SYSTEM)
+    : TestSuite ("epc-s1u-uplink", SYSTEM)
 {
   std::vector<EnbUlTestData> v1;
   EnbUlTestData e1;
@@ -526,7 +527,6 @@ EpcS1uUlTestSuite::EpcS1uUlTestSuite ()
   e1.ues.push_back (f1);
   v1.push_back (e1);
   AddTestCase (new EpcS1uUlTestCase ("1 eNB, 1UE", v1), TestCase::QUICK);
-
 
   std::vector<EnbUlTestData> v2;
   EnbUlTestData e2;
@@ -537,12 +537,10 @@ EpcS1uUlTestSuite::EpcS1uUlTestSuite ()
   v2.push_back (e2);
   AddTestCase (new EpcS1uUlTestCase ("1 eNB, 2UEs", v2), TestCase::QUICK);
 
-
   std::vector<EnbUlTestData> v3;
   v3.push_back (e1);
   v3.push_back (e2);
   AddTestCase (new EpcS1uUlTestCase ("2 eNBs", v3), TestCase::QUICK);
-
 
   EnbUlTestData e3;
   UeUlTestData f3_1 (3, 50, 1, 1);
@@ -584,5 +582,4 @@ EpcS1uUlTestSuite::EpcS1uUlTestSuite ()
   e8.ues.push_back (f8);
   v8.push_back (e8);
   AddTestCase (new EpcS1uUlTestCase ("1 eNB, 100 pkts 15000 bytes each", v8), TestCase::QUICK);
-
 }

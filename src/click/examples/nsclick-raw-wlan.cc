@@ -25,30 +25,34 @@
 //    (eth0)
 //
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/wifi-module.h"
 #include "ns3/click-internet-stack-helper.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/log.h"
 #include "ns3/mobility-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/wifi-module.h"
 
 using namespace ns3;
 
-void ReceivePacket (Ptr<Socket> socket)
+void
+ReceivePacket (Ptr<Socket> socket)
 {
   NS_LOG_UNCOND ("Received one packet!");
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
 #ifdef NS3_CLICK
   double rss = -80;
   std::string clickConfigFolder = "src/click/examples";
 
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("clickConfigFolder", "Base folder for click configuration files", clickConfigFolder);
+  cmd.AddValue ("clickConfigFolder",
+                "Base folder for click configuration files",
+                clickConfigFolder);
   cmd.Parse (argc, argv);
 
   // Setup nodes
@@ -60,12 +64,12 @@ int main (int argc, char *argv[])
   std::string phyMode ("DsssRate1Mbps");
 
   // disable fragmentation for frames below 2200 bytes
-  Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold", StringValue ("2200"));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold",
+                      StringValue ("2200"));
   // turn off RTS/CTS for frames below 2200 bytes
   Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue ("2200"));
   // Fix non-unicast data rate to be the same as that of unicast
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
-                      StringValue (phyMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   WifiHelper wifi;
   wifi.SetStandard (WIFI_STANDARD_80211b);
@@ -73,7 +77,7 @@ int main (int argc, char *argv[])
   YansWifiPhyHelper wifiPhy;
   // This is one parameter that matters when using FixedRssLossModel
   // set it to zero; otherwise, gain will be added
-  wifiPhy.Set ("RxGain", DoubleValue (0) );
+  wifiPhy.Set ("RxGain", DoubleValue (0));
   // ns-3 supports RadioTap and Prism tracing extensions for 802.11b
   wifiPhy.SetPcapDataLinkType (WifiPhyHelper::DLT_IEEE802_11_RADIO);
 
@@ -81,14 +85,16 @@ int main (int argc, char *argv[])
   wifiChannel.SetPropagationDelay ("ns3::ConstantSpeedPropagationDelayModel");
   // The below FixedRssLossModel will cause the rss to be fixed regardless
   // of the distance between the two stations, and the transmit power
-  wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel","Rss",DoubleValue (rss));
+  wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel", "Rss", DoubleValue (rss));
   wifiPhy.SetChannel (wifiChannel.Create ());
 
   // Add an upper mac and disable rate control
   WifiMacHelper wifiMac;
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode",StringValue (phyMode),
-                                "ControlMode",StringValue (phyMode));
+                                "DataMode",
+                                StringValue (phyMode),
+                                "ControlMode",
+                                StringValue (phyMode));
   // Set it to adhoc mode
   wifiMac.SetType ("ns3::AdhocWifiMac");
   NetDeviceContainer wifiDevices = wifi.Install (wifiPhy, wifiMac, wifiNodes);
@@ -108,7 +114,8 @@ int main (int argc, char *argv[])
 
   // Install Click on node A
   ClickInternetStackHelper clickinternet;
-  clickinternet.SetClickFile (wifiNodes.Get (0), clickConfigFolder + "/nsclick-wifi-single-interface.click");
+  clickinternet.SetClickFile (wifiNodes.Get (0),
+                              clickConfigFolder + "/nsclick-wifi-single-interface.click");
   clickinternet.SetRoutingTableElement (wifiNodes.Get (0), "rt");
   clickinternet.Install (wifiNodes.Get (0));
 

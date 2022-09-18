@@ -21,19 +21,18 @@
 #ifndef WAVEFORM_GENERATOR_H
 #define WAVEFORM_GENERATOR_H
 
-
-#include <ns3/spectrum-value.h>
-#include <ns3/mobility-model.h>
-#include <ns3/packet.h>
-#include <ns3/nstime.h>
-#include <ns3/net-device.h>
-#include <ns3/spectrum-phy.h>
-#include <ns3/spectrum-channel.h>
-#include <ns3/trace-source-accessor.h>
 #include <ns3/event-id.h>
+#include <ns3/mobility-model.h>
+#include <ns3/net-device.h>
+#include <ns3/nstime.h>
+#include <ns3/packet.h>
+#include <ns3/spectrum-channel.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-value.h>
+#include <ns3/trace-source-accessor.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 class AntennaModel;
 
@@ -52,7 +51,6 @@ class AntennaModel;
  */
 class WaveformGenerator : public SpectrumPhy
 {
-
 public:
   WaveformGenerator ();
   virtual ~WaveformGenerator ();
@@ -73,7 +71,6 @@ public:
   Ptr<Object> GetAntenna () const;
   void StartRx (Ptr<SpectrumSignalParameters> params);
 
-
   /**
    * Set the Power Spectral Density used for outgoing waveforms
    *
@@ -89,14 +86,12 @@ public:
    */
   void SetPeriod (Time period);
 
-
   /**
    *
    * @return the value of the period according to which the WaveformGenerator switches
    * on and off
    */
   Time GetPeriod () const;
-
 
   /**
    *
@@ -143,24 +138,15 @@ private:
   virtual void GenerateWaveform ();
 
   Ptr<SpectrumValue> m_txPowerSpectralDensity; //!< Tx PSD
-  Time   m_period;    //!< Period
-  double m_dutyCycle; //!< Duty Cycle (should be in [0,1])
-  Time m_startTime;   //!< Start time
-  EventId m_nextWave; //!< Next waveform generation event
+  Time m_period;                               //!< Period
+  double m_dutyCycle;                          //!< Duty Cycle (should be in [0,1])
+  Time m_startTime;                            //!< Start time
+  EventId m_nextWave;                          //!< Next waveform generation event
 
-  TracedCallback<Ptr<const Packet> > m_phyTxStartTrace; //!< TracedCallback: Tx start
-  TracedCallback<Ptr<const Packet> > m_phyTxEndTrace;   //!< TracedCallback: Tx end
+  TracedCallback<Ptr<const Packet>> m_phyTxStartTrace; //!< TracedCallback: Tx start
+  TracedCallback<Ptr<const Packet>> m_phyTxEndTrace;   //!< TracedCallback: Tx end
 };
 
-
-
-
-
-
 } // namespace ns3
-
-
-
-
 
 #endif /* WAVEFORM_GENERATOR_H */

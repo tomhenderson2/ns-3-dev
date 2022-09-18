@@ -19,29 +19,32 @@
  */
 
 #include "wifi-protection.h"
+
 #include "wifi-utils.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /*
  * WifiProtection
  */
 
 WifiProtection::WifiProtection (Method m)
-  : method (m),
-    protectionTime (Time::Min ())   // uninitialized
-{}
+    : method (m),
+      protectionTime (Time::Min ()) // uninitialized
+{
+}
 
 WifiProtection::~WifiProtection ()
-{}
-
+{
+}
 
 /*
  * WifiNoProtection
  */
 
 WifiNoProtection::WifiNoProtection ()
-  : WifiProtection (NONE)
+    : WifiProtection (NONE)
 {
   protectionTime = Seconds (0);
 }
@@ -53,19 +56,19 @@ WifiNoProtection::Copy (void) const
 }
 
 void
-WifiNoProtection::Print (std::ostream &os) const
+WifiNoProtection::Print (std::ostream& os) const
 {
   os << "NONE";
 }
-
 
 /*
  * WifiRtsCtsProtection
  */
 
 WifiRtsCtsProtection::WifiRtsCtsProtection ()
-  : WifiProtection (RTS_CTS)
-{}
+    : WifiProtection (RTS_CTS)
+{
+}
 
 std::unique_ptr<WifiProtection>
 WifiRtsCtsProtection::Copy (void) const
@@ -74,19 +77,19 @@ WifiRtsCtsProtection::Copy (void) const
 }
 
 void
-WifiRtsCtsProtection::Print (std::ostream &os) const
+WifiRtsCtsProtection::Print (std::ostream& os) const
 {
   os << "RTS_CTS";
 }
-
 
 /*
  * WifiCtsToSelfProtection
  */
 
 WifiCtsToSelfProtection::WifiCtsToSelfProtection ()
-  : WifiProtection (CTS_TO_SELF)
-{}
+    : WifiProtection (CTS_TO_SELF)
+{
+}
 
 std::unique_ptr<WifiProtection>
 WifiCtsToSelfProtection::Copy (void) const
@@ -95,16 +98,16 @@ WifiCtsToSelfProtection::Copy (void) const
 }
 
 void
-WifiCtsToSelfProtection::Print (std::ostream &os) const
+WifiCtsToSelfProtection::Print (std::ostream& os) const
 {
   os << "CTS_TO_SELF";
 }
 
-
-std::ostream & operator << (std::ostream &os, const WifiProtection* protection)
+std::ostream&
+operator<< (std::ostream& os, const WifiProtection* protection)
 {
   protection->Print (os);
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

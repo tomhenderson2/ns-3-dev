@@ -68,8 +68,9 @@ public:
    * Constructor
    */
   LengthTestCase ()
-    :   TestCase ("length-tests")
-  {}
+      : TestCase ("length-tests")
+  {
+  }
 
   /**
    * Destructor
@@ -83,7 +84,8 @@ protected:
    * \param condition The boolean condition to test
    * \param msg The message to print if the test fails
    */
-  void AssertFalse (bool condition, std::string msg)
+  void
+  AssertFalse (bool condition, std::string msg)
   {
     NS_TEST_ASSERT_MSG_EQ (condition, false, msg);
   }
@@ -94,7 +96,8 @@ protected:
    * \param condition The boolean condition to test
    * \param msg The message to print if the test fails
    */
-  void AssertTrue (bool condition, std::string msg)
+  void
+  AssertTrue (bool condition, std::string msg)
   {
     NS_TEST_ASSERT_MSG_EQ (condition, true, msg);
   }
@@ -192,7 +195,6 @@ private:
    */
   void TestTryParseReturnsTrue ();
 
-
   /**
    * Test that a length object can be updated by assignment from another
    * length object
@@ -252,7 +254,7 @@ private:
    * \param expectedOutput Expected result of the serialization
    * \param context Included in the error message if the test fails
    */
-  template<class T>
+  template <class T>
   void TestLengthSerialization (const Length& l,
                                 const T& unit,
                                 const std::string& expectedOutput,
@@ -333,7 +335,8 @@ LengthTestCase::TestConstructLengthFromQuantity ()
 
   Length l (VALUE);
 
-  NS_TEST_ASSERT_MSG_EQ (l.GetDouble (), VALUE.Value (),
+  NS_TEST_ASSERT_MSG_EQ (l.GetDouble (),
+                         VALUE.Value (),
                          "length constructed from meters has wrong value");
 }
 
@@ -343,21 +346,22 @@ LengthTestCase::TestConstructLengthFromSIUnits ()
   using TestEntry = std::tuple<Length, std::string>;
 
   const double expectedMeters = 1;
-  const std::initializer_list<TestEntry> inputs {
+  const std::initializer_list<TestEntry> inputs{
     std::make_tuple (Length (1e9, Unit::Nanometer), "nanometer"),
     std::make_tuple (Length (1e6, Unit::Micrometer), "micrometer"),
     std::make_tuple (Length (1e3, Unit::Millimeter), "millimeter"),
     std::make_tuple (Length (1e2, Unit::Centimeter), "centimeter"),
     std::make_tuple (Length (1e-3, Unit::Kilometer), "kilometer"),
-    std::make_tuple (Length ( (1 / 1852.0), Unit::NauticalMile), "nautical_mile")
+    std::make_tuple (Length ((1 / 1852.0), Unit::NauticalMile), "nautical_mile")
   };
 
-  for (const TestEntry& entry : inputs )
+  for (const TestEntry& entry : inputs)
     {
       const Length& l = std::get<0> (entry);
       const std::string& context = std::get<1> (entry);
 
-      NS_TEST_ASSERT_MSG_EQ (l.GetDouble (), expectedMeters,
+      NS_TEST_ASSERT_MSG_EQ (l.GetDouble (),
+                             expectedMeters,
                              context << ": constructed length from SI unit has wrong value");
     }
 }
@@ -370,20 +374,23 @@ LengthTestCase::TestConstructLengthFromUSUnits ()
   const double expectedMeters = 0.3048;
   const double tolerance = 0.0001;
 
-  const std::initializer_list<TestEntry> inputs {
+  const std::initializer_list<TestEntry> inputs{
     std::make_tuple (Length (12.0, Unit::Inch), "inch"),
     std::make_tuple (Length (1.0, Unit::Foot), "foot"),
     std::make_tuple (Length ((1 / 3.0), Unit::Yard), "yard"),
     std::make_tuple (Length ((1 / 5280.0), Unit::Mile), "mile"),
   };
 
-  for (const TestEntry& entry : inputs )
+  for (const TestEntry& entry : inputs)
     {
       const Length& l = std::get<0> (entry);
       const std::string& context = std::get<1> (entry);
 
-      NS_TEST_ASSERT_MSG_EQ_TOL (l.GetDouble (), expectedMeters, tolerance,
-                                 "constructed length from US unit (" << context << ") has wrong value");
+      NS_TEST_ASSERT_MSG_EQ_TOL (l.GetDouble (),
+                                 expectedMeters,
+                                 tolerance,
+                                 "constructed length from US unit (" << context
+                                                                     << ") has wrong value");
     }
 }
 
@@ -395,7 +402,8 @@ LengthTestCase::TestLengthCopyConstructor ()
 
   Length copy (original);
 
-  NS_TEST_ASSERT_MSG_EQ (copy.GetDouble (), original.GetDouble (),
+  NS_TEST_ASSERT_MSG_EQ (copy.GetDouble (),
+                         original.GetDouble (),
                          "copy constructed length has wrong value");
 }
 
@@ -407,8 +415,7 @@ LengthTestCase::TestLengthMoveConstructor ()
 
   Length copy (std::move (original));
 
-  NS_TEST_ASSERT_MSG_EQ (copy.GetDouble (), value,
-                         "move constructed length has wrong value");
+  NS_TEST_ASSERT_MSG_EQ (copy.GetDouble (), value, "move constructed length has wrong value");
 }
 
 void
@@ -417,11 +424,11 @@ LengthTestCase::TestConstructLengthFromString (double unitValue,
                                                double tolerance,
                                                const std::initializer_list<std::string>& symbols)
 {
-  const std::array<std::string, 2> SEPARATORS {{"", " "}};
+  const std::array<std::string, 2> SEPARATORS{ { "", " " } };
 
   for (const std::string& symbol : symbols)
     {
-      for ( const std::string& separator : SEPARATORS )
+      for (const std::string& separator : SEPARATORS)
         {
           std::ostringstream stream;
 
@@ -442,8 +449,7 @@ LengthTestCase::TestConstructLengthFromMeterString ()
 {
   const double value = 5;
 
-  TestConstructLengthFromString (value, value, 0,
-                                 {"m", "meter", "meters", "metre", "metres"});
+  TestConstructLengthFromString (value, value, 0, { "m", "meter", "meters", "metre", "metres" });
 }
 
 void
@@ -452,9 +458,10 @@ LengthTestCase::TestConstructLengthFromNanoMeterString ()
   const double value = 5;
   const double expectedValue = 5e-9;
 
-  TestConstructLengthFromString (value, expectedValue, 0,
-                                 {"nm", "nanometer", "nanometers",
-                                  "nanometre", "nanometres"});
+  TestConstructLengthFromString (value,
+                                 expectedValue,
+                                 0,
+                                 { "nm", "nanometer", "nanometers", "nanometre", "nanometres" });
 }
 
 void
@@ -464,9 +471,11 @@ LengthTestCase::TestConstructLengthFromMicroMeterString ()
   const double expectedValue = 5e-6;
   const double tolerance = 1e-7;
 
-  TestConstructLengthFromString (value, expectedValue, tolerance,
-                                 {"um", "micrometer", "micrometers",
-                                  "micrometre", "micrometres"});
+  TestConstructLengthFromString (
+      value,
+      expectedValue,
+      tolerance,
+      { "um", "micrometer", "micrometers", "micrometre", "micrometres" });
 }
 
 void
@@ -476,9 +485,11 @@ LengthTestCase::TestConstructLengthFromMilliMeterString ()
   const double expectedValue = 5e-3;
   const double tolerance = 1e-4;
 
-  TestConstructLengthFromString (value, expectedValue, tolerance,
-                                 {"mm", "millimeter", "millimeters",
-                                  "millimetre", "millimetres"});
+  TestConstructLengthFromString (
+      value,
+      expectedValue,
+      tolerance,
+      { "mm", "millimeter", "millimeters", "millimetre", "millimetres" });
 }
 
 void
@@ -488,9 +499,11 @@ LengthTestCase::TestConstructLengthFromCentiMeterString ()
   const double expectedValue = 5e-2;
   const double tolerance = 1e-3;
 
-  TestConstructLengthFromString (value, expectedValue, tolerance,
-                                 {"cm", "centimeter", "centimeters",
-                                  "centimetre", "centimetres"});
+  TestConstructLengthFromString (
+      value,
+      expectedValue,
+      tolerance,
+      { "cm", "centimeter", "centimeters", "centimetre", "centimetres" });
 }
 
 void
@@ -499,9 +512,10 @@ LengthTestCase::TestConstructLengthFromKiloMeterString ()
   const double value = 5;
   const double expectedValue = 5e3;
 
-  TestConstructLengthFromString (value, expectedValue, 0,
-                                 {"km", "kilometer", "kilometers",
-                                  "kilometre", "kilometres"});
+  TestConstructLengthFromString (value,
+                                 expectedValue,
+                                 0,
+                                 { "km", "kilometer", "kilometers", "kilometre", "kilometres" });
 }
 
 void
@@ -510,9 +524,12 @@ LengthTestCase::TestConstructLengthFromNauticalMileString ()
   const double value = 5;
   const double expectedValue = 9260;
 
-  TestConstructLengthFromString (value, expectedValue, 0,
-                                 {"nmi", "nautical mile", "nautical miles"});
+  TestConstructLengthFromString (value,
+                                 expectedValue,
+                                 0,
+                                 { "nmi", "nautical mile", "nautical miles" });
 }
+
 void
 LengthTestCase::TestConstructLengthFromInchString ()
 {
@@ -520,8 +537,7 @@ LengthTestCase::TestConstructLengthFromInchString ()
   const double expectedValue = 0.127;
   const double tolerance = 1e-4;
 
-  TestConstructLengthFromString (value, expectedValue, tolerance,
-                                 {"in", "inch", "inches"});
+  TestConstructLengthFromString (value, expectedValue, tolerance, { "in", "inch", "inches" });
 }
 
 void
@@ -531,8 +547,7 @@ LengthTestCase::TestConstructLengthFromFootString ()
   const double expectedValue = 1.524;
   const double tolerance = 1e-4;
 
-  TestConstructLengthFromString (value, expectedValue, tolerance,
-                                 {"ft", "foot", "feet"});
+  TestConstructLengthFromString (value, expectedValue, tolerance, { "ft", "foot", "feet" });
 }
 
 void
@@ -542,8 +557,7 @@ LengthTestCase::TestConstructLengthFromYardString ()
   const double expectedValue = 4.572;
   const double tolerance = 1e-4;
 
-  TestConstructLengthFromString (value, expectedValue, tolerance,
-                                 {"yd", "yard", "yards"});
+  TestConstructLengthFromString (value, expectedValue, tolerance, { "yd", "yard", "yards" });
 }
 
 void
@@ -553,8 +567,7 @@ LengthTestCase::TestConstructLengthFromMileString ()
   const double expectedValue = 8046.72;
   const double tolerance = 1e-3;
 
-  TestConstructLengthFromString (value, expectedValue, tolerance,
-                                 {"mi", "mile", "miles"});
+  TestConstructLengthFromString (value, expectedValue, tolerance, { "mi", "mile", "miles" });
 }
 
 #ifdef HAVE_BOOST_UNITS
@@ -575,7 +588,8 @@ LengthTestCase::TestConstructLengthFromBoostUnitsMeters ()
 
   Length l (meters);
 
-  NS_TEST_ASSERT_MSG_EQ (l.GetDouble (), meters.value (),
+  NS_TEST_ASSERT_MSG_EQ (l.GetDouble (),
+                         meters.value (),
                          "Construction from boost::units meters produced "
                          "incorrect value");
 }
@@ -591,7 +605,8 @@ LengthTestCase::TestConstructLengthFromBoostUnitsKiloMeters ()
 
   Length l (quantity);
 
-  NS_TEST_ASSERT_MSG_EQ (l.GetDouble (), expectedValue,
+  NS_TEST_ASSERT_MSG_EQ (l.GetDouble (),
+                         expectedValue,
                          "Construction from boost::units kilometers produced "
                          "incorrect value");
 }
@@ -608,7 +623,9 @@ LengthTestCase::TestConstructLengthFromBoostUnitsFeet ()
 
   Length l (feet);
 
-  NS_TEST_ASSERT_MSG_EQ_TOL (l.GetDouble (), expectedValue, 0.001,
+  NS_TEST_ASSERT_MSG_EQ_TOL (l.GetDouble (),
+                             expectedValue,
+                             0.001,
                              "Construction from boost::units foot produced "
                              "incorrect value");
 }
@@ -621,19 +638,17 @@ LengthTestCase::TestBuilderFreeFunctions ()
 
   double inputValue = 10;
 
-  std::map<Unit, Builder> TESTDATA{
-    {Unit::Nanometer, NanoMeters},
-    {Unit::Micrometer, MicroMeters},
-    {Unit::Millimeter, MilliMeters},
-    {Unit::Centimeter, CentiMeters},
-    {Unit::Meter, Meters},
-    {Unit::Kilometer, KiloMeters},
-    {Unit::NauticalMile, NauticalMiles},
-    {Unit::Inch, Inches},
-    {Unit::Foot, Feet},
-    {Unit::Yard, Yards},
-    {Unit::Mile, Miles}
-  };
+  std::map<Unit, Builder> TESTDATA{ { Unit::Nanometer, NanoMeters },
+                                    { Unit::Micrometer, MicroMeters },
+                                    { Unit::Millimeter, MilliMeters },
+                                    { Unit::Centimeter, CentiMeters },
+                                    { Unit::Meter, Meters },
+                                    { Unit::Kilometer, KiloMeters },
+                                    { Unit::NauticalMile, NauticalMiles },
+                                    { Unit::Inch, Inches },
+                                    { Unit::Foot, Feet },
+                                    { Unit::Yard, Yards },
+                                    { Unit::Mile, Miles } };
 
   for (auto& entry : TESTDATA)
     {
@@ -641,9 +656,11 @@ LengthTestCase::TestBuilderFreeFunctions ()
 
       Length output = entry.second (inputValue);
 
-      NS_TEST_ASSERT_MSG_EQ (output, expected,
-                             "The builder free function for " << entry.first <<
-                             " did not create a Length with the correct value");
+      NS_TEST_ASSERT_MSG_EQ (output,
+                             expected,
+                             "The builder free function for "
+                                 << entry.first
+                                 << " did not create a Length with the correct value");
     }
 }
 
@@ -660,12 +677,10 @@ LengthTestCase::TestTryParseReturnsTrue ()
 {
   using TestInput = std::pair<double, std::string>;
   using TestArgs = std::pair<double, double>;
-  std::map<TestInput, TestArgs> tests{
-    {{5, "m"}, {5, 0}},
-    {{5, " m"}, {5, 0}},
-    {{5, "kilometer"}, {5e3, 0}},
-    {{5, " kilometer"}, {5e3, 0}}
-  };
+  std::map<TestInput, TestArgs> tests{ { { 5, "m" }, { 5, 0 } },
+                                       { { 5, " m" }, { 5, 0 } },
+                                       { { 5, "kilometer" }, { 5e3, 0 } },
+                                       { { 5, " kilometer" }, { 5e3, 0 } } };
 
   for (auto& entry : tests)
     {
@@ -682,7 +697,6 @@ LengthTestCase::TestTryParseReturnsTrue ()
 
       NS_TEST_ASSERT_MSG_EQ_TOL (l->GetDouble (), args.first, args.second, stream.str ());
     }
-
 }
 
 void
@@ -695,8 +709,7 @@ LengthTestCase::TestCopyAssignment ()
   Length copy;
   copy = original;
 
-  NS_TEST_ASSERT_MSG_EQ (copy.GetDouble (), original.GetDouble (),
-                         "copy assignment failed");
+  NS_TEST_ASSERT_MSG_EQ (copy.GetDouble (), original.GetDouble (), "copy assignment failed");
 }
 
 void
@@ -709,8 +722,7 @@ LengthTestCase::TestMoveAssignment ()
   Length copy;
   copy = std::move (original);
 
-  NS_TEST_ASSERT_MSG_EQ (copy.GetDouble (), value,
-                         "move assignment failed");
+  NS_TEST_ASSERT_MSG_EQ (copy.GetDouble (), value, "move assignment failed");
 }
 
 void
@@ -723,8 +735,7 @@ LengthTestCase::TestQuantityAssignment ()
 
   l = input;
 
-  NS_TEST_ASSERT_MSG_EQ (l, expected,
-                         "quantity assignment failed");
+  NS_TEST_ASSERT_MSG_EQ (l, expected, "quantity assignment failed");
 }
 
 void
@@ -742,7 +753,7 @@ LengthTestCase::TestIsEqualReturnsFalse ()
 {
   const double value = 5;
   Length one (value, Unit::Meter);
-  Length two ( value, Unit::Foot );
+  Length two (value, Unit::Foot);
 
   AssertFalse (one.IsEqual (two), "IsEqual returned true for unequal lengths");
 }
@@ -754,10 +765,9 @@ LengthTestCase::TestIsEqualWithToleranceReturnsTrue ()
   const double tolerance = 0.1;
 
   Length one (value, Unit::Meter);
-  Length two ( (value + 0.1), Unit::Meter);
+  Length two ((value + 0.1), Unit::Meter);
 
-  AssertTrue (one.IsEqual (two, tolerance),
-              "IsEqual returned false for almost equal lengths");
+  AssertTrue (one.IsEqual (two, tolerance), "IsEqual returned false for almost equal lengths");
 }
 
 void
@@ -767,10 +777,9 @@ LengthTestCase::TestIsEqualWithToleranceReturnsFalse ()
   const double tolerance = 0.01;
 
   Length one (value, Unit::Meter);
-  Length two ( (value + 0.1), Unit::Meter);
+  Length two ((value + 0.1), Unit::Meter);
 
-  AssertFalse (one.IsEqual (two, tolerance),
-               "IsEqual returned true for almost equal lengths");
+  AssertFalse (one.IsEqual (two, tolerance), "IsEqual returned true for almost equal lengths");
 }
 
 void
@@ -779,10 +788,9 @@ LengthTestCase::TestIsNotEqualReturnsTrue ()
   const double value = 5;
 
   Length one (value, Unit::Meter);
-  Length two ( (value + 0.1), Unit::Meter);
+  Length two ((value + 0.1), Unit::Meter);
 
-  AssertTrue (one.IsNotEqual (two),
-              "IsNotEqual returned false for not equal lengths");
+  AssertTrue (one.IsNotEqual (two), "IsNotEqual returned false for not equal lengths");
 }
 
 void
@@ -791,10 +799,9 @@ LengthTestCase::TestIsNotEqualReturnsFalse ()
   const double value = 5;
 
   Length one (value, Unit::Meter);
-  Length two ( one );
+  Length two (one);
 
-  AssertFalse (one.IsNotEqual (two),
-               "IsNotEqual returned true for equal lengths");
+  AssertFalse (one.IsNotEqual (two), "IsNotEqual returned true for equal lengths");
 }
 
 void
@@ -802,8 +809,8 @@ LengthTestCase::TestIsNotEqualWithToleranceReturnsTrue ()
 {
   const double tolerance = 0.001;
 
-  Length one ( 5.01, Unit::Meter);
-  Length two ( 5.02, Unit::Meter);
+  Length one (5.01, Unit::Meter);
+  Length two (5.02, Unit::Meter);
 
   AssertTrue (one.IsNotEqual (two, tolerance),
               "IsNotEqual with tolerance returned false for not equal lengths");
@@ -814,8 +821,8 @@ LengthTestCase::TestIsNotEqualWithToleranceReturnsFalse ()
 {
   const double tolerance = 0.01;
 
-  Length one ( 5.01, Unit::Meter);
-  Length two ( 5.02, Unit::Meter);
+  Length one (5.01, Unit::Meter);
+  Length two (5.02, Unit::Meter);
 
   AssertFalse (one.IsNotEqual (two, tolerance),
                "IsNotEqual with tolerance returned true for not equal lengths");
@@ -827,10 +834,9 @@ LengthTestCase::TestIsLessReturnsTrue ()
   const double value = 5;
 
   Length one (value, Unit::Meter);
-  Length two ( (value + 0.1), Unit::Meter);
+  Length two ((value + 0.1), Unit::Meter);
 
-  AssertTrue (one.IsLess (two),
-              "IsLess returned false for non equal lengths");
+  AssertTrue (one.IsLess (two), "IsLess returned false for non equal lengths");
 }
 
 void
@@ -839,10 +845,9 @@ LengthTestCase::TestIsLessReturnsFalse ()
   const double value = 5;
 
   Length one (value, Unit::Meter);
-  Length two ( one );
+  Length two (one);
 
-  AssertFalse (one.IsLess (two),
-               "IsLess returned true for equal lengths");
+  AssertFalse (one.IsLess (two), "IsLess returned true for equal lengths");
 }
 
 void
@@ -850,11 +855,10 @@ LengthTestCase::TestIsLessWithToleranceReturnsFalse ()
 {
   const double tolerance = 0.01;
 
-  Length one ( 5.1234, Unit::Meter );
-  Length two ( 5.1278, Unit::Meter );
+  Length one (5.1234, Unit::Meter);
+  Length two (5.1278, Unit::Meter);
 
-  AssertFalse (one.IsLess (two, tolerance),
-               "IsLess with tolerance returned true");
+  AssertFalse (one.IsLess (two, tolerance), "IsLess with tolerance returned true");
 }
 
 void
@@ -863,8 +867,7 @@ LengthTestCase::TestIsGreaterReturnsTrue ()
   Length one (2.0, Unit::Meter);
   Length two (1.0, Unit::Meter);
 
-  AssertTrue (one.IsGreater (two),
-              "IsGreater returned false");
+  AssertTrue (one.IsGreater (two), "IsGreater returned false");
 }
 
 void
@@ -873,8 +876,7 @@ LengthTestCase::TestIsGreaterReturnsFalse ()
   Length one (2.0, Unit::Meter);
   Length two (1.0, Unit::Meter);
 
-  AssertFalse (two.IsGreater (one),
-               "IsGreater returned true");
+  AssertFalse (two.IsGreater (one), "IsGreater returned true");
 }
 
 void
@@ -885,8 +887,7 @@ LengthTestCase::TestIsGreaterWithToleranceReturnsFalse ()
   Length one (5.1234, Unit::Meter);
   Length two (5.1278, Unit::Meter);
 
-  AssertFalse (two.IsGreater (one, tolerance),
-               "IsGreater returned true");
+  AssertFalse (two.IsGreater (one, tolerance), "IsGreater returned true");
 }
 
 void
@@ -898,8 +899,7 @@ LengthTestCase::TestOutputStreamOperator ()
 
   stream << l;
 
-  NS_TEST_ASSERT_MSG_EQ (stream.str (), "1 m",
-                         "unexpected output from operator<<");
+  NS_TEST_ASSERT_MSG_EQ (stream.str (), "1 m", "unexpected output from operator<<");
 }
 
 void
@@ -915,11 +915,10 @@ LengthTestCase::TestInputStreamOperator ()
 
   stream >> l;
 
-  NS_TEST_ASSERT_MSG_EQ (l.GetDouble (), value,
-                         "unexpected length from operator>>");
+  NS_TEST_ASSERT_MSG_EQ (l.GetDouble (), value, "unexpected length from operator>>");
 }
 
-template<class T>
+template <class T>
 void
 LengthTestCase::TestLengthSerialization (const Length& l,
                                          const T& unit,
@@ -930,9 +929,7 @@ LengthTestCase::TestLengthSerialization (const Length& l,
 
   std::ostringstream stream;
 
-  stream << std::fixed
-         << std::setprecision (5)
-         << l.As (unit);
+  stream << std::fixed << std::setprecision (5) << l.As (unit);
 
   NS_TEST_ASSERT_MSG_EQ (stream.str (), expectedOutput, msg);
 }
@@ -960,11 +957,10 @@ LengthTestCase::TestOperatorEqualsReturnsTrue ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Meter);
 
-  AssertTrue ( one == two,
-               "operator== returned false for equal lengths");
+  AssertTrue (one == two, "operator== returned false for equal lengths");
 }
 
 void
@@ -972,11 +968,10 @@ LengthTestCase::TestOperatorEqualsReturnsFalse ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer );
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
 
-  AssertFalse ( one == two,
-                "operator== returned true for non equal lengths");
+  AssertFalse (one == two, "operator== returned true for non equal lengths");
 }
 
 void
@@ -984,12 +979,10 @@ LengthTestCase::TestOperatorNotEqualsReturnsTrue ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer);
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
 
-  AssertTrue ( one != two,
-               "operator!= returned false for non equal lengths");
-
+  AssertTrue (one != two, "operator!= returned false for non equal lengths");
 }
 
 void
@@ -997,12 +990,10 @@ LengthTestCase::TestOperatorNotEqualsReturnsFalse ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Meter);
 
-  AssertFalse ( one != two,
-                "operator!= returned true for equal lengths");
-
+  AssertFalse (one != two, "operator!= returned true for equal lengths");
 }
 
 void
@@ -1010,11 +1001,10 @@ LengthTestCase::TestOperatorLessThanReturnsTrue ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer);
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
 
-  AssertTrue ( one < two,
-               "operator< returned false for smaller length");
+  AssertTrue (one < two, "operator< returned false for smaller length");
 }
 
 void
@@ -1022,11 +1012,10 @@ LengthTestCase::TestOperatorLessThanReturnsFalse ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer);
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
 
-  AssertFalse ( two < one,
-                "operator< returned true for larger length");
+  AssertFalse (two < one, "operator< returned true for larger length");
 }
 
 void
@@ -1034,15 +1023,13 @@ LengthTestCase::TestOperatorLessOrEqualReturnsTrue ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer);
-  Length three ( one );
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
+  Length three (one);
 
-  AssertTrue ( one <= two,
-               "operator<= returned false for smaller length");
+  AssertTrue (one <= two, "operator<= returned false for smaller length");
 
-  AssertTrue ( one <= three,
-               "operator<= returned false for equal lengths");
+  AssertTrue (one <= three, "operator<= returned false for equal lengths");
 }
 
 void
@@ -1050,11 +1037,10 @@ LengthTestCase::TestOperatorLessOrEqualReturnsFalse ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer);
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
 
-  AssertFalse ( two <= one,
-                "operator<= returned true for larger length");
+  AssertFalse (two <= one, "operator<= returned true for larger length");
 }
 
 void
@@ -1062,11 +1048,10 @@ LengthTestCase::TestOperatorGreaterThanReturnsTrue ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer);
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
 
-  AssertTrue ( two > one,
-               "operator> returned false for larger length");
+  AssertTrue (two > one, "operator> returned false for larger length");
 }
 
 void
@@ -1074,11 +1059,10 @@ LengthTestCase::TestOperatorGreaterThanReturnsFalse ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer);
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
 
-  AssertFalse ( one > two,
-                "operator> returned true for smaller length");
+  AssertFalse (one > two, "operator> returned true for smaller length");
 }
 
 void
@@ -1086,15 +1070,13 @@ LengthTestCase::TestOperatorGreaterOrEqualReturnsTrue ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer);
-  Length three ( one );
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
+  Length three (one);
 
-  AssertTrue ( two >= one,
-               "operator>= returned false for larger length");
+  AssertTrue (two >= one, "operator>= returned false for larger length");
 
-  AssertTrue ( one >= three,
-               "operator>= returned false for equal lengths");
+  AssertTrue (one >= three, "operator>= returned false for equal lengths");
 }
 
 void
@@ -1102,11 +1084,10 @@ LengthTestCase::TestOperatorGreaterOrEqualReturnsFalse ()
 {
   const double value = 5;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Kilometer);
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Kilometer);
 
-  AssertFalse ( one >= two,
-                "operator>= returned true for smaller length");
+  AssertFalse (one >= two, "operator>= returned true for smaller length");
 }
 
 void
@@ -1115,17 +1096,14 @@ LengthTestCase::TestAddingTwoLengths ()
   const double value = 1;
   const double expectedOutput = 2;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Meter);
 
   Length result = one + two;
 
-  NS_TEST_ASSERT_MSG_EQ ( one.GetDouble (), value,
-                          "operator+ modified first operand");
-  NS_TEST_ASSERT_MSG_EQ ( two.GetDouble (), value,
-                          "operator+ modified second operand");
-  NS_TEST_ASSERT_MSG_EQ ( result.GetDouble (), expectedOutput,
-                          "operator+ returned incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value, "operator+ modified first operand");
+  NS_TEST_ASSERT_MSG_EQ (two.GetDouble (), value, "operator+ modified second operand");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput, "operator+ returned incorrect value");
 }
 
 void
@@ -1134,14 +1112,12 @@ LengthTestCase::TestAddingLengthAndQuantity ()
   const double value = 1;
   const double expectedOutput = 2;
 
-  Length one ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
 
   Length result = one + Length::Quantity (value, Unit::Meter);
 
-  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value,
-                         "operator+ modified first operand");
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput,
-                         "operator+ returned incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value, "operator+ modified first operand");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput, "operator+ returned incorrect value");
 }
 
 void
@@ -1150,14 +1126,12 @@ LengthTestCase::TestAddingQuantityAndLength ()
   const double value = 1;
   const double expectedOutput = 2;
 
-  Length one ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
 
   Length result = Length::Quantity (value, Unit::Meter) + one;
 
-  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value,
-                         "operator+ modified first operand");
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput,
-                         "operator+ returned incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value, "operator+ modified first operand");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput, "operator+ returned incorrect value");
 }
 
 void
@@ -1166,17 +1140,14 @@ LengthTestCase::TestSubtractingTwoLengths ()
   const double value = 1;
   const double expectedOutput = 0;
 
-  Length one ( value, Unit::Meter );
-  Length two ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
+  Length two (value, Unit::Meter);
 
   Length result = one - two;
 
-  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value,
-                         "operator- modified first operand");
-  NS_TEST_ASSERT_MSG_EQ (two.GetDouble (), value,
-                         "operator- modified second operand");
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput,
-                         "operator- returned incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value, "operator- modified first operand");
+  NS_TEST_ASSERT_MSG_EQ (two.GetDouble (), value, "operator- modified second operand");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput, "operator- returned incorrect value");
 }
 
 void
@@ -1185,14 +1156,12 @@ LengthTestCase::TestSubtractingLengthAndQuantity ()
   const double value = 1;
   const double expectedOutput = 0;
 
-  Length one ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
 
-  Length result = one - Length::Quantity ( value, Unit::Meter);
+  Length result = one - Length::Quantity (value, Unit::Meter);
 
-  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value,
-                         "operator- modified first operand");
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput,
-                         "operator- returned incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value, "operator- modified first operand");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput, "operator- returned incorrect value");
 }
 
 void
@@ -1201,14 +1170,12 @@ LengthTestCase::TestSubtractingQuantityAndLength ()
   const double value = 1;
   const double expectedOutput = 0;
 
-  Length one ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
 
   Length result = Length::Quantity (value, Unit::Meter) - one;
 
-  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value,
-                         "operator- modified second operand");
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput,
-                         "operator- returned incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value, "operator- modified second operand");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput, "operator- returned incorrect value");
 }
 
 void
@@ -1218,13 +1185,11 @@ LengthTestCase::TestMultiplyLengthByScalar ()
   const double scalar = 5;
   const double expectedOutput = value * scalar;
 
-  Length one ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
   Length result = one * scalar;
 
-  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value,
-                         "operator* modified first operand");
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput,
-                         "operator* returned incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value, "operator* modified first operand");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput, "operator* returned incorrect value");
 }
 
 void
@@ -1234,13 +1199,11 @@ LengthTestCase::TestMultiplyScalarByLength ()
   const double scalar = 5;
   const double expectedOutput = value * scalar;
 
-  Length one ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
   Length result = scalar * one;
 
-  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value,
-                         "operator* modified second operand");
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput,
-                         "operator* returned incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value, "operator* modified second operand");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput, "operator* returned incorrect value");
 }
 
 void
@@ -1250,13 +1213,11 @@ LengthTestCase::TestDivideLengthByScalar ()
   const double scalar = 5;
   const double expectedOutput = value / scalar;
 
-  Length one ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
   Length result = one / scalar;
 
-  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value,
-                         "operator/ modified first operand");
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput,
-                         "operator/ returned incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), value, "operator/ modified first operand");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedOutput, "operator/ returned incorrect value");
 }
 
 void
@@ -1266,18 +1227,14 @@ LengthTestCase::TestDivideLengthByLength ()
   const double valueTwo = 2;
   const double expectedOutput = valueOne / valueTwo;
 
-  Length one ( valueOne, Unit::Meter );
-  Length two ( valueTwo, Unit::Meter );
+  Length one (valueOne, Unit::Meter);
+  Length two (valueTwo, Unit::Meter);
 
   double result = one / two;
 
-  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), valueOne,
-                         "operator/ modified first operand");
-  NS_TEST_ASSERT_MSG_EQ (two.GetDouble (), valueTwo,
-                         "operator/ modified second operand");
-  NS_TEST_ASSERT_MSG_EQ (result, expectedOutput,
-                         "operator/ returned incorrect value");
-
+  NS_TEST_ASSERT_MSG_EQ (one.GetDouble (), valueOne, "operator/ modified first operand");
+  NS_TEST_ASSERT_MSG_EQ (two.GetDouble (), valueTwo, "operator/ modified second operand");
+  NS_TEST_ASSERT_MSG_EQ (result, expectedOutput, "operator/ returned incorrect value");
 }
 
 void
@@ -1285,13 +1242,12 @@ LengthTestCase::TestDivideLengthByLengthReturnsNaN ()
 {
   const double value = 1;
 
-  Length one ( value, Unit::Meter );
+  Length one (value, Unit::Meter);
   Length two;
 
   double result = one / two;
 
-  AssertTrue ( std::isnan (result),
-               "operator/ did not return NaN when dividing by zero");
+  AssertTrue (std::isnan (result), "operator/ did not return NaN when dividing by zero");
 }
 
 void
@@ -1306,8 +1262,7 @@ LengthTestCase::TestDivReturnsCorrectResult ()
 
   auto result = Div (numerator, denominator);
 
-  NS_TEST_ASSERT_MSG_EQ (result, expectedOutput,
-                         "Div() returned an incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (result, expectedOutput, "Div() returned an incorrect value");
 }
 
 void
@@ -1324,9 +1279,9 @@ LengthTestCase::TestDivReturnsZeroRemainder ()
 
   auto result = Div (numerator, denominator, &remainder);
 
-  NS_TEST_ASSERT_MSG_EQ (result, expectedOutput,
-                         "Div() returned an incorrect value");
-  NS_TEST_ASSERT_MSG_EQ (remainder.GetDouble (), expectedRemainder,
+  NS_TEST_ASSERT_MSG_EQ (result, expectedOutput, "Div() returned an incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (remainder.GetDouble (),
+                         expectedRemainder,
                          "Div() returned an incorrect remainder");
 }
 
@@ -1344,9 +1299,9 @@ LengthTestCase::TestDivReturnsCorrectRemainder ()
 
   auto result = Div (numerator, denominator, &remainder);
 
-  NS_TEST_ASSERT_MSG_EQ (result, expectedOutput,
-                         "Div() returned an incorrect value");
-  NS_TEST_ASSERT_MSG_EQ (remainder.GetDouble (), expectedRemainder,
+  NS_TEST_ASSERT_MSG_EQ (result, expectedOutput, "Div() returned an incorrect value");
+  NS_TEST_ASSERT_MSG_EQ (remainder.GetDouble (),
+                         expectedRemainder,
                          "Div() returned an incorrect remainder");
 }
 
@@ -1358,8 +1313,7 @@ LengthTestCase::TestModReturnsZero ()
 
   auto result = Mod (numerator, denominator);
 
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), 0,
-                         "Mod() returned a non zero value");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), 0, "Mod() returned a non zero value");
 }
 
 void
@@ -1371,8 +1325,7 @@ LengthTestCase::TestModReturnsNonZero ()
 
   auto result = Mod (numerator, denominator);
 
-  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedValue,
-                         "Mod() returned the wrong value");
+  NS_TEST_ASSERT_MSG_EQ (result.GetDouble (), expectedValue, "Mod() returned the wrong value");
 }
 
 void
@@ -1479,14 +1432,16 @@ public:
    * Default Constructor
    */
   LengthValueTestCase ()
-    :   TestCase ("length-value-tests")
-  {}
+      : TestCase ("length-value-tests")
+  {
+  }
 
   /**
    * Destructor
    */
   virtual ~LengthValueTestCase ()
-  {}
+  {
+  }
 
 private:
   /// Class with Length attribute
@@ -1500,14 +1455,16 @@ private:
     static TypeId GetTypeId ();
 
     TestObject ()
-      :   m_length ()
-    {}
+        : m_length ()
+    {
+    }
 
     virtual ~TestObject ()
-    {}
+    {
+    }
 
   private:
-    Length m_length;     //!< Length object
+    Length m_length; //!< Length object
   };
 
 private:
@@ -1544,15 +1501,14 @@ TypeId
 LengthValueTestCase::TestObject::GetTypeId ()
 {
   static TypeId tid = TypeId ("LengthValueTestCase::TestObject")
-    .SetParent<Object> ()
-    .SetGroupName ("Test")
-    .AddConstructor<TestObject> ()
-    .AddAttribute ("Length",
-                   "Length value",
-                   LengthValue (),
-                   MakeLengthAccessor (&TestObject::m_length),
-                   MakeLengthChecker ())
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Test")
+                          .AddConstructor<TestObject> ()
+                          .AddAttribute ("Length",
+                                         "Length value",
+                                         LengthValue (),
+                                         MakeLengthAccessor (&TestObject::m_length),
+                                         MakeLengthChecker ());
 
   return tid;
 }
@@ -1576,8 +1532,7 @@ LengthValueTestCase::TestAttributeSerialization ()
 
   std::string output = value.SerializeToString (checker);
 
-  NS_TEST_ASSERT_MSG_EQ (output, "2000 m",
-                         "Length attribute serialization has wrong output");
+  NS_TEST_ASSERT_MSG_EQ (output, "2000 m", "Length attribute serialization has wrong output");
 }
 
 void
@@ -1592,10 +1547,8 @@ LengthValueTestCase::TestAttributeDeserialization ()
   LengthValue value;
   bool result = value.DeserializeFromString (stream.str (), checker);
 
-  NS_TEST_ASSERT_MSG_EQ (result, true,
-                         "Length attribute deserialization failed");
-  NS_TEST_ASSERT_MSG_EQ (value.Get (), l,
-                         "Length attribute has wrong value after deserialization");
+  NS_TEST_ASSERT_MSG_EQ (result, true, "Length attribute deserialization failed");
+  NS_TEST_ASSERT_MSG_EQ (value.Get (), l, "Length attribute has wrong value after deserialization");
 }
 
 void
@@ -1609,8 +1562,7 @@ LengthValueTestCase::TestObjectAttribute ()
   LengthValue val;
   obj->GetAttribute ("Length", val);
 
-  NS_TEST_ASSERT_MSG_EQ (val.Get (), expected,
-                         "Length attribute does not have expected value");
+  NS_TEST_ASSERT_MSG_EQ (val.Get (), expected, "Length attribute does not have expected value");
 }
 
 void
@@ -1627,8 +1579,7 @@ LengthValueTestCase::TestSetAttributeUsingStringValue ()
   LengthValue val;
   obj->GetAttribute ("Length", val);
 
-  NS_TEST_ASSERT_MSG_EQ (val.Get (), expected,
-                         "Length attribute does not have expected value");
+  NS_TEST_ASSERT_MSG_EQ (val.Get (), expected, "Length attribute does not have expected value");
 }
 
 void
@@ -1655,14 +1606,13 @@ public:
 };
 
 LengthTestSuite::LengthTestSuite ()
-  : TestSuite ("length")
+    : TestSuite ("length")
 {
-  AddTestCase ( new LengthTestCase (), TestCase::QUICK );
-  AddTestCase ( new LengthValueTestCase (), TestCase::QUICK );
+  AddTestCase (new LengthTestCase (), TestCase::QUICK);
+  AddTestCase (new LengthValueTestCase (), TestCase::QUICK);
 }
 
 /**
  * LengthTestSuite instance
  */
 static LengthTestSuite gLengthTestSuite;
-

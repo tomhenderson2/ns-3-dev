@@ -23,18 +23,20 @@
  */
 
 #include "dhcp-helper.h"
-#include "ns3/dhcp-server.h"
-#include "ns3/dhcp-client.h"
-#include "ns3/uinteger.h"
-#include "ns3/names.h"
-#include "ns3/ipv4.h"
-#include "ns3/loopback-net-device.h"
-#include "ns3/traffic-control-layer.h"
-#include "ns3/traffic-control-helper.h"
-#include "ns3/net-device-queue-interface.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+#include "ns3/dhcp-client.h"
+#include "ns3/dhcp-server.h"
+#include "ns3/ipv4.h"
+#include "ns3/log.h"
+#include "ns3/loopback-net-device.h"
+#include "ns3/names.h"
+#include "ns3/net-device-queue-interface.h"
+#include "ns3/traffic-control-helper.h"
+#include "ns3/traffic-control-layer.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DhcpHelper");
 
@@ -44,26 +46,26 @@ DhcpHelper::DhcpHelper ()
   m_serverFactory.SetTypeId (DhcpServer::GetTypeId ());
 }
 
-void DhcpHelper::SetClientAttribute (
-  std::string name,
-  const AttributeValue &value)
+void
+DhcpHelper::SetClientAttribute (std::string name, const AttributeValue& value)
 {
   m_clientFactory.Set (name, value);
 }
 
-void DhcpHelper::SetServerAttribute (
-  std::string name,
-  const AttributeValue &value)
+void
+DhcpHelper::SetServerAttribute (std::string name, const AttributeValue& value)
 {
   m_serverFactory.Set (name, value);
 }
 
-ApplicationContainer DhcpHelper::InstallDhcpClient (Ptr<NetDevice> netDevice) const
+ApplicationContainer
+DhcpHelper::InstallDhcpClient (Ptr<NetDevice> netDevice) const
 {
   return ApplicationContainer (InstallDhcpClientPriv (netDevice));
 }
 
-ApplicationContainer DhcpHelper::InstallDhcpClient (NetDeviceContainer netDevices) const
+ApplicationContainer
+DhcpHelper::InstallDhcpClient (NetDeviceContainer netDevices) const
 {
   ApplicationContainer apps;
   for (NetDeviceContainer::Iterator i = netDevices.Begin (); i != netDevices.End (); ++i)
@@ -73,13 +75,15 @@ ApplicationContainer DhcpHelper::InstallDhcpClient (NetDeviceContainer netDevice
   return apps;
 }
 
-Ptr<Application> DhcpHelper::InstallDhcpClientPriv (Ptr<NetDevice> netDevice) const
+Ptr<Application>
+DhcpHelper::InstallDhcpClientPriv (Ptr<NetDevice> netDevice) const
 {
   Ptr<Node> node = netDevice->GetNode ();
   NS_ASSERT_MSG (node, "DhcpClientHelper: NetDevice is not not associated with any node -> fail");
 
   Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
-  NS_ASSERT_MSG (ipv4, "DhcpHelper: NetDevice is associated"
+  NS_ASSERT_MSG (ipv4,
+                 "DhcpHelper: NetDevice is associated"
                  " with a node without IPv4 stack installed -> fail "
                  "(maybe need to use InternetStackHelper?)");
 
@@ -97,7 +101,8 @@ Ptr<Application> DhcpHelper::InstallDhcpClientPriv (Ptr<NetDevice> netDevice) co
   // control layer has been aggregated, if this is not
   // a loopback interface, and there is no queue disc installed already
   Ptr<TrafficControlLayer> tc = node->GetObject<TrafficControlLayer> ();
-  if (tc && !DynamicCast<LoopbackNetDevice> (netDevice) && !tc->GetRootQueueDiscOnDevice (netDevice))
+  if (tc && !DynamicCast<LoopbackNetDevice> (netDevice)
+      && !tc->GetRootQueueDiscOnDevice (netDevice))
     {
       Ptr<NetDeviceQueueInterface> ndqi = netDevice->GetObject<NetDeviceQueueInterface> ();
       // It is useless to install a queue disc if the device has no
@@ -114,17 +119,21 @@ Ptr<Application> DhcpHelper::InstallDhcpClientPriv (Ptr<NetDevice> netDevice) co
         }
     }
 
-  Ptr<DhcpClient> app = DynamicCast <DhcpClient> (m_clientFactory.Create<DhcpClient> ());
+  Ptr<DhcpClient> app = DynamicCast<DhcpClient> (m_clientFactory.Create<DhcpClient> ());
   app->SetDhcpClientNetDevice (netDevice);
   node->AddApplication (app);
 
   return app;
 }
 
-ApplicationContainer DhcpHelper::InstallDhcpServer (Ptr<NetDevice> netDevice, Ipv4Address serverAddr,
-                                                    Ipv4Address poolAddr, Ipv4Mask poolMask,
-                                                    Ipv4Address minAddr, Ipv4Address maxAddr,
-                                                    Ipv4Address gateway)
+ApplicationContainer
+DhcpHelper::InstallDhcpServer (Ptr<NetDevice> netDevice,
+                               Ipv4Address serverAddr,
+                               Ipv4Address poolAddr,
+                               Ipv4Mask poolMask,
+                               Ipv4Address minAddr,
+                               Ipv4Address maxAddr,
+                               Ipv4Address gateway)
 {
   m_serverFactory.Set ("PoolAddresses", Ipv4AddressValue (poolAddr));
   m_serverFactory.Set ("PoolMask", Ipv4MaskValue (poolMask));
@@ -136,7 +145,8 @@ ApplicationContainer DhcpHelper::InstallDhcpServer (Ptr<NetDevice> netDevice, Ip
   NS_ASSERT_MSG (node, "DhcpHelper: NetDevice is not not associated with any node -> fail");
 
   Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
-  NS_ASSERT_MSG (ipv4, "DhcpHelper: NetDevice is associated"
+  NS_ASSERT_MSG (ipv4,
+                 "DhcpHelper: NetDevice is associated"
                  " with a node without IPv4 stack installed -> fail "
                  "(maybe need to use InternetStackHelper?)");
 
@@ -156,7 +166,8 @@ ApplicationContainer DhcpHelper::InstallDhcpServer (Ptr<NetDevice> netDevice, Ip
   // control layer has been aggregated, if this is not
   // a loopback interface, and there is no queue disc installed already
   Ptr<TrafficControlLayer> tc = node->GetObject<TrafficControlLayer> ();
-  if (tc && !DynamicCast<LoopbackNetDevice> (netDevice) && !tc->GetRootQueueDiscOnDevice (netDevice))
+  if (tc && !DynamicCast<LoopbackNetDevice> (netDevice)
+      && !tc->GetRootQueueDiscOnDevice (netDevice))
     {
       Ptr<NetDeviceQueueInterface> ndqi = netDevice->GetObject<NetDeviceQueueInterface> ();
       // It is useless to install a queue disc if the device has no
@@ -179,7 +190,8 @@ ApplicationContainer DhcpHelper::InstallDhcpServer (Ptr<NetDevice> netDevice, Ip
     {
       if (iter->Get () >= minAddr.Get () && iter->Get () <= maxAddr.Get ())
         {
-          NS_ABORT_MSG ("DhcpHelper: Fixed address can not conflict with a pool: " << *iter << " is in [" << minAddr << ",  " << maxAddr << "]");
+          NS_ABORT_MSG ("DhcpHelper: Fixed address can not conflict with a pool: "
+                        << *iter << " is in [" << minAddr << ",  " << maxAddr << "]");
         }
     }
   m_addressPools.push_back (std::make_pair (minAddr, maxAddr));
@@ -189,7 +201,8 @@ ApplicationContainer DhcpHelper::InstallDhcpServer (Ptr<NetDevice> netDevice, Ip
   return ApplicationContainer (app);
 }
 
-Ipv4InterfaceContainer DhcpHelper::InstallFixedAddress (Ptr<NetDevice> netDevice, Ipv4Address addr, Ipv4Mask mask)
+Ipv4InterfaceContainer
+DhcpHelper::InstallFixedAddress (Ptr<NetDevice> netDevice, Ipv4Address addr, Ipv4Mask mask)
 {
   Ipv4InterfaceContainer retval;
 
@@ -197,7 +210,8 @@ Ipv4InterfaceContainer DhcpHelper::InstallFixedAddress (Ptr<NetDevice> netDevice
   NS_ASSERT_MSG (node, "DhcpHelper: NetDevice is not not associated with any node -> fail");
 
   Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
-  NS_ASSERT_MSG (ipv4, "DhcpHelper: NetDevice is associated"
+  NS_ASSERT_MSG (ipv4,
+                 "DhcpHelper: NetDevice is associated"
                  " with a node without IPv4 stack installed -> fail "
                  "(maybe need to use InternetStackHelper?)");
 
@@ -218,7 +232,8 @@ Ipv4InterfaceContainer DhcpHelper::InstallFixedAddress (Ptr<NetDevice> netDevice
   // control layer has been aggregated, if this is not
   // a loopback interface, and there is no queue disc installed already
   Ptr<TrafficControlLayer> tc = node->GetObject<TrafficControlLayer> ();
-  if (tc && !DynamicCast<LoopbackNetDevice> (netDevice) && !tc->GetRootQueueDiscOnDevice (netDevice))
+  if (tc && !DynamicCast<LoopbackNetDevice> (netDevice)
+      && !tc->GetRootQueueDiscOnDevice (netDevice))
     {
       Ptr<NetDeviceQueueInterface> ndqi = netDevice->GetObject<NetDeviceQueueInterface> ();
       // It is useless to install a queue disc if the device has no
@@ -236,12 +251,13 @@ Ipv4InterfaceContainer DhcpHelper::InstallFixedAddress (Ptr<NetDevice> netDevice
     }
 
   // check that the already fixed addresses are not in conflict with the pool
-  std::list<std::pair<Ipv4Address, Ipv4Address> >::iterator iter;
+  std::list<std::pair<Ipv4Address, Ipv4Address>>::iterator iter;
   for (iter = m_addressPools.begin (); iter != m_addressPools.end (); iter++)
     {
       if (addr.Get () >= iter->first.Get () && addr.Get () <= iter->second.Get ())
         {
-          NS_ABORT_MSG ("DhcpHelper: Fixed address can not conflict with a pool: " << addr << " is in [" << iter->first << ",  " << iter->second << "]");
+          NS_ABORT_MSG ("DhcpHelper: Fixed address can not conflict with a pool: "
+                        << addr << " is in [" << iter->first << ",  " << iter->second << "]");
         }
     }
   m_fixedAddresses.push_back (addr);

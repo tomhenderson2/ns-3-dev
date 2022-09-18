@@ -29,21 +29,21 @@
 // - Nodes n0, n1, n2, n3, and n4 receive the multicast frame.
 // - Node n4 listens for the data
 
-#include <iostream>
-#include <fstream>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/csma-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/csma-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+
+#include <fstream>
+#include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("CsmaMulticastExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   //
   // Users may find it convenient to turn on explicit debugging
@@ -75,8 +75,8 @@ main (int argc, char *argv[])
   csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
 
   // We will use these NetDevice containers later, for IP addressing
-  NetDeviceContainer nd0 = csma.Install (c0);  // First LAN
-  NetDeviceContainer nd1 = csma.Install (c1);  // Second LAN
+  NetDeviceContainer nd0 = csma.Install (c0); // First LAN
+  NetDeviceContainer nd1 = csma.Install (c1); // Second LAN
 
   NS_LOG_INFO ("Add IP Stack.");
   InternetStackHelper internet;
@@ -109,13 +109,16 @@ main (int argc, char *argv[])
   Ipv4StaticRoutingHelper multicast;
 
   // 1) Configure a (static) multicast route on node n2 (multicastRouter)
-  Ptr<Node> multicastRouter = c.Get (2);  // The node in question
+  Ptr<Node> multicastRouter = c.Get (2); // The node in question
   Ptr<NetDevice> inputIf = nd0.Get (2);  // The input NetDevice
-  NetDeviceContainer outputDevices;  // A container of output NetDevices
-  outputDevices.Add (nd1.Get (0));  // (we only need one NetDevice here)
+  NetDeviceContainer outputDevices;      // A container of output NetDevices
+  outputDevices.Add (nd1.Get (0));       // (we only need one NetDevice here)
 
-  multicast.AddMulticastRoute (multicastRouter, multicastSource,
-                               multicastGroup, inputIf, outputDevices);
+  multicast.AddMulticastRoute (multicastRouter,
+                               multicastSource,
+                               multicastGroup,
+                               inputIf,
+                               outputDevices);
 
   // 2) Set up a default multicast route on the sender n0
   Ptr<Node> sender = c.Get (0);
@@ -128,7 +131,7 @@ main (int argc, char *argv[])
   //
   NS_LOG_INFO ("Create Applications.");
 
-  uint16_t multicastPort = 9;   // Discard port (RFC 863)
+  uint16_t multicastPort = 9; // Discard port (RFC 863)
 
   // Configure a multicast packet generator that generates a packet
   // every few seconds

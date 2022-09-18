@@ -21,11 +21,13 @@
 #ifndef HEADER_H
 #define HEADER_H
 
-#include "chunk.h"
 #include "buffer.h"
+#include "chunk.h"
+
 #include <stdint.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup packet
@@ -100,9 +102,8 @@ public:
    * separated by whitespace.
    * i.e.: (field1 val1 field2 val2 field3 val3) field4 val4 field5 val5
    */
-  virtual void Print (std::ostream &os) const = 0;
+  virtual void Print (std::ostream& os) const = 0;
 };
-
 
 /**
  * \brief Stream insertion operator.
@@ -111,7 +112,7 @@ public:
  * \param header the header
  * \returns a reference to the stream
  */
-std::ostream & operator << (std::ostream &os, const Header &header);
+std::ostream& operator<< (std::ostream& os, const Header& header);
 
 } // namespace ns3
 

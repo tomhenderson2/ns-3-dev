@@ -20,31 +20,30 @@
  *          Raj Bhattacharjea <raj.b@gatech.edu>
  */
 
-#include "ns3/test.h"
-#include "ns3/socket-factory.h"
-#include "ns3/tcp-socket-factory.h"
-#include "ns3/simulator.h"
-#include "ns3/simple-channel.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/config.h"
-#include "ns3/ipv4-static-routing.h"
-#include "ns3/ipv4-list-routing.h"
-#include "ns3/ipv6-static-routing.h"
-#include "ns3/ipv6-list-routing.h"
-#include "ns3/node.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/inet6-socket-address.h"
-#include "ns3/uinteger.h"
-#include "ns3/log.h"
-
 #include "ns3/arp-l3-protocol.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/ipv6-l3-protocol.h"
+#include "ns3/config.h"
 #include "ns3/icmpv4-l4-protocol.h"
 #include "ns3/icmpv6-l4-protocol.h"
-#include "ns3/udp-l4-protocol.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/inet6-socket-address.h"
+#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv4-list-routing.h"
+#include "ns3/ipv4-static-routing.h"
+#include "ns3/ipv6-l3-protocol.h"
+#include "ns3/ipv6-list-routing.h"
+#include "ns3/ipv6-static-routing.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/simple-channel.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
 #include "ns3/tcp-l4-protocol.h"
+#include "ns3/tcp-socket-factory.h"
+#include "ns3/test.h"
 #include "ns3/traffic-control-layer.h"
+#include "ns3/udp-l4-protocol.h"
+#include "ns3/uinteger.h"
 
 #include <string>
 
@@ -61,7 +60,6 @@ NS_LOG_COMPONENT_DEFINE ("TcpTestSuite");
 class TcpTestCase : public TestCase
 {
 public:
-
   /**
    * \brief Constructor.
    * \param totalStreamSize Total stream size (in bytes).
@@ -124,7 +122,7 @@ private:
    * \param s The socket.
    * \param addr The other party address.
    */
-  void ServerHandleConnectionCreated (Ptr<Socket> s, const Address & addr);
+  void ServerHandleConnectionCreated (Ptr<Socket> s, const Address& addr);
   /**
    * \brief Server: Receive data.
    * \param sock The socket.
@@ -148,28 +146,30 @@ private:
    */
   void SourceHandleRecv (Ptr<Socket> sock);
 
-  uint32_t m_totalBytes;        //!< Total stream size (in bytes).
-  uint32_t m_sourceWriteSize;   //!< Client data size when sending.
-  uint32_t m_sourceReadSize;    //!< Client data size when receiving.
-  uint32_t m_serverWriteSize;   //!< Server data size when sending.
-  uint32_t m_serverReadSize;    //!< Server data size when receiving.
-  uint32_t m_currentSourceTxBytes;  //!< Client Tx bytes.
-  uint32_t m_currentSourceRxBytes;  //!< Client Rx bytes.
-  uint32_t m_currentServerRxBytes;  //!< Server Tx bytes.
-  uint32_t m_currentServerTxBytes;  //!< Server Rx bytes.
-  uint8_t *m_sourceTxPayload; //!< Client Tx payload.
-  uint8_t *m_sourceRxPayload; //!< Client Rx payload.
-  uint8_t* m_serverRxPayload; //!< Server Rx payload.
+  uint32_t m_totalBytes;           //!< Total stream size (in bytes).
+  uint32_t m_sourceWriteSize;      //!< Client data size when sending.
+  uint32_t m_sourceReadSize;       //!< Client data size when receiving.
+  uint32_t m_serverWriteSize;      //!< Server data size when sending.
+  uint32_t m_serverReadSize;       //!< Server data size when receiving.
+  uint32_t m_currentSourceTxBytes; //!< Client Tx bytes.
+  uint32_t m_currentSourceRxBytes; //!< Client Rx bytes.
+  uint32_t m_currentServerRxBytes; //!< Server Tx bytes.
+  uint32_t m_currentServerTxBytes; //!< Server Rx bytes.
+  uint8_t* m_sourceTxPayload;      //!< Client Tx payload.
+  uint8_t* m_sourceRxPayload;      //!< Client Rx payload.
+  uint8_t* m_serverRxPayload;      //!< Server Rx payload.
 
   bool m_useIpv6; //!< Use IPv6 instead of IPv4.
 };
 
-static std::string Name (std::string str, uint32_t totalStreamSize,
-                         uint32_t sourceWriteSize,
-                         uint32_t serverReadSize,
-                         uint32_t serverWriteSize,
-                         uint32_t sourceReadSize,
-                         bool useIpv6)
+static std::string
+Name (std::string str,
+      uint32_t totalStreamSize,
+      uint32_t sourceWriteSize,
+      uint32_t serverReadSize,
+      uint32_t serverWriteSize,
+      uint32_t sourceReadSize,
+      bool useIpv6)
 {
   std::ostringstream oss;
   oss << str << " total=" << totalStreamSize << " sourceWrite=" << sourceWriteSize
@@ -178,7 +178,8 @@ static std::string Name (std::string str, uint32_t totalStreamSize,
   return oss.str ();
 }
 
-static inline std::string GetString (Ptr<Packet> p)
+static inline std::string
+GetString (Ptr<Packet> p)
 {
   std::ostringstream oss;
   p->CopyData (&oss, p->GetSize ());
@@ -191,20 +192,21 @@ TcpTestCase::TcpTestCase (uint32_t totalStreamSize,
                           uint32_t serverWriteSize,
                           uint32_t serverReadSize,
                           bool useIpv6)
-  : TestCase (Name ("Send string data from client to server and back",
-                    totalStreamSize,
-                    sourceWriteSize,
-                    serverReadSize,
-                    serverWriteSize,
-                    sourceReadSize,
-                    useIpv6)),
-    m_totalBytes (totalStreamSize),
-    m_sourceWriteSize (sourceWriteSize),
-    m_sourceReadSize (sourceReadSize),
-    m_serverWriteSize (serverWriteSize),
-    m_serverReadSize (serverReadSize),
-    m_useIpv6 (useIpv6)
-{}
+    : TestCase (Name ("Send string data from client to server and back",
+                      totalStreamSize,
+                      sourceWriteSize,
+                      serverReadSize,
+                      serverWriteSize,
+                      sourceReadSize,
+                      useIpv6)),
+      m_totalBytes (totalStreamSize),
+      m_sourceWriteSize (sourceWriteSize),
+      m_sourceReadSize (sourceReadSize),
+      m_serverWriteSize (serverWriteSize),
+      m_serverReadSize (serverReadSize),
+      m_useIpv6 (useIpv6)
+{
+}
 
 void
 TcpTestCase::DoRun (void)
@@ -213,9 +215,9 @@ TcpTestCase::DoRun (void)
   m_currentSourceRxBytes = 0;
   m_currentServerRxBytes = 0;
   m_currentServerTxBytes = 0;
-  m_sourceTxPayload = new uint8_t [m_totalBytes];
-  m_sourceRxPayload = new uint8_t [m_totalBytes];
-  m_serverRxPayload = new uint8_t [m_totalBytes];
+  m_sourceTxPayload = new uint8_t[m_totalBytes];
+  m_sourceRxPayload = new uint8_t[m_totalBytes];
+  m_serverRxPayload = new uint8_t[m_totalBytes];
   for (uint32_t i = 0; i < m_totalBytes; ++i)
     {
       uint8_t m = (uint8_t)(97 + (i % 26));
@@ -238,22 +240,25 @@ TcpTestCase::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (m_currentSourceTxBytes, m_totalBytes, "Source sent all bytes");
   NS_TEST_EXPECT_MSG_EQ (m_currentServerRxBytes, m_totalBytes, "Server received all bytes");
   NS_TEST_EXPECT_MSG_EQ (m_currentSourceRxBytes, m_totalBytes, "Source received all bytes");
-  NS_TEST_EXPECT_MSG_EQ (memcmp (m_sourceTxPayload, m_serverRxPayload, m_totalBytes), 0,
+  NS_TEST_EXPECT_MSG_EQ (memcmp (m_sourceTxPayload, m_serverRxPayload, m_totalBytes),
+                         0,
                          "Server received expected data buffers");
-  NS_TEST_EXPECT_MSG_EQ (memcmp (m_sourceTxPayload, m_sourceRxPayload, m_totalBytes), 0,
+  NS_TEST_EXPECT_MSG_EQ (memcmp (m_sourceTxPayload, m_sourceRxPayload, m_totalBytes),
+                         0,
                          "Source received back expected data buffers");
 }
+
 void
 TcpTestCase::DoTeardown (void)
 {
-  delete [] m_sourceTxPayload;
-  delete [] m_sourceRxPayload;
-  delete [] m_serverRxPayload;
+  delete[] m_sourceTxPayload;
+  delete[] m_sourceRxPayload;
+  delete[] m_serverRxPayload;
   Simulator::Destroy ();
 }
 
 void
-TcpTestCase::ServerHandleConnectionCreated (Ptr<Socket> s, const Address & addr)
+TcpTestCase::ServerHandleConnectionCreated (Ptr<Socket> s, const Address& addr)
 {
   s->SetRecvCallback (MakeCallback (&TcpTestCase::ServerHandleRecv, this));
   s->SetSendCallback (MakeCallback (&TcpTestCase::ServerHandleSend, this));
@@ -270,7 +275,8 @@ TcpTestCase::ServerHandleRecv (Ptr<Socket> sock)
         {
           NS_FATAL_ERROR ("Server could not read stream at byte " << m_currentServerRxBytes);
         }
-      NS_TEST_EXPECT_MSG_EQ ((m_currentServerRxBytes + p->GetSize () <= m_totalBytes), true,
+      NS_TEST_EXPECT_MSG_EQ ((m_currentServerRxBytes + p->GetSize () <= m_totalBytes),
+                             true,
                              "Server received too many bytes");
       NS_LOG_DEBUG ("Server recv data=\"" << GetString (p) << "\"");
       p->CopyData (&m_serverRxPayload[m_currentServerRxBytes], p->GetSize ());
@@ -326,7 +332,8 @@ TcpTestCase::SourceHandleRecv (Ptr<Socket> sock)
         {
           NS_FATAL_ERROR ("Source could not read stream at byte " << m_currentSourceRxBytes);
         }
-      NS_TEST_EXPECT_MSG_EQ ((m_currentSourceRxBytes + p->GetSize () <= m_totalBytes), true,
+      NS_TEST_EXPECT_MSG_EQ ((m_currentSourceRxBytes + p->GetSize () <= m_totalBytes),
+                             true,
                              "Source received too many bytes");
       NS_LOG_DEBUG ("Source recv data=\"" << GetString (p) << "\"");
       p->CopyData (&m_sourceRxPayload[m_currentSourceRxBytes], p->GetSize ());
@@ -345,25 +352,25 @@ TcpTestCase::CreateInternetNode ()
   // Traffic Control
   Ptr<TrafficControlLayer> tc = CreateObject<TrafficControlLayer> ();
   node->AggregateObject (tc);
-  //ARP
+  // ARP
   Ptr<ArpL3Protocol> arp = CreateObject<ArpL3Protocol> ();
   node->AggregateObject (arp);
   arp->SetTrafficControl (tc);
-  //IPV4
+  // IPV4
   Ptr<Ipv4L3Protocol> ipv4 = CreateObject<Ipv4L3Protocol> ();
-  //Routing for Ipv4
+  // Routing for Ipv4
   Ptr<Ipv4ListRouting> ipv4Routing = CreateObject<Ipv4ListRouting> ();
   ipv4->SetRoutingProtocol (ipv4Routing);
   Ptr<Ipv4StaticRouting> ipv4staticRouting = CreateObject<Ipv4StaticRouting> ();
   ipv4Routing->AddRoutingProtocol (ipv4staticRouting, 0);
   node->AggregateObject (ipv4);
-  //ICMP
+  // ICMP
   Ptr<Icmpv4L4Protocol> icmp = CreateObject<Icmpv4L4Protocol> ();
   node->AggregateObject (icmp);
-  //UDP
+  // UDP
   Ptr<UdpL4Protocol> udp = CreateObject<UdpL4Protocol> ();
   node->AggregateObject (udp);
-  //TCP
+  // TCP
   Ptr<TcpL4Protocol> tcp = CreateObject<TcpL4Protocol> ();
   node->AggregateObject (tcp);
   return node;
@@ -410,8 +417,8 @@ TcpTestCase::SetupDefaultSim (void)
 
   server->Bind (serverlocaladdr);
   server->Listen ();
-  server->SetAcceptCallback (MakeNullCallback<bool, Ptr< Socket >, const Address &> (),
-                             MakeCallback (&TcpTestCase::ServerHandleConnectionCreated,this));
+  server->SetAcceptCallback (MakeNullCallback<bool, Ptr<Socket>, const Address&> (),
+                             MakeCallback (&TcpTestCase::ServerHandleConnectionCreated, this));
 
   source->SetRecvCallback (MakeCallback (&TcpTestCase::SourceHandleRecv, this));
   source->SetSendCallback (MakeCallback (&TcpTestCase::SourceHandleSend, this));
@@ -419,14 +426,18 @@ TcpTestCase::SetupDefaultSim (void)
   Address peerAddress;
   int err = source->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, -1, "socket GetPeerName() should fail when socket is not connected");
-  NS_TEST_EXPECT_MSG_EQ (source->GetErrno (), Socket::ERROR_NOTCONN, "socket error code should be ERROR_NOTCONN");
+  NS_TEST_EXPECT_MSG_EQ (source->GetErrno (),
+                         Socket::ERROR_NOTCONN,
+                         "socket error code should be ERROR_NOTCONN");
 
   err = source->Connect (serverremoteaddr);
   NS_TEST_EXPECT_MSG_EQ (err, 0, "socket Connect() should succeed");
 
   err = source->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, 0, "socket GetPeerName() should succeed when socket is connected");
-  NS_TEST_EXPECT_MSG_EQ (peerAddress, serverremoteaddr, "address from socket GetPeerName() should equal the connected address");
+  NS_TEST_EXPECT_MSG_EQ (peerAddress,
+                         serverremoteaddr,
+                         "address from socket GetPeerName() should equal the connected address");
 }
 
 void
@@ -456,8 +467,8 @@ TcpTestCase::SetupDefaultSim6 (void)
 
   server->Bind (serverlocaladdr);
   server->Listen ();
-  server->SetAcceptCallback (MakeNullCallback<bool, Ptr< Socket >, const Address &> (),
-                             MakeCallback (&TcpTestCase::ServerHandleConnectionCreated,this));
+  server->SetAcceptCallback (MakeNullCallback<bool, Ptr<Socket>, const Address&> (),
+                             MakeCallback (&TcpTestCase::ServerHandleConnectionCreated, this));
 
   source->SetRecvCallback (MakeCallback (&TcpTestCase::SourceHandleRecv, this));
   source->SetSendCallback (MakeCallback (&TcpTestCase::SourceHandleSend, this));
@@ -465,38 +476,42 @@ TcpTestCase::SetupDefaultSim6 (void)
   Address peerAddress;
   int err = source->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, -1, "socket GetPeerName() should fail when socket is not connected");
-  NS_TEST_EXPECT_MSG_EQ (source->GetErrno (), Socket::ERROR_NOTCONN, "socket error code should be ERROR_NOTCONN");
+  NS_TEST_EXPECT_MSG_EQ (source->GetErrno (),
+                         Socket::ERROR_NOTCONN,
+                         "socket error code should be ERROR_NOTCONN");
 
   err = source->Connect (serverremoteaddr);
   NS_TEST_EXPECT_MSG_EQ (err, 0, "socket Connect() should succeed");
 
   err = source->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, 0, "socket GetPeerName() should succeed when socket is connected");
-  NS_TEST_EXPECT_MSG_EQ (peerAddress, serverremoteaddr, "address from socket GetPeerName() should equal the connected address");
+  NS_TEST_EXPECT_MSG_EQ (peerAddress,
+                         serverremoteaddr,
+                         "address from socket GetPeerName() should equal the connected address");
 }
 
 Ptr<Node>
 TcpTestCase::CreateInternetNode6 ()
 {
   Ptr<Node> node = CreateObject<Node> ();
-  //IPV6
+  // IPV6
   Ptr<Ipv6L3Protocol> ipv6 = CreateObject<Ipv6L3Protocol> ();
-  //Routing for Ipv6
+  // Routing for Ipv6
   Ptr<Ipv6ListRouting> ipv6Routing = CreateObject<Ipv6ListRouting> ();
   ipv6->SetRoutingProtocol (ipv6Routing);
   Ptr<Ipv6StaticRouting> ipv6staticRouting = CreateObject<Ipv6StaticRouting> ();
   ipv6Routing->AddRoutingProtocol (ipv6staticRouting, 0);
   node->AggregateObject (ipv6);
-  //ICMP
+  // ICMP
   Ptr<Icmpv6L4Protocol> icmp = CreateObject<Icmpv6L4Protocol> ();
   node->AggregateObject (icmp);
-  //Ipv6 Extensions
+  // Ipv6 Extensions
   ipv6->RegisterExtensions ();
   ipv6->RegisterOptions ();
-  //UDP
+  // UDP
   Ptr<UdpL4Protocol> udp = CreateObject<UdpL4Protocol> ();
   node->AggregateObject (udp);
-  //TCP
+  // TCP
   Ptr<TcpL4Protocol> tcp = CreateObject<TcpL4Protocol> ();
   node->AggregateObject (tcp);
   // Traffic Control
@@ -529,7 +544,7 @@ class TcpTestSuite : public TestSuite
 {
 public:
   TcpTestSuite ()
-    : TestSuite ("tcp", UNIT)
+      : TestSuite ("tcp", UNIT)
   {
     // Arguments to these test cases are 1) totalStreamSize,
     // 2) source write size, 3) source read size
@@ -543,7 +558,6 @@ public:
     AddTestCase (new TcpTestCase (13, 1, 1, 1, 1, true), TestCase::QUICK);
     AddTestCase (new TcpTestCase (100000, 100, 50, 100, 20, true), TestCase::QUICK);
   }
-
 };
 
 static TcpTestSuite g_tcpTestSuite; //!< Static variable for test initialization

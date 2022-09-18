@@ -23,11 +23,13 @@
 #ifndef SS_MANAGER_H
 #define SS_MANAGER_H
 
-#include <stdint.h>
 #include "cid.h"
 #include "ss-record.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
@@ -49,13 +51,13 @@ public:
    * \param macAddress the MAC address
    * \returns pointer to the SS record
    */
-  SSRecord* CreateSSRecord (const Mac48Address &macAddress);
+  SSRecord* CreateSSRecord (const Mac48Address& macAddress);
   /**
    * Get SS record
    * \param macAddress the MAC address
    * \returns pointer to the SS record
    */
-  SSRecord* GetSSRecord (const Mac48Address &macAddress) const;
+  SSRecord* GetSSRecord (const Mac48Address& macAddress) const;
   /**
    * \brief returns the ssrecord which has been assigned this cid. Since
    *        different types of cids (basic, primary, transport) are assigned
@@ -75,13 +77,13 @@ public:
    * \param macAddress the MAC address
    * \returns whether the address is in the record
    */
-  bool IsInRecord (const Mac48Address &macAddress) const;
+  bool IsInRecord (const Mac48Address& macAddress) const;
   /**
    * Check if address is registered
    * \param macAddress the MAC address
    * \returns whether the address is registered
    */
-  bool IsRegistered (const Mac48Address &macAddress) const;
+  bool IsRegistered (const Mac48Address& macAddress) const;
   /**
    * Delete SS record
    * \param cid the CID
@@ -105,7 +107,7 @@ public:
   uint32_t GetNRegisteredSSs (void) const;
 
 private:
-  std::vector<SSRecord*> *m_ssRecords; ///< the SS records
+  std::vector<SSRecord*>* m_ssRecords; ///< the SS records
 };
 
 } // namespace ns3

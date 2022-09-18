@@ -18,16 +18,19 @@
  * Author: Gary Pei <guangyu.pei@boeing.com>
  */
 #include "lr-wpan-spectrum-value-helper.h"
+
 #include <ns3/log.h>
 #include <ns3/spectrum-value.h>
 
 #include <cmath>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LrWpanSpectrumValueHelper");
 
-Ptr<SpectrumModel> g_LrWpanSpectrumModel; //!< Global object used to initialize the LrWpan Spectrum Model
+Ptr<SpectrumModel>
+    g_LrWpanSpectrumModel; //!< Global object used to initialize the LrWpan Spectrum Model
 
 /**
  * \ingroup lr-wpan
@@ -48,13 +51,14 @@ public:
         BandInfo bi;
         bi.fl = 2400.5e6 + i * 1.0e6;
         bi.fh = 2400.5e6 + (i + 1) * 1.0e6;
-        bi.fc = (bi.fl +  bi.fh) / 2;
+        bi.fc = (bi.fl + bi.fh) / 2;
         bands.push_back (bi);
       }
     g_LrWpanSpectrumModel = Create<SpectrumModel> (bands);
   }
 
-} g_LrWpanSpectrumModelInitializerInstance; //!< Global object used to initialize the LrWpan Spectrum Model
+} g_LrWpanSpectrumModelInitializerInstance; //!< Global object used to initialize the LrWpan
+                                            //!< Spectrum Model
 
 LrWpanSpectrumValueHelper::LrWpanSpectrumValueHelper (void)
 {
@@ -71,7 +75,7 @@ Ptr<SpectrumValue>
 LrWpanSpectrumValueHelper::CreateTxPowerSpectralDensity (double txPower, uint32_t channel)
 {
   NS_LOG_FUNCTION (this);
-  Ptr<SpectrumValue> txPsd = Create <SpectrumValue> (g_LrWpanSpectrumModel);
+  Ptr<SpectrumValue> txPsd = Create<SpectrumValue> (g_LrWpanSpectrumModel);
 
   // txPower is expressed in dBm. We must convert it into natural unit (W).
   txPower = pow (10., (txPower - 30) / 10);
@@ -90,8 +94,8 @@ LrWpanSpectrumValueHelper::CreateTxPowerSpectralDensity (double txPower, uint32_
   (*txPsd)[2405 + 5 * (channel - 11) - 2400 - 2] = txPowerDensity * 0.005;
   (*txPsd)[2405 + 5 * (channel - 11) - 2400 - 1] = txPowerDensity * 0.495;
   (*txPsd)[2405 + 5 * (channel - 11) - 2400] = txPowerDensity; // center
-  (*txPsd)[2405 + 5 * (channel - 11) - 2400 + 1 ] = txPowerDensity * 0.495;
-  (*txPsd)[2405 + 5 * (channel - 11) - 2400 + 2 ] = txPowerDensity * 0.005;
+  (*txPsd)[2405 + 5 * (channel - 11) - 2400 + 1] = txPowerDensity * 0.495;
+  (*txPsd)[2405 + 5 * (channel - 11) - 2400 + 2] = txPowerDensity * 0.005;
 
   // If more power is allocated to more subbands in future revisions of
   // this model, make sure to renormalize so that the integral of the
@@ -104,7 +108,7 @@ Ptr<SpectrumValue>
 LrWpanSpectrumValueHelper::CreateNoisePowerSpectralDensity (uint32_t channel)
 {
   NS_LOG_FUNCTION (this);
-  Ptr<SpectrumValue> noisePsd = Create <SpectrumValue> (g_LrWpanSpectrumModel);
+  Ptr<SpectrumValue> noisePsd = Create<SpectrumValue> (g_LrWpanSpectrumModel);
 
   static const double BOLTZMANN = 1.3803e-23;
   // Nt  is the power of thermal noise in W

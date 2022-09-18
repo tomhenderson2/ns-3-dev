@@ -18,14 +18,12 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-
 #include "ns3/log.h"
 #include "ns3/test.h"
-#include <ns3/mobility-building-info.h>
-#include <ns3/constant-position-mobility-model.h>
 #include <ns3/building.h>
 #include <ns3/buildings-helper.h>
+#include <ns3/constant-position-mobility-model.h>
+#include <ns3/mobility-building-info.h>
 #include <ns3/mobility-helper.h>
 #include <ns3/simulator.h>
 
@@ -42,22 +40,23 @@ NS_LOG_COMPONENT_DEFINE ("BuildingsHelperTest");
 struct PositionInBuilding
 {
   PositionInBuilding ();
-  Vector   pos;   //!< coordinates of the mobility model instance
-  bool     indoor; //!< true if indoor, false otherwise
-  uint32_t bid;   //!< building id
-  uint16_t rx;    //!< room x
-  uint16_t ry;    //!< room y
-  uint16_t fn;    //!< floor number
+  Vector pos;   //!< coordinates of the mobility model instance
+  bool indoor;  //!< true if indoor, false otherwise
+  uint32_t bid; //!< building id
+  uint16_t rx;  //!< room x
+  uint16_t ry;  //!< room y
+  uint16_t fn;  //!< floor number
 };
 
 PositionInBuilding::PositionInBuilding ()
-  : pos (0,0,0),
-    indoor (false),
-    bid (0xffffffff),
-    rx (0),
-    ry (0),
-    fn (0)
-{}
+    : pos (0, 0, 0),
+      indoor (false),
+      bid (0xffffffff),
+      rx (0),
+      ry (0),
+      fn (0)
+{
+}
 
 /**
  * \ingroup building-test
@@ -72,28 +71,29 @@ PositionInBuilding::PositionInBuilding ()
 struct BuildingData
 {
   BuildingData ();
-  double xmin;   //!< X min coordinate
-  double xmax;   //!< X max coordinate
-  double ymin;   //!< Y min coordinate
-  double ymax;   //!< Y max coordinate
-  double zmin;   //!< Z min coordinate
-  double zmax;   //!< Z max coordinate
-  uint16_t nrx;  //!< Number of rooms (X coord)
-  uint16_t nry;  //!< Number of rooms (Y coord)
-  uint16_t nf;   //!< Number of floors
+  double xmin;  //!< X min coordinate
+  double xmax;  //!< X max coordinate
+  double ymin;  //!< Y min coordinate
+  double ymax;  //!< Y max coordinate
+  double zmin;  //!< Z min coordinate
+  double zmax;  //!< Z max coordinate
+  uint16_t nrx; //!< Number of rooms (X coord)
+  uint16_t nry; //!< Number of rooms (Y coord)
+  uint16_t nf;  //!< Number of floors
 };
 
 BuildingData::BuildingData ()
-  : xmin (0),
-    xmax (0),
-    ymin (0),
-    ymax (0),
-    zmin (0),
-    zmax (0),
-    nrx (0),
-    nry (0),
-    nf (0)
-{}
+    : xmin (0),
+      xmax (0),
+      ymin (0),
+      ymax (0),
+      zmin (0),
+      zmax (0),
+      nrx (0),
+      nry (0),
+      nf (0)
+{
+}
 
 /**
  * \ingroup building-test
@@ -123,20 +123,17 @@ private:
   virtual void DoRun (void);
 
   PositionInBuilding m_pib; //!< Position in the building
-  BuildingData m_bd; //!< Building data
-
+  BuildingData m_bd;        //!< Building data
 };
 
-std::string BuildingsHelperOneTestCase::BuildNameString (PositionInBuilding pib, BuildingData bd)
+std::string
+BuildingsHelperOneTestCase::BuildNameString (PositionInBuilding pib, BuildingData bd)
 {
   std::ostringstream oss;
-  oss <<  "pos=" << pib.pos;
+  oss << "pos=" << pib.pos;
   if (pib.indoor)
     {
-      oss << ", bid=" << pib.bid
-          << ", rx=" << pib.rx
-          << ", ry=" << pib.ry
-          << ", fn=" << pib.fn;
+      oss << ", bid=" << pib.bid << ", rx=" << pib.rx << ", ry=" << pib.ry << ", fn=" << pib.fn;
     }
   else
     {
@@ -145,12 +142,12 @@ std::string BuildingsHelperOneTestCase::BuildNameString (PositionInBuilding pib,
   return oss.str ();
 }
 
-
 BuildingsHelperOneTestCase::BuildingsHelperOneTestCase (PositionInBuilding pib, BuildingData bd)
-  : TestCase (BuildNameString (pib, bd)),
-    m_pib (pib),
-    m_bd (bd)
-{}
+    : TestCase (BuildNameString (pib, bd)),
+      m_pib (pib),
+      m_bd (bd)
+{
+}
 
 void
 BuildingsHelperOneTestCase::DoRun ()
@@ -163,7 +160,8 @@ BuildingsHelperOneTestCase::DoRun ()
   nodes.Create (1);
   mobility.Install (nodes);
 
-  Ptr<ConstantPositionMobilityModel> bmm = nodes.Get (0)->GetObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> bmm
+      = nodes.Get (0)->GetObject<ConstantPositionMobilityModel> ();
   bmm->SetPosition (m_pib.pos);
 
   NS_LOG_LOGIC ("create building");
@@ -175,21 +173,28 @@ BuildingsHelperOneTestCase::DoRun ()
   Ptr<MobilityBuildingInfo> buildingInfo = CreateObject<MobilityBuildingInfo> (b);
   bmm->AggregateObject (buildingInfo); // operation usually done by BuildingsHelper::Install
 
-
   NS_TEST_ASSERT_MSG_EQ (buildingInfo->IsIndoor (), m_pib.indoor, "indoor/outdoor mismatch");
   if (m_pib.indoor)
     {
-      NS_LOG_LOGIC (" got bid=" << buildingInfo->GetBuilding ()->GetId () << ", f=" << (uint32_t) buildingInfo->GetFloorNumber () << ", rx=" << (uint32_t) buildingInfo->GetRoomNumberX () << ", roomY=" << (uint32_t) buildingInfo->GetRoomNumberY ());
+      NS_LOG_LOGIC (" got bid=" << buildingInfo->GetBuilding ()->GetId ()
+                                << ", f=" << (uint32_t)buildingInfo->GetFloorNumber ()
+                                << ", rx=" << (uint32_t)buildingInfo->GetRoomNumberX ()
+                                << ", roomY=" << (uint32_t)buildingInfo->GetRoomNumberY ());
       // only one building in this test, so Id will be 0
       NS_TEST_ASSERT_MSG_EQ (buildingInfo->GetBuilding ()->GetId (), 0, "Building ID mismatch");
-      NS_TEST_ASSERT_MSG_EQ ((uint32_t) buildingInfo->GetFloorNumber (), m_pib.fn, "floor number mismatch");
-      NS_TEST_ASSERT_MSG_EQ ((uint32_t) buildingInfo->GetRoomNumberX (), m_pib.rx, "x room number mismatch");
-      NS_TEST_ASSERT_MSG_EQ ((uint32_t) buildingInfo->GetRoomNumberY (), m_pib.ry, "y room number mismatch");
+      NS_TEST_ASSERT_MSG_EQ ((uint32_t)buildingInfo->GetFloorNumber (),
+                             m_pib.fn,
+                             "floor number mismatch");
+      NS_TEST_ASSERT_MSG_EQ ((uint32_t)buildingInfo->GetRoomNumberX (),
+                             m_pib.rx,
+                             "x room number mismatch");
+      NS_TEST_ASSERT_MSG_EQ ((uint32_t)buildingInfo->GetRoomNumberY (),
+                             m_pib.ry,
+                             "y room number mismatch");
     }
 
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup building-test
@@ -203,9 +208,8 @@ public:
   BuildingsHelperTestSuite ();
 };
 
-
 BuildingsHelperTestSuite::BuildingsHelperTestSuite ()
-  : TestSuite ("buildings-helper", UNIT)
+    : TestSuite ("buildings-helper", UNIT)
 {
   NS_LOG_FUNCTION (this);
 
@@ -281,9 +285,6 @@ BuildingsHelperTestSuite::BuildingsHelperTestSuite ()
   p9.pos = vp9;
   p9.indoor = false;
   AddTestCase (new BuildingsHelperOneTestCase (p9, b1), TestCase::QUICK);
-
-
-
 
   BuildingData b2;
   b2.xmin = -1;

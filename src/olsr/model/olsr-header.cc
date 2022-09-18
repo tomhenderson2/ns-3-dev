@@ -18,23 +18,24 @@
  * Author: Gustavo J. A. M. Carneiro  <gjc@inescporto.pt>
  */
 
-#include <cmath>
+#include "olsr-header.h"
 
 #include "ns3/assert.h"
 #include "ns3/log.h"
 
-#include "olsr-header.h"
+#include <cmath>
 
 #define IPV4_ADDRESS_SIZE 4
 #define OLSR_MSG_HEADER_SIZE 12
 #define OLSR_PKT_HEADER_SIZE 4
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("OlsrHeader");
 
-namespace olsr {
-
+namespace olsr
+{
 
 /// Scaling factor used in RFC 3626.
 #define OLSR_C 0.0625
@@ -54,7 +55,8 @@ SecondsToEmf (double seconds)
 
   // find the largest integer 'b' such that: T/C >= 2^b
   for (b = 1; (seconds / OLSR_C) >= (1 << b); ++b)
-    {}
+    {
+    }
   NS_ASSERT ((seconds / OLSR_C) < (1 << b));
   b--;
   NS_ASSERT ((seconds / OLSR_C) >= (1 << b));
@@ -63,7 +65,7 @@ SecondsToEmf (double seconds)
   double tmp = 16 * (seconds / (OLSR_C * (1 << b)) - 1);
 
   // round it up.  This results in the value for 'a'
-  a = (int) std::ceil (tmp - 0.5);
+  a = (int)std::ceil (tmp - 0.5);
 
   // if 'a' is equal to 16: increment 'b' by one, and set 'a' to 0
   if (a == 16)
@@ -95,28 +97,28 @@ EmfToSeconds (uint8_t olsrFormat)
   return OLSR_C * (1 + a / 16.0) * (1 << b);
 }
 
-
-
 // ---------------- OLSR Packet -------------------------------
 
 NS_OBJECT_ENSURE_REGISTERED (PacketHeader);
 
 PacketHeader::PacketHeader ()
-{}
+{
+}
 
 PacketHeader::~PacketHeader ()
-{}
+{
+}
 
 TypeId
 PacketHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::olsr::PacketHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Olsr")
-    .AddConstructor<PacketHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Olsr")
+                          .AddConstructor<PacketHeader> ();
   return tid;
 }
+
 TypeId
 PacketHeader::GetInstanceTypeId (void) const
 {
@@ -130,9 +132,9 @@ PacketHeader::GetSerializedSize (void) const
 }
 
 void
-PacketHeader::Print (std::ostream &os) const
+PacketHeader::Print (std::ostream& os) const
 {
-  os << "len: " << m_packetLength       << " seqNo: " << m_packetSequenceNumber;
+  os << "len: " << m_packetLength << " seqNo: " << m_packetSequenceNumber;
 }
 
 void
@@ -147,33 +149,34 @@ uint32_t
 PacketHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
-  m_packetLength  = i.ReadNtohU16 ();
+  m_packetLength = i.ReadNtohU16 ();
   m_packetSequenceNumber = i.ReadNtohU16 ();
   return GetSerializedSize ();
 }
-
 
 // ---------------- OLSR Message -------------------------------
 
 NS_OBJECT_ENSURE_REGISTERED (MessageHeader);
 
 MessageHeader::MessageHeader ()
-  : m_messageType (MessageHeader::MessageType (0))
-{}
+    : m_messageType (MessageHeader::MessageType (0))
+{
+}
 
 MessageHeader::~MessageHeader ()
-{}
+{
+}
 
 TypeId
 MessageHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::olsr::MessageHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Olsr")
-    .AddConstructor<MessageHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Olsr")
+                          .AddConstructor<MessageHeader> ();
   return tid;
 }
+
 TypeId
 MessageHeader::GetInstanceTypeId (void) const
 {
@@ -186,42 +189,43 @@ MessageHeader::GetSerializedSize (void) const
   uint32_t size = OLSR_MSG_HEADER_SIZE;
   switch (m_messageType)
     {
-      case MID_MESSAGE:
-        size += m_message.mid.GetSerializedSize ();
-        break;
-      case HELLO_MESSAGE:
-        NS_LOG_DEBUG ("Hello Message Size: " << size << " + " << m_message.hello.GetSerializedSize ());
-        size += m_message.hello.GetSerializedSize ();
-        break;
-      case TC_MESSAGE:
-        size += m_message.tc.GetSerializedSize ();
-        break;
-      case HNA_MESSAGE:
-        size += m_message.hna.GetSerializedSize ();
-        break;
-      default:
-        NS_ASSERT (false);
+    case MID_MESSAGE:
+      size += m_message.mid.GetSerializedSize ();
+      break;
+    case HELLO_MESSAGE:
+      NS_LOG_DEBUG ("Hello Message Size: " << size << " + "
+                                           << m_message.hello.GetSerializedSize ());
+      size += m_message.hello.GetSerializedSize ();
+      break;
+    case TC_MESSAGE:
+      size += m_message.tc.GetSerializedSize ();
+      break;
+    case HNA_MESSAGE:
+      size += m_message.hna.GetSerializedSize ();
+      break;
+    default:
+      NS_ASSERT (false);
     }
   return size;
 }
 
 void
-MessageHeader::Print (std::ostream &os) const
+MessageHeader::Print (std::ostream& os) const
 {
   switch (m_messageType)
     {
-      case HELLO_MESSAGE:
-        os << "type: HELLO";
-        break;
-      case TC_MESSAGE:
-        os << "type: TC";
-        break;
-      case MID_MESSAGE:
-        os << "type: MID";
-        break;
-      case HNA_MESSAGE:
-        os << "type: HNA";
-        break;
+    case HELLO_MESSAGE:
+      os << "type: HELLO";
+      break;
+    case TC_MESSAGE:
+      os << "type: TC";
+      break;
+    case MID_MESSAGE:
+      os << "type: MID";
+      break;
+    case HNA_MESSAGE:
+      os << "type: HNA";
+      break;
     }
 
   os << " TTL: " << +m_timeToLive;
@@ -233,20 +237,20 @@ MessageHeader::Print (std::ostream &os) const
 
   switch (m_messageType)
     {
-      case MID_MESSAGE:
-        m_message.mid.Print (os);
-        break;
-      case HELLO_MESSAGE:
-        m_message.hello.Print (os);
-        break;
-      case TC_MESSAGE:
-        m_message.tc.Print (os);
-        break;
-      case HNA_MESSAGE:
-        m_message.hna.Print (os);
-        break;
-      default:
-        NS_ASSERT (false);
+    case MID_MESSAGE:
+      m_message.mid.Print (os);
+      break;
+    case HELLO_MESSAGE:
+      m_message.hello.Print (os);
+      break;
+    case TC_MESSAGE:
+      m_message.tc.Print (os);
+      break;
+    case HNA_MESSAGE:
+      m_message.hna.Print (os);
+      break;
+    default:
+      NS_ASSERT (false);
     }
 }
 
@@ -264,22 +268,21 @@ MessageHeader::Serialize (Buffer::Iterator start) const
 
   switch (m_messageType)
     {
-      case MID_MESSAGE:
-        m_message.mid.Serialize (i);
-        break;
-      case HELLO_MESSAGE:
-        m_message.hello.Serialize (i);
-        break;
-      case TC_MESSAGE:
-        m_message.tc.Serialize (i);
-        break;
-      case HNA_MESSAGE:
-        m_message.hna.Serialize (i);
-        break;
-      default:
-        NS_ASSERT (false);
+    case MID_MESSAGE:
+      m_message.mid.Serialize (i);
+      break;
+    case HELLO_MESSAGE:
+      m_message.hello.Serialize (i);
+      break;
+    case TC_MESSAGE:
+      m_message.tc.Serialize (i);
+      break;
+    case HNA_MESSAGE:
+      m_message.hna.Serialize (i);
+      break;
+    default:
+      NS_ASSERT (false);
     }
-
 }
 
 uint32_t
@@ -287,35 +290,34 @@ MessageHeader::Deserialize (Buffer::Iterator start)
 {
   uint32_t size;
   Buffer::Iterator i = start;
-  m_messageType  = (MessageType) i.ReadU8 ();
+  m_messageType = (MessageType)i.ReadU8 ();
   NS_ASSERT (m_messageType >= HELLO_MESSAGE && m_messageType <= HNA_MESSAGE);
-  m_vTime  = i.ReadU8 ();
-  m_messageSize  = i.ReadNtohU16 ();
+  m_vTime = i.ReadU8 ();
+  m_messageSize = i.ReadNtohU16 ();
   m_originatorAddress = Ipv4Address (i.ReadNtohU32 ());
-  m_timeToLive  = i.ReadU8 ();
-  m_hopCount  = i.ReadU8 ();
+  m_timeToLive = i.ReadU8 ();
+  m_hopCount = i.ReadU8 ();
   m_messageSequenceNumber = i.ReadNtohU16 ();
   size = OLSR_MSG_HEADER_SIZE;
   switch (m_messageType)
     {
-      case MID_MESSAGE:
-        size += m_message.mid.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
-        break;
-      case HELLO_MESSAGE:
-        size += m_message.hello.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
-        break;
-      case TC_MESSAGE:
-        size += m_message.tc.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
-        break;
-      case HNA_MESSAGE:
-        size += m_message.hna.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
-        break;
-      default:
-        NS_ASSERT (false);
+    case MID_MESSAGE:
+      size += m_message.mid.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
+      break;
+    case HELLO_MESSAGE:
+      size += m_message.hello.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
+      break;
+    case TC_MESSAGE:
+      size += m_message.tc.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
+      break;
+    case HNA_MESSAGE:
+      size += m_message.hna.Deserialize (i, m_messageSize - OLSR_MSG_HEADER_SIZE);
+      break;
+    default:
+      NS_ASSERT (false);
     }
   return size;
 }
-
 
 // ---------------- OLSR MID Message -------------------------------
 
@@ -326,7 +328,7 @@ MessageHeader::Mid::GetSerializedSize (void) const
 }
 
 void
-MessageHeader::Mid::Print (std::ostream &os) const
+MessageHeader::Mid::Print (std::ostream& os) const
 {
   bool first = true;
   os << " [";
@@ -351,7 +353,8 @@ MessageHeader::Mid::Serialize (Buffer::Iterator start) const
   Buffer::Iterator i = start;
 
   for (std::vector<Ipv4Address>::const_iterator iter = this->interfaceAddresses.begin ();
-       iter != this->interfaceAddresses.end (); iter++)
+       iter != this->interfaceAddresses.end ();
+       iter++)
     {
       i.WriteHtonU32 (iter->Get ());
     }
@@ -375,8 +378,6 @@ MessageHeader::Mid::Deserialize (Buffer::Iterator start, uint32_t messageSize)
   return GetSerializedSize ();
 }
 
-
-
 // ---------------- OLSR HELLO Message -------------------------------
 
 uint32_t
@@ -384,9 +385,10 @@ MessageHeader::Hello::GetSerializedSize (void) const
 {
   uint32_t size = 4;
   for (std::vector<LinkMessage>::const_iterator iter = this->linkMessages.begin ();
-       iter != this->linkMessages.end (); iter++)
+       iter != this->linkMessages.end ();
+       iter++)
     {
-      const LinkMessage &lm = *iter;
+      const LinkMessage& lm = *iter;
       size += 4;
       size += IPV4_ADDRESS_SIZE * lm.neighborInterfaceAddresses.size ();
     }
@@ -394,14 +396,14 @@ MessageHeader::Hello::GetSerializedSize (void) const
 }
 
 void
-MessageHeader::Hello::Print (std::ostream &os) const
+MessageHeader::Hello::Print (std::ostream& os) const
 {
   os << " Interval: " << +hTime << " (" << EmfToSeconds (hTime) << "s)";
   os << " Willingness: " << +willingness;
 
   for (const auto& ilinkMessage : linkMessages)
     {
-      const LinkMessage &lm = ilinkMessage;
+      const LinkMessage& lm = ilinkMessage;
       os << " Link code: " << +(lm.linkCode);
       os << " [";
       bool first = true;
@@ -419,7 +421,6 @@ MessageHeader::Hello::Print (std::ostream &os) const
         }
       os << "]";
     }
-
 }
 
 void
@@ -432,9 +433,10 @@ MessageHeader::Hello::Serialize (Buffer::Iterator start) const
   i.WriteU8 (this->willingness);
 
   for (std::vector<LinkMessage>::const_iterator iter = this->linkMessages.begin ();
-       iter != this->linkMessages.end (); iter++)
+       iter != this->linkMessages.end ();
+       iter++)
     {
-      const LinkMessage &lm = *iter;
+      const LinkMessage& lm = *iter;
 
       i.WriteU8 (lm.linkCode);
       i.WriteU8 (0); // Reserved
@@ -445,8 +447,10 @@ MessageHeader::Hello::Serialize (Buffer::Iterator start) const
       // - the end of the message).
       i.WriteHtonU16 (4 + lm.neighborInterfaceAddresses.size () * IPV4_ADDRESS_SIZE);
 
-      for (std::vector<Ipv4Address>::const_iterator neigh_iter = lm.neighborInterfaceAddresses.begin ();
-           neigh_iter != lm.neighborInterfaceAddresses.end (); neigh_iter++)
+      for (std::vector<Ipv4Address>::const_iterator neigh_iter
+           = lm.neighborInterfaceAddresses.begin ();
+           neigh_iter != lm.neighborInterfaceAddresses.end ();
+           neigh_iter++)
         {
           i.WriteHtonU32 (neigh_iter->Get ());
         }
@@ -489,8 +493,6 @@ MessageHeader::Hello::Deserialize (Buffer::Iterator start, uint32_t messageSize)
   return messageSize;
 }
 
-
-
 // ---------------- OLSR TC Message -------------------------------
 
 uint32_t
@@ -500,7 +502,7 @@ MessageHeader::Tc::GetSerializedSize (void) const
 }
 
 void
-MessageHeader::Tc::Print (std::ostream &os) const
+MessageHeader::Tc::Print (std::ostream& os) const
 {
   os << " Adv. SeqNo: " << ansn;
   os << " [";
@@ -529,7 +531,8 @@ MessageHeader::Tc::Serialize (Buffer::Iterator start) const
   i.WriteHtonU16 (0); // Reserved
 
   for (std::vector<Ipv4Address>::const_iterator iter = this->neighborAddresses.begin ();
-       iter != this->neighborAddresses.end (); iter++)
+       iter != this->neighborAddresses.end ();
+       iter++)
     {
       i.WriteHtonU32 (iter->Get ());
     }
@@ -557,7 +560,6 @@ MessageHeader::Tc::Deserialize (Buffer::Iterator start, uint32_t messageSize)
   return messageSize;
 }
 
-
 // ---------------- OLSR HNA Message -------------------------------
 
 uint32_t
@@ -567,7 +569,7 @@ MessageHeader::Hna::GetSerializedSize (void) const
 }
 
 void
-MessageHeader::Hna::Print (std::ostream &os) const
+MessageHeader::Hna::Print (std::ostream& os) const
 {
   os << " [";
   bool first = true;
@@ -610,11 +612,10 @@ MessageHeader::Hna::Deserialize (Buffer::Iterator start, uint32_t messageSize)
     {
       Ipv4Address address (i.ReadNtohU32 ());
       Ipv4Mask mask (i.ReadNtohU32 ());
-      this->associations.push_back ((Association) { address, mask});
+      this->associations.push_back ((Association){ address, mask });
     }
   return messageSize;
 }
 
-}
-}  // namespace olsr, ns3
-
+} // namespace olsr
+} // namespace ns3

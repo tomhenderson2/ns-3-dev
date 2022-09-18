@@ -19,15 +19,17 @@
  */
 
 #include "uan-prop-model.h"
+
 #include "ns3/nstime.h"
+
 #include <complex>
 #include <vector>
 
+namespace ns3
+{
 
-namespace ns3 {
-
-std::ostream &
-operator<< (std::ostream &os, const UanPdp &pdp)
+std::ostream&
+operator<< (std::ostream& os, const UanPdp& pdp)
 {
   os << pdp.GetNTaps () << '|';
   os << pdp.GetResolution ().GetSeconds () << '|';
@@ -38,10 +40,10 @@ operator<< (std::ostream &os, const UanPdp &pdp)
       os << (*it).GetAmp () << '|';
     }
   return os;
-
 }
-std::istream &
-operator>> (std::istream &is, UanPdp &pdp)
+
+std::istream&
+operator>> (std::istream& is, UanPdp& pdp)
 {
   uint32_t ntaps;
   double resolution;
@@ -61,7 +63,6 @@ operator>> (std::istream &is, UanPdp &pdp)
     }
   pdp.m_resolution = Seconds (resolution);
 
-
   std::complex<double> amp;
   pdp.m_taps = std::vector<Tap> (ntaps);
   for (uint32_t i = 0; i < ntaps && !is.eof (); i++)
@@ -75,18 +76,19 @@ operator>> (std::istream &is, UanPdp &pdp)
       pdp.m_taps[i] = Tap (Seconds (resolution * i), amp);
     }
   return is;
-
 }
 
 Tap::Tap ()
-  : m_amplitude (0.0),
-    m_delay (Seconds (0))
-{}
+    : m_amplitude (0.0),
+      m_delay (Seconds (0))
+{
+}
 
 Tap::Tap (Time delay, std::complex<double> amp)
-  : m_amplitude (amp),
-    m_delay (delay)
-{}
+    : m_amplitude (amp),
+      m_delay (delay)
+{
+}
 
 std::complex<double>
 Tap::GetAmp (void) const
@@ -100,17 +102,18 @@ Tap::GetDelay (void) const
   return m_delay;
 }
 
-
 UanPdp::UanPdp ()
-{}
+{
+}
 
 UanPdp::UanPdp (std::vector<Tap> taps, Time resolution)
-  : m_taps (taps),
-    m_resolution (resolution)
-{}
+    : m_taps (taps),
+      m_resolution (resolution)
+{
+}
 
-UanPdp::UanPdp (std::vector<std::complex<double> > amps, Time resolution)
-  : m_resolution (resolution)
+UanPdp::UanPdp (std::vector<std::complex<double>> amps, Time resolution)
+    : m_resolution (resolution)
 {
   m_taps.resize (amps.size ());
   Time arrTime = Seconds (0);
@@ -122,7 +125,7 @@ UanPdp::UanPdp (std::vector<std::complex<double> > amps, Time resolution)
 }
 
 UanPdp::UanPdp (std::vector<double> amps, Time resolution)
-  : m_resolution (resolution)
+    : m_resolution (resolution)
 {
   m_taps.resize (amps.size ());
   Time arrTime = Seconds (0);
@@ -149,22 +152,26 @@ UanPdp::SetTap (std::complex<double> amp, uint32_t index)
   Time delay = index * m_resolution;
   m_taps[index] = Tap (delay, amp);
 }
-const Tap &
+
+const Tap&
 UanPdp::GetTap (uint32_t i) const
 {
   NS_ASSERT_MSG (i < GetNTaps (), "Call to UanPdp::GetTap with requested tap out of range");
   return m_taps[i];
 }
+
 void
 UanPdp::SetNTaps (uint32_t nTaps)
 {
   m_taps.resize (nTaps);
 }
+
 void
 UanPdp::SetResolution (Time resolution)
 {
   m_resolution = resolution;
 }
+
 UanPdp::Iterator
 UanPdp::GetBegin (void) const
 {
@@ -194,7 +201,8 @@ UanPdp::SumTapsFromMaxC (Time delay, Time duration) const
 {
   if (m_resolution <= Seconds (0))
     {
-      NS_ASSERT_MSG (GetNTaps () == 1, "Attempted to sum taps over time interval in "
+      NS_ASSERT_MSG (GetNTaps () == 1,
+                     "Attempted to sum taps over time interval in "
                      "UanPdp with resolution 0 and multiple taps");
 
       if (delay.IsZero ())
@@ -204,7 +212,7 @@ UanPdp::SumTapsFromMaxC (Time delay, Time duration) const
       return std::complex<double> (0.0, 0.0);
     }
 
-  uint32_t numTaps =  (duration / m_resolution + 0.5).GetHigh ();
+  uint32_t numTaps = (duration / m_resolution + 0.5).GetHigh ();
   double maxAmp = -1;
   uint32_t maxTapIndex = 0;
 
@@ -225,12 +233,14 @@ UanPdp::SumTapsFromMaxC (Time delay, Time duration) const
     }
   return sum;
 }
+
 double
 UanPdp::SumTapsFromMaxNc (Time delay, Time duration) const
 {
   if (m_resolution <= Seconds (0))
     {
-      NS_ASSERT_MSG (GetNTaps () == 1, "Attempted to sum taps over time interval in "
+      NS_ASSERT_MSG (GetNTaps () == 1,
+                     "Attempted to sum taps over time interval in "
                      "UanPdp with resolution 0 and multiple taps");
 
       if (delay.IsZero ())
@@ -240,7 +250,7 @@ UanPdp::SumTapsFromMaxNc (Time delay, Time duration) const
       return 0;
     }
 
-  uint32_t numTaps =  (duration / m_resolution + 0.5).GetHigh ();
+  uint32_t numTaps = (duration / m_resolution + 0.5).GetHigh ();
   double maxAmp = -1;
   uint32_t maxTapIndex = 0;
 
@@ -253,7 +263,6 @@ UanPdp::SumTapsFromMaxNc (Time delay, Time duration) const
         }
     }
 
-
   uint32_t start = maxTapIndex + (delay / m_resolution).GetHigh ();
   uint32_t end = std::min (start + numTaps, GetNTaps ());
   double sum = 0;
@@ -264,12 +273,14 @@ UanPdp::SumTapsFromMaxNc (Time delay, Time duration) const
     }
   return sum;
 }
+
 double
 UanPdp::SumTapsNc (Time begin, Time end) const
 {
   if (m_resolution <= Seconds (0))
     {
-      NS_ASSERT_MSG (GetNTaps () == 1, "Attempted to sum taps over time interval in "
+      NS_ASSERT_MSG (GetNTaps () == 1,
+                     "Attempted to sum taps over time interval in "
                      "UanPdp with resolution 0 and multiple taps");
 
       if (begin <= Seconds (0.0) && end >= Seconds (0.0))
@@ -292,17 +303,15 @@ UanPdp::SumTapsNc (Time begin, Time end) const
       sum += std::abs (m_taps[i].GetAmp ());
     }
   return sum;
-
 }
-
-
 
 std::complex<double>
 UanPdp::SumTapsC (Time begin, Time end) const
 {
   if (m_resolution <= Seconds (0))
     {
-      NS_ASSERT_MSG (GetNTaps () == 1, "Attempted to sum taps over time interval in "
+      NS_ASSERT_MSG (GetNTaps () == 1,
+                     "Attempted to sum taps over time interval in "
                      "UanPdp with resolution 0 and multiple taps");
 
       if (begin <= Seconds (0.0) && end >= Seconds (0.0))
@@ -341,7 +350,7 @@ UanPdp::NormalizeToSumNc (void) const
 
   for (uint32_t i = 0; i < GetNTaps (); i++)
     {
-      newTaps.push_back ( Tap (m_taps[i].GetDelay (), (m_taps[i].GetAmp () / sumNc)));
+      newTaps.push_back (Tap (m_taps[i].GetDelay (), (m_taps[i].GetAmp () / sumNc)));
     }
 
   return UanPdp (newTaps, m_resolution);
@@ -352,24 +361,23 @@ UanPdp::CreateImpulsePdp (void)
 {
   UanPdp pdp;
   pdp.SetResolution (Seconds (0));
-  pdp.SetTap (1.0,0);
+  pdp.SetTap (1.0, 0);
   return pdp;
 }
 
 NS_OBJECT_ENSURE_REGISTERED (UanPropModel);
 
-TypeId UanPropModel::GetTypeId (void)
+TypeId
+UanPropModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UanPropModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Uan")
-  ;
+  static TypeId tid = TypeId ("ns3::UanPropModel").SetParent<Object> ().SetGroupName ("Uan");
   return tid;
 }
 
 void
 UanPropModel::Clear (void)
-{}
+{
+}
 
 void
 UanPropModel::DoDispose (void)
@@ -378,4 +386,4 @@ UanPropModel::DoDispose (void)
   Object::DoDispose ();
 }
 
-}
+} // namespace ns3

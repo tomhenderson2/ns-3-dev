@@ -21,6 +21,7 @@
 #define ATTRIBUTE_CONSTRUCTION_LIST_H
 
 #include "attribute.h"
+
 #include <list>
 
 /**
@@ -29,7 +30,8 @@
  * ns3::AttributeConstructionList declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup object
@@ -62,8 +64,7 @@ public:
    * \param [in] checker The checker to use for this Attribute.
    * \param [in] value The AttributeValue to add.
    */
-  void Add (std::string name, Ptr<const AttributeChecker> checker,
-            Ptr<AttributeValue> value);
+  void Add (std::string name, Ptr<const AttributeChecker> checker, Ptr<AttributeValue> value);
 
   /**
    * Find an Attribute in the list from its AttributeChecker.
@@ -80,7 +81,6 @@ public:
   CIterator End (void) const;
 
 private:
-
   /** The list of Items */
   std::list<struct Item> m_list;
 };

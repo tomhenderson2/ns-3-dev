@@ -19,9 +19,11 @@
  */
 
 #include "basic-energy-source-helper.h"
+
 #include "ns3/energy-source.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 BasicEnergySourceHelper::BasicEnergySourceHelper ()
 {
@@ -29,10 +31,11 @@ BasicEnergySourceHelper::BasicEnergySourceHelper ()
 }
 
 BasicEnergySourceHelper::~BasicEnergySourceHelper ()
-{}
+{
+}
 
 void
-BasicEnergySourceHelper::Set (std::string name, const AttributeValue &v)
+BasicEnergySourceHelper::Set (std::string name, const AttributeValue& v)
 {
   m_basicEnergySource.Set (name, v);
 }

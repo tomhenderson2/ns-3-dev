@@ -32,16 +32,19 @@
 #ifndef DSR_FS_HEADER_H
 #define DSR_FS_HEADER_H
 
-#include <vector>
-#include <list>
-#include <ostream>
+#include "dsr-option-header.h"
 
 #include "ns3/header.h"
 #include "ns3/ipv4-address.h"
-#include "dsr-option-header.h"
 
-namespace ns3 {
-namespace dsr {
+#include <list>
+#include <ostream>
+#include <vector>
+
+namespace ns3
+{
+namespace dsr
+{
 /**
  * \class DsrHeader
  * \brief Header for Dsr Routing.
@@ -151,7 +154,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -239,7 +242,7 @@ public:
    * \brief Serialize the option, prepending pad1 or padn option as necessary
    * \param option the option header to serialize
    */
-  void AddDsrOption (DsrOptionHeader const& option);
+  void AddDsrOption (const DsrOptionHeader& option);
   /**
    * \brief Get the offset where the options begin, measured from the start of
    * the extension header.
@@ -273,8 +276,7 @@ private:
  * \class DsrRoutingHeader
  * \brief Header of Dsr Routing
  */
-class DsrRoutingHeader : public DsrFsHeader,
-                         public DsrOptionField
+class DsrRoutingHeader : public DsrFsHeader, public DsrOptionField
 {
 public:
   /**
@@ -299,7 +301,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   /**
    * \brief Get the serialized size of the packet.
    * \return size
@@ -318,14 +320,14 @@ public:
   virtual uint32_t Deserialize (Buffer::Iterator start);
 };
 
-static inline std::ostream & operator<< (std::ostream& os, const DsrRoutingHeader & dsr)
+static inline std::ostream&
+operator<< (std::ostream& os, const DsrRoutingHeader& dsr)
 {
   dsr.Print (os);
   return os;
 }
 
-}  // namespace dsr
-}  // namespace ns3
+} // namespace dsr
+} // namespace ns3
 
 #endif /* DSR_FS_HEADER_H */
-

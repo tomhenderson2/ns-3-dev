@@ -15,21 +15,19 @@
  *
  */
 
-#include <string>
-#include "ns3/core-module.h"
-#include "ns3/mpi-interface.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/applications-module.h"
 #include "ns3/brite-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/mpi-interface.h"
+#include "ns3/network-module.h"
 #include "ns3/nix-vector-helper.h"
+#include "ns3/point-to-point-module.h"
 
-
-
-#include <iostream>
 #include <fstream>
+#include <iostream>
+#include <string>
 
 #ifdef NS3_MPI
 #include <mpi.h>
@@ -40,13 +38,12 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("BriteMPITest");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
 #ifdef NS3_MPI
   // Distributed simulation setup
   MpiInterface::Enable (&argc, &argv);
-  GlobalValue::Bind ("SimulatorImplementationType",
-                     StringValue ("ns3::DistributedSimulatorImpl"));
+  GlobalValue::Bind ("SimulatorImplementationType", StringValue ("ns3::DistributedSimulatorImpl"));
 
   LogComponentEnable ("BriteMPITest", LOG_LEVEL_ALL);
   LogComponentEnable ("TcpSocketBase", LOG_LEVEL_INFO);
@@ -70,7 +67,7 @@ main (int argc, char *argv[])
   cmd.AddValue ("tracing", "Enable or disable ascii tracing", tracing);
   cmd.AddValue ("nix", "Enable or disable nix-vector routing", nix);
 
-  cmd.Parse (argc,argv);
+  cmd.Parse (argc, argv);
 
   // Invoke the BriteTopologyHelper and pass in a BRITE
   // configuration file and a seed file. This will use
@@ -78,7 +75,6 @@ main (int argc, char *argv[])
   BriteTopologyHelper bth (confFile);
 
   PointToPointHelper p2p;
-
 
   InternetStackHelper stack;
 
@@ -91,7 +87,7 @@ main (int argc, char *argv[])
   Ipv4AddressHelper address;
   address.SetBase ("10.0.0.0", "255.255.255.252");
 
-  //build topology as normal but also pass systemCount
+  // build topology as normal but also pass systemCount
   bth.BuildBriteTopology (stack, systemCount);
   bth.AssignIpv4Addresses (address);
 
@@ -102,21 +98,21 @@ main (int argc, char *argv[])
   NodeContainer client;
   NodeContainer server;
 
-  //For this example will use AS 0 and AS 1 which will be on separate systems
-  //due to the mod divide used to assign AS to system.
+  // For this example will use AS 0 and AS 1 which will be on separate systems
+  // due to the mod divide used to assign AS to system.
 
-  //GetSystemNumberForAs (uint32_t) can be used to determine which system an
-  //AS is assigned to
+  // GetSystemNumberForAs (uint32_t) can be used to determine which system an
+  // AS is assigned to
   NS_LOG_LOGIC ("AS 0 has been assigned to system " << bth.GetSystemNumberForAs (0));
   NS_LOG_LOGIC ("As 1 has been assigned to system " << bth.GetSystemNumberForAs (1));
 
-  //install client node on last leaf node of AS 0
+  // install client node on last leaf node of AS 0
   client.Add (CreateObject<Node> (0));
   stack.Install (client);
   int numLeafNodesInAsZero = bth.GetNLeafNodesForAs (0);
   client.Add (bth.GetLeafNodeForAs (0, numLeafNodesInAsZero - 1));
 
-  //install server node on last leaf node on AS 1
+  // install server node on last leaf node on AS 1
   server.Add (CreateObject<Node> (1));
   stack.Install (server);
   int numLeafNodesInAsOne = bth.GetNLeafNodesForAs (1);
@@ -144,15 +140,13 @@ main (int argc, char *argv[])
       Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
     }
 
-  //only has two systems in this example.  Install applications only on nodes in my system
+  // only has two systems in this example.  Install applications only on nodes in my system
 
-
-  //Moved here to get totalRX at end
+  // Moved here to get totalRX at end
   ApplicationContainer sinkApps;
 
   if (systemId == 1)
     {
-
       Address sinkLocalAddress (InetSocketAddress (Ipv4Address::GetAny (), port));
       PacketSinkHelper packetSinkHelper ("ns3::TcpSocketFactory", sinkLocalAddress);
       sinkApps.Add (packetSinkHelper.Install (server.Get (0)));
@@ -164,14 +158,15 @@ main (int argc, char *argv[])
     {
       OnOffHelper clientHelper ("ns3::TcpSocketFactory", Address ());
       clientHelper.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
-      clientHelper.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
+      clientHelper.SetAttribute ("OffTime",
+                                 StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
 
       ApplicationContainer clientApps;
       AddressValue remoteAddress (InetSocketAddress (serverInterfaces.GetAddress (0), port));
       clientHelper.SetAttribute ("Remote", remoteAddress);
       clientApps.Add (clientHelper.Install (client.Get (0)));
       clientApps.Start (Seconds (1.0)); // Start 1 second after sink
-      clientApps.Stop (Seconds (9.0)); // Stop before the sink
+      clientApps.Stop (Seconds (9.0));  // Stop before the sink
     }
 
   if (!nix)

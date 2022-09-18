@@ -24,20 +24,20 @@
  * Declaration of class ns3::NullMessageSimulatorImpl.
  */
 
-
 #ifndef NULLMESSAGE_SIMULATOR_IMPL_H
 #define NULLMESSAGE_SIMULATOR_IMPL_H
 
-#include <ns3/simulator-impl.h>
-#include <ns3/scheduler.h>
 #include <ns3/event-impl.h>
 #include <ns3/ptr.h>
+#include <ns3/scheduler.h>
+#include <ns3/simulator-impl.h>
 
-#include <list>
-#include <iostream>
 #include <fstream>
+#include <iostream>
+#include <list>
 
-namespace ns3 {
+namespace ns3
+{
 
 class NullMessageEvent;
 class NullMessageMpiInterface;
@@ -67,18 +67,18 @@ public:
   virtual void Destroy ();
   virtual bool IsFinished (void) const;
   virtual void Stop (void);
-  virtual void Stop (Time const &delay);
-  virtual EventId Schedule (Time const &delay, EventImpl *event);
-  virtual void ScheduleWithContext (uint32_t context, Time const &delay, EventImpl *event);
-  virtual EventId ScheduleNow (EventImpl *event);
-  virtual EventId ScheduleDestroy (EventImpl *event);
-  virtual void Remove (const EventId &id);
-  virtual void Cancel (const EventId &id);
-  virtual bool IsExpired (const EventId &id) const;
+  virtual void Stop (const Time& delay);
+  virtual EventId Schedule (const Time& delay, EventImpl* event);
+  virtual void ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* event);
+  virtual EventId ScheduleNow (EventImpl* event);
+  virtual EventId ScheduleDestroy (EventImpl* event);
+  virtual void Remove (const EventId& id);
+  virtual void Cancel (const EventId& id);
+  virtual bool IsExpired (const EventId& id) const;
   virtual void Run (void);
 
   virtual Time Now (void) const;
-  virtual Time GetDelayLeft (const EventId &id) const;
+  virtual Time GetDelayLeft (const EventId& id) const;
   virtual Time GetMaximumSimulationTime (void) const;
   virtual void SetScheduler (ObjectFactory schedulerFactory);
   virtual uint32_t GetSystemId (void) const;
@@ -90,7 +90,7 @@ public:
    *
    * Singleton accessor.
    */
-  static NullMessageSimulatorImpl * GetInstance (void);
+  static NullMessageSimulatorImpl* GetInstance (void);
 
 private:
   friend class NullMessageEvent;
@@ -207,8 +207,8 @@ private:
    */
   int m_unscheduledEvents;
 
-  uint32_t     m_myId;        /**< MPI rank. */
-  uint32_t     m_systemCount; /**< MPI communicator size. */
+  uint32_t m_myId;        /**< MPI rank. */
+  uint32_t m_systemCount; /**< MPI communicator size. */
 
   /**
    * The time for which it is safe for this task to execute events

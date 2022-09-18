@@ -18,21 +18,22 @@
  * Author: Sebastien Vincent <vincent@clarinet.u-strasbg.fr>
  */
 
-#include "ns3/log.h"
-#include "ns3/node.h"
-#include "ns3/packet.h"
-#include "ns3/net-device.h"
-#include "ns3/mac16-address.h"
-#include "ns3/mac64-address.h"
-#include "ns3/traffic-control-layer.h"
-
 #include "ipv6-interface.h"
-#include "ipv6-queue-disc-item.h"
-#include "loopback-net-device.h"
-#include "ipv6-l3-protocol.h"
+
 #include "icmpv6-l4-protocol.h"
 #include "ipv6-header.h"
+#include "ipv6-l3-protocol.h"
+#include "ipv6-queue-disc-item.h"
+#include "loopback-net-device.h"
 #include "ndisc-cache.h"
+
+#include "ns3/log.h"
+#include "ns3/mac16-address.h"
+#include "ns3/mac64-address.h"
+#include "ns3/net-device.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/traffic-control-layer.h"
 
 namespace ns3
 {
@@ -41,35 +42,35 @@ NS_LOG_COMPONENT_DEFINE ("Ipv6Interface");
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6Interface);
 
-TypeId Ipv6Interface::GetTypeId ()
+TypeId
+Ipv6Interface::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::Ipv6Interface")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-  ;
+  static TypeId tid = TypeId ("ns3::Ipv6Interface").SetParent<Object> ().SetGroupName ("Internet");
   return tid;
 }
 
 Ipv6Interface::Ipv6Interface ()
-  : m_ifup (false),
-    m_forwarding (true),
-    m_metric (1),
-    m_node (0),
-    m_device (0),
-    m_tc (0),
-    m_ndCache (0),
-    m_curHopLimit (0),
-    m_baseReachableTime (0),
-    m_reachableTime (0),
-    m_retransTimer (0)
+    : m_ifup (false),
+      m_forwarding (true),
+      m_metric (1),
+      m_node (0),
+      m_device (0),
+      m_tc (0),
+      m_ndCache (0),
+      m_curHopLimit (0),
+      m_baseReachableTime (0),
+      m_reachableTime (0),
+      m_retransTimer (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 Ipv6Interface::~Ipv6Interface ()
-{}
+{
+}
 
-void Ipv6Interface::DoDispose ()
+void
+Ipv6Interface::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
   m_node = 0;
@@ -79,7 +80,8 @@ void Ipv6Interface::DoDispose ()
   Object::DoDispose ();
 }
 
-void Ipv6Interface::DoSetup ()
+void
+Ipv6Interface::DoSetup ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -92,7 +94,9 @@ void Ipv6Interface::DoSetup ()
   if (!DynamicCast<LoopbackNetDevice> (m_device)) /* no autoconf for ip6-localhost */
     {
       Address addr = GetDevice ()->GetAddress ();
-      Ipv6InterfaceAddress ifaddr = Ipv6InterfaceAddress (Ipv6Address::MakeAutoconfiguredLinkLocalAddress (addr), Ipv6Prefix (64));
+      Ipv6InterfaceAddress ifaddr
+          = Ipv6InterfaceAddress (Ipv6Address::MakeAutoconfiguredLinkLocalAddress (addr),
+                                  Ipv6Prefix (64));
       AddAddress (ifaddr);
       m_linkLocalAddress = ifaddr;
     }
@@ -101,7 +105,9 @@ void Ipv6Interface::DoSetup ()
       return; /* no NDISC cache for ip6-localhost */
     }
   int32_t interfaceId = m_node->GetObject<Ipv6> ()->GetInterfaceForDevice (m_device);
-  Ptr<Icmpv6L4Protocol> icmpv6 = DynamicCast<Icmpv6L4Protocol> (m_node->GetObject<Ipv6> ()->GetProtocol (Icmpv6L4Protocol::GetStaticProtocolNumber (), interfaceId));
+  Ptr<Icmpv6L4Protocol> icmpv6 = DynamicCast<Icmpv6L4Protocol> (
+      m_node->GetObject<Ipv6> ()->GetProtocol (Icmpv6L4Protocol::GetStaticProtocolNumber (),
+                                               interfaceId));
 
   if (icmpv6 && !m_ndCache)
     {
@@ -109,13 +115,15 @@ void Ipv6Interface::DoSetup ()
     }
 }
 
-void Ipv6Interface::SetNode (Ptr<Node> node)
+void
+Ipv6Interface::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
   m_node = node;
 }
 
-void Ipv6Interface::SetDevice (Ptr<NetDevice> device)
+void
+Ipv6Interface::SetDevice (Ptr<NetDevice> device)
 {
   NS_LOG_FUNCTION (this << device);
   m_device = device;
@@ -128,37 +136,43 @@ Ipv6Interface::SetTrafficControl (Ptr<TrafficControlLayer> tc)
   m_tc = tc;
 }
 
-Ptr<NetDevice> Ipv6Interface::GetDevice () const
+Ptr<NetDevice>
+Ipv6Interface::GetDevice () const
 {
   NS_LOG_FUNCTION (this);
   return m_device;
 }
 
-void Ipv6Interface::SetMetric (uint16_t metric)
+void
+Ipv6Interface::SetMetric (uint16_t metric)
 {
   NS_LOG_FUNCTION (this << metric);
   m_metric = metric;
 }
 
-uint16_t Ipv6Interface::GetMetric () const
+uint16_t
+Ipv6Interface::GetMetric () const
 {
   NS_LOG_FUNCTION (this);
   return m_metric;
 }
 
-bool Ipv6Interface::IsUp () const
+bool
+Ipv6Interface::IsUp () const
 {
   NS_LOG_FUNCTION (this);
   return m_ifup;
 }
 
-bool Ipv6Interface::IsDown () const
+bool
+Ipv6Interface::IsDown () const
 {
   NS_LOG_FUNCTION (this);
   return !m_ifup;
 }
 
-void Ipv6Interface::SetUp ()
+void
+Ipv6Interface::SetUp ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -170,7 +184,8 @@ void Ipv6Interface::SetUp ()
   m_ifup = true;
 }
 
-void Ipv6Interface::SetDown ()
+void
+Ipv6Interface::SetDown ()
 {
   NS_LOG_FUNCTION (this);
   m_ifup = false;
@@ -178,19 +193,22 @@ void Ipv6Interface::SetDown ()
   m_ndCache->Flush ();
 }
 
-bool Ipv6Interface::IsForwarding () const
+bool
+Ipv6Interface::IsForwarding () const
 {
   NS_LOG_FUNCTION (this);
   return m_forwarding;
 }
 
-void Ipv6Interface::SetForwarding (bool forwarding)
+void
+Ipv6Interface::SetForwarding (bool forwarding)
 {
   NS_LOG_FUNCTION (this << forwarding);
   m_forwarding = forwarding;
 }
 
-bool Ipv6Interface::AddAddress (Ipv6InterfaceAddress iface)
+bool
+Ipv6Interface::AddAddress (Ipv6InterfaceAddress iface)
 {
   NS_LOG_FUNCTION (this << iface);
   Ipv6Address addr = iface.GetAddress ();
@@ -214,18 +232,28 @@ bool Ipv6Interface::AddAddress (Ipv6InterfaceAddress iface)
           /* DAD handling */
 
           int32_t interfaceId = m_node->GetObject<Ipv6> ()->GetInterfaceForDevice (m_device);
-          Ptr<Icmpv6L4Protocol> icmpv6 = DynamicCast<Icmpv6L4Protocol> (m_node->GetObject<Ipv6> ()->GetProtocol (Icmpv6L4Protocol::GetStaticProtocolNumber (), interfaceId));
+          Ptr<Icmpv6L4Protocol> icmpv6 = DynamicCast<Icmpv6L4Protocol> (
+              m_node->GetObject<Ipv6> ()->GetProtocol (Icmpv6L4Protocol::GetStaticProtocolNumber (),
+                                                       interfaceId));
 
           if (icmpv6)
             {
               if (icmpv6->IsAlwaysDad ())
                 {
                   Simulator::Schedule (Seconds (0.), &Icmpv6L4Protocol::DoDAD, icmpv6, addr, this);
-                  Simulator::Schedule (icmpv6->GetDadTimeout (), &Icmpv6L4Protocol::FunctionDadTimeout, icmpv6, this, addr);
+                  Simulator::Schedule (icmpv6->GetDadTimeout (),
+                                       &Icmpv6L4Protocol::FunctionDadTimeout,
+                                       icmpv6,
+                                       this,
+                                       addr);
                 }
               else
                 {
-                  Simulator::Schedule (Seconds (0.), &Icmpv6L4Protocol::FunctionDadTimeout, icmpv6, this, addr);
+                  Simulator::Schedule (Seconds (0.),
+                                       &Icmpv6L4Protocol::FunctionDadTimeout,
+                                       icmpv6,
+                                       this,
+                                       addr);
                 }
             }
         }
@@ -236,7 +264,8 @@ bool Ipv6Interface::AddAddress (Ipv6InterfaceAddress iface)
   return false;
 }
 
-Ipv6InterfaceAddress Ipv6Interface::GetLinkLocalAddress () const
+Ipv6InterfaceAddress
+Ipv6Interface::GetLinkLocalAddress () const
 {
   /* IPv6 interface has always at least one IPv6 link-local address */
   NS_LOG_FUNCTION (this);
@@ -244,7 +273,8 @@ Ipv6InterfaceAddress Ipv6Interface::GetLinkLocalAddress () const
   return m_linkLocalAddress;
 }
 
-bool Ipv6Interface::IsSolicitedMulticastAddress (Ipv6Address address) const
+bool
+Ipv6Interface::IsSolicitedMulticastAddress (Ipv6Address address) const
 {
   /* IPv6 interface has always at least one IPv6 Solicited Multicast address */
   NS_LOG_FUNCTION (this << address);
@@ -260,7 +290,8 @@ bool Ipv6Interface::IsSolicitedMulticastAddress (Ipv6Address address) const
   return false;
 }
 
-Ipv6InterfaceAddress Ipv6Interface::GetAddress (uint32_t index) const
+Ipv6InterfaceAddress
+Ipv6Interface::GetAddress (uint32_t index) const
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t i = 0;
@@ -281,16 +312,18 @@ Ipv6InterfaceAddress Ipv6Interface::GetAddress (uint32_t index) const
       NS_FATAL_ERROR ("index " << index << " out of bounds");
     }
   Ipv6InterfaceAddress addr;
-  return addr;  /* quiet compiler */
+  return addr; /* quiet compiler */
 }
 
-uint32_t Ipv6Interface::GetNAddresses () const
+uint32_t
+Ipv6Interface::GetNAddresses () const
 {
   NS_LOG_FUNCTION (this);
   return m_addresses.size ();
 }
 
-Ipv6InterfaceAddress Ipv6Interface::RemoveAddress (uint32_t index)
+Ipv6InterfaceAddress
+Ipv6Interface::RemoveAddress (uint32_t index)
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t i = 0;
@@ -313,7 +346,7 @@ Ipv6InterfaceAddress Ipv6Interface::RemoveAddress (uint32_t index)
     }
   NS_FATAL_ERROR ("Address " << index << " not found");
   Ipv6InterfaceAddress addr;
-  return addr;  /* quiet compiler */
+  return addr; /* quiet compiler */
 }
 
 Ipv6InterfaceAddress
@@ -339,11 +372,13 @@ Ipv6Interface::RemoveAddress (Ipv6Address address)
   return Ipv6InterfaceAddress ();
 }
 
-Ipv6InterfaceAddress Ipv6Interface::GetAddressMatchingDestination (Ipv6Address dst)
+Ipv6InterfaceAddress
+Ipv6Interface::GetAddressMatchingDestination (Ipv6Address dst)
 {
   NS_LOG_FUNCTION (this << dst);
 
-  for (Ipv6InterfaceAddressList::const_iterator it = m_addresses.begin (); it != m_addresses.end (); ++it)
+  for (Ipv6InterfaceAddressList::const_iterator it = m_addresses.begin (); it != m_addresses.end ();
+       ++it)
     {
       Ipv6InterfaceAddress ifaddr = it->first;
 
@@ -358,7 +393,8 @@ Ipv6InterfaceAddress Ipv6Interface::GetAddressMatchingDestination (Ipv6Address d
   return ret; /* quiet compiler */
 }
 
-void Ipv6Interface::Send (Ptr<Packet> p, const Ipv6Header & hdr, Ipv6Address dest)
+void
+Ipv6Interface::Send (Ptr<Packet> p, const Ipv6Header& hdr, Ipv6Address dest)
 {
   NS_LOG_FUNCTION (this << p << dest);
 
@@ -389,7 +425,9 @@ void Ipv6Interface::Send (Ptr<Packet> p, const Ipv6Header & hdr, Ipv6Address des
       if (dest == it->first.GetAddress ())
         {
           p->AddHeader (hdr);
-          m_tc->Receive (m_device, p, Ipv6L3Protocol::PROT_NUMBER,
+          m_tc->Receive (m_device,
+                         p,
+                         Ipv6L3Protocol::PROT_NUMBER,
                          m_device->GetBroadcast (),
                          m_device->GetBroadcast (),
                          NetDevice::PACKET_HOST);
@@ -403,7 +441,9 @@ void Ipv6Interface::Send (Ptr<Packet> p, const Ipv6Header & hdr, Ipv6Address des
       NS_LOG_LOGIC ("Needs NDISC " << dest);
 
       int32_t interfaceId = m_node->GetObject<Ipv6> ()->GetInterfaceForDevice (m_device);
-      Ptr<Icmpv6L4Protocol> icmpv6 = DynamicCast<Icmpv6L4Protocol> (m_node->GetObject<Ipv6> ()->GetProtocol (Icmpv6L4Protocol::GetStaticProtocolNumber (), interfaceId));
+      Ptr<Icmpv6L4Protocol> icmpv6 = DynamicCast<Icmpv6L4Protocol> (
+          m_node->GetObject<Ipv6> ()->GetProtocol (Icmpv6L4Protocol::GetStaticProtocolNumber (),
+                                                   interfaceId));
 
       Address hardwareDestination;
       bool found = false;
@@ -413,7 +453,9 @@ void Ipv6Interface::Send (Ptr<Packet> p, const Ipv6Header & hdr, Ipv6Address des
       if (dest.IsMulticast ())
         {
           NS_LOG_LOGIC ("IsMulticast");
-          NS_ASSERT_MSG (m_device->IsMulticast (), "Ipv6Interface::SendTo (): Sending multicast packet over non-multicast device");
+          NS_ASSERT_MSG (
+              m_device->IsMulticast (),
+              "Ipv6Interface::SendTo (): Sending multicast packet over non-multicast device");
 
           hardwareDestination = m_device->GetMulticast (dest);
           found = true;
@@ -427,65 +469,80 @@ void Ipv6Interface::Send (Ptr<Packet> p, const Ipv6Header & hdr, Ipv6Address des
       if (found)
         {
           NS_LOG_LOGIC ("Address Resolved.  Send.");
-          m_tc->Send (m_device, Create<Ipv6QueueDiscItem> (p, hardwareDestination, Ipv6L3Protocol::PROT_NUMBER, hdr));
+          m_tc->Send (
+              m_device,
+              Create<Ipv6QueueDiscItem> (p, hardwareDestination, Ipv6L3Protocol::PROT_NUMBER, hdr));
         }
     }
   else
     {
       NS_LOG_LOGIC ("Doesn't need NDISC");
-      m_tc->Send (m_device, Create<Ipv6QueueDiscItem> (p, m_device->GetBroadcast (), Ipv6L3Protocol::PROT_NUMBER, hdr));
+      m_tc->Send (m_device,
+                  Create<Ipv6QueueDiscItem> (p,
+                                             m_device->GetBroadcast (),
+                                             Ipv6L3Protocol::PROT_NUMBER,
+                                             hdr));
     }
 }
 
-void Ipv6Interface::SetCurHopLimit (uint8_t curHopLimit)
+void
+Ipv6Interface::SetCurHopLimit (uint8_t curHopLimit)
 {
   NS_LOG_FUNCTION (this << curHopLimit);
   m_curHopLimit = curHopLimit;
 }
 
-uint8_t Ipv6Interface::GetCurHopLimit () const
+uint8_t
+Ipv6Interface::GetCurHopLimit () const
 {
   NS_LOG_FUNCTION (this);
   return m_curHopLimit;
 }
 
-void Ipv6Interface::SetBaseReachableTime (uint16_t baseReachableTime)
+void
+Ipv6Interface::SetBaseReachableTime (uint16_t baseReachableTime)
 {
   NS_LOG_FUNCTION (this << baseReachableTime);
   m_baseReachableTime = baseReachableTime;
 }
 
-uint16_t Ipv6Interface::GetBaseReachableTime () const
+uint16_t
+Ipv6Interface::GetBaseReachableTime () const
 {
   NS_LOG_FUNCTION (this);
   return m_baseReachableTime;
 }
 
-void Ipv6Interface::SetReachableTime (uint16_t reachableTime)
+void
+Ipv6Interface::SetReachableTime (uint16_t reachableTime)
 {
   NS_LOG_FUNCTION (this << reachableTime);
   m_reachableTime = reachableTime;
 }
 
-uint16_t Ipv6Interface::GetReachableTime () const
+uint16_t
+Ipv6Interface::GetReachableTime () const
 {
   NS_LOG_FUNCTION (this);
   return m_reachableTime;
 }
 
-void Ipv6Interface::SetRetransTimer (uint16_t retransTimer)
+void
+Ipv6Interface::SetRetransTimer (uint16_t retransTimer)
 {
   NS_LOG_FUNCTION (this << retransTimer);
   m_retransTimer = retransTimer;
 }
 
-uint16_t Ipv6Interface::GetRetransTimer () const
+uint16_t
+Ipv6Interface::GetRetransTimer () const
 {
   NS_LOG_FUNCTION (this);
   return m_retransTimer;
 }
 
-void Ipv6Interface::SetState (Ipv6Address address, Ipv6InterfaceAddress::State_e state)
+void
+Ipv6Interface::SetState (Ipv6Address address, Ipv6InterfaceAddress::State_e state)
 {
   NS_LOG_FUNCTION (this << address << state);
 
@@ -500,7 +557,8 @@ void Ipv6Interface::SetState (Ipv6Address address, Ipv6InterfaceAddress::State_e
   /* not found, maybe address has expired */
 }
 
-void Ipv6Interface::SetNsDadUid (Ipv6Address address, uint32_t uid)
+void
+Ipv6Interface::SetNsDadUid (Ipv6Address address, uint32_t uid)
 {
   NS_LOG_FUNCTION (this << address << uid);
 
@@ -515,11 +573,11 @@ void Ipv6Interface::SetNsDadUid (Ipv6Address address, uint32_t uid)
   /* not found, maybe address has expired */
 }
 
-Ptr<NdiscCache> Ipv6Interface::GetNdiscCache () const
+Ptr<NdiscCache>
+Ipv6Interface::GetNdiscCache () const
 {
   NS_LOG_FUNCTION (this);
   return m_ndCache;
 }
 
 } /* namespace ns3 */
-

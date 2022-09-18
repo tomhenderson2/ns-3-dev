@@ -6,8 +6,8 @@
 #include "ns3/simulator.h"
 #include "ns3/test.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup lte-test
@@ -35,7 +35,12 @@ public:
    * \param errorModelEnabled whether the error model is enabled
    * \param useIdealRrc whether to use ideal RRC
    */
-  LenaDeactivateBearerTestCase (std::vector<uint16_t> dist, std::vector<uint32_t> estThrPssDl, std::vector<uint16_t> packetSize, uint16_t interval, bool  errorModelEnabled, bool useIdealRrc);
+  LenaDeactivateBearerTestCase (std::vector<uint16_t> dist,
+                                std::vector<uint32_t> estThrPssDl,
+                                std::vector<uint16_t> packetSize,
+                                uint16_t interval,
+                                bool errorModelEnabled,
+                                bool useIdealRrc);
   virtual ~LenaDeactivateBearerTestCase ();
 
 private:
@@ -48,14 +53,13 @@ private:
    */
   static std::string BuildNameString (uint16_t nUser, std::vector<uint16_t> dist);
   virtual void DoRun (void);
-  uint16_t m_nUser; ///< number of UE nodes
-  std::vector<uint16_t> m_dist; ///< distance between the nodes
+  uint16_t m_nUser;                    ///< number of UE nodes
+  std::vector<uint16_t> m_dist;        ///< distance between the nodes
   std::vector<uint16_t> m_packetSize;  ///< packet size in bytes
-  uint16_t m_interval;    ///< interval time in ms
+  uint16_t m_interval;                 ///< interval time in ms
   std::vector<uint32_t> m_estThrPssDl; ///< estimated threshold PSS DL
-  bool m_errorModelEnabled; ///< error mode enabled?
+  bool m_errorModelEnabled;            ///< error mode enabled?
 };
-
 
 /**
  * \ingroup lte-test

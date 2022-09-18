@@ -22,11 +22,13 @@
 #define WIFI_PROTECTION_MANAGER_H
 
 #include "wifi-protection.h"
-#include <memory>
+
 #include "ns3/object.h"
 
+#include <memory>
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiTxParameters;
 class WifiMacQueueItem;
@@ -73,7 +75,8 @@ public:
    *         protection method otherwise
    */
   virtual std::unique_ptr<WifiProtection> TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
-                                                      const WifiTxParameters& txParams) = 0;
+                                                      const WifiTxParameters& txParams)
+      = 0;
 
   /**
    * Determine the protection method to use if the given MSDU is aggregated to the
@@ -86,7 +89,8 @@ public:
    *         protection method otherwise
    */
   virtual std::unique_ptr<WifiProtection> TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu,
-                                                            const WifiTxParameters& txParams) = 0;
+                                                            const WifiTxParameters& txParams)
+      = 0;
 
 protected:
   virtual void DoDispose (void);
@@ -95,8 +99,6 @@ protected:
   uint8_t m_linkId;   //!< ID of the link this Protection Manager is operating on
 };
 
-
-
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_PROTECTION_MANAGER_H */

@@ -23,12 +23,13 @@
 #ifndef PACKET_LOSS_COUNTER_H
 #define PACKET_LOSS_COUNTER_H
 
+#include "ns3/address.h"
 #include "ns3/application.h"
 #include "ns3/event-id.h"
 #include "ns3/ptr.h"
-#include "ns3/address.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Socket;
 class Packet;
@@ -87,11 +88,11 @@ private:
    */
   void SetBit (uint32_t seqNum, bool val);
 
-  uint32_t m_lost; //!< Lost packets counter.
-  uint16_t m_bitMapSize; //!< Window size.
+  uint32_t m_lost;          //!< Lost packets counter.
+  uint16_t m_bitMapSize;    //!< Window size.
   uint32_t m_lastMaxSeqNum; //!< Last sequence number seen.
-  uint8_t * m_receiveBitMap; //!< Received packets in the window size.
+  uint8_t* m_receiveBitMap; //!< Received packets in the window size.
 };
-}
+} // namespace ns3
 
 #endif /* PACKET_LOSS_COUNTER_H */

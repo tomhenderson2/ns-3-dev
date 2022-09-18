@@ -24,8 +24,8 @@
 
 #include <ns3/lte-rrc-sap.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \brief Service Access Point (SAP) offered by the ANR instance to the eNodeB
@@ -85,8 +85,6 @@ public:
 
 }; // end of class LteAnrSapProvider
 
-
-
 /**
  * \brief Service Access Point (SAP) offered by the eNodeB RRC instance to the
  *        ANR instance.
@@ -118,8 +116,6 @@ public:
 
 }; // end of class LteAnrSapUser
 
-
-
 /**
  * \brief Template for the implementation of the LteAnrSapProvider as a member
  *        of an owner class of type C to which all methods are forwarded.
@@ -150,12 +146,11 @@ private:
 
 }; // end of class MemberLteAnrSapProvider
 
-
 template <class C>
 MemberLteAnrSapProvider<C>::MemberLteAnrSapProvider (C* owner)
-  : m_owner (owner)
-{}
-
+    : m_owner (owner)
+{
+}
 
 template <class C>
 void
@@ -164,14 +159,12 @@ MemberLteAnrSapProvider<C>::ReportUeMeas (LteRrcSap::MeasResults measResults)
   m_owner->DoReportUeMeas (measResults);
 }
 
-
 template <class C>
 void
 MemberLteAnrSapProvider<C>::AddNeighbourRelation (uint16_t cellId)
 {
   m_owner->DoAddNeighbourRelation (cellId);
 }
-
 
 template <class C>
 bool
@@ -180,7 +173,6 @@ MemberLteAnrSapProvider<C>::GetNoRemove (uint16_t cellId) const
   return m_owner->DoGetNoRemove (cellId);
 }
 
-
 template <class C>
 bool
 MemberLteAnrSapProvider<C>::GetNoHo (uint16_t cellId) const
@@ -188,15 +180,12 @@ MemberLteAnrSapProvider<C>::GetNoHo (uint16_t cellId) const
   return m_owner->DoGetNoHo (cellId);
 }
 
-
 template <class C>
 bool
 MemberLteAnrSapProvider<C>::GetNoX2 (uint16_t cellId) const
 {
   return m_owner->DoGetNoX2 (cellId);
 }
-
-
 
 /**
  * \brief Template for the implementation of the LteAnrSapUser as a member of an
@@ -224,12 +213,11 @@ private:
 
 }; // end of class MemberLteAnrSapUser
 
-
 template <class C>
 MemberLteAnrSapUser<C>::MemberLteAnrSapUser (C* owner)
-  : m_owner (owner)
-{}
-
+    : m_owner (owner)
+{
+}
 
 template <class C>
 uint8_t
@@ -238,8 +226,6 @@ MemberLteAnrSapUser<C>::AddUeMeasReportConfigForAnr (LteRrcSap::ReportConfigEutr
   return m_owner->DoAddUeMeasReportConfigForAnr (reportConfig);
 }
 
-
 } // end of namespace ns3
-
 
 #endif /* LTE_ANR_SAP_H */

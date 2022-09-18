@@ -18,20 +18,20 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/gnuplot.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/mobility-helper.h"
+#include "ns3/gnuplot.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/on-off-helper.h"
-#include "ns3/yans-wifi-channel.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
-#include "ns3/packet-socket-helper.h"
+#include "ns3/on-off-helper.h"
 #include "ns3/packet-socket-address.h"
+#include "ns3/packet-socket-helper.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
@@ -60,8 +60,10 @@ public:
    * \param wifiChannel //!< The YansWifiChannelHelper class.
    * \return a 2D dataset of the experiment data.
    */
-  Gnuplot2dDataset Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
-                        const WifiMacHelper &wifiMac, const YansWifiChannelHelper &wifiChannel);
+  Gnuplot2dDataset Run (const WifiHelper& wifi,
+                        const YansWifiPhyHelper& wifiPhy,
+                        const WifiMacHelper& wifiMac,
+                        const YansWifiChannelHelper& wifiChannel);
 
 private:
   /**
@@ -93,15 +95,16 @@ private:
    */
   Ptr<Socket> SetupPacketReceive (Ptr<Node> node);
 
-  uint32_t m_bytesTotal;      //!< The number of received bytes.
-  Gnuplot2dDataset m_output;  //!< The output dataset.
+  uint32_t m_bytesTotal;     //!< The number of received bytes.
+  Gnuplot2dDataset m_output; //!< The output dataset.
 };
 
 Experiment::Experiment ()
-{}
+{
+}
 
 Experiment::Experiment (std::string name)
-  : m_output (name)
+    : m_output (name)
 {
   m_output.SetStyle (Gnuplot2dDataset::LINES);
 }
@@ -157,8 +160,10 @@ Experiment::SetupPacketReceive (Ptr<Node> node)
 }
 
 Gnuplot2dDataset
-Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
-                 const WifiMacHelper &wifiMac, const YansWifiChannelHelper &wifiChannel)
+Experiment::Run (const WifiHelper& wifi,
+                 const YansWifiPhyHelper& wifiPhy,
+                 const WifiMacHelper& wifiMac,
+                 const YansWifiChannelHelper& wifiChannel)
 {
   m_bytesTotal = 0;
 
@@ -206,7 +211,8 @@ Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
   return m_output;
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -226,56 +232,64 @@ int main (int argc, char *argv[])
   NS_LOG_DEBUG ("54");
   experiment = Experiment ("54mb");
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate54Mbps"));
+                                "DataMode",
+                                StringValue ("OfdmRate54Mbps"));
   dataset = experiment.Run (wifi, wifiPhy, wifiMac, wifiChannel);
   gnuplot.AddDataset (dataset);
 
   NS_LOG_DEBUG ("48");
   experiment = Experiment ("48mb");
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate48Mbps"));
+                                "DataMode",
+                                StringValue ("OfdmRate48Mbps"));
   dataset = experiment.Run (wifi, wifiPhy, wifiMac, wifiChannel);
   gnuplot.AddDataset (dataset);
 
   NS_LOG_DEBUG ("36");
   experiment = Experiment ("36mb");
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate36Mbps"));
+                                "DataMode",
+                                StringValue ("OfdmRate36Mbps"));
   dataset = experiment.Run (wifi, wifiPhy, wifiMac, wifiChannel);
   gnuplot.AddDataset (dataset);
 
   NS_LOG_DEBUG ("24");
   experiment = Experiment ("24mb");
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate24Mbps"));
+                                "DataMode",
+                                StringValue ("OfdmRate24Mbps"));
   dataset = experiment.Run (wifi, wifiPhy, wifiMac, wifiChannel);
   gnuplot.AddDataset (dataset);
 
   NS_LOG_DEBUG ("18");
   experiment = Experiment ("18mb");
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate18Mbps"));
+                                "DataMode",
+                                StringValue ("OfdmRate18Mbps"));
   dataset = experiment.Run (wifi, wifiPhy, wifiMac, wifiChannel);
   gnuplot.AddDataset (dataset);
 
   NS_LOG_DEBUG ("12");
   experiment = Experiment ("12mb");
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate12Mbps"));
+                                "DataMode",
+                                StringValue ("OfdmRate12Mbps"));
   dataset = experiment.Run (wifi, wifiPhy, wifiMac, wifiChannel);
   gnuplot.AddDataset (dataset);
 
   NS_LOG_DEBUG ("9");
   experiment = Experiment ("9mb");
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate9Mbps"));
+                                "DataMode",
+                                StringValue ("OfdmRate9Mbps"));
   dataset = experiment.Run (wifi, wifiPhy, wifiMac, wifiChannel);
   gnuplot.AddDataset (dataset);
 
   NS_LOG_DEBUG ("6");
   experiment = Experiment ("6mb");
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate6Mbps"));
+                                "DataMode",
+                                StringValue ("OfdmRate6Mbps"));
   dataset = experiment.Run (wifi, wifiPhy, wifiMac, wifiChannel);
   gnuplot.AddDataset (dataset);
 

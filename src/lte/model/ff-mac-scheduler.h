@@ -24,10 +24,8 @@
 
 #include <ns3/object.h>
 
-
-namespace ns3 {
-
-
+namespace ns3
+{
 
 class FfMacCschedSapUser;
 class FfMacSchedSapUser;
@@ -54,19 +52,20 @@ class FfMacScheduler : public Object
 {
 public:
   /**
-  * The type of UL CQI to be filtered (ALL means accept all the CQI,
-  * where a new CQI of any type overwrite the old one, even of another type)
-  *
-  */
+   * The type of UL CQI to be filtered (ALL means accept all the CQI,
+   * where a new CQI of any type overwrite the old one, even of another type)
+   *
+   */
   enum UlCqiFilter_t
   {
     SRS_UL_CQI,
     PUSCH_UL_CQI
   };
+
   /**
-  * constructor
-  *
-  */
+   * constructor
+   *
+   */
   FfMacScheduler ();
   /**
    * destructor
@@ -111,7 +110,7 @@ public:
    */
   virtual FfMacSchedSapProvider* GetFfMacSchedSapProvider () = 0;
 
-  //FFR SAPs
+  // FFR SAPs
   /**
    *
    * Set the Provider part of the LteFfrSap that this Scheduler will
@@ -128,11 +127,9 @@ public:
   virtual LteFfrSapUser* GetLteFfrSapUser () = 0;
 
 protected:
-
   UlCqiFilter_t m_ulCqiFilter; ///< UL CQI filter
-
 };
 
-}  // namespace ns3
+} // namespace ns3
 
 #endif /* FF_MAC_SCHEDULER_H */

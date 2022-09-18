@@ -21,27 +21,24 @@
 
 #include "lte-test-cell-selection.h"
 
-#include <ns3/simulator.h>
-#include <ns3/log.h>
 #include <ns3/boolean.h>
 #include <ns3/double.h>
 #include <ns3/integer.h>
-
-#include <ns3/mobility-helper.h>
-#include <ns3/lte-helper.h>
-#include <ns3/point-to-point-epc-helper.h>
 #include <ns3/internet-stack-helper.h>
-#include <ns3/point-to-point-helper.h>
 #include <ns3/ipv4-address-helper.h>
-#include <ns3/ipv4-static-routing-helper.h>
-
-#include <ns3/node-container.h>
-#include <ns3/net-device-container.h>
 #include <ns3/ipv4-interface-container.h>
-
+#include <ns3/ipv4-static-routing-helper.h>
+#include <ns3/log.h>
+#include <ns3/lte-enb-net-device.h>
+#include <ns3/lte-helper.h>
 #include <ns3/lte-ue-net-device.h>
 #include <ns3/lte-ue-rrc.h>
-#include <ns3/lte-enb-net-device.h>
+#include <ns3/mobility-helper.h>
+#include <ns3/net-device-container.h>
+#include <ns3/node-container.h>
+#include <ns3/point-to-point-epc-helper.h>
+#include <ns3/point-to-point-helper.h>
+#include <ns3/simulator.h>
 
 using namespace ns3;
 
@@ -51,9 +48,8 @@ NS_LOG_COMPONENT_DEFINE ("LteCellSelectionTest");
  * Test Suite
  */
 
-
 LteCellSelectionTestSuite::LteCellSelectionTestSuite ()
-  : TestSuite ("lte-cell-selection", SYSTEM)
+    : TestSuite ("lte-cell-selection", SYSTEM)
 {
   std::vector<LteCellSelectionTestCase::UeSetup_t> w;
 
@@ -62,21 +58,14 @@ LteCellSelectionTestSuite::LteCellSelectionTestSuite ()
   w.clear ();
   //                                                x     y    csgMember
   //                                                checkPoint     cell1, cell2
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.0, 0.55, false,
-                                                    MilliSeconds (283), 1, 0));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.0, 0.45, false,
-                                                    MilliSeconds (283), 1, 0));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.5, 0.45, false,
-                                                    MilliSeconds (363), 1, 3));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.5, 0.0,  true,
-                                                    MilliSeconds (283), 2, 4));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (1.0, 0.55, true,
-                                                    MilliSeconds (283), 3, 0));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (1.0, 0.45, true,
-                                                    MilliSeconds (283), 4, 0));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.0, 0.55, false, MilliSeconds (283), 1, 0));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.0, 0.45, false, MilliSeconds (283), 1, 0));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.5, 0.45, false, MilliSeconds (363), 1, 3));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.5, 0.0, true, MilliSeconds (283), 2, 4));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (1.0, 0.55, true, MilliSeconds (283), 3, 0));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (1.0, 0.45, true, MilliSeconds (283), 4, 0));
 
-  AddTestCase (new LteCellSelectionTestCase ("EPC, real RRC, RngNum=1",
-                                             true, false, 60.0, w, 1),
+  AddTestCase (new LteCellSelectionTestCase ("EPC, real RRC, RngNum=1", true, false, 60.0, w, 1),
                //                                        isd       rngrun
                TestCase::QUICK);
 
@@ -85,68 +74,60 @@ LteCellSelectionTestSuite::LteCellSelectionTestSuite ()
   w.clear ();
   //                                                x     y    csgMember
   //                                                checkPoint     cell1, cell2
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.0, 0.55, false,
-                                                    MilliSeconds (266), 1, 0));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.0, 0.45, false,
-                                                    MilliSeconds (266), 1, 0));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.5, 0.45, false,
-                                                    MilliSeconds (346), 1, 3));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.5, 0.0,  true,
-                                                    MilliSeconds (266), 2, 4));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (1.0, 0.55, true,
-                                                    MilliSeconds (266), 3, 0));
-  w.push_back (LteCellSelectionTestCase::UeSetup_t (1.0, 0.45, true,
-                                                    MilliSeconds (266), 4, 0));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.0, 0.55, false, MilliSeconds (266), 1, 0));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.0, 0.45, false, MilliSeconds (266), 1, 0));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.5, 0.45, false, MilliSeconds (346), 1, 3));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (0.5, 0.0, true, MilliSeconds (266), 2, 4));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (1.0, 0.55, true, MilliSeconds (266), 3, 0));
+  w.push_back (LteCellSelectionTestCase::UeSetup_t (1.0, 0.45, true, MilliSeconds (266), 4, 0));
 
-  AddTestCase (new LteCellSelectionTestCase ("EPC, ideal RRC, RngNum=1",
-                                             true, true, 60.0, w, 1),
+  AddTestCase (new LteCellSelectionTestCase ("EPC, ideal RRC, RngNum=1", true, true, 60.0, w, 1),
                //                                        isd      rngrun
                TestCase::QUICK);
 
 } // end of LteCellSelectionTestSuite::LteCellSelectionTestSuite ()
 
-
 static LteCellSelectionTestSuite g_lteCellSelectionTestSuite;
-
-
 
 /*
  * Test Case
  */
 
+LteCellSelectionTestCase::UeSetup_t::UeSetup_t (double relPosX,
+                                                double relPosY,
+                                                bool isCsgMember,
+                                                Time checkPoint,
+                                                uint16_t expectedCellId1,
+                                                uint16_t expectedCellId2)
+    : position (Vector (relPosX, relPosY, 0.0)),
+      isCsgMember (isCsgMember),
+      checkPoint (checkPoint),
+      expectedCellId1 (expectedCellId1),
+      expectedCellId2 (expectedCellId2)
+{
+}
 
-LteCellSelectionTestCase::UeSetup_t::UeSetup_t (
-  double relPosX, double relPosY, bool isCsgMember, Time checkPoint,
-  uint16_t expectedCellId1, uint16_t expectedCellId2)
-  : position (Vector (relPosX, relPosY, 0.0)),
-    isCsgMember (isCsgMember),
-    checkPoint (checkPoint),
-    expectedCellId1 (expectedCellId1),
-    expectedCellId2 (expectedCellId2)
-{}
-
-
-LteCellSelectionTestCase::LteCellSelectionTestCase (
-  std::string name, bool isEpcMode, bool isIdealRrc,
-  double interSiteDistance,
-  std::vector<UeSetup_t> ueSetupList, uint64_t rngRun)
-  : TestCase (name),
-    m_isEpcMode (isEpcMode),
-    m_isIdealRrc (isIdealRrc),
-    m_interSiteDistance (interSiteDistance),
-    m_ueSetupList (ueSetupList),
-    m_rngRun (rngRun)
+LteCellSelectionTestCase::LteCellSelectionTestCase (std::string name,
+                                                    bool isEpcMode,
+                                                    bool isIdealRrc,
+                                                    double interSiteDistance,
+                                                    std::vector<UeSetup_t> ueSetupList,
+                                                    uint64_t rngRun)
+    : TestCase (name),
+      m_isEpcMode (isEpcMode),
+      m_isIdealRrc (isIdealRrc),
+      m_interSiteDistance (interSiteDistance),
+      m_ueSetupList (ueSetupList),
+      m_rngRun (rngRun)
 {
   NS_LOG_FUNCTION (this << GetName ());
   m_lastState.resize (m_ueSetupList.size (), LteUeRrc::NUM_STATES);
 }
 
-
 LteCellSelectionTestCase::~LteCellSelectionTestCase ()
 {
   NS_LOG_FUNCTION (this << GetName ());
 }
-
 
 void
 LteCellSelectionTestCase::DoRun ()
@@ -156,8 +137,7 @@ LteCellSelectionTestCase::DoRun ()
   Config::SetGlobal ("RngRun", UintegerValue (m_rngRun));
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  lteHelper->SetAttribute ("PathlossModel",
-                           StringValue ("ns3::FriisSpectrumPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (m_isIdealRrc));
 
   Ptr<PointToPointEpcHelper> epcHelper;
@@ -191,14 +171,13 @@ LteCellSelectionTestCase::DoRun ()
   // Assign nodes to position
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
   // eNodeB
-  positionAlloc->Add (Vector (                0.0, m_interSiteDistance, 0.0));
-  positionAlloc->Add (Vector (                0.0,                 0.0, 0.0));
+  positionAlloc->Add (Vector (0.0, m_interSiteDistance, 0.0));
+  positionAlloc->Add (Vector (0.0, 0.0, 0.0));
   positionAlloc->Add (Vector (m_interSiteDistance, m_interSiteDistance, 0.0));
-  positionAlloc->Add (Vector (m_interSiteDistance,                 0.0, 0.0));
+  positionAlloc->Add (Vector (m_interSiteDistance, 0.0, 0.0));
   // UE
   std::vector<UeSetup_t>::const_iterator itSetup;
-  for (itSetup = m_ueSetupList.begin ();
-       itSetup != m_ueSetupList.end (); itSetup++)
+  for (itSetup = m_ueSetupList.begin (); itSetup != m_ueSetupList.end (); itSetup++)
     {
       Vector uePos (m_interSiteDistance * itSetup->position.x,
                     m_interSiteDistance * itSetup->position.y,
@@ -260,8 +239,10 @@ LteCellSelectionTestCase::DoRun ()
       ueDevs.Add (devs);
       Simulator::Schedule (itSetup->checkPoint,
                            &LteCellSelectionTestCase::CheckPoint,
-                           this, ueDev,
-                           itSetup->expectedCellId1, itSetup->expectedCellId2);
+                           this,
+                           ueDev,
+                           itSetup->expectedCellId1,
+                           itSetup->expectedCellId2);
 
       if (lastCheckPoint < itSetup->checkPoint)
         {
@@ -306,8 +287,11 @@ LteCellSelectionTestCase::DoRun ()
 
       // Routing of the Internet Host (towards the LTE network)
       Ipv4StaticRoutingHelper ipv4RoutingHelper;
-      Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
-      remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
+      Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+      remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"),
+                                                  Ipv4Mask ("255.0.0.0"),
+                                                  1);
 
       // Install the IP stack on the UEs
       internet.Install (ueNodes);
@@ -319,7 +303,8 @@ LteCellSelectionTestCase::DoRun ()
         {
           Ptr<Node> ueNode = ueNodes.Get (u);
           // Set the default gateway for the UE
-          Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+          Ptr<Ipv4StaticRouting> ueStaticRouting
+              = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
           ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
         }
 
@@ -331,17 +316,15 @@ LteCellSelectionTestCase::DoRun ()
 
   // Connect to trace sources in UEs
   Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/StateTransition",
-                   MakeCallback (&LteCellSelectionTestCase::StateTransitionCallback,
-                                 this));
-  Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/InitialCellSelectionEndOk",
-                   MakeCallback (&LteCellSelectionTestCase::InitialCellSelectionEndOkCallback,
-                                 this));
-  Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/InitialCellSelectionEndError",
-                   MakeCallback (&LteCellSelectionTestCase::InitialCellSelectionEndErrorCallback,
-                                 this));
+                   MakeCallback (&LteCellSelectionTestCase::StateTransitionCallback, this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteUeRrc/InitialCellSelectionEndOk",
+      MakeCallback (&LteCellSelectionTestCase::InitialCellSelectionEndOkCallback, this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteUeRrc/InitialCellSelectionEndError",
+      MakeCallback (&LteCellSelectionTestCase::InitialCellSelectionEndErrorCallback, this));
   Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
-                   MakeCallback (&LteCellSelectionTestCase::ConnectionEstablishedCallback,
-                                 this));
+                   MakeCallback (&LteCellSelectionTestCase::ConnectionEstablishedCallback, this));
 
   // Enable Idle mode cell selection
   lteHelper->Attach (ueDevs);
@@ -355,7 +338,6 @@ LteCellSelectionTestCase::DoRun ()
 
 } // end of void LteCellSelectionTestCase::DoRun ()
 
-
 void
 LteCellSelectionTestCase::CheckPoint (Ptr<LteUeNetDevice> ueDev,
                                       uint16_t expectedCellId1,
@@ -365,61 +347,62 @@ LteCellSelectionTestCase::CheckPoint (Ptr<LteUeNetDevice> ueDev,
 
   if (expectedCellId2 == 0)
     {
-      NS_TEST_ASSERT_MSG_EQ (actualCellId, expectedCellId1,
-                             "IMSI " << ueDev->GetImsi ()
-                                     << " has attached to an unexpected cell");
+      NS_TEST_ASSERT_MSG_EQ (actualCellId,
+                             expectedCellId1,
+                             "IMSI " << ueDev->GetImsi () << " has attached to an unexpected cell");
     }
   else
     {
-      bool pass = (actualCellId == expectedCellId1)
-        || (actualCellId == expectedCellId2);
-      NS_TEST_ASSERT_MSG_EQ (pass, true,
-                             "IMSI " << ueDev->GetImsi ()
-                                     << " has attached to an unexpected cell"
+      bool pass = (actualCellId == expectedCellId1) || (actualCellId == expectedCellId2);
+      NS_TEST_ASSERT_MSG_EQ (pass,
+                             true,
+                             "IMSI " << ueDev->GetImsi () << " has attached to an unexpected cell"
                                      << " (actual: " << actualCellId << ","
-                                     << " expected: " << expectedCellId1
-                                     << " or " << expectedCellId2 << ")");
+                                     << " expected: " << expectedCellId1 << " or "
+                                     << expectedCellId2 << ")");
     }
 
   if (expectedCellId1 > 0)
     {
       NS_TEST_ASSERT_MSG_EQ (m_lastState.at (static_cast<unsigned int> (ueDev->GetImsi () - 1)),
                              LteUeRrc::CONNECTED_NORMALLY,
-                             "UE " << ueDev->GetImsi ()
-                                   << " is not at CONNECTED_NORMALLY state");
+                             "UE " << ueDev->GetImsi () << " is not at CONNECTED_NORMALLY state");
     }
 }
 
-
 void
-LteCellSelectionTestCase::StateTransitionCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti,
-  LteUeRrc::State oldState, LteUeRrc::State newState)
+LteCellSelectionTestCase::StateTransitionCallback (std::string context,
+                                                   uint64_t imsi,
+                                                   uint16_t cellId,
+                                                   uint16_t rnti,
+                                                   LteUeRrc::State oldState,
+                                                   LteUeRrc::State newState)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti << oldState << newState);
   m_lastState.at (static_cast<unsigned int> (imsi - 1)) = newState;
 }
 
-
 void
-LteCellSelectionTestCase::InitialCellSelectionEndOkCallback (
-  std::string context, uint64_t imsi, uint16_t cellId)
+LteCellSelectionTestCase::InitialCellSelectionEndOkCallback (std::string context,
+                                                             uint64_t imsi,
+                                                             uint16_t cellId)
 {
   NS_LOG_FUNCTION (this << imsi << cellId);
 }
 
-
 void
-LteCellSelectionTestCase::InitialCellSelectionEndErrorCallback (
-  std::string context, uint64_t imsi, uint16_t cellId)
+LteCellSelectionTestCase::InitialCellSelectionEndErrorCallback (std::string context,
+                                                                uint64_t imsi,
+                                                                uint16_t cellId)
 {
   NS_LOG_FUNCTION (this << imsi << cellId);
 }
 
-
 void
-LteCellSelectionTestCase::ConnectionEstablishedCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+LteCellSelectionTestCase::ConnectionEstablishedCallback (std::string context,
+                                                         uint64_t imsi,
+                                                         uint16_t cellId,
+                                                         uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti);
 }

@@ -19,22 +19,24 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/header.h"
-#include "ns3/simulator.h"
 #include "seq-ts-echo-header.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/header.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SeqTsEchoHeader");
 
 NS_OBJECT_ENSURE_REGISTERED (SeqTsEchoHeader);
 
 SeqTsEchoHeader::SeqTsEchoHeader ()
-  : m_seq (0),
-    m_tsValue (Simulator::Now ()),
-    m_tsEchoReply (Seconds (0))
+    : m_seq (0),
+      m_tsValue (Simulator::Now ()),
+      m_tsEchoReply (Seconds (0))
 {
   NS_LOG_FUNCTION (this);
 }
@@ -85,10 +87,9 @@ TypeId
 SeqTsEchoHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SeqTsEchoHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Applications")
-    .AddConstructor<SeqTsEchoHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Applications")
+                          .AddConstructor<SeqTsEchoHeader> ();
   return tid;
 }
 
@@ -99,10 +100,11 @@ SeqTsEchoHeader::GetInstanceTypeId (void) const
 }
 
 void
-SeqTsEchoHeader::Print (std::ostream &os) const
+SeqTsEchoHeader::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "(seq=" << m_seq << " Tx time=" << m_tsValue.As (Time::S) << " Rx time=" << m_tsEchoReply.As (Time::S) << ")";
+  os << "(seq=" << m_seq << " Tx time=" << m_tsValue.As (Time::S)
+     << " Rx time=" << m_tsEchoReply.As (Time::S) << ")";
 }
 
 uint32_t

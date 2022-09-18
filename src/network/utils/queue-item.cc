@@ -19,10 +19,12 @@
  */
 
 #include "queue-item.h"
-#include "ns3/packet.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/packet.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("QueueItem");
 
@@ -66,18 +68,18 @@ QueueItem::Print (std::ostream& os) const
   os << GetPacket ();
 }
 
-std::ostream & operator << (std::ostream &os, const QueueItem &item)
+std::ostream&
+operator<< (std::ostream& os, const QueueItem& item)
 {
   item.Print (os);
   return os;
 }
 
-
 QueueDiscItem::QueueDiscItem (Ptr<Packet> p, const Address& addr, uint16_t protocol)
-  : QueueItem (p),
-    m_address (addr),
-    m_protocol (protocol),
-    m_txq (0)
+    : QueueItem (p),
+      m_address (addr),
+      m_protocol (protocol),
+      m_txq (0)
 {
   NS_LOG_FUNCTION (this << p << addr << protocol);
 }
@@ -111,7 +113,7 @@ QueueDiscItem::GetTxQueueIndex (void) const
 void
 QueueDiscItem::SetTxQueueIndex (uint8_t txq)
 {
-  NS_LOG_FUNCTION (this << (uint16_t) txq);
+  NS_LOG_FUNCTION (this << (uint16_t)txq);
   m_txq = txq;
 }
 
@@ -135,8 +137,7 @@ QueueDiscItem::Print (std::ostream& os) const
   os << GetPacket () << " "
      << "Dst addr " << m_address << " "
      << "proto " << m_protocol << " "
-     << "txq " << +m_txq
-  ;
+     << "txq " << +m_txq;
 }
 
 uint32_t

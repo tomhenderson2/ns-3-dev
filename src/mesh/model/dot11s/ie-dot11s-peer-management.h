@@ -24,8 +24,10 @@
 
 #include "ns3/mesh-information-element-vector.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 
 /**
  * \ingroup dot11s
@@ -45,12 +47,12 @@ enum PmpReasonCode
   REASON11S_RESERVED = 67,
 };
 
-
 /// according to IEEE 802.11 - 2012
 class IePeerManagement : public WifiInformationElement
 {
 public:
   IePeerManagement ();
+
   /// Subtype enumeration
   enum Subtype
   {
@@ -58,6 +60,7 @@ public:
     PEER_CONFIRM = 2,
     PEER_CLOSE = 3,
   };
+
   /**
    * Set peer open function
    * \param localLinkId
@@ -121,8 +124,8 @@ public:
   virtual void Print (std::ostream& os) const;
 
 private:
-  uint8_t m_length; ///< length
-  uint8_t m_subtype; ///< subtype
+  uint8_t m_length;       ///< length
+  uint8_t m_subtype;      ///< subtype
   uint16_t m_localLinkId; ///< local link ID
   /**
    * Present within confirm and may be present in close
@@ -139,10 +142,11 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IePeerManagement & a, const IePeerManagement & b);
+  friend bool operator== (const IePeerManagement& a, const IePeerManagement& b);
 };
-bool operator== (const IePeerManagement & a, const IePeerManagement & b);
-std::ostream &operator << (std::ostream &os, const IePeerManagement &peerMan);
+
+bool operator== (const IePeerManagement& a, const IePeerManagement& b);
+std::ostream& operator<< (std::ostream& os, const IePeerManagement& peerMan);
 } // namespace dot11s
 } // namespace ns3
 

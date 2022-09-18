@@ -19,13 +19,15 @@
  */
 
 #include "acoustic-modem-energy-model-helper.h"
+
 #include "ns3/basic-energy-source-helper.h"
-#include "ns3/uan-phy.h"
-#include "ns3/uan-net-device.h"
 #include "ns3/config.h"
 #include "ns3/names.h"
+#include "ns3/uan-net-device.h"
+#include "ns3/uan-phy.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 AcousticModemEnergyModelHelper::AcousticModemEnergyModelHelper ()
 {
@@ -34,17 +36,18 @@ AcousticModemEnergyModelHelper::AcousticModemEnergyModelHelper ()
 }
 
 AcousticModemEnergyModelHelper::~AcousticModemEnergyModelHelper ()
-{}
+{
+}
 
 void
-AcousticModemEnergyModelHelper::Set (std::string name, const AttributeValue &v)
+AcousticModemEnergyModelHelper::Set (std::string name, const AttributeValue& v)
 {
   m_modemEnergy.Set (name, v);
 }
 
 void
 AcousticModemEnergyModelHelper::SetDepletionCallback (
-  AcousticModemEnergyModel::AcousticModemEnergyDepletionCallback callback)
+    AcousticModemEnergyModel::AcousticModemEnergyDepletionCallback callback)
 {
   m_depletionCallback = callback;
 }
@@ -54,8 +57,7 @@ AcousticModemEnergyModelHelper::SetDepletionCallback (
  */
 
 Ptr<DeviceEnergyModel>
-AcousticModemEnergyModelHelper::DoInstall (Ptr<NetDevice> device,
-                                           Ptr<EnergySource> source) const
+AcousticModemEnergyModelHelper::DoInstall (Ptr<NetDevice> device, Ptr<EnergySource> source) const
 {
   NS_ASSERT (device);
   NS_ASSERT (source);

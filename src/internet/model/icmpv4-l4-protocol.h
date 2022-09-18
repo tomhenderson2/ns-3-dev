@@ -21,11 +21,13 @@
 #ifndef ICMPV4_L4_PROTOCOL_H
 #define ICMPV4_L4_PROTOCOL_H
 
-#include "ip-l4-protocol.h"
 #include "icmpv4.h"
+#include "ip-l4-protocol.h"
+
 #include "ns3/ipv4-address.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Node;
 class Ipv4Interface;
@@ -80,9 +82,8 @@ public:
    * \param incomingInterface the interface from which the packet is coming
    * \returns the receive status
    */
-  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p,
-                                               Ipv4Header const &header,
-                                               Ptr<Ipv4Interface> incomingInterface);
+  virtual enum IpL4Protocol::RxStatus
+  Receive (Ptr<Packet> p, const Ipv4Header& header, Ptr<Ipv4Interface> incomingInterface);
 
   /**
    * \brief Receive method.
@@ -91,9 +92,8 @@ public:
    * \param incomingInterface the interface from which the packet is coming
    * \returns the receive status
    */
-  virtual enum IpL4Protocol::RxStatus Receive (Ptr<Packet> p,
-                                               Ipv6Header const &header,
-                                               Ptr<Ipv6Interface> incomingInterface);
+  virtual enum IpL4Protocol::RxStatus
+  Receive (Ptr<Packet> p, const Ipv6Header& header, Ptr<Ipv6Interface> incomingInterface);
 
   /**
    * \brief Send a Destination Unreachable - Fragmentation needed ICMP error
@@ -101,7 +101,8 @@ public:
    * \param orgData the original packet
    * \param nextHopMtu the next hop MTU
    */
-  void SendDestUnreachFragNeeded (Ipv4Header header, Ptr<const Packet> orgData, uint16_t nextHopMtu);
+  void
+  SendDestUnreachFragNeeded (Ipv4Header header, Ptr<const Packet> orgData, uint16_t nextHopMtu);
 
   /**
    * \brief Send a Time Exceeded ICMP error
@@ -127,8 +128,9 @@ public:
 
 protected:
   /*
-   * This function will notify other components connected to the node that a new stack member is now connected
-   * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
+   * This function will notify other components connected to the node that a new stack member is now
+   * connected This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect
+   * them together.
    */
   virtual void NotifyNewAggregate ();
 
@@ -140,10 +142,7 @@ private:
    * \param source the source address
    * \param destination the destination address
    */
-  void HandleEcho (Ptr<Packet> p,
-                   Icmpv4Header header,
-                   Ipv4Address source,
-                   Ipv4Address destination);
+  void HandleEcho (Ptr<Packet> p, Icmpv4Header header, Ipv4Address source, Ipv4Address destination);
   /**
    * \brief Handles an incoming ICMP Destination Unreachable packet
    * \param p the packet
@@ -174,8 +173,8 @@ private:
    * \param code the ICMP code
    * \param nextHopMtu the next hop MTU
    */
-  void SendDestUnreach (Ipv4Header header, Ptr<const Packet> orgData,
-                        uint8_t code, uint16_t nextHopMtu);
+  void
+  SendDestUnreach (Ipv4Header header, Ptr<const Packet> orgData, uint8_t code, uint16_t nextHopMtu);
   /**
    * \brief Send a generic ICMP packet
    *
@@ -195,7 +194,12 @@ private:
    * \param code the ICMP code
    * \param route the route to be used
    */
-  void SendMessage (Ptr<Packet> packet, Ipv4Address source, Ipv4Address dest, uint8_t type, uint8_t code, Ptr<Ipv4Route> route);
+  void SendMessage (Ptr<Packet> packet,
+                    Ipv4Address source,
+                    Ipv4Address dest,
+                    uint8_t type,
+                    uint8_t code,
+                    Ptr<Ipv4Route> route);
   /**
    * \brief Forward the message to an L4 protocol
    *
@@ -205,13 +209,15 @@ private:
    * \param ipHeader the IP header carried by ICMP
    * \param payload payload chunk carried by ICMP
    */
-  void Forward (Ipv4Address source, Icmpv4Header icmp,
-                uint32_t info, Ipv4Header ipHeader,
+  void Forward (Ipv4Address source,
+                Icmpv4Header icmp,
+                uint32_t info,
+                Ipv4Header ipHeader,
                 const uint8_t payload[8]);
 
   virtual void DoDispose (void);
 
-  Ptr<Node> m_node; //!< the node this protocol is associated with
+  Ptr<Node> m_node;                              //!< the node this protocol is associated with
   IpL4Protocol::DownTargetCallback m_downTarget; //!< callback to Ipv4::Send
 };
 

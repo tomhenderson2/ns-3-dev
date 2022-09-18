@@ -17,15 +17,15 @@
  *
  * Author:  Tom Henderson <thomas.r.henderson@boeing.com>
  */
-#include <ns3/test.h>
-#include <ns3/packet.h>
+#include <ns3/log.h>
 #include <ns3/lr-wpan-mac-header.h>
 #include <ns3/lr-wpan-mac-trailer.h>
 #include <ns3/mac16-address.h>
 #include <ns3/mac64-address.h>
-#include <ns3/log.h>
-#include <vector>
+#include <ns3/packet.h>
+#include <ns3/test.h>
 
+#include <vector>
 
 using namespace ns3;
 
@@ -48,18 +48,19 @@ private:
 };
 
 LrWpanPacketTestCase::LrWpanPacketTestCase ()
-  : TestCase ("Test the 802.15.4 MAC header and trailer classes")
-{}
+    : TestCase ("Test the 802.15.4 MAC header and trailer classes")
+{
+}
 
 LrWpanPacketTestCase::~LrWpanPacketTestCase ()
-{}
+{
+}
 
 void
 LrWpanPacketTestCase::DoRun (void)
 {
-
-  LrWpanMacHeader macHdr (LrWpanMacHeader::LRWPAN_MAC_BEACON, 0);        //sequence number set to 0
-  macHdr.SetSrcAddrMode (LrWpanMacHeader::SHORTADDR);                    // short addr
+  LrWpanMacHeader macHdr (LrWpanMacHeader::LRWPAN_MAC_BEACON, 0); // sequence number set to 0
+  macHdr.SetSrcAddrMode (LrWpanMacHeader::SHORTADDR);             // short addr
   macHdr.SetDstAddrMode (LrWpanMacHeader::NOADDR);
   macHdr.SetSecDisable ();
   macHdr.SetNoPanIdComp ();
@@ -71,8 +72,7 @@ LrWpanPacketTestCase::DoRun (void)
 
   LrWpanMacTrailer macTrailer;
 
-
-  Ptr<Packet> p = Create<Packet> (20);  // 20 bytes of dummy data
+  Ptr<Packet> p = Create<Packet> (20); // 20 bytes of dummy data
   NS_TEST_ASSERT_MSG_EQ (p->GetSize (), 20, "Packet created with unexpected size");
   p->AddHeader (macHdr);
   std::cout << " <--Mac Header added " << std::endl;
@@ -86,7 +86,6 @@ LrWpanPacketTestCase::DoRun (void)
   std::vector<uint8_t> buffer (size);
   p->Serialize (buffer.data (), size);
   Ptr<Packet> p2 = Create<Packet> (buffer.data (), size, true);
-
 
   p2->Print (std::cout);
   std::cout << " <--Packet P2 " << std::endl;
@@ -103,9 +102,10 @@ LrWpanPacketTestCase::DoRun (void)
 
   LrWpanMacTrailer receivedMacTrailer;
   p2->RemoveTrailer (receivedMacTrailer);
-  NS_TEST_ASSERT_MSG_EQ (p2->GetSize (), 20, "Packet wrong size after removing headers and trailers");
+  NS_TEST_ASSERT_MSG_EQ (p2->GetSize (),
+                         20,
+                         "Packet wrong size after removing headers and trailers");
   // Compare macHdr with receivedMacHdr, macTrailer with receivedMacTrailer,...
-
 }
 
 /**
@@ -121,7 +121,7 @@ public:
 };
 
 LrWpanPacketTestSuite::LrWpanPacketTestSuite ()
-  : TestSuite ("lr-wpan-packet", UNIT)
+    : TestSuite ("lr-wpan-packet", UNIT)
 {
   AddTestCase (new LrWpanPacketTestCase, TestCase::QUICK);
 }

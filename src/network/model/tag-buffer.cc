@@ -18,11 +18,14 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "tag-buffer.h"
+
 #include "ns3/assert.h"
 #include "ns3/log.h"
+
 #include <cstring>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TagBuffer");
 
@@ -44,6 +47,7 @@ TagBuffer::WriteU16 (uint16_t data)
   WriteU8 ((data >> 0) & 0xff);
   WriteU8 ((data >> 8) & 0xff);
 }
+
 void
 TagBuffer::WriteU32 (uint32_t data)
 {
@@ -53,7 +57,6 @@ TagBuffer::WriteU32 (uint32_t data)
   WriteU8 ((data >> 16) & 0xff);
   WriteU8 ((data >> 24) & 0xff);
 }
-
 
 uint8_t
 TagBuffer::ReadU8 (void)
@@ -77,6 +80,7 @@ TagBuffer::ReadU16 (void)
   data |= byte0;
   return data;
 }
+
 uint32_t
 TagBuffer::ReadU32 (void)
 {
@@ -97,7 +101,6 @@ TagBuffer::ReadU32 (void)
 
 #endif /* TAG_BUFFER_USE_INLINE */
 
-
 void
 TagBuffer::WriteU64 (uint64_t data)
 {
@@ -111,18 +114,20 @@ TagBuffer::WriteU64 (uint64_t data)
   WriteU8 ((data >> 48) & 0xff);
   WriteU8 ((data >> 56) & 0xff);
 }
+
 void
 TagBuffer::WriteDouble (double v)
 {
   NS_LOG_FUNCTION (this << v);
-  uint8_t *buf = (uint8_t *)&v;
+  uint8_t* buf = (uint8_t*)&v;
   for (uint32_t i = 0; i < sizeof (double); ++i, ++buf)
     {
       WriteU8 (*buf);
     }
 }
+
 void
-TagBuffer::Write (const uint8_t *buffer, uint32_t size)
+TagBuffer::Write (const uint8_t* buffer, uint32_t size)
 {
   NS_LOG_FUNCTION (this << &buffer << size);
   for (uint32_t i = 0; i < size; ++i, ++buffer)
@@ -130,6 +135,7 @@ TagBuffer::Write (const uint8_t *buffer, uint32_t size)
       WriteU8 (*buffer);
     }
 }
+
 uint64_t
 TagBuffer::ReadU64 (void)
 {
@@ -160,29 +166,32 @@ TagBuffer::ReadU64 (void)
 
   return data;
 }
+
 double
 TagBuffer::ReadDouble (void)
 {
   NS_LOG_FUNCTION (this);
   double v;
-  uint8_t *buf = (uint8_t *)&v;
+  uint8_t* buf = (uint8_t*)&v;
   for (uint32_t i = 0; i < sizeof (double); ++i, ++buf)
     {
       *buf = ReadU8 ();
     }
   return v;
 }
+
 void
-TagBuffer::Read (uint8_t *buffer, uint32_t size)
+TagBuffer::Read (uint8_t* buffer, uint32_t size)
 {
   NS_LOG_FUNCTION (this << &buffer << size);
   std::memcpy (buffer, m_current, size);
   m_current += size;
   NS_ASSERT (m_current <= m_end);
 }
-TagBuffer::TagBuffer (uint8_t *start, uint8_t *end)
-  : m_current (start),
-    m_end (end)
+
+TagBuffer::TagBuffer (uint8_t* start, uint8_t* end)
+    : m_current (start),
+      m_end (end)
 {
   NS_LOG_FUNCTION (this << &start << &end);
 }
@@ -208,4 +217,3 @@ TagBuffer::CopyFrom (TagBuffer o)
 }
 
 } // namespace ns3
-

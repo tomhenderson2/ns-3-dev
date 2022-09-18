@@ -19,14 +19,16 @@
 #ifndef POINT_TO_POINT_CHANNEL_H
 #define POINT_TO_POINT_CHANNEL_H
 
-#include <list>
 #include "ns3/channel.h"
-#include "ns3/ptr.h"
-#include "ns3/nstime.h"
 #include "ns3/data-rate.h"
+#include "ns3/nstime.h"
+#include "ns3/ptr.h"
 #include "ns3/traced-callback.h"
 
-namespace ns3 {
+#include <list>
+
+namespace ns3
+{
 
 class PointToPointNetDevice;
 class Packet;
@@ -140,16 +142,18 @@ protected:
    * \deprecated The non-const \c Ptr<NetDevice> argument is deprecated
    * and will be changed to \c Ptr<const NetDevice> in a future release.
    */
-  typedef void (* TxRxAnimationCallback)(Ptr<const Packet> packet,
-                                         Ptr<NetDevice> txDevice, Ptr<NetDevice> rxDevice,
-                                         Time duration, Time lastBitTime);
+  typedef void (*TxRxAnimationCallback) (Ptr<const Packet> packet,
+                                         Ptr<NetDevice> txDevice,
+                                         Ptr<NetDevice> rxDevice,
+                                         Time duration,
+                                         Time lastBitTime);
 
 private:
   /** Each point to point link has exactly two net devices. */
   static const std::size_t N_DEVICES = 2;
 
-  Time          m_delay;    //!< Propagation delay
-  std::size_t        m_nDevices; //!< Devices of this channel
+  Time m_delay;           //!< Propagation delay
+  std::size_t m_nDevices; //!< Devices of this channel
 
   /**
    * The trace source for the packet transmission animation events that the
@@ -162,12 +166,13 @@ private:
    * \deprecated The non-const \c Ptr<NetDevice> argument is deprecated
    * and will be changed to \c Ptr<const NetDevice> in a future release.
    */
-  TracedCallback<Ptr<const Packet>,     // Packet being transmitted
-                 Ptr<NetDevice>,  // Transmitting NetDevice
-                 Ptr<NetDevice>,  // Receiving NetDevice
-                 Time,                  // Amount of time to transmit the pkt
-                 Time                   // Last bit receive time (relative to now)
-                 > m_txrxPointToPoint;
+  TracedCallback<Ptr<const Packet>, // Packet being transmitted
+                 Ptr<NetDevice>,    // Transmitting NetDevice
+                 Ptr<NetDevice>,    // Receiving NetDevice
+                 Time,              // Amount of time to transmit the pkt
+                 Time               // Last bit receive time (relative to now)
+                 >
+      m_txrxPointToPoint;
 
   /** \brief Wire states
    *
@@ -193,15 +198,19 @@ private:
     /** \brief Create the link, it will be in INITIALIZING state
      *
      */
-    Link () : m_state (INITIALIZING), m_src (0), m_dst (0)
-    {}
+    Link ()
+        : m_state (INITIALIZING),
+          m_src (0),
+          m_dst (0)
+    {
+    }
 
-    WireState                  m_state; //!< State of the link
-    Ptr<PointToPointNetDevice> m_src;   //!< First NetDevice
-    Ptr<PointToPointNetDevice> m_dst;   //!< Second NetDevice
+    WireState m_state;                //!< State of the link
+    Ptr<PointToPointNetDevice> m_src; //!< First NetDevice
+    Ptr<PointToPointNetDevice> m_dst; //!< Second NetDevice
   };
 
-  Link    m_link[N_DEVICES]; //!< Link model
+  Link m_link[N_DEVICES]; //!< Link model
 };
 
 } // namespace ns3

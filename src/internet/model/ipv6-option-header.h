@@ -21,9 +21,9 @@
 #ifndef IPV6_OPTION_HEADER_H
 #define IPV6_OPTION_HEADER_H
 
-#include <ostream>
-
 #include "ns3/header.h"
+
+#include <ostream>
 
 namespace ns3
 {
@@ -36,7 +36,6 @@ namespace ns3
 class Ipv6OptionHeader : public Header
 {
 public:
-
   /**
    * \struct Alignment
    * \brief represents the alignment requirements of an option header
@@ -46,8 +45,8 @@ public:
    */
   struct Alignment
   {
-    uint8_t factor;   /**< Factor */
-    uint8_t offset;   /**< Offset */
+    uint8_t factor; /**< Factor */
+    uint8_t offset; /**< Offset */
   };
 
   /**
@@ -100,7 +99,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -181,7 +180,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -238,7 +237,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -306,7 +305,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -386,7 +385,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -423,4 +422,3 @@ private:
 } // namespace ns3
 
 #endif /* IPV6_OPTION_HEADER_H */
-

@@ -26,7 +26,8 @@
 
 #include <ns3/trailer.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 
@@ -57,7 +58,7 @@ public:
 
   // Inherited from the Trailer class.
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -111,7 +112,7 @@ private:
    * \param length the length of the data
    * \return the checksum
    */
-  uint16_t GenerateCrc16 (uint8_t *data, int length);
+  uint16_t GenerateCrc16 (uint8_t* data, int length);
 
   /**
    * The FCS value stored in this trailer.
@@ -123,7 +124,6 @@ private:
    * trailer
    */
   bool m_calcFcs;
-
 };
 
 } // namespace ns3

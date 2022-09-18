@@ -22,13 +22,14 @@
 #ifndef LTE_UE_POWER_CONTROL_H
 #define LTE_UE_POWER_CONTROL_H
 
+#include <ns3/object.h>
 #include <ns3/ptr.h>
 #include <ns3/traced-callback.h>
-#include <ns3/object.h>
+
 #include <vector>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief This class realizes Uplink Power Control functionality
@@ -54,7 +55,6 @@ namespace ns3 {
 class LteUePowerControl : public Object
 {
 public:
-
   LteUePowerControl ();
   virtual ~LteUePowerControl ();
 
@@ -160,21 +160,21 @@ public:
    * \param rb the DL RB list
    * \returns the PUSCH transmit power
    */
-  double GetPuschTxPower (std::vector <int> rb);
+  double GetPuschTxPower (std::vector<int> rb);
   /**
    * \brief Get PUCCH transmit power function
    *
    * \param rb unused
    * \returns the PUCCH transmit power
    */
-  double GetPucchTxPower (std::vector <int> rb);
+  double GetPucchTxPower (std::vector<int> rb);
   /**
    * \brief Get SRS transmit power function
    *
    * \param rb the DL RB list
    * \returns the SRS transmit power
    */
-  double GetSrsTxPower (std::vector <int> rb);
+  double GetSrsTxPower (std::vector<int> rb);
 
   /**
    * TracedCallback signature for uplink transmit power.
@@ -183,7 +183,7 @@ public:
    * \param [in] rnti The C-RNTI identifying the UE.
    * \param [in] power The current TX power.
    */
-  typedef void (* TxPowerTracedCallback)(uint16_t cellId, uint16_t rnti, double power);
+  typedef void (*TxPowerTracedCallback) (uint16_t cellId, uint16_t rnti, double power);
 
 private:
   /**
@@ -191,45 +191,45 @@ private:
    *
    * \param [in] mask the subchannel mask
    */
-  void SetSubChannelMask (std::vector <int> mask);
+  void SetSubChannelMask (std::vector<int> mask);
 
   double m_txPower; ///< transmit power
-  double m_Pcmax; ///< PC maximum
-  double m_Pcmin; ///< PC minimum
+  double m_Pcmax;   ///< PC maximum
+  double m_Pcmin;   ///< PC minimum
 
   double m_curPuschTxPower; ///< current PUSCH transmit power
   double m_curPucchTxPower; ///< current PUCCH transmit power
-  double m_curSrsTxPower; ///< current SRS transmit power
+  double m_curSrsTxPower;   ///< current SRS transmit power
 
   double m_referenceSignalPower; ///< reference signal power in dBm
-  bool m_rsrpSet; ///< is RSRP set?
-  double m_rsrp; ///< RSRP value in dBm
+  bool m_rsrpSet;                ///< is RSRP set?
+  double m_rsrp;                 ///< RSRP value in dBm
 
   std::vector<int16_t> m_PoNominalPusch; ///< PO nominal PUSCH
-  std::vector<int16_t> m_PoUePusch; ///< PO US PUSCH
+  std::vector<int16_t> m_PoUePusch;      ///< PO US PUSCH
 
   int16_t m_PsrsOffset; ///< PSRS offset
 
-  uint16_t m_M_Pusch; ///< size of DL RB list
+  uint16_t m_M_Pusch;          ///< size of DL RB list
   std::vector<double> m_alpha; ///< alpha values
-  double m_pathLoss; ///< path loss value in dB
-  double m_deltaTF; ///< delta TF
+  double m_pathLoss;           ///< path loss value in dB
+  double m_deltaTF;            ///< delta TF
 
   std::vector<int8_t> m_deltaPusch; ///< delta PUSCH
-  double m_fc; ///< FC
+  double m_fc;                      ///< FC
 
   uint16_t m_srsBandwidth; ///< SRS bandwidth
 
-  bool m_closedLoop; ///< is closed loop
+  bool m_closedLoop;          ///< is closed loop
   bool m_accumulationEnabled; ///< accumulation enabled
 
   uint16_t m_cellId; ///< cell ID
-  uint16_t m_rnti; ///< RNTI
+  uint16_t m_rnti;   ///< RNTI
   /**
-  * The `RsrpFilterCoefficient` attribute. Determines the strength of
-  * smoothing effect induced by layer 3 filtering of RSRP in all attached UE.
-  * If equals to 0, no layer 3 filtering is applicable.
-  */
+   * The `RsrpFilterCoefficient` attribute. Determines the strength of
+   * smoothing effect induced by layer 3 filtering of RSRP in all attached UE.
+   * If equals to 0, no layer 3 filtering is applicable.
+   */
   uint8_t m_pcRsrpFilterCoefficient;
   /**
    * Trace information regarding Uplink TxPower
@@ -246,10 +246,8 @@ private:
    * uint16_t cellId, uint16_t rnti, double txPower
    */
   TracedCallback<uint16_t, uint16_t, double> m_reportSrsTxPower;
-
 };
 
-
-}
+} // namespace ns3
 
 #endif /* LTE_UE_POWER_CONTROL_H */

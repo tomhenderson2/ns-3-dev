@@ -21,12 +21,14 @@
 #ifndef BURST_PROFILE_MANAGER_H
 #define BURST_PROFILE_MANAGER_H
 
-#include <stdint.h>
 #include "cid.h"
-#include "wimax-phy.h"
 #include "wimax-net-device.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 class SSRecord;
 class RngReq;
@@ -53,8 +55,8 @@ public:
   ~BurstProfileManager (void);
 
   // Delete copy constructor and assignment operator to avoid misuse
-  BurstProfileManager (const BurstProfileManager &) = delete;
-  BurstProfileManager &operator= (const BurstProfileManager &) = delete;
+  BurstProfileManager (const BurstProfileManager&) = delete;
+  BurstProfileManager& operator= (const BurstProfileManager&) = delete;
 
   void DoDispose (void);
   /**
@@ -87,16 +89,16 @@ public:
    * \param rngreq
    * \returns the burst profile for SS
    */
-  uint8_t GetBurstProfileForSS (const SSRecord *ssRecord, const RngReq *rngreq,
-                                WimaxPhy::ModulationType &modulationType);
+  uint8_t GetBurstProfileForSS (const SSRecord* ssRecord,
+                                const RngReq* rngreq,
+                                WimaxPhy::ModulationType& modulationType);
   /**
    * \brief Get module ation type for SS
    * \param ssRecord
    * \param rngreq
    * \returns the burst profile for SS
    */
-  WimaxPhy::ModulationType GetModulationTypeForSS (const SSRecord *ssRecord,
-                                                   const RngReq *rngreq);
+  WimaxPhy::ModulationType GetModulationTypeForSS (const SSRecord* ssRecord, const RngReq* rngreq);
   /**
    * \brief Get burst profile to request
    * \returns the burst profile for SS

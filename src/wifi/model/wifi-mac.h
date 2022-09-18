@@ -21,10 +21,11 @@
 #ifndef WIFI_MAC_H
 #define WIFI_MAC_H
 
-#include "wifi-standards.h"
-#include "wifi-remote-station-manager.h"
 #include "qos-utils.h"
 #include "ssid.h"
+#include "wifi-remote-station-manager.h"
+#include "wifi-standards.h"
+
 #include <list>
 #include <memory>
 #include <optional>
@@ -32,7 +33,8 @@
 #include <unordered_map>
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Txop;
 class WifiNetDevice;
@@ -64,9 +66,9 @@ enum TypeOfStation
 
 /**
  * \ingroup wifi
-  * \enum WifiMacDropReason
-  * \brief The reason why an MPDU was dropped
-  */
+ * \enum WifiMacDropReason
+ * \brief The reason why an MPDU was dropped
+ */
 enum WifiMacDropReason : uint8_t
 {
   WIFI_MAC_DROP_FAILED_ENQUEUE = 0,
@@ -75,7 +77,7 @@ enum WifiMacDropReason : uint8_t
   WIFI_MAC_DROP_QOS_OLD_PACKET
 };
 
-typedef std::unordered_map <uint16_t /* staId */, Ptr<WifiPsdu> /* PSDU */> WifiPsduMap;
+typedef std::unordered_map<uint16_t /* staId */, Ptr<WifiPsdu> /* PSDU */> WifiPsduMap;
 
 /**
  * \brief base class for all MAC-level wifi objects.
@@ -99,8 +101,8 @@ public:
   virtual ~WifiMac ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  WifiMac (const WifiMac &) = delete;
-  WifiMac &operator= (const WifiMac &) = delete;
+  WifiMac (const WifiMac&) = delete;
+  WifiMac& operator= (const WifiMac&) = delete;
 
   /**
    * Sets the device this PHY is associated with.
@@ -176,12 +178,12 @@ public:
   virtual Ptr<WifiMacQueue> GetTxopQueue (AcIndex ac) const;
 
   /**
-  * This method is invoked by a subclass to specify what type of
-  * station it is implementing. This is something that the channel
-  * access functions need to know.
-  *
-  * \param type the type of station.
-  */
+   * This method is invoked by a subclass to specify what type of
+   * station it is implementing. This is something that the channel
+   * access functions need to know.
+   *
+   * \param type the type of station.
+   */
   void SetTypeOfStation (TypeOfStation type);
   /**
    * Return the type of station.
@@ -191,8 +193,8 @@ public:
   TypeOfStation GetTypeOfStation (void) const;
 
   /**
-    * \param ssid the current SSID of this MAC layer.
-    */
+   * \param ssid the current SSID of this MAC layer.
+   */
   void SetSsid (Ssid ssid);
   /**
    * \brief Sets the interface in promiscuous mode.
@@ -272,7 +274,7 @@ public:
   /**
    * \param phys the physical layers attached to this MAC.
    */
-  virtual void SetWifiPhys (const std::vector<Ptr<WifiPhy> >& phys);
+  virtual void SetWifiPhys (const std::vector<Ptr<WifiPhy>>& phys);
   /**
    * \param linkId the index (starting at 0) of the PHY object to retrieve
    * \return the physical layer attached to this MAC
@@ -290,7 +292,8 @@ public:
   /**
    * \param stationManagers the station managers attached to this MAC.
    */
-  void SetWifiRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager> >& stationManagers);
+  void
+  SetWifiRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager>>& stationManagers);
   /**
    * \param linkId the ID (starting at 0) of the link of the RemoteStationManager object to retrieve
    * \return the remote station manager operating on the given link
@@ -595,11 +598,11 @@ protected:
     Ptr<WifiPhy> phy;                               //!< Wifi PHY object
     Ptr<ChannelAccessManager> channelAccessManager; //!< channel access manager object
     Ptr<FrameExchangeManager> feManager;            //!< Frame Exchange Manager object
-    Ptr<WifiRemoteStationManager> stationManager;   /**< Remote station manager (rate control, RTS/CTS/
-                                                         fragmentation thresholds etc.) */
-    bool erpSupported {false};                      /**< set to \c true iff this WifiMac is
+    Ptr<WifiRemoteStationManager> stationManager;   /**< Remote station manager (rate control,
+                                                       RTS/CTS/   fragmentation thresholds etc.) */
+    bool erpSupported{ false };                     /**< set to \c true iff this WifiMac is
                                                          to model 802.11g */
-    bool dsssSupported {false};                     /**< set to \c true iff this WifiMac is
+    bool dsssSupported{ false };                    /**< set to \c true iff this WifiMac is
                                                          to model 802.11b */
   };
 
@@ -611,12 +614,12 @@ protected:
    */
   LinkEntity& GetLink (uint8_t linkId) const;
 
-  Ptr<MacRxMiddle> m_rxMiddle;                      //!< RX middle (defragmentation etc.)
-  Ptr<MacTxMiddle> m_txMiddle;                      //!< TX middle (aggregation etc.)
-  Ptr<Txop> m_txop;                                 //!< TXOP used for transmission of frames to non-QoS peers.
+  Ptr<MacRxMiddle> m_rxMiddle; //!< RX middle (defragmentation etc.)
+  Ptr<MacTxMiddle> m_txMiddle; //!< TX middle (aggregation etc.)
+  Ptr<Txop> m_txop;            //!< TXOP used for transmission of frames to non-QoS peers.
 
-  Callback<void> m_linkUp;       //!< Callback when a link is up
-  Callback<void> m_linkDown;     //!< Callback when a link is down
+  Callback<void> m_linkUp;   //!< Callback when a link is up
+  Callback<void> m_linkDown; //!< Callback when a link is down
 
 private:
   /**
@@ -628,8 +631,8 @@ private:
    *
    * Configure the DCF with appropriate values depending on the given access category.
    */
-  void ConfigureDcf (Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax,
-                     std::list<bool> isDsss, AcIndex ac);
+  void
+  ConfigureDcf (Ptr<Txop> dcf, uint32_t cwmin, uint32_t cwmax, std::list<bool> isDsss, AcIndex ac);
 
   /**
    * Configure PHY dependent parameters such as CWmin and CWmax.
@@ -745,8 +748,8 @@ private:
 
   TypeOfStation m_typeOfStation; //!< the type of station
 
-  Ptr<WifiNetDevice> m_device;                    //!< Pointer to the device
-  std::vector<std::unique_ptr<LinkEntity> > m_links; //!< vector of Link objects
+  Ptr<WifiNetDevice> m_device;                      //!< Pointer to the device
+  std::vector<std::unique_ptr<LinkEntity>> m_links; //!< vector of Link objects
 
   Mac48Address m_address; //!< MAC address of this station
   Ssid m_ssid;            //!< Service Set ID (SSID)
@@ -755,7 +758,7 @@ private:
   /** This type defines a mapping between an Access Category index,
   and a pointer to the corresponding channel access function.
   Access Categories are sorted in decreasing order of priority. */
-  typedef std::map<AcIndex, Ptr<QosTxop>, std::greater<AcIndex> > EdcaQueues;
+  typedef std::map<AcIndex, Ptr<QosTxop>, std::greater<AcIndex>> EdcaQueues;
 
   /** This is a map from Access Category index to the corresponding
   channel access function */
@@ -779,14 +782,14 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxTrace;
   /**
    * The trace source fired when packets coming into the "top" of the device
    * are dropped at the MAC layer before being queued for transmission.
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macTxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_macTxDropTrace;
   /**
    * The trace source fired for packets successfully received by the device
    * immediately before being forwarded up to higher layers (at the L2/L3
@@ -794,7 +797,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macPromiscRxTrace;
+  TracedCallback<Ptr<const Packet>> m_macPromiscRxTrace;
   /**
    * The trace source fired for packets successfully received by the device
    * immediately before being forwarded up to higher layers (at the L2/L3
@@ -802,17 +805,17 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macRxTrace;
+  TracedCallback<Ptr<const Packet>> m_macRxTrace;
   /**
    * The trace source fired when packets coming into the "top" of the device
    * are dropped at the MAC layer during reception.
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_macRxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_macRxDropTrace;
 
-  TracedCallback<const WifiMacHeader &> m_txOkCallback;  ///< transmit OK callback
-  TracedCallback<const WifiMacHeader &> m_txErrCallback; ///< transmit error callback
+  TracedCallback<const WifiMacHeader&> m_txOkCallback;  ///< transmit OK callback
+  TracedCallback<const WifiMacHeader&> m_txErrCallback; ///< transmit error callback
 
   /**
    * TracedCallback signature for MPDU drop events.
@@ -820,10 +823,10 @@ private:
    * \param reason the reason why the MPDU was dropped (\see WifiMacDropReason)
    * \param mpdu the dropped MPDU
    */
-  typedef void (* DroppedMpduCallback)(WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
+  typedef void (*DroppedMpduCallback) (WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu);
 
   /// TracedCallback for MPDU drop events typedef
-  typedef TracedCallback<WifiMacDropReason, Ptr<const WifiMacQueueItem> > DroppedMpduTracedCallback;
+  typedef TracedCallback<WifiMacDropReason, Ptr<const WifiMacQueueItem>> DroppedMpduTracedCallback;
 
   /**
    * This trace indicates that an MPDU was dropped for the given reason.
@@ -831,7 +834,7 @@ private:
   DroppedMpduTracedCallback m_droppedMpduCallback;
 
   /// TracedCallback for acked/nacked MPDUs typedef
-  typedef TracedCallback<Ptr<const WifiMacQueueItem> > MpduTracedCallback;
+  typedef TracedCallback<Ptr<const WifiMacQueueItem>> MpduTracedCallback;
 
   MpduTracedCallback m_ackedMpduCallback;  ///< ack'ed MPDU callback
   MpduTracedCallback m_nackedMpduCallback; ///< nack'ed MPDU callback
@@ -843,11 +846,13 @@ private:
    * \param mpdu the MPDU whose response was not received before the timeout
    * \param txVector the TXVECTOR used to transmit the MPDU
    */
-  typedef void (* MpduResponseTimeoutCallback)(uint8_t reason, Ptr<const WifiMacQueueItem> mpdu,
+  typedef void (*MpduResponseTimeoutCallback) (uint8_t reason,
+                                               Ptr<const WifiMacQueueItem> mpdu,
                                                const WifiTxVector& txVector);
 
   /// TracedCallback for MPDU response timeout events typedef
-  typedef TracedCallback<uint8_t, Ptr<const WifiMacQueueItem>, const WifiTxVector&> MpduResponseTimeoutTracedCallback;
+  typedef TracedCallback<uint8_t, Ptr<const WifiMacQueueItem>, const WifiTxVector&>
+      MpduResponseTimeoutTracedCallback;
 
   /**
    * MPDU response timeout traced callback.
@@ -862,11 +867,13 @@ private:
    * \param psdu the PSDU whose response was not received before the timeout
    * \param txVector the TXVECTOR used to transmit the PSDU
    */
-  typedef void (* PsduResponseTimeoutCallback)(uint8_t reason, Ptr<const WifiPsdu> psdu,
+  typedef void (*PsduResponseTimeoutCallback) (uint8_t reason,
+                                               Ptr<const WifiPsdu> psdu,
                                                const WifiTxVector& txVector);
 
   /// TracedCallback for PSDU response timeout events typedef
-  typedef TracedCallback<uint8_t, Ptr<const WifiPsdu>, const WifiTxVector&> PsduResponseTimeoutTracedCallback;
+  typedef TracedCallback<uint8_t, Ptr<const WifiPsdu>, const WifiTxVector&>
+      PsduResponseTimeoutTracedCallback;
 
   /**
    * PSDU response timeout traced callback.
@@ -882,12 +889,14 @@ private:
    * \param missingStations the MAC addresses of the stations that did not respond
    * \param nTotalStations the total number of stations that had to respond
    */
-  typedef void (* PsduMapResponseTimeoutCallback)(uint8_t reason, WifiPsduMap* psduMap,
+  typedef void (*PsduMapResponseTimeoutCallback) (uint8_t reason,
+                                                  WifiPsduMap* psduMap,
                                                   const std::set<Mac48Address>* missingStations,
                                                   std::size_t nTotalStations);
 
   /// TracedCallback for PSDU map response timeout events typedef
-  typedef TracedCallback<uint8_t, WifiPsduMap*, const std::set<Mac48Address>*, std::size_t> PsduMapResponseTimeoutTracedCallback;
+  typedef TracedCallback<uint8_t, WifiPsduMap*, const std::set<Mac48Address>*, std::size_t>
+      PsduMapResponseTimeoutTracedCallback;
 
   /**
    * PSDU map response timeout traced callback.
@@ -896,7 +905,6 @@ private:
   PsduMapResponseTimeoutTracedCallback m_psduMapResponseTimeoutCallback;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_MAC_H */
-

@@ -23,8 +23,8 @@
 
 #include "frame-exchange-manager.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -59,7 +59,9 @@ public:
    * \param availableTime the time limit on the frame exchange sequence
    * \return true if the given MPDU can be added to the frame being built
    */
-  bool TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu, WifiTxParameters& txParams, Time availableTime) const;
+  bool TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
+                   WifiTxParameters& txParams,
+                   Time availableTime) const;
 
   /**
    * Check whether the given MPDU can be added to the frame being built (as described
@@ -71,7 +73,8 @@ public:
    * \param ppduDurationLimit the time limit on the PPDU transmission duration
    * \return true if the given MPDU can be added to the frame being built
    */
-  virtual bool IsWithinLimitsIfAddMpdu (Ptr<const WifiMacQueueItem> mpdu, const WifiTxParameters& txParams,
+  virtual bool IsWithinLimitsIfAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
+                                        const WifiTxParameters& txParams,
                                         Time ppduDurationLimit) const;
 
   /**
@@ -87,21 +90,27 @@ public:
    * \param ppduDurationLimit the limit on the PPDU duration
    * \return true if the constraints on the PPDU duration limit and the maximum PSDU size are met
    */
-  virtual bool IsWithinSizeAndTimeLimits (uint32_t ppduPayloadSize, Mac48Address receiver,
-                                          const WifiTxParameters& txParams, Time ppduDurationLimit) const;
+  virtual bool IsWithinSizeAndTimeLimits (uint32_t ppduPayloadSize,
+                                          Mac48Address receiver,
+                                          const WifiTxParameters& txParams,
+                                          Time ppduDurationLimit) const;
 
 protected:
   void DoDispose () override;
 
-  void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rxSignalInfo,
-                    const WifiTxVector& txVector, bool inAmpdu) override;
+  void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu,
+                    RxSignalInfo rxSignalInfo,
+                    const WifiTxVector& txVector,
+                    bool inAmpdu) override;
   void PreProcessFrame (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector) override;
-  Time GetFrameDurationId (const WifiMacHeader& header, uint32_t size,
+  Time GetFrameDurationId (const WifiMacHeader& header,
+                           uint32_t size,
                            const WifiTxParameters& txParams,
                            Ptr<Packet> fragmentedPacket) const override;
-  Time GetRtsDurationId (const WifiTxVector& rtsTxVector, Time txDuration,
-                         Time response) const override;
-  Time GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector, Time txDuration,
+  Time
+  GetRtsDurationId (const WifiTxVector& rtsTxVector, Time txDuration, Time response) const override;
+  Time GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector,
+                               Time txDuration,
                                Time response) const override;
   void TransmissionSucceeded (void) override;
   void TransmissionFailed (void) override;
@@ -156,25 +165,24 @@ protected:
    */
   virtual void SetTxopHolder (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector);
 
-  Ptr<QosTxop> m_edca;                       //!< the EDCAF that gained channel access
-  Mac48Address m_txopHolder;                 //!< MAC address of the TXOP holder
-  bool m_setQosQueueSize;                    /**< whether to set the Queue Size subfield of the
-                                                  QoS Control field of QoS data frames */
+  Ptr<QosTxop> m_edca;       //!< the EDCAF that gained channel access
+  Mac48Address m_txopHolder; //!< MAC address of the TXOP holder
+  bool m_setQosQueueSize;    /**< whether to set the Queue Size subfield of the
+                                  QoS Control field of QoS data frames */
 
 private:
-
   /**
    * Cancel the PIFS recovery event and have the EDCAF attempting PIFS recovery
    * release the channel.
    */
   void CancelPifsRecovery (void);
 
-  bool m_initialFrame;                       //!< true if transmitting the initial frame of a TXOP
-  bool m_pifsRecovery;                       //!< true if performing a PIFS recovery after failure
-  EventId m_pifsRecoveryEvent;               //!< event associated with an attempt of PIFS recovery
-  Ptr<Txop> m_edcaBackingOff;                //!< channel access function that invoked backoff during TXOP
+  bool m_initialFrame;         //!< true if transmitting the initial frame of a TXOP
+  bool m_pifsRecovery;         //!< true if performing a PIFS recovery after failure
+  EventId m_pifsRecoveryEvent; //!< event associated with an attempt of PIFS recovery
+  Ptr<Txop> m_edcaBackingOff;  //!< channel access function that invoked backoff during TXOP
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* QOS_FRAME_EXCHANGE_MANAGER_H */

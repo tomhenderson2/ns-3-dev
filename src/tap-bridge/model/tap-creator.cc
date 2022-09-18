@@ -16,49 +16,50 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <unistd.h>
-#include <stdint.h>
-#include <string>
-#include <cstring> // for strerror
-#include <iostream>
-#include <iomanip>
-#include <sstream>
-#include <cstdlib>
+#include "tap-encode-decode.h"
+
 #include <cerrno>
+#include <cstdlib>
+#include <cstring> // for strerror
 #include <fcntl.h>
-#include <sys/ioctl.h>
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <sys/un.h>
-#include <net/if.h>
+#include <iomanip>
+#include <iostream>
 #include <linux/if_tun.h>
+#include <net/if.h>
 #include <net/route.h>
 #include <netinet/in.h>
-
-#include "tap-encode-decode.h"
+#include <sstream>
+#include <stdint.h>
+#include <string>
+#include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <sys/un.h>
+#include <unistd.h>
 
 #define TAP_MAGIC 95549
 
 static int gVerbose = 0; // Set to true to turn on logging messages.
 
-#define LOG(msg) \
-  if (gVerbose) \
-    { \
-      std::cout << __FUNCTION__ << "(): " << msg << std::endl;   \
+#define LOG(msg)                                                                                   \
+  if (gVerbose)                                                                                    \
+    {                                                                                              \
+      std::cout << __FUNCTION__ << "(): " << msg << std::endl;                                     \
     }
 
-#define ABORT(msg, printErrno) \
-  std::cout << __FILE__ << ": fatal error at line " << __LINE__ << ": " << __FUNCTION__ << "(): " << msg << std::endl; \
-  if (printErrno) \
-    { \
-      std::cout << "    errno = " << errno << " (" << std::strerror (errno) << ")" << std::endl; \
-    } \
+#define ABORT(msg, printErrno)                                                                     \
+  std::cout << __FILE__ << ": fatal error at line " << __LINE__ << ": " << __FUNCTION__            \
+            << "(): " << msg << std::endl;                                                         \
+  if (printErrno)                                                                                  \
+    {                                                                                              \
+      std::cout << "    errno = " << errno << " (" << std::strerror (errno) << ")" << std::endl;   \
+    }                                                                                              \
   std::exit (-1);
 
-#define ABORT_IF(cond, msg, printErrno) \
-  if (cond) \
-    { \
-      ABORT (msg, printErrno); \
+#define ABORT_IF(cond, msg, printErrno)                                                            \
+  if (cond)                                                                                        \
+    {                                                                                              \
+      ABORT (msg, printErrno);                                                                     \
     }
 
 //
@@ -91,14 +92,13 @@ AsciiToLowCase (char c)
 }
 
 static uint32_t
-AsciiToIpv4 (const char *address)
+AsciiToIpv4 (const char* address)
 {
   uint32_t host = 0;
   while (true)
     {
       uint8_t byte = 0;
-      while (*address != ASCII_DOT
-             && *address != 0)
+      while (*address != ASCII_DOT && *address != 0)
         {
           byte *= 10;
           byte += *address - ASCII_ZERO;
@@ -116,7 +116,7 @@ AsciiToIpv4 (const char *address)
 }
 
 static void
-AsciiToMac48 (const char *str, uint8_t addr[6])
+AsciiToMac48 (const char* str, uint8_t addr[6])
 {
   int i = 0;
   while (*str != 0 && i < 6)
@@ -154,6 +154,7 @@ CreateInetAddress (uint32_t networkOrder)
     struct sockaddr any_socket;
     struct sockaddr_in si;
   } s;
+
   s.si.sin_family = AF_INET;
   s.si.sin_port = 0; // unused
   s.si.sin_addr.s_addr = htonl (networkOrder);
@@ -161,7 +162,7 @@ CreateInetAddress (uint32_t networkOrder)
 }
 
 static void
-SendSocket (const char *path, int fd)
+SendSocket (const char* path, int fd)
 {
   //
   // Open a Unix (local interprocess) socket to call back to the tap bridge
@@ -181,7 +182,7 @@ SendSocket (const char *path, int fd)
   struct sockaddr_un clientAddr;
 
   LOG ("Decode address " << path);
-  bool rc = ns3::TapStringToBuffer (path, (uint8_t *)&clientAddr, &clientAddrLen);
+  bool rc = ns3::TapStringToBuffer (path, (uint8_t*)&clientAddr, &clientAddrLen);
   ABORT_IF (rc == false, "Unable to decode path", 0);
 
   LOG ("Connect");
@@ -208,7 +209,7 @@ SendSocket (const char *path, int fd)
   struct iovec iov;
   uint32_t magic = TAP_MAGIC;
   iov.iov_base = &magic;
-  iov.iov_len = sizeof(magic);
+  iov.iov_len = sizeof (magic);
 
   //
   // The CMSG macros you'll see below are used to create and access control
@@ -221,7 +222,7 @@ SendSocket (const char *path, int fd)
   // an "ancillary element" but the msghdr uses the control message termimology
   // so we call it "control."
   //
-  size_t msg_size = sizeof(int);
+  size_t msg_size = sizeof (int);
   char control[CMSG_SPACE (msg_size)];
 
   //
@@ -255,7 +256,7 @@ SendSocket (const char *path, int fd)
   // We have to put together the first (and only) cmsghdr that will describe
   // the whole package we're sending.
   //
-  struct cmsghdr *cmsg;
+  struct cmsghdr* cmsg;
   cmsg = CMSG_FIRSTHDR (&msg);
   cmsg->cmsg_level = SOL_SOCKET;
   cmsg->cmsg_type = SCM_RIGHTS;
@@ -270,7 +271,7 @@ SendSocket (const char *path, int fd)
   // Finally, we get a pointer to the start of the ancillary data array and
   // put our file descriptor in.
   //
-  int *fdptr = (int*)(CMSG_DATA (cmsg));
+  int* fdptr = (int*)(CMSG_DATA (cmsg));
   *fdptr = fd; //
 
   //
@@ -283,7 +284,12 @@ SendSocket (const char *path, int fd)
 }
 
 static int
-CreateTap (const char *dev, const char *gw, const char *ip, const char *mac, const char *mode, const char *netmask)
+CreateTap (const char* dev,
+           const char* gw,
+           const char* ip,
+           const char* mac,
+           const char* mode,
+           const char* netmask)
 {
   //
   // Creation and management of Tap devices is done via the tun device
@@ -301,10 +307,10 @@ CreateTap (const char *dev, const char *gw, const char *ip, const char *mac, con
   struct ifreq ifr;
   ifr.ifr_flags = IFF_TAP | IFF_NO_PI;
   strcpy (ifr.ifr_name, dev);
-  int status = ioctl (tap, TUNSETIFF, (void *) &ifr);
+  int status = ioctl (tap, TUNSETIFF, (void*)&ifr);
   ABORT_IF (status == -1, "Could not allocate tap device", true);
 
-  std::string tapDeviceName = (char *)ifr.ifr_name;
+  std::string tapDeviceName = (char*)ifr.ifr_name;
   LOG ("Allocated TAP device " << tapDeviceName);
 
   //
@@ -360,16 +366,16 @@ CreateTap (const char *dev, const char *gw, const char *ip, const char *mac, con
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   int c;
-  char *dev = (char *)"";
-  char *gw = NULL;
-  char *ip = NULL;
-  char *mac = NULL;
-  char *netmask = NULL;
-  char *operatingMode = NULL;
-  char *path = NULL;
+  char* dev = (char*)"";
+  char* gw = NULL;
+  char* ip = NULL;
+  char* mac = NULL;
+  char* netmask = NULL;
+  char* operatingMode = NULL;
+  char* path = NULL;
 
   opterr = 0;
 
@@ -377,30 +383,30 @@ main (int argc, char *argv[])
     {
       switch (c)
         {
-          case 'd':
-            dev = optarg;         // name of the new tap device
-            break;
-          case 'g':
-            gw = optarg;          // gateway address for the new device
-            break;
-          case 'i':
-            ip = optarg;          // ip address of the new device
-            break;
-          case 'm':
-            mac = optarg;         // mac address of the new device
-            break;
-          case 'n':
-            netmask = optarg;     // net mask for the new device
-            break;
-          case 'o':
-            operatingMode = optarg; // operating mode of tap bridge
-            break;
-          case 'p':
-            path = optarg;        // path back to the tap bridge
-            break;
-          case 'v':
-            gVerbose = true;
-            break;
+        case 'd':
+          dev = optarg; // name of the new tap device
+          break;
+        case 'g':
+          gw = optarg; // gateway address for the new device
+          break;
+        case 'i':
+          ip = optarg; // ip address of the new device
+          break;
+        case 'm':
+          mac = optarg; // mac address of the new device
+          break;
+        case 'n':
+          netmask = optarg; // net mask for the new device
+          break;
+        case 'o':
+          operatingMode = optarg; // operating mode of tap bridge
+          break;
+        case 'p':
+          path = optarg; // path back to the tap bridge
+          break;
+        case 'v':
+          gVerbose = true;
+          break;
         }
     }
 

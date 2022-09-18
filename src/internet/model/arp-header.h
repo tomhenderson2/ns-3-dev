@@ -21,12 +21,14 @@
 #ifndef ARP_HEADER_H
 #define ARP_HEADER_H
 
-#include "ns3/header.h"
 #include "ns3/address.h"
+#include "ns3/header.h"
 #include "ns3/ipv4-address.h"
+
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup arp
  * \brief The packet header for an ARP packet
@@ -38,8 +40,8 @@ public:
    * \brief Set the ARP request parameters
    * \param sourceHardwareAddress the source hardware address
    * \param sourceProtocolAddress the source IP address
-   * \param destinationHardwareAddress the destination hardware address (usually the broadcast address)
-   * \param destinationProtocolAddress the destination IP address
+   * \param destinationHardwareAddress the destination hardware address (usually the broadcast
+   * address) \param destinationProtocolAddress the destination IP address
    */
   void SetRequest (Address sourceHardwareAddress,
                    Ipv4Address sourceProtocolAddress,
@@ -49,8 +51,8 @@ public:
    * \brief Set the ARP reply parameters
    * \param sourceHardwareAddress the source hardware address
    * \param sourceProtocolAddress the source IP address
-   * \param destinationHardwareAddress the destination hardware address (usually the broadcast address)
-   * \param destinationProtocolAddress the destination IP address
+   * \param destinationHardwareAddress the destination hardware address (usually the broadcast
+   * address) \param destinationProtocolAddress the destination IP address
    */
   void SetReply (Address sourceHardwareAddress,
                  Ipv4Address sourceProtocolAddress,
@@ -99,7 +101,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -110,13 +112,14 @@ public:
   enum ArpType_e
   {
     ARP_TYPE_REQUEST = 1,
-    ARP_TYPE_REPLY   = 2
+    ARP_TYPE_REPLY = 2
   };
-  uint16_t m_type;           //!< type of the ICMP (ARP_TYPE_REQUEST)
-  Address m_macSource;       //!< hardware source address
-  Address m_macDest;         //!< hardware destination address
-  Ipv4Address m_ipv4Source;  //!< IP source address
-  Ipv4Address m_ipv4Dest;    //!< IP destination address
+
+  uint16_t m_type;          //!< type of the ICMP (ARP_TYPE_REQUEST)
+  Address m_macSource;      //!< hardware source address
+  Address m_macDest;        //!< hardware destination address
+  Ipv4Address m_ipv4Source; //!< IP source address
+  Ipv4Address m_ipv4Dest;   //!< IP destination address
 };
 
 } // namespace ns3

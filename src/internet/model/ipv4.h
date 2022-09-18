@@ -20,15 +20,18 @@
 #ifndef IPV4_H
 #define IPV4_H
 
-#include <stdint.h>
-#include "ns3/object.h"
-#include "ns3/socket.h"
+#include "ipv4-interface-address.h"
+#include "ipv4-route.h"
+
 #include "ns3/callback.h"
 #include "ns3/ipv4-address.h"
-#include "ipv4-route.h"
-#include "ipv4-interface-address.h"
+#include "ns3/object.h"
+#include "ns3/socket.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Node;
 class NetDevice;
@@ -145,8 +148,12 @@ public:
    * Higher-level layers call this method to send a packet
    * down the stack to the MAC and PHY layers.
    */
-  virtual void Send (Ptr<Packet> packet, Ipv4Address source,
-                     Ipv4Address destination, uint8_t protocol, Ptr<Ipv4Route> route) = 0;
+  virtual void Send (Ptr<Packet> packet,
+                     Ipv4Address source,
+                     Ipv4Address destination,
+                     uint8_t protocol,
+                     Ptr<Ipv4Route> route)
+      = 0;
 
   /**
    * \param packet packet to send
@@ -237,8 +244,7 @@ public:
    * formed by the input address and mask parameters.  The value -1 is
    * returned if no match is found.
    */
-  virtual int32_t GetInterfaceForPrefix (Ipv4Address address,
-                                         Ipv4Mask mask) const = 0;
+  virtual int32_t GetInterfaceForPrefix (Ipv4Address address, Ipv4Mask mask) const = 0;
 
   /**
    * \param interface The interface number of an Ipv4 interface.
@@ -288,12 +294,12 @@ public:
   virtual bool RemoveAddress (uint32_t interface, uint32_t addressIndex) = 0;
 
   /**
-  * \brief Remove the given address on named Ipv4 interface
-  *
-  * \param interface Interface number of an Ipv4 interface
-  * \param address The address to remove
-  * \returns true if the operation succeeded
-  */
+   * \brief Remove the given address on named Ipv4 interface
+   *
+   * \param interface Interface number of an Ipv4 interface
+   * \param address The address to remove
+   * \returns true if the operation succeeded
+   */
   virtual bool RemoveAddress (uint32_t interface, Ipv4Address address) = 0;
 
   /**
@@ -332,7 +338,9 @@ public:
    * \returns the first primary Ipv4Address that meets the search criteria
    */
   virtual Ipv4Address SelectSourceAddress (Ptr<const NetDevice> device,
-                                           Ipv4Address dst, Ipv4InterfaceAddress::InterfaceAddressScope_e scope) = 0;
+                                           Ipv4Address dst,
+                                           Ipv4InterfaceAddress::InterfaceAddressScope_e scope)
+      = 0;
 
   /**
    * \param interface The interface number of an Ipv4 interface
@@ -431,7 +439,6 @@ public:
    * \param socket Smart pointer to the raw socket to be deleted
    */
   virtual void DeleteRawSocket (Ptr<Socket> socket) = 0;
-
 
   static const uint32_t IF_ANY = 0xffffffff; //!< interface wildcard, meaning any interface
 

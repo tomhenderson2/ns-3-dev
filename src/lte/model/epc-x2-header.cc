@@ -18,22 +18,24 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/log.h"
 #include "ns3/epc-x2-header.h"
 
+#include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EpcX2Header");
 
 NS_OBJECT_ENSURE_REGISTERED (EpcX2Header);
 
 EpcX2Header::EpcX2Header ()
-  : m_messageType (0xfa),
-    m_procedureCode (0xfa),
-    m_lengthOfIes (0xfa),
-    m_numberOfIes (0xfa)
-{}
+    : m_messageType (0xfa),
+      m_procedureCode (0xfa),
+      m_lengthOfIes (0xfa),
+      m_numberOfIes (0xfa)
+{
+}
 
 EpcX2Header::~EpcX2Header ()
 {
@@ -47,10 +49,9 @@ TypeId
 EpcX2Header::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2Header")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EpcX2Header> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<EpcX2Header> ();
   return tid;
 }
 
@@ -97,12 +98,12 @@ EpcX2Header::Deserialize (Buffer::Iterator start)
 }
 
 void
-EpcX2Header::Print (std::ostream &os) const
+EpcX2Header::Print (std::ostream& os) const
 {
-  os << "MessageType=" << (uint32_t) m_messageType;
-  os << " ProcedureCode=" << (uint32_t) m_procedureCode;
-  os << " LengthOfIEs=" << (uint32_t) m_lengthOfIes;
-  os << " NumberOfIEs=" << (uint32_t) m_numberOfIes;
+  os << "MessageType=" << (uint32_t)m_messageType;
+  os << " ProcedureCode=" << (uint32_t)m_procedureCode;
+  os << " LengthOfIEs=" << (uint32_t)m_lengthOfIes;
+  os << " NumberOfIEs=" << (uint32_t)m_numberOfIes;
 }
 
 uint8_t
@@ -129,7 +130,6 @@ EpcX2Header::SetProcedureCode (uint8_t procedureCode)
   m_procedureCode = procedureCode;
 }
 
-
 void
 EpcX2Header::SetLengthOfIes (uint32_t lengthOfIes)
 {
@@ -147,12 +147,12 @@ EpcX2Header::SetNumberOfIes (uint32_t numberOfIes)
 NS_OBJECT_ENSURE_REGISTERED (EpcX2HandoverRequestHeader);
 
 EpcX2HandoverRequestHeader::EpcX2HandoverRequestHeader ()
-  : m_numberOfIes (1 + 1 + 1 + 1),
-    m_headerLength (6 + 5 + 12 + (3 + 4 + 8 + 8 + 4)),
-    m_oldEnbUeX2apId (0xfffa),
-    m_cause (0xfffa),
-    m_targetCellId (0xfffa),
-    m_mmeUeS1apId (0xfffffffa)
+    : m_numberOfIes (1 + 1 + 1 + 1),
+      m_headerLength (6 + 5 + 12 + (3 + 4 + 8 + 8 + 4)),
+      m_oldEnbUeX2apId (0xfffa),
+      m_cause (0xfffa),
+      m_targetCellId (0xfffa),
+      m_mmeUeS1apId (0xfffffffa)
 {
   m_erabsToBeSetupList.clear ();
 }
@@ -172,10 +172,9 @@ TypeId
 EpcX2HandoverRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2HandoverRequestHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EpcX2HandoverRequestHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<EpcX2HandoverRequestHeader> ();
   return tid;
 }
 
@@ -196,47 +195,46 @@ EpcX2HandoverRequestHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
-  i.WriteHtonU16 (10);              // id = OLD_ENB_UE_X2AP_ID
-  i.WriteU8 (0);                    // criticality = REJECT
-  i.WriteU8 (2);                    // length of OLD_ENB_UE_X2AP_ID
+  i.WriteHtonU16 (10); // id = OLD_ENB_UE_X2AP_ID
+  i.WriteU8 (0);       // criticality = REJECT
+  i.WriteU8 (2);       // length of OLD_ENB_UE_X2AP_ID
   i.WriteHtonU16 (m_oldEnbUeX2apId);
 
-  i.WriteHtonU16 (5);               // id = CAUSE
-  i.WriteU8 (1 << 6);               // criticality = IGNORE
-  i.WriteU8 (1);                    // length of CAUSE
+  i.WriteHtonU16 (5); // id = CAUSE
+  i.WriteU8 (1 << 6); // criticality = IGNORE
+  i.WriteU8 (1);      // length of CAUSE
   i.WriteU8 (m_cause);
 
-  i.WriteHtonU16 (11);              // id = TARGET_CELLID
-  i.WriteU8 (0);                    // criticality = REJECT
-  i.WriteU8 (8);                    // length of TARGET_CELLID
-  i.WriteHtonU32 (0x123456);        // fake PLMN
+  i.WriteHtonU16 (11);       // id = TARGET_CELLID
+  i.WriteU8 (0);             // criticality = REJECT
+  i.WriteU8 (8);             // length of TARGET_CELLID
+  i.WriteHtonU32 (0x123456); // fake PLMN
   i.WriteHtonU32 (m_targetCellId << 4);
 
-  i.WriteHtonU16 (14);              // id = UE_CONTEXT_INFORMATION
-  i.WriteU8 (0);                    // criticality = REJECT
+  i.WriteHtonU16 (14); // id = UE_CONTEXT_INFORMATION
+  i.WriteU8 (0);       // criticality = REJECT
 
   i.WriteHtonU32 (m_mmeUeS1apId);
   i.WriteHtonU64 (m_ueAggregateMaxBitRateDownlink);
   i.WriteHtonU64 (m_ueAggregateMaxBitRateUplink);
 
-  std::vector <EpcX2Sap::ErabToBeSetupItem>::size_type sz = m_erabsToBeSetupList.size ();
-  i.WriteHtonU32 (sz);              // number of bearers
-  for (int j = 0; j < (int) sz; j++)
+  std::vector<EpcX2Sap::ErabToBeSetupItem>::size_type sz = m_erabsToBeSetupList.size ();
+  i.WriteHtonU32 (sz); // number of bearers
+  for (int j = 0; j < (int)sz; j++)
     {
-      i.WriteHtonU16 (m_erabsToBeSetupList [j].erabId);
-      i.WriteHtonU16 (m_erabsToBeSetupList [j].erabLevelQosParameters.qci);
-      i.WriteHtonU64 (m_erabsToBeSetupList [j].erabLevelQosParameters.gbrQosInfo.gbrDl);
-      i.WriteHtonU64 (m_erabsToBeSetupList [j].erabLevelQosParameters.gbrQosInfo.gbrUl);
-      i.WriteHtonU64 (m_erabsToBeSetupList [j].erabLevelQosParameters.gbrQosInfo.mbrDl);
-      i.WriteHtonU64 (m_erabsToBeSetupList [j].erabLevelQosParameters.gbrQosInfo.mbrUl);
-      i.WriteU8 (m_erabsToBeSetupList [j].erabLevelQosParameters.arp.priorityLevel);
-      i.WriteU8 (m_erabsToBeSetupList [j].erabLevelQosParameters.arp.preemptionCapability);
-      i.WriteU8 (m_erabsToBeSetupList [j].erabLevelQosParameters.arp.preemptionVulnerability);
-      i.WriteU8 (m_erabsToBeSetupList [j].dlForwarding);
-      i.WriteHtonU32 (m_erabsToBeSetupList [j].transportLayerAddress.Get ());
-      i.WriteHtonU32 (m_erabsToBeSetupList [j].gtpTeid);
+      i.WriteHtonU16 (m_erabsToBeSetupList[j].erabId);
+      i.WriteHtonU16 (m_erabsToBeSetupList[j].erabLevelQosParameters.qci);
+      i.WriteHtonU64 (m_erabsToBeSetupList[j].erabLevelQosParameters.gbrQosInfo.gbrDl);
+      i.WriteHtonU64 (m_erabsToBeSetupList[j].erabLevelQosParameters.gbrQosInfo.gbrUl);
+      i.WriteHtonU64 (m_erabsToBeSetupList[j].erabLevelQosParameters.gbrQosInfo.mbrDl);
+      i.WriteHtonU64 (m_erabsToBeSetupList[j].erabLevelQosParameters.gbrQosInfo.mbrUl);
+      i.WriteU8 (m_erabsToBeSetupList[j].erabLevelQosParameters.arp.priorityLevel);
+      i.WriteU8 (m_erabsToBeSetupList[j].erabLevelQosParameters.arp.preemptionCapability);
+      i.WriteU8 (m_erabsToBeSetupList[j].erabLevelQosParameters.arp.preemptionVulnerability);
+      i.WriteU8 (m_erabsToBeSetupList[j].dlForwarding);
+      i.WriteHtonU32 (m_erabsToBeSetupList[j].transportLayerAddress.Get ());
+      i.WriteHtonU32 (m_erabsToBeSetupList[j].gtpTeid);
     }
-
 }
 
 uint32_t
@@ -273,7 +271,7 @@ EpcX2HandoverRequestHeader::Deserialize (Buffer::Iterator start)
   i.ReadU8 ();
   m_mmeUeS1apId = i.ReadNtohU32 ();
   m_ueAggregateMaxBitRateDownlink = i.ReadNtohU64 ();
-  m_ueAggregateMaxBitRateUplink   = i.ReadNtohU64 ();
+  m_ueAggregateMaxBitRateUplink = i.ReadNtohU64 ();
   int sz = i.ReadNtohU32 ();
   m_headerLength += 27;
   m_numberOfIes++;
@@ -284,7 +282,7 @@ EpcX2HandoverRequestHeader::Deserialize (Buffer::Iterator start)
 
       erabItem.erabId = i.ReadNtohU16 ();
 
-      erabItem.erabLevelQosParameters = EpsBearer ((EpsBearer::Qci) i.ReadNtohU16 ());
+      erabItem.erabLevelQosParameters = EpsBearer ((EpsBearer::Qci)i.ReadNtohU16 ());
       erabItem.erabLevelQosParameters.gbrQosInfo.gbrDl = i.ReadNtohU64 ();
       erabItem.erabLevelQosParameters.gbrQosInfo.gbrUl = i.ReadNtohU64 ();
       erabItem.erabLevelQosParameters.gbrQosInfo.mbrDl = i.ReadNtohU64 ();
@@ -305,7 +303,7 @@ EpcX2HandoverRequestHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-EpcX2HandoverRequestHeader::Print (std::ostream &os) const
+EpcX2HandoverRequestHeader::Print (std::ostream& os) const
 {
   os << "OldEnbUeX2apId = " << m_oldEnbUeX2apId;
   os << " Cause = " << m_cause;
@@ -315,15 +313,15 @@ EpcX2HandoverRequestHeader::Print (std::ostream &os) const
   os << " UeAggrMaxBitRateUplink = " << m_ueAggregateMaxBitRateUplink;
   os << " NumOfBearers = " << m_erabsToBeSetupList.size ();
 
-  std::vector <EpcX2Sap::ErabToBeSetupItem>::size_type sz = m_erabsToBeSetupList.size ();
+  std::vector<EpcX2Sap::ErabToBeSetupItem>::size_type sz = m_erabsToBeSetupList.size ();
   if (sz > 0)
     {
       os << " [";
     }
-  for (int j = 0; j < (int) sz; j++)
+  for (int j = 0; j < (int)sz; j++)
     {
       os << m_erabsToBeSetupList[j].erabId;
-      if (j < (int) sz - 1)
+      if (j < (int)sz - 1)
         {
           os << ", ";
         }
@@ -382,14 +380,14 @@ EpcX2HandoverRequestHeader::SetMmeUeS1apId (uint32_t mmeUeS1apId)
   m_mmeUeS1apId = mmeUeS1apId;
 }
 
-std::vector <EpcX2Sap::ErabToBeSetupItem>
+std::vector<EpcX2Sap::ErabToBeSetupItem>
 EpcX2HandoverRequestHeader::GetBearers () const
 {
   return m_erabsToBeSetupList;
 }
 
 void
-EpcX2HandoverRequestHeader::SetBearers (std::vector <EpcX2Sap::ErabToBeSetupItem> bearers)
+EpcX2HandoverRequestHeader::SetBearers (std::vector<EpcX2Sap::ErabToBeSetupItem> bearers)
 {
   m_headerLength += 48 * bearers.size ();
   m_erabsToBeSetupList = bearers;
@@ -436,11 +434,12 @@ EpcX2HandoverRequestHeader::GetNumberOfIes () const
 NS_OBJECT_ENSURE_REGISTERED (EpcX2HandoverRequestAckHeader);
 
 EpcX2HandoverRequestAckHeader::EpcX2HandoverRequestAckHeader ()
-  : m_numberOfIes (1 + 1 + 1 + 1),
-    m_headerLength (2 + 2 + 4 + 4),
-    m_oldEnbUeX2apId (0xfffa),
-    m_newEnbUeX2apId (0xfffa)
-{}
+    : m_numberOfIes (1 + 1 + 1 + 1),
+      m_headerLength (2 + 2 + 4 + 4),
+      m_oldEnbUeX2apId (0xfffa),
+      m_newEnbUeX2apId (0xfffa)
+{
+}
 
 EpcX2HandoverRequestAckHeader::~EpcX2HandoverRequestAckHeader ()
 {
@@ -456,10 +455,9 @@ TypeId
 EpcX2HandoverRequestAckHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2HandoverRequestAckHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EpcX2HandoverRequestAckHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<EpcX2HandoverRequestAckHeader> ();
   return tid;
 }
 
@@ -483,21 +481,21 @@ EpcX2HandoverRequestAckHeader::Serialize (Buffer::Iterator start) const
   i.WriteHtonU16 (m_oldEnbUeX2apId);
   i.WriteHtonU16 (m_newEnbUeX2apId);
 
-  std::vector <EpcX2Sap::ErabAdmittedItem>::size_type sz = m_erabsAdmittedList.size ();
+  std::vector<EpcX2Sap::ErabAdmittedItem>::size_type sz = m_erabsAdmittedList.size ();
   i.WriteHtonU32 (sz);
-  for (int j = 0; j < (int) sz; j++)
+  for (int j = 0; j < (int)sz; j++)
     {
-      i.WriteHtonU16 (m_erabsAdmittedList [j].erabId);
-      i.WriteHtonU32 (m_erabsAdmittedList [j].ulGtpTeid);
-      i.WriteHtonU32 (m_erabsAdmittedList [j].dlGtpTeid);
+      i.WriteHtonU16 (m_erabsAdmittedList[j].erabId);
+      i.WriteHtonU32 (m_erabsAdmittedList[j].ulGtpTeid);
+      i.WriteHtonU32 (m_erabsAdmittedList[j].dlGtpTeid);
     }
 
-  std::vector <EpcX2Sap::ErabNotAdmittedItem>::size_type sz2 = m_erabsNotAdmittedList.size ();
+  std::vector<EpcX2Sap::ErabNotAdmittedItem>::size_type sz2 = m_erabsNotAdmittedList.size ();
   i.WriteHtonU32 (sz2);
-  for (int j = 0; j < (int) sz2; j++)
+  for (int j = 0; j < (int)sz2; j++)
     {
-      i.WriteHtonU16 (m_erabsNotAdmittedList [j].erabId);
-      i.WriteHtonU16 (m_erabsNotAdmittedList [j].cause);
+      i.WriteHtonU16 (m_erabsNotAdmittedList[j].erabId);
+      i.WriteHtonU16 (m_erabsNotAdmittedList[j].cause);
     }
 }
 
@@ -539,7 +537,7 @@ EpcX2HandoverRequestAckHeader::Deserialize (Buffer::Iterator start)
       EpcX2Sap::ErabNotAdmittedItem erabItem;
 
       erabItem.erabId = i.ReadNtohU16 ();
-      erabItem.cause  = i.ReadNtohU16 ();
+      erabItem.cause = i.ReadNtohU16 ();
 
       m_erabsNotAdmittedList.push_back (erabItem);
       m_headerLength += 4;
@@ -549,21 +547,21 @@ EpcX2HandoverRequestAckHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-EpcX2HandoverRequestAckHeader::Print (std::ostream &os) const
+EpcX2HandoverRequestAckHeader::Print (std::ostream& os) const
 {
   os << "OldEnbUeX2apId=" << m_oldEnbUeX2apId;
   os << " NewEnbUeX2apId=" << m_newEnbUeX2apId;
 
   os << " AdmittedBearers=" << m_erabsAdmittedList.size ();
-  std::vector <EpcX2Sap::ErabAdmittedItem>::size_type sz = m_erabsAdmittedList.size ();
+  std::vector<EpcX2Sap::ErabAdmittedItem>::size_type sz = m_erabsAdmittedList.size ();
   if (sz > 0)
     {
       os << " [";
     }
-  for (int j = 0; j < (int) sz; j++)
+  for (int j = 0; j < (int)sz; j++)
     {
       os << m_erabsAdmittedList[j].erabId;
-      if (j < (int) sz - 1)
+      if (j < (int)sz - 1)
         {
           os << ", ";
         }
@@ -574,15 +572,15 @@ EpcX2HandoverRequestAckHeader::Print (std::ostream &os) const
     }
 
   os << " NotAdmittedBearers=" << m_erabsNotAdmittedList.size ();
-  std::vector <EpcX2Sap::ErabNotAdmittedItem>::size_type sz2 = m_erabsNotAdmittedList.size ();
+  std::vector<EpcX2Sap::ErabNotAdmittedItem>::size_type sz2 = m_erabsNotAdmittedList.size ();
   if (sz2 > 0)
     {
       os << " [";
     }
-  for (int j = 0; j < (int) sz2; j++)
+  for (int j = 0; j < (int)sz2; j++)
     {
       os << m_erabsNotAdmittedList[j].erabId;
-      if (j < (int) sz2 - 1)
+      if (j < (int)sz2 - 1)
         {
           os << ", ";
         }
@@ -591,7 +589,6 @@ EpcX2HandoverRequestAckHeader::Print (std::ostream &os) const
           os << "]";
         }
     }
-
 }
 
 uint16_t
@@ -618,27 +615,28 @@ EpcX2HandoverRequestAckHeader::SetNewEnbUeX2apId (uint16_t x2apId)
   m_newEnbUeX2apId = x2apId;
 }
 
-std::vector <EpcX2Sap::ErabAdmittedItem>
+std::vector<EpcX2Sap::ErabAdmittedItem>
 EpcX2HandoverRequestAckHeader::GetAdmittedBearers () const
 {
   return m_erabsAdmittedList;
 }
 
 void
-EpcX2HandoverRequestAckHeader::SetAdmittedBearers (std::vector <EpcX2Sap::ErabAdmittedItem> bearers)
+EpcX2HandoverRequestAckHeader::SetAdmittedBearers (std::vector<EpcX2Sap::ErabAdmittedItem> bearers)
 {
   m_headerLength += 10 * bearers.size ();
   m_erabsAdmittedList = bearers;
 }
 
-std::vector <EpcX2Sap::ErabNotAdmittedItem>
+std::vector<EpcX2Sap::ErabNotAdmittedItem>
 EpcX2HandoverRequestAckHeader::GetNotAdmittedBearers () const
 {
   return m_erabsNotAdmittedList;
 }
 
 void
-EpcX2HandoverRequestAckHeader::SetNotAdmittedBearers (std::vector <EpcX2Sap::ErabNotAdmittedItem> bearers)
+EpcX2HandoverRequestAckHeader::SetNotAdmittedBearers (
+    std::vector<EpcX2Sap::ErabNotAdmittedItem> bearers)
 {
   m_headerLength += 4 * bearers.size ();
   m_erabsNotAdmittedList = bearers;
@@ -661,12 +659,13 @@ EpcX2HandoverRequestAckHeader::GetNumberOfIes () const
 NS_OBJECT_ENSURE_REGISTERED (EpcX2HandoverPreparationFailureHeader);
 
 EpcX2HandoverPreparationFailureHeader::EpcX2HandoverPreparationFailureHeader ()
-  : m_numberOfIes (1 + 1 + 1),
-    m_headerLength (2 + 2 + 2),
-    m_oldEnbUeX2apId (0xfffa),
-    m_cause (0xfffa),
-    m_criticalityDiagnostics (0xfffa)
-{}
+    : m_numberOfIes (1 + 1 + 1),
+      m_headerLength (2 + 2 + 2),
+      m_oldEnbUeX2apId (0xfffa),
+      m_cause (0xfffa),
+      m_criticalityDiagnostics (0xfffa)
+{
+}
 
 EpcX2HandoverPreparationFailureHeader::~EpcX2HandoverPreparationFailureHeader ()
 {
@@ -681,10 +680,9 @@ TypeId
 EpcX2HandoverPreparationFailureHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2HandoverPreparationFailureHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EpcX2HandoverPreparationFailureHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<EpcX2HandoverPreparationFailureHeader> ();
   return tid;
 }
 
@@ -726,7 +724,7 @@ EpcX2HandoverPreparationFailureHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-EpcX2HandoverPreparationFailureHeader::Print (std::ostream &os) const
+EpcX2HandoverPreparationFailureHeader::Print (std::ostream& os) const
 {
   os << "OldEnbUeX2apId = " << m_oldEnbUeX2apId;
   os << " Cause = " << m_cause;
@@ -786,10 +784,10 @@ EpcX2HandoverPreparationFailureHeader::GetNumberOfIes () const
 NS_OBJECT_ENSURE_REGISTERED (EpcX2SnStatusTransferHeader);
 
 EpcX2SnStatusTransferHeader::EpcX2SnStatusTransferHeader ()
-  : m_numberOfIes (3),
-    m_headerLength (6),
-    m_oldEnbUeX2apId (0xfffa),
-    m_newEnbUeX2apId (0xfffa)
+    : m_numberOfIes (3),
+      m_headerLength (6),
+      m_oldEnbUeX2apId (0xfffa),
+      m_newEnbUeX2apId (0xfffa)
 {
   m_erabsSubjectToStatusTransferList.clear ();
 }
@@ -807,10 +805,9 @@ TypeId
 EpcX2SnStatusTransferHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2SnStatusTransferHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EpcX2SnStatusTransferHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<EpcX2SnStatusTransferHeader> ();
   return tid;
 }
 
@@ -834,12 +831,13 @@ EpcX2SnStatusTransferHeader::Serialize (Buffer::Iterator start) const
   i.WriteHtonU16 (m_oldEnbUeX2apId);
   i.WriteHtonU16 (m_newEnbUeX2apId);
 
-  std::vector <EpcX2Sap::ErabsSubjectToStatusTransferItem>::size_type sz = m_erabsSubjectToStatusTransferList.size ();
-  i.WriteHtonU16 (sz);              // number of ErabsSubjectToStatusTransferItems
+  std::vector<EpcX2Sap::ErabsSubjectToStatusTransferItem>::size_type sz
+      = m_erabsSubjectToStatusTransferList.size ();
+  i.WriteHtonU16 (sz); // number of ErabsSubjectToStatusTransferItems
 
-  for (int j = 0; j < (int) sz; j++)
+  for (int j = 0; j < (int)sz; j++)
     {
-      EpcX2Sap::ErabsSubjectToStatusTransferItem item = m_erabsSubjectToStatusTransferList [j];
+      EpcX2Sap::ErabsSubjectToStatusTransferItem item = m_erabsSubjectToStatusTransferList[j];
 
       i.WriteHtonU16 (item.erabId);
 
@@ -889,9 +887,9 @@ EpcX2SnStatusTransferHeader::Deserialize (Buffer::Iterator start)
         }
 
       ErabItem.ulPdcpSn = i.ReadNtohU16 ();
-      ErabItem.ulHfn    = i.ReadNtohU32 ();
+      ErabItem.ulHfn = i.ReadNtohU32 ();
       ErabItem.dlPdcpSn = i.ReadNtohU16 ();
-      ErabItem.dlHfn    = i.ReadNtohU32 ();
+      ErabItem.dlHfn = i.ReadNtohU32 ();
 
       m_erabsSubjectToStatusTransferList.push_back (ErabItem);
     }
@@ -900,21 +898,22 @@ EpcX2SnStatusTransferHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-EpcX2SnStatusTransferHeader::Print (std::ostream &os) const
+EpcX2SnStatusTransferHeader::Print (std::ostream& os) const
 {
   os << "OldEnbUeX2apId = " << m_oldEnbUeX2apId;
   os << " NewEnbUeX2apId = " << m_newEnbUeX2apId;
   os << " ErabsSubjectToStatusTransferList size = " << m_erabsSubjectToStatusTransferList.size ();
 
-  std::vector <EpcX2Sap::ErabsSubjectToStatusTransferItem>::size_type sz = m_erabsSubjectToStatusTransferList.size ();
+  std::vector<EpcX2Sap::ErabsSubjectToStatusTransferItem>::size_type sz
+      = m_erabsSubjectToStatusTransferList.size ();
   if (sz > 0)
     {
       os << " [";
     }
-  for (int j = 0; j < (int) sz; j++)
+  for (int j = 0; j < (int)sz; j++)
     {
       os << m_erabsSubjectToStatusTransferList[j].erabId;
-      if (j < (int) sz - 1)
+      if (j < (int)sz - 1)
         {
           os << ", ";
         }
@@ -949,14 +948,15 @@ EpcX2SnStatusTransferHeader::SetNewEnbUeX2apId (uint16_t x2apId)
   m_newEnbUeX2apId = x2apId;
 }
 
-std::vector <EpcX2Sap::ErabsSubjectToStatusTransferItem>
+std::vector<EpcX2Sap::ErabsSubjectToStatusTransferItem>
 EpcX2SnStatusTransferHeader::GetErabsSubjectToStatusTransferList () const
 {
   return m_erabsSubjectToStatusTransferList;
 }
 
 void
-EpcX2SnStatusTransferHeader::SetErabsSubjectToStatusTransferList (std::vector <EpcX2Sap::ErabsSubjectToStatusTransferItem> erabs)
+EpcX2SnStatusTransferHeader::SetErabsSubjectToStatusTransferList (
+    std::vector<EpcX2Sap::ErabsSubjectToStatusTransferItem> erabs)
 {
   m_headerLength += erabs.size () * (14 + (EpcX2Sap::m_maxPdcpSn / 8));
   m_erabsSubjectToStatusTransferList = erabs;
@@ -979,11 +979,12 @@ EpcX2SnStatusTransferHeader::GetNumberOfIes () const
 NS_OBJECT_ENSURE_REGISTERED (EpcX2UeContextReleaseHeader);
 
 EpcX2UeContextReleaseHeader::EpcX2UeContextReleaseHeader ()
-  : m_numberOfIes (1 + 1),
-    m_headerLength (2 + 2),
-    m_oldEnbUeX2apId (0xfffa),
-    m_newEnbUeX2apId (0xfffa)
-{}
+    : m_numberOfIes (1 + 1),
+      m_headerLength (2 + 2),
+      m_oldEnbUeX2apId (0xfffa),
+      m_newEnbUeX2apId (0xfffa)
+{
+}
 
 EpcX2UeContextReleaseHeader::~EpcX2UeContextReleaseHeader ()
 {
@@ -997,10 +998,9 @@ TypeId
 EpcX2UeContextReleaseHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2UeContextReleaseHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EpcX2UeContextReleaseHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<EpcX2UeContextReleaseHeader> ();
   return tid;
 }
 
@@ -1039,7 +1039,7 @@ EpcX2UeContextReleaseHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-EpcX2UeContextReleaseHeader::Print (std::ostream &os) const
+EpcX2UeContextReleaseHeader::Print (std::ostream& os) const
 {
   os << "OldEnbUeX2apId=" << m_oldEnbUeX2apId;
   os << " NewEnbUeX2apId=" << m_newEnbUeX2apId;
@@ -1086,8 +1086,8 @@ EpcX2UeContextReleaseHeader::GetNumberOfIes () const
 NS_OBJECT_ENSURE_REGISTERED (EpcX2LoadInformationHeader);
 
 EpcX2LoadInformationHeader::EpcX2LoadInformationHeader ()
-  : m_numberOfIes (1),
-    m_headerLength (6)
+    : m_numberOfIes (1),
+      m_headerLength (6)
 {
   m_cellInformationList.clear ();
 }
@@ -1103,10 +1103,9 @@ TypeId
 EpcX2LoadInformationHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2LoadInformationHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EpcX2LoadInformationHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<EpcX2LoadInformationHeader> ();
   return tid;
 }
 
@@ -1127,57 +1126,62 @@ EpcX2LoadInformationHeader::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
 
-  i.WriteHtonU16 (6);               // id = CELL_INFORMATION
-  i.WriteU8 (1 << 6);               // criticality = IGNORE
-  i.WriteU8 (4);                    // length of CELL_INFORMATION_ID
+  i.WriteHtonU16 (6); // id = CELL_INFORMATION
+  i.WriteU8 (1 << 6); // criticality = IGNORE
+  i.WriteU8 (4);      // length of CELL_INFORMATION_ID
 
-  std::vector <EpcX2Sap::CellInformationItem>::size_type sz = m_cellInformationList.size ();
-  i.WriteHtonU16 (sz);              // number of cellInformationItems
+  std::vector<EpcX2Sap::CellInformationItem>::size_type sz = m_cellInformationList.size ();
+  i.WriteHtonU16 (sz); // number of cellInformationItems
 
-  for (int j = 0; j < (int) sz; j++)
+  for (int j = 0; j < (int)sz; j++)
     {
-      i.WriteHtonU16 (m_cellInformationList [j].sourceCellId);
+      i.WriteHtonU16 (m_cellInformationList[j].sourceCellId);
 
-      std::vector <EpcX2Sap::UlInterferenceOverloadIndicationItem>::size_type sz2;
-      sz2 = m_cellInformationList [j].ulInterferenceOverloadIndicationList.size ();
-      i.WriteHtonU16 (sz2);         // number of UlInterferenceOverloadIndicationItem
+      std::vector<EpcX2Sap::UlInterferenceOverloadIndicationItem>::size_type sz2;
+      sz2 = m_cellInformationList[j].ulInterferenceOverloadIndicationList.size ();
+      i.WriteHtonU16 (sz2); // number of UlInterferenceOverloadIndicationItem
 
-      for (int k = 0; k < (int) sz2; k++)
+      for (int k = 0; k < (int)sz2; k++)
         {
-          i.WriteU8 (m_cellInformationList [j].ulInterferenceOverloadIndicationList [k]);
+          i.WriteU8 (m_cellInformationList[j].ulInterferenceOverloadIndicationList[k]);
         }
 
-      std::vector <EpcX2Sap::UlHighInterferenceInformationItem>::size_type sz3;
-      sz3 = m_cellInformationList [j].ulHighInterferenceInformationList.size ();
-      i.WriteHtonU16 (sz3);         // number of UlHighInterferenceInformationItem
+      std::vector<EpcX2Sap::UlHighInterferenceInformationItem>::size_type sz3;
+      sz3 = m_cellInformationList[j].ulHighInterferenceInformationList.size ();
+      i.WriteHtonU16 (sz3); // number of UlHighInterferenceInformationItem
 
-      for (int k = 0; k < (int) sz3; k++)
+      for (int k = 0; k < (int)sz3; k++)
         {
-          i.WriteHtonU16 (m_cellInformationList [j].ulHighInterferenceInformationList [k].targetCellId);
+          i.WriteHtonU16 (
+              m_cellInformationList[j].ulHighInterferenceInformationList[k].targetCellId);
 
-          std::vector <bool>::size_type sz4;
-          sz4 = m_cellInformationList [j].ulHighInterferenceInformationList [k].ulHighInterferenceIndicationList.size ();
+          std::vector<bool>::size_type sz4;
+          sz4 = m_cellInformationList[j]
+                    .ulHighInterferenceInformationList[k]
+                    .ulHighInterferenceIndicationList.size ();
           i.WriteHtonU16 (sz4);
 
-          for (int m = 0; m < (int) sz4; m++)
+          for (int m = 0; m < (int)sz4; m++)
             {
-              i.WriteU8 (m_cellInformationList [j].ulHighInterferenceInformationList [k].ulHighInterferenceIndicationList [m]);
+              i.WriteU8 (m_cellInformationList[j]
+                             .ulHighInterferenceInformationList[k]
+                             .ulHighInterferenceIndicationList[m]);
             }
         }
 
-      std::vector <bool>::size_type sz5;
-      sz5 = m_cellInformationList [j].relativeNarrowbandTxBand.rntpPerPrbList.size ();
+      std::vector<bool>::size_type sz5;
+      sz5 = m_cellInformationList[j].relativeNarrowbandTxBand.rntpPerPrbList.size ();
       i.WriteHtonU16 (sz5);
 
-      for (int k = 0; k < (int) sz5; k++)
+      for (int k = 0; k < (int)sz5; k++)
         {
-          i.WriteU8 (m_cellInformationList [j].relativeNarrowbandTxBand.rntpPerPrbList [k]);
+          i.WriteU8 (m_cellInformationList[j].relativeNarrowbandTxBand.rntpPerPrbList[k]);
         }
 
-      i.WriteHtonU16 (m_cellInformationList [j].relativeNarrowbandTxBand.rntpThreshold);
-      i.WriteHtonU16 (m_cellInformationList [j].relativeNarrowbandTxBand.antennaPorts);
-      i.WriteHtonU16 (m_cellInformationList [j].relativeNarrowbandTxBand.pB);
-      i.WriteHtonU16 (m_cellInformationList [j].relativeNarrowbandTxBand.pdcchInterferenceImpact);
+      i.WriteHtonU16 (m_cellInformationList[j].relativeNarrowbandTxBand.rntpThreshold);
+      i.WriteHtonU16 (m_cellInformationList[j].relativeNarrowbandTxBand.antennaPorts);
+      i.WriteHtonU16 (m_cellInformationList[j].relativeNarrowbandTxBand.pB);
+      i.WriteHtonU16 (m_cellInformationList[j].relativeNarrowbandTxBand.pdcchInterferenceImpact);
     }
 }
 
@@ -1206,7 +1210,8 @@ EpcX2LoadInformationHeader::Deserialize (Buffer::Iterator start)
       m_headerLength += 2;
       for (int k = 0; k < sz2; k++)
         {
-          EpcX2Sap::UlInterferenceOverloadIndicationItem item = (EpcX2Sap::UlInterferenceOverloadIndicationItem) i.ReadU8 ();
+          EpcX2Sap::UlInterferenceOverloadIndicationItem item
+              = (EpcX2Sap::UlInterferenceOverloadIndicationItem)i.ReadU8 ();
           cellInfoItem.ulInterferenceOverloadIndicationList.push_back (item);
         }
       m_headerLength += sz2;
@@ -1251,45 +1256,48 @@ EpcX2LoadInformationHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-EpcX2LoadInformationHeader::Print (std::ostream &os) const
+EpcX2LoadInformationHeader::Print (std::ostream& os) const
 {
   os << "NumOfCellInformationItems=" << m_cellInformationList.size ();
 }
 
-std::vector <EpcX2Sap::CellInformationItem>
+std::vector<EpcX2Sap::CellInformationItem>
 EpcX2LoadInformationHeader::GetCellInformationList () const
 {
   return m_cellInformationList;
 }
 
 void
-EpcX2LoadInformationHeader::SetCellInformationList (std::vector <EpcX2Sap::CellInformationItem> cellInformationList)
+EpcX2LoadInformationHeader::SetCellInformationList (
+    std::vector<EpcX2Sap::CellInformationItem> cellInformationList)
 {
   m_cellInformationList = cellInformationList;
   m_headerLength += 2;
 
-  std::vector <EpcX2Sap::CellInformationItem>::size_type sz = m_cellInformationList.size ();
-  for (int j = 0; j < (int) sz; j++)
+  std::vector<EpcX2Sap::CellInformationItem>::size_type sz = m_cellInformationList.size ();
+  for (int j = 0; j < (int)sz; j++)
     {
       m_headerLength += 2;
 
-      std::vector <EpcX2Sap::UlInterferenceOverloadIndicationItem>::size_type sz2;
-      sz2 = m_cellInformationList [j].ulInterferenceOverloadIndicationList.size ();
+      std::vector<EpcX2Sap::UlInterferenceOverloadIndicationItem>::size_type sz2;
+      sz2 = m_cellInformationList[j].ulInterferenceOverloadIndicationList.size ();
       m_headerLength += 2 + sz2;
 
-      std::vector <EpcX2Sap::UlHighInterferenceInformationItem>::size_type sz3;
-      sz3 = m_cellInformationList [j].ulHighInterferenceInformationList.size ();
+      std::vector<EpcX2Sap::UlHighInterferenceInformationItem>::size_type sz3;
+      sz3 = m_cellInformationList[j].ulHighInterferenceInformationList.size ();
       m_headerLength += 2;
 
-      for (int k = 0; k < (int) sz3; k++)
+      for (int k = 0; k < (int)sz3; k++)
         {
-          std::vector <bool>::size_type sz4;
-          sz4 = m_cellInformationList [j].ulHighInterferenceInformationList [k].ulHighInterferenceIndicationList.size ();
+          std::vector<bool>::size_type sz4;
+          sz4 = m_cellInformationList[j]
+                    .ulHighInterferenceInformationList[k]
+                    .ulHighInterferenceIndicationList.size ();
           m_headerLength += 2 + 2 + sz4;
         }
 
-      std::vector <bool>::size_type sz5;
-      sz5 = m_cellInformationList [j].relativeNarrowbandTxBand.rntpPerPrbList.size ();
+      std::vector<bool>::size_type sz5;
+      sz5 = m_cellInformationList[j].relativeNarrowbandTxBand.rntpPerPrbList.size ();
       m_headerLength += 2 + sz5 + 8;
     }
 }
@@ -1311,10 +1319,10 @@ EpcX2LoadInformationHeader::GetNumberOfIes () const
 NS_OBJECT_ENSURE_REGISTERED (EpcX2ResourceStatusUpdateHeader);
 
 EpcX2ResourceStatusUpdateHeader::EpcX2ResourceStatusUpdateHeader ()
-  : m_numberOfIes (3),
-    m_headerLength (6),
-    m_enb1MeasurementId (0xfffa),
-    m_enb2MeasurementId (0xfffa)
+    : m_numberOfIes (3),
+      m_headerLength (6),
+      m_enb1MeasurementId (0xfffa),
+      m_enb2MeasurementId (0xfffa)
 {
   m_cellMeasurementResultList.clear ();
 }
@@ -1332,10 +1340,9 @@ TypeId
 EpcX2ResourceStatusUpdateHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EpcX2ResourceStatusUpdateHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EpcX2ResourceStatusUpdateHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<EpcX2ResourceStatusUpdateHeader> ();
   return tid;
 }
 
@@ -1359,12 +1366,13 @@ EpcX2ResourceStatusUpdateHeader::Serialize (Buffer::Iterator start) const
   i.WriteHtonU16 (m_enb1MeasurementId);
   i.WriteHtonU16 (m_enb2MeasurementId);
 
-  std::vector <EpcX2Sap::CellMeasurementResultItem>::size_type sz = m_cellMeasurementResultList.size ();
-  i.WriteHtonU16 (sz);              // number of CellMeasurementResultItem
+  std::vector<EpcX2Sap::CellMeasurementResultItem>::size_type sz
+      = m_cellMeasurementResultList.size ();
+  i.WriteHtonU16 (sz); // number of CellMeasurementResultItem
 
-  for (int j = 0; j < (int) sz; j++)
+  for (int j = 0; j < (int)sz; j++)
     {
-      EpcX2Sap::CellMeasurementResultItem item = m_cellMeasurementResultList [j];
+      EpcX2Sap::CellMeasurementResultItem item = m_cellMeasurementResultList[j];
 
       i.WriteHtonU16 (item.sourceCellId);
       i.WriteU8 (item.dlHardwareLoadIndicator);
@@ -1400,10 +1408,10 @@ EpcX2ResourceStatusUpdateHeader::Deserialize (Buffer::Iterator start)
       EpcX2Sap::CellMeasurementResultItem item;
 
       item.sourceCellId = i.ReadNtohU16 ();
-      item.dlHardwareLoadIndicator = (EpcX2Sap::LoadIndicator) i.ReadU8 ();
-      item.ulHardwareLoadIndicator = (EpcX2Sap::LoadIndicator) i.ReadU8 ();
-      item.dlS1TnlLoadIndicator = (EpcX2Sap::LoadIndicator) i.ReadU8 ();
-      item.ulS1TnlLoadIndicator = (EpcX2Sap::LoadIndicator) i.ReadU8 ();
+      item.dlHardwareLoadIndicator = (EpcX2Sap::LoadIndicator)i.ReadU8 ();
+      item.ulHardwareLoadIndicator = (EpcX2Sap::LoadIndicator)i.ReadU8 ();
+      item.dlS1TnlLoadIndicator = (EpcX2Sap::LoadIndicator)i.ReadU8 ();
+      item.ulS1TnlLoadIndicator = (EpcX2Sap::LoadIndicator)i.ReadU8 ();
 
       item.dlGbrPrbUsage = i.ReadNtohU16 ();
       item.ulGbrPrbUsage = i.ReadNtohU16 ();
@@ -1427,7 +1435,7 @@ EpcX2ResourceStatusUpdateHeader::Deserialize (Buffer::Iterator start)
 }
 
 void
-EpcX2ResourceStatusUpdateHeader::Print (std::ostream &os) const
+EpcX2ResourceStatusUpdateHeader::Print (std::ostream& os) const
 {
   os << "Enb1MeasurementId = " << m_enb1MeasurementId
      << " Enb2MeasurementId = " << m_enb2MeasurementId
@@ -1458,18 +1466,20 @@ EpcX2ResourceStatusUpdateHeader::SetEnb2MeasurementId (uint16_t enb2MeasurementI
   m_enb2MeasurementId = enb2MeasurementId;
 }
 
-std::vector <EpcX2Sap::CellMeasurementResultItem>
+std::vector<EpcX2Sap::CellMeasurementResultItem>
 EpcX2ResourceStatusUpdateHeader::GetCellMeasurementResultList () const
 {
   return m_cellMeasurementResultList;
 }
 
 void
-EpcX2ResourceStatusUpdateHeader::SetCellMeasurementResultList (std::vector <EpcX2Sap::CellMeasurementResultItem> cellMeasurementResultList)
+EpcX2ResourceStatusUpdateHeader::SetCellMeasurementResultList (
+    std::vector<EpcX2Sap::CellMeasurementResultItem> cellMeasurementResultList)
 {
   m_cellMeasurementResultList = cellMeasurementResultList;
 
-  std::vector <EpcX2Sap::CellMeasurementResultItem>::size_type sz = m_cellMeasurementResultList.size ();
+  std::vector<EpcX2Sap::CellMeasurementResultItem>::size_type sz
+      = m_cellMeasurementResultList.size ();
   m_headerLength += sz * 26;
 }
 

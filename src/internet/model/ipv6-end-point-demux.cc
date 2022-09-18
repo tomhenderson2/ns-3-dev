@@ -19,17 +19,20 @@
  */
 
 #include "ipv6-end-point-demux.h"
+
 #include "ipv6-end-point.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv6EndPointDemux");
 
 Ipv6EndPointDemux::Ipv6EndPointDemux ()
-  : m_ephemeral (49152),
-    m_portFirst (49152),
-    m_portLast (65535)
+    : m_ephemeral (49152),
+      m_portFirst (49152),
+      m_portLast (65535)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -39,18 +42,19 @@ Ipv6EndPointDemux::~Ipv6EndPointDemux ()
   NS_LOG_FUNCTION (this);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      Ipv6EndPoint *endPoint = *i;
+      Ipv6EndPoint* endPoint = *i;
       delete endPoint;
     }
   m_endPoints.clear ();
 }
 
-bool Ipv6EndPointDemux::LookupPortLocal (uint16_t port)
+bool
+Ipv6EndPointDemux::LookupPortLocal (uint16_t port)
 {
   NS_LOG_FUNCTION (this << port);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      if ((*i)->GetLocalPort  () == port)
+      if ((*i)->GetLocalPort () == port)
         {
           return true;
         }
@@ -58,13 +62,13 @@ bool Ipv6EndPointDemux::LookupPortLocal (uint16_t port)
   return false;
 }
 
-bool Ipv6EndPointDemux::LookupLocal (Ptr<NetDevice> boundNetDevice, Ipv6Address addr, uint16_t port)
+bool
+Ipv6EndPointDemux::LookupLocal (Ptr<NetDevice> boundNetDevice, Ipv6Address addr, uint16_t port)
 {
   NS_LOG_FUNCTION (this << addr << port);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      if ((*i)->GetLocalPort () == port
-          && (*i)->GetLocalAddress () == addr
+      if ((*i)->GetLocalPort () == port && (*i)->GetLocalAddress () == addr
           && (*i)->GetBoundNetDevice () == boundNetDevice)
         {
           return true;
@@ -73,7 +77,8 @@ bool Ipv6EndPointDemux::LookupLocal (Ptr<NetDevice> boundNetDevice, Ipv6Address 
   return false;
 }
 
-Ipv6EndPoint* Ipv6EndPointDemux::Allocate ()
+Ipv6EndPoint*
+Ipv6EndPointDemux::Allocate ()
 {
   NS_LOG_FUNCTION (this);
   uint16_t port = AllocateEphemeralPort ();
@@ -82,13 +87,14 @@ Ipv6EndPoint* Ipv6EndPointDemux::Allocate ()
       NS_LOG_WARN ("Ephemeral port allocation failed.");
       return 0;
     }
-  Ipv6EndPoint *endPoint = new Ipv6EndPoint (Ipv6Address::GetAny (), port);
+  Ipv6EndPoint* endPoint = new Ipv6EndPoint (Ipv6Address::GetAny (), port);
   m_endPoints.push_back (endPoint);
   NS_LOG_DEBUG ("Now have >>" << m_endPoints.size () << "<< endpoints.");
   return endPoint;
 }
 
-Ipv6EndPoint* Ipv6EndPointDemux::Allocate (Ipv6Address address)
+Ipv6EndPoint*
+Ipv6EndPointDemux::Allocate (Ipv6Address address)
 {
   NS_LOG_FUNCTION (this << address);
   uint16_t port = AllocateEphemeralPort ();
@@ -97,20 +103,22 @@ Ipv6EndPoint* Ipv6EndPointDemux::Allocate (Ipv6Address address)
       NS_LOG_WARN ("Ephemeral port allocation failed.");
       return 0;
     }
-  Ipv6EndPoint *endPoint = new Ipv6EndPoint (address, port);
+  Ipv6EndPoint* endPoint = new Ipv6EndPoint (address, port);
   m_endPoints.push_back (endPoint);
   NS_LOG_DEBUG ("Now have >>" << m_endPoints.size () << "<< endpoints.");
   return endPoint;
 }
 
-Ipv6EndPoint* Ipv6EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port)
+Ipv6EndPoint*
+Ipv6EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port)
 {
   NS_LOG_FUNCTION (this << boundNetDevice << port);
 
   return Allocate (boundNetDevice, Ipv6Address::GetAny (), port);
 }
 
-Ipv6EndPoint* Ipv6EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice, Ipv6Address address, uint16_t port)
+Ipv6EndPoint*
+Ipv6EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice, Ipv6Address address, uint16_t port)
 {
   NS_LOG_FUNCTION (this << boundNetDevice << address << port);
   if (LookupLocal (boundNetDevice, address, port) || LookupLocal (0, address, port))
@@ -118,30 +126,31 @@ Ipv6EndPoint* Ipv6EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice, Ipv6Ad
       NS_LOG_WARN ("Duplicated endpoint.");
       return 0;
     }
-  Ipv6EndPoint *endPoint = new Ipv6EndPoint (address, port);
+  Ipv6EndPoint* endPoint = new Ipv6EndPoint (address, port);
   m_endPoints.push_back (endPoint);
   NS_LOG_DEBUG ("Now have >>" << m_endPoints.size () << "<< endpoints.");
   return endPoint;
 }
 
-Ipv6EndPoint* Ipv6EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice,
-                                           Ipv6Address localAddress, uint16_t localPort,
-                                           Ipv6Address peerAddress, uint16_t peerPort)
+Ipv6EndPoint*
+Ipv6EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice,
+                             Ipv6Address localAddress,
+                             uint16_t localPort,
+                             Ipv6Address peerAddress,
+                             uint16_t peerPort)
 {
   NS_LOG_FUNCTION (this << boundNetDevice << localAddress << localPort << peerAddress << peerPort);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
-      if ((*i)->GetLocalPort () == localPort
-          && (*i)->GetLocalAddress () == localAddress
-          && (*i)->GetPeerPort () == peerPort
-          && (*i)->GetPeerAddress () == peerAddress
+      if ((*i)->GetLocalPort () == localPort && (*i)->GetLocalAddress () == localAddress
+          && (*i)->GetPeerPort () == peerPort && (*i)->GetPeerAddress () == peerAddress
           && ((*i)->GetBoundNetDevice () == boundNetDevice || !(*i)->GetBoundNetDevice ()))
         {
           NS_LOG_WARN ("Duplicated endpoint.");
           return 0;
         }
     }
-  Ipv6EndPoint *endPoint = new Ipv6EndPoint (localAddress, localPort);
+  Ipv6EndPoint* endPoint = new Ipv6EndPoint (localAddress, localPort);
   endPoint->SetPeer (peerAddress, peerPort);
   m_endPoints.push_back (endPoint);
 
@@ -150,7 +159,8 @@ Ipv6EndPoint* Ipv6EndPointDemux::Allocate (Ptr<NetDevice> boundNetDevice,
   return endPoint;
 }
 
-void Ipv6EndPointDemux::DeAllocate (Ipv6EndPoint *endPoint)
+void
+Ipv6EndPointDemux::DeAllocate (Ipv6EndPoint* endPoint)
 {
   NS_LOG_FUNCTION (this);
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
@@ -169,9 +179,12 @@ void Ipv6EndPointDemux::DeAllocate (Ipv6EndPoint *endPoint)
  * Otherwise, if we find a generic match, we return it.
  * Otherwise, we return 0.
  */
-Ipv6EndPointDemux::EndPoints Ipv6EndPointDemux::Lookup (Ipv6Address daddr, uint16_t dport,
-                                                        Ipv6Address saddr, uint16_t sport,
-                                                        Ptr<Ipv6Interface> incomingInterface)
+Ipv6EndPointDemux::EndPoints
+Ipv6EndPointDemux::Lookup (Ipv6Address daddr,
+                           uint16_t dport,
+                           Ipv6Address saddr,
+                           uint16_t sport,
+                           Ptr<Ipv6Interface> incomingInterface)
 {
   NS_LOG_FUNCTION (this << daddr << dport << saddr << sport << incomingInterface);
 
@@ -185,10 +198,9 @@ Ipv6EndPointDemux::EndPoints Ipv6EndPointDemux::Lookup (Ipv6Address daddr, uint1
     {
       Ipv6EndPoint* endP = *i;
 
-      NS_LOG_DEBUG ("Looking at endpoint dport=" << endP->GetLocalPort ()
-                                                 << " daddr=" << endP->GetLocalAddress ()
-                                                 << " sport=" << endP->GetPeerPort ()
-                                                 << " saddr=" << endP->GetPeerAddress ());
+      NS_LOG_DEBUG ("Looking at endpoint dport="
+                    << endP->GetLocalPort () << " daddr=" << endP->GetLocalAddress ()
+                    << " sport=" << endP->GetPeerPort () << " saddr=" << endP->GetPeerAddress ());
 
       if (!endP->IsRxEnabled ())
         {
@@ -199,8 +211,7 @@ Ipv6EndPointDemux::EndPoints Ipv6EndPointDemux::Lookup (Ipv6Address daddr, uint1
 
       if (endP->GetLocalPort () != dport)
         {
-          NS_LOG_LOGIC ("Skipping endpoint " << &endP
-                                             << " because endpoint dport "
+          NS_LOG_LOGIC ("Skipping endpoint " << &endP << " because endpoint dport "
                                              << endP->GetLocalPort ()
                                              << " does not match packet dport " << dport);
           continue;
@@ -214,10 +225,10 @@ Ipv6EndPointDemux::EndPoints Ipv6EndPointDemux::Lookup (Ipv6Address daddr, uint1
             }
           if (endP->GetBoundNetDevice () != incomingInterface->GetDevice ())
             {
-              NS_LOG_LOGIC ("Skipping endpoint " << &endP
-                                                 << " because endpoint is bound to specific device and"
-                                                 << endP->GetBoundNetDevice ()
-                                                 << " does not match packet device " << incomingInterface->GetDevice ());
+              NS_LOG_LOGIC ("Skipping endpoint "
+                            << &endP << " because endpoint is bound to specific device and"
+                            << endP->GetBoundNetDevice () << " does not match packet device "
+                            << incomingInterface->GetDevice ());
               continue;
             }
         }
@@ -227,7 +238,8 @@ Ipv6EndPointDemux::EndPoints Ipv6EndPointDemux::Lookup (Ipv6Address daddr, uint1
 
       bool localAddressMatchesWildCard = endP->GetLocalAddress () == Ipv6Address::GetAny ();
       bool localAddressMatchesExact = endP->GetLocalAddress () == daddr;
-      bool localAddressMatchesAllRouters = endP->GetLocalAddress () == Ipv6Address::GetAllRoutersMulticast ();
+      bool localAddressMatchesAllRouters
+          = endP->GetLocalAddress () == Ipv6Address::GetAllRoutersMulticast ();
 
       /* if no match here, keep looking */
       if (!(localAddressMatchesExact || localAddressMatchesWildCard))
@@ -251,27 +263,20 @@ Ipv6EndPointDemux::EndPoints Ipv6EndPointDemux::Lookup (Ipv6Address daddr, uint1
         }
 
       /* Now figure out which return list to add this one to */
-      if (localAddressMatchesWildCard
-          && remotePeerMatchesWildCard
-          && remoteAddressMatchesWildCard)
+      if (localAddressMatchesWildCard && remotePeerMatchesWildCard && remoteAddressMatchesWildCard)
         { /* Only local port matches exactly */
           retval1.push_back (endP);
         }
-      if ((localAddressMatchesExact || (localAddressMatchesAllRouters))
-          && remotePeerMatchesWildCard
+      if ((localAddressMatchesExact || (localAddressMatchesAllRouters)) && remotePeerMatchesWildCard
           && remoteAddressMatchesWildCard)
         { /* Only local port and local address matches exactly */
           retval2.push_back (endP);
         }
-      if (localAddressMatchesWildCard
-          && remotePeerMatchesExact
-          && remoteAddressMatchesExact)
+      if (localAddressMatchesWildCard && remotePeerMatchesExact && remoteAddressMatchesExact)
         { /* All but local address */
           retval3.push_back (endP);
         }
-      if (localAddressMatchesExact
-          && remotePeerMatchesExact
-          && remoteAddressMatchesExact)
+      if (localAddressMatchesExact && remotePeerMatchesExact && remoteAddressMatchesExact)
         { /* All 4 match */
           retval4.push_back (endP);
         }
@@ -296,14 +301,17 @@ Ipv6EndPointDemux::EndPoints Ipv6EndPointDemux::Lookup (Ipv6Address daddr, uint1
       retval = retval1;
     }
 
-  NS_ABORT_MSG_IF (retval.size () > 1, "Too many endpoints - perhaps you created too many sockets without binding them to different NetDevices.");
-  return retval;  // might be empty if no matches
+  NS_ABORT_MSG_IF (retval.size () > 1,
+                   "Too many endpoints - perhaps you created too many sockets without binding them "
+                   "to different NetDevices.");
+  return retval; // might be empty if no matches
 }
 
-Ipv6EndPoint* Ipv6EndPointDemux::SimpleLookup (Ipv6Address dst, uint16_t dport, Ipv6Address src, uint16_t sport)
+Ipv6EndPoint*
+Ipv6EndPointDemux::SimpleLookup (Ipv6Address dst, uint16_t dport, Ipv6Address src, uint16_t sport)
 {
   uint32_t genericity = 3;
-  Ipv6EndPoint *generic = 0;
+  Ipv6EndPoint* generic = 0;
 
   for (EndPointsI i = m_endPoints.begin (); i != m_endPoints.end (); i++)
     {
@@ -340,7 +348,8 @@ Ipv6EndPoint* Ipv6EndPointDemux::SimpleLookup (Ipv6Address dst, uint16_t dport, 
   return generic;
 }
 
-uint16_t Ipv6EndPointDemux::AllocateEphemeralPort ()
+uint16_t
+Ipv6EndPointDemux::AllocateEphemeralPort ()
 {
   NS_LOG_FUNCTION (this);
   uint16_t port = m_ephemeral;
@@ -362,10 +371,10 @@ uint16_t Ipv6EndPointDemux::AllocateEphemeralPort ()
   return port;
 }
 
-Ipv6EndPointDemux::EndPoints Ipv6EndPointDemux::GetEndPoints () const
+Ipv6EndPointDemux::EndPoints
+Ipv6EndPointDemux::GetEndPoints () const
 {
   return m_endPoints;
 }
 
 } /* namespace ns3 */
-

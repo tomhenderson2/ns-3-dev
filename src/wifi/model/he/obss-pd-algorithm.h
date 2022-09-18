@@ -21,11 +21,13 @@
 #ifndef OBSS_PD_ALGORITHM_H
 #define OBSS_PD_ALGORITHM_H
 
-#include "ns3/object.h"
-#include "ns3/traced-callback.h"
 #include "he-configuration.h"
 
-namespace ns3 {
+#include "ns3/object.h"
+#include "ns3/traced-callback.h"
+
+namespace ns3
+{
 
 struct HeSigAParameters;
 
@@ -80,7 +82,11 @@ public:
    * \param [in] txPowerMaxDbmSiso The SISO TX power restricted level (dBm)
    * \param [in] txPowerMaxDbmMimo The MIMO TX power restricted level (dBm)
    */
-  typedef void (* ResetTracedCallback)(uint8_t bssColor, double rssiDbm, bool powerRestricted, double txPowerMaxDbmSiso, double txPowerMaxDbmMimo);
+  typedef void (*ResetTracedCallback) (uint8_t bssColor,
+                                       double rssiDbm,
+                                       bool powerRestricted,
+                                       double txPowerMaxDbmSiso,
+                                       double txPowerMaxDbmMimo);
 
   /**
    * \param level the current OBSS PD level in dBm
@@ -106,9 +112,9 @@ private:
   /**
    * TracedCallback signature for PHY reset events.
    */
-  TracedCallback<uint8_t, double, bool, double, double>  m_resetEvent;
+  TracedCallback<uint8_t, double, bool, double, double> m_resetEvent;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* OBSS_PD_ALGORITHM_H */

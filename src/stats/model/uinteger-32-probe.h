@@ -28,7 +28,8 @@
 #include "ns3/probe.h"
 #include "ns3/traced-value.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup probes

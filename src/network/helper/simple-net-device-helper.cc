@@ -18,25 +18,26 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/abort.h"
-#include "ns3/log.h"
-#include "ns3/simulator.h"
-#include "ns3/object-factory.h"
-#include "ns3/queue.h"
-#include "ns3/net-device-queue-interface.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/simple-channel.h"
-#include "ns3/config.h"
-#include "ns3/packet.h"
-#include "ns3/names.h"
-#include "ns3/boolean.h"
-
-#include "ns3/trace-helper.h"
 #include "simple-net-device-helper.h"
+
+#include "ns3/abort.h"
+#include "ns3/boolean.h"
+#include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/net-device-queue-interface.h"
+#include "ns3/object-factory.h"
+#include "ns3/packet.h"
+#include "ns3/queue.h"
+#include "ns3/simple-channel.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/trace-helper.h"
 
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SimpleNetDeviceHelper");
 
@@ -51,10 +52,14 @@ SimpleNetDeviceHelper::SimpleNetDeviceHelper ()
 
 void
 SimpleNetDeviceHelper::SetQueue (std::string type,
-                                 std::string n1, const AttributeValue &v1,
-                                 std::string n2, const AttributeValue &v2,
-                                 std::string n3, const AttributeValue &v3,
-                                 std::string n4, const AttributeValue &v4)
+                                 std::string n1,
+                                 const AttributeValue& v1,
+                                 std::string n2,
+                                 const AttributeValue& v2,
+                                 std::string n3,
+                                 const AttributeValue& v3,
+                                 std::string n4,
+                                 const AttributeValue& v4)
 {
   QueueBase::AppendItemTypeIfNotPresent (type, "Packet");
 
@@ -67,10 +72,14 @@ SimpleNetDeviceHelper::SetQueue (std::string type,
 
 void
 SimpleNetDeviceHelper::SetChannel (std::string type,
-                                   std::string n1, const AttributeValue &v1,
-                                   std::string n2, const AttributeValue &v2,
-                                   std::string n3, const AttributeValue &v3,
-                                   std::string n4, const AttributeValue &v4)
+                                   std::string n1,
+                                   const AttributeValue& v1,
+                                   std::string n2,
+                                   const AttributeValue& v2,
+                                   std::string n3,
+                                   const AttributeValue& v3,
+                                   std::string n4,
+                                   const AttributeValue& v4)
 {
   m_channelFactory.SetTypeId (type);
   m_channelFactory.Set (n1, v1);
@@ -80,13 +89,13 @@ SimpleNetDeviceHelper::SetChannel (std::string type,
 }
 
 void
-SimpleNetDeviceHelper::SetDeviceAttribute (std::string n1, const AttributeValue &v1)
+SimpleNetDeviceHelper::SetDeviceAttribute (std::string n1, const AttributeValue& v1)
 {
   m_deviceFactory.Set (n1, v1);
 }
 
 void
-SimpleNetDeviceHelper::SetChannelAttribute (std::string n1, const AttributeValue &v1)
+SimpleNetDeviceHelper::SetChannelAttribute (std::string n1, const AttributeValue& v1)
 {
   m_channelFactory.Set (n1, v1);
 }
@@ -117,7 +126,7 @@ SimpleNetDeviceHelper::Install (Ptr<Node> node, Ptr<SimpleChannel> channel) cons
 }
 
 NetDeviceContainer
-SimpleNetDeviceHelper::Install (const NodeContainer &c) const
+SimpleNetDeviceHelper::Install (const NodeContainer& c) const
 {
   Ptr<SimpleChannel> channel = m_channelFactory.Create<SimpleChannel> ();
 
@@ -125,7 +134,7 @@ SimpleNetDeviceHelper::Install (const NodeContainer &c) const
 }
 
 NetDeviceContainer
-SimpleNetDeviceHelper::Install (const NodeContainer &c, Ptr<SimpleChannel> channel) const
+SimpleNetDeviceHelper::Install (const NodeContainer& c, Ptr<SimpleChannel> channel) const
 {
   NetDeviceContainer devs;
 
@@ -145,9 +154,10 @@ SimpleNetDeviceHelper::InstallPriv (Ptr<Node> node, Ptr<SimpleChannel> channel) 
   device->SetAddress (Mac48Address::Allocate ());
   node->AddDevice (device);
   device->SetChannel (channel);
-  Ptr<Queue<Packet> > queue = m_queueFactory.Create<Queue<Packet> > ();
+  Ptr<Queue<Packet>> queue = m_queueFactory.Create<Queue<Packet>> ();
   device->SetQueue (queue);
-  NS_ASSERT_MSG (!m_pointToPointMode || (channel->GetNDevices () <= 2), "Device set to PointToPoint and more than 2 devices on the channel.");
+  NS_ASSERT_MSG (!m_pointToPointMode || (channel->GetNDevices () <= 2),
+                 "Device set to PointToPoint and more than 2 devices on the channel.");
   if (m_enableFlowControl)
     {
       // Aggregate a NetDeviceQueueInterface object

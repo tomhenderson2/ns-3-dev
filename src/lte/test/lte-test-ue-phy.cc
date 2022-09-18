@@ -18,10 +18,12 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/log.h"
 #include "lte-test-ue-phy.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteTestUePhy");
 
@@ -34,13 +36,14 @@ LteTestUePhy::LteTestUePhy ()
 }
 
 LteTestUePhy::LteTestUePhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy)
-  : LtePhy (dlPhy, ulPhy)
+    : LtePhy (dlPhy, ulPhy)
 {
   NS_LOG_FUNCTION (this);
 }
 
 LteTestUePhy::~LteTestUePhy ()
-{}
+{
+}
 
 void
 LteTestUePhy::DoDispose ()
@@ -53,10 +56,8 @@ LteTestUePhy::DoDispose ()
 TypeId
 LteTestUePhy::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteTestUePhy")
-    .SetParent<LtePhy> ()
-    .AddConstructor<LteTestUePhy> ()
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteTestUePhy").SetParent<LtePhy> ().AddConstructor<LteTestUePhy> ();
   return tid;
 }
 
@@ -120,6 +121,5 @@ LteTestUePhy::GetSinr ()
 
   return m_sinr;
 }
-
 
 } // namespace ns3

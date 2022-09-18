@@ -18,13 +18,13 @@
  */
 
 #include "ns3/abort.h"
-#include "ns3/test.h"
-#include "ns3/config.h"
 #include "ns3/buildings-channel-condition-model.h"
-#include "ns3/constant-position-mobility-model.h"
 #include "ns3/buildings-module.h"
+#include "ns3/config.h"
+#include "ns3/constant-position-mobility-model.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -62,8 +62,8 @@ private:
    */
   typedef struct
   {
-    Vector m_positionA; //!< the position of the first node
-    Vector m_positionB; //!< the position of the second node
+    Vector m_positionA;                            //!< the position of the first node
+    Vector m_positionB;                            //!< the position of the second node
     ChannelCondition::LosConditionValue m_losCond; //!< the correct channel condition
   } TestVector;
 
@@ -71,11 +71,14 @@ private:
 };
 
 BuildingsChannelConditionModelTestCase::BuildingsChannelConditionModelTestCase ()
-  : TestCase ("Test case for the BuildingsChannelConditionModel"), m_testVectors ()
-{}
+    : TestCase ("Test case for the BuildingsChannelConditionModel"),
+      m_testVectors ()
+{
+}
 
 BuildingsChannelConditionModelTestCase::~BuildingsChannelConditionModelTestCase ()
-{}
+{
+}
 
 void
 BuildingsChannelConditionModelTestCase::DoRun (void)
@@ -133,8 +136,11 @@ BuildingsChannelConditionModelTestCase::DoRun (void)
       buildingInfoA->MakeConsistent (b);
       Ptr<ChannelCondition> cond = condModel->GetChannelCondition (a, b);
 
-      NS_LOG_DEBUG ("Got " << cond->GetLosCondition () << " expected condition " << testVector.m_losCond);
-      NS_TEST_ASSERT_MSG_EQ (cond->GetLosCondition (), testVector.m_losCond, " Got unexpected channel condition");
+      NS_LOG_DEBUG ("Got " << cond->GetLosCondition () << " expected condition "
+                           << testVector.m_losCond);
+      NS_TEST_ASSERT_MSG_EQ (cond->GetLosCondition (),
+                             testVector.m_losCond,
+                             " Got unexpected channel condition");
     }
 
   Simulator::Destroy ();
@@ -152,7 +158,7 @@ public:
 };
 
 BuildingsChannelConditionModelsTestSuite::BuildingsChannelConditionModelsTestSuite ()
-  : TestSuite ("buildings-channel-condition-model", UNIT)
+    : TestSuite ("buildings-channel-condition-model", UNIT)
 {
   AddTestCase (new BuildingsChannelConditionModelTestCase, TestCase::QUICK);
 }

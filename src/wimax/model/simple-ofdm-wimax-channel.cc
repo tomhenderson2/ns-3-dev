@@ -19,26 +19,28 @@
  *                              <amine.ismail@udcast.com>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/callback.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
+#include "simple-ofdm-wimax-channel.h"
+
+#include "simple-ofdm-send-param.h"
+#include "simple-ofdm-wimax-phy.h"
+#include "wimax-phy.h"
+
 #include "ns3/assert.h"
+#include "ns3/callback.h"
+#include "ns3/cost231-propagation-loss-model.h"
+#include "ns3/event-id.h"
+#include "ns3/mobility-model.h"
 #include "ns3/net-device.h"
 #include "ns3/node.h"
-#include "wimax-phy.h"
-#include "simple-ofdm-wimax-phy.h"
-#include "simple-ofdm-wimax-channel.h"
-#include "ns3/mobility-model.h"
-#include "ns3/cost231-propagation-loss-model.h"
-#include "simple-ofdm-send-param.h"
+#include "ns3/nstime.h"
+#include "ns3/simulator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("simpleOfdmWimaxChannel");
 
 // NS_OBJECT_ENSURE_REGISTERED (simpleOfdmWimaxChannel);
-
 
 SimpleOfdmWimaxChannel::SimpleOfdmWimaxChannel (void)
 {
@@ -55,10 +57,9 @@ TypeId
 SimpleOfdmWimaxChannel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SimpleOfdmWimaxChannel")
-    .SetParent<WimaxChannel> ()
-    .SetGroupName ("Wimax")
-    .AddConstructor<SimpleOfdmWimaxChannel> ()
-  ;
+                          .SetParent<WimaxChannel> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<SimpleOfdmWimaxChannel> ();
   return tid;
 }
 
@@ -66,52 +67,49 @@ SimpleOfdmWimaxChannel::SimpleOfdmWimaxChannel (PropModel propModel)
 {
   switch (propModel)
     {
-      case RANDOM_PROPAGATION:
-        m_loss = CreateObject<RandomPropagationLossModel> ();
-        break;
+    case RANDOM_PROPAGATION:
+      m_loss = CreateObject<RandomPropagationLossModel> ();
+      break;
 
-      case FRIIS_PROPAGATION:
-        m_loss = CreateObject<FriisPropagationLossModel> ();
-        break;
-      case LOG_DISTANCE_PROPAGATION:
-        m_loss = CreateObject<LogDistancePropagationLossModel> ();
-        break;
+    case FRIIS_PROPAGATION:
+      m_loss = CreateObject<FriisPropagationLossModel> ();
+      break;
+    case LOG_DISTANCE_PROPAGATION:
+      m_loss = CreateObject<LogDistancePropagationLossModel> ();
+      break;
 
-      case COST231_PROPAGATION:
-        m_loss = CreateObject<Cost231PropagationLossModel> ();
-        break;
+    case COST231_PROPAGATION:
+      m_loss = CreateObject<Cost231PropagationLossModel> ();
+      break;
 
-      default:
-        m_loss = 0;
+    default:
+      m_loss = 0;
     }
-
 }
 
 void
 SimpleOfdmWimaxChannel::SetPropagationModel (PropModel propModel)
 {
-
   switch (propModel)
     {
-      case RANDOM_PROPAGATION:
-        m_loss = CreateObject<RandomPropagationLossModel> ();
-        break;
+    case RANDOM_PROPAGATION:
+      m_loss = CreateObject<RandomPropagationLossModel> ();
+      break;
 
-      case FRIIS_PROPAGATION:
-        m_loss = CreateObject<FriisPropagationLossModel> ();
-        break;
-      case LOG_DISTANCE_PROPAGATION:
-        m_loss = CreateObject<LogDistancePropagationLossModel> ();
-        break;
+    case FRIIS_PROPAGATION:
+      m_loss = CreateObject<FriisPropagationLossModel> ();
+      break;
+    case LOG_DISTANCE_PROPAGATION:
+      m_loss = CreateObject<LogDistancePropagationLossModel> ();
+      break;
 
-      case COST231_PROPAGATION:
-        m_loss = CreateObject<Cost231PropagationLossModel> ();
-        break;
+    case COST231_PROPAGATION:
+      m_loss = CreateObject<Cost231PropagationLossModel> ();
+      break;
 
-      default:
-        m_loss = 0;
+    default:
+      m_loss = 0;
     }
-
 }
 
 void
@@ -131,7 +129,9 @@ Ptr<NetDevice>
 SimpleOfdmWimaxChannel::DoGetDevice (std::size_t index) const
 {
   std::size_t j = 0;
-  for (std::list<Ptr<SimpleOfdmWimaxPhy> >::const_iterator iter = m_phyList.begin (); iter != m_phyList.end (); ++iter)
+  for (std::list<Ptr<SimpleOfdmWimaxPhy>>::const_iterator iter = m_phyList.begin ();
+       iter != m_phyList.end ();
+       ++iter)
     {
       if (j == index)
         {
@@ -160,8 +160,10 @@ SimpleOfdmWimaxChannel::Send (Time BlockTime,
   Ptr<MobilityModel> senderMobility = 0;
   Ptr<MobilityModel> receiverMobility = 0;
   senderMobility = phy->GetDevice ()->GetNode ()->GetObject<MobilityModel> ();
-  simpleOfdmSendParam * param;
-  for (std::list<Ptr<SimpleOfdmWimaxPhy> >::iterator iter = m_phyList.begin (); iter != m_phyList.end (); ++iter)
+  simpleOfdmSendParam* param;
+  for (std::list<Ptr<SimpleOfdmWimaxPhy>>::iterator iter = m_phyList.begin ();
+       iter != m_phyList.end ();
+       ++iter)
     {
       Time delay = Seconds (0);
       if (phy != *iter)
@@ -171,7 +173,7 @@ SimpleOfdmWimaxChannel::Send (Time BlockTime,
           if (receiverMobility && senderMobility && m_loss)
             {
               distance = senderMobility->GetDistanceFrom (receiverMobility);
-              delay =  Seconds (distance / 300000000.0);
+              delay = Seconds (distance / 300000000.0);
               rxPowerDbm = m_loss->CalcRxPower (txPowerDbm, senderMobility, receiverMobility);
             }
 
@@ -200,11 +202,11 @@ SimpleOfdmWimaxChannel::Send (Time BlockTime,
                                           param);
         }
     }
-
 }
 
 void
-SimpleOfdmWimaxChannel::EndSendDummyBlock (Ptr<SimpleOfdmWimaxPhy> rxphy, simpleOfdmSendParam * param)
+SimpleOfdmWimaxChannel::EndSendDummyBlock (Ptr<SimpleOfdmWimaxPhy> rxphy,
+                                           simpleOfdmSendParam* param)
 {
   rxphy->StartReceive (param->GetBurstSize (),
                        param->GetIsFirstBlock (),
@@ -220,7 +222,7 @@ int64_t
 SimpleOfdmWimaxChannel::AssignStreams (int64_t stream)
 {
   int64_t currentStream = stream;
-  typedef std::list<Ptr<SimpleOfdmWimaxPhy> > PhyList;
+  typedef std::list<Ptr<SimpleOfdmWimaxPhy>> PhyList;
   for (PhyList::const_iterator i = m_phyList.begin (); i != m_phyList.end (); i++)
     {
       Ptr<SimpleOfdmWimaxPhy> simpleOfdm = (*i);
@@ -229,5 +231,6 @@ SimpleOfdmWimaxChannel::AssignStreams (int64_t stream)
   return (currentStream - stream);
 }
 
-}
+} // namespace ns3
+
 // namespace ns3

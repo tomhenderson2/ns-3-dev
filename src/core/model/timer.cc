@@ -18,9 +18,10 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "timer.h"
-#include "simulator.h"
-#include "simulation-singleton.h"
+
 #include "log.h"
+#include "simulation-singleton.h"
+#include "simulator.h"
 
 /**
  * \file
@@ -28,24 +29,25 @@
  * ns3::Timer implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Timer");
 
 Timer::Timer ()
-  : m_flags (CHECK_ON_DESTROY),
-    m_delay (FemtoSeconds (0)),
-    m_event (),
-    m_impl (0)
+    : m_flags (CHECK_ON_DESTROY),
+      m_delay (FemtoSeconds (0)),
+      m_event (),
+      m_impl (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 Timer::Timer (enum DestroyPolicy destroyPolicy)
-  : m_flags (destroyPolicy),
-    m_delay (FemtoSeconds (0)),
-    m_event (),
-    m_impl (0)
+    : m_flags (destroyPolicy),
+      m_delay (FemtoSeconds (0)),
+      m_event (),
+      m_impl (0)
 {
   NS_LOG_FUNCTION (this << destroyPolicy);
 }
@@ -72,36 +74,38 @@ Timer::~Timer ()
 }
 
 void
-Timer::SetDelay (const Time &time)
+Timer::SetDelay (const Time& time)
 {
   NS_LOG_FUNCTION (this << time);
   m_delay = time;
 }
+
 Time
 Timer::GetDelay (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_delay;
 }
+
 Time
 Timer::GetDelayLeft (void) const
 {
   NS_LOG_FUNCTION (this);
   switch (GetState ())
     {
-      case Timer::RUNNING:
-        return Simulator::GetDelayLeft (m_event);
-        break;
-      case Timer::EXPIRED:
-        return TimeStep (0);
-        break;
-      case Timer::SUSPENDED:
-        return m_delayLeft;
-        break;
-      default:
-        NS_ASSERT (false);
-        return TimeStep (0);
-        break;
+    case Timer::RUNNING:
+      return Simulator::GetDelayLeft (m_event);
+      break;
+    case Timer::EXPIRED:
+      return TimeStep (0);
+      break;
+    case Timer::SUSPENDED:
+      return m_delayLeft;
+      break;
+    default:
+      NS_ASSERT (false);
+      return TimeStep (0);
+      break;
     }
 }
 
@@ -111,30 +115,35 @@ Timer::Cancel (void)
   NS_LOG_FUNCTION (this);
   m_event.Cancel ();
 }
+
 void
 Timer::Remove (void)
 {
   NS_LOG_FUNCTION (this);
   m_event.Remove ();
 }
+
 bool
 Timer::IsExpired (void) const
 {
   NS_LOG_FUNCTION (this);
   return !IsSuspended () && m_event.IsExpired ();
 }
+
 bool
 Timer::IsRunning (void) const
 {
   NS_LOG_FUNCTION (this);
   return !IsSuspended () && m_event.IsRunning ();
 }
+
 bool
 Timer::IsSuspended (void) const
 {
   NS_LOG_FUNCTION (this);
   return (m_flags & TIMER_SUSPENDED) == TIMER_SUSPENDED;
 }
+
 enum Timer::State
 Timer::GetState (void) const
 {
@@ -199,6 +208,4 @@ Timer::Resume (void)
   m_flags &= ~TIMER_SUSPENDED;
 }
 
-
 } // namespace ns3
-

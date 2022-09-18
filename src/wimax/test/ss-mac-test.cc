@@ -19,11 +19,11 @@
  *                              <amine.ismail@udcast.com>
  */
 #include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/simulator.h"
-#include "ns3/wimax-helper.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
+#include "ns3/wimax-helper.h"
 
 using namespace ns3;
 
@@ -44,15 +44,16 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 Ns3WimaxNetworkEntryTestCase::Ns3WimaxNetworkEntryTestCase ()
-  : TestCase ("Test the network entry procedure")
-{}
+    : TestCase ("Test the network entry procedure")
+{
+}
 
 Ns3WimaxNetworkEntryTestCase::~Ns3WimaxNetworkEntryTestCase ()
-{}
+{
+}
 
 void
 Ns3WimaxNetworkEntryTestCase::DoRun (void)
@@ -80,8 +81,10 @@ Ns3WimaxNetworkEntryTestCase::DoRun (void)
   Simulator::Run ();
   for (int i = 0; i < 10; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (ssDevs.Get (i)->GetObject<SubscriberStationNetDevice> ()->IsRegistered (),true,
-                             "SS[" << i << "] IsNotRegistered");
+      NS_TEST_EXPECT_MSG_EQ (
+          ssDevs.Get (i)->GetObject<SubscriberStationNetDevice> ()->IsRegistered (),
+          true,
+          "SS[" << i << "] IsNotRegistered");
     }
   Simulator::Destroy ();
 }
@@ -103,15 +106,16 @@ public:
 
 private:
   virtual void DoRun (void);
-
 };
 
 Ns3WimaxManagementConnectionsTestCase::Ns3WimaxManagementConnectionsTestCase ()
-  : TestCase ("Test if the management connections are correctly setup")
-{}
+    : TestCase ("Test if the management connections are correctly setup")
+{
+}
 
 Ns3WimaxManagementConnectionsTestCase::~Ns3WimaxManagementConnectionsTestCase ()
-{}
+{
+}
 
 void
 Ns3WimaxManagementConnectionsTestCase::DoRun (void)
@@ -139,8 +143,11 @@ Ns3WimaxManagementConnectionsTestCase::DoRun (void)
   Simulator::Run ();
   for (int i = 0; i < 10; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (ssDevs.Get (i)->GetObject<SubscriberStationNetDevice> ()->GetAreManagementConnectionsAllocated (),
-                             true, "Management connections for SS[" << i << "] are not allocated");
+      NS_TEST_EXPECT_MSG_EQ (ssDevs.Get (i)
+                                 ->GetObject<SubscriberStationNetDevice> ()
+                                 ->GetAreManagementConnectionsAllocated (),
+                             true,
+                             "Management connections for SS[" << i << "] are not allocated");
     }
   Simulator::Destroy ();
 }
@@ -158,7 +165,7 @@ public:
 };
 
 Ns3WimaxSSMacTestSuite::Ns3WimaxSSMacTestSuite ()
-  : TestSuite ("wimax-ss-mac-layer", UNIT)
+    : TestSuite ("wimax-ss-mac-layer", UNIT)
 {
   AddTestCase (new Ns3WimaxNetworkEntryTestCase, TestCase::QUICK);
   AddTestCase (new Ns3WimaxManagementConnectionsTestCase, TestCase::QUICK);

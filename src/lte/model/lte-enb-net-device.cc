@@ -18,132 +18,138 @@
  * Author: Giuseppe Piro  <g.piro@poliba.it>
  * Author: Marco Miozzo <mmiozzo@cttc.es> : Update to FF API Architecture
  * Author: Nicola Baldo <nbaldo@cttc.es>  : Integrated with new RRC and MAC architecture
- * Author: Danilo Abrignani <danilo.abrignani@unibo.it> : Integrated with new architecture - GSoC 2015 - Carrier Aggregation
+ * Author: Danilo Abrignani <danilo.abrignani@unibo.it> : Integrated with new architecture - GSoC
+ * 2015 - Carrier Aggregation
  */
 
-#include <ns3/llc-snap-header.h>
-#include <ns3/simulator.h>
+#include <ns3/abort.h>
 #include <ns3/callback.h>
-#include <ns3/node.h>
-#include <ns3/packet.h>
-#include <ns3/lte-net-device.h>
-#include <ns3/packet-burst.h>
-#include <ns3/uinteger.h>
-#include <ns3/trace-source-accessor.h>
-#include <ns3/pointer.h>
 #include <ns3/enum.h>
-#include <ns3/lte-amc.h>
-#include <ns3/lte-enb-mac.h>
-#include <ns3/lte-enb-net-device.h>
-#include <ns3/lte-enb-rrc.h>
-#include <ns3/lte-ue-net-device.h>
-#include <ns3/lte-enb-phy.h>
 #include <ns3/ff-mac-scheduler.h>
-#include <ns3/lte-handover-algorithm.h>
-#include <ns3/lte-anr.h>
-#include <ns3/lte-ffr-algorithm.h>
 #include <ns3/ipv4-l3-protocol.h>
 #include <ns3/ipv6-l3-protocol.h>
-#include <ns3/abort.h>
+#include <ns3/llc-snap-header.h>
 #include <ns3/log.h>
+#include <ns3/lte-amc.h>
+#include <ns3/lte-anr.h>
 #include <ns3/lte-enb-component-carrier-manager.h>
-#include <ns3/object-map.h>
+#include <ns3/lte-enb-mac.h>
+#include <ns3/lte-enb-net-device.h>
+#include <ns3/lte-enb-phy.h>
+#include <ns3/lte-enb-rrc.h>
+#include <ns3/lte-ffr-algorithm.h>
+#include <ns3/lte-handover-algorithm.h>
+#include <ns3/lte-net-device.h>
+#include <ns3/lte-ue-net-device.h>
+#include <ns3/node.h>
 #include <ns3/object-factory.h>
+#include <ns3/object-map.h>
+#include <ns3/packet-burst.h>
+#include <ns3/packet.h>
+#include <ns3/pointer.h>
+#include <ns3/simulator.h>
+#include <ns3/trace-source-accessor.h>
+#include <ns3/uinteger.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteEnbNetDevice");
 
-NS_OBJECT_ENSURE_REGISTERED ( LteEnbNetDevice);
+NS_OBJECT_ENSURE_REGISTERED (LteEnbNetDevice);
 
-TypeId LteEnbNetDevice::GetTypeId (void)
+TypeId
+LteEnbNetDevice::GetTypeId (void)
 {
-  static TypeId
-    tid =
-    TypeId ("ns3::LteEnbNetDevice")
-    .SetParent<LteNetDevice> ()
-    .AddConstructor<LteEnbNetDevice> ()
-    .AddAttribute ("LteEnbRrc",
-                   "The RRC associated to this EnbNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&LteEnbNetDevice::m_rrc),
-                   MakePointerChecker <LteEnbRrc> ())
-    .AddAttribute ("LteHandoverAlgorithm",
-                   "The handover algorithm associated to this EnbNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&LteEnbNetDevice::m_handoverAlgorithm),
-                   MakePointerChecker <LteHandoverAlgorithm> ())
-    .AddAttribute ("LteAnr",
-                   "The automatic neighbour relation function associated to this EnbNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&LteEnbNetDevice::m_anr),
-                   MakePointerChecker <LteAnr> ())
-    .AddAttribute ("LteFfrAlgorithm",
-                   "The FFR algorithm associated to this EnbNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&LteEnbNetDevice::m_ffrAlgorithm),
-                   MakePointerChecker <LteFfrAlgorithm> ())
-    .AddAttribute ("LteEnbComponentCarrierManager",
-                   "The RRC associated to this EnbNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&LteEnbNetDevice::m_componentCarrierManager),
-                   MakePointerChecker <LteEnbComponentCarrierManager> ())
-    .AddAttribute ("ComponentCarrierMap", "List of component carriers.",
-                   ObjectMapValue (),
-                   MakeObjectMapAccessor (&LteEnbNetDevice::m_ccMap),
-                   MakeObjectMapChecker<ComponentCarrierEnb> ())
-    .AddAttribute ("UlBandwidth",
-                   "Uplink Transmission Bandwidth Configuration in number of Resource Blocks",
-                   UintegerValue (25),
-                   MakeUintegerAccessor (&LteEnbNetDevice::SetUlBandwidth,
-                                         &LteEnbNetDevice::GetUlBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlBandwidth",
-                   "Downlink Transmission Bandwidth Configuration in number of Resource Blocks",
-                   UintegerValue (25),
-                   MakeUintegerAccessor (&LteEnbNetDevice::SetDlBandwidth,
-                                         &LteEnbNetDevice::GetDlBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("CellId",
-                   "Cell Identifier",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteEnbNetDevice::m_cellId),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("DlEarfcn",
-                   "Downlink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
-                   "as per 3GPP 36.101 Section 5.7.3. ",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&LteEnbNetDevice::m_dlEarfcn),
-                   MakeUintegerChecker<uint32_t> (0, 262143))
-    .AddAttribute ("UlEarfcn",
-                   "Uplink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
-                   "as per 3GPP 36.101 Section 5.7.3. ",
-                   UintegerValue (18100),
-                   MakeUintegerAccessor (&LteEnbNetDevice::m_ulEarfcn),
-                   MakeUintegerChecker<uint32_t> (0, 262143))
-    .AddAttribute ("CsgId",
-                   "The Closed Subscriber Group (CSG) identity that this eNodeB belongs to",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteEnbNetDevice::SetCsgId,
-                                         &LteEnbNetDevice::GetCsgId),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("CsgIndication",
-                   "If true, only UEs which are members of the CSG (i.e. same CSG ID) "
-                   "can gain access to the eNodeB, therefore enforcing closed access mode. "
-                   "Otherwise, the eNodeB operates as a non-CSG cell and implements open access mode.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&LteEnbNetDevice::SetCsgIndication,
-                                        &LteEnbNetDevice::GetCsgIndication),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteEnbNetDevice")
+            .SetParent<LteNetDevice> ()
+            .AddConstructor<LteEnbNetDevice> ()
+            .AddAttribute ("LteEnbRrc",
+                           "The RRC associated to this EnbNetDevice",
+                           PointerValue (),
+                           MakePointerAccessor (&LteEnbNetDevice::m_rrc),
+                           MakePointerChecker<LteEnbRrc> ())
+            .AddAttribute ("LteHandoverAlgorithm",
+                           "The handover algorithm associated to this EnbNetDevice",
+                           PointerValue (),
+                           MakePointerAccessor (&LteEnbNetDevice::m_handoverAlgorithm),
+                           MakePointerChecker<LteHandoverAlgorithm> ())
+            .AddAttribute (
+                "LteAnr",
+                "The automatic neighbour relation function associated to this EnbNetDevice",
+                PointerValue (),
+                MakePointerAccessor (&LteEnbNetDevice::m_anr),
+                MakePointerChecker<LteAnr> ())
+            .AddAttribute ("LteFfrAlgorithm",
+                           "The FFR algorithm associated to this EnbNetDevice",
+                           PointerValue (),
+                           MakePointerAccessor (&LteEnbNetDevice::m_ffrAlgorithm),
+                           MakePointerChecker<LteFfrAlgorithm> ())
+            .AddAttribute ("LteEnbComponentCarrierManager",
+                           "The RRC associated to this EnbNetDevice",
+                           PointerValue (),
+                           MakePointerAccessor (&LteEnbNetDevice::m_componentCarrierManager),
+                           MakePointerChecker<LteEnbComponentCarrierManager> ())
+            .AddAttribute ("ComponentCarrierMap",
+                           "List of component carriers.",
+                           ObjectMapValue (),
+                           MakeObjectMapAccessor (&LteEnbNetDevice::m_ccMap),
+                           MakeObjectMapChecker<ComponentCarrierEnb> ())
+            .AddAttribute (
+                "UlBandwidth",
+                "Uplink Transmission Bandwidth Configuration in number of Resource Blocks",
+                UintegerValue (25),
+                MakeUintegerAccessor (&LteEnbNetDevice::SetUlBandwidth,
+                                      &LteEnbNetDevice::GetUlBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "DlBandwidth",
+                "Downlink Transmission Bandwidth Configuration in number of Resource Blocks",
+                UintegerValue (25),
+                MakeUintegerAccessor (&LteEnbNetDevice::SetDlBandwidth,
+                                      &LteEnbNetDevice::GetDlBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("CellId",
+                           "Cell Identifier",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&LteEnbNetDevice::m_cellId),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("DlEarfcn",
+                           "Downlink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
+                           "as per 3GPP 36.101 Section 5.7.3. ",
+                           UintegerValue (100),
+                           MakeUintegerAccessor (&LteEnbNetDevice::m_dlEarfcn),
+                           MakeUintegerChecker<uint32_t> (0, 262143))
+            .AddAttribute ("UlEarfcn",
+                           "Uplink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
+                           "as per 3GPP 36.101 Section 5.7.3. ",
+                           UintegerValue (18100),
+                           MakeUintegerAccessor (&LteEnbNetDevice::m_ulEarfcn),
+                           MakeUintegerChecker<uint32_t> (0, 262143))
+            .AddAttribute (
+                "CsgId",
+                "The Closed Subscriber Group (CSG) identity that this eNodeB belongs to",
+                UintegerValue (0),
+                MakeUintegerAccessor (&LteEnbNetDevice::SetCsgId, &LteEnbNetDevice::GetCsgId),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "CsgIndication",
+                "If true, only UEs which are members of the CSG (i.e. same CSG ID) "
+                "can gain access to the eNodeB, therefore enforcing closed access mode. "
+                "Otherwise, the eNodeB operates as a non-CSG cell and implements open access mode.",
+                BooleanValue (false),
+                MakeBooleanAccessor (&LteEnbNetDevice::SetCsgIndication,
+                                     &LteEnbNetDevice::GetCsgIndication),
+                MakeBooleanChecker ());
   return tid;
 }
 
 LteEnbNetDevice::LteEnbNetDevice ()
-  : m_isConstructed (false),
-    m_isConfigured (false),
-    m_anr (0),
-    m_componentCarrierManager (0)
+    : m_isConstructed (false),
+      m_isConfigured (false),
+      m_anr (0),
+      m_componentCarrierManager (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -181,8 +187,6 @@ LteEnbNetDevice::DoDispose ()
 
   LteNetDevice::DoDispose ();
 }
-
-
 
 Ptr<LteEnbMac>
 LteEnbNetDevice::GetMac () const
@@ -231,7 +235,7 @@ LteEnbNetDevice::GetCellIds () const
 {
   std::vector<uint16_t> cellIds;
 
-  for (auto &it: m_ccMap)
+  for (auto& it : m_ccMap)
     {
       cellIds.push_back (it.second->GetCellId ());
     }
@@ -256,18 +260,18 @@ LteEnbNetDevice::SetUlBandwidth (uint16_t bw)
   NS_LOG_FUNCTION (this << bw);
   switch (bw)
     {
-      case 6:
-      case 15:
-      case 25:
-      case 50:
-      case 75:
-      case 100:
-        m_ulBandwidth = bw;
-        break;
+    case 6:
+    case 15:
+    case 25:
+    case 50:
+    case 75:
+    case 100:
+      m_ulBandwidth = bw;
+      break;
 
-      default:
-        NS_FATAL_ERROR ("invalid bandwidth value " << bw);
-        break;
+    default:
+      NS_FATAL_ERROR ("invalid bandwidth value " << bw);
+      break;
     }
 }
 
@@ -283,18 +287,18 @@ LteEnbNetDevice::SetDlBandwidth (uint16_t bw)
   NS_LOG_FUNCTION (this << uint16_t (bw));
   switch (bw)
     {
-      case 6:
-      case 15:
-      case 25:
-      case 50:
-      case 75:
-      case 100:
-        m_dlBandwidth = bw;
-        break;
+    case 6:
+    case 15:
+    case 25:
+    case 50:
+    case 75:
+    case 100:
+      m_dlBandwidth = bw;
+      break;
 
-      default:
-        NS_FATAL_ERROR ("invalid bandwidth value " << bw);
-        break;
+    default:
+      NS_FATAL_ERROR ("invalid bandwidth value " << bw);
+      break;
     }
 }
 
@@ -352,14 +356,14 @@ LteEnbNetDevice::SetCsgIndication (bool csgIndication)
   UpdateConfig (); // propagate the change to RRC level
 }
 
-std::map < uint8_t, Ptr<ComponentCarrierBaseStation> >
+std::map<uint8_t, Ptr<ComponentCarrierBaseStation>>
 LteEnbNetDevice::GetCcMap () const
 {
   return m_ccMap;
 }
 
 void
-LteEnbNetDevice::SetCcMap (std::map< uint8_t, Ptr<ComponentCarrierBaseStation> > ccm)
+LteEnbNetDevice::SetCcMap (std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> ccm)
 {
   NS_ASSERT_MSG (!m_isConfigured, "attempt to set CC map after configuration");
   m_ccMap = ccm;
@@ -387,17 +391,16 @@ LteEnbNetDevice::DoInitialize (void)
   m_ffrAlgorithm->Initialize ();
 }
 
-
 bool
 LteEnbNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (this << packet << dest << protocolNumber);
   NS_ABORT_MSG_IF (protocolNumber != Ipv4L3Protocol::PROT_NUMBER
-                   && protocolNumber != Ipv6L3Protocol::PROT_NUMBER,
-                   "unsupported protocol " << protocolNumber << ", only IPv4 and IPv6 are supported");
+                       && protocolNumber != Ipv6L3Protocol::PROT_NUMBER,
+                   "unsupported protocol " << protocolNumber
+                                           << ", only IPv4 and IPv6 are supported");
   return m_rrc->SendData (packet);
 }
-
 
 void
 LteEnbNetDevice::UpdateConfig (void)
@@ -415,8 +418,7 @@ LteEnbNetDevice::UpdateConfig (void)
           m_isConfigured = true;
         }
 
-      NS_LOG_LOGIC (this << " Updating SIB1 of cell " << m_cellId
-                         << " with CSG ID " << m_csgId
+      NS_LOG_LOGIC (this << " Updating SIB1 of cell " << m_cellId << " with CSG ID " << m_csgId
                          << " and CSG indication " << m_csgIndication);
       m_rrc->SetCsgId (m_csgId, m_csgIndication);
     }
@@ -428,6 +430,5 @@ LteEnbNetDevice::UpdateConfig (void)
        */
     }
 }
-
 
 } // namespace ns3

@@ -19,14 +19,14 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/config-store.h"
+#include "ns3/core-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include <ns3/buildings-helper.h>
-#include <ns3/spectrum-module.h>
 #include <ns3/log.h>
+#include <ns3/spectrum-module.h>
 
 using namespace ns3;
 
@@ -48,12 +48,13 @@ PrintGnuplottableUeListToFile (std::string filename)
       int nDevs = node->GetNDevices ();
       for (int j = 0; j < nDevs; j++)
         {
-          Ptr<LteUeNetDevice> uedev = node->GetDevice (j)->GetObject <LteUeNetDevice> ();
+          Ptr<LteUeNetDevice> uedev = node->GetDevice (j)->GetObject<LteUeNetDevice> ();
           if (uedev)
             {
               Vector pos = node->GetObject<MobilityModel> ()->GetPosition ();
-              outFile << "set label \"" << uedev->GetImsi ()
-                      << "\" at " << pos.x << "," << pos.y << " left font \"Helvetica,4\" textcolor rgb \"grey\" front point pt 1 ps 0.3 lc rgb \"grey\" offset 0,0"
+              outFile << "set label \"" << uedev->GetImsi () << "\" at " << pos.x << "," << pos.y
+                      << " left font \"Helvetica,4\" textcolor rgb \"grey\" front point pt 1 ps "
+                         "0.3 lc rgb \"grey\" offset 0,0"
                       << std::endl;
             }
         }
@@ -76,27 +77,28 @@ PrintGnuplottableEnbListToFile (std::string filename)
       int nDevs = node->GetNDevices ();
       for (int j = 0; j < nDevs; j++)
         {
-          Ptr<LteEnbNetDevice> enbdev = node->GetDevice (j)->GetObject <LteEnbNetDevice> ();
+          Ptr<LteEnbNetDevice> enbdev = node->GetDevice (j)->GetObject<LteEnbNetDevice> ();
           if (enbdev)
             {
               Vector pos = node->GetObject<MobilityModel> ()->GetPosition ();
-              outFile << "set label \"" << enbdev->GetCellId ()
-                      << "\" at " << pos.x << "," << pos.y
-                      << " left font \"Helvetica,4\" textcolor rgb \"white\" front  point pt 2 ps 0.3 lc rgb \"white\" offset 0,0"
+              outFile << "set label \"" << enbdev->GetCellId () << "\" at " << pos.x << "," << pos.y
+                      << " left font \"Helvetica,4\" textcolor rgb \"white\" front  point pt 2 ps "
+                         "0.3 lc rgb \"white\" offset 0,0"
                       << std::endl;
             }
         }
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled", BooleanValue (true));
   Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled", BooleanValue (true));
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (true));
   Config::SetDefault ("ns3::LteHelper::UsePdschForCqiGeneration", BooleanValue (true));
 
-  //Uplink Power Control
+  // Uplink Power Control
   Config::SetDefault ("ns3::LteUePhy::EnableUplinkPowerControl", BooleanValue (true));
   Config::SetDefault ("ns3::LteUePowerControl::ClosedLoop", BooleanValue (true));
   Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (false));
@@ -115,10 +117,16 @@ int main (int argc, char *argv[])
   CommandLine cmd (__FILE__);
   cmd.AddValue ("numberOfUes", "Number of random UEs", numberOfRandomUes);
   cmd.AddValue ("simTime", "Total duration of the simulation (in seconds)", simTime);
-  cmd.AddValue ("generateSpectrumTrace", "if true, will generate a Spectrum Analyzer trace", generateSpectrumTrace);
-  cmd.AddValue ("generateRem", "if true, will generate a REM and then abort the simulation", generateRem);
-  cmd.AddValue ("remRbId", "Resource Block Id, for which REM will be generated,"
-                "default value is -1, what means REM will be averaged from all RBs", remRbId);
+  cmd.AddValue ("generateSpectrumTrace",
+                "if true, will generate a Spectrum Analyzer trace",
+                generateSpectrumTrace);
+  cmd.AddValue ("generateRem",
+                "if true, will generate a REM and then abort the simulation",
+                generateRem);
+  cmd.AddValue ("remRbId",
+                "Resource Block Id, for which REM will be generated,"
+                "default value is -1, what means REM will be averaged from all RBs",
+                remRbId);
   cmd.AddValue ("runId", "runId", runId);
   cmd.Parse (argc, argv);
 
@@ -137,51 +145,48 @@ int main (int argc, char *argv[])
   edgeUeNodes.Create (3);
   randomUeNodes.Create (numberOfRandomUes);
 
-
-/*   the topology is the following:
- *                 eNB3
- *                /     \
- *               /       \
- *              /         \
- *             /           \
- *   distance /             \ distance
- *           /      UEs      \
- *          /                 \
- *         /                   \
- *        /                     \
- *       /                       \
- *   eNB1-------------------------eNB2
- *                  distance
- */
+  /*   the topology is the following:
+   *                 eNB3
+   *                /     \
+   *               /       \
+   *              /         \
+   *             /           \
+   *   distance /             \ distance
+   *           /      UEs      \
+   *          /                 \
+   *         /                   \
+   *        /                     \
+   *       /                       \
+   *   eNB1-------------------------eNB2
+   *                  distance
+   */
 
   // Install Mobility Model
   Ptr<ListPositionAllocator> enbPositionAlloc = CreateObject<ListPositionAllocator> ();
-  enbPositionAlloc->Add (Vector (0.0, 0.0, 0.0));                       // eNB1
-  enbPositionAlloc->Add (Vector (distance,  0.0, 0.0));                 // eNB2
-  enbPositionAlloc->Add (Vector (distance * 0.5, distance * 0.866, 0.0));   // eNB3
+  enbPositionAlloc->Add (Vector (0.0, 0.0, 0.0));                         // eNB1
+  enbPositionAlloc->Add (Vector (distance, 0.0, 0.0));                    // eNB2
+  enbPositionAlloc->Add (Vector (distance * 0.5, distance * 0.866, 0.0)); // eNB3
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.SetPositionAllocator (enbPositionAlloc);
   mobility.Install (enbNodes);
 
-
   Ptr<ListPositionAllocator> edgeUePositionAlloc = CreateObject<ListPositionAllocator> ();
-  edgeUePositionAlloc->Add (Vector (distance * 0.5, distance * 0.28867, 0.0));  // edgeUE1
-  edgeUePositionAlloc->Add (Vector (distance * 0.5, distance * 0.28867, 0.0));  // edgeUE2
-  edgeUePositionAlloc->Add (Vector (distance * 0.5, distance * 0.28867, 0.0));  // edgeUE3
+  edgeUePositionAlloc->Add (Vector (distance * 0.5, distance * 0.28867, 0.0)); // edgeUE1
+  edgeUePositionAlloc->Add (Vector (distance * 0.5, distance * 0.28867, 0.0)); // edgeUE2
+  edgeUePositionAlloc->Add (Vector (distance * 0.5, distance * 0.28867, 0.0)); // edgeUE3
   mobility.SetPositionAllocator (edgeUePositionAlloc);
   mobility.Install (edgeUeNodes);
 
-
   Ptr<ListPositionAllocator> centerUePositionAlloc = CreateObject<ListPositionAllocator> ();
-  centerUePositionAlloc->Add (Vector (0.0, 0.0, 0.0));                                      // centerUE1
-  centerUePositionAlloc->Add (Vector (distance,  0.0, 0.0));                            // centerUE2
-  centerUePositionAlloc->Add (Vector (distance * 0.5, distance * 0.866, 0.0));      // centerUE3
+  centerUePositionAlloc->Add (Vector (0.0, 0.0, 0.0));                         // centerUE1
+  centerUePositionAlloc->Add (Vector (distance, 0.0, 0.0));                    // centerUE2
+  centerUePositionAlloc->Add (Vector (distance * 0.5, distance * 0.866, 0.0)); // centerUE3
   mobility.SetPositionAllocator (centerUePositionAlloc);
   mobility.Install (centerUeNodes);
 
-
-  Ptr<RandomBoxPositionAllocator> randomUePositionAlloc = CreateObject<RandomBoxPositionAllocator> ();
+  Ptr<RandomBoxPositionAllocator> randomUePositionAlloc
+      = CreateObject<RandomBoxPositionAllocator> ();
   Ptr<UniformRandomVariable> xVal = CreateObject<UniformRandomVariable> ();
   xVal->SetAttribute ("Min", DoubleValue (macroUeBox.xMin));
   xVal->SetAttribute ("Max", DoubleValue (macroUeBox.xMax));
@@ -212,13 +217,10 @@ int main (int argc, char *argv[])
 
   if (frAlgorithmType == "ns3::LteFrHardAlgorithm")
     {
-
-      //Nothing to configure here in automatic mode
-
+      // Nothing to configure here in automatic mode
     }
   else if (frAlgorithmType == "ns3::LteFrStrictAlgorithm")
     {
-
       lteHelper->SetFfrAlgorithmAttribute ("RsrqThreshold", UintegerValue (32));
       lteHelper->SetFfrAlgorithmAttribute ("CenterPowerOffset",
                                            UintegerValue (LteRrcSap::PdschConfigDedicated::dB_6));
@@ -227,13 +229,11 @@ int main (int argc, char *argv[])
       lteHelper->SetFfrAlgorithmAttribute ("CenterAreaTpc", UintegerValue (0));
       lteHelper->SetFfrAlgorithmAttribute ("EdgeAreaTpc", UintegerValue (3));
 
-      //ns3::LteFrStrictAlgorithm works with Absolute Mode Uplink Power Control
+      // ns3::LteFrStrictAlgorithm works with Absolute Mode Uplink Power Control
       Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (false));
-
     }
   else if (frAlgorithmType == "ns3::LteFrSoftAlgorithm")
     {
-
       lteHelper->SetFfrAlgorithmAttribute ("AllowCenterUeUseEdgeSubBand", BooleanValue (true));
       lteHelper->SetFfrAlgorithmAttribute ("RsrqThreshold", UintegerValue (25));
       lteHelper->SetFfrAlgorithmAttribute ("CenterPowerOffset",
@@ -243,32 +243,29 @@ int main (int argc, char *argv[])
       lteHelper->SetFfrAlgorithmAttribute ("CenterAreaTpc", UintegerValue (0));
       lteHelper->SetFfrAlgorithmAttribute ("EdgeAreaTpc", UintegerValue (3));
 
-      //ns3::LteFrSoftAlgorithm works with Absolute Mode Uplink Power Control
+      // ns3::LteFrSoftAlgorithm works with Absolute Mode Uplink Power Control
       Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (false));
-
     }
   else if (frAlgorithmType == "ns3::LteFfrSoftAlgorithm")
     {
-
       lteHelper->SetFfrAlgorithmAttribute ("CenterRsrqThreshold", UintegerValue (30));
       lteHelper->SetFfrAlgorithmAttribute ("EdgeRsrqThreshold", UintegerValue (25));
       lteHelper->SetFfrAlgorithmAttribute ("CenterAreaPowerOffset",
                                            UintegerValue (LteRrcSap::PdschConfigDedicated::dB_6));
-      lteHelper->SetFfrAlgorithmAttribute ("MediumAreaPowerOffset",
-                                           UintegerValue (LteRrcSap::PdschConfigDedicated::dB_1dot77));
+      lteHelper->SetFfrAlgorithmAttribute (
+          "MediumAreaPowerOffset",
+          UintegerValue (LteRrcSap::PdschConfigDedicated::dB_1dot77));
       lteHelper->SetFfrAlgorithmAttribute ("EdgeAreaPowerOffset",
                                            UintegerValue (LteRrcSap::PdschConfigDedicated::dB3));
       lteHelper->SetFfrAlgorithmAttribute ("CenterAreaTpc", UintegerValue (1));
       lteHelper->SetFfrAlgorithmAttribute ("MediumAreaTpc", UintegerValue (2));
       lteHelper->SetFfrAlgorithmAttribute ("EdgeAreaTpc", UintegerValue (3));
 
-      //ns3::LteFfrSoftAlgorithm works with Absolute Mode Uplink Power Control
+      // ns3::LteFfrSoftAlgorithm works with Absolute Mode Uplink Power Control
       Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (false));
-
     }
   else if (frAlgorithmType == "ns3::LteFfrEnhancedAlgorithm")
     {
-
       lteHelper->SetFfrAlgorithmAttribute ("RsrqThreshold", UintegerValue (25));
       lteHelper->SetFfrAlgorithmAttribute ("DlCqiThreshold", UintegerValue (10));
       lteHelper->SetFfrAlgorithmAttribute ("UlCqiThreshold", UintegerValue (10));
@@ -279,15 +276,13 @@ int main (int argc, char *argv[])
       lteHelper->SetFfrAlgorithmAttribute ("CenterAreaTpc", UintegerValue (0));
       lteHelper->SetFfrAlgorithmAttribute ("EdgeAreaTpc", UintegerValue (3));
 
-      //ns3::LteFfrEnhancedAlgorithm works with Absolute Mode Uplink Power Control
+      // ns3::LteFfrEnhancedAlgorithm works with Absolute Mode Uplink Power Control
       Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (false));
-
     }
   else if (frAlgorithmType == "ns3::LteFfrDistributedAlgorithm")
     {
-
-      NS_FATAL_ERROR ("ns3::LteFfrDistributedAlgorithm not supported in this example. Please run lena-distributed-ffr");
-
+      NS_FATAL_ERROR ("ns3::LteFfrDistributedAlgorithm not supported in this example. Please run "
+                      "lena-distributed-ffr");
     }
   else
     {
@@ -303,14 +298,13 @@ int main (int argc, char *argv[])
   lteHelper->SetFfrAlgorithmAttribute ("FrCellTypeId", UintegerValue (3));
   enbDevs.Add (lteHelper->InstallEnbDevice (enbNodes.Get (2)));
 
-  //FR algorithm reconfiguration if needed
+  // FR algorithm reconfiguration if needed
   PointerValue tmp;
   enbDevs.Get (0)->GetAttribute ("LteFfrAlgorithm", tmp);
   Ptr<LteFfrAlgorithm> ffrAlgorithm = DynamicCast<LteFfrAlgorithm> (tmp.GetObject ());
   ffrAlgorithm->SetAttribute ("FrCellTypeId", UintegerValue (1));
 
-
-  //Install Ue Device
+  // Install Ue Device
   edgeUeDevs = lteHelper->InstallUeDevice (edgeUeNodes);
   centerUeDevs = lteHelper->InstallUeDevice (centerUeNodes);
   randomUeDevs = lteHelper->InstallUeDevice (randomUeNodes);
@@ -336,7 +330,7 @@ int main (int argc, char *argv[])
   lteHelper->ActivateDataRadioBearer (centerUeDevs, bearer);
   lteHelper->ActivateDataRadioBearer (randomUeDevs, bearer);
 
-  //Spectrum analyzer
+  // Spectrum analyzer
   NodeContainer spectrumAnalyzerNodes;
   spectrumAnalyzerNodes.Create (1);
   SpectrumAnalyzerHelper spectrumAnalyzerHelper;
@@ -344,24 +338,29 @@ int main (int argc, char *argv[])
   if (generateSpectrumTrace)
     {
       Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-      //position of Spectrum Analyzer
-//	  positionAlloc->Add (Vector (0.0, 0.0, 0.0));                              // eNB1
-//	  positionAlloc->Add (Vector (distance,  0.0, 0.0));                        // eNB2
-      positionAlloc->Add (Vector (distance * 0.5, distance * 0.866, 0.0));          // eNB3
+      // position of Spectrum Analyzer
+      //	  positionAlloc->Add (Vector (0.0, 0.0, 0.0));                              // eNB1
+      //	  positionAlloc->Add (Vector (distance,  0.0, 0.0));                        // eNB2
+      positionAlloc->Add (Vector (distance * 0.5, distance * 0.866, 0.0)); // eNB3
 
       MobilityHelper mobility;
       mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
       mobility.SetPositionAllocator (positionAlloc);
       mobility.Install (spectrumAnalyzerNodes);
 
-      Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)->GetObject<LteEnbNetDevice> ()->GetPhy ()->GetDownlinkSpectrumPhy ()->GetObject<LteSpectrumPhy> ();
+      Ptr<LteSpectrumPhy> enbDlSpectrumPhy = enbDevs.Get (0)
+                                                 ->GetObject<LteEnbNetDevice> ()
+                                                 ->GetPhy ()
+                                                 ->GetDownlinkSpectrumPhy ()
+                                                 ->GetObject<LteSpectrumPhy> ();
       Ptr<SpectrumChannel> dlChannel = enbDlSpectrumPhy->GetChannel ();
 
       spectrumAnalyzerHelper.SetChannel (dlChannel);
       Ptr<SpectrumModel> sm = LteSpectrumValueHelper::GetSpectrumModel (100, bandwidth);
       spectrumAnalyzerHelper.SetRxSpectrumModel (sm);
       spectrumAnalyzerHelper.SetPhyAttribute ("Resolution", TimeValue (MicroSeconds (10)));
-      spectrumAnalyzerHelper.SetPhyAttribute ("NoisePowerSpectralDensity", DoubleValue (1e-15));     // -120 dBm/Hz
+      spectrumAnalyzerHelper.SetPhyAttribute ("NoisePowerSpectralDensity",
+                                              DoubleValue (1e-15)); // -120 dBm/Hz
       spectrumAnalyzerHelper.EnableAsciiAll ("spectrum-analyzer-output");
       spectrumAnalyzerHelper.Install (spectrumAnalyzerNodes);
     }

@@ -25,28 +25,32 @@
 //
 //
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/csma-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/applications-module.h"
 #include "ns3/click-internet-stack-helper.h"
+#include "ns3/core-module.h"
+#include "ns3/csma-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/log.h"
+#include "ns3/network-module.h"
 
 using namespace ns3;
 
-void ReceivePacket (Ptr<Socket> socket)
+void
+ReceivePacket (Ptr<Socket> socket)
 {
   NS_LOG_UNCOND ("Received one packet!");
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
 #ifdef NS3_CLICK
   std::string clickConfigFolder = "src/click/examples";
 
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("clickConfigFolder", "Base folder for click configuration files", clickConfigFolder);
+  cmd.AddValue ("clickConfigFolder",
+                "Base folder for click configuration files",
+                clickConfigFolder);
   cmd.Parse (argc, argv);
 
   NodeContainer csmaNodes;
@@ -64,7 +68,8 @@ int main (int argc, char *argv[])
 
   // Install Click on node A
   ClickInternetStackHelper clickinternet;
-  clickinternet.SetClickFile (csmaNodes.Get (0), clickConfigFolder + "/nsclick-lan-single-interface.click");
+  clickinternet.SetClickFile (csmaNodes.Get (0),
+                              clickConfigFolder + "/nsclick-lan-single-interface.click");
   clickinternet.SetRoutingTableElement (csmaNodes.Get (0), "rt");
   clickinternet.Install (csmaNodes.Get (0));
 

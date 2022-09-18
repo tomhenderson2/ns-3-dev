@@ -22,9 +22,10 @@
 #define LIST_SCHEDULER_H
 
 #include "scheduler.h"
+
 #include <list>
-#include <utility>
 #include <stdint.h>
+#include <utility>
 
 /**
  * \file
@@ -32,7 +33,8 @@
  * ns3::ListScheduler declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class EventImpl;
 
@@ -76,11 +78,11 @@ public:
   virtual ~ListScheduler ();
 
   // Inherited
-  virtual void Insert (const Scheduler::Event &ev);
+  virtual void Insert (const Scheduler::Event& ev);
   virtual bool IsEmpty (void) const;
   virtual Scheduler::Event PeekNext (void) const;
   virtual Scheduler::Event RemoveNext (void);
-  virtual void Remove (const Scheduler::Event &ev);
+  virtual void Remove (const Scheduler::Event& ev);
 
 private:
   /** Event list type: a simple list of Events. */

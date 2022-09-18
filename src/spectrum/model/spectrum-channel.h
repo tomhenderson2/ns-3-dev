@@ -18,24 +18,23 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef SPECTRUM_CHANNEL_H
 #define SPECTRUM_CHANNEL_H
 
-#include <ns3/object.h>
-#include <ns3/nstime.h>
 #include <ns3/channel.h>
-#include <ns3/spectrum-signal-parameters.h>
-#include <ns3/spectrum-propagation-loss-model.h>
+#include <ns3/mobility-model.h>
+#include <ns3/nstime.h>
+#include <ns3/object.h>
 #include <ns3/phased-array-spectrum-propagation-loss-model.h>
 #include <ns3/propagation-delay-model.h>
 #include <ns3/propagation-loss-model.h>
 #include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-propagation-loss-model.h>
+#include <ns3/spectrum-signal-parameters.h>
 #include <ns3/traced-callback.h>
-#include <ns3/mobility-model.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 class PacketBurst;
 class SpectrumValue;
@@ -49,7 +48,6 @@ class SpectrumValue;
 class SpectrumChannel : public Channel
 {
 public:
-
   /**
    * constructor
    *
@@ -89,7 +87,8 @@ public:
    * that is compapatible with the phased antenna arrays at the TX and RX
    * \param loss a pointer to the propagation loss model to be used.
    */
-  void AddPhasedArraySpectrumPropagationLossModel (Ptr<PhasedArraySpectrumPropagationLossModel> loss);
+  void
+  AddPhasedArraySpectrumPropagationLossModel (Ptr<PhasedArraySpectrumPropagationLossModel> loss);
 
   /**
    * Set the propagation delay model to be used
@@ -162,7 +161,8 @@ public:
    * \param [in] rxPhy The RX SpectrumPhy instance.
    * \param [in] lossDb The loss value, in dB.
    */
-  typedef void (* LossTracedCallback)(Ptr<const SpectrumPhy> txPhy, Ptr<const SpectrumPhy> rxPhy,
+  typedef void (*LossTracedCallback) (Ptr<const SpectrumPhy> txPhy,
+                                      Ptr<const SpectrumPhy> rxPhy,
                                       double lossDb);
   /**
    * TracedCallback signature for path loss calculation events.
@@ -174,35 +174,38 @@ public:
    * \param [in] propagationGain The propagation gain, in dB.
    * \param [in] pathloss The path loss value, in dB.
    */
-  typedef void (* GainTracedCallback)(Ptr<const MobilityModel> txMobility, Ptr<const MobilityModel> rxMobility,
-                                      double txAntennaGain, double rxAntennaGain,
-                                      double propagationGain, double pathloss);
+  typedef void (*GainTracedCallback) (Ptr<const MobilityModel> txMobility,
+                                      Ptr<const MobilityModel> rxMobility,
+                                      double txAntennaGain,
+                                      double rxAntennaGain,
+                                      double propagationGain,
+                                      double pathloss);
   /**
    * TracedCallback signature for Ptr<const SpectrumSignalParameters>.
    *
    * \param [in] params SpectrumSignalParameters instance.
    */
-  typedef void (* SignalParametersTracedCallback) (Ptr<SpectrumSignalParameters> params);
+  typedef void (*SignalParametersTracedCallback) (Ptr<SpectrumSignalParameters> params);
 
 protected:
-
   /**
    * The `PathLoss` trace source. Exporting the pointers to the Tx and Rx
    * SpectrumPhy and a pathloss value, in dB.
    */
-  TracedCallback<Ptr<const SpectrumPhy>, Ptr<const SpectrumPhy>, double > m_pathLossTrace;
+  TracedCallback<Ptr<const SpectrumPhy>, Ptr<const SpectrumPhy>, double> m_pathLossTrace;
 
   /**
    * The `Gain` trace source. Fired whenever a new path loss value
    * is calculated. Exporting pointer to the mobility model of the transmitter and
    * the receiver, Tx antenna gain, Rx antenna gain, propagation gain and pathloss
    */
-  TracedCallback<Ptr<const MobilityModel>, Ptr<const MobilityModel>, double, double, double, double> m_gainTrace;
+  TracedCallback<Ptr<const MobilityModel>, Ptr<const MobilityModel>, double, double, double, double>
+      m_gainTrace;
 
   /**
    * Traced callback for SpectrumSignalParameters in StartTx requests
    */
-  TracedCallback<Ptr<SpectrumSignalParameters> > m_txSigParamsTrace;
+  TracedCallback<Ptr<SpectrumSignalParameters>> m_txSigParamsTrace;
 
   /**
    * Maximum loss [dB].
@@ -230,12 +233,8 @@ protected:
    * Frequency-dependent propagation loss model to be used with this channel.
    */
   Ptr<PhasedArraySpectrumPropagationLossModel> m_phasedArraySpectrumPropagationLoss;
-
-
 };
 
-
-}
-
+} // namespace ns3
 
 #endif /* SPECTRUM_CHANNEL_H */

@@ -22,7 +22,8 @@
 
 #include "tcp-congestion-ops.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class TcpSocketState;
 
@@ -69,8 +70,7 @@ public:
 
   virtual std::string GetName () const;
 
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
   virtual Ptr<TcpCongestionOps> Fork ();
 
@@ -81,7 +81,7 @@ public:
    *
    * \return the coefficient a
    */
-  static uint32_t  TableLookupA (uint32_t w);
+  static uint32_t TableLookupA (uint32_t w);
 
   /**
    * \brief Lookup table for the coefficient b (from RFC 3649)
@@ -90,7 +90,7 @@ public:
    *
    * \return the coefficient b
    */
-  static double    TableLookupB (uint32_t w);
+  static double TableLookupB (uint32_t w);
 
 protected:
   virtual void CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked);

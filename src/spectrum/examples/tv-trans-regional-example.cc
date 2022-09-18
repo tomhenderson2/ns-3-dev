@@ -18,13 +18,14 @@
  * Author: Benjamin Cizdziel <ben.cizdziel@gmail.com>
  */
 
-#include <iostream>
-#include <stdlib.h>
 #include <ns3/core-module.h>
 #include <ns3/mobility-module.h>
-#include <ns3/spectrum-helper.h>
 #include <ns3/spectrum-analyzer-helper.h>
+#include <ns3/spectrum-helper.h>
 #include <ns3/tv-spectrum-transmitter-helper.h>
+
+#include <iostream>
+#include <stdlib.h>
 
 using namespace ns3;
 
@@ -39,7 +40,8 @@ using namespace ns3;
  * TV transmitters. The file "spectrum-analyzer-tv-sim-regional-0-0.tr" contains
  * its output post simulation (and can be plotted with Gnuplot or MATLAB).
  */
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -53,10 +55,11 @@ int main (int argc, char** argv)
   spectrumAnalyzerNodes.Create (1);
   MobilityHelper mobility;
   Ptr<ListPositionAllocator> nodePositionList = CreateObject<ListPositionAllocator> ();
-  Vector coordinates = GeographicPositions::GeographicToCartesianCoordinates (48.86,
-                                                                              2.35,
-                                                                              0,
-                                                                              GeographicPositions::SPHERE);
+  Vector coordinates
+      = GeographicPositions::GeographicToCartesianCoordinates (48.86,
+                                                               2.35,
+                                                               0,
+                                                               GeographicPositions::SPHERE);
   nodePositionList->Add (coordinates); // spectrum analyzer
   mobility.SetPositionAllocator (nodePositionList);
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
@@ -72,7 +75,8 @@ int main (int argc, char** argv)
   tvTransHelper.SetChannel (channel);
   tvTransHelper.SetAttribute ("StartingTime", TimeValue (Seconds (0.1)));
   tvTransHelper.SetAttribute ("TransmitDuration", TimeValue (Seconds (0.1)));
-  // 7.96 dBm/Hz from 50 kW ERP transmit power, flat 8 MHz PSD spectrum assumed for this approximation
+  // 7.96 dBm/Hz from 50 kW ERP transmit power, flat 8 MHz PSD spectrum assumed for this
+  // approximation
   tvTransHelper.SetAttribute ("BasePsd", DoubleValue (7.96));
   tvTransHelper.SetAttribute ("TvType", EnumValue (TvSpectrumTransmitter::TVTYPE_COFDM));
   tvTransHelper.SetAttribute ("Antenna", StringValue ("ns3::IsotropicAntennaModel"));
@@ -97,9 +101,11 @@ int main (int argc, char** argv)
   SpectrumAnalyzerHelper spectrumAnalyzerHelper;
   spectrumAnalyzerHelper.SetChannel (channel);
   spectrumAnalyzerHelper.SetRxSpectrumModel (spectrumAnalyzerFreqModel);
-  spectrumAnalyzerHelper.SetPhyAttribute ("NoisePowerSpectralDensity", DoubleValue (4.14e-21)); // approx -174 dBm/Hz
+  spectrumAnalyzerHelper.SetPhyAttribute ("NoisePowerSpectralDensity",
+                                          DoubleValue (4.14e-21)); // approx -174 dBm/Hz
   spectrumAnalyzerHelper.EnableAsciiAll ("spectrum-analyzer-tv-sim-regional");
-  NetDeviceContainer spectrumAnalyzerDevices = spectrumAnalyzerHelper.Install (spectrumAnalyzerNodes);
+  NetDeviceContainer spectrumAnalyzerDevices
+      = spectrumAnalyzerHelper.Install (spectrumAnalyzerNodes);
 
   Simulator::Stop (Seconds (0.4));
 

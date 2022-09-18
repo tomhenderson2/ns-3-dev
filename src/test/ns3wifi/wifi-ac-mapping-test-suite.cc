@@ -18,24 +18,24 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/string.h"
-#include "ns3/test.h"
-#include "ns3/pointer.h"
-#include "ns3/ssid.h"
-#include "ns3/packet-sink.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/wifi-mac.h"
-#include "ns3/wifi-mac-queue.h"
-#include "ns3/qos-txop.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/mobility-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/packet-sink-helper.h"
+#include "ns3/llc-snap-header.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/on-off-helper.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/packet-sink.h"
+#include "ns3/pointer.h"
+#include "ns3/qos-txop.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
 #include "ns3/traffic-control-helper.h"
 #include "ns3/traffic-control-layer.h"
-#include "ns3/llc-snap-header.h"
+#include "ns3/wifi-mac-queue.h"
+#include "ns3/wifi-mac.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
@@ -68,7 +68,8 @@ private:
    * \param count the pointer to the packet counter
    * \param item the enqueued item
    */
-  static void PacketEnqueuedInQueueDisc (uint8_t tos, uint16_t* count, Ptr<const QueueDiscItem> item);
+  static void
+  PacketEnqueuedInQueueDisc (uint8_t tos, uint16_t* count, Ptr<const QueueDiscItem> item);
   /**
    * Function called whenever a packet is enqueued in
    * a Wi-Fi MAC queue.
@@ -77,19 +78,20 @@ private:
    * \param count the pointer to the packet counter
    * \param item the enqueued item
    */
-  static void PacketEnqueuedInWifiMacQueue (uint8_t tos, uint16_t* count, Ptr<const WifiMacQueueItem> item);
-  uint8_t m_tos; //!< type of service
-  uint16_t m_expectedQueue; //!< expected queue disc index
-  uint16_t m_QueueDiscCount[4]; //!< packet counter per queue disc
+  static void
+  PacketEnqueuedInWifiMacQueue (uint8_t tos, uint16_t* count, Ptr<const WifiMacQueueItem> item);
+  uint8_t m_tos;                   //!< type of service
+  uint16_t m_expectedQueue;        //!< expected queue disc index
+  uint16_t m_QueueDiscCount[4];    //!< packet counter per queue disc
   uint16_t m_WifiMacQueueCount[4]; //!< packet counter per Wi-Fi MAC queue
 };
 
 WifiAcMappingTest::WifiAcMappingTest (uint8_t tos, uint8_t expectedQueue)
-  : TestCase ("User priority to Access Category mapping test. Checks that packets are "
-              "enqueued in the correct child queue disc of the mq root queue disc and "
-              "in the correct wifi MAC queue"),
-    m_tos (tos),
-    m_expectedQueue (expectedQueue)
+    : TestCase ("User priority to Access Category mapping test. Checks that packets are "
+                "enqueued in the correct child queue disc of the mq root queue disc and "
+                "in the correct wifi MAC queue"),
+      m_tos (tos),
+      m_expectedQueue (expectedQueue)
 {
   for (uint8_t i = 0; i < 4; i++)
     {
@@ -99,7 +101,9 @@ WifiAcMappingTest::WifiAcMappingTest (uint8_t tos, uint8_t expectedQueue)
 }
 
 void
-WifiAcMappingTest::PacketEnqueuedInQueueDisc (uint8_t tos, uint16_t* count, Ptr<const QueueDiscItem> item)
+WifiAcMappingTest::PacketEnqueuedInQueueDisc (uint8_t tos,
+                                              uint16_t* count,
+                                              Ptr<const QueueDiscItem> item)
 {
   uint8_t val;
   if (item->GetUint8Value (QueueItem::IP_DSFIELD, val) && val == tos)
@@ -109,7 +113,9 @@ WifiAcMappingTest::PacketEnqueuedInQueueDisc (uint8_t tos, uint16_t* count, Ptr<
 }
 
 void
-WifiAcMappingTest::PacketEnqueuedInWifiMacQueue (uint8_t tos, uint16_t* count, Ptr<const WifiMacQueueItem> item)
+WifiAcMappingTest::PacketEnqueuedInWifiMacQueue (uint8_t tos,
+                                                 uint16_t* count,
+                                                 Ptr<const WifiMacQueueItem> item)
 {
   LlcSnapHeader llc;
   Ptr<Packet> packet = item->GetPacket ()->Copy ();
@@ -140,9 +146,7 @@ WifiAcMappingTest::DoRun (void)
   // Setup the AP, which will be the source of traffic for this test
   NodeContainer ap;
   ap.Create (1);
-  wifiMac.SetType ("ns3::ApWifiMac",
-                   "QosSupported", BooleanValue (true),
-                   "Ssid", SsidValue (ssid));
+  wifiMac.SetType ("ns3::ApWifiMac", "QosSupported", BooleanValue (true), "Ssid", SsidValue (ssid));
 
   NetDeviceContainer apDev = wifi.Install (wifiPhy, wifiMac, ap);
 
@@ -150,20 +154,28 @@ WifiAcMappingTest::DoRun (void)
   NodeContainer sta;
   sta.Create (1);
   wifiMac.SetType ("ns3::StaWifiMac",
-                   "QosSupported", BooleanValue (true),
-                   "Ssid", SsidValue (ssid));
+                   "QosSupported",
+                   BooleanValue (true),
+                   "Ssid",
+                   SsidValue (ssid));
   NetDeviceContainer staDev = wifi.Install (wifiPhy, wifiMac, sta);
 
   // Our devices will have fixed positions
   MobilityHelper mobility;
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (5.0),
-                                 "DeltaY", DoubleValue (10.0),
-                                 "GridWidth", UintegerValue (2),
-                                 "LayoutType", StringValue ("RowFirst"));
+                                 "MinX",
+                                 DoubleValue (0.0),
+                                 "MinY",
+                                 DoubleValue (0.0),
+                                 "DeltaX",
+                                 DoubleValue (5.0),
+                                 "DeltaY",
+                                 DoubleValue (10.0),
+                                 "GridWidth",
+                                 UintegerValue (2),
+                                 "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.Install (sta);
   mobility.Install (ap);
 
@@ -174,7 +186,8 @@ WifiAcMappingTest::DoRun (void)
 
   TrafficControlHelper tch;
   uint16_t handle = tch.SetRootQueueDisc ("ns3::MqQueueDisc");
-  TrafficControlHelper::ClassIdList cls = tch.AddQueueDiscClasses (handle, 4, "ns3::QueueDiscClass");
+  TrafficControlHelper::ClassIdList cls
+      = tch.AddQueueDiscClasses (handle, 4, "ns3::QueueDiscClass");
   tch.AddChildQueueDiscs (handle, cls, "ns3::FqCoDelQueueDisc");
   tch.Install (apDev);
   tch.Install (staDev);
@@ -208,41 +221,67 @@ WifiAcMappingTest::DoRun (void)
 
   Simulator::Stop (Seconds (5.0));
 
-  Ptr<QueueDisc> root = ap.Get (0)->GetObject<TrafficControlLayer> ()->GetRootQueueDiscOnDevice (apDev.Get (0));
-  NS_TEST_ASSERT_MSG_EQ (root->GetNQueueDiscClasses (), 4, "The root queue disc should have 4 classes");
+  Ptr<QueueDisc> root
+      = ap.Get (0)->GetObject<TrafficControlLayer> ()->GetRootQueueDiscOnDevice (apDev.Get (0));
+  NS_TEST_ASSERT_MSG_EQ (root->GetNQueueDiscClasses (),
+                         4,
+                         "The root queue disc should have 4 classes");
   // Get the four child queue discs and connect their Enqueue trace to the PacketEnqueuedInQueueDisc
   // method, which counts how many packets with the given ToS value have been enqueued
-  root->GetQueueDiscClass (0)->GetQueueDisc ()->TraceConnectWithoutContext ("Enqueue",
-                                                                            MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInQueueDisc, m_tos, m_QueueDiscCount));
+  root->GetQueueDiscClass (0)->GetQueueDisc ()->TraceConnectWithoutContext (
+      "Enqueue",
+      MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInQueueDisc, m_tos, m_QueueDiscCount));
 
-  root->GetQueueDiscClass (1)->GetQueueDisc ()->TraceConnectWithoutContext ("Enqueue",
-                                                                            MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInQueueDisc, m_tos, m_QueueDiscCount + 1));
+  root->GetQueueDiscClass (1)->GetQueueDisc ()->TraceConnectWithoutContext (
+      "Enqueue",
+      MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInQueueDisc,
+                         m_tos,
+                         m_QueueDiscCount + 1));
 
-  root->GetQueueDiscClass (2)->GetQueueDisc ()->TraceConnectWithoutContext ("Enqueue",
-                                                                            MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInQueueDisc, m_tos, m_QueueDiscCount + 2));
+  root->GetQueueDiscClass (2)->GetQueueDisc ()->TraceConnectWithoutContext (
+      "Enqueue",
+      MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInQueueDisc,
+                         m_tos,
+                         m_QueueDiscCount + 2));
 
-  root->GetQueueDiscClass (3)->GetQueueDisc ()->TraceConnectWithoutContext ("Enqueue",
-                                                                            MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInQueueDisc, m_tos, m_QueueDiscCount + 3));
+  root->GetQueueDiscClass (3)->GetQueueDisc ()->TraceConnectWithoutContext (
+      "Enqueue",
+      MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInQueueDisc,
+                         m_tos,
+                         m_QueueDiscCount + 3));
 
   Ptr<WifiMac> apMac = DynamicCast<WifiNetDevice> (apDev.Get (0))->GetMac ();
   PointerValue ptr;
-  // Get the four wifi mac queues and connect their Enqueue trace to the PacketEnqueuedInWifiMacQueue
-  // method, which counts how many packets with the given ToS value have been enqueued
+  // Get the four wifi mac queues and connect their Enqueue trace to the
+  // PacketEnqueuedInWifiMacQueue method, which counts how many packets with the given ToS value
+  // have been enqueued
   apMac->GetAttribute ("BE_Txop", ptr);
-  ptr.Get<QosTxop> ()->GetWifiMacQueue ()->TraceConnectWithoutContext ("Enqueue",
-                                                                       MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInWifiMacQueue, m_tos, m_WifiMacQueueCount));
+  ptr.Get<QosTxop> ()->GetWifiMacQueue ()->TraceConnectWithoutContext (
+      "Enqueue",
+      MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInWifiMacQueue,
+                         m_tos,
+                         m_WifiMacQueueCount));
 
   apMac->GetAttribute ("BK_Txop", ptr);
-  ptr.Get<QosTxop> ()->GetWifiMacQueue ()->TraceConnectWithoutContext ("Enqueue",
-                                                                       MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInWifiMacQueue, m_tos, m_WifiMacQueueCount + 1));
+  ptr.Get<QosTxop> ()->GetWifiMacQueue ()->TraceConnectWithoutContext (
+      "Enqueue",
+      MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInWifiMacQueue,
+                         m_tos,
+                         m_WifiMacQueueCount + 1));
 
   apMac->GetAttribute ("VI_Txop", ptr);
-  ptr.Get<QosTxop> ()->GetWifiMacQueue ()->TraceConnectWithoutContext ("Enqueue",
-                                                                       MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInWifiMacQueue, m_tos, m_WifiMacQueueCount + 2));
+  ptr.Get<QosTxop> ()->GetWifiMacQueue ()->TraceConnectWithoutContext (
+      "Enqueue",
+      MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInWifiMacQueue,
+                         m_tos,
+                         m_WifiMacQueueCount + 2));
 
   apMac->GetAttribute ("VO_Txop", ptr);
-  ptr.Get<QosTxop> ()->GetWifiMacQueue ()->TraceConnectWithoutContext ("Enqueue",
-                                                                       MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInWifiMacQueue, m_tos, m_WifiMacQueueCount + 3));
+  ptr.Get<QosTxop> ()->GetWifiMacQueue ()->TraceConnectWithoutContext (
+      "Enqueue",
+      MakeBoundCallback (&WifiAcMappingTest::PacketEnqueuedInWifiMacQueue,
+                         m_tos,
+                         m_WifiMacQueueCount + 3));
 
   Simulator::Run ();
 
@@ -250,18 +289,25 @@ WifiAcMappingTest::DoRun (void)
     {
       if (i == m_expectedQueue)
         {
-          NS_TEST_ASSERT_MSG_GT_OR_EQ (m_QueueDiscCount[i], 1, "There is no packet in the expected queue disc " << i);
-          NS_TEST_ASSERT_MSG_GT_OR_EQ (m_WifiMacQueueCount[i], 1, "There is no packet in the expected Wifi MAC queue " << i);
+          NS_TEST_ASSERT_MSG_GT_OR_EQ (m_QueueDiscCount[i],
+                                       1,
+                                       "There is no packet in the expected queue disc " << i);
+          NS_TEST_ASSERT_MSG_GT_OR_EQ (m_WifiMacQueueCount[i],
+                                       1,
+                                       "There is no packet in the expected Wifi MAC queue " << i);
         }
       else
         {
-          NS_TEST_ASSERT_MSG_EQ (m_QueueDiscCount[i], 0, "Unexpectedly, there is a packet in queue disc " << i);
-          NS_TEST_ASSERT_MSG_EQ (m_WifiMacQueueCount[i], 0, "Unexpectedly, there is a packet in Wifi MAC queue " << i);
+          NS_TEST_ASSERT_MSG_EQ (m_QueueDiscCount[i],
+                                 0,
+                                 "Unexpectedly, there is a packet in queue disc " << i);
+          NS_TEST_ASSERT_MSG_EQ (m_WifiMacQueueCount[i],
+                                 0,
+                                 "Unexpectedly, there is a packet in Wifi MAC queue " << i);
         }
     }
 
-  uint32_t totalOctetsThrough =
-    DynamicCast<PacketSink> (sinkApp.Get (0))->GetTotalRx ();
+  uint32_t totalOctetsThrough = DynamicCast<PacketSink> (sinkApp.Get (0))->GetTotalRx ();
 
   // Check that the three packets have been received
   NS_TEST_ASSERT_MSG_EQ (totalOctetsThrough, 1500, "Three packets should have been received");
@@ -282,7 +328,7 @@ public:
 };
 
 WifiAcMappingTestSuite::WifiAcMappingTestSuite ()
-  : TestSuite ("wifi-ac-mapping", SYSTEM)
+    : TestSuite ("wifi-ac-mapping", SYSTEM)
 {
   AddTestCase (new WifiAcMappingTest (0xb8, 2), TestCase::QUICK); // EF in AC_VI
   AddTestCase (new WifiAcMappingTest (0x28, 1), TestCase::QUICK); // AF11 in AC_BK

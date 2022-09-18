@@ -16,7 +16,8 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Author: Yufei Cheng   <yfcheng@ittc.ku.edu>
- *              Song Luan <lsuper@mail.ustc.edu.cn> (Implemented Link Cache using Dijsktra algorithm)
+ *              Song Luan <lsuper@mail.ustc.edu.cn> (Implemented Link Cache using Dijsktra
+ * algorithm)
  *
  * James P.G. Sterbenz <jpgs@ittc.ku.edu>, director
  * ResiliNets Research Group  https://resilinets.org/
@@ -30,87 +31,102 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 
-#include <map>
-#include <cmath>
-#include <algorithm>
-#include <iostream>
-#include <list>
-#include <vector>
-#include <functional>
-#include <iomanip>
-#include "ns3/simulator.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/socket.h"
-#include "ns3/log.h"
-#include "ns3/address-utils.h"
-#include "ns3/packet.h"
-#include "ns3/wifi-mac-header.h"
 #include "dsr-rcache.h"
 
-namespace ns3 {
+#include "ns3/address-utils.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+#include "ns3/socket.h"
+#include "ns3/wifi-mac-header.h"
+
+#include <algorithm>
+#include <cmath>
+#include <functional>
+#include <iomanip>
+#include <iostream>
+#include <list>
+#include <map>
+#include <vector>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DsrRouteCache");
 
-namespace dsr {
+namespace dsr
+{
 
-bool CompareRoutesBoth (const DsrRouteCacheEntry &a, const DsrRouteCacheEntry &b)
+bool
+CompareRoutesBoth (const DsrRouteCacheEntry& a, const DsrRouteCacheEntry& b)
 {
   // compare based on both with hop count considered priority
   return (a.GetVector ().size () < b.GetVector ().size ())
-         || ((a.GetVector ().size () == b.GetVector ().size ()) && (a.GetExpireTime () > b.GetExpireTime ()))
-  ;
+         || ((a.GetVector ().size () == b.GetVector ().size ())
+             && (a.GetExpireTime () > b.GetExpireTime ()));
 }
 
-bool CompareRoutesHops (const DsrRouteCacheEntry &a, const DsrRouteCacheEntry &b)
+bool
+CompareRoutesHops (const DsrRouteCacheEntry& a, const DsrRouteCacheEntry& b)
 {
   // compare based on hops
   return a.GetVector ().size () < b.GetVector ().size ();
 }
 
-bool CompareRoutesExpire (const DsrRouteCacheEntry &a, const DsrRouteCacheEntry &b)
+bool
+CompareRoutesExpire (const DsrRouteCacheEntry& a, const DsrRouteCacheEntry& b)
 {
   // compare based on expire time
   return a.GetExpireTime () > b.GetExpireTime ();
 }
 
-void Link::Print () const
+void
+Link::Print () const
 {
   NS_LOG_DEBUG (m_low << "----" << m_high);
 }
 
 DsrNodeStab::DsrNodeStab (Time nodeStab)
-  : m_nodeStability (nodeStab + Simulator::Now ())
-{}
+    : m_nodeStability (nodeStab + Simulator::Now ())
+{
+}
 
 DsrNodeStab::~DsrNodeStab ()
-{}
+{
+}
 
 DsrLinkStab::DsrLinkStab (Time linkStab)
-  : m_linkStability (linkStab + Simulator::Now ())
-{}
+    : m_linkStability (linkStab + Simulator::Now ())
+{
+}
 
 DsrLinkStab::~DsrLinkStab ()
-{}
+{
+}
 
-void DsrLinkStab::Print ( ) const
+void
+DsrLinkStab::Print () const
 {
   NS_LOG_LOGIC ("LifeTime: " << GetLinkStability ().As (Time::S));
 }
 
 typedef std::list<DsrRouteCacheEntry>::value_type route_pair;
 
-DsrRouteCacheEntry::DsrRouteCacheEntry (IP_VECTOR const  & ip, Ipv4Address dst, Time exp)
-  : m_ackTimer (Timer::CANCEL_ON_DESTROY),
-    m_dst (dst),
-    m_path (ip),
-    m_expire (exp + Simulator::Now ()),
-    m_reqCount (0),
-    m_blackListState (false),
-    m_blackListTimeout (Simulator::Now ())
-{}
+DsrRouteCacheEntry::DsrRouteCacheEntry (IP_VECTOR const& ip, Ipv4Address dst, Time exp)
+    : m_ackTimer (Timer::CANCEL_ON_DESTROY),
+      m_dst (dst),
+      m_path (ip),
+      m_expire (exp + Simulator::Now ()),
+      m_reqCount (0),
+      m_blackListState (false),
+      m_blackListTimeout (Simulator::Now ())
+{
+}
 
 DsrRouteCacheEntry::~DsrRouteCacheEntry ()
-{}
+{
+}
 
 void
 DsrRouteCacheEntry::Invalidate (Time badLinkLifetime)
@@ -120,30 +136,29 @@ DsrRouteCacheEntry::Invalidate (Time badLinkLifetime)
 }
 
 void
-DsrRouteCacheEntry::Print (std::ostream & os) const
+DsrRouteCacheEntry::Print (std::ostream& os) const
 {
-  os << m_dst << "\t" << (m_expire - Simulator::Now ()).As (Time::S)
-     << "\t";
+  os << m_dst << "\t" << (m_expire - Simulator::Now ()).As (Time::S) << "\t";
 }
 
 NS_OBJECT_ENSURE_REGISTERED (DsrRouteCache);
 
-TypeId DsrRouteCache::GetTypeId ()
+TypeId
+DsrRouteCache::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrRouteCache")
-    .SetParent<Object> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrRouteCache> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrRouteCache> ();
   return tid;
 }
 
 DsrRouteCache::DsrRouteCache ()
-  : m_vector (0),
-    m_maxEntriesEachDst (3),
-    m_isLinkCache (false),
-    m_ntimer (Timer::CANCEL_ON_DESTROY),
-    m_delay (MilliSeconds (100))
+    : m_vector (0),
+      m_maxEntriesEachDst (3),
+      m_isLinkCache (false),
+      m_ntimer (Timer::CANCEL_ON_DESTROY),
+      m_delay (MilliSeconds (100))
 {
   /*
    * The timer to set layer 2 notification, not fully supported by ns3 yet
@@ -161,7 +176,7 @@ DsrRouteCache::~DsrRouteCache ()
 }
 
 void
-DsrRouteCache::RemoveLastEntry (std::list<DsrRouteCacheEntry> & rtVector)
+DsrRouteCache::RemoveLastEntry (std::list<DsrRouteCacheEntry>& rtVector)
 {
   NS_LOG_FUNCTION (this);
   // Release the last entry of route list
@@ -172,8 +187,8 @@ bool
 DsrRouteCache::UpdateRouteEntry (Ipv4Address dst)
 {
   NS_LOG_FUNCTION (this << dst);
-  std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::const_iterator i =
-    m_sortedRoutes.find (dst);
+  std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::const_iterator i
+      = m_sortedRoutes.find (dst);
   if (i == m_sortedRoutes.end ())
     {
       NS_LOG_LOGIC ("Failed to find the route entry for the destination " << dst);
@@ -186,20 +201,20 @@ DsrRouteCache::UpdateRouteEntry (Ipv4Address dst)
       successEntry.SetExpireTime (RouteCacheTimeout);
       rtVector.pop_front ();
       rtVector.push_back (successEntry);
-      rtVector.sort (CompareRoutesExpire);      // sort the route vector first
-      m_sortedRoutes.erase (dst);               // erase the entry first
+      rtVector.sort (CompareRoutesExpire); // sort the route vector first
+      m_sortedRoutes.erase (dst);          // erase the entry first
       /*
        * Save the new route cache along with the destination address in map
        */
-      std::pair<std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::iterator, bool> result =
-        m_sortedRoutes.insert (std::make_pair (dst, rtVector));
+      std::pair<std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::iterator, bool> result
+          = m_sortedRoutes.insert (std::make_pair (dst, rtVector));
       return result.second;
     }
   return false;
 }
 
 bool
-DsrRouteCache::LookupRoute (Ipv4Address id, DsrRouteCacheEntry & rt)
+DsrRouteCache::LookupRoute (Ipv4Address id, DsrRouteCacheEntry& rt)
 {
   NS_LOG_FUNCTION (this << id);
   if (IsLinkCache ())
@@ -208,30 +223,38 @@ DsrRouteCache::LookupRoute (Ipv4Address id, DsrRouteCacheEntry & rt)
     }
   else
     {
-      Purge ();  // Purge first to remove expired entries
+      Purge (); // Purge first to remove expired entries
       if (m_sortedRoutes.empty ())
         {
           NS_LOG_LOGIC ("Route to " << id << " not found; m_sortedRoutes is empty");
           return false;
         }
-      std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::const_iterator i = m_sortedRoutes.find (id);
+      std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::const_iterator i
+          = m_sortedRoutes.find (id);
       if (i == m_sortedRoutes.end ())
         {
           NS_LOG_LOGIC ("No Direct Route to " << id << " found");
-          for (std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::const_iterator j =
-                 m_sortedRoutes.begin (); j != m_sortedRoutes.end (); ++j)
+          for (std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::const_iterator j
+               = m_sortedRoutes.begin ();
+               j != m_sortedRoutes.end ();
+               ++j)
             {
-              std::list<DsrRouteCacheEntry> rtVector = j->second; // The route cache vector linked with destination address
+              std::list<DsrRouteCacheEntry> rtVector
+                  = j->second; // The route cache vector linked with destination address
               /*
                * Loop through the possibly multiple routes within the route vector
                */
-              for (std::list<DsrRouteCacheEntry>::const_iterator k = rtVector.begin (); k != rtVector.end (); ++k)
+              for (std::list<DsrRouteCacheEntry>::const_iterator k = rtVector.begin ();
+                   k != rtVector.end ();
+                   ++k)
                 {
                   // return the first route in the route vector
                   DsrRouteCacheEntry::IP_VECTOR routeVector = k->GetVector ();
                   DsrRouteCacheEntry::IP_VECTOR changeVector;
 
-                  for (DsrRouteCacheEntry::IP_VECTOR::iterator l = routeVector.begin (); l != routeVector.end (); ++l)
+                  for (DsrRouteCacheEntry::IP_VECTOR::iterator l = routeVector.begin ();
+                       l != routeVector.end ();
+                       ++l)
                     {
                       if (*l != id)
                         {
@@ -244,10 +267,10 @@ DsrRouteCache::LookupRoute (Ipv4Address id, DsrRouteCacheEntry & rt)
                         }
                     }
                   /*
-                   * When the changed vector is smaller in size and larger than 1, which means we have found a route with the destination
-                   * address we are looking for
+                   * When the changed vector is smaller in size and larger than 1, which means we
+                   * have found a route with the destination address we are looking for
                    */
-                  if ((changeVector.size () < routeVector.size ())  && (changeVector.size () > 1))
+                  if ((changeVector.size () < routeVector.size ()) && (changeVector.size () > 1))
                     {
                       DsrRouteCacheEntry changeEntry; // Create the route entry
                       changeEntry.SetVector (changeVector);
@@ -257,15 +280,17 @@ DsrRouteCache::LookupRoute (Ipv4Address id, DsrRouteCacheEntry & rt)
                       // We need to add new route entry here
                       std::list<DsrRouteCacheEntry> newVector;
                       newVector.push_back (changeEntry);
-                      newVector.sort (CompareRoutesExpire);  // sort the route vector first
-                      m_sortedRoutes[id] = newVector;   // Only get the first sub route and add it in route cache
+                      newVector.sort (CompareRoutesExpire); // sort the route vector first
+                      m_sortedRoutes[id]
+                          = newVector; // Only get the first sub route and add it in route cache
                       NS_LOG_INFO ("We have a sub-route to " << id << " add it in route cache");
                     }
                 }
             }
         }
       NS_LOG_INFO ("Here we check the route cache again after updated the sub routes");
-      std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::const_iterator m = m_sortedRoutes.find (id);
+      std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::const_iterator m
+          = m_sortedRoutes.find (id);
       if (m == m_sortedRoutes.end ())
         {
           NS_LOG_LOGIC ("No updated route till last time");
@@ -275,7 +300,7 @@ DsrRouteCache::LookupRoute (Ipv4Address id, DsrRouteCacheEntry & rt)
        * We have a direct route to the destination address
        */
       std::list<DsrRouteCacheEntry> rtVector = m->second;
-      rt = rtVector.front ();  // use the first entry in the route vector
+      rt = rtVector.front (); // use the first entry in the route vector
       NS_LOG_LOGIC ("Route to " << id << " with route size " << rtVector.size ());
       return true;
     }
@@ -295,7 +320,7 @@ DsrRouteCache::SetCacheType (std::string type)
     }
   else
     {
-      m_isLinkCache = true;             // use link cache as default
+      m_isLinkCache = true; // use link cache as default
       NS_LOG_INFO ("Error Cache Type");
     }
 }
@@ -318,7 +343,9 @@ DsrRouteCache::RebuildBestRouteTable (Ipv4Address source)
   std::map<Ipv4Address, uint32_t> d;
   // @pre preceding node
   std::map<Ipv4Address, Ipv4Address> pre;
-  for (std::map<Ipv4Address, std::map<Ipv4Address, uint32_t> >::iterator i = m_netGraph.begin (); i != m_netGraph.end (); ++i)
+  for (std::map<Ipv4Address, std::map<Ipv4Address, uint32_t>>::iterator i = m_netGraph.begin ();
+       i != m_netGraph.end ();
+       ++i)
     {
       if (i->second.find (source) != i->second.end ())
         {
@@ -342,7 +369,7 @@ DsrRouteCache::RebuildBestRouteTable (Ipv4Address source)
   for (uint32_t i = 0; i < m_netGraph.size (); i++)
     {
       temp = MAXWEIGHT;
-      for (std::map<Ipv4Address,uint32_t>::const_iterator j = d.begin (); j != d.end (); ++j)
+      for (std::map<Ipv4Address, uint32_t>::const_iterator j = d.begin (); j != d.end (); ++j)
         {
           Ipv4Address ip = j->first;
           if (s.find (ip) == s.end ())
@@ -360,7 +387,9 @@ DsrRouteCache::RebuildBestRouteTable (Ipv4Address source)
       if (!tempip.IsBroadcast ())
         {
           s[tempip] = true;
-          for (std::map<Ipv4Address, uint32_t>::const_iterator k = m_netGraph[tempip].begin (); k != m_netGraph[tempip].end (); ++k)
+          for (std::map<Ipv4Address, uint32_t>::const_iterator k = m_netGraph[tempip].begin ();
+               k != m_netGraph[tempip].end ();
+               ++k)
             {
               if (s.find (k->first) == s.end () && d[k->first] > d[tempip] + k->second)
                 {
@@ -371,12 +400,15 @@ DsrRouteCache::RebuildBestRouteTable (Ipv4Address source)
                *  Selects the shortest-length route that has the longest expected lifetime
                *  (highest minimum timeout of any link in the route)
                *  For the computation overhead and complexity
-               *  Here I just implement kind of greedy strategy to select link with the longest expected lifetime when there is two options
+               *  Here I just implement kind of greedy strategy to select link with the longest
+               * expected lifetime when there is two options
                */
               else if (d[k->first] == d[tempip] + k->second)
                 {
-                  std::map<Link, DsrLinkStab>::iterator oldlink = m_linkCache.find (Link (k->first, pre[k->first]));
-                  std::map<Link, DsrLinkStab>::iterator newlink = m_linkCache.find (Link (k->first, tempip));
+                  std::map<Link, DsrLinkStab>::iterator oldlink
+                      = m_linkCache.find (Link (k->first, pre[k->first]));
+                  std::map<Link, DsrLinkStab>::iterator newlink
+                      = m_linkCache.find (Link (k->first, tempip));
                   if (oldlink != m_linkCache.end () && newlink != m_linkCache.end ())
                     {
                       if (oldlink->second.GetLinkStability () < newlink->second.GetLinkStability ())
@@ -412,7 +444,9 @@ DsrRouteCache::RebuildBestRouteTable (Ipv4Address source)
           route.push_back (source);
           // Reverse the route
           DsrRouteCacheEntry::IP_VECTOR reverseroute;
-          for (DsrRouteCacheEntry::IP_VECTOR::reverse_iterator j = route.rbegin (); j != route.rend (); ++j)
+          for (DsrRouteCacheEntry::IP_VECTOR::reverse_iterator j = route.rbegin ();
+               j != route.rend ();
+               ++j)
             {
               reverseroute.push_back (*j);
             }
@@ -424,12 +458,13 @@ DsrRouteCache::RebuildBestRouteTable (Ipv4Address source)
 }
 
 bool
-DsrRouteCache::LookupRoute_Link (Ipv4Address id, DsrRouteCacheEntry & rt)
+DsrRouteCache::LookupRoute_Link (Ipv4Address id, DsrRouteCacheEntry& rt)
 {
   NS_LOG_FUNCTION (this << id);
   /// We need to purge the link node cache
   PurgeLinkNode ();
-  std::map<Ipv4Address, DsrRouteCacheEntry::IP_VECTOR>::const_iterator i = m_bestRoutesTable_link.find (id);
+  std::map<Ipv4Address, DsrRouteCacheEntry::IP_VECTOR>::const_iterator i
+      = m_bestRoutesTable_link.find (id);
   if (i == m_bestRoutesTable_link.end ())
     {
       NS_LOG_INFO ("No route find to " << id);
@@ -459,7 +494,7 @@ void
 DsrRouteCache::PurgeLinkNode ()
 {
   NS_LOG_FUNCTION (this);
-  for (std::map<Link, DsrLinkStab>::iterator i = m_linkCache.begin (); i != m_linkCache.end (); )
+  for (std::map<Link, DsrLinkStab>::iterator i = m_linkCache.begin (); i != m_linkCache.end ();)
     {
       NS_LOG_DEBUG ("The link stability " << i->second.GetLinkStability ().As (Time::S));
       std::map<Link, DsrLinkStab>::iterator itmp = i;
@@ -474,7 +509,8 @@ DsrRouteCache::PurgeLinkNode ()
         }
     }
   /// may need to remove them after verify
-  for (std::map<Ipv4Address, DsrNodeStab>::iterator i = m_nodeCache.begin (); i != m_nodeCache.end (); )
+  for (std::map<Ipv4Address, DsrNodeStab>::iterator i = m_nodeCache.begin ();
+       i != m_nodeCache.end ();)
     {
       NS_LOG_DEBUG ("The node stability " << i->second.GetNodeStability ().As (Time::S));
       std::map<Ipv4Address, DsrNodeStab>::iterator itmp = i;
@@ -521,7 +557,8 @@ DsrRouteCache::IncStability (Ipv4Address node)
     {
       /// \todo get rid of the debug here
       NS_LOG_INFO ("The node stability " << i->second.GetNodeStability ().As (Time::S));
-      NS_LOG_INFO ("The stability here " << Time (i->second.GetNodeStability () * m_stabilityIncrFactor).As (Time::S));
+      NS_LOG_INFO ("The stability here "
+                   << Time (i->second.GetNodeStability () * m_stabilityIncrFactor).As (Time::S));
       DsrNodeStab ns (Time (i->second.GetNodeStability () * m_stabilityIncrFactor));
       m_nodeCache[node] = ns;
       return true;
@@ -544,7 +581,8 @@ DsrRouteCache::DecStability (Ipv4Address node)
     {
       /// \todo remove it here
       NS_LOG_INFO ("The stability here " << i->second.GetNodeStability ().As (Time::S));
-      NS_LOG_INFO ("The stability here " << Time (i->second.GetNodeStability () / m_stabilityDecrFactor).As (Time::S));
+      NS_LOG_INFO ("The stability here "
+                   << Time (i->second.GetNodeStability () / m_stabilityDecrFactor).As (Time::S));
       DsrNodeStab ns (Time (i->second.GetNodeStability () / m_stabilityDecrFactor));
       m_nodeCache[node] = ns;
       return true;
@@ -561,7 +599,7 @@ DsrRouteCache::AddRoute_Link (DsrRouteCacheEntry::IP_VECTOR nodelist, Ipv4Addres
   PurgeLinkNode ();
   for (uint32_t i = 0; i < nodelist.size () - 1; i++)
     {
-      DsrNodeStab ns;                /// This is the node stability
+      DsrNodeStab ns; /// This is the node stability
       ns.SetNodeStability (m_initStability);
 
       if (m_nodeCache.find (nodelist[i]) == m_nodeCache.end ())
@@ -572,11 +610,12 @@ DsrRouteCache::AddRoute_Link (DsrRouteCacheEntry::IP_VECTOR nodelist, Ipv4Addres
         {
           m_nodeCache[nodelist[i + 1]] = ns;
         }
-      Link link (nodelist[i], nodelist[i + 1]);         /// Link represent the one link for the route
-      DsrLinkStab stab;                /// Link stability
+      Link link (nodelist[i], nodelist[i + 1]); /// Link represent the one link for the route
+      DsrLinkStab stab;                         /// Link stability
       stab.SetLinkStability (m_initStability);
       /// Set the link stability as the smallest node stability
-      if (m_nodeCache[nodelist[i]].GetNodeStability () < m_nodeCache[nodelist[i + 1]].GetNodeStability ())
+      if (m_nodeCache[nodelist[i]].GetNodeStability ()
+          < m_nodeCache[nodelist[i + 1]].GetNodeStability ())
         {
           stab.SetLinkStability (m_nodeCache[nodelist[i]].GetNodeStability ());
         }
@@ -621,7 +660,8 @@ DsrRouteCache::UseExtends (DsrRouteCacheEntry::IP_VECTOR rt)
             {
               m_linkCache[link].SetLinkStability (m_useExtends);
               /// \todo remove after debug
-              NS_LOG_INFO ("The time of the link " << m_linkCache[link].GetLinkStability ().As (Time::S));
+              NS_LOG_INFO ("The time of the link "
+                           << m_linkCache[link].GetLinkStability ().As (Time::S));
             }
         }
       else
@@ -648,44 +688,47 @@ DsrRouteCache::UseExtends (DsrRouteCacheEntry::IP_VECTOR rt)
 }
 
 bool
-DsrRouteCache::AddRoute (DsrRouteCacheEntry & rt)
+DsrRouteCache::AddRoute (DsrRouteCacheEntry& rt)
 {
   NS_LOG_FUNCTION (this);
   Purge ();
-  std::list<DsrRouteCacheEntry> rtVector;   // Declare the route cache entry vector
+  std::list<DsrRouteCacheEntry> rtVector; // Declare the route cache entry vector
   Ipv4Address dst = rt.GetDestination ();
   std::vector<Ipv4Address> route = rt.GetVector ();
 
   NS_LOG_DEBUG ("The route destination we have " << dst);
-  std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::const_iterator i =
-    m_sortedRoutes.find (dst);
+  std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::const_iterator i
+      = m_sortedRoutes.find (dst);
 
   if (i == m_sortedRoutes.end ())
     {
       rtVector.push_back (rt);
-      m_sortedRoutes.erase (dst);   // Erase the route entries for dst first
+      m_sortedRoutes.erase (dst); // Erase the route entries for dst first
       /**
        * Save the new route cache along with the destination address in map
        */
-      std::pair<std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::iterator, bool> result =
-        m_sortedRoutes.insert (std::make_pair (dst, rtVector));
+      std::pair<std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::iterator, bool> result
+          = m_sortedRoutes.insert (std::make_pair (dst, rtVector));
       return result.second;
     }
   else
     {
       rtVector = i->second;
-      NS_LOG_DEBUG ("The existing route size " << rtVector.size () << " for destination address " << dst);
+      NS_LOG_DEBUG ("The existing route size " << rtVector.size () << " for destination address "
+                                               << dst);
       /**
        * \brief Drop the most aged packet when buffer reaches to max
        */
       if (rtVector.size () >= m_maxEntriesEachDst)
         {
-          RemoveLastEntry (rtVector);         // Drop the last entry for the sorted route cache, the route has already been sorted
+          RemoveLastEntry (rtVector); // Drop the last entry for the sorted route cache, the route
+                                      // has already been sorted
         }
 
       if (FindSameRoute (rt, rtVector))
         {
-          NS_LOG_DEBUG ("Find same vector, the FindSameRoute function will update the route expire time");
+          NS_LOG_DEBUG (
+              "Find same vector, the FindSameRoute function will update the route expire time");
           return true;
         }
       else
@@ -694,19 +737,21 @@ DsrRouteCache::AddRoute (DsrRouteCacheEntry & rt)
           if (rt.GetExpireTime () > Time (0))
             {
               rtVector.push_back (rt);
-              // This sort function will sort the route cache entries based on the size of route in each of the
-              // route entries
+              // This sort function will sort the route cache entries based on the size of route in
+              // each of the route entries
               rtVector.sort (CompareRoutesExpire);
-              NS_LOG_DEBUG ("The first time" << rtVector.front ().GetExpireTime ().As (Time::S) << " The second time "
+              NS_LOG_DEBUG ("The first time" << rtVector.front ().GetExpireTime ().As (Time::S)
+                                             << " The second time "
                                              << rtVector.back ().GetExpireTime ().As (Time::S));
-              NS_LOG_DEBUG ("The first hop" << rtVector.front ().GetVector ().size () << " The second hop "
+              NS_LOG_DEBUG ("The first hop" << rtVector.front ().GetVector ().size ()
+                                            << " The second hop "
                                             << rtVector.back ().GetVector ().size ());
-              m_sortedRoutes.erase (dst);               // erase the route entries for dst first
+              m_sortedRoutes.erase (dst); // erase the route entries for dst first
               /**
                * Save the new route cache along with the destination address in map
                */
-              std::pair<std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::iterator, bool> result =
-                m_sortedRoutes.insert (std::make_pair (dst, rtVector));
+              std::pair<std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::iterator, bool> result
+                  = m_sortedRoutes.insert (std::make_pair (dst, rtVector));
               return result.second;
             }
           else
@@ -718,7 +763,8 @@ DsrRouteCache::AddRoute (DsrRouteCacheEntry & rt)
   return false;
 }
 
-bool DsrRouteCache::FindSameRoute (DsrRouteCacheEntry & rt, std::list<DsrRouteCacheEntry> & rtVector)
+bool
+DsrRouteCache::FindSameRoute (DsrRouteCacheEntry& rt, std::list<DsrRouteCacheEntry>& rtVector)
 {
   NS_LOG_FUNCTION (this);
   for (std::list<DsrRouteCacheEntry>::iterator i = rtVector.begin (); i != rtVector.end (); ++i)
@@ -732,18 +778,19 @@ bool DsrRouteCache::FindSameRoute (DsrRouteCacheEntry & rt, std::list<DsrRouteCa
           NS_LOG_DEBUG ("Found same routes in the route cache with the vector size "
                         << rt.GetDestination () << " " << rtVector.size ());
           NS_LOG_DEBUG ("The new route expire time " << rt.GetExpireTime ().As (Time::S)
-                                                     << " the original expire time " << i->GetExpireTime ().As (Time::S));
+                                                     << " the original expire time "
+                                                     << i->GetExpireTime ().As (Time::S));
           if (rt.GetExpireTime () > i->GetExpireTime ())
             {
               i->SetExpireTime (rt.GetExpireTime ());
             }
           m_sortedRoutes.erase (rt.GetDestination ()); // erase the entry first
-          rtVector.sort (CompareRoutesExpire);  // sort the route vector first
+          rtVector.sort (CompareRoutesExpire);         // sort the route vector first
           /*
            * Save the new route cache along with the destination address in map
            */
-          std::pair<std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::iterator, bool> result =
-            m_sortedRoutes.insert (std::make_pair (rt.GetDestination (), rtVector));
+          std::pair<std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::iterator, bool> result
+              = m_sortedRoutes.insert (std::make_pair (rt.GetDestination (), rtVector));
           return result.second;
         }
     }
@@ -765,7 +812,9 @@ DsrRouteCache::DeleteRoute (Ipv4Address dst)
 }
 
 void
-DsrRouteCache::DeleteAllRoutesIncludeLink (Ipv4Address errorSrc, Ipv4Address unreachNode, Ipv4Address node)
+DsrRouteCache::DeleteAllRoutesIncludeLink (Ipv4Address errorSrc,
+                                           Ipv4Address unreachNode,
+                                           Ipv4Address node)
 {
   NS_LOG_FUNCTION (this << errorSrc << unreachNode << node);
   if (IsLinkCache ())
@@ -821,16 +870,17 @@ DsrRouteCache::DeleteAllRoutesIncludeLink (Ipv4Address errorSrc, Ipv4Address unr
       /*
        * Loop all the routes saved in the route cache
        */
-      for (std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::iterator j =
-             m_sortedRoutes.begin (); j != m_sortedRoutes.end (); )
+      for (std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::iterator j
+           = m_sortedRoutes.begin ();
+           j != m_sortedRoutes.end ();)
         {
-          std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::iterator jtmp = j;
+          std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::iterator jtmp = j;
           Ipv4Address address = j->first;
           std::list<DsrRouteCacheEntry> rtVector = j->second;
           /*
            * Loop all the routes for a single destination
            */
-          for (std::list<DsrRouteCacheEntry>::iterator k = rtVector.begin (); k != rtVector.end (); )
+          for (std::list<DsrRouteCacheEntry>::iterator k = rtVector.begin (); k != rtVector.end ();)
             {
               // return the first route in the route vector
               DsrRouteCacheEntry::IP_VECTOR routeVector = k->GetVector ();
@@ -838,7 +888,9 @@ DsrRouteCache::DeleteAllRoutesIncludeLink (Ipv4Address errorSrc, Ipv4Address unr
               /*
                * Loop the ip addresses within a single route entry
                */
-              for (DsrRouteCacheEntry::IP_VECTOR::iterator i = routeVector.begin (); i != routeVector.end (); ++i)
+              for (DsrRouteCacheEntry::IP_VECTOR::iterator i = routeVector.begin ();
+                   i != routeVector.end ();
+                   ++i)
                 {
                   if (*i != errorSrc)
                     {
@@ -878,10 +930,13 @@ DsrRouteCache::DeleteAllRoutesIncludeLink (Ipv4Address errorSrc, Ipv4Address unr
                       DsrRouteCacheEntry changeEntry;
                       changeEntry.SetVector (changeVector);
                       Ipv4Address destination = changeVector.back ();
-                      NS_LOG_DEBUG ("The destination of the newly formed route " << destination << " and the size of the route " << changeVector.size ());
+                      NS_LOG_DEBUG ("The destination of the newly formed route "
+                                    << destination << " and the size of the route "
+                                    << changeVector.size ());
                       changeEntry.SetDestination (destination);
-                      changeEntry.SetExpireTime (expire); // Initialize the timeout value to the one it has
-                      rtVector.push_back (changeEntry);  // Add the route entry to the route list
+                      changeEntry.SetExpireTime (
+                          expire); // Initialize the timeout value to the one it has
+                      rtVector.push_back (changeEntry); // Add the route entry to the route list
                       NS_LOG_DEBUG ("We have a sub-route to " << destination);
                     }
                   else
@@ -959,17 +1014,17 @@ void
 DsrRouteCache::Purge ()
 {
   NS_LOG_FUNCTION (this);
-  //Trying to purge the route cache
+  // Trying to purge the route cache
   if (m_sortedRoutes.empty ())
     {
       NS_LOG_DEBUG ("The route cache is empty");
       return;
     }
-  for (std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::iterator i =
-         m_sortedRoutes.begin (); i != m_sortedRoutes.end (); )
+  for (std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::iterator i = m_sortedRoutes.begin ();
+       i != m_sortedRoutes.end ();)
     {
       // Loop of route cache entry with the route size
-      std::map<Ipv4Address, std::list<DsrRouteCacheEntry> >::iterator itmp = i;
+      std::map<Ipv4Address, std::list<DsrRouteCacheEntry>>::iterator itmp = i;
       /*
        * The route cache entry vector
        */
@@ -978,9 +1033,10 @@ DsrRouteCache::Purge ()
       NS_LOG_DEBUG ("The route vector size of 1 " << dst << " " << rtVector.size ());
       if (rtVector.size ())
         {
-          for (std::list<DsrRouteCacheEntry>::iterator j = rtVector.begin (); j != rtVector.end (); )
+          for (std::list<DsrRouteCacheEntry>::iterator j = rtVector.begin (); j != rtVector.end ();)
             {
-              NS_LOG_DEBUG ("The expire time of every entry with expire time " << j->GetExpireTime ());
+              NS_LOG_DEBUG ("The expire time of every entry with expire time "
+                            << j->GetExpireTime ());
               /*
                * First verify if the route has expired or not
                */
@@ -989,7 +1045,8 @@ DsrRouteCache::Purge ()
                   /*
                    * When the expire time has passed, erase the certain route
                    */
-                  NS_LOG_DEBUG ("Erase the expired route for " << dst << " with expire time " << j->GetExpireTime ());
+                  NS_LOG_DEBUG ("Erase the expired route for " << dst << " with expire time "
+                                                               << j->GetExpireTime ());
                   j = rtVector.erase (j);
                 }
               else
@@ -1023,14 +1080,15 @@ DsrRouteCache::Purge ()
 }
 
 void
-DsrRouteCache::Print (std::ostream &os)
+DsrRouteCache::Print (std::ostream& os)
 {
   NS_LOG_FUNCTION (this);
   Purge ();
   os << "\nDSR Route Cache\n"
      << "Destination\tGateway\t\tInterface\tFlag\tExpire\tHops\n";
-  for (std::list<DsrRouteCacheEntry>::const_iterator i =
-         m_routeEntryVector.begin (); i != m_routeEntryVector.end (); ++i)
+  for (std::list<DsrRouteCacheEntry>::const_iterator i = m_routeEntryVector.begin ();
+       i != m_routeEntryVector.end ();
+       ++i)
     {
       i->Print (os);
     }
@@ -1045,11 +1103,11 @@ uint16_t
 DsrRouteCache::CheckUniqueAckId (Ipv4Address nextHop)
 {
   NS_LOG_FUNCTION (this);
-  std::map<Ipv4Address, uint16_t>::const_iterator i =
-    m_ackIdCache.find (nextHop);
+  std::map<Ipv4Address, uint16_t>::const_iterator i = m_ackIdCache.find (nextHop);
   if (i == m_ackIdCache.end ())
     {
-      NS_LOG_LOGIC ("No Ack id for " << nextHop << " found and use id 1 for the first network ack id");
+      NS_LOG_LOGIC ("No Ack id for " << nextHop
+                                     << " found and use id 1 for the first network ack id");
       m_ackIdCache[nextHop] = 1;
       return 1;
     }
@@ -1077,9 +1135,8 @@ bool
 DsrRouteCache::IsNeighbor (Ipv4Address addr)
 {
   NS_LOG_FUNCTION (this);
-  PurgeMac ();  // purge the mac cache
-  for (std::vector<Neighbor>::const_iterator i = m_nb.begin ();
-       i != m_nb.end (); ++i)
+  PurgeMac (); // purge the mac cache
+  for (std::vector<Neighbor>::const_iterator i = m_nb.begin (); i != m_nb.end (); ++i)
     {
       if (i->m_neighborAddress == addr)
         {
@@ -1094,8 +1151,7 @@ DsrRouteCache::GetExpireTime (Ipv4Address addr)
 {
   NS_LOG_FUNCTION (this);
   PurgeMac ();
-  for (std::vector<Neighbor>::const_iterator i = m_nb.begin (); i
-       != m_nb.end (); ++i)
+  for (std::vector<Neighbor>::const_iterator i = m_nb.begin (); i != m_nb.end (); ++i)
     {
       if (i->m_neighborAddress == addr)
         {
@@ -1115,8 +1171,7 @@ DsrRouteCache::UpdateNeighbor (std::vector<Ipv4Address> nodeList, Time expire)
         {
           if (i->m_neighborAddress == (*j))
             {
-              i->m_expireTime
-                = std::max (expire + Simulator::Now (), i->m_expireTime);
+              i->m_expireTime = std::max (expire + Simulator::Now (), i->m_expireTime);
               if (i->m_hardwareAddress == Mac48Address ())
                 {
                   i->m_hardwareAddress = LookupMacAddress (i->m_neighborAddress);
@@ -1137,7 +1192,7 @@ void
 DsrRouteCache::AddNeighbor (std::vector<Ipv4Address> nodeList, Ipv4Address ownAddress, Time expire)
 {
   NS_LOG_LOGIC ("Add neighbor number " << nodeList.size ());
-  for (std::vector<Ipv4Address>::iterator j = nodeList.begin (); j != nodeList.end (); )
+  for (std::vector<Ipv4Address>::iterator j = nodeList.begin (); j != nodeList.end ();)
     {
       Ipv4Address addr = *j;
       if (addr == ownAddress)
@@ -1164,7 +1219,8 @@ struct CloseNeighbor
    * \param nb DsrRouteCache::Neighbor entry
    * \return true if expired or closed, false otherwise
    */
-  bool operator() (const DsrRouteCache::Neighbor & nb) const
+  bool
+  operator() (const DsrRouteCache::Neighbor& nb) const
   {
     return ((nb.m_expireTime < Simulator::Now ()) || nb.close);
   }
@@ -1187,7 +1243,7 @@ DsrRouteCache::PurgeMac ()
             {
               NS_LOG_LOGIC ("Close link to " << j->m_neighborAddress);
               /// \todo disable temporarily
-//              m_handleLinkFailure (j->m_neighborAddress);
+              //              m_handleLinkFailure (j->m_neighborAddress);
             }
         }
     }
@@ -1219,10 +1275,9 @@ Mac48Address
 DsrRouteCache::LookupMacAddress (Ipv4Address addr)
 {
   Mac48Address hwaddr;
-  for (std::vector<Ptr<ArpCache> >::const_iterator i = m_arp.begin ();
-       i != m_arp.end (); ++i)
+  for (std::vector<Ptr<ArpCache>>::const_iterator i = m_arp.begin (); i != m_arp.end (); ++i)
     {
-      ArpCache::Entry * entry = (*i)->Lookup (addr);
+      ArpCache::Entry* entry = (*i)->Lookup (addr);
       if (entry != 0 && (entry->IsAlive () || entry->IsPermanent ()) && !entry->IsExpired ())
         {
           hwaddr = Mac48Address::ConvertFrom (entry->GetMacAddress ());
@@ -1233,7 +1288,7 @@ DsrRouteCache::LookupMacAddress (Ipv4Address addr)
 }
 
 void
-DsrRouteCache::ProcessTxError (WifiMacHeader const & hdr)
+DsrRouteCache::ProcessTxError (const WifiMacHeader& hdr)
 {
   Mac48Address addr = hdr.GetAddr1 ();
 

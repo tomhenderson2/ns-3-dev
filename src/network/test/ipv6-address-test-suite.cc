@@ -14,8 +14,8 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/test.h"
 #include "ns3/ipv6-address.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -36,11 +36,13 @@ private:
 };
 
 Ipv6AddressTestCase::Ipv6AddressTestCase ()
-  : TestCase ("serialization code")
-{}
+    : TestCase ("serialization code")
+{
+}
 
 Ipv6AddressTestCase::~Ipv6AddressTestCase ()
-{}
+{
+}
 
 void
 Ipv6AddressTestCase::DoRun (void)
@@ -92,7 +94,6 @@ Ipv6AddressTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (ipBytes[15], 1, "Failed string conversion");
 
   // Please add more tests below
-
 }
 
 /**
@@ -109,10 +110,9 @@ public:
 };
 
 Ipv6AddressTestSuite::Ipv6AddressTestSuite ()
-  : TestSuite ("ipv6-address", UNIT)
+    : TestSuite ("ipv6-address", UNIT)
 {
   AddTestCase (new Ipv6AddressTestCase, TestCase::QUICK);
 }
 
 static Ipv6AddressTestSuite ipv6AddressTestSuite; //!< Static variable for test initialization
-

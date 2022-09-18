@@ -32,12 +32,12 @@
  *
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/flow-monitor-helper.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/flow-monitor-helper.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
 #include "ns3/traffic-control-module.h"
 
 using namespace ns3;
@@ -85,8 +85,10 @@ CheckQueueDiscSize (Ptr<QueueDisc> queue)
   fPlotQueueDisc << Simulator::Now ().GetSeconds () << " " << qSize << std::endl;
   fPlotQueueDisc.close ();
 
-  std::ofstream fPlotQueueDiscAvg (filePlotQueueDiscAvg.str ().c_str (), std::ios::out | std::ios::app);
-  fPlotQueueDiscAvg << Simulator::Now ().GetSeconds () << " " << avgQueueDiscSize / checkTimes << std::endl;
+  std::ofstream fPlotQueueDiscAvg (filePlotQueueDiscAvg.str ().c_str (),
+                                   std::ios::out | std::ios::app);
+  fPlotQueueDiscAvg << Simulator::Now ().GetSeconds () << " " << avgQueueDiscSize / checkTimes
+                    << std::endl;
   fPlotQueueDiscAvg.close ();
 }
 
@@ -106,7 +108,7 @@ BuildAppsTest ()
   /*
    * Create the OnOff applications to send TCP to the server
    * onoffhelper is a client that send data to TCP destination
-  */
+   */
   OnOffHelper clientHelper1 ("ns3::TcpSocketFactory", Address ());
   clientHelper1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1]"));
   clientHelper1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0]"));
@@ -135,7 +137,7 @@ BuildAppsTest ()
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   LogComponentEnable ("PieQueueDisc", LOG_LEVEL_INFO);
 
@@ -160,22 +162,26 @@ main (int argc, char *argv[])
   // Will only save in the directory if enable opts below
   pathOut = "."; // Current directory
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("pathOut", "Path to save results from --writeForPlot/--writePcap/--writeFlowMonitor", pathOut);
+  cmd.AddValue ("pathOut",
+                "Path to save results from --writeForPlot/--writePcap/--writeFlowMonitor",
+                pathOut);
   cmd.AddValue ("writeForPlot", "<0/1> to write results for plot (gnuplot)", writeForPlot);
   cmd.AddValue ("writePcap", "<0/1> to write results in pcapfile", writePcap);
-  cmd.AddValue ("writeFlowMonitor", "<0/1> to enable Flow Monitor and write their results", flowMonitor);
+  cmd.AddValue ("writeFlowMonitor",
+                "<0/1> to enable Flow Monitor and write their results",
+                flowMonitor);
 
   cmd.Parse (argc, argv);
 
   NS_LOG_INFO ("Create nodes");
   NodeContainer c;
   c.Create (6);
-  Names::Add ( "N0", c.Get (0));
-  Names::Add ( "N1", c.Get (1));
-  Names::Add ( "N2", c.Get (2));
-  Names::Add ( "N3", c.Get (3));
-  Names::Add ( "N4", c.Get (4));
-  Names::Add ( "N5", c.Get (5));
+  Names::Add ("N0", c.Get (0));
+  Names::Add ("N1", c.Get (1));
+  Names::Add ("N2", c.Get (2));
+  Names::Add ("N3", c.Get (3));
+  Names::Add ("N4", c.Get (4));
+  Names::Add ("N5", c.Get (5));
   n0n2 = NodeContainer (c.Get (0), c.Get (2));
   n1n2 = NodeContainer (c.Get (1), c.Get (2));
   n2n3 = NodeContainer (c.Get (2), c.Get (3));
@@ -291,8 +297,10 @@ main (int argc, char *argv[])
 
   if (writeForPlot)
     {
-      filePlotQueueDisc << pathOut << "/" << "pie-queue-disc.plotme";
-      filePlotQueueDiscAvg << pathOut << "/" << "pie-queue-disc_avg.plotme";
+      filePlotQueueDisc << pathOut << "/"
+                        << "pie-queue-disc.plotme";
+      filePlotQueueDiscAvg << pathOut << "/"
+                           << "pie-queue-disc_avg.plotme";
 
       remove (filePlotQueueDisc.str ().c_str ());
       remove (filePlotQueueDiscAvg.str ().c_str ());

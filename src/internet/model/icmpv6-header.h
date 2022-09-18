@@ -205,7 +205,10 @@ public:
    * \param protocol the protocol number to use in the
    * underlying IPv6 packet.
    */
-  void CalculatePseudoHeaderChecksum (Ipv6Address src, Ipv6Address dst, uint16_t length, uint8_t protocol);
+  void CalculatePseudoHeaderChecksum (Ipv6Address src,
+                                      Ipv6Address dst,
+                                      uint16_t length,
+                                      uint8_t protocol);
 
 protected:
   /**
@@ -407,7 +410,6 @@ public:
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-
   /**
    * \brief The reserved value.
    */
@@ -1172,7 +1174,6 @@ public:
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-
   /**
    * \brief the incorrect packet.
    */
@@ -1246,7 +1247,6 @@ public:
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-
   /**
    * \brief The incorrect packet.
    */
@@ -1327,7 +1327,6 @@ public:
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-
   /**
    * \brief The incorrect packet.
    */
@@ -1478,10 +1477,10 @@ public:
    */
   typedef enum
   {
-    NONE         = 0,   //!< No flags
-    ROUTERADDR   = 32,  //!< Router Address
-    AUTADDRCONF  = 64,  //!< Autonomous Address Configuration
-    ONLINK       = 128  //!< On-link
+    NONE = 0,         //!< No flags
+    ROUTERADDR = 32,  //!< Router Address
+    AUTADDRCONF = 64, //!< Autonomous Address Configuration
+    ONLINK = 128      //!< On-link
   } Flags_t;
 
   /**
@@ -1771,4 +1770,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* ICMPV6_HEADER_H */
-

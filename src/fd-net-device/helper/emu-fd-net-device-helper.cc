@@ -17,6 +17,7 @@
  */
 
 #include "emu-fd-net-device-helper.h"
+
 #include "encode-decode.h"
 
 #include "ns3/abort.h"
@@ -31,29 +32,28 @@
 
 #include <arpa/inet.h>
 #include <errno.h>
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 #include <limits>
+#include <linux/if_tun.h>
 #include <memory>
 #include <net/ethernet.h>
 #include <net/if.h>
 #include <netinet/in.h>
 #include <netpacket/packet.h>
-#include <linux/if_tun.h>
-
 #include <stdlib.h>
 #include <string.h>
-#include <sys/wait.h>
-#include <sys/stat.h>
-#include <sys/socket.h>
-#include <sys/un.h>
+#include <string>
 #include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/un.h>
+#include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 
-#include <string>
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EmuFdNetDeviceHelper");
 
@@ -113,8 +113,8 @@ EmuFdNetDeviceHelper::SetFileDescriptor (Ptr<FdNetDevice> device) const
   // Figure out which interface index corresponds to the device name in the corresponding attribute.
   //
   struct ifreq ifr;
-  bzero (&ifr, sizeof(ifr));
-  strncpy ((char *)ifr.ifr_name, m_deviceName.c_str (), IFNAMSIZ - 1);
+  bzero (&ifr, sizeof (ifr));
+  strncpy ((char*)ifr.ifr_name, m_deviceName.c_str (), IFNAMSIZ - 1);
 
   NS_LOG_LOGIC ("Getting interface index");
   int32_t rc = ioctl (fd, SIOCGIFINDEX, &ifr);
@@ -127,7 +127,7 @@ EmuFdNetDeviceHelper::SetFileDescriptor (Ptr<FdNetDevice> device) const
   // Bind the socket to the interface we just found.
   //
   struct sockaddr_ll ll;
-  bzero (&ll, sizeof(ll));
+  bzero (&ll, sizeof (ll));
 
   ll.sll_family = AF_PACKET;
   ll.sll_ifindex = ifr.ifr_ifindex;
@@ -135,10 +135,11 @@ EmuFdNetDeviceHelper::SetFileDescriptor (Ptr<FdNetDevice> device) const
 
   NS_LOG_LOGIC ("Binding socket to interface");
 
-  rc = bind (fd, (struct sockaddr *)&ll, sizeof (ll));
+  rc = bind (fd, (struct sockaddr*)&ll, sizeof (ll));
   if (rc == -1)
     {
-      NS_FATAL_ERROR ("EmuFdNetDeviceHelper::SetFileDescriptor (): Can't bind to specified interface");
+      NS_FATAL_ERROR (
+          "EmuFdNetDeviceHelper::SetFileDescriptor (): Can't bind to specified interface");
     }
 
   rc = ioctl (fd, SIOCGIFFLAGS, &ifr);
@@ -151,7 +152,10 @@ EmuFdNetDeviceHelper::SetFileDescriptor (Ptr<FdNetDevice> device) const
     {
 #ifdef PACKET_QDISC_BYPASS
       static const int32_t sock_qdisc_bypass = 1;
-      int32_t sock_qdisc_ret = setsockopt (fd, SOL_PACKET, PACKET_QDISC_BYPASS, &sock_qdisc_bypass,
+      int32_t sock_qdisc_ret = setsockopt (fd,
+                                           SOL_PACKET,
+                                           PACKET_QDISC_BYPASS,
+                                           &sock_qdisc_bypass,
                                            sizeof (sock_qdisc_bypass));
 
       if (sock_qdisc_ret == -1)
@@ -177,7 +181,8 @@ EmuFdNetDeviceHelper::SetFileDescriptor (Ptr<FdNetDevice> device) const
   //
   if ((ifr.ifr_flags & IFF_PROMISC) == 0)
     {
-      NS_FATAL_ERROR ("EmuFdNetDeviceHelper::SetFileDescriptor (): " << m_deviceName.c_str () << " is not in promiscuous mode");
+      NS_FATAL_ERROR ("EmuFdNetDeviceHelper::SetFileDescriptor (): "
+                      << m_deviceName.c_str () << " is not in promiscuous mode");
     }
 
   if ((ifr.ifr_flags & IFF_BROADCAST) != IFF_BROADCAST)
@@ -230,7 +235,9 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
   int sock = socket (PF_UNIX, SOCK_DGRAM, 0);
   if (sock == -1)
     {
-      NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): Unix socket creation error, errno = " << strerror (errno));
+      NS_FATAL_ERROR (
+          "EmuFdNetDeviceHelper::CreateFileDescriptor(): Unix socket creation error, errno = "
+          << strerror (errno));
     }
 
   //
@@ -242,7 +249,8 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
   int status = bind (sock, (struct sockaddr*)&un, sizeof (sa_family_t));
   if (status == -1)
     {
-      NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): Could not bind(): errno = " << strerror (errno));
+      NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): Could not bind(): errno = "
+                      << strerror (errno));
     }
 
   NS_LOG_INFO ("Created Unix socket");
@@ -259,13 +267,15 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
   status = getsockname (sock, (struct sockaddr*)&un, &len);
   if (status == -1)
     {
-      NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): Could not getsockname(): errno = " << strerror (errno));
+      NS_FATAL_ERROR (
+          "EmuFdNetDeviceHelper::CreateFileDescriptor(): Could not getsockname(): errno = "
+          << strerror (errno));
     }
 
   //
   // Now encode that socket name (family and path) as a string of hex digits
   //
-  std::string path = BufferToString ((uint8_t *)&un, len);
+  std::string path = BufferToString ((uint8_t*)&un, len);
   NS_LOG_INFO ("Encoded Unix socket as \"" << path << "\"");
   //
   // Fork and exec the process to create our socket.  If we're us (the parent)
@@ -296,16 +306,16 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
       // Execute the socket creation process image.
       //
       status = ::execlp (RAW_SOCK_CREATOR,
-                         RAW_SOCK_CREATOR,                            // argv[0] (filename)
-                         oss.str ().c_str (),                           // argv[1] (-p<path?
-                         (char *)NULL);
+                         RAW_SOCK_CREATOR,    // argv[0] (filename)
+                         oss.str ().c_str (), // argv[1] (-p<path?
+                         (char*)NULL);
 
       //
-      // If the execlp successfully completes, it never returns.  If it returns it failed or the OS is
-      // broken.  In either case, we bail.
+      // If the execlp successfully completes, it never returns.  If it returns it failed or the OS
+      // is broken.  In either case, we bail.
       //
-      NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): Back from execlp(), status = " <<
-                      status << ", errno = " << ::strerror (errno));
+      NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): Back from execlp(), status = "
+                      << status << ", errno = " << ::strerror (errno));
     }
   else
     {
@@ -318,7 +328,8 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
       pid_t waited = waitpid (pid, &st, 0);
       if (waited == -1)
         {
-          NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): waitpid() fails, errno = " << strerror (errno));
+          NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): waitpid() fails, errno = "
+                          << strerror (errno));
         }
       NS_ASSERT_MSG (pid == waited, "EmuFdNetDeviceHelper::CreateFileDescriptor(): pid mismatch");
 
@@ -332,12 +343,15 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
           int exitStatus = WEXITSTATUS (st);
           if (exitStatus != 0)
             {
-              NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): socket creator exited normally with status " << exitStatus);
+              NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): socket creator exited "
+                              "normally with status "
+                              << exitStatus);
             }
         }
       else
         {
-          NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): socket creator exited abnormally");
+          NS_FATAL_ERROR (
+              "EmuFdNetDeviceHelper::CreateFileDescriptor(): socket creator exited abnormally");
         }
 
       //
@@ -354,7 +368,7 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
       struct iovec iov;
       uint32_t magic;
       iov.iov_base = &magic;
-      iov.iov_len = sizeof(magic);
+      iov.iov_len = sizeof (magic);
 
       //
       // The CMSG macros you'll see below are used to create and access control
@@ -367,7 +381,7 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
       // an "ancillary element" but the msghdr uses the control message terminology
       // so we call it "control."
       //
-      size_t msg_size = sizeof(int);
+      size_t msg_size = sizeof (int);
       char control[CMSG_SPACE (msg_size)];
 
       //
@@ -394,9 +408,10 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
       // creator process.
       //
       ssize_t bytesRead = recvmsg (sock, &msg, 0);
-      if (bytesRead != sizeof(int))
+      if (bytesRead != sizeof (int))
         {
-          NS_FATAL_ERROR ("EmuFdNetDeviceHelper::CreateFileDescriptor(): Wrong byte count from socket creator");
+          NS_FATAL_ERROR (
+              "EmuFdNetDeviceHelper::CreateFileDescriptor(): Wrong byte count from socket creator");
         }
 
       //
@@ -404,11 +419,10 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
       // Let's look for the one with a type SCM_RIGHTS which indicates it' the
       // one we're interested in.
       //
-      struct cmsghdr *cmsg;
+      struct cmsghdr* cmsg;
       for (cmsg = CMSG_FIRSTHDR (&msg); cmsg != NULL; cmsg = CMSG_NXTHDR (&msg, cmsg))
         {
-          if (cmsg->cmsg_level == SOL_SOCKET
-              && cmsg->cmsg_type == SCM_RIGHTS)
+          if (cmsg->cmsg_level == SOL_SOCKET && cmsg->cmsg_type == SCM_RIGHTS)
             {
               //
               // This is the type of message we want.  Check to see if the magic
@@ -418,7 +432,7 @@ EmuFdNetDeviceHelper::CreateFileDescriptor (void) const
               if (magic == EMU_MAGIC)
                 {
                   NS_LOG_INFO ("Got SCM_RIGHTS with correct magic " << magic);
-                  int *rawSocket = (int*)CMSG_DATA (cmsg);
+                  int* rawSocket = (int*)CMSG_DATA (cmsg);
                   NS_LOG_INFO ("Got the socket from the socket creator = " << *rawSocket);
                   return *rawSocket;
                 }

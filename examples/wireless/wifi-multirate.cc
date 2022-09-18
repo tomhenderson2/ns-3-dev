@@ -16,26 +16,26 @@
  * Author: Duy Nguyen <duy@soe.ucsc.edu>
  */
 
-#include "ns3/gnuplot.h"
+#include "ns3/boolean.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/uinteger.h"
-#include "ns3/boolean.h"
 #include "ns3/double.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/mobility-helper.h"
+#include "ns3/flow-monitor-helper.h"
+#include "ns3/gnuplot.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/on-off-helper.h"
-#include "ns3/yans-wifi-channel.h"
+#include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
 #include "ns3/olsr-helper.h"
-#include "ns3/ipv4-static-routing-helper.h"
-#include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/on-off-helper.h"
 #include "ns3/rectangle.h"
-#include "ns3/flow-monitor-helper.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
@@ -95,8 +95,11 @@ public:
    * \param mobility The MobilityHelper class.
    * \return a 2D dataset of the experiment data.
    */
-  Gnuplot2dDataset Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
-                        const WifiMacHelper &wifiMac, const YansWifiChannelHelper &wifiChannel, const MobilityHelper &mobility);
+  Gnuplot2dDataset Run (const WifiHelper& wifi,
+                        const YansWifiPhyHelper& wifiPhy,
+                        const WifiMacHelper& wifiMac,
+                        const YansWifiChannelHelper& wifiChannel,
+                        const MobilityHelper& mobility);
 
   /**
    * \brief Setup the experiment from the command line arguments.
@@ -105,23 +108,26 @@ public:
    * \param argv The argument vector.
    * \return true
    */
-  bool CommandSetup (int argc, char **argv);
+  bool CommandSetup (int argc, char** argv);
 
   /**
    * \brief Check if routing is enabled.
    *
    * \return true if routing is enabled.
    */
-  bool IsRouting ()
+  bool
+  IsRouting ()
   {
     return (m_enableRouting == 1) ? 1 : 0;
   }
+
   /**
    * \brief Check if mobility is enabled.
    *
    * \return true if mobility is enabled.
    */
-  bool IsMobility ()
+  bool
+  IsMobility ()
   {
     return (m_enableMobility == 1) ? 1 : 0;
   }
@@ -131,34 +137,41 @@ public:
    *
    * \return the scenario number.
    */
-  uint32_t GetScenario ()
+  uint32_t
+  GetScenario ()
   {
     return m_scenario;
   }
+
   /**
    * \brief Get the RTS Threshold.
    *
    * \return the RTS Threshold.
    */
-  std::string GetRtsThreshold ()
+  std::string
+  GetRtsThreshold ()
   {
     return m_rtsThreshold;
   }
+
   /**
    * \brief Get the Output File Name.
    *
    * \return the Output File Name.
    */
-  std::string GetOutputFileName ()
+  std::string
+  GetOutputFileName ()
   {
     return m_outputFileName;
   }
+
   /**
    * \brief Get the Rate Manager.
    *
    * \return the Rate Manager.
    */
-  std::string GetRateManager ()
+  std::string
+  GetRateManager ()
   {
     return m_rateManager;
   }
@@ -222,24 +235,24 @@ private:
    */
   void SendMultiDestinations (Ptr<Node> sender, NodeContainer c);
 
-  Gnuplot2dDataset m_output;  //!< Output dataset.
+  Gnuplot2dDataset m_output; //!< Output dataset.
 
-  double m_totalTime;       //!< Total experiment time.
-  double m_expMean;         //!< Exponential parameter for sending packets.
-  double m_samplingPeriod;  //!< Sampling period.
+  double m_totalTime;      //!< Total experiment time.
+  double m_expMean;        //!< Exponential parameter for sending packets.
+  double m_samplingPeriod; //!< Sampling period.
 
-  uint32_t m_bytesTotal;    //!< Total number of received bytes.
-  uint32_t m_packetSize;    //!< Packet size.
-  uint32_t m_gridSize;      //!< Grid size.
-  uint32_t m_nodeDistance;  //!< Node distance.
-  uint32_t m_port;          //!< Listening port.
-  uint32_t m_scenario;      //!< Scnario number.
+  uint32_t m_bytesTotal;   //!< Total number of received bytes.
+  uint32_t m_packetSize;   //!< Packet size.
+  uint32_t m_gridSize;     //!< Grid size.
+  uint32_t m_nodeDistance; //!< Node distance.
+  uint32_t m_port;         //!< Listening port.
+  uint32_t m_scenario;     //!< Scnario number.
 
-  bool m_enablePcap;        //!< True if PCAP output is enabled.
-  bool m_enableTracing;     //!< True if tracing output is enabled.
-  bool m_enableFlowMon;     //!< True if FlowMon is enabled.
-  bool m_enableRouting;     //!< True if routing is enabled.
-  bool m_enableMobility;    //!< True if mobility is enabled.
+  bool m_enablePcap;     //!< True if PCAP output is enabled.
+  bool m_enableTracing;  //!< True if tracing output is enabled.
+  bool m_enableFlowMon;  //!< True if FlowMon is enabled.
+  bool m_enableRouting;  //!< True if routing is enabled.
+  bool m_enableMobility; //!< True if mobility is enabled.
 
   /**
    * Node containers for each quadrant.
@@ -250,36 +263,37 @@ private:
   NodeContainer m_containerC;
   NodeContainer m_containerD;
   /** @} */
-  std::string m_rtsThreshold; //!< Rts threshold.
-  std::string m_rateManager;  //!< Rate manager.
+  std::string m_rtsThreshold;   //!< Rts threshold.
+  std::string m_rateManager;    //!< Rate manager.
   std::string m_outputFileName; //!< Output file name.
 };
 
 Experiment::Experiment ()
-{}
+{
+}
 
 Experiment::Experiment (std::string name)
-  : m_output (name),
-    m_totalTime (0.3),
-    m_expMean (0.1),
-    //flows being exponentially distributed
-    m_samplingPeriod (0.1),
-    m_bytesTotal (0),
-    m_packetSize (2000),
-    m_gridSize (10),
-    //10x10 grid  for a total of 100 nodes
-    m_nodeDistance (30),
-    m_port (5000),
-    m_scenario (4),
-    m_enablePcap (false),
-    m_enableTracing (true),
-    m_enableFlowMon (false),
-    m_enableRouting (false),
-    m_enableMobility (false),
-    m_rtsThreshold ("2200"),
-    //0 for enabling rts/cts
-    m_rateManager ("ns3::MinstrelWifiManager"),
-    m_outputFileName ("minstrel")
+    : m_output (name),
+      m_totalTime (0.3),
+      m_expMean (0.1),
+      // flows being exponentially distributed
+      m_samplingPeriod (0.1),
+      m_bytesTotal (0),
+      m_packetSize (2000),
+      m_gridSize (10),
+      // 10x10 grid  for a total of 100 nodes
+      m_nodeDistance (30),
+      m_port (5000),
+      m_scenario (4),
+      m_enablePcap (false),
+      m_enableTracing (true),
+      m_enableFlowMon (false),
+      m_enableRouting (false),
+      m_enableMobility (false),
+      m_rtsThreshold ("2200"),
+      // 0 for enabling rts/cts
+      m_rateManager ("ns3::MinstrelWifiManager"),
+      m_outputFileName ("minstrel")
 {
   m_output.SetStyle (Gnuplot2dDataset::LINES);
 }
@@ -313,7 +327,7 @@ Experiment::CheckThroughput ()
   m_bytesTotal = 0;
   m_output.Add ((Simulator::Now ()).GetSeconds (), mbs);
 
-  //check throughput every samplingPeriod second
+  // check throughput every samplingPeriod second
   Simulator::Schedule (Seconds (m_samplingPeriod), &Experiment::CheckThroughput, this);
 }
 
@@ -323,30 +337,30 @@ Experiment::AssignNeighbors (NodeContainer c)
   uint32_t totalNodes = c.GetN ();
   for (uint32_t i = 0; i < totalNodes; i++)
     {
-      if ( (i % m_gridSize) <= (m_gridSize / 2 - 1))
+      if ((i % m_gridSize) <= (m_gridSize / 2 - 1))
         {
-          //lower left quadrant
-          if ( i < totalNodes / 2 )
+          // lower left quadrant
+          if (i < totalNodes / 2)
             {
               m_containerA.Add (c.Get (i));
             }
 
-          //upper left quadrant
-          if ( i >= (uint32_t)(4 * totalNodes) / 10 )
+          // upper left quadrant
+          if (i >= (uint32_t)(4 * totalNodes) / 10)
             {
               m_containerC.Add (c.Get (i));
             }
         }
-      if ( (i % m_gridSize) >= (m_gridSize / 2 - 1))
+      if ((i % m_gridSize) >= (m_gridSize / 2 - 1))
         {
-          //lower right quadrant
-          if ( i < totalNodes / 2 )
+          // lower right quadrant
+          if (i < totalNodes / 2)
             {
               m_containerB.Add (c.Get (i));
             }
 
-          //upper right quadrant
-          if ( i >= (uint32_t)(4 * totalNodes) / 10  )
+          // upper right quadrant
+          if (i >= (uint32_t)(4 * totalNodes) / 10)
             {
               m_containerD.Add (c.Get (i));
             }
@@ -361,7 +375,7 @@ Experiment::GenerateNeighbors (NodeContainer c, uint32_t senderId)
   uint32_t limit = senderId + 2;
   for (uint32_t i = senderId - 2; i <= limit; i++)
     {
-      //must ensure the boundaries for other topologies
+      // must ensure the boundaries for other topologies
       nc.Add (c.Get (i));
       nc.Add (c.Get (i + 10));
       nc.Add (c.Get (i + 20));
@@ -384,14 +398,16 @@ Experiment::SelectSrcDest (NodeContainer c)
 
   for (uint32_t i = 0; i < totalNodes / 3; i++)
     {
-      ApplicationSetup (c.Get (uvSrc->GetInteger ()), c.Get (uvDest->GetInteger ()),  0, m_totalTime);
+      ApplicationSetup (c.Get (uvSrc->GetInteger ()),
+                        c.Get (uvDest->GetInteger ()),
+                        0,
+                        m_totalTime);
     }
 }
 
 void
 Experiment::SendMultiDestinations (Ptr<Node> sender, NodeContainer c)
 {
-
   // UniformRandomVariable params: (Xrange, Yrange)
   Ptr<UniformRandomVariable> uv = CreateObject<UniformRandomVariable> ();
   uv->SetAttribute ("Min", DoubleValue (0));
@@ -412,11 +428,11 @@ Experiment::SendMultiDestinations (Ptr<Node> sender, NodeContainer c)
 
       do
         {
-          destIndex = (uint32_t) uv->GetValue ();
+          destIndex = (uint32_t)uv->GetValue ();
         }
-      while ( (c.Get (destIndex))->GetId () == sender->GetId ());
+      while ((c.Get (destIndex))->GetId () == sender->GetId ());
 
-      ApplicationSetup (sender, c.Get (destIndex),  start, stop);
+      ApplicationSetup (sender, c.Get (destIndex), start, stop);
 
       start = stop;
 
@@ -443,20 +459,20 @@ PrintPosition (Ptr<Node> client, Ptr<Node> server)
   Ptr<Ipv4> ipv4Server = server->GetObject<Ipv4> ();
   Ptr<Ipv4> ipv4Client = client->GetObject<Ipv4> ();
 
-  Ipv4InterfaceAddress iaddrServer = ipv4Server->GetAddress (1,0);
-  Ipv4InterfaceAddress iaddrClient = ipv4Client->GetAddress (1,0);
+  Ipv4InterfaceAddress iaddrServer = ipv4Server->GetAddress (1, 0);
+  Ipv4InterfaceAddress iaddrClient = ipv4Client->GetAddress (1, 0);
 
   Ipv4Address ipv4AddrServer = iaddrServer.GetLocal ();
   Ipv4Address ipv4AddrClient = iaddrClient.GetLocal ();
 
   std::ostringstream oss;
-  oss << "Set up Server Device " <<  (server->GetDevice (0))->GetAddress ()
-      << " with ip " << ipv4AddrServer
-      << " position (" << serverPos.x << "," << serverPos.y << "," << serverPos.z << ")";
+  oss << "Set up Server Device " << (server->GetDevice (0))->GetAddress () << " with ip "
+      << ipv4AddrServer << " position (" << serverPos.x << "," << serverPos.y << "," << serverPos.z
+      << ")";
 
-  oss << "Set up Client Device " <<  (client->GetDevice (0))->GetAddress ()
-      << " with ip " << ipv4AddrClient
-      << " position (" << clientPos.x << "," << clientPos.y << "," << clientPos.z << ")"
+  oss << "Set up Client Device " << (client->GetDevice (0))->GetAddress () << " with ip "
+      << ipv4AddrClient << " position (" << clientPos.x << "," << clientPos.y << "," << clientPos.z
+      << ")"
       << "\n";
   return oss.str ();
 }
@@ -466,13 +482,14 @@ Experiment::ApplicationSetup (Ptr<Node> client, Ptr<Node> server, double start, 
 {
   Ptr<Ipv4> ipv4Server = server->GetObject<Ipv4> ();
 
-  Ipv4InterfaceAddress iaddrServer = ipv4Server->GetAddress (1,0);
+  Ipv4InterfaceAddress iaddrServer = ipv4Server->GetAddress (1, 0);
   Ipv4Address ipv4AddrServer = iaddrServer.GetLocal ();
 
   NS_LOG_DEBUG (PrintPosition (client, server));
 
   // Equipping the source  node with OnOff Application used for sending
-  OnOffHelper onoff ("ns3::UdpSocketFactory", Address (InetSocketAddress (Ipv4Address ("10.0.0.1"), m_port)));
+  OnOffHelper onoff ("ns3::UdpSocketFactory",
+                     Address (InetSocketAddress (Ipv4Address ("10.0.0.1"), m_port)));
   onoff.SetConstantRate (DataRate (60000000));
   onoff.SetAttribute ("PacketSize", UintegerValue (m_packetSize));
   onoff.SetAttribute ("Remote", AddressValue (InetSocketAddress (ipv4AddrServer, m_port)));
@@ -482,15 +499,15 @@ Experiment::ApplicationSetup (Ptr<Node> client, Ptr<Node> server, double start, 
   apps.Stop (Seconds (stop));
 
   Ptr<Socket> sink = SetupPacketReceive (server);
-
 }
 
 Gnuplot2dDataset
-Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
-                 const WifiMacHelper &wifiMac, const YansWifiChannelHelper &wifiChannel, const MobilityHelper &mobility)
+Experiment::Run (const WifiHelper& wifi,
+                 const YansWifiPhyHelper& wifiPhy,
+                 const WifiMacHelper& wifiMac,
+                 const YansWifiChannelHelper& wifiChannel,
+                 const MobilityHelper& mobility)
 {
-
-
   uint32_t nodeSize = m_gridSize * m_gridSize;
   NodeContainer c;
   c.Create (nodeSize);
@@ -500,7 +517,6 @@ Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
 
   WifiMacHelper mac = wifiMac;
   NetDeviceContainer devices = wifi.Install (phy, mac, c);
-
 
   OlsrHelper olsr;
   Ipv4StaticRoutingHelper staticRouting;
@@ -517,10 +533,9 @@ Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
 
   if (m_enableRouting)
     {
-      internet.SetRoutingHelper (list);  // has effect on the next Install ()
+      internet.SetRoutingHelper (list); // has effect on the next Install ()
     }
   internet.Install (c);
-
 
   Ipv4AddressHelper address;
   address.SetBase ("10.0.0.0", "255.255.255.0");
@@ -530,43 +545,52 @@ Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
 
   MobilityHelper mobil = mobility;
   mobil.SetPositionAllocator ("ns3::GridPositionAllocator",
-                              "MinX", DoubleValue (0.0),
-                              "MinY", DoubleValue (0.0),
-                              "DeltaX", DoubleValue (m_nodeDistance),
-                              "DeltaY", DoubleValue (m_nodeDistance),
-                              "GridWidth", UintegerValue (m_gridSize),
-                              "LayoutType", StringValue ("RowFirst"));
+                              "MinX",
+                              DoubleValue (0.0),
+                              "MinY",
+                              DoubleValue (0.0),
+                              "DeltaX",
+                              DoubleValue (m_nodeDistance),
+                              "DeltaY",
+                              DoubleValue (m_nodeDistance),
+                              "GridWidth",
+                              UintegerValue (m_gridSize),
+                              "LayoutType",
+                              StringValue ("RowFirst"));
 
   mobil.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
 
   if (m_enableMobility && m_enableRouting)
     {
-      //Rectangle (xMin, xMax, yMin, yMax)
+      // Rectangle (xMin, xMax, yMin, yMax)
       mobil.SetMobilityModel ("ns3::RandomDirection2dMobilityModel",
-                              "Bounds", RectangleValue (Rectangle (0, 500, 0, 500)),
-                              "Speed", StringValue ("ns3::ConstantRandomVariable[Constant=10]"),
-                              "Pause", StringValue ("ns3::ConstantRandomVariable[Constant=0.2]"));
+                              "Bounds",
+                              RectangleValue (Rectangle (0, 500, 0, 500)),
+                              "Speed",
+                              StringValue ("ns3::ConstantRandomVariable[Constant=10]"),
+                              "Pause",
+                              StringValue ("ns3::ConstantRandomVariable[Constant=0.2]"));
     }
   mobil.Install (c);
 
-  if ( m_scenario == 1 && m_enableRouting)
+  if (m_scenario == 1 && m_enableRouting)
     {
       SelectSrcDest (c);
     }
-  else if ( m_scenario == 2)
+  else if (m_scenario == 2)
     {
-      //All flows begin at the same time
+      // All flows begin at the same time
       for (uint32_t i = 0; i < nodeSize - 1; i = i + 2)
         {
-          ApplicationSetup (c.Get (i), c.Get (i + 1),  0, m_totalTime);
+          ApplicationSetup (c.Get (i), c.Get (i + 1), 0, m_totalTime);
         }
     }
-  else if ( m_scenario == 3)
+  else if (m_scenario == 3)
     {
       AssignNeighbors (c);
-      //Note: these senders are hand-picked in order to ensure good coverage
-      //for 10x10 grid, basically one sender for each quadrant
-      //you might have to change these values for other grids
+      // Note: these senders are hand-picked in order to ensure good coverage
+      // for 10x10 grid, basically one sender for each quadrant
+      // you might have to change these values for other grids
       NS_LOG_DEBUG (">>>>>>>>>region A<<<<<<<<<");
       SendMultiDestinations (c.Get (22), m_containerA);
 
@@ -579,11 +603,11 @@ Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
       NS_LOG_DEBUG (">>>>>>>>>region D<<<<<<<<<");
       SendMultiDestinations (c.Get (76), m_containerD);
     }
-  else if ( m_scenario == 4)
+  else if (m_scenario == 4)
     {
-      //GenerateNeighbors(NodeContainer, uint32_t sender)
-      //Note: these senders are hand-picked in order to ensure good coverage
-      //you might have to change these values for other grids
+      // GenerateNeighbors(NodeContainer, uint32_t sender)
+      // Note: these senders are hand-picked in order to ensure good coverage
+      // you might have to change these values for other grids
       NodeContainer c1, c2, c3, c4, c5, c6, c7, c8, c9;
 
       c1 = GenerateNeighbors (c, 22);
@@ -642,7 +666,7 @@ Experiment::Run (const WifiHelper &wifi, const YansWifiPhyHelper &wifiPhy,
 }
 
 bool
-Experiment::CommandSetup (int argc, char **argv)
+Experiment::CommandSetup (int argc, char** argv)
 {
   // for commandline input
   CommandLine cmd (__FILE__);
@@ -670,13 +694,13 @@ Experiment::CommandSetup (int argc, char **argv)
   return true;
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-
   Experiment experiment;
   experiment = Experiment ("multirate");
 
-  //for commandline input
+  // for commandline input
   experiment.CommandSetup (argc, argv);
 
   std::ofstream outfile ((experiment.GetOutputFileName () + ".plt").c_str ());
@@ -690,8 +714,7 @@ int main (int argc, char *argv[])
   YansWifiPhyHelper wifiPhy;
   YansWifiChannelHelper wifiChannel = YansWifiChannelHelper::Default ();
 
-  wifiMac.SetType ("ns3::AdhocWifiMac",
-                   "Ssid", StringValue ("Testbed"));
+  wifiMac.SetType ("ns3::AdhocWifiMac", "Ssid", StringValue ("Testbed"));
   wifi.SetStandard (WIFI_STANDARD_80211a);
   wifi.SetRemoteStationManager (experiment.GetRateManager ());
 

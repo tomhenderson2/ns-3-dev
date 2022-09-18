@@ -20,12 +20,14 @@
 #ifndef LOOPBACK_NET_DEVICE_H
 #define LOOPBACK_NET_DEVICE_H
 
-#include "ns3/net-device.h"
 #include "ns3/mac48-address.h"
+#include "ns3/net-device.h"
+
 #include <stdint.h>
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Node;
 
@@ -66,7 +68,10 @@ public:
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -101,9 +106,9 @@ private:
    */
   NetDevice::PromiscReceiveCallback m_promiscCallback;
 
-  Ptr<Node> m_node; //!< the node this NetDevice is associated with
-  uint16_t m_mtu; //!< device MTU
-  uint32_t m_ifIndex; //!< interface index
+  Ptr<Node> m_node;       //!< the node this NetDevice is associated with
+  uint16_t m_mtu;         //!< device MTU
+  uint32_t m_ifIndex;     //!< interface index
   Mac48Address m_address; //!< NetDevice MAC address
 };
 

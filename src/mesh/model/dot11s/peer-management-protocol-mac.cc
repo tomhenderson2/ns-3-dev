@@ -18,23 +18,27 @@
  * Author: Kirill Andreev <andreev@iitp.ru>
  */
 
+#include "peer-management-protocol-mac.h"
+
+#include "dot11s-mac-header.h"
 #include "ie-dot11s-configuration.h"
 #include "ie-dot11s-peer-management.h"
-#include "dot11s-mac-header.h"
-#include "peer-management-protocol-mac.h"
-#include "peer-management-protocol.h"
 #include "peer-link-frame.h"
-#include "ns3/wifi-mac-queue-item.h"
+#include "peer-management-protocol.h"
+
+#include "ns3/log.h"
+#include "ns3/mesh-information-element-vector.h"
 #include "ns3/mesh-wifi-interface-mac.h"
 #include "ns3/simulator.h"
-#include "ns3/mesh-information-element-vector.h"
-#include "ns3/log.h"
+#include "ns3/wifi-mac-queue-item.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PeerManagementProtocolMac");
 
-namespace dot11s {
+namespace dot11s
+{
 PeerManagementProtocolMac::PeerManagementProtocolMac (uint32_t interface,
                                                       Ptr<PeerManagementProtocol> protocol)
 {
@@ -43,31 +47,37 @@ PeerManagementProtocolMac::PeerManagementProtocolMac (uint32_t interface,
 }
 
 PeerManagementProtocolMac::~PeerManagementProtocolMac ()
-{}
+{
+}
 
 void
 PeerManagementProtocolMac::SetParent (Ptr<MeshWifiInterfaceMac> parent)
 {
   m_parent = parent;
-  m_parent->TraceConnectWithoutContext ("DroppedMpdu", MakeCallback (&PeerManagementProtocolMac::TxError, this));
-  m_parent->TraceConnectWithoutContext ("AckedMpdu",   MakeCallback (&PeerManagementProtocolMac::TxOk,    this));
+  m_parent->TraceConnectWithoutContext ("DroppedMpdu",
+                                        MakeCallback (&PeerManagementProtocolMac::TxError, this));
+  m_parent->TraceConnectWithoutContext ("AckedMpdu",
+                                        MakeCallback (&PeerManagementProtocolMac::TxOk, this));
 }
+
 void
 PeerManagementProtocolMac::TxError (WifiMacDropReason reason, Ptr<const WifiMacQueueItem> mpdu)
 {
   m_protocol->TransmissionFailure (m_ifIndex, mpdu->GetHeader ().GetAddr1 ());
 }
+
 void
-PeerManagementProtocolMac::TxOk (Ptr <const WifiMacQueueItem> mpdu)
+PeerManagementProtocolMac::TxOk (Ptr<const WifiMacQueueItem> mpdu)
 {
   m_protocol->TransmissionSuccess (m_ifIndex, mpdu->GetHeader ().GetAddr1 ());
 }
+
 bool
-PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeader & header)
+PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeader& header)
 {
   NS_LOG_FUNCTION (this << const_packet << header);
   // First of all we copy a packet, because we need to remove some
-  //headers
+  // headers
   Ptr<Packet> packet = const_packet->Copy ();
   if (header.IsBeacon ())
     {
@@ -78,22 +88,26 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
       // To determine header size here, we can rely on the knowledge that
       // this is the last header to remove.
       packet->RemoveHeader (elements, packet->GetSize ());
-      Ptr<IeBeaconTiming> beaconTiming = DynamicCast<IeBeaconTiming> (elements.FindFirst (IE_BEACON_TIMING));
+      Ptr<IeBeaconTiming> beaconTiming
+          = DynamicCast<IeBeaconTiming> (elements.FindFirst (IE_BEACON_TIMING));
       Ptr<IeMeshId> meshId = DynamicCast<IeMeshId> (elements.FindFirst (IE_MESH_ID));
 
       if (meshId && (m_protocol->GetMeshId ()->IsEqual (*meshId)))
         {
-          m_protocol->ReceiveBeacon (m_ifIndex, header.GetAddr2 (), MicroSeconds (
-                                       beacon_hdr.GetBeaconIntervalUs ()), beaconTiming);
+          m_protocol->ReceiveBeacon (m_ifIndex,
+                                     header.GetAddr2 (),
+                                     MicroSeconds (beacon_hdr.GetBeaconIntervalUs ()),
+                                     beaconTiming);
         }
       else
         {
-          NS_LOG_DEBUG ("MeshId mismatch " << m_protocol->GetMeshId ()->PeekString () << " " << (*meshId) << "; ignoring");
+          NS_LOG_DEBUG ("MeshId mismatch " << m_protocol->GetMeshId ()->PeekString () << " "
+                                           << (*meshId) << "; ignoring");
         }
       // Beacon shall not be dropped. May be needed to another plugins
       return true;
     }
-  uint16_t aid = 0;  // applicable only in Confirm message
+  uint16_t aid = 0; // applicable only in Confirm message
   IeConfiguration config;
   if (header.IsAction ())
     {
@@ -118,7 +132,7 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
           PeerLinkOpenStart peerFrame;
           packet->RemoveHeader (peerFrame);
           fields = peerFrame.GetFields ();
-          if (!fields.meshId.IsEqual ( *(m_protocol->GetMeshId ())))
+          if (!fields.meshId.IsEqual (*(m_protocol->GetMeshId ())))
             {
               NS_LOG_DEBUG ("PEER_LINK_OPEN:  MeshId mismatch");
               m_protocol->ConfigurationMismatch (m_ifIndex, peerAddress);
@@ -161,7 +175,7 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
           PeerLinkCloseStart peerFrame;
           packet->RemoveHeader (peerFrame);
           fields = peerFrame.GetFields ();
-          if (!fields.meshId.IsEqual ( *(m_protocol->GetMeshId ())))
+          if (!fields.meshId.IsEqual (*(m_protocol->GetMeshId ())))
             {
               NS_LOG_DEBUG ("PEER_LINK_CLOSE:  configuration mismatch");
               m_protocol->ConfigurationMismatch (m_ifIndex, peerAddress);
@@ -172,7 +186,8 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
         }
       else
         {
-          NS_FATAL_ERROR ("Unknown Self-protected Action type: " << actionValue.selfProtectedAction);
+          NS_FATAL_ERROR (
+              "Unknown Self-protected Action type: " << actionValue.selfProtectedAction);
         }
       Ptr<IePeerManagement> peerElement;
       MeshInformationElementVector elements;
@@ -182,7 +197,7 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
       peerElement = DynamicCast<IePeerManagement> (elements.FindFirst (IE_MESH_PEERING_MANAGEMENT));
 
       NS_ASSERT (peerElement);
-      //Check that frame subtype corresponds to peer link subtype
+      // Check that frame subtype corresponds to peer link subtype
       if (peerElement->SubtypeIsOpen ())
         {
           m_stats.rxOpen++;
@@ -198,16 +213,20 @@ PeerManagementProtocolMac::Receive (Ptr<Packet> const_packet, const WifiMacHeade
           m_stats.rxClose++;
           NS_ASSERT (actionValue.selfProtectedAction == WifiActionHeader::PEER_LINK_CLOSE);
         }
-      //Deliver Peer link management frame to protocol:
-      m_protocol->ReceivePeerLinkFrame (m_ifIndex, peerAddress, peerMpAddress, aid, *peerElement, config);
+      // Deliver Peer link management frame to protocol:
+      m_protocol
+          ->ReceivePeerLinkFrame (m_ifIndex, peerAddress, peerMpAddress, aid, *peerElement, config);
       // if we can handle a frame - drop it
       return false;
     }
   return m_protocol->IsActiveLink (m_ifIndex, header.GetAddr2 ());
 }
+
 bool
-PeerManagementProtocolMac::UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHeader & header,
-                                                 Mac48Address from, Mac48Address to)
+PeerManagementProtocolMac::UpdateOutcomingFrame (Ptr<Packet> packet,
+                                                 WifiMacHeader& header,
+                                                 Mac48Address from,
+                                                 Mac48Address to)
 {
   NS_LOG_FUNCTION (this << packet << header << from << to);
   if (header.IsAction ())
@@ -236,8 +255,9 @@ PeerManagementProtocolMac::UpdateOutcomingFrame (Ptr<Packet> packet, WifiMacHead
         }
     }
 }
+
 void
-PeerManagementProtocolMac::UpdateBeacon (MeshWifiBeacon & beacon) const
+PeerManagementProtocolMac::UpdateBeacon (MeshWifiBeacon& beacon) const
 {
   if (m_protocol->GetBeaconCollisionAvoidance ())
     {
@@ -249,18 +269,21 @@ PeerManagementProtocolMac::UpdateBeacon (MeshWifiBeacon & beacon) const
 }
 
 void
-PeerManagementProtocolMac::SendPeerLinkManagementFrame (Mac48Address peerAddress, Mac48Address peerMpAddress,
-                                                        uint16_t aid, IePeerManagement peerElement, IeConfiguration meshConfig)
+PeerManagementProtocolMac::SendPeerLinkManagementFrame (Mac48Address peerAddress,
+                                                        Mac48Address peerMpAddress,
+                                                        uint16_t aid,
+                                                        IePeerManagement peerElement,
+                                                        IeConfiguration meshConfig)
 {
   NS_LOG_FUNCTION (this << peerAddress << peerMpAddress);
-  //Create a packet:
+  // Create a packet:
   meshConfig.SetNeighborCount (m_protocol->GetNumberOfLinks ());
   Ptr<Packet> packet = Create<Packet> ();
   MeshInformationElementVector elements;
   elements.AddInformationElement (Ptr<IePeerManagement> (&peerElement));
   packet->AddHeader (elements);
-  //Create an 802.11 frame header:
-  //Send management frame to MAC:
+  // Create an 802.11 frame header:
+  // Send management frame to MAC:
   if (peerElement.SubtypeIsOpen ())
     {
       PeerLinkOpenStart::PlinkOpenStartFields fields;
@@ -316,7 +339,7 @@ PeerManagementProtocolMac::SendPeerLinkManagementFrame (Mac48Address peerAddress
   hdr.SetType (WIFI_MAC_MGT_ACTION);
   hdr.SetAddr1 (peerAddress);
   hdr.SetAddr2 (m_parent->GetAddress ());
-  //Addr is not used here, we use it as our MP address
+  // Addr is not used here, we use it as our MP address
   hdr.SetAddr3 (m_protocol->GetAddress ());
   hdr.SetDsNotFrom ();
   hdr.SetDsNotTo ();
@@ -335,6 +358,7 @@ PeerManagementProtocolMac::GetAddress () const
       return Mac48Address ();
     }
 }
+
 void
 PeerManagementProtocolMac::SetBeaconShift (Time shift)
 {
@@ -344,46 +368,66 @@ PeerManagementProtocolMac::SetBeaconShift (Time shift)
     }
   m_parent->ShiftTbtt (shift);
 }
-PeerManagementProtocolMac::Statistics::Statistics () :
-  txOpen (0), txConfirm (0), txClose (0), rxOpen (0), rxConfirm (0), rxClose (0), dropped (0), brokenMgt (0),
-  txMgt (0), txMgtBytes (0), rxMgt (0), rxMgtBytes (0), beaconShift (0)
-{}
+
+PeerManagementProtocolMac::Statistics::Statistics ()
+    : txOpen (0),
+      txConfirm (0),
+      txClose (0),
+      rxOpen (0),
+      rxConfirm (0),
+      rxClose (0),
+      dropped (0),
+      brokenMgt (0),
+      txMgt (0),
+      txMgtBytes (0),
+      rxMgt (0),
+      rxMgtBytes (0),
+      beaconShift (0)
+{
+}
+
 void
-PeerManagementProtocolMac::Statistics::Print (std::ostream & os) const
+PeerManagementProtocolMac::Statistics::Print (std::ostream& os) const
 {
   os << "<Statistics "
-    "txOpen=\"" << txOpen << "\"" << std::endl <<
-    "txConfirm=\"" << txConfirm << "\"" << std::endl <<
-    "txClose=\"" << txClose << "\"" << std::endl <<
-    "rxOpen=\"" << rxOpen << "\"" << std::endl <<
-    "rxConfirm=\"" << rxConfirm << "\"" << std::endl <<
-    "rxClose=\"" << rxClose << "\"" << std::endl <<
-    "dropped=\"" << dropped << "\"" << std::endl <<
-    "brokenMgt=\"" << brokenMgt << "\"" << std::endl <<
-    "txMgt=\"" << txMgt << "\"" << std::endl <<
-    "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl <<
-    "rxMgt=\"" << rxMgt << "\"" << std::endl <<
-    "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl <<
-    "beaconShift=\"" << beaconShift << "\"/>" << std::endl;
+        "txOpen=\""
+     << txOpen << "\"" << std::endl
+     << "txConfirm=\"" << txConfirm << "\"" << std::endl
+     << "txClose=\"" << txClose << "\"" << std::endl
+     << "rxOpen=\"" << rxOpen << "\"" << std::endl
+     << "rxConfirm=\"" << rxConfirm << "\"" << std::endl
+     << "rxClose=\"" << rxClose << "\"" << std::endl
+     << "dropped=\"" << dropped << "\"" << std::endl
+     << "brokenMgt=\"" << brokenMgt << "\"" << std::endl
+     << "txMgt=\"" << txMgt << "\"" << std::endl
+     << "txMgtBytes=\"" << txMgtBytes << "\"" << std::endl
+     << "rxMgt=\"" << rxMgt << "\"" << std::endl
+     << "rxMgtBytes=\"" << rxMgtBytes << "\"" << std::endl
+     << "beaconShift=\"" << beaconShift << "\"/>" << std::endl;
 }
+
 void
-PeerManagementProtocolMac::Report (std::ostream & os) const
+PeerManagementProtocolMac::Report (std::ostream& os) const
 {
   os << "<PeerManagementProtocolMac "
-    "address=\"" << m_parent->GetAddress () << "\">" << std::endl;
+        "address=\""
+     << m_parent->GetAddress () << "\">" << std::endl;
   m_stats.Print (os);
   os << "</PeerManagementProtocolMac>" << std::endl;
 }
+
 void
 PeerManagementProtocolMac::ResetStats ()
 {
   m_stats = Statistics ();
 }
+
 uint32_t
 PeerManagementProtocolMac::GetLinkMetric (Mac48Address peerAddress)
 {
   return m_parent->GetLinkMetric (peerAddress);
 }
+
 int64_t
 PeerManagementProtocolMac::AssignStreams (int64_t stream)
 {
@@ -392,4 +436,3 @@ PeerManagementProtocolMac::AssignStreams (int64_t stream)
 
 } // namespace dot11s
 } // namespace ns3
-

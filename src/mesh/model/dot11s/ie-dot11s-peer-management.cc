@@ -20,20 +20,30 @@
  */
 
 #include "ie-dot11s-peer-management.h"
+
 #include "ns3/assert.h"
 #include "ns3/packet.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 
-IePeerManagement::IePeerManagement () :
-  m_length (3), m_subtype (PEER_OPEN), m_localLinkId (0), m_peerLinkId (0), m_reasonCode (REASON11S_RESERVED)
-{}
+IePeerManagement::IePeerManagement ()
+    : m_length (3),
+      m_subtype (PEER_OPEN),
+      m_localLinkId (0),
+      m_peerLinkId (0),
+      m_reasonCode (REASON11S_RESERVED)
+{
+}
+
 WifiInformationElementId
 IePeerManagement::ElementId () const
 {
   return IE_MESH_PEERING_MANAGEMENT;
 }
+
 void
 IePeerManagement::SetPeerOpen (uint16_t localLinkId)
 {
@@ -41,6 +51,7 @@ IePeerManagement::SetPeerOpen (uint16_t localLinkId)
   m_subtype = PEER_OPEN;
   m_localLinkId = localLinkId;
 }
+
 void
 IePeerManagement::SetPeerClose (uint16_t localLinkId, uint16_t peerLinkId, PmpReasonCode reasonCode)
 {
@@ -83,21 +94,25 @@ IePeerManagement::GetInformationFieldSize (void) const
 {
   return m_length;
 }
+
 uint8_t
 IePeerManagement::GetSubtype () const
 {
   return m_subtype;
 }
+
 bool
 IePeerManagement::SubtypeIsOpen () const
 {
   return (m_subtype == PEER_OPEN);
 }
+
 bool
 IePeerManagement::SubtypeIsClose () const
 {
   return (m_subtype == PEER_CLOSE);
 }
+
 bool
 IePeerManagement::SubtypeIsConfirm () const
 {
@@ -118,6 +133,7 @@ IePeerManagement::SerializeInformationField (Buffer::Iterator i) const
       i.WriteHtolsbU16 (m_reasonCode);
     }
 }
+
 uint8_t
 IePeerManagement::DeserializeInformationField (Buffer::Iterator start, uint8_t length)
 {
@@ -143,32 +159,32 @@ IePeerManagement::DeserializeInformationField (Buffer::Iterator start, uint8_t l
     }
   if (m_length > 5)
     {
-      m_reasonCode = (PmpReasonCode) i.ReadLsbtohU16 ();
+      m_reasonCode = (PmpReasonCode)i.ReadLsbtohU16 ();
     }
   return i.GetDistanceFrom (start);
 }
+
 void
 IePeerManagement::Print (std::ostream& os) const
 {
-  os << "PeerMgmt=(Subtype=" << (uint16_t) m_subtype
-     << ", Length=" << (uint16_t) m_length
-     << ", LocalLinkId=" << m_localLinkId
-     << ", PeerLinkId=" << m_peerLinkId
-     << ", ReasonCode=" << m_reasonCode
-     << ")";
+  os << "PeerMgmt=(Subtype=" << (uint16_t)m_subtype << ", Length=" << (uint16_t)m_length
+     << ", LocalLinkId=" << m_localLinkId << ", PeerLinkId=" << m_peerLinkId
+     << ", ReasonCode=" << m_reasonCode << ")";
 }
+
 bool
-operator== (const IePeerManagement & a, const IePeerManagement & b)
+operator== (const IePeerManagement& a, const IePeerManagement& b)
 {
-  return ((a.m_length == b.m_length) && (a.m_subtype == b.m_subtype) && (a.m_localLinkId == b.m_localLinkId)
-          && (a.m_peerLinkId == b.m_peerLinkId) && (a.m_reasonCode == b.m_reasonCode));
+  return ((a.m_length == b.m_length) && (a.m_subtype == b.m_subtype)
+          && (a.m_localLinkId == b.m_localLinkId) && (a.m_peerLinkId == b.m_peerLinkId)
+          && (a.m_reasonCode == b.m_reasonCode));
 }
-std::ostream &
-operator << (std::ostream &os, const IePeerManagement &a)
+
+std::ostream&
+operator<< (std::ostream& os, const IePeerManagement& a)
 {
   a.Print (os);
   return os;
 }
 } // namespace dot11s
 } // namespace ns3
-

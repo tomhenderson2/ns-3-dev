@@ -20,8 +20,8 @@
 
 #include "ns3/data-rate.h"
 #include "ns3/log.h"
-#include "ns3/test.h"
 #include "ns3/simulator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -61,11 +61,14 @@ protected:
   virtual void DoRun (void) = 0;
 };
 
-DataRateTestCase::DataRateTestCase (std::string name) : TestCase (name)
-{}
+DataRateTestCase::DataRateTestCase (std::string name)
+    : TestCase (name)
+{
+}
 
 DataRateTestCase::~DataRateTestCase ()
-{}
+{
+}
 
 void
 DataRateTestCase::CheckTimesEqual (Time actual, Time correct, const std::string msg)
@@ -107,8 +110,9 @@ private:
 };
 
 DataRateTestCase1::DataRateTestCase1 ()
-  : DataRateTestCase ("Test rounding of conversion from DataRate to time")
-{}
+    : DataRateTestCase ("Test rounding of conversion from DataRate to time")
+{
+}
 
 void
 DataRateTestCase1::SingleTest (std::string rate, size_t nBits, Time correctTime)
@@ -195,8 +199,9 @@ private:
 };
 
 DataRateTestCase2::DataRateTestCase2 ()
-  : DataRateTestCase ("Test arithmatic on DateRate")
-{}
+    : DataRateTestCase ("Test arithmatic on DateRate")
+{
+}
 
 void
 DataRateTestCase2::AdditionTest (std::string rate1, std::string rate2, std::string rate3)
@@ -230,7 +235,9 @@ DataRateTestCase2::MultiplicationIntTest (std::string rate1, uint64_t factor, st
   DataRate dr1 (rate1);
   DataRate dr2 (rate2);
 
-  CheckDataRateEqual (dr1 * factor, dr2, "DataRate Multiplication with Int returned incorrect value");
+  CheckDataRateEqual (dr1 * factor,
+                      dr2,
+                      "DataRate Multiplication with Int returned incorrect value");
 
   dr1 *= factor;
   CheckDataRateEqual (dr1, dr2, "DataRate Multiplication with Int returned incorrect value");
@@ -242,7 +249,9 @@ DataRateTestCase2::MultiplicationDoubleTest (std::string rate1, double factor, s
   DataRate dr1 (rate1);
   DataRate dr2 (rate2);
 
-  CheckDataRateEqual (dr1 * factor, dr2, "DataRate Multiplication with Double returned incorrect value");
+  CheckDataRateEqual (dr1 * factor,
+                      dr2,
+                      "DataRate Multiplication with Double returned incorrect value");
 
   dr1 *= factor;
   CheckDataRateEqual (dr1, dr2, "DataRate Multiplication with Double returned incorrect value");
@@ -273,7 +282,8 @@ public:
   DataRateTestSuite ();
 };
 
-DataRateTestSuite::DataRateTestSuite () : TestSuite ("data-rate", UNIT)
+DataRateTestSuite::DataRateTestSuite ()
+    : TestSuite ("data-rate", UNIT)
 {
   AddTestCase (new DataRateTestCase1 (), TestCase::QUICK);
   AddTestCase (new DataRateTestCase2 (), TestCase::QUICK);

@@ -21,29 +21,36 @@
  *          Stefano Avallone <stavalli@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/pointer.h"
-#include "ns3/simulator.h"
-#include "ns3/random-variable-stream.h"
 #include "qos-txop.h"
+
 #include "channel-access-manager.h"
+#include "ctrl-headers.h"
 #include "mac-tx-middle.h"
 #include "mgt-headers.h"
-#include "wifi-mac-trailer.h"
-#include "wifi-mac-queue.h"
-#include "qos-blocked-destinations.h"
-#include "msdu-aggregator.h"
 #include "mpdu-aggregator.h"
-#include "ctrl-headers.h"
+#include "msdu-aggregator.h"
+#include "qos-blocked-destinations.h"
+#include "wifi-mac-queue.h"
+#include "wifi-mac-trailer.h"
 #include "wifi-phy.h"
 #include "wifi-psdu.h"
-#include "ns3/ht-frame-exchange-manager.h"
 #include "wifi-tx-parameters.h"
 
-#undef NS_LOG_APPEND_CONTEXT
-#define NS_LOG_APPEND_CONTEXT if (m_mac) { std::clog << "[mac=" << m_mac->GetAddress () << "] "; }
+#include "ns3/ht-frame-exchange-manager.h"
+#include "ns3/log.h"
+#include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/simulator.h"
 
-namespace ns3 {
+#undef NS_LOG_APPEND_CONTEXT
+#define NS_LOG_APPEND_CONTEXT                                                                      \
+  if (m_mac)                                                                                       \
+    {                                                                                              \
+      std::clog << "[mac=" << m_mac->GetAddress () << "] ";                                        \
+    }
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("QosTxop");
 
@@ -52,55 +59,60 @@ NS_OBJECT_ENSURE_REGISTERED (QosTxop);
 TypeId
 QosTxop::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::QosTxop")
-    .SetParent<ns3::Txop> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<QosTxop> ()
-    .AddAttribute ("UseExplicitBarAfterMissedBlockAck",
-                   "Specify whether explicit BlockAckRequest should be sent upon missed BlockAck Response.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&QosTxop::m_useExplicitBarAfterMissedBlockAck),
-                   MakeBooleanChecker ())
-    .AddAttribute ("AddBaResponseTimeout",
-                   "The timeout to wait for ADDBA response after the Ack to "
-                   "ADDBA request is received.",
-                   TimeValue (MilliSeconds (1)),
-                   MakeTimeAccessor (&QosTxop::SetAddBaResponseTimeout,
-                                     &QosTxop::GetAddBaResponseTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("FailedAddBaTimeout",
-                   "The timeout after a failed BA agreement. During this "
-                   "timeout, the originator resumes sending packets using normal "
-                   "MPDU. After that, BA agreement is reset and the originator "
-                   "will retry BA negotiation.",
-                   TimeValue (MilliSeconds (200)),
-                   MakeTimeAccessor (&QosTxop::SetFailedAddBaTimeout,
-                                     &QosTxop::GetFailedAddBaTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("BlockAckManager",
-                   "The BlockAckManager object.",
-                   PointerValue (),
-                   MakePointerAccessor (&QosTxop::m_baManager),
-                   MakePointerChecker<BlockAckManager> ())
-    .AddTraceSource ("TxopTrace",
-                     "Trace source for TXOP start and duration times",
-                     MakeTraceSourceAccessor (&QosTxop::m_txopTrace),
-                     "ns3::QosTxop::TxopTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::QosTxop")
+            .SetParent<ns3::Txop> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<QosTxop> ()
+            .AddAttribute ("UseExplicitBarAfterMissedBlockAck",
+                           "Specify whether explicit BlockAckRequest should be sent upon missed "
+                           "BlockAck Response.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&QosTxop::m_useExplicitBarAfterMissedBlockAck),
+                           MakeBooleanChecker ())
+            .AddAttribute ("AddBaResponseTimeout",
+                           "The timeout to wait for ADDBA response after the Ack to "
+                           "ADDBA request is received.",
+                           TimeValue (MilliSeconds (1)),
+                           MakeTimeAccessor (&QosTxop::SetAddBaResponseTimeout,
+                                             &QosTxop::GetAddBaResponseTimeout),
+                           MakeTimeChecker ())
+            .AddAttribute (
+                "FailedAddBaTimeout",
+                "The timeout after a failed BA agreement. During this "
+                "timeout, the originator resumes sending packets using normal "
+                "MPDU. After that, BA agreement is reset and the originator "
+                "will retry BA negotiation.",
+                TimeValue (MilliSeconds (200)),
+                MakeTimeAccessor (&QosTxop::SetFailedAddBaTimeout, &QosTxop::GetFailedAddBaTimeout),
+                MakeTimeChecker ())
+            .AddAttribute ("BlockAckManager",
+                           "The BlockAckManager object.",
+                           PointerValue (),
+                           MakePointerAccessor (&QosTxop::m_baManager),
+                           MakePointerChecker<BlockAckManager> ())
+            .AddTraceSource ("TxopTrace",
+                             "Trace source for TXOP start and duration times",
+                             MakeTraceSourceAccessor (&QosTxop::m_txopTrace),
+                             "ns3::QosTxop::TxopTracedCallback");
   return tid;
 }
 
 QosTxop::QosTxop (AcIndex ac)
-  : Txop (CreateObject<WifiMacQueue> (ac)),
-    m_ac (ac)
+    : Txop (CreateObject<WifiMacQueue> (ac)),
+      m_ac (ac)
 {
   NS_LOG_FUNCTION (this);
   m_qosBlockedDestinations = Create<QosBlockedDestinations> ();
   m_baManager = CreateObject<BlockAckManager> ();
   m_baManager->SetQueue (m_queue);
-  m_baManager->SetBlockDestinationCallback (MakeCallback (&QosBlockedDestinations::Block, m_qosBlockedDestinations));
-  m_baManager->SetUnblockDestinationCallback (MakeCallback (&QosBlockedDestinations::Unblock, m_qosBlockedDestinations));
-  m_queue->TraceConnectWithoutContext ("Expired", MakeCallback (&BlockAckManager::NotifyDiscardedMpdu, m_baManager));
+  m_baManager->SetBlockDestinationCallback (
+      MakeCallback (&QosBlockedDestinations::Block, m_qosBlockedDestinations));
+  m_baManager->SetUnblockDestinationCallback (
+      MakeCallback (&QosBlockedDestinations::Unblock, m_qosBlockedDestinations));
+  m_queue->TraceConnectWithoutContext (
+      "Expired",
+      MakeCallback (&BlockAckManager::NotifyDiscardedMpdu, m_baManager));
 }
 
 QosTxop::~QosTxop ()
@@ -247,7 +259,9 @@ QosTxop::GetBaManager (void)
 bool
 QosTxop::GetBaAgreementEstablished (Mac48Address address, uint8_t tid) const
 {
-  return m_baManager->ExistsAgreementInState (address, tid, OriginatorBlockAckAgreement::ESTABLISHED);
+  return m_baManager->ExistsAgreementInState (address,
+                                              tid,
+                                              OriginatorBlockAckAgreement::ESTABLISHED);
 }
 
 uint16_t
@@ -302,12 +316,12 @@ QosTxop::HasFramesToTransmit (void)
   // check if the BA manager has anything to send, so that expired
   // frames (if any) are removed and a BlockAckRequest is scheduled to advance
   // the starting sequence number of the transmit (and receiver) window
-  bool baManagerHasPackets {m_baManager->GetBar (false)};
+  bool baManagerHasPackets{ m_baManager->GetBar (false) };
   // remove MSDUs with expired lifetime starting from the head of the queue
   // TODO Add a WifiMacQueue method that serves this purpose; IsEmpty () can
   // then reuse such method.
   m_queue->IsEmpty ();
-  bool queueIsNotEmpty {m_queue->PeekFirstAvailable (m_qosBlockedDestinations)};
+  bool queueIsNotEmpty{ m_queue->PeekFirstAvailable (m_qosBlockedDestinations) };
 
   bool ret = (baManagerHasPackets || queueIsNotEmpty);
   NS_LOG_FUNCTION (this << baManagerHasPackets << queueIsNotEmpty);
@@ -315,13 +329,13 @@ QosTxop::HasFramesToTransmit (void)
 }
 
 uint16_t
-QosTxop::GetNextSequenceNumberFor (const WifiMacHeader *hdr)
+QosTxop::GetNextSequenceNumberFor (const WifiMacHeader* hdr)
 {
   return m_txMiddle->GetNextSequenceNumberFor (hdr);
 }
 
 uint16_t
-QosTxop::PeekNextSequenceNumberFor (const WifiMacHeader *hdr)
+QosTxop::PeekNextSequenceNumberFor (const WifiMacHeader* hdr)
 {
   return m_txMiddle->PeekNextSequenceNumberFor (hdr);
 }
@@ -358,26 +372,24 @@ QosTxop::PeekNextMpdu (uint8_t tid, Mac48Address recipient, Ptr<const WifiMacQue
   NS_LOG_FUNCTION (this << +tid << recipient << item);
 
   // lambda to peek the next frame
-  auto peek = [this, &tid, &recipient, &item] () -> Ptr<const WifiMacQueueItem>
-    {
-      if (tid == 8 && recipient.IsBroadcast ())  // undefined TID and recipient
-        {
-          return m_queue->PeekFirstAvailable (m_qosBlockedDestinations, item);
-        }
-      if (m_qosBlockedDestinations->IsBlocked (recipient, tid))
-        {
-          return nullptr;
-        }
-      return m_queue->PeekByTidAndAddress (tid, recipient, item);
-    };
+  auto peek = [this, &tid, &recipient, &item] () -> Ptr<const WifiMacQueueItem> {
+    if (tid == 8 && recipient.IsBroadcast ()) // undefined TID and recipient
+      {
+        return m_queue->PeekFirstAvailable (m_qosBlockedDestinations, item);
+      }
+    if (m_qosBlockedDestinations->IsBlocked (recipient, tid))
+      {
+        return nullptr;
+      }
+    return m_queue->PeekByTidAndAddress (tid, recipient, item);
+  };
 
   item = peek ();
   // remove old packets (must be retransmissions or in flight, otherwise they did
   // not get a sequence number assigned)
   while (item && !item->IsFragment ())
     {
-      if ((item->GetHeader ().IsRetry () || item->IsInFlight ())
-          && IsQosOldPacket (item))
+      if ((item->GetHeader ().IsRetry () || item->IsInFlight ()) && IsQosOldPacket (item))
         {
           NS_LOG_DEBUG ("Removing an old packet from EDCA queue: " << *item);
           if (!m_droppedMpduCallback.IsNull ())
@@ -412,14 +424,16 @@ QosTxop::PeekNextMpdu (uint8_t tid, Mac48Address recipient, Ptr<const WifiMacQue
       // peek the next sequence number and check if it is within the transmit window
       // in case of QoS data frame
       uint16_t sequence = (hdr.IsRetry () ? hdr.GetSequenceNumber ()
-                           : m_txMiddle->PeekNextSequenceNumberFor (&hdr));
+                                          : m_txMiddle->PeekNextSequenceNumberFor (&hdr));
       if (hdr.IsQosData ())
         {
           Mac48Address recipient = hdr.GetAddr1 ();
           uint8_t tid = hdr.GetQosTid ();
 
           if (GetBaAgreementEstablished (recipient, tid)
-              && !IsInWindow (sequence, GetBaStartingSequence (recipient, tid), GetBaBufferSize (recipient, tid)))
+              && !IsInWindow (sequence,
+                              GetBaStartingSequence (recipient, tid),
+                              GetBaBufferSize (recipient, tid)))
             {
               NS_LOG_DEBUG ("Packet beyond the end of the current transmit window");
               return nullptr;
@@ -439,8 +453,10 @@ QosTxop::PeekNextMpdu (uint8_t tid, Mac48Address recipient, Ptr<const WifiMacQue
 }
 
 Ptr<WifiMacQueueItem>
-QosTxop::GetNextMpdu (Ptr<const WifiMacQueueItem> peekedItem, WifiTxParameters& txParams,
-                      Time availableTime, bool initialFrame)
+QosTxop::GetNextMpdu (Ptr<const WifiMacQueueItem> peekedItem,
+                      WifiTxParameters& txParams,
+                      Time availableTime,
+                      bool initialFrame)
 {
   NS_ASSERT (peekedItem);
   NS_LOG_FUNCTION (this << *peekedItem << &txParams << availableTime << initialFrame);
@@ -450,8 +466,8 @@ QosTxop::GetNextMpdu (Ptr<const WifiMacQueueItem> peekedItem, WifiTxParameters& 
   // The TXOP limit can be exceeded by the TXOP holder if it does not transmit more
   // than one Data or Management frame in the TXOP and the frame is not in an A-MPDU
   // consisting of more than one MPDU (Sec. 10.22.2.8 of 802.11-2016)
-  Time actualAvailableTime = (initialFrame && txParams.GetSize (recipient) == 0
-                              ? Time::Min () : availableTime);
+  Time actualAvailableTime
+      = (initialFrame && txParams.GetSize (recipient) == 0 ? Time::Min () : availableTime);
 
   auto qosFem = StaticCast<QosFrameExchangeManager> (m_mac->GetFrameExchangeManager ());
   if (!qosFem->TryAddMpdu (peekedItem, txParams, actualAvailableTime))
@@ -579,19 +595,19 @@ QosTxop::GetRemainingTxop (uint8_t linkId) const
 }
 
 void
-QosTxop::PushFront (Ptr<const Packet> packet, const WifiMacHeader &hdr)
+QosTxop::PushFront (Ptr<const Packet> packet, const WifiMacHeader& hdr)
 {
   NS_LOG_FUNCTION (this << packet << &hdr);
   WifiMacTrailer fcs;
   m_queue->PushFront (Create<WifiMacQueueItem> (packet, hdr));
-  if (HasFramesToTransmit () && GetLink (0).access == NOT_REQUESTED)  // TODO use appropriate linkId
+  if (HasFramesToTransmit () && GetLink (0).access == NOT_REQUESTED) // TODO use appropriate linkId
     {
       m_mac->GetChannelAccessManager (SINGLE_LINK_OP_ID)->RequestAccess (this);
     }
 }
 
 void
-QosTxop::GotAddBaResponse (const MgtAddBaResponseHeader *respHdr, Mac48Address recipient)
+QosTxop::GotAddBaResponse (const MgtAddBaResponseHeader* respHdr, Mac48Address recipient)
 {
   NS_LOG_FUNCTION (this << respHdr << recipient);
   uint8_t tid = respHdr->GetTid ();
@@ -619,14 +635,14 @@ QosTxop::GotAddBaResponse (const MgtAddBaResponseHeader *respHdr, Mac48Address r
       m_baManager->NotifyAgreementRejected (recipient, tid);
     }
 
-  if (HasFramesToTransmit () && GetLink (0).access == NOT_REQUESTED)  // TODO use appropriate linkId
+  if (HasFramesToTransmit () && GetLink (0).access == NOT_REQUESTED) // TODO use appropriate linkId
     {
       m_mac->GetChannelAccessManager (SINGLE_LINK_OP_ID)->RequestAccess (this);
     }
 }
 
 void
-QosTxop::GotDelBaFrame (const MgtDelBaHeader *delBaHdr, Mac48Address recipient)
+QosTxop::GotDelBaFrame (const MgtDelBaHeader* delBaHdr, Mac48Address recipient)
 {
   NS_LOG_FUNCTION (this << delBaHdr << recipient);
   NS_LOG_DEBUG ("received DELBA frame from=" << recipient);
@@ -698,7 +714,9 @@ QosTxop::ResetBa (Mac48Address recipient, uint8_t tid)
   // the agreement to be deleted. Hence, check if an agreement exists before
   // notifying that the agreement has to be reset.
   if (m_baManager->ExistsAgreement (recipient, tid)
-      && !m_baManager->ExistsAgreementInState (recipient, tid, OriginatorBlockAckAgreement::ESTABLISHED))
+      && !m_baManager->ExistsAgreementInState (recipient,
+                                               tid,
+                                               OriginatorBlockAckAgreement::ESTABLISHED))
     {
       m_baManager->NotifyAgreementReset (recipient, tid);
     }
@@ -742,4 +760,4 @@ QosTxop::GetAccessCategory (void) const
   return m_ac;
 }
 
-} //namespace ns3
+} // namespace ns3

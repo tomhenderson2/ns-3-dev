@@ -18,17 +18,17 @@
  * Author: Leonard Tracy <lentracy@gmail.com>
  */
 
-
 #ifndef UAN_HEADER_RC_H
 #define UAN_HEADER_RC_H
 
 #include "ns3/header.h"
-#include "ns3/nstime.h"
 #include "ns3/mac8-address.h"
+#include "ns3/nstime.h"
 
 #include <set>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup uan
@@ -92,20 +92,20 @@ public:
    * \param os ostream.
    * \param unit Time unit.
    */
-  void Print (std::ostream &os, Time::Unit unit) const;
+  void Print (std::ostream& os, Time::Unit unit) const;
 
   // Inherrited methods
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual TypeId GetInstanceTypeId (void) const;
 
 private:
-  uint8_t m_frameNo;  //!< Data frame number.
-  Time m_propDelay;   //!< Propagation delay.
+  uint8_t m_frameNo; //!< Data frame number.
+  Time m_propDelay;  //!< Propagation delay.
 
-};  // class UanHeaderRcData
+}; // class UanHeaderRcData
 
 /**
  * \ingroup uan
@@ -205,28 +205,28 @@ public:
    */
   uint8_t GetRetryNo (void) const;
   /**
-  * Specialized Print with Time::Unit declared.
-  *
-  * \param os ostream.
-  * \param unit Time unit.
-  */
-  void Print (std::ostream &os, Time::Unit unit) const;
+   * Specialized Print with Time::Unit declared.
+   *
+   * \param os ostream.
+   * \param unit Time unit.
+   */
+  void Print (std::ostream& os, Time::Unit unit) const;
 
   // Inherrited methods
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual TypeId GetInstanceTypeId (void) const;
 
 private:
-  uint8_t m_frameNo;   //!< Reservation frame number.
-  uint8_t m_noFrames;  //!< Number of data frames in reservation.
-  uint16_t m_length;   //!< Number of bytes (including headers) in data.
-  Time m_timeStamp;    //!< RTS TX timestamp.
-  uint8_t m_retryNo;   //!< Retry number of RTS packet.
+  uint8_t m_frameNo;  //!< Reservation frame number.
+  uint8_t m_noFrames; //!< Number of data frames in reservation.
+  uint16_t m_length;  //!< Number of bytes (including headers) in data.
+  Time m_timeStamp;   //!< RTS TX timestamp.
+  uint8_t m_retryNo;  //!< Retry number of RTS packet.
 
-};  // class UanHeaderRcRts
+}; // class UanHeaderRcRts
 
 /**
  * \ingroup uan
@@ -314,22 +314,22 @@ public:
    * \param os ostream.
    * \param unit Time unit.
    */
-  void Print (std::ostream &os, Time::Unit unit) const;
+  void Print (std::ostream& os, Time::Unit unit) const;
 
   // Inherrited methods
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual TypeId GetInstanceTypeId (void) const;
 
 private:
-  Time m_timeStampTx;    //!< Timestamp.
-  Time m_winTime;        //!< Window time.
-  uint16_t m_retryRate;  //!< Retry rate.
-  uint16_t m_rateNum;    //!< Rate number.
+  Time m_timeStampTx;   //!< Timestamp.
+  Time m_winTime;       //!< Window time.
+  uint16_t m_retryRate; //!< Retry rate.
+  uint16_t m_rateNum;   //!< Rate number.
 
-};  // class UanHeaderRcCtsGlobal
+}; // class UanHeaderRcCtsGlobal
 
 /**
  * \ingroup uan
@@ -432,13 +432,13 @@ public:
    * \param os ostream.
    * \param unit Time unit.
    */
-  void Print (std::ostream &os, Time::Unit unit) const;
+  void Print (std::ostream& os, Time::Unit unit) const;
 
   // Inherrited methods
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual TypeId GetInstanceTypeId (void) const;
 
 private:
@@ -446,9 +446,9 @@ private:
   Time m_timeStampRts;   //!< RX time of RTS packet at gateway.
   uint8_t m_retryNo;     //!< Retry number of received RTS packet.
   Time m_delay;          //!< Delay until transmission.
-  Mac8Address m_address;  //!< Destination of CTS packet.
+  Mac8Address m_address; //!< Destination of CTS packet.
 
-};  // class UanHeaderRcCts
+}; // class UanHeaderRcCts
 
 /**
  * \ingroup uan
@@ -487,7 +487,7 @@ public:
    *
    * \return The set of NACK'ed frames.
    */
-  const std::set<uint8_t> &GetNackedFrames (void) const;
+  const std::set<uint8_t>& GetNackedFrames (void) const;
   /**
    * Get the reservation frame number being ACKed.
    *
@@ -505,14 +505,14 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual TypeId GetInstanceTypeId (void) const;
 
 private:
-  uint8_t m_frameNo;                 //!< Next frame number.
-  std::set<uint8_t> m_nackedFrames;  //!< Marker for nacked frames.
+  uint8_t m_frameNo;                //!< Next frame number.
+  std::set<uint8_t> m_nackedFrames; //!< Marker for nacked frames.
 
-};  // class UanHeaderRcAck
+}; // class UanHeaderRcAck
 
 } // namespace ns3
 

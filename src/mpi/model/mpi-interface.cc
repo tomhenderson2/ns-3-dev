@@ -26,14 +26,15 @@
 
 #include "mpi-interface.h"
 
-#include <ns3/global-value.h>
-#include <ns3/string.h>
-#include <ns3/log.h>
-
-#include "null-message-mpi-interface.h"
 #include "granted-time-window-mpi-interface.h"
+#include "null-message-mpi-interface.h"
 
-namespace ns3 {
+#include <ns3/global-value.h>
+#include <ns3/log.h>
+#include <ns3/string.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("MpiInterface");
 
@@ -49,7 +50,7 @@ MpiInterface::Destroy ()
 uint32_t
 MpiInterface::GetSystemId ()
 {
-  if ( g_parallelCommunicationInterface )
+  if (g_parallelCommunicationInterface)
     {
       return g_parallelCommunicationInterface->GetSystemId ();
     }
@@ -62,7 +63,7 @@ MpiInterface::GetSystemId ()
 uint32_t
 MpiInterface::GetSize ()
 {
-  if ( g_parallelCommunicationInterface )
+  if (g_parallelCommunicationInterface)
     {
       return g_parallelCommunicationInterface->GetSize ();
     }
@@ -115,14 +116,14 @@ MpiInterface::SetParallelSimulatorImpl (void)
       g_parallelCommunicationInterface = new GrantedTimeWindowMpiInterface ();
       GlobalValue::Bind ("SimulatorImplementationType",
                          StringValue ("ns3::DistributedSimulatorImpl"));
-      NS_LOG_WARN ("SimulatorImplementationType was set to non-parallel simulator; setting type to ns3::DistributedSimulatorImp");
+      NS_LOG_WARN ("SimulatorImplementationType was set to non-parallel simulator; setting type to "
+                   "ns3::DistributedSimulatorImp");
     }
 }
 
 void
 MpiInterface::Enable (int* pargc, char*** pargv)
 {
-
   SetParallelSimulatorImpl ();
 
   g_parallelCommunicationInterface->Enable (pargc, pargv);
@@ -149,7 +150,6 @@ MpiInterface::GetCommunicator ()
   return g_parallelCommunicationInterface->GetCommunicator ();
 }
 
-
 void
 MpiInterface::Disable ()
 {
@@ -158,6 +158,5 @@ MpiInterface::Disable ()
   delete g_parallelCommunicationInterface;
   g_parallelCommunicationInterface = 0;
 }
-
 
 } // namespace ns3

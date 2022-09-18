@@ -17,35 +17,38 @@
  *
  * Authors: Pasquale Imputato <p.imputato@gmail.com>
  *          Stefano Avallone <stefano.avallone@unina.it>
-*/
+ */
+
+#include "fq-codel-queue-disc.h"
+
+#include "codel-queue-disc.h"
 
 #include "ns3/log.h"
-#include "ns3/string.h"
-#include "ns3/queue.h"
-#include "fq-codel-queue-disc.h"
-#include "codel-queue-disc.h"
 #include "ns3/net-device-queue-interface.h"
+#include "ns3/queue.h"
+#include "ns3/string.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("FqCoDelQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (FqCoDelFlow);
 
-TypeId FqCoDelFlow::GetTypeId (void)
+TypeId
+FqCoDelFlow::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FqCoDelFlow")
-    .SetParent<QueueDiscClass> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<FqCoDelFlow> ()
-  ;
+                          .SetParent<QueueDiscClass> ()
+                          .SetGroupName ("TrafficControl")
+                          .AddConstructor<FqCoDelFlow> ();
   return tid;
 }
 
 FqCoDelFlow::FqCoDelFlow ()
-  : m_deficit (0),
-    m_status (INACTIVE),
-    m_index (0)
+    : m_deficit (0),
+      m_status (INACTIVE),
+      m_index (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -103,78 +106,78 @@ FqCoDelFlow::GetIndex (void) const
   return m_index;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (FqCoDelQueueDisc);
 
-TypeId FqCoDelQueueDisc::GetTypeId (void)
+TypeId
+FqCoDelQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::FqCoDelQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<FqCoDelQueueDisc> ()
-    .AddAttribute ("UseEcn",
-                   "True to use ECN (packets are marked instead of being dropped)",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&FqCoDelQueueDisc::m_useEcn),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Interval",
-                   "The CoDel algorithm interval for each FQCoDel queue",
-                   StringValue ("100ms"),
-                   MakeStringAccessor (&FqCoDelQueueDisc::m_interval),
-                   MakeStringChecker ())
-    .AddAttribute ("Target",
-                   "The CoDel algorithm target queue delay for each FQCoDel queue",
-                   StringValue ("5ms"),
-                   MakeStringAccessor (&FqCoDelQueueDisc::m_target),
-                   MakeStringChecker ())
-    .AddAttribute ("MaxSize",
-                   "The maximum number of packets accepted by this queue disc",
-                   QueueSizeValue (QueueSize ("10240p")),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-    .AddAttribute ("Flows",
-                   "The number of queues into which the incoming packets are classified",
-                   UintegerValue (1024),
-                   MakeUintegerAccessor (&FqCoDelQueueDisc::m_flows),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("DropBatchSize",
-                   "The maximum number of packets dropped from the fat flow",
-                   UintegerValue (64),
-                   MakeUintegerAccessor (&FqCoDelQueueDisc::m_dropBatchSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Perturbation",
-                   "The salt used as an additional input to the hash function used to classify packets",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&FqCoDelQueueDisc::m_perturbation),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("CeThreshold",
-                   "The FqCoDel CE threshold for marking packets",
-                   TimeValue (Time::Max ()),
-                   MakeTimeAccessor (&FqCoDelQueueDisc::m_ceThreshold),
-                   MakeTimeChecker ())
-    .AddAttribute ("EnableSetAssociativeHash",
-                   "Enable/Disable Set Associative Hash",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&FqCoDelQueueDisc::m_enableSetAssociativeHash),
-                   MakeBooleanChecker ())
-    .AddAttribute ("SetWays",
-                   "The size of a set of queues (used by set associative hash)",
-                   UintegerValue (8),
-                   MakeUintegerAccessor (&FqCoDelQueueDisc::m_setWays),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("UseL4s",
-                   "True to use L4S (only ECT1 packets are marked at CE threshold)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&FqCoDelQueueDisc::m_useL4s),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::FqCoDelQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<FqCoDelQueueDisc> ()
+            .AddAttribute ("UseEcn",
+                           "True to use ECN (packets are marked instead of being dropped)",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&FqCoDelQueueDisc::m_useEcn),
+                           MakeBooleanChecker ())
+            .AddAttribute ("Interval",
+                           "The CoDel algorithm interval for each FQCoDel queue",
+                           StringValue ("100ms"),
+                           MakeStringAccessor (&FqCoDelQueueDisc::m_interval),
+                           MakeStringChecker ())
+            .AddAttribute ("Target",
+                           "The CoDel algorithm target queue delay for each FQCoDel queue",
+                           StringValue ("5ms"),
+                           MakeStringAccessor (&FqCoDelQueueDisc::m_target),
+                           MakeStringChecker ())
+            .AddAttribute ("MaxSize",
+                           "The maximum number of packets accepted by this queue disc",
+                           QueueSizeValue (QueueSize ("10240p")),
+                           MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                           MakeQueueSizeChecker ())
+            .AddAttribute ("Flows",
+                           "The number of queues into which the incoming packets are classified",
+                           UintegerValue (1024),
+                           MakeUintegerAccessor (&FqCoDelQueueDisc::m_flows),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("DropBatchSize",
+                           "The maximum number of packets dropped from the fat flow",
+                           UintegerValue (64),
+                           MakeUintegerAccessor (&FqCoDelQueueDisc::m_dropBatchSize),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Perturbation",
+                           "The salt used as an additional input to the hash function used to "
+                           "classify packets",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&FqCoDelQueueDisc::m_perturbation),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("CeThreshold",
+                           "The FqCoDel CE threshold for marking packets",
+                           TimeValue (Time::Max ()),
+                           MakeTimeAccessor (&FqCoDelQueueDisc::m_ceThreshold),
+                           MakeTimeChecker ())
+            .AddAttribute ("EnableSetAssociativeHash",
+                           "Enable/Disable Set Associative Hash",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&FqCoDelQueueDisc::m_enableSetAssociativeHash),
+                           MakeBooleanChecker ())
+            .AddAttribute ("SetWays",
+                           "The size of a set of queues (used by set associative hash)",
+                           UintegerValue (8),
+                           MakeUintegerAccessor (&FqCoDelQueueDisc::m_setWays),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("UseL4s",
+                           "True to use L4S (only ECT1 packets are marked at CE threshold)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&FqCoDelQueueDisc::m_useL4s),
+                           MakeBooleanChecker ());
   return tid;
 }
 
 FqCoDelQueueDisc::FqCoDelQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::MULTIPLE_QUEUES, QueueSizeUnit::PACKETS),
-    m_quantum (0)
+    : QueueDisc (QueueDiscSizePolicy::MULTIPLE_QUEUES, QueueSizeUnit::PACKETS),
+      m_quantum (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -210,9 +213,9 @@ FqCoDelQueueDisc::SetAssociativeHash (uint32_t flowHash)
     {
       auto it = m_flowsIndices.find (i);
 
-      if (it == m_flowsIndices.end ()
-          || (m_tags.find (i) != m_tags.end () && m_tags[i] == flowHash)
-          || StaticCast<FqCoDelFlow> (GetQueueDiscClass (it->second))->GetStatus () == FqCoDelFlow::INACTIVE)
+      if (it == m_flowsIndices.end () || (m_tags.find (i) != m_tags.end () && m_tags[i] == flowHash)
+          || StaticCast<FqCoDelFlow> (GetQueueDiscClass (it->second))->GetStatus ()
+                 == FqCoDelFlow::INACTIVE)
         {
           // this queue has not been created yet or is associated with this flow
           // or is inactive, hence we can use it
@@ -485,7 +488,8 @@ FqCoDelQueueDisc::FqCoDelDrop (void)
 
   do
     {
-      NS_LOG_DEBUG ("Drop packet (overflow); count: " << count << " len: " << len << " threshold: " << threshold);
+      NS_LOG_DEBUG ("Drop packet (overflow); count: " << count << " len: " << len
+                                                      << " threshold: " << threshold);
       item = qd->GetInternalQueue (0)->Dequeue ();
       DropAfterDequeue (item, OVERLIMIT_DROP);
       len += item->GetSize ();
@@ -496,4 +500,3 @@ FqCoDelQueueDisc::FqCoDelDrop (void)
 }
 
 } // namespace ns3
-

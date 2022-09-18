@@ -19,12 +19,15 @@
  */
 
 #include "csma-channel.h"
+
 #include "csma-net-device.h"
+
+#include "ns3/log.h"
 #include "ns3/packet.h"
 #include "ns3/simulator.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("CsmaChannel");
 
@@ -33,26 +36,27 @@ NS_OBJECT_ENSURE_REGISTERED (CsmaChannel);
 TypeId
 CsmaChannel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::CsmaChannel")
-    .SetParent<Channel> ()
-    .SetGroupName ("Csma")
-    .AddConstructor<CsmaChannel> ()
-    .AddAttribute ("DataRate",
-                   "The transmission data rate to be provided to devices connected to the channel",
-                   DataRateValue (DataRate (0xffffffff)),
-                   MakeDataRateAccessor (&CsmaChannel::m_bps),
-                   MakeDataRateChecker ())
-    .AddAttribute ("Delay", "Transmission delay through the channel",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&CsmaChannel::m_delay),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::CsmaChannel")
+            .SetParent<Channel> ()
+            .SetGroupName ("Csma")
+            .AddConstructor<CsmaChannel> ()
+            .AddAttribute (
+                "DataRate",
+                "The transmission data rate to be provided to devices connected to the channel",
+                DataRateValue (DataRate (0xffffffff)),
+                MakeDataRateAccessor (&CsmaChannel::m_bps),
+                MakeDataRateChecker ())
+            .AddAttribute ("Delay",
+                           "Transmission delay through the channel",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&CsmaChannel::m_delay),
+                           MakeTimeChecker ());
   return tid;
 }
 
 CsmaChannel::CsmaChannel ()
-  :
-    Channel ()
+    : Channel ()
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_state = IDLE;
@@ -84,7 +88,7 @@ CsmaChannel::Reattach (Ptr<CsmaNetDevice> device)
   NS_ASSERT (device);
 
   std::vector<CsmaDeviceRec>::iterator it;
-  for (it = m_deviceList.begin (); it < m_deviceList.end ( ); it++)
+  for (it = m_deviceList.begin (); it < m_deviceList.end (); it++)
     {
       if (it->devicePtr == device)
         {
@@ -140,7 +144,8 @@ CsmaChannel::Detach (uint32_t deviceId)
 
       if ((m_state == TRANSMITTING) && (m_currentSrc == deviceId))
         {
-          NS_LOG_WARN ("CsmaChannel::Detach(): Device is currently" << "transmitting (" << deviceId << ")");
+          NS_LOG_WARN ("CsmaChannel::Detach(): Device is currently"
+                       << "transmitting (" << deviceId << ")");
         }
 
       return true;
@@ -183,7 +188,8 @@ CsmaChannel::TransmitStart (Ptr<const Packet> p, uint32_t srcId)
 
   if (!IsActive (srcId))
     {
-      NS_LOG_ERROR ("CsmaChannel::TransmitStart(): Seclected source is not currently attached to network");
+      NS_LOG_ERROR (
+          "CsmaChannel::TransmitStart(): Seclected source is not currently attached to network");
       return false;
     }
 
@@ -213,12 +219,12 @@ CsmaChannel::TransmitEnd ()
 
   if (!IsActive (m_currentSrc))
     {
-      NS_LOG_ERROR ("CsmaChannel::TransmitEnd(): Seclected source was detached before the end of the transmission");
+      NS_LOG_ERROR ("CsmaChannel::TransmitEnd(): Seclected source was detached before the end of "
+                    "the transmission");
       retVal = false;
     }
 
   NS_LOG_LOGIC ("Schedule event in " << m_delay.As (Time::S));
-
 
   NS_LOG_LOGIC ("Receive");
 
@@ -230,14 +236,15 @@ CsmaChannel::TransmitEnd ()
           // schedule reception events
           Simulator::ScheduleWithContext (it->devicePtr->GetNode ()->GetId (),
                                           m_delay,
-                                          &CsmaNetDevice::Receive, it->devicePtr,
-                                          m_currentPkt->Copy (), m_deviceList[m_currentSrc].devicePtr);
+                                          &CsmaNetDevice::Receive,
+                                          it->devicePtr,
+                                          m_currentPkt->Copy (),
+                                          m_deviceList[m_currentSrc].devicePtr);
         }
     }
 
   // also schedule for the tx side to go back to IDLE
-  Simulator::Schedule (m_delay, &CsmaChannel::PropagationCompleteEvent,
-                       this);
+  Simulator::Schedule (m_delay, &CsmaChannel::PropagationCompleteEvent, this);
   return retVal;
 }
 
@@ -349,7 +356,7 @@ CsmaDeviceRec::CsmaDeviceRec (Ptr<CsmaNetDevice> device)
   active = true;
 }
 
-CsmaDeviceRec::CsmaDeviceRec (CsmaDeviceRec const &deviceRec)
+CsmaDeviceRec::CsmaDeviceRec (const CsmaDeviceRec& deviceRec)
 {
   devicePtr = deviceRec.devicePtr;
   active = deviceRec.active;

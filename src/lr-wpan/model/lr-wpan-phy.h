@@ -24,12 +24,13 @@
 
 #include "lr-wpan-interference-helper.h"
 
+#include <ns3/event-id.h>
 #include <ns3/spectrum-phy.h>
 #include <ns3/traced-callback.h>
 #include <ns3/traced-value.h>
-#include <ns3/event-id.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 class SpectrumValue;
@@ -60,7 +61,7 @@ typedef struct
  * This data structure provides the Bit rate and Symbol rate for a given channel
  * See IEEE802.15.4-2006 Table 1 and 2 in section 6.1.1 and 6.1.2
  */
-typedef  struct
+typedef struct
 {
   double bitRate;    //!< bit rate
   double symbolRate; //!< symbol rate
@@ -72,7 +73,7 @@ typedef  struct
  * This data structure provides number of symbols for the PPDU headers: SHR and PHR
  * See IEEE802.15.4-2006 Figure 16, Table 19 and 20 in section 6.3
  */
-typedef  struct
+typedef struct
 {
   double shrPreamble; //!< Number of symbols for the SHR preamble
   double shrSfd;      //!< Number of symbols for the SHR SFD
@@ -106,7 +107,7 @@ typedef enum
  */
 typedef enum
 {
-  IEEE_802_15_4_PHY_BUSY  = 0x00,
+  IEEE_802_15_4_PHY_BUSY = 0x00,
   IEEE_802_15_4_PHY_BUSY_RX = 0x01,
   IEEE_802_15_4_PHY_BUSY_TX = 0x02,
   IEEE_802_15_4_PHY_FORCE_TRX_OFF = 0x03,
@@ -130,9 +131,8 @@ namespace TracedValueCallback
  * \param [in] oldValue original value of the traced variable
  * \param [in] newValue new value of the traced variable
  */
-typedef void (* LrWpanPhyEnumeration)(LrWpanPhyEnumeration oldValue,
-                                      LrWpanPhyEnumeration newValue);
-}  // namespace TracedValueCallback
+typedef void (*LrWpanPhyEnumeration) (LrWpanPhyEnumeration oldValue, LrWpanPhyEnumeration newValue);
+} // namespace TracedValueCallback
 
 /**
  * \ingroup lr-wpan
@@ -159,13 +159,15 @@ typedef enum
 typedef struct
 {
   uint8_t phyCurrentChannel;         //!< The RF channel to use
-  uint32_t phyChannelsSupported[32]; //!< BitField representing the available channels supported by a channel page.
-  uint8_t phyTransmitPower;          //!< 2 MSB: tolerance on the transmit power, 6 LSB: Tx power in dBm relative to 1mW (signed int in 2-complement format)
-  uint8_t phyCCAMode;                //!< CCA mode
-  uint8_t phyCurrentPage;           //!< Current channel page
-  uint32_t phyMaxFrameDuration;      //!< The maximum number of symbols in a frame
-  uint32_t phySHRDuration;           //!< The duration of the synchronization header (SHR) in symbols
-  double phySymbolsPerOctet;         //!< The number of symbols per octet
+  uint32_t phyChannelsSupported[32]; //!< BitField representing the available channels supported by
+                                     //!< a channel page.
+  uint8_t phyTransmitPower;     //!< 2 MSB: tolerance on the transmit power, 6 LSB: Tx power in dBm
+                                //!< relative to 1mW (signed int in 2-complement format)
+  uint8_t phyCCAMode;           //!< CCA mode
+  uint8_t phyCurrentPage;       //!< Current channel page
+  uint32_t phyMaxFrameDuration; //!< The maximum number of symbols in a frame
+  uint32_t phySHRDuration;      //!< The duration of the synchronization header (SHR) in symbols
+  double phySymbolsPerOctet;    //!< The number of symbols per octet
 } LrWpanPhyPibAttributes;
 
 /**
@@ -177,7 +179,7 @@ typedef struct
  *  @param p the packet to be transmitted
  *  @param lqi Link quality (LQI) value measured during reception of the PPDU
  */
-typedef Callback< void, uint32_t, Ptr<Packet>, uint8_t > PdDataIndicationCallback;
+typedef Callback<void, uint32_t, Ptr<Packet>, uint8_t> PdDataIndicationCallback;
 
 /**
  * \ingroup lr-wpan
@@ -186,7 +188,7 @@ typedef Callback< void, uint32_t, Ptr<Packet>, uint8_t > PdDataIndicationCallbac
  *
  * @param status the status to be transmitted
  */
-typedef Callback< void, LrWpanPhyEnumeration > PdDataConfirmCallback;
+typedef Callback<void, LrWpanPhyEnumeration> PdDataConfirmCallback;
 
 /**
  * \ingroup lr-wpan
@@ -195,7 +197,7 @@ typedef Callback< void, LrWpanPhyEnumeration > PdDataConfirmCallback;
  *
  * @param status the status of CCA
  */
-typedef Callback< void, LrWpanPhyEnumeration > PlmeCcaConfirmCallback;
+typedef Callback<void, LrWpanPhyEnumeration> PlmeCcaConfirmCallback;
 
 /**
  * \ingroup lr-wpan
@@ -205,7 +207,7 @@ typedef Callback< void, LrWpanPhyEnumeration > PlmeCcaConfirmCallback;
  * @param status the status of ED
  * @param energyLevel the energy level of ED
  */
-typedef Callback< void, LrWpanPhyEnumeration,uint8_t > PlmeEdConfirmCallback;
+typedef Callback<void, LrWpanPhyEnumeration, uint8_t> PlmeEdConfirmCallback;
 
 /**
  * \ingroup lr-wpan
@@ -216,9 +218,8 @@ typedef Callback< void, LrWpanPhyEnumeration,uint8_t > PlmeEdConfirmCallback;
  * @param id the identifier of attribute
  * @param attribute the pointer to attribute struct
  */
-typedef Callback< void, LrWpanPhyEnumeration,
-                  LrWpanPibAttributeIdentifier,
-                  LrWpanPhyPibAttributes* > PlmeGetAttributeConfirmCallback;
+typedef Callback<void, LrWpanPhyEnumeration, LrWpanPibAttributeIdentifier, LrWpanPhyPibAttributes*>
+    PlmeGetAttributeConfirmCallback;
 
 /**
  * \ingroup lr-wpan
@@ -227,7 +228,7 @@ typedef Callback< void, LrWpanPhyEnumeration,
  *
  * @param status the status of PlmeSetTRXStateRequest
  */
-typedef Callback< void, LrWpanPhyEnumeration > PlmeSetTRXStateConfirmCallback;
+typedef Callback<void, LrWpanPhyEnumeration> PlmeSetTRXStateConfirmCallback;
 
 /**
  * \ingroup lr-wpan
@@ -237,8 +238,8 @@ typedef Callback< void, LrWpanPhyEnumeration > PlmeSetTRXStateConfirmCallback;
  * @param status the status of PlmeSetAttributeRequest
  * @param id the identifier of attribute
  */
-typedef Callback< void, LrWpanPhyEnumeration,
-                  LrWpanPibAttributeIdentifier > PlmeSetAttributeConfirmCallback;
+typedef Callback<void, LrWpanPhyEnumeration, LrWpanPibAttributeIdentifier>
+    PlmeSetAttributeConfirmCallback;
 
 /**
  * \ingroup lr-wpan
@@ -248,7 +249,6 @@ typedef Callback< void, LrWpanPhyEnumeration,
  */
 class LrWpanPhy : public SpectrumPhy
 {
-
 public:
   /**
    * Get the type ID.
@@ -330,10 +330,10 @@ public:
   void SetPhyOption (LrWpanPhyOption phyOption);
 
   /**
-    * Notify the SpectrumPhy instance of an incoming waveform.
-    *
-    * @param params the SpectrumSignalParameters associated with the incoming waveform
-    */
+   * Notify the SpectrumPhy instance of an incoming waveform.
+   *
+   * @param params the SpectrumSignalParameters associated with the incoming waveform
+   */
   virtual void StartRx (Ptr<SpectrumSignalParameters> params);
 
   /**
@@ -511,7 +511,9 @@ public:
    * TracedValue \c TrxStateValue.  The \c TrxState TracedCallback will
    * be removed in a future release.
    */
-  typedef void (* StateTracedCallback)(Time time, LrWpanPhyEnumeration oldState, LrWpanPhyEnumeration newState);
+  typedef void (*StateTracedCallback) (Time time,
+                                       LrWpanPhyEnumeration oldState,
+                                       LrWpanPhyEnumeration newState);
 
 protected:
   /**
@@ -522,15 +524,17 @@ protected:
   static const LrWpanPhyDataAndSymbolRates dataSymbolRates[IEEE_802_15_4_INVALID_PHY_OPTION];
   /**
    * The preamble, SFD, and PHR lengths in symbols for the different PHY options.
-   * See Table 19 and Table 20 in section 6.3 IEEE 802.15.4-2006, IEEE 802.15.4c-2009, IEEE 802.15.4d-2009.
+   * See Table 19 and Table 20 in section 6.3 IEEE 802.15.4-2006, IEEE 802.15.4c-2009, IEEE
+   * 802.15.4d-2009.
    */
-  static const LrWpanPhyPpduHeaderSymbolNumber ppduHeaderSymbolNumbers[IEEE_802_15_4_INVALID_PHY_OPTION];
+  static const LrWpanPhyPpduHeaderSymbolNumber
+      ppduHeaderSymbolNumbers[IEEE_802_15_4_INVALID_PHY_OPTION];
 
 private:
   /**
    * The second is true if the first is flagged as error/invalid.
    */
-  typedef std::pair<Ptr<Packet>, bool>  PacketAndStatus;
+  typedef std::pair<Ptr<Packet>, bool> PacketAndStatus;
 
   // Inherited from Object.
   virtual void DoDispose (void);
@@ -649,7 +653,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyTxBeginTrace;
+  TracedCallback<Ptr<const Packet>> m_phyTxBeginTrace;
 
   /**
    * The trace source fired when a packet ends the transmission process on
@@ -657,7 +661,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyTxEndTrace;
+  TracedCallback<Ptr<const Packet>> m_phyTxEndTrace;
 
   /**
    * The trace source fired when the phy layer drops a packet as it tries
@@ -665,7 +669,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyTxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_phyTxDropTrace;
 
   /**
    * The trace source fired when a packet begins the reception process from
@@ -673,7 +677,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyRxBeginTrace;
+  TracedCallback<Ptr<const Packet>> m_phyRxBeginTrace;
 
   /**
    * The trace source fired when a packet ends the reception process from
@@ -681,14 +685,14 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet>, double > m_phyRxEndTrace;
+  TracedCallback<Ptr<const Packet>, double> m_phyRxEndTrace;
 
   /**
    * The trace source fired when the phy layer drops a packet it has received.
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_phyRxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_phyRxDropTrace;
 
   /**
    * The trace source fired when the phy layer changes the transceiver state.
@@ -851,7 +855,7 @@ private:
    * parameter is set to false, if the frame is either invalid or destroyed
    * due to interference.
    */
-  std::pair<Ptr<LrWpanSpectrumSignalParameters>, bool>  m_currentRxPacket;
+  std::pair<Ptr<LrWpanSpectrumSignalParameters>, bool> m_currentRxPacket;
 
   /**
    * Statusinformation of the currently transmitted packet. The first parameter
@@ -886,7 +890,6 @@ private:
    */
   Ptr<UniformRandomVariable> m_random;
 };
-
 
 } // namespace ns3
 

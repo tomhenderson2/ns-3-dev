@@ -22,14 +22,14 @@
 #ifndef LTE_CCM_MAC_SAP_H
 #define LTE_CCM_MAC_SAP_H
 
-#include <ns3/lte-rrc-sap.h>
 #include <ns3/eps-bearer.h>
+#include <ns3/ff-mac-common.h>
 #include <ns3/lte-enb-cmac-sap.h>
 #include <ns3/lte-mac-sap.h>
-#include <ns3/ff-mac-common.h>
+#include <ns3/lte-rrc-sap.h>
 
-
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup lte
  *
@@ -42,7 +42,6 @@ namespace ns3 {
  */
 class LteCcmMacSapProvider
 {
-
 public:
   virtual ~LteCcmMacSapProvider ();
 
@@ -62,7 +61,6 @@ public:
   virtual void ReportSrToScheduler (uint16_t rnti) = 0;
 
 }; // end of class LteCcmMacSapProvider
-
 
 /**
  * \ingroup lte
@@ -131,17 +129,20 @@ private:
 
 template <class C>
 MemberLteCcmMacSapProvider<C>::MemberLteCcmMacSapProvider (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
-void MemberLteCcmMacSapProvider<C>::ReportMacCeToScheduler (MacCeListElement_s bsr)
+void
+MemberLteCcmMacSapProvider<C>::ReportMacCeToScheduler (MacCeListElement_s bsr)
 {
   m_owner->DoReportMacCeToScheduler (bsr);
 }
 
 template <class C>
-void MemberLteCcmMacSapProvider<C>::ReportSrToScheduler (uint16_t rnti)
+void
+MemberLteCcmMacSapProvider<C>::ReportSrToScheduler (uint16_t rnti)
 {
   m_owner->DoReportSrToScheduler (rnti);
 }
@@ -172,48 +173,52 @@ private:
 
 template <class C>
 MemberLteCcmMacSapUser<C>::MemberLteCcmMacSapUser (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
-void MemberLteCcmMacSapUser<C>::UlReceiveMacCe (MacCeListElement_s bsr, uint8_t componentCarrierId)
+void
+MemberLteCcmMacSapUser<C>::UlReceiveMacCe (MacCeListElement_s bsr, uint8_t componentCarrierId)
 {
   m_owner->DoUlReceiveMacCe (bsr, componentCarrierId);
 }
 
-template<class C>
-void MemberLteCcmMacSapUser<C>::UlReceiveSr (uint16_t rnti, uint8_t componentCarrierId)
+template <class C>
+void
+MemberLteCcmMacSapUser<C>::UlReceiveSr (uint16_t rnti, uint8_t componentCarrierId)
 {
   m_owner->DoUlReceiveSr (rnti, componentCarrierId);
 }
 
 template <class C>
-void MemberLteCcmMacSapUser<C>::NotifyPrbOccupancy (double prbOccupancy, uint8_t componentCarrierId)
+void
+MemberLteCcmMacSapUser<C>::NotifyPrbOccupancy (double prbOccupancy, uint8_t componentCarrierId)
 {
   m_owner->DoNotifyPrbOccupancy (prbOccupancy, componentCarrierId);
 }
 
 template <class C>
-void MemberLteCcmMacSapUser<C>::NotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams)
+void
+MemberLteCcmMacSapUser<C>::NotifyTxOpportunity (LteMacSapUser::TxOpportunityParameters txOpParams)
 {
   m_owner->DoNotifyTxOpportunity (txOpParams);
 }
 
 template <class C>
-void MemberLteCcmMacSapUser<C>::ReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
+void
+MemberLteCcmMacSapUser<C>::ReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams)
 {
   m_owner->DoReceivePdu (rxPduParams);
 }
 
 template <class C>
-void MemberLteCcmMacSapUser<C>::NotifyHarqDeliveryFailure ()
+void
+MemberLteCcmMacSapUser<C>::NotifyHarqDeliveryFailure ()
 {
   m_owner->DoNotifyHarqDeliveryFailure ();
 }
 
-
 } // end of namespace ns3
 
-
 #endif /* LTE_CCM_MAC_SAP_H */
-

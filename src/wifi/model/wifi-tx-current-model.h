@@ -23,7 +23,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -96,8 +97,8 @@ public:
   double CalcTxCurrent (double txPowerDbm) const;
 
 private:
-  double m_eta; ///< ETA
-  double m_voltage; ///< voltage in Volts
+  double m_eta;         ///< ETA
+  double m_voltage;     ///< voltage in Volts
   double m_idleCurrent; ///< idle current in Amperes
 };
 

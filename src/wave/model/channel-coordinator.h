@@ -17,11 +17,12 @@
  */
 #ifndef CHANNEL_COORDINATOR_H
 #define CHANNEL_COORDINATOR_H
+#include "ns3/event-id.h"
 #include "ns3/nstime.h"
 #include "ns3/object.h"
-#include "ns3/event-id.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wave
@@ -45,16 +46,18 @@ public:
    */
   virtual void NotifyGuardSlotStart (Time duration, bool cchi) = 0;
 };
+
 /**
  * \ingroup wave
  * \brief ChannelCoordinator deals with channel coordination in data plane (see 1609.4 chapter 5.2)
  *
  *      <------------   -----SYNCI-----------------> <-------------------SYNCI------------------>
- *                   CCHI                      SCHI                         CCHI                     SCHI
+ *                   CCHI                      SCHI                         CCHI SCHI
  *     |..************|..************|..************|..************|
- *      GI                             GI                            GI                             GI
+ *      GI                             GI                            GI GI
  *
- *  The relation among CCHI(CCH Interval), SCHI(SCH Interval), GI(Guard Interval), SYNCI(Sync Interval):
+ *  The relation among CCHI(CCH Interval), SCHI(SCH Interval), GI(Guard Interval), SYNCI(Sync
+ * Interval):
  *  1. they are all time durations, gegerally default CCHI is 50ms,
  *  default SCHI is 50ms, default GI is 4ms, default SYNCI is 100ms.
  *  2. Every UTC second shall be an integer number of sync interval, and the
@@ -64,8 +67,8 @@ public:
  *  multi-channel synchronization (see 1609.4 chapter 6.2). And since all
  *  devices the in simulation could be supposed to synchronize by "perfect GPS",
  *  here the synchronization mechanism defined in the standard will be not implemented.
- *  4. Although the real channel switch time of wifi PHY layer is very fast, and the "ChannelSwitchDelay"
- *  of YansWifiPhy is 250 microseconds, here in 4ms guard interval WAVE devices
+ *  4. Although the real channel switch time of wifi PHY layer is very fast, and the
+ * "ChannelSwitchDelay" of YansWifiPhy is 250 microseconds, here in 4ms guard interval WAVE devices
  *  cannot transmit packets while may receive packets.
  */
 class ChannelCoordinator : public Object
@@ -236,19 +239,19 @@ private:
    */
   Time GetCchSlot (void) const;
 
-  Time m_cchi;  ///< CchInterval
-  Time m_schi;  ///< SchInterval
-  Time m_gi;    ///< GuardInterval
+  Time m_cchi; ///< CchInterval
+  Time m_schi; ///< SchInterval
+  Time m_gi;   ///< GuardInterval
 
   /// Listeners typdef
-  typedef std::vector<Ptr<ChannelCoordinationListener> > Listeners;
+  typedef std::vector<Ptr<ChannelCoordinationListener>> Listeners;
   /// Listeners iterator typedef
-  typedef std::vector<Ptr<ChannelCoordinationListener> >::iterator ListenersI;
+  typedef std::vector<Ptr<ChannelCoordinationListener>>::iterator ListenersI;
   Listeners m_listeners; ///< listeners
 
-  uint32_t m_guardCount; ///< guard count
+  uint32_t m_guardCount;  ///< guard count
   EventId m_coordination; ///< coordination event
 };
 
-}
+} // namespace ns3
 #endif /* CHANNEL_COORDINATOR_H */

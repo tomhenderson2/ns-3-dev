@@ -18,11 +18,11 @@
  * Author: Benjamin Cizdziel <ben.cizdziel@gmail.com>
  */
 
-#include <ns3/test.h>
+#include <ns3/double.h>
+#include <ns3/enum.h>
 #include <ns3/log.h>
 #include <ns3/spectrum-value.h>
-#include <ns3/enum.h>
-#include <ns3/double.h>
+#include <ns3/test.h>
 #include <ns3/tv-spectrum-transmitter.h>
 
 NS_LOG_COMPONENT_DEFINE ("TvSpectrumTransmitterTest");
@@ -74,12 +74,11 @@ private:
                            double channelBandwidth,
                            double basePsd);
 
-  double m_startFrequency;      //!< Start frequency.
-  double m_channelBandwidth;    //!< Channel Bandwidth.
-  double m_basePsd;             //!< Base Power Spectral Density (PSD).
+  double m_startFrequency;                //!< Start frequency.
+  double m_channelBandwidth;              //!< Channel Bandwidth.
+  double m_basePsd;                       //!< Base Power Spectral Density (PSD).
   TvSpectrumTransmitter::TvType m_tvType; //!< TV type.
 };
-
 
 std::string
 TvSpectrumTransmitterTestCase::Name (TvSpectrumTransmitter::TvType tvType,
@@ -99,15 +98,17 @@ TvSpectrumTransmitterTestCase::TvSpectrumTransmitterTestCase (double startFreque
                                                               double channelBandwidth,
                                                               double basePsd,
                                                               TvSpectrumTransmitter::TvType tvType)
-  : TestCase (Name (tvType, startFrequency, channelBandwidth, basePsd)),
-    m_startFrequency (startFrequency),
-    m_channelBandwidth (channelBandwidth),
-    m_basePsd (basePsd),
-    m_tvType (tvType)
-{}
+    : TestCase (Name (tvType, startFrequency, channelBandwidth, basePsd)),
+      m_startFrequency (startFrequency),
+      m_channelBandwidth (channelBandwidth),
+      m_basePsd (basePsd),
+      m_tvType (tvType)
+{
+}
 
 TvSpectrumTransmitterTestCase::~TvSpectrumTransmitterTestCase ()
-{}
+{
+}
 
 void
 TvSpectrumTransmitterTestCase::DoRun (void)
@@ -115,7 +116,7 @@ TvSpectrumTransmitterTestCase::DoRun (void)
   NS_LOG_FUNCTION (m_startFrequency << m_basePsd << m_tvType);
 
   /* TV transmitter setup */
-  Ptr<TvSpectrumTransmitter> phy = CreateObject<TvSpectrumTransmitter>();
+  Ptr<TvSpectrumTransmitter> phy = CreateObject<TvSpectrumTransmitter> ();
   phy->SetAttribute ("StartFrequency", DoubleValue (m_startFrequency));
   phy->SetAttribute ("ChannelBandwidth", DoubleValue (m_channelBandwidth));
   phy->SetAttribute ("BasePsd", DoubleValue (m_basePsd));
@@ -135,7 +136,7 @@ TvSpectrumTransmitterTestCase::DoRun (void)
       ++psdIter;
     }
   double basePsdWattsHz = pow (10.0, (m_basePsd - 30) / 10.0); // convert dBm to W/Hz
-  if (m_tvType == TvSpectrumTransmitter::TVTYPE_8VSB) // pilot has highest PSD
+  if (m_tvType == TvSpectrumTransmitter::TVTYPE_8VSB)          // pilot has highest PSD
     {
       double expectedPsd = (0.502 * basePsdWattsHz) + (21.577 * basePsdWattsHz);
       epsilon = TOLERANCE * std::max (1.0, std::max (maxValue, expectedPsd));
@@ -161,13 +162,13 @@ TvSpectrumTransmitterTestCase::DoRun (void)
                              m_startFrequency,
                              epsilon,
                              "start frequency value (" << (*bandStart).fc << ") is incorrect");
-  epsilon = TOLERANCE * std::max (1.0, std::max ((*bandStart).fc, (m_startFrequency + m_channelBandwidth)));
+  epsilon = TOLERANCE
+            * std::max (1.0, std::max ((*bandStart).fc, (m_startFrequency + m_channelBandwidth)));
   NS_TEST_ASSERT_MSG_EQ_TOL ((*(bandEnd - 1)).fc,
                              m_startFrequency + m_channelBandwidth,
                              epsilon,
                              "end frequency value (" << (*(bandEnd - 1)).fc << ") is incorrect");
 }
-
 
 /**
  * \ingroup spectrum-tests
@@ -181,7 +182,7 @@ public:
 };
 
 TvSpectrumTransmitterTestSuite::TvSpectrumTransmitterTestSuite ()
-  : TestSuite ("tv-spectrum-transmitter", UNIT)
+    : TestSuite ("tv-spectrum-transmitter", UNIT)
 {
   NS_LOG_INFO ("creating TvSpectrumTransmitterTestSuite");
   for (double startFreq = 100; startFreq < 1e15; startFreq *= 10)

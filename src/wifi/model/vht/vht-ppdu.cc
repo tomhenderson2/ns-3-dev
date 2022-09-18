@@ -20,27 +20,46 @@
  *         Sébastien Deronne <sebastien.deronne@gmail.com> (VhtSigHeader)
  */
 
+#include "vht-ppdu.h"
+
+#include "vht-phy.h"
+
+#include "ns3/log.h"
 #include "ns3/wifi-phy.h"
 #include "ns3/wifi-psdu.h"
-#include "vht-phy.h"
-#include "vht-ppdu.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("VhtPpdu");
 
-VhtPpdu::VhtPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t txCenterFreq,
-                  Time ppduDuration, WifiPhyBand band, uint64_t uid)
-  : OfdmPpdu (psdu, txVector, txCenterFreq, band, uid, false) //don't instantiate LSigHeader of OfdmPpdu
+VhtPpdu::VhtPpdu (Ptr<const WifiPsdu> psdu,
+                  const WifiTxVector& txVector,
+                  uint16_t txCenterFreq,
+                  Time ppduDuration,
+                  WifiPhyBand band,
+                  uint64_t uid)
+    : OfdmPpdu (psdu,
+                txVector,
+                txCenterFreq,
+                band,
+                uid,
+                false) // don't instantiate LSigHeader of OfdmPpdu
 {
   NS_LOG_FUNCTION (this << psdu << txVector << txCenterFreq << ppduDuration << band << uid);
-  uint16_t length = ((ceil ((static_cast<double> (ppduDuration.GetNanoSeconds () - (20 * 1000)) / 1000) / 4.0) * 3) - 3);
+  uint16_t length
+      = ((ceil ((static_cast<double> (ppduDuration.GetNanoSeconds () - (20 * 1000)) / 1000) / 4.0)
+          * 3)
+         - 3);
   m_lSig.SetLength (length);
   m_vhtSig.SetMuFlag (m_preamble == WIFI_PREAMBLE_VHT_MU);
   m_vhtSig.SetChannelWidth (m_channelWidth);
   m_vhtSig.SetShortGuardInterval (txVector.GetGuardInterval () == 400);
-  uint32_t nSymbols = (static_cast<double> ((ppduDuration - WifiPhy::CalculatePhyPreambleAndHeaderDuration (txVector)).GetNanoSeconds ()) / (3200 + txVector.GetGuardInterval ()));
+  uint32_t nSymbols
+      = (static_cast<double> (
+             (ppduDuration - WifiPhy::CalculatePhyPreambleAndHeaderDuration (txVector))
+                 .GetNanoSeconds ())
+         / (3200 + txVector.GetGuardInterval ()));
   if (txVector.GetGuardInterval () == 400)
     {
       m_vhtSig.SetShortGuardIntervalDisambiguation ((nSymbols % 10) == 9);
@@ -50,7 +69,8 @@ VhtPpdu::VhtPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16
 }
 
 VhtPpdu::~VhtPpdu ()
-{}
+{
+}
 
 WifiTxVector
 VhtPpdu::DoGetTxVector (void) const
@@ -72,8 +92,11 @@ VhtPpdu::GetTxDuration (void) const
   const WifiTxVector& txVector = GetTxVector ();
   Time tSymbol = NanoSeconds (3200 + txVector.GetGuardInterval ());
   Time preambleDuration = WifiPhy::CalculatePhyPreambleAndHeaderDuration (txVector);
-  Time calculatedDuration = MicroSeconds (((ceil (static_cast<double> (m_lSig.GetLength () + 3) / 3)) * 4) + 20);
-  uint32_t nSymbols = floor (static_cast<double> ((calculatedDuration - preambleDuration).GetNanoSeconds ()) / tSymbol.GetNanoSeconds ());
+  Time calculatedDuration
+      = MicroSeconds (((ceil (static_cast<double> (m_lSig.GetLength () + 3) / 3)) * 4) + 20);
+  uint32_t nSymbols
+      = floor (static_cast<double> ((calculatedDuration - preambleDuration).GetNanoSeconds ())
+               / tSymbol.GetNanoSeconds ());
   if (m_vhtSig.GetShortGuardInterval () && m_vhtSig.GetShortGuardIntervalDisambiguation ())
     {
       nSymbols--;
@@ -85,7 +108,12 @@ VhtPpdu::GetTxDuration (void) const
 Ptr<WifiPpdu>
 VhtPpdu::Copy (void) const
 {
-  return Create<VhtPpdu> (GetPsdu (), GetTxVector (), m_txCenterFreq, GetTxDuration (), m_band, m_uid);
+  return Create<VhtPpdu> (GetPsdu (),
+                          GetTxVector (),
+                          m_txCenterFreq,
+                          GetTxDuration (),
+                          m_band,
+                          m_uid);
 }
 
 WifiPpduType
@@ -95,25 +123,26 @@ VhtPpdu::GetType (void) const
 }
 
 VhtPpdu::VhtSigHeader::VhtSigHeader ()
-  : m_bw (0),
-    m_nsts (0),
-    m_sgi (0),
-    m_sgi_disambiguation (0),
-    m_suMcs (0),
-    m_mu (false)
-{}
+    : m_bw (0),
+      m_nsts (0),
+      m_sgi (0),
+      m_sgi_disambiguation (0),
+      m_suMcs (0),
+      m_mu (false)
+{
+}
 
 VhtPpdu::VhtSigHeader::~VhtSigHeader ()
-{}
+{
+}
 
 TypeId
 VhtPpdu::VhtSigHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::VhtSigHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<VhtSigHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<VhtSigHeader> ();
   return tid;
 }
 
@@ -124,24 +153,21 @@ VhtPpdu::VhtSigHeader::GetInstanceTypeId (void) const
 }
 
 void
-VhtPpdu::VhtSigHeader::Print (std::ostream &os) const
+VhtPpdu::VhtSigHeader::Print (std::ostream& os) const
 {
-  os << "SU_MCS=" << +m_suMcs
-     << " CHANNEL_WIDTH=" << GetChannelWidth ()
-     << " SGI=" << +m_sgi
-     << " NSTS=" << +m_nsts
-     << " MU=" << +m_mu;
+  os << "SU_MCS=" << +m_suMcs << " CHANNEL_WIDTH=" << GetChannelWidth () << " SGI=" << +m_sgi
+     << " NSTS=" << +m_nsts << " MU=" << +m_mu;
 }
 
 uint32_t
 VhtPpdu::VhtSigHeader::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  size += 3; //VHT-SIG-A1
-  size += 3; //VHT-SIG-A2
+  size += 3; // VHT-SIG-A1
+  size += 3; // VHT-SIG-A2
   if (m_mu)
     {
-      size += 4; //VHT-SIG-B
+      size += 4; // VHT-SIG-B
     }
   return size;
 }
@@ -247,25 +273,25 @@ VhtPpdu::VhtSigHeader::GetSuMcs (void) const
 void
 VhtPpdu::VhtSigHeader::Serialize (Buffer::Iterator start) const
 {
-  //VHT-SIG-A1
+  // VHT-SIG-A1
   uint8_t byte = m_bw;
-  byte |= (0x01 << 2); //Set Reserved bit #2 to 1
+  byte |= (0x01 << 2); // Set Reserved bit #2 to 1
   start.WriteU8 (byte);
   uint16_t bytes = (m_nsts & 0x07) << 2;
-  bytes |= (0x01 << (23 - 8)); //Set Reserved bit #23 to 1
+  bytes |= (0x01 << (23 - 8)); // Set Reserved bit #23 to 1
   start.WriteU16 (bytes);
 
-  //VHT-SIG-A2
+  // VHT-SIG-A2
   byte = m_sgi & 0x01;
   byte |= ((m_sgi_disambiguation & 0x01) << 1);
   byte |= ((m_suMcs & 0x0f) << 4);
   start.WriteU8 (byte);
-  bytes = (0x01 << (9 - 8)); //Set Reserved bit #9 to 1
+  bytes = (0x01 << (9 - 8)); // Set Reserved bit #9 to 1
   start.WriteU16 (bytes);
 
   if (m_mu)
     {
-      //VHT-SIG-B
+      // VHT-SIG-B
       start.WriteU32 (0);
     }
 }
@@ -275,13 +301,13 @@ VhtPpdu::VhtSigHeader::Deserialize (Buffer::Iterator start)
 {
   Buffer::Iterator i = start;
 
-  //VHT-SIG-A1
+  // VHT-SIG-A1
   uint8_t byte = i.ReadU8 ();
   m_bw = byte & 0x03;
   uint16_t bytes = i.ReadU16 ();
   m_nsts = ((bytes >> 2) & 0x07);
 
-  //VHT-SIG-A2
+  // VHT-SIG-A2
   byte = i.ReadU8 ();
   m_sgi = byte & 0x01;
   m_sgi_disambiguation = ((byte >> 1) & 0x01);
@@ -290,11 +316,11 @@ VhtPpdu::VhtSigHeader::Deserialize (Buffer::Iterator start)
 
   if (m_mu)
     {
-      //VHT-SIG-B
+      // VHT-SIG-B
       i.ReadU32 ();
     }
 
   return i.GetDistanceFrom (start);
 }
 
-} //namespace ns3
+} // namespace ns3

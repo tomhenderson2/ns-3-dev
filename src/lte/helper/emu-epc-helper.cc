@@ -20,25 +20,26 @@
  *         Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include <iomanip>
-
-#include "ns3/log.h"
-#include "ns3/string.h"
-#include "ns3/lte-enb-net-device.h"
-#include "ns3/lte-enb-rrc.h"
-#include "ns3/epc-x2.h"
-#include "ns3/emu-fd-net-device-helper.h"
 #include "ns3/emu-epc-helper.h"
 
-namespace ns3 {
+#include "ns3/emu-fd-net-device-helper.h"
+#include "ns3/epc-x2.h"
+#include "ns3/log.h"
+#include "ns3/lte-enb-net-device.h"
+#include "ns3/lte-enb-rrc.h"
+#include "ns3/string.h"
+
+#include <iomanip>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EmuEpcHelper");
 
 NS_OBJECT_ENSURE_REGISTERED (EmuEpcHelper);
 
-
 EmuEpcHelper::EmuEpcHelper ()
-  : NoBackhaulEpcHelper ()
+    : NoBackhaulEpcHelper ()
 {
   NS_LOG_FUNCTION (this);
   // To access the attribute value within the constructor
@@ -71,31 +72,31 @@ EmuEpcHelper::~EmuEpcHelper ()
 TypeId
 EmuEpcHelper::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::EmuEpcHelper")
-    .SetParent<EpcHelper> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<EmuEpcHelper> ()
-    .AddAttribute ("SgwDeviceName",
-                   "The name of the device used for the S1-U interface of the SGW",
-                   StringValue ("veth0"),
-                   MakeStringAccessor (&EmuEpcHelper::m_sgwDeviceName),
-                   MakeStringChecker ())
-    .AddAttribute ("EnbDeviceName",
-                   "The name of the device used for the S1-U interface of the eNB",
-                   StringValue ("veth1"),
-                   MakeStringAccessor (&EmuEpcHelper::m_enbDeviceName),
-                   MakeStringChecker ())
-    .AddAttribute ("SgwMacAddress",
-                   "MAC address used for the SGW",
-                   StringValue ("00:00:00:59:00:aa"),
-                   MakeStringAccessor (&EmuEpcHelper::m_sgwMacAddress),
-                   MakeStringChecker ())
-    .AddAttribute ("EnbMacAddressBase",
-                   "First 5 bytes of the eNB MAC address base",
-                   StringValue ("00:00:00:eb:00"),
-                   MakeStringAccessor (&EmuEpcHelper::m_enbMacAddressBase),
-                   MakeStringChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::EmuEpcHelper")
+            .SetParent<EpcHelper> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<EmuEpcHelper> ()
+            .AddAttribute ("SgwDeviceName",
+                           "The name of the device used for the S1-U interface of the SGW",
+                           StringValue ("veth0"),
+                           MakeStringAccessor (&EmuEpcHelper::m_sgwDeviceName),
+                           MakeStringChecker ())
+            .AddAttribute ("EnbDeviceName",
+                           "The name of the device used for the S1-U interface of the eNB",
+                           StringValue ("veth1"),
+                           MakeStringAccessor (&EmuEpcHelper::m_enbDeviceName),
+                           MakeStringChecker ())
+            .AddAttribute ("SgwMacAddress",
+                           "MAC address used for the SGW",
+                           StringValue ("00:00:00:59:00:aa"),
+                           MakeStringAccessor (&EmuEpcHelper::m_sgwMacAddress),
+                           MakeStringChecker ())
+            .AddAttribute ("EnbMacAddressBase",
+                           "First 5 bytes of the eNB MAC address base",
+                           StringValue ("00:00:00:eb:00"),
+                           MakeStringAccessor (&EmuEpcHelper::m_enbMacAddressBase),
+                           MakeStringChecker ());
   return tid;
 }
 
@@ -112,7 +113,6 @@ EmuEpcHelper::DoDispose ()
   NoBackhaulEpcHelper::DoDispose ();
 }
 
-
 void
 EmuEpcHelper::AddEnb (Ptr<Node> enb, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds)
 {
@@ -128,16 +128,19 @@ EmuEpcHelper::AddEnb (Ptr<Node> enb, Ptr<NetDevice> lteEnbNetDevice, std::vector
   NetDeviceContainer enbDevices = emu.Install (enb);
 
   std::ostringstream enbMacAddress;
-  enbMacAddress << m_enbMacAddressBase << ":" << std::hex << std::setfill ('0') << std::setw (2) << cellIds.at (0);
+  enbMacAddress << m_enbMacAddressBase << ":" << std::hex << std::setfill ('0') << std::setw (2)
+                << cellIds.at (0);
   NS_LOG_LOGIC ("eNB MAC address: " << enbMacAddress.str ());
   Ptr<NetDevice> enbDev = enbDevices.Get (0);
   enbDev->SetAttribute ("Address", Mac48AddressValue (enbMacAddress.str ().c_str ()));
 
-  //emu.EnablePcap ("enbDevice", enbDev);
+  // emu.EnablePcap ("enbDevice", enbDev);
 
-  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB after installing emu dev: " << enb->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB after installing emu dev: "
+                << enb->GetObject<Ipv4> ()->GetNInterfaces ());
   Ipv4InterfaceContainer enbIpIfaces = m_epcIpv4AddressHelper.Assign (enbDevices);
-  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB after assigning Ipv4 addr to S1 dev: " << enb->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB after assigning Ipv4 addr to S1 dev: "
+                << enb->GetObject<Ipv4> ()->GetNInterfaces ());
 
   Ipv4Address enbAddress = enbIpIfaces.GetAddress (0);
   Ipv4Address sgwAddress = m_sgwIpIfaces.GetAddress (0);
@@ -145,14 +148,12 @@ EmuEpcHelper::AddEnb (Ptr<Node> enb, Ptr<NetDevice> lteEnbNetDevice, std::vector
   NoBackhaulEpcHelper::AddS1Interface (enb, enbAddress, sgwAddress, cellIds);
 }
 
-
 void
 EmuEpcHelper::AddX2Interface (Ptr<Node> enb1, Ptr<Node> enb2)
 {
   NS_LOG_FUNCTION (this << enb1 << enb2);
 
   NS_LOG_WARN ("X2 support still untested");
-
 
   // for X2, we reuse the same device and IP address of the S1-U interface
   Ptr<Ipv4> enb1Ipv4 = enb1->GetObject<Ipv4> ();
@@ -166,8 +167,8 @@ EmuEpcHelper::AddX2Interface (Ptr<Node> enb1, Ptr<Node> enb2)
   Ptr<NetDevice> enb1EpcDev = enb1->GetDevice (2);
   Ptr<NetDevice> enb2EpcDev = enb2->GetDevice (2);
 
-  int32_t enb1Interface =  enb1Ipv4->GetInterfaceForDevice (enb1EpcDev);
-  int32_t enb2Interface =  enb2Ipv4->GetInterfaceForDevice (enb2EpcDev);
+  int32_t enb1Interface = enb1Ipv4->GetInterfaceForDevice (enb1EpcDev);
+  int32_t enb2Interface = enb2Ipv4->GetInterfaceForDevice (enb2EpcDev);
   NS_ASSERT (enb1Interface >= 0);
   NS_ASSERT (enb2Interface >= 0);
   NS_ASSERT (enb1Ipv4->GetNAddresses (enb1Interface) == 1);

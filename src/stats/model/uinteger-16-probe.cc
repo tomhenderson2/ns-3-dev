@@ -22,12 +22,14 @@
  */
 
 #include "ns3/uinteger-16-probe.h"
+
+#include "ns3/config.h"
 #include "ns3/log.h"
 #include "ns3/names.h"
-#include "ns3/config.h"
 #include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Uinteger16Probe");
 
@@ -37,14 +39,13 @@ TypeId
 Uinteger16Probe::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Uinteger16Probe")
-    .SetParent<Probe> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<Uinteger16Probe> ()
-    .AddTraceSource ( "Output",
-                      "The uint16_t that serves as output for this probe",
-                      MakeTraceSourceAccessor (&Uinteger16Probe::m_output),
-                      "ns3::TracedValueCallback::Uint16")
-  ;
+                          .SetParent<Probe> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<Uinteger16Probe> ()
+                          .AddTraceSource ("Output",
+                                           "The uint16_t that serves as output for this probe",
+                                           MakeTraceSourceAccessor (&Uinteger16Probe::m_output),
+                                           "ns3::TracedValueCallback::Uint16");
   return tid;
 }
 
@@ -65,6 +66,7 @@ Uinteger16Probe::GetValue (void) const
   NS_LOG_FUNCTION (this);
   return m_output;
 }
+
 void
 Uinteger16Probe::SetValue (uint16_t newVal)
 {
@@ -86,7 +88,9 @@ Uinteger16Probe::ConnectByObject (std::string traceSource, Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (this << traceSource << obj);
   NS_LOG_DEBUG ("Name of probe (if any) in names database: " << Names::FindPath (obj));
-  bool connected = obj->TraceConnectWithoutContext (traceSource, MakeCallback (&ns3::Uinteger16Probe::TraceSink, this));
+  bool connected
+      = obj->TraceConnectWithoutContext (traceSource,
+                                         MakeCallback (&ns3::Uinteger16Probe::TraceSink, this));
   return connected;
 }
 

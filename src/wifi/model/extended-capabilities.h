@@ -23,7 +23,8 @@
 
 #include "wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief The Extended Capabilities Information Element
@@ -40,8 +41,7 @@ public:
   WifiInformationElementId ElementId () const override;
   uint8_t GetInformationFieldSize () const override;
   void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start,
-                                       uint8_t length) override;
+  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
   /* This information element is a bit special in that it is only
      included if the STA is a HT STA. To support this we
      override the Serialize and GetSerializedSize methods of
@@ -161,13 +161,13 @@ public:
   uint8_t GetExtendedCapabilitiesByte8 (void) const;
 
 private:
-  //fields if HT supported
+  // fields if HT supported
   uint8_t m_20_40_bssCoexistenceManagementSupport; ///< 20/40 BSS Coexistence Management Support
   uint8_t m_extendedChannelSwitching;              ///< Extended Channel Switching
   uint8_t m_psmpCapability;                        ///< PSMP Capability
   uint8_t m_spsmpSupport;                          ///< S-PSMP Support
 
-  //fields if VHT supported
+  // fields if VHT supported
   uint8_t m_event;                           ///< Event
   uint8_t m_diagnostics;                     ///< Diagnostics
   uint8_t m_multicastDiagnostics;            ///< Multicast Diagnostics
@@ -228,8 +228,10 @@ private:
   uint8_t m_operatingModeNotification;  ///< Operating Mode Notification
   uint8_t m_maxNumberOfMsdusInAmsdu;    ///< Max Number Of MSDUs In A-MSDU
 
-  uint8_t m_htSupported;  ///< Flag to indicate HT is supported in order to decide whether this element should be added to the frame or not
-  uint8_t m_vhtSupported; ///< Flag to indicate VHT is supported in order to decide whether this element should be added to the frame or not
+  uint8_t m_htSupported;  ///< Flag to indicate HT is supported in order to decide whether this
+                          ///< element should be added to the frame or not
+  uint8_t m_vhtSupported; ///< Flag to indicate VHT is supported in order to decide whether this
+                          ///< element should be added to the frame or not
 };
 
 /**
@@ -240,8 +242,8 @@ private:
  *
  * \returns output stream
  */
-std::ostream &operator << (std::ostream &os, const ExtendedCapabilities &extendedCapabilities);
+std::ostream& operator<< (std::ostream& os, const ExtendedCapabilities& extendedCapabilities);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* EXTENDED_CAPABILITIES_H */

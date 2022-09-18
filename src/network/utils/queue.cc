@@ -16,49 +16,50 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/abort.h"
-#include "ns3/enum.h"
-#include "ns3/uinteger.h"
-#include "ns3/trace-source-accessor.h"
 #include "queue.h"
 
-namespace ns3 {
+#include "ns3/abort.h"
+#include "ns3/enum.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Queue");
 
 NS_OBJECT_ENSURE_REGISTERED (QueueBase);
-NS_OBJECT_TEMPLATE_CLASS_DEFINE (Queue,Packet);
-NS_OBJECT_TEMPLATE_CLASS_DEFINE (Queue,QueueDiscItem);
+NS_OBJECT_TEMPLATE_CLASS_DEFINE (Queue, Packet);
+NS_OBJECT_TEMPLATE_CLASS_DEFINE (Queue, QueueDiscItem);
 
 TypeId
 QueueBase::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::QueueBase")
-    .SetParent<Object> ()
-    .SetGroupName ("Network")
-    .AddTraceSource ("PacketsInQueue",
-                     "Number of packets currently stored in the queue",
-                     MakeTraceSourceAccessor (&QueueBase::m_nPackets),
-                     "ns3::TracedValueCallback::Uint32")
-    .AddTraceSource ("BytesInQueue",
-                     "Number of bytes currently stored in the queue",
-                     MakeTraceSourceAccessor (&QueueBase::m_nBytes),
-                     "ns3::TracedValueCallback::Uint32")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Network")
+                          .AddTraceSource ("PacketsInQueue",
+                                           "Number of packets currently stored in the queue",
+                                           MakeTraceSourceAccessor (&QueueBase::m_nPackets),
+                                           "ns3::TracedValueCallback::Uint32")
+                          .AddTraceSource ("BytesInQueue",
+                                           "Number of bytes currently stored in the queue",
+                                           MakeTraceSourceAccessor (&QueueBase::m_nBytes),
+                                           "ns3::TracedValueCallback::Uint32");
   return tid;
 }
 
-QueueBase::QueueBase () :
-  m_nBytes (0),
-  m_nTotalReceivedBytes (0),
-  m_nPackets (0),
-  m_nTotalReceivedPackets (0),
-  m_nTotalDroppedBytes (0),
-  m_nTotalDroppedBytesBeforeEnqueue (0),
-  m_nTotalDroppedBytesAfterDequeue (0),
-  m_nTotalDroppedPackets (0),
-  m_nTotalDroppedPacketsBeforeEnqueue (0),
-  m_nTotalDroppedPacketsAfterDequeue (0)
+QueueBase::QueueBase ()
+    : m_nBytes (0),
+      m_nTotalReceivedBytes (0),
+      m_nPackets (0),
+      m_nTotalReceivedPackets (0),
+      m_nTotalDroppedBytes (0),
+      m_nTotalDroppedBytesBeforeEnqueue (0),
+      m_nTotalDroppedBytesAfterDequeue (0),
+      m_nTotalDroppedPackets (0),
+      m_nTotalDroppedPacketsBeforeEnqueue (0),
+      m_nTotalDroppedPacketsAfterDequeue (0)
 {
   NS_LOG_FUNCTION (this);
   m_maxSize = QueueSize (QueueSizeUnit::PACKETS, std::numeric_limits<uint32_t>::max ());
@@ -135,7 +136,7 @@ QueueBase::GetTotalReceivedPackets (void) const
 }
 
 uint32_t
-QueueBase:: GetTotalDroppedBytes (void) const
+QueueBase::GetTotalDroppedBytes (void) const
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_LOGIC ("returns " << m_nTotalDroppedBytes);
@@ -143,7 +144,7 @@ QueueBase:: GetTotalDroppedBytes (void) const
 }
 
 uint32_t
-QueueBase:: GetTotalDroppedBytesBeforeEnqueue (void) const
+QueueBase::GetTotalDroppedBytesBeforeEnqueue (void) const
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_LOGIC ("returns " << m_nTotalDroppedBytesBeforeEnqueue);
@@ -151,7 +152,7 @@ QueueBase:: GetTotalDroppedBytesBeforeEnqueue (void) const
 }
 
 uint32_t
-QueueBase:: GetTotalDroppedBytesAfterDequeue (void) const
+QueueBase::GetTotalDroppedBytesAfterDequeue (void) const
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_LOGIC ("returns " << m_nTotalDroppedBytesAfterDequeue);

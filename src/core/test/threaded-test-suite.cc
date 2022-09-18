@@ -17,19 +17,19 @@
  *
  * Author: Claudio Freire <claudio-daniel.freire@inria.fr>
  */
-#include "ns3/test.h"
-#include "ns3/simulator.h"
-#include "ns3/list-scheduler.h"
-#include "ns3/heap-scheduler.h"
-#include "ns3/map-scheduler.h"
 #include "ns3/calendar-scheduler.h"
 #include "ns3/config.h"
+#include "ns3/heap-scheduler.h"
+#include "ns3/list-scheduler.h"
+#include "ns3/map-scheduler.h"
+#include "ns3/simulator.h"
 #include "ns3/string.h"
+#include "ns3/test.h"
 
-#include <chrono>  // seconds, milliseconds
+#include <chrono> // seconds, milliseconds
 #include <ctime>
 #include <list>
-#include <thread>  // sleep_for
+#include <thread> // sleep_for
 #include <utility>
 
 using namespace ns3;
@@ -51,7 +51,8 @@ constexpr int MAXTHREADS = 64;
 /**
  * \ingroup threaded-tests
  *
- * \brief Check threaded event handling with various thread number, schedulers, and  simulator types.
+ * \brief Check threaded event handling with various thread number, schedulers, and  simulator
+ * types.
  */
 class ThreadedSimulatorEventsTestCase : public TestCase
 {
@@ -63,7 +64,9 @@ public:
    * \param simulatorType The simulator type.
    * \param threads The number of threads.
    */
-  ThreadedSimulatorEventsTestCase (ObjectFactory schedulerFactory, const std::string &simulatorType, unsigned int threads);
+  ThreadedSimulatorEventsTestCase (ObjectFactory schedulerFactory,
+                                   const std::string& simulatorType,
+                                   unsigned int threads);
   /**
    * Event A
    * \param a The Event parameter.
@@ -93,21 +96,21 @@ public:
    * Schedule a thread.
    * \param context The context.
    */
-  static void SchedulingThread (std::pair<ThreadedSimulatorEventsTestCase *, unsigned int> context);
+  static void SchedulingThread (std::pair<ThreadedSimulatorEventsTestCase*, unsigned int> context);
   /**
    * End the thread execution.
    */
   void End (void);
-  uint64_t m_a; //!< The value incremented when EventA is called.
-  uint64_t m_b; //!< The value incremented when EventB is called.
-  uint64_t m_c; //!< The value incremented when EventC is called.
-  uint64_t m_d; //!< The value incremented when EventD is called.
-  unsigned int m_threads; //!< The number of threads.
-  bool m_threadWaiting[MAXTHREADS]; //!< Threads waiting to be scheduled.
-  bool m_stop;  //!< Stop variable.
-  ObjectFactory m_schedulerFactory; //!< Scheduler factory.
-  std::string m_simulatorType;      //!< Simulator type.
-  std::string m_error;              //!< Error condition.
+  uint64_t m_a;                        //!< The value incremented when EventA is called.
+  uint64_t m_b;                        //!< The value incremented when EventB is called.
+  uint64_t m_c;                        //!< The value incremented when EventC is called.
+  uint64_t m_d;                        //!< The value incremented when EventD is called.
+  unsigned int m_threads;              //!< The number of threads.
+  bool m_threadWaiting[MAXTHREADS];    //!< Threads waiting to be scheduled.
+  bool m_stop;                         //!< Stop variable.
+  ObjectFactory m_schedulerFactory;    //!< Scheduler factory.
+  std::string m_simulatorType;         //!< Simulator type.
+  std::string m_error;                 //!< Error condition.
   std::list<std::thread> m_threadlist; //!< Thread list.
 
 private:
@@ -116,15 +119,16 @@ private:
   virtual void DoTeardown (void);
 };
 
-ThreadedSimulatorEventsTestCase::ThreadedSimulatorEventsTestCase (ObjectFactory schedulerFactory, const std::string &simulatorType, unsigned int threads)
-  : TestCase ("Check threaded event handling with " +
-              std::to_string (threads) + " threads, " +
-              schedulerFactory.GetTypeId ().GetName () + " scheduler, in " +
-              simulatorType),
-    m_threads (threads),
-    m_schedulerFactory (schedulerFactory),
-    m_simulatorType (simulatorType)
-{}
+ThreadedSimulatorEventsTestCase::ThreadedSimulatorEventsTestCase (ObjectFactory schedulerFactory,
+                                                                  const std::string& simulatorType,
+                                                                  unsigned int threads)
+    : TestCase ("Check threaded event handling with " + std::to_string (threads) + " threads, "
+                + schedulerFactory.GetTypeId ().GetName () + " scheduler, in " + simulatorType),
+      m_threads (threads),
+      m_schedulerFactory (schedulerFactory),
+      m_simulatorType (simulatorType)
+{
+}
 
 void
 ThreadedSimulatorEventsTestCase::End (void)
@@ -138,10 +142,12 @@ ThreadedSimulatorEventsTestCase::End (void)
         }
     }
 }
+
 void
-ThreadedSimulatorEventsTestCase::SchedulingThread (std::pair<ThreadedSimulatorEventsTestCase *, unsigned int> context)
+ThreadedSimulatorEventsTestCase::SchedulingThread (
+    std::pair<ThreadedSimulatorEventsTestCase*, unsigned int> context)
 {
-  ThreadedSimulatorEventsTestCase *me = context.first;
+  ThreadedSimulatorEventsTestCase* me = context.first;
   unsigned int threadno = context.second;
 
   while (!me->m_stop)
@@ -149,13 +155,16 @@ ThreadedSimulatorEventsTestCase::SchedulingThread (std::pair<ThreadedSimulatorEv
       me->m_threadWaiting[threadno] = true;
       Simulator::ScheduleWithContext (threadno,
                                       MicroSeconds (1),
-                                      &ThreadedSimulatorEventsTestCase::DoNothing, me, threadno);
+                                      &ThreadedSimulatorEventsTestCase::DoNothing,
+                                      me,
+                                      threadno);
       while (!me->m_stop && me->m_threadWaiting[threadno])
         {
           std::this_thread::sleep_for (std::chrono::nanoseconds (500));
         }
     }
 }
+
 void
 ThreadedSimulatorEventsTestCase::DoNothing (unsigned int threadno)
 {
@@ -165,6 +174,7 @@ ThreadedSimulatorEventsTestCase::DoNothing (unsigned int threadno)
     }
   m_threadWaiting[threadno] = false;
 }
+
 void
 ThreadedSimulatorEventsTestCase::EventA (int a)
 {
@@ -174,8 +184,7 @@ ThreadedSimulatorEventsTestCase::EventA (int a)
       Simulator::Stop ();
     }
   ++m_a;
-  Simulator::Schedule (MicroSeconds (10),
-                       &ThreadedSimulatorEventsTestCase::EventB, this, a + 1);
+  Simulator::Schedule (MicroSeconds (10), &ThreadedSimulatorEventsTestCase::EventB, this, a + 1);
 }
 
 void
@@ -187,8 +196,7 @@ ThreadedSimulatorEventsTestCase::EventB (int b)
       Simulator::Stop ();
     }
   ++m_b;
-  Simulator::Schedule (MicroSeconds (10),
-                       &ThreadedSimulatorEventsTestCase::EventC, this, b + 1);
+  Simulator::Schedule (MicroSeconds (10), &ThreadedSimulatorEventsTestCase::EventC, this, b + 1);
 }
 
 void
@@ -200,8 +208,7 @@ ThreadedSimulatorEventsTestCase::EventC (int c)
       Simulator::Stop ();
     }
   ++m_c;
-  Simulator::Schedule (MicroSeconds (10),
-                       &ThreadedSimulatorEventsTestCase::EventD, this, c + 1);
+  Simulator::Schedule (MicroSeconds (10), &ThreadedSimulatorEventsTestCase::EventD, this, c + 1);
 }
 
 void
@@ -220,7 +227,9 @@ ThreadedSimulatorEventsTestCase::EventD (int d)
   else
     {
       Simulator::Schedule (MicroSeconds (10),
-                           &ThreadedSimulatorEventsTestCase::EventA, this, d + 1);
+                           &ThreadedSimulatorEventsTestCase::EventA,
+                           this,
+                           d + 1);
     }
 }
 
@@ -234,11 +243,9 @@ ThreadedSimulatorEventsTestCase::DoSetup (void)
 
   m_error = "";
 
-  m_a =
-    m_b =
-      m_c =
-        m_d = 0;
+  m_a = m_b = m_c = m_d = 0;
 }
+
 void
 ThreadedSimulatorEventsTestCase::DoTeardown (void)
 {
@@ -246,6 +253,7 @@ ThreadedSimulatorEventsTestCase::DoTeardown (void)
 
   Config::SetGlobal ("SimulatorImplementationType", StringValue ("ns3::DefaultSimulatorImpl"));
 }
+
 void
 ThreadedSimulatorEventsTestCase::DoRun (void)
 {
@@ -258,8 +266,8 @@ ThreadedSimulatorEventsTestCase::DoRun (void)
   for (unsigned int i = 0; i < m_threads; ++i)
     {
       m_threadlist.push_back (
-        std::thread (&ThreadedSimulatorEventsTestCase::SchedulingThread,
-                     std::pair<ThreadedSimulatorEventsTestCase *, unsigned int> (this,i) ));
+          std::thread (&ThreadedSimulatorEventsTestCase::SchedulingThread,
+                       std::pair<ThreadedSimulatorEventsTestCase*, unsigned int> (this, i)));
     }
 
   Simulator::Run ();
@@ -280,36 +288,26 @@ class ThreadedSimulatorTestSuite : public TestSuite
 {
 public:
   ThreadedSimulatorTestSuite ()
-    : TestSuite ("threaded-simulator")
+      : TestSuite ("threaded-simulator")
   {
-    std::string simulatorTypes[] = {
-      "ns3::RealtimeSimulatorImpl",
-      "ns3::DefaultSimulatorImpl"
-    };
-    std::string schedulerTypes[] = {
-      "ns3::ListScheduler",
-      "ns3::HeapScheduler",
-      "ns3::MapScheduler",
-      "ns3::CalendarScheduler"
-    };
-    unsigned int threadCounts[] = {
-      0,
-      2,
-      10,
-      20
-    };
+    std::string simulatorTypes[] = { "ns3::RealtimeSimulatorImpl", "ns3::DefaultSimulatorImpl" };
+    std::string schedulerTypes[] = { "ns3::ListScheduler",
+                                     "ns3::HeapScheduler",
+                                     "ns3::MapScheduler",
+                                     "ns3::CalendarScheduler" };
+    unsigned int threadCounts[] = { 0, 2, 10, 20 };
     ObjectFactory factory;
 
-    for (auto &simulatorType : simulatorTypes)
+    for (auto& simulatorType : simulatorTypes)
       {
-        for (auto &schedulerType : schedulerTypes)
+        for (auto& schedulerType : schedulerTypes)
           {
-            for (auto &threadCount : threadCounts)
+            for (auto& threadCount : threadCounts)
               {
                 factory.SetTypeId (schedulerType);
                 AddTestCase (
-                  new ThreadedSimulatorEventsTestCase (factory, simulatorType, threadCount),
-                  TestCase::QUICK);
+                    new ThreadedSimulatorEventsTestCase (factory, simulatorType, threadCount),
+                    TestCase::QUICK);
               }
           }
       }

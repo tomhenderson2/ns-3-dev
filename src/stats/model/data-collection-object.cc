@@ -18,13 +18,14 @@
  * Authors: Tiago G. Rodrigues (tgr002@bucknell.edu)
  */
 
-#include "ns3/log.h"
-#include "ns3/string.h"
-#include "ns3/boolean.h"
-
 #include "data-collection-object.h"
 
-namespace ns3 {
+#include "ns3/boolean.h"
+#include "ns3/log.h"
+#include "ns3/string.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DataCollectionObject");
 
@@ -34,21 +35,26 @@ TypeId
 DataCollectionObject::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DataCollectionObject")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<DataCollectionObject> ()
-    .AddAttribute ( "Name",
-                    "Object's name",
-                    StringValue ("unnamed"), MakeStringAccessor (&DataCollectionObject::GetName, &DataCollectionObject::SetName), MakeStringChecker ())
-    .AddAttribute ( "Enabled",
-                    "Object's enabled status",
-                    BooleanValue (true), MakeBooleanAccessor (&DataCollectionObject::m_enabled), MakeBooleanChecker ())
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<DataCollectionObject> ()
+                          .AddAttribute ("Name",
+                                         "Object's name",
+                                         StringValue ("unnamed"),
+                                         MakeStringAccessor (&DataCollectionObject::GetName,
+                                                             &DataCollectionObject::SetName),
+                                         MakeStringChecker ())
+                          .AddAttribute ("Enabled",
+                                         "Object's enabled status",
+                                         BooleanValue (true),
+                                         MakeBooleanAccessor (&DataCollectionObject::m_enabled),
+                                         MakeBooleanChecker ());
   return tid;
 }
 
 DataCollectionObject::DataCollectionObject ()
-{}
+{
+}
 
 DataCollectionObject::~DataCollectionObject ()
 {

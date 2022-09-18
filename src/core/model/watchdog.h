@@ -20,8 +20,8 @@
 #ifndef WATCHDOG_H
 #define WATCHDOG_H
 
-#include "nstime.h"
 #include "event-id.h"
+#include "nstime.h"
 
 /**
  * \file
@@ -29,7 +29,8 @@
  * ns3::Watchdog timer class declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class TimerImpl;
 
@@ -96,7 +97,6 @@ public:
   template <typename MEM_PTR, typename OBJ_PTR>
   void SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr);
 
-
   /**
    * Set the arguments to be used when invoking the expire function.
    */
@@ -106,7 +106,7 @@ public:
    * \param [in] args arguments
    */
   template <typename... Ts>
-  void SetArguments (Ts&& ... args);
+  void SetArguments (Ts&&... args);
   /**@}*/
 
 private:
@@ -116,7 +116,7 @@ private:
    * The timer implementation, which contains the bound callback
    * function and arguments.
    */
-  TimerImpl *m_impl;
+  TimerImpl* m_impl;
   /** The future event scheduled to expire the timer. */
   EventId m_event;
   /** The absolute time when the timer will expire. */
@@ -125,15 +125,14 @@ private:
 
 } // namespace ns3
 
-
 /********************************************************************
  *  Implementation of the templates declared above.
  ********************************************************************/
 
 #include "timer-impl.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 
 template <typename FN>
 void
@@ -142,6 +141,7 @@ Watchdog::SetFunction (FN fn)
   delete m_impl;
   m_impl = MakeTimerImpl (fn);
 }
+
 template <typename MEM_PTR, typename OBJ_PTR>
 void
 Watchdog::SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr)
@@ -152,7 +152,7 @@ Watchdog::SetFunction (MEM_PTR memPtr, OBJ_PTR objPtr)
 
 template <typename... Ts>
 void
-Watchdog::SetArguments (Ts&& ... args)
+Watchdog::SetArguments (Ts&&... args)
 {
   if (m_impl == 0)
     {
@@ -163,6 +163,5 @@ Watchdog::SetArguments (Ts&& ... args)
 }
 
 } // namespace ns3
-
 
 #endif /* WATCHDOG_H */

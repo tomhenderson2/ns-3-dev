@@ -22,6 +22,7 @@
 #define LTE_COMMON_H
 
 #include "ns3/uinteger.h"
+
 #include <cmath>
 
 // see 36.213 section 8
@@ -29,14 +30,14 @@
 
 #define HARQ_PERIOD 7
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /// LteFlowId structure
 struct LteFlowId_t
 {
-  uint16_t  m_rnti; ///< RNTI
-  uint8_t   m_lcId; ///< LCID
+  uint16_t m_rnti; ///< RNTI
+  uint8_t m_lcId;  ///< LCID
 
 public:
   LteFlowId_t ();
@@ -48,15 +49,15 @@ public:
    */
   LteFlowId_t (const uint16_t a, const uint8_t b);
 
-  friend bool operator == (const LteFlowId_t &a, const LteFlowId_t &b);
-  friend bool operator < (const LteFlowId_t &a, const LteFlowId_t &b);
+  friend bool operator== (const LteFlowId_t& a, const LteFlowId_t& b);
+  friend bool operator<(const LteFlowId_t& a, const LteFlowId_t& b);
 };
 
 /// ImsiLcidPair structure
 struct ImsiLcidPair_t
 {
-  uint64_t  m_imsi; ///< IMSI
-  uint8_t   m_lcId; ///< LCID
+  uint64_t m_imsi; ///< IMSI
+  uint8_t m_lcId;  ///< LCID
 
 public:
   ImsiLcidPair_t ();
@@ -68,31 +69,31 @@ public:
    */
   ImsiLcidPair_t (const uint64_t a, const uint8_t b);
 
-  friend bool operator == (const ImsiLcidPair_t &a, const ImsiLcidPair_t &b);
-  friend bool operator < (const ImsiLcidPair_t &a, const ImsiLcidPair_t &b);
+  friend bool operator== (const ImsiLcidPair_t& a, const ImsiLcidPair_t& b);
+  friend bool operator<(const ImsiLcidPair_t& a, const ImsiLcidPair_t& b);
 };
 
 /**
-* \brief Parameters for configuring the UE
-*/
+ * \brief Parameters for configuring the UE
+ */
 struct LteUeConfig_t
 {
   /**
-  * RNTI
-  */
-  uint16_t  m_rnti;
+   * RNTI
+   */
+  uint16_t m_rnti;
   /**
-  * When false means that the message is intended for configuring a new UE
-  */
-  bool      m_reconfigureFlag;
+   * When false means that the message is intended for configuring a new UE
+   */
+  bool m_reconfigureFlag;
   /**
-  * Transmission mode [1..7] (i.e., SISO, MIMO, etc.)
-  */
-  uint8_t   m_transmissionMode;
+   * Transmission mode [1..7] (i.e., SISO, MIMO, etc.)
+   */
+  uint8_t m_transmissionMode;
   /**
-  * Srs Configuration index for UE specific SRS, see section 8.2 of TS 36.213
-  */
-  uint16_t  m_srsConfigurationIndex;
+   * Srs Configuration index for UE specific SRS, see section 8.2 of TS 36.213
+   */
+  uint16_t m_srsConfigurationIndex;
 
 public:
   LteUeConfig_t ();
@@ -104,7 +105,7 @@ public:
    * \param b rhs
    * \returns true if "equal"
    */
-  friend bool operator == (const LteUeConfig_t &a, const LteUeConfig_t &b);
+  friend bool operator== (const LteUeConfig_t& a, const LteUeConfig_t& b);
   /**
    * Less than operator
    *
@@ -112,13 +113,12 @@ public:
    * \param b rhs
    * \returns true if "less than"
    */
-  friend bool operator < (const LteUeConfig_t &a, const LteUeConfig_t &b);
+  friend bool operator<(const LteUeConfig_t& a, const LteUeConfig_t& b);
 };
 
 /// LteFfConverter class
 class LteFfConverter
 {
-
 public:
   /**
    * Convert from double to fixed point S11.3 notation
@@ -141,14 +141,12 @@ public:
    */
   static double getMinFpS11dot3Value ();
 
-  //static const double MIN_FP_S11DOT3_VALUE = -4096;
-
+  // static const double MIN_FP_S11DOT3_VALUE = -4096;
 };
 
 /// BufferSizeLevelBsr class
 class BufferSizeLevelBsr
 {
-
 public:
   /**
    * Convert BSR ID to buffer size
@@ -165,8 +163,7 @@ public:
    */
   static uint8_t BufferSize2BsrId (uint32_t val);
 
-  static int  m_bufferSizeLevelBsr[64]; ///< buffer size level BSR
-
+  static int m_bufferSizeLevelBsr[64]; ///< buffer size level BSR
 };
 
 /// TransmissionModesLayers class
@@ -181,21 +178,20 @@ public:
   static uint8_t TxMode2LayerNum (uint8_t txMode);
 };
 
-
 /// PhyTransmissionStatParameters structure
 struct PhyTransmissionStatParameters
 {
-  int64_t  m_timestamp; ///< in millisecond
-  uint16_t m_cellId;  ///< Cell ID of the attached Enb
-  uint64_t m_imsi;    ///< IMSI of the scheduled UE
-  uint16_t m_rnti;    ///< C-RNTI scheduled
-  uint8_t  m_txMode;  ///< the transmission Mode
-  uint8_t  m_layer;   ///< the layer (cw) of the transmission
-  uint8_t  m_mcs;     ///< MCS for transport block
-  uint16_t m_size;    ///< Size of transport block
-  uint8_t  m_rv;      ///< the redundancy version (HARQ)
-  uint8_t  m_ndi;     ///< new data indicator flag
-  uint8_t  m_ccId;    ///< component carrier id
+  int64_t m_timestamp; ///< in millisecond
+  uint16_t m_cellId;   ///< Cell ID of the attached Enb
+  uint64_t m_imsi;     ///< IMSI of the scheduled UE
+  uint16_t m_rnti;     ///< C-RNTI scheduled
+  uint8_t m_txMode;    ///< the transmission Mode
+  uint8_t m_layer;     ///< the layer (cw) of the transmission
+  uint8_t m_mcs;       ///< MCS for transport block
+  uint16_t m_size;     ///< Size of transport block
+  uint8_t m_rv;        ///< the redundancy version (HARQ)
+  uint8_t m_ndi;       ///< new data indicator flag
+  uint8_t m_ccId;      ///< component carrier id
 
   /**
    *  TracedCallback signature.
@@ -203,26 +199,24 @@ struct PhyTransmissionStatParameters
    * \param [in] params Value of the PhyTransmissionionStatParameters.
    * \todo The argument should be passed by const reference, since it's large.
    */
-  typedef void (* TracedCallback)(const PhyTransmissionStatParameters params);
-
+  typedef void (*TracedCallback) (const PhyTransmissionStatParameters params);
 };
-
 
 /// PhyReceptionStatParameters structure
 struct PhyReceptionStatParameters
 {
-  int64_t  m_timestamp;    ///< in millisecond
-  uint16_t m_cellId;       ///< Cell ID of the attached Enb
-  uint64_t m_imsi;         ///< IMSI of the scheduled UE
-  uint16_t m_rnti;         ///< C-RNTI scheduled
-  uint8_t  m_txMode;       ///< the transmission Mode
-  uint8_t  m_layer;        ///< the layer (cw) of the transmission
-  uint8_t  m_mcs;          ///< MCS for transport block
-  uint16_t m_size;         ///< Size of transport block
-  uint8_t  m_rv;           ///< the redundancy version (HARQ)
-  uint8_t  m_ndi;          ///< new data indicator flag
-  uint8_t  m_correctness;  ///< correctness of the TB received
-  uint8_t  m_ccId;        ///< component carrier id
+  int64_t m_timestamp;   ///< in millisecond
+  uint16_t m_cellId;     ///< Cell ID of the attached Enb
+  uint64_t m_imsi;       ///< IMSI of the scheduled UE
+  uint16_t m_rnti;       ///< C-RNTI scheduled
+  uint8_t m_txMode;      ///< the transmission Mode
+  uint8_t m_layer;       ///< the layer (cw) of the transmission
+  uint8_t m_mcs;         ///< MCS for transport block
+  uint16_t m_size;       ///< Size of transport block
+  uint8_t m_rv;          ///< the redundancy version (HARQ)
+  uint8_t m_ndi;         ///< new data indicator flag
+  uint8_t m_correctness; ///< correctness of the TB received
+  uint8_t m_ccId;        ///< component carrier id
 
   /**
    *  TracedCallback signature.
@@ -230,22 +224,20 @@ struct PhyReceptionStatParameters
    * \param [in] params Value of the PhyReceptionStatParameters.
    * \todo The argument should be passed by const reference, since it's large.
    */
-  typedef void (* TracedCallback)(const PhyReceptionStatParameters params);
-
+  typedef void (*TracedCallback) (const PhyReceptionStatParameters params);
 };
-
 
 /// DlSchedulingCallbackInfo structure
 struct DlSchedulingCallbackInfo
 {
-  uint32_t frameNo; ///< frame number
-  uint32_t subframeNo; ///< subframe number
-  uint16_t rnti; ///< RNTI
-  uint8_t  mcsTb1; ///< MCS TB1
-  uint16_t sizeTb1; ///< size TB1
-  uint8_t  mcsTb2; ///< MCS TB2
-  uint16_t sizeTb2; ///< size TB2
-  uint8_t  componentCarrierId; ///< component carrier ID
+  uint32_t frameNo;           ///< frame number
+  uint32_t subframeNo;        ///< subframe number
+  uint16_t rnti;              ///< RNTI
+  uint8_t mcsTb1;             ///< MCS TB1
+  uint16_t sizeTb1;           ///< size TB1
+  uint8_t mcsTb2;             ///< MCS TB2
+  uint16_t sizeTb2;           ///< size TB2
+  uint8_t componentCarrierId; ///< component carrier ID
 };
 
 /**
@@ -388,7 +380,6 @@ public:
 
 }; // end of class EutranMeasurementMapping
 
-}  // namespace ns3
-
+} // namespace ns3
 
 #endif /* LTE_COMMON_H_ */

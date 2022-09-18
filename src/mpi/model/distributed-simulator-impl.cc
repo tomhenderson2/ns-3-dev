@@ -24,30 +24,33 @@
  */
 
 #include "distributed-simulator-impl.h"
+
 #include "granted-time-window-mpi-interface.h"
 #include "mpi-interface.h"
 
-#include "ns3/simulator.h"
-#include "ns3/scheduler.h"
-#include "ns3/event-impl.h"
-#include "ns3/channel.h"
-#include "ns3/node-container.h"
-#include "ns3/ptr.h"
-#include "ns3/pointer.h"
 #include "ns3/assert.h"
+#include "ns3/channel.h"
+#include "ns3/event-impl.h"
 #include "ns3/log.h"
+#include "ns3/node-container.h"
+#include "ns3/pointer.h"
+#include "ns3/ptr.h"
+#include "ns3/scheduler.h"
+#include "ns3/simulator.h"
 
-#include <mpi.h>
 #include <cmath>
+#include <mpi.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DistributedSimulatorImpl");
 
 NS_OBJECT_ENSURE_REGISTERED (DistributedSimulatorImpl);
 
 LbtsMessage::~LbtsMessage ()
-{}
+{
+}
 
 Time
 LbtsMessage::GetSmallestTime ()
@@ -66,6 +69,7 @@ LbtsMessage::GetRxCount ()
 {
   return m_rxCount;
 }
+
 uint32_t
 LbtsMessage::GetMyId ()
 {
@@ -89,10 +93,9 @@ TypeId
 DistributedSimulatorImpl::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DistributedSimulatorImpl")
-    .SetParent<SimulatorImpl> ()
-    .SetGroupName ("Mpi")
-    .AddConstructor<DistributedSimulatorImpl> ()
-  ;
+                          .SetParent<SimulatorImpl> ()
+                          .SetGroupName ("Mpi")
+                          .AddConstructor<DistributedSimulatorImpl> ();
   return tid;
 }
 
@@ -134,7 +137,7 @@ DistributedSimulatorImpl::DoDispose (void)
       next.impl->Unref ();
     }
   m_events = 0;
-  delete [] m_pLBTS;
+  delete[] m_pLBTS;
   SimulatorImpl::DoDispose ();
 }
 
@@ -156,7 +159,6 @@ DistributedSimulatorImpl::Destroy ()
 
   MpiInterface::Destroy ();
 }
-
 
 void
 DistributedSimulatorImpl::CalculateLookAhead (void)
@@ -251,7 +253,7 @@ DistributedSimulatorImpl::CalculateLookAhead (void)
     }
   else
     {
-      sendbuf  = m_lookAhead.GetInteger ();
+      sendbuf = m_lookAhead.GetInteger ();
     }
 
   MPI_Allreduce (&sendbuf, &recvbuf, 1, MPI_LONG, MPI_MAX, MpiInterface::GetCommunicator ());
@@ -308,8 +310,7 @@ DistributedSimulatorImpl::ProcessOneEvent (void)
 
   Scheduler::Event next = m_events->RemoveNext ();
 
-  PreEventHook (EventId (next.impl, next.key.m_ts,
-                         next.key.m_context, next.key.m_uid));
+  PreEventHook (EventId (next.impl, next.key.m_ts, next.key.m_context, next.key.m_uid));
 
   NS_ASSERT (next.key.m_ts >= m_currentTs);
   m_unscheduledEvents--;
@@ -374,7 +375,7 @@ DistributedSimulatorImpl::Run (void)
       // is finished then continue to participate in allgather
       // synchronizations with other tasks until all tasks have
       // completed.
-      if (nextTime > m_grantedTime || IsLocalFinished () )
+      if (nextTime > m_grantedTime || IsLocalFinished ())
         {
           // Can't process next event, calculate a new LBTS
           // First receive any pending messages
@@ -384,11 +385,19 @@ DistributedSimulatorImpl::Run (void)
           // And check for send completes
           GrantedTimeWindowMpiInterface::TestSendComplete ();
           // Finally calculate the lbts
-          LbtsMessage lMsg (GrantedTimeWindowMpiInterface::GetRxCount (), GrantedTimeWindowMpiInterface::GetTxCount (),
-                            m_myId, IsLocalFinished (), nextTime);
+          LbtsMessage lMsg (GrantedTimeWindowMpiInterface::GetRxCount (),
+                            GrantedTimeWindowMpiInterface::GetTxCount (),
+                            m_myId,
+                            IsLocalFinished (),
+                            nextTime);
           m_pLBTS[m_myId] = lMsg;
-          MPI_Allgather (&lMsg, sizeof (LbtsMessage), MPI_BYTE, m_pLBTS,
-                         sizeof (LbtsMessage), MPI_BYTE, MpiInterface::GetCommunicator ());
+          MPI_Allgather (&lMsg,
+                         sizeof (LbtsMessage),
+                         MPI_BYTE,
+                         m_pLBTS,
+                         sizeof (LbtsMessage),
+                         MPI_BYTE,
+                         MpiInterface::GetCommunicator ());
           Time smallestTime = m_pLBTS[0].GetSmallestTime ();
           // The totRx and totTx counts insure there are no transient
           // messages;  If totRx != totTx, there are transients,
@@ -431,7 +440,7 @@ DistributedSimulatorImpl::Run (void)
 
       // Execute next event if it is within the current time window.
       // Local task may be completed.
-      if ( (nextTime <= m_grantedTime) && (!IsLocalFinished ()) )
+      if ((nextTime <= m_grantedTime) && (!IsLocalFinished ()))
         { // Safe to process
           ProcessOneEvent ();
         }
@@ -442,7 +451,8 @@ DistributedSimulatorImpl::Run (void)
   NS_ASSERT (!m_events->IsEmpty () || m_unscheduledEvents == 0);
 }
 
-uint32_t DistributedSimulatorImpl::GetSystemId () const
+uint32_t
+DistributedSimulatorImpl::GetSystemId () const
 {
   return m_myId;
 }
@@ -456,7 +466,7 @@ DistributedSimulatorImpl::Stop (void)
 }
 
 void
-DistributedSimulatorImpl::Stop (Time const &delay)
+DistributedSimulatorImpl::Stop (const Time& delay)
 {
   NS_LOG_FUNCTION (this << delay.GetTimeStep ());
 
@@ -467,7 +477,7 @@ DistributedSimulatorImpl::Stop (Time const &delay)
 // Schedule an event for a _relative_ time in the future.
 //
 EventId
-DistributedSimulatorImpl::Schedule (Time const &delay, EventImpl *event)
+DistributedSimulatorImpl::Schedule (const Time& delay, EventImpl* event)
 {
   NS_LOG_FUNCTION (this << delay.GetTimeStep () << event);
 
@@ -487,7 +497,9 @@ DistributedSimulatorImpl::Schedule (Time const &delay, EventImpl *event)
 }
 
 void
-DistributedSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay, EventImpl *event)
+DistributedSimulatorImpl::ScheduleWithContext (uint32_t context,
+                                               const Time& delay,
+                                               EventImpl* event)
 {
   NS_LOG_FUNCTION (this << context << delay.GetTimeStep () << m_currentTs << event);
 
@@ -502,14 +514,14 @@ DistributedSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &del
 }
 
 EventId
-DistributedSimulatorImpl::ScheduleNow (EventImpl *event)
+DistributedSimulatorImpl::ScheduleNow (EventImpl* event)
 {
   NS_LOG_FUNCTION (this << event);
   return Schedule (Time (0), event);
 }
 
 EventId
-DistributedSimulatorImpl::ScheduleDestroy (EventImpl *event)
+DistributedSimulatorImpl::ScheduleDestroy (EventImpl* event)
 {
   NS_LOG_FUNCTION (this << event);
 
@@ -526,7 +538,7 @@ DistributedSimulatorImpl::Now (void) const
 }
 
 Time
-DistributedSimulatorImpl::GetDelayLeft (const EventId &id) const
+DistributedSimulatorImpl::GetDelayLeft (const EventId& id) const
 {
   if (IsExpired (id))
     {
@@ -539,7 +551,7 @@ DistributedSimulatorImpl::GetDelayLeft (const EventId &id) const
 }
 
 void
-DistributedSimulatorImpl::Remove (const EventId &id)
+DistributedSimulatorImpl::Remove (const EventId& id)
 {
   if (id.GetUid () == EventId::UID::DESTROY)
     {
@@ -572,7 +584,7 @@ DistributedSimulatorImpl::Remove (const EventId &id)
 }
 
 void
-DistributedSimulatorImpl::Cancel (const EventId &id)
+DistributedSimulatorImpl::Cancel (const EventId& id)
 {
   if (!IsExpired (id))
     {
@@ -581,17 +593,17 @@ DistributedSimulatorImpl::Cancel (const EventId &id)
 }
 
 bool
-DistributedSimulatorImpl::IsExpired (const EventId &id) const
+DistributedSimulatorImpl::IsExpired (const EventId& id) const
 {
   if (id.GetUid () == EventId::UID::DESTROY)
     {
-      if (id.PeekEventImpl () == 0
-          || id.PeekEventImpl ()->IsCancelled ())
+      if (id.PeekEventImpl () == 0 || id.PeekEventImpl ()->IsCancelled ())
         {
           return true;
         }
       // destroy events.
-      for (DestroyEvents::const_iterator i = m_destroyEvents.begin (); i != m_destroyEvents.end (); i++)
+      for (DestroyEvents::const_iterator i = m_destroyEvents.begin (); i != m_destroyEvents.end ();
+           i++)
         {
           if (*i == id)
             {
@@ -600,10 +612,8 @@ DistributedSimulatorImpl::IsExpired (const EventId &id) const
         }
       return true;
     }
-  if (id.PeekEventImpl () == 0
-      || id.GetTs () < m_currentTs
-      || (id.GetTs () == m_currentTs
-          && id.GetUid () <= m_currentUid)
+  if (id.PeekEventImpl () == 0 || id.GetTs () < m_currentTs
+      || (id.GetTs () == m_currentTs && id.GetUid () <= m_currentUid)
       || id.PeekEventImpl ()->IsCancelled ())
     {
       return true;

@@ -24,11 +24,11 @@
  * The University of Kansas Lawrence, KS USA.
  */
 
-#include "ns3/test.h"
 #include "ns3/log.h"
 #include "ns3/tcp-congestion-ops.h"
-#include "ns3/tcp-socket-base.h"
 #include "ns3/tcp-illinois.h"
+#include "ns3/tcp-socket-base.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -63,7 +63,7 @@ public:
                    uint32_t segmentsAcked,
                    SequenceNumber32 nextTxSeq,
                    SequenceNumber32 lastAckedSeq,
-                   const std::string &name);
+                   const std::string& name);
 
 private:
   virtual void DoRun ();
@@ -106,21 +106,21 @@ private:
    */
   void GetSsThresh ();
 
-  uint32_t m_cWnd;        //!< Congestion window.
-  uint32_t m_ssThresh;    //!< Slow Start Threshold.
-  uint32_t m_segmentSize; //!< Segment size.
-  Time m_baseRtt;         //!< Base RTT.
-  Time m_maxRtt;          //!< Max RTT.
-  uint32_t m_segmentsAcked; //!< Number of segments ACKed.
-  SequenceNumber32 m_nextTxSeq; //!< Next Tx sequence number.
-  SequenceNumber32 m_lastAckedSeq;  //!< Last ACKed sequence number.
-  double m_alpha;   //!< TCP Illinois alpha parameter.
-  double m_beta;   //!< TCP Illinois beta parameter.
-  uint32_t m_cntRtt;  //!< RTT counter.
-  Time m_sumRtt;      //!< Sum of all the RTTs.
-  bool m_rttAbove;    //!< RTT above threshold.
-  uint8_t m_rttLow;   //!< RTT low counter.
-  uint32_t m_ackCnt;  //!< ACK counter.
+  uint32_t m_cWnd;                 //!< Congestion window.
+  uint32_t m_ssThresh;             //!< Slow Start Threshold.
+  uint32_t m_segmentSize;          //!< Segment size.
+  Time m_baseRtt;                  //!< Base RTT.
+  Time m_maxRtt;                   //!< Max RTT.
+  uint32_t m_segmentsAcked;        //!< Number of segments ACKed.
+  SequenceNumber32 m_nextTxSeq;    //!< Next Tx sequence number.
+  SequenceNumber32 m_lastAckedSeq; //!< Last ACKed sequence number.
+  double m_alpha;                  //!< TCP Illinois alpha parameter.
+  double m_beta;                   //!< TCP Illinois beta parameter.
+  uint32_t m_cntRtt;               //!< RTT counter.
+  Time m_sumRtt;                   //!< Sum of all the RTTs.
+  bool m_rttAbove;                 //!< RTT above threshold.
+  uint8_t m_rttLow;                //!< RTT low counter.
+  uint32_t m_ackCnt;               //!< ACK counter.
 };
 
 TcpIllinoisTest::TcpIllinoisTest (uint32_t cWnd,
@@ -131,36 +131,37 @@ TcpIllinoisTest::TcpIllinoisTest (uint32_t cWnd,
                                   uint32_t segmentsAcked,
                                   SequenceNumber32 nextTxSeq,
                                   SequenceNumber32 lastAckedSeq,
-                                  const std::string & name)
-  : TestCase (name),
-    m_cWnd (cWnd),
-    m_ssThresh (ssThresh),
-    m_segmentSize (segmentSize),
-    m_baseRtt (MilliSeconds (100)),
-    m_maxRtt (maxRtt),
-    m_segmentsAcked (segmentsAcked),
-    m_nextTxSeq (nextTxSeq),
-    m_lastAckedSeq (lastAckedSeq),
-    m_alpha (0.0),
-    m_beta (0.0),
-    m_cntRtt (cntRtt),
-    m_sumRtt (0),
-    m_rttAbove (false),
-    m_rttLow (0),
-    m_ackCnt (0)
-{}
+                                  const std::string& name)
+    : TestCase (name),
+      m_cWnd (cWnd),
+      m_ssThresh (ssThresh),
+      m_segmentSize (segmentSize),
+      m_baseRtt (MilliSeconds (100)),
+      m_maxRtt (maxRtt),
+      m_segmentsAcked (segmentsAcked),
+      m_nextTxSeq (nextTxSeq),
+      m_lastAckedSeq (lastAckedSeq),
+      m_alpha (0.0),
+      m_beta (0.0),
+      m_cntRtt (cntRtt),
+      m_sumRtt (0),
+      m_rttAbove (false),
+      m_rttLow (0),
+      m_ackCnt (0)
+{
+}
 
 void
 TcpIllinoisTest::DoRun ()
 {
-  Ptr<TcpSocketState> state = CreateObject <TcpSocketState> ();
+  Ptr<TcpSocketState> state = CreateObject<TcpSocketState> ();
   state->m_cWnd = m_cWnd;
   state->m_ssThresh = m_ssThresh;
   state->m_segmentSize = m_segmentSize;
   state->m_nextTxSequence = m_nextTxSeq;
   state->m_lastAckedSeq = m_lastAckedSeq;
 
-  Ptr<TcpIllinois> cong = CreateObject <TcpIllinois> ();
+  Ptr<TcpIllinois> cong = CreateObject<TcpIllinois> ();
 
   // Set baseRtt to 100 ms
   cong->PktsAcked (state, m_segmentsAcked, m_baseRtt);
@@ -179,18 +180,14 @@ TcpIllinoisTest::DoRun ()
    */
   cong->IncreaseWindow (state, m_segmentsAcked);
   IncreaseWindow (cong);
-  NS_TEST_ASSERT_MSG_EQ (state->m_cWnd.Get (), m_cWnd,
-                         "CWnd has not updated correctly");
+  NS_TEST_ASSERT_MSG_EQ (state->m_cWnd.Get (), m_cWnd, "CWnd has not updated correctly");
 
   /*
    * Test ssThresh modification during multiplicative decrease
    */
   uint32_t ssThresh = cong->GetSsThresh (state, m_cWnd);
   GetSsThresh ();
-  NS_TEST_ASSERT_MSG_EQ (ssThresh, m_ssThresh,
-                         "SsThresh has not updated correctly");
-
-
+  NS_TEST_ASSERT_MSG_EQ (ssThresh, m_ssThresh, "SsThresh has not updated correctly");
 }
 
 void
@@ -209,8 +206,7 @@ TcpIllinoisTest::IncreaseWindow (Ptr<TcpIllinois> cong)
           m_cWnd += m_segmentSize;
           m_segmentsAcked -= 1;
         }
-      NS_LOG_INFO ("In SlowStart, updated to cwnd " << m_cWnd <<
-                   " ssthresh " << m_ssThresh);
+      NS_LOG_INFO ("In SlowStart, updated to cwnd " << m_cWnd << " ssthresh " << m_ssThresh);
     }
   else
     {
@@ -230,11 +226,9 @@ TcpIllinoisTest::IncreaseWindow (Ptr<TcpIllinois> cong)
       if (segCwnd != oldCwnd)
         {
           m_cWnd = segCwnd * m_segmentSize;
-          NS_LOG_INFO ("In CongAvoid, updated to cwnd " << m_cWnd <<
-                       " ssthresh " << m_ssThresh);
+          NS_LOG_INFO ("In CongAvoid, updated to cwnd " << m_cWnd << " ssthresh " << m_ssThresh);
         }
     }
-
 }
 
 void
@@ -252,8 +246,8 @@ TcpIllinoisTest::RecalcParam (Ptr<TcpIllinois> cong)
     }
   else if (m_cntRtt > 0)
     {
-      double dm = (double) CalculateMaxDelay ().GetMilliSeconds ();
-      double da = (double) CalculateAvgDelay ().GetMilliSeconds ();
+      double dm = (double)CalculateMaxDelay ().GetMilliSeconds ();
+      double da = (double)CalculateAvgDelay ().GetMilliSeconds ();
 
       NS_LOG_INFO ("Updated to dm = " << dm << " da = " << da);
 
@@ -304,7 +298,8 @@ TcpIllinoisTest::CalculateAlpha (Ptr<TcpIllinois> cong, double da, double dm)
       m_rttAbove = true;
       dm -= d1;
       da -= d1;
-      m_alpha = (dm * alphaMax.Get ()) / (dm + (da * (alphaMax.Get () - alphaMin.Get ())) / alphaMin.Get ());
+      m_alpha = (dm * alphaMax.Get ())
+                / (dm + (da * (alphaMax.Get () - alphaMin.Get ())) / alphaMin.Get ());
     }
   NS_LOG_INFO ("Updated to alpha = " << m_alpha);
 }
@@ -327,7 +322,8 @@ TcpIllinoisTest::CalculateBeta (Ptr<TcpIllinois> cong, double da, double dm)
     }
   else if (da > d2 && da < d3)
     {
-      m_beta = (betaMin.Get () * d3 - betaMax.Get () * d2 + (betaMax.Get () - betaMin.Get ()) * da) / (d3 - d2);
+      m_beta = (betaMin.Get () * d3 - betaMax.Get () * d2 + (betaMax.Get () - betaMin.Get ()) * da)
+               / (d3 - d2);
     }
 
   else if (da >= d3 || d3 <= d2)
@@ -348,8 +344,6 @@ TcpIllinoisTest::GetSsThresh ()
   m_ssThresh = ssThresh * m_segmentSize;
 }
 
-
-
 /**
  * \ingroup internet-test
  * \ingroup tests
@@ -359,19 +353,51 @@ TcpIllinoisTest::GetSsThresh ()
 class TcpIllinoisTestSuite : public TestSuite
 {
 public:
-  TcpIllinoisTestSuite () : TestSuite ("tcp-illinois-test", UNIT)
+  TcpIllinoisTestSuite ()
+      : TestSuite ("tcp-illinois-test", UNIT)
   {
-    AddTestCase (new TcpIllinoisTest (38 * 1446, 40 * 1446, 1446, 2, MilliSeconds (105), 2, SequenceNumber32 (2893), SequenceNumber32 (5785),
+    AddTestCase (new TcpIllinoisTest (38 * 1446,
+                                      40 * 1446,
+                                      1446,
+                                      2,
+                                      MilliSeconds (105),
+                                      2,
+                                      SequenceNumber32 (2893),
+                                      SequenceNumber32 (5785),
                                       "Illinois test on cWnd and ssThresh when in slow start"),
                  TestCase::QUICK);
-    AddTestCase (new TcpIllinoisTest (60 * 346, 40 * 346, 346, 2, MilliSeconds (100), 2, SequenceNumber32 (2893), SequenceNumber32 (5785),
-                                      "Illinois test on cWnd and ssThresh when avg queueing delay is at minimum"),
+    AddTestCase (new TcpIllinoisTest (
+                     60 * 346,
+                     40 * 346,
+                     346,
+                     2,
+                     MilliSeconds (100),
+                     2,
+                     SequenceNumber32 (2893),
+                     SequenceNumber32 (5785),
+                     "Illinois test on cWnd and ssThresh when avg queueing delay is at minimum"),
                  TestCase::QUICK);
-    AddTestCase (new TcpIllinoisTest (38 * 1446, 40 * 1446, 1446, 5, MilliSeconds (110), 2, SequenceNumber32 (2893), SequenceNumber32 (5785),
-                                      "Illinois test on cWnd and ssThresh when avg queueing delay is at maximum"),
+    AddTestCase (new TcpIllinoisTest (
+                     38 * 1446,
+                     40 * 1446,
+                     1446,
+                     5,
+                     MilliSeconds (110),
+                     2,
+                     SequenceNumber32 (2893),
+                     SequenceNumber32 (5785),
+                     "Illinois test on cWnd and ssThresh when avg queueing delay is at maximum"),
                  TestCase::QUICK);
-    AddTestCase (new TcpIllinoisTest (40 * 1446, 38 * 1446, 1446, 2, MilliSeconds (105), 55, SequenceNumber32 (2893), SequenceNumber32 (5785),
-                                      "Illinois test on cWnd and ssThresh when avg queueing delay is in between its min & max"),
+    AddTestCase (new TcpIllinoisTest (40 * 1446,
+                                      38 * 1446,
+                                      1446,
+                                      2,
+                                      MilliSeconds (105),
+                                      55,
+                                      SequenceNumber32 (2893),
+                                      SequenceNumber32 (5785),
+                                      "Illinois test on cWnd and ssThresh when avg queueing delay "
+                                      "is in between its min & max"),
                  TestCase::QUICK);
   }
 };

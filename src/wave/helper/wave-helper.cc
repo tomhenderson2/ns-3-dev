@@ -16,22 +16,25 @@
  * Author: Junling Bu <linlinjavaer@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/pointer.h"
-#include "ns3/string.h"
-#include "ns3/config.h"
-#include "ns3/names.h"
-#include "ns3/abort.h"
-#include "ns3/wave-net-device.h"
-#include "ns3/qos-txop.h"
-#include "ns3/minstrel-wifi-manager.h"
-#include "ns3/radiotap-header.h"
-#include "wave-mac-helper.h"
 #include "wave-helper.h"
+
+#include "wave-mac-helper.h"
+
+#include "ns3/abort.h"
+#include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/minstrel-wifi-manager.h"
+#include "ns3/names.h"
+#include "ns3/pointer.h"
+#include "ns3/qos-txop.h"
+#include "ns3/radiotap-header.h"
+#include "ns3/string.h"
+#include "ns3/wave-net-device.h"
 
 NS_LOG_COMPONENT_DEFINE ("WaveHelper");
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * ASCII Phy transmit sink with context
@@ -43,16 +46,16 @@ namespace ns3 {
  * \param txLevel transmit level
  */
 static void
-AsciiPhyTransmitSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ptr<const Packet> p,
-  WifiMode mode,
-  WifiPreamble preamble,
-  uint8_t txLevel)
+AsciiPhyTransmitSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                 std::string context,
+                                 Ptr<const Packet> p,
+                                 WifiMode mode,
+                                 WifiPreamble preamble,
+                                 uint8_t txLevel)
 {
   NS_LOG_FUNCTION (stream << context << p << mode << preamble << txLevel);
-  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << " " << *p << std::endl;
+  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << " " << *p
+                        << std::endl;
 }
 
 /**
@@ -64,12 +67,11 @@ AsciiPhyTransmitSinkWithContext (
  * \param txLevel transmit level
  */
 static void
-AsciiPhyTransmitSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ptr<const Packet> p,
-  WifiMode mode,
-  WifiPreamble preamble,
-  uint8_t txLevel)
+AsciiPhyTransmitSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                    Ptr<const Packet> p,
+                                    WifiMode mode,
+                                    WifiPreamble preamble,
+                                    uint8_t txLevel)
 {
   NS_LOG_FUNCTION (stream << p << mode << preamble << txLevel);
   *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << *p << std::endl;
@@ -85,16 +87,16 @@ AsciiPhyTransmitSinkWithoutContext (
  * \param preamble the preamble
  */
 static void
-AsciiPhyReceiveSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ptr<const Packet> p,
-  double snr,
-  WifiMode mode,
-  enum WifiPreamble preamble)
+AsciiPhyReceiveSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                std::string context,
+                                Ptr<const Packet> p,
+                                double snr,
+                                WifiMode mode,
+                                enum WifiPreamble preamble)
 {
   NS_LOG_FUNCTION (stream << context << p << snr << mode << preamble);
-  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << " " << *p << std::endl;
+  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << " " << *p
+                        << std::endl;
 }
 
 /**
@@ -106,17 +108,15 @@ AsciiPhyReceiveSinkWithContext (
  * \param preamble the preamble
  */
 static void
-AsciiPhyReceiveSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ptr<const Packet> p,
-  double snr,
-  WifiMode mode,
-  enum WifiPreamble preamble)
+AsciiPhyReceiveSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                   Ptr<const Packet> p,
+                                   double snr,
+                                   WifiMode mode,
+                                   enum WifiPreamble preamble)
 {
   NS_LOG_FUNCTION (stream << p << snr << mode << preamble);
   *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << *p << std::endl;
 }
-
 
 /****************************** YansWavePhyHelper ***********************************/
 YansWavePhyHelper
@@ -128,7 +128,10 @@ YansWavePhyHelper::Default (void)
 }
 
 void
-YansWavePhyHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename)
+YansWavePhyHelper::EnablePcapInternal (std::string prefix,
+                                       Ptr<NetDevice> nd,
+                                       bool promiscuous,
+                                       bool explicitFilename)
 {
   //
   // All of the Pcap enable functions vector through here including the ones
@@ -138,12 +141,14 @@ YansWavePhyHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bo
   Ptr<WaveNetDevice> device = nd->GetObject<WaveNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("YansWavePhyHelper::EnablePcapInternal(): Device " << &device << " not of type ns3::WaveNetDevice");
+      NS_LOG_INFO ("YansWavePhyHelper::EnablePcapInternal(): Device "
+                   << &device << " not of type ns3::WaveNetDevice");
       return;
     }
 
-  std::vector<Ptr<WifiPhy> > phys = device->GetPhys ();
-  NS_ABORT_MSG_IF (phys.size () == 0, "EnablePcapInternal(): Phy layer in WaveNetDevice must be set");
+  std::vector<Ptr<WifiPhy>> phys = device->GetPhys ();
+  NS_ABORT_MSG_IF (phys.size () == 0,
+                   "EnablePcapInternal(): Phy layer in WaveNetDevice must be set");
 
   PcapHelper pcapHelper;
 
@@ -157,23 +162,27 @@ YansWavePhyHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bo
       filename = pcapHelper.GetFilenameFromDevice (prefix, device);
     }
 
-  Ptr<PcapFileWrapper> file = pcapHelper.CreateFile (filename, std::ios::out, GetPcapDataLinkType ());
+  Ptr<PcapFileWrapper> file
+      = pcapHelper.CreateFile (filename, std::ios::out, GetPcapDataLinkType ());
 
-  std::vector<Ptr<WifiPhy> >::iterator i;
+  std::vector<Ptr<WifiPhy>>::iterator i;
   for (i = phys.begin (); i != phys.end (); ++i)
     {
       Ptr<WifiPhy> phy = (*i);
-      phy->TraceConnectWithoutContext ("MonitorSnifferTx", MakeBoundCallback (&YansWavePhyHelper::PcapSniffTxEvent, file));
-      phy->TraceConnectWithoutContext ("MonitorSnifferRx", MakeBoundCallback (&YansWavePhyHelper::PcapSniffRxEvent, file));
+      phy->TraceConnectWithoutContext (
+          "MonitorSnifferTx",
+          MakeBoundCallback (&YansWavePhyHelper::PcapSniffTxEvent, file));
+      phy->TraceConnectWithoutContext (
+          "MonitorSnifferRx",
+          MakeBoundCallback (&YansWavePhyHelper::PcapSniffRxEvent, file));
     }
 }
 
 void
-YansWavePhyHelper::EnableAsciiInternal (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  Ptr<NetDevice> nd,
-  bool explicitFilename)
+YansWavePhyHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
+                                        std::string prefix,
+                                        Ptr<NetDevice> nd,
+                                        bool explicitFilename)
 {
   //
   // All of the ascii enable functions vector through here including the ones
@@ -230,12 +239,18 @@ YansWavePhyHelper::EnableAsciiInternal (
       // creation time, it doesn't seem much of a price to pay.
       //
       oss.str ("");
-      oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::WaveNetDevice/PhyEntities/*/$ns3::WifiPhy/State/RxOk";
-      Config::ConnectWithoutContext (oss.str (), MakeBoundCallback (&AsciiPhyReceiveSinkWithoutContext, theStream));
+      oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+          << "/$ns3::WaveNetDevice/PhyEntities/*/$ns3::WifiPhy/State/RxOk";
+      Config::ConnectWithoutContext (
+          oss.str (),
+          MakeBoundCallback (&AsciiPhyReceiveSinkWithoutContext, theStream));
 
       oss.str ("");
-      oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::WaveNetDevice/PhyEntities/*/$ns3::WifiPhy/State/Tx";
-      Config::ConnectWithoutContext (oss.str (), MakeBoundCallback (&AsciiPhyTransmitSinkWithoutContext, theStream));
+      oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+          << "/$ns3::WaveNetDevice/PhyEntities/*/$ns3::WifiPhy/State/Tx";
+      Config::ConnectWithoutContext (
+          oss.str (),
+          MakeBoundCallback (&AsciiPhyTransmitSinkWithoutContext, theStream));
 
       return;
     }
@@ -248,20 +263,24 @@ YansWavePhyHelper::EnableAsciiInternal (
   // with coming up with a context.
   //
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::WaveNetDevice/PhyEntities/*/$ns3::WifiPhy/RxOk";
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::WaveNetDevice/PhyEntities/*/$ns3::WifiPhy/RxOk";
   Config::Connect (oss.str (), MakeBoundCallback (&AsciiPhyReceiveSinkWithContext, stream));
 
   oss.str ("");
-  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid << "/$ns3::WaveNetDevice/PhyEntities/*/$ns3::WifiPhy/State/Tx";
+  oss << "/NodeList/" << nodeid << "/DeviceList/" << deviceid
+      << "/$ns3::WaveNetDevice/PhyEntities/*/$ns3::WifiPhy/State/Tx";
   Config::Connect (oss.str (), MakeBoundCallback (&AsciiPhyTransmitSinkWithContext, stream));
 }
 
 /********************************** WaveHelper ******************************************/
 WaveHelper::WaveHelper ()
-{}
+{
+}
 
 WaveHelper::~WaveHelper ()
-{}
+{
+}
 
 WaveHelper
 WaveHelper::Default (void)
@@ -272,9 +291,12 @@ WaveHelper::Default (void)
   helper.CreatePhys (1);
   helper.SetChannelScheduler ("ns3::DefaultChannelScheduler");
   helper.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                  "DataMode", StringValue ("OfdmRate6MbpsBW10MHz"),
-                                  "ControlMode",StringValue ("OfdmRate6MbpsBW10MHz"),
-                                  "NonUnicastMode", StringValue ("OfdmRate6MbpsBW10MHz"));
+                                  "DataMode",
+                                  StringValue ("OfdmRate6MbpsBW10MHz"),
+                                  "ControlMode",
+                                  StringValue ("OfdmRate6MbpsBW10MHz"),
+                                  "NonUnicastMode",
+                                  StringValue ("OfdmRate6MbpsBW10MHz"));
   return helper;
 }
 
@@ -304,21 +326,30 @@ WaveHelper::CreatePhys (uint32_t phys)
     }
   if (phys > ChannelManager::GetNumberOfWaveChannels ())
     {
-      NS_FATAL_ERROR ("the number of assigned WAVE PHY entities is more than the number of valid WAVE channels");
+      NS_FATAL_ERROR ("the number of assigned WAVE PHY entities is more than the number of valid "
+                      "WAVE channels");
     }
   m_physNumber = phys;
 }
 
 void
 WaveHelper::SetRemoteStationManager (std::string type,
-                                     std::string n0, const AttributeValue &v0,
-                                     std::string n1, const AttributeValue &v1,
-                                     std::string n2, const AttributeValue &v2,
-                                     std::string n3, const AttributeValue &v3,
-                                     std::string n4, const AttributeValue &v4,
-                                     std::string n5, const AttributeValue &v5,
-                                     std::string n6, const AttributeValue &v6,
-                                     std::string n7, const AttributeValue &v7)
+                                     std::string n0,
+                                     const AttributeValue& v0,
+                                     std::string n1,
+                                     const AttributeValue& v1,
+                                     std::string n2,
+                                     const AttributeValue& v2,
+                                     std::string n3,
+                                     const AttributeValue& v3,
+                                     std::string n4,
+                                     const AttributeValue& v4,
+                                     std::string n5,
+                                     const AttributeValue& v5,
+                                     std::string n6,
+                                     const AttributeValue& v6,
+                                     std::string n7,
+                                     const AttributeValue& v7)
 {
   m_stationManager = ObjectFactory ();
   m_stationManager.SetTypeId (type);
@@ -334,14 +365,22 @@ WaveHelper::SetRemoteStationManager (std::string type,
 
 void
 WaveHelper::SetChannelScheduler (std::string type,
-                                 std::string n0, const AttributeValue &v0,
-                                 std::string n1, const AttributeValue &v1,
-                                 std::string n2, const AttributeValue &v2,
-                                 std::string n3, const AttributeValue &v3,
-                                 std::string n4, const AttributeValue &v4,
-                                 std::string n5, const AttributeValue &v5,
-                                 std::string n6, const AttributeValue &v6,
-                                 std::string n7, const AttributeValue &v7)
+                                 std::string n0,
+                                 const AttributeValue& v0,
+                                 std::string n1,
+                                 const AttributeValue& v1,
+                                 std::string n2,
+                                 const AttributeValue& v2,
+                                 std::string n3,
+                                 const AttributeValue& v3,
+                                 std::string n4,
+                                 const AttributeValue& v4,
+                                 std::string n5,
+                                 const AttributeValue& v5,
+                                 std::string n6,
+                                 const AttributeValue& v6,
+                                 std::string n7,
+                                 const AttributeValue& v7)
 {
   m_channelScheduler = ObjectFactory ();
   m_channelScheduler.SetTypeId (type);
@@ -356,13 +395,16 @@ WaveHelper::SetChannelScheduler (std::string type,
 }
 
 NetDeviceContainer
-WaveHelper::Install (const WifiPhyHelper &phyHelper,  const WifiMacHelper &macHelper, NodeContainer c) const
+WaveHelper::Install (const WifiPhyHelper& phyHelper,
+                     const WifiMacHelper& macHelper,
+                     NodeContainer c) const
 {
   try
     {
-      [[maybe_unused]] const QosWaveMacHelper& qosMac = dynamic_cast<const QosWaveMacHelper&> (macHelper);
+      [[maybe_unused]] const QosWaveMacHelper& qosMac
+          = dynamic_cast<const QosWaveMacHelper&> (macHelper);
     }
-  catch (const std::bad_cast &)
+  catch (const std::bad_cast&)
     {
       NS_FATAL_ERROR ("WifiMacHelper should be the class or subclass of QosWaveMacHelper");
     }
@@ -380,20 +422,22 @@ WaveHelper::Install (const WifiPhyHelper &phyHelper,  const WifiMacHelper &macHe
 
       for (uint32_t j = 0; j != m_physNumber; ++j)
         {
-          std::vector<Ptr<WifiPhy> > phys = phyHelper.Create (node, device);
+          std::vector<Ptr<WifiPhy>> phys = phyHelper.Create (node, device);
           NS_ABORT_IF (phys.size () != 1);
           phys[0]->ConfigureStandard (WIFI_STANDARD_80211p);
-          phys[0]->SetOperatingChannel (WifiPhy::ChannelTuple {ChannelManager::GetCch (), 0,
-                                                               WIFI_PHY_BAND_5GHZ, 0});
+          phys[0]->SetOperatingChannel (
+              WifiPhy::ChannelTuple{ ChannelManager::GetCch (), 0, WIFI_PHY_BAND_5GHZ, 0 });
           device->AddPhy (phys[0]);
         }
 
       for (std::vector<uint32_t>::const_iterator k = m_macsForChannelNumber.begin ();
-           k != m_macsForChannelNumber.end (); ++k)
+           k != m_macsForChannelNumber.end ();
+           ++k)
         {
           Ptr<WifiMac> wifiMac = macHelper.Create (device, WIFI_STANDARD_80211p);
           Ptr<OcbWifiMac> ocbMac = DynamicCast<OcbWifiMac> (wifiMac);
-          ocbMac->SetWifiRemoteStationManager (m_stationManager.Create<WifiRemoteStationManager> ());
+          ocbMac->SetWifiRemoteStationManager (
+              m_stationManager.Create<WifiRemoteStationManager> ());
           ocbMac->EnableForWave (device);
           device->AddMac (*k, ocbMac);
         }
@@ -407,13 +451,13 @@ WaveHelper::Install (const WifiPhyHelper &phyHelper,  const WifiMacHelper &macHe
 }
 
 NetDeviceContainer
-WaveHelper::Install (const WifiPhyHelper &phy, const WifiMacHelper &mac, Ptr<Node> node) const
+WaveHelper::Install (const WifiPhyHelper& phy, const WifiMacHelper& mac, Ptr<Node> node) const
 {
   return Install (phy, mac, NodeContainer (node));
 }
 
 NetDeviceContainer
-WaveHelper::Install (const WifiPhyHelper &phy, const WifiMacHelper &mac, std::string nodeName) const
+WaveHelper::Install (const WifiPhyHelper& phy, const WifiMacHelper& mac, std::string nodeName) const
 {
   Ptr<Node> node = Names::Find<Node> (nodeName);
   return Install (phy, mac, NodeContainer (node));
@@ -448,15 +492,16 @@ WaveHelper::AssignStreams (NetDeviceContainer c, int64_t stream)
       if (wave)
         {
           // Handle any random numbers in the PHY objects.
-          std::vector<Ptr<WifiPhy> > phys = wave->GetPhys ();
-          for (std::vector<Ptr<WifiPhy> >::iterator j = phys.begin (); j != phys.end (); ++j)
+          std::vector<Ptr<WifiPhy>> phys = wave->GetPhys ();
+          for (std::vector<Ptr<WifiPhy>>::iterator j = phys.begin (); j != phys.end (); ++j)
             {
               currentStream += (*j)->AssignStreams (currentStream);
             }
 
           // Handle any random numbers in the MAC objects.
-          std::map<uint32_t, Ptr<OcbWifiMac> > macs = wave->GetMacs ();
-          for ( std::map<uint32_t, Ptr<OcbWifiMac> >::iterator k = macs.begin (); k != macs.end (); ++k)
+          std::map<uint32_t, Ptr<OcbWifiMac>> macs = wave->GetMacs ();
+          for (std::map<uint32_t, Ptr<OcbWifiMac>>::iterator k = macs.begin (); k != macs.end ();
+               ++k)
             {
               // Handle any random numbers in the station managers.
               Ptr<WifiRemoteStationManager> manager = k->second->GetWifiRemoteStationManager ();

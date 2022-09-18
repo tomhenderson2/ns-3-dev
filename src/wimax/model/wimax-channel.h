@@ -21,12 +21,15 @@
 #ifndef WIMAX_CHANNEL_H
 #define WIMAX_CHANNEL_H
 
-#include <list>
-#include "ns3/channel.h"
 #include "wimax-connection.h"
+
+#include "ns3/channel.h"
 #include "ns3/log.h"
 
-namespace ns3 {
+#include <list>
+
+namespace ns3
+{
 
 class WimaxPhy;
 class Packet;

@@ -73,18 +73,19 @@
 // on the specified device name, assuming that a client node is
 // on another virtual machine.  The server node will use 10.1.1.1
 
-#include <fstream>
-#include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
 #include "ns3/fd-net-device-module.h"
+#include "ns3/internet-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("EmulatedUdpEchoExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   std::string deviceName ("eth1");
   std::string encapMode ("Dix");
@@ -102,13 +103,14 @@ main (int argc, char *argv[])
   cmd.AddValue ("server", "server mode", serverMode);
   cmd.AddValue ("deviceName", "device name", deviceName);
   cmd.AddValue ("stopTime", "stop time (seconds)", stopTime);
-  cmd.AddValue ("encapsulationMode", "encapsulation mode of emu device (\"Dix\" [default] or \"Llc\")", encapMode);
+  cmd.AddValue ("encapsulationMode",
+                "encapsulation mode of emu device (\"Dix\" [default] or \"Llc\")",
+                encapMode);
   cmd.AddValue ("nNodes", "number of nodes to create (>= 2)", nNodes);
 
   cmd.Parse (argc, argv);
 
-  GlobalValue::Bind ("SimulatorImplementationType",
-                     StringValue ("ns3::RealtimeSimulatorImpl"));
+  GlobalValue::Bind ("SimulatorImplementationType", StringValue ("ns3::RealtimeSimulatorImpl"));
 
   GlobalValue::Bind ("ChecksumEnabled", BooleanValue (true));
 
@@ -155,7 +157,7 @@ main (int argc, char *argv[])
       Ptr<FdNetDevice> dev = d.Get (0)->GetObject<FdNetDevice> ();
       dev->SetAddress (Mac48Address ("00:00:00:00:00:02"));
       NS_LOG_INFO ("Assign IP Addresses.");
-      ipv4.NewAddress ();  // burn the 10.1.1.1 address so that 10.1.1.2 is next
+      ipv4.NewAddress (); // burn the 10.1.1.1 address so that 10.1.1.2 is next
       i = ipv4.Assign (d);
     }
   else if (serverMode)

@@ -22,6 +22,7 @@
 #define HEAP_SCHEDULER_H
 
 #include "scheduler.h"
+
 #include <stdint.h>
 #include <vector>
 
@@ -31,7 +32,8 @@
  * ns3::HeapScheduler declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup scheduler
@@ -84,11 +86,11 @@ public:
   virtual ~HeapScheduler ();
 
   // Inherited
-  virtual void Insert (const Scheduler::Event &ev);
+  virtual void Insert (const Scheduler::Event& ev);
   virtual bool IsEmpty (void) const;
   virtual Scheduler::Event PeekNext (void) const;
   virtual Scheduler::Event RemoveNext (void);
-  virtual void Remove (const Scheduler::Event &ev);
+  virtual void Remove (const Scheduler::Event& ev);
 
 private:
   /** Event list type:  vector of Events, managed as a heap. */

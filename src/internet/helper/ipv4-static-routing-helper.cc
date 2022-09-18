@@ -16,28 +16,33 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <vector>
-#include "ns3/log.h"
-#include "ns3/ptr.h"
-#include "ns3/names.h"
-#include "ns3/node.h"
-#include "ns3/ipv4.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/ipv4-list-routing.h"
-#include "ns3/assert.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/ipv4-routing-protocol.h"
 #include "ipv4-static-routing-helper.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4-list-routing.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/ipv4-routing-protocol.h"
+#include "ns3/ipv4.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/node.h"
+#include "ns3/ptr.h"
+
+#include <vector>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4StaticRoutingHelper");
 
 Ipv4StaticRoutingHelper::Ipv4StaticRoutingHelper ()
-{}
+{
+}
 
-Ipv4StaticRoutingHelper::Ipv4StaticRoutingHelper (const Ipv4StaticRoutingHelper &o)
-{}
+Ipv4StaticRoutingHelper::Ipv4StaticRoutingHelper (const Ipv4StaticRoutingHelper& o)
+{
+}
 
 Ipv4StaticRoutingHelper*
 Ipv4StaticRoutingHelper::Copy (void) const
@@ -50,7 +55,6 @@ Ipv4StaticRoutingHelper::Create (Ptr<Node> node) const
 {
   return CreateObject<Ipv4StaticRouting> ();
 }
-
 
 Ptr<Ipv4StaticRouting>
 Ipv4StaticRoutingHelper::GetStaticRouting (Ptr<Ipv4> ipv4) const
@@ -67,7 +71,7 @@ Ipv4StaticRoutingHelper::GetStaticRouting (Ptr<Ipv4> ipv4) const
     {
       Ptr<Ipv4ListRouting> lrp = DynamicCast<Ipv4ListRouting> (ipv4rp);
       int16_t priority;
-      for (uint32_t i = 0; i < lrp->GetNRoutingProtocols ();  i++)
+      for (uint32_t i = 0; i < lrp->GetNRoutingProtocols (); i++)
         {
           NS_LOG_LOGIC ("Searching for static routing in list");
           Ptr<Ipv4RoutingProtocol> temp = lrp->GetRoutingProtocol (i, priority);
@@ -83,12 +87,11 @@ Ipv4StaticRoutingHelper::GetStaticRouting (Ptr<Ipv4> ipv4) const
 }
 
 void
-Ipv4StaticRoutingHelper::AddMulticastRoute (
-  Ptr<Node> n,
-  Ipv4Address source,
-  Ipv4Address group,
-  Ptr<NetDevice> input,
-  NetDeviceContainer output)
+Ipv4StaticRoutingHelper::AddMulticastRoute (Ptr<Node> n,
+                                            Ipv4Address source,
+                                            Ipv4Address group,
+                                            Ptr<NetDevice> input,
+                                            NetDeviceContainer output)
 {
   Ptr<Ipv4> ipv4 = n->GetObject<Ipv4> ();
 
@@ -121,36 +124,33 @@ Ipv4StaticRoutingHelper::AddMulticastRoute (
 }
 
 void
-Ipv4StaticRoutingHelper::AddMulticastRoute (
-  Ptr<Node> n,
-  Ipv4Address source,
-  Ipv4Address group,
-  std::string inputName,
-  NetDeviceContainer output)
+Ipv4StaticRoutingHelper::AddMulticastRoute (Ptr<Node> n,
+                                            Ipv4Address source,
+                                            Ipv4Address group,
+                                            std::string inputName,
+                                            NetDeviceContainer output)
 {
   Ptr<NetDevice> input = Names::Find<NetDevice> (inputName);
   AddMulticastRoute (n, source, group, input, output);
 }
 
 void
-Ipv4StaticRoutingHelper::AddMulticastRoute (
-  std::string nName,
-  Ipv4Address source,
-  Ipv4Address group,
-  Ptr<NetDevice> input,
-  NetDeviceContainer output)
+Ipv4StaticRoutingHelper::AddMulticastRoute (std::string nName,
+                                            Ipv4Address source,
+                                            Ipv4Address group,
+                                            Ptr<NetDevice> input,
+                                            NetDeviceContainer output)
 {
   Ptr<Node> n = Names::Find<Node> (nName);
   AddMulticastRoute (n, source, group, input, output);
 }
 
 void
-Ipv4StaticRoutingHelper::AddMulticastRoute (
-  std::string nName,
-  Ipv4Address source,
-  Ipv4Address group,
-  std::string inputName,
-  NetDeviceContainer output)
+Ipv4StaticRoutingHelper::AddMulticastRoute (std::string nName,
+                                            Ipv4Address source,
+                                            Ipv4Address group,
+                                            std::string inputName,
+                                            NetDeviceContainer output)
 {
   Ptr<NetDevice> input = Names::Find<NetDevice> (inputName);
   Ptr<Node> n = Names::Find<Node> (nName);
@@ -158,9 +158,7 @@ Ipv4StaticRoutingHelper::AddMulticastRoute (
 }
 
 void
-Ipv4StaticRoutingHelper::SetDefaultMulticastRoute (
-  Ptr<Node> n,
-  Ptr<NetDevice> nd)
+Ipv4StaticRoutingHelper::SetDefaultMulticastRoute (Ptr<Node> n, Ptr<NetDevice> nd)
 {
   Ptr<Ipv4> ipv4 = n->GetObject<Ipv4> ();
   int32_t interfaceSrc = ipv4->GetInterfaceForDevice (nd);
@@ -179,27 +177,21 @@ Ipv4StaticRoutingHelper::SetDefaultMulticastRoute (
 }
 
 void
-Ipv4StaticRoutingHelper::SetDefaultMulticastRoute (
-  Ptr<Node> n,
-  std::string ndName)
+Ipv4StaticRoutingHelper::SetDefaultMulticastRoute (Ptr<Node> n, std::string ndName)
 {
   Ptr<NetDevice> nd = Names::Find<NetDevice> (ndName);
   SetDefaultMulticastRoute (n, nd);
 }
 
 void
-Ipv4StaticRoutingHelper::SetDefaultMulticastRoute (
-  std::string nName,
-  Ptr<NetDevice> nd)
+Ipv4StaticRoutingHelper::SetDefaultMulticastRoute (std::string nName, Ptr<NetDevice> nd)
 {
   Ptr<Node> n = Names::Find<Node> (nName);
   SetDefaultMulticastRoute (n, nd);
 }
 
 void
-Ipv4StaticRoutingHelper::SetDefaultMulticastRoute (
-  std::string nName,
-  std::string ndName)
+Ipv4StaticRoutingHelper::SetDefaultMulticastRoute (std::string nName, std::string ndName)
 {
   Ptr<Node> n = Names::Find<Node> (nName);
   Ptr<NetDevice> nd = Names::Find<NetDevice> (ndName);

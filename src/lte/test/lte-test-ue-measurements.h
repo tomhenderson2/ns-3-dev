@@ -25,14 +25,16 @@
 #ifndef LTE_TEST_UE_MEASUREMENTS_H
 #define LTE_TEST_UE_MEASUREMENTS_H
 
-#include <ns3/test.h>
 #include <ns3/lte-rrc-sap.h>
 #include <ns3/nstime.h>
+#include <ns3/test.h>
+
 #include <list>
 #include <set>
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 class MobilityModel;
 
@@ -40,9 +42,7 @@ class MobilityModel;
 
 using namespace ns3;
 
-
 // ===== LTE-UE-MEASUREMENTS TEST SUITE ==================================== //
-
 
 /**
  * \ingroup lte-test
@@ -56,7 +56,6 @@ class LteUeMeasurementsTestSuite : public TestSuite
 public:
   LteUeMeasurementsTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -80,7 +79,13 @@ public:
    * \param rsrqDbUe1 RSRQ in dBm UE 1
    * \param rsrqDbUe2 RSRQ in dBm UE 2
    */
-  LteUeMeasurementsTestCase (std::string name, double d1, double d2, double rsrpDbmUe1, double rsrpDbmUe2, double rsrqDbUe1, double rsrqDbUe2);
+  LteUeMeasurementsTestCase (std::string name,
+                             double d1,
+                             double d2,
+                             double rsrpDbmUe1,
+                             double rsrpDbmUe2,
+                             double rsrqDbUe1,
+                             double rsrqDbUe2);
   virtual ~LteUeMeasurementsTestCase ();
 
   /**
@@ -91,7 +96,8 @@ public:
    * \param rsrq the RSRQ
    * \param servingCell the serving cell
    */
-  void ReportUeMeasurements (uint16_t rnti, uint16_t cellId, double rsrp, double rsrq, bool servingCell);
+  void
+  ReportUeMeasurements (uint16_t rnti, uint16_t cellId, double rsrp, double rsrq, bool servingCell);
 
   /**
    * Reeive measurement report function
@@ -100,24 +106,23 @@ public:
    * \param rnti the RNTI
    * \param meas LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReport (uint64_t imsi, uint16_t cellId, uint16_t rnti, LteRrcSap::MeasurementReport meas);
+  void RecvMeasurementReport (uint64_t imsi,
+                              uint16_t cellId,
+                              uint16_t rnti,
+                              LteRrcSap::MeasurementReport meas);
 
 private:
   virtual void DoRun (void);
 
-  double m_d1; ///< distance between UE and ENB node pair
-  double m_d2; ///< distance between UE and other ENB node
-  double m_rsrpDbmUeServingCell; ///< RSRP in dBm UE 1
+  double m_d1;                    ///< distance between UE and ENB node pair
+  double m_d2;                    ///< distance between UE and other ENB node
+  double m_rsrpDbmUeServingCell;  ///< RSRP in dBm UE 1
   double m_rsrpDbmUeNeighborCell; ///< RSRP in dBm UE 2
-  double m_rsrqDbUeServingCell; ///< RSRQ in dBm UE 1
-  double m_rsrqDbUeNeighborCell; ///< RSRQ in dBm UE 2
-
+  double m_rsrqDbUeServingCell;   ///< RSRQ in dBm UE 1
+  double m_rsrqDbUeNeighborCell;  ///< RSRQ in dBm UE 2
 };
 
-
-
 // ===== LTE-UE-MEASUREMENTS-PIECEWISE-1 TEST SUITE ======================== //
-
 
 /**
  * \ingroup lte-test
@@ -131,7 +136,6 @@ class LteUeMeasurementsPiecewiseTestSuite1 : public TestSuite
 public:
   LteUeMeasurementsPiecewiseTestSuite1 ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -185,8 +189,10 @@ public:
    * \param rnti  the RNTI
    * \param report LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReportCallback (std::string context, uint64_t imsi,
-                                      uint16_t cellId, uint16_t rnti,
+  void RecvMeasurementReportCallback (std::string context,
+                                      uint64_t imsi,
+                                      uint16_t cellId,
+                                      uint16_t rnti,
                                       LteRrcSap::MeasurementReport report);
 
 private:
@@ -253,10 +259,7 @@ private:
 
 }; // end of class LteUeMeasurementsPiecewiseTestCase1
 
-
-
 // ===== LTE-UE-MEASUREMENTS-PIECEWISE-2 TEST SUITE ======================== //
-
 
 /**
  * \ingroup lte-test
@@ -270,7 +273,6 @@ class LteUeMeasurementsPiecewiseTestSuite2 : public TestSuite
 public:
   LteUeMeasurementsPiecewiseTestSuite2 ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -324,8 +326,10 @@ public:
    * \param rnti  the RNTI
    * \param report LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReportCallback (std::string context, uint64_t imsi,
-                                      uint16_t cellId, uint16_t rnti,
+  void RecvMeasurementReportCallback (std::string context,
+                                      uint64_t imsi,
+                                      uint16_t cellId,
+                                      uint16_t rnti,
                                       LteRrcSap::MeasurementReport report);
 
 private:
@@ -394,7 +398,6 @@ private:
 
 // ===== LTE-UE-MEASUREMENTS-PIECEWISE-3 TEST SUITE ======================== //
 
-
 /**
  * \ingroup lte-test
  * \ingroup tests
@@ -407,7 +410,6 @@ class LteUeMeasurementsPiecewiseTestSuite3 : public TestSuite
 public:
   LteUeMeasurementsPiecewiseTestSuite3 ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -477,8 +479,10 @@ public:
    * \param rnti  the RNTI
    * \param report LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReportCallback (std::string context, uint64_t imsi,
-                                      uint16_t cellId, uint16_t rnti,
+  void RecvMeasurementReportCallback (std::string context,
+                                      uint64_t imsi,
+                                      uint16_t cellId,
+                                      uint16_t rnti,
                                       LteRrcSap::MeasurementReport report);
 
 private:
@@ -495,7 +499,6 @@ private:
    *        measurement reports have been examined.
    */
   virtual void DoTeardown ();
-
 
   /// Teleport the eNb near function
   void TeleportEnbNear ();
@@ -528,11 +531,7 @@ private:
 
 }; // end of class LteUeMeasurementsPiecewiseTestCase3
 
-
-
-
 // ===== LTE-UE-MEASUREMENTS-HANDOVER TEST SUITE =========================== //
-
 
 /**
  * \ingroup lte-test
@@ -546,7 +545,6 @@ class LteUeMeasurementsHandoverTestSuite : public TestSuite
 public:
   LteUeMeasurementsHandoverTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -604,8 +602,10 @@ public:
    * \param rnti  the RNTI
    * \param report LteRrcSap::MeasurementReport
    */
-  void RecvMeasurementReportCallback (std::string context, uint64_t imsi,
-                                      uint16_t cellId, uint16_t rnti,
+  void RecvMeasurementReportCallback (std::string context,
+                                      uint64_t imsi,
+                                      uint16_t cellId,
+                                      uint16_t rnti,
                                       LteRrcSap::MeasurementReport report);
 
 private:

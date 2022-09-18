@@ -21,13 +21,14 @@
 #ifndef IPV6_EXTENSION_HEADER_H
 #define IPV6_EXTENSION_HEADER_H
 
-#include <vector>
-#include <list>
-#include <ostream>
+#include "ipv6-option-header.h"
 
 #include "ns3/header.h"
 #include "ns3/ipv6-address.h"
-#include "ipv6-option-header.h"
+
+#include <list>
+#include <ostream>
+#include <vector>
 
 namespace ns3
 {
@@ -90,7 +91,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -179,7 +180,7 @@ public:
    * \brief Serialize the option, prepending pad1 or padn option as necessary
    * \param option the option header to serialize
    */
-  void AddOption (Ipv6OptionHeader const& option);
+  void AddOption (const Ipv6OptionHeader& option);
 
   /**
    * \brief Get the offset where the options begin, measured from the start of
@@ -195,7 +196,6 @@ public:
   Buffer GetOptionBuffer ();
 
 private:
-
   /**
    * \brief Calculate padding.
    * \param alignment alignment
@@ -219,8 +219,7 @@ private:
  *
  * \brief Header of IPv6 Extension "Hop by Hop"
  */
-class Ipv6ExtensionHopByHopHeader : public Ipv6ExtensionHeader,
-                                    public OptionField
+class Ipv6ExtensionHopByHopHeader : public Ipv6ExtensionHeader, public OptionField
 {
 public:
   /**
@@ -249,7 +248,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -276,8 +275,7 @@ public:
  *
  * \brief Header of IPv6 Extension Destination
  */
-class Ipv6ExtensionDestinationHeader : public Ipv6ExtensionHeader,
-                                       public OptionField
+class Ipv6ExtensionDestinationHeader : public Ipv6ExtensionHeader, public OptionField
 {
 public:
   /**
@@ -306,7 +304,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -398,7 +396,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -489,7 +487,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -588,7 +586,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -655,7 +653,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -711,7 +709,7 @@ public:
    * \brief Print some information about the packet.
    * \param os output stream
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Get the serialized size of the packet.
@@ -736,4 +734,3 @@ public:
 } // namespace ns3
 
 #endif /* IPV6_EXTENSION_HEADER_H */
-

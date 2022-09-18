@@ -23,11 +23,11 @@
 #ifndef RADVD_H
 #define RADVD_H
 
-#include <map>
-
 #include "radvd-interface.h"
+
 #include "ns3/application.h"
 
+#include <map>
 
 namespace ns3
 {
@@ -104,11 +104,11 @@ protected:
 
 private:
   /// Container: Ptr to RadvdInterface
-  typedef std::list<Ptr<RadvdInterface> > RadvdInterfaceList;
+  typedef std::list<Ptr<RadvdInterface>> RadvdInterfaceList;
   /// Container Iterator: Ptr to RadvdInterface
-  typedef std::list<Ptr<RadvdInterface> >::iterator RadvdInterfaceListI;
+  typedef std::list<Ptr<RadvdInterface>>::iterator RadvdInterfaceListI;
   /// Container Const Iterator: Ptr to RadvdInterface
-  typedef std::list<Ptr<RadvdInterface> >::const_iterator RadvdInterfaceListCI;
+  typedef std::list<Ptr<RadvdInterface>>::const_iterator RadvdInterfaceListCI;
 
   /// Container: interface number, EventId
   typedef std::map<uint32_t, EventId> EventIdMap;
@@ -118,11 +118,11 @@ private:
   typedef std::map<uint32_t, EventId>::const_iterator EventIdMapCI;
 
   /// Container: interface number, Socket
-  typedef std::map<uint32_t, Ptr<Socket> > SocketMap;
+  typedef std::map<uint32_t, Ptr<Socket>> SocketMap;
   /// Container Iterator: interface number, Socket
-  typedef std::map<uint32_t, Ptr<Socket> >::iterator SocketMapI;
+  typedef std::map<uint32_t, Ptr<Socket>>::iterator SocketMapI;
   /// Container Const Iterator: interface number, Socket
-  typedef std::map<uint32_t, Ptr<Socket> >::const_iterator SocketMapCI;
+  typedef std::map<uint32_t, Ptr<Socket>>::const_iterator SocketMapCI;
 
   /**
    * \brief Start the application.
@@ -140,7 +140,9 @@ private:
    * \param dst destination address (default ff02::1)
    * \param reschedule if true another send will be reschedule (periodic)
    */
-  void Send (Ptr<RadvdInterface> config, Ipv6Address dst = Ipv6Address::GetAllNodesMulticast (), bool reschedule = false);
+  void Send (Ptr<RadvdInterface> config,
+             Ipv6Address dst = Ipv6Address::GetAllNodesMulticast (),
+             bool reschedule = false);
 
   /**
    * \brief Handle received packet, especially router solicitation
@@ -182,4 +184,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* RADVD_H */
-

@@ -23,15 +23,17 @@
 #ifndef WIMAX_SS_NET_DEVICE_H
 #define WIMAX_SS_NET_DEVICE_H
 
-#include "ns3/event-id.h"
-#include "wimax-net-device.h"
-#include "ns3/nstime.h"
-#include "wimax-mac-header.h"
-#include "ns3/uinteger.h"
-#include "ns3/ss-service-flow-manager.h"
 #include "ipcs-classifier.h"
+#include "wimax-mac-header.h"
+#include "wimax-net-device.h"
 
-namespace ns3 {
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/ss-service-flow-manager.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 class Node;
 class OfdmDlBurstProfile;
@@ -97,15 +99,18 @@ public:
    */
   void InitSubscriberStationNetDevice (void);
   /**
-   * \param lostDlMapInterval time since last received DL-MAP message before downlink synchronization is considered lost
+   * \param lostDlMapInterval time since last received DL-MAP message before downlink
+   * synchronization is considered lost
    */
   void SetLostDlMapInterval (Time lostDlMapInterval);
   /**
-   * \returns the time since last received DL-MAP message before downlink synchronization is considered lost
+   * \returns the time since last received DL-MAP message before downlink synchronization is
+   * considered lost
    */
   Time GetLostDlMapInterval (void) const;
   /**
-   * \param lostUlMapInterval Time since last received UL-MAP before uplink synchronization is considered lost
+   * \param lostUlMapInterval Time since last received UL-MAP before uplink synchronization is
+   * considered lost
    */
   void SetLostUlMapInterval (Time lostUlMapInterval);
   /**
@@ -137,7 +142,8 @@ public:
    */
   Time GetIntervalT1 (void) const;
   /**
-   * \param interval2 the wait for broadcast ranging timeout, i.e., wait for initial ranging opportunity
+   * \param interval2 the wait for broadcast ranging timeout, i.e., wait for initial ranging
+   * opportunity
    */
   void SetIntervalT2 (Time interval2);
   /**
@@ -145,7 +151,8 @@ public:
    */
   Time GetIntervalT2 (void) const;
   /**
-   * \param interval3 the ranging Response reception timeout following the transmission of a ranging request
+   * \param interval3 the ranging Response reception timeout following the transmission of a ranging
+   * request
    */
   void SetIntervalT3 (Time interval3);
   /**
@@ -227,7 +234,8 @@ public:
    */
   WimaxPhy::ModulationType GetModulationType (void) const;
   /**
-   * \param areManagementConnectionsAllocated true if the management connections are allocated, false otherwise
+   * \param areManagementConnectionsAllocated true if the management connections are allocated,
+   * false otherwise
    */
   void SetAreManagementConnectionsAllocated (bool areManagementConnectionsAllocated);
   /**
@@ -261,7 +269,7 @@ public:
    * \param connection the connection to be used
    * \returns true if successful
    */
-  bool Enqueue (Ptr<Packet> packet, const MacHeaderType &hdrType, Ptr<WimaxConnection> connection);
+  bool Enqueue (Ptr<Packet> packet, const MacHeaderType& hdrType, Ptr<WimaxConnection> connection);
   /**
    * \brief Sends a burst on the uplink frame
    * \param uiuc theOfdmUlBurstProfile
@@ -287,7 +295,7 @@ public:
    * \brief adds a new service flow
    * \param sf pointer to service flow to add
    */
-  void AddServiceFlow (ServiceFlow *sf);
+  void AddServiceFlow (ServiceFlow* sf);
   /**
    * \brief adds a new service flow
    * \param sf service flow to add
@@ -301,7 +309,7 @@ public:
    * \param eventId EventId to cancel or to map to the second argument
    * \param event EventId is set to first argument if not in stopped state
    */
-  void SetTimer (EventId eventId, EventId &event);
+  void SetTimer (EventId eventId, EventId& event);
   /**
    * \returns true if the SS is registered to a BS, false otherwise
    */
@@ -343,7 +351,7 @@ public:
   void SetServiceFlowManager (Ptr<SsServiceFlowManager> sfm);
 
   /// Callback for logging packets on ASCII traces
-  typedef Callback<void, std::string, Ptr<const Packet> > AsciiTraceCallback;
+  typedef Callback<void, std::string, Ptr<const Packet>> AsciiTraceCallback;
 
   /**
    * Set the Enqueue callback for ASCII tracing
@@ -379,7 +387,10 @@ private:
    * \param protocolNumber the protocol number
    * \returns true if successful
    */
-  bool DoSend (Ptr<Packet> packet, const Mac48Address &source, const Mac48Address &dest, uint16_t protocolNumber);
+  bool DoSend (Ptr<Packet> packet,
+               const Mac48Address& source,
+               const Mac48Address& dest,
+               uint16_t protocolNumber);
   /**
    * Receive a packet
    * \param packet the packet received
@@ -390,78 +401,85 @@ private:
    * Process DL map
    * \param dlmap the DL map
    */
-  void ProcessDlMap (const DlMap &dlmap);
+  void ProcessDlMap (const DlMap& dlmap);
   /**
    * Process UL map
    * \param ulmap the UL map
    */
-  void ProcessUlMap (const UlMap &ulmap);
+  void ProcessUlMap (const UlMap& ulmap);
   /**
    * Process DCD
    * \param dcd the DCD
    */
-  void ProcessDcd (const Dcd &dcd);
+  void ProcessDcd (const Dcd& dcd);
   /**
    * Process UCD
    * \param ucd the UCD
    */
-  void ProcessUcd (const Ucd &ucd);
+  void ProcessUcd (const Ucd& ucd);
 
   // parameters defined in Table 342
-  Time m_lostDlMapInterval; ///< in milliseconds, time since last received DL-MAP before downlink synchronization is considered lost, maximum is 600
-  Time m_lostUlMapInterval; ///< in milliseconds, time since last received UL-MAP before uplink synchronization is considered lost, maximum is 600
-  Time m_maxDcdInterval; ///< in seconds, maximum time between transmission of DCD messages
-  Time m_maxUcdInterval; ///< in seconds, maximum time between transmission of UCD messages
-  Time m_intervalT1; ///< in seconds, wait for DCD timeout
-  Time m_intervalT2; ///< in seconds, wait for broadcast ranging timeout, i.e., wait for initial ranging opportunity
-  Time m_intervalT3; ///< in milliseconds, ranging Response reception timeout following the transmission of a ranging request
-  Time m_intervalT7; ///< in seconds, wait for DSA/DSC/DSD Response timeout
+  Time m_lostDlMapInterval; ///< in milliseconds, time since last received DL-MAP before downlink
+                            ///< synchronization is considered lost, maximum is 600
+  Time m_lostUlMapInterval; ///< in milliseconds, time since last received UL-MAP before uplink
+                            ///< synchronization is considered lost, maximum is 600
+  Time m_maxDcdInterval;    ///< in seconds, maximum time between transmission of DCD messages
+  Time m_maxUcdInterval;    ///< in seconds, maximum time between transmission of UCD messages
+  Time m_intervalT1;        ///< in seconds, wait for DCD timeout
+  Time m_intervalT2;  ///< in seconds, wait for broadcast ranging timeout, i.e., wait for initial
+                      ///< ranging opportunity
+  Time m_intervalT3;  ///< in milliseconds, ranging Response reception timeout following the
+                      ///< transmission of a ranging request
+  Time m_intervalT7;  ///< in seconds, wait for DSA/DSC/DSD Response timeout
   Time m_intervalT12; ///< in seconds, wait for UCD descriptor
   Time m_intervalT20; ///< in seconds, time the SS searches for preambles on a given channel
-  Time m_intervalT21; ///< in seconds, time the SS searches for (decodable) DL-MAP on a given channel
+  Time
+      m_intervalT21; ///< in seconds, time the SS searches for (decodable) DL-MAP on a given channel
   uint8_t m_maxContentionRangingRetries; ///< maximum contention ranging retries
 
   // parameters obtained from DL-MAP
-  uint8_t m_dcdCount; ///< DCD count
+  uint8_t m_dcdCount;           ///< DCD count
   Mac48Address m_baseStationId; ///< base station ID
 
   // parameters obtained from UL-MAP
-  uint8_t m_ucdCount; ///< UCD count
+  uint8_t m_ucdCount;           ///< UCD count
   double m_allocationStartTime; ///< allocation start time
 
   // to keep the number of DL-MAP/UL-MAP IEs found in the last DL-MAP/U-MAP messages
   uint16_t m_nrDlMapElements; ///< number DL Map elements
   uint16_t m_nrUlMapElements; ///< number UL Map elements
 
-  Ptr<WimaxConnection> m_basicConnection; ///< basic connection
+  Ptr<WimaxConnection> m_basicConnection;   ///< basic connection
   Ptr<WimaxConnection> m_primaryConnection; ///< primary connection
 
-  EventId m_lostDlMapEvent; ///< lost DL map event
-  EventId m_lostUlMapEvent; ///< lost UL map event
-  EventId m_dcdWaitTimeoutEvent; ///< DCD wait timeout event
-  EventId m_ucdWaitTimeoutEvent; ///< UCD wait timeout event
+  EventId m_lostDlMapEvent;          ///< lost DL map event
+  EventId m_lostUlMapEvent;          ///< lost UL map event
+  EventId m_dcdWaitTimeoutEvent;     ///< DCD wait timeout event
+  EventId m_ucdWaitTimeoutEvent;     ///< UCD wait timeout event
   EventId m_rangOppWaitTimeoutEvent; ///< range opp wait timeout event
 
   uint32_t m_nrDlMapRecvd; ///< number DL map received
   uint32_t m_nrUlMapRecvd; ///< number UL map received
-  uint32_t m_nrDcdRecvd; ///< number DCD received
-  uint32_t m_nrUcdRecvd; ///< number UCD received
+  uint32_t m_nrDcdRecvd;   ///< number DCD received
+  uint32_t m_nrUcdRecvd;   ///< number UCD received
 
-  OfdmDlBurstProfile *m_dlBurstProfile; ///< DL burst profile
-  OfdmUlBurstProfile *m_ulBurstProfile; ///< UL burst profile
+  OfdmDlBurstProfile* m_dlBurstProfile; ///< DL burst profile
+  OfdmUlBurstProfile* m_ulBurstProfile; ///< UL burst profile
 
-  /*represents the (least robust) modulation type of the SS which it then requests in RNG-REQ and if accepted by BS uses it for receiving and
-   transmitting. currently it is set by user in simulation script, shall actually be determined based on SS's distance, power, signal etc*/
+  /*represents the (least robust) modulation type of the SS which it then requests in RNG-REQ and if
+   accepted by BS uses it for receiving and transmitting. currently it is set by user in simulation
+   script, shall actually be determined based on SS's distance, power, signal etc*/
   WimaxPhy::ModulationType m_modulationType; ///< modulation type
 
   bool m_areManagementConnectionsAllocated; ///< are management connections allocated
-  bool m_areServiceFlowsAllocated; ///< are service flows allocated
+  bool m_areServiceFlowsAllocated;          ///< are service flows allocated
 
-  Ptr<SSScheduler> m_scheduler; ///< the scheduler
+  Ptr<SSScheduler> m_scheduler;                   ///< the scheduler
   Ptr<SsServiceFlowManager> m_serviceFlowManager; ///< the service flow manager
-  Ptr<IpcsClassifier> m_classifier; ///< the classifier
+  Ptr<IpcsClassifier> m_classifier;               ///< the classifier
 
-  TracedCallback<Ptr<const Packet>, Mac48Address, const Cid &> m_traceSSRx; ///< trace SS receive callback
+  TracedCallback<Ptr<const Packet>, Mac48Address, const Cid&>
+      m_traceSSRx; ///< trace SS receive callback
 
   /**
    * The trace source fired when packets come into the "top" of the device
@@ -469,7 +487,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_ssTxTrace;
+  TracedCallback<Ptr<const Packet>> m_ssTxTrace;
 
   /**
    * The trace source fired when packets coming into the "top" of the device
@@ -477,7 +495,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_ssTxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_ssTxDropTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -486,7 +504,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_ssPromiscRxTrace;
+  TracedCallback<Ptr<const Packet>> m_ssPromiscRxTrace;
 
   /**
    * The trace source fired for packets successfully received by the device
@@ -495,7 +513,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_ssRxTrace;
+  TracedCallback<Ptr<const Packet>> m_ssRxTrace;
 
   /**
    * The trace source fired when packets coming into the "top" of the device
@@ -503,7 +521,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  TracedCallback<Ptr<const Packet> > m_ssRxDropTrace;
+  TracedCallback<Ptr<const Packet>> m_ssRxDropTrace;
 
   /// Bound callback to perform ASCII logging for Enqueue events
   AsciiTraceCallback m_asciiTxQueueEnqueueCb;

@@ -32,14 +32,17 @@
 #ifndef DSR_GRATUITOUS_REPLY_TABLE_H
 #define DSR_GRATUITOUS_REPLY_TABLE_H
 
+#include "ns3/callback.h"
+#include "ns3/ipv4-address.h"
 #include "ns3/simulator.h"
 #include "ns3/timer.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/callback.h"
+
 #include <vector>
 
-namespace ns3 {
-namespace dsr {
+namespace ns3
+{
+namespace dsr
+{
 /**
  * The gratuitous table entries, it maintains the already sent gratuitous route reply entries.
  * When the node "promiscuously" received a packet destined for other nodes, and inferred a shorter
@@ -47,8 +50,8 @@ namespace dsr {
  */
 struct GraReplyEntry
 {
-  Ipv4Address m_replyTo; ///< reply to address
-  Ipv4Address m_hearFrom; ///< heard from address
+  Ipv4Address m_replyTo;   ///< reply to address
+  Ipv4Address m_hearFrom;  ///< heard from address
   Time m_gratReplyHoldoff; ///< gratuitous reply holdoff time
 
   /**
@@ -59,16 +62,18 @@ struct GraReplyEntry
    * \param h gratuitous hold off time
    */
   GraReplyEntry (Ipv4Address t, Ipv4Address f, Time h)
-    : m_replyTo (t),
-      m_hearFrom (f),
-      m_gratReplyHoldoff (h)
-  {}
+      : m_replyTo (t),
+        m_hearFrom (f),
+        m_gratReplyHoldoff (h)
+  {
+  }
 };
+
 /**
  * \ingroup dsr
  * \brief maintain the gratuitous reply
  */
-class DsrGraReply  : public Object
+class DsrGraReply : public Object
 {
 public:
   /**
@@ -82,20 +87,24 @@ public:
 
   /// Set the gratuitous reply table size
   /// \param g The gratuitous reply table size
-  void SetGraTableSize (uint32_t g)
+  void
+  SetGraTableSize (uint32_t g)
   {
     GraReplyTableSize = g;
   }
+
   /// Get the gratuitous reply table size
   /// \returns The gratuitous reply table size
-  uint32_t GetGraTableSize () const
+  uint32_t
+  GetGraTableSize () const
   {
     return GraReplyTableSize;
   }
+
   /// Add a new gratuitous reply entry
   /// \param graTableEntry The gratuitous reply entry
   /// \return true on success
-  bool AddEntry (GraReplyEntry & graTableEntry);
+  bool AddEntry (GraReplyEntry& graTableEntry);
   /// Update the route entry if found
   /// \param replyTo Entry directed to
   /// \param replyFrom Entry heard from
@@ -104,8 +113,10 @@ public:
   bool FindAndUpdate (Ipv4Address replyTo, Ipv4Address replyFrom, Time gratReplyHoldoff);
   /// Remove all expired entries
   void Purge ();
+
   /// Remove all entries
-  void Clear ()
+  void
+  Clear ()
   {
     m_graReply.clear ();
   }
@@ -125,13 +136,14 @@ private:
      * \param b GraReplyEntry entry
      * \return true if expired, false otherwise
      */
-    bool operator() (const struct GraReplyEntry & b) const
+    bool
+    operator() (const struct GraReplyEntry& b) const
     {
       return (b.m_gratReplyHoldoff < Simulator::Now ());
     }
   };
 };
-}  // namespace dsr
-}  // namespace ns3
+} // namespace dsr
+} // namespace ns3
 
 #endif /* DSR_GRATUITOUS_REPLY_TABLE_H */

@@ -20,29 +20,32 @@
  */
 
 #include "radio-bearer-stats-calculator.h"
-#include "ns3/string.h"
-#include "ns3/nstime.h"
-#include <ns3/log.h>
-#include <vector>
-#include <algorithm>
 
-namespace ns3 {
+#include "ns3/nstime.h"
+#include "ns3/string.h"
+#include <ns3/log.h>
+
+#include <algorithm>
+#include <vector>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RadioBearerStatsCalculator");
 
-NS_OBJECT_ENSURE_REGISTERED ( RadioBearerStatsCalculator);
+NS_OBJECT_ENSURE_REGISTERED (RadioBearerStatsCalculator);
 
 RadioBearerStatsCalculator::RadioBearerStatsCalculator ()
-  : m_firstWrite (true),
-    m_pendingOutput (false),
-    m_protocolType ("RLC")
+    : m_firstWrite (true),
+      m_pendingOutput (false),
+      m_protocolType ("RLC")
 {
   NS_LOG_FUNCTION (this);
 }
 
 RadioBearerStatsCalculator::RadioBearerStatsCalculator (std::string protocolType)
-  : m_firstWrite (true),
-    m_pendingOutput (false)
+    : m_firstWrite (true),
+      m_pendingOutput (false)
 {
   NS_LOG_FUNCTION (this);
   m_protocolType = protocolType;
@@ -56,41 +59,45 @@ RadioBearerStatsCalculator::~RadioBearerStatsCalculator ()
 TypeId
 RadioBearerStatsCalculator::GetTypeId (void)
 {
-  static TypeId tid =
-    TypeId ("ns3::RadioBearerStatsCalculator")
-    .SetParent<LteStatsCalculator> ().AddConstructor<RadioBearerStatsCalculator> ()
-    .SetGroupName ("Lte")
-    .AddAttribute ("StartTime", "Start time of the on going epoch.",
-                   TimeValue (Seconds (0.)),
-                   MakeTimeAccessor (&RadioBearerStatsCalculator::SetStartTime,
-                                     &RadioBearerStatsCalculator::GetStartTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("EpochDuration", "Epoch duration.",
-                   TimeValue (Seconds (0.25)),
-                   MakeTimeAccessor (&RadioBearerStatsCalculator::GetEpoch,
-                                     &RadioBearerStatsCalculator::SetEpoch),
-                   MakeTimeChecker ())
-    .AddAttribute ("DlRlcOutputFilename",
-                   "Name of the file where the downlink results will be saved.",
-                   StringValue ("DlRlcStats.txt"),
-                   MakeStringAccessor (&LteStatsCalculator::SetDlOutputFilename),
-                   MakeStringChecker ())
-    .AddAttribute ("UlRlcOutputFilename",
-                   "Name of the file where the uplink results will be saved.",
-                   StringValue ("UlRlcStats.txt"),
-                   MakeStringAccessor (&LteStatsCalculator::SetUlOutputFilename),
-                   MakeStringChecker ())
-    .AddAttribute ("DlPdcpOutputFilename",
-                   "Name of the file where the downlink results will be saved.",
-                   StringValue ("DlPdcpStats.txt"),
-                   MakeStringAccessor (&RadioBearerStatsCalculator::SetDlPdcpOutputFilename),
-                   MakeStringChecker ())
-    .AddAttribute ("UlPdcpOutputFilename",
-                   "Name of the file where the uplink results will be saved.",
-                   StringValue ("UlPdcpStats.txt"),
-                   MakeStringAccessor (&RadioBearerStatsCalculator::SetUlPdcpOutputFilename),
-                   MakeStringChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RadioBearerStatsCalculator")
+            .SetParent<LteStatsCalculator> ()
+            .AddConstructor<RadioBearerStatsCalculator> ()
+            .SetGroupName ("Lte")
+            .AddAttribute ("StartTime",
+                           "Start time of the on going epoch.",
+                           TimeValue (Seconds (0.)),
+                           MakeTimeAccessor (&RadioBearerStatsCalculator::SetStartTime,
+                                             &RadioBearerStatsCalculator::GetStartTime),
+                           MakeTimeChecker ())
+            .AddAttribute ("EpochDuration",
+                           "Epoch duration.",
+                           TimeValue (Seconds (0.25)),
+                           MakeTimeAccessor (&RadioBearerStatsCalculator::GetEpoch,
+                                             &RadioBearerStatsCalculator::SetEpoch),
+                           MakeTimeChecker ())
+            .AddAttribute ("DlRlcOutputFilename",
+                           "Name of the file where the downlink results will be saved.",
+                           StringValue ("DlRlcStats.txt"),
+                           MakeStringAccessor (&LteStatsCalculator::SetDlOutputFilename),
+                           MakeStringChecker ())
+            .AddAttribute ("UlRlcOutputFilename",
+                           "Name of the file where the uplink results will be saved.",
+                           StringValue ("UlRlcStats.txt"),
+                           MakeStringAccessor (&LteStatsCalculator::SetUlOutputFilename),
+                           MakeStringChecker ())
+            .AddAttribute (
+                "DlPdcpOutputFilename",
+                "Name of the file where the downlink results will be saved.",
+                StringValue ("DlPdcpStats.txt"),
+                MakeStringAccessor (&RadioBearerStatsCalculator::SetDlPdcpOutputFilename),
+                MakeStringChecker ())
+            .AddAttribute (
+                "UlPdcpOutputFilename",
+                "Name of the file where the uplink results will be saved.",
+                StringValue ("UlPdcpStats.txt"),
+                MakeStringAccessor (&RadioBearerStatsCalculator::SetUlPdcpOutputFilename),
+                MakeStringChecker ());
   return tid;
 }
 
@@ -131,9 +138,13 @@ RadioBearerStatsCalculator::GetEpoch () const
 }
 
 void
-RadioBearerStatsCalculator::UlTxPdu (uint16_t cellId, uint64_t imsi, uint16_t rnti, uint8_t lcid, uint32_t packetSize)
+RadioBearerStatsCalculator::UlTxPdu (uint16_t cellId,
+                                     uint64_t imsi,
+                                     uint16_t rnti,
+                                     uint8_t lcid,
+                                     uint32_t packetSize)
 {
-  NS_LOG_FUNCTION (this << "UlTxPDU" << cellId << imsi << rnti << (uint32_t) lcid << packetSize);
+  NS_LOG_FUNCTION (this << "UlTxPDU" << cellId << imsi << rnti << (uint32_t)lcid << packetSize);
   ImsiLcidPair_t p (imsi, lcid);
   if (Simulator::Now () >= m_startTime)
     {
@@ -146,9 +157,13 @@ RadioBearerStatsCalculator::UlTxPdu (uint16_t cellId, uint64_t imsi, uint16_t rn
 }
 
 void
-RadioBearerStatsCalculator::DlTxPdu (uint16_t cellId, uint64_t imsi, uint16_t rnti, uint8_t lcid, uint32_t packetSize)
+RadioBearerStatsCalculator::DlTxPdu (uint16_t cellId,
+                                     uint64_t imsi,
+                                     uint16_t rnti,
+                                     uint8_t lcid,
+                                     uint32_t packetSize)
 {
-  NS_LOG_FUNCTION (this << "DlTxPDU" << cellId << imsi << rnti << (uint32_t) lcid << packetSize);
+  NS_LOG_FUNCTION (this << "DlTxPDU" << cellId << imsi << rnti << (uint32_t)lcid << packetSize);
   ImsiLcidPair_t p (imsi, lcid);
   if (Simulator::Now () >= m_startTime)
     {
@@ -161,10 +176,15 @@ RadioBearerStatsCalculator::DlTxPdu (uint16_t cellId, uint64_t imsi, uint16_t rn
 }
 
 void
-RadioBearerStatsCalculator::UlRxPdu (uint16_t cellId, uint64_t imsi, uint16_t rnti, uint8_t lcid, uint32_t packetSize,
+RadioBearerStatsCalculator::UlRxPdu (uint16_t cellId,
+                                     uint64_t imsi,
+                                     uint16_t rnti,
+                                     uint8_t lcid,
+                                     uint32_t packetSize,
                                      uint64_t delay)
 {
-  NS_LOG_FUNCTION (this << "UlRxPDU" << cellId << imsi << rnti << (uint32_t) lcid << packetSize << delay);
+  NS_LOG_FUNCTION (this << "UlRxPDU" << cellId << imsi << rnti << (uint32_t)lcid << packetSize
+                        << delay);
   ImsiLcidPair_t p (imsi, lcid);
   if (Simulator::Now () >= m_startTime)
     {
@@ -175,9 +195,10 @@ RadioBearerStatsCalculator::UlRxPdu (uint16_t cellId, uint64_t imsi, uint16_t rn
       Uint64StatsMap::iterator it = m_ulDelay.find (p);
       if (it == m_ulDelay.end ())
         {
-          NS_LOG_DEBUG (this << " Creating UL stats calculators for IMSI " << p.m_imsi << " and LCID " << (uint32_t) p.m_lcId);
-          m_ulDelay[p] = CreateObject<MinMaxAvgTotalCalculator<uint64_t> > ();
-          m_ulPduSize[p] = CreateObject<MinMaxAvgTotalCalculator<uint32_t> > ();
+          NS_LOG_DEBUG (this << " Creating UL stats calculators for IMSI " << p.m_imsi
+                             << " and LCID " << (uint32_t)p.m_lcId);
+          m_ulDelay[p] = CreateObject<MinMaxAvgTotalCalculator<uint64_t>> ();
+          m_ulPduSize[p] = CreateObject<MinMaxAvgTotalCalculator<uint32_t>> ();
         }
       m_ulDelay[p]->Update (delay);
       m_ulPduSize[p]->Update (packetSize);
@@ -186,9 +207,15 @@ RadioBearerStatsCalculator::UlRxPdu (uint16_t cellId, uint64_t imsi, uint16_t rn
 }
 
 void
-RadioBearerStatsCalculator::DlRxPdu (uint16_t cellId, uint64_t imsi, uint16_t rnti, uint8_t lcid, uint32_t packetSize, uint64_t delay)
+RadioBearerStatsCalculator::DlRxPdu (uint16_t cellId,
+                                     uint64_t imsi,
+                                     uint16_t rnti,
+                                     uint8_t lcid,
+                                     uint32_t packetSize,
+                                     uint64_t delay)
 {
-  NS_LOG_FUNCTION (this << "DlRxPDU" << cellId << imsi << rnti << (uint32_t) lcid << packetSize << delay);
+  NS_LOG_FUNCTION (this << "DlRxPDU" << cellId << imsi << rnti << (uint32_t)lcid << packetSize
+                        << delay);
   ImsiLcidPair_t p (imsi, lcid);
   if (Simulator::Now () >= m_startTime)
     {
@@ -199,9 +226,10 @@ RadioBearerStatsCalculator::DlRxPdu (uint16_t cellId, uint64_t imsi, uint16_t rn
       Uint64StatsMap::iterator it = m_dlDelay.find (p);
       if (it == m_dlDelay.end ())
         {
-          NS_LOG_DEBUG (this << " Creating DL stats calculators for IMSI " << p.m_imsi << " and LCID " << (uint32_t) p.m_lcId);
-          m_dlDelay[p] = CreateObject<MinMaxAvgTotalCalculator<uint64_t> > ();
-          m_dlPduSize[p] = CreateObject<MinMaxAvgTotalCalculator<uint32_t> > ();
+          NS_LOG_DEBUG (this << " Creating DL stats calculators for IMSI " << p.m_imsi
+                             << " and LCID " << (uint32_t)p.m_lcId);
+          m_dlDelay[p] = CreateObject<MinMaxAvgTotalCalculator<uint64_t>> ();
+          m_dlPduSize[p] = CreateObject<MinMaxAvgTotalCalculator<uint32_t>> ();
         }
       m_dlDelay[p]->Update (delay);
       m_dlPduSize[p]->Update (packetSize);
@@ -212,9 +240,9 @@ RadioBearerStatsCalculator::DlRxPdu (uint16_t cellId, uint64_t imsi, uint16_t rn
 void
 RadioBearerStatsCalculator::ShowResults (void)
 {
-
   NS_LOG_FUNCTION (this << GetUlOutputFilename ().c_str () << GetDlOutputFilename ().c_str ());
-  NS_LOG_INFO ("Write Rlc Stats in " << GetUlOutputFilename ().c_str () << " and in " << GetDlOutputFilename ().c_str ());
+  NS_LOG_INFO ("Write Rlc Stats in " << GetUlOutputFilename ().c_str () << " and in "
+                                     << GetDlOutputFilename ().c_str ());
 
   std::ofstream ulOutFile;
   std::ofstream dlOutFile;
@@ -264,7 +292,6 @@ RadioBearerStatsCalculator::ShowResults (void)
   WriteUlResults (ulOutFile);
   WriteDlResults (dlOutFile);
   m_pendingOutput = false;
-
 }
 
 void
@@ -273,7 +300,7 @@ RadioBearerStatsCalculator::WriteUlResults (std::ofstream& outFile)
   NS_LOG_FUNCTION (this);
 
   // Get the unique IMSI/LCID pairs list
-  std::vector < ImsiLcidPair_t > pairVector;
+  std::vector<ImsiLcidPair_t> pairVector;
   for (Uint32Map::iterator it = m_ulTxPackets.begin (); it != m_ulTxPackets.end (); ++it)
     {
       if (find (pairVector.begin (), pairVector.end (), (*it).first) == pairVector.end ())
@@ -291,12 +318,14 @@ RadioBearerStatsCalculator::WriteUlResults (std::ofstream& outFile)
     }
 
   Time endTime = m_startTime + m_epochDuration;
-  for (std::vector<ImsiLcidPair_t>::iterator it = pairVector.begin (); it != pairVector.end (); ++it)
+  for (std::vector<ImsiLcidPair_t>::iterator it = pairVector.begin (); it != pairVector.end ();
+       ++it)
     {
       ImsiLcidPair_t p = *it;
       FlowIdMap::const_iterator flowIdIt = m_flowId.find (p);
       NS_ASSERT_MSG (flowIdIt != m_flowId.end (),
-                     "FlowId (imsi " << p.m_imsi << " lcid " << (uint32_t) p.m_lcId << ") is missing");
+                     "FlowId (imsi " << p.m_imsi << " lcid " << (uint32_t)p.m_lcId
+                                     << ") is missing");
       LteFlowId_t flowId = flowIdIt->second;
       NS_ASSERT_MSG (flowId.m_lcId == p.m_lcId, "lcid mismatch");
 
@@ -305,7 +334,7 @@ RadioBearerStatsCalculator::WriteUlResults (std::ofstream& outFile)
       outFile << GetUlCellId (p.m_imsi, p.m_lcId) << "\t";
       outFile << p.m_imsi << "\t";
       outFile << flowId.m_rnti << "\t";
-      outFile << (uint32_t) flowId.m_lcId << "\t";
+      outFile << (uint32_t)flowId.m_lcId << "\t";
       outFile << GetUlTxPackets (p.m_imsi, p.m_lcId) << "\t";
       outFile << GetUlTxData (p.m_imsi, p.m_lcId) << "\t";
       outFile << GetUlRxPackets (p.m_imsi, p.m_lcId) << "\t";
@@ -332,7 +361,7 @@ RadioBearerStatsCalculator::WriteDlResults (std::ofstream& outFile)
   NS_LOG_FUNCTION (this);
 
   // Get the unique IMSI/LCID pairs list
-  std::vector < ImsiLcidPair_t > pairVector;
+  std::vector<ImsiLcidPair_t> pairVector;
   for (Uint32Map::iterator it = m_dlTxPackets.begin (); it != m_dlTxPackets.end (); ++it)
     {
       if (find (pairVector.begin (), pairVector.end (), (*it).first) == pairVector.end ())
@@ -350,12 +379,14 @@ RadioBearerStatsCalculator::WriteDlResults (std::ofstream& outFile)
     }
 
   Time endTime = m_startTime + m_epochDuration;
-  for (std::vector<ImsiLcidPair_t>::iterator pair = pairVector.begin (); pair != pairVector.end (); ++pair)
+  for (std::vector<ImsiLcidPair_t>::iterator pair = pairVector.begin (); pair != pairVector.end ();
+       ++pair)
     {
       ImsiLcidPair_t p = *pair;
       FlowIdMap::const_iterator flowIdIt = m_flowId.find (p);
       NS_ASSERT_MSG (flowIdIt != m_flowId.end (),
-                     "FlowId (imsi " << p.m_imsi << " lcid " << (uint32_t) p.m_lcId << ") is missing");
+                     "FlowId (imsi " << p.m_imsi << " lcid " << (uint32_t)p.m_lcId
+                                     << ") is missing");
       LteFlowId_t flowId = flowIdIt->second;
       NS_ASSERT_MSG (flowId.m_lcId == p.m_lcId, "lcid mismatch");
 
@@ -364,7 +395,7 @@ RadioBearerStatsCalculator::WriteDlResults (std::ofstream& outFile)
       outFile << GetDlCellId (p.m_imsi, p.m_lcId) << "\t";
       outFile << p.m_imsi << "\t";
       outFile << flowId.m_rnti << "\t";
-      outFile << (uint32_t) flowId.m_lcId << "\t";
+      outFile << (uint32_t)flowId.m_lcId << "\t";
       outFile << GetDlTxPackets (p.m_imsi, p.m_lcId) << "\t";
       outFile << GetDlTxData (p.m_imsi, p.m_lcId) << "\t";
       outFile << GetDlRxPackets (p.m_imsi, p.m_lcId) << "\t";
@@ -411,7 +442,9 @@ RadioBearerStatsCalculator::RescheduleEndEpoch (void)
   NS_LOG_FUNCTION (this);
   m_endEpochEvent.Cancel ();
   NS_ASSERT (Simulator::Now ().GetMilliSeconds () == 0); // below event time assumes this
-  m_endEpochEvent = Simulator::Schedule (m_startTime + m_epochDuration, &RadioBearerStatsCalculator::EndEpoch, this);
+  m_endEpochEvent = Simulator::Schedule (m_startTime + m_epochDuration,
+                                         &RadioBearerStatsCalculator::EndEpoch,
+                                         this);
 }
 
 void
@@ -421,13 +454,14 @@ RadioBearerStatsCalculator::EndEpoch (void)
   ShowResults ();
   ResetResults ();
   m_startTime += m_epochDuration;
-  m_endEpochEvent = Simulator::Schedule (m_epochDuration, &RadioBearerStatsCalculator::EndEpoch, this);
+  m_endEpochEvent
+      = Simulator::Schedule (m_epochDuration, &RadioBearerStatsCalculator::EndEpoch, this);
 }
 
 uint32_t
 RadioBearerStatsCalculator::GetUlTxPackets (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_ulTxPackets[p];
 }
@@ -435,7 +469,7 @@ RadioBearerStatsCalculator::GetUlTxPackets (uint64_t imsi, uint8_t lcid)
 uint32_t
 RadioBearerStatsCalculator::GetUlRxPackets (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_ulRxPackets[p];
 }
@@ -443,7 +477,7 @@ RadioBearerStatsCalculator::GetUlRxPackets (uint64_t imsi, uint8_t lcid)
 uint64_t
 RadioBearerStatsCalculator::GetUlTxData (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_ulTxData[p];
 }
@@ -451,7 +485,7 @@ RadioBearerStatsCalculator::GetUlTxData (uint64_t imsi, uint8_t lcid)
 uint64_t
 RadioBearerStatsCalculator::GetUlRxData (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_ulRxData[p];
 }
@@ -459,14 +493,13 @@ RadioBearerStatsCalculator::GetUlRxData (uint64_t imsi, uint8_t lcid)
 double
 RadioBearerStatsCalculator::GetUlDelay (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   Uint64StatsMap::iterator it = m_ulDelay.find (p);
   if (it == m_ulDelay.end ())
     {
-      NS_LOG_ERROR ("UL delay for " << imsi << " - " << (uint16_t) lcid << " not found");
+      NS_LOG_ERROR ("UL delay for " << imsi << " - " << (uint16_t)lcid << " not found");
       return 0;
-
     }
   return m_ulDelay[p]->getMean ();
 }
@@ -474,7 +507,7 @@ RadioBearerStatsCalculator::GetUlDelay (uint64_t imsi, uint8_t lcid)
 std::vector<double>
 RadioBearerStatsCalculator::GetUlDelayStats (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   std::vector<double> stats;
   Uint64StatsMap::iterator it = m_ulDelay.find (p);
@@ -485,7 +518,6 @@ RadioBearerStatsCalculator::GetUlDelayStats (uint64_t imsi, uint8_t lcid)
       stats.push_back (0.0);
       stats.push_back (0.0);
       return stats;
-
     }
   stats.push_back (m_ulDelay[p]->getMean ());
   stats.push_back (m_ulDelay[p]->getStddev ());
@@ -497,7 +529,7 @@ RadioBearerStatsCalculator::GetUlDelayStats (uint64_t imsi, uint8_t lcid)
 std::vector<double>
 RadioBearerStatsCalculator::GetUlPduSizeStats (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   std::vector<double> stats;
   Uint32StatsMap::iterator it = m_ulPduSize.find (p);
@@ -508,7 +540,6 @@ RadioBearerStatsCalculator::GetUlPduSizeStats (uint64_t imsi, uint8_t lcid)
       stats.push_back (0.0);
       stats.push_back (0.0);
       return stats;
-
     }
   stats.push_back (m_ulPduSize[p]->getMean ());
   stats.push_back (m_ulPduSize[p]->getStddev ());
@@ -520,7 +551,7 @@ RadioBearerStatsCalculator::GetUlPduSizeStats (uint64_t imsi, uint8_t lcid)
 uint32_t
 RadioBearerStatsCalculator::GetDlTxPackets (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_dlTxPackets[p];
 }
@@ -528,7 +559,7 @@ RadioBearerStatsCalculator::GetDlTxPackets (uint64_t imsi, uint8_t lcid)
 uint32_t
 RadioBearerStatsCalculator::GetDlRxPackets (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_dlRxPackets[p];
 }
@@ -536,7 +567,7 @@ RadioBearerStatsCalculator::GetDlRxPackets (uint64_t imsi, uint8_t lcid)
 uint64_t
 RadioBearerStatsCalculator::GetDlTxData (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_dlTxData[p];
 }
@@ -544,7 +575,7 @@ RadioBearerStatsCalculator::GetDlTxData (uint64_t imsi, uint8_t lcid)
 uint64_t
 RadioBearerStatsCalculator::GetDlRxData (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_dlRxData[p];
 }
@@ -552,7 +583,7 @@ RadioBearerStatsCalculator::GetDlRxData (uint64_t imsi, uint8_t lcid)
 uint32_t
 RadioBearerStatsCalculator::GetUlCellId (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_ulCellId[p];
 }
@@ -560,7 +591,7 @@ RadioBearerStatsCalculator::GetUlCellId (uint64_t imsi, uint8_t lcid)
 uint32_t
 RadioBearerStatsCalculator::GetDlCellId (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   return m_dlCellId[p];
 }
@@ -568,7 +599,7 @@ RadioBearerStatsCalculator::GetDlCellId (uint64_t imsi, uint8_t lcid)
 double
 RadioBearerStatsCalculator::GetDlDelay (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   Uint64StatsMap::iterator it = m_dlDelay.find (p);
   if (it == m_dlDelay.end ())
@@ -582,7 +613,7 @@ RadioBearerStatsCalculator::GetDlDelay (uint64_t imsi, uint8_t lcid)
 std::vector<double>
 RadioBearerStatsCalculator::GetDlDelayStats (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   std::vector<double> stats;
   Uint64StatsMap::iterator it = m_dlDelay.find (p);
@@ -593,7 +624,6 @@ RadioBearerStatsCalculator::GetDlDelayStats (uint64_t imsi, uint8_t lcid)
       stats.push_back (0.0);
       stats.push_back (0.0);
       return stats;
-
     }
   stats.push_back (m_dlDelay[p]->getMean ());
   stats.push_back (m_dlDelay[p]->getStddev ());
@@ -605,7 +635,7 @@ RadioBearerStatsCalculator::GetDlDelayStats (uint64_t imsi, uint8_t lcid)
 std::vector<double>
 RadioBearerStatsCalculator::GetDlPduSizeStats (uint64_t imsi, uint8_t lcid)
 {
-  NS_LOG_FUNCTION (this << imsi << (uint16_t) lcid);
+  NS_LOG_FUNCTION (this << imsi << (uint16_t)lcid);
   ImsiLcidPair_t p (imsi, lcid);
   std::vector<double> stats;
   Uint32StatsMap::iterator it = m_dlPduSize.find (p);
@@ -616,7 +646,6 @@ RadioBearerStatsCalculator::GetDlPduSizeStats (uint64_t imsi, uint8_t lcid)
       stats.push_back (0.0);
       stats.push_back (0.0);
       return stats;
-
     }
   stats.push_back (m_dlPduSize[p]->getMean ());
   stats.push_back (m_dlPduSize[p]->getStddev ());
@@ -662,6 +691,7 @@ RadioBearerStatsCalculator::GetUlPdcpOutputFilename (void)
 {
   return m_ulPdcpOutputFilename;
 }
+
 void
 RadioBearerStatsCalculator::SetDlPdcpOutputFilename (std::string outputFilename)
 {

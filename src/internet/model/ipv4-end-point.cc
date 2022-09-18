@@ -19,20 +19,22 @@
  */
 
 #include "ipv4-end-point.h"
-#include "ns3/packet.h"
+
 #include "ns3/log.h"
+#include "ns3/packet.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4EndPoint");
 
 Ipv4EndPoint::Ipv4EndPoint (Ipv4Address address, uint16_t port)
-  : m_localAddr (address),
-    m_localPort (port),
-    m_peerAddr (Ipv4Address::GetAny ()),
-    m_peerPort (0),
-    m_rxEnabled (true)
+    : m_localAddr (address),
+      m_localPort (port),
+      m_peerAddr (Ipv4Address::GetAny ()),
+      m_peerPort (0),
+      m_rxEnabled (true)
 {
   NS_LOG_FUNCTION (this << address << port);
 }
@@ -108,14 +110,16 @@ Ipv4EndPoint::GetBoundNetDevice (void)
 }
 
 void
-Ipv4EndPoint::SetRxCallback (Callback<void,Ptr<Packet>, Ipv4Header, uint16_t, Ptr<Ipv4Interface> > callback)
+Ipv4EndPoint::SetRxCallback (
+    Callback<void, Ptr<Packet>, Ipv4Header, uint16_t, Ptr<Ipv4Interface>> callback)
 {
   NS_LOG_FUNCTION (this << &callback);
   m_rxCallback = callback;
 }
 
 void
-Ipv4EndPoint::SetIcmpCallback (Callback<void,Ipv4Address,uint8_t,uint8_t,uint8_t,uint32_t> callback)
+Ipv4EndPoint::SetIcmpCallback (
+    Callback<void, Ipv4Address, uint8_t, uint8_t, uint8_t, uint32_t> callback)
 {
   NS_LOG_FUNCTION (this << &callback);
   m_icmpCallback = callback;
@@ -129,7 +133,9 @@ Ipv4EndPoint::SetDestroyCallback (Callback<void> callback)
 }
 
 void
-Ipv4EndPoint::ForwardUp (Ptr<Packet> p, const Ipv4Header& header, uint16_t sport,
+Ipv4EndPoint::ForwardUp (Ptr<Packet> p,
+                         const Ipv4Header& header,
+                         uint16_t sport,
                          Ptr<Ipv4Interface> incomingInterface)
 {
   NS_LOG_FUNCTION (this << p << &header << sport << incomingInterface);
@@ -141,12 +147,14 @@ Ipv4EndPoint::ForwardUp (Ptr<Packet> p, const Ipv4Header& header, uint16_t sport
 }
 
 void
-Ipv4EndPoint::ForwardIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
-                           uint8_t icmpType, uint8_t icmpCode,
+Ipv4EndPoint::ForwardIcmp (Ipv4Address icmpSource,
+                           uint8_t icmpTtl,
+                           uint8_t icmpType,
+                           uint8_t icmpCode,
                            uint32_t icmpInfo)
 {
-  NS_LOG_FUNCTION (this << icmpSource << (uint32_t)icmpTtl << (uint32_t)icmpType <<
-                   (uint32_t)icmpCode << icmpInfo);
+  NS_LOG_FUNCTION (this << icmpSource << (uint32_t)icmpTtl << (uint32_t)icmpType
+                        << (uint32_t)icmpCode << icmpInfo);
   if (!m_icmpCallback.IsNull ())
     {
       m_icmpCallback (icmpSource, icmpTtl, icmpType, icmpCode, icmpInfo);

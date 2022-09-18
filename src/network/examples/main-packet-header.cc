@@ -1,8 +1,9 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
-#include "ns3/ptr.h"
-#include "ns3/packet.h"
 #include "ns3/header.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
 #include "ns3/simulator.h"
+
 #include <iostream>
 
 using namespace ns3;
@@ -14,7 +15,6 @@ using namespace ns3;
 class MyHeader : public Header
 {
 public:
-
   MyHeader ();
   virtual ~MyHeader ();
 
@@ -35,13 +35,13 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
   virtual uint32_t GetSerializedSize (void) const;
 
 private:
-  uint16_t m_data;  //!< Header data
+  uint16_t m_data; //!< Header data
 };
 
 MyHeader::MyHeader ()
@@ -49,18 +49,18 @@ MyHeader::MyHeader ()
   // we must provide a public default constructor,
   // implicit or explicit, but never private.
 }
+
 MyHeader::~MyHeader ()
-{}
+{
+}
 
 TypeId
 MyHeader::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::MyHeader")
-    .SetParent<Header> ()
-    .AddConstructor<MyHeader> ()
-  ;
+  static TypeId tid = TypeId ("ns3::MyHeader").SetParent<Header> ().AddConstructor<MyHeader> ();
   return tid;
 }
+
 TypeId
 MyHeader::GetInstanceTypeId (void) const
 {
@@ -68,19 +68,21 @@ MyHeader::GetInstanceTypeId (void) const
 }
 
 void
-MyHeader::Print (std::ostream &os) const
+MyHeader::Print (std::ostream& os) const
 {
   // This method is invoked by the packet printing
   // routines to print the content of my header.
-  //os << "data=" << m_data << std::endl;
+  // os << "data=" << m_data << std::endl;
   os << "data=" << m_data;
 }
+
 uint32_t
 MyHeader::GetSerializedSize (void) const
 {
   // we reserve 2 bytes for our header.
   return 2;
 }
+
 void
 MyHeader::Serialize (Buffer::Iterator start) const
 {
@@ -88,6 +90,7 @@ MyHeader::Serialize (Buffer::Iterator start) const
   // we write them in network byte order.
   start.WriteHtonU16 (m_data);
 }
+
 uint32_t
 MyHeader::Deserialize (Buffer::Iterator start)
 {
@@ -105,15 +108,15 @@ MyHeader::SetData (uint16_t data)
 {
   m_data = data;
 }
+
 uint16_t
 MyHeader::GetData (void) const
 {
   return m_data;
 }
 
-
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   // Enable the packet printing through Packet::Print command.
   Packet::EnablePrinting ();

@@ -20,20 +20,32 @@
  *         Sébastien Deronne <sebastien.deronne@gmail.com> (HtSigHeader)
  */
 
+#include "ht-ppdu.h"
+
+#include "ht-phy.h"
+
+#include "ns3/log.h"
 #include "ns3/wifi-phy.h"
 #include "ns3/wifi-psdu.h"
 #include "ns3/wifi-utils.h"
-#include "ht-phy.h"
-#include "ht-ppdu.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("HtPpdu");
 
-HtPpdu::HtPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t txCenterFreq, Time ppduDuration,
-                WifiPhyBand band, uint64_t uid)
-  : OfdmPpdu (psdu, txVector, txCenterFreq, band, uid, false) //don't instantiate LSigHeader of OfdmPpdu
+HtPpdu::HtPpdu (Ptr<const WifiPsdu> psdu,
+                const WifiTxVector& txVector,
+                uint16_t txCenterFreq,
+                Time ppduDuration,
+                WifiPhyBand band,
+                uint64_t uid)
+    : OfdmPpdu (psdu,
+                txVector,
+                txCenterFreq,
+                band,
+                uid,
+                false) // don't instantiate LSigHeader of OfdmPpdu
 {
   NS_LOG_FUNCTION (this << psdu << txVector << txCenterFreq << ppduDuration << band << uid);
   uint8_t sigExtension = 0;
@@ -41,7 +53,12 @@ HtPpdu::HtPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t
     {
       sigExtension = 6;
     }
-  uint16_t length = ((ceil ((static_cast<double> (ppduDuration.GetNanoSeconds () - (20 * 1000) - (sigExtension * 1000)) / 1000) / 4.0) * 3) - 3);
+  uint16_t length = ((ceil ((static_cast<double> (ppduDuration.GetNanoSeconds () - (20 * 1000)
+                                                  - (sigExtension * 1000))
+                             / 1000)
+                            / 4.0)
+                      * 3)
+                     - 3);
   m_lSig.SetLength (length);
   m_htSig.SetMcs (txVector.GetMode ().GetMcsValue ());
   m_htSig.SetChannelWidth (m_channelWidth);
@@ -51,7 +68,8 @@ HtPpdu::HtPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t
 }
 
 HtPpdu::~HtPpdu ()
-{}
+{
+}
 
 WifiTxVector
 HtPpdu::DoGetTxVector (void) const
@@ -78,28 +96,34 @@ HtPpdu::GetTxDuration (void) const
 Ptr<WifiPpdu>
 HtPpdu::Copy (void) const
 {
-  return Create<HtPpdu> (GetPsdu (), GetTxVector (), m_txCenterFreq, GetTxDuration (), m_band, m_uid);
+  return Create<HtPpdu> (GetPsdu (),
+                         GetTxVector (),
+                         m_txCenterFreq,
+                         GetTxDuration (),
+                         m_band,
+                         m_uid);
 }
 
 HtPpdu::HtSigHeader::HtSigHeader ()
-  : m_mcs (0),
-    m_cbw20_40 (0),
-    m_htLength (0),
-    m_aggregation (0),
-    m_sgi (0)
-{}
+    : m_mcs (0),
+      m_cbw20_40 (0),
+      m_htLength (0),
+      m_aggregation (0),
+      m_sgi (0)
+{
+}
 
 HtPpdu::HtSigHeader::~HtSigHeader ()
-{}
+{
+}
 
 TypeId
 HtPpdu::HtSigHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::HtSigHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<HtSigHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<HtSigHeader> ();
   return tid;
 }
 
@@ -110,13 +134,10 @@ HtPpdu::HtSigHeader::GetInstanceTypeId (void) const
 }
 
 void
-HtPpdu::HtSigHeader::Print (std::ostream &os) const
+HtPpdu::HtSigHeader::Print (std::ostream& os) const
 {
-  os << "MCS=" << +m_mcs
-     << " HT_LENGTH=" << m_htLength
-     << " CHANNEL_WIDTH=" << GetChannelWidth ()
-     << " SGI=" << +m_sgi
-     << " AGGREGATION=" << +m_aggregation;
+  os << "MCS=" << +m_mcs << " HT_LENGTH=" << m_htLength << " CHANNEL_WIDTH=" << GetChannelWidth ()
+     << " SGI=" << +m_sgi << " AGGREGATION=" << +m_aggregation;
 }
 
 uint32_t
@@ -193,7 +214,7 @@ HtPpdu::HtSigHeader::Serialize (Buffer::Iterator start) const
   byte |= ((m_cbw20_40 & 0x01) << 7);
   start.WriteU8 (byte);
   start.WriteU16 (m_htLength);
-  byte = (0x01 << 2); //Set Reserved bit #2 to 1
+  byte = (0x01 << 2); // Set Reserved bit #2 to 1
   byte |= ((m_aggregation & 0x01) << 3);
   byte |= ((m_sgi & 0x01) << 7);
   start.WriteU8 (byte);
@@ -215,4 +236,4 @@ HtPpdu::HtSigHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -22,13 +22,14 @@
 #ifndef SNR_TO_BLOCK_ERROR_RATE_RECORD_H
 #define SNR_TO_BLOCK_ERROR_RATE_RECORD_H
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wimax
- * \brief This class represents a record (handled by SnrToBlockErrorRate manager) that keeps a mapping between
- * an SNR value and its corresponding (1) Bit Error Rate, (2) Block Error Rate, (3) Standard deviation, (4 and 5)
- * confidence interval.
+ * \brief This class represents a record (handled by SnrToBlockErrorRate manager) that keeps a
+ * mapping between an SNR value and its corresponding (1) Bit Error Rate, (2) Block Error Rate, (3)
+ * Standard deviation, (4 and 5) confidence interval.
  *
  */
 class SNRToBlockErrorRateRecord
@@ -43,8 +44,12 @@ public:
    * \param I1 the lower boundary of the confidence interval
    * \param I2 the upper boundary of the confidence interval
    */
-  SNRToBlockErrorRateRecord (double snrValue, double bitErrorRate,
-                             double BlockErrorRate, double sigma2, double I1, double I2);
+  SNRToBlockErrorRateRecord (double snrValue,
+                             double bitErrorRate,
+                             double BlockErrorRate,
+                             double sigma2,
+                             double I1,
+                             double I2);
   ~SNRToBlockErrorRateRecord (void);
 
   /**
@@ -75,8 +80,7 @@ public:
    * \brief copy a record
    * \return a copy of this record
    */
-  SNRToBlockErrorRateRecord *
-  Copy ();
+  SNRToBlockErrorRateRecord* Copy ();
 
   /**
    * \brief set the snr value
@@ -105,14 +109,14 @@ public:
   void SetI2 (double i2);
 
 private:
-  double m_snrValue; ///< SNR value
-  double m_bitErrorRate; ///< bit error rate
+  double m_snrValue;       ///< SNR value
+  double m_bitErrorRate;   ///< bit error rate
   double m_blockErrorRate; ///< block error rate
-  double m_sigma2; ///< sigma2
-  double m_i1; ///< The lower boundary of the confidence interval
-  double m_i2; ///< The upper boundary of the confidence interval
+  double m_sigma2;         ///< sigma2
+  double m_i1;             ///< The lower boundary of the confidence interval
+  double m_i2;             ///< The upper boundary of the confidence interval
 };
 
-}
+} // namespace ns3
 
 #endif /* SNR_TO_BLOCK_ERROR_RATE_RECORD_H */

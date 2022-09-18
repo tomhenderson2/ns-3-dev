@@ -18,15 +18,16 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/log.h"
-#include "ns3/simulator.h"
-
 #include "ns3/lte-pdcp.h"
+
+#include "ns3/log.h"
 #include "ns3/lte-pdcp-header.h"
 #include "ns3/lte-pdcp-sap.h"
 #include "ns3/lte-pdcp-tag.h"
+#include "ns3/simulator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LtePdcp");
 
@@ -50,11 +51,13 @@ private:
 };
 
 LtePdcpSpecificLteRlcSapUser::LtePdcpSpecificLteRlcSapUser (LtePdcp* pdcp)
-  : m_pdcp (pdcp)
-{}
+    : m_pdcp (pdcp)
+{
+}
 
 LtePdcpSpecificLteRlcSapUser::LtePdcpSpecificLteRlcSapUser ()
-{}
+{
+}
 
 void
 LtePdcpSpecificLteRlcSapUser::ReceivePdcpPdu (Ptr<Packet> p)
@@ -67,12 +70,12 @@ LtePdcpSpecificLteRlcSapUser::ReceivePdcpPdu (Ptr<Packet> p)
 NS_OBJECT_ENSURE_REGISTERED (LtePdcp);
 
 LtePdcp::LtePdcp ()
-  : m_pdcpSapUser (0),
-    m_rlcSapProvider (0),
-    m_rnti (0),
-    m_lcid (0),
-    m_txSequenceNumber (0),
-    m_rxSequenceNumber (0)
+    : m_pdcpSapUser (0),
+      m_rlcSapProvider (0),
+      m_rnti (0),
+      m_lcid (0),
+      m_txSequenceNumber (0),
+      m_rxSequenceNumber (0)
 {
   NS_LOG_FUNCTION (this);
   m_pdcpSapProvider = new LtePdcpSpecificLtePdcpSapProvider<LtePdcp> (this);
@@ -88,17 +91,16 @@ TypeId
 LtePdcp::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LtePdcp")
-    .SetParent<Object> ()
-    .SetGroupName ("Lte")
-    .AddTraceSource ("TxPDU",
-                     "PDU transmission notified to the RLC.",
-                     MakeTraceSourceAccessor (&LtePdcp::m_txPdu),
-                     "ns3::LtePdcp::PduTxTracedCallback")
-    .AddTraceSource ("RxPDU",
-                     "PDU received.",
-                     MakeTraceSourceAccessor (&LtePdcp::m_rxPdu),
-                     "ns3::LtePdcp::PduRxTracedCallback")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Lte")
+                          .AddTraceSource ("TxPDU",
+                                           "PDU transmission notified to the RLC.",
+                                           MakeTraceSourceAccessor (&LtePdcp::m_txPdu),
+                                           "ns3::LtePdcp::PduTxTracedCallback")
+                          .AddTraceSource ("RxPDU",
+                                           "PDU received.",
+                                           MakeTraceSourceAccessor (&LtePdcp::m_rxPdu),
+                                           "ns3::LtePdcp::PduRxTracedCallback");
   return tid;
 }
 
@@ -110,23 +112,22 @@ LtePdcp::DoDispose ()
   delete (m_rlcSapUser);
 }
 
-
 void
 LtePdcp::SetRnti (uint16_t rnti)
 {
-  NS_LOG_FUNCTION (this << (uint32_t) rnti);
+  NS_LOG_FUNCTION (this << (uint32_t)rnti);
   m_rnti = rnti;
 }
 
 void
 LtePdcp::SetLcId (uint8_t lcId)
 {
-  NS_LOG_FUNCTION (this << (uint32_t) lcId);
+  NS_LOG_FUNCTION (this << (uint32_t)lcId);
   m_lcid = lcId;
 }
 
 void
-LtePdcp::SetLtePdcpSapUser (LtePdcpSapUser * s)
+LtePdcp::SetLtePdcpSapUser (LtePdcpSapUser* s)
 {
   NS_LOG_FUNCTION (this << s);
   m_pdcpSapUser = s;
@@ -140,7 +141,7 @@ LtePdcp::GetLtePdcpSapProvider ()
 }
 
 void
-LtePdcp::SetLteRlcSapProvider (LteRlcSapProvider * s)
+LtePdcp::SetLteRlcSapProvider (LteRlcSapProvider* s)
 {
   NS_LOG_FUNCTION (this << s);
   m_rlcSapProvider = s;
@@ -174,7 +175,7 @@ LtePdcp::SetStatus (Status s)
 void
 LtePdcp::DoTransmitPdcpSdu (LtePdcpSapProvider::TransmitPdcpSduParameters params)
 {
-  NS_LOG_FUNCTION (this << m_rnti << static_cast <uint16_t> (m_lcid) << params.pdcpSdu->GetSize ());
+  NS_LOG_FUNCTION (this << m_rnti << static_cast<uint16_t> (m_lcid) << params.pdcpSdu->GetSize ());
   Ptr<Packet> p = params.pdcpSdu;
 
   // Sender timestamp
@@ -208,7 +209,7 @@ LtePdcp::DoTransmitPdcpSdu (LtePdcpSapProvider::TransmitPdcpSduParameters params
 void
 LtePdcp::DoReceivePdu (Ptr<Packet> p)
 {
-  NS_LOG_FUNCTION (this << m_rnti << (uint32_t) m_lcid << p->GetSize ());
+  NS_LOG_FUNCTION (this << m_rnti << (uint32_t)m_lcid << p->GetSize ());
 
   // Receiver timestamp
   PdcpTag pdcpTag;
@@ -233,6 +234,5 @@ LtePdcp::DoReceivePdu (Ptr<Packet> p)
   params.lcid = m_lcid;
   m_pdcpSapUser->ReceivePdcpSdu (params);
 }
-
 
 } // namespace ns3

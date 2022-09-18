@@ -21,9 +21,11 @@
  */
 
 #include "ascii-file.h"
+
 #include "assert.h"
 #include "fatal-error.h"
 #include "fatal-impl.h"
+
 #include <iostream>
 #include <string>
 
@@ -31,10 +33,11 @@
 // This file is used as part of the ns-3 test framework, so please refrain from
 // adding any ns-3 specific constructs such as Packet to this file.
 //
-namespace ns3 {
+namespace ns3
+{
 
 AsciiFile::AsciiFile ()
-  : m_file ()
+    : m_file ()
 {
   FatalImpl::RegisterStream (&m_file);
 }
@@ -50,6 +53,7 @@ AsciiFile::Fail (void) const
 {
   return m_file.fail ();
 }
+
 bool
 AsciiFile::Eof (void) const
 {
@@ -63,7 +67,7 @@ AsciiFile::Close (void)
 }
 
 void
-AsciiFile::Open (std::string const &filename, std::ios::openmode mode)
+AsciiFile::Open (const std::string& filename, std::ios::openmode mode)
 {
   NS_ASSERT ((mode & std::ios::app) == 0);
   NS_ASSERT (!m_file.fail ());
@@ -81,9 +85,7 @@ AsciiFile::Read (std::string& line)
 }
 
 bool
-AsciiFile::Diff (std::string const & f1,
-                 std::string const & f2,
-                 uint64_t & lineNumber)
+AsciiFile::Diff (const std::string& f1, const std::string& f2, uint64_t& lineNumber)
 {
   AsciiFile ascii1, ascii2;
   ascii1.Open (f1, std::ios::in);

@@ -21,12 +21,13 @@
 #ifndef MESH_WIFI_BEACON_H
 #define MESH_WIFI_BEACON_H
 
+#include "ns3/mesh-information-element-vector.h"
+#include "ns3/mgt-headers.h"
 #include "ns3/object.h"
 #include "ns3/packet.h"
-#include "ns3/mgt-headers.h"
-#include "ns3/mesh-information-element-vector.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiMacHeader;
 class Time;
@@ -48,15 +49,18 @@ public:
    * \param us beacon interval in microseconds
    */
   MeshWifiBeacon (Ssid ssid, SupportedRates rates, uint64_t us);
+
   /**
    * Read standard Wifi beacon header
    *
    * \returns the management beacon header
    */
-  MgtBeaconHeader BeaconHeader () const
+  MgtBeaconHeader
+  BeaconHeader () const
   {
     return m_header;
   }
+
   /**
    * Add information element
    *
@@ -92,6 +96,6 @@ private:
   MeshInformationElementVector m_elements;
 };
 
-}
+} // namespace ns3
 
 #endif /* MESH_WIFI_BEACON_H */

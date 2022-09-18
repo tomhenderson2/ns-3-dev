@@ -27,8 +27,8 @@
 #include <ns3/lte-rrc-sap.h>
 #include <ns3/nstime.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \brief Implementation of the strongest cell handover algorithm, based on RSRP
@@ -122,8 +122,6 @@ private:
 
 }; // end of class A3RsrpHandoverAlgorithm
 
-
 } // end of namespace ns3
-
 
 #endif /* A3_RSRP_HANDOVER_ALGORITHM_H */

@@ -70,17 +70,18 @@
  *  parameters.
  */
 
-#include <iostream>
-#include <sstream>
-#include <fstream>
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
 #include "ns3/internet-module.h"
-#include "ns3/network-module.h"
-#include "ns3/applications-module.h"
+#include "ns3/mesh-helper.h"
 #include "ns3/mesh-module.h"
 #include "ns3/mobility-module.h"
-#include "ns3/mesh-helper.h"
+#include "ns3/network-module.h"
 #include "ns3/yans-wifi-helper.h"
+
+#include <fstream>
+#include <iostream>
+#include <sstream>
 
 using namespace ns3;
 
@@ -104,7 +105,6 @@ RxTrace (Ptr<const Packet> p)
   g_udpRxCount++;
 }
 
-
 /**
  * \ingroup mesh
  * \brief MeshTest class
@@ -120,7 +120,7 @@ public:
    * \param argc command line argument count
    * \param argv command line arguments
    */
-  void Configure (int argc, char ** argv);
+  void Configure (int argc, char** argv);
   /**
    * Run test
    * \returns the test status
@@ -128,19 +128,19 @@ public:
   int Run ();
 
 private:
-  int       m_xSize; ///< X size
-  int       m_ySize; ///< Y size
-  double    m_step; ///< step
-  double    m_randomStart; ///< random start
-  double    m_totalTime; ///< total time
-  double    m_packetInterval; ///< packet interval
-  uint16_t  m_packetSize; ///< packet size
-  uint32_t  m_nIfaces; ///< number interfaces
-  bool      m_chan; ///< channel
-  bool      m_pcap; ///< PCAP
-  bool      m_ascii; ///< ASCII
-  std::string m_stack; ///< stack
-  std::string m_root; ///< root
+  int m_xSize;             ///< X size
+  int m_ySize;             ///< Y size
+  double m_step;           ///< step
+  double m_randomStart;    ///< random start
+  double m_totalTime;      ///< total time
+  double m_packetInterval; ///< packet interval
+  uint16_t m_packetSize;   ///< packet size
+  uint32_t m_nIfaces;      ///< number interfaces
+  bool m_chan;             ///< channel
+  bool m_pcap;             ///< PCAP
+  bool m_ascii;            ///< ASCII
+  std::string m_stack;     ///< stack
+  std::string m_root;      ///< root
   /// List of network nodes
   NodeContainer nodes;
   /// List of all mesh point devices
@@ -160,38 +160,41 @@ private:
   /// Print mesh devices diagnostics
   void Report ();
 };
-MeshTest::MeshTest () :
-  m_xSize (3),
-  m_ySize (3),
-  m_step (50.0),
-  m_randomStart (0.1),
-  m_totalTime (100.0),
-  m_packetInterval (1),
-  m_packetSize (1024),
-  m_nIfaces (1),
-  m_chan (true),
-  m_pcap (false),
-  m_ascii (false),
-  m_stack ("ns3::Dot11sStack"),
-  m_root ("ff:ff:ff:ff:ff:ff")
-{}
+
+MeshTest::MeshTest ()
+    : m_xSize (3),
+      m_ySize (3),
+      m_step (50.0),
+      m_randomStart (0.1),
+      m_totalTime (100.0),
+      m_packetInterval (1),
+      m_packetSize (1024),
+      m_nIfaces (1),
+      m_chan (true),
+      m_pcap (false),
+      m_ascii (false),
+      m_stack ("ns3::Dot11sStack"),
+      m_root ("ff:ff:ff:ff:ff:ff")
+{
+}
+
 void
-MeshTest::Configure (int argc, char *argv[])
+MeshTest::Configure (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.AddValue ("x-size", "Number of nodes in a row grid", m_xSize);
   cmd.AddValue ("y-size", "Number of rows in a grid", m_ySize);
-  cmd.AddValue ("step",   "Size of edge in our grid (meters)", m_step);
+  cmd.AddValue ("step", "Size of edge in our grid (meters)", m_step);
   // Avoid starting all mesh nodes at the same time (beacons may collide)
-  cmd.AddValue ("start",  "Maximum random start delay for beacon jitter (sec)", m_randomStart);
-  cmd.AddValue ("time",  "Simulation time (sec)", m_totalTime);
-  cmd.AddValue ("packet-interval",  "Interval between packets in UDP ping (sec)", m_packetInterval);
-  cmd.AddValue ("packet-size",  "Size of packets in UDP ping (bytes)", m_packetSize);
+  cmd.AddValue ("start", "Maximum random start delay for beacon jitter (sec)", m_randomStart);
+  cmd.AddValue ("time", "Simulation time (sec)", m_totalTime);
+  cmd.AddValue ("packet-interval", "Interval between packets in UDP ping (sec)", m_packetInterval);
+  cmd.AddValue ("packet-size", "Size of packets in UDP ping (bytes)", m_packetSize);
   cmd.AddValue ("interfaces", "Number of radio interfaces used by each mesh point", m_nIfaces);
-  cmd.AddValue ("channels",   "Use different frequency channels for different interfaces", m_chan);
-  cmd.AddValue ("pcap",   "Enable PCAP traces on interfaces", m_pcap);
-  cmd.AddValue ("ascii",   "Enable Ascii traces on interfaces", m_ascii);
-  cmd.AddValue ("stack",  "Type of protocol stack. ns3::Dot11sStack by default", m_stack);
+  cmd.AddValue ("channels", "Use different frequency channels for different interfaces", m_chan);
+  cmd.AddValue ("pcap", "Enable PCAP traces on interfaces", m_pcap);
+  cmd.AddValue ("ascii", "Enable Ascii traces on interfaces", m_ascii);
+  cmd.AddValue ("stack", "Type of protocol stack. ns3::Dot11sStack by default", m_stack);
   cmd.AddValue ("root", "Mac address of root mesh point in HWMP", m_root);
 
   cmd.Parse (argc, argv);
@@ -202,6 +205,7 @@ MeshTest::Configure (int argc, char *argv[])
       PacketMetadata::Enable ();
     }
 }
+
 void
 MeshTest::CreateNodes ()
 {
@@ -225,8 +229,8 @@ MeshTest::CreateNodes ()
     }
   else
     {
-      //If root is not set, we do not use "Root" attribute, because it
-      //is specified only for 11s
+      // If root is not set, we do not use "Root" attribute, because it
+      // is specified only for 11s
       mesh.SetStackInstaller (m_stack);
     }
   if (m_chan)
@@ -247,12 +251,18 @@ MeshTest::CreateNodes ()
   // Setup mobility - static grid topology
   MobilityHelper mobility;
   mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (m_step),
-                                 "DeltaY", DoubleValue (m_step),
-                                 "GridWidth", UintegerValue (m_xSize),
-                                 "LayoutType", StringValue ("RowFirst"));
+                                 "MinX",
+                                 DoubleValue (0.0),
+                                 "MinY",
+                                 DoubleValue (0.0),
+                                 "DeltaX",
+                                 DoubleValue (m_step),
+                                 "DeltaY",
+                                 DoubleValue (m_step),
+                                 "GridWidth",
+                                 UintegerValue (m_xSize),
+                                 "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (nodes);
   if (m_pcap)
@@ -265,6 +275,7 @@ MeshTest::CreateNodes ()
       wifiPhy.EnableAsciiAll (ascii.CreateFileStream ("mesh.tr"));
     }
 }
+
 void
 MeshTest::InstallInternetStack ()
 {
@@ -274,6 +285,7 @@ MeshTest::InstallInternetStack ()
   address.SetBase ("10.1.1.0", "255.255.255.0");
   interfaces = address.Assign (meshDevices);
 }
+
 void
 MeshTest::InstallApplication ()
 {
@@ -284,7 +296,8 @@ MeshTest::InstallApplication ()
   serverApps.Start (Seconds (1.0));
   serverApps.Stop (Seconds (m_totalTime + 1));
   UdpEchoClientHelper echoClient (interfaces.GetAddress (sinkNodeId), portNumber);
-  echoClient.SetAttribute ("MaxPackets", UintegerValue ((uint32_t)(m_totalTime * (1 / m_packetInterval))));
+  echoClient.SetAttribute ("MaxPackets",
+                           UintegerValue ((uint32_t)(m_totalTime * (1 / m_packetInterval))));
   echoClient.SetAttribute ("Interval", TimeValue (Seconds (m_packetInterval)));
   echoClient.SetAttribute ("PacketSize", UintegerValue (m_packetSize));
   ApplicationContainer clientApps = echoClient.Install (nodes.Get (0));
@@ -294,6 +307,7 @@ MeshTest::InstallApplication ()
   clientApps.Start (Seconds (1.0));
   clientApps.Stop (Seconds (m_totalTime + 1.5));
 }
+
 int
 MeshTest::Run ()
 {
@@ -304,9 +318,11 @@ MeshTest::Run ()
   Simulator::Stop (Seconds (m_totalTime + 2));
   Simulator::Run ();
   Simulator::Destroy ();
-  std::cout << "UDP echo packets sent: " << g_udpTxCount << " received: " << g_udpRxCount << std::endl;
+  std::cout << "UDP echo packets sent: " << g_udpTxCount << " received: " << g_udpRxCount
+            << std::endl;
   return 0;
 }
+
 void
 MeshTest::Report ()
 {
@@ -327,8 +343,9 @@ MeshTest::Report ()
       of.close ();
     }
 }
+
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   MeshTest t;
   t.Configure (argc, argv);

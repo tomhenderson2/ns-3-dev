@@ -18,16 +18,20 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/packet.h"
 #include "recipient-block-ack-agreement.h"
+
+#include "ctrl-headers.h"
+#include "mac-rx-middle.h"
 #include "wifi-mac-queue-item.h"
 #include "wifi-utils.h"
-#include "mac-rx-middle.h"
-#include "ctrl-headers.h"
+
+#include "ns3/log.h"
+#include "ns3/packet.h"
+
 #include <algorithm>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RecipientBlockAckAgreement");
 
@@ -38,13 +42,17 @@ RecipientBlockAckAgreement::Compare::operator() (const Key& a, const Key& b) con
          < ((b.first - *b.second + SEQNO_SPACE_SIZE) % SEQNO_SPACE_SIZE);
 }
 
-RecipientBlockAckAgreement::RecipientBlockAckAgreement (Mac48Address originator, bool amsduSupported,
-                                                        uint8_t tid, uint16_t bufferSize, uint16_t timeout,
-                                                        uint16_t startingSeq, bool htSupported)
-  : BlockAckAgreement (originator, tid)
+RecipientBlockAckAgreement::RecipientBlockAckAgreement (Mac48Address originator,
+                                                        bool amsduSupported,
+                                                        uint8_t tid,
+                                                        uint16_t bufferSize,
+                                                        uint16_t timeout,
+                                                        uint16_t startingSeq,
+                                                        bool htSupported)
+    : BlockAckAgreement (originator, tid)
 {
-  NS_LOG_FUNCTION (this << originator << amsduSupported << +tid << bufferSize
-                        << timeout << startingSeq << htSupported);
+  NS_LOG_FUNCTION (this << originator << amsduSupported << +tid << bufferSize << timeout
+                        << startingSeq << htSupported);
 
   m_amsduSupported = amsduSupported;
   m_bufferSize = bufferSize;
@@ -79,7 +87,8 @@ RecipientBlockAckAgreement::PassBufferedMpdusUntilFirstLost (void)
   // There cannot be old MPDUs in the buffer (we just check the MPDU with the
   // highest sequence number)
   NS_ASSERT (m_bufferedMpdus.empty ()
-             || GetDistance (m_bufferedMpdus.rbegin ()->first.first, m_winStartB) < SEQNO_SPACE_HALF_SIZE);
+             || GetDistance (m_bufferedMpdus.rbegin ()->first.first, m_winStartB)
+                    < SEQNO_SPACE_HALF_SIZE);
 
   auto it = m_bufferedMpdus.begin ();
 
@@ -100,7 +109,8 @@ RecipientBlockAckAgreement::PassBufferedMpdusWithSeqNumberLessThan (uint16_t new
   // There cannot be old MPDUs in the buffer (we just check the MPDU with the
   // highest sequence number)
   NS_ASSERT (m_bufferedMpdus.empty ()
-             || GetDistance (m_bufferedMpdus.rbegin ()->first.first, m_winStartB) < SEQNO_SPACE_HALF_SIZE);
+             || GetDistance (m_bufferedMpdus.rbegin ()->first.first, m_winStartB)
+                    < SEQNO_SPACE_HALF_SIZE);
 
   auto it = m_bufferedMpdus.begin ();
 
@@ -141,7 +151,7 @@ RecipientBlockAckAgreement::NotifyReceivedMpdu (Ptr<WifiMacQueueItem> mpdu)
     {
       // 1. Store the received MPDU in the buffer, if no MSDU with the same sequence
       // number is already present
-      m_bufferedMpdus.insert ({{mpdu->GetHeader ().GetSequenceNumber (), &m_winStartB}, mpdu});
+      m_bufferedMpdus.insert ({ { mpdu->GetHeader ().GetSequenceNumber (), &m_winStartB }, mpdu });
 
       // 2. Pass MSDUs or A-MSDUs up to the next MAC process if they are stored in
       // the buffer in order of increasing value of the Sequence Number subfield
@@ -154,7 +164,7 @@ RecipientBlockAckAgreement::NotifyReceivedMpdu (Ptr<WifiMacQueueItem> mpdu)
     {
       // 1. Store the received MPDU in the buffer, if no MSDU with the same sequence
       // number is already present
-      m_bufferedMpdus.insert ({{mpdu->GetHeader ().GetSequenceNumber (), &m_winStartB}, mpdu});
+      m_bufferedMpdus.insert ({ { mpdu->GetHeader ().GetSequenceNumber (), &m_winStartB }, mpdu });
 
       // 2. Set WinEndB = SN
       // 3. Set WinStartB = WinEndB – WinSizeB + 1
@@ -163,7 +173,8 @@ RecipientBlockAckAgreement::NotifyReceivedMpdu (Ptr<WifiMacQueueItem> mpdu)
       // MAC process in order of increasing Sequence Number subfield value. Gaps may
       // exist in the Sequence Number subfield values of the MSDUs or A-MSDUs that are
       // passed up to the next MAC process.
-      PassBufferedMpdusWithSeqNumberLessThan (mpdu->GetHeader ().GetSequenceNumber () - m_winSizeB + 1);
+      PassBufferedMpdusWithSeqNumberLessThan (mpdu->GetHeader ().GetSequenceNumber () - m_winSizeB
+                                              + 1);
 
       // 5. Pass MSDUs or A-MSDUs stored in the buffer up to the next MAC process in
       // order of increasing value of the Sequence Number subfield starting with
@@ -221,7 +232,8 @@ RecipientBlockAckAgreement::NotifyReceivedBar (uint16_t startingSequenceNumber)
 }
 
 void
-RecipientBlockAckAgreement::FillBlockAckBitmap (CtrlBAckResponseHeader *blockAckHeader, std::size_t index) const
+RecipientBlockAckAgreement::FillBlockAckBitmap (CtrlBAckResponseHeader* blockAckHeader,
+                                                std::size_t index) const
 {
   NS_LOG_FUNCTION (this << blockAckHeader << index);
   if (blockAckHeader->IsBasic ())
@@ -254,5 +266,4 @@ RecipientBlockAckAgreement::FillBlockAckBitmap (CtrlBAckResponseHeader *blockAck
     }
 }
 
-
-} //namespace ns3
+} // namespace ns3

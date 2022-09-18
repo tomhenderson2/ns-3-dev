@@ -18,22 +18,25 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/object-vector.h"
-#include "ns3/llc-snap-header.h"
+#include "wifi-net-device.h"
+
+#include "wifi-mac.h"
+#include "wifi-phy.h"
+
 #include "ns3/channel.h"
-#include "ns3/pointer.h"
+#include "ns3/eht-configuration.h"
+#include "ns3/he-configuration.h"
+#include "ns3/ht-configuration.h"
+#include "ns3/llc-snap-header.h"
 #include "ns3/log.h"
 #include "ns3/node.h"
+#include "ns3/object-vector.h"
+#include "ns3/pointer.h"
 #include "ns3/uinteger.h"
-#include "wifi-net-device.h"
-#include "wifi-phy.h"
-#include "wifi-mac.h"
-#include "ns3/ht-configuration.h"
 #include "ns3/vht-configuration.h"
-#include "ns3/he-configuration.h"
-#include "ns3/eht-configuration.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiNetDevice");
 
@@ -42,74 +45,83 @@ NS_OBJECT_ENSURE_REGISTERED (WifiNetDevice);
 TypeId
 WifiNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiNetDevice")
-    .SetParent<NetDevice> ()
-    .AddConstructor<WifiNetDevice> ()
-    .SetGroupName ("Wifi")
-    .AddAttribute ("Mtu", "The MAC-level Maximum Transmission Unit",
-                   UintegerValue (MAX_MSDU_SIZE - LLC_SNAP_HEADER_LENGTH),
-                   MakeUintegerAccessor (&WifiNetDevice::SetMtu,
-                                         &WifiNetDevice::GetMtu),
-                   MakeUintegerChecker<uint16_t> (1,MAX_MSDU_SIZE - LLC_SNAP_HEADER_LENGTH))
-    .AddAttribute ("Channel", "The channel attached to this device",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiNetDevice::GetChannel),
-                   MakePointerChecker<Channel> (),
-                   TypeId::DEPRECATED,
-                   "Use the Channel attribute of WifiPhy")
-    .AddAttribute ("Phy", "The PHY layer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor ((Ptr<WifiPhy> (WifiNetDevice::*) (void) const) & WifiNetDevice::GetPhy,
-                                        &WifiNetDevice::SetPhy),
-                   MakePointerChecker<WifiPhy> ())
-    .AddAttribute ("Phys", "The PHY layers attached to this device (11be multi-link devices only).",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&WifiNetDevice::GetPhy,
-                                             &WifiNetDevice::GetNPhys),
-                   MakeObjectVectorChecker<WifiPhy> ())
-    .AddAttribute ("Mac", "The MAC layer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiNetDevice::GetMac,
-                                        &WifiNetDevice::SetMac),
-                   MakePointerChecker<WifiMac> ())
-    .AddAttribute ("RemoteStationManager", "The station manager attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiNetDevice::SetRemoteStationManager,
-                                        (Ptr<WifiRemoteStationManager> (WifiNetDevice::*) (void) const) & WifiNetDevice::GetRemoteStationManager),
-                   MakePointerChecker<WifiRemoteStationManager> ())
-    .AddAttribute ("RemoteStationManagers",
-                   "The remote station managers attached to this device (11be multi-link devices only).",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&WifiNetDevice::GetRemoteStationManager,
-                                             &WifiNetDevice::GetNRemoteStationManagers),
-                   MakeObjectVectorChecker<WifiPhy> ())
-    .AddAttribute ("HtConfiguration",
-                   "The HtConfiguration object.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiNetDevice::GetHtConfiguration),
-                   MakePointerChecker<HtConfiguration> ())
-    .AddAttribute ("VhtConfiguration",
-                   "The VhtConfiguration object.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiNetDevice::GetVhtConfiguration),
-                   MakePointerChecker<VhtConfiguration> ())
-    .AddAttribute ("HeConfiguration",
-                   "The HeConfiguration object.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiNetDevice::GetHeConfiguration),
-                   MakePointerChecker<HeConfiguration> ())
-    .AddAttribute ("EhtConfiguration",
-                   "The EhtConfiguration object.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiNetDevice::GetEhtConfiguration),
-                   MakePointerChecker<EhtConfiguration> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WifiNetDevice")
+            .SetParent<NetDevice> ()
+            .AddConstructor<WifiNetDevice> ()
+            .SetGroupName ("Wifi")
+            .AddAttribute (
+                "Mtu",
+                "The MAC-level Maximum Transmission Unit",
+                UintegerValue (MAX_MSDU_SIZE - LLC_SNAP_HEADER_LENGTH),
+                MakeUintegerAccessor (&WifiNetDevice::SetMtu, &WifiNetDevice::GetMtu),
+                MakeUintegerChecker<uint16_t> (1, MAX_MSDU_SIZE - LLC_SNAP_HEADER_LENGTH))
+            .AddAttribute ("Channel",
+                           "The channel attached to this device",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiNetDevice::GetChannel),
+                           MakePointerChecker<Channel> (),
+                           TypeId::DEPRECATED,
+                           "Use the Channel attribute of WifiPhy")
+            .AddAttribute ("Phy",
+                           "The PHY layer attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor ((Ptr<WifiPhy> (WifiNetDevice::*) (void) const)
+                                                    & WifiNetDevice::GetPhy,
+                                                &WifiNetDevice::SetPhy),
+                           MakePointerChecker<WifiPhy> ())
+            .AddAttribute (
+                "Phys",
+                "The PHY layers attached to this device (11be multi-link devices only).",
+                ObjectVectorValue (),
+                MakeObjectVectorAccessor (&WifiNetDevice::GetPhy, &WifiNetDevice::GetNPhys),
+                MakeObjectVectorChecker<WifiPhy> ())
+            .AddAttribute ("Mac",
+                           "The MAC layer attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiNetDevice::GetMac, &WifiNetDevice::SetMac),
+                           MakePointerChecker<WifiMac> ())
+            .AddAttribute (
+                "RemoteStationManager",
+                "The station manager attached to this device.",
+                PointerValue (),
+                MakePointerAccessor (&WifiNetDevice::SetRemoteStationManager,
+                                     (Ptr<WifiRemoteStationManager> (WifiNetDevice::*) (void) const)
+                                         & WifiNetDevice::GetRemoteStationManager),
+                MakePointerChecker<WifiRemoteStationManager> ())
+            .AddAttribute ("RemoteStationManagers",
+                           "The remote station managers attached to this device (11be multi-link "
+                           "devices only).",
+                           ObjectVectorValue (),
+                           MakeObjectVectorAccessor (&WifiNetDevice::GetRemoteStationManager,
+                                                     &WifiNetDevice::GetNRemoteStationManagers),
+                           MakeObjectVectorChecker<WifiPhy> ())
+            .AddAttribute ("HtConfiguration",
+                           "The HtConfiguration object.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiNetDevice::GetHtConfiguration),
+                           MakePointerChecker<HtConfiguration> ())
+            .AddAttribute ("VhtConfiguration",
+                           "The VhtConfiguration object.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiNetDevice::GetVhtConfiguration),
+                           MakePointerChecker<VhtConfiguration> ())
+            .AddAttribute ("HeConfiguration",
+                           "The HeConfiguration object.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiNetDevice::GetHeConfiguration),
+                           MakePointerChecker<HeConfiguration> ())
+            .AddAttribute ("EhtConfiguration",
+                           "The EhtConfiguration object.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiNetDevice::GetEhtConfiguration),
+                           MakePointerChecker<EhtConfiguration> ());
   return tid;
 }
 
 WifiNetDevice::WifiNetDevice ()
-  : m_standard (WIFI_STANDARD_UNSPECIFIED),
-    m_configComplete (false)
+    : m_standard (WIFI_STANDARD_UNSPECIFIED),
+      m_configComplete (false)
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -199,11 +211,7 @@ WifiNetDevice::DoInitialize (void)
 void
 WifiNetDevice::CompleteConfig (void)
 {
-  if (!m_mac
-      || m_phys.empty ()
-      || m_stationManagers.empty ()
-      || !m_node
-      || m_configComplete)
+  if (!m_mac || m_phys.empty () || m_stationManagers.empty () || !m_node || m_configComplete)
     {
       return;
     }
@@ -251,7 +259,7 @@ WifiNetDevice::SetPhy (const Ptr<WifiPhy> phy)
 }
 
 void
-WifiNetDevice::SetPhys (const std::vector<Ptr<WifiPhy> >& phys)
+WifiNetDevice::SetPhys (const std::vector<Ptr<WifiPhy>>& phys)
 {
   NS_ABORT_MSG_IF (phys.size () > 1 && !m_ehtConfiguration,
                    "Multiple PHYs only allowed for 11be multi-link devices");
@@ -269,7 +277,7 @@ WifiNetDevice::SetRemoteStationManager (const Ptr<WifiRemoteStationManager> mana
 }
 
 void
-WifiNetDevice::SetRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager> >& managers)
+WifiNetDevice::SetRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager>>& managers)
 {
   NS_ABORT_MSG_IF (managers.size () > 1 && !m_ehtConfiguration,
                    "Multiple remote station managers only allowed for 11be multi-link devices");
@@ -296,7 +304,7 @@ WifiNetDevice::GetPhy (uint8_t i) const
   return GetPhys ().at (i);
 }
 
-const std::vector<Ptr<WifiPhy> >&
+const std::vector<Ptr<WifiPhy>>&
 WifiNetDevice::GetPhys (void) const
 {
   return m_phys;
@@ -321,7 +329,7 @@ WifiNetDevice::GetRemoteStationManager (uint8_t linkId) const
   return GetRemoteStationManagers ().at (linkId);
 }
 
-const std::vector<Ptr<WifiRemoteStationManager> >&
+const std::vector<Ptr<WifiRemoteStationManager>>&
 WifiNetDevice::GetRemoteStationManagers (void) const
 {
   return m_stationManagers;
@@ -424,7 +432,8 @@ WifiNetDevice::GetMulticast (Ipv4Address multicastGroup) const
   return Mac48Address::GetMulticast (multicastGroup);
 }
 
-Address WifiNetDevice::GetMulticast (Ipv6Address addr) const
+Address
+WifiNetDevice::GetMulticast (Ipv6Address addr) const
 {
   return Mac48Address::GetMulticast (addr);
 }
@@ -540,7 +549,10 @@ WifiNetDevice::LinkDown (void)
 }
 
 bool
-WifiNetDevice::SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber)
+WifiNetDevice::SendFrom (Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
+                         uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (this << packet << source << dest << protocolNumber);
   NS_ASSERT (Mac48Address::IsMatchingType (dest));
@@ -593,8 +605,10 @@ WifiNetDevice::SetVhtConfiguration (Ptr<VhtConfiguration> vhtConfiguration)
 Ptr<VhtConfiguration>
 WifiNetDevice::GetVhtConfiguration (void) const
 {
-  return (m_standard >= WIFI_STANDARD_80211ac && m_phys[SINGLE_LINK_OP_ID]->GetPhyBand () == WIFI_PHY_BAND_5GHZ
-          ? m_vhtConfiguration : nullptr);
+  return (m_standard >= WIFI_STANDARD_80211ac
+                  && m_phys[SINGLE_LINK_OP_ID]->GetPhyBand () == WIFI_PHY_BAND_5GHZ
+              ? m_vhtConfiguration
+              : nullptr);
 }
 
 void
@@ -621,4 +635,4 @@ WifiNetDevice::GetEhtConfiguration (void) const
   return (m_standard >= WIFI_STANDARD_80211be ? m_ehtConfiguration : nullptr);
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -20,16 +20,18 @@
  */
 
 #include "ns3/bsm-application.h"
+
 #include "ns3/log.h"
-#include "ns3/wave-net-device.h"
-#include "ns3/wave-mac-helper.h"
-#include "ns3/wave-helper.h"
-#include "ns3/mobility-model.h"
 #include "ns3/mobility-helper.h"
+#include "ns3/mobility-model.h"
+#include "ns3/wave-helper.h"
+#include "ns3/wave-mac-helper.h"
+#include "ns3/wave-net-device.h"
 
 NS_LOG_COMPONENT_DEFINE ("BsmApplication");
 
-namespace ns3 {
+namespace ns3
+{
 
 // (Arbitrary) port for establishing socket to transmit WAVE BSMs
 int BsmApplication::wavePort = 9080;
@@ -40,28 +42,27 @@ TypeId
 BsmApplication::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BsmApplication")
-    .SetParent<Application> ()
-    .SetGroupName ("Wave")
-    .AddConstructor<BsmApplication> ()
-  ;
+                          .SetParent<Application> ()
+                          .SetGroupName ("Wave")
+                          .AddConstructor<BsmApplication> ();
   return tid;
 }
 
 BsmApplication::BsmApplication ()
-  : m_waveBsmStats (0),
-    m_txSafetyRangesSq (),
-    m_TotalSimTime (Seconds (10)),
-    m_wavePacketSize (200),
-    m_numWavePackets (1),
-    m_waveInterval (MilliSeconds (100)),
-    m_gpsAccuracyNs (10000),
-    m_adhocTxInterfaces (0),
-    m_nodesMoving (0),
-    m_unirv (0),
-    m_nodeId (0),
-    m_chAccessMode (0),
-    m_txMaxDelay (MilliSeconds (10)),
-    m_prevTxDelay (MilliSeconds (0))
+    : m_waveBsmStats (0),
+      m_txSafetyRangesSq (),
+      m_TotalSimTime (Seconds (10)),
+      m_wavePacketSize (200),
+      m_numWavePackets (1),
+      m_waveInterval (MilliSeconds (100)),
+      m_gpsAccuracyNs (10000),
+      m_adhocTxInterfaces (0),
+      m_nodesMoving (0),
+      m_unirv (0),
+      m_nodeId (0),
+      m_chAccessMode (0),
+      m_txMaxDelay (MilliSeconds (10)),
+      m_prevTxDelay (MilliSeconds (0))
 {
   NS_LOG_FUNCTION (this);
 }
@@ -81,7 +82,8 @@ BsmApplication::DoDispose (void)
 }
 
 // Application Methods
-void BsmApplication::StartApplication () // Called at time specified by Start
+void
+BsmApplication::StartApplication () // Called at time specified by Start
 {
   NS_LOG_FUNCTION (this);
 
@@ -93,7 +95,7 @@ void BsmApplication::StartApplication () // Called at time specified by Start
   // total length of time transmitting WAVE packets
   Time totalTxTime = m_TotalSimTime - startTime;
   // total WAVE packets needing to be sent
-  m_numWavePackets = (uint32_t) (totalTxTime.GetDouble () / m_waveInterval.GetDouble ());
+  m_numWavePackets = (uint32_t)(totalTxTime.GetDouble () / m_waveInterval.GetDouble ());
 
   TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
 
@@ -171,25 +173,32 @@ void BsmApplication::StartApplication () // Called at time specified by Start
   Time txTime = startTime + tDrift + txDelay;
   // schedule transmission of first packet
   Simulator::ScheduleWithContext (recvSink->GetNode ()->GetId (),
-                                  txTime, &BsmApplication::GenerateWaveTraffic, this,
-                                  recvSink, m_wavePacketSize, m_numWavePackets, waveInterPacketInterval, m_nodeId);
+                                  txTime,
+                                  &BsmApplication::GenerateWaveTraffic,
+                                  this,
+                                  recvSink,
+                                  m_wavePacketSize,
+                                  m_numWavePackets,
+                                  waveInterPacketInterval,
+                                  m_nodeId);
 }
 
-void BsmApplication::StopApplication () // Called at time specified by Stop
+void
+BsmApplication::StopApplication () // Called at time specified by Stop
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-BsmApplication::Setup (Ipv4InterfaceContainer & i,
+BsmApplication::Setup (Ipv4InterfaceContainer& i,
                        int nodeId,
                        Time totalTime,
                        uint32_t wavePacketSize, // bytes
                        Time waveInterval,
                        double gpsAccuracyNs,
-                       std::vector <double> rangesSq,           // m ^2
+                       std::vector<double> rangesSq, // m ^2
                        Ptr<WaveBsmStats> waveBsmStats,
-                       std::vector<int> * nodesMoving,
+                       std::vector<int>* nodesMoving,
                        int chAccessMode,
                        Time txMaxDelay)
 {
@@ -220,8 +229,10 @@ BsmApplication::Setup (Ipv4InterfaceContainer & i,
 }
 
 void
-BsmApplication::GenerateWaveTraffic (Ptr<Socket> socket, uint32_t pktSize,
-                                     uint32_t pktCount, Time pktInterval,
+BsmApplication::GenerateWaveTraffic (Ptr<Socket> socket,
+                                     uint32_t pktSize,
+                                     uint32_t pktCount,
+                                     Time pktInterval,
                                      uint32_t sendingNodeId)
 {
   NS_LOG_FUNCTION (this);
@@ -249,7 +260,7 @@ BsmApplication::GenerateWaveTraffic (Ptr<Socket> socket, uint32_t pktSize,
           int wavePktsSent = m_waveBsmStats->GetTxPktCount ();
           if ((m_waveBsmStats->GetLogging () != 0) && ((wavePktsSent % 1000) == 0))
             {
-              NS_LOG_UNCOND ("Sending WAVE pkt # " << wavePktsSent );
+              NS_LOG_UNCOND ("Sending WAVE pkt # " << wavePktsSent);
             }
 
           // find other nodes within range that would be
@@ -305,8 +316,14 @@ BsmApplication::GenerateWaveTraffic (Ptr<Socket> socket, uint32_t pktSize,
       m_prevTxDelay = txDelay;
 
       Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
-                                      txTime, &BsmApplication::GenerateWaveTraffic, this,
-                                      socket, pktSize, pktCount - 1, pktInterval,  socket->GetNode ()->GetId ());
+                                      txTime,
+                                      &BsmApplication::GenerateWaveTraffic,
+                                      this,
+                                      socket,
+                                      pktSize,
+                                      pktCount - 1,
+                                      pktInterval,
+                                      socket->GetNode ()->GetId ());
     }
   else
     {
@@ -314,7 +331,8 @@ BsmApplication::GenerateWaveTraffic (Ptr<Socket> socket, uint32_t pktSize,
     }
 }
 
-void BsmApplication::ReceiveWavePacket (Ptr<Socket> socket)
+void
+BsmApplication::ReceiveWavePacket (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this);
 
@@ -330,7 +348,7 @@ void BsmApplication::ReceiveWavePacket (Ptr<Socket> socket)
           int nodes = m_adhocTxInterfaces->GetN ();
           for (int i = 0; i < nodes; i++)
             {
-              if (addr.GetIpv4 () == m_adhocTxInterfaces->GetAddress (i) )
+              if (addr.GetIpv4 () == m_adhocTxInterfaces->GetAddress (i))
                 {
                   Ptr<Node> txNode = GetNode (i);
                   HandleReceivedBsmPacket (txNode, rxNode);
@@ -340,8 +358,8 @@ void BsmApplication::ReceiveWavePacket (Ptr<Socket> socket)
     }
 }
 
-void BsmApplication::HandleReceivedBsmPacket (Ptr<Node> txNode,
-                                              Ptr<Node> rxNode)
+void
+BsmApplication::HandleReceivedBsmPacket (Ptr<Node> txNode, Ptr<Node> rxNode)
 {
   NS_LOG_FUNCTION (this);
 
@@ -377,7 +395,7 @@ BsmApplication::AssignStreams (int64_t streamIndex)
 {
   NS_LOG_FUNCTION (this);
 
-  NS_ASSERT (m_unirv);  // should be set by Setup() prevoiusly
+  NS_ASSERT (m_unirv); // should be set by Setup() prevoiusly
   m_unirv->SetStream (streamIndex);
 
   return 1;

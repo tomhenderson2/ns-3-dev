@@ -21,8 +21,8 @@
 #ifndef NS3_LENGTH_H_
 #define NS3_LENGTH_H_
 
-#include "attribute.h"
 #include "attribute-helper.h"
+#include "attribute.h"
 
 #ifdef HAVE_BOOST
 #include <boost/units/quantity.hpp>
@@ -44,7 +44,8 @@
 /**
  * ns3 namespace
  */
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup core
@@ -249,20 +250,20 @@ public:
    */
   enum Unit : uint16_t
   {
-    //Metric Units
-    Nanometer = 1,  //!< 1e<sup>-9</sup> meters
-    Micrometer,     //!< 1e<sup>-6</sup> meters
-    Millimeter,     //!< 1e<sup>-3</sup> meters
-    Centimeter,     //!< 1e<sup>-2</sup> meters
-    Meter,          //!< Base length unit in metric system
-    Kilometer,      //!< 1e<sup>3</sup> meters
-    NauticalMile,   //!< 1,852 meters
+    // Metric Units
+    Nanometer = 1, //!< 1e<sup>-9</sup> meters
+    Micrometer,    //!< 1e<sup>-6</sup> meters
+    Millimeter,    //!< 1e<sup>-3</sup> meters
+    Centimeter,    //!< 1e<sup>-2</sup> meters
+    Meter,         //!< Base length unit in metric system
+    Kilometer,     //!< 1e<sup>3</sup> meters
+    NauticalMile,  //!< 1,852 meters
 
-    //US Customary Units
-    Inch,           //!< 1/12 of a foot
-    Foot,           //!< Base length unit in US customary system
-    Yard,           //!< 3 feet
-    Mile            //!< 5,280 feet
+    // US Customary Units
+    Inch, //!< 1/12 of a foot
+    Foot, //!< Base length unit in US customary system
+    Yard, //!< 3 feet
+    Mile  //!< 5,280 feet
   };
 
   /**
@@ -278,9 +279,10 @@ public:
      * \param unit Length unit of the value
      */
     Quantity (double value, Length::Unit unit)
-      : m_value (value),
-        m_unit (unit)
-    { }
+        : m_value (value),
+          m_unit (unit)
+    {
+    }
 
     /**
      * Copy Constructor
@@ -316,7 +318,8 @@ public:
      *
      * \return The value of this quantity
      */
-    double Value () const
+    double
+    Value () const
     {
       return m_value;
     }
@@ -326,14 +329,15 @@ public:
      *
      * \return The unit of this quantity
      */
-    Length::Unit Unit () const
+    Length::Unit
+    Unit () const
     {
       return m_unit;
     }
 
   private:
-    double m_value;         //!< Value of the length
-    Length::Unit m_unit;    //!< unit of length of the value
+    double m_value;      //!< Value of the length
+    Length::Unit m_unit; //!< unit of length of the value
   };
 
   /**
@@ -616,8 +620,8 @@ public:
   Quantity As (Unit unit) const;
 
 private:
-  double m_value;      //!< Length in meters
-};  // class Length
+  double m_value; //!< Length in meters
+};                // class Length
 
 ATTRIBUTE_HELPER_HEADER (Length);
 
@@ -787,7 +791,7 @@ bool operator!= (const Length& left, const Length& right);
  *
  * \return true if \p left is less than \p right
  */
-bool operator< (const Length& left, const Length& right);
+bool operator<(const Length& left, const Length& right);
 
 /**
  * \ingroup length
@@ -993,17 +997,16 @@ Length Miles (double value);
 #ifdef HAVE_BOOST_UNITS
 template <class U, class T>
 Length::Length (boost::units::quantity<U, T> quantity)
-  :   m_value (0)
+    : m_value (0)
 {
   namespace bu = boost::units;
   using BoostMeters = bu::quantity<bu::si::length, double>;
 
-  //convert value to meters
+  // convert value to meters
   m_value = static_cast<BoostMeters> (quantity).value ();
 }
 #endif
 
-}  // namespace ns3
+} // namespace ns3
 
-#endif  /* NS3_LENGTH_H_ */
-
+#endif /* NS3_LENGTH_H_ */

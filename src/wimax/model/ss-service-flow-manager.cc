@@ -18,54 +18,58 @@
  *          Mohamed Amine Ismail <amine.ismail@sophia.inria.fr>
  */
 
-#include <stdint.h>
-#include "ns3/node.h"
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "service-flow.h"
-#include "service-flow-manager.h"
-#include "ns3/log.h"
-#include "wimax-net-device.h"
 #include "bs-net-device.h"
+#include "bs-uplink-scheduler.h"
+#include "connection-manager.h"
+#include "service-flow-manager.h"
+#include "service-flow-record.h"
+#include "service-flow.h"
+#include "ss-manager.h"
 #include "ss-net-device.h"
 #include "ss-record.h"
-#include "ns3/pointer.h"
-#include "ns3/enum.h"
-#include "wimax-connection.h"
-#include "ss-manager.h"
-#include "connection-manager.h"
-#include "bs-uplink-scheduler.h"
 #include "ss-scheduler.h"
-#include "ns3/buffer.h"
-#include "service-flow-record.h"
+#include "wimax-connection.h"
+#include "wimax-net-device.h"
 
-namespace ns3 {
+#include "ns3/buffer.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SsServiceFlowManager");
 
 SsServiceFlowManager::SsServiceFlowManager (Ptr<SubscriberStationNetDevice> device)
-  : m_device (device),
-    m_maxDsaReqRetries (100),
-    m_dsaReq (DsaReq ()),
-    m_dsaAck (DsaAck ()),
-    m_currentTransactionId (0),
-    m_transactionIdIndex (1),
-    m_dsaReqRetries (0),
-    m_pendingServiceFlow (0)
-{}
+    : m_device (device),
+      m_maxDsaReqRetries (100),
+      m_dsaReq (DsaReq ()),
+      m_dsaAck (DsaAck ()),
+      m_currentTransactionId (0),
+      m_transactionIdIndex (1),
+      m_dsaReqRetries (0),
+      m_pendingServiceFlow (0)
+{
+}
 
 SsServiceFlowManager::~SsServiceFlowManager (void)
-{}
+{
+}
 
 /* static */
 TypeId
 SsServiceFlowManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SsServiceFlowManager")
-    .SetParent<ServiceFlowManager> ()
-    .SetGroupName ("Wimax")
-    // No AddConstructor because this is an abstract class.
-  ;
+  static TypeId tid
+      = TypeId ("ns3::SsServiceFlowManager").SetParent<ServiceFlowManager> ().SetGroupName ("Wimax")
+      // No AddConstructor because this is an abstract class.
+      ;
   return tid;
 }
 
@@ -102,29 +106,30 @@ SsServiceFlowManager::GetDsaAckTimeoutEvent (void) const
 void
 SsServiceFlowManager::AddServiceFlow (ServiceFlow serviceFlow)
 {
-  ServiceFlow * sf = new ServiceFlow ();
+  ServiceFlow* sf = new ServiceFlow ();
   sf->CopyParametersFrom (serviceFlow);
   ServiceFlowManager::AddServiceFlow (sf);
 }
 
 void
-SsServiceFlowManager::AddServiceFlow (ServiceFlow *serviceFlow)
+SsServiceFlowManager::AddServiceFlow (ServiceFlow* serviceFlow)
 {
   ServiceFlowManager::AddServiceFlow (serviceFlow);
 }
 
-
 void
 SsServiceFlowManager::InitiateServiceFlows (void)
 {
-  ServiceFlow *serviceFlow = GetNextServiceFlowToAllocate ();
-  NS_ASSERT_MSG (serviceFlow != 0,"Error while initiating a new service flow: All service flows have been initiated");
+  ServiceFlow* serviceFlow = GetNextServiceFlowToAllocate ();
+  NS_ASSERT_MSG (
+      serviceFlow != 0,
+      "Error while initiating a new service flow: All service flows have been initiated");
   m_pendingServiceFlow = serviceFlow;
   ScheduleDsaReq (m_pendingServiceFlow);
 }
 
 DsaReq
-SsServiceFlowManager::CreateDsaReq (const ServiceFlow *serviceFlow)
+SsServiceFlowManager::CreateDsaReq (const ServiceFlow* serviceFlow)
 {
   DsaReq dsaReq;
   dsaReq.SetTransactionId (m_transactionIdIndex);
@@ -151,7 +156,7 @@ SsServiceFlowManager::CreateDsaAck (void)
 }
 
 void
-SsServiceFlowManager::ScheduleDsaReq (const ServiceFlow *serviceFlow)
+SsServiceFlowManager::ScheduleDsaReq (const ServiceFlow* serviceFlow)
 {
   Ptr<Packet> p = Create<Packet> ();
   DsaReq dsaReq;
@@ -191,11 +196,9 @@ SsServiceFlowManager::ScheduleDsaReq (const ServiceFlow *serviceFlow)
   m_device->Enqueue (p, MacHeaderType (), ss->GetPrimaryConnection ());
 }
 
-
 void
-SsServiceFlowManager::ProcessDsaRsp (const DsaRsp &dsaRsp)
+SsServiceFlowManager::ProcessDsaRsp (const DsaRsp& dsaRsp)
 {
-
   Ptr<SubscriberStationNetDevice> ss = m_device->GetObject<SubscriberStationNetDevice> ();
 
   // already received DSA-RSP for that particular DSA-REQ
@@ -217,17 +220,16 @@ SsServiceFlowManager::ProcessDsaRsp (const DsaRsp &dsaRsp)
   (*m_pendingServiceFlow) = sf;
   m_pendingServiceFlow->SetUnsolicitedGrantInterval (1);
   m_pendingServiceFlow->SetUnsolicitedPollingInterval (1);
-  Ptr<WimaxConnection> transportConnection = CreateObject<WimaxConnection> (sf.GetCid (),
-                                                                            Cid::TRANSPORT);
+  Ptr<WimaxConnection> transportConnection
+      = CreateObject<WimaxConnection> (sf.GetCid (), Cid::TRANSPORT);
 
   m_pendingServiceFlow->SetConnection (transportConnection);
   transportConnection->SetServiceFlow (m_pendingServiceFlow);
-  ss->GetConnectionManager ()->AddConnection (transportConnection,
-                                              Cid::TRANSPORT);
+  ss->GetConnectionManager ()->AddConnection (transportConnection, Cid::TRANSPORT);
   m_pendingServiceFlow->SetIsEnabled (true);
   m_pendingServiceFlow = 0;
   // check if all service flow have been initiated
-  ServiceFlow * serviceFlow = GetNextServiceFlowToAllocate ();
+  ServiceFlow* serviceFlow = GetNextServiceFlowToAllocate ();
   if (serviceFlow == 0)
     {
       ss->SetAreServiceFlowsAllocated (true);

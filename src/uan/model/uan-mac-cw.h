@@ -21,15 +21,16 @@
 #ifndef UAN_MAC_CW_H
 #define UAN_MAC_CW_H
 
-#include "ns3/uan-mac.h"
+#include "ns3/mac8-address.h"
 #include "ns3/nstime.h"
+#include "ns3/random-variable-stream.h"
 #include "ns3/simulator.h"
+#include "ns3/uan-mac.h"
 #include "ns3/uan-phy.h"
 #include "ns3/uan-tx-mode.h"
-#include "ns3/mac8-address.h"
-#include "ns3/random-variable-stream.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup uan
@@ -43,8 +44,7 @@ namespace ns3 {
  * Multiple Access Protocols," Selected Areas in Communications,
  * IEEE Journal on , vol.26, no.9, pp.1720-1730, December 2008
  */
-class UanMacCw : public UanMac,
-                 public UanPhyListener
+class UanMacCw : public UanMac, public UanPhyListener
 {
 public:
   /** Default constructor */
@@ -83,7 +83,7 @@ public:
   virtual Time GetSlotTime (void);
 
   // Inherited methods from UanMac
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address &dest);
+  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
   virtual void SetForwardUpCb (Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
   virtual void AttachPhy (Ptr<UanPhy> phy);
   virtual void Clear (void);
@@ -104,32 +104,32 @@ public:
    * \param [in] packet The Packet being received.
    * \param [in] proto The protocol number.
    */
-  typedef void (* QueueTracedCallback)(Ptr<const Packet> packet, uint16_t proto);
+  typedef void (*QueueTracedCallback) (Ptr<const Packet> packet, uint16_t proto);
 
 private:
   /** Enum defining possible Phy states. */
   typedef enum
   {
-    IDLE,     //!< Idle state.
-    CCABUSY,  //!< Channel busy.
-    RUNNING,  //!< Delay timer running.
-    TX        //!< Transmitting.
+    IDLE,    //!< Idle state.
+    CCABUSY, //!< Channel busy.
+    RUNNING, //!< Delay timer running.
+    TX       //!< Transmitting.
   } State;
 
   /** Forwarding up callback. */
-  Callback <void, Ptr<Packet>, uint16_t, const Mac8Address&> m_forwardUpCb;
+  Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> m_forwardUpCb;
   /** PHY layer attached to this MAC. */
   Ptr<UanPhy> m_phy;
   /** A packet destined for this MAC was received. */
-  TracedCallback<Ptr<const Packet>, UanTxMode > m_rxLogger;
+  TracedCallback<Ptr<const Packet>, UanTxMode> m_rxLogger;
   /** A packet arrived at the MAC for transmission. */
-  TracedCallback<Ptr<const Packet>, uint16_t  > m_enqueueLogger;
+  TracedCallback<Ptr<const Packet>, uint16_t> m_enqueueLogger;
   /** A packet was passed down to the PHY from the MAC. */
-  TracedCallback<Ptr<const Packet>, uint16_t  > m_dequeueLogger;
+  TracedCallback<Ptr<const Packet>, uint16_t> m_dequeueLogger;
 
   // Mac parameters
-  uint32_t m_cw;        //!< Contention window size.
-  Time m_slotTime;      //!< Slot time duration.
+  uint32_t m_cw;   //!< Contention window size.
+  Time m_slotTime; //!< Slot time duration.
 
   // State variables
   /** Time to send next packet. */
@@ -180,7 +180,7 @@ private:
 protected:
   virtual void DoDispose ();
 
-};  // class UanMacCw
+}; // class UanMacCw
 
 } // namespace ns3
 

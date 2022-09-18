@@ -22,8 +22,8 @@
 #ifndef LTE_TEST_UPLINK_POWER_CONTROL_H
 #define LTE_TEST_UPLINK_POWER_CONTROL_H
 
-#include "ns3/spectrum-value.h"
 #include "ns3/spectrum-test.h"
+#include "ns3/spectrum-value.h"
 #include "ns3/test.h"
 
 using namespace ns3;
@@ -39,7 +39,6 @@ class LteUplinkPowerControlTestSuite : public TestSuite
 public:
   LteUplinkPowerControlTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -67,8 +66,11 @@ public:
    * \param expectedPucchTxPower the expected PUCCH transmit power
    * \param expectedSrsTxPower the expected SRS transmit power
    */
-  void TeleportUe (uint32_t x, uint32_t y,
-                   double expectedPuschTxPower, double expectedPucchTxPower, double expectedSrsTxPower);
+  void TeleportUe (uint32_t x,
+                   uint32_t y,
+                   double expectedPuschTxPower,
+                   double expectedPucchTxPower,
+                   double expectedSrsTxPower);
 
   /**
    * Set TPC configuration funcction
@@ -79,8 +81,11 @@ public:
    * \param expectedPucchTxPower the expected PUCCH transmit power
    * \param expectedSrsTxPower the expected SRS transmit power
    */
-  void SetTpcConfiguration (uint32_t tpc, uint32_t tpcNum,
-                            double expectedPuschTxPower, double expectedPucchTxPower, double expectedSrsTxPower);
+  void SetTpcConfiguration (uint32_t tpc,
+                            uint32_t tpcNum,
+                            double expectedPuschTxPower,
+                            double expectedPucchTxPower,
+                            double expectedSrsTxPower);
 
   /**
    * PUSCH transmit power trace funcction
@@ -111,14 +116,14 @@ protected:
   virtual void DoRun (void);
 
   Ptr<MobilityModel> m_ueMobility; ///< UE mobility model
-  Time m_teleportTime; ///< teleport time
+  Time m_teleportTime;             ///< teleport time
 
   double m_expectedPuschTxPower; ///< expected PUSCH transmit power
   double m_expectedPucchTxPower; ///< expected PUCCH transmit power
-  double m_expectedSrsTxPower; ///< expected SRS transmit power
+  double m_expectedSrsTxPower;   ///< expected SRS transmit power
 
   Ptr<LteUePowerControl> m_ueUpc; ///< UE power control
-  bool m_accumulatedMode; ///< indicates whether accumulated mode is being used
+  bool m_accumulatedMode;         ///< indicates whether accumulated mode is being used
 
   Ptr<LteFfrSimple> m_ffrSimple; ///< FFR simple
 };

@@ -21,17 +21,19 @@
 #ifndef ATHSTATS_HELPER_H
 #define ATHSTATS_HELPER_H
 
-#include <stdint.h>
-#include <iosfwd>
-#include <string>
 #include "ns3/nstime.h"
 #include "ns3/object.h"
 #include "ns3/ptr.h"
 #include "ns3/type-id.h"
-#include "ns3/wifi-phy-state.h"
 #include "ns3/wifi-phy-common.h"
+#include "ns3/wifi-phy-state.h"
 
-namespace ns3 {
+#include <iosfwd>
+#include <stdint.h>
+#include <string>
+
+namespace ns3
+{
 
 class NetDevice;
 class NodeContainer;
@@ -55,7 +57,7 @@ public:
    * \param nodeid the node ID
    * \param deviceid the device ID
    */
-  void EnableAthstats (std::string filename,  uint32_t nodeid, uint32_t deviceid);
+  void EnableAthstats (std::string filename, uint32_t nodeid, uint32_t deviceid);
   /**
    * Enable athstats
    * \param filename the file name
@@ -79,7 +81,6 @@ private:
   Time m_interval; ///< interval
 };
 
-
 /**
  * @brief trace sink for wifi device that mimics madwifi's athstats tool.
  *
@@ -101,7 +102,7 @@ private:
  *
  * - AthstatsWifiTraceSink does never produce a cumulative report.
  */
-class AthstatsWifiTraceSink  : public Object
+class AthstatsWifiTraceSink : public Object
 {
 public:
   /**
@@ -174,7 +175,11 @@ public:
    * @param mode the WifiMode
    * @param preamble the wifi preamble
    */
-  void PhyRxOkTrace (std::string context, Ptr<const Packet> packet, double snr, WifiMode mode, WifiPreamble preamble);
+  void PhyRxOkTrace (std::string context,
+                     Ptr<const Packet> packet,
+                     double snr,
+                     WifiMode mode,
+                     WifiPreamble preamble);
 
   /**
    * Function to be called when a frame reception by the PHY
@@ -197,7 +202,11 @@ public:
    * @param preamble the wifi preamble
    * @param txPower the transmit power level
    */
-  void PhyTxTrace (std::string context, Ptr<const Packet> packet, WifiMode mode, WifiPreamble preamble, uint8_t txPower);
+  void PhyTxTrace (std::string context,
+                   Ptr<const Packet> packet,
+                   WifiMode mode,
+                   WifiPreamble preamble,
+                   uint8_t txPower);
 
   /**
    * Function to be called when the PHY layer of the considered device
@@ -215,7 +224,7 @@ public:
    *
    * @param name the name of the file to be opened.
    */
-  void Open (std::string const& name);
+  void Open (const std::string& name);
 
 private:
   /// Write status function
@@ -232,11 +241,11 @@ private:
   uint32_t m_phyRxErrorCount;    ///< PHY receive error count
   uint32_t m_phyTxCount;         ///< PHY transmit count
 
-  std::ofstream *m_writer; ///< output stream
+  std::ofstream* m_writer; ///< output stream
 
   Time m_interval; ///< interval
 
-}; //class AthstatsWifiTraceSink
+}; // class AthstatsWifiTraceSink
 
 } // namespace ns3
 

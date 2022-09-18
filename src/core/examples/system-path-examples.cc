@@ -18,11 +18,11 @@
  * Author: Peter D. Barnes, Jr. <pdbarnes@llnl.gov>
  */
 
-#include <iostream>
-#include <iomanip>
-#include <string>
-
 #include "ns3/core-module.h"
+
+#include <iomanip>
+#include <iostream>
+#include <string>
 
 /**
  * \file
@@ -34,7 +34,8 @@
 using namespace ns3;
 using namespace ns3::SystemPath;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string path = "/usr/share/dict/";
 
@@ -51,13 +52,11 @@ int main (int argc, char *argv[])
   std::cout << "FindSelfDirectory:   " << FindSelfDirectory () << std::endl;
 
   std::cout << "Demonstration path:  " << path << std::endl;
-  std::cout << "Exists?              "
-            << (Exists (path) ? "yes" : "no") << std::endl;
+  std::cout << "Exists?              " << (Exists (path) ? "yes" : "no") << std::endl;
 
   auto foo = Append (path, "foo");
   std::cout << "Append 'foo':        " << foo << std::endl;
-  std::cout << "Exists?              "
-            << (Exists (foo) ? "yes" : "no") << std::endl;
+  std::cout << "Exists?              " << (Exists (foo) ? "yes" : "no") << std::endl;
 
   std::cout << "Split path:\n";
   auto items = Split (path);
@@ -80,7 +79,6 @@ int main (int argc, char *argv[])
     {
       std::cout << "    '" << item << "'\n";
     }
-
 
   return 0;
 }

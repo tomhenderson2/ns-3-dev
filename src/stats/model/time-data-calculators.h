@@ -21,12 +21,13 @@
 #ifndef TIME_DATA_CALCULATORS_H
 #define TIME_DATA_CALCULATORS_H
 
-#include "ns3/nstime.h"
-
 #include "data-calculator.h"
 #include "data-output-interface.h"
 
-namespace ns3 {
+#include "ns3/nstime.h"
+
+namespace ns3
+{
 
 //------------------------------------------------------------
 //--------------------------------------------
@@ -38,7 +39,7 @@ namespace ns3 {
  * are setting the maximum value, which can be worked around easily
  * as it done here, and dividing to get the average, which is not as
  * easily worked around.
-*/
+ */
 class TimeMinMaxAvgTotalCalculator : public DataCalculator
 {
 public:
@@ -61,7 +62,7 @@ public:
    * Outputs data based on the provided callback
    * \param callback
    */
-  virtual void Output (DataOutputCallback &callback) const;
+  virtual void Output (DataOutputCallback& callback) const;
 
 protected:
   virtual void DoDispose (void);
@@ -75,7 +76,6 @@ protected:
 };
 
 // end namespace ns3
-}
-
+} // namespace ns3
 
 #endif /* TIME_DATA_CALCULATORS_H */

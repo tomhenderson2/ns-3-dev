@@ -24,8 +24,10 @@
 #include "ns3/mac48-address.h"
 #include "ns3/mesh-information-element-vector.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  * \brief See 7.3.2.97 of 802.11s draft 2.07
@@ -128,12 +130,12 @@ public:
   uint32_t GetOriginatorSeqNumber () const;
 
   /// Decrement TTL function
-  void  DecrementTtl ();
+  void DecrementTtl ();
   /**
    * Increment metric function
    * \param metric the metric to increment
    */
-  void  IncrementMetric (uint32_t metric);
+  void IncrementMetric (uint32_t metric);
 
   // Inherited from WifiInformationElement
   virtual WifiInformationElementId ElementId () const;
@@ -143,15 +145,15 @@ public:
   virtual void Print (std::ostream& os) const;
 
 private:
-  uint8_t  m_flags; ///< flags
-  uint8_t  m_hopcount; ///< hop count
-  uint8_t  m_ttl; ///< TTL
+  uint8_t m_flags;                   ///< flags
+  uint8_t m_hopcount;                ///< hop count
+  uint8_t m_ttl;                     ///< TTL
   Mac48Address m_destinationAddress; ///< destination address
-  uint32_t m_destSeqNumber; ///< destination sequence number
-  uint32_t m_lifetime; ///< lifetime
-  uint32_t m_metric; ///< metric
-  Mac48Address m_originatorAddress; ///< originator address
-  uint32_t m_originatorSeqNumber; ///< originator sequence number
+  uint32_t m_destSeqNumber;          ///< destination sequence number
+  uint32_t m_lifetime;               ///< lifetime
+  uint32_t m_metric;                 ///< metric
+  Mac48Address m_originatorAddress;  ///< originator address
+  uint32_t m_originatorSeqNumber;    ///< originator sequence number
   /**
    * equality operator
    *
@@ -159,11 +161,11 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IePrep & a, const IePrep & b);
+  friend bool operator== (const IePrep& a, const IePrep& b);
 };
-bool operator== (const IePrep & a, const IePrep & b);
-std::ostream &operator << (std::ostream &os, const IePrep &prep);
+
+bool operator== (const IePrep& a, const IePrep& b);
+std::ostream& operator<< (std::ostream& os, const IePrep& prep);
 } // namespace dot11s
 } // namespace ns3
 #endif
-

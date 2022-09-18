@@ -18,10 +18,12 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/log.h"
 #include "eht-configuration.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EhtConfiguration");
 
@@ -41,11 +43,10 @@ TypeId
 EhtConfiguration::GetTypeId (void)
 {
   static ns3::TypeId tid = ns3::TypeId ("ns3::EhtConfiguration")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<EhtConfiguration> ()
-  ;
+                               .SetParent<Object> ()
+                               .SetGroupName ("Wifi")
+                               .AddConstructor<EhtConfiguration> ();
   return tid;
 }
 
-} //namespace ns3
+} // namespace ns3

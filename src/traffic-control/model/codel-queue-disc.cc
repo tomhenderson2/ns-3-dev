@@ -23,17 +23,19 @@
  *		Eric Dumazet <edumazet@google.com>
  *
  * Ported to ns-3 by: Andrew McGregor <andrewmcgr@gmail.com>
-*/
+ */
 
-#include "ns3/log.h"
-#include "ns3/enum.h"
-#include "ns3/uinteger.h"
-#include "ns3/abort.h"
 #include "codel-queue-disc.h"
-#include "ns3/object-factory.h"
-#include "ns3/drop-tail-queue.h"
 
-namespace ns3 {
+#include "ns3/abort.h"
+#include "ns3/drop-tail-queue.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/object-factory.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("CoDelQueueDisc");
 
@@ -45,7 +47,8 @@ NS_LOG_COMPONENT_DEFINE ("CoDelQueueDisc");
  * \return the value of A/B
  */
 /* borrowed from the linux kernel */
-static inline uint32_t ReciprocalDivide (uint32_t A, uint32_t R)
+static inline uint32_t
+ReciprocalDivide (uint32_t A, uint32_t R)
 {
   return (uint32_t)(((uint64_t)A * R) >> 32);
 }
@@ -56,7 +59,8 @@ static inline uint32_t ReciprocalDivide (uint32_t A, uint32_t R)
  * Returns the current time translated in CoDel time representation
  * \return the current time
  */
-static uint32_t CoDelGetTime (void)
+static uint32_t
+CoDelGetTime (void)
 {
   Time time = Simulator::Now ();
   uint64_t ns = time.GetNanoSeconds ();
@@ -64,80 +68,80 @@ static uint32_t CoDelGetTime (void)
   return static_cast<uint32_t> (ns >> CODEL_SHIFT);
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (CoDelQueueDisc);
 
-TypeId CoDelQueueDisc::GetTypeId (void)
+TypeId
+CoDelQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::CoDelQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<CoDelQueueDisc> ()
-    .AddAttribute ("UseEcn",
-                   "True to use ECN (packets are marked instead of being dropped)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&CoDelQueueDisc::m_useEcn),
-                   MakeBooleanChecker ())
-    .AddAttribute ("UseL4s",
-                   "True to use L4S (only ECT1 packets are marked at CE threshold)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&CoDelQueueDisc::m_useL4s),
-                   MakeBooleanChecker ())
-    .AddAttribute ("MaxSize",
-                   "The maximum number of packets/bytes accepted by this queue disc.",
-                   QueueSizeValue (QueueSize (QueueSizeUnit::BYTES, 1500 * DEFAULT_CODEL_LIMIT)),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-    .AddAttribute ("MinBytes",
-                   "The CoDel algorithm minbytes parameter.",
-                   UintegerValue (1500),
-                   MakeUintegerAccessor (&CoDelQueueDisc::m_minBytes),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Interval",
-                   "The CoDel algorithm interval",
-                   StringValue ("100ms"),
-                   MakeTimeAccessor (&CoDelQueueDisc::m_interval),
-                   MakeTimeChecker ())
-    .AddAttribute ("Target",
-                   "The CoDel algorithm target queue delay",
-                   StringValue ("5ms"),
-                   MakeTimeAccessor (&CoDelQueueDisc::m_target),
-                   MakeTimeChecker ())
-    .AddAttribute ("CeThreshold",
-                   "The CoDel CE threshold for marking packets",
-                   TimeValue (Time::Max ()),
-                   MakeTimeAccessor (&CoDelQueueDisc::m_ceThreshold),
-                   MakeTimeChecker ())
-    .AddTraceSource ("Count",
-                     "CoDel count",
-                     MakeTraceSourceAccessor (&CoDelQueueDisc::m_count),
-                     "ns3::TracedValueCallback::Uint32")
-    .AddTraceSource ("LastCount",
-                     "CoDel lastcount",
-                     MakeTraceSourceAccessor (&CoDelQueueDisc::m_lastCount),
-                     "ns3::TracedValueCallback::Uint32")
-    .AddTraceSource ("DropState",
-                     "Dropping state",
-                     MakeTraceSourceAccessor (&CoDelQueueDisc::m_dropping),
-                     "ns3::TracedValueCallback::Bool")
-    .AddTraceSource ("DropNext",
-                     "Time until next packet drop",
-                     MakeTraceSourceAccessor (&CoDelQueueDisc::m_dropNext),
-                     "ns3::TracedValueCallback::Uint32")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::CoDelQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<CoDelQueueDisc> ()
+            .AddAttribute ("UseEcn",
+                           "True to use ECN (packets are marked instead of being dropped)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&CoDelQueueDisc::m_useEcn),
+                           MakeBooleanChecker ())
+            .AddAttribute ("UseL4s",
+                           "True to use L4S (only ECT1 packets are marked at CE threshold)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&CoDelQueueDisc::m_useL4s),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "MaxSize",
+                "The maximum number of packets/bytes accepted by this queue disc.",
+                QueueSizeValue (QueueSize (QueueSizeUnit::BYTES, 1500 * DEFAULT_CODEL_LIMIT)),
+                MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                MakeQueueSizeChecker ())
+            .AddAttribute ("MinBytes",
+                           "The CoDel algorithm minbytes parameter.",
+                           UintegerValue (1500),
+                           MakeUintegerAccessor (&CoDelQueueDisc::m_minBytes),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Interval",
+                           "The CoDel algorithm interval",
+                           StringValue ("100ms"),
+                           MakeTimeAccessor (&CoDelQueueDisc::m_interval),
+                           MakeTimeChecker ())
+            .AddAttribute ("Target",
+                           "The CoDel algorithm target queue delay",
+                           StringValue ("5ms"),
+                           MakeTimeAccessor (&CoDelQueueDisc::m_target),
+                           MakeTimeChecker ())
+            .AddAttribute ("CeThreshold",
+                           "The CoDel CE threshold for marking packets",
+                           TimeValue (Time::Max ()),
+                           MakeTimeAccessor (&CoDelQueueDisc::m_ceThreshold),
+                           MakeTimeChecker ())
+            .AddTraceSource ("Count",
+                             "CoDel count",
+                             MakeTraceSourceAccessor (&CoDelQueueDisc::m_count),
+                             "ns3::TracedValueCallback::Uint32")
+            .AddTraceSource ("LastCount",
+                             "CoDel lastcount",
+                             MakeTraceSourceAccessor (&CoDelQueueDisc::m_lastCount),
+                             "ns3::TracedValueCallback::Uint32")
+            .AddTraceSource ("DropState",
+                             "Dropping state",
+                             MakeTraceSourceAccessor (&CoDelQueueDisc::m_dropping),
+                             "ns3::TracedValueCallback::Bool")
+            .AddTraceSource ("DropNext",
+                             "Time until next packet drop",
+                             MakeTraceSourceAccessor (&CoDelQueueDisc::m_dropNext),
+                             "ns3::TracedValueCallback::Uint32");
 
   return tid;
 }
 
 CoDelQueueDisc::CoDelQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE),
-    m_count (0),
-    m_lastCount (0),
-    m_dropping (false),
-    m_recInvSqrt (~0U >> REC_INV_SQRT_SHIFT),
-    m_firstAboveTime (0),
-    m_dropNext (0)
+    : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE),
+      m_count (0),
+      m_lastCount (0),
+      m_dropping (false),
+      m_recInvSqrt (~0U >> REC_INV_SQRT_SHIFT),
+      m_firstAboveTime (0),
+      m_dropNext (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -151,9 +155,9 @@ uint16_t
 CoDelQueueDisc::NewtonStep (uint16_t recInvSqrt, uint32_t count)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  uint32_t invsqrt = ((uint32_t) recInvSqrt) << REC_INV_SQRT_SHIFT;
-  uint32_t invsqrt2 = ((uint64_t) invsqrt * invsqrt) >> 32;
-  uint64_t val = (3ll << 32) - ((uint64_t) count * invsqrt2);
+  uint32_t invsqrt = ((uint32_t)recInvSqrt) << REC_INV_SQRT_SHIFT;
+  uint32_t invsqrt2 = ((uint64_t)invsqrt * invsqrt) >> 32;
+  uint64_t val = (3ll << 32) - ((uint64_t)count * invsqrt2);
 
   val >>= 2; /* avoid overflow */
   val = (val * invsqrt) >> (32 - 2 + 1);
@@ -210,7 +214,8 @@ CoDelQueueDisc::OkToDrop (Ptr<QueueDiscItem> item, uint32_t now)
       || GetInternalQueue (0)->GetNBytes () < m_minBytes)
     {
       // went below so we'll stay below for at least q->interval
-      NS_LOG_LOGIC ("Sojourn time is below target or number of bytes in queue is less than minBytes; packet should not be dropped");
+      NS_LOG_LOGIC ("Sojourn time is below target or number of bytes in queue is less than "
+                    "minBytes; packet should not be dropped");
       m_firstAboveTime = 0;
       return false;
     }
@@ -220,12 +225,14 @@ CoDelQueueDisc::OkToDrop (Ptr<QueueDiscItem> item, uint32_t now)
       /* just went above from below. If we stay above
        * for at least q->interval we'll say it's ok to drop
        */
-      NS_LOG_LOGIC ("Sojourn time has just gone above target from below, need to stay above for at least q->interval before packet can be dropped. ");
+      NS_LOG_LOGIC ("Sojourn time has just gone above target from below, need to stay above for at "
+                    "least q->interval before packet can be dropped. ");
       m_firstAboveTime = now + Time2CoDel (m_interval);
     }
   else if (CoDelTimeAfter (now, m_firstAboveTime))
     {
-      NS_LOG_LOGIC ("Sojourn time has been above target for at least q->interval; it's OK to (possibly) drop packet.");
+      NS_LOG_LOGIC ("Sojourn time has been above target for at least q->interval; it's OK to "
+                    "(possibly) drop packet.");
       okToDrop = true;
     }
   return okToDrop;
@@ -248,7 +255,8 @@ CoDelQueueDisc::DoDequeue (void)
   if (item && m_useL4s)
     {
       uint8_t tosByte = 0;
-      if (item->GetUint8Value (QueueItem::IP_DSFIELD, tosByte) && (((tosByte & 0x3) == 1) || (tosByte & 0x3) == 3))
+      if (item->GetUint8Value (QueueItem::IP_DSFIELD, tosByte)
+          && (((tosByte & 0x3) == 1) || (tosByte & 0x3) == 3))
         {
           if ((tosByte & 0x3) == 1)
             {
@@ -259,7 +267,8 @@ CoDelQueueDisc::DoDequeue (void)
               NS_LOG_DEBUG ("CE packet " << static_cast<uint16_t> (tosByte & 0x3));
             }
 
-          if (CoDelTimeAfter (ldelay, Time2CoDel (m_ceThreshold)) && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
+          if (CoDelTimeAfter (ldelay, Time2CoDel (m_ceThreshold))
+              && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
             {
               NS_LOG_LOGIC ("Marking due to CeThreshold " << m_ceThreshold.GetSeconds ());
             }
@@ -302,13 +311,18 @@ CoDelQueueDisc::DoDequeue (void)
               if (m_useEcn && Mark (item, TARGET_EXCEEDED_MARK))
                 {
                   isMarked = true;
-                  NS_LOG_LOGIC ("Sojourn time is still above target and it's time for next drop or mark; marking " << item);
-                  NS_LOG_LOGIC ("Running ControlLaw for input m_dropNext: " << (double)m_dropNext / 1000000);
+                  NS_LOG_LOGIC ("Sojourn time is still above target and it's time for next drop or "
+                                "mark; marking "
+                                << item);
+                  NS_LOG_LOGIC ("Running ControlLaw for input m_dropNext: " << (double)m_dropNext
+                                                                                   / 1000000);
                   m_dropNext = ControlLaw (now, Time2CoDel (m_interval), m_recInvSqrt);
-                  NS_LOG_LOGIC ("Scheduled next drop at " << (double) m_dropNext / 1000000);
+                  NS_LOG_LOGIC ("Scheduled next drop at " << (double)m_dropNext / 1000000);
                   goto end;
                 }
-              NS_LOG_LOGIC ("Sojourn time is still above target and it's time for next drop; dropping " << item);
+              NS_LOG_LOGIC (
+                  "Sojourn time is still above target and it's time for next drop; dropping "
+                  << item);
               DropAfterDequeue (item, TARGET_EXCEEDED_DROP);
 
               item = GetInternalQueue (0)->Dequeue ();
@@ -316,7 +330,8 @@ CoDelQueueDisc::DoDequeue (void)
               if (item)
                 {
                   NS_LOG_LOGIC ("Popped " << item);
-                  NS_LOG_LOGIC ("Number packets remaining " << GetInternalQueue (0)->GetNPackets ());
+                  NS_LOG_LOGIC ("Number packets remaining "
+                                << GetInternalQueue (0)->GetNPackets ());
                   NS_LOG_LOGIC ("Number bytes remaining " << GetInternalQueue (0)->GetNBytes ());
                 }
 
@@ -329,7 +344,8 @@ CoDelQueueDisc::DoDequeue (void)
               else
                 {
                   /* schedule the next drop */
-                  NS_LOG_LOGIC ("Running ControlLaw for input m_dropNext: " << (double)m_dropNext / 1000000);
+                  NS_LOG_LOGIC ("Running ControlLaw for input m_dropNext: " << (double)m_dropNext
+                                                                                   / 1000000);
                   m_dropNext = ControlLaw (m_dropNext, Time2CoDel (m_interval), m_recInvSqrt);
                   NS_LOG_LOGIC ("Scheduled next drop at " << (double)m_dropNext / 1000000);
                 }
@@ -340,24 +356,28 @@ CoDelQueueDisc::DoDequeue (void)
     {
       // Not in the dropping state
       // Decide if we have to enter the dropping state and drop the first packet
-      NS_LOG_LOGIC ("Not in dropping state; decide if we have to enter the state and drop the first packet");
+      NS_LOG_LOGIC (
+          "Not in dropping state; decide if we have to enter the state and drop the first packet");
       if (okToDrop)
         {
           if (m_useEcn && Mark (item, TARGET_EXCEEDED_MARK))
             {
               isMarked = true;
-              NS_LOG_LOGIC ("Sojourn time goes above target, marking the first packet " << item << " and entering the dropping state");
+              NS_LOG_LOGIC ("Sojourn time goes above target, marking the first packet "
+                            << item << " and entering the dropping state");
             }
           else
             {
               // Drop the first packet and enter dropping state unless the queue is empty
-              NS_LOG_LOGIC ("Sojourn time goes above target, dropping the first packet " << item << " and entering the dropping state");
+              NS_LOG_LOGIC ("Sojourn time goes above target, dropping the first packet "
+                            << item << " and entering the dropping state");
               DropAfterDequeue (item, TARGET_EXCEEDED_DROP);
               item = GetInternalQueue (0)->Dequeue ();
               if (item)
                 {
                   NS_LOG_LOGIC ("Popped " << item);
-                  NS_LOG_LOGIC ("Number packets remaining " << GetInternalQueue (0)->GetNPackets ());
+                  NS_LOG_LOGIC ("Number packets remaining "
+                                << GetInternalQueue (0)->GetNPackets ());
                   NS_LOG_LOGIC ("Number bytes remaining " << GetInternalQueue (0)->GetNBytes ());
                 }
               OkToDrop (item, now);
@@ -382,7 +402,8 @@ CoDelQueueDisc::DoDequeue (void)
           m_lastCount = m_count;
           NS_LOG_LOGIC ("Running ControlLaw for input now: " << (double)now);
           m_dropNext = ControlLaw (now, Time2CoDel (m_interval), m_recInvSqrt);
-          NS_LOG_LOGIC ("Scheduled next drop at " << (double)m_dropNext / 1000000 << " now " << (double)now / 1000000);
+          NS_LOG_LOGIC ("Scheduled next drop at " << (double)m_dropNext / 1000000 << " now "
+                                                  << (double)now / 1000000);
         }
     }
 end:
@@ -391,7 +412,9 @@ end:
   // according to the target delay above. If the ns-3 code were to do the same here,
   // it would result in two counts of mark in the queue statistics. Therefore, we
   // use the isMarked flag to suppress a second attempt at marking.
-  if (!isMarked && item && !m_useL4s && m_useEcn && CoDelTimeAfter (ldelay, Time2CoDel (m_ceThreshold)) && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
+  if (!isMarked && item && !m_useL4s && m_useEcn
+      && CoDelTimeAfter (ldelay, Time2CoDel (m_ceThreshold))
+      && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
     {
       NS_LOG_LOGIC ("Marking due to CeThreshold " << m_ceThreshold.GetSeconds ());
     }
@@ -419,7 +442,7 @@ CoDelQueueDisc::GetDropNext (void)
 bool
 CoDelQueueDisc::CoDelTimeAfter (uint32_t a, uint32_t b)
 {
-  return  ((int64_t)(a) - (int64_t)(b) > 0);
+  return ((int64_t)(a) - (int64_t)(b) > 0);
 }
 
 bool
@@ -431,7 +454,7 @@ CoDelQueueDisc::CoDelTimeAfterEq (uint32_t a, uint32_t b)
 bool
 CoDelQueueDisc::CoDelTimeBefore (uint32_t a, uint32_t b)
 {
-  return  ((int64_t)(a) - (int64_t)(b) < 0);
+  return ((int64_t)(a) - (int64_t)(b) < 0);
 }
 
 bool
@@ -465,8 +488,9 @@ CoDelQueueDisc::CheckConfig (void)
   if (GetNInternalQueues () == 0)
     {
       // add a DropTail queue
-      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> >
-                          ("MaxSize", QueueSizeValue (GetMaxSize ())));
+      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem>> (
+          "MaxSize",
+          QueueSizeValue (GetMaxSize ())));
     }
 
   if (GetNInternalQueues () != 1)
@@ -485,4 +509,3 @@ CoDelQueueDisc::InitializeParams (void)
 }
 
 } // namespace ns3
-

@@ -18,16 +18,18 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "on-off-helper.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/packet-socket-address.h"
-#include "ns3/string.h"
-#include "ns3/data-rate.h"
-#include "ns3/uinteger.h"
-#include "ns3/names.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/onoff-application.h"
 
-namespace ns3 {
+#include "ns3/data-rate.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/names.h"
+#include "ns3/onoff-application.h"
+#include "ns3/packet-socket-address.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 OnOffHelper::OnOffHelper (std::string protocol, Address address)
 {
@@ -37,7 +39,7 @@ OnOffHelper::OnOffHelper (std::string protocol, Address address)
 }
 
 void
-OnOffHelper::SetAttribute (std::string name, const AttributeValue &value)
+OnOffHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }

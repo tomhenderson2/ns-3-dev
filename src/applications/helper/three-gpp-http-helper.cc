@@ -24,23 +24,23 @@
  *
  */
 
-#include <ns3/names.h>
 #include "three-gpp-http-helper.h"
 
-namespace ns3 {
+#include <ns3/names.h>
 
+namespace ns3
+{
 
 // 3GPP HTTP CLIENT HELPER /////////////////////////////////////////////////////////
 
-ThreeGppHttpClientHelper::ThreeGppHttpClientHelper (const Address &address)
+ThreeGppHttpClientHelper::ThreeGppHttpClientHelper (const Address& address)
 {
   m_factory.SetTypeId ("ns3::ThreeGppHttpClient");
   m_factory.Set ("RemoteServerAddress", AddressValue (address));
 }
 
 void
-ThreeGppHttpClientHelper::SetAttribute (const std::string &name,
-                                        const AttributeValue &value)
+ThreeGppHttpClientHelper::SetAttribute (const std::string& name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -52,7 +52,7 @@ ThreeGppHttpClientHelper::Install (Ptr<Node> node) const
 }
 
 ApplicationContainer
-ThreeGppHttpClientHelper::Install (const std::string &nodeName) const
+ThreeGppHttpClientHelper::Install (const std::string& nodeName) const
 {
   Ptr<Node> node = Names::Find<Node> (nodeName);
   return ApplicationContainer (InstallPriv (node));
@@ -79,18 +79,16 @@ ThreeGppHttpClientHelper::InstallPriv (Ptr<Node> node) const
   return app;
 }
 
-
 // HTTP SERVER HELPER /////////////////////////////////////////////////////////
 
-ThreeGppHttpServerHelper::ThreeGppHttpServerHelper (const Address &address)
+ThreeGppHttpServerHelper::ThreeGppHttpServerHelper (const Address& address)
 {
   m_factory.SetTypeId ("ns3::ThreeGppHttpServer");
   m_factory.Set ("LocalAddress", AddressValue (address));
 }
 
 void
-ThreeGppHttpServerHelper::SetAttribute (const std::string &name,
-                                        const AttributeValue &value)
+ThreeGppHttpServerHelper::SetAttribute (const std::string& name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
@@ -102,7 +100,7 @@ ThreeGppHttpServerHelper::Install (Ptr<Node> node) const
 }
 
 ApplicationContainer
-ThreeGppHttpServerHelper::Install (const std::string &nodeName) const
+ThreeGppHttpServerHelper::Install (const std::string& nodeName) const
 {
   Ptr<Node> node = Names::Find<Node> (nodeName);
   return ApplicationContainer (InstallPriv (node));
@@ -129,5 +127,4 @@ ThreeGppHttpServerHelper::InstallPriv (Ptr<Node> node) const
   return app;
 }
 
-
-} // end of `namespace ns3`
+} // namespace ns3

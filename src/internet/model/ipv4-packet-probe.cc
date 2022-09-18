@@ -22,13 +22,15 @@
  */
 
 #include "ns3/ipv4-packet-probe.h"
-#include "ns3/object.h"
+
+#include "ns3/config.h"
 #include "ns3/log.h"
 #include "ns3/names.h"
-#include "ns3/config.h"
+#include "ns3/object.h"
 #include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4PacketProbe");
 
@@ -37,29 +39,29 @@ NS_OBJECT_ENSURE_REGISTERED (Ipv4PacketProbe);
 TypeId
 Ipv4PacketProbe::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::Ipv4PacketProbe")
-    .SetParent<Probe> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv4PacketProbe> ()
-    .AddTraceSource ( "Output",
-                      "The packet plus its IPv4 object and interface "
-                      "that serve as the output for this probe",
-                      MakeTraceSourceAccessor (&Ipv4PacketProbe::m_output),
-                      "ns3::Ipv4L3Protocol::TxRxTracedCallback")
-    .AddTraceSource ( "OutputBytes",
-                      "The number of bytes in the packet",
-                      MakeTraceSourceAccessor (&Ipv4PacketProbe::m_outputBytes),
-                      "ns3::Packet::SizeTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Ipv4PacketProbe")
+            .SetParent<Probe> ()
+            .SetGroupName ("Internet")
+            .AddConstructor<Ipv4PacketProbe> ()
+            .AddTraceSource ("Output",
+                             "The packet plus its IPv4 object and interface "
+                             "that serve as the output for this probe",
+                             MakeTraceSourceAccessor (&Ipv4PacketProbe::m_output),
+                             "ns3::Ipv4L3Protocol::TxRxTracedCallback")
+            .AddTraceSource ("OutputBytes",
+                             "The number of bytes in the packet",
+                             MakeTraceSourceAccessor (&Ipv4PacketProbe::m_outputBytes),
+                             "ns3::Packet::SizeTracedCallback");
   return tid;
 }
 
 Ipv4PacketProbe::Ipv4PacketProbe ()
 {
   NS_LOG_FUNCTION (this);
-  m_packet    = 0;
+  m_packet = 0;
   m_packetSizeOld = 0;
-  m_ipv4      = 0;
+  m_ipv4 = 0;
   m_interface = 0;
 }
 
@@ -72,8 +74,8 @@ void
 Ipv4PacketProbe::SetValue (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface)
 {
   NS_LOG_FUNCTION (this << packet << ipv4 << interface);
-  m_packet    = packet;
-  m_ipv4      = ipv4;
+  m_packet = packet;
+  m_ipv4 = ipv4;
   m_interface = interface;
   m_output (packet, ipv4, interface);
 
@@ -83,7 +85,10 @@ Ipv4PacketProbe::SetValue (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t in
 }
 
 void
-Ipv4PacketProbe::SetValueByPath (std::string path, Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t interface)
+Ipv4PacketProbe::SetValueByPath (std::string path,
+                                 Ptr<const Packet> packet,
+                                 Ptr<Ipv4> ipv4,
+                                 uint32_t interface)
 {
   NS_LOG_FUNCTION (path << packet << ipv4 << interface);
   Ptr<Ipv4PacketProbe> probe = Names::Find<Ipv4PacketProbe> (path);
@@ -96,7 +101,9 @@ Ipv4PacketProbe::ConnectByObject (std::string traceSource, Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (this << traceSource << obj);
   NS_LOG_DEBUG ("Name of probe (if any) in names database: " << Names::FindPath (obj));
-  bool connected = obj->TraceConnectWithoutContext (traceSource, MakeCallback (&ns3::Ipv4PacketProbe::TraceSink, this));
+  bool connected
+      = obj->TraceConnectWithoutContext (traceSource,
+                                         MakeCallback (&ns3::Ipv4PacketProbe::TraceSink, this));
   return connected;
 }
 
@@ -114,8 +121,8 @@ Ipv4PacketProbe::TraceSink (Ptr<const Packet> packet, Ptr<Ipv4> ipv4, uint32_t i
   NS_LOG_FUNCTION (this << packet << ipv4 << interface);
   if (IsEnabled ())
     {
-      m_packet    = packet;
-      m_ipv4      = ipv4;
+      m_packet = packet;
+      m_ipv4 = ipv4;
       m_interface = interface;
       m_output (packet, ipv4, interface);
 

@@ -19,9 +19,11 @@
  */
 
 #include "udp-header.h"
+
 #include "ns3/address-utils.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (UdpHeader);
 
@@ -30,13 +32,15 @@ NS_OBJECT_ENSURE_REGISTERED (UdpHeader);
  * problems so you can see the patterns in memory.
  */
 UdpHeader::UdpHeader ()
-  : m_sourcePort (0xfffd),
-    m_destinationPort (0xfffd),
-    m_payloadSize (0),
-    m_checksum (0),
-    m_calcChecksum (false),
-    m_goodChecksum (true)
-{}
+    : m_sourcePort (0xfffd),
+      m_destinationPort (0xfffd),
+      m_payloadSize (0),
+      m_checksum (0),
+      m_calcChecksum (false),
+      m_goodChecksum (true)
+{
+}
+
 UdpHeader::~UdpHeader ()
 {
   m_sourcePort = 0xfffe;
@@ -55,48 +59,49 @@ UdpHeader::SetDestinationPort (uint16_t port)
 {
   m_destinationPort = port;
 }
+
 void
 UdpHeader::SetSourcePort (uint16_t port)
 {
   m_sourcePort = port;
 }
+
 uint16_t
 UdpHeader::GetSourcePort (void) const
 {
   return m_sourcePort;
 }
+
 uint16_t
 UdpHeader::GetDestinationPort (void) const
 {
   return m_destinationPort;
 }
+
 void
-UdpHeader::InitializeChecksum (Address source,
-                               Address destination,
-                               uint8_t protocol)
+UdpHeader::InitializeChecksum (Address source, Address destination, uint8_t protocol)
 {
   m_source = source;
   m_destination = destination;
   m_protocol = protocol;
 }
+
 void
-UdpHeader::InitializeChecksum (Ipv4Address source,
-                               Ipv4Address destination,
-                               uint8_t protocol)
+UdpHeader::InitializeChecksum (Ipv4Address source, Ipv4Address destination, uint8_t protocol)
 {
   m_source = source;
   m_destination = destination;
   m_protocol = protocol;
 }
+
 void
-UdpHeader::InitializeChecksum (Ipv6Address source,
-                               Ipv6Address destination,
-                               uint8_t protocol)
+UdpHeader::InitializeChecksum (Ipv6Address source, Ipv6Address destination, uint8_t protocol)
 {
   m_source = source;
   m_destination = destination;
   m_protocol = protocol;
 }
+
 uint16_t
 UdpHeader::CalculateHeaderChecksum (uint16_t size) const
 {
@@ -109,16 +114,16 @@ UdpHeader::CalculateHeaderChecksum (uint16_t size) const
   WriteTo (it, m_destination);
   if (Ipv4Address::IsMatchingType (m_source))
     {
-      it.WriteU8 (0); /* protocol */
-      it.WriteU8 (m_protocol); /* protocol */
-      it.WriteU8 (size >> 8); /* length */
+      it.WriteU8 (0);           /* protocol */
+      it.WriteU8 (m_protocol);  /* protocol */
+      it.WriteU8 (size >> 8);   /* length */
       it.WriteU8 (size & 0xff); /* length */
       hdrSize = 12;
     }
   else if (Ipv6Address::IsMatchingType (m_source))
     {
       it.WriteU16 (0);
-      it.WriteU8 (size >> 8); /* length */
+      it.WriteU8 (size >> 8);   /* length */
       it.WriteU8 (size & 0xff); /* length */
       it.WriteU16 (0);
       it.WriteU8 (0);
@@ -153,24 +158,23 @@ TypeId
 UdpHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::UdpHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<UdpHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<UdpHeader> ();
   return tid;
 }
+
 TypeId
 UdpHeader::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
+
 void
-UdpHeader::Print (std::ostream &os) const
+UdpHeader::Print (std::ostream& os) const
 {
-  os << "length: " << m_payloadSize + GetSerializedSize ()
-     << " "
-     << m_sourcePort << " > " << m_destinationPort
-  ;
+  os << "length: " << m_payloadSize + GetSerializedSize () << " " << m_sourcePort << " > "
+     << m_destinationPort;
 }
 
 uint32_t
@@ -195,7 +199,7 @@ UdpHeader::Serialize (Buffer::Iterator start) const
       i.WriteHtonU16 (m_payloadSize);
     }
 
-  if ( m_checksum == 0)
+  if (m_checksum == 0)
     {
       i.WriteU16 (0);
 
@@ -215,6 +219,7 @@ UdpHeader::Serialize (Buffer::Iterator start) const
       i.WriteU16 (m_checksum);
     }
 }
+
 uint32_t
 UdpHeader::Deserialize (Buffer::Iterator start)
 {

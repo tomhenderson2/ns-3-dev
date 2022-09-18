@@ -33,7 +33,8 @@
 
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("FdNetDeviceHelper");
 
@@ -49,14 +50,17 @@ FdNetDeviceHelper::SetTypeId (std::string type)
 }
 
 void
-FdNetDeviceHelper::SetAttribute (std::string n1, const AttributeValue &v1)
+FdNetDeviceHelper::SetAttribute (std::string n1, const AttributeValue& v1)
 {
   NS_LOG_FUNCTION (this);
   m_deviceFactory.Set (n1, v1);
 }
 
 void
-FdNetDeviceHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename)
+FdNetDeviceHelper::EnablePcapInternal (std::string prefix,
+                                       Ptr<NetDevice> nd,
+                                       bool promiscuous,
+                                       bool explicitFilename)
 {
   //
   // All of the Pcap enable functions vector through here including the ones
@@ -66,7 +70,8 @@ FdNetDeviceHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bo
   Ptr<FdNetDevice> device = nd->GetObject<FdNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("FdNetDeviceHelper::EnablePcapInternal(): Device " << device << " not of type ns3::FdNetDevice");
+      NS_LOG_INFO ("FdNetDeviceHelper::EnablePcapInternal(): Device "
+                   << device << " not of type ns3::FdNetDevice");
       return;
     }
 
@@ -82,7 +87,8 @@ FdNetDeviceHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bo
       filename = pcapHelper.GetFilenameFromDevice (prefix, device);
     }
 
-  Ptr<PcapFileWrapper> file = pcapHelper.CreateFile (filename, std::ios::out, PcapHelper::DLT_EN10MB);
+  Ptr<PcapFileWrapper> file
+      = pcapHelper.CreateFile (filename, std::ios::out, PcapHelper::DLT_EN10MB);
   if (promiscuous)
     {
       pcapHelper.HookDefaultSink<FdNetDevice> (device, "PromiscSniffer", file);
@@ -94,11 +100,10 @@ FdNetDeviceHelper::EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bo
 }
 
 void
-FdNetDeviceHelper::EnableAsciiInternal (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  Ptr<NetDevice> nd,
-  bool explicitFilename)
+FdNetDeviceHelper::EnableAsciiInternal (Ptr<OutputStreamWrapper> stream,
+                                        std::string prefix,
+                                        Ptr<NetDevice> nd,
+                                        bool explicitFilename)
 {
   //
   // All of the ascii enable functions vector through here including the ones
@@ -108,7 +113,8 @@ FdNetDeviceHelper::EnableAsciiInternal (
   Ptr<FdNetDevice> device = nd->GetObject<FdNetDevice> ();
   if (!device)
     {
-      NS_LOG_INFO ("FdNetDeviceHelper::EnableAsciiInternal(): Device " << device << " not of type ns3::FdNetDevice");
+      NS_LOG_INFO ("FdNetDeviceHelper::EnableAsciiInternal(): Device "
+                   << device << " not of type ns3::FdNetDevice");
       return;
     }
 
@@ -148,7 +154,9 @@ FdNetDeviceHelper::EnableAsciiInternal (
       //
       // The MacRx trace source provides our "r" event.
       //
-      asciiTraceHelper.HookDefaultReceiveSinkWithoutContext<FdNetDevice> (device, "MacRx", theStream);
+      asciiTraceHelper.HookDefaultReceiveSinkWithoutContext<FdNetDevice> (device,
+                                                                          "MacRx",
+                                                                          theStream);
 
       return;
     }
@@ -168,8 +176,10 @@ FdNetDeviceHelper::EnableAsciiInternal (
   uint32_t deviceid = nd->GetIfIndex ();
   std::ostringstream oss;
 
-  oss << "/NodeList/" << nd->GetNode ()->GetId () << "/DeviceList/" << deviceid << "/$ns3::FdNetDevice/MacRx";
-  Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultReceiveSinkWithContext, stream));
+  oss << "/NodeList/" << nd->GetNode ()->GetId () << "/DeviceList/" << deviceid
+      << "/$ns3::FdNetDevice/MacRx";
+  Config::Connect (oss.str (),
+                   MakeBoundCallback (&AsciiTraceHelper::DefaultReceiveSinkWithContext, stream));
 }
 
 NetDeviceContainer
@@ -186,7 +196,7 @@ FdNetDeviceHelper::Install (std::string nodeName) const
 }
 
 NetDeviceContainer
-FdNetDeviceHelper::Install (const NodeContainer &c) const
+FdNetDeviceHelper::Install (const NodeContainer& c) const
 {
   NetDeviceContainer devs;
 

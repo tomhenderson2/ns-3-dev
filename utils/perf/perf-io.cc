@@ -14,15 +14,13 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <chrono>
+#include "ns3/core-module.h"
 
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
-
-#include <iostream>
 #include <fstream>
-
-#include "ns3/core-module.h"
+#include <iostream>
 
 using namespace ns3;
 
@@ -37,11 +35,11 @@ using namespace ns3;
  * \param size The buffer size.
  */
 void
-PerfFile (FILE *file, uint32_t n, const char *buffer, uint32_t size)
+PerfFile (FILE* file, uint32_t n, const char* buffer, uint32_t size)
 {
   for (uint32_t i = 0; i < n; ++i)
     {
-      if (std::fwrite (buffer, 1, size, file) !=  size)
+      if (std::fwrite (buffer, 1, size, file) != size)
         {
           NS_ABORT_MSG ("PerfFile():  fwrite error");
         }
@@ -59,7 +57,7 @@ PerfFile (FILE *file, uint32_t n, const char *buffer, uint32_t size)
  * \param size The buffer size.
  */
 void
-PerfStream (std::ostream &stream, uint32_t n, const char *buffer, uint32_t size)
+PerfStream (std::ostream& stream, uint32_t n, const char* buffer, uint32_t size)
 {
   for (uint32_t i = 0; i < n; ++i)
     {
@@ -68,7 +66,7 @@ PerfStream (std::ostream &stream, uint32_t n, const char *buffer, uint32_t size)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   uint32_t n = 100000;
   uint32_t iter = 50;
@@ -79,11 +77,13 @@ main (int argc, char *argv[])
   cmd.AddValue ("n", "How many times to write (defaults to 100000", n);
   cmd.AddValue ("iter", "How many times to run the test looking for a min (defaults to 50)", iter);
   cmd.AddValue ("doStream", "Run the C++ I/O benchmark otherwise the C I/O ", doStream);
-  cmd.AddValue ("binmode", "Select binary mode for the C++ I/O benchmark (defaults to true)", binmode);
+  cmd.AddValue ("binmode",
+                "Select binary mode for the C++ I/O benchmark (defaults to true)",
+                binmode);
   cmd.Parse (argc, argv);
 
-  auto minResultNs = std::chrono::duration_cast<std::chrono::nanoseconds> (
-    std::chrono::nanoseconds::max ());
+  auto minResultNs
+      = std::chrono::duration_cast<std::chrono::nanoseconds> (std::chrono::nanoseconds::max ());
 
   char buffer[1024];
 
@@ -112,7 +112,8 @@ main (int argc, char *argv[])
           auto resultNs = std::chrono::duration_cast<std::chrono::nanoseconds> (end - start);
           resultNs = std::min (resultNs, minResultNs);
           stream.close ();
-          std::cout << "."; std::cout.flush ();
+          std::cout << ".";
+          std::cout.flush ();
         }
 
       std::cout << std::endl;
@@ -126,7 +127,7 @@ main (int argc, char *argv[])
       //
       for (uint32_t i = 0; i < iter; ++i)
         {
-          FILE *file = fopen ("filetest", "w");
+          FILE* file = fopen ("filetest", "w");
 
           auto start = std::chrono::steady_clock::now ();
           PerfFile (file, n, buffer, 1024);
@@ -135,7 +136,8 @@ main (int argc, char *argv[])
           resultNs = std::min (resultNs, minResultNs);
           fclose (file);
           file = 0;
-          std::cout << "."; std::cout.flush ();
+          std::cout << ".";
+          std::cout.flush ();
         }
       std::cout << std::endl;
     }

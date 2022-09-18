@@ -21,15 +21,14 @@
 #ifndef LTE_PDCP_H
 #define LTE_PDCP_H
 
-#include "ns3/traced-value.h"
-#include "ns3/trace-source-accessor.h"
-
-#include "ns3/object.h"
-
 #include "ns3/lte-pdcp-sap.h"
 #include "ns3/lte-rlc-sap.h"
+#include "ns3/object.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * LTE PDCP entity, see 3GPP TS 36.323
@@ -70,7 +69,7 @@ public:
    *
    * \param s the PDCP SAP user to be used by this LTE_PDCP
    */
-  void SetLtePdcpSapUser (LtePdcpSapUser * s);
+  void SetLtePdcpSapUser (LtePdcpSapUser* s);
 
   /**
    *
@@ -84,7 +83,7 @@ public:
    *
    * \param s the RLC SAP Provider to be used by this LTE_PDCP
    */
-  void SetLteRlcSapProvider (LteRlcSapProvider * s);
+  void SetLteRlcSapProvider (LteRlcSapProvider* s);
 
   /**
    *
@@ -126,7 +125,7 @@ public:
    *             the sending RLC instance.
    * \param [in] size Packet size.
    */
-  typedef void (* PduTxTracedCallback)(uint16_t rnti, uint8_t lcid, uint32_t size);
+  typedef void (*PduTxTracedCallback) (uint16_t rnti, uint8_t lcid, uint32_t size);
 
   /**
    * TracedCallback signature for PDU receive event.
@@ -137,8 +136,10 @@ public:
    * \param [in] size Packet size.
    * \param [in] delay Delay since packet sent, in ns..
    */
-  typedef void (* PduRxTracedCallback)(const uint16_t rnti, const uint8_t lcid,
-                                       const uint32_t size, const uint64_t delay);
+  typedef void (*PduRxTracedCallback) (const uint16_t rnti,
+                                       const uint8_t lcid,
+                                       const uint32_t size,
+                                       const uint64_t delay);
 
 protected:
   /**
@@ -148,7 +149,7 @@ protected:
    */
   virtual void DoTransmitPdcpSdu (LtePdcpSapProvider::TransmitPdcpSduParameters params);
 
-  LtePdcpSapUser* m_pdcpSapUser; ///< PDCP SAP user
+  LtePdcpSapUser* m_pdcpSapUser;         ///< PDCP SAP user
   LtePdcpSapProvider* m_pdcpSapProvider; ///< PDCP SAP provider
 
   /**
@@ -158,11 +159,11 @@ protected:
    */
   virtual void DoReceivePdu (Ptr<Packet> p);
 
-  LteRlcSapUser* m_rlcSapUser; ///< RLC SAP user
+  LteRlcSapUser* m_rlcSapUser;         ///< RLC SAP user
   LteRlcSapProvider* m_rlcSapProvider; ///< RLC SAP provider
 
   uint16_t m_rnti; ///< RNTI
-  uint8_t m_lcid; ///< LCID
+  uint8_t m_lcid;  ///< LCID
 
   /**
    * Used to inform of a PDU delivery to the RLC SAP provider.
@@ -189,9 +190,7 @@ private:
    * Constants. See section 7.2 in TS 36.323
    */
   static const uint16_t m_maxPdcpSn = 4095;
-
 };
-
 
 } // namespace ns3
 

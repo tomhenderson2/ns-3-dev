@@ -19,10 +19,12 @@
  */
 
 #include "packet-socket-helper.h"
-#include "ns3/packet-socket-factory.h"
-#include "ns3/names.h"
 
-namespace ns3 {
+#include "ns3/names.h"
+#include "ns3/packet-socket-factory.h"
+
+namespace ns3
+{
 
 void
 PacketSocketHelper::Install (NodeContainer c) const

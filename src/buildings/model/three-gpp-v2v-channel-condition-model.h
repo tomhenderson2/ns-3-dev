@@ -21,11 +21,14 @@
 #ifndef THREE_GPP_V2V_CHANNEL_CONDITION_MODEL
 #define THREE_GPP_V2V_CHANNEL_CONDITION_MODEL
 
-#include "ns3/channel-condition-model.h"
 #include "buildings-channel-condition-model.h"
+
+#include "ns3/channel-condition-model.h"
+
 #include <functional>
 
-namespace ns3 {
+namespace ns3
+{
 
 class MobilityModel;
 
@@ -75,7 +78,8 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos (Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 
   /**
    * Compute the NLOS probability. It determines the presence of obstructions
@@ -86,9 +90,11 @@ private:
    * \param b rx mobility model
    * \return the NLOS probability
    */
-  virtual double ComputePnlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual double ComputePnlos (Ptr<const MobilityModel> a,
+                               Ptr<const MobilityModel> b) const override;
 
-  Ptr<BuildingsChannelConditionModel> m_buildingsCcm; //!< used to determine the obstructions due to buildings
+  Ptr<BuildingsChannelConditionModel>
+      m_buildingsCcm; //!< used to determine the obstructions due to buildings
 };
 
 /**
@@ -137,7 +143,8 @@ private:
    * \param b rx mobility model
    * \return the LOS probability
    */
-  virtual double ComputePlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual double ComputePlos (Ptr<const MobilityModel> a,
+                              Ptr<const MobilityModel> b) const override;
 
   /**
    * Compute the NLOS probability. It determines the presence of obstructions
@@ -148,7 +155,8 @@ private:
    * \param b rx mobility model
    * \return the NLOS probability
    */
-  virtual double ComputePnlos (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const override;
+  virtual double ComputePnlos (Ptr<const MobilityModel> a,
+                               Ptr<const MobilityModel> b) const override;
 
   /**
    * \brief The callback which is hooked to a method to compute channel condition.
@@ -163,7 +171,8 @@ private:
    * , which construct the ChannelCondtion object and set the condition to
    * outdoor to outdoor with LOS.
    */
-  std::function <Ptr<ChannelCondition> (Ptr<const MobilityModel>, Ptr<const MobilityModel>) > ComputeChCond;
+  std::function<Ptr<ChannelCondition> (Ptr<const MobilityModel>, Ptr<const MobilityModel>)>
+      ComputeChCond;
 
   /**
    * \brief Get the channel condition and redirect the callback
@@ -175,7 +184,8 @@ private:
    * \param b rx mobility model
    * \return the the condition of the channel between \p a and \p b
    */
-  Ptr<ChannelCondition> GetChCondAndFixCallback (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b);
+  Ptr<ChannelCondition> GetChCondAndFixCallback (Ptr<const MobilityModel> a,
+                                                 Ptr<const MobilityModel> b);
 
   /**
    * \brief Get the channel condition between \p a and \p b
@@ -187,7 +197,8 @@ private:
    * \param b rx mobility model
    * \return the condition of the channel between \p a and \p b
    */
-  Ptr<ChannelCondition> GetChCondWithBuildings (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const;
+  Ptr<ChannelCondition> GetChCondWithBuildings (Ptr<const MobilityModel> a,
+                                                Ptr<const MobilityModel> b) const;
 
   /**
    * \brief Get the channel condition between \p a and \p b
@@ -198,11 +209,13 @@ private:
    * \param b rx mobility model
    * \return the condition of the channel between \p a and \p b
    */
-  Ptr<ChannelCondition> GetChCondWithNoBuildings (Ptr<const MobilityModel> a, Ptr<const MobilityModel> b) const;
+  Ptr<ChannelCondition> GetChCondWithNoBuildings (Ptr<const MobilityModel> a,
+                                                  Ptr<const MobilityModel> b) const;
 
-  Ptr<BuildingsChannelConditionModel> m_buildingsCcm; //!< used to determine the obstructions due to buildings
+  Ptr<BuildingsChannelConditionModel>
+      m_buildingsCcm; //!< used to determine the obstructions due to buildings
 };
 
-} // end ns3 namespace
+} // namespace ns3
 
 #endif /* THREE_GPP_V2V_CHANNEL_CONDITION_MODEL */

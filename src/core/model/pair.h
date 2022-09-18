@@ -25,11 +25,12 @@
 #include <ns3/string.h>
 
 #include <sstream>
-#include <typeinfo> // typeid
 #include <type_traits>
+#include <typeinfo> // typeid
 #include <utility>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * Output streamer for a std::pair.
@@ -40,8 +41,8 @@ namespace ns3 {
  * \returns The output stream.
  */
 template <class A, class B>
-std::ostream &
-operator << (std::ostream &os, const std::pair<A, B> &p)
+std::ostream&
+operator<< (std::ostream& os, const std::pair<A, B>& p)
 {
   os << "(" << p.first << "," << p.second << ")";
   return os;
@@ -56,11 +57,11 @@ class PairValue : public AttributeValue
 {
 public:
   /** Type of value stored in the PairValue. */
-  typedef std::pair<Ptr<A>, Ptr<B> > value_type;
+  typedef std::pair<Ptr<A>, Ptr<B>> value_type;
   /** Type of abscissa (first entry of pair). */
-  typedef typename std::invoke_result_t<decltype(&A::Get), A> first_type;
+  typedef typename std::invoke_result_t<decltype (&A::Get), A> first_type;
   /** Type of ordinal (second entry of pair). */
-  typedef typename std::invoke_result_t<decltype(&B::Get), B> second_type;
+  typedef typename std::invoke_result_t<decltype (&B::Get), B> second_type;
   /** Type returned by Get or passed in Set. */
   typedef typename std::pair<first_type, second_type> result_type;
 
@@ -71,7 +72,7 @@ public:
    *
    * \param [in] value Value with which to construct.
    */
-  PairValue (const result_type &value); // "import" constructor
+  PairValue (const result_type& value); // "import" constructor
 
   // Inherited
   Ptr<AttributeValue> Copy (void) const;
@@ -87,10 +88,10 @@ public:
    */
   result_type Get (void) const;
   /* Documented by print-introspected-doxygen.cc */
-  void Set (const result_type &value);
+  void Set (const result_type& value);
 
   template <typename T>
-  bool GetAccessor (T &value) const;
+  bool GetAccessor (T& value) const;
 
 private:
   value_type m_value;
@@ -100,7 +101,7 @@ class PairChecker : public AttributeChecker
 {
 public:
   /** Type holding an AttributeChecker for each member of a pair. */
-  typedef std::pair<Ptr<const AttributeChecker>, Ptr<const AttributeChecker> > checker_pair_type;
+  typedef std::pair<Ptr<const AttributeChecker>, Ptr<const AttributeChecker>> checker_pair_type;
 
   /**
    * Set the individual AttributeChecker for each pair entry.
@@ -108,7 +109,9 @@ public:
    * \param[in] firstchecker AttributeChecker for abscissa.
    * \param[in] secondchecker AttributeChecker for ordinate.
    */
-  virtual void SetCheckers (Ptr<const AttributeChecker> firstchecker, Ptr<const AttributeChecker> secondchecker) = 0;
+  virtual void SetCheckers (Ptr<const AttributeChecker> firstchecker,
+                            Ptr<const AttributeChecker> secondchecker)
+      = 0;
 
   /**
    * Get the pair of checkers for each pair entry.
@@ -127,8 +130,7 @@ public:
  * \return Pointer to PairChecker instance.
  */
 template <class A, class B>
-Ptr<AttributeChecker>
-MakePairChecker (const PairValue<A, B> &value);
+Ptr<AttributeChecker> MakePairChecker (const PairValue<A, B>& value);
 
 /**
  * Make a PairChecker from abscissa and ordinate AttributeCheckers.
@@ -141,8 +143,8 @@ MakePairChecker (const PairValue<A, B> &value);
  * \return Pointer to PairChecker instance.
  */
 template <class A, class B>
-Ptr<const AttributeChecker>
-MakePairChecker (Ptr<const AttributeChecker> firstchecker, Ptr<const AttributeChecker> secondchecker);
+Ptr<const AttributeChecker> MakePairChecker (Ptr<const AttributeChecker> firstchecker,
+                                             Ptr<const AttributeChecker> secondchecker);
 
 /**
  * Make a PairChecker without abscissa and ordinate AttributeCheckers.
@@ -155,18 +157,20 @@ Ptr<AttributeChecker> MakePairChecker (void);
 template <typename A, typename B, typename T1>
 Ptr<const AttributeAccessor> MakePairAccessor (T1 a1);
 
-}   // namespace ns3
+} // namespace ns3
 
 /*****************************************************************************
  * Implementation below
  *****************************************************************************/
 
-namespace ns3 {
+namespace ns3
+{
 
 // This internal class defines templated PairChecker class that is instantiated
 // in MakePairChecker. The non-templated base ns3::PairChecker is returned in that
 // function. This is the same pattern as ObjectPtrContainer.
-namespace internal {
+namespace internal
+{
 
 /**
  * Internal checker class templated to each AttributeChecker
@@ -184,7 +188,8 @@ public:
    * \param secondchecker The AttributeChecker for second.
    */
   PairChecker (Ptr<const AttributeChecker> firstchecker, Ptr<const AttributeChecker> secondchecker);
-  void SetCheckers (Ptr<const AttributeChecker> firstchecker, Ptr<const AttributeChecker> secondchecker);
+  void SetCheckers (Ptr<const AttributeChecker> firstchecker,
+                    Ptr<const AttributeChecker> secondchecker);
   typename ns3::PairChecker::checker_pair_type GetCheckers (void) const;
 
 private:
@@ -196,19 +201,23 @@ private:
 
 template <class A, class B>
 PairChecker<A, B>::PairChecker (void)
-  : m_firstchecker (0),
-    m_secondchecker (0)
-{}
+    : m_firstchecker (0),
+      m_secondchecker (0)
+{
+}
 
 template <class A, class B>
-PairChecker<A, B>::PairChecker (Ptr<const AttributeChecker> firstchecker, Ptr<const AttributeChecker> secondchecker)
-  : m_firstchecker (firstchecker),
-    m_secondchecker (secondchecker)
-{}
+PairChecker<A, B>::PairChecker (Ptr<const AttributeChecker> firstchecker,
+                                Ptr<const AttributeChecker> secondchecker)
+    : m_firstchecker (firstchecker),
+      m_secondchecker (secondchecker)
+{
+}
 
 template <class A, class B>
 void
-PairChecker<A, B>::SetCheckers (Ptr<const AttributeChecker> firstchecker, Ptr<const AttributeChecker> secondchecker)
+PairChecker<A, B>::SetCheckers (Ptr<const AttributeChecker> firstchecker,
+                                Ptr<const AttributeChecker> secondchecker)
 {
   m_firstchecker = firstchecker;
   m_secondchecker = secondchecker;
@@ -225,16 +234,17 @@ PairChecker<A, B>::GetCheckers (void) const
 
 template <class A, class B>
 Ptr<AttributeChecker>
-MakePairChecker (const PairValue<A, B> &value)
+MakePairChecker (const PairValue<A, B>& value)
 {
-  return MakePairChecker <A, B> ();
+  return MakePairChecker<A, B> ();
 }
 
 template <class A, class B>
 Ptr<const AttributeChecker>
-MakePairChecker (Ptr<const AttributeChecker> firstchecker, Ptr<const AttributeChecker> secondchecker)
+MakePairChecker (Ptr<const AttributeChecker> firstchecker,
+                 Ptr<const AttributeChecker> secondchecker)
 {
-  auto checker = MakePairChecker <A, B> ();
+  auto checker = MakePairChecker<A, B> ();
   auto acchecker = DynamicCast<PairChecker> (checker);
   acchecker->SetCheckers (firstchecker, secondchecker);
   return checker;
@@ -261,16 +271,17 @@ MakePairChecker (void)
     underlyingType = oss.str ();
   }
 
-  return MakeSimpleAttributeChecker<T, internal::PairChecker<A, B> > (pairName, underlyingType);
+  return MakeSimpleAttributeChecker<T, internal::PairChecker<A, B>> (pairName, underlyingType);
 }
 
 template <class A, class B>
 PairValue<A, B>::PairValue ()
-  : m_value (std::make_pair (Create <A> (), Create <B> ()))
-{}
+    : m_value (std::make_pair (Create<A> (), Create<B> ()))
+{
+}
 
 template <class A, class B>
-PairValue<A, B>::PairValue (const typename PairValue<A, B>::result_type &value)
+PairValue<A, B>::PairValue (const typename PairValue<A, B>::result_type& value)
 {
   Set (value);
 }
@@ -279,7 +290,7 @@ template <class A, class B>
 Ptr<AttributeValue>
 PairValue<A, B>::Copy (void) const
 {
-  auto p = Create <PairValue <A, B> > ();
+  auto p = Create<PairValue<A, B>> ();
   // deep copy if non-null
   if (m_value.first)
     {
@@ -299,7 +310,7 @@ PairValue<A, B>::DeserializeFromString (std::string value, Ptr<const AttributeCh
       return false;
     }
 
-  std::istringstream iss (value);  // copies value
+  std::istringstream iss (value); // copies value
   iss >> value;
   auto first = pchecker->GetCheckers ().first->CreateValidValue (StringValue (value));
   if (!first)
@@ -307,7 +318,7 @@ PairValue<A, B>::DeserializeFromString (std::string value, Ptr<const AttributeCh
       return false;
     }
 
-  auto firstattr = DynamicCast <A> (first);
+  auto firstattr = DynamicCast<A> (first);
   if (!firstattr)
     {
       return false;
@@ -320,7 +331,7 @@ PairValue<A, B>::DeserializeFromString (std::string value, Ptr<const AttributeCh
       return false;
     }
 
-  auto secondattr = DynamicCast <B> (second);
+  auto secondattr = DynamicCast<B> (second);
   if (!secondattr)
     {
       return false;
@@ -351,15 +362,15 @@ PairValue<A, B>::Get (void) const
 
 template <class A, class B>
 void
-PairValue<A, B>::Set (const typename PairValue<A, B>::result_type &value)
+PairValue<A, B>::Set (const typename PairValue<A, B>::result_type& value)
 {
-  m_value = std::make_pair (Create <A> (value.first), Create <B> (value.second));
+  m_value = std::make_pair (Create<A> (value.first), Create<B> (value.second));
 }
 
 template <class A, class B>
 template <typename T>
 bool
-PairValue<A, B>::GetAccessor (T &value) const
+PairValue<A, B>::GetAccessor (T& value) const
 {
   value = T (Get ());
   return true;
@@ -374,9 +385,10 @@ PairValue<A, B>::GetAccessor (T &value) const
  * \returns The AttributeAccessor.
  */
 template <typename A, typename B, typename T1>
-Ptr<const AttributeAccessor> MakePairAccessor (T1 a1)
+Ptr<const AttributeAccessor>
+MakePairAccessor (T1 a1)
 {
-  return MakeAccessorHelper<PairValue<A, B> > (a1);
+  return MakeAccessorHelper<PairValue<A, B>> (a1);
 }
 
 } // namespace ns3

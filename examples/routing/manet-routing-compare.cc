@@ -65,18 +65,19 @@
  *   left commented inline in the program
  */
 
-#include <fstream>
-#include <iostream>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/aodv-module.h"
-#include "ns3/olsr-module.h"
+#include "ns3/applications-module.h"
+#include "ns3/core-module.h"
 #include "ns3/dsdv-module.h"
 #include "ns3/dsr-module.h"
-#include "ns3/applications-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/olsr-module.h"
 #include "ns3/yans-wifi-helper.h"
+
+#include <fstream>
+#include <iostream>
 
 using namespace ns3;
 using namespace dsr;
@@ -99,15 +100,15 @@ public:
    * \param CSVfileName The output CSV filename.
    */
   void Run (int nSinks, double txp, std::string CSVfileName);
-  //static void SetMACParam (ns3::NetDeviceContainer & devices,
-  //                                 int slotDistance);
+  // static void SetMACParam (ns3::NetDeviceContainer & devices,
+  //                                  int slotDistance);
   /**
    * Handles the command-line parmeters.
    * \param argc The argument count.
    * \param argv The argument vector.
    * \return the CSV filename.
    */
-  std::string CommandSetup (int argc, char **argv);
+  std::string CommandSetup (int argc, char** argv);
 
 private:
   /**
@@ -140,13 +141,14 @@ private:
 };
 
 RoutingExperiment::RoutingExperiment ()
-  : port (9),
-    bytesTotal (0),
-    packetsReceived (0),
-    m_CSVfileName ("manet-routing.output.csv"),
-    m_traceMobility (false),
-    m_protocol (2) // AODV
-{}
+    : port (9),
+      bytesTotal (0),
+      packetsReceived (0),
+      m_CSVfileName ("manet-routing.output.csv"),
+      m_traceMobility (false),
+      m_protocol (2) // AODV
+{
+}
 
 static inline std::string
 PrintReceivedPacket (Ptr<Socket> socket, Ptr<Packet> packet, Address senderAddress)
@@ -188,13 +190,8 @@ RoutingExperiment::CheckThroughput ()
 
   std::ofstream out (m_CSVfileName.c_str (), std::ios::app);
 
-  out << (Simulator::Now ()).GetSeconds () << ","
-      << kbs << ","
-      << packetsReceived << ","
-      << m_nSinks << ","
-      << m_protocolName << ","
-      << m_txp << ""
-      << std::endl;
+  out << (Simulator::Now ()).GetSeconds () << "," << kbs << "," << packetsReceived << ","
+      << m_nSinks << "," << m_protocolName << "," << m_txp << "" << std::endl;
 
   out.close ();
   packetsReceived = 0;
@@ -214,7 +211,7 @@ RoutingExperiment::SetupPacketReceive (Ipv4Address addr, Ptr<Node> node)
 }
 
 std::string
-RoutingExperiment::CommandSetup (int argc, char **argv)
+RoutingExperiment::CommandSetup (int argc, char** argv)
 {
   CommandLine cmd (__FILE__);
   cmd.AddValue ("CSVfileName", "The name of the CSV output file name", m_CSVfileName);
@@ -225,20 +222,19 @@ RoutingExperiment::CommandSetup (int argc, char **argv)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   RoutingExperiment experiment;
-  std::string CSVfileName = experiment.CommandSetup (argc,argv);
+  std::string CSVfileName = experiment.CommandSetup (argc, argv);
 
-  //blank out the last output file and write the column headers
+  // blank out the last output file and write the column headers
   std::ofstream out (CSVfileName.c_str ());
-  out << "SimulationSecond," <<
-    "ReceiveRate," <<
-    "PacketsReceived," <<
-    "NumberOfSinks," <<
-    "RoutingProtocol," <<
-    "TransmissionPower" <<
-    std::endl;
+  out << "SimulationSecond,"
+      << "ReceiveRate,"
+      << "PacketsReceived,"
+      << "NumberOfSinks,"
+      << "RoutingProtocol,"
+      << "TransmissionPower" << std::endl;
   out.close ();
 
   int nSinks = 10;
@@ -261,15 +257,15 @@ RoutingExperiment::Run (int nSinks, double txp, std::string CSVfileName)
   std::string rate ("2048bps");
   std::string phyMode ("DsssRate11Mbps");
   std::string tr_name ("manet-routing-compare");
-  int nodeSpeed = 20; //in m/s
-  int nodePause = 0; //in s
+  int nodeSpeed = 20; // in m/s
+  int nodePause = 0;  // in s
   m_protocolName = "protocol";
 
-  Config::SetDefault  ("ns3::OnOffApplication::PacketSize",StringValue ("64"));
-  Config::SetDefault ("ns3::OnOffApplication::DataRate",  StringValue (rate));
+  Config::SetDefault ("ns3::OnOffApplication::PacketSize", StringValue ("64"));
+  Config::SetDefault ("ns3::OnOffApplication::DataRate", StringValue (rate));
 
-  //Set Non-unicastMode rate to unicast mode
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",StringValue (phyMode));
+  // Set Non-unicastMode rate to unicast mode
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   NodeContainer adhocNodes;
   adhocNodes.Create (nWifis);
@@ -287,10 +283,12 @@ RoutingExperiment::Run (int nSinks, double txp, std::string CSVfileName)
   // Add a mac and disable rate control
   WifiMacHelper wifiMac;
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode",StringValue (phyMode),
-                                "ControlMode",StringValue (phyMode));
+                                "DataMode",
+                                StringValue (phyMode),
+                                "ControlMode",
+                                StringValue (phyMode));
 
-  wifiPhy.Set ("TxPowerStart",DoubleValue (txp));
+  wifiPhy.Set ("TxPowerStart", DoubleValue (txp));
   wifiPhy.Set ("TxPowerEnd", DoubleValue (txp));
 
   wifiMac.SetType ("ns3::AdhocWifiMac");
@@ -312,9 +310,12 @@ RoutingExperiment::Run (int nSinks, double txp, std::string CSVfileName)
   std::stringstream ssPause;
   ssPause << "ns3::ConstantRandomVariable[Constant=" << nodePause << "]";
   mobilityAdhoc.SetMobilityModel ("ns3::RandomWaypointMobilityModel",
-                                  "Speed", StringValue (ssSpeed.str ()),
-                                  "Pause", StringValue (ssPause.str ()),
-                                  "PositionAllocator", PointerValue (taPositionAlloc));
+                                  "Speed",
+                                  StringValue (ssSpeed.str ()),
+                                  "Pause",
+                                  StringValue (ssPause.str ()),
+                                  "PositionAllocator",
+                                  PointerValue (taPositionAlloc));
   mobilityAdhoc.SetPositionAllocator (taPositionAlloc);
   mobilityAdhoc.Install (adhocNodes);
   streamIndex += mobilityAdhoc.AssignStreams (adhocNodes, streamIndex);
@@ -329,23 +330,23 @@ RoutingExperiment::Run (int nSinks, double txp, std::string CSVfileName)
 
   switch (m_protocol)
     {
-      case 1:
-        list.Add (olsr, 100);
-        m_protocolName = "OLSR";
-        break;
-      case 2:
-        list.Add (aodv, 100);
-        m_protocolName = "AODV";
-        break;
-      case 3:
-        list.Add (dsdv, 100);
-        m_protocolName = "DSDV";
-        break;
-      case 4:
-        m_protocolName = "DSR";
-        break;
-      default:
-        NS_FATAL_ERROR ("No such protocol:" << m_protocol);
+    case 1:
+      list.Add (olsr, 100);
+      m_protocolName = "OLSR";
+      break;
+    case 2:
+      list.Add (aodv, 100);
+      m_protocolName = "AODV";
+      break;
+    case 3:
+      list.Add (dsdv, 100);
+      m_protocolName = "DSDV";
+      break;
+    case 4:
+      m_protocolName = "DSR";
+      break;
+    default:
+      NS_FATAL_ERROR ("No such protocol:" << m_protocol);
     }
 
   if (m_protocol < 4)
@@ -366,7 +367,7 @@ RoutingExperiment::Run (int nSinks, double txp, std::string CSVfileName)
   Ipv4InterfaceContainer adhocInterfaces;
   adhocInterfaces = addressAdhoc.Assign (adhocDevices);
 
-  OnOffHelper onoff1 ("ns3::UdpSocketFactory",Address ());
+  OnOffHelper onoff1 ("ns3::UdpSocketFactory", Address ());
   onoff1.SetAttribute ("OnTime", StringValue ("ns3::ConstantRandomVariable[Constant=1.0]"));
   onoff1.SetAttribute ("OffTime", StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
 
@@ -379,7 +380,7 @@ RoutingExperiment::Run (int nSinks, double txp, std::string CSVfileName)
 
       Ptr<UniformRandomVariable> var = CreateObject<UniformRandomVariable> ();
       ApplicationContainer temp = onoff1.Install (adhocNodes.Get (i + nSinks));
-      temp.Start (Seconds (var->GetValue (100.0,101.0)));
+      temp.Start (Seconds (var->GetValue (100.0, 101.0)));
       temp.Stop (Seconds (TotalTime));
     }
 
@@ -399,19 +400,19 @@ RoutingExperiment::Run (int nSinks, double txp, std::string CSVfileName)
   ss4 << rate;
   std::string sRate = ss4.str ();
 
-  //NS_LOG_INFO ("Configure Tracing.");
-  //tr_name = tr_name + "_" + m_protocolName +"_" + nodes + "nodes_" + sNodeSpeed + "speed_" + sNodePause + "pause_" + sRate + "rate";
+  // NS_LOG_INFO ("Configure Tracing.");
+  // tr_name = tr_name + "_" + m_protocolName +"_" + nodes + "nodes_" + sNodeSpeed + "speed_" +
+  // sNodePause + "pause_" + sRate + "rate";
 
-  //AsciiTraceHelper ascii;
-  //Ptr<OutputStreamWrapper> osw = ascii.CreateFileStream ( (tr_name + ".tr").c_str());
-  //wifiPhy.EnableAsciiAll (osw);
+  // AsciiTraceHelper ascii;
+  // Ptr<OutputStreamWrapper> osw = ascii.CreateFileStream ( (tr_name + ".tr").c_str());
+  // wifiPhy.EnableAsciiAll (osw);
   AsciiTraceHelper ascii;
   MobilityHelper::EnableAsciiAll (ascii.CreateFileStream (tr_name + ".mob"));
 
-  //Ptr<FlowMonitor> flowmon;
-  //FlowMonitorHelper flowmonHelper;
-  //flowmon = flowmonHelper.InstallAll ();
-
+  // Ptr<FlowMonitor> flowmon;
+  // FlowMonitorHelper flowmonHelper;
+  // flowmon = flowmonHelper.InstallAll ();
 
   NS_LOG_INFO ("Run Simulation.");
 
@@ -420,8 +421,7 @@ RoutingExperiment::Run (int nSinks, double txp, std::string CSVfileName)
   Simulator::Stop (Seconds (TotalTime));
   Simulator::Run ();
 
-  //flowmon->SerializeToXmlFile ((tr_name + ".flowmon").c_str(), false, false);
+  // flowmon->SerializeToXmlFile ((tr_name + ".flowmon").c_str(), false, false);
 
   Simulator::Destroy ();
 }
-

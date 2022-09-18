@@ -18,19 +18,18 @@
  * Author: Tommaso Pecorella <tommaso.pecorella@unifi.it>
  */
 
-#include "ns3/test.h"
-#include "ns3/simulator.h"
-#include "ns3/uinteger.h"
-#include "ns3/traced-callback.h"
-#include "ns3/packet.h"
-#include "ns3/packet-socket-helper.h"
 #include "ns3/packet-socket-client.h"
+#include "ns3/packet-socket-helper.h"
 #include "ns3/packet-socket-server.h"
-#include "ns3/simple-net-device.h"
+#include "ns3/packet.h"
 #include "ns3/simple-channel.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
+#include "ns3/traced-callback.h"
+#include "ns3/uinteger.h"
 
 using namespace ns3;
-
 
 /**
  * \ingroup network-test
@@ -40,8 +39,8 @@ using namespace ns3;
  */
 class PacketSocketAppsTest : public TestCase
 {
-  uint32_t m_receivedPacketSize;    //!< Received packet size
-  uint32_t m_receivedPacketNumber;  //!< Number of received packets
+  uint32_t m_receivedPacketSize;   //!< Received packet size
+  uint32_t m_receivedPacketNumber; //!< Number of received packets
 
 public:
   virtual void DoRun (void);
@@ -52,17 +51,18 @@ public:
    * \param packet The packet
    * \param from Address of the sender
    */
-  void ReceivePkt (Ptr<const Packet> packet, const Address &from);
+  void ReceivePkt (Ptr<const Packet> packet, const Address& from);
 };
 
 PacketSocketAppsTest::PacketSocketAppsTest ()
-  : TestCase ("Packet Socket Apps test")
+    : TestCase ("Packet Socket Apps test")
 {
   m_receivedPacketSize = 0;
   m_receivedPacketNumber = 0;
 }
 
-void PacketSocketAppsTest::ReceivePkt (Ptr<const Packet> packet, const Address &from)
+void
+PacketSocketAppsTest::ReceivePkt (Ptr<const Packet> packet, const Address& from)
 {
   if (packet)
     {
@@ -70,7 +70,6 @@ void PacketSocketAppsTest::ReceivePkt (Ptr<const Packet> packet, const Address &
       m_receivedPacketNumber++;
     }
 }
-
 
 void
 PacketSocketAppsTest::DoRun (void)
@@ -99,7 +98,6 @@ PacketSocketAppsTest::DoRun (void)
   txDev->SetNode (nodes.Get (0));
   rxDev->SetNode (nodes.Get (1));
 
-
   PacketSocketAddress socketAddr;
   socketAddr.SetSingleDevice (txDev->GetIfIndex ());
   socketAddr.SetPhysicalAddress (rxDev->GetAddress ());
@@ -116,14 +114,12 @@ PacketSocketAppsTest::DoRun (void)
   server->SetLocal (socketAddr);
   nodes.Get (1)->AddApplication (server);
 
-
   Simulator::Run ();
   Simulator::Destroy ();
 
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacketNumber, 3, "Number of packet received");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacketSize, 1000, "Size of packet received");
 }
-
 
 /**
  * \ingroup network-test
@@ -134,10 +130,12 @@ PacketSocketAppsTest::DoRun (void)
 class PacketSocketAppsTestSuite : public TestSuite
 {
 public:
-  PacketSocketAppsTestSuite () : TestSuite ("packet-socket-apps", UNIT)
+  PacketSocketAppsTestSuite ()
+      : TestSuite ("packet-socket-apps", UNIT)
   {
     AddTestCase (new PacketSocketAppsTest, TestCase::QUICK);
   }
 };
 
-static PacketSocketAppsTestSuite g_packetSocketAppsTestSuite; //!< Static variable for test initialization
+static PacketSocketAppsTestSuite
+    g_packetSocketAppsTestSuite; //!< Static variable for test initialization

@@ -33,31 +33,36 @@
  *
  */
 
-
-#include <ns3/log.h>
+#include <ns3/constant-position-mobility-model.h>
 #include <ns3/core-module.h>
+#include <ns3/log.h>
 #include <ns3/lr-wpan-module.h>
-#include <ns3/propagation-loss-model.h>
+#include <ns3/packet.h>
 #include <ns3/propagation-delay-model.h>
+#include <ns3/propagation-loss-model.h>
 #include <ns3/simulator.h>
 #include <ns3/single-model-spectrum-channel.h>
-#include <ns3/constant-position-mobility-model.h>
-#include <ns3/packet.h>
+
 #include <iostream>
 
 using namespace ns3;
 
-static void BeaconIndication (MlmeBeaconNotifyIndicationParams params, Ptr<Packet> p)
+static void
+BeaconIndication (MlmeBeaconNotifyIndicationParams params, Ptr<Packet> p)
 {
-  NS_LOG_UNCOND (Simulator::Now ().GetSeconds () << " secs | Received BEACON packet of size " << p->GetSize ());
+  NS_LOG_UNCOND (Simulator::Now ().GetSeconds ()
+                 << " secs | Received BEACON packet of size " << p->GetSize ());
 }
 
-static void DataIndication (McpsDataIndicationParams params, Ptr<Packet> p)
+static void
+DataIndication (McpsDataIndicationParams params, Ptr<Packet> p)
 {
-  NS_LOG_UNCOND (Simulator::Now ().GetSeconds () << " secs | Received DATA packet of size " << p->GetSize ());
+  NS_LOG_UNCOND (Simulator::Now ().GetSeconds ()
+                 << " secs | Received DATA packet of size " << p->GetSize ());
 }
 
-static void TransEndIndication (McpsDataConfirmParams params)
+static void
+TransEndIndication (McpsDataConfirmParams params)
 {
   // In the case of transmissions with the Ack flag activated, the transaction is only
   // successful if the Ack was received.
@@ -67,12 +72,15 @@ static void TransEndIndication (McpsDataConfirmParams params)
     }
 }
 
-static void DataIndicationCoordinator (McpsDataIndicationParams params, Ptr<Packet> p)
+static void
+DataIndicationCoordinator (McpsDataIndicationParams params, Ptr<Packet> p)
 {
-  NS_LOG_UNCOND (Simulator::Now ().GetSeconds () << "s Coordinator Received DATA packet (size " << p->GetSize () << " bytes)");
+  NS_LOG_UNCOND (Simulator::Now ().GetSeconds ()
+                 << "s Coordinator Received DATA packet (size " << p->GetSize () << " bytes)");
 }
 
-static void StartConfirm (MlmeStartConfirmParams params)
+static void
+StartConfirm (MlmeStartConfirmParams params)
 {
   if (params.m_status == MLMESTART_SUCCESS)
     {
@@ -80,22 +88,19 @@ static void StartConfirm (MlmeStartConfirmParams params)
     }
 }
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-
-
   LogComponentEnableAll (LOG_PREFIX_TIME);
   LogComponentEnableAll (LOG_PREFIX_FUNC);
   LogComponentEnable ("LrWpanMac", LOG_LEVEL_INFO);
   LogComponentEnable ("LrWpanCsmaCa", LOG_LEVEL_INFO);
 
-
   LrWpanHelper lrWpanHelper;
 
   // Create 2 nodes, and a NetDevice for each one
-  Ptr<Node> n0 = CreateObject <Node> ();
-  Ptr<Node> n1 = CreateObject <Node> ();
+  Ptr<Node> n0 = CreateObject<Node> ();
+  Ptr<Node> n1 = CreateObject<Node> ();
 
   Ptr<LrWpanNetDevice> dev0 = CreateObject<LrWpanNetDevice> ();
   Ptr<LrWpanNetDevice> dev1 = CreateObject<LrWpanNetDevice> ();
@@ -105,7 +110,8 @@ int main (int argc, char *argv[])
 
   Ptr<SingleModelSpectrumChannel> channel = CreateObject<SingleModelSpectrumChannel> ();
   Ptr<LogDistancePropagationLossModel> propModel = CreateObject<LogDistancePropagationLossModel> ();
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   channel->AddPropagationLossModel (propModel);
   channel->SetPropagationDelayModel (delayModel);
 
@@ -116,14 +122,15 @@ int main (int argc, char *argv[])
   n1->AddDevice (dev1);
 
   ///////////////// Mobility   ///////////////////////
-  Ptr<ConstantPositionMobilityModel> sender0Mobility = CreateObject<ConstantPositionMobilityModel> ();
-  sender0Mobility->SetPosition (Vector (0,0,0));
+  Ptr<ConstantPositionMobilityModel> sender0Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
+  sender0Mobility->SetPosition (Vector (0, 0, 0));
   dev0->GetPhy ()->SetMobility (sender0Mobility);
-  Ptr<ConstantPositionMobilityModel> sender1Mobility = CreateObject<ConstantPositionMobilityModel> ();
+  Ptr<ConstantPositionMobilityModel> sender1Mobility
+      = CreateObject<ConstantPositionMobilityModel> ();
 
-  sender1Mobility->SetPosition (Vector (0,10,0)); //10 m distance
+  sender1Mobility->SetPosition (Vector (0, 10, 0)); // 10 m distance
   dev1->GetPhy ()->SetMobility (sender1Mobility);
-
 
   /////// MAC layer Callbacks hooks/////////////
 
@@ -147,8 +154,6 @@ int main (int argc, char *argv[])
   cb5 = MakeCallback (&DataIndicationCoordinator);
   dev0->GetMac ()->SetMcpsDataIndicationCallback (cb5);
 
-
-
   //////////// Manual device association ////////////////////
   // Note: We manually associate the devices to a PAN coordinator
   //       because currently there is no automatic association behavior (bootstrap);
@@ -159,8 +164,6 @@ int main (int argc, char *argv[])
   dev1->GetMac ()->SetPanId (5);
   dev1->GetMac ()->SetAssociatedCoor (Mac16Address ("00:01"));
 
-
-
   ///////////////////// Start transmitting beacons from coordinator ////////////////////////
 
   MlmeStartRequestParams params;
@@ -168,9 +171,11 @@ int main (int argc, char *argv[])
   params.m_PanId = 5;
   params.m_bcnOrd = 14;
   params.m_sfrmOrd = 6;
-  Simulator::ScheduleWithContext (1, Seconds (2.0),
+  Simulator::ScheduleWithContext (1,
+                                  Seconds (2.0),
                                   &LrWpanMac::MlmeStartRequest,
-                                  dev0->GetMac (), params);
+                                  dev0->GetMac (),
+                                  params);
 
   ///////////////////// Transmission of data Packets from end device //////////////////////
 
@@ -193,15 +198,17 @@ int main (int argc, char *argv[])
   // 2.982 sec      No time to finish random backoff delay in CAP, the  transmission at this
   //                time will cause the packet to be deferred to the next superframe.
 
-  // 2.93 sec       Enough time, the packet can be transmitted within the CAP of the first superframe
-
+  // 2.93 sec       Enough time, the packet can be transmitted within the CAP of the first
+  // superframe
 
   // MCPS-DATA.request Beacon enabled Direct Transmission (dev1)
   // Frame transmission from End Device to Coordinator (Direct transmission)
-  Simulator::ScheduleWithContext (1, Seconds (2.93),
+  Simulator::ScheduleWithContext (1,
+                                  Seconds (2.93),
                                   &LrWpanMac::McpsDataRequest,
-                                  dev1->GetMac (), params2, p1);
-
+                                  dev1->GetMac (),
+                                  params2,
+                                  p1);
 
   Simulator::Stop (Seconds (600));
   Simulator::Run ();

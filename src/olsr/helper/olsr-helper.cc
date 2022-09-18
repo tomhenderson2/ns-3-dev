@@ -18,21 +18,23 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "olsr-helper.h"
-#include "ns3/olsr-routing-protocol.h"
-#include "ns3/node-list.h"
-#include "ns3/names.h"
-#include "ns3/ptr.h"
-#include "ns3/ipv4-list-routing.h"
 
-namespace ns3 {
+#include "ns3/ipv4-list-routing.h"
+#include "ns3/names.h"
+#include "ns3/node-list.h"
+#include "ns3/olsr-routing-protocol.h"
+#include "ns3/ptr.h"
+
+namespace ns3
+{
 
 OlsrHelper::OlsrHelper ()
 {
   m_agentFactory.SetTypeId ("ns3::olsr::RoutingProtocol");
 }
 
-OlsrHelper::OlsrHelper (const OlsrHelper &o)
-  : m_agentFactory (o.m_agentFactory)
+OlsrHelper::OlsrHelper (const OlsrHelper& o)
+    : m_agentFactory (o.m_agentFactory)
 {
   m_interfaceExclusions = o.m_interfaceExclusions;
 }
@@ -46,14 +48,14 @@ OlsrHelper::Copy (void) const
 void
 OlsrHelper::ExcludeInterface (Ptr<Node> node, uint32_t interface)
 {
-  std::map< Ptr<Node>, std::set<uint32_t> >::iterator it = m_interfaceExclusions.find (node);
+  std::map<Ptr<Node>, std::set<uint32_t>>::iterator it = m_interfaceExclusions.find (node);
 
   if (it == m_interfaceExclusions.end ())
     {
       std::set<uint32_t> interfaces;
       interfaces.insert (interface);
 
-      m_interfaceExclusions.insert (std::make_pair (node, std::set<uint32_t> (interfaces) ));
+      m_interfaceExclusions.insert (std::make_pair (node, std::set<uint32_t> (interfaces)));
     }
   else
     {
@@ -66,7 +68,7 @@ OlsrHelper::Create (Ptr<Node> node) const
 {
   Ptr<olsr::RoutingProtocol> agent = m_agentFactory.Create<olsr::RoutingProtocol> ();
 
-  std::map<Ptr<Node>, std::set<uint32_t> >::const_iterator it = m_interfaceExclusions.find (node);
+  std::map<Ptr<Node>, std::set<uint32_t>>::const_iterator it = m_interfaceExclusions.find (node);
 
   if (it != m_interfaceExclusions.end ())
     {
@@ -78,7 +80,7 @@ OlsrHelper::Create (Ptr<Node> node) const
 }
 
 void
-OlsrHelper::Set (std::string name, const AttributeValue &value)
+OlsrHelper::Set (std::string name, const AttributeValue& value)
 {
   m_agentFactory.Set (name, value);
 }
@@ -121,7 +123,6 @@ OlsrHelper::AssignStreams (NodeContainer c, int64_t stream)
         }
     }
   return (currentStream - stream);
-
 }
 
 } // namespace ns3

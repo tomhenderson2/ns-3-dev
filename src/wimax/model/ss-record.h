@@ -22,23 +22,26 @@
 #ifndef SS_RECORD_H
 #define SS_RECORD_H
 
-#include <stdint.h>
-#include <ostream>
-#include "ns3/mac48-address.h"
-#include "wimax-connection.h"
-#include "wimax-phy.h"
-#include "wimax-net-device.h"
-#include "ns3/ipv4-address.h"
-#include <stdint.h>
 #include "service-flow.h"
+#include "wimax-connection.h"
+#include "wimax-net-device.h"
+#include "wimax-phy.h"
 
-namespace ns3 {
+#include "ns3/ipv4-address.h"
+#include "ns3/mac48-address.h"
+
+#include <ostream>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class ServiceFlow;
 
 /**
  * \ingroup wimax
- * \brief This class is used by the base station to store some information related to subscriber station in the cell.
+ * \brief This class is used by the base station to store some information related to subscriber
+ * station in the cell.
  */
 class SSRecord
 {
@@ -163,7 +166,7 @@ public:
    * Add service flow
    * \param serviceFlow the service flow
    */
-  void AddServiceFlow (ServiceFlow *serviceFlow);
+  void AddServiceFlow (ServiceFlow* serviceFlow);
   /**
    * Get service flows
    * \param schedulingType the scheduling type
@@ -257,27 +260,28 @@ private:
   void Initialize (void);
 
   Mac48Address m_macAddress; ///< MAC address
-  Ipv4Address m_IPAddress; ///< IP address
+  Ipv4Address m_IPAddress;   ///< IP address
 
-  Cid m_basicCid; ///< basic CID
+  Cid m_basicCid;   ///< basic CID
   Cid m_primaryCid; ///< primary CID
 
   uint8_t m_rangingCorrectionRetries; ///< ranging correction retries
-  uint8_t m_invitedRangingRetries; ///< invited ranging retries
+  uint8_t m_invitedRangingRetries;    ///< invited ranging retries
 
-  WimaxPhy::ModulationType m_modulationType; ///< least robust burst profile (modulation type) for this SS
+  WimaxPhy::ModulationType
+      m_modulationType; ///< least robust burst profile (modulation type) for this SS
   WimaxNetDevice::RangingStatus m_rangingStatus; ///< ranging status
-  bool m_pollForRanging; ///< poll for ranging
-  bool m_areServiceFlowsAllocated; ///< are service floes allowed
-  bool m_pollMeBit; ///< if PM (poll me) bit set for this SS
-  bool m_broadcast; ///< broadcast?
+  bool m_pollForRanging;                         ///< poll for ranging
+  bool m_areServiceFlowsAllocated;               ///< are service floes allowed
+  bool m_pollMeBit;                              ///< if PM (poll me) bit set for this SS
+  bool m_broadcast;                              ///< broadcast?
 
-  std::vector<ServiceFlow*> *m_serviceFlows; ///< service flows
+  std::vector<ServiceFlow*>* m_serviceFlows; ///< service flows
 
   // fields for service flow creation
   uint16_t m_sfTransactionId; ///< SF transaction ID
-  uint8_t m_dsaRspRetries; ///< DAS response retries
-  DsaRsp m_dsaRsp; ///< DSA response
+  uint8_t m_dsaRspRetries;    ///< DAS response retries
+  DsaRsp m_dsaRsp;            ///< DSA response
 };
 
 } // namespace ns3

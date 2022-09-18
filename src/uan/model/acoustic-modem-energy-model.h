@@ -22,11 +22,12 @@
 #define ACOUSTIC_MODEM_ENERGY_MODEL_H
 
 #include "ns3/device-energy-model.h"
-#include "ns3/nstime.h"
 #include "ns3/event-id.h"
+#include "ns3/nstime.h"
 #include "ns3/traced-value.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup uan
@@ -216,21 +217,21 @@ private:
   void SetMicroModemState (const int state);
 
 private:
-  Ptr<Node> m_node;            //!< The node hosting this transducer.
-  Ptr<EnergySource> m_source;  //!< The energy source.
+  Ptr<Node> m_node;           //!< The node hosting this transducer.
+  Ptr<EnergySource> m_source; //!< The energy source.
 
   // Member variables for power consumption in different modem states.
-  double m_txPowerW;           //!< The transmitter power, in watts.
-  double m_rxPowerW;           //!< The receiver power, in watts.
-  double m_idlePowerW;         //!< The idle power, in watts.
-  double m_sleepPowerW;        //!< The sleep power, in watts.
+  double m_txPowerW;    //!< The transmitter power, in watts.
+  double m_rxPowerW;    //!< The receiver power, in watts.
+  double m_idlePowerW;  //!< The idle power, in watts.
+  double m_sleepPowerW; //!< The sleep power, in watts.
 
   /** The total energy consumed by this model. */
   TracedValue<double> m_totalEnergyConsumption;
 
   // State variables.
-  int m_currentState;          //!< Current modem state.
-  Time m_lastUpdateTime;       //!< Time stamp of previous energy update.
+  int m_currentState;    //!< Current modem state.
+  Time m_lastUpdateTime; //!< Time stamp of previous energy update.
 
   /** Energy depletion callback. */
   AcousticModemEnergyDepletionCallback m_energyDepletionCallback;
@@ -238,7 +239,7 @@ private:
   /** Energy recharge callback. */
   AcousticModemEnergyRechargeCallback m_energyRechargeCallback;
 
-};  // class AcousticModemEnergyModel
+}; // class AcousticModemEnergyModel
 
 } // namespace ns3
 

@@ -23,7 +23,8 @@
 
 #include "ns3/ht-frame-exchange-manager.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -43,10 +44,12 @@ public:
   virtual ~VhtFrameExchangeManager ();
 
 protected:
-  Ptr<WifiPsdu> GetWifiPsdu (Ptr<WifiMacQueueItem> mpdu, const WifiTxVector& txVector) const override;
-  uint32_t GetPsduSize (Ptr<const WifiMacQueueItem> mpdu, const WifiTxVector& txVector) const override;
+  Ptr<WifiPsdu> GetWifiPsdu (Ptr<WifiMacQueueItem> mpdu,
+                             const WifiTxVector& txVector) const override;
+  uint32_t GetPsduSize (Ptr<const WifiMacQueueItem> mpdu,
+                        const WifiTxVector& txVector) const override;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* VHT_FRAME_EXCHANGE_MANAGER_H */

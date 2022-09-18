@@ -24,7 +24,8 @@
 #include "ns3/header.h"
 #include "ns3/ipv4-address.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup ipv4
  *
@@ -73,33 +74,34 @@ public:
     DscpDefault = 0x00,
 
     // Prefixed with "DSCP" to avoid name clash (bug 1723)
-    DSCP_CS1  = 0x08,   // octal 010
-    DSCP_AF11 = 0x0A,   // octal 012
-    DSCP_AF12 = 0x0C,   // octal 014
-    DSCP_AF13 = 0x0E,   // octal 016
+    DSCP_CS1 = 0x08,  // octal 010
+    DSCP_AF11 = 0x0A, // octal 012
+    DSCP_AF12 = 0x0C, // octal 014
+    DSCP_AF13 = 0x0E, // octal 016
 
-    DSCP_CS2  = 0x10,   // octal 020
-    DSCP_AF21 = 0x12,   // octal 022
-    DSCP_AF22 = 0x14,   // octal 024
-    DSCP_AF23 = 0x16,   // octal 026
+    DSCP_CS2 = 0x10,  // octal 020
+    DSCP_AF21 = 0x12, // octal 022
+    DSCP_AF22 = 0x14, // octal 024
+    DSCP_AF23 = 0x16, // octal 026
 
-    DSCP_CS3  = 0x18,   // octal 030
-    DSCP_AF31 = 0x1A,   // octal 032
-    DSCP_AF32 = 0x1C,   // octal 034
-    DSCP_AF33 = 0x1E,   // octal 036
+    DSCP_CS3 = 0x18,  // octal 030
+    DSCP_AF31 = 0x1A, // octal 032
+    DSCP_AF32 = 0x1C, // octal 034
+    DSCP_AF33 = 0x1E, // octal 036
 
-    DSCP_CS4  = 0x20,   // octal 040
-    DSCP_AF41 = 0x22,   // octal 042
-    DSCP_AF42 = 0x24,   // octal 044
-    DSCP_AF43 = 0x26,   // octal 046
+    DSCP_CS4 = 0x20,  // octal 040
+    DSCP_AF41 = 0x22, // octal 042
+    DSCP_AF42 = 0x24, // octal 044
+    DSCP_AF43 = 0x26, // octal 046
 
-    DSCP_CS5  = 0x28,   // octal 050
-    DSCP_EF   = 0x2E,   // octal 056
+    DSCP_CS5 = 0x28, // octal 050
+    DSCP_EF = 0x2E,  // octal 056
 
-    DSCP_CS6  = 0x30,   // octal 060
-    DSCP_CS7  = 0x38    // octal 070
+    DSCP_CS6 = 0x30, // octal 060
+    DSCP_CS7 = 0x38  // octal 070
 
   };
+
   /**
    * \brief Set DSCP Field
    * \param dscp DSCP value
@@ -118,6 +120,7 @@ public:
     ECN_ECT0 = 0x02,
     ECN_CE = 0x03
   };
+
   /**
    * \brief Set ECN Field
    * \param ecn ECN Type
@@ -235,13 +238,12 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
 private:
-
   /// flags related to IP fragmentation
   enum FlagsE
   {
@@ -251,21 +253,20 @@ private:
 
   bool m_calcChecksum; //!< true if the checksum must be calculated
 
-  uint16_t m_payloadSize; //!< payload size
+  uint16_t m_payloadSize;    //!< payload size
   uint16_t m_identification; //!< identification
-  uint32_t m_tos : 8; //!< TOS, also used as DSCP + ECN value
-  uint32_t m_ttl : 8; //!< TTL
-  uint32_t m_protocol : 8;  //!< Protocol
-  uint32_t m_flags : 3; //!< flags
-  uint16_t m_fragmentOffset;  //!< Fragment offset
-  Ipv4Address m_source; //!< source address
+  uint32_t m_tos : 8;        //!< TOS, also used as DSCP + ECN value
+  uint32_t m_ttl : 8;        //!< TTL
+  uint32_t m_protocol : 8;   //!< Protocol
+  uint32_t m_flags : 3;      //!< flags
+  uint16_t m_fragmentOffset; //!< Fragment offset
+  Ipv4Address m_source;      //!< source address
   Ipv4Address m_destination; //!< destination address
-  uint16_t m_checksum; //!< checksum
-  bool m_goodChecksum; //!< true if checksum is correct
-  uint16_t m_headerSize; //!< IP header size
+  uint16_t m_checksum;       //!< checksum
+  bool m_goodChecksum;       //!< true if checksum is correct
+  uint16_t m_headerSize;     //!< IP header size
 };
 
 } // namespace ns3
-
 
 #endif /* IPV4_HEADER_H */

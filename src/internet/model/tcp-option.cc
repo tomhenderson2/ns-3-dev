@@ -19,37 +19,37 @@
  */
 
 #include "tcp-option.h"
+
 #include "tcp-option-rfc793.h"
-#include "tcp-option-winscale.h"
-#include "tcp-option-ts.h"
 #include "tcp-option-sack-permitted.h"
 #include "tcp-option-sack.h"
+#include "tcp-option-ts.h"
+#include "tcp-option-winscale.h"
 
-#include "ns3/type-id.h"
 #include "ns3/log.h"
+#include "ns3/type-id.h"
 
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpOption");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpOption);
 
-
 TcpOption::TcpOption ()
-{}
+{
+}
 
 TcpOption::~TcpOption ()
-{}
+{
+}
 
 TypeId
 TcpOption::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpOption")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-  ;
+  static TypeId tid = TypeId ("ns3::TcpOption").SetParent<Object> ().SetGroupName ("Internet");
   return tid;
 }
 
@@ -69,17 +69,14 @@ TcpOption::CreateOption (uint8_t kind)
   };
 
   static ObjectFactory objectFactory;
-  static kindToTid toTid[] =
-  {
-    { TcpOption::END,           TcpOptionEnd::GetTypeId () },
-    { TcpOption::MSS,           TcpOptionMSS::GetTypeId () },
-    { TcpOption::NOP,           TcpOptionNOP::GetTypeId () },
-    { TcpOption::TS,            TcpOptionTS::GetTypeId () },
-    { TcpOption::WINSCALE,      TcpOptionWinScale::GetTypeId () },
-    { TcpOption::SACKPERMITTED, TcpOptionSackPermitted::GetTypeId () },
-    { TcpOption::SACK,          TcpOptionSack::GetTypeId () },
-    { TcpOption::UNKNOWN,  TcpOptionUnknown::GetTypeId () }
-  };
+  static kindToTid toTid[] = { { TcpOption::END, TcpOptionEnd::GetTypeId () },
+                               { TcpOption::MSS, TcpOptionMSS::GetTypeId () },
+                               { TcpOption::NOP, TcpOptionNOP::GetTypeId () },
+                               { TcpOption::TS, TcpOptionTS::GetTypeId () },
+                               { TcpOption::WINSCALE, TcpOptionWinScale::GetTypeId () },
+                               { TcpOption::SACKPERMITTED, TcpOptionSackPermitted::GetTypeId () },
+                               { TcpOption::SACK, TcpOptionSack::GetTypeId () },
+                               { TcpOption::UNKNOWN, TcpOptionUnknown::GetTypeId () } };
 
   for (unsigned int i = 0; i < sizeof (toTid) / sizeof (kindToTid); ++i)
     {
@@ -98,15 +95,15 @@ TcpOption::IsKindKnown (uint8_t kind)
 {
   switch (kind)
     {
-      case END:
-      case NOP:
-      case MSS:
-      case WINSCALE:
-      case SACKPERMITTED:
-      case SACK:
-      case TS:
-        // Do not add UNKNOWN here
-        return true;
+    case END:
+    case NOP:
+    case MSS:
+    case WINSCALE:
+    case SACKPERMITTED:
+    case SACK:
+    case TS:
+      // Do not add UNKNOWN here
+      return true;
     }
 
   return false;
@@ -115,23 +112,23 @@ TcpOption::IsKindKnown (uint8_t kind)
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionUnknown);
 
 TcpOptionUnknown::TcpOptionUnknown ()
-  : TcpOption ()
+    : TcpOption ()
 {
   m_kind = 0xFF;
   m_size = 0;
 }
 
 TcpOptionUnknown::~TcpOptionUnknown ()
-{}
+{
+}
 
 TypeId
 TcpOptionUnknown::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpOptionUnknown")
-    .SetParent<TcpOption> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpOptionUnknown> ()
-  ;
+                          .SetParent<TcpOption> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpOptionUnknown> ();
   return tid;
 }
 
@@ -142,7 +139,7 @@ TcpOptionUnknown::GetInstanceTypeId (void) const
 }
 
 void
-TcpOptionUnknown::Print (std::ostream &os) const
+TcpOptionUnknown::Print (std::ostream& os) const
 {
   os << "Unknown option";
 }
@@ -178,7 +175,8 @@ TcpOptionUnknown::Deserialize (Buffer::Iterator start)
   m_size = i.ReadU8 ();
   if (m_size < 2 || m_size > 40)
     {
-      NS_LOG_WARN ("Unable to parse an unknown option of kind " << int (m_kind) << " with apparent size " << int (m_size));
+      NS_LOG_WARN ("Unable to parse an unknown option of kind "
+                   << int (m_kind) << " with apparent size " << int (m_size));
       return 0;
     }
 

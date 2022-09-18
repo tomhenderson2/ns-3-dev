@@ -19,11 +19,12 @@
 #ifndef TCP_TX_ITEM_H
 #define TCP_TX_ITEM_H
 
-#include "ns3/packet.h"
 #include "ns3/nstime.h"
+#include "ns3/packet.h"
 #include "ns3/sequence-number.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup tcp
  *
@@ -39,7 +40,7 @@ public:
    * \param os ostream
    * \param unit Time::Unit
    */
-  void Print (std::ostream &os, Time::Unit unit = Time::S) const;
+  void Print (std::ostream& os, Time::Unit unit = Time::S) const;
 
   /**
    * \brief Get the size in the sequence number space
@@ -76,7 +77,7 @@ public:
    * \brief Get a reference to the time the packet was sent for the last time
    * \return a reference to the last sent time
    */
-  const Time & GetLastSent (void) const;
+  const Time& GetLastSent (void) const;
 
   /**
    * \brief Various rate-related information, can be accessed by TcpRateOps.
@@ -86,10 +87,14 @@ public:
    */
   struct RateInformation
   {
-    uint64_t m_delivered {0};          //!< Connection's delivered data at the time the packet was sent
-    Time m_deliveredTime {Time::Max ()};//!< Connection's delivered time at the time the packet was sent
-    Time m_firstSent     {Time::Max ()};//!< Connection's first sent time at the time the packet was sent
-    bool m_isAppLimited  {false};      //!< Connection's app limited at the time the packet was sent
+    uint64_t m_delivered{ 0 }; //!< Connection's delivered data at the time the packet was sent
+    Time m_deliveredTime{
+      Time::Max ()
+    }; //!< Connection's delivered time at the time the packet was sent
+    Time m_firstSent{
+      Time::Max ()
+    };                            //!< Connection's first sent time at the time the packet was sent
+    bool m_isAppLimited{ false }; //!< Connection's app limited at the time the packet was sent
   };
 
   /**
@@ -97,24 +102,26 @@ public:
    *
    * \return A reference to the rate information.
    */
-  RateInformation & GetRateInformation (void);
+  RateInformation& GetRateInformation (void);
 
-  bool m_retrans       {false};      //!< Indicates if the segment is retransmitted
+  bool m_retrans{ false }; //!< Indicates if the segment is retransmitted
 
 private:
   // Only TcpTxBuffer is allowed to touch this part of the TcpTxItem, to manage
   // its internal lists and counters
   friend class TcpTxBuffer;
 
-  SequenceNumber32 m_startSeq {0};   //!< Sequence number of the item (if transmitted)
-  Ptr<Packet> m_packet {nullptr};    //!< Application packet (can be null)
-  bool m_lost          {false};      //!< Indicates if the segment has been lost (RTO)
-  Time m_lastSent      {Time::Max ()};//!< Timestamp of the time at which the segment has been sent last time
-  bool m_sacked        {false};      //!< Indicates if the segment has been SACKed
+  SequenceNumber32 m_startSeq{ 0 }; //!< Sequence number of the item (if transmitted)
+  Ptr<Packet> m_packet{ nullptr };  //!< Application packet (can be null)
+  bool m_lost{ false };             //!< Indicates if the segment has been lost (RTO)
+  Time m_lastSent{
+    Time::Max ()
+  };                      //!< Timestamp of the time at which the segment has been sent last time
+  bool m_sacked{ false }; //!< Indicates if the segment has been SACKed
 
-  RateInformation m_rateInfo;        //!< Rate information of the item
+  RateInformation m_rateInfo; //!< Rate information of the item
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* TCP_TX_ITEM_H */

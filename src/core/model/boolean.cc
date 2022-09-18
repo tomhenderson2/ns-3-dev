@@ -18,6 +18,7 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "boolean.h"
+
 #include "fatal-error.h"
 #include "log.h"
 
@@ -27,38 +28,44 @@
  * ns3::BooleanValue attribute value implementaation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Boolean");
 
 BooleanValue::BooleanValue ()
-  : m_value (false)
+    : m_value (false)
 {
   NS_LOG_FUNCTION (this);
 }
+
 BooleanValue::BooleanValue (bool value)
-  : m_value (value)
+    : m_value (value)
 {
   NS_LOG_FUNCTION (this << value);
 }
+
 void
 BooleanValue::Set (bool value)
 {
   NS_LOG_FUNCTION (this << value);
   m_value = value;
 }
+
 bool
 BooleanValue::Get (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_value;
 }
+
 BooleanValue::operator bool () const
 {
   return m_value;
 }
 
-std::ostream & operator << (std::ostream &os, const BooleanValue &value)
+std::ostream&
+operator<< (std::ostream& os, const BooleanValue& value)
 {
   if (value.Get ())
     {
@@ -78,6 +85,7 @@ BooleanValue::Copy (void) const
 
   return Create<BooleanValue> (*this);
 }
+
 std::string
 BooleanValue::SerializeToString (Ptr<const AttributeChecker> checker) const
 {
@@ -92,21 +100,18 @@ BooleanValue::SerializeToString (Ptr<const AttributeChecker> checker) const
       return "false";
     }
 }
+
 bool
 BooleanValue::DeserializeFromString (std::string value, Ptr<const AttributeChecker> checker)
 {
   NS_LOG_FUNCTION (this << value << checker);
 
-  if (value == "true"
-      || value == "1"
-      || value == "t")
+  if (value == "true" || value == "1" || value == "t")
     {
       m_value = true;
       return true;
     }
-  else if (value == "false"
-           || value == "0"
-           || value == "f")
+  else if (value == "false" || value == "0" || value == "f")
     {
       m_value = false;
       return true;
@@ -117,7 +122,6 @@ BooleanValue::DeserializeFromString (std::string value, Ptr<const AttributeCheck
     }
 }
 
-
-ATTRIBUTE_CHECKER_IMPLEMENT_WITH_NAME (Boolean,"bool");
+ATTRIBUTE_CHECKER_IMPLEMENT_WITH_NAME (Boolean, "bool");
 
 } // namespace ns3

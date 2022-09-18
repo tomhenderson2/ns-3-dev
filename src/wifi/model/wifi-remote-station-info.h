@@ -24,7 +24,8 @@
 #include "ns3/nstime.h"
 #include "ns3/uinteger.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief TID independent remote station statistics
@@ -56,7 +57,8 @@ public:
 
 private:
   /**
-   * \brief Calculate averaging coefficient for frame error rate. Depends on time of the last update.
+   * \brief Calculate averaging coefficient for frame error rate. Depends on time of the last
+   * update.
    *
    * \attention Calling this method twice gives different results,
    * because it resets time of last update.
@@ -70,6 +72,6 @@ private:
   double m_failAvg;  ///< moving percentage of failed frames
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_REMOTE_STATION_INFO_H */

@@ -29,7 +29,8 @@
  * ns3::SystemWallClockMs declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup core
@@ -95,7 +96,7 @@ public:
   int64_t GetElapsedSystem (void) const;
 
 private:
-  class SystemWallClockMsPrivate *m_priv;  //!< The implementation.
+  class SystemWallClockMsPrivate* m_priv; //!< The implementation.
 };
 
 } // namespace ns3

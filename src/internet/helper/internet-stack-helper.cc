@@ -19,38 +19,41 @@
  * Author: Faker Moatamri <faker.moatamri@sophia.inria.fr>
  */
 
-#include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/object.h"
-#include "ns3/names.h"
-#include "ns3/ipv4.h"
-#include "ns3/ipv6.h"
-#include "ns3/packet-socket-factory.h"
-#include "ns3/config.h"
-#include "ns3/simulator.h"
-#include "ns3/string.h"
-#include "ns3/net-device.h"
-#include "ns3/callback.h"
-#include "ns3/node.h"
-#include "ns3/node-list.h"
-#include "ns3/core-config.h"
-#include "ns3/arp-l3-protocol.h"
 #include "internet-stack-helper.h"
+
+#include "ns3/arp-l3-protocol.h"
+#include "ns3/assert.h"
+#include "ns3/callback.h"
+#include "ns3/config.h"
+#include "ns3/core-config.h"
+#include "ns3/global-router-interface.h"
+#include "ns3/icmpv6-l4-protocol.h"
+#include "ns3/ipv4-global-routing-helper.h"
 #include "ns3/ipv4-global-routing.h"
 #include "ns3/ipv4-list-routing-helper.h"
 #include "ns3/ipv4-static-routing-helper.h"
-#include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/ipv6-static-routing-helper.h"
-#include "ns3/ipv6-extension.h"
+#include "ns3/ipv4.h"
 #include "ns3/ipv6-extension-demux.h"
 #include "ns3/ipv6-extension-header.h"
-#include "ns3/icmpv6-l4-protocol.h"
-#include "ns3/global-router-interface.h"
+#include "ns3/ipv6-extension.h"
+#include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/ipv6.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/net-device.h"
+#include "ns3/node-list.h"
+#include "ns3/node.h"
+#include "ns3/object.h"
+#include "ns3/packet-socket-factory.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
 #include "ns3/traffic-control-layer.h"
+
 #include <limits>
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("InternetStackHelper");
 
@@ -89,27 +92,35 @@ NS_LOG_COMPONENT_DEFINE ("InternetStackHelper");
 // destroyed at static object destruction time; i.e., the simulator does
 // not explicitly clear these maps before the program ends.
 //
-typedef std::pair<uint32_t, uint32_t> InterfacePairIpv4;  /**< Ipv4/interface pair */
-typedef std::map<InterfacePairIpv4, Ptr<PcapFileWrapper> > InterfaceFileMapIpv4;  /**< Ipv4/interface and Pcap file wrapper container */
-typedef std::map<InterfacePairIpv4, Ptr<OutputStreamWrapper> > InterfaceStreamMapIpv4;  /**< Ipv4/interface and output stream container */
+typedef std::pair<uint32_t, uint32_t> InterfacePairIpv4; /**< Ipv4/interface pair */
+typedef std::map<InterfacePairIpv4, Ptr<PcapFileWrapper>>
+    InterfaceFileMapIpv4; /**< Ipv4/interface and Pcap file wrapper container */
+typedef std::map<InterfacePairIpv4, Ptr<OutputStreamWrapper>>
+    InterfaceStreamMapIpv4; /**< Ipv4/interface and output stream container */
 
-static InterfaceFileMapIpv4 g_interfaceFileMapIpv4; /**< A mapping of Ipv4/interface pairs to pcap files */
-static InterfaceStreamMapIpv4 g_interfaceStreamMapIpv4; /**< A mapping of Ipv4/interface pairs to ascii streams */
+static InterfaceFileMapIpv4
+    g_interfaceFileMapIpv4; /**< A mapping of Ipv4/interface pairs to pcap files */
+static InterfaceStreamMapIpv4
+    g_interfaceStreamMapIpv4; /**< A mapping of Ipv4/interface pairs to ascii streams */
 
-typedef std::pair<uint32_t, uint32_t> InterfacePairIpv6;  /**< Ipv6/interface pair */
-typedef std::map<InterfacePairIpv6, Ptr<PcapFileWrapper> > InterfaceFileMapIpv6;  /**< Ipv6/interface and Pcap file wrapper container */
-typedef std::map<InterfacePairIpv6, Ptr<OutputStreamWrapper> > InterfaceStreamMapIpv6;  /**< Ipv6/interface and output stream container */
+typedef std::pair<uint32_t, uint32_t> InterfacePairIpv6; /**< Ipv6/interface pair */
+typedef std::map<InterfacePairIpv6, Ptr<PcapFileWrapper>>
+    InterfaceFileMapIpv6; /**< Ipv6/interface and Pcap file wrapper container */
+typedef std::map<InterfacePairIpv6, Ptr<OutputStreamWrapper>>
+    InterfaceStreamMapIpv6; /**< Ipv6/interface and output stream container */
 
-static InterfaceFileMapIpv6 g_interfaceFileMapIpv6; /**< A mapping of Ipv6/interface pairs to pcap files */
-static InterfaceStreamMapIpv6 g_interfaceStreamMapIpv6; /**< A mapping of Ipv6/interface pairs to pcap files */
+static InterfaceFileMapIpv6
+    g_interfaceFileMapIpv6; /**< A mapping of Ipv6/interface pairs to pcap files */
+static InterfaceStreamMapIpv6
+    g_interfaceStreamMapIpv6; /**< A mapping of Ipv6/interface pairs to pcap files */
 
 InternetStackHelper::InternetStackHelper ()
-  : m_routing (0),
-    m_routingv6 (0),
-    m_ipv4Enabled (true),
-    m_ipv6Enabled (true),
-    m_ipv4ArpJitterEnabled (true),
-    m_ipv6NsRsJitterEnabled (true)
+    : m_routing (0),
+      m_routingv6 (0),
+      m_ipv4Enabled (true),
+      m_ipv6Enabled (true),
+      m_ipv4ArpJitterEnabled (true),
+      m_ipv6NsRsJitterEnabled (true)
 
 {
   Initialize ();
@@ -136,7 +147,7 @@ InternetStackHelper::~InternetStackHelper ()
   delete m_routingv6;
 }
 
-InternetStackHelper::InternetStackHelper (const InternetStackHelper &o)
+InternetStackHelper::InternetStackHelper (const InternetStackHelper& o)
 {
   m_routing = o.m_routing->Copy ();
   m_routingv6 = o.m_routingv6->Copy ();
@@ -147,8 +158,8 @@ InternetStackHelper::InternetStackHelper (const InternetStackHelper &o)
   m_ipv6NsRsJitterEnabled = o.m_ipv6NsRsJitterEnabled;
 }
 
-InternetStackHelper &
-InternetStackHelper::operator = (const InternetStackHelper &o)
+InternetStackHelper&
+InternetStackHelper::operator= (const InternetStackHelper& o)
 {
   if (this == &o)
     {
@@ -174,14 +185,14 @@ InternetStackHelper::Reset (void)
 }
 
 void
-InternetStackHelper::SetRoutingHelper (const Ipv4RoutingHelper &routing)
+InternetStackHelper::SetRoutingHelper (const Ipv4RoutingHelper& routing)
 {
   delete m_routing;
   m_routing = routing.Copy ();
 }
 
 void
-InternetStackHelper::SetRoutingHelper (const Ipv6RoutingHelper &routing)
+InternetStackHelper::SetRoutingHelper (const Ipv6RoutingHelper& routing)
 {
   delete m_routingv6;
   m_routingv6 = routing.Copy ();
@@ -193,17 +204,20 @@ InternetStackHelper::SetIpv4StackInstall (bool enable)
   m_ipv4Enabled = enable;
 }
 
-void InternetStackHelper::SetIpv6StackInstall (bool enable)
+void
+InternetStackHelper::SetIpv6StackInstall (bool enable)
 {
   m_ipv6Enabled = enable;
 }
 
-void InternetStackHelper::SetIpv4ArpJitter (bool enable)
+void
+InternetStackHelper::SetIpv4ArpJitter (bool enable)
 {
   m_ipv4ArpJitterEnabled = enable;
 }
 
-void InternetStackHelper::SetIpv6NsRsJitter (bool enable)
+void
+InternetStackHelper::SetIpv6NsRsJitter (bool enable)
 {
   m_ipv6NsRsJitterEnabled = enable;
 }
@@ -228,7 +242,7 @@ InternetStackHelper::AssignStreams (NodeContainer c, int64_t stream)
       if (demux)
         {
           Ptr<Ipv6Extension> fe = demux->GetExtension (Ipv6ExtensionFragment::EXT_NUMBER);
-          NS_ASSERT (fe);  // should always exist in the demux
+          NS_ASSERT (fe); // should always exist in the demux
           currentStream += fe->AssignStreams (currentStream);
         }
       Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
@@ -279,7 +293,7 @@ InternetStackHelper::CreateAndAggregateObjectFromTypeId (Ptr<Node> node, const s
 {
   ObjectFactory factory;
   factory.SetTypeId (typeId);
-  Ptr<Object> protocol = factory.Create <Object> ();
+  Ptr<Object> protocol = factory.Create<Object> ();
   node->AggregateObject (protocol);
 }
 
@@ -302,7 +316,8 @@ InternetStackHelper::Install (Ptr<Node> node) const
         {
           Ptr<ArpL3Protocol> arp = node->GetObject<ArpL3Protocol> ();
           NS_ASSERT (arp);
-          arp->SetAttribute ("RequestJitter", StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
+          arp->SetAttribute ("RequestJitter",
+                             StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
         }
       // Set routing
       Ptr<Ipv4> ipv4 = node->GetObject<Ipv4> ();
@@ -326,7 +341,8 @@ InternetStackHelper::Install (Ptr<Node> node) const
         {
           Ptr<Icmpv6L4Protocol> icmpv6l4 = node->GetObject<Icmpv6L4Protocol> ();
           NS_ASSERT (icmpv6l4);
-          icmpv6l4->SetAttribute ("SolicitationJitter", StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
+          icmpv6l4->SetAttribute ("SolicitationJitter",
+                                  StringValue ("ns3::ConstantRandomVariable[Constant=0.0]"));
         }
       // Set routing
       Ptr<Ipv6> ipv6 = node->GetObject<Ipv6> ();
@@ -395,9 +411,9 @@ Ipv4L3ProtocolRxTxSink (Ptr<const Packet> p, Ptr<Ipv4> ipv4, uint32_t interface)
 bool
 InternetStackHelper::PcapHooked (Ptr<Ipv4> ipv4)
 {
-  for (  InterfaceFileMapIpv4::const_iterator i = g_interfaceFileMapIpv4.begin ();
-         i != g_interfaceFileMapIpv4.end ();
-         ++i)
+  for (InterfaceFileMapIpv4::const_iterator i = g_interfaceFileMapIpv4.begin ();
+       i != g_interfaceFileMapIpv4.end ();
+       ++i)
     {
       if ((*i).first.first == ipv4->GetObject<Node> ()->GetId ())
         {
@@ -408,7 +424,10 @@ InternetStackHelper::PcapHooked (Ptr<Ipv4> ipv4)
 }
 
 void
-InternetStackHelper::EnablePcapIpv4Internal (std::string prefix, Ptr<Ipv4> ipv4, uint32_t interface, bool explicitFilename)
+InternetStackHelper::EnablePcapIpv4Internal (std::string prefix,
+                                             Ptr<Ipv4> ipv4,
+                                             uint32_t interface,
+                                             bool explicitFilename)
 {
   NS_LOG_FUNCTION (prefix << ipv4 << interface);
 
@@ -447,15 +466,21 @@ InternetStackHelper::EnablePcapIpv4Internal (std::string prefix, Ptr<Ipv4> ipv4,
       // node so we can get to Ipv4L3Protocol through Ipv4.
       //
       Ptr<Ipv4L3Protocol> ipv4L3Protocol = ipv4->GetObject<Ipv4L3Protocol> ();
-      NS_ASSERT_MSG (ipv4L3Protocol, "InternetStackHelper::EnablePcapIpv4Internal(): "
+      NS_ASSERT_MSG (ipv4L3Protocol,
+                     "InternetStackHelper::EnablePcapIpv4Internal(): "
                      "m_ipv4Enabled and ipv4L3Protocol inconsistent");
 
-      bool result = ipv4L3Protocol->TraceConnectWithoutContext ("Tx", MakeCallback (&Ipv4L3ProtocolRxTxSink));
-      NS_ASSERT_MSG (result == true, "InternetStackHelper::EnablePcapIpv4Internal():  "
+      bool result
+          = ipv4L3Protocol->TraceConnectWithoutContext ("Tx",
+                                                        MakeCallback (&Ipv4L3ProtocolRxTxSink));
+      NS_ASSERT_MSG (result == true,
+                     "InternetStackHelper::EnablePcapIpv4Internal():  "
                      "Unable to connect ipv4L3Protocol \"Tx\"");
 
-      result = ipv4L3Protocol->TraceConnectWithoutContext ("Rx", MakeCallback (&Ipv4L3ProtocolRxTxSink));
-      NS_ASSERT_MSG (result == true, "InternetStackHelper::EnablePcapIpv4Internal():  "
+      result = ipv4L3Protocol->TraceConnectWithoutContext ("Rx",
+                                                           MakeCallback (&Ipv4L3ProtocolRxTxSink));
+      NS_ASSERT_MSG (result == true,
+                     "InternetStackHelper::EnablePcapIpv4Internal():  "
                      "Unable to connect ipv4L3Protocol \"Rx\"");
     }
 
@@ -493,9 +518,9 @@ Ipv6L3ProtocolRxTxSink (Ptr<const Packet> p, Ptr<Ipv6> ipv6, uint32_t interface)
 bool
 InternetStackHelper::PcapHooked (Ptr<Ipv6> ipv6)
 {
-  for (  InterfaceFileMapIpv6::const_iterator i = g_interfaceFileMapIpv6.begin ();
-         i != g_interfaceFileMapIpv6.end ();
-         ++i)
+  for (InterfaceFileMapIpv6::const_iterator i = g_interfaceFileMapIpv6.begin ();
+       i != g_interfaceFileMapIpv6.end ();
+       ++i)
     {
       if ((*i).first.first == ipv6->GetObject<Node> ()->GetId ())
         {
@@ -506,7 +531,10 @@ InternetStackHelper::PcapHooked (Ptr<Ipv6> ipv6)
 }
 
 void
-InternetStackHelper::EnablePcapIpv6Internal (std::string prefix, Ptr<Ipv6> ipv6, uint32_t interface, bool explicitFilename)
+InternetStackHelper::EnablePcapIpv6Internal (std::string prefix,
+                                             Ptr<Ipv6> ipv6,
+                                             uint32_t interface,
+                                             bool explicitFilename)
 {
   NS_LOG_FUNCTION (prefix << ipv6 << interface);
 
@@ -545,15 +573,21 @@ InternetStackHelper::EnablePcapIpv6Internal (std::string prefix, Ptr<Ipv6> ipv6,
       // node so we can get to Ipv6L3Protocol through Ipv6.
       //
       Ptr<Ipv6L3Protocol> ipv6L3Protocol = ipv6->GetObject<Ipv6L3Protocol> ();
-      NS_ASSERT_MSG (ipv6L3Protocol, "InternetStackHelper::EnablePcapIpv6Internal(): "
+      NS_ASSERT_MSG (ipv6L3Protocol,
+                     "InternetStackHelper::EnablePcapIpv6Internal(): "
                      "m_ipv6Enabled and ipv6L3Protocol inconsistent");
 
-      bool result = ipv6L3Protocol->TraceConnectWithoutContext ("Tx", MakeCallback (&Ipv6L3ProtocolRxTxSink));
-      NS_ASSERT_MSG (result == true, "InternetStackHelper::EnablePcapIpv6Internal():  "
+      bool result
+          = ipv6L3Protocol->TraceConnectWithoutContext ("Tx",
+                                                        MakeCallback (&Ipv6L3ProtocolRxTxSink));
+      NS_ASSERT_MSG (result == true,
+                     "InternetStackHelper::EnablePcapIpv6Internal():  "
                      "Unable to connect ipv6L3Protocol \"Tx\"");
 
-      result = ipv6L3Protocol->TraceConnectWithoutContext ("Rx", MakeCallback (&Ipv6L3ProtocolRxTxSink));
-      NS_ASSERT_MSG (result == true, "InternetStackHelper::EnablePcapIpv6Internal():  "
+      result = ipv6L3Protocol->TraceConnectWithoutContext ("Rx",
+                                                           MakeCallback (&Ipv6L3ProtocolRxTxSink));
+      NS_ASSERT_MSG (result == true,
+                     "InternetStackHelper::EnablePcapIpv6Internal():  "
                      "Unable to connect ipv6L3Protocol \"Rx\"");
     }
 
@@ -570,13 +604,12 @@ InternetStackHelper::EnablePcapIpv6Internal (std::string prefix, Ptr<Ipv6> ipv6,
  * \param interface incoming interface
  */
 static void
-Ipv4L3ProtocolDropSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ipv4Header const &header,
-  Ptr<const Packet> packet,
-  Ipv4L3Protocol::DropReason reason,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface)
+Ipv4L3ProtocolDropSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                      const Ipv4Header& header,
+                                      Ptr<const Packet> packet,
+                                      Ipv4L3Protocol::DropReason reason,
+                                      Ptr<Ipv4> ipv4,
+                                      uint32_t interface)
 {
   //
   // Since trace sources are independent of interface, if we hook a source
@@ -604,11 +637,10 @@ Ipv4L3ProtocolDropSinkWithoutContext (
  * \param interface incoming interface
  */
 static void
-Ipv4L3ProtocolTxSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ptr<const Packet> packet,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface)
+Ipv4L3ProtocolTxSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                    Ptr<const Packet> packet,
+                                    Ptr<Ipv4> ipv4,
+                                    uint32_t interface)
 {
   InterfacePairIpv4 pair = std::make_pair (ipv4->GetObject<Node> ()->GetId (), interface);
 
@@ -628,11 +660,10 @@ Ipv4L3ProtocolTxSinkWithoutContext (
  * \param interface incoming interface
  */
 static void
-Ipv4L3ProtocolRxSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ptr<const Packet> packet,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface)
+Ipv4L3ProtocolRxSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                    Ptr<const Packet> packet,
+                                    Ptr<Ipv4> ipv4,
+                                    uint32_t interface)
 {
   InterfacePairIpv4 pair = std::make_pair (ipv4->GetObject<Node> ()->GetId (), interface);
   if (g_interfaceStreamMapIpv4.find (pair) == g_interfaceStreamMapIpv4.end ())
@@ -655,14 +686,13 @@ Ipv4L3ProtocolRxSinkWithoutContext (
  * \param interface incoming interface
  */
 static void
-Ipv4L3ProtocolDropSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ipv4Header const &header,
-  Ptr<const Packet> packet,
-  Ipv4L3Protocol::DropReason reason,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface)
+Ipv4L3ProtocolDropSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                   std::string context,
+                                   const Ipv4Header& header,
+                                   Ptr<const Packet> packet,
+                                   Ipv4L3Protocol::DropReason reason,
+                                   Ptr<Ipv4> ipv4,
+                                   uint32_t interface)
 {
   //
   // Since trace sources are independent of interface, if we hook a source
@@ -680,10 +710,11 @@ Ipv4L3ProtocolDropSinkWithContext (
   Ptr<Packet> p = packet->Copy ();
   p->AddHeader (header);
 #ifdef INTERFACE_CONTEXT
-  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << "(" << interface << ") "
-                        << *p << std::endl;
+  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << "("
+                        << interface << ") " << *p << std::endl;
 #else
-  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << " "  << *p << std::endl;
+  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << " " << *p
+                        << std::endl;
 #endif
 }
 
@@ -696,12 +727,11 @@ Ipv4L3ProtocolDropSinkWithContext (
  * \param interface incoming interface
  */
 static void
-Ipv4L3ProtocolTxSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ptr<const Packet> packet,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface)
+Ipv4L3ProtocolTxSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                 std::string context,
+                                 Ptr<const Packet> packet,
+                                 Ptr<Ipv4> ipv4,
+                                 uint32_t interface)
 {
   InterfacePairIpv4 pair = std::make_pair (ipv4->GetObject<Node> ()->GetId (), interface);
   if (g_interfaceStreamMapIpv4.find (pair) == g_interfaceStreamMapIpv4.end ())
@@ -711,10 +741,11 @@ Ipv4L3ProtocolTxSinkWithContext (
     }
 
 #ifdef INTERFACE_CONTEXT
-  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << "(" << interface << ") "
-                        << *packet << std::endl;
+  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << "("
+                        << interface << ") " << *packet << std::endl;
 #else
-  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << " "  << *packet << std::endl;
+  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << " "
+                        << *packet << std::endl;
 #endif
 }
 
@@ -727,12 +758,11 @@ Ipv4L3ProtocolTxSinkWithContext (
  * \param interface incoming interface
  */
 static void
-Ipv4L3ProtocolRxSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ptr<const Packet> packet,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface)
+Ipv4L3ProtocolRxSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                 std::string context,
+                                 Ptr<const Packet> packet,
+                                 Ptr<Ipv4> ipv4,
+                                 uint32_t interface)
 {
   InterfacePairIpv4 pair = std::make_pair (ipv4->GetObject<Node> ()->GetId (), interface);
   if (g_interfaceStreamMapIpv4.find (pair) == g_interfaceStreamMapIpv4.end ())
@@ -742,19 +772,20 @@ Ipv4L3ProtocolRxSinkWithContext (
     }
 
 #ifdef INTERFACE_CONTEXT
-  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << "(" << interface << ") "
-                        << *packet << std::endl;
+  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << "("
+                        << interface << ") " << *packet << std::endl;
 #else
-  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << " "  << *packet << std::endl;
+  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << " "
+                        << *packet << std::endl;
 #endif
 }
 
 bool
 InternetStackHelper::AsciiHooked (Ptr<Ipv4> ipv4)
 {
-  for (  InterfaceStreamMapIpv4::const_iterator i = g_interfaceStreamMapIpv4.begin ();
-         i != g_interfaceStreamMapIpv4.end ();
-         ++i)
+  for (InterfaceStreamMapIpv4::const_iterator i = g_interfaceStreamMapIpv4.begin ();
+       i != g_interfaceStreamMapIpv4.end ();
+       ++i)
     {
       if ((*i).first.first == ipv4->GetObject<Node> ()->GetId ())
         {
@@ -765,12 +796,11 @@ InternetStackHelper::AsciiHooked (Ptr<Ipv4> ipv4)
 }
 
 void
-InternetStackHelper::EnableAsciiIpv4Internal (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  Ptr<Ipv4> ipv4,
-  uint32_t interface,
-  bool explicitFilename)
+InternetStackHelper::EnableAsciiIpv4Internal (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              Ptr<Ipv4> ipv4,
+                                              uint32_t interface,
+                                              bool explicitFilename)
 {
   if (!m_ipv4Enabled)
     {
@@ -827,7 +857,9 @@ InternetStackHelper::EnableAsciiIpv4Internal (
           // our Ptr<Ipv4> since they must both be aggregated to the same node.
           //
           Ptr<ArpL3Protocol> arpL3Protocol = ipv4->GetObject<ArpL3Protocol> ();
-          asciiTraceHelper.HookDefaultDropSinkWithoutContext<ArpL3Protocol> (arpL3Protocol, "Drop", theStream);
+          asciiTraceHelper.HookDefaultDropSinkWithoutContext<ArpL3Protocol> (arpL3Protocol,
+                                                                             "Drop",
+                                                                             theStream);
 
           //
           // The drop sink for the Ipv4L3Protocol uses a different signature than
@@ -836,21 +868,28 @@ InternetStackHelper::EnableAsciiIpv4Internal (
           // be aggregated to the same node.
           //
           Ptr<Ipv4L3Protocol> ipv4L3Protocol = ipv4->GetObject<Ipv4L3Protocol> ();
-          bool result = ipv4L3Protocol->TraceConnectWithoutContext ("Drop",
-                                                                    MakeBoundCallback (&Ipv4L3ProtocolDropSinkWithoutContext, theStream));
-          NS_ASSERT_MSG (result == true, "InternetStackHelper::EnableAsciiIpv4Internal():  "
+          bool result = ipv4L3Protocol->TraceConnectWithoutContext (
+              "Drop",
+              MakeBoundCallback (&Ipv4L3ProtocolDropSinkWithoutContext, theStream));
+          NS_ASSERT_MSG (result == true,
+                         "InternetStackHelper::EnableAsciiIpv4Internal():  "
                          "Unable to connect ipv4L3Protocol \"Drop\"");
-          result = ipv4L3Protocol->TraceConnectWithoutContext ("Tx",
-                                                               MakeBoundCallback (&Ipv4L3ProtocolTxSinkWithoutContext, theStream));
-          NS_ASSERT_MSG (result == true, "InternetStackHelper::EnableAsciiIpv4Internal():  "
+          result = ipv4L3Protocol->TraceConnectWithoutContext (
+              "Tx",
+              MakeBoundCallback (&Ipv4L3ProtocolTxSinkWithoutContext, theStream));
+          NS_ASSERT_MSG (result == true,
+                         "InternetStackHelper::EnableAsciiIpv4Internal():  "
                          "Unable to connect ipv4L3Protocol \"Tx\"");
-          result = ipv4L3Protocol->TraceConnectWithoutContext ("Rx",
-                                                               MakeBoundCallback (&Ipv4L3ProtocolRxSinkWithoutContext, theStream));
-          NS_ASSERT_MSG (result == true, "InternetStackHelper::EnableAsciiIpv4Internal():  "
+          result = ipv4L3Protocol->TraceConnectWithoutContext (
+              "Rx",
+              MakeBoundCallback (&Ipv4L3ProtocolRxSinkWithoutContext, theStream));
+          NS_ASSERT_MSG (result == true,
+                         "InternetStackHelper::EnableAsciiIpv4Internal():  "
                          "Unable to connect ipv4L3Protocol \"Rx\"");
         }
 
-      g_interfaceStreamMapIpv4[std::make_pair (ipv4->GetObject<Node> ()->GetId (), interface)] = theStream;
+      g_interfaceStreamMapIpv4[std::make_pair (ipv4->GetObject<Node> ()->GetId (), interface)]
+          = theStream;
       return;
     }
 
@@ -878,7 +917,8 @@ InternetStackHelper::EnableAsciiIpv4Internal (
       // functions that are always there waiting for just such a case.
       //
       oss << "/NodeList/" << node->GetId () << "/$ns3::ArpL3Protocol/Drop";
-      Config::Connect (oss.str (), MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
+      Config::Connect (oss.str (),
+                       MakeBoundCallback (&AsciiTraceHelper::DefaultDropSinkWithContext, stream));
 
       //
       // This has all kinds of parameters coming with, so we have to cook up our
@@ -908,13 +948,12 @@ InternetStackHelper::EnableAsciiIpv4Internal (
  * \param interface incoming interface
  */
 static void
-Ipv6L3ProtocolDropSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ipv6Header const &header,
-  Ptr<const Packet> packet,
-  Ipv6L3Protocol::DropReason reason,
-  Ptr<Ipv6> ipv6,
-  uint32_t interface)
+Ipv6L3ProtocolDropSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                      const Ipv6Header& header,
+                                      Ptr<const Packet> packet,
+                                      Ipv6L3Protocol::DropReason reason,
+                                      Ptr<Ipv6> ipv6,
+                                      uint32_t interface)
 {
   //
   // Since trace sources are independent of interface, if we hook a source
@@ -942,11 +981,10 @@ Ipv6L3ProtocolDropSinkWithoutContext (
  * \param interface incoming interface
  */
 static void
-Ipv6L3ProtocolTxSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ptr<const Packet> packet,
-  Ptr<Ipv6> ipv6,
-  uint32_t interface)
+Ipv6L3ProtocolTxSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                    Ptr<const Packet> packet,
+                                    Ptr<Ipv6> ipv6,
+                                    uint32_t interface)
 {
   InterfacePairIpv6 pair = std::make_pair (ipv6->GetObject<Node> ()->GetId (), interface);
   if (g_interfaceStreamMapIpv6.find (pair) == g_interfaceStreamMapIpv6.end ())
@@ -966,11 +1004,10 @@ Ipv6L3ProtocolTxSinkWithoutContext (
  * \param interface incoming interface
  */
 static void
-Ipv6L3ProtocolRxSinkWithoutContext (
-  Ptr<OutputStreamWrapper> stream,
-  Ptr<const Packet> packet,
-  Ptr<Ipv6> ipv6,
-  uint32_t interface)
+Ipv6L3ProtocolRxSinkWithoutContext (Ptr<OutputStreamWrapper> stream,
+                                    Ptr<const Packet> packet,
+                                    Ptr<Ipv6> ipv6,
+                                    uint32_t interface)
 {
   InterfacePairIpv6 pair = std::make_pair (ipv6->GetObject<Node> ()->GetId (), interface);
   if (g_interfaceStreamMapIpv6.find (pair) == g_interfaceStreamMapIpv6.end ())
@@ -993,14 +1030,13 @@ Ipv6L3ProtocolRxSinkWithoutContext (
  * \param interface incoming interface
  */
 static void
-Ipv6L3ProtocolDropSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ipv6Header const &header,
-  Ptr<const Packet> packet,
-  Ipv6L3Protocol::DropReason reason,
-  Ptr<Ipv6> ipv6,
-  uint32_t interface)
+Ipv6L3ProtocolDropSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                   std::string context,
+                                   const Ipv6Header& header,
+                                   Ptr<const Packet> packet,
+                                   Ipv6L3Protocol::DropReason reason,
+                                   Ptr<Ipv6> ipv6,
+                                   uint32_t interface)
 {
   //
   // Since trace sources are independent of interface, if we hook a source
@@ -1018,10 +1054,11 @@ Ipv6L3ProtocolDropSinkWithContext (
   Ptr<Packet> p = packet->Copy ();
   p->AddHeader (header);
 #ifdef INTERFACE_CONTEXT
-  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << "(" << interface << ") "
-                        << *p << std::endl;
+  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << "("
+                        << interface << ") " << *p << std::endl;
 #else
-  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << " " << *p << std::endl;
+  *stream->GetStream () << "d " << Simulator::Now ().GetSeconds () << " " << context << " " << *p
+                        << std::endl;
 #endif
 }
 
@@ -1034,12 +1071,11 @@ Ipv6L3ProtocolDropSinkWithContext (
  * \param interface incoming interface
  */
 static void
-Ipv6L3ProtocolTxSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ptr<const Packet> packet,
-  Ptr<Ipv6> ipv6,
-  uint32_t interface)
+Ipv6L3ProtocolTxSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                 std::string context,
+                                 Ptr<const Packet> packet,
+                                 Ptr<Ipv6> ipv6,
+                                 uint32_t interface)
 {
   InterfacePairIpv6 pair = std::make_pair (ipv6->GetObject<Node> ()->GetId (), interface);
   if (g_interfaceStreamMapIpv6.find (pair) == g_interfaceStreamMapIpv6.end ())
@@ -1049,10 +1085,11 @@ Ipv6L3ProtocolTxSinkWithContext (
     }
 
 #ifdef INTERFACE_CONTEXT
-  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << "(" << interface << ") "
-                        << *packet << std::endl;
+  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << "("
+                        << interface << ") " << *packet << std::endl;
 #else
-  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << " " << *packet << std::endl;
+  *stream->GetStream () << "t " << Simulator::Now ().GetSeconds () << " " << context << " "
+                        << *packet << std::endl;
 #endif
 }
 
@@ -1065,12 +1102,11 @@ Ipv6L3ProtocolTxSinkWithContext (
  * \param interface incoming interface
  */
 static void
-Ipv6L3ProtocolRxSinkWithContext (
-  Ptr<OutputStreamWrapper> stream,
-  std::string context,
-  Ptr<const Packet> packet,
-  Ptr<Ipv6> ipv6,
-  uint32_t interface)
+Ipv6L3ProtocolRxSinkWithContext (Ptr<OutputStreamWrapper> stream,
+                                 std::string context,
+                                 Ptr<const Packet> packet,
+                                 Ptr<Ipv6> ipv6,
+                                 uint32_t interface)
 {
   InterfacePairIpv6 pair = std::make_pair (ipv6->GetObject<Node> ()->GetId (), interface);
   if (g_interfaceStreamMapIpv6.find (pair) == g_interfaceStreamMapIpv6.end ())
@@ -1080,19 +1116,20 @@ Ipv6L3ProtocolRxSinkWithContext (
     }
 
 #ifdef INTERFACE_CONTEXT
-  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << "(" << interface << ") "
-                        << *packet << std::endl;
+  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << "("
+                        << interface << ") " << *packet << std::endl;
 #else
-  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << " " << *packet << std::endl;
+  *stream->GetStream () << "r " << Simulator::Now ().GetSeconds () << " " << context << " "
+                        << *packet << std::endl;
 #endif
 }
 
 bool
 InternetStackHelper::AsciiHooked (Ptr<Ipv6> ipv6)
 {
-  for (  InterfaceStreamMapIpv6::const_iterator i = g_interfaceStreamMapIpv6.begin ();
-         i != g_interfaceStreamMapIpv6.end ();
-         ++i)
+  for (InterfaceStreamMapIpv6::const_iterator i = g_interfaceStreamMapIpv6.begin ();
+       i != g_interfaceStreamMapIpv6.end ();
+       ++i)
     {
       if ((*i).first.first == ipv6->GetObject<Node> ()->GetId ())
         {
@@ -1103,12 +1140,11 @@ InternetStackHelper::AsciiHooked (Ptr<Ipv6> ipv6)
 }
 
 void
-InternetStackHelper::EnableAsciiIpv6Internal (
-  Ptr<OutputStreamWrapper> stream,
-  std::string prefix,
-  Ptr<Ipv6> ipv6,
-  uint32_t interface,
-  bool explicitFilename)
+InternetStackHelper::EnableAsciiIpv6Internal (Ptr<OutputStreamWrapper> stream,
+                                              std::string prefix,
+                                              Ptr<Ipv6> ipv6,
+                                              uint32_t interface,
+                                              bool explicitFilename)
 {
   if (!m_ipv6Enabled)
     {
@@ -1166,21 +1202,28 @@ InternetStackHelper::EnableAsciiIpv6Internal (
           // be aggregated to the same node.
           //
           Ptr<Ipv6L3Protocol> ipv6L3Protocol = ipv6->GetObject<Ipv6L3Protocol> ();
-          bool result = ipv6L3Protocol->TraceConnectWithoutContext ("Drop",
-                                                                    MakeBoundCallback (&Ipv6L3ProtocolDropSinkWithoutContext, theStream));
-          NS_ASSERT_MSG (result == true, "InternetStackHelper::EnableAsciiIpv6Internal():  "
+          bool result = ipv6L3Protocol->TraceConnectWithoutContext (
+              "Drop",
+              MakeBoundCallback (&Ipv6L3ProtocolDropSinkWithoutContext, theStream));
+          NS_ASSERT_MSG (result == true,
+                         "InternetStackHelper::EnableAsciiIpv6Internal():  "
                          "Unable to connect ipv6L3Protocol \"Drop\"");
-          result = ipv6L3Protocol->TraceConnectWithoutContext ("Tx",
-                                                               MakeBoundCallback (&Ipv6L3ProtocolTxSinkWithoutContext, theStream));
-          NS_ASSERT_MSG (result == true, "InternetStackHelper::EnableAsciiIpv6Internal():  "
+          result = ipv6L3Protocol->TraceConnectWithoutContext (
+              "Tx",
+              MakeBoundCallback (&Ipv6L3ProtocolTxSinkWithoutContext, theStream));
+          NS_ASSERT_MSG (result == true,
+                         "InternetStackHelper::EnableAsciiIpv6Internal():  "
                          "Unable to connect ipv6L3Protocol \"Tx\"");
-          result = ipv6L3Protocol->TraceConnectWithoutContext ("Rx",
-                                                               MakeBoundCallback (&Ipv6L3ProtocolRxSinkWithoutContext, theStream));
-          NS_ASSERT_MSG (result == true, "InternetStackHelper::EnableAsciiIpv6Internal():  "
+          result = ipv6L3Protocol->TraceConnectWithoutContext (
+              "Rx",
+              MakeBoundCallback (&Ipv6L3ProtocolRxSinkWithoutContext, theStream));
+          NS_ASSERT_MSG (result == true,
+                         "InternetStackHelper::EnableAsciiIpv6Internal():  "
                          "Unable to connect ipv6L3Protocol \"Rx\"");
         }
 
-      g_interfaceStreamMapIpv6[std::make_pair (ipv6->GetObject<Node> ()->GetId (), interface)] = theStream;
+      g_interfaceStreamMapIpv6[std::make_pair (ipv6->GetObject<Node> ()->GetId (), interface)]
+          = theStream;
       return;
     }
 

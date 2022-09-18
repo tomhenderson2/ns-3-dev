@@ -22,12 +22,12 @@
 #ifndef TOPOLOGY_READER_H
 #define TOPOLOGY_READER_H
 
-#include <string>
-#include <map>
-#include <list>
-#include "ns3/object.h"
 #include "ns3/node.h"
+#include "ns3/object.h"
 
+#include <list>
+#include <map>
+#include <string>
 
 /**
  * \file
@@ -35,7 +35,8 @@
  * ns3::TopologyReader declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class NodeContainer;
 
@@ -49,7 +50,6 @@ class NodeContainer;
  */
 class TopologyReader : public Object
 {
-
 public:
   /**
    * \brief Inner class holding the details about a link between two nodes.
@@ -73,7 +73,10 @@ public:
      * \param [in] toPtr Ptr to the node the link is directed to.
      * \param [in] toName Name of the node the link is directed to.
      */
-    Link ( Ptr<Node> fromPtr, const std::string &fromName, Ptr<Node> toPtr, const std::string &toName );
+    Link (Ptr<Node> fromPtr,
+          const std::string& fromName,
+          Ptr<Node> toPtr,
+          const std::string& toName);
 
     /**
      * \brief Returns a Ptr<Node> to the "from" node of the link.
@@ -100,7 +103,7 @@ public:
      * \param [in] name the name of the attribute.
      * \return The value of the attribute.
      */
-    std::string GetAttribute (const std::string &name) const;
+    std::string GetAttribute (const std::string& name) const;
     /**
      * \brief Returns the value of a link attribute.
      * \param [in] name The name of the attribute.
@@ -108,13 +111,13 @@ public:
      *
      * \return True if the attribute was defined, false otherwise.
      */
-    bool GetAttributeFailSafe (const std::string &name, std::string &value) const;
+    bool GetAttributeFailSafe (const std::string& name, std::string& value) const;
     /**
      * \brief Sets an arbitrary link attribute.
      * \param [in] name The name of the attribute.
      * \param [in] value The value of the attribute.
      */
-    void SetAttribute (const std::string &name, const std::string &value);
+    void SetAttribute (const std::string& name, const std::string& value);
     /**
      * \brief Returns an iterator to the begin of the attributes.
      * \return A const iterator to the first attribute of a link.
@@ -128,17 +131,17 @@ public:
 
   private:
     Link ();
-    std::string m_fromName; //!< Name of the node the links originates from.
-    Ptr< Node > m_fromPtr;  //!< The node the links originates from.
-    std::string m_toName;   //!< Name of the node the links is directed to.
-    Ptr< Node > m_toPtr;    //!< The node the links is directed to.
-    std::map<std::string, std::string> m_linkAttr;  //!< Container of the link attributes (if any).
+    std::string m_fromName;                        //!< Name of the node the links originates from.
+    Ptr<Node> m_fromPtr;                           //!< The node the links originates from.
+    std::string m_toName;                          //!< Name of the node the links is directed to.
+    Ptr<Node> m_toPtr;                             //!< The node the links is directed to.
+    std::map<std::string, std::string> m_linkAttr; //!< Container of the link attributes (if any).
   };
 
   /**
    * \brief Constant iterator to the list of the links.
    */
-  typedef std::list< Link >::const_iterator ConstLinksIterator;
+  typedef std::list<Link>::const_iterator ConstLinksIterator;
 
   /**
    * \brief Get the type ID.
@@ -150,8 +153,8 @@ public:
   virtual ~TopologyReader ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  TopologyReader (const TopologyReader &) = delete;
-  TopologyReader & operator = (const TopologyReader &) = delete;
+  TopologyReader (const TopologyReader&) = delete;
+  TopologyReader& operator= (const TopologyReader&) = delete;
 
   /**
    * \brief Main topology reading function.
@@ -170,7 +173,7 @@ public:
    * \brief Sets the input file name.
    * \param [in] fileName The input file name.
    */
-  void SetFileName (const std::string &fileName);
+  void SetFileName (const std::string& fileName);
 
   /**
    * \brief Returns the input file name.
@@ -223,7 +226,6 @@ private:
 };
 
 // end namespace ns3
-}
-
+} // namespace ns3
 
 #endif /* TOPOLOGY_READER_H */

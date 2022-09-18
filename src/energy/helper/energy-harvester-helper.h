@@ -23,17 +23,16 @@
 #define ENERGY_HARVESTER_HELPER_H
 
 #include "ns3/attribute.h"
-#include "ns3/object-factory.h"
-#include "ns3/node-container.h"
-#include "ns3/ptr.h"
-#include "ns3/energy-harvester.h"
 #include "ns3/energy-harvester-container.h"
-
-#include "ns3/energy-source.h"
+#include "ns3/energy-harvester.h"
 #include "ns3/energy-source-container.h"
+#include "ns3/energy-source.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
+#include "ns3/ptr.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -53,7 +52,7 @@ public:
    *
    * Sets one of the attributes of underlying EnergyHarvester.
    */
-  virtual void Set (std::string name, const AttributeValue &v) = 0;
+  virtual void Set (std::string name, const AttributeValue& v) = 0;
 
   /**
    * \param source Pointer to the energy source where EnergyHarvester will be installed.
@@ -90,7 +89,6 @@ private:
    * implemented in the EnergyHarvesterHelper base class.
    */
   virtual Ptr<EnergyHarvester> DoInstall (Ptr<EnergySource> source) const = 0;
-
 };
 
 } // namespace ns3

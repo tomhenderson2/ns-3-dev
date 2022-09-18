@@ -18,20 +18,23 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "simple-net-device.h"
+
 #include "simple-channel.h"
+
+#include "ns3/boolean.h"
+#include "ns3/error-model.h"
+#include "ns3/log.h"
 #include "ns3/node.h"
 #include "ns3/packet.h"
-#include "ns3/log.h"
 #include "ns3/pointer.h"
-#include "ns3/error-model.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/boolean.h"
+#include "ns3/queue.h"
+#include "ns3/simulator.h"
 #include "ns3/string.h"
 #include "ns3/tag.h"
-#include "ns3/simulator.h"
-#include "ns3/queue.h"
+#include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SimpleNetDevice");
 
@@ -85,14 +88,13 @@ public:
    */
   uint16_t GetProto (void) const;
 
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
 private:
-  Mac48Address m_src; //!< source address
-  Mac48Address m_dst; //!< destination address
+  Mac48Address m_src;        //!< source address
+  Mac48Address m_dst;        //!< destination address
   uint16_t m_protocolNumber; //!< protocol number
 };
-
 
 NS_OBJECT_ENSURE_REGISTERED (SimpleTag);
 
@@ -100,12 +102,12 @@ TypeId
 SimpleTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SimpleTag")
-    .SetParent<Tag> ()
-    .SetGroupName ("Network")
-    .AddConstructor<SimpleTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<SimpleTag> ();
   return tid;
 }
+
 TypeId
 SimpleTag::GetInstanceTypeId (void) const
 {
@@ -117,6 +119,7 @@ SimpleTag::GetSerializedSize (void) const
 {
   return 8 + 8 + 2;
 }
+
 void
 SimpleTag::Serialize (TagBuffer i) const
 {
@@ -127,6 +130,7 @@ SimpleTag::Serialize (TagBuffer i) const
   i.Write (mac, 6);
   i.WriteU16 (m_protocolNumber);
 }
+
 void
 SimpleTag::Deserialize (TagBuffer i)
 {
@@ -175,69 +179,66 @@ SimpleTag::GetProto (void) const
 }
 
 void
-SimpleTag::Print (std::ostream &os) const
+SimpleTag::Print (std::ostream& os) const
 {
   os << "src=" << m_src << " dst=" << m_dst << " proto=" << m_protocolNumber;
 }
-
-
 
 NS_OBJECT_ENSURE_REGISTERED (SimpleNetDevice);
 
 TypeId
 SimpleNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SimpleNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("Network")
-    .AddConstructor<SimpleNetDevice> ()
-    .AddAttribute ("ReceiveErrorModel",
-                   "The receiver error model used to simulate packet loss",
-                   PointerValue (),
-                   MakePointerAccessor (&SimpleNetDevice::m_receiveErrorModel),
-                   MakePointerChecker<ErrorModel> ())
-    .AddAttribute ("PointToPointMode",
-                   "The device is configured in Point to Point mode",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&SimpleNetDevice::m_pointToPointMode),
-                   MakeBooleanChecker ())
-    .AddAttribute ("TxQueue",
-                   "A queue to use as the transmit queue in the device.",
-                   StringValue ("ns3::DropTailQueue<Packet>"),
-                   MakePointerAccessor (&SimpleNetDevice::m_queue),
-                   MakePointerChecker<Queue<Packet> > ())
-    .AddAttribute ("DataRate",
-                   "The default data rate for point to point links. Zero means infinite",
-                   DataRateValue (DataRate ("0b/s")),
-                   MakeDataRateAccessor (&SimpleNetDevice::m_bps),
-                   MakeDataRateChecker ())
-    .AddTraceSource ("PhyRxDrop",
-                     "Trace source indicating a packet has been dropped "
-                     "by the device during reception",
-                     MakeTraceSourceAccessor (&SimpleNetDevice::m_phyRxDropTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::SimpleNetDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("Network")
+            .AddConstructor<SimpleNetDevice> ()
+            .AddAttribute ("ReceiveErrorModel",
+                           "The receiver error model used to simulate packet loss",
+                           PointerValue (),
+                           MakePointerAccessor (&SimpleNetDevice::m_receiveErrorModel),
+                           MakePointerChecker<ErrorModel> ())
+            .AddAttribute ("PointToPointMode",
+                           "The device is configured in Point to Point mode",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&SimpleNetDevice::m_pointToPointMode),
+                           MakeBooleanChecker ())
+            .AddAttribute ("TxQueue",
+                           "A queue to use as the transmit queue in the device.",
+                           StringValue ("ns3::DropTailQueue<Packet>"),
+                           MakePointerAccessor (&SimpleNetDevice::m_queue),
+                           MakePointerChecker<Queue<Packet>> ())
+            .AddAttribute ("DataRate",
+                           "The default data rate for point to point links. Zero means infinite",
+                           DataRateValue (DataRate ("0b/s")),
+                           MakeDataRateAccessor (&SimpleNetDevice::m_bps),
+                           MakeDataRateChecker ())
+            .AddTraceSource ("PhyRxDrop",
+                             "Trace source indicating a packet has been dropped "
+                             "by the device during reception",
+                             MakeTraceSourceAccessor (&SimpleNetDevice::m_phyRxDropTrace),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
 
 SimpleNetDevice::SimpleNetDevice ()
-  : m_channel (0),
-    m_node (0),
-    m_mtu (0xffff),
-    m_ifIndex (0),
-    m_linkUp (false)
+    : m_channel (0),
+      m_node (0),
+      m_mtu (0xffff),
+      m_ifIndex (0),
+      m_linkUp (false)
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-SimpleNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol,
-                          Mac48Address to, Mac48Address from)
+SimpleNetDevice::Receive (Ptr<Packet> packet, uint16_t protocol, Mac48Address to, Mac48Address from)
 {
   NS_LOG_FUNCTION (this << packet << protocol << to << from);
   NetDevice::PacketType packetType;
 
-  if (m_receiveErrorModel && m_receiveErrorModel->IsCorrupt (packet) )
+  if (m_receiveErrorModel && m_receiveErrorModel->IsCorrupt (packet))
     {
       m_phyRxDropTrace (packet);
       return;
@@ -281,7 +282,7 @@ SimpleNetDevice::SetChannel (Ptr<SimpleChannel> channel)
   m_linkChangeCallbacks ();
 }
 
-Ptr<Queue<Packet> >
+Ptr<Queue<Packet>>
 SimpleNetDevice::GetQueue () const
 {
   NS_LOG_FUNCTION (this);
@@ -289,7 +290,7 @@ SimpleNetDevice::GetQueue () const
 }
 
 void
-SimpleNetDevice::SetQueue (Ptr<Queue<Packet> > q)
+SimpleNetDevice::SetQueue (Ptr<Queue<Packet>> q)
 {
   NS_LOG_FUNCTION (this << q);
   m_queue = q;
@@ -308,24 +309,28 @@ SimpleNetDevice::SetIfIndex (const uint32_t index)
   NS_LOG_FUNCTION (this << index);
   m_ifIndex = index;
 }
+
 uint32_t
 SimpleNetDevice::GetIfIndex (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_ifIndex;
 }
+
 Ptr<Channel>
 SimpleNetDevice::GetChannel (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_channel;
 }
+
 void
 SimpleNetDevice::SetAddress (Address address)
 {
   NS_LOG_FUNCTION (this << address);
   m_address = Mac48Address::ConvertFrom (address);
 }
+
 Address
 SimpleNetDevice::GetAddress (void) const
 {
@@ -335,6 +340,7 @@ SimpleNetDevice::GetAddress (void) const
   NS_LOG_FUNCTION (this);
   return m_address;
 }
+
 bool
 SimpleNetDevice::SetMtu (const uint16_t mtu)
 {
@@ -342,24 +348,28 @@ SimpleNetDevice::SetMtu (const uint16_t mtu)
   m_mtu = mtu;
   return true;
 }
+
 uint16_t
 SimpleNetDevice::GetMtu (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_mtu;
 }
+
 bool
 SimpleNetDevice::IsLinkUp (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_linkUp;
 }
+
 void
 SimpleNetDevice::AddLinkChangeCallback (Callback<void> callback)
 {
   NS_LOG_FUNCTION (this << &callback);
   m_linkChangeCallbacks.ConnectWithoutContext (callback);
 }
+
 bool
 SimpleNetDevice::IsBroadcast (void) const
 {
@@ -370,12 +380,14 @@ SimpleNetDevice::IsBroadcast (void) const
     }
   return true;
 }
+
 Address
 SimpleNetDevice::GetBroadcast (void) const
 {
   NS_LOG_FUNCTION (this);
   return Mac48Address ("ff:ff:ff:ff:ff:ff");
 }
+
 bool
 SimpleNetDevice::IsMulticast (void) const
 {
@@ -386,6 +398,7 @@ SimpleNetDevice::IsMulticast (void) const
     }
   return true;
 }
+
 Address
 SimpleNetDevice::GetMulticast (Ipv4Address multicastGroup) const
 {
@@ -393,7 +406,8 @@ SimpleNetDevice::GetMulticast (Ipv4Address multicastGroup) const
   return Mac48Address::GetMulticast (multicastGroup);
 }
 
-Address SimpleNetDevice::GetMulticast (Ipv6Address addr) const
+Address
+SimpleNetDevice::GetMulticast (Ipv6Address addr) const
 {
   NS_LOG_FUNCTION (this << addr);
   return Mac48Address::GetMulticast (addr);
@@ -426,7 +440,10 @@ SimpleNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protoco
 }
 
 bool
-SimpleNetDevice::SendFrom (Ptr<Packet> p, const Address& source, const Address& dest, uint16_t protocolNumber)
+SimpleNetDevice::SendFrom (Ptr<Packet> p,
+                           const Address& source,
+                           const Address& dest,
+                           uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (this << p << source << dest << protocolNumber);
   if (p->GetSize () > GetMtu ())
@@ -469,20 +486,22 @@ SimpleNetDevice::StartTransmission ()
 
   /**
    * SimpleChannel will deliver the packet to the far end(s) of the link as soon as Send is called
-   * (or after its fixed delay, if one is configured). So we have to handle the rate of the link here,
-   * which we do by scheduling FinishTransmission (packetSize / linkRate) time in the future. While
-   * that event is running, the transmit path of this NetDevice is busy, so we can't send other packets.
+   * (or after its fixed delay, if one is configured). So we have to handle the rate of the link
+   * here, which we do by scheduling FinishTransmission (packetSize / linkRate) time in the future.
+   * While that event is running, the transmit path of this NetDevice is busy, so we can't send
+   * other packets.
    *
-   * SimpleChannel doesn't have a locking mechanism, and doesn't check for collisions, so there's nothing
-   * we need to do with the channel until the transmission has "completed" from the perspective of this
-   * NetDevice.
+   * SimpleChannel doesn't have a locking mechanism, and doesn't check for collisions, so there's
+   * nothing we need to do with the channel until the transmission has "completed" from the
+   * perspective of this NetDevice.
    */
   Time txTime = Time (0);
   if (m_bps > DataRate (0))
     {
       txTime = m_bps.CalculateBytesTxTime (packet->GetSize ());
     }
-  FinishTransmissionEvent = Simulator::Schedule (txTime, &SimpleNetDevice::FinishTransmission, this, packet);
+  FinishTransmissionEvent
+      = Simulator::Schedule (txTime, &SimpleNetDevice::FinishTransmission, this, packet);
 }
 
 void
@@ -510,12 +529,14 @@ SimpleNetDevice::GetNode (void) const
   NS_LOG_FUNCTION (this);
   return m_node;
 }
+
 void
 SimpleNetDevice::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
   m_node = node;
 }
+
 bool
 SimpleNetDevice::NeedsArp (void) const
 {
@@ -526,6 +547,7 @@ SimpleNetDevice::NeedsArp (void) const
     }
   return true;
 }
+
 void
 SimpleNetDevice::SetReceiveCallback (NetDevice::ReceiveCallback cb)
 {
@@ -547,7 +569,6 @@ SimpleNetDevice::DoDispose (void)
     }
   NetDevice::DoDispose ();
 }
-
 
 void
 SimpleNetDevice::SetPromiscReceiveCallback (PromiscReceiveCallback cb)

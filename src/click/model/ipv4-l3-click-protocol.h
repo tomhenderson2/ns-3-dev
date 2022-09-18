@@ -22,15 +22,16 @@
 #ifndef IPV4_L3_CLICK_PROTOCOL_H
 #define IPV4_L3_CLICK_PROTOCOL_H
 
+#include "ns3/ipv4-interface.h"
+#include "ns3/ipv4-routing-protocol.h"
 #include "ns3/ipv4.h"
+#include "ns3/log.h"
 #include "ns3/net-device.h"
 #include "ns3/packet.h"
-#include "ns3/ipv4-routing-protocol.h"
 #include "ns3/traced-callback.h"
-#include "ns3/ipv4-interface.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 class NetDevice;
@@ -102,8 +103,11 @@ public:
    * Higher-level layers call this method to send a packet
    * to Click
    */
-  void Send (Ptr<Packet> packet, Ipv4Address source,
-             Ipv4Address destination, uint8_t protocol, Ptr<Ipv4Route> route);
+  void Send (Ptr<Packet> packet,
+             Ipv4Address source,
+             Ipv4Address destination,
+             uint8_t protocol,
+             Ptr<Ipv4Route> route);
 
   /**
    * \param packet packet to send
@@ -133,8 +137,12 @@ public:
    * \param to address of the destination
    * \param packetType type of the packet
    */
-  void Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol, const Address &from,
-                 const Address &to, NetDevice::PacketType packetType);
+  void Receive (Ptr<NetDevice> device,
+                Ptr<const Packet> p,
+                uint16_t protocol,
+                const Address& from,
+                const Address& to,
+                NetDevice::PacketType packetType);
 
   /**
    * Ipv4ClickRouting calls this to locally deliver a packet
@@ -142,7 +150,7 @@ public:
    * \param ip The Ipv4Header of the packet
    * \param iif The interface on which the packet was received
    */
-  void LocalDeliver (Ptr<const Packet> p, Ipv4Header const&ip, uint32_t iif);
+  void LocalDeliver (Ptr<const Packet> p, const Ipv4Header& ip, uint32_t iif);
 
   /**
    * Get a pointer to the i'th Ipv4Interface
@@ -207,7 +215,8 @@ public:
   bool RemoveAddress (uint32_t interfaceIndex, uint32_t addressIndex);
   bool RemoveAddress (uint32_t interfaceIndex, Ipv4Address address);
   Ipv4Address SelectSourceAddress (Ptr<const NetDevice> device,
-                                   Ipv4Address dst, Ipv4InterfaceAddress::InterfaceAddressScope_e scope);
+                                   Ipv4Address dst,
+                                   Ipv4InterfaceAddress::InterfaceAddressScope_e scope);
 
   void SetMetric (uint32_t i, uint16_t metric);
   uint16_t GetMetric (uint32_t i) const;
@@ -222,31 +231,31 @@ public:
 protected:
   virtual void DoDispose (void);
   /**
-   * This function will notify other components connected to the node that a new stack member is now connected
-   * This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect them together.
+   * This function will notify other components connected to the node that a new stack member is now
+   * connected This will be used to notify Layer 3 protocol of layer 4 protocol stack to connect
+   * them together.
    */
   virtual void NotifyNewAggregate ();
 
 private:
-  Ipv4Header BuildHeader (
-    Ipv4Address source,
-    Ipv4Address destination,
-    uint8_t protocol,
-    uint16_t payloadSize,
-    uint8_t ttl,
-    bool mayFragment);
+  Ipv4Header BuildHeader (Ipv4Address source,
+                          Ipv4Address destination,
+                          uint8_t protocol,
+                          uint16_t payloadSize,
+                          uint8_t ttl,
+                          bool mayFragment);
 
   virtual void SetIpForward (bool forward);
   virtual bool GetIpForward (void) const;
   virtual void SetWeakEsModel (bool model);
   virtual bool GetWeakEsModel (void) const;
 
-  typedef std::vector<Ptr<Ipv4Interface> > Ipv4InterfaceList;
+  typedef std::vector<Ptr<Ipv4Interface>> Ipv4InterfaceList;
   /**
    * \brief Container of NetDevices registered to IPv4 and their interface indexes.
    */
-  typedef std::map<Ptr<const NetDevice>, uint32_t > Ipv4InterfaceReverseContainer;
-  typedef std::list<Ptr<Ipv4RawSocketImpl> > SocketList;
+  typedef std::map<Ptr<const NetDevice>, uint32_t> Ipv4InterfaceReverseContainer;
+  typedef std::list<Ptr<Ipv4RawSocketImpl>> SocketList;
   /**
    * \brief Container of the IPv4 L4 keys: protocol number, interface index
    */
@@ -254,25 +263,26 @@ private:
   /**
    * \brief Container of the IPv4 L4 instances.
    */
-  typedef std::map<L4ListKey_t, Ptr<IpL4Protocol> > L4List_t;
+  typedef std::map<L4ListKey_t, Ptr<IpL4Protocol>> L4List_t;
 
   Ptr<Ipv4RoutingProtocol> m_routingProtocol;
   bool m_ipForward;
   bool m_weakEsModel;
   L4List_t m_protocols;
   Ipv4InterfaceList m_interfaces;
-  Ipv4InterfaceReverseContainer m_reverseInterfacesContainer; //!< Container of NetDevice / Interface index associations.
+  Ipv4InterfaceReverseContainer
+      m_reverseInterfacesContainer; //!< Container of NetDevice / Interface index associations.
   uint8_t m_defaultTtl;
   uint16_t m_identification;
 
   Ptr<Node> m_node;
 
   /** \todo Remove; this TracedCallback is never invoked. */
-  TracedCallback<const Ipv4Header &, Ptr<const Packet>, uint32_t> m_sendOutgoingTrace;
+  TracedCallback<const Ipv4Header&, Ptr<const Packet>, uint32_t> m_sendOutgoingTrace;
   /** \todo Remove: this TracedCallback is never invoked. */
-  TracedCallback<const Ipv4Header &, Ptr<const Packet>, uint32_t> m_unicastForwardTrace;
+  TracedCallback<const Ipv4Header&, Ptr<const Packet>, uint32_t> m_unicastForwardTrace;
   /** \todo This TracedCallback is invoked but not accessible. */
-  TracedCallback<const Ipv4Header &, Ptr<const Packet>, uint32_t> m_localDeliverTrace;
+  TracedCallback<const Ipv4Header&, Ptr<const Packet>, uint32_t> m_localDeliverTrace;
 
   SocketList m_sockets;
 

@@ -19,11 +19,13 @@
  */
 
 #include "wifi-radio-energy-model-helper.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/wifi-tx-current-model.h"
-#include "ns3/wifi-phy.h"
 
-namespace ns3 {
+#include "ns3/wifi-net-device.h"
+#include "ns3/wifi-phy.h"
+#include "ns3/wifi-tx-current-model.h"
+
+namespace ns3
+{
 
 WifiRadioEnergyModelHelper::WifiRadioEnergyModelHelper ()
 {
@@ -33,38 +35,47 @@ WifiRadioEnergyModelHelper::WifiRadioEnergyModelHelper ()
 }
 
 WifiRadioEnergyModelHelper::~WifiRadioEnergyModelHelper ()
-{}
+{
+}
 
 void
-WifiRadioEnergyModelHelper::Set (std::string name, const AttributeValue &v)
+WifiRadioEnergyModelHelper::Set (std::string name, const AttributeValue& v)
 {
   m_radioEnergy.Set (name, v);
 }
 
 void
 WifiRadioEnergyModelHelper::SetDepletionCallback (
-  WifiRadioEnergyModel::WifiRadioEnergyDepletionCallback callback)
+    WifiRadioEnergyModel::WifiRadioEnergyDepletionCallback callback)
 {
   m_depletionCallback = callback;
 }
 
 void
 WifiRadioEnergyModelHelper::SetRechargedCallback (
-  WifiRadioEnergyModel::WifiRadioEnergyRechargedCallback callback)
+    WifiRadioEnergyModel::WifiRadioEnergyRechargedCallback callback)
 {
   m_rechargedCallback = callback;
 }
 
 void
 WifiRadioEnergyModelHelper::SetTxCurrentModel (std::string name,
-                                               std::string n0, const AttributeValue& v0,
-                                               std::string n1, const AttributeValue& v1,
-                                               std::string n2, const AttributeValue& v2,
-                                               std::string n3, const AttributeValue& v3,
-                                               std::string n4, const AttributeValue& v4,
-                                               std::string n5, const AttributeValue& v5,
-                                               std::string n6, const AttributeValue& v6,
-                                               std::string n7, const AttributeValue& v7)
+                                               std::string n0,
+                                               const AttributeValue& v0,
+                                               std::string n1,
+                                               const AttributeValue& v1,
+                                               std::string n2,
+                                               const AttributeValue& v2,
+                                               std::string n3,
+                                               const AttributeValue& v3,
+                                               std::string n4,
+                                               const AttributeValue& v4,
+                                               std::string n5,
+                                               const AttributeValue& v5,
+                                               std::string n6,
+                                               const AttributeValue& v6,
+                                               std::string n7,
+                                               const AttributeValue& v7)
 {
   ObjectFactory factory;
   factory.SetTypeId (name);
@@ -79,14 +90,12 @@ WifiRadioEnergyModelHelper::SetTxCurrentModel (std::string name,
   m_txCurrentModel = factory;
 }
 
-
 /*
  * Private function starts here.
  */
 
 Ptr<DeviceEnergyModel>
-WifiRadioEnergyModelHelper::DoInstall (Ptr<NetDevice> device,
-                                       Ptr<EnergySource> source) const
+WifiRadioEnergyModelHelper::DoInstall (Ptr<NetDevice> device, Ptr<EnergySource> source) const
 {
   NS_ASSERT (device);
   NS_ASSERT (source);

@@ -20,11 +20,13 @@
  *          Mirko Banchi <mk.banchi@gmail.com>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/address-utils.h"
 #include "mgt-headers.h"
 
-namespace ns3 {
+#include "ns3/address-utils.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 /***********************************************************
  *          Probe Request
@@ -33,7 +35,8 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (MgtProbeRequestHeader);
 
 MgtProbeRequestHeader::~MgtProbeRequestHeader ()
-{}
+{
+}
 
 void
 MgtProbeRequestHeader::SetSsid (const Ssid& ssid)
@@ -180,10 +183,9 @@ TypeId
 MgtProbeRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MgtProbeRequestHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MgtProbeRequestHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MgtProbeRequestHeader> ();
   return tid;
 }
 
@@ -194,7 +196,7 @@ MgtProbeRequestHeader::GetInstanceTypeId (void) const
 }
 
 void
-MgtProbeRequestHeader::Print (std::ostream &os) const
+MgtProbeRequestHeader::Print (std::ostream& os) const
 {
   os << "ssid=" << m_ssid << ", "
      << "rates=" << m_rates << ", "
@@ -234,7 +236,6 @@ MgtProbeRequestHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-
 /***********************************************************
  *          Probe Response
  ***********************************************************/
@@ -242,10 +243,12 @@ MgtProbeRequestHeader::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (MgtProbeResponseHeader);
 
 MgtProbeResponseHeader::MgtProbeResponseHeader ()
-{}
+{
+}
 
 MgtProbeResponseHeader::~MgtProbeResponseHeader ()
-{}
+{
+}
 
 uint64_t
 MgtProbeResponseHeader::GetTimestamp ()
@@ -539,10 +542,9 @@ TypeId
 MgtProbeResponseHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MgtProbeResponseHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MgtProbeResponseHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MgtProbeResponseHeader> ();
   return tid;
 }
 
@@ -556,8 +558,8 @@ uint32_t
 MgtProbeResponseHeader::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  size += 8; //timestamp
-  size += 2; //beacon interval
+  size += 8; // timestamp
+  size += 2; // beacon interval
   size += m_capability.GetSerializedSize ();
   size += m_ssid.GetSerializedSize ();
   size += m_rates.GetSerializedSize ();
@@ -578,7 +580,7 @@ MgtProbeResponseHeader::GetSerializedSize (void) const
 }
 
 void
-MgtProbeResponseHeader::Print (std::ostream &os) const
+MgtProbeResponseHeader::Print (std::ostream& os) const
 {
   os << "ssid=" << m_ssid << ", "
      << "rates=" << m_rates << ", "
@@ -643,7 +645,6 @@ MgtProbeResponseHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-
 /***********************************************************
  *          Beacons
  ***********************************************************/
@@ -655,13 +656,11 @@ TypeId
 MgtBeaconHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MgtBeaconHeader")
-    .SetParent<MgtProbeResponseHeader> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MgtBeaconHeader> ()
-  ;
+                          .SetParent<MgtProbeResponseHeader> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MgtBeaconHeader> ();
   return tid;
 }
-
 
 /***********************************************************
  *          Assoc Request
@@ -670,11 +669,13 @@ MgtBeaconHeader::GetTypeId (void)
 NS_OBJECT_ENSURE_REGISTERED (MgtAssocRequestHeader);
 
 MgtAssocRequestHeader::MgtAssocRequestHeader ()
-  : m_listenInterval (0)
-{}
+    : m_listenInterval (0)
+{
+}
 
 MgtAssocRequestHeader::~MgtAssocRequestHeader ()
-{}
+{
+}
 
 void
 MgtAssocRequestHeader::SetSsid (const Ssid& ssid)
@@ -836,10 +837,9 @@ TypeId
 MgtAssocRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MgtAssocRequestHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MgtAssocRequestHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MgtAssocRequestHeader> ();
   return tid;
 }
 
@@ -867,7 +867,7 @@ MgtAssocRequestHeader::GetSerializedSize (void) const
 }
 
 void
-MgtAssocRequestHeader::Print (std::ostream &os) const
+MgtAssocRequestHeader::Print (std::ostream& os) const
 {
   os << "ssid=" << m_ssid << ", "
      << "rates=" << m_rates << ", "
@@ -911,7 +911,6 @@ MgtAssocRequestHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-
 /***********************************************************
  *          Ressoc Request
  ***********************************************************/
@@ -919,11 +918,13 @@ MgtAssocRequestHeader::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (MgtReassocRequestHeader);
 
 MgtReassocRequestHeader::MgtReassocRequestHeader ()
-  : m_currentApAddr (Mac48Address ())
-{}
+    : m_currentApAddr (Mac48Address ())
+{
+}
 
 MgtReassocRequestHeader::~MgtReassocRequestHeader ()
-{}
+{
+}
 
 void
 MgtReassocRequestHeader::SetSsid (const Ssid& ssid)
@@ -1091,10 +1092,9 @@ TypeId
 MgtReassocRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MgtReassocRequestHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MgtReassocRequestHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MgtReassocRequestHeader> ();
   return tid;
 }
 
@@ -1109,8 +1109,8 @@ MgtReassocRequestHeader::GetSerializedSize (void) const
 {
   uint32_t size = 0;
   size += m_capability.GetSerializedSize ();
-  size += 2; //listen interval
-  size += 6; //current AP address
+  size += 2; // listen interval
+  size += 6; // current AP address
   size += m_ssid.GetSerializedSize ();
   size += m_rates.GetSerializedSize ();
   size += m_rates.extended.GetSerializedSize ();
@@ -1123,7 +1123,7 @@ MgtReassocRequestHeader::GetSerializedSize (void) const
 }
 
 void
-MgtReassocRequestHeader::Print (std::ostream &os) const
+MgtReassocRequestHeader::Print (std::ostream& os) const
 {
   os << "current AP address=" << m_currentApAddr << ", "
      << "ssid=" << m_ssid << ", "
@@ -1170,7 +1170,6 @@ MgtReassocRequestHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-
 /***********************************************************
  *          Assoc/Reassoc Response
  ***********************************************************/
@@ -1178,11 +1177,13 @@ MgtReassocRequestHeader::Deserialize (Buffer::Iterator start)
 NS_OBJECT_ENSURE_REGISTERED (MgtAssocResponseHeader);
 
 MgtAssocResponseHeader::MgtAssocResponseHeader ()
-  : m_aid (0)
-{}
+    : m_aid (0)
+{
+}
 
 MgtAssocResponseHeader::~MgtAssocResponseHeader ()
-{}
+{
+}
 
 StatusCode
 MgtAssocResponseHeader::GetStatusCode (void)
@@ -1446,10 +1447,9 @@ TypeId
 MgtAssocResponseHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MgtAssocResponseHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MgtAssocResponseHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MgtAssocResponseHeader> ();
   return tid;
 }
 
@@ -1465,7 +1465,7 @@ MgtAssocResponseHeader::GetSerializedSize (void) const
   uint32_t size = 0;
   size += m_capability.GetSerializedSize ();
   size += m_code.GetSerializedSize ();
-  size += 2; //aid
+  size += 2; // aid
   size += m_rates.GetSerializedSize ();
   size += m_erpInformation.GetSerializedSize ();
   size += m_rates.extended.GetSerializedSize ();
@@ -1483,7 +1483,7 @@ MgtAssocResponseHeader::GetSerializedSize (void) const
 }
 
 void
-MgtAssocResponseHeader::Print (std::ostream &os) const
+MgtAssocResponseHeader::Print (std::ostream& os) const
 {
   os << "status code=" << m_code << ", "
      << "aid=" << m_aid << ", "
@@ -1544,15 +1544,16 @@ MgtAssocResponseHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-
 /**********************************************************
  *   ActionFrame
  **********************************************************/
 WifiActionHeader::WifiActionHeader ()
-{}
+{
+}
 
 WifiActionHeader::~WifiActionHeader ()
-{}
+{
+}
 
 void
 WifiActionHeader::SetAction (WifiActionHeader::CategoryValue type,
@@ -1561,30 +1562,30 @@ WifiActionHeader::SetAction (WifiActionHeader::CategoryValue type,
   m_category = static_cast<uint8_t> (type);
   switch (type)
     {
-      case BLOCK_ACK:
-        {
-          m_actionValue = static_cast<uint8_t> (action.blockAck);
-          break;
-        }
-      case MESH:
-        {
-          m_actionValue = static_cast<uint8_t> (action.meshAction);
-          break;
-        }
-      case MULTIHOP:
-        {
-          m_actionValue = static_cast<uint8_t> (action.multihopAction);
-          break;
-        }
-      case SELF_PROTECTED:
-        {
-          m_actionValue = static_cast<uint8_t> (action.selfProtectedAction);
-          break;
-        }
-      case VENDOR_SPECIFIC_ACTION:
-        {
-          break;
-        }
+    case BLOCK_ACK:
+      {
+        m_actionValue = static_cast<uint8_t> (action.blockAck);
+        break;
+      }
+    case MESH:
+      {
+        m_actionValue = static_cast<uint8_t> (action.meshAction);
+        break;
+      }
+    case MULTIHOP:
+      {
+        m_actionValue = static_cast<uint8_t> (action.multihopAction);
+        break;
+      }
+    case SELF_PROTECTED:
+      {
+        m_actionValue = static_cast<uint8_t> (action.selfProtectedAction);
+        break;
+      }
+    case VENDOR_SPECIFIC_ACTION:
+      {
+        break;
+      }
     }
 }
 
@@ -1593,19 +1594,19 @@ WifiActionHeader::GetCategory ()
 {
   switch (m_category)
     {
-      case BLOCK_ACK:
-        return BLOCK_ACK;
-      case MESH:
-        return MESH;
-      case MULTIHOP:
-        return MULTIHOP;
-      case SELF_PROTECTED:
-        return SELF_PROTECTED;
-      case VENDOR_SPECIFIC_ACTION:
-        return VENDOR_SPECIFIC_ACTION;
-      default:
-        NS_FATAL_ERROR ("Unknown action value");
-        return SELF_PROTECTED;
+    case BLOCK_ACK:
+      return BLOCK_ACK;
+    case MESH:
+      return MESH;
+    case MULTIHOP:
+      return MULTIHOP;
+    case SELF_PROTECTED:
+      return SELF_PROTECTED;
+    case VENDOR_SPECIFIC_ACTION:
+      return VENDOR_SPECIFIC_ACTION;
+    default:
+      NS_FATAL_ERROR ("Unknown action value");
+      return SELF_PROTECTED;
     }
 }
 
@@ -1613,107 +1614,108 @@ WifiActionHeader::ActionValue
 WifiActionHeader::GetAction ()
 {
   ActionValue retval;
-  retval.selfProtectedAction = PEER_LINK_OPEN; //Needs to be initialized to something to quiet valgrind in default cases
+  retval.selfProtectedAction
+      = PEER_LINK_OPEN; // Needs to be initialized to something to quiet valgrind in default cases
   switch (m_category)
     {
-      case BLOCK_ACK:
-        switch (m_actionValue)
-          {
-            case BLOCK_ACK_ADDBA_REQUEST:
-              retval.blockAck = BLOCK_ACK_ADDBA_REQUEST;
-              break;
-            case BLOCK_ACK_ADDBA_RESPONSE:
-              retval.blockAck = BLOCK_ACK_ADDBA_RESPONSE;
-              break;
-            case BLOCK_ACK_DELBA:
-              retval.blockAck = BLOCK_ACK_DELBA;
-              break;
-          }
-        break;
+    case BLOCK_ACK:
+      switch (m_actionValue)
+        {
+        case BLOCK_ACK_ADDBA_REQUEST:
+          retval.blockAck = BLOCK_ACK_ADDBA_REQUEST;
+          break;
+        case BLOCK_ACK_ADDBA_RESPONSE:
+          retval.blockAck = BLOCK_ACK_ADDBA_RESPONSE;
+          break;
+        case BLOCK_ACK_DELBA:
+          retval.blockAck = BLOCK_ACK_DELBA;
+          break;
+        }
+      break;
 
-      case SELF_PROTECTED:
-        switch (m_actionValue)
-          {
-            case PEER_LINK_OPEN:
-              retval.selfProtectedAction = PEER_LINK_OPEN;
-              break;
-            case PEER_LINK_CONFIRM:
-              retval.selfProtectedAction = PEER_LINK_CONFIRM;
-              break;
-            case PEER_LINK_CLOSE:
-              retval.selfProtectedAction = PEER_LINK_CLOSE;
-              break;
-            case GROUP_KEY_INFORM:
-              retval.selfProtectedAction = GROUP_KEY_INFORM;
-              break;
-            case GROUP_KEY_ACK:
-              retval.selfProtectedAction = GROUP_KEY_ACK;
-              break;
-            default:
-              NS_FATAL_ERROR ("Unknown mesh peering management action code");
-              retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
-          }
-        break;
+    case SELF_PROTECTED:
+      switch (m_actionValue)
+        {
+        case PEER_LINK_OPEN:
+          retval.selfProtectedAction = PEER_LINK_OPEN;
+          break;
+        case PEER_LINK_CONFIRM:
+          retval.selfProtectedAction = PEER_LINK_CONFIRM;
+          break;
+        case PEER_LINK_CLOSE:
+          retval.selfProtectedAction = PEER_LINK_CLOSE;
+          break;
+        case GROUP_KEY_INFORM:
+          retval.selfProtectedAction = GROUP_KEY_INFORM;
+          break;
+        case GROUP_KEY_ACK:
+          retval.selfProtectedAction = GROUP_KEY_ACK;
+          break;
+        default:
+          NS_FATAL_ERROR ("Unknown mesh peering management action code");
+          retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+        }
+      break;
 
-      case MESH:
-        switch (m_actionValue)
-          {
-            case LINK_METRIC_REPORT:
-              retval.meshAction = LINK_METRIC_REPORT;
-              break;
-            case PATH_SELECTION:
-              retval.meshAction = PATH_SELECTION;
-              break;
-            case PORTAL_ANNOUNCEMENT:
-              retval.meshAction = PORTAL_ANNOUNCEMENT;
-              break;
-            case CONGESTION_CONTROL_NOTIFICATION:
-              retval.meshAction = CONGESTION_CONTROL_NOTIFICATION;
-              break;
-            case MDA_SETUP_REQUEST:
-              retval.meshAction = MDA_SETUP_REQUEST;
-              break;
-            case MDA_SETUP_REPLY:
-              retval.meshAction = MDA_SETUP_REPLY;
-              break;
-            case MDAOP_ADVERTISMENT_REQUEST:
-              retval.meshAction = MDAOP_ADVERTISMENT_REQUEST;
-              break;
-            case MDAOP_ADVERTISMENTS:
-              retval.meshAction = MDAOP_ADVERTISMENTS;
-              break;
-            case MDAOP_SET_TEARDOWN:
-              retval.meshAction = MDAOP_SET_TEARDOWN;
-              break;
-            case TBTT_ADJUSTMENT_REQUEST:
-              retval.meshAction = TBTT_ADJUSTMENT_REQUEST;
-              break;
-            case TBTT_ADJUSTMENT_RESPONSE:
-              retval.meshAction = TBTT_ADJUSTMENT_RESPONSE;
-              break;
-            default:
-              NS_FATAL_ERROR ("Unknown mesh peering management action code");
-              retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
-          }
-        break;
+    case MESH:
+      switch (m_actionValue)
+        {
+        case LINK_METRIC_REPORT:
+          retval.meshAction = LINK_METRIC_REPORT;
+          break;
+        case PATH_SELECTION:
+          retval.meshAction = PATH_SELECTION;
+          break;
+        case PORTAL_ANNOUNCEMENT:
+          retval.meshAction = PORTAL_ANNOUNCEMENT;
+          break;
+        case CONGESTION_CONTROL_NOTIFICATION:
+          retval.meshAction = CONGESTION_CONTROL_NOTIFICATION;
+          break;
+        case MDA_SETUP_REQUEST:
+          retval.meshAction = MDA_SETUP_REQUEST;
+          break;
+        case MDA_SETUP_REPLY:
+          retval.meshAction = MDA_SETUP_REPLY;
+          break;
+        case MDAOP_ADVERTISMENT_REQUEST:
+          retval.meshAction = MDAOP_ADVERTISMENT_REQUEST;
+          break;
+        case MDAOP_ADVERTISMENTS:
+          retval.meshAction = MDAOP_ADVERTISMENTS;
+          break;
+        case MDAOP_SET_TEARDOWN:
+          retval.meshAction = MDAOP_SET_TEARDOWN;
+          break;
+        case TBTT_ADJUSTMENT_REQUEST:
+          retval.meshAction = TBTT_ADJUSTMENT_REQUEST;
+          break;
+        case TBTT_ADJUSTMENT_RESPONSE:
+          retval.meshAction = TBTT_ADJUSTMENT_RESPONSE;
+          break;
+        default:
+          NS_FATAL_ERROR ("Unknown mesh peering management action code");
+          retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+        }
+      break;
 
-      case MULTIHOP: //not yet supported
-        switch (m_actionValue)
-          {
-            case PROXY_UPDATE: //not used so far
-              retval.multihopAction = PROXY_UPDATE;
-              break;
-            case PROXY_UPDATE_CONFIRMATION: //not used so far
-              retval.multihopAction = PROXY_UPDATE;
-              break;
-            default:
-              NS_FATAL_ERROR ("Unknown mesh peering management action code");
-              retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
-          }
-        break;
-      default:
-        NS_FATAL_ERROR ("Unsupported mesh action");
-        retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+    case MULTIHOP: // not yet supported
+      switch (m_actionValue)
+        {
+        case PROXY_UPDATE: // not used so far
+          retval.multihopAction = PROXY_UPDATE;
+          break;
+        case PROXY_UPDATE_CONFIRMATION: // not used so far
+          retval.multihopAction = PROXY_UPDATE;
+          break;
+        default:
+          NS_FATAL_ERROR ("Unknown mesh peering management action code");
+          retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
+        }
+      break;
+    default:
+      NS_FATAL_ERROR ("Unsupported mesh action");
+      retval.selfProtectedAction = PEER_LINK_OPEN; /* quiet compiler */
     }
   return retval;
 }
@@ -1722,10 +1724,9 @@ TypeId
 WifiActionHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::WifiActionHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<WifiActionHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<WifiActionHeader> ();
   return tid;
 }
 
@@ -1761,6 +1762,7 @@ WifiActionHeader::CategoryValueToString (CategoryValue value) const
       return convert.str ();
     }
 }
+
 std::string
 WifiActionHeader::SelfProtectedActionValueToString (SelfProtectedActionValue value) const
 {
@@ -1793,10 +1795,10 @@ WifiActionHeader::SelfProtectedActionValueToString (SelfProtectedActionValue val
 }
 
 void
-WifiActionHeader::Print (std::ostream &os) const
+WifiActionHeader::Print (std::ostream& os) const
 {
-  os << "category=" << CategoryValueToString ((CategoryValue) m_category)
-     << ", value=" << SelfProtectedActionValueToString ((SelfProtectedActionValue) m_actionValue);
+  os << "category=" << CategoryValueToString ((CategoryValue)m_category)
+     << ", value=" << SelfProtectedActionValueToString ((SelfProtectedActionValue)m_actionValue);
 }
 
 uint32_t
@@ -1821,27 +1823,26 @@ WifiActionHeader::Deserialize (Buffer::Iterator start)
   return i.GetDistanceFrom (start);
 }
 
-
 /***************************************************
-*                 ADDBARequest
-****************************************************/
+ *                 ADDBARequest
+ ****************************************************/
 
 NS_OBJECT_ENSURE_REGISTERED (MgtAddBaRequestHeader);
 
 MgtAddBaRequestHeader::MgtAddBaRequestHeader ()
-  : m_dialogToken (1),
-    m_amsduSupport (1),
-    m_bufferSize (0)
-{}
+    : m_dialogToken (1),
+      m_amsduSupport (1),
+      m_bufferSize (0)
+{
+}
 
 TypeId
 MgtAddBaRequestHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MgtAddBaRequestHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MgtAddBaRequestHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MgtAddBaRequestHeader> ();
   return tid;
 }
 
@@ -1852,17 +1853,18 @@ MgtAddBaRequestHeader::GetInstanceTypeId (void) const
 }
 
 void
-MgtAddBaRequestHeader::Print (std::ostream &os) const
-{}
+MgtAddBaRequestHeader::Print (std::ostream& os) const
+{
+}
 
 uint32_t
 MgtAddBaRequestHeader::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  size += 1; //Dialog token
-  size += 2; //Block ack parameter set
-  size += 2; //Block ack timeout value
-  size += 2; //Starting sequence control
+  size += 1; // Dialog token
+  size += 2; // Block ack parameter set
+  size += 2; // Block ack timeout value
+  size += 2; // Starting sequence control
   return size;
 }
 
@@ -1992,33 +1994,32 @@ MgtAddBaRequestHeader::GetParameterSet (void) const
 void
 MgtAddBaRequestHeader::SetParameterSet (uint16_t params)
 {
-  m_amsduSupport = (params) & 0x01;
+  m_amsduSupport = (params)&0x01;
   m_policy = (params >> 1) & 0x01;
   m_tid = (params >> 2) & 0x0f;
   m_bufferSize = (params >> 6) & 0x03ff;
 }
 
-
 /***************************************************
-*                 ADDBAResponse
-****************************************************/
+ *                 ADDBAResponse
+ ****************************************************/
 
 NS_OBJECT_ENSURE_REGISTERED (MgtAddBaResponseHeader);
 
 MgtAddBaResponseHeader::MgtAddBaResponseHeader ()
-  : m_dialogToken (1),
-    m_amsduSupport (1),
-    m_bufferSize (0)
-{}
+    : m_dialogToken (1),
+      m_amsduSupport (1),
+      m_bufferSize (0)
+{
+}
 
 TypeId
 MgtAddBaResponseHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::MgtAddBaResponseHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MgtAddBaResponseHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MgtAddBaResponseHeader> ();
   return tid;
 }
 
@@ -2029,7 +2030,7 @@ MgtAddBaResponseHeader::GetInstanceTypeId (void) const
 }
 
 void
-MgtAddBaResponseHeader::Print (std::ostream &os) const
+MgtAddBaResponseHeader::Print (std::ostream& os) const
 {
   os << "status code=" << m_code;
 }
@@ -2038,10 +2039,10 @@ uint32_t
 MgtAddBaResponseHeader::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  size += 1; //Dialog token
-  size += m_code.GetSerializedSize (); //Status code
-  size += 2; //Block ack parameter set
-  size += 2; //Block ack timeout value
+  size += 1;                           // Dialog token
+  size += m_code.GetSerializedSize (); // Status code
+  size += 2;                           // Block ack parameter set
+  size += 2;                           // Block ack timeout value
   return size;
 }
 
@@ -2159,31 +2160,30 @@ MgtAddBaResponseHeader::GetParameterSet (void) const
 void
 MgtAddBaResponseHeader::SetParameterSet (uint16_t params)
 {
-  m_amsduSupport = (params) & 0x01;
+  m_amsduSupport = (params)&0x01;
   m_policy = (params >> 1) & 0x01;
   m_tid = (params >> 2) & 0x0f;
   m_bufferSize = (params >> 6) & 0x03ff;
 }
 
-
 /***************************************************
-*                     DelBa
-****************************************************/
+ *                     DelBa
+ ****************************************************/
 
 NS_OBJECT_ENSURE_REGISTERED (MgtDelBaHeader);
 
 MgtDelBaHeader::MgtDelBaHeader ()
-  : m_reasonCode (1)
-{}
+    : m_reasonCode (1)
+{
+}
 
 TypeId
 MgtDelBaHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MgtDelBaHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MgtDelBaHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MgtDelBaHeader> ();
   return tid;
 }
 
@@ -2194,15 +2194,16 @@ MgtDelBaHeader::GetInstanceTypeId (void) const
 }
 
 void
-MgtDelBaHeader::Print (std::ostream &os) const
-{}
+MgtDelBaHeader::Print (std::ostream& os) const
+{
+}
 
 uint32_t
 MgtDelBaHeader::GetSerializedSize (void) const
 {
   uint32_t size = 0;
-  size += 2; //DelBa parameter set
-  size += 2; //Reason code
+  size += 2; // DelBa parameter set
+  size += 2; // Reason code
   return size;
 }
 
@@ -2272,4 +2273,4 @@ MgtDelBaHeader::SetParameterSet (uint16_t params)
   m_tid = (params >> 12) & 0x0f;
 }
 
-} //namespace ns3
+} // namespace ns3

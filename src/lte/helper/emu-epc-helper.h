@@ -25,7 +25,8 @@
 
 #include "ns3/no-backhaul-epc-helper.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup lte
@@ -61,11 +62,11 @@ public:
   virtual void DoDispose ();
 
   // inherited from EpcHelper
-  virtual void AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds);
+  virtual void
+  AddEnb (Ptr<Node> enbNode, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds);
   virtual void AddX2Interface (Ptr<Node> enbNode1, Ptr<Node> enbNode2);
 
 private:
-
   /**
    * helper to assign addresses to S1-U NetDevices
    */

@@ -21,17 +21,18 @@
 #ifndef POINT_TO_POINT_GRID_HELPER_H
 #define POINT_TO_POINT_GRID_HELPER_H
 
-#include <vector>
-
 #include "ns3/internet-stack-helper.h"
-#include "ns3/point-to-point-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/ipv6-address-helper.h"
 #include "ns3/ipv4-interface-container.h"
+#include "ns3/ipv6-address-helper.h"
 #include "ns3/ipv6-interface-container.h"
 #include "ns3/net-device-container.h"
+#include "ns3/point-to-point-helper.h"
 
-namespace ns3 {
+#include <vector>
+
+namespace ns3
+{
 
 /**
  * \ingroup point-to-point-layout
@@ -54,9 +55,7 @@ public:
    *                     to connect all of the nodes together
    *                     in the grid
    */
-  PointToPointGridHelper (uint32_t nRows,
-                          uint32_t nCols,
-                          PointToPointHelper pointToPoint);
+  PointToPointGridHelper (uint32_t nRows, uint32_t nCols, PointToPointHelper pointToPoint);
 
   ~PointToPointGridHelper ();
 
@@ -144,15 +143,15 @@ public:
   void BoundingBox (double ulx, double uly, double lrx, double lry);
 
 private:
-  uint32_t m_xSize;   //!< X size of the grid (number of columns)
-  uint32_t m_ySize;   //!< Y size of the grid (number of rows)
+  uint32_t m_xSize;                                     //!< X size of the grid (number of columns)
+  uint32_t m_ySize;                                     //!< Y size of the grid (number of rows)
   std::vector<NetDeviceContainer> m_rowDevices;         //!< NetDevices in a row
   std::vector<NetDeviceContainer> m_colDevices;         //!< NetDevices in a column
   std::vector<Ipv4InterfaceContainer> m_rowInterfaces;  //!< IPv4 interfaces in a row
   std::vector<Ipv4InterfaceContainer> m_colInterfaces;  //!< IPv4 interfaces in a column
   std::vector<Ipv6InterfaceContainer> m_rowInterfaces6; //!< IPv6 interfaces in a row
   std::vector<Ipv6InterfaceContainer> m_colInterfaces6; //!< IPv6 interfaces in a column
-  std::vector<NodeContainer> m_nodes; //!< all the nodes in the grid
+  std::vector<NodeContainer> m_nodes;                   //!< all the nodes in the grid
 };
 
 } // namespace ns3

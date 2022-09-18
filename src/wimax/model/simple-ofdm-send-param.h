@@ -22,13 +22,16 @@
 #ifndef SIMPLE_OFDM_SEND_PARAM_H
 #define SIMPLE_OFDM_SEND_PARAM_H
 
-#include <list>
-#include "wimax-channel.h"
 #include "bvec.h"
+#include "wimax-channel.h"
 #include "wimax-phy.h"
+
 #include "ns3/propagation-loss-model.h"
 
-namespace ns3 {
+#include <list>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
@@ -49,9 +52,12 @@ public:
    * \param direction the direction
    * \param rxPowerDbm receive power
    */
-  simpleOfdmSendParam (const bvec &fecBlock, uint32_t burstSize,
-                       bool isFirstBlock, uint64_t Frequency,
-                       WimaxPhy::ModulationType modulationType, uint8_t direction,
+  simpleOfdmSendParam (const bvec& fecBlock,
+                       uint32_t burstSize,
+                       bool isFirstBlock,
+                       uint64_t Frequency,
+                       WimaxPhy::ModulationType modulationType,
+                       uint8_t direction,
                        double rxPowerDbm);
   /**
    * Constructor
@@ -65,22 +71,26 @@ public:
    * \param burst packet burst object
    */
   simpleOfdmSendParam (uint32_t burstSize,
-                       bool isFirstBlock, uint64_t Frequency,
-                       WimaxPhy::ModulationType modulationType, uint8_t direction,
-                       double rxPowerDbm, Ptr<PacketBurst> burst);
+                       bool isFirstBlock,
+                       uint64_t Frequency,
+                       WimaxPhy::ModulationType modulationType,
+                       uint8_t direction,
+                       double rxPowerDbm,
+                       Ptr<PacketBurst> burst);
   ~simpleOfdmSendParam (void);
   /**
    * \brief sent the fec block to send
    * \param fecBlock the fec block to send
    */
-  void SetFecBlock (const bvec &fecBlock);
+  void SetFecBlock (const bvec& fecBlock);
   /**
    * \brief set the burst size
    * \param burstSize the burst size in bytes
    */
   void SetBurstSize (uint32_t burstSize);
   /**
-   * \param isFirstBlock Set to true if this fec block is the first one in the burst, set to false otherwise
+   * \param isFirstBlock Set to true if this fec block is the first one in the burst, set to false
+   * otherwise
    */
   void SetIsFirstBlock (bool isFirstBlock);
   /**
@@ -133,15 +143,14 @@ public:
   Ptr<PacketBurst> GetBurst (void);
 
 private:
-  bvec m_fecBlock; ///< FEC block
-  uint32_t m_burstSize; ///< burst size
-  bool m_isFirstBlock; ///< is first block
-  uint64_t m_frequency; ///< frequency
+  bvec m_fecBlock;                           ///< FEC block
+  uint32_t m_burstSize;                      ///< burst size
+  bool m_isFirstBlock;                       ///< is first block
+  uint64_t m_frequency;                      ///< frequency
   WimaxPhy::ModulationType m_modulationType; ///< modulation type
-  uint8_t m_direction; ///< direction
-  double m_rxPowerDbm; ///< receive power dbM
-  Ptr<PacketBurst> m_burst; ///< burst
-
+  uint8_t m_direction;                       ///< direction
+  double m_rxPowerDbm;                       ///< receive power dbM
+  Ptr<PacketBurst> m_burst;                  ///< burst
 };
 } // namespace ns3
 

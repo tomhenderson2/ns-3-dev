@@ -22,10 +22,12 @@
 #define ETHERNET_HEADER_H
 
 #include "ns3/header.h"
-#include <string>
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
+#include <string>
+
+namespace ns3
+{
 
 /**
  * \ingroup network
@@ -35,11 +37,12 @@ namespace ns3 {
  */
 enum ethernet_header_t
 {
-  LENGTH,     /**< Basic ethernet packet, no tags, type/length field
-                 indicates packet length or IP/ARP packet */
-  VLAN,       /**< Single tagged packet. Header includes VLAN tag */
-  QINQ        /**< Double tagged packet. Header includes two VLAN tags */
+  LENGTH, /**< Basic ethernet packet, no tags, type/length field
+             indicates packet length or IP/ARP packet */
+  VLAN,   /**< Single tagged packet. Header includes VLAN tag */
+  QINQ    /**< Double tagged packet. Header includes two VLAN tags */
 };
+
 /**
  * \ingroup network
  *
@@ -53,7 +56,6 @@ enum ethernet_header_t
 class EthernetHeader : public Header
 {
 public:
-
   /**
    * \brief Construct a null ethernet header
    * \param hasPreamble if true, insert and remove an ethernet preamble from the
@@ -112,7 +114,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
@@ -128,11 +130,10 @@ private:
   bool m_enPreambleSfd;
   uint64_t m_preambleSfd;     //!< Value of the Preamble/SFD fields
   uint16_t m_lengthType;      //!< Length or type of the packet
-  Mac48Address m_source;        //!< Source address
-  Mac48Address m_destination;   //!< Destination address
+  Mac48Address m_source;      //!< Source address
+  Mac48Address m_destination; //!< Destination address
 };
 
 } // namespace ns3
-
 
 #endif /* ETHERNET_HEADER_H */

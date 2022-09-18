@@ -19,9 +19,11 @@
  */
 
 #include "ns3/epc-gtpc-header.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("GtpcHeader");
 
@@ -34,22 +36,24 @@ TypeId
 GtpcHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GtpcHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<GtpcHeader> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<GtpcHeader> ();
   return tid;
 }
 
 GtpcHeader::GtpcHeader ()
-  : m_teidFlag (false),
-    m_messageType (0),
-    m_messageLength (4),
-    m_teid (0),
-    m_sequenceNumber (0)
-{}
+    : m_teidFlag (false),
+      m_messageType (0),
+      m_messageLength (4),
+      m_teid (0),
+      m_sequenceNumber (0)
+{
+}
 
 GtpcHeader::~GtpcHeader ()
-{}
+{
+}
 
 TypeId
 GtpcHeader::GetInstanceTypeId (void) const
@@ -70,7 +74,7 @@ GtpcHeader::Serialize (Buffer::Iterator start) const
 }
 
 void
-GtpcHeader::PreSerialize (Buffer::Iterator &i) const
+GtpcHeader::PreSerialize (Buffer::Iterator& i) const
 {
   i.WriteU8 ((VERSION << 5) | (1 << 3));
   i.WriteU8 (m_messageType);
@@ -89,7 +93,7 @@ GtpcHeader::Deserialize (Buffer::Iterator start)
 }
 
 uint32_t
-GtpcHeader::PreDeserialize (Buffer::Iterator &i)
+GtpcHeader::PreDeserialize (Buffer::Iterator& i)
 {
   uint8_t firstByte = i.ReadU8 ();
   uint8_t version = (firstByte >> 5) & 0x07;
@@ -119,9 +123,9 @@ GtpcHeader::PreDeserialize (Buffer::Iterator &i)
 }
 
 void
-GtpcHeader::Print (std::ostream &os) const
+GtpcHeader::Print (std::ostream& os) const
 {
-  os << " messageType " << (uint32_t) m_messageType << " messageLength " << m_messageLength;
+  os << " messageType " << (uint32_t)m_messageType << " messageLength " << m_messageLength;
   os << " TEID " << m_teid << " sequenceNumber " << m_sequenceNumber;
 }
 
@@ -193,22 +197,23 @@ GtpcHeader::ComputeMessageLength (void)
 {
   SetIesLength (GetMessageSize ());
 }
+
 /////////////////////////////////////////////////////////////////////
 
 void
-GtpcIes::SerializeImsi (Buffer::Iterator &i, uint64_t imsi) const
+GtpcIes::SerializeImsi (Buffer::Iterator& i, uint64_t imsi) const
 {
-  i.WriteU8 (1);            // IE Type = IMSI
-  i.WriteHtonU16 (8);       // Length
-  i.WriteU8 (0);            // Spare + Instance
+  i.WriteU8 (1);      // IE Type = IMSI
+  i.WriteHtonU16 (8); // Length
+  i.WriteU8 (0);      // Spare + Instance
   i.WriteHtonU64 (imsi);
 }
 
 uint32_t
-GtpcIes::DeserializeImsi (Buffer::Iterator &i, uint64_t &imsi)
+GtpcIes::DeserializeImsi (Buffer::Iterator& i, uint64_t& imsi)
 {
   uint8_t type = i.ReadU8 ();
-  NS_ASSERT_MSG (type == 1, "Wrong IMSI IE type = " << (uint16_t) type);
+  NS_ASSERT_MSG (type == 1, "Wrong IMSI IE type = " << (uint16_t)type);
   uint16_t length = i.ReadNtohU16 ();
   NS_ASSERT_MSG (length == 8, "Wrong IMSI IE length");
   uint8_t instance = i.ReadU8 () & 0x0f;
@@ -219,20 +224,20 @@ GtpcIes::DeserializeImsi (Buffer::Iterator &i, uint64_t &imsi)
 }
 
 void
-GtpcIes::SerializeCause (Buffer::Iterator &i, Cause_t cause) const
+GtpcIes::SerializeCause (Buffer::Iterator& i, Cause_t cause) const
 {
-  i.WriteU8 (2);            // IE Type = Cause
-  i.WriteHtonU16 (2);       // Length
-  i.WriteU8 (0);            // Spare + Instance
-  i.WriteU8 (cause);        // Cause value
-  i.WriteU8 (0);            // Spare + CS
+  i.WriteU8 (2);      // IE Type = Cause
+  i.WriteHtonU16 (2); // Length
+  i.WriteU8 (0);      // Spare + Instance
+  i.WriteU8 (cause);  // Cause value
+  i.WriteU8 (0);      // Spare + CS
 }
 
 uint32_t
-GtpcIes::DeserializeCause (Buffer::Iterator &i, Cause_t &cause)
+GtpcIes::DeserializeCause (Buffer::Iterator& i, Cause_t& cause)
 {
   uint8_t type = i.ReadU8 ();
-  NS_ASSERT_MSG (type == 2, "Wrong Cause IE type = " << (uint16_t) type);
+  NS_ASSERT_MSG (type == 2, "Wrong Cause IE type = " << (uint16_t)type);
   uint16_t length = i.ReadNtohU16 ();
   NS_ASSERT_MSG (length == 2, "Wrong Cause IE length");
   uint8_t instance = i.ReadU8 () & 0x0f;
@@ -244,19 +249,19 @@ GtpcIes::DeserializeCause (Buffer::Iterator &i, Cause_t &cause)
 }
 
 void
-GtpcIes::SerializeEbi (Buffer::Iterator &i, uint8_t epsBearerId) const
+GtpcIes::SerializeEbi (Buffer::Iterator& i, uint8_t epsBearerId) const
 {
-  i.WriteU8 (73);         // IE Type = EPS Bearer ID (EBI)
-  i.WriteHtonU16 (1);     // Length
-  i.WriteU8 (0);          // Spare + Instance
+  i.WriteU8 (73);     // IE Type = EPS Bearer ID (EBI)
+  i.WriteHtonU16 (1); // Length
+  i.WriteU8 (0);      // Spare + Instance
   i.WriteU8 (epsBearerId & 0x0f);
 }
 
 uint32_t
-GtpcIes::DeserializeEbi (Buffer::Iterator &i, uint8_t &epsBearerId)
+GtpcIes::DeserializeEbi (Buffer::Iterator& i, uint8_t& epsBearerId)
 {
   uint8_t type = i.ReadU8 ();
-  NS_ASSERT_MSG (type == 73, "Wrong EBI IE type = " << (uint16_t) type);
+  NS_ASSERT_MSG (type == 73, "Wrong EBI IE type = " << (uint16_t)type);
   uint16_t length = i.ReadNtohU16 ();
   NS_ASSERT_MSG (length == 1, "Wrong EBI IE length");
   uint8_t instance = i.ReadU8 ();
@@ -267,7 +272,7 @@ GtpcIes::DeserializeEbi (Buffer::Iterator &i, uint8_t &epsBearerId)
 }
 
 void
-GtpcIes::WriteHtonU40 (Buffer::Iterator &i, uint64_t data) const
+GtpcIes::WriteHtonU40 (Buffer::Iterator& i, uint64_t data) const
 {
   i.WriteU8 ((data >> 32) & 0xff);
   i.WriteU8 ((data >> 24) & 0xff);
@@ -277,7 +282,7 @@ GtpcIes::WriteHtonU40 (Buffer::Iterator &i, uint64_t data) const
 }
 
 uint64_t
-GtpcIes::ReadNtohU40 (Buffer::Iterator &i)
+GtpcIes::ReadNtohU40 (Buffer::Iterator& i)
 {
   uint64_t retval = 0;
   retval |= i.ReadU8 ();
@@ -293,12 +298,12 @@ GtpcIes::ReadNtohU40 (Buffer::Iterator &i)
 }
 
 void
-GtpcIes::SerializeBearerQos (Buffer::Iterator &i, EpsBearer bearerQos) const
+GtpcIes::SerializeBearerQos (Buffer::Iterator& i, EpsBearer bearerQos) const
 {
-  i.WriteU8 (80);         // IE Type = Bearer QoS
-  i.WriteHtonU16 (22);    // Length
-  i.WriteU8 (0);          // Spare + Instance
-  i.WriteU8 (0); // MRE TODO: bearerQos.arp
+  i.WriteU8 (80);      // IE Type = Bearer QoS
+  i.WriteHtonU16 (22); // Length
+  i.WriteU8 (0);       // Spare + Instance
+  i.WriteU8 (0);       // MRE TODO: bearerQos.arp
   i.WriteU8 (bearerQos.qci);
   WriteHtonU40 (i, bearerQos.gbrQosInfo.mbrUl);
   WriteHtonU40 (i, bearerQos.gbrQosInfo.mbrDl);
@@ -307,10 +312,10 @@ GtpcIes::SerializeBearerQos (Buffer::Iterator &i, EpsBearer bearerQos) const
 }
 
 uint32_t
-GtpcIes::DeserializeBearerQos (Buffer::Iterator &i, EpsBearer &bearerQos)
+GtpcIes::DeserializeBearerQos (Buffer::Iterator& i, EpsBearer& bearerQos)
 {
   uint8_t type = i.ReadU8 ();
-  NS_ASSERT_MSG (type == 80, "Wrong Bearer QoS IE type = " << (uint16_t) type);
+  NS_ASSERT_MSG (type == 80, "Wrong Bearer QoS IE type = " << (uint16_t)type);
   uint16_t length = i.ReadNtohU16 ();
   NS_ASSERT_MSG (length == 22, "Wrong Bearer QoS IE length");
   uint8_t instance = i.ReadU8 ();
@@ -325,42 +330,43 @@ GtpcIes::DeserializeBearerQos (Buffer::Iterator &i, EpsBearer &bearerQos)
 }
 
 void
-GtpcIes::SerializeBearerTft (Buffer::Iterator &i, std::list<EpcTft::PacketFilter> packetFilters) const
+GtpcIes::SerializeBearerTft (Buffer::Iterator& i,
+                             std::list<EpcTft::PacketFilter> packetFilters) const
 {
-  i.WriteU8 (84);   // IE Type = EPS Bearer Level Fraffic Flow Template (Bearer TFT)
+  i.WriteU8 (84); // IE Type = EPS Bearer Level Fraffic Flow Template (Bearer TFT)
   i.WriteHtonU16 (1 + packetFilters.size () * serializedSizePacketFilter);
-  i.WriteU8 (0);    // Spare + Instance
+  i.WriteU8 (0);                                     // Spare + Instance
   i.WriteU8 (0x20 + (packetFilters.size () & 0x0f)); // Create new TFT + Number of packet filters
 
-  for (auto &pf : packetFilters)
+  for (auto& pf : packetFilters)
     {
       i.WriteU8 ((pf.direction << 4) & 0x30);
       i.WriteU8 (pf.precedence);
       i.WriteU8 (serializedSizePacketFilter - 3); // Length of Packet filter contents
 
-      i.WriteU8 (0x10);   // IPv4 remote address type
+      i.WriteU8 (0x10); // IPv4 remote address type
       i.WriteHtonU32 (pf.remoteAddress.Get ());
       i.WriteHtonU32 (pf.remoteMask.Get ());
-      i.WriteU8 (0x11);   // IPv4 local address type
+      i.WriteU8 (0x11); // IPv4 local address type
       i.WriteHtonU32 (pf.localAddress.Get ());
       i.WriteHtonU32 (pf.localMask.Get ());
-      i.WriteU8 (0x41);   // Local port range type
+      i.WriteU8 (0x41); // Local port range type
       i.WriteHtonU16 (pf.localPortStart);
       i.WriteHtonU16 (pf.localPortEnd);
-      i.WriteU8 (0x51);   // Remote port range type
+      i.WriteU8 (0x51); // Remote port range type
       i.WriteHtonU16 (pf.remotePortStart);
       i.WriteHtonU16 (pf.remotePortEnd);
-      i.WriteU8 (0x70);   // Type of service
+      i.WriteU8 (0x70); // Type of service
       i.WriteU8 (pf.typeOfService);
       i.WriteU8 (pf.typeOfServiceMask);
     }
 }
 
 uint32_t
-GtpcIes::DeserializeBearerTft (Buffer::Iterator &i, Ptr<EpcTft> epcTft)
+GtpcIes::DeserializeBearerTft (Buffer::Iterator& i, Ptr<EpcTft> epcTft)
 {
   uint8_t type = i.ReadU8 ();
-  NS_ASSERT_MSG (type == 84, "Wrong Bearer TFT IE type = " << (uint16_t) type);
+  NS_ASSERT_MSG (type == 84, "Wrong Bearer TFT IE type = " << (uint16_t)type);
   i.ReadNtohU16 ();
   i.ReadU8 ();
   uint8_t numberOfPacketFilters = i.ReadU8 () & 0x0f;
@@ -399,23 +405,23 @@ GtpcIes::GetSerializedSizeBearerTft (std::list<EpcTft::PacketFilter> packetFilte
 }
 
 void
-GtpcIes::SerializeUliEcgi (Buffer::Iterator &i, uint32_t uliEcgi) const
+GtpcIes::SerializeUliEcgi (Buffer::Iterator& i, uint32_t uliEcgi) const
 {
-  i.WriteU8 (86);       // IE Type = ULI (ECGI)
-  i.WriteHtonU16 (8);   // Length
-  i.WriteU8 (0);        // Spare + Instance
-  i.WriteU8 (0x10);     // ECGI flag
-  i.WriteU8 (0);        // Dummy MCC and MNC
-  i.WriteU8 (0);        // Dummy MCC and MNC
-  i.WriteU8 (0);        // Dummy MCC and MNC
+  i.WriteU8 (86);     // IE Type = ULI (ECGI)
+  i.WriteHtonU16 (8); // Length
+  i.WriteU8 (0);      // Spare + Instance
+  i.WriteU8 (0x10);   // ECGI flag
+  i.WriteU8 (0);      // Dummy MCC and MNC
+  i.WriteU8 (0);      // Dummy MCC and MNC
+  i.WriteU8 (0);      // Dummy MCC and MNC
   i.WriteHtonU32 (uliEcgi);
 }
 
 uint32_t
-GtpcIes::DeserializeUliEcgi (Buffer::Iterator &i, uint32_t &uliEcgi)
+GtpcIes::DeserializeUliEcgi (Buffer::Iterator& i, uint32_t& uliEcgi)
 {
   uint8_t type = i.ReadU8 ();
-  NS_ASSERT_MSG (type == 86, "Wrong ULI ECGI IE type = " << (uint16_t) type);
+  NS_ASSERT_MSG (type == 86, "Wrong ULI ECGI IE type = " << (uint16_t)type);
   uint16_t length = i.ReadNtohU16 ();
   NS_ASSERT_MSG (length == 8, "Wrong ULI ECGI IE length");
   uint8_t instance = i.ReadU8 () & 0x0f;
@@ -427,46 +433,46 @@ GtpcIes::DeserializeUliEcgi (Buffer::Iterator &i, uint32_t &uliEcgi)
 }
 
 void
-GtpcIes::SerializeFteid (Buffer::Iterator &i, GtpcHeader::Fteid_t fteid) const
+GtpcIes::SerializeFteid (Buffer::Iterator& i, GtpcHeader::Fteid_t fteid) const
 {
-  i.WriteU8 (87);       // IE Type = Fully Qualified TEID (F-TEID)
-  i.WriteHtonU16 (9);   // Length
-  i.WriteU8 (0);        // Spare + Instance
-  i.WriteU8 (0x80 | ((uint8_t) fteid.interfaceType & 0x1f)); // IP version flag + Iface type
-  i.WriteHtonU32 (fteid.teid); // TEID
-  i.WriteHtonU32 (fteid.addr.Get ()); // IPv4 address
+  i.WriteU8 (87);     // IE Type = Fully Qualified TEID (F-TEID)
+  i.WriteHtonU16 (9); // Length
+  i.WriteU8 (0);      // Spare + Instance
+  i.WriteU8 (0x80 | ((uint8_t)fteid.interfaceType & 0x1f)); // IP version flag + Iface type
+  i.WriteHtonU32 (fteid.teid);                              // TEID
+  i.WriteHtonU32 (fteid.addr.Get ());                       // IPv4 address
 }
 
 uint32_t
-GtpcIes::DeserializeFteid (Buffer::Iterator &i, GtpcHeader::Fteid_t &fteid)
+GtpcIes::DeserializeFteid (Buffer::Iterator& i, GtpcHeader::Fteid_t& fteid)
 {
   uint8_t type = i.ReadU8 ();
-  NS_ASSERT_MSG (type == 87, "Wrong FTEID IE type = " << (uint16_t) type);
+  NS_ASSERT_MSG (type == 87, "Wrong FTEID IE type = " << (uint16_t)type);
   uint16_t length = i.ReadNtohU16 ();
   NS_ASSERT_MSG (length == 9, "Wrong FTEID IE length");
   uint8_t instance = i.ReadU8 () & 0x0f;
   NS_ASSERT_MSG (instance == 0, "Wrong FTEID IE instance");
   uint8_t flags = i.ReadU8 (); // IP version flag + Iface type
   fteid.interfaceType = GtpcHeader::InterfaceType_t (flags & 0x1f);
-  fteid.teid = i.ReadNtohU32 (); // TEID
+  fteid.teid = i.ReadNtohU32 ();     // TEID
   fteid.addr.Set (i.ReadNtohU32 ()); // IPv4 address
 
   return serializedSizeFteid;
 }
 
 void
-GtpcIes::SerializeBearerContextHeader (Buffer::Iterator &i, uint16_t length) const
+GtpcIes::SerializeBearerContextHeader (Buffer::Iterator& i, uint16_t length) const
 {
-  i.WriteU8 (93);   // IE Type = Bearer Context
+  i.WriteU8 (93); // IE Type = Bearer Context
   i.WriteU16 (length);
-  i.WriteU8 (0);    // Spare + Instance
+  i.WriteU8 (0); // Spare + Instance
 }
 
 uint32_t
-GtpcIes::DeserializeBearerContextHeader (Buffer::Iterator &i, uint16_t &length)
+GtpcIes::DeserializeBearerContextHeader (Buffer::Iterator& i, uint16_t& length)
 {
   uint8_t type = i.ReadU8 ();
-  NS_ASSERT_MSG (type == 93, "Wrong Bearer Context IE type = " << (uint16_t) type);
+  NS_ASSERT_MSG (type == 93, "Wrong Bearer Context IE type = " << (uint16_t)type);
   length = i.ReadNtohU16 ();
   uint8_t instance = i.ReadU8 () & 0x0f;
   NS_ASSERT_MSG (instance == 0, "Wrong Bearer Context IE instance");
@@ -480,9 +486,9 @@ TypeId
 GtpcCreateSessionRequestMessage::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GtpcCreateSessionRequestMessage")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<GtpcCreateSessionRequestMessage> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<GtpcCreateSessionRequestMessage> ();
   return tid;
 }
 
@@ -495,7 +501,8 @@ GtpcCreateSessionRequestMessage::GtpcCreateSessionRequestMessage ()
 }
 
 GtpcCreateSessionRequestMessage::~GtpcCreateSessionRequestMessage ()
-{}
+{
+}
 
 TypeId
 GtpcCreateSessionRequestMessage::GetInstanceTypeId (void) const
@@ -507,11 +514,11 @@ uint32_t
 GtpcCreateSessionRequestMessage::GetMessageSize (void) const
 {
   uint32_t serializedSize = serializedSizeImsi + serializedSizeUliEcgi + serializedSizeFteid;
-  for (auto &bc : m_bearerContextsToBeCreated)
+  for (auto& bc : m_bearerContextsToBeCreated)
     {
       serializedSize += serializedSizeBearerContextHeader + serializedSizeEbi
-        + GetSerializedSizeBearerTft (bc.tft->GetPacketFilters ())
-        + serializedSizeFteid + serializedSizeBearerQos;
+                        + GetSerializedSizeBearerTft (bc.tft->GetPacketFilters ())
+                        + serializedSizeFteid + serializedSizeBearerQos;
     }
 
   return serializedSize;
@@ -533,11 +540,13 @@ GtpcCreateSessionRequestMessage::Serialize (Buffer::Iterator start) const
   SerializeUliEcgi (i, m_uliEcgi);
   SerializeFteid (i, m_senderCpFteid);
 
-  for (auto &bc : m_bearerContextsToBeCreated)
+  for (auto& bc : m_bearerContextsToBeCreated)
     {
       std::list<EpcTft::PacketFilter> packetFilters = bc.tft->GetPacketFilters ();
 
-      SerializeBearerContextHeader (i, serializedSizeEbi + GetSerializedSizeBearerTft (packetFilters) + serializedSizeFteid + serializedSizeBearerQos);
+      SerializeBearerContextHeader (i,
+                                    serializedSizeEbi + GetSerializedSizeBearerTft (packetFilters)
+                                        + serializedSizeFteid + serializedSizeBearerQos);
 
       SerializeEbi (i, bc.epsBearerId);
       SerializeBearerTft (i, packetFilters);
@@ -579,7 +588,7 @@ GtpcCreateSessionRequestMessage::Deserialize (Buffer::Iterator start)
 }
 
 void
-GtpcCreateSessionRequestMessage::Print (std::ostream &os) const
+GtpcCreateSessionRequestMessage::Print (std::ostream& os) const
 {
   os << " imsi " << m_imsi << " uliEcgi " << m_uliEcgi;
 }
@@ -627,7 +636,8 @@ GtpcCreateSessionRequestMessage::GetBearerContextsToBeCreated () const
 }
 
 void
-GtpcCreateSessionRequestMessage::SetBearerContextsToBeCreated (std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContexts)
+GtpcCreateSessionRequestMessage::SetBearerContextsToBeCreated (
+    std::list<GtpcCreateSessionRequestMessage::BearerContextToBeCreated> bearerContexts)
 {
   m_bearerContextsToBeCreated = bearerContexts;
 }
@@ -638,9 +648,9 @@ TypeId
 GtpcCreateSessionResponseMessage::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GtpcCreateSessionResponseMessage")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<GtpcCreateSessionResponseMessage> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<GtpcCreateSessionResponseMessage> ();
   return tid;
 }
 
@@ -652,7 +662,8 @@ GtpcCreateSessionResponseMessage::GtpcCreateSessionResponseMessage ()
 }
 
 GtpcCreateSessionResponseMessage::~GtpcCreateSessionResponseMessage ()
-{}
+{
+}
 
 TypeId
 GtpcCreateSessionResponseMessage::GetInstanceTypeId (void) const
@@ -664,11 +675,11 @@ uint32_t
 GtpcCreateSessionResponseMessage::GetMessageSize (void) const
 {
   uint32_t serializedSize = serializedSizeCause + serializedSizeFteid;
-  for (auto &bc : m_bearerContextsCreated)
+  for (auto& bc : m_bearerContextsCreated)
     {
       serializedSize += serializedSizeBearerContextHeader + serializedSizeEbi
-        + GetSerializedSizeBearerTft (bc.tft->GetPacketFilters ())
-        + serializedSizeFteid + serializedSizeBearerQos;
+                        + GetSerializedSizeBearerTft (bc.tft->GetPacketFilters ())
+                        + serializedSizeFteid + serializedSizeBearerQos;
     }
 
   return serializedSize;
@@ -689,11 +700,13 @@ GtpcCreateSessionResponseMessage::Serialize (Buffer::Iterator start) const
   SerializeCause (i, m_cause);
   SerializeFteid (i, m_senderCpFteid);
 
-  for (auto &bc : m_bearerContextsCreated)
+  for (auto& bc : m_bearerContextsCreated)
     {
       std::list<EpcTft::PacketFilter> packetFilters = bc.tft->GetPacketFilters ();
 
-      SerializeBearerContextHeader (i, serializedSizeEbi + GetSerializedSizeBearerTft (packetFilters) + serializedSizeFteid + serializedSizeBearerQos);
+      SerializeBearerContextHeader (i,
+                                    serializedSizeEbi + GetSerializedSizeBearerTft (packetFilters)
+                                        + serializedSizeFteid + serializedSizeBearerQos);
 
       SerializeEbi (i, bc.epsBearerId);
       SerializeBearerTft (i, packetFilters);
@@ -734,7 +747,7 @@ GtpcCreateSessionResponseMessage::Deserialize (Buffer::Iterator start)
 }
 
 void
-GtpcCreateSessionResponseMessage::Print (std::ostream &os) const
+GtpcCreateSessionResponseMessage::Print (std::ostream& os) const
 {
   os << " cause " << m_cause << " FTEID " << m_senderCpFteid.addr << "," << m_senderCpFteid.teid;
 }
@@ -770,7 +783,8 @@ GtpcCreateSessionResponseMessage::GetBearerContextsCreated () const
 }
 
 void
-GtpcCreateSessionResponseMessage::SetBearerContextsCreated (std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContexts)
+GtpcCreateSessionResponseMessage::SetBearerContextsCreated (
+    std::list<GtpcCreateSessionResponseMessage::BearerContextCreated> bearerContexts)
 {
   m_bearerContextsCreated = bearerContexts;
 }
@@ -781,9 +795,9 @@ TypeId
 GtpcModifyBearerRequestMessage::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GtpcModifyBearerRequestMessage")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<GtpcModifyBearerRequestMessage> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<GtpcModifyBearerRequestMessage> ();
   return tid;
 }
 
@@ -796,7 +810,8 @@ GtpcModifyBearerRequestMessage::GtpcModifyBearerRequestMessage ()
 }
 
 GtpcModifyBearerRequestMessage::~GtpcModifyBearerRequestMessage ()
-{}
+{
+}
 
 TypeId
 GtpcModifyBearerRequestMessage::GetInstanceTypeId (void) const
@@ -807,10 +822,10 @@ GtpcModifyBearerRequestMessage::GetInstanceTypeId (void) const
 uint32_t
 GtpcModifyBearerRequestMessage::GetMessageSize (void) const
 {
-  uint32_t serializedSize = serializedSizeImsi + serializedSizeUliEcgi
-    + m_bearerContextsToBeModified.size ()
-    * (serializedSizeBearerContextHeader
-       + serializedSizeEbi + serializedSizeFteid);
+  uint32_t serializedSize
+      = serializedSizeImsi + serializedSizeUliEcgi
+        + m_bearerContextsToBeModified.size ()
+              * (serializedSizeBearerContextHeader + serializedSizeEbi + serializedSizeFteid);
   return serializedSize;
 }
 
@@ -829,7 +844,7 @@ GtpcModifyBearerRequestMessage::Serialize (Buffer::Iterator start) const
   SerializeImsi (i, m_imsi);
   SerializeUliEcgi (i, m_uliEcgi);
 
-  for (auto &bc : m_bearerContextsToBeModified)
+  for (auto& bc : m_bearerContextsToBeModified)
     {
       SerializeBearerContextHeader (i, serializedSizeEbi + serializedSizeFteid);
 
@@ -864,7 +879,7 @@ GtpcModifyBearerRequestMessage::Deserialize (Buffer::Iterator start)
 }
 
 void
-GtpcModifyBearerRequestMessage::Print (std::ostream &os) const
+GtpcModifyBearerRequestMessage::Print (std::ostream& os) const
 {
   os << " imsi " << m_imsi << " uliEcgi " << m_uliEcgi;
 }
@@ -900,7 +915,8 @@ GtpcModifyBearerRequestMessage::GetBearerContextsToBeModified () const
 }
 
 void
-GtpcModifyBearerRequestMessage::SetBearerContextsToBeModified (std::list<GtpcModifyBearerRequestMessage::BearerContextToBeModified> bearerContexts)
+GtpcModifyBearerRequestMessage::SetBearerContextsToBeModified (
+    std::list<GtpcModifyBearerRequestMessage::BearerContextToBeModified> bearerContexts)
 {
   m_bearerContextsToBeModified = bearerContexts;
 }
@@ -911,9 +927,9 @@ TypeId
 GtpcModifyBearerResponseMessage::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GtpcModifyBearerResponseMessage")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<GtpcModifyBearerResponseMessage> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<GtpcModifyBearerResponseMessage> ();
   return tid;
 }
 
@@ -925,7 +941,8 @@ GtpcModifyBearerResponseMessage::GtpcModifyBearerResponseMessage ()
 }
 
 GtpcModifyBearerResponseMessage::~GtpcModifyBearerResponseMessage ()
-{}
+{
+}
 
 TypeId
 GtpcModifyBearerResponseMessage::GetInstanceTypeId (void) const
@@ -966,7 +983,7 @@ GtpcModifyBearerResponseMessage::Deserialize (Buffer::Iterator start)
 }
 
 void
-GtpcModifyBearerResponseMessage::Print (std::ostream &os) const
+GtpcModifyBearerResponseMessage::Print (std::ostream& os) const
 {
   os << " cause " << (uint16_t)m_cause;
 }
@@ -989,9 +1006,9 @@ TypeId
 GtpcDeleteBearerCommandMessage::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GtpcDeleteBearerCommandMessage")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<GtpcDeleteBearerCommandMessage> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<GtpcDeleteBearerCommandMessage> ();
   return tid;
 }
 
@@ -1002,7 +1019,8 @@ GtpcDeleteBearerCommandMessage::GtpcDeleteBearerCommandMessage ()
 }
 
 GtpcDeleteBearerCommandMessage::~GtpcDeleteBearerCommandMessage ()
-{}
+{
+}
 
 TypeId
 GtpcDeleteBearerCommandMessage::GetInstanceTypeId (void) const
@@ -1013,8 +1031,8 @@ GtpcDeleteBearerCommandMessage::GetInstanceTypeId (void) const
 uint32_t
 GtpcDeleteBearerCommandMessage::GetMessageSize (void) const
 {
-  uint32_t serializedSize = m_bearerContexts.size ()
-    * (serializedSizeBearerContextHeader + serializedSizeEbi);
+  uint32_t serializedSize
+      = m_bearerContexts.size () * (serializedSizeBearerContextHeader + serializedSizeEbi);
   return serializedSize;
 }
 
@@ -1030,7 +1048,7 @@ GtpcDeleteBearerCommandMessage::Serialize (Buffer::Iterator start) const
   Buffer::Iterator i = start;
 
   GtpcHeader::PreSerialize (i);
-  for (auto &bearerContext : m_bearerContexts)
+  for (auto& bearerContext : m_bearerContexts)
     {
       SerializeBearerContextHeader (i, serializedSizeEbi);
 
@@ -1058,10 +1076,10 @@ GtpcDeleteBearerCommandMessage::Deserialize (Buffer::Iterator start)
 }
 
 void
-GtpcDeleteBearerCommandMessage::Print (std::ostream &os) const
+GtpcDeleteBearerCommandMessage::Print (std::ostream& os) const
 {
   os << " bearerContexts [";
-  for (auto &bearerContext : m_bearerContexts)
+  for (auto& bearerContext : m_bearerContexts)
     {
       os << (uint16_t)bearerContext.m_epsBearerId << " ";
     }
@@ -1075,7 +1093,8 @@ GtpcDeleteBearerCommandMessage::GetBearerContexts () const
 }
 
 void
-GtpcDeleteBearerCommandMessage::SetBearerContexts (std::list<GtpcDeleteBearerCommandMessage::BearerContext> bearerContexts)
+GtpcDeleteBearerCommandMessage::SetBearerContexts (
+    std::list<GtpcDeleteBearerCommandMessage::BearerContext> bearerContexts)
 {
   m_bearerContexts = bearerContexts;
 }
@@ -1086,9 +1105,9 @@ TypeId
 GtpcDeleteBearerRequestMessage::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GtpcDeleteBearerRequestMessage")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<GtpcDeleteBearerRequestMessage> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<GtpcDeleteBearerRequestMessage> ();
   return tid;
 }
 
@@ -1099,7 +1118,8 @@ GtpcDeleteBearerRequestMessage::GtpcDeleteBearerRequestMessage ()
 }
 
 GtpcDeleteBearerRequestMessage::~GtpcDeleteBearerRequestMessage ()
-{}
+{
+}
 
 TypeId
 GtpcDeleteBearerRequestMessage::GetInstanceTypeId (void) const
@@ -1126,7 +1146,7 @@ GtpcDeleteBearerRequestMessage::Serialize (Buffer::Iterator start) const
   Buffer::Iterator i = start;
 
   GtpcHeader::PreSerialize (i);
-  for (auto &epsBearerId : m_epsBearerIds)
+  for (auto& epsBearerId : m_epsBearerIds)
     {
       SerializeEbi (i, epsBearerId);
     }
@@ -1149,10 +1169,10 @@ GtpcDeleteBearerRequestMessage::Deserialize (Buffer::Iterator start)
 }
 
 void
-GtpcDeleteBearerRequestMessage::Print (std::ostream &os) const
+GtpcDeleteBearerRequestMessage::Print (std::ostream& os) const
 {
   os << " epsBearerIds [";
-  for (auto &epsBearerId : m_epsBearerIds)
+  for (auto& epsBearerId : m_epsBearerIds)
     {
       os << (uint16_t)epsBearerId << " ";
     }
@@ -1177,9 +1197,9 @@ TypeId
 GtpcDeleteBearerResponseMessage::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::GtpcDeleteBearerResponseMessage")
-    .SetParent<Header> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<GtpcDeleteBearerResponseMessage> ();
+                          .SetParent<Header> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<GtpcDeleteBearerResponseMessage> ();
   return tid;
 }
 
@@ -1190,7 +1210,8 @@ GtpcDeleteBearerResponseMessage::GtpcDeleteBearerResponseMessage ()
 }
 
 GtpcDeleteBearerResponseMessage::~GtpcDeleteBearerResponseMessage ()
-{}
+{
+}
 
 TypeId
 GtpcDeleteBearerResponseMessage::GetInstanceTypeId (void) const
@@ -1219,7 +1240,7 @@ GtpcDeleteBearerResponseMessage::Serialize (Buffer::Iterator start) const
   GtpcHeader::PreSerialize (i);
   SerializeCause (i, m_cause);
 
-  for (auto &epsBearerId : m_epsBearerIds)
+  for (auto& epsBearerId : m_epsBearerIds)
     {
       SerializeEbi (i, epsBearerId);
     }
@@ -1244,10 +1265,10 @@ GtpcDeleteBearerResponseMessage::Deserialize (Buffer::Iterator start)
 }
 
 void
-GtpcDeleteBearerResponseMessage::Print (std::ostream &os) const
+GtpcDeleteBearerResponseMessage::Print (std::ostream& os) const
 {
   os << " cause " << (uint16_t)m_cause << " epsBearerIds [";
-  for (auto &epsBearerId : m_epsBearerIds)
+  for (auto& epsBearerId : m_epsBearerIds)
     {
       os << (uint16_t)epsBearerId << " ";
     }

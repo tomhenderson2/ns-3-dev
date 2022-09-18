@@ -22,10 +22,11 @@
 #ifndef LTE_FFR_RRC_SAP_H
 #define LTE_FFR_RRC_SAP_H
 
-#include <ns3/lte-rrc-sap.h>
 #include <ns3/epc-x2-sap.h>
+#include <ns3/lte-rrc-sap.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Service Access Point (SAP) offered by the Frequency Reuse algorithm
@@ -44,7 +45,7 @@ public:
    * \brief SetCellId
    * \param cellId the Cell Identifier
    */
-  virtual void SetCellId (uint16_t cellId ) = 0;
+  virtual void SetCellId (uint16_t cellId) = 0;
 
   /**
    * \brief Configure DL and UL bandwidth in Frequency Reuse Algorithm
@@ -66,17 +67,15 @@ public:
    * may be stored and utilised for the purpose of making decisions within which
    * sub-band UE should be served.
    */
-  virtual void ReportUeMeas (uint16_t rnti,
-                             LteRrcSap::MeasResults measResults) = 0;
+  virtual void ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults) = 0;
 
   /**
    * \brief RecvLoadInformation
    * \param params the EpcX2Sap::LoadInformationParams
    */
-  virtual void  RecvLoadInformation (EpcX2Sap::LoadInformationParams params) = 0;
+  virtual void RecvLoadInformation (EpcX2Sap::LoadInformationParams params) = 0;
 
 }; // end of class LteFfrRrcSapProvider
-
 
 /**
  * \brief Service Access Point (SAP) offered by the eNodeB RRC instance to the
@@ -123,16 +122,17 @@ public:
    * algorithm. It is typically based on the reported UE measurements, which are
    * received through the LteFfrRrcSapProvider::ReportUeMeas function.
    */
-  virtual void SetPdschConfigDedicated (uint16_t rnti, LteRrcSap::PdschConfigDedicated pdschConfigDedicated) = 0;
+  virtual void SetPdschConfigDedicated (uint16_t rnti,
+                                        LteRrcSap::PdschConfigDedicated pdschConfigDedicated)
+      = 0;
 
   /**
    * \brief SendLoadInformation
    * \param params the EpcX2Sap::LoadInformationParams
    */
-  virtual void  SendLoadInformation (EpcX2Sap::LoadInformationParams params) = 0;
+  virtual void SendLoadInformation (EpcX2Sap::LoadInformationParams params) = 0;
 
 }; // end of class LteFfrRrcSapUser
-
 
 /**
  * \brief Template for the implementation of the LteFfrRrcSapProvider
@@ -153,7 +153,7 @@ public:
   MemberLteFfrRrcSapProvider () = delete;
 
   // inherited from LteHandoverManagementSapProvider
-  virtual void SetCellId (uint16_t cellId );
+  virtual void SetCellId (uint16_t cellId);
   virtual void SetBandwidth (uint8_t ulBandwidth, uint8_t dlBandwidth);
   virtual void ReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults);
   virtual void RecvLoadInformation (EpcX2Sap::LoadInformationParams params);
@@ -163,15 +163,15 @@ private:
 
 }; // end of class MemberLteFfrRrcSapProvider
 
-
 template <class C>
 MemberLteFfrRrcSapProvider<C>::MemberLteFfrRrcSapProvider (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
 void
-MemberLteFfrRrcSapProvider<C>::SetCellId (uint16_t cellId )
+MemberLteFfrRrcSapProvider<C>::SetCellId (uint16_t cellId)
 {
   m_owner->DoSetCellId (cellId);
 }
@@ -219,9 +219,10 @@ public:
   // inherited from LteFfrRrcSapUser
   virtual uint8_t AddUeMeasReportConfigForFfr (LteRrcSap::ReportConfigEutra reportConfig);
 
-  virtual void SetPdschConfigDedicated (uint16_t rnti, LteRrcSap::PdschConfigDedicated pdschConfigDedicated);
+  virtual void SetPdschConfigDedicated (uint16_t rnti,
+                                        LteRrcSap::PdschConfigDedicated pdschConfigDedicated);
 
-  virtual void  SendLoadInformation (EpcX2Sap::LoadInformationParams params);
+  virtual void SendLoadInformation (EpcX2Sap::LoadInformationParams params);
 
 private:
   C* m_owner; ///< the owner class
@@ -230,8 +231,9 @@ private:
 
 template <class C>
 MemberLteFfrRrcSapUser<C>::MemberLteFfrRrcSapUser (C* owner)
-  : m_owner (owner)
-{}
+    : m_owner (owner)
+{
+}
 
 template <class C>
 uint8_t
@@ -242,7 +244,9 @@ MemberLteFfrRrcSapUser<C>::AddUeMeasReportConfigForFfr (LteRrcSap::ReportConfigE
 
 template <class C>
 void
-MemberLteFfrRrcSapUser<C>::SetPdschConfigDedicated (uint16_t rnti, LteRrcSap::PdschConfigDedicated pdschConfigDedicated)
+MemberLteFfrRrcSapUser<C>::SetPdschConfigDedicated (
+    uint16_t rnti,
+    LteRrcSap::PdschConfigDedicated pdschConfigDedicated)
 {
   m_owner->DoSetPdschConfigDedicated (rnti, pdschConfigDedicated);
 }
@@ -255,6 +259,5 @@ MemberLteFfrRrcSapUser<C>::SendLoadInformation (EpcX2Sap::LoadInformationParams 
 }
 
 } // end of namespace ns3
-
 
 #endif /* LTE_FFR_RRC_SAP_H */

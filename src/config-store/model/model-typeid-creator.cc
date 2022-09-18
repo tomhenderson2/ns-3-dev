@@ -18,13 +18,16 @@
 
 #include "model-typeid-creator.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 ModelTypeidCreator::ModelTypeidCreator ()
-{}
+{
+}
+
 void
 
-ModelTypeidCreator::Build (GtkTreeStore *treestore)
+ModelTypeidCreator::Build (GtkTreeStore* treestore)
 {
   m_treestore = treestore;
   m_iters.push_back (0);
@@ -33,10 +36,10 @@ ModelTypeidCreator::Build (GtkTreeStore *treestore)
 }
 
 void
-ModelTypeidCreator::Add (ModelTypeid *node)
+ModelTypeidCreator::Add (ModelTypeid* node)
 {
-  GtkTreeIter *parent = m_iters.back ();
-  GtkTreeIter *current = g_new (GtkTreeIter, 1);
+  GtkTreeIter* parent = m_iters.back ();
+  GtkTreeIter* current = g_new (GtkTreeIter, 1);
   gtk_tree_store_append (m_treestore, current, parent);
   gtk_tree_store_set (m_treestore, current, COL_TYPEID, node, -1);
   m_iters.push_back (current);
@@ -45,15 +48,18 @@ ModelTypeidCreator::Add (ModelTypeid *node)
 void
 ModelTypeidCreator::Remove (void)
 {
-  GtkTreeIter *iter = m_iters.back ();
+  GtkTreeIter* iter = m_iters.back ();
   g_free (iter);
   m_iters.pop_back ();
 }
 
 void
-ModelTypeidCreator::VisitAttribute (TypeId tid, std::string name, std::string defaultValue, uint32_t index)
+ModelTypeidCreator::VisitAttribute (TypeId tid,
+                                    std::string name,
+                                    std::string defaultValue,
+                                    uint32_t index)
 {
-  ModelTypeid *node = new ModelTypeid ();
+  ModelTypeid* node = new ModelTypeid ();
   node->type = ModelTypeid::NODE_ATTRIBUTE;
   node->tid = tid;
   node->name = name;
@@ -66,7 +72,7 @@ ModelTypeidCreator::VisitAttribute (TypeId tid, std::string name, std::string de
 void
 ModelTypeidCreator::StartVisitTypeId (std::string name)
 {
-  ModelTypeid *node = new ModelTypeid ();
+  ModelTypeid* node = new ModelTypeid ();
   node->type = ModelTypeid::NODE_TYPEID;
   node->tid = TypeId::LookupByName (name);
   Add (node);
@@ -77,4 +83,4 @@ ModelTypeidCreator::EndVisitTypeId (void)
 {
   Remove ();
 }
-} //end namespace ns3
+} // end namespace ns3

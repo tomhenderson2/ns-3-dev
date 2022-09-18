@@ -18,56 +18,58 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include <ns3/log.h>
-#include <ns3/double.h>
-#include <cmath>
-
-#include "antenna-model.h"
 #include "cosine-antenna-model.h"
 
+#include "antenna-model.h"
 
-namespace ns3 {
+#include <ns3/double.h>
+#include <ns3/log.h>
+
+#include <cmath>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("CosineAntennaModel");
 
 NS_OBJECT_ENSURE_REGISTERED (CosineAntennaModel);
 
-
 TypeId
 CosineAntennaModel::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::CosineAntennaModel")
-    .SetParent<AntennaModel> ()
-    .SetGroupName ("Antenna")
-    .AddConstructor<CosineAntennaModel> ()
-    .AddAttribute ("VerticalBeamwidth",
-                   "The 3 dB vertical beamwidth (degrees). A beamwidth of 360 deg corresponds to constant gain",
-                   DoubleValue (360),
-                   MakeDoubleAccessor (&CosineAntennaModel::SetVerticalBeamwidth,
-                                       &CosineAntennaModel::GetVerticalBeamwidth),
-                   MakeDoubleChecker<double> (0, 360))
-    .AddAttribute ("HorizontalBeamwidth",
-                   "The 3 dB horizontal beamwidth (degrees). A beamwidth of 360 deg corresponds to constant gain",
-                   DoubleValue (120),
-                   MakeDoubleAccessor (&CosineAntennaModel::SetHorizontalBeamwidth,
-                                       &CosineAntennaModel::GetHorizontalBeamwidth),
-                   MakeDoubleChecker<double> (0, 360))
-    .AddAttribute ("Orientation",
-                   "The angle (degrees) that expresses the orientation of the antenna on the x-y plane relative to the x axis",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&CosineAntennaModel::SetOrientation,
-                                       &CosineAntennaModel::GetOrientation),
-                   MakeDoubleChecker<double> (-360, 360))
-    .AddAttribute ("MaxGain",
-                   "The gain (dB) at the antenna boresight (the direction of maximum gain)",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&CosineAntennaModel::m_maxGain),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::CosineAntennaModel")
+            .SetParent<AntennaModel> ()
+            .SetGroupName ("Antenna")
+            .AddConstructor<CosineAntennaModel> ()
+            .AddAttribute ("VerticalBeamwidth",
+                           "The 3 dB vertical beamwidth (degrees). A beamwidth of 360 deg "
+                           "corresponds to constant gain",
+                           DoubleValue (360),
+                           MakeDoubleAccessor (&CosineAntennaModel::SetVerticalBeamwidth,
+                                               &CosineAntennaModel::GetVerticalBeamwidth),
+                           MakeDoubleChecker<double> (0, 360))
+            .AddAttribute ("HorizontalBeamwidth",
+                           "The 3 dB horizontal beamwidth (degrees). A beamwidth of 360 deg "
+                           "corresponds to constant gain",
+                           DoubleValue (120),
+                           MakeDoubleAccessor (&CosineAntennaModel::SetHorizontalBeamwidth,
+                                               &CosineAntennaModel::GetHorizontalBeamwidth),
+                           MakeDoubleChecker<double> (0, 360))
+            .AddAttribute ("Orientation",
+                           "The angle (degrees) that expresses the orientation of the antenna on "
+                           "the x-y plane relative to the x axis",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&CosineAntennaModel::SetOrientation,
+                                               &CosineAntennaModel::GetOrientation),
+                           MakeDoubleChecker<double> (-360, 360))
+            .AddAttribute ("MaxGain",
+                           "The gain (dB) at the antenna boresight (the direction of maximum gain)",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&CosineAntennaModel::m_maxGain),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
-
 
 double
 CosineAntennaModel::GetExponentFromBeamwidth (double beamwidthDegrees)
@@ -92,7 +94,6 @@ CosineAntennaModel::GetExponentFromBeamwidth (double beamwidthDegrees)
   return exponent;
 }
 
-
 double
 CosineAntennaModel::GetBeamwidthFromExponent (double exponent)
 {
@@ -105,14 +106,12 @@ CosineAntennaModel::GetBeamwidthFromExponent (double exponent)
   return RadiansToDegrees (beamwidthRadians);
 }
 
-
 void
 CosineAntennaModel::SetVerticalBeamwidth (double verticalBeamwidthDegrees)
 {
   NS_LOG_FUNCTION (this << verticalBeamwidthDegrees);
   m_verticalExponent = GetExponentFromBeamwidth (verticalBeamwidthDegrees);
 }
-
 
 void
 CosineAntennaModel::SetHorizontalBeamwidth (double horizontalBeamwidthDegrees)
@@ -121,20 +120,17 @@ CosineAntennaModel::SetHorizontalBeamwidth (double horizontalBeamwidthDegrees)
   m_horizontalExponent = GetExponentFromBeamwidth (horizontalBeamwidthDegrees);
 }
 
-
 double
 CosineAntennaModel::GetVerticalBeamwidth () const
 {
   return GetBeamwidthFromExponent (m_verticalExponent);
 }
 
-
 double
 CosineAntennaModel::GetHorizontalBeamwidth () const
 {
   return GetBeamwidthFromExponent (m_horizontalExponent);
 }
-
 
 void
 CosineAntennaModel::SetOrientation (double orientationDegrees)
@@ -143,13 +139,11 @@ CosineAntennaModel::SetOrientation (double orientationDegrees)
   m_orientationRadians = DegreesToRadians (orientationDegrees);
 }
 
-
 double
 CosineAntennaModel::GetOrientation () const
 {
   return RadiansToDegrees (m_orientationRadians);
 }
-
 
 double
 CosineAntennaModel::GetGainDb (Angles a)
@@ -165,13 +159,13 @@ CosineAntennaModel::GetGainDb (Angles a)
   // The power pattern of the element is equal to:
   // P(az,el) = cos(az/2)^2m * cos(pi/2 - incl/2)^2n,
   // where az is the azimuth angle, and incl is the inclination angle.
-  double gain = (std::pow (std::cos (a.GetAzimuth () / 2), 2 * m_horizontalExponent)) *
-    (std::pow (std::cos ((M_PI / 2 - a.GetInclination ()) / 2), 2 * m_verticalExponent));
+  double gain
+      = (std::pow (std::cos (a.GetAzimuth () / 2), 2 * m_horizontalExponent))
+        * (std::pow (std::cos ((M_PI / 2 - a.GetInclination ()) / 2), 2 * m_verticalExponent));
   double gainDb = 10 * std::log10 (gain);
 
   NS_LOG_LOGIC ("gain = " << gainDb << " + " << m_maxGain << " dB");
   return gainDb + m_maxGain;
 }
 
-
-}
+} // namespace ns3

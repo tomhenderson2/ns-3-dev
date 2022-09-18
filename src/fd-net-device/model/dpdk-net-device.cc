@@ -27,24 +27,23 @@
 #include "ns3/simulator.h"
 #include "ns3/uinteger.h"
 
+#include <mutex>
+#include <poll.h>
+#include <rte_common.h>
+#include <rte_cycles.h>
+#include <rte_eal.h>
+#include <rte_ethdev.h>
+#include <rte_malloc.h>
+#include <rte_mbuf.h>
+#include <rte_mempool.h>
+#include <rte_port.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 #include <sys/signal.h>
 #include <unistd.h>
 
-#include <mutex>
-#include <poll.h>
-
-#include <rte_eal.h>
-#include <rte_ethdev.h>
-#include <rte_common.h>
-#include <rte_mempool.h>
-#include <rte_mbuf.h>
-#include <rte_malloc.h>
-#include <rte_cycles.h>
-#include <rte_port.h>
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DpdkNetDevice");
 
@@ -55,46 +54,46 @@ volatile bool DpdkNetDevice::m_forceQuit = false;
 TypeId
 DpdkNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::DpdkNetDevice")
-    .SetParent<FdNetDevice> ()
-    .SetGroupName ("FdNetDevice")
-    .AddConstructor<DpdkNetDevice> ()
-    .AddAttribute ("TxTimeout",
-                   "The time to wait before transmitting burst from Tx buffer.",
-                   TimeValue (MicroSeconds (2000)),
-                   MakeTimeAccessor (&DpdkNetDevice::m_txTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxRxBurst",
-                   "Size of Rx Burst.",
-                   UintegerValue (64),
-                   MakeUintegerAccessor (&DpdkNetDevice::m_maxRxPktBurst),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MaxTxBurst",
-                   "Size of Tx Burst.",
-                   UintegerValue (64),
-                   MakeUintegerAccessor (&DpdkNetDevice::m_maxTxPktBurst),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MempoolCacheSize",
-                   "Size of mempool cache.",
-                   UintegerValue (256),
-                   MakeUintegerAccessor (&DpdkNetDevice::m_mempoolCacheSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("NbRxDesc",
-                   "Number of Rx descriptors.",
-                   UintegerValue (1024),
-                   MakeUintegerAccessor (&DpdkNetDevice::m_nbRxDesc),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("NbTxDesc",
-                   "Number of Tx descriptors.",
-                   UintegerValue (1024),
-                   MakeUintegerAccessor (&DpdkNetDevice::m_nbTxDesc),
-                   MakeUintegerChecker<uint16_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::DpdkNetDevice")
+            .SetParent<FdNetDevice> ()
+            .SetGroupName ("FdNetDevice")
+            .AddConstructor<DpdkNetDevice> ()
+            .AddAttribute ("TxTimeout",
+                           "The time to wait before transmitting burst from Tx buffer.",
+                           TimeValue (MicroSeconds (2000)),
+                           MakeTimeAccessor (&DpdkNetDevice::m_txTimeout),
+                           MakeTimeChecker ())
+            .AddAttribute ("MaxRxBurst",
+                           "Size of Rx Burst.",
+                           UintegerValue (64),
+                           MakeUintegerAccessor (&DpdkNetDevice::m_maxRxPktBurst),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MaxTxBurst",
+                           "Size of Tx Burst.",
+                           UintegerValue (64),
+                           MakeUintegerAccessor (&DpdkNetDevice::m_maxTxPktBurst),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MempoolCacheSize",
+                           "Size of mempool cache.",
+                           UintegerValue (256),
+                           MakeUintegerAccessor (&DpdkNetDevice::m_mempoolCacheSize),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("NbRxDesc",
+                           "Number of Rx descriptors.",
+                           UintegerValue (1024),
+                           MakeUintegerAccessor (&DpdkNetDevice::m_nbRxDesc),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("NbTxDesc",
+                           "Number of Tx descriptors.",
+                           UintegerValue (1024),
+                           MakeUintegerAccessor (&DpdkNetDevice::m_nbTxDesc),
+                           MakeUintegerChecker<uint16_t> ());
   return tid;
 }
 
 DpdkNetDevice::DpdkNetDevice ()
-  : m_mempool (NULL)
+    : m_mempool (NULL)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -123,14 +122,13 @@ DpdkNetDevice::CheckAllPortsLinkStatus (void)
 {
   NS_LOG_FUNCTION (this);
 
-  #define CHECK_INTERVAL 100 /* 100ms */
-  #define MAX_CHECK_TIME 90 /* 9s (90 * 100ms) in total */
+#define CHECK_INTERVAL 100 /* 100ms */
+#define MAX_CHECK_TIME 90  /* 9s (90 * 100ms) in total */
   uint8_t count, allPortsUp, printFlag = 0;
   struct rte_eth_link link;
 
   for (count = 0; count <= MAX_CHECK_TIME; count++)
     {
-
       allPortsUp = 1;
 
       if (m_forceQuit)
@@ -141,7 +139,7 @@ DpdkNetDevice::CheckAllPortsLinkStatus (void)
         {
           continue;
         }
-      memset (&link, 0, sizeof(link));
+      memset (&link, 0, sizeof (link));
       rte_eth_link_get (m_portId, &link);
       /* print link status if flag set */
       if (printFlag == 1)
@@ -188,8 +186,7 @@ DpdkNetDevice::SignalHandler (int signum)
 {
   if (signum == SIGINT || signum == SIGTERM)
     {
-      printf ("\n\nSignal %d received, preparing to exit...\n",
-              signum);
+      printf ("\n\nSignal %d received, preparing to exit...\n", signum);
       m_forceQuit = true;
     }
 }
@@ -205,14 +202,11 @@ void
 DpdkNetDevice::HandleRx ()
 {
   int queueId = 0;
-  m_rxBuffer->length = rte_eth_rx_burst (m_portId,
-                                         queueId,
-                                         m_rxBuffer->pkts,
-                                         m_maxRxPktBurst);
+  m_rxBuffer->length = rte_eth_rx_burst (m_portId, queueId, m_rxBuffer->pkts, m_maxRxPktBurst);
 
   for (uint16_t i = 0; i < m_rxBuffer->length; i++)
     {
-      struct rte_mbuf *pkt = NULL;
+      struct rte_mbuf* pkt = NULL;
       pkt = m_rxBuffer->pkts[i];
 
       if (!pkt)
@@ -220,18 +214,18 @@ DpdkNetDevice::HandleRx ()
           continue;
         }
 
-      uint8_t * buf = rte_pktmbuf_mtod (pkt, uint8_t *);
+      uint8_t* buf = rte_pktmbuf_mtod (pkt, uint8_t*);
       size_t length = pkt->data_len;
-      FdNetDevice::ReceiveCallback (buf,length);
+      FdNetDevice::ReceiveCallback (buf, length);
     }
 
   m_rxBuffer->length = 0;
 }
 
 int
-DpdkNetDevice::LaunchCore (void *arg)
+DpdkNetDevice::LaunchCore (void* arg)
 {
-  DpdkNetDevice *dpdkNetDevice = (DpdkNetDevice*) arg;
+  DpdkNetDevice* dpdkNetDevice = (DpdkNetDevice*)arg;
   unsigned lcoreId;
   lcoreId = rte_lcore_id ();
   if (lcoreId != 1)
@@ -273,7 +267,7 @@ DpdkNetDevice::InitDpdk (int argc, char** argv, std::string dpdkDriver)
     }
 
   // wait for the device to bind to Dpdk
-  sleep (5);  /* 5 seconds */
+  sleep (5); /* 5 seconds */
 
   NS_LOG_INFO ("Initialize DPDK EAL");
   int ret = rte_eal_init (argc, argv);
@@ -301,14 +295,16 @@ DpdkNetDevice::InitDpdk (int argc, char** argv, std::string dpdkDriver)
   // Set number of logical cores to 2
   unsigned int nbLcores = 2;
 
-  unsigned int nbMbufs = RTE_MAX (nbPorts * (m_nbRxDesc + m_nbTxDesc + m_maxRxPktBurst +
-                                             m_maxTxPktBurst +
-                                             nbLcores * m_mempoolCacheSize),
+  unsigned int nbMbufs = RTE_MAX (nbPorts
+                                      * (m_nbRxDesc + m_nbTxDesc + m_maxRxPktBurst + m_maxTxPktBurst
+                                         + nbLcores * m_mempoolCacheSize),
                                   8192U);
 
   NS_LOG_INFO ("Create the mbuf pool");
-  m_mempool = rte_pktmbuf_pool_create ("mbuf_pool", nbMbufs,
-                                       m_mempoolCacheSize, 0,
+  m_mempool = rte_pktmbuf_pool_create ("mbuf_pool",
+                                       nbMbufs,
+                                       m_mempoolCacheSize,
+                                       0,
                                        RTE_MBUF_DEFAULT_BUF_SIZE,
                                        rte_socket_id ());
 
@@ -333,14 +329,12 @@ DpdkNetDevice::InitDpdk (int argc, char** argv, std::string dpdkDriver)
   rte_eth_dev_info_get (m_portId, &devInfo);
   if (devInfo.tx_offload_capa & DEV_TX_OFFLOAD_MBUF_FAST_FREE)
     {
-      localPortConf.txmode.offloads |=
-        DEV_TX_OFFLOAD_MBUF_FAST_FREE;
+      localPortConf.txmode.offloads |= DEV_TX_OFFLOAD_MBUF_FAST_FREE;
     }
   ret = rte_eth_dev_configure (m_portId, 1, 1, &localPortConf);
   if (ret < 0)
     {
-      rte_exit (EXIT_FAILURE, "Cannot configure device: err=%d, port=%u\n",
-                ret, m_portId);
+      rte_exit (EXIT_FAILURE, "Cannot configure device: err=%d, port=%u\n", ret, m_portId);
     }
 
   ret = rte_eth_dev_adjust_nb_rx_tx_desc (m_portId, &m_nbRxDesc, &m_nbTxDesc);
@@ -348,50 +342,52 @@ DpdkNetDevice::InitDpdk (int argc, char** argv, std::string dpdkDriver)
     {
       rte_exit (EXIT_FAILURE,
                 "Cannot adjust number of descriptors: err=%d, port=%u\n",
-                ret, m_portId);
+                ret,
+                m_portId);
     }
 
   NS_LOG_INFO ("Initialize one Rx queue");
   fflush (stdout);
   reqConf = devInfo.default_rxconf;
   reqConf.offloads = localPortConf.rxmode.offloads;
-  ret = rte_eth_rx_queue_setup (m_portId, 0, m_nbRxDesc,
+  ret = rte_eth_rx_queue_setup (m_portId,
+                                0,
+                                m_nbRxDesc,
                                 rte_eth_dev_socket_id (m_portId),
                                 &reqConf,
                                 m_mempool);
   if (ret < 0)
     {
-      rte_exit (EXIT_FAILURE, "rte_eth_rx_queue_setup:err=%d, port=%u\n",
-                ret, m_portId);
+      rte_exit (EXIT_FAILURE, "rte_eth_rx_queue_setup:err=%d, port=%u\n", ret, m_portId);
     }
 
   NS_LOG_INFO ("Initialize one Tx queue per port");
   fflush (stdout);
   txqConf = devInfo.default_txconf;
   txqConf.offloads = localPortConf.txmode.offloads;
-  ret = rte_eth_tx_queue_setup (m_portId, 0, m_nbTxDesc,
+  ret = rte_eth_tx_queue_setup (m_portId,
+                                0,
+                                m_nbTxDesc,
                                 rte_eth_dev_socket_id (m_portId),
                                 &txqConf);
   if (ret < 0)
     {
-      rte_exit (EXIT_FAILURE, "rte_eth_tx_queue_setup:err=%d, port=%u\n",
-                ret, m_portId);
+      rte_exit (EXIT_FAILURE, "rte_eth_tx_queue_setup:err=%d, port=%u\n", ret, m_portId);
     }
 
   NS_LOG_INFO ("Initialize Tx buffers");
-  m_txBuffer = (rte_eth_dev_tx_buffer*)
-    rte_zmalloc_socket ("tx_buffer",
-                        RTE_ETH_TX_BUFFER_SIZE (m_maxTxPktBurst), 0,
-                        rte_eth_dev_socket_id (m_portId));
+  m_txBuffer = (rte_eth_dev_tx_buffer*)rte_zmalloc_socket ("tx_buffer",
+                                                           RTE_ETH_TX_BUFFER_SIZE (m_maxTxPktBurst),
+                                                           0,
+                                                           rte_eth_dev_socket_id (m_portId));
   NS_LOG_INFO ("Initialize Rx buffers");
-  m_rxBuffer = (rte_eth_dev_tx_buffer*)
-    rte_zmalloc_socket ("rx_buffer",
-                        RTE_ETH_TX_BUFFER_SIZE (m_maxRxPktBurst), 0,
-                        rte_eth_dev_socket_id (m_portId));
+  m_rxBuffer = (rte_eth_dev_tx_buffer*)rte_zmalloc_socket ("rx_buffer",
+                                                           RTE_ETH_TX_BUFFER_SIZE (m_maxRxPktBurst),
+                                                           0,
+                                                           rte_eth_dev_socket_id (m_portId));
   if (m_txBuffer == NULL || m_rxBuffer == NULL)
     {
-      rte_exit (EXIT_FAILURE, "Cannot allocate buffer for rx/tx on port %u\n",
-                m_portId);
+      rte_exit (EXIT_FAILURE, "Cannot allocate buffer for rx/tx on port %u\n", m_portId);
     }
 
   rte_eth_tx_buffer_init (m_txBuffer, m_maxTxPktBurst);
@@ -401,8 +397,7 @@ DpdkNetDevice::InitDpdk (int argc, char** argv, std::string dpdkDriver)
   ret = rte_eth_dev_start (m_portId);
   if (ret < 0)
     {
-      rte_exit (EXIT_FAILURE, "rte_eth_dev_start:err=%d, port=%u\n",
-                ret, m_portId);
+      rte_exit (EXIT_FAILURE, "rte_eth_dev_start:err=%d, port=%u\n", ret, m_portId);
     }
 
   rte_eth_promiscuous_enable (m_portId);
@@ -416,35 +411,33 @@ DpdkNetDevice::InitDpdk (int argc, char** argv, std::string dpdkDriver)
 uint8_t*
 DpdkNetDevice::AllocateBuffer (size_t len)
 {
-  struct rte_mbuf *pkt = rte_pktmbuf_alloc (m_mempool);
+  struct rte_mbuf* pkt = rte_pktmbuf_alloc (m_mempool);
   if (!pkt)
     {
       return NULL;
     }
-  uint8_t *buf = rte_pktmbuf_mtod (pkt, uint8_t *);
+  uint8_t* buf = rte_pktmbuf_mtod (pkt, uint8_t*);
   return buf;
 }
 
 void
 DpdkNetDevice::FreeBuffer (uint8_t* buf)
 {
-  struct rte_mbuf *pkt;
+  struct rte_mbuf* pkt;
 
   if (!buf)
     {
       return;
     }
-  pkt = (struct rte_mbuf *)
-    RTE_PTR_SUB ( buf,
-                  sizeof(struct rte_mbuf) + RTE_PKTMBUF_HEADROOM);
+  pkt = (struct rte_mbuf*)RTE_PTR_SUB (buf, sizeof (struct rte_mbuf) + RTE_PKTMBUF_HEADROOM);
 
   rte_pktmbuf_free (pkt);
 }
 
 ssize_t
-DpdkNetDevice::Write (uint8_t *buffer, size_t length)
+DpdkNetDevice::Write (uint8_t* buffer, size_t length)
 {
-  struct rte_mbuf ** pkt = new struct rte_mbuf*[1];
+  struct rte_mbuf** pkt = new struct rte_mbuf*[1];
   int queueId = 0;
 
   if (buffer == NULL || m_txBuffer->length == m_maxTxPktBurst)
@@ -453,9 +446,7 @@ DpdkNetDevice::Write (uint8_t *buffer, size_t length)
       return -1;
     }
 
-  pkt[0] = (struct rte_mbuf *)
-    RTE_PTR_SUB ( buffer,
-                  sizeof(struct rte_mbuf) + RTE_PKTMBUF_HEADROOM);
+  pkt[0] = (struct rte_mbuf*)RTE_PTR_SUB (buffer, sizeof (struct rte_mbuf) + RTE_PKTMBUF_HEADROOM);
 
   pkt[0]->pkt_len = length;
   pkt[0]->data_len = length;
@@ -474,11 +465,11 @@ DpdkNetDevice::Write (uint8_t *buffer, size_t length)
 void
 DpdkNetDevice::DoFinishStoppingDevice (void)
 {
-  std::unique_lock lock {m_pendingReadMutex};
+  std::unique_lock lock{ m_pendingReadMutex };
 
   while (!m_pendingQueue.empty ())
     {
-      std::pair<uint8_t *, ssize_t> next = m_pendingQueue.front ();
+      std::pair<uint8_t*, ssize_t> next = m_pendingQueue.front ();
       m_pendingQueue.pop ();
 
       FreeBuffer (next.first);

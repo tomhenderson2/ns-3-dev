@@ -18,8 +18,8 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "watchdog.h"
-#include "log.h"
 
+#include "log.h"
 
 /**
  * \file
@@ -27,14 +27,15 @@
  * ns3::Watchdog timer class implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Watchdog");
 
 Watchdog::Watchdog ()
-  : m_impl (0),
-    m_event (),
-    m_end (MicroSeconds (0))
+    : m_impl (0),
+      m_event (),
+      m_end (MicroSeconds (0))
 {
   NS_LOG_FUNCTION_NOARGS ();
 }
@@ -74,4 +75,3 @@ Watchdog::Expire (void)
 }
 
 } // namespace ns3
-

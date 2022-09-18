@@ -23,30 +23,33 @@
  */
 
 #include "tcp-option-sack-permitted.h"
+
 #include "ns3/log.h"
 #include "ns3/tcp-header.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpOptionSackPermitted");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpOptionSackPermitted);
 
 TcpOptionSackPermitted::TcpOptionSackPermitted ()
-  : TcpOption ()
-{}
+    : TcpOption ()
+{
+}
 
 TcpOptionSackPermitted::~TcpOptionSackPermitted ()
-{}
+{
+}
 
 TypeId
 TcpOptionSackPermitted::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpOptionSackPermitted")
-    .SetParent<TcpOption> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpOptionSackPermitted> ()
-  ;
+                          .SetParent<TcpOption> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpOptionSackPermitted> ();
   return tid;
 }
 
@@ -57,7 +60,7 @@ TcpOptionSackPermitted::GetInstanceTypeId (void) const
 }
 
 void
-TcpOptionSackPermitted::Print (std::ostream &os) const
+TcpOptionSackPermitted::Print (std::ostream& os) const
 {
   os << "[sack_perm]";
 }
@@ -73,7 +76,7 @@ TcpOptionSackPermitted::Serialize (Buffer::Iterator start) const
 {
   Buffer::Iterator i = start;
   i.WriteU8 (GetKind ()); // Kind
-  i.WriteU8 (2); // Length
+  i.WriteU8 (2);          // Length
 }
 
 uint32_t

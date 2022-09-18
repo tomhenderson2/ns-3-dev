@@ -17,127 +17,143 @@
  *
  */
 
-#define NS_LOG_APPEND_CONTEXT \
-  { std::clog << Simulator::Now ().GetSeconds () << " "; }
+#define NS_LOG_APPEND_CONTEXT                                                                      \
+  {                                                                                                \
+    std::clog << Simulator::Now ().GetSeconds () << " ";                                           \
+  }
 
 #include "tcp-cubic.h"
+
 #include "ns3/log.h"
 
 NS_LOG_COMPONENT_DEFINE ("TcpCubic");
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (TcpCubic);
 
 TypeId
 TcpCubic::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::TcpCubic")
-    .SetParent<TcpSocketBase> ()
-    .AddConstructor<TcpCubic> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("FastConvergence", "Enable (true) or disable (false) fast convergence",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&TcpCubic::m_fastConvergence),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Beta", "Beta for multiplicative decrease",
-                   DoubleValue (0.7),
-                   MakeDoubleAccessor (&TcpCubic::m_beta),
-                   MakeDoubleChecker <double> (0.0))
-    .AddAttribute ("HyStart", "Enable (true) or disable (false) hybrid slow start algorithm",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&TcpCubic::m_hystart),
-                   MakeBooleanChecker ())
-    .AddAttribute ("HyStartLowWindow", "Lower bound cWnd for hybrid slow start (segments)",
-                   UintegerValue (16),
-                   MakeUintegerAccessor (&TcpCubic::m_hystartLowWindow),
-                   MakeUintegerChecker <uint32_t> ())
-    .AddAttribute ("HyStartDetect", "Hybrid Slow Start detection mechanisms:" \
-                   "1: packet train, 2: delay, 3: both",
-                   IntegerValue (3),
-                   MakeIntegerAccessor (&TcpCubic::m_hystartDetect),
-                   MakeIntegerChecker <int> (1,3))
-    .AddAttribute ("HyStartMinSamples", "Number of delay samples for detecting the increase of delay",
-                   UintegerValue (8),
-                   MakeUintegerAccessor (&TcpCubic::m_hystartMinSamples),
-                   MakeUintegerChecker <uint8_t> ())
-    .AddAttribute ("HyStartAckDelta", "Spacing between ack's indicating train",
-                   TimeValue (MilliSeconds (2)),
-                   MakeTimeAccessor (&TcpCubic::m_hystartAckDelta),
-                   MakeTimeChecker ())
-    .AddAttribute ("HyStartDelayMin", "Minimum time for hystart algorithm",
-                   TimeValue (MilliSeconds (4)),
-                   MakeTimeAccessor (&TcpCubic::m_hystartDelayMin),
-                   MakeTimeChecker ())
-    .AddAttribute ("HyStartDelayMax", "Maximum time for hystart algorithm",
-                   TimeValue (MilliSeconds (1000)),
-                   MakeTimeAccessor (&TcpCubic::m_hystartDelayMax),
-                   MakeTimeChecker ())
-    .AddAttribute ("CubicDelta", "Delta Time to wait after fast recovery before adjusting param",
-                   TimeValue (MilliSeconds (10)),
-                   MakeTimeAccessor (&TcpCubic::m_cubicDelta),
-                   MakeTimeChecker ())
-    .AddAttribute ("CntClamp", "Counter value when no losses are detected (counter is used" \
-                   " when incrementing cWnd in congestion avoidance, to avoid" \
-                   " floating point arithmetic). It is the modulo of the (avoided)" \
-                   " division",
-                   UintegerValue (20),
-                   MakeUintegerAccessor (&TcpCubic::m_cntClamp),
-                   MakeUintegerChecker <uint8_t> ())
-    .AddAttribute ("C", "Cubic Scaling factor",
-                   DoubleValue (0.4),
-                   MakeDoubleAccessor (&TcpCubic::m_c),
-                   MakeDoubleChecker <double> (0.0))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::TcpCubic")
+            .SetParent<TcpSocketBase> ()
+            .AddConstructor<TcpCubic> ()
+            .SetGroupName ("Internet")
+            .AddAttribute ("FastConvergence",
+                           "Enable (true) or disable (false) fast convergence",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&TcpCubic::m_fastConvergence),
+                           MakeBooleanChecker ())
+            .AddAttribute ("Beta",
+                           "Beta for multiplicative decrease",
+                           DoubleValue (0.7),
+                           MakeDoubleAccessor (&TcpCubic::m_beta),
+                           MakeDoubleChecker<double> (0.0))
+            .AddAttribute ("HyStart",
+                           "Enable (true) or disable (false) hybrid slow start algorithm",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&TcpCubic::m_hystart),
+                           MakeBooleanChecker ())
+            .AddAttribute ("HyStartLowWindow",
+                           "Lower bound cWnd for hybrid slow start (segments)",
+                           UintegerValue (16),
+                           MakeUintegerAccessor (&TcpCubic::m_hystartLowWindow),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("HyStartDetect",
+                           "Hybrid Slow Start detection mechanisms:"
+                           "1: packet train, 2: delay, 3: both",
+                           IntegerValue (3),
+                           MakeIntegerAccessor (&TcpCubic::m_hystartDetect),
+                           MakeIntegerChecker<int> (1, 3))
+            .AddAttribute ("HyStartMinSamples",
+                           "Number of delay samples for detecting the increase of delay",
+                           UintegerValue (8),
+                           MakeUintegerAccessor (&TcpCubic::m_hystartMinSamples),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("HyStartAckDelta",
+                           "Spacing between ack's indicating train",
+                           TimeValue (MilliSeconds (2)),
+                           MakeTimeAccessor (&TcpCubic::m_hystartAckDelta),
+                           MakeTimeChecker ())
+            .AddAttribute ("HyStartDelayMin",
+                           "Minimum time for hystart algorithm",
+                           TimeValue (MilliSeconds (4)),
+                           MakeTimeAccessor (&TcpCubic::m_hystartDelayMin),
+                           MakeTimeChecker ())
+            .AddAttribute ("HyStartDelayMax",
+                           "Maximum time for hystart algorithm",
+                           TimeValue (MilliSeconds (1000)),
+                           MakeTimeAccessor (&TcpCubic::m_hystartDelayMax),
+                           MakeTimeChecker ())
+            .AddAttribute ("CubicDelta",
+                           "Delta Time to wait after fast recovery before adjusting param",
+                           TimeValue (MilliSeconds (10)),
+                           MakeTimeAccessor (&TcpCubic::m_cubicDelta),
+                           MakeTimeChecker ())
+            .AddAttribute ("CntClamp",
+                           "Counter value when no losses are detected (counter is used"
+                           " when incrementing cWnd in congestion avoidance, to avoid"
+                           " floating point arithmetic). It is the modulo of the (avoided)"
+                           " division",
+                           UintegerValue (20),
+                           MakeUintegerAccessor (&TcpCubic::m_cntClamp),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("C",
+                           "Cubic Scaling factor",
+                           DoubleValue (0.4),
+                           MakeDoubleAccessor (&TcpCubic::m_c),
+                           MakeDoubleChecker<double> (0.0));
   return tid;
 }
 
 TcpCubic::TcpCubic ()
-  : TcpCongestionOps (),
-    m_cWndCnt (0),
-    m_lastMaxCwnd (0),
-    m_bicOriginPoint (0),
-    m_bicK (0.0),
-    m_delayMin (Time::Min ()),
-    m_epochStart (Time::Min ()),
-    m_found (false),
-    m_roundStart (Time::Min ()),
-    m_endSeq (0),
-    m_lastAck (Time::Min ()),
-    m_cubicDelta (Time::Min ()),
-    m_currRtt (Time::Min ()),
-    m_sampleCnt (0)
+    : TcpCongestionOps (),
+      m_cWndCnt (0),
+      m_lastMaxCwnd (0),
+      m_bicOriginPoint (0),
+      m_bicK (0.0),
+      m_delayMin (Time::Min ()),
+      m_epochStart (Time::Min ()),
+      m_found (false),
+      m_roundStart (Time::Min ()),
+      m_endSeq (0),
+      m_lastAck (Time::Min ()),
+      m_cubicDelta (Time::Min ()),
+      m_currRtt (Time::Min ()),
+      m_sampleCnt (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
-TcpCubic::TcpCubic (const TcpCubic &sock)
-  : TcpCongestionOps (sock),
-    m_fastConvergence (sock.m_fastConvergence),
-    m_beta (sock.m_beta),
-    m_hystart (sock.m_hystart),
-    m_hystartDetect (sock.m_hystartDetect),
-    m_hystartLowWindow (sock.m_hystartLowWindow),
-    m_hystartAckDelta (sock.m_hystartAckDelta),
-    m_hystartDelayMin (sock.m_hystartDelayMin),
-    m_hystartDelayMax (sock.m_hystartDelayMax),
-    m_hystartMinSamples (sock.m_hystartMinSamples),
-    m_initialCwnd (sock.m_initialCwnd),
-    m_cntClamp (sock.m_cntClamp),
-    m_c (sock.m_c),
-    m_cWndCnt (sock.m_cWndCnt),
-    m_lastMaxCwnd (sock.m_lastMaxCwnd),
-    m_bicOriginPoint (sock.m_bicOriginPoint),
-    m_bicK (sock.m_bicK),
-    m_delayMin (sock.m_delayMin),
-    m_epochStart (sock.m_epochStart),
-    m_found (sock.m_found),
-    m_roundStart (sock.m_roundStart),
-    m_endSeq (sock.m_endSeq),
-    m_lastAck (sock.m_lastAck),
-    m_cubicDelta (sock.m_cubicDelta),
-    m_currRtt (sock.m_currRtt),
-    m_sampleCnt (sock.m_sampleCnt)
+TcpCubic::TcpCubic (const TcpCubic& sock)
+    : TcpCongestionOps (sock),
+      m_fastConvergence (sock.m_fastConvergence),
+      m_beta (sock.m_beta),
+      m_hystart (sock.m_hystart),
+      m_hystartDetect (sock.m_hystartDetect),
+      m_hystartLowWindow (sock.m_hystartLowWindow),
+      m_hystartAckDelta (sock.m_hystartAckDelta),
+      m_hystartDelayMin (sock.m_hystartDelayMin),
+      m_hystartDelayMax (sock.m_hystartDelayMax),
+      m_hystartMinSamples (sock.m_hystartMinSamples),
+      m_initialCwnd (sock.m_initialCwnd),
+      m_cntClamp (sock.m_cntClamp),
+      m_c (sock.m_c),
+      m_cWndCnt (sock.m_cWndCnt),
+      m_lastMaxCwnd (sock.m_lastMaxCwnd),
+      m_bicOriginPoint (sock.m_bicOriginPoint),
+      m_bicK (sock.m_bicK),
+      m_delayMin (sock.m_delayMin),
+      m_epochStart (sock.m_epochStart),
+      m_found (sock.m_found),
+      m_roundStart (sock.m_roundStart),
+      m_endSeq (sock.m_endSeq),
+      m_lastAck (sock.m_lastAck),
+      m_cubicDelta (sock.m_cubicDelta),
+      m_currRtt (sock.m_currRtt),
+      m_sampleCnt (sock.m_sampleCnt)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -166,7 +182,6 @@ TcpCubic::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
 
   if (tcb->m_cWnd < tcb->m_ssThresh)
     {
-
       if (m_hystart && tcb->m_lastAckedSeq > m_endSeq)
         {
           HystartReset (tcb);
@@ -183,8 +198,8 @@ TcpCubic::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
       tcb->m_cWnd += segmentsAcked * tcb->m_segmentSize;
       segmentsAcked = 0;
 
-      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd <<
-                   " ssthresh " << tcb->m_ssThresh);
+      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd << " ssthresh "
+                                                    << tcb->m_ssThresh);
     }
 
   if (tcb->m_cWnd >= tcb->m_ssThresh && segmentsAcked > 0)
@@ -206,7 +221,8 @@ TcpCubic::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
       else
         {
           NS_LOG_INFO ("Not enough segments have been ACKed to increment cwnd."
-                       "Until now " << m_cWndCnt << " cnd " << cnt);
+                       "Until now "
+                       << m_cWndCnt << " cnd " << cnt);
         }
     }
 }
@@ -222,7 +238,7 @@ TcpCubic::Update (Ptr<TcpSocketState> tcb)
 
   if (m_epochStart == Time::Min ())
     {
-      m_epochStart = Simulator::Now ();   // record the beginning of an epoch
+      m_epochStart = Simulator::Now (); // record the beginning of an epoch
 
       if (m_lastMaxCwnd <= segCwnd)
         {
@@ -234,14 +250,13 @@ TcpCubic::Update (Ptr<TcpSocketState> tcb)
         {
           m_bicK = std::pow ((m_lastMaxCwnd - segCwnd) / m_c, 1 / 3.);
           m_bicOriginPoint = m_lastMaxCwnd;
-          NS_LOG_DEBUG ("lastMaxCwnd > m_cWnd. K=" << m_bicK <<
-                        " and origin=" << m_lastMaxCwnd);
+          NS_LOG_DEBUG ("lastMaxCwnd > m_cWnd. K=" << m_bicK << " and origin=" << m_lastMaxCwnd);
         }
     }
 
   t = Simulator::Now () + m_delayMin - m_epochStart;
 
-  if (t.GetSeconds () < m_bicK)       /* t - K */
+  if (t.GetSeconds () < m_bicK) /* t - K */
     {
       offs = m_bicK - t.GetSeconds ();
       NS_LOG_DEBUG ("t=" << t.GetSeconds () << " <k: offs=" << offs);
@@ -251,7 +266,6 @@ TcpCubic::Update (Ptr<TcpSocketState> tcb)
       offs = t.GetSeconds () - m_bicK;
       NS_LOG_DEBUG ("t=" << t.GetSeconds () << " >= k: offs=" << offs);
     }
-
 
   /* Constant value taken from Experimental Evaluation of Cubic Tcp, available at
    * eprints.nuim.ie/1716/1/Hamiltonpfldnet2007_cubic_final.pdf */
@@ -297,14 +311,12 @@ TcpCubic::Update (Ptr<TcpSocketState> tcb)
 }
 
 void
-TcpCubic::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                     const Time &rtt)
+TcpCubic::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt)
 {
   NS_LOG_FUNCTION (this << tcb << segmentsAcked << rtt);
 
   /* Discard delay samples right after fast recovery */
-  if (m_epochStart != Time::Min ()
-      && (Simulator::Now () - m_epochStart) < m_cubicDelta)
+  if (m_epochStart != Time::Min () && (Simulator::Now () - m_epochStart) < m_cubicDelta)
     {
       return;
     }
@@ -316,8 +328,7 @@ TcpCubic::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
     }
 
   /* hystart triggers when cwnd is larger than some threshold */
-  if (m_hystart
-      && tcb->m_cWnd <= tcb->m_ssThresh
+  if (m_hystart && tcb->m_cWnd <= tcb->m_ssThresh
       && tcb->m_cWnd >= m_hystartLowWindow * tcb->m_segmentSize)
     {
       HystartUpdate (tcb, rtt);
@@ -356,8 +367,7 @@ TcpCubic::HystartUpdate (Ptr<TcpSocketState> tcb, const Time& delay)
         }
       else
         {
-          if (m_currRtt > m_delayMin +
-              HystartDelayThresh (m_delayMin))
+          if (m_currRtt > m_delayMin + HystartDelayThresh (m_delayMin))
             {
               m_found |= DELAY;
             }
@@ -398,7 +408,8 @@ TcpCubic::GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight)
   NS_LOG_FUNCTION (this << tcb << bytesInFlight);
 
   uint32_t segCwnd = tcb->GetCwndInSegments ();
-  NS_LOG_DEBUG ("Loss at cWnd=" << segCwnd << " segments in flight=" << bytesInFlight / tcb->m_segmentSize);
+  NS_LOG_DEBUG ("Loss at cWnd=" << segCwnd
+                                << " segments in flight=" << bytesInFlight / tcb->m_segmentSize);
 
   /* Wmax and fast convergence */
   if (segCwnd < m_lastMaxCwnd && m_fastConvergence)
@@ -410,10 +421,10 @@ TcpCubic::GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight)
       m_lastMaxCwnd = segCwnd;
     }
 
-  m_epochStart = Time::Min ();    // end of epoch
+  m_epochStart = Time::Min (); // end of epoch
 
   /* Formula taken from the Linux kernel */
-  uint32_t ssThresh = std::max (static_cast<uint32_t> (segCwnd * m_beta ), 2U) * tcb->m_segmentSize;
+  uint32_t ssThresh = std::max (static_cast<uint32_t> (segCwnd * m_beta), 2U) * tcb->m_segmentSize;
 
   NS_LOG_DEBUG ("SsThresh = " << ssThresh);
 
@@ -421,7 +432,8 @@ TcpCubic::GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight)
 }
 
 void
-TcpCubic::CongestionStateSet (Ptr<TcpSocketState> tcb, const TcpSocketState::TcpCongState_t newState)
+TcpCubic::CongestionStateSet (Ptr<TcpSocketState> tcb,
+                              const TcpSocketState::TcpCongState_t newState)
 {
   NS_LOG_FUNCTION (this << tcb << newState);
 
@@ -451,4 +463,4 @@ TcpCubic::Fork (void)
   return CopyObject<TcpCubic> (this);
 }
 
-}
+} // namespace ns3

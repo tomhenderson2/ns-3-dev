@@ -29,15 +29,15 @@
 // - DropTail queues
 // - Tracing of queues and packet receptions to file "csma-bridge.tr"
 
-#include <iostream>
-#include <fstream>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
 #include "ns3/bridge-module.h"
+#include "ns3/core-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+
+#include <fstream>
+#include <iostream>
 
 /**
  * \file
@@ -51,7 +51,7 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("CsmaBridgeExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   //
   // Users may find it convenient to turn on explicit debugging
@@ -115,7 +115,7 @@ main (int argc, char *argv[])
   // Create an OnOff application to send UDP datagrams from node zero to node 1.
   //
   NS_LOG_INFO ("Create Applications.");
-  uint16_t port = 9;   // Discard port (RFC 863)
+  uint16_t port = 9; // Discard port (RFC 863)
 
   OnOffHelper onoff ("ns3::UdpSocketFactory",
                      Address (InetSocketAddress (Ipv4Address ("10.1.1.2"), port)));
@@ -135,8 +135,7 @@ main (int argc, char *argv[])
   //
   // Create a similar flow from n3 to n0, starting at time 1.1 seconds
   //
-  onoff.SetAttribute ("Remote",
-                      AddressValue (InetSocketAddress (Ipv4Address ("10.1.1.1"), port)));
+  onoff.SetAttribute ("Remote", AddressValue (InetSocketAddress (Ipv4Address ("10.1.1.1"), port)));
   app = onoff.Install (terminals.Get (3));
   app.Start (Seconds (1.1));
   app.Stop (Seconds (10.0));

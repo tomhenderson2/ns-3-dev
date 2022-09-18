@@ -21,27 +21,26 @@
 #ifndef ALOHA_NOACK_NET_DEVICE_H
 #define ALOHA_NOACK_NET_DEVICE_H
 
-#include <cstring>
-#include <ns3/node.h>
-#include <ns3/address.h>
-#include <ns3/net-device.h>
-#include <ns3/callback.h>
-#include <ns3/packet.h>
-#include <ns3/traced-callback.h>
-#include <ns3/nstime.h>
-#include <ns3/ptr.h>
-#include <ns3/mac48-address.h>
-#include <ns3/generic-phy.h>
 #include "ns3/queue-fwd.h"
+#include <ns3/address.h>
+#include <ns3/callback.h>
+#include <ns3/generic-phy.h>
+#include <ns3/mac48-address.h>
+#include <ns3/net-device.h>
+#include <ns3/node.h>
+#include <ns3/nstime.h>
+#include <ns3/packet.h>
+#include <ns3/ptr.h>
+#include <ns3/traced-callback.h>
 
-namespace ns3 {
+#include <cstring>
 
+namespace ns3
+{
 
 class SpectrumChannel;
 class Channel;
 class SpectrumErrorModel;
-
-
 
 /**
  * \ingroup spectrum
@@ -78,14 +77,12 @@ public:
   AlohaNoackNetDevice ();
   virtual ~AlohaNoackNetDevice ();
 
-
   /**
    * set the queue which is going to be used by this device
    *
    * @param queue
    */
-  virtual void SetQueue (Ptr<Queue<Packet> > queue);
-
+  virtual void SetQueue (Ptr<Queue<Packet>> queue);
 
   /**
    * Notify the MAC that the PHY has finished a previously started transmission
@@ -98,7 +95,6 @@ public:
    *
    */
   void NotifyReceptionStart ();
-
 
   /**
    * Notify the MAC that the PHY finished a reception with an error
@@ -113,7 +109,6 @@ public:
    */
   void NotifyReceptionEndOk (Ptr<Packet> p);
 
-
   /**
    * This class doesn't talk directly with the underlying channel (a
    * dedicated PHY class is expected to do it), however the NetDevice
@@ -125,15 +120,12 @@ public:
    */
   void SetChannel (Ptr<Channel> c);
 
-
   /**
    * set the callback used to instruct the lower layer to start a TX
    *
    * @param c
    */
   void SetGenericPhyTxStartCallback (GenericPhyTxStartCallback c);
-
-
 
   /**
    * Set the Phy object which is attached to this device.
@@ -153,8 +145,6 @@ public:
    */
   Ptr<Object> GetPhy () const;
 
-
-
   // inherited from NetDevice
   virtual void SetIfIndex (const uint32_t index);
   virtual uint32_t GetIfIndex (void) const;
@@ -170,9 +160,10 @@ public:
   virtual bool IsMulticast (void) const;
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
-  virtual bool Send (Ptr<Packet> packet, const Address& dest,
-                     uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest,
+  virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
                          uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
@@ -195,39 +186,36 @@ private:
    */
   void StartTransmission ();
 
+  Ptr<Queue<Packet>> m_queue; //!< packet queue
 
-  Ptr<Queue<Packet> > m_queue; //!< packet queue
+  TracedCallback<Ptr<const Packet>> m_macTxTrace;        //!< Tx trace
+  TracedCallback<Ptr<const Packet>> m_macTxDropTrace;    //!< Tx Drop trace
+  TracedCallback<Ptr<const Packet>> m_macPromiscRxTrace; //!< Promiscuous Rx trace
+  TracedCallback<Ptr<const Packet>> m_macRxTrace;        //!< Rx trace
 
-  TracedCallback<Ptr<const Packet> > m_macTxTrace;        //!< Tx trace
-  TracedCallback<Ptr<const Packet> > m_macTxDropTrace;    //!< Tx Drop trace
-  TracedCallback<Ptr<const Packet> > m_macPromiscRxTrace; //!< Promiscuous Rx trace
-  TracedCallback<Ptr<const Packet> > m_macRxTrace;        //!< Rx trace
-
-  Ptr<Node>    m_node;    //!< Node owning this NetDevice
+  Ptr<Node> m_node;       //!< Node owning this NetDevice
   Ptr<Channel> m_channel; //!< Channel
 
   Mac48Address m_address; //!< MAC address
 
-  NetDevice::ReceiveCallback m_rxCallback;                //!< Rx callback
-  NetDevice::PromiscReceiveCallback m_promiscRxCallback;  //!< Promiscuous Rx callback
+  NetDevice::ReceiveCallback m_rxCallback;               //!< Rx callback
+  NetDevice::PromiscReceiveCallback m_promiscRxCallback; //!< Promiscuous Rx callback
 
-  GenericPhyTxStartCallback m_phyMacTxStartCallback;      //!< Tx Start callback
+  GenericPhyTxStartCallback m_phyMacTxStartCallback; //!< Tx Start callback
 
   /**
    * List of callbacks to fire if the link changes state (up or down).
    */
   TracedCallback<> m_linkChangeCallbacks;
 
-
   uint32_t m_ifIndex;     //!< Interface index
   mutable uint32_t m_mtu; //!< NetDevice MTU
   bool m_linkUp;          //!< true if the link is up
 
-  State m_state;          //!< State of the NetDevice
-  Ptr<Packet> m_currentPkt;  //!< Current packet
-  Ptr<Object> m_phy;      //!< PHY object
+  State m_state;            //!< State of the NetDevice
+  Ptr<Packet> m_currentPkt; //!< Current packet
+  Ptr<Object> m_phy;        //!< PHY object
 };
-
 
 } // namespace ns3
 

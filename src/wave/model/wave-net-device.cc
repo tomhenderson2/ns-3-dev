@@ -17,19 +17,23 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  *         Junling Bu <linlinjavaer@gmail.com>
  */
-#include <algorithm>
-#include "ns3/node.h"
-#include "ns3/wifi-phy.h"
-#include "ns3/llc-snap-header.h"
-#include "ns3/channel.h"
-#include "ns3/log.h"
-#include "ns3/socket.h"
-#include "ns3/object-map.h"
-#include "ns3/object-vector.h"
 #include "wave-net-device.h"
+
 #include "higher-tx-tag.h"
 
-namespace ns3 {
+#include "ns3/channel.h"
+#include "ns3/llc-snap-header.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/object-map.h"
+#include "ns3/object-vector.h"
+#include "ns3/socket.h"
+#include "ns3/wifi-phy.h"
+
+#include <algorithm>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WaveNetDevice");
 
@@ -38,53 +42,61 @@ NS_OBJECT_ENSURE_REGISTERED (WaveNetDevice);
 TypeId
 WaveNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WaveNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("Wave")
-    .AddConstructor<WaveNetDevice> ()
-    .AddAttribute ("Mtu", "The MAC-level Maximum Transmission Unit",
-                   UintegerValue (MAX_MSDU_SIZE - LLC_SNAP_HEADER_LENGTH),
-                   MakeUintegerAccessor (&WaveNetDevice::SetMtu,
-                                         &WaveNetDevice::GetMtu),
-                   MakeUintegerChecker<uint16_t> (1,MAX_MSDU_SIZE - LLC_SNAP_HEADER_LENGTH))
-    .AddAttribute ("Channel", "The channel attached to this device",
-                   PointerValue (),
-                   MakePointerAccessor (&WaveNetDevice::GetChannel),
-                   MakePointerChecker<Channel> ())
-    .AddAttribute ("PhyEntities", "The PHY entities attached to this device.",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&WaveNetDevice::m_phyEntities),
-                   MakeObjectVectorChecker<WifiPhy> ())
-    .AddAttribute ("MacEntities", "The MAC layer attached to this device.",
-                   ObjectMapValue (),
-                   MakeObjectMapAccessor (&WaveNetDevice::m_macEntities),
-                   MakeObjectMapChecker<OcbWifiMac> ())
-    .AddAttribute ("ChannelScheduler", "The channel scheduler attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WaveNetDevice::SetChannelScheduler,
-                                        &WaveNetDevice::GetChannelScheduler),
-                   MakePointerChecker<ChannelScheduler> ())
-    .AddAttribute ("ChannelManager", "The channel manager attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WaveNetDevice::SetChannelManager,
-                                        &WaveNetDevice::GetChannelManager),
-                   MakePointerChecker<ChannelManager> ())
-    .AddAttribute ("ChannelCoordinator", "The channel coordinator attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WaveNetDevice::SetChannelCoordinator,
-                                        &WaveNetDevice::GetChannelCoordinator),
-                   MakePointerChecker<ChannelCoordinator> ())
-    .AddAttribute ("VsaManager", "The VSA manager attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&WaveNetDevice::SetVsaManager,
-                                        &WaveNetDevice::GetVsaManager),
-                   MakePointerChecker<VsaManager> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WaveNetDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("Wave")
+            .AddConstructor<WaveNetDevice> ()
+            .AddAttribute (
+                "Mtu",
+                "The MAC-level Maximum Transmission Unit",
+                UintegerValue (MAX_MSDU_SIZE - LLC_SNAP_HEADER_LENGTH),
+                MakeUintegerAccessor (&WaveNetDevice::SetMtu, &WaveNetDevice::GetMtu),
+                MakeUintegerChecker<uint16_t> (1, MAX_MSDU_SIZE - LLC_SNAP_HEADER_LENGTH))
+            .AddAttribute ("Channel",
+                           "The channel attached to this device",
+                           PointerValue (),
+                           MakePointerAccessor (&WaveNetDevice::GetChannel),
+                           MakePointerChecker<Channel> ())
+            .AddAttribute ("PhyEntities",
+                           "The PHY entities attached to this device.",
+                           ObjectVectorValue (),
+                           MakeObjectVectorAccessor (&WaveNetDevice::m_phyEntities),
+                           MakeObjectVectorChecker<WifiPhy> ())
+            .AddAttribute ("MacEntities",
+                           "The MAC layer attached to this device.",
+                           ObjectMapValue (),
+                           MakeObjectMapAccessor (&WaveNetDevice::m_macEntities),
+                           MakeObjectMapChecker<OcbWifiMac> ())
+            .AddAttribute ("ChannelScheduler",
+                           "The channel scheduler attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&WaveNetDevice::SetChannelScheduler,
+                                                &WaveNetDevice::GetChannelScheduler),
+                           MakePointerChecker<ChannelScheduler> ())
+            .AddAttribute ("ChannelManager",
+                           "The channel manager attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&WaveNetDevice::SetChannelManager,
+                                                &WaveNetDevice::GetChannelManager),
+                           MakePointerChecker<ChannelManager> ())
+            .AddAttribute ("ChannelCoordinator",
+                           "The channel coordinator attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&WaveNetDevice::SetChannelCoordinator,
+                                                &WaveNetDevice::GetChannelCoordinator),
+                           MakePointerChecker<ChannelCoordinator> ())
+            .AddAttribute (
+                "VsaManager",
+                "The VSA manager attached to this device.",
+                PointerValue (),
+                MakePointerAccessor (&WaveNetDevice::SetVsaManager, &WaveNetDevice::GetVsaManager),
+                MakePointerChecker<VsaManager> ());
   return tid;
 }
 
 WaveNetDevice::WaveNetDevice (void)
-  : m_txProfile (0)
+    : m_txProfile (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -156,11 +168,12 @@ WaveNetDevice::DoInitialize (void)
       mac->Initialize ();
 
       Ptr<WifiRemoteStationManager> stationManager = mac->GetWifiRemoteStationManager ();
-      // Currently PHY is not attached to MAC and will be dynamically attached and unattached to MAC latter,
-      // however WifiRemoteStationManager in the MAC shall know something  in the PHY such as supported data rates.
-      // Since these information can be treated as same when same PHY devices are added, here we force
-      // all of WifiRemoteStationManagers in multiple MAC entities only associate with single PHY device even there may
-      // be multiple PHY entities. This approach may be strange but can work fine.
+      // Currently PHY is not attached to MAC and will be dynamically attached and unattached to MAC
+      // latter, however WifiRemoteStationManager in the MAC shall know something  in the PHY such
+      // as supported data rates. Since these information can be treated as same when same PHY
+      // devices are added, here we force all of WifiRemoteStationManagers in multiple MAC entities
+      // only associate with single PHY device even there may be multiple PHY entities. This
+      // approach may be strange but can work fine.
       stationManager->SetupPhy (m_phyEntities[0]);
       stationManager->Initialize ();
     }
@@ -187,6 +200,7 @@ WaveNetDevice::AddMac (uint32_t channelNumber, Ptr<OcbWifiMac> mac)
     }
   m_macEntities.insert (std::make_pair (channelNumber, mac));
 }
+
 Ptr<OcbWifiMac>
 WaveNetDevice::GetMac (uint32_t channelNumber) const
 {
@@ -199,7 +213,7 @@ WaveNetDevice::GetMac (uint32_t channelNumber) const
   return i->second;
 }
 
-std::map<uint32_t, Ptr<OcbWifiMac> >
+std::map<uint32_t, Ptr<OcbWifiMac>>
 WaveNetDevice::GetMacs (void) const
 {
   NS_LOG_FUNCTION (this);
@@ -216,6 +230,7 @@ WaveNetDevice::AddPhy (Ptr<WifiPhy> phy)
     }
   m_phyEntities.push_back (phy);
 }
+
 Ptr<WifiPhy>
 WaveNetDevice::GetPhy (uint8_t index) const
 {
@@ -223,7 +238,7 @@ WaveNetDevice::GetPhy (uint8_t index) const
   return m_phyEntities.at (index);
 }
 
-const std::vector<Ptr<WifiPhy> >&
+const std::vector<Ptr<WifiPhy>>&
 WaveNetDevice::GetPhys (void) const
 {
   NS_LOG_FUNCTION (this);
@@ -231,10 +246,10 @@ WaveNetDevice::GetPhys (void) const
 }
 
 bool
-WaveNetDevice::StartVsa (const VsaInfo & vsaInfo)
+WaveNetDevice::StartVsa (const VsaInfo& vsaInfo)
 {
   NS_LOG_FUNCTION (this << &vsaInfo);
-  if (!IsAvailableChannel ( vsaInfo.channelNumber))
+  if (!IsAvailableChannel (vsaInfo.channelNumber))
     {
       return false;
     }
@@ -259,7 +274,6 @@ WaveNetDevice::StartVsa (const VsaInfo & vsaInfo)
   return true;
 }
 
-
 bool
 WaveNetDevice::StopVsa (uint32_t channelNumber)
 {
@@ -280,7 +294,7 @@ WaveNetDevice::SetWaveVsaCallback (WaveVsaCallback vsaCallback)
 }
 
 bool
-WaveNetDevice::StartSch (const SchInfo & schInfo)
+WaveNetDevice::StartSch (const SchInfo& schInfo)
 {
   NS_LOG_FUNCTION (this << &schInfo);
   if (!IsAvailableChannel (schInfo.channelNumber))
@@ -302,7 +316,7 @@ WaveNetDevice::StopSch (uint32_t channelNumber)
 }
 
 bool
-WaveNetDevice::RegisterTxProfile (const TxProfile & txprofile)
+WaveNetDevice::RegisterTxProfile (const TxProfile& txprofile)
 {
   NS_LOG_FUNCTION (this << &txprofile);
   if (m_txProfile != 0)
@@ -323,7 +337,7 @@ WaveNetDevice::RegisterTxProfile (const TxProfile & txprofile)
       NS_LOG_DEBUG ("IP-based packets shall not be transmitted on the CCH");
       return false;
     }
-  if  (txprofile.dataRate == WifiMode () || txprofile.txPowerLevel == 8)
+  if (txprofile.dataRate == WifiMode () || txprofile.txPowerLevel == 8)
     {
       // let MAC layer itself determine tx parameters.
       NS_LOG_DEBUG ("High layer does not want to control tx parameters.");
@@ -335,7 +349,8 @@ WaveNetDevice::RegisterTxProfile (const TxProfile & txprofile)
         {
           if (!((*i)->IsModeSupported (txprofile.dataRate)))
             {
-              NS_LOG_DEBUG ("This data rate " << txprofile.dataRate.GetUniqueName () << " is not supported by current PHY device");
+              NS_LOG_DEBUG ("This data rate " << txprofile.dataRate.GetUniqueName ()
+                                              << " is not supported by current PHY device");
               return false;
             }
         }
@@ -369,7 +384,10 @@ WaveNetDevice::DeleteTxProfile (uint32_t channelNumber)
 }
 
 bool
-WaveNetDevice::SendX (Ptr<Packet> packet, const Address & dest, uint32_t protocol, const TxInfo & txInfo)
+WaveNetDevice::SendX (Ptr<Packet> packet,
+                      const Address& dest,
+                      uint32_t protocol,
+                      const TxInfo& txInfo)
 {
   NS_LOG_FUNCTION (this << packet << dest << protocol << &txInfo);
   if (!IsAvailableChannel (txInfo.channelNumber))
@@ -381,7 +399,8 @@ WaveNetDevice::SendX (Ptr<Packet> packet, const Address & dest, uint32_t protoco
       NS_LOG_DEBUG ("there is no channel access assigned for channel " << txInfo.channelNumber);
       return false;
     }
-  if ((txInfo.channelNumber == CCH) && (protocol == IPv4_PROT_NUMBER || protocol == IPv6_PROT_NUMBER))
+  if ((txInfo.channelNumber == CCH)
+      && (protocol == IPv4_PROT_NUMBER || protocol == IPv6_PROT_NUMBER))
     {
       NS_LOG_DEBUG ("IP-based packets shall not be transmitted on the CCH");
       return false;
@@ -392,7 +411,7 @@ WaveNetDevice::SendX (Ptr<Packet> packet, const Address & dest, uint32_t protoco
       return false;
     }
 
-  if ((txInfo.dataRate == WifiMode ()) ||  (txInfo.txPowerLevel == 8))
+  if ((txInfo.dataRate == WifiMode ()) || (txInfo.txPowerLevel == 8))
     {
       // let MAC layer itself determine tx parameters.
       NS_LOG_DEBUG ("High layer does not want to control tx parameters.");
@@ -402,7 +421,7 @@ WaveNetDevice::SendX (Ptr<Packet> packet, const Address & dest, uint32_t protoco
       // if current PHY devices do not support data rate of the  tx profile
       for (PhyEntitiesI i = m_phyEntities.begin (); i != m_phyEntities.end (); ++i)
         {
-          if ( !((*i)->IsModeSupported (txInfo.dataRate)))
+          if (!((*i)->IsModeSupported (txInfo.dataRate)))
             {
               return false;
             }
@@ -467,36 +486,43 @@ WaveNetDevice::SetChannelManager (Ptr<ChannelManager> channelManager)
 {
   m_channelManager = channelManager;
 }
+
 Ptr<ChannelManager>
 WaveNetDevice::GetChannelManager (void) const
 {
   return m_channelManager;
 }
+
 void
 WaveNetDevice::SetChannelScheduler (Ptr<ChannelScheduler> channelScheduler)
 {
   m_channelScheduler = channelScheduler;
 }
+
 Ptr<ChannelScheduler>
 WaveNetDevice::GetChannelScheduler (void) const
 {
   return m_channelScheduler;
 }
+
 void
 WaveNetDevice::SetChannelCoordinator (Ptr<ChannelCoordinator> channelCoordinator)
 {
   m_channelCoordinator = channelCoordinator;
 }
+
 Ptr<ChannelCoordinator>
 WaveNetDevice::GetChannelCoordinator (void) const
 {
   return m_channelCoordinator;
 }
+
 void
 WaveNetDevice::SetVsaManager (Ptr<VsaManager> vsaManager)
 {
   m_vsaManager = vsaManager;
 }
+
 Ptr<VsaManager>
 WaveNetDevice::GetVsaManager (void) const
 {
@@ -508,17 +534,20 @@ WaveNetDevice::SetIfIndex (const uint32_t index)
 {
   m_ifIndex = index;
 }
+
 uint32_t
 WaveNetDevice::GetIfIndex (void) const
 {
   return m_ifIndex;
 }
+
 Ptr<Channel>
 WaveNetDevice::GetChannel (void) const
 {
   NS_ASSERT (!m_phyEntities.empty ());
   return GetPhy (0)->GetChannel ();
 }
+
 void
 WaveNetDevice::SetAddress (Address address)
 {
@@ -527,11 +556,13 @@ WaveNetDevice::SetAddress (Address address)
       i->second->SetAddress (Mac48Address::ConvertFrom (address));
     }
 }
+
 Address
 WaveNetDevice::GetAddress (void) const
 {
   return (GetMac (CCH))->GetAddress ();
 }
+
 bool
 WaveNetDevice::SetMtu (const uint16_t mtu)
 {
@@ -542,11 +573,13 @@ WaveNetDevice::SetMtu (const uint16_t mtu)
   m_mtu = mtu;
   return true;
 }
+
 uint16_t
 WaveNetDevice::GetMtu (void) const
 {
   return m_mtu;
 }
+
 bool
 WaveNetDevice::IsLinkUp (void) const
 {
@@ -555,40 +588,49 @@ WaveNetDevice::IsLinkUp (void) const
   // Even the device is in channel switch state, packets can still be queued.
   return true;
 }
+
 void
 WaveNetDevice::AddLinkChangeCallback (Callback<void> callback)
 {
   NS_LOG_WARN ("WaveNetDevice is linkup forever, so this callback will be never called");
 }
+
 bool
 WaveNetDevice::IsBroadcast (void) const
 {
   return true;
 }
+
 Address
 WaveNetDevice::GetBroadcast (void) const
 {
   return Mac48Address::GetBroadcast ();
 }
+
 bool
 WaveNetDevice::IsMulticast (void) const
 {
   return true;
 }
+
 Address
 WaveNetDevice::GetMulticast (Ipv4Address multicastGroup) const
 {
   return Mac48Address::GetMulticast (multicastGroup);
 }
-Address WaveNetDevice::GetMulticast (Ipv6Address addr) const
+
+Address
+WaveNetDevice::GetMulticast (Ipv6Address addr) const
 {
   return Mac48Address::GetMulticast (addr);
 }
+
 bool
 WaveNetDevice::IsPointToPoint (void) const
 {
   return false;
 }
+
 bool
 WaveNetDevice::IsBridge (void) const
 {
@@ -606,7 +648,8 @@ WaveNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocol)
     }
   if (!m_channelScheduler->IsChannelAccessAssigned (m_txProfile->channelNumber))
     {
-      NS_LOG_DEBUG ("there is no channel access assigned for channel " << m_txProfile->channelNumber);
+      NS_LOG_DEBUG ("there is no channel access assigned for channel "
+                    << m_txProfile->channelNumber);
       return false;
     }
   if (m_txProfile->dataRate == WifiMode () || m_txProfile->txPowerLevel == 8)
@@ -628,7 +671,8 @@ WaveNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocol)
   llc.SetType (protocol);
   packet->AddHeader (llc);
 
-  // qos tag is already inserted into the packet by high layer  or with default value 7 if high layer forget it.
+  // qos tag is already inserted into the packet by high layer  or with default value 7 if high
+  // layer forget it.
   Ptr<WifiMac> mac = GetMac (m_txProfile->channelNumber);
   Mac48Address realTo = Mac48Address::ConvertFrom (dest);
   mac->NotifyTx (packet);
@@ -644,6 +688,7 @@ WaveNetDevice::NeedsArp (void) const
   // so return true always.
   return true;
 }
+
 void
 WaveNetDevice::SetReceiveCallback (NetDevice::ReceiveCallback cb)
 {
@@ -711,7 +756,10 @@ WaveNetDevice::ForwardUp (Ptr<const Packet> packet, Mac48Address from, Mac48Addr
 }
 
 bool
-WaveNetDevice::SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocol)
+WaveNetDevice::SendFrom (Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
+                         uint16_t protocol)
 {
   NS_LOG_FUNCTION (this << packet << source << dest << protocol);
   return false;

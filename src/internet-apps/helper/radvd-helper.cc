@@ -19,12 +19,12 @@
  */
 
 #include "radvd-helper.h"
-#include "ns3/log.h"
+
 #include "ns3/assert.h"
-#include "ns3/radvd.h"
+#include "ns3/log.h"
 #include "ns3/radvd-interface.h"
 #include "ns3/radvd-prefix.h"
-
+#include "ns3/radvd.h"
 
 namespace ns3
 {
@@ -36,12 +36,14 @@ RadvdHelper::RadvdHelper ()
   m_factory.SetTypeId (Radvd::GetTypeId ());
 }
 
-void RadvdHelper::AddAnnouncedPrefix (uint32_t interface, Ipv6Address prefix, uint32_t prefixLength)
+void
+RadvdHelper::AddAnnouncedPrefix (uint32_t interface, Ipv6Address prefix, uint32_t prefixLength)
 {
-  NS_LOG_FUNCTION (this << int(interface) << prefix << int(prefixLength));
+  NS_LOG_FUNCTION (this << int (interface) << prefix << int (prefixLength));
   if (prefixLength != 64)
     {
-      NS_LOG_WARN ("Adding a non-64 prefix is generally a bad idea. Autoconfiguration might not work.");
+      NS_LOG_WARN (
+          "Adding a non-64 prefix is generally a bad idea. Autoconfiguration might not work.");
     }
 
   bool prefixFound = false;
@@ -57,7 +59,8 @@ void RadvdHelper::AddAnnouncedPrefix (uint32_t interface, Ipv6Address prefix, ui
         {
           if ((*iter)->GetNetwork () == prefix)
             {
-              NS_LOG_LOGIC ("Not adding the same prefix twice, skipping " << prefix << " " << int(prefixLength));
+              NS_LOG_LOGIC ("Not adding the same prefix twice, skipping " << prefix << " "
+                                                                          << int (prefixLength));
               prefixFound = true;
               break;
             }
@@ -70,7 +73,8 @@ void RadvdHelper::AddAnnouncedPrefix (uint32_t interface, Ipv6Address prefix, ui
     }
 }
 
-void RadvdHelper::EnableDefaultRouterForInterface (uint32_t interface)
+void
+RadvdHelper::EnableDefaultRouterForInterface (uint32_t interface)
 {
   if (m_radvdInterfaces.find (interface) == m_radvdInterfaces.end ())
     {
@@ -80,7 +84,8 @@ void RadvdHelper::EnableDefaultRouterForInterface (uint32_t interface)
   m_radvdInterfaces[interface]->SetDefaultLifeTime (3 * maxRtrAdvInterval / 1000);
 }
 
-void RadvdHelper::DisableDefaultRouterForInterface (uint32_t interface)
+void
+RadvdHelper::DisableDefaultRouterForInterface (uint32_t interface)
 {
   if (m_radvdInterfaces.find (interface) == m_radvdInterfaces.end ())
     {
@@ -89,7 +94,8 @@ void RadvdHelper::DisableDefaultRouterForInterface (uint32_t interface)
   m_radvdInterfaces[interface]->SetDefaultLifeTime (0);
 }
 
-Ptr<RadvdInterface> RadvdHelper::GetRadvdInterface (uint32_t interface)
+Ptr<RadvdInterface>
+RadvdHelper::GetRadvdInterface (uint32_t interface)
 {
   if (m_radvdInterfaces.find (interface) == m_radvdInterfaces.end ())
     {
@@ -98,21 +104,25 @@ Ptr<RadvdInterface> RadvdHelper::GetRadvdInterface (uint32_t interface)
   return m_radvdInterfaces[interface];
 }
 
-void RadvdHelper::ClearPrefixes ()
+void
+RadvdHelper::ClearPrefixes ()
 {
   m_radvdInterfaces.clear ();
 }
 
-void RadvdHelper::SetAttribute (std::string name, const AttributeValue& value)
+void
+RadvdHelper::SetAttribute (std::string name, const AttributeValue& value)
 {
   m_factory.Set (name, value);
 }
 
-ApplicationContainer RadvdHelper::Install (Ptr<Node> node)
+ApplicationContainer
+RadvdHelper::Install (Ptr<Node> node)
 {
   ApplicationContainer apps;
   Ptr<Radvd> radvd = m_factory.Create<Radvd> ();
-  for (RadvdInterfaceMapI iter = m_radvdInterfaces.begin (); iter != m_radvdInterfaces.end (); iter++)
+  for (RadvdInterfaceMapI iter = m_radvdInterfaces.begin (); iter != m_radvdInterfaces.end ();
+       iter++)
     {
       if (!iter->second->GetPrefixes ().empty ())
         {
@@ -125,4 +135,3 @@ ApplicationContainer RadvdHelper::Install (Ptr<Node> node)
 }
 
 } /* namespace ns3 */
-

@@ -23,14 +23,15 @@
 #define LTE_SIMPLE_SPECTRUM_PHY_H
 
 #include <ns3/event-id.h>
-#include <ns3/spectrum-value.h>
 #include <ns3/mobility-model.h>
 #include <ns3/net-device.h>
-#include <ns3/spectrum-phy.h>
 #include <ns3/spectrum-channel.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-value.h>
 #include <ns3/traced-callback.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup lte
@@ -46,7 +47,6 @@ namespace ns3 {
 
 class LteSimpleSpectrumPhy : public SpectrumPhy
 {
-
 public:
   LteSimpleSpectrumPhy ();
   virtual ~LteSimpleSpectrumPhy ();
@@ -82,22 +82,17 @@ public:
   void SetCellId (uint16_t cellId);
 
 private:
-  Ptr<MobilityModel> m_mobility; ///< the mobility model
-  Ptr<AntennaModel> m_antenna; ///< the antenna model
-  Ptr<NetDevice> m_device; ///< the device
-  Ptr<SpectrumChannel> m_channel; ///< the channel
+  Ptr<MobilityModel> m_mobility;              ///< the mobility model
+  Ptr<AntennaModel> m_antenna;                ///< the antenna model
+  Ptr<NetDevice> m_device;                    ///< the device
+  Ptr<SpectrumChannel> m_channel;             ///< the channel
   Ptr<const SpectrumModel> m_rxSpectrumModel; ///< the spectrum model
 
   uint16_t m_cellId; ///< the cell ID
 
-  TracedCallback< Ptr<const SpectrumValue> > m_rxStart; ///< receive start trace callback function
+  TracedCallback<Ptr<const SpectrumValue>> m_rxStart; ///< receive start trace callback function
 };
 
-
-
-
-
-
-}
+} // namespace ns3
 
 #endif /* LTE_SIMPLE_SPECTRUM_PHY_H */

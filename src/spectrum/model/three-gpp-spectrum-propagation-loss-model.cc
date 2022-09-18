@@ -20,19 +20,23 @@
  *
  */
 
-#include "ns3/log.h"
-#include "three-gpp-channel-model.h"
 #include "three-gpp-spectrum-propagation-loss-model.h"
+
 #include "spectrum-signal-parameters.h"
+#include "three-gpp-channel-model.h"
+
+#include "ns3/double.h"
+#include "ns3/log.h"
 #include "ns3/net-device.h"
 #include "ns3/node.h"
-#include "ns3/double.h"
-#include "ns3/string.h"
-#include "ns3/simulator.h"
 #include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ThreeGppSpectrumPropagationLossModel");
 
@@ -59,17 +63,18 @@ ThreeGppSpectrumPropagationLossModel::DoDispose ()
 TypeId
 ThreeGppSpectrumPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ThreeGppSpectrumPropagationLossModel")
-    .SetParent<PhasedArraySpectrumPropagationLossModel> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<ThreeGppSpectrumPropagationLossModel> ()
-    .AddAttribute ("ChannelModel",
-                   "The channel model. It needs to implement the MatrixBasedChannelModel interface",
-                   StringValue ("ns3::ThreeGppChannelModel"),
-                   MakePointerAccessor (&ThreeGppSpectrumPropagationLossModel::SetChannelModel,
-                                        &ThreeGppSpectrumPropagationLossModel::GetChannelModel),
-                   MakePointerChecker<MatrixBasedChannelModel> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ThreeGppSpectrumPropagationLossModel")
+            .SetParent<PhasedArraySpectrumPropagationLossModel> ()
+            .SetGroupName ("Spectrum")
+            .AddConstructor<ThreeGppSpectrumPropagationLossModel> ()
+            .AddAttribute (
+                "ChannelModel",
+                "The channel model. It needs to implement the MatrixBasedChannelModel interface",
+                StringValue ("ns3::ThreeGppChannelModel"),
+                MakePointerAccessor (&ThreeGppSpectrumPropagationLossModel::SetChannelModel,
+                                     &ThreeGppSpectrumPropagationLossModel::GetChannelModel),
+                MakePointerChecker<MatrixBasedChannelModel> ());
   return tid;
 }
 
@@ -94,21 +99,24 @@ ThreeGppSpectrumPropagationLossModel::GetFrequency () const
 }
 
 void
-ThreeGppSpectrumPropagationLossModel::SetChannelModelAttribute (const std::string &name, const AttributeValue &value)
+ThreeGppSpectrumPropagationLossModel::SetChannelModelAttribute (const std::string& name,
+                                                                const AttributeValue& value)
 {
   m_channelModel->SetAttribute (name, value);
 }
 
 void
-ThreeGppSpectrumPropagationLossModel::GetChannelModelAttribute (const std::string &name, AttributeValue &value) const
+ThreeGppSpectrumPropagationLossModel::GetChannelModelAttribute (const std::string& name,
+                                                                AttributeValue& value) const
 {
   m_channelModel->GetAttribute (name, value);
 }
 
 PhasedArrayModel::ComplexVector
-ThreeGppSpectrumPropagationLossModel::CalcLongTerm (Ptr<const MatrixBasedChannelModel::ChannelMatrix> params,
-                                                    const PhasedArrayModel::ComplexVector &sW,
-                                                    const PhasedArrayModel::ComplexVector &uW) const
+ThreeGppSpectrumPropagationLossModel::CalcLongTerm (
+    Ptr<const MatrixBasedChannelModel::ChannelMatrix> params,
+    const PhasedArrayModel::ComplexVector& sW,
+    const PhasedArrayModel::ComplexVector& uW) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -119,8 +127,9 @@ ThreeGppSpectrumPropagationLossModel::CalcLongTerm (Ptr<const MatrixBasedChannel
   NS_ASSERT (sAntenna == params->m_channel.at (0).size ());
 
   NS_LOG_DEBUG ("CalcLongTerm with sAntenna " << sAntenna << " uAntenna " << uAntenna);
-  //store the long term part to reduce computation load
-  //only the small scale fading needs to be updated if the large scale parameters and antenna weights remain unchanged.
+  // store the long term part to reduce computation load
+  // only the small scale fading needs to be updated if the large scale parameters and antenna
+  // weights remain unchanged.
   PhasedArrayModel::ComplexVector longTerm;
   uint8_t numCluster = static_cast<uint8_t> (params->m_channel[0][0].size ());
 
@@ -145,17 +154,19 @@ ThreeGppSpectrumPropagationLossModel::CalcLongTerm (Ptr<const MatrixBasedChannel
 }
 
 Ptr<SpectrumValue>
-ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (Ptr<SpectrumValue> txPsd,
-                                                           PhasedArrayModel::ComplexVector longTerm,
-                                                           Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
-                                                           Ptr<const MatrixBasedChannelModel::ChannelParams> channelParams,
-                                                           const ns3::Vector &sSpeed, const ns3::Vector &uSpeed) const
+ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (
+    Ptr<SpectrumValue> txPsd,
+    PhasedArrayModel::ComplexVector longTerm,
+    Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
+    Ptr<const MatrixBasedChannelModel::ChannelParams> channelParams,
+    const ns3::Vector& sSpeed,
+    const ns3::Vector& uSpeed) const
 {
   NS_LOG_FUNCTION (this);
 
   Ptr<SpectrumValue> tempPsd = Copy<SpectrumValue> (txPsd);
 
-  //channel[rx][tx][cluster]
+  // channel[rx][tx][cluster]
   uint8_t numCluster = static_cast<uint8_t> (channelMatrix->m_channel[0][0].size ());
 
   // compute the doppler term
@@ -218,16 +229,19 @@ ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (Ptr<SpectrumValue> tx
       // By default, m_vScatt is set to 0, so there is no additional Doppler
       // contribution.
 
-      double alpha = channelParams->m_alpha [cIndex];
-      double D = channelParams->m_D [cIndex];
+      double alpha = channelParams->m_alpha[cIndex];
+      double D = channelParams->m_D[cIndex];
 
-      //cluster angle angle[direction][n], where direction = 0(aoa), 1(zoa).
-      double tempDoppler = factor * ((sin (zoa [cIndex] * M_PI / 180) * cos (aoa [cIndex] * M_PI / 180) * uSpeed.x
-                                      + sin (zoa [cIndex] * M_PI / 180) * sin (aoa [cIndex] * M_PI / 180) * uSpeed.y
-                                      + cos (zoa [cIndex] * M_PI / 180) * uSpeed.z)
-                                     + (sin (zod [cIndex] * M_PI / 180) * cos (aod [cIndex] * M_PI / 180) * sSpeed.x
-                                        + sin (zod [cIndex] * M_PI / 180) * sin (aod [cIndex] * M_PI / 180) * sSpeed.y
-                                        + cos (zod [cIndex] * M_PI / 180) * sSpeed.z) + 2 * alpha * D);
+      // cluster angle angle[direction][n], where direction = 0(aoa), 1(zoa).
+      double tempDoppler
+          = factor
+            * ((sin (zoa[cIndex] * M_PI / 180) * cos (aoa[cIndex] * M_PI / 180) * uSpeed.x
+                + sin (zoa[cIndex] * M_PI / 180) * sin (aoa[cIndex] * M_PI / 180) * uSpeed.y
+                + cos (zoa[cIndex] * M_PI / 180) * uSpeed.z)
+               + (sin (zod[cIndex] * M_PI / 180) * cos (aod[cIndex] * M_PI / 180) * sSpeed.x
+                  + sin (zod[cIndex] * M_PI / 180) * sin (aod[cIndex] * M_PI / 180) * sSpeed.y
+                  + cos (zod[cIndex] * M_PI / 180) * sSpeed.z)
+               + 2 * alpha * D);
       doppler.push_back (std::complex<double> (cos (tempDoppler), sin (tempDoppler)));
     }
 
@@ -235,7 +249,7 @@ ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (Ptr<SpectrumValue> tx
 
   // apply the doppler term and the propagation delay to the long term component
   // to obtain the beamforming gain
-  auto vit = tempPsd->ValuesBegin (); // psd iterator
+  auto vit = tempPsd->ValuesBegin ();      // psd iterator
   auto sbit = tempPsd->ConstBandsBegin (); // band iterator
   while (vit != tempPsd->ValuesEnd ())
     {
@@ -246,7 +260,9 @@ ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (Ptr<SpectrumValue> tx
           for (uint8_t cIndex = 0; cIndex < numCluster; cIndex++)
             {
               double delay = -2 * M_PI * fsb * (channelParams->m_delay[cIndex]);
-              subsbandGain = subsbandGain + longTerm[cIndex] * doppler[cIndex] * std::complex<double> (cos (delay), sin (delay));
+              subsbandGain = subsbandGain
+                             + longTerm[cIndex] * doppler[cIndex]
+                                   * std::complex<double> (cos (delay), sin (delay));
             }
           *vit = (*vit) * (norm (subsbandGain));
         }
@@ -257,11 +273,13 @@ ThreeGppSpectrumPropagationLossModel::CalcBeamformingGain (Ptr<SpectrumValue> tx
 }
 
 PhasedArrayModel::ComplexVector
-ThreeGppSpectrumPropagationLossModel::GetLongTerm (Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
-                                                   Ptr<const PhasedArrayModel> aPhasedArrayModel,
-                                                   Ptr<const PhasedArrayModel> bPhasedArrayModel) const
+ThreeGppSpectrumPropagationLossModel::GetLongTerm (
+    Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix,
+    Ptr<const PhasedArrayModel> aPhasedArrayModel,
+    Ptr<const PhasedArrayModel> bPhasedArrayModel) const
 {
-  PhasedArrayModel::ComplexVector longTerm; // vector containing the long term component for each cluster
+  PhasedArrayModel::ComplexVector
+      longTerm; // vector containing the long term component for each cluster
 
   // check if the channel matrix was generated considering a as the s-node and
   // b as the u-node or viceversa
@@ -277,11 +295,12 @@ ThreeGppSpectrumPropagationLossModel::GetLongTerm (Ptr<const MatrixBasedChannelM
       uW = aPhasedArrayModel->GetBeamformingVector ();
     }
 
-  bool update = false; // indicates whether the long term has to be updated
+  bool update = false;   // indicates whether the long term has to be updated
   bool notFound = false; // indicates if the long term has not been computed yet
 
   // compute the long term key, the key is unique for each tx-rx pair
-  uint64_t longTermId = MatrixBasedChannelModel::GetKey (aPhasedArrayModel->GetId (), bPhasedArrayModel->GetId ());
+  uint64_t longTermId
+      = MatrixBasedChannelModel::GetKey (aPhasedArrayModel->GetId (), bPhasedArrayModel->GetId ());
 
   // look for the long term in the map and check if it is valid
   if (m_longTermMap.find (longTermId) != m_longTermMap.end ())
@@ -292,10 +311,9 @@ ThreeGppSpectrumPropagationLossModel::GetLongTerm (Ptr<const MatrixBasedChannelM
       // check if the channel matrix has been updated
       // or the s beam has been changed
       // or the u beam has been changed
-      update = (m_longTermMap[longTermId]->m_channel->m_generatedTime != channelMatrix->m_generatedTime
-                || m_longTermMap[longTermId]->m_sW != sW
-                || m_longTermMap[longTermId]->m_uW != uW);
-
+      update
+          = (m_longTermMap[longTermId]->m_channel->m_generatedTime != channelMatrix->m_generatedTime
+             || m_longTermMap[longTermId]->m_sW != sW || m_longTermMap[longTermId]->m_uW != uW);
     }
   else
     {
@@ -323,18 +341,20 @@ ThreeGppSpectrumPropagationLossModel::GetLongTerm (Ptr<const MatrixBasedChannelM
 }
 
 Ptr<SpectrumValue>
-ThreeGppSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                                    Ptr<const MobilityModel> a,
-                                                                    Ptr<const MobilityModel> b,
-                                                                    Ptr<const PhasedArrayModel> aPhasedArrayModel,
-                                                                    Ptr<const PhasedArrayModel> bPhasedArrayModel) const
+ThreeGppSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (
+    Ptr<const SpectrumSignalParameters> params,
+    Ptr<const MobilityModel> a,
+    Ptr<const MobilityModel> b,
+    Ptr<const PhasedArrayModel> aPhasedArrayModel,
+    Ptr<const PhasedArrayModel> bPhasedArrayModel) const
 {
   NS_LOG_FUNCTION (this);
   uint32_t aId = a->GetObject<Node> ()->GetId (); // id of the node a
   uint32_t bId = b->GetObject<Node> ()->GetId (); // id of the node b
 
   NS_ASSERT (aId != bId);
-  NS_ASSERT_MSG (a->GetDistanceFrom (b) > 0.0, "The position of a and b devices cannot be the same");
+  NS_ASSERT_MSG (a->GetDistanceFrom (b) > 0.0,
+                 "The position of a and b devices cannot be the same");
 
   Ptr<SpectrumValue> rxPsd = Copy<SpectrumValue> (params->psd);
 
@@ -346,17 +366,24 @@ ThreeGppSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (Ptr<const Sp
   NS_ASSERT_MSG (bPhasedArrayModel, "Antenna not found for device " << bId);
   NS_LOG_DEBUG ("b node " << bId << " antenna " << bPhasedArrayModel);
 
-  Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix = m_channelModel->GetChannel (a, b, aPhasedArrayModel, bPhasedArrayModel);
-  Ptr<const MatrixBasedChannelModel::ChannelParams> channelParams = m_channelModel->GetParams (a, b);
+  Ptr<const MatrixBasedChannelModel::ChannelMatrix> channelMatrix
+      = m_channelModel->GetChannel (a, b, aPhasedArrayModel, bPhasedArrayModel);
+  Ptr<const MatrixBasedChannelModel::ChannelParams> channelParams
+      = m_channelModel->GetParams (a, b);
 
   // retrieve the long term component
-  PhasedArrayModel::ComplexVector longTerm = GetLongTerm (channelMatrix, aPhasedArrayModel, bPhasedArrayModel);
+  PhasedArrayModel::ComplexVector longTerm
+      = GetLongTerm (channelMatrix, aPhasedArrayModel, bPhasedArrayModel);
 
   // apply the beamforming gain
-  rxPsd = CalcBeamformingGain (rxPsd, longTerm, channelMatrix, channelParams, a->GetVelocity (), b->GetVelocity ());
+  rxPsd = CalcBeamformingGain (rxPsd,
+                               longTerm,
+                               channelMatrix,
+                               channelParams,
+                               a->GetVelocity (),
+                               b->GetVelocity ());
 
   return rxPsd;
 }
 
-
-}  // namespace ns3
+} // namespace ns3

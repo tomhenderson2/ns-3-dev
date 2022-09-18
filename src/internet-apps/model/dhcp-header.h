@@ -27,7 +27,8 @@
 
 #include "ns3/header.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup internet-apps
@@ -100,25 +101,25 @@ public:
   /// BOOTP options
   enum Options
   {
-    OP_MASK = 1,        //!< BOOTP Option 1: Address Mask
-    OP_ROUTE = 3,       //!< BOOTP Option 3: Router Option
-    OP_ADDREQ = 50,     //!< BOOTP Option 50: Requested Address
-    OP_LEASE = 51,      //!< BOOTP Option 51: Address Lease Time
-    OP_MSGTYPE = 53,    //!< BOOTP Option 53: DHCP Message Type
-    OP_SERVID = 54,     //!< BOOTP Option 54: Server Identifier
-    OP_RENEW = 58,      //!< BOOTP Option 58: Address Renewal Time
-    OP_REBIND = 59,     //!< BOOTP Option 59: Address Rebind Time
-    OP_END = 255        //!< BOOTP Option 255: END
+    OP_MASK = 1,     //!< BOOTP Option 1: Address Mask
+    OP_ROUTE = 3,    //!< BOOTP Option 3: Router Option
+    OP_ADDREQ = 50,  //!< BOOTP Option 50: Requested Address
+    OP_LEASE = 51,   //!< BOOTP Option 51: Address Lease Time
+    OP_MSGTYPE = 53, //!< BOOTP Option 53: DHCP Message Type
+    OP_SERVID = 54,  //!< BOOTP Option 54: Server Identifier
+    OP_RENEW = 58,   //!< BOOTP Option 58: Address Renewal Time
+    OP_REBIND = 59,  //!< BOOTP Option 59: Address Rebind Time
+    OP_END = 255     //!< BOOTP Option 255: END
   };
 
   /// DHCP messages
   enum Messages
   {
-    DHCPDISCOVER = 0,     //!< Code for DHCP Discover
-    DHCPOFFER = 1,        //!< Code for DHCP Offer
-    DHCPREQ = 2,          //!< Code for DHCP Request
-    DHCPACK = 4,          //!< Code for DHCP ACK
-    DHCPNACK = 5          //!< Code for DHCP NACK
+    DHCPDISCOVER = 0, //!< Code for DHCP Discover
+    DHCPOFFER = 1,    //!< Code for DHCP Offer
+    DHCPREQ = 2,      //!< Code for DHCP Request
+    DHCPACK = 4,      //!< Code for DHCP ACK
+    DHCPNACK = 5      //!< Code for DHCP NACK
   };
 
   /**
@@ -285,36 +286,36 @@ public:
 
 private:
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
-  uint8_t m_op;                          //!< The DHCP Message type
-  uint8_t m_bootp;                       //!< The BOOTP Message type
-  uint8_t m_hType;                       //!< The hardware type
-  uint8_t m_hLen;                        //!< The hardware length
-  uint8_t m_hops;                        //!< The number of hops covered by the message
-  uint32_t m_xid;                        //!< The transaction number
-  uint32_t m_mask;                       //!< The mask of the network
-  uint32_t m_len;                        //!< The length of the header
-  uint16_t m_secs;                       //!< Seconds elapsed
-  uint16_t m_flags;                      //!< BOOTP flags
-  uint8_t m_chaddr[16];                  //!< The address identifier
-  Ipv4Address m_yiAddr;                  //!< Your (client) IP address
-  Ipv4Address m_ciAddr;                  //!< The IP address of the client
-  Ipv4Address m_siAddr;                  //!< Next Server IP address
-  Ipv4Address m_giAddr;                  //!< Relay Agent IP address
-  Ipv4Address m_dhcps;                   //!< DHCP server IP address
-  Ipv4Address m_req;                     //!< Requested Address
-  Ipv4Address m_route;                   //!< Router Option Address
-  uint8_t m_sname[64];                   //!< Server name (Padded for now)
-  uint8_t m_file[128];                   //!< File name (Padded for now)
-  uint8_t m_magic_cookie[4];             //!< DHCP Magic Cookie
-  uint32_t m_lease;                      //!< The lease time of the address
-  uint32_t m_renew;                      //!< The renewal time for the client
-  uint32_t m_rebind;                     //!< The rebinding time for the client
-  bool m_opt[255];                       //!< BOOTP option list
+  uint8_t m_op;              //!< The DHCP Message type
+  uint8_t m_bootp;           //!< The BOOTP Message type
+  uint8_t m_hType;           //!< The hardware type
+  uint8_t m_hLen;            //!< The hardware length
+  uint8_t m_hops;            //!< The number of hops covered by the message
+  uint32_t m_xid;            //!< The transaction number
+  uint32_t m_mask;           //!< The mask of the network
+  uint32_t m_len;            //!< The length of the header
+  uint16_t m_secs;           //!< Seconds elapsed
+  uint16_t m_flags;          //!< BOOTP flags
+  uint8_t m_chaddr[16];      //!< The address identifier
+  Ipv4Address m_yiAddr;      //!< Your (client) IP address
+  Ipv4Address m_ciAddr;      //!< The IP address of the client
+  Ipv4Address m_siAddr;      //!< Next Server IP address
+  Ipv4Address m_giAddr;      //!< Relay Agent IP address
+  Ipv4Address m_dhcps;       //!< DHCP server IP address
+  Ipv4Address m_req;         //!< Requested Address
+  Ipv4Address m_route;       //!< Router Option Address
+  uint8_t m_sname[64];       //!< Server name (Padded for now)
+  uint8_t m_file[128];       //!< File name (Padded for now)
+  uint8_t m_magic_cookie[4]; //!< DHCP Magic Cookie
+  uint32_t m_lease;          //!< The lease time of the address
+  uint32_t m_renew;          //!< The renewal time for the client
+  uint32_t m_rebind;         //!< The rebinding time for the client
+  bool m_opt[255];           //!< BOOTP option list
 };
 
 } // namespace ns3

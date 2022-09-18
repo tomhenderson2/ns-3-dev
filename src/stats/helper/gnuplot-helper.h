@@ -21,16 +21,18 @@
 #ifndef GNUPLOT_HELPER_H
 #define GNUPLOT_HELPER_H
 
-#include <map>
-#include <utility>
-#include <string>
-#include "ns3/object-factory.h"
-#include "ns3/ptr.h"
-#include "ns3/probe.h"
 #include "ns3/gnuplot-aggregator.h"
+#include "ns3/object-factory.h"
+#include "ns3/probe.h"
+#include "ns3/ptr.h"
 #include "ns3/time-series-adaptor.h"
 
-namespace ns3 {
+#include <map>
+#include <string>
+#include <utility>
+
+namespace ns3
+{
 
 /**
  * \ingroup gnuplot
@@ -63,11 +65,11 @@ public:
    * ".plt", and a shell script to generate the gnuplot named
    * outputFileNameWithoutExtension + ".sh".
    */
-  GnuplotHelper (const std::string &outputFileNameWithoutExtension,
-                 const std::string &title,
-                 const std::string &xLegend,
-                 const std::string &yLegend,
-                 const std::string &terminalType = "png");
+  GnuplotHelper (const std::string& outputFileNameWithoutExtension,
+                 const std::string& title,
+                 const std::string& xLegend,
+                 const std::string& yLegend,
+                 const std::string& terminalType = "png");
 
   virtual ~GnuplotHelper ();
 
@@ -87,11 +89,11 @@ public:
    * to generate the gnuplot named outputFileNameWithoutExtension +
    * ".sh".
    */
-  void ConfigurePlot (const std::string &outputFileNameWithoutExtension,
-                      const std::string &title,
-                      const std::string &xLegend,
-                      const std::string &yLegend,
-                      const std::string &terminalType = "png");
+  void ConfigurePlot (const std::string& outputFileNameWithoutExtension,
+                      const std::string& title,
+                      const std::string& xLegend,
+                      const std::string& yLegend,
+                      const std::string& terminalType = "png");
 
   /**
    * \param typeId the type ID for the probe used when it is created.
@@ -119,10 +121,10 @@ public:
    * then dataset titles like "bytes-0 0" or "bytes-12 9" will be
    * possible as labels for the datasets that are plotted.
    */
-  void PlotProbe (const std::string &typeId,
-                  const std::string &path,
-                  const std::string &probeTraceSource,
-                  const std::string &title,
+  void PlotProbe (const std::string& typeId,
+                  const std::string& path,
+                  const std::string& probeTraceSource,
+                  const std::string& title,
                   enum GnuplotAggregator::KeyLocation keyLocation = GnuplotAggregator::KEY_INSIDE);
 
   /**
@@ -130,7 +132,7 @@ public:
    *
    * \brief Adds a time series adaptor to be used to make the plot.
    */
-  void AddTimeSeriesAdaptor (const std::string &adaptorName);
+  void AddTimeSeriesAdaptor (const std::string& adaptorName);
 
   /**
    * \param probeName the probe's name.
@@ -149,7 +151,6 @@ public:
   Ptr<GnuplotAggregator> GetAggregator ();
 
 private:
-
   /**
    * \param typeId the type ID for the probe used when it is created.
    * \param probeName the probe's name.
@@ -157,9 +158,7 @@ private:
    *
    * \brief Adds a probe to be used to make the plot.
    */
-  void AddProbe (const std::string &typeId,
-                 const std::string &probeName,
-                 const std::string &path);
+  void AddProbe (const std::string& typeId, const std::string& probeName, const std::string& path);
 
   /**
    * \brief Constructs the aggregator.
@@ -176,11 +175,11 @@ private:
    *
    * \brief Connects the probe to the aggregator.
    */
-  void ConnectProbeToAggregator (const std::string &typeId,
-                                 const std::string &matchIdentifier,
-                                 const std::string &path,
-                                 const std::string &probeTraceSource,
-                                 const std::string &title);
+  void ConnectProbeToAggregator (const std::string& typeId,
+                                 const std::string& matchIdentifier,
+                                 const std::string& path,
+                                 const std::string& probeTraceSource,
+                                 const std::string& title);
 
   /// Used to create the probes and collectors as they are added.
   ObjectFactory m_factory;
@@ -189,10 +188,10 @@ private:
   Ptr<GnuplotAggregator> m_aggregator;
 
   /// Maps probe names to probes.
-  std::map<std::string, std::pair <Ptr<Probe>, std::string> > m_probeMap;
+  std::map<std::string, std::pair<Ptr<Probe>, std::string>> m_probeMap;
 
   /// Maps time series adaptor names to time series adaptors.
-  std::map<std::string, Ptr<TimeSeriesAdaptor> > m_timeSeriesAdaptorMap;
+  std::map<std::string, Ptr<TimeSeriesAdaptor>> m_timeSeriesAdaptorMap;
 
   /// Number of plot probes that have been created.
   uint32_t m_plotProbeCount;
@@ -213,7 +212,6 @@ private:
   std::string m_terminalType;
 
 }; // class GnuplotHelper
-
 
 } // namespace ns3
 

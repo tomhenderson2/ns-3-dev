@@ -19,44 +19,48 @@
  */
 
 #include "sqlite-data-output.h"
-#include <sstream>
+
+#include "data-calculator.h"
+#include "data-collector.h"
+#include "sqlite-output.h"
 
 #include "ns3/log.h"
 #include "ns3/nstime.h"
 
-#include "data-collector.h"
-#include "data-calculator.h"
-#include "sqlite-output.h"
+#include <sstream>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SqliteDataOutput");
 
 SqliteDataOutput::SqliteDataOutput ()
-  : DataOutputInterface ()
+    : DataOutputInterface ()
 {
   NS_LOG_FUNCTION (this);
 
   m_filePrefix = "data";
 }
+
 SqliteDataOutput::~SqliteDataOutput ()
 {
   NS_LOG_FUNCTION (this);
 }
+
 /* static */
 TypeId
 SqliteDataOutput::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SqliteDataOutput")
-    .SetParent<DataOutputInterface> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<SqliteDataOutput> ();
+                          .SetParent<DataOutputInterface> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<SqliteDataOutput> ();
   return tid;
 }
 
 //----------------------------------------------
 void
-SqliteDataOutput::Output (DataCollector &dc)
+SqliteDataOutput::Output (DataCollector& dc)
 {
   NS_LOG_FUNCTION (this << &dc);
 
@@ -66,13 +70,14 @@ SqliteDataOutput::Output (DataCollector &dc)
 
   m_sqliteOut = new SQLiteOutput (m_dbFile);
 
-  res = m_sqliteOut->SpinExec ("CREATE TABLE IF NOT EXISTS Experiments (run, experiment, strategy, input, description text)");
+  res = m_sqliteOut->SpinExec ("CREATE TABLE IF NOT EXISTS Experiments (run, experiment, strategy, "
+                               "input, description text)");
   NS_ASSERT (res);
 
-  sqlite3_stmt *stmt;
+  sqlite3_stmt* stmt;
   res = m_sqliteOut->WaitPrepare (&stmt,
-                                  "INSERT INTO Experiments " \
-                                  "(run, experiment, strategy, input, description)" \
+                                  "INSERT INTO Experiments "
+                                  "(run, experiment, strategy, input, description)"
                                   "values (?, ?, ?, ?, ?)");
   NS_ASSERT (res);
 
@@ -102,18 +107,17 @@ SqliteDataOutput::Output (DataCollector &dc)
   res = m_sqliteOut->SpinFinalize (stmt);
   NS_ASSERT (res == 0);
 
-  res = m_sqliteOut->WaitExec ("CREATE TABLE IF NOT EXISTS " \
+  res = m_sqliteOut->WaitExec ("CREATE TABLE IF NOT EXISTS "
                                "Metadata ( run text, key text, value)");
   NS_ASSERT (res);
 
   res = m_sqliteOut->WaitPrepare (&stmt,
-                                  "INSERT INTO Metadata " \
-                                  "(run, key, value)" \
+                                  "INSERT INTO Metadata "
+                                  "(run, key, value)"
                                   "values (?, ?, ?)");
   NS_ASSERT (res);
 
-  for (MetadataList::iterator i = dc.MetadataBegin ();
-       i != dc.MetadataEnd (); i++)
+  for (MetadataList::iterator i = dc.MetadataBegin (); i != dc.MetadataEnd (); i++)
     {
       std::pair<std::string, std::string> blob = (*i);
       m_sqliteOut->SpinReset (stmt);
@@ -127,8 +131,8 @@ SqliteDataOutput::Output (DataCollector &dc)
 
   m_sqliteOut->SpinExec ("BEGIN");
   SqliteOutputCallback callback (m_sqliteOut, run);
-  for (DataCalculatorList::iterator i = dc.DataCalculatorBegin ();
-       i != dc.DataCalculatorEnd (); i++)
+  for (DataCalculatorList::iterator i = dc.DataCalculatorBegin (); i != dc.DataCalculatorEnd ();
+       i++)
     {
       (*i)->Output (callback);
     }
@@ -137,18 +141,19 @@ SqliteDataOutput::Output (DataCollector &dc)
   m_sqliteOut->Unref ();
 }
 
-SqliteDataOutput::SqliteOutputCallback::SqliteOutputCallback
-  (const Ptr<SQLiteOutput> &db, std::string run)
-  : m_db (db),
-    m_runLabel (run)
+SqliteDataOutput::SqliteOutputCallback::SqliteOutputCallback (const Ptr<SQLiteOutput>& db,
+                                                              std::string run)
+    : m_db (db),
+      m_runLabel (run)
 {
   NS_LOG_FUNCTION (this << db << run);
 
-  m_db->WaitExec ("CREATE TABLE IF NOT EXISTS Singletons " \
+  m_db->WaitExec ("CREATE TABLE IF NOT EXISTS Singletons "
                   "( run text, name text, variable text, value )");
 
-  m_db->WaitPrepare (&m_insertSingletonStatement, "INSERT INTO Singletons " \
-                     "(run, name, variable, value)" \
+  m_db->WaitPrepare (&m_insertSingletonStatement,
+                     "INSERT INTO Singletons "
+                     "(run, name, variable, value)"
                      "values (?, ?, ?, ?)");
   m_db->Bind (m_insertSingletonStatement, 1, m_runLabel);
 }
@@ -161,33 +166,32 @@ SqliteDataOutput::SqliteOutputCallback::~SqliteOutputCallback ()
 void
 SqliteDataOutput::SqliteOutputCallback::OutputStatistic (std::string key,
                                                          std::string variable,
-                                                         const StatisticalSummary *statSum)
+                                                         const StatisticalSummary* statSum)
 {
   NS_LOG_FUNCTION (this << key << variable << statSum);
 
-  OutputSingleton (key,variable + "-count", static_cast<double> (statSum->getCount ()));
+  OutputSingleton (key, variable + "-count", static_cast<double> (statSum->getCount ()));
   if (!isNaN (statSum->getSum ()))
     {
-      OutputSingleton (key,variable + "-total", statSum->getSum ());
+      OutputSingleton (key, variable + "-total", statSum->getSum ());
     }
   if (!isNaN (statSum->getMax ()))
     {
-      OutputSingleton (key,variable + "-max", statSum->getMax ());
+      OutputSingleton (key, variable + "-max", statSum->getMax ());
     }
   if (!isNaN (statSum->getMin ()))
     {
-      OutputSingleton (key,variable + "-min", statSum->getMin ());
+      OutputSingleton (key, variable + "-min", statSum->getMin ());
     }
   if (!isNaN (statSum->getSqrSum ()))
     {
-      OutputSingleton (key,variable + "-sqrsum", statSum->getSqrSum ());
+      OutputSingleton (key, variable + "-sqrsum", statSum->getSqrSum ());
     }
   if (!isNaN (statSum->getStddev ()))
     {
-      OutputSingleton (key,variable + "-stddev", statSum->getStddev ());
+      OutputSingleton (key, variable + "-stddev", statSum->getStddev ());
     }
 }
-
 
 void
 SqliteDataOutput::SqliteOutputCallback::OutputSingleton (std::string key,
@@ -202,6 +206,7 @@ SqliteDataOutput::SqliteOutputCallback::OutputSingleton (std::string key,
   m_db->Bind (m_insertSingletonStatement, 4, val);
   m_db->SpinStep (m_insertSingletonStatement);
 }
+
 void
 SqliteDataOutput::SqliteOutputCallback::OutputSingleton (std::string key,
                                                          std::string variable,

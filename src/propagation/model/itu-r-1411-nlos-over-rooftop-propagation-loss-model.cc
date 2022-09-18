@@ -19,85 +19,100 @@
  *         Nicola Baldo <nbaldo@cttc.es>
  *
  */
-#include "ns3/log.h"
-#include "ns3/double.h"
-#include "ns3/enum.h"
-#include "ns3/mobility-model.h"
-#include <cmath>
-
 #include "itu-r-1411-nlos-over-rooftop-propagation-loss-model.h"
 
-namespace ns3 {
+#include "ns3/double.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
+
+#include <cmath>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ItuR1411NlosOverRooftopPropagationLossModel");
 
 NS_OBJECT_ENSURE_REGISTERED (ItuR1411NlosOverRooftopPropagationLossModel);
 
-
 TypeId
 ItuR1411NlosOverRooftopPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ItuR1411NlosOverRooftopPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ItuR1411NlosOverRooftopPropagationLossModel> ()
-    .AddAttribute ("Frequency",
-                   "The Frequency  (default is 2.106 GHz).",
-                   DoubleValue (2160e6),
-                   MakeDoubleAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::SetFrequency),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Environment",
-                   "Environment Scenario",
-                   EnumValue (UrbanEnvironment),
-                   MakeEnumAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_environment),
-                   MakeEnumChecker (UrbanEnvironment, "Urban",
-                                    SubUrbanEnvironment, "SubUrban",
-                                    OpenAreasEnvironment, "OpenAreas"))
-    .AddAttribute ("CitySize",
-                   "Dimension of the city",
-                   EnumValue (LargeCity),
-                   MakeEnumAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_citySize),
-                   MakeEnumChecker (SmallCity, "Small",
-                                    MediumCity, "Medium",
-                                    LargeCity, "Large"))
-    .AddAttribute ("RooftopLevel",
-                   "The height of the rooftop level in meters",
-                   DoubleValue (20.0),
-                   MakeDoubleAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_rooftopHeight),
-                   MakeDoubleChecker<double> (0.0, 90.0))
-    .AddAttribute ("StreetsOrientation",
-                   "The orientation of streets in degrees [0,90] with respect to the direction of propagation",
-                   DoubleValue (45.0),
-                   MakeDoubleAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_streetsOrientation),
-                   MakeDoubleChecker<double> (0.0, 90.0))
-    .AddAttribute ("StreetsWidth",
-                   "The width of streets",
-                   DoubleValue (20.0),
-                   MakeDoubleAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_streetsWidth),
-                   MakeDoubleChecker<double> (0.0, 1000.0))
-    .AddAttribute ("BuildingsExtend",
-                   "The distance over which the buildings extend",
-                   DoubleValue (80.0),
-                   MakeDoubleAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_buildingsExtend),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("BuildingSeparation",
-                   "The separation between buildings",
-                   DoubleValue (50.0),
-                   MakeDoubleAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_buildingSeparation),
-                   MakeDoubleChecker<double> ());
+  static TypeId tid
+      = TypeId ("ns3::ItuR1411NlosOverRooftopPropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddConstructor<ItuR1411NlosOverRooftopPropagationLossModel> ()
+            .AddAttribute (
+                "Frequency",
+                "The Frequency  (default is 2.106 GHz).",
+                DoubleValue (2160e6),
+                MakeDoubleAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::SetFrequency),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "Environment",
+                "Environment Scenario",
+                EnumValue (UrbanEnvironment),
+                MakeEnumAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_environment),
+                MakeEnumChecker (UrbanEnvironment,
+                                 "Urban",
+                                 SubUrbanEnvironment,
+                                 "SubUrban",
+                                 OpenAreasEnvironment,
+                                 "OpenAreas"))
+            .AddAttribute (
+                "CitySize",
+                "Dimension of the city",
+                EnumValue (LargeCity),
+                MakeEnumAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_citySize),
+                MakeEnumChecker (SmallCity, "Small", MediumCity, "Medium", LargeCity, "Large"))
+            .AddAttribute (
+                "RooftopLevel",
+                "The height of the rooftop level in meters",
+                DoubleValue (20.0),
+                MakeDoubleAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_rooftopHeight),
+                MakeDoubleChecker<double> (0.0, 90.0))
+            .AddAttribute ("StreetsOrientation",
+                           "The orientation of streets in degrees [0,90] with respect to the "
+                           "direction of propagation",
+                           DoubleValue (45.0),
+                           MakeDoubleAccessor (
+                               &ItuR1411NlosOverRooftopPropagationLossModel::m_streetsOrientation),
+                           MakeDoubleChecker<double> (0.0, 90.0))
+            .AddAttribute (
+                "StreetsWidth",
+                "The width of streets",
+                DoubleValue (20.0),
+                MakeDoubleAccessor (&ItuR1411NlosOverRooftopPropagationLossModel::m_streetsWidth),
+                MakeDoubleChecker<double> (0.0, 1000.0))
+            .AddAttribute ("BuildingsExtend",
+                           "The distance over which the buildings extend",
+                           DoubleValue (80.0),
+                           MakeDoubleAccessor (
+                               &ItuR1411NlosOverRooftopPropagationLossModel::m_buildingsExtend),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("BuildingSeparation",
+                           "The separation between buildings",
+                           DoubleValue (50.0),
+                           MakeDoubleAccessor (
+                               &ItuR1411NlosOverRooftopPropagationLossModel::m_buildingSeparation),
+                           MakeDoubleChecker<double> ());
 
   return tid;
 }
 
 ItuR1411NlosOverRooftopPropagationLossModel::ItuR1411NlosOverRooftopPropagationLossModel ()
-  : PropagationLossModel ()
-{}
+    : PropagationLossModel ()
+{
+}
 
 ItuR1411NlosOverRooftopPropagationLossModel::~ItuR1411NlosOverRooftopPropagationLossModel ()
-{}
+{
+}
 
 double
-ItuR1411NlosOverRooftopPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<MobilityModel> b) const
+ItuR1411NlosOverRooftopPropagationLossModel::GetLoss (Ptr<MobilityModel> a,
+                                                      Ptr<MobilityModel> b) const
 {
   NS_LOG_FUNCTION (this << a << b);
   double Lori = 0.0;
@@ -109,7 +124,7 @@ ItuR1411NlosOverRooftopPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<
     {
       Lori = -10.0 + 0.354 * m_streetsOrientation;
     }
-  else if ((m_streetsOrientation >= 35)&&(m_streetsOrientation < 55))
+  else if ((m_streetsOrientation >= 35) && (m_streetsOrientation < 55))
     {
       Lori = 2.5 + 0.075 * (m_streetsOrientation - 35);
     }
@@ -119,13 +134,16 @@ ItuR1411NlosOverRooftopPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<
     }
 
   double distance = a->GetDistanceFrom (b);
-  double hb = (a->GetPosition ().z > b->GetPosition ().z ? a->GetPosition ().z : b->GetPosition ().z);
-  double hm = (a->GetPosition ().z < b->GetPosition ().z ? a->GetPosition ().z : b->GetPosition ().z);
+  double hb
+      = (a->GetPosition ().z > b->GetPosition ().z ? a->GetPosition ().z : b->GetPosition ().z);
+  double hm
+      = (a->GetPosition ().z < b->GetPosition ().z ? a->GetPosition ().z : b->GetPosition ().z);
   NS_ASSERT_MSG (hm > 0 && hb > 0, "nodes' height must be greater then 0");
   double Dhb = hb - m_rooftopHeight;
   double ds = (m_lambda * distance * distance) / (Dhb * Dhb);
   double Lmsd = 0.0;
-  NS_LOG_LOGIC (this << " build " << m_buildingsExtend << " ds " << ds << " roof " << m_rooftopHeight << " hb " << hb << " lambda " << m_lambda);
+  NS_LOG_LOGIC (this << " build " << m_buildingsExtend << " ds " << ds << " roof "
+                     << m_rooftopHeight << " hb " << hb << " lambda " << m_lambda);
   if (ds < m_buildingsExtend)
     {
       double Lbsh = 0.0;
@@ -155,7 +173,7 @@ ItuR1411NlosOverRooftopPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<
         {
           kf = -8;
         }
-      else if ((m_environment == UrbanEnvironment)&&(m_citySize == LargeCity))
+      else if ((m_environment == UrbanEnvironment) && (m_citySize == LargeCity))
         {
           kf = -4 + 0.7 * (fmhz / 925.0 - 1);
         }
@@ -164,7 +182,8 @@ ItuR1411NlosOverRooftopPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<
           kf = -4 + 1.5 * (fmhz / 925.0 - 1);
         }
 
-      Lmsd = Lbsh + ka + kd * std::log10 (distance / 1000.0) + kf * std::log10 (fmhz) - 9.0 * std::log10 (m_buildingSeparation);
+      Lmsd = Lbsh + ka + kd * std::log10 (distance / 1000.0) + kf * std::log10 (fmhz)
+             - 9.0 * std::log10 (m_buildingSeparation);
     }
   else
     {
@@ -181,14 +200,16 @@ ItuR1411NlosOverRooftopPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<
         }
       else
         {
-          Qm = m_buildingSeparation / (2 * M_PI * distance) * std::sqrt (m_lambda / rho) * (1 / theta - (1 / (2 * M_PI + theta)));
+          Qm = m_buildingSeparation / (2 * M_PI * distance) * std::sqrt (m_lambda / rho)
+               * (1 / theta - (1 / (2 * M_PI + theta)));
         }
       Lmsd = -10 * std::log10 (Qm * Qm);
     }
   double Lbf = 32.4 + 20 * std::log10 (distance / 1000) + 20 * std::log10 (fmhz);
   double Dhm = m_rooftopHeight - hm;
-  double Lrts = -8.2 - 10 * std::log10 (m_streetsWidth) + 10 * std::log10 (fmhz) + 20 * std::log10 (Dhm) + Lori;
-  NS_LOG_LOGIC (this << " Lbf " << Lbf << " Lrts " << Lrts << " Dhm" << Dhm << " Lmsd "  << Lmsd);
+  double Lrts = -8.2 - 10 * std::log10 (m_streetsWidth) + 10 * std::log10 (fmhz)
+                + 20 * std::log10 (Dhm) + Lori;
+  NS_LOG_LOGIC (this << " Lbf " << Lbf << " Lrts " << Lrts << " Dhm" << Dhm << " Lmsd " << Lmsd);
   double loss = 0.0;
   if (Lrts + Lmsd > 0)
     {
@@ -201,14 +222,12 @@ ItuR1411NlosOverRooftopPropagationLossModel::GetLoss (Ptr<MobilityModel> a, Ptr<
   return loss;
 }
 
-
 void
 ItuR1411NlosOverRooftopPropagationLossModel::SetFrequency (double freq)
 {
   m_frequency = freq;
   m_lambda = 299792458.0 / freq;
 }
-
 
 double
 ItuR1411NlosOverRooftopPropagationLossModel::DoCalcRxPower (double txPowerDbm,
@@ -223,6 +242,5 @@ ItuR1411NlosOverRooftopPropagationLossModel::DoAssignStreams (int64_t stream)
 {
   return 0;
 }
-
 
 } // namespace ns3

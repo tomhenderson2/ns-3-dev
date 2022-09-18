@@ -66,17 +66,18 @@
 //
 //  4)  The example can be executed as follows using ns3:
 //
-//     ./ns3 run fd-tap-ping --command-template="%s --tapNetwork=<TAP-network-address> --tapMask=<TAP-network-mask>"
+//     ./ns3 run fd-tap-ping --command-template="%s --tapNetwork=<TAP-network-address>
+//     --tapMask=<TAP-network-mask>"
 //
 
 #include "ns3/abort.h"
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/network-module.h"
 #include "ns3/fd-net-device-module.h"
 #include "ns3/internet-apps-module.h"
-#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/network-module.h"
 
 using namespace ns3;
 
@@ -89,7 +90,7 @@ PingRtt (std::string context, Time rtt)
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   NS_LOG_INFO ("Ping Emulation Example with TAP");
 
@@ -106,12 +107,20 @@ main (int argc, char *argv[])
   CommandLine cmd (__FILE__);
   cmd.AddValue ("deviceName", "Device name", deviceName);
   cmd.AddValue ("remote", "Remote IP address (dotted decimal only please)", remote);
-  cmd.AddValue ("tapNetwork", "Network address to assign the TAP device IP address (dotted decimal only please)", network);
-  cmd.AddValue ("tapMask", "Network mask for configure the TAP device (dotted decimal only please)", mask);
-  cmd.AddValue ("modePi", "If 'yes' a PI header will be added to the traffic traversing the device(flag IFF_NOPI will be unset).", pi);
+  cmd.AddValue ("tapNetwork",
+                "Network address to assign the TAP device IP address (dotted decimal only please)",
+                network);
+  cmd.AddValue ("tapMask",
+                "Network mask for configure the TAP device (dotted decimal only please)",
+                mask);
+  cmd.AddValue ("modePi",
+                "If 'yes' a PI header will be added to the traffic traversing the device(flag "
+                "IFF_NOPI will be unset).",
+                pi);
   cmd.Parse (argc, argv);
 
-  NS_ABORT_MSG_IF (network == "1.2.3.4", "You must change the local IP address before running this example");
+  NS_ABORT_MSG_IF (network == "1.2.3.4",
+                   "You must change the local IP address before running this example");
 
   Ipv4Address remoteIp (remote.c_str ());
   Ipv4Address tapNetwork (network.c_str ());
@@ -196,7 +205,7 @@ main (int argc, char *argv[])
   NS_LOG_INFO ("Create V4Ping Appliation");
   Ptr<V4Ping> app = CreateObject<V4Ping> ();
   app->SetAttribute ("Remote", Ipv4AddressValue (remoteIp));
-  app->SetAttribute ("Verbose", BooleanValue (true) );
+  app->SetAttribute ("Verbose", BooleanValue (true));
   node->AddApplication (app);
   app->SetStartTime (Seconds (1.0));
   app->SetStopTime (Seconds (21.0));

@@ -17,18 +17,19 @@
  */
 
 #include "test.h"
-#include "assert.h"
+
 #include "abort.h"
+#include "assert.h"
+#include "des-metrics.h"
+#include "log.h"
 #include "singleton.h"
 #include "system-path.h"
-#include "log.h"
-#include "des-metrics.h"
+
 #include <cmath>
 #include <cstring>
-#include <vector>
 #include <list>
 #include <map>
-
+#include <vector>
 
 /**
  * \file
@@ -36,7 +37,8 @@
  * \brief ns3::TestCase, ns3::TestSuite, ns3::TestRunner implementations,
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Test");
 
@@ -84,9 +86,12 @@ struct TestCaseFailure
    * \param [in] _file    The source file.
    * \param [in] _line    The source line.
    */
-  TestCaseFailure (std::string _cond, std::string _actual,
-                   std::string _limit, std::string _message,
-                   std::string _file, int32_t _line);
+  TestCaseFailure (std::string _cond,
+                   std::string _actual,
+                   std::string _limit,
+                   std::string _message,
+                   std::string _file,
+                   int32_t _line);
   std::string cond;    /**< The name of the condition being tested. */
   std::string actual;  /**< The actual value returned by the test. */
   std::string limit;   /**< The expected value. */
@@ -94,6 +99,7 @@ struct TestCaseFailure
   std::string file;    /**< The source file. */
   int32_t line;        /**< The source line. */
 };
+
 /**
  * Output streamer for TestCaseFailure.
  *
@@ -101,14 +107,12 @@ struct TestCaseFailure
  * \param [in] failure The TestCaseFailure to print.
  * \returns The stream.
  */
-std::ostream & operator << (std::ostream & os, const TestCaseFailure & failure)
+std::ostream&
+operator<< (std::ostream& os, const TestCaseFailure& failure)
 {
-  os << "    test=\""  << failure.cond
-     << "\" actual=\"" << failure.actual
-     << "\" limit=\""  << failure.limit
-     << "\" in=\""     << failure.file
-     << ":"            << failure.line
-     << "\" "          << failure.message;
+  os << "    test=\"" << failure.cond << "\" actual=\"" << failure.actual << "\" limit=\""
+     << failure.limit << "\" in=\"" << failure.file << ":" << failure.line << "\" "
+     << failure.message;
 
   return os;
 }
@@ -145,7 +149,7 @@ public:
    * Add a new top-level TestSuite.
    * \param [in] testSuite The new TestSuite.
    */
-  void AddTestSuite (TestSuite *testSuite);
+  void AddTestSuite (TestSuite* testSuite);
   /** \copydoc TestCase::MustAssertOnFailure() */
   bool MustAssertOnFailure (void) const;
   /** \copydoc TestCase::MustContinueOnFailure() */
@@ -170,10 +174,9 @@ public:
    */
   std::string GetTempDir (void) const;
   /** \copydoc TestRunner::Run() */
-  int Run (int argc, char *argv[]);
+  int Run (int argc, char* argv[]);
 
 private:
-
   /**
    * Check if this is the root of the source tree.
    * \param [in] path The path to test.
@@ -208,7 +211,7 @@ private:
    * \param [in] xml Generate XML output if \c true.
    * \param [in] level Indentation level.
    */
-  void PrintReport (TestCase *test, std::ostream *os, bool xml, int level);
+  void PrintReport (TestCase* test, std::ostream* os, bool xml, int level);
   /**
    * Print the list of all requested test suites.
    *
@@ -216,8 +219,8 @@ private:
    * \param [in] end Iterator to the end of the list.
    * \param [in] printTestType Preprend the test type label if \c true.
    */
-  void PrintTestNameList (std::list<TestCase *>::const_iterator begin,
-                          std::list<TestCase *>::const_iterator end,
+  void PrintTestNameList (std::list<TestCase*>::const_iterator begin,
+                          std::list<TestCase*>::const_iterator end,
                           bool printTestType) const;
   /** Print the list of test types. */
   void PrintTestTypeList (void) const;
@@ -225,7 +228,7 @@ private:
    * Print the help text.
    * \param [in] programName The name of the invoking program.
    */
-  void PrintHelp (const char *programName) const;
+  void PrintHelp (const char* programName) const;
   /**
    * Generate the list of tests matching the constraints.
    *
@@ -237,47 +240,50 @@ private:
    * \param [in] maximumTestDuration Restrict to tests shorter than this.
    * \returns The list of tests matching the filter constraints.
    */
-  std::list<TestCase *> FilterTests (std::string testName,
-                                     enum TestSuite::Type testType,
-                                     enum TestCase::TestDuration maximumTestDuration);
-
+  std::list<TestCase*> FilterTests (std::string testName,
+                                    enum TestSuite::Type testType,
+                                    enum TestCase::TestDuration maximumTestDuration);
 
   /** Container type for the test. */
-  typedef std::vector<TestSuite *> TestSuiteVector;
+  typedef std::vector<TestSuite*> TestSuiteVector;
 
-  TestSuiteVector m_suites;  //!< The list of tests.
-  std::string m_tempDir;     //!< The temporary directory.
-  bool m_verbose;            //!< Produce verbose output.
-  bool m_assertOnFailure;    //!< \c true if we should assert on failure.
-  bool m_continueOnFailure;  //!< \c true if we should continue on failure.
-  bool m_updateData;         //!< \c true if we should update reference data.
+  TestSuiteVector m_suites; //!< The list of tests.
+  std::string m_tempDir;    //!< The temporary directory.
+  bool m_verbose;           //!< Produce verbose output.
+  bool m_assertOnFailure;   //!< \c true if we should assert on failure.
+  bool m_continueOnFailure; //!< \c true if we should continue on failure.
+  bool m_updateData;        //!< \c true if we should update reference data.
 };
 
-
-
-TestCaseFailure::TestCaseFailure (std::string _cond, std::string _actual,
-                                  std::string _limit, std::string _message,
-                                  std::string _file, int32_t _line)
-  : cond (_cond), actual (_actual), limit (_limit),
-    message (_message), file (_file), line (_line)
+TestCaseFailure::TestCaseFailure (std::string _cond,
+                                  std::string _actual,
+                                  std::string _limit,
+                                  std::string _message,
+                                  std::string _file,
+                                  int32_t _line)
+    : cond (_cond),
+      actual (_actual),
+      limit (_limit),
+      message (_message),
+      file (_file),
+      line (_line)
 {
   NS_LOG_FUNCTION (this << _cond << _actual << _limit << _message << _file << _line);
 }
+
 TestCase::Result::Result ()
-  : childrenFailed (false)
+    : childrenFailed (false)
 {
   NS_LOG_FUNCTION (this);
 }
 
-
-
 TestCase::TestCase (std::string name)
-  : m_parent (0),
-    m_dataDir (""),
-    m_runner (0),
-    m_result (0),
-    m_name (name),
-    m_duration (TestCase::QUICK)
+    : m_parent (0),
+      m_dataDir (""),
+      m_runner (0),
+      m_result (0),
+      m_name (name),
+      m_duration (TestCase::QUICK)
 {
   NS_LOG_FUNCTION (this << name);
 }
@@ -288,7 +294,7 @@ TestCase::~TestCase ()
   NS_ASSERT (m_runner == 0);
   m_parent = 0;
   delete m_result;
-  for (std::vector<TestCase *>::const_iterator i = m_children.begin (); i != m_children.end (); ++i)
+  for (std::vector<TestCase*>::const_iterator i = m_children.begin (); i != m_children.end (); ++i)
     {
       delete *i;
     }
@@ -296,7 +302,7 @@ TestCase::~TestCase ()
 }
 
 void
-TestCase::AddTestCase (TestCase *testCase, enum TestCase::TestDuration duration)
+TestCase::AddTestCase (TestCase* testCase, enum TestCase::TestDuration duration)
 {
   NS_LOG_FUNCTION (&testCase << duration);
 
@@ -327,8 +333,8 @@ TestCase::AddTestCase (TestCase *testCase, enum TestCase::TestDuration duration)
         of NS_FATAL_ERROR, and the command
         $ ./ns3 run "test-runner --list" 2>&1 | grep "^Invalid" | wc
       */
-      NS_LOG_UNCOND ("Invalid test name: cannot contain any of '"
-                     << badchars << "': " << testCase->m_name);
+      NS_LOG_UNCOND ("Invalid test name: cannot contain any of '" << badchars
+                                                                  << "': " << testCase->m_name);
     }
 
   testCase->m_duration = duration;
@@ -344,16 +350,16 @@ TestCase::IsFailed (void) const
 }
 
 void
-TestCase::Run (TestRunnerImpl *runner)
+TestCase::Run (TestRunnerImpl* runner)
 {
   NS_LOG_FUNCTION (this << runner);
   m_result = new Result ();
   m_runner = runner;
   DoSetup ();
   m_result->clock.Start ();
-  for (std::vector<TestCase *>::const_iterator i = m_children.begin (); i != m_children.end (); ++i)
+  for (std::vector<TestCase*>::const_iterator i = m_children.begin (); i != m_children.end (); ++i)
     {
-      TestCase *test = *i;
+      TestCase* test = *i;
       test->Run (runner);
       if (IsFailed ())
         {
@@ -366,41 +372,46 @@ out:
   DoTeardown ();
   m_runner = 0;
 }
+
 std::string
 TestCase::GetName (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_name;
 }
-TestCase *
+
+TestCase*
 TestCase::GetParent () const
 {
   return m_parent;
 }
 
 void
-TestCase::ReportTestFailure (std::string cond, std::string actual,
-                             std::string limit, std::string message,
-                             std::string file, int32_t line)
+TestCase::ReportTestFailure (std::string cond,
+                             std::string actual,
+                             std::string limit,
+                             std::string message,
+                             std::string file,
+                             int32_t line)
 {
   NS_LOG_FUNCTION (this << cond << actual << limit << message << file << line);
-  m_result->failure.push_back (TestCaseFailure (cond, actual, limit,
-                                                message, file, line));
+  m_result->failure.push_back (TestCaseFailure (cond, actual, limit, message, file, line));
   // set childrenFailed flag on parents.
-  TestCase *current = m_parent;
+  TestCase* current = m_parent;
   while (current != 0)
     {
       current->m_result->childrenFailed = true;
       current = current->m_parent;
     }
-
 }
+
 bool
 TestCase::MustAssertOnFailure (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_runner->MustAssertOnFailure ();
 }
+
 bool
 TestCase::MustContinueOnFailure (void) const
 {
@@ -412,7 +423,7 @@ std::string
 TestCase::CreateDataDirFilename (std::string filename)
 {
   NS_LOG_FUNCTION (this << filename);
-  const TestCase *current = this;
+  const TestCase* current = this;
   while (current != 0 && current->m_dataDir == "")
     {
       current = current->m_parent;
@@ -426,6 +437,7 @@ TestCase::CreateDataDirFilename (std::string filename)
   std::string b = SystemPath::Append (a, filename);
   return b;
 }
+
 std::string
 TestCase::CreateTempDirFilename (std::string filename)
 {
@@ -437,23 +449,26 @@ TestCase::CreateTempDirFilename (std::string filename)
   else
     {
       std::list<std::string> names;
-      const TestCase *current = this;
+      const TestCase* current = this;
       while (current != 0)
         {
           names.push_front (current->m_name);
           current = current->m_parent;
         }
-      std::string tempDir = SystemPath::Append (m_runner->GetTempDir (), SystemPath::Join (names.begin (), names.end ()));
+      std::string tempDir = SystemPath::Append (m_runner->GetTempDir (),
+                                                SystemPath::Join (names.begin (), names.end ()));
       SystemPath::MakeDirectories (tempDir);
       return SystemPath::Append (tempDir, filename);
     }
 }
+
 bool
 TestCase::IsStatusFailure (void) const
 {
   NS_LOG_FUNCTION (this);
   return !IsStatusSuccess ();
 }
+
 bool
 TestCase::IsStatusSuccess (void) const
 {
@@ -473,16 +488,16 @@ TestCase::DoSetup (void)
 {
   NS_LOG_FUNCTION (this);
 }
+
 void
 TestCase::DoTeardown (void)
 {
   NS_LOG_FUNCTION (this);
 }
 
-
 TestSuite::TestSuite (std::string name, TestSuite::Type type)
-  : TestCase (name),
-    m_type (type)
+    : TestCase (name),
+      m_type (type)
 {
   NS_LOG_FUNCTION (this << name << type);
   TestRunnerImpl::Get ()->AddTestSuite (this);
@@ -502,21 +517,20 @@ TestSuite::DoRun (void)
 }
 
 TestRunnerImpl::TestRunnerImpl ()
-  : m_tempDir (""),
-    m_assertOnFailure (false),
-    m_continueOnFailure (true),
-    m_updateData (false)
+    : m_tempDir (""),
+      m_assertOnFailure (false),
+      m_continueOnFailure (true),
+      m_updateData (false)
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-TestRunnerImpl::AddTestSuite (TestSuite *testSuite)
+TestRunnerImpl::AddTestSuite (TestSuite* testSuite)
 {
   NS_LOG_FUNCTION (this << testSuite);
   m_suites.push_back (testSuite);
 }
-
 
 bool
 TestRunnerImpl::MustAssertOnFailure (void) const
@@ -524,6 +538,7 @@ TestRunnerImpl::MustAssertOnFailure (void) const
   NS_LOG_FUNCTION (this);
   return m_assertOnFailure;
 }
+
 bool
 TestRunnerImpl::MustContinueOnFailure (void) const
 {
@@ -537,12 +552,14 @@ TestRunnerImpl::MustUpdateData (void) const
   NS_LOG_FUNCTION (this);
   return m_updateData;
 }
+
 std::string
 TestRunnerImpl::GetTempDir (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_tempDir;
 }
+
 bool
 TestRunnerImpl::IsTopLevelSourceDir (std::string path) const
 {
@@ -599,7 +616,7 @@ std::string
 TestRunnerImpl::ReplaceXmlSpecialCharacters (std::string xml) const
 {
   NS_LOG_FUNCTION (this << xml);
-  typedef std::map <char, std::string> specials_map;
+  typedef std::map<char, std::string> specials_map;
   specials_map specials;
   specials['<'] = "&lt;";
   specials['>'] = "&gt;";
@@ -639,18 +656,21 @@ struct Indent
   /** The number of steps. */
   int level;
 };
+
 Indent::Indent (int _level)
-  : level (_level)
+    : level (_level)
 {
   NS_LOG_FUNCTION (this << _level);
 }
+
 /**
  * Output streamer for Indent.
  * \param [in,out] os The output stream.
  * \param [in] val The Indent object.
  * \returns The stream.
  */
-std::ostream &operator << (std::ostream &os, const Indent &val)
+std::ostream&
+operator<< (std::ostream& os, const Indent& val)
 {
   for (int i = 0; i < val.level; i++)
     {
@@ -660,7 +680,7 @@ std::ostream &operator << (std::ostream &os, const Indent &val)
 }
 
 void
-TestRunnerImpl::PrintReport (TestCase *test, std::ostream *os, bool xml, int level)
+TestRunnerImpl::PrintReport (TestCase* test, std::ostream* os, bool xml, int level)
 {
   NS_LOG_FUNCTION (this << test << os << xml << level);
   if (test->m_result == 0)
@@ -684,36 +704,36 @@ TestRunnerImpl::PrintReport (TestCase *test, std::ostream *os, bool xml, int lev
       *os << Indent (level + 1) << "<Name>" << ReplaceXmlSpecialCharacters (test->m_name)
           << "</Name>" << std::endl;
       *os << Indent (level + 1) << "<Result>" << statusString << "</Result>" << std::endl;
-      *os << Indent (level + 1) << "<Time real=\"" << real << "\" user=\"" << user
-          << "\" system=\"" << system << "\"/>" << std::endl;
+      *os << Indent (level + 1) << "<Time real=\"" << real << "\" user=\"" << user << "\" system=\""
+          << system << "\"/>" << std::endl;
       for (uint32_t i = 0; i < test->m_result->failure.size (); i++)
         {
           TestCaseFailure failure = test->m_result->failure[i];
           *os << Indent (level + 2) << "<FailureDetails>" << std::endl
-              << Indent (level + 3) << "<Condition>"
-              << ReplaceXmlSpecialCharacters (failure.cond) << "</Condition>" << std::endl
-              << Indent (level + 3) << "<Actual>"
-              << ReplaceXmlSpecialCharacters (failure.actual) << "</Actual>" << std::endl
-              << Indent (level + 3) << "<Limit>"
-              << ReplaceXmlSpecialCharacters (failure.limit) << "</Limit>" << std::endl
-              << Indent (level + 3) << "<Message>"
-              << ReplaceXmlSpecialCharacters (failure.message) << "</Message>" << std::endl
-              << Indent (level + 3) << "<File>"
-              << ReplaceXmlSpecialCharacters (failure.file) << "</File>" << std::endl
+              << Indent (level + 3) << "<Condition>" << ReplaceXmlSpecialCharacters (failure.cond)
+              << "</Condition>" << std::endl
+              << Indent (level + 3) << "<Actual>" << ReplaceXmlSpecialCharacters (failure.actual)
+              << "</Actual>" << std::endl
+              << Indent (level + 3) << "<Limit>" << ReplaceXmlSpecialCharacters (failure.limit)
+              << "</Limit>" << std::endl
+              << Indent (level + 3) << "<Message>" << ReplaceXmlSpecialCharacters (failure.message)
+              << "</Message>" << std::endl
+              << Indent (level + 3) << "<File>" << ReplaceXmlSpecialCharacters (failure.file)
+              << "</File>" << std::endl
               << Indent (level + 3) << "<Line>" << failure.line << "</Line>" << std::endl
               << Indent (level + 2) << "</FailureDetails>" << std::endl;
         }
       for (uint32_t i = 0; i < test->m_children.size (); i++)
         {
-          TestCase *child = test->m_children[i];
+          TestCase* child = test->m_children[i];
           PrintReport (child, os, xml, level + 1);
         }
       *os << Indent (level) << "</Test>" << std::endl;
     }
   else
     {
-      *os << Indent (level) << statusString << " " << test->GetName ()
-          << " " << real << " s" << std::endl;
+      *os << Indent (level) << statusString << " " << test->GetName () << " " << real << " s"
+          << std::endl;
       if (m_verbose)
         {
           for (uint32_t i = 0; i < test->m_result->failure.size (); i++)
@@ -722,7 +742,7 @@ TestRunnerImpl::PrintReport (TestCase *test, std::ostream *os, bool xml, int lev
             }
           for (uint32_t i = 0; i < test->m_children.size (); i++)
             {
-              TestCase *child = test->m_children[i];
+              TestCase* child = test->m_children[i];
               PrintReport (child, os, xml, level + 1);
             }
         }
@@ -733,59 +753,59 @@ TestRunnerImpl::PrintReport (TestCase *test, std::ostream *os, bool xml, int lev
 }
 
 void
-TestRunnerImpl::PrintHelp (const char *program_name) const
+TestRunnerImpl::PrintHelp (const char* program_name) const
 {
   NS_LOG_FUNCTION (this << program_name);
-  std::cout << "Usage: " << program_name << " [OPTIONS]" << std::endl
-            << std::endl
-            << "Options: " << std::endl
-            << "  --help                 : print these options" << std::endl
-            << "  --print-test-name-list : print the list of names of tests available" << std::endl
-            << "  --list                 : an alias for --print-test-name-list" << std::endl
-            << "  --print-test-types     : print the type of tests along with their names" << std::endl
-            << "  --print-test-type-list : print the list of types of tests available" << std::endl
-            << "  --print-temp-dir       : print name of temporary directory before running " << std::endl
-            << "                           the tests" << std::endl
-            << "  --test-type=TYPE       : process only tests of type TYPE" << std::endl
-            << "  --test-name=NAME       : process only test whose name matches NAME" << std::endl
-            << "  --suite=NAME           : an alias (here for compatibility reasons only) " << std::endl
-            << "                           for --test-name=NAME" << std::endl
-            << "  --assert-on-failure    : when a test fails, crash immediately (useful" << std::endl
-            << "                           when running under a debugger" << std::endl
-            << "  --stop-on-failure      : when a test fails, stop immediately" << std::endl
-            << "  --fullness=FULLNESS    : choose the duration of tests to run: QUICK, " << std::endl
-            << "                           EXTENSIVE, or TAKES_FOREVER, where EXTENSIVE " << std::endl
-            << "                           includes QUICK and TAKES_FOREVER includes " << std::endl
-            << "                           QUICK and EXTENSIVE (only QUICK tests are " << std::endl
-            << "                           run by default)" << std::endl
-            << "  --verbose              : print details of test execution" << std::endl
-            << "  --xml                  : format test run output as xml" << std::endl
-            << "  --tempdir=DIR          : set temp dir for tests to store output files" << std::endl
-            << "  --datadir=DIR          : set data dir for tests to read reference files" << std::endl
-            << "  --out=FILE             : send test result to FILE instead of standard "
-            << "output" << std::endl
-            << "  --append=FILE          : append test result to FILE instead of standard "
-            << "output" << std::endl
-  ;
+  std::cout
+      << "Usage: " << program_name << " [OPTIONS]" << std::endl
+      << std::endl
+      << "Options: " << std::endl
+      << "  --help                 : print these options" << std::endl
+      << "  --print-test-name-list : print the list of names of tests available" << std::endl
+      << "  --list                 : an alias for --print-test-name-list" << std::endl
+      << "  --print-test-types     : print the type of tests along with their names" << std::endl
+      << "  --print-test-type-list : print the list of types of tests available" << std::endl
+      << "  --print-temp-dir       : print name of temporary directory before running " << std::endl
+      << "                           the tests" << std::endl
+      << "  --test-type=TYPE       : process only tests of type TYPE" << std::endl
+      << "  --test-name=NAME       : process only test whose name matches NAME" << std::endl
+      << "  --suite=NAME           : an alias (here for compatibility reasons only) " << std::endl
+      << "                           for --test-name=NAME" << std::endl
+      << "  --assert-on-failure    : when a test fails, crash immediately (useful" << std::endl
+      << "                           when running under a debugger" << std::endl
+      << "  --stop-on-failure      : when a test fails, stop immediately" << std::endl
+      << "  --fullness=FULLNESS    : choose the duration of tests to run: QUICK, " << std::endl
+      << "                           EXTENSIVE, or TAKES_FOREVER, where EXTENSIVE " << std::endl
+      << "                           includes QUICK and TAKES_FOREVER includes " << std::endl
+      << "                           QUICK and EXTENSIVE (only QUICK tests are " << std::endl
+      << "                           run by default)" << std::endl
+      << "  --verbose              : print details of test execution" << std::endl
+      << "  --xml                  : format test run output as xml" << std::endl
+      << "  --tempdir=DIR          : set temp dir for tests to store output files" << std::endl
+      << "  --datadir=DIR          : set data dir for tests to read reference files" << std::endl
+      << "  --out=FILE             : send test result to FILE instead of standard "
+      << "output" << std::endl
+      << "  --append=FILE          : append test result to FILE instead of standard "
+      << "output" << std::endl;
 }
 
 void
-TestRunnerImpl::PrintTestNameList (std::list<TestCase *>::const_iterator begin,
-                                   std::list<TestCase *>::const_iterator end,
+TestRunnerImpl::PrintTestNameList (std::list<TestCase*>::const_iterator begin,
+                                   std::list<TestCase*>::const_iterator end,
                                    bool printTestType) const
 {
   NS_LOG_FUNCTION (this << &begin << &end << printTestType);
   std::map<TestSuite::Type, std::string> label;
 
-  label[TestSuite::ALL]         = "all          ";
-  label[TestSuite::UNIT]        = "unit         ";
-  label[TestSuite::SYSTEM]      = "system       ";
-  label[TestSuite::EXAMPLE]     = "example      ";
+  label[TestSuite::ALL] = "all          ";
+  label[TestSuite::UNIT] = "unit         ";
+  label[TestSuite::SYSTEM] = "system       ";
+  label[TestSuite::EXAMPLE] = "example      ";
   label[TestSuite::PERFORMANCE] = "performance  ";
 
-  for (std::list<TestCase *>::const_iterator i = begin; i != end; ++i)
+  for (std::list<TestCase*>::const_iterator i = begin; i != end; ++i)
     {
-      TestSuite * test = dynamic_cast<TestSuite *> (*i);
+      TestSuite* test = dynamic_cast<TestSuite*> (*i);
       NS_ASSERT (test != 0);
       if (printTestType)
         {
@@ -801,22 +821,25 @@ TestRunnerImpl::PrintTestTypeList (void) const
   NS_LOG_FUNCTION (this);
   std::cout << "  core:        Run all TestSuite-based tests (exclude examples)" << std::endl;
   std::cout << "  example:     Examples (to see if example programs run successfully)" << std::endl;
-  std::cout << "  performance: Performance Tests (check to see if the system is as fast as expected)" << std::endl;
-  std::cout << "  system:      System Tests (spans modules to check integration of modules)" << std::endl;
-  std::cout << "  unit:        Unit Tests (within modules to check basic functionality)" << std::endl;
+  std::cout
+      << "  performance: Performance Tests (check to see if the system is as fast as expected)"
+      << std::endl;
+  std::cout << "  system:      System Tests (spans modules to check integration of modules)"
+            << std::endl;
+  std::cout << "  unit:        Unit Tests (within modules to check basic functionality)"
+            << std::endl;
 }
 
-
-std::list<TestCase *>
+std::list<TestCase*>
 TestRunnerImpl::FilterTests (std::string testName,
                              enum TestSuite::Type testType,
                              enum TestCase::TestDuration maximumTestDuration)
 {
   NS_LOG_FUNCTION (this << testName << testType);
-  std::list<TestCase *> tests;
+  std::list<TestCase*> tests;
   for (uint32_t i = 0; i < m_suites.size (); ++i)
     {
-      TestSuite *test = m_suites[i];
+      TestSuite* test = m_suites[i];
       if (testType != TestSuite::ALL && test->GetTestType () != testType)
         {
           // skip test
@@ -829,10 +852,10 @@ TestRunnerImpl::FilterTests (std::string testName,
         }
 
       // Remove any test cases that should be skipped.
-      std::vector<TestCase *>::iterator j;
+      std::vector<TestCase*>::iterator j;
       for (j = test->m_children.begin (); j != test->m_children.end ();)
         {
-          TestCase *testCase = *j;
+          TestCase* testCase = *j;
 
           // If this test case takes longer than the maximum test
           // duration that should be run, then don't run it.
@@ -858,9 +881,8 @@ TestRunnerImpl::FilterTests (std::string testName,
   return tests;
 }
 
-
 int
-TestRunnerImpl::Run (int argc, char *argv[])
+TestRunnerImpl::Run (int argc, char* argv[])
 {
   NS_LOG_FUNCTION (this << argc << argv);
   std::string testName = "";
@@ -874,14 +896,14 @@ TestRunnerImpl::Run (int argc, char *argv[])
   bool printTestNameList = false;
   bool printTestTypeAndName = false;
   enum TestCase::TestDuration maximumTestDuration = TestCase::QUICK;
-  char *progname = argv[0];
+  char* progname = argv[0];
 
-  char ** argi = argv;
+  char** argi = argv;
   ++argi;
 
   while (*argi != 0)
     {
-      char *arg = *argi;
+      char* arg = *argi;
 
       if (strcmp (arg, "--assert-on-failure") == 0)
         {
@@ -908,8 +930,7 @@ TestRunnerImpl::Run (int argc, char *argv[])
           PrintHelp (progname);
           return 0;
         }
-      else if (strcmp (arg, "--print-test-name-list") == 0
-               || strcmp (arg, "--list") == 0)
+      else if (strcmp (arg, "--print-test-name-list") == 0 || strcmp (arg, "--list") == 0)
         {
           printTestNameList = true;
         }
@@ -1013,7 +1034,7 @@ TestRunnerImpl::Run (int argc, char *argv[])
       return 1;
     }
 
-  std::list<TestCase *> tests = FilterTests (testName, testType, maximumTestDuration);
+  std::list<TestCase*> tests = FilterTests (testName, testType, maximumTestDuration);
 
   if (m_tempDir == "")
     {
@@ -1034,11 +1055,10 @@ TestRunnerImpl::Run (int argc, char *argv[])
       return 0;
     }
 
-
-  std::ostream *os;
+  std::ostream* os;
   if (out != "")
     {
-      std::ofstream *ofs;
+      std::ofstream* ofs;
       ofs = new std::ofstream ();
       std::ios_base::openmode mode = std::ios_base::out;
       if (append)
@@ -1064,9 +1084,9 @@ TestRunnerImpl::Run (int argc, char *argv[])
       std::cerr << "Error:  no tests match the requested string" << std::endl;
       return 1;
     }
-  for (std::list<TestCase *>::const_iterator i = tests.begin (); i != tests.end (); ++i)
+  for (std::list<TestCase*>::const_iterator i = tests.begin (); i != tests.end (); ++i)
     {
-      TestCase *test = *i;
+      TestCase* test = *i;
 
 #ifdef ENABLE_DES_METRICS
       {
@@ -1113,7 +1133,7 @@ TestRunnerImpl::Run (int argc, char *argv[])
 }
 
 int
-TestRunner::Run (int argc, char *argv[])
+TestRunner::Run (int argc, char* argv[])
 {
   NS_LOG_FUNCTION (argc << argv);
   return TestRunnerImpl::Get ()->Run (argc, argv);

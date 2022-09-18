@@ -21,10 +21,12 @@
 #ifndef IPV6_INTERFACE_H
 #define IPV6_INTERFACE_H
 
-#include <list>
-#include "ns3/ptr.h"
-#include "ns3/object.h"
 #include "ipv6-interface-address.h"
+
+#include "ns3/object.h"
+#include "ns3/ptr.h"
+
+#include <list>
 
 namespace ns3
 {
@@ -68,8 +70,8 @@ public:
   virtual ~Ipv6Interface ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  Ipv6Interface (const Ipv6Interface &) = delete;
-  Ipv6Interface & operator = (const Ipv6Interface &) = delete;
+  Ipv6Interface (const Ipv6Interface&) = delete;
+  Ipv6Interface& operator= (const Ipv6Interface&) = delete;
 
   /**
    * \brief Set node associated with interface.
@@ -198,7 +200,7 @@ public:
    * \note This method will eventually call the private SendTo
    * method which must be implemented by subclasses.
    */
-  void Send (Ptr<Packet> p, const Ipv6Header & hdr, Ipv6Address dest);
+  void Send (Ptr<Packet> p, const Ipv6Header& hdr, Ipv6Address dest);
 
   /**
    * \brief Add an IPv6 address.
@@ -285,17 +287,19 @@ private:
   /**
    * \brief Container for the Ipv6InterfaceAddresses.
    */
-  typedef std::list<std::pair<Ipv6InterfaceAddress, Ipv6Address> > Ipv6InterfaceAddressList;
+  typedef std::list<std::pair<Ipv6InterfaceAddress, Ipv6Address>> Ipv6InterfaceAddressList;
 
   /**
    * \brief Container Iterator for the Ipv6InterfaceAddresses.
    */
-  typedef std::list<std::pair<Ipv6InterfaceAddress, Ipv6Address> >::iterator Ipv6InterfaceAddressListI;
+  typedef std::list<std::pair<Ipv6InterfaceAddress, Ipv6Address>>::iterator
+      Ipv6InterfaceAddressListI;
 
   /**
    * \brief Const Container Iterator for the Ipv6InterfaceAddresses.
    */
-  typedef std::list<std::pair<Ipv6InterfaceAddress, Ipv6Address> >::const_iterator Ipv6InterfaceAddressListCI;
+  typedef std::list<std::pair<Ipv6InterfaceAddress, Ipv6Address>>::const_iterator
+      Ipv6InterfaceAddressListCI;
 
   /**
    * \brief Initialize interface.
@@ -373,4 +377,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* IPV6_INTERFACE_H */
-

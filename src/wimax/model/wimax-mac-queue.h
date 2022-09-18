@@ -21,15 +21,18 @@
 #ifndef WIMAX_MAC_QUEUE_H
 #define WIMAX_MAC_QUEUE_H
 
+#include "wimax-mac-header.h"
+
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/packet.h"
+#include "ns3/traced-callback.h"
+
 #include <queue>
 #include <stdint.h>
-#include "wimax-mac-header.h"
-#include "ns3/packet.h"
-#include "ns3/object.h"
-#include "ns3/traced-callback.h"
-#include "ns3/nstime.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wimax
@@ -67,8 +70,7 @@ public:
    * \param hdr the header of the packet
    * \return true if successful
    */
-  bool Enqueue (Ptr<Packet> packet, const MacHeaderType &hdrType,
-                const GenericMacHeader &hdr);
+  bool Enqueue (Ptr<Packet> packet, const MacHeaderType& hdrType, const GenericMacHeader& hdr);
   /**
    * \brief Dequeue a packet of type packetType from the queue
    * \param packetType the type of the packet
@@ -79,10 +81,10 @@ public:
    * \brief Dequeue a fragment of size availableByte from the queue
    * \param packetType the type of the packet
    * \param availableByte the size of the fragment
-   * \return the first packet in the queue if its size is lower than availableByte, the first availableByte of the first packet otherwise
+   * \return the first packet in the queue if its size is lower than availableByte, the first
+   * availableByte of the first packet otherwise
    */
-  Ptr<Packet> Dequeue (MacHeaderType::HeaderType packetType,
-                       uint32_t availableByte);
+  Ptr<Packet> Dequeue (MacHeaderType::HeaderType packetType, uint32_t availableByte);
 
   /**
    * \brief Exclusively for BS.
@@ -91,7 +93,7 @@ public:
    * \param hdr the header of the packet
    * \return the first packet in the queue
    */
-  Ptr<Packet> Peek (GenericMacHeader &hdr) const;
+  Ptr<Packet> Peek (GenericMacHeader& hdr) const;
   /**
    * \brief Exclusively for BS.
    *  Two versions of Peek function (with Generic MAC Header as parameter) only
@@ -100,7 +102,7 @@ public:
    * \param timeStamp the timestamp of the packet
    * \return the first packet in the queue
    */
-  Ptr<Packet> Peek (GenericMacHeader &hdr, Time &timeStamp) const;
+  Ptr<Packet> Peek (GenericMacHeader& hdr, Time& timeStamp) const;
 
   /**
    * \brief Two versions for SS without Generic MAC Header parameter, as SS's
@@ -116,7 +118,7 @@ public:
    * \param timeStamp the timestamp of the packet
    * \return the first packet in the queue
    */
-  Ptr<Packet> Peek (MacHeaderType::HeaderType packetType, Time &timeStamp) const;
+  Ptr<Packet> Peek (MacHeaderType::HeaderType packetType, Time& timeStamp) const;
 
   /**
    * Check if queue is empty
@@ -202,18 +204,18 @@ public:
      * \param timeStamp time stamp
      */
     QueueElement (Ptr<Packet> packet,
-                  const MacHeaderType &hdrType,
-                  const GenericMacHeader &hdr,
+                  const MacHeaderType& hdrType,
+                  const GenericMacHeader& hdr,
                   Time timeStamp);
     /**
      * Get size function
      * \returns the size
      */
     uint32_t GetSize (void) const;
-    Ptr<Packet> m_packet; ///< packet
+    Ptr<Packet> m_packet;    ///< packet
     MacHeaderType m_hdrType; ///< header type
-    GenericMacHeader m_hdr; ///< header
-    Time m_timeStamp; ///< timestamp
+    GenericMacHeader m_hdr;  ///< header
+    Time m_timeStamp;        ///< timestamp
 
     /**
      To manage fragmentation feature, each QueueElement have 3 new fields:
@@ -221,7 +223,7 @@ public:
      m_fragmentNumber that is incremented when a new fragment is sent
      m_fragmentOffset that tracks the start of the next fragment into the packet
      */
-    bool m_fragmentation; ///< becomes true when the fragmentation starts
+    bool m_fragmentation;      ///< becomes true when the fragmentation starts
     uint32_t m_fragmentNumber; ///< incremented when a new fragment is sent
     uint32_t m_fragmentOffset; ///< tracks the start of the next fragment into the packet
 
@@ -237,13 +239,12 @@ public:
   };
 
 private:
-
   /**
    In the case of non-UGS service flows at the SS side the queue will store both data packets
-   and bandwidth request packets. The two are distinguished by their headers. The below two functions
-   are for this purpose exclusively. The Front function returns the first packet of a specific packet
-   type from the queue (which may not necessarily be at the front of the queue), and the Pop function
-   pops that elements.
+   and bandwidth request packets. The two are distinguished by their headers. The below two
+   functions are for this purpose exclusively. The Front function returns the first packet of a
+   specific packet type from the queue (which may not necessarily be at the front of the queue), and
+   the Pop function pops that elements.
    * \param packetType the type of the packet
    * \returns the first packet in the queue of the specified type
    */
@@ -256,22 +257,22 @@ private:
 
   /// PacketQueue typedef
   typedef std::deque<QueueElement> PacketQueue;
-  PacketQueue m_queue; ///< the queue
-  uint32_t m_maxSize; ///< maximum size
-  uint32_t m_bytes; ///< bytes
-  uint32_t m_nrDataPackets; ///< number data packets
+  PacketQueue m_queue;         ///< the queue
+  uint32_t m_maxSize;          ///< maximum size
+  uint32_t m_bytes;            ///< bytes
+  uint32_t m_nrDataPackets;    ///< number data packets
   uint32_t m_nrRequestPackets; ///< number request packets
 
-  TracedCallback<Ptr<const Packet> > m_traceEnqueue; ///< enqueue trace callback
-  TracedCallback<Ptr<const Packet> > m_traceDequeue; ///< dequeue trace callback
-  TracedCallback<Ptr<const Packet> > m_traceDrop; ///< drop trace callback
+  TracedCallback<Ptr<const Packet>> m_traceEnqueue; ///< enqueue trace callback
+  TracedCallback<Ptr<const Packet>> m_traceDequeue; ///< dequeue trace callback
+  TracedCallback<Ptr<const Packet>> m_traceDrop;    ///< drop trace callback
 
 public:
   /**
    * Get packet queue function
    * \returns the packet queue
    */
-  const WimaxMacQueue::PacketQueue & GetPacketQueue (void) const;
+  const WimaxMacQueue::PacketQueue& GetPacketQueue (void) const;
 };
 
 } // namespace ns3

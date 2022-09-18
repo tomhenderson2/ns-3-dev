@@ -28,9 +28,10 @@
  * This defines the maximum number of supported MCSs that a STA is
  * allowed to have. Currently this number is set for IEEE 802.11n
  */
-#define MAX_SUPPORTED_MCS  (77)
+#define MAX_SUPPORTED_MCS (77)
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief The HT Capabilities Information Element
@@ -47,8 +48,7 @@ public:
   WifiInformationElementId ElementId () const override;
   uint8_t GetInformationFieldSize () const override;
   void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start,
-                                       uint8_t length) override;
+  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
   /* This information element is a bit special in that it is only
      included if the STA is an HT STA. To support this we
      override the Serialize and GetSerializedSize methods of
@@ -78,8 +78,9 @@ public:
   /**
    * Set the Supported MCS Set field in the HT Capabilities information element.
    *
-   * \param ctrl1 the first 64 bytes of the Supported MCS Set field in the HT Capabilities information element
-   * \param ctrl2 the last 64 bytes of the Supported MCS Set field in the HT Capabilities information element
+   * \param ctrl1 the first 64 bytes of the Supported MCS Set field in the HT Capabilities
+   * information element \param ctrl2 the last 64 bytes of the Supported MCS Set field in the HT
+   * Capabilities information element
    */
   void SetSupportedMcsSet (uint64_t ctrl1, uint64_t ctrl2);
   /**
@@ -89,15 +90,19 @@ public:
    */
   void SetExtendedHtCapabilities (uint16_t ctrl);
   /**
-   * Set the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information element.
+   * Set the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information
+   * element.
    *
-   * \param ctrl the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information element
+   * \param ctrl the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities
+   * information element
    */
   void SetTxBfCapabilities (uint32_t ctrl);
   /**
-   * Set the the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information element.
+   * Set the the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information
+   * element.
    *
-   * \param ctrl the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information element
+   * \param ctrl the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information
+   * element
    */
   void SetAntennaSelectionCapabilities (uint8_t ctrl);
 
@@ -195,15 +200,19 @@ public:
    */
   uint8_t GetAmpduParameters (void) const;
   /**
-   * Return the first 64 bytes of the Supported MCS Set field in the HT Capabilities information element.
+   * Return the first 64 bytes of the Supported MCS Set field in the HT Capabilities information
+   * element.
    *
-   * \return the first 64 bytes of the Supported MCS Set field in the HT Capabilities information element
+   * \return the first 64 bytes of the Supported MCS Set field in the HT Capabilities information
+   * element
    */
   uint64_t GetSupportedMcsSet1 (void) const;
   /**
-   * Return the last 64 bytes of the Supported MCS Set field in the HT Capabilities information element.
+   * Return the last 64 bytes of the Supported MCS Set field in the HT Capabilities information
+   * element.
    *
-   * \return the last 64 bytes of the Supported MCS Set field in the HT Capabilities information element
+   * \return the last 64 bytes of the Supported MCS Set field in the HT Capabilities information
+   * element
    */
   uint64_t GetSupportedMcsSet2 (void) const;
   /**
@@ -213,15 +222,19 @@ public:
    */
   uint16_t GetExtendedHtCapabilities (void) const;
   /**
-   * Return the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information element.
+   * Return the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information
+   * element.
    *
-   * \return the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information element
+   * \return the Transmit Beamforming (TxBF) Capabilities field in the HT Capabilities information
+   * element
    */
   uint32_t GetTxBfCapabilities (void) const;
   /**
-   * Return the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information element.
+   * Return the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information
+   * element.
    *
-   * \return the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information element
+   * \return the Antenna Selection (ASEL) Capabilities field in the HT Capabilities information
+   * element
    */
   uint8_t GetAntennaSelectionCapabilities (void) const;
 
@@ -271,7 +284,7 @@ public:
   uint8_t GetRxHighestSupportedAntennas (void) const;
 
 private:
-  //HT Capabilities Info field
+  // HT Capabilities Info field
   uint8_t m_ldpc;                  ///< LDPC
   uint8_t m_supportedChannelWidth; ///< supported channel width
   uint8_t m_smPowerSave;           ///< SM power save
@@ -287,12 +300,12 @@ private:
   uint8_t m_fortyMhzIntolerant;    ///< 40 MHz intolerant
   uint8_t m_lsigProtectionSupport; ///< L-SIG protection support
 
-  //A-MPDU Parameters field
+  // A-MPDU Parameters field
   uint8_t m_maxAmpduLengthExponent; ///< maximum A-MPDU length
   uint8_t m_minMpduStartSpace;      ///< minimum MPDU start space
   uint8_t m_ampduReserved;          ///< A-MPDU reserved
 
-  //Supported MCS Set field
+  // Supported MCS Set field
   uint8_t m_reservedMcsSet1;                 ///< reserved MCS set 1
   uint16_t m_rxHighestSupportedDataRate;     ///< receive highest supported data rate
   uint8_t m_reservedMcsSet2;                 ///< reserved MCS set 2
@@ -303,7 +316,7 @@ private:
   uint32_t m_reservedMcsSet3;                ///< reserved MCS set 3
   uint8_t m_rxMcsBitmask[MAX_SUPPORTED_MCS]; ///< receive MCS bitmask
 
-  //HT Extended Capabilities field
+  // HT Extended Capabilities field
   uint8_t m_pco;                           ///< PCO
   uint8_t m_pcoTransitionTime;             ///< PCO transition time
   uint8_t m_reservedExtendedCapabilities;  ///< reserved extended capabilities
@@ -312,32 +325,35 @@ private:
   uint8_t m_reverseDirectionResponder;     ///< reverse direction responder
   uint8_t m_reservedExtendedCapabilities2; ///< reserver extended capabilities 2
 
-  //Transmit Beamforming Capabilities field
-  uint8_t m_implicitRxBfCapable;                       ///< implicit receive BF capable
-  uint8_t m_rxStaggeredSoundingCapable;                ///< receive staggered sounding capable
-  uint8_t m_txStaggeredSoundingCapable;                ///< transmit staggered sounding capable
-  uint8_t m_rxNdpCapable;                              ///< receive NDP capable
-  uint8_t m_txNdpCapable;                              ///< transmit NDP capable
-  uint8_t m_implicitTxBfCapable;                       ///< implicit transmit BF capable
-  uint8_t m_calibration;                               ///< calibration
-  uint8_t m_explicitCsiTxBfCapable;                    ///< explicit CSI transmit BF capable
-  uint8_t m_explicitNoncompressedSteeringCapable;      ///< explicit non compressed steeering capable
-  uint8_t m_explicitCompressedSteeringCapable;         ///< explicit compressed steeering capable
-  uint8_t m_explicitTxBfCsiFeedback;                   ///< explicit transmit BF CSI feedback
-  uint8_t m_explicitNoncompressedBfFeedbackCapable;    ///< explicit non compressed BF feedback capable
-  uint8_t m_explicitCompressedBfFeedbackCapable;       ///< explicit compressed BF feedback capable
-  uint8_t m_minimalGrouping;                           ///< minimal grouping
-  uint8_t m_csiNBfAntennasSupported;                   ///< CSI NBF antenna supported
-  uint8_t m_noncompressedSteeringNBfAntennasSupported; ///< non compressed steering NBF antenna supported
-  uint8_t m_compressedSteeringNBfAntennasSupported;    ///< compressed steering NBF antenna supported
-  uint8_t m_csiMaxNRowsBfSupported;                    ///< CSI maximum number rows BF supported
-  uint8_t m_channelEstimationCapability;               ///< channel estimation capability
-  uint8_t m_reservedTxBf;                              ///< reserved  transmit BF
+  // Transmit Beamforming Capabilities field
+  uint8_t m_implicitRxBfCapable;                    ///< implicit receive BF capable
+  uint8_t m_rxStaggeredSoundingCapable;             ///< receive staggered sounding capable
+  uint8_t m_txStaggeredSoundingCapable;             ///< transmit staggered sounding capable
+  uint8_t m_rxNdpCapable;                           ///< receive NDP capable
+  uint8_t m_txNdpCapable;                           ///< transmit NDP capable
+  uint8_t m_implicitTxBfCapable;                    ///< implicit transmit BF capable
+  uint8_t m_calibration;                            ///< calibration
+  uint8_t m_explicitCsiTxBfCapable;                 ///< explicit CSI transmit BF capable
+  uint8_t m_explicitNoncompressedSteeringCapable;   ///< explicit non compressed steeering capable
+  uint8_t m_explicitCompressedSteeringCapable;      ///< explicit compressed steeering capable
+  uint8_t m_explicitTxBfCsiFeedback;                ///< explicit transmit BF CSI feedback
+  uint8_t m_explicitNoncompressedBfFeedbackCapable; ///< explicit non compressed BF feedback capable
+  uint8_t m_explicitCompressedBfFeedbackCapable;    ///< explicit compressed BF feedback capable
+  uint8_t m_minimalGrouping;                        ///< minimal grouping
+  uint8_t m_csiNBfAntennasSupported;                ///< CSI NBF antenna supported
+  uint8_t m_noncompressedSteeringNBfAntennasSupported; ///< non compressed steering NBF antenna
+                                                       ///< supported
+  uint8_t m_compressedSteeringNBfAntennasSupported; ///< compressed steering NBF antenna supported
+  uint8_t m_csiMaxNRowsBfSupported;                 ///< CSI maximum number rows BF supported
+  uint8_t m_channelEstimationCapability;            ///< channel estimation capability
+  uint8_t m_reservedTxBf;                           ///< reserved  transmit BF
 
-  //ASEL Capabilities field
-  uint8_t m_antennaSelectionCapability;               ///< antenna selection capability
-  uint8_t m_explicitCsiFeedbackBasedTxASelCapable;    ///< explicit CSI feedback based transmit antenna selection capable
-  uint8_t m_antennaIndicesFeedbackBasedTxASelCapable; ///< antenna indices feedback based transmit antenna selection capable
+  // ASEL Capabilities field
+  uint8_t m_antennaSelectionCapability;            ///< antenna selection capability
+  uint8_t m_explicitCsiFeedbackBasedTxASelCapable; ///< explicit CSI feedback based transmit antenna
+                                                   ///< selection capable
+  uint8_t m_antennaIndicesFeedbackBasedTxASelCapable; ///< antenna indices feedback based transmit
+                                                      ///< antenna selection capable
   uint8_t m_explicitCsiFeedbackCapable;               ///< explicit CSI feedback capable
   uint8_t m_antennaIndicesFeedbackCapable;            ///< antenna indices feedback capable
   uint8_t m_rxASelCapable;                            ///< receive antenna selection capable
@@ -356,8 +372,8 @@ private:
  *
  * \returns output stream
  */
-std::ostream &operator << (std::ostream &os, const HtCapabilities &htcapabilities);
+std::ostream& operator<< (std::ostream& os, const HtCapabilities& htcapabilities);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HT_CAPABILITY_H */

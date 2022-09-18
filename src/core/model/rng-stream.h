@@ -19,8 +19,8 @@
 
 #ifndef RNGSTREAM_H
 #define RNGSTREAM_H
-#include <string>
 #include <stdint.h>
+#include <string>
 
 /**
  * \file
@@ -28,7 +28,8 @@
  * ns3::RngStream declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup randomvariable
@@ -62,7 +63,7 @@ public:
    *
    * \param [in] r The RngStream to copy.
    */
-  RngStream (const RngStream & r);
+  RngStream (const RngStream& r);
   /**
    * Generate the next random number for this stream.
    * Uniformly distributed between 0 and 1.
@@ -88,5 +89,3 @@ private:
 } // namespace ns3
 
 #endif
-
-

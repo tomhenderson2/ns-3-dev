@@ -27,7 +27,8 @@
 
 #include "point-to-point-channel.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup point-to-point
@@ -66,12 +67,9 @@ public:
    * \param txTime Transmit time to apply
    * \returns true if successful (currently always true)
    */
-  virtual bool TransmitStart (Ptr<const Packet> p, Ptr<PointToPointNetDevice> src,
-                              Time txTime);
+  virtual bool TransmitStart (Ptr<const Packet> p, Ptr<PointToPointNetDevice> src, Time txTime);
 };
 
 } // namespace ns3
 
 #endif
-
-

@@ -22,10 +22,11 @@
 #define EPC_MME_APPLICATION_H
 
 #include "ns3/application.h"
-#include "ns3/socket.h"
 #include "ns3/epc-s1ap-sap.h"
+#include "ns3/socket.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup lte
@@ -67,7 +68,6 @@ public:
    * \return the MME side of the S1-AP SAP
    */
   EpcS1apSapMme* GetS1apSapMme ();
-
 
   /**
    * Add a new SGW to the MME
@@ -125,7 +125,9 @@ private:
    * \param enbUeS1Id the ENB UE S1 ID
    * \param erabSetupList the ERAB setup list
    */
-  void DoInitialContextSetupResponse (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, std::list<EpcS1apSapMme::ErabSetupItem> erabSetupList);
+  void DoInitialContextSetupResponse (uint64_t mmeUeS1Id,
+                                      uint16_t enbUeS1Id,
+                                      std::list<EpcS1apSapMme::ErabSetupItem> erabSetupList);
 
   /**
    * Process the S1 Path Switch Request received from an eNB
@@ -134,7 +136,11 @@ private:
    * \param cgi the CGI
    * \param erabToBeSwitchedInDownlinkList the ERAB to be switched in downlink list
    */
-  void DoPathSwitchRequest (uint64_t enbUeS1Id, uint64_t mmeUeS1Id, uint16_t cgi, std::list<EpcS1apSapMme::ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList);
+  void DoPathSwitchRequest (
+      uint64_t enbUeS1Id,
+      uint64_t mmeUeS1Id,
+      uint16_t cgi,
+      std::list<EpcS1apSapMme::ErabSwitchedInDownlinkItem> erabToBeSwitchedInDownlinkList);
 
   /**
    * Process ERAB Release Indication received from an eNB
@@ -142,8 +148,10 @@ private:
    * \param enbUeS1Id the ENB UE S1 ID
    * \param erabToBeReleaseIndication the ERAB to be release indication list
    */
-  void DoErabReleaseIndication (uint64_t mmeUeS1Id, uint16_t enbUeS1Id, std::list<EpcS1apSapMme::ErabToBeReleasedIndication> erabToBeReleaseIndication);
-
+  void DoErabReleaseIndication (
+      uint64_t mmeUeS1Id,
+      uint16_t enbUeS1Id,
+      std::list<EpcS1apSapMme::ErabToBeReleasedIndication> erabToBeReleaseIndication);
 
   // Methods to read/process GTP-C messages of the S11 interface
 
@@ -158,22 +166,21 @@ private:
    * \param header the GTP-C header
    * \param packet the packet containing the message
    */
-  void DoRecvCreateSessionResponse (GtpcHeader &header, Ptr<Packet> packet);
+  void DoRecvCreateSessionResponse (GtpcHeader& header, Ptr<Packet> packet);
 
   /**
    * Process GTP-C Modify Bearer Response message
    * \param header the GTP-C header
    * \param packet the packet containing the message
    */
-  void DoRecvModifyBearerResponse (GtpcHeader &header, Ptr<Packet> packet);
+  void DoRecvModifyBearerResponse (GtpcHeader& header, Ptr<Packet> packet);
 
   /**
    * Process GTP-C Delete Bearer Request message
    * \param header the GTP-C header
    * \param packet the packet containing the message
    */
-  void DoRecvDeleteBearerRequest (GtpcHeader &header, Ptr<Packet> packet);
-
+  void DoRecvDeleteBearerRequest (GtpcHeader& header, Ptr<Packet> packet);
 
   /**
    * Hold info on an EPS bearer to be activated
@@ -190,18 +197,18 @@ private:
    */
   struct UeInfo : public SimpleRefCount<UeInfo>
   {
-    uint64_t imsi; ///< UE identifier
-    uint64_t mmeUeS1Id; ///< mmeUeS1Id
-    uint16_t enbUeS1Id; ///< enbUeS1Id
-    uint16_t cellId; ///< cell ID
-    uint16_t bearerCounter; ///< bearer counter
+    uint64_t imsi;                              ///< UE identifier
+    uint64_t mmeUeS1Id;                         ///< mmeUeS1Id
+    uint16_t enbUeS1Id;                         ///< enbUeS1Id
+    uint16_t cellId;                            ///< cell ID
+    uint16_t bearerCounter;                     ///< bearer counter
     std::list<BearerInfo> bearersToBeActivated; ///< list of bearers to be activated
   };
 
   /**
    * UeInfo stored by IMSI
    */
-  std::map<uint64_t, Ptr<UeInfo> > m_ueInfoMap;
+  std::map<uint64_t, Ptr<UeInfo>> m_ueInfoMap;
 
   /**
    * \brief This Function erases all contexts of bearer from MME side
@@ -215,23 +222,22 @@ private:
    */
   struct EnbInfo : public SimpleRefCount<EnbInfo>
   {
-    uint16_t gci; ///< GCI
-    Ipv4Address s1uAddr; ///< IP address of the S1-U interface
+    uint16_t gci;              ///< GCI
+    Ipv4Address s1uAddr;       ///< IP address of the S1-U interface
     EpcS1apSapEnb* s1apSapEnb; ///< EpcS1apSapEnb
   };
 
   /**
    * EnbInfo stored by EGCI
    */
-  std::map<uint16_t, Ptr<EnbInfo> > m_enbInfoMap;
-
+  std::map<uint16_t, Ptr<EnbInfo>> m_enbInfoMap;
 
   EpcS1apSapMme* m_s1apSapMme; ///< EpcS1apSapMme
 
-  Ptr<Socket> m_s11Socket; ///< Socket to send/receive messages in the S11 interface
+  Ptr<Socket> m_s11Socket;  ///< Socket to send/receive messages in the S11 interface
   Ipv4Address m_mmeS11Addr; ///< IPv4 address of the MME S11 interface
   Ipv4Address m_sgwS11Addr; ///< IPv4 address of the SGW S11 interface
-  uint16_t m_gtpcUdpPort; ///< UDP port for GTP-C protocol. Fixed by the standard to port 2123
+  uint16_t m_gtpcUdpPort;   ///< UDP port for GTP-C protocol. Fixed by the standard to port 2123
 };
 
 } // namespace ns3

@@ -23,7 +23,8 @@
 
 #include "wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief The EDCA Parameter Set
@@ -301,6 +302,6 @@ private:
   bool m_qosSupported;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* EDCA_PARAMETER_SET_H */

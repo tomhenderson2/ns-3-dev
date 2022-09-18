@@ -21,10 +21,12 @@
 #ifndef CHUNK_H
 #define CHUNK_H
 
-#include "ns3/object-base.h"
 #include "buffer.h"
 
-namespace ns3 {
+#include "ns3/object-base.h"
+
+namespace ns3
+{
 
 /**
  * \ingroup packet
@@ -71,7 +73,7 @@ public:
    * \brief Print the object contents
    * \param os the output stream
    */
-  virtual void Print (std::ostream &os) const = 0;
+  virtual void Print (std::ostream& os) const = 0;
 };
 
 } // namespace ns3

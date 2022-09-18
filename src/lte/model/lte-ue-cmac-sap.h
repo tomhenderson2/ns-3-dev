@@ -21,21 +21,21 @@
 #ifndef LTE_UE_CMAC_SAP_H
 #define LTE_UE_CMAC_SAP_H
 
-#include <ns3/packet.h>
-#include <ns3/ff-mac-common.h>
 #include <ns3/eps-bearer.h>
+#include <ns3/ff-mac-common.h>
 #include <ns3/lte-common.h>
+#include <ns3/packet.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 
 class LteMacSapUser;
 
 /**
  * Service Access Point (SAP) offered by the UE MAC to the UE RRC
  *
- * This is the MAC SAP Provider, i.e., the part of the SAP that contains the MAC methods called by the RRC
+ * This is the MAC SAP Provider, i.e., the part of the SAP that contains the MAC methods called by
+ * the RRC
  */
 class LteUeCmacSapProvider
 {
@@ -45,10 +45,10 @@ public:
   /// RachConfig structure
   struct RachConfig
   {
-    uint8_t numberOfRaPreambles; ///< number of RA preambles
-    uint8_t preambleTransMax; ///< preamble transmit maximum
+    uint8_t numberOfRaPreambles;  ///< number of RA preambles
+    uint8_t preambleTransMax;     ///< preamble transmit maximum
     uint8_t raResponseWindowSize; ///< RA response window size
-    uint8_t connEstFailCount; ///< the counter value for T300 timer expiration
+    uint8_t connEstFailCount;     ///< the counter value for T300 timer expiration
   };
 
   /**
@@ -73,16 +73,17 @@ public:
    * \param rapId Random Access Preamble Identifier
    * \param prachMask
    */
-  virtual void StartNonContentionBasedRandomAccessProcedure (uint16_t rnti, uint8_t rapId, uint8_t prachMask) = 0;
-
+  virtual void
+  StartNonContentionBasedRandomAccessProcedure (uint16_t rnti, uint8_t rapId, uint8_t prachMask)
+      = 0;
 
   /// LogicalChannelConfig structure
   struct LogicalChannelConfig
   {
-    uint8_t priority; ///< priority
+    uint8_t priority;                ///< priority
     uint16_t prioritizedBitRateKbps; ///< prioritize bit rate Kbps
-    uint16_t bucketSizeDurationMs; ///< bucket size duration ms
-    uint8_t logicalChannelGroup; ///< logical channel group
+    uint16_t bucketSizeDurationMs;   ///< bucket size duration ms
+    uint8_t logicalChannelGroup;     ///< logical channel group
   };
 
   /**
@@ -124,20 +125,17 @@ public:
    * \param imsi the IMSI of the UE
    */
   virtual void SetImsi (uint64_t imsi) = 0;
-
 };
-
-
 
 /**
  * Service Access Point (SAP) offered by the UE MAC to the UE RRC
  *
- * This is the MAC SAP User, i.e., the part of the SAP that contains the RRC methods called by the MAC
+ * This is the MAC SAP User, i.e., the part of the SAP that contains the RRC methods called by the
+ * MAC
  */
 class LteUeCmacSapUser
 {
 public:
-
   virtual ~LteUeCmacSapUser ();
 
   /**
@@ -160,10 +158,6 @@ public:
   virtual void NotifyRandomAccessFailed () = 0;
 };
 
-
-
-
 } // namespace ns3
-
 
 #endif // LTE_UE_CMAC_SAP_H

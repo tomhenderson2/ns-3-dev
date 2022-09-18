@@ -18,8 +18,10 @@
  * Authors: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "pointer.h"
-#include "object-factory.h"
+
 #include "log.h"
+#include "object-factory.h"
+
 #include <sstream>
 
 /**
@@ -28,18 +30,19 @@
  * ns3::PointerValue attribute value implementations.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Pointer");
 
 PointerValue::PointerValue ()
-  : m_value ()
+    : m_value ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 PointerValue::PointerValue (Ptr<Object> object)
-  : m_value (object)
+    : m_value (object)
 {
   NS_LOG_FUNCTION (object);
 }
@@ -64,6 +67,7 @@ PointerValue::Copy (void) const
   NS_LOG_FUNCTION (this);
   return Create<PointerValue> (*this);
 }
+
 std::string
 PointerValue::SerializeToString (Ptr<const AttributeChecker> checker) const
 {

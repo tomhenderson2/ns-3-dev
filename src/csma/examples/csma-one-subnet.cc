@@ -25,21 +25,21 @@
 // - DropTail queues
 // - Tracing of queues and packet receptions to file "csma-one-subnet.tr"
 
-#include <iostream>
-#include <fstream>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/csma-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/csma-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+
+#include <fstream>
+#include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("CsmaOneSubnetExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
 //
 // Users may find it convenient to turn on explicit debugging
@@ -48,15 +48,15 @@ main (int argc, char *argv[])
 #if 0
   LogComponentEnable ("CsmaOneSubnetExample", LOG_LEVEL_INFO);
 #endif
-//
-// Allow the user to override any of the defaults and the above Bind() at
-// run-time, via command-line arguments
-//
+  //
+  // Allow the user to override any of the defaults and the above Bind() at
+  // run-time, via command-line arguments
+  //
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
-//
-// Explicitly create the nodes required by the topology (shown above).
-//
+  //
+  // Explicitly create the nodes required by the topology (shown above).
+  //
   NS_LOG_INFO ("Create nodes.");
   NodeContainer nodes;
   nodes.Create (4);
@@ -65,27 +65,27 @@ main (int argc, char *argv[])
   CsmaHelper csma;
   csma.SetChannelAttribute ("DataRate", DataRateValue (5000000));
   csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
-//
-// Now fill out the topology by creating the net devices required to connect
-// the nodes to the channels and hooking them up.
-//
+  //
+  // Now fill out the topology by creating the net devices required to connect
+  // the nodes to the channels and hooking them up.
+  //
   NetDeviceContainer devices = csma.Install (nodes);
 
   InternetStackHelper internet;
   internet.Install (nodes);
 
-// We've got the "hardware" in place.  Now we need to add IP addresses.
-//
+  // We've got the "hardware" in place.  Now we need to add IP addresses.
+  //
   NS_LOG_INFO ("Assign IP Addresses.");
   Ipv4AddressHelper ipv4;
   ipv4.SetBase ("10.1.1.0", "255.255.255.0");
   Ipv4InterfaceContainer interfaces = ipv4.Assign (devices);
 
-//
-// Create an OnOff application to send UDP datagrams from node zero to node 1.
-//
+  //
+  // Create an OnOff application to send UDP datagrams from node zero to node 1.
+  //
   NS_LOG_INFO ("Create Applications.");
-  uint16_t port = 9;   // Discard port (RFC 863)
+  uint16_t port = 9; // Discard port (RFC 863)
 
   OnOffHelper onoff ("ns3::UdpSocketFactory",
                      Address (InetSocketAddress (interfaces.GetAddress (1), port)));
@@ -102,11 +102,10 @@ main (int argc, char *argv[])
   app = sink.Install (nodes.Get (1));
   app.Start (Seconds (0.0));
 
-//
-// Create a similar flow from n3 to n0, starting at time 1.1 seconds
-//
-  onoff.SetAttribute ("Remote",
-                      AddressValue (InetSocketAddress (interfaces.GetAddress (0), port)));
+  //
+  // Create a similar flow from n3 to n0, starting at time 1.1 seconds
+  //
+  onoff.SetAttribute ("Remote", AddressValue (InetSocketAddress (interfaces.GetAddress (0), port)));
   app = onoff.Install (nodes.Get (3));
   app.Start (Seconds (1.1));
   app.Stop (Seconds (10.0));
@@ -115,27 +114,27 @@ main (int argc, char *argv[])
   app.Start (Seconds (0.0));
 
   NS_LOG_INFO ("Configure Tracing.");
-//
-// Configure ascii tracing of all enqueue, dequeue, and NetDevice receive
-// events on all devices.  Trace output will be sent to the file
-// "csma-one-subnet.tr"
-//
+  //
+  // Configure ascii tracing of all enqueue, dequeue, and NetDevice receive
+  // events on all devices.  Trace output will be sent to the file
+  // "csma-one-subnet.tr"
+  //
   AsciiTraceHelper ascii;
   csma.EnableAsciiAll (ascii.CreateFileStream ("csma-one-subnet.tr"));
 
-//
-// Also configure some tcpdump traces; each interface will be traced.
-// The output files will be named:
-//
-//     csma-one-subnet-<node ID>-<device's interface index>.pcap
-//
-// and can be read by the "tcpdump -r" command (use "-tt" option to
-// display timestamps correctly)
-//
+  //
+  // Also configure some tcpdump traces; each interface will be traced.
+  // The output files will be named:
+  //
+  //     csma-one-subnet-<node ID>-<device's interface index>.pcap
+  //
+  // and can be read by the "tcpdump -r" command (use "-tt" option to
+  // display timestamps correctly)
+  //
   csma.EnablePcapAll ("csma-one-subnet", false);
-//
-// Now, do the actual simulation.
-//
+  //
+  // Now, do the actual simulation.
+  //
   NS_LOG_INFO ("Run Simulation.");
   Simulator::Run ();
   Simulator::Destroy ();

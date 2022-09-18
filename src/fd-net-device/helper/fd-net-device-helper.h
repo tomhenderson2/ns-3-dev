@@ -22,16 +22,17 @@
 #ifndef FD_NET_DEVICE_HELPER_H
 #define FD_NET_DEVICE_HELPER_H
 
-#include <string>
-
 #include "ns3/attribute.h"
 #include "ns3/fd-net-device.h"
-#include "ns3/object-factory.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
+#include "ns3/object-factory.h"
 #include "ns3/trace-helper.h"
 
-namespace ns3 {
+#include <string>
+
+namespace ns3
+{
 
 /**
  * \ingroup fd-net-device
@@ -42,16 +43,17 @@ namespace ns3 {
  * encapsulates a general attribute or a set of functionality that
  * may be of interest to many other classes.
  */
-class FdNetDeviceHelper : public PcapHelperForDevice,
-                          public AsciiTraceHelperForDevice
+class FdNetDeviceHelper : public PcapHelperForDevice, public AsciiTraceHelperForDevice
 {
 public:
   /**
    * Construct a FdNetDeviceHelper.
    */
   FdNetDeviceHelper ();
+
   virtual ~FdNetDeviceHelper ()
-  {}
+  {
+  }
 
   /**
    * Set the TypeId of the Objects to be created by this helper.
@@ -67,7 +69,7 @@ public:
    * Set these attributes on each ns3::FdNetDevice created
    * by FdNetDeviceHelper::Install
    */
-  void SetAttribute (std::string n1, const AttributeValue &v1);
+  void SetAttribute (std::string n1, const AttributeValue& v1);
 
   /**
    * This method creates a FdNetDevice and associates it to a node
@@ -94,10 +96,9 @@ public:
    * \param c The NodeContainer holding the nodes to be changed.
    * \returns A container holding the added net devices.
    */
-  virtual NetDeviceContainer Install (const NodeContainer &c) const;
+  virtual NetDeviceContainer Install (const NodeContainer& c) const;
 
 protected:
-
   /**
    * This method creates an ns3::FdNetDevice and associates it to a node
    *
@@ -118,7 +119,10 @@ private:
    * \param promiscuous If true capture all possible packets available at the device.
    * \param explicitFilename Treat the prefix as an explicit filename if true
    */
-  virtual void EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool promiscuous, bool explicitFilename);
+  virtual void EnablePcapInternal (std::string prefix,
+                                   Ptr<NetDevice> nd,
+                                   bool promiscuous,
+                                   bool explicitFilename);
 
   /**
    * \brief Enable ascii trace output on the indicated net device.
@@ -136,7 +140,7 @@ private:
                                     Ptr<NetDevice> nd,
                                     bool explicitFilename);
 
-  ObjectFactory m_deviceFactory;  //!< factory for the NetDevices
+  ObjectFactory m_deviceFactory; //!< factory for the NetDevices
 };
 
 } // namespace ns3

@@ -18,18 +18,18 @@
  * Author: Manoj Kumar Rana <manoj24.rana@gmail.com>
  */
 
-#include "ns3/lte-helper.h"
-#include "ns3/epc-helper.h"
+#include "ns3/applications-module.h"
+#include "ns3/config-store.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
+#include "ns3/epc-helper.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-global-routing-helper.h"
 #include "ns3/ipv6-static-routing.h"
-#include "ns3/internet-module.h"
-#include "ns3/mobility-module.h"
+#include "ns3/lte-helper.h"
 #include "ns3/lte-module.h"
-#include "ns3/applications-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-helper.h"
-#include "ns3/config-store.h"
 
 using namespace ns3;
 
@@ -41,13 +41,13 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("EpcFirstExampleForIpv6");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  Ptr<PointToPointEpcHelper>  epcHelper = CreateObject<PointToPointEpcHelper> ();
+  Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
 
   Ptr<Node> pgw = epcHelper->GetPgwNode ();
@@ -95,17 +95,16 @@ main (int argc, char *argv[])
   // Assign IP address to UEs
   ueIpIface = epcHelper->AssignUeIpv6Address (NetDeviceContainer (ueLteDevs));
 
-
   Ipv6StaticRoutingHelper ipv6RoutingHelper;
 
   for (uint32_t u = 0; u < ueNodes.GetN (); ++u)
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UEs
-      Ptr<Ipv6StaticRouting> ueStaticRouting = ipv6RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv6> ());
+      Ptr<Ipv6StaticRouting> ueStaticRouting
+          = ipv6RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv6> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress6 (), 1);
     }
-
 
   // Attach one UE per eNodeB
   for (uint16_t i = 0; i < 2; i++)
@@ -121,13 +120,16 @@ main (int argc, char *argv[])
   internetIpIfaces.SetForwarding (0, true);
   internetIpIfaces.SetDefaultRouteInAllNodes (0);
 
-  Ptr<Ipv6StaticRouting> remoteHostStaticRouting = ipv6RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv6> ());
-  remoteHostStaticRouting->AddNetworkRouteTo ("7777:f00d::", Ipv6Prefix (64), internetIpIfaces.GetAddress (0, 1), 1, 0);
-
+  Ptr<Ipv6StaticRouting> remoteHostStaticRouting
+      = ipv6RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv6> ());
+  remoteHostStaticRouting->AddNetworkRouteTo ("7777:f00d::",
+                                              Ipv6Prefix (64),
+                                              internetIpIfaces.GetAddress (0, 1),
+                                              1,
+                                              0);
 
   // interface 0 is localhost, 1 is the p2p device
   Ipv6Address remoteHostAddr = internetIpIfaces.GetAddress (1, 1);
-
 
   // Start applications on UEs and remote host
   UdpEchoServerHelper echoServer (9);
@@ -136,7 +138,6 @@ main (int argc, char *argv[])
 
   serverApps.Start (Seconds (1.0));
   serverApps.Stop (Seconds (20.0));
-
 
   UdpEchoClientHelper echoClient1 (remoteHostAddr, 9);
   UdpEchoClientHelper echoClient2 (remoteHostAddr, 9);
@@ -152,7 +153,6 @@ main (int argc, char *argv[])
   ApplicationContainer clientApps1 = echoClient1.Install (ueNodes.Get (0));
   ApplicationContainer clientApps2 = echoClient2.Install (ueNodes.Get (1));
 
-
   clientApps1.Start (Seconds (1.0));
   clientApps1.Stop (Seconds (14.0));
 
@@ -162,11 +162,15 @@ main (int argc, char *argv[])
   LogComponentEnable ("UdpEchoClientApplication", LOG_LEVEL_ALL);
   LogComponentEnable ("UdpEchoServerApplication", LOG_LEVEL_ALL);
 
-  // PcapHelperForIpv6::EnablePcapIpv6 (std::string prefix, uint32_t nodeid, uint32_t interface, bool explicitFilename)
+  // PcapHelperForIpv6::EnablePcapIpv6 (std::string prefix, uint32_t nodeid, uint32_t interface,
+  // bool explicitFilename)
 
   internet.EnablePcapIpv6 ("LenaIpv6-Ue-Rh-Ue0.pcap", ueNodes.Get (0)->GetId (), 1, true);
   internet.EnablePcapIpv6 ("LenaIpv6-Ue-Rh-Ue1.pcap", ueNodes.Get (1)->GetId (), 1, true);
-  internet.EnablePcapIpv6 ("LenaIpv6-Ue-Rh-RH.pcap", remoteHostContainer.Get (0)->GetId (), 1, true);
+  internet.EnablePcapIpv6 ("LenaIpv6-Ue-Rh-RH.pcap",
+                           remoteHostContainer.Get (0)->GetId (),
+                           1,
+                           true);
   internet.EnablePcapIpv6 ("LenaIpv6-Ue-Rh-Pgw-Iface1.pcap", pgw->GetId (), 1, true);
   internet.EnablePcapIpv6 ("LenaIpv6-Ue-Rh-Pgw-Iface2.pcap", pgw->GetId (), 2, true);
 
@@ -175,6 +179,4 @@ main (int argc, char *argv[])
 
   Simulator::Destroy ();
   return 0;
-
 }
-

@@ -18,21 +18,20 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef LTE_INTERFERENCE_H
 #define LTE_INTERFERENCE_H
 
+#include <ns3/nstime.h>
 #include <ns3/object.h>
 #include <ns3/packet.h>
-#include <ns3/nstime.h>
 #include <ns3/spectrum-value.h>
 
 #include <list>
 
-namespace ns3 {
+namespace ns3
+{
 
 class LteChunkProcessor;
-
 
 /**
  * This class implements a gaussian interference model, i.e., all
@@ -129,48 +128,42 @@ protected:
    */
   virtual void DoSubtractSignal (Ptr<const SpectrumValue> spd, uint32_t signalId);
 
-  bool m_receiving {false}; ///< are we receiving?
+  bool m_receiving{ false }; ///< are we receiving?
 
-  Ptr<SpectrumValue> m_rxSignal {nullptr}; /**< stores the power spectral density of
-                                            * the signal whose RX is being
-                                            * attempted
-                                            */
+  Ptr<SpectrumValue> m_rxSignal{ nullptr }; /**< stores the power spectral density of
+                                             * the signal whose RX is being
+                                             * attempted
+                                             */
 
-  Ptr<SpectrumValue> m_allSignals {nullptr}; /**< stores the spectral
-                                              * power density of the sum of incoming signals;
-                                              * does not include noise, includes the SPD of the signal being RX
-                                              */
+  Ptr<SpectrumValue> m_allSignals{
+    nullptr
+  }; /**< stores the spectral
+      * power density of the sum of incoming signals;
+      * does not include noise, includes the SPD of the signal being RX
+      */
 
-  Ptr<const SpectrumValue> m_noise {nullptr}; ///< the noise value
+  Ptr<const SpectrumValue> m_noise{ nullptr }; ///< the noise value
 
-  Time m_lastChangeTime {Seconds (0)}; /**< the time of the last change in
-                                       * m_TotalPower
-                                       */
+  Time m_lastChangeTime{ Seconds (0) }; /**< the time of the last change in
+                                         * m_TotalPower
+                                         */
 
-  uint32_t m_lastSignalId {0}; ///< the last signal ID
-  uint32_t m_lastSignalIdBeforeReset {0}; ///< the last signal ID before reset
+  uint32_t m_lastSignalId{ 0 };            ///< the last signal ID
+  uint32_t m_lastSignalIdBeforeReset{ 0 }; ///< the last signal ID before reset
 
   /** all the processor instances that need to be notified whenever
   a new interference chunk is calculated */
-  std::list<Ptr<LteChunkProcessor> > m_rsPowerChunkProcessorList;
+  std::list<Ptr<LteChunkProcessor>> m_rsPowerChunkProcessorList;
 
   /** all the processor instances that need to be notified whenever
       a new SINR chunk is calculated */
-  std::list<Ptr<LteChunkProcessor> > m_sinrChunkProcessorList;
+  std::list<Ptr<LteChunkProcessor>> m_sinrChunkProcessorList;
 
   /** all the processor instances that need to be notified whenever
       a new interference chunk is calculated */
-  std::list<Ptr<LteChunkProcessor> > m_interfChunkProcessorList;
-
-
+  std::list<Ptr<LteChunkProcessor>> m_interfChunkProcessorList;
 };
 
-
-
 } // namespace ns3
-
-
-
-
 
 #endif /* LTE_INTERFERENCE_H */

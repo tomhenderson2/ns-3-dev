@@ -24,7 +24,8 @@
 
 #include "ns3/emu-fd-net-device-helper.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup dpdk-net-device
@@ -44,7 +45,8 @@ public:
   DpdkNetDeviceHelper ();
 
   virtual ~DpdkNetDeviceHelper ()
-  {}
+  {
+  }
 
   /**
    * \brief Sets list of logical cores to use
@@ -91,7 +93,6 @@ protected:
    * DPDK Driver to bind NIC to
    */
   std::string m_dpdkDriver;
-
 };
 
 } // namespace ns3

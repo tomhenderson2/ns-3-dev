@@ -21,19 +21,19 @@
 #ifndef TV_SPECTRUM_TRANSMITTER_HELPER_H
 #define TV_SPECTRUM_TRANSMITTER_HELPER_H
 
-#include <ns3/spectrum-value.h>
-#include <ns3/spectrum-phy.h>
-#include <ns3/spectrum-channel.h>
+#include "ns3/object-factory.h"
 #include <ns3/antenna-model.h>
-#include <ns3/spectrum-signal-parameters.h>
 #include <ns3/mobility-model.h>
-#include <ns3/net-device.h>
 #include <ns3/net-device-container.h>
+#include <ns3/net-device.h>
 #include <ns3/node-container.h>
 #include <ns3/non-communicating-net-device.h>
 #include <ns3/random-variable-stream.h>
+#include <ns3/spectrum-channel.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-signal-parameters.h>
+#include <ns3/spectrum-value.h>
 #include <ns3/tv-spectrum-transmitter.h>
-#include "ns3/object-factory.h"
 
 class TvHelperDistributionTestCase;
 
@@ -66,7 +66,6 @@ namespace ns3
  */
 class TvSpectrumTransmitterHelper
 {
-
 public:
   friend class ::TvHelperDistributionTestCase;
 
@@ -90,7 +89,7 @@ public:
     DENSITY_HIGH
   };
 
-  TvSpectrumTransmitterHelper (); //!< Default constructor
+  TvSpectrumTransmitterHelper ();          //!< Default constructor
   virtual ~TvSpectrumTransmitterHelper (); //!< Destructor
 
   /**
@@ -106,7 +105,7 @@ public:
    * @param name the name of the attribute to set
    * @param val the value of the attribute to set
    */
-  void SetAttribute (std::string name, const AttributeValue &val);
+  void SetAttribute (std::string name, const AttributeValue& val);
 
   /**
    * Set up and start the TV Transmitter's transmission on the spectrum channel.
@@ -145,9 +144,7 @@ public:
    * @return a device container which contains all the devices created by this
    * method
    */
-  NetDeviceContainer Install (NodeContainer nodes,
-                              Region region,
-                              uint16_t channelNumber);
+  NetDeviceContainer Install (NodeContainer nodes, Region region, uint16_t channelNumber);
 
   /**
    * Set up and start the TV Transmitter's transmission on the spectrum channel.
@@ -202,9 +199,7 @@ public:
    * @return a device container which contains all the devices created by this
    * method
    */
-  NetDeviceContainer InstallAdjacent (NodeContainer nodes,
-                                      Region region,
-                                      uint16_t channelNumber);
+  NetDeviceContainer InstallAdjacent (NodeContainer nodes, Region region, uint16_t channelNumber);
 
   /**
    * Assigns the stream number for the uniform random number generator to use
@@ -319,9 +314,8 @@ private:
                                           std::list<int> transmitterIndicesToCreate,
                                           std::list<Vector> transmitterLocations);
 
-  ObjectFactory m_factory; //!< Object factory for attribute setting
+  ObjectFactory m_factory;              //!< Object factory for attribute setting
   Ptr<UniformRandomVariable> m_uniRand; //!< Object to generate uniform random numbers
-
 };
 
 } // namespace ns3

@@ -25,15 +25,16 @@
 #ifndef PACKETBB_H
 #define PACKETBB_H
 
-#include <list>
-
-#include "ns3/ptr.h"
 #include "ns3/address.h"
-#include "ns3/header.h"
 #include "ns3/buffer.h"
+#include "ns3/header.h"
+#include "ns3/ptr.h"
 #include "ns3/simple-ref-count.h"
 
-namespace ns3 {
+#include <list>
+
+namespace ns3
+{
 
 /* Forward declare objects */
 class PbbMessage;
@@ -57,9 +58,9 @@ class PbbTlvBlock
 {
 public:
   /// PbbTlv container iterator
-  typedef std::list< Ptr<PbbTlv> >::iterator Iterator;
+  typedef std::list<Ptr<PbbTlv>>::iterator Iterator;
   /// PbbTlv container const iterator
-  typedef std::list< Ptr<PbbTlv> >::const_iterator ConstIterator;
+  typedef std::list<Ptr<PbbTlv>>::const_iterator ConstIterator;
 
   PbbTlvBlock (void);
   ~PbbTlvBlock (void);
@@ -168,7 +169,7 @@ public:
    * Users should not need to call this.  Blocks will be serialized by their
    * containing packet.
    */
-  void Serialize (Buffer::Iterator &start) const;
+  void Serialize (Buffer::Iterator& start) const;
 
   /**
    * \brief Deserializes a block from the specified buffer.
@@ -177,13 +178,13 @@ public:
    * Users should not need to call this.  Blocks will be deserialized by their
    * containing packet.
    */
-  void Deserialize (Buffer::Iterator &start);
+  void Deserialize (Buffer::Iterator& start);
 
   /**
    * \brief Pretty-prints the contents of this block.
    * \param os a stream object to print to.
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \brief Pretty-prints the contents of this block, with specified indentation.
@@ -193,23 +194,23 @@ public:
    * This probably never needs to be called by users.  This is used when
    * recursively printing sub-objects.
    */
-  void Print (std::ostream &os, int level) const;
+  void Print (std::ostream& os, int level) const;
 
   /**
    * \brief Equality operator for PbbTlvBlock
    * \param other PbbTlvBlock to compare this one to
    * \returns true if the blocks are equal
    */
-  bool operator== (const PbbTlvBlock &other) const;
+  bool operator== (const PbbTlvBlock& other) const;
   /**
    * \brief Inequality operator for PbbTlvBlock
    * \param other PbbTlvBlock to compare this one to
    * \returns true if the blocks are not equal
    */
-  bool operator!= (const PbbTlvBlock &other) const;
+  bool operator!= (const PbbTlvBlock& other) const;
 
 private:
-  std::list< Ptr<PbbTlv> > m_tlvList; //!< PbbTlv container
+  std::list<Ptr<PbbTlv>> m_tlvList; //!< PbbTlv container
 };
 
 /**
@@ -221,9 +222,9 @@ class PbbAddressTlvBlock
 {
 public:
   /// PbbAddressTlv iterator for PbbAddressTlvBlock
-  typedef std::list< Ptr<PbbAddressTlv> >::iterator Iterator;
+  typedef std::list<Ptr<PbbAddressTlv>>::iterator Iterator;
   /// PbbAddressTlv const iterator for PbbAddressTlvBlock
-  typedef std::list< Ptr<PbbAddressTlv> >::const_iterator ConstIterator;
+  typedef std::list<Ptr<PbbAddressTlv>>::const_iterator ConstIterator;
 
   PbbAddressTlvBlock (void);
   ~PbbAddressTlvBlock (void);
@@ -334,7 +335,7 @@ public:
    * Users should not need to call this.  Blocks will be serialized by their
    * containing packet.
    */
-  void Serialize (Buffer::Iterator &start) const;
+  void Serialize (Buffer::Iterator& start) const;
 
   /**
    * \brief Deserializes a block from the specified buffer.
@@ -343,13 +344,13 @@ public:
    * Users should not need to call this.  Blocks will be deserialized by their
    * containing packet.
    */
-  void Deserialize (Buffer::Iterator &start);
+  void Deserialize (Buffer::Iterator& start);
 
   /**
    * \brief Pretty-prints the contents of this block.
    * \param os a stream object to print to.
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \brief Pretty-prints the contents of this block, with specified indentation.
@@ -359,24 +360,24 @@ public:
    * This probably never needs to be called by users.  This is used when
    * recursively printing sub-objects.
    */
-  void Print (std::ostream &os, int level) const;
+  void Print (std::ostream& os, int level) const;
 
   /**
    * \brief Equality operator for PbbAddressTlvBlock
    * \param other PbbAddressTlvBlock to compare to this one
    * \returns true if PbbAddressTlvBlock are equal
    */
-  bool operator== (const PbbAddressTlvBlock &other) const;
+  bool operator== (const PbbAddressTlvBlock& other) const;
 
   /**
    * \brief Inequality operator for PbbAddressTlvBlock
    * \param other PbbAddressTlvBlock to compare to this one
    * \returns true if PbbAddressTlvBlock are not equal
    */
-  bool operator!= (const PbbAddressTlvBlock &other) const;
+  bool operator!= (const PbbAddressTlvBlock& other) const;
 
 private:
-  std::list< Ptr<PbbAddressTlv> > m_tlvList; //!< PbbAddressTlv container
+  std::list<Ptr<PbbAddressTlv>> m_tlvList; //!< PbbAddressTlv container
 };
 
 /**
@@ -387,17 +388,17 @@ private:
  *
  * See: \RFC{5444} for details.
  */
-class PbbPacket : public SimpleRefCount<PbbPacket,Header>
+class PbbPacket : public SimpleRefCount<PbbPacket, Header>
 {
 public:
   /// PbbTlv iterator for PbbPacket
-  typedef std::list< Ptr<PbbTlv> >::iterator TlvIterator;
+  typedef std::list<Ptr<PbbTlv>>::iterator TlvIterator;
   /// PbbTlv const iterator for PbbPacket
-  typedef std::list< Ptr<PbbTlv> >::const_iterator ConstTlvIterator;
+  typedef std::list<Ptr<PbbTlv>>::const_iterator ConstTlvIterator;
   /// PbbMessage Iterator for PbbPacket
-  typedef std::list< Ptr<PbbMessage> >::iterator MessageIterator;
+  typedef std::list<Ptr<PbbMessage>>::iterator MessageIterator;
   /// PbbMessage Const Iterator for PbbPacket
-  typedef std::list< Ptr<PbbMessage> >::const_iterator ConstMessageIterator;
+  typedef std::list<Ptr<PbbMessage>>::const_iterator ConstMessageIterator;
 
   PbbPacket (void);
   ~PbbPacket (void);
@@ -658,31 +659,30 @@ public:
    * \brief Pretty-prints the contents of this block.
    * \param os a stream object to print to.
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * \brief Equality operator for PbbPacket
    * \param other PbbPacket to compare to this one
    * \returns true if PbbPacket are equal
    */
-  bool operator== (const PbbPacket &other) const;
+  bool operator== (const PbbPacket& other) const;
 
   /**
    * \brief Inequality operator for PbbPacket
    * \param other PbbPacket to compare to this one
    * \returns true if PbbPacket are not equal
    */
-  bool operator!= (const PbbPacket &other) const;
+  bool operator!= (const PbbPacket& other) const;
 
 protected:
-
 private:
-  PbbTlvBlock m_tlvList; //!< PbbTlv container
-  std::list< Ptr<PbbMessage> > m_messageList; //!< PbbTlvBlock container
+  PbbTlvBlock m_tlvList;                    //!< PbbTlv container
+  std::list<Ptr<PbbMessage>> m_messageList; //!< PbbTlvBlock container
 
   uint8_t m_version; //!< version
 
-  bool m_hasseqnum; //!< Sequence number present
+  bool m_hasseqnum;  //!< Sequence number present
   uint16_t m_seqnum; //!< Sequence number
 };
 
@@ -697,13 +697,13 @@ class PbbMessage : public SimpleRefCount<PbbMessage>
 {
 public:
   /// PbbTlv iterator
-  typedef std::list< Ptr<PbbTlv> >::iterator TlvIterator;
+  typedef std::list<Ptr<PbbTlv>>::iterator TlvIterator;
   /// PbbTlv const iterator
-  typedef std::list< Ptr<PbbTlv> >::const_iterator ConstTlvIterator;
+  typedef std::list<Ptr<PbbTlv>>::const_iterator ConstTlvIterator;
   /// PbbAddressBlock iterator
-  typedef std::list< Ptr<PbbAddressBlock> >::iterator AddressBlockIterator;
+  typedef std::list<Ptr<PbbAddressBlock>>::iterator AddressBlockIterator;
   /// PbbAddressBlock const iterator
-  typedef std::list< Ptr<PbbAddressBlock> >::const_iterator ConstAddressBlockIterator;
+  typedef std::list<Ptr<PbbAddressBlock>>::const_iterator ConstAddressBlockIterator;
 
   PbbMessage ();
   virtual ~PbbMessage ();
@@ -993,8 +993,7 @@ public:
    *        block to erase.
    * \return an iterator pointing to the next address block in the message.
    */
-  AddressBlockIterator AddressBlockErase (AddressBlockIterator first,
-                                          AddressBlockIterator last);
+  AddressBlockIterator AddressBlockErase (AddressBlockIterator first, AddressBlockIterator last);
 
   /**
    * \brief Removes all address blocks from this message.
@@ -1010,7 +1009,7 @@ public:
    * Users should not need to call this.  Blocks will be deserialized by their
    * containing packet.
    */
-  static Ptr<PbbMessage> DeserializeMessage (Buffer::Iterator &start);
+  static Ptr<PbbMessage> DeserializeMessage (Buffer::Iterator& start);
 
   /**
    * \return The size (in bytes) needed to serialize this message.
@@ -1024,7 +1023,7 @@ public:
    * Users should not need to call this.  Blocks will be deserialized by their
    * containing packet.
    */
-  void Serialize (Buffer::Iterator &start) const;
+  void Serialize (Buffer::Iterator& start) const;
 
   /**
    * \brief Deserializes a message from the specified buffer.
@@ -1033,13 +1032,13 @@ public:
    * Users should not need to call this.  Blocks will be deserialized by their
    * containing packet.
    */
-  void Deserialize (Buffer::Iterator &start);
+  void Deserialize (Buffer::Iterator& start);
 
   /**
    * \brief Pretty-prints the contents of this message.
    * \param os a stream object to print to.
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \brief Pretty-prints the contents of this message, with specified
@@ -1050,20 +1049,20 @@ public:
    * This probably never needs to be called by users.  This is used when
    * recursively printing sub-objects.
    */
-  void Print (std::ostream &os, int level) const;
+  void Print (std::ostream& os, int level) const;
 
   /**
    * \brief Equality operator for PbbMessage
    * \param other PbbMessage to compare to this one
    * \returns true if PbbMessages are equal
    */
-  bool operator== (const PbbMessage &other) const;
+  bool operator== (const PbbMessage& other) const;
   /**
    * \brief Inequality operator for PbbMessage
    * \param other PbbMessage to compare to this one
    * \returns true if PbbMessages are not equal
    */
-  bool operator!= (const PbbMessage &other) const;
+  bool operator!= (const PbbMessage& other) const;
 
 protected:
   /**
@@ -1080,31 +1079,31 @@ protected:
    * \brief Serialize the originator address
    * \param start the buffer iterator start
    */
-  virtual void SerializeOriginatorAddress (Buffer::Iterator &start) const = 0;
+  virtual void SerializeOriginatorAddress (Buffer::Iterator& start) const = 0;
   /**
    * \brief Deserialize the originator address
    * \param start the buffer iterator start
    * \returns the deserialized address
    */
-  virtual Address DeserializeOriginatorAddress (Buffer::Iterator &start) const = 0;
+  virtual Address DeserializeOriginatorAddress (Buffer::Iterator& start) const = 0;
   /**
    * \brief Print the originator address
    * \param os the output stream
    */
-  virtual void PrintOriginatorAddress (std::ostream &os) const = 0;
+  virtual void PrintOriginatorAddress (std::ostream& os) const = 0;
 
   /**
    * \brief Deserialize an address block
    * \param start the buffer iterator start
    * \returns the deserialized address block
    */
-  virtual Ptr<PbbAddressBlock> AddressBlockDeserialize (Buffer::Iterator &start) const = 0;
+  virtual Ptr<PbbAddressBlock> AddressBlockDeserialize (Buffer::Iterator& start) const = 0;
 
 private:
-  PbbTlvBlock m_tlvList; //!< PbbTlvBlock
-  std::list< Ptr<PbbAddressBlock> > m_addressBlockList; //!< PbbAddressBlock container
+  PbbTlvBlock m_tlvList;                              //!< PbbTlvBlock
+  std::list<Ptr<PbbAddressBlock>> m_addressBlockList; //!< PbbAddressBlock container
 
-  uint8_t m_type; //!< the type for this message
+  uint8_t m_type;              //!< the type for this message
   PbbAddressLength m_addrSize; //!< the address size
 
   bool m_hasOriginatorAddress; //!< Originator address present
@@ -1141,11 +1140,11 @@ protected:
    */
   virtual PbbAddressLength GetAddressLength (void) const;
 
-  virtual void SerializeOriginatorAddress (Buffer::Iterator &start) const;
-  virtual Address DeserializeOriginatorAddress (Buffer::Iterator &start) const;
-  virtual void PrintOriginatorAddress (std::ostream &os) const;
+  virtual void SerializeOriginatorAddress (Buffer::Iterator& start) const;
+  virtual Address DeserializeOriginatorAddress (Buffer::Iterator& start) const;
+  virtual void PrintOriginatorAddress (std::ostream& os) const;
 
-  virtual Ptr<PbbAddressBlock> AddressBlockDeserialize (Buffer::Iterator &start) const;
+  virtual Ptr<PbbAddressBlock> AddressBlockDeserialize (Buffer::Iterator& start) const;
 };
 
 /**
@@ -1169,11 +1168,11 @@ protected:
    */
   virtual PbbAddressLength GetAddressLength (void) const;
 
-  virtual void SerializeOriginatorAddress (Buffer::Iterator &start) const;
-  virtual Address DeserializeOriginatorAddress (Buffer::Iterator &start) const;
-  virtual void PrintOriginatorAddress (std::ostream &os) const;
+  virtual void SerializeOriginatorAddress (Buffer::Iterator& start) const;
+  virtual Address DeserializeOriginatorAddress (Buffer::Iterator& start) const;
+  virtual void PrintOriginatorAddress (std::ostream& os) const;
 
-  virtual Ptr<PbbAddressBlock> AddressBlockDeserialize (Buffer::Iterator &start) const;
+  virtual Ptr<PbbAddressBlock> AddressBlockDeserialize (Buffer::Iterator& start) const;
 };
 
 /**
@@ -1186,9 +1185,9 @@ class PbbAddressBlock : public SimpleRefCount<PbbAddressBlock>
 {
 public:
   /// Address iterator
-  typedef std::list< Address >::iterator AddressIterator;
+  typedef std::list<Address>::iterator AddressIterator;
   /// Address const iterator
-  typedef std::list< Address >::const_iterator ConstAddressIterator;
+  typedef std::list<Address>::const_iterator ConstAddressIterator;
 
   /// Prefix iterator
   typedef std::list<uint8_t>::iterator PrefixIterator;
@@ -1274,8 +1273,7 @@ public:
    * \param value the address to insert.
    * \return An iterator pointing to the newly inserted address.
    */
-  AddressIterator AddressInsert (AddressIterator position,
-                                 const Address value);
+  AddressIterator AddressInsert (AddressIterator position, const Address value);
 
   /**
    * \brief Removes the address at the specified position.
@@ -1514,7 +1512,7 @@ public:
    * Users should not need to call this.  Blocks will be deserialized by their
    * containing packet.
    */
-  void Serialize (Buffer::Iterator &start) const;
+  void Serialize (Buffer::Iterator& start) const;
 
   /**
    * \brief Deserializes an address block from the specified buffer.
@@ -1523,13 +1521,13 @@ public:
    * Users should not need to call this.  Blocks will be deserialized by their
    * containing packet.
    */
-  void Deserialize (Buffer::Iterator &start);
+  void Deserialize (Buffer::Iterator& start);
 
   /**
    * \brief Pretty-prints the contents of this address block.
    * \param os a stream object to print to.
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \brief Pretty-prints the contents of this address block, with specified
@@ -1540,21 +1538,21 @@ public:
    * This probably never needs to be called by users.  This is used when
    * recursively printing sub-objects.
    */
-  void Print (std::ostream &os, int level) const;
+  void Print (std::ostream& os, int level) const;
 
   /**
    * \brief Equality operator for PbbAddressBlock
    * \param other PbbAddressBlock to compare to this one
    * \returns true if PbbMessages are equal
    */
-  bool operator== (const PbbAddressBlock &other) const;
+  bool operator== (const PbbAddressBlock& other) const;
 
   /**
    * \brief Inequality operator for PbbAddressBlock
    * \param other PbbAddressBlock to compare to this one
    * \returns true if PbbAddressBlock are not equal
    */
-  bool operator!= (const PbbAddressBlock &other) const;
+  bool operator!= (const PbbAddressBlock& other) const;
 
 protected:
   /**
@@ -1567,19 +1565,19 @@ protected:
    * \param buffer the buffer to serialize to
    * \param iter the iterator to the addresses
    */
-  virtual void SerializeAddress (uint8_t *buffer, ConstAddressIterator iter) const = 0;
+  virtual void SerializeAddress (uint8_t* buffer, ConstAddressIterator iter) const = 0;
   /**
    * \brief Deserialize one address
    * \param buffer the buffer to deserialize from
    * \returns the address
    */
-  virtual Address DeserializeAddress (uint8_t *buffer) const = 0;
+  virtual Address DeserializeAddress (uint8_t* buffer) const = 0;
   /**
    * \brief Print one or more addresses
    * \param os the output stream
    * \param iter the iterator to the addresses
    */
-  virtual void PrintAddress (std::ostream &os, ConstAddressIterator iter) const = 0;
+  virtual void PrintAddress (std::ostream& os, ConstAddressIterator iter) const = 0;
 
 private:
   /**
@@ -1594,8 +1592,7 @@ private:
    * \param tail the tail
    * \param taillen the tail length
    */
-  void GetHeadTail (uint8_t *head, uint8_t &headlen,
-                    uint8_t *tail, uint8_t &taillen) const;
+  void GetHeadTail (uint8_t* head, uint8_t& headlen, uint8_t* tail, uint8_t& taillen) const;
 
   /**
    * \brief Check if the tail is empty
@@ -1603,10 +1600,10 @@ private:
    * \param taillen the tail length
    * \returns true if the tail is empty
    */
-  bool HasZeroTail (const uint8_t *tail, uint8_t taillen) const;
+  bool HasZeroTail (const uint8_t* tail, uint8_t taillen) const;
 
-  std::list<Address> m_addressList; //!< Addresses container
-  std::list<uint8_t> m_prefixList; //!< Prefixes container
+  std::list<Address> m_addressList;    //!< Addresses container
+  std::list<uint8_t> m_prefixList;     //!< Prefixes container
   PbbAddressTlvBlock m_addressTlvList; //!< PbbAddressTlv container
 };
 
@@ -1627,9 +1624,9 @@ protected:
    * \returns Address length
    */
   virtual uint8_t GetAddressLength (void) const;
-  virtual void SerializeAddress (uint8_t *buffer, ConstAddressIterator iter) const;
-  virtual Address DeserializeAddress (uint8_t *buffer) const;
-  virtual void PrintAddress (std::ostream &os, ConstAddressIterator iter) const;
+  virtual void SerializeAddress (uint8_t* buffer, ConstAddressIterator iter) const;
+  virtual Address DeserializeAddress (uint8_t* buffer) const;
+  virtual void PrintAddress (std::ostream& os, ConstAddressIterator iter) const;
 };
 
 /**
@@ -1649,9 +1646,9 @@ protected:
    * \returns Address length
    */
   virtual uint8_t GetAddressLength (void) const;
-  virtual void SerializeAddress (uint8_t *buffer, ConstAddressIterator iter) const;
-  virtual Address DeserializeAddress (uint8_t *buffer) const;
-  virtual void PrintAddress (std::ostream &os, ConstAddressIterator iter) const;
+  virtual void SerializeAddress (uint8_t* buffer, ConstAddressIterator iter) const;
+  virtual Address DeserializeAddress (uint8_t* buffer) const;
+  virtual void PrintAddress (std::ostream& os, ConstAddressIterator iter) const;
 };
 
 /**
@@ -1717,7 +1714,7 @@ public:
    * The buffer *is copied* into a *new buffer instance*.  You can free the
    * data in the buffer provided anytime you wish.
    */
-  void SetValue (const uint8_t * buffer, uint32_t size);
+  void SetValue (const uint8_t* buffer, uint32_t size);
 
   /**
    * \return a Buffer pointing to the value of this TLV.
@@ -1748,7 +1745,7 @@ public:
    * Users should not need to call this.  TLVs will be serialized by their
    * containing blocks.
    */
-  void Serialize (Buffer::Iterator &start) const;
+  void Serialize (Buffer::Iterator& start) const;
 
   /**
    * \brief Deserializes a TLV from the specified buffer.
@@ -1757,13 +1754,13 @@ public:
    * Users should not need to call this.  TLVs will be deserialized by their
    * containing blocks.
    */
-  void Deserialize (Buffer::Iterator &start);
+  void Deserialize (Buffer::Iterator& start);
 
   /**
    * \brief Pretty-prints the contents of this TLV.
    * \param os a stream object to print to.
    */
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
 
   /**
    * \brief Pretty-prints the contents of this TLV, with specified indentation.
@@ -1773,21 +1770,21 @@ public:
    * This probably never needs to be called by users.  This is used when
    * recursively printing sub-objects.
    */
-  void Print (std::ostream &os, int level) const;
+  void Print (std::ostream& os, int level) const;
 
   /**
    * \brief Equality operator for PbbTlv
    * \param other PbbTlv to compare to this one
    * \returns true if PbbTlv are equal
    */
-  bool operator== (const PbbTlv &other) const;
+  bool operator== (const PbbTlv& other) const;
 
   /**
    * \brief Inequality operator for PbbTlv
    * \param other PbbTlv to compare to this one
    * \returns true if PbbTlv are not equal
    */
-  bool operator!= (const PbbTlv &other) const;
+  bool operator!= (const PbbTlv& other) const;
 
 protected:
   /**

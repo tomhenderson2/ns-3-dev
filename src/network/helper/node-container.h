@@ -20,11 +20,13 @@
 #ifndef NODE_CONTAINER_H
 #define NODE_CONTAINER_H
 
-#include <type_traits>
-#include <vector>
 #include "ns3/node.h"
 
-namespace ns3 {
+#include <type_traits>
+#include <vector>
+
+namespace ns3
+{
 
 /**
  * \brief keep track of a set of node pointers.
@@ -39,7 +41,7 @@ class NodeContainer
 {
 public:
   /// Node container iterator
-  typedef std::vector<Ptr<Node> >::const_iterator Iterator;
+  typedef std::vector<Ptr<Node>>::const_iterator Iterator;
 
   /**
    * \brief Create a NodeContainer that contains a list of _all_ nodes
@@ -110,7 +112,7 @@ public:
    * one may optionally provide arguments of Ptr<Node> to these constructors.
    */
   template <typename... Ts>
-  NodeContainer (const NodeContainer& nc, Ts&& ... args);
+  NodeContainer (const NodeContainer& nc, Ts&&... args);
 
   /**
    * \brief Get an iterator which refers to the first Node in the
@@ -243,7 +245,7 @@ public:
    * \param args The remaining NodeContainers to append
    */
   template <typename... Ts>
-  void Add (const NodeContainer& nc, Ts&& ... args);
+  void Add (const NodeContainer& nc, Ts&&... args);
 
   /**
    * \brief Append a single Ptr<Node> to this container.
@@ -269,7 +271,7 @@ public:
   bool Contains (uint32_t id) const;
 
 private:
-  std::vector<Ptr<Node> > m_nodes; //!< Nodes smart pointers
+  std::vector<Ptr<Node>> m_nodes; //!< Nodes smart pointers
 };
 
 } // namespace ns3
@@ -278,10 +280,11 @@ private:
 // Implementation of the templates declared above
 ///////////////////////////////////////////////////////////
 
-namespace ns3 {
+namespace ns3
+{
 
 template <typename... Ts>
-NodeContainer::NodeContainer (const NodeContainer& nc, Ts&& ... args)
+NodeContainer::NodeContainer (const NodeContainer& nc, Ts&&... args)
 {
   static_assert (std::conjunction_v<std::is_convertible<Ts, NodeContainer>...>,
                  "Variable types are not convertible to NodeContainer");
@@ -291,7 +294,7 @@ NodeContainer::NodeContainer (const NodeContainer& nc, Ts&& ... args)
 
 template <typename... Ts>
 void
-NodeContainer::Add (const NodeContainer& nc, Ts&& ... args)
+NodeContainer::Add (const NodeContainer& nc, Ts&&... args)
 {
   static_assert (std::conjunction_v<std::is_convertible<Ts, NodeContainer>...>,
                  "Variable types are not convertible to NodeContainer");

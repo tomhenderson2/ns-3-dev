@@ -25,12 +25,15 @@
 #ifndef DHCP_SERVER_H
 #define DHCP_SERVER_H
 
+#include "dhcp-header.h"
+
 #include "ns3/application.h"
 #include "ns3/ipv4-address.h"
-#include "dhcp-header.h"
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class InetSocketAddress;
 class Socket;
@@ -66,7 +69,7 @@ protected:
   virtual void DoDispose (void);
 
 private:
-  static const int PORT = 67;                       //!< Port number of DHCP server
+  static const int PORT = 67; //!< Port number of DHCP server
 
   /**
    * \brief Handles incoming packets from the network
@@ -105,19 +108,19 @@ private:
    */
   virtual void StopApplication (void);
 
-  Ptr<Socket> m_socket;                  //!< The socket bound to port 67
-  Ipv4Address m_poolAddress;             //!< The network address available to the server
-  Ipv4Address m_minAddress;              //!< The first address in the address pool
-  Ipv4Address m_maxAddress;              //!< The last address in the address pool
-  Ipv4Mask m_poolMask;                   //!< The network mask of the pool
-  Ipv4Address m_gateway;                 //!< The gateway address
+  Ptr<Socket> m_socket;      //!< The socket bound to port 67
+  Ipv4Address m_poolAddress; //!< The network address available to the server
+  Ipv4Address m_minAddress;  //!< The first address in the address pool
+  Ipv4Address m_maxAddress;  //!< The last address in the address pool
+  Ipv4Mask m_poolMask;       //!< The network mask of the pool
+  Ipv4Address m_gateway;     //!< The gateway address
 
   /// Leased address container - chaddr + IP addr / lease time
-  typedef std::map<Address, std::pair<Ipv4Address, uint32_t> > LeasedAddress;
+  typedef std::map<Address, std::pair<Ipv4Address, uint32_t>> LeasedAddress;
   /// Leased address iterator - chaddr + IP addr / lease time
-  typedef std::map<Address, std::pair<Ipv4Address, uint32_t> >::iterator LeasedAddressIter;
+  typedef std::map<Address, std::pair<Ipv4Address, uint32_t>>::iterator LeasedAddressIter;
   /// Leased address const iterator - chaddr + IP addr / lease time
-  typedef std::map<Address, std::pair<Ipv4Address, uint32_t> >::const_iterator LeasedAddressCIter;
+  typedef std::map<Address, std::pair<Ipv4Address, uint32_t>>::const_iterator LeasedAddressCIter;
 
   /// Expired address container - chaddr
   typedef std::list<Address> ExpiredAddress;

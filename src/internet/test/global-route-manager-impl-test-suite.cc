@@ -22,10 +22,11 @@
  * of the quagga 0.99.7/src/ospfd/ospf_spf.c code which was ported here
  */
 
-#include "ns3/test.h"
-#include "ns3/global-route-manager-impl.h"
 #include "ns3/candidate-queue.h"
+#include "ns3/global-route-manager-impl.h"
 #include "ns3/simulator.h"
+#include "ns3/test.h"
+
 #include <cstdlib> // for rand()
 
 using namespace ns3;
@@ -34,7 +35,6 @@ using namespace ns3;
  * \ingroup internet
  * \defgroup internet-test internet module tests
  */
-
 
 /**
  * \ingroup internet-test
@@ -50,8 +50,10 @@ public:
 };
 
 GlobalRouteManagerImplTestCase::GlobalRouteManagerImplTestCase ()
-  : TestCase ("GlobalRouteManagerImplTestCase")
-{}
+    : TestCase ("GlobalRouteManagerImplTestCase")
+{
+}
+
 void
 GlobalRouteManagerImplTestCase::DoRun (void)
 {
@@ -59,14 +61,14 @@ GlobalRouteManagerImplTestCase::DoRun (void)
 
   for (int i = 0; i < 100; ++i)
     {
-      SPFVertex *v = new SPFVertex;
+      SPFVertex* v = new SPFVertex;
       v->SetDistanceFromRoot (std::rand () % 100);
       candidate.Push (v);
     }
 
   for (int i = 0; i < 100; ++i)
     {
-      SPFVertex *v = candidate.Pop ();
+      SPFVertex* v = candidate.Pop ();
       delete v;
       v = 0;
     }
@@ -87,17 +89,15 @@ GlobalRouteManagerImplTestCase::DoRun (void)
   //  link2:  10.1.3.1/30, 10.1.3.2/30
   //
   // Router 0
-  GlobalRoutingLinkRecord* lr0 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::PointToPoint,
-    "0.0.0.2",   // router ID 0.0.0.2
-    "10.1.1.1",   // local ID
-    1);         // metric
+  GlobalRoutingLinkRecord* lr0 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::PointToPoint,
+                                                              "0.0.0.2",  // router ID 0.0.0.2
+                                                              "10.1.1.1", // local ID
+                                                              1);         // metric
 
-  GlobalRoutingLinkRecord* lr1 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::StubNetwork,
-    "10.1.1.1",
-    "255.255.255.252",
-    1);
+  GlobalRoutingLinkRecord* lr1 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::StubNetwork,
+                                                              "10.1.1.1",
+                                                              "255.255.255.252",
+                                                              1);
 
   GlobalRoutingLSA* lsa0 = new GlobalRoutingLSA ();
   lsa0->SetLSType (GlobalRoutingLSA::RouterLSA);
@@ -107,17 +107,15 @@ GlobalRouteManagerImplTestCase::DoRun (void)
   lsa0->AddLinkRecord (lr1);
 
   // Router 1
-  GlobalRoutingLinkRecord* lr2 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::PointToPoint,
-    "0.0.0.2",
-    "10.1.2.1",
-    1);
+  GlobalRoutingLinkRecord* lr2 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::PointToPoint,
+                                                              "0.0.0.2",
+                                                              "10.1.2.1",
+                                                              1);
 
-  GlobalRoutingLinkRecord* lr3 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::StubNetwork,
-    "10.1.2.1",
-    "255.255.255.252",
-    1);
+  GlobalRoutingLinkRecord* lr3 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::StubNetwork,
+                                                              "10.1.2.1",
+                                                              "255.255.255.252",
+                                                              1);
 
   GlobalRoutingLSA* lsa1 = new GlobalRoutingLSA ();
   lsa1->SetLSType (GlobalRoutingLSA::RouterLSA);
@@ -127,41 +125,35 @@ GlobalRouteManagerImplTestCase::DoRun (void)
   lsa1->AddLinkRecord (lr3);
 
   // Router 2
-  GlobalRoutingLinkRecord* lr4 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::PointToPoint,
-    "0.0.0.0",
-    "10.1.1.2",
-    1);
+  GlobalRoutingLinkRecord* lr4 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::PointToPoint,
+                                                              "0.0.0.0",
+                                                              "10.1.1.2",
+                                                              1);
 
-  GlobalRoutingLinkRecord* lr5 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::StubNetwork,
-    "10.1.1.2",
-    "255.255.255.252",
-    1);
+  GlobalRoutingLinkRecord* lr5 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::StubNetwork,
+                                                              "10.1.1.2",
+                                                              "255.255.255.252",
+                                                              1);
 
-  GlobalRoutingLinkRecord* lr6 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::PointToPoint,
-    "0.0.0.1",
-    "10.1.2.2",
-    1);
+  GlobalRoutingLinkRecord* lr6 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::PointToPoint,
+                                                              "0.0.0.1",
+                                                              "10.1.2.2",
+                                                              1);
 
-  GlobalRoutingLinkRecord* lr7 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::StubNetwork,
-    "10.1.2.2",
-    "255.255.255.252",
-    1);
+  GlobalRoutingLinkRecord* lr7 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::StubNetwork,
+                                                              "10.1.2.2",
+                                                              "255.255.255.252",
+                                                              1);
 
-  GlobalRoutingLinkRecord* lr8 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::PointToPoint,
-    "0.0.0.3",
-    "10.1.3.2",
-    1);
+  GlobalRoutingLinkRecord* lr8 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::PointToPoint,
+                                                              "0.0.0.3",
+                                                              "10.1.3.2",
+                                                              1);
 
-  GlobalRoutingLinkRecord* lr9 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::StubNetwork,
-    "10.1.3.2",
-    "255.255.255.252",
-    1);
+  GlobalRoutingLinkRecord* lr9 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::StubNetwork,
+                                                              "10.1.3.2",
+                                                              "255.255.255.252",
+                                                              1);
 
   GlobalRoutingLSA* lsa2 = new GlobalRoutingLSA ();
   lsa2->SetLSType (GlobalRoutingLSA::RouterLSA);
@@ -175,17 +167,16 @@ GlobalRouteManagerImplTestCase::DoRun (void)
   lsa2->AddLinkRecord (lr9);
 
   // Router 3
-  GlobalRoutingLinkRecord* lr10 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::PointToPoint,
-    "0.0.0.2",
-    "10.1.2.1",
-    1);
+  GlobalRoutingLinkRecord* lr10
+      = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::PointToPoint,
+                                     "0.0.0.2",
+                                     "10.1.2.1",
+                                     1);
 
-  GlobalRoutingLinkRecord* lr11 = new GlobalRoutingLinkRecord (
-    GlobalRoutingLinkRecord::StubNetwork,
-    "10.1.2.1",
-    "255.255.255.252",
-    1);
+  GlobalRoutingLinkRecord* lr11 = new GlobalRoutingLinkRecord (GlobalRoutingLinkRecord::StubNetwork,
+                                                               "10.1.2.1",
+                                                               "255.255.255.252",
+                                                               1);
 
   GlobalRoutingLSA* lsa3 = new GlobalRoutingLSA ();
   lsa3->SetLSType (GlobalRoutingLSA::RouterLSA);
@@ -200,18 +191,20 @@ GlobalRouteManagerImplTestCase::DoRun (void)
   srmlsdb->Insert (lsa1->GetLinkStateId (), lsa1);
   srmlsdb->Insert (lsa2->GetLinkStateId (), lsa2);
   srmlsdb->Insert (lsa3->GetLinkStateId (), lsa3);
-  NS_TEST_ASSERT_MSG_EQ (lsa2, srmlsdb->GetLSA (lsa2->GetLinkStateId ()), "The Ipv4Address is not stored as the link state ID");
+  NS_TEST_ASSERT_MSG_EQ (lsa2,
+                         srmlsdb->GetLSA (lsa2->GetLinkStateId ()),
+                         "The Ipv4Address is not stored as the link state ID");
 
   // next, calculate routes based on the manually created LSDB
   GlobalRouteManagerImpl* srm = new GlobalRouteManagerImpl ();
-  srm->DebugUseLsdb (srmlsdb);  // manually add in an LSDB
+  srm->DebugUseLsdb (srmlsdb); // manually add in an LSDB
   // Note-- this will succeed without any nodes in the topology
   // because the NodeList is empty
-  srm->DebugSPFCalculate (lsa0->GetLinkStateId ());  // node n0
+  srm->DebugSPFCalculate (lsa0->GetLinkStateId ()); // node n0
 
   Simulator::Run ();
 
-/// \todo here we should do some verification of the routes built
+  /// \todo here we should do some verification of the routes built
 
   Simulator::Destroy ();
 
@@ -223,7 +216,6 @@ GlobalRouteManagerImplTestCase::DoRun (void)
   // No testing has actually been done other than making sure that this code
   // does not crash
 }
-
 
 /**
  * \ingroup internet-test
@@ -240,9 +232,10 @@ private:
 };
 
 GlobalRouteManagerImplTestSuite::GlobalRouteManagerImplTestSuite ()
-  : TestSuite ("global-route-manager-impl", UNIT)
+    : TestSuite ("global-route-manager-impl", UNIT)
 {
   AddTestCase (new GlobalRouteManagerImplTestCase (), TestCase::QUICK);
 }
 
-static GlobalRouteManagerImplTestSuite g_globalRoutingManagerImplTestSuite; //!< Static variable for test initialization
+static GlobalRouteManagerImplTestSuite
+    g_globalRoutingManagerImplTestSuite; //!< Static variable for test initialization

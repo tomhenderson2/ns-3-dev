@@ -19,46 +19,49 @@
  */
 
 #include "bs-scheduler-simple.h"
-#include "ns3/simulator.h"
-#include "bs-net-device.h"
-#include "ns3/packet-burst.h"
-#include "cid.h"
-#include "wimax-mac-header.h"
-#include "ss-record.h"
-#include "wimax-mac-queue.h"
-#include "ns3/log.h"
-#include "burst-profile-manager.h"
-#include "wimax-connection.h"
-#include "connection-manager.h"
-#include "ss-manager.h"
-#include "service-flow.h"
-#include "service-flow-record.h"
-#include "service-flow-manager.h"
 
-namespace ns3 {
+#include "bs-net-device.h"
+#include "burst-profile-manager.h"
+#include "cid.h"
+#include "connection-manager.h"
+#include "service-flow-manager.h"
+#include "service-flow-record.h"
+#include "service-flow.h"
+#include "ss-manager.h"
+#include "ss-record.h"
+#include "wimax-connection.h"
+#include "wimax-mac-header.h"
+#include "wimax-mac-queue.h"
+
+#include "ns3/log.h"
+#include "ns3/packet-burst.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BSSchedulerSimple");
 
 NS_OBJECT_ENSURE_REGISTERED (BSSchedulerSimple);
 
-TypeId BSSchedulerSimple::GetTypeId (void)
+TypeId
+BSSchedulerSimple::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::BSSchedulerSimple")
-    .SetParent<BSScheduler> ()
-    .SetGroupName ("Wimax")
-    .AddConstructor<BSSchedulerSimple> ()
-  ;
+                          .SetParent<BSScheduler> ()
+                          .SetGroupName ("Wimax")
+                          .AddConstructor<BSSchedulerSimple> ();
   return tid;
 }
 
 BSSchedulerSimple::BSSchedulerSimple ()
-  : m_downlinkBursts (new std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > ())
+    : m_downlinkBursts (new std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>> ())
 {
   SetBs (0);
 }
 
 BSSchedulerSimple::BSSchedulerSimple (Ptr<BaseStationNetDevice> bs)
-  : m_downlinkBursts (new std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > ())
+    : m_downlinkBursts (new std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>> ())
 {
   // m_downlinkBursts is filled by AddDownlinkBurst and emptied by
   // wimax-bs-net-device::sendBurst and wimax-ss-net-device::sendBurst
@@ -67,8 +70,8 @@ BSSchedulerSimple::BSSchedulerSimple (Ptr<BaseStationNetDevice> bs)
 
 BSSchedulerSimple::~BSSchedulerSimple (void)
 {
-  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > > *downlinkBursts = m_downlinkBursts;
-  std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > pair;
+  std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>* downlinkBursts = m_downlinkBursts;
+  std::pair<OfdmDlMapIe*, Ptr<PacketBurst>> pair;
   while (downlinkBursts->size ())
     {
       pair = downlinkBursts->front ();
@@ -80,34 +83,38 @@ BSSchedulerSimple::~BSSchedulerSimple (void)
   m_downlinkBursts = 0;
 }
 
-std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst> > >*
+std::list<std::pair<OfdmDlMapIe*, Ptr<PacketBurst>>>*
 BSSchedulerSimple::GetDownlinkBursts (void) const
 {
   return m_downlinkBursts;
 }
 
-void BSSchedulerSimple::AddDownlinkBurst (Ptr<const WimaxConnection> connection,
-                                          uint8_t diuc,
-                                          WimaxPhy::ModulationType modulationType,
-                                          Ptr<PacketBurst> burst)
+void
+BSSchedulerSimple::AddDownlinkBurst (Ptr<const WimaxConnection> connection,
+                                     uint8_t diuc,
+                                     WimaxPhy::ModulationType modulationType,
+                                     Ptr<PacketBurst> burst)
 {
-  OfdmDlMapIe *dlMapIe = new OfdmDlMapIe ();
+  OfdmDlMapIe* dlMapIe = new OfdmDlMapIe ();
   dlMapIe->SetCid (connection->GetCid ());
   dlMapIe->SetDiuc (diuc);
 
-  NS_LOG_INFO ("BS scheduler, burst size: " << burst->GetSize () << " bytes" << ", pkts: " << burst->GetNPackets ()
-                                            << ", connection: " << connection->GetTypeStr () << ", CID: " << connection->GetCid ());
+  NS_LOG_INFO ("BS scheduler, burst size: " << burst->GetSize () << " bytes"
+                                            << ", pkts: " << burst->GetNPackets ()
+                                            << ", connection: " << connection->GetTypeStr ()
+                                            << ", CID: " << connection->GetCid ());
   if (connection->GetType () == Cid::TRANSPORT)
     {
       NS_LOG_INFO (", SFID: " << connection->GetServiceFlow ()->GetSfid () << ", service: "
                               << connection->GetServiceFlow ()->GetSchedulingTypeStr ());
     }
-  NS_LOG_INFO (", modulation: " << modulationType << ", DIUC: " << (uint32_t) diuc);
+  NS_LOG_INFO (", modulation: " << modulationType << ", DIUC: " << (uint32_t)diuc);
 
   m_downlinkBursts->push_back (std::make_pair (dlMapIe, burst));
 }
 
-void BSSchedulerSimple::Schedule (void)
+void
+BSSchedulerSimple::Schedule (void)
 {
   Ptr<WimaxConnection> connection;
   WimaxPhy::ModulationType modulationType = WimaxPhy::MODULATION_TYPE_BPSK_12;
@@ -121,31 +128,36 @@ void BSSchedulerSimple::Schedule (void)
 
   while (SelectConnection (connection))
     {
-      if (connection != GetBs ()->GetInitialRangingConnection () && connection != GetBs ()->GetBroadcastConnection ())
+      if (connection != GetBs ()->GetInitialRangingConnection ()
+          && connection != GetBs ()->GetBroadcastConnection ())
         {
-          /* determines modulation/DIUC only once per burst as it is always same for a particular CID */
+          /* determines modulation/DIUC only once per burst as it is always same for a particular
+           * CID */
           if (connection->GetType () == Cid::MULTICAST)
             {
               modulationType = connection->GetServiceFlow ()->GetModulation ();
             }
           else
             {
-              modulationType = GetBs ()->GetSSManager ()->GetSSRecord (connection->GetCid ())->GetModulationType ();
+              modulationType = GetBs ()
+                                   ->GetSSManager ()
+                                   ->GetSSRecord (connection->GetCid ())
+                                   ->GetModulationType ();
             }
-          diuc = GetBs ()->GetBurstProfileManager ()->GetBurstProfile (modulationType,
-                                                                       WimaxNetDevice::DIRECTION_DOWNLINK);
+          diuc = GetBs ()->GetBurstProfileManager ()->GetBurstProfile (
+              modulationType,
+              WimaxNetDevice::DIRECTION_DOWNLINK);
         }
-      else if (connection == GetBs ()->GetInitialRangingConnection () || connection
-               == GetBs ()->GetBroadcastConnection ())
+      else if (connection == GetBs ()->GetInitialRangingConnection ()
+               || connection == GetBs ()->GetBroadcastConnection ())
         {
-
           modulationType = WimaxPhy::MODULATION_TYPE_BPSK_12;
           diuc = OfdmDlBurstProfile::DIUC_BURST_PROFILE_1;
         }
 
       if (connection->GetType () == Cid::TRANSPORT || connection->GetType () == Cid::MULTICAST)
         {
-          schedulingType = (ServiceFlow::SchedulingType) connection->GetSchedulingType ();
+          schedulingType = (ServiceFlow::SchedulingType)connection->GetSchedulingType ();
         }
 
       if (schedulingType == ServiceFlow::SF_TYPE_UGS)
@@ -153,20 +165,26 @@ void BSSchedulerSimple::Schedule (void)
           nrSymbolsRequired = connection->GetServiceFlow ()->GetRecord ()->GetGrantSize ();
           if (nrSymbolsRequired < availableSymbols)
             {
-              burst = CreateUgsBurst (connection->GetServiceFlow (), modulationType, nrSymbolsRequired);
+              burst = CreateUgsBurst (connection->GetServiceFlow (),
+                                      modulationType,
+                                      nrSymbolsRequired);
             }
           else
             {
-              burst = CreateUgsBurst (connection->GetServiceFlow (), modulationType, availableSymbols);
+              burst = CreateUgsBurst (connection->GetServiceFlow (),
+                                      modulationType,
+                                      availableSymbols);
             }
           if (burst->GetNPackets () != 0)
             {
-              uint32_t BurstSizeSymbols =  GetBs ()->GetPhy ()->GetNrSymbols (burst->GetSize (), modulationType);
+              uint32_t BurstSizeSymbols
+                  = GetBs ()->GetPhy ()->GetNrSymbols (burst->GetSize (), modulationType);
               AddDownlinkBurst (connection, diuc, modulationType, burst);
 
               if (availableSymbols <= BurstSizeSymbols)
                 {
-                  availableSymbols -= BurstSizeSymbols; /// \todo Overflows but don't know how to fix
+                  availableSymbols
+                      -= BurstSizeSymbols; /// \todo Overflows but don't know how to fix
                   break;
                 }
             }
@@ -176,13 +194,15 @@ void BSSchedulerSimple::Schedule (void)
           burst = Create<PacketBurst> ();
           while (connection->HasPackets () == true)
             {
-              uint32_t FirstPacketSize = connection->GetQueue ()->GetFirstPacketRequiredByte (MacHeaderType::HEADER_TYPE_GENERIC);
-              nrSymbolsRequired = GetBs ()->GetPhy ()->GetNrSymbols (FirstPacketSize, modulationType);
-              if (availableSymbols < nrSymbolsRequired && CheckForFragmentation (connection,
-                                                                                 availableSymbols,
-                                                                                 modulationType))
+              uint32_t FirstPacketSize = connection->GetQueue ()->GetFirstPacketRequiredByte (
+                  MacHeaderType::HEADER_TYPE_GENERIC);
+              nrSymbolsRequired
+                  = GetBs ()->GetPhy ()->GetNrSymbols (FirstPacketSize, modulationType);
+              if (availableSymbols < nrSymbolsRequired
+                  && CheckForFragmentation (connection, availableSymbols, modulationType))
                 {
-                  uint32_t availableByte = GetBs ()->GetPhy ()->GetNrBytes (availableSymbols, modulationType);
+                  uint32_t availableByte
+                      = GetBs ()->GetPhy ()->GetNrBytes (availableSymbols, modulationType);
                   packet = connection->Dequeue (MacHeaderType::HEADER_TYPE_GENERIC, availableByte);
                   availableSymbols = 0;
                 }
@@ -205,26 +225,33 @@ void BSSchedulerSimple::Schedule (void)
         }
     }
 
-
   if (m_downlinkBursts->size ())
     {
-      NS_LOG_DEBUG ("BS scheduler, number of bursts: " << m_downlinkBursts->size () << ", symbols left: "
-                                                       << availableSymbols << std::endl << "BS scheduler, queues:" << " IR "
-                                                       << GetBs ()->GetInitialRangingConnection ()->GetQueue ()->GetSize () << " broadcast "
-                                                       << GetBs ()->GetBroadcastConnection ()->GetQueue ()->GetSize () << " basic "
-                                                       << GetBs ()->GetConnectionManager ()->GetNPackets (Cid::BASIC, ServiceFlow::SF_TYPE_NONE) << " primary "
-                                                       << GetBs ()->GetConnectionManager ()->GetNPackets (Cid::PRIMARY, ServiceFlow::SF_TYPE_NONE) << " transport "
-                                                       << GetBs ()->GetConnectionManager ()->GetNPackets (Cid::TRANSPORT, ServiceFlow::SF_TYPE_ALL));
+      NS_LOG_DEBUG (
+          "BS scheduler, number of bursts: "
+          << m_downlinkBursts->size () << ", symbols left: " << availableSymbols << std::endl
+          << "BS scheduler, queues:"
+          << " IR " << GetBs ()->GetInitialRangingConnection ()->GetQueue ()->GetSize ()
+          << " broadcast " << GetBs ()->GetBroadcastConnection ()->GetQueue ()->GetSize ()
+          << " basic "
+          << GetBs ()->GetConnectionManager ()->GetNPackets (Cid::BASIC, ServiceFlow::SF_TYPE_NONE)
+          << " primary "
+          << GetBs ()->GetConnectionManager ()->GetNPackets (Cid::PRIMARY,
+                                                             ServiceFlow::SF_TYPE_NONE)
+          << " transport "
+          << GetBs ()->GetConnectionManager ()->GetNPackets (Cid::TRANSPORT,
+                                                             ServiceFlow::SF_TYPE_ALL));
     }
 }
 
-bool BSSchedulerSimple::SelectConnection (Ptr<WimaxConnection> &connection)
+bool
+BSSchedulerSimple::SelectConnection (Ptr<WimaxConnection>& connection)
 {
   connection = 0;
   Time currentTime = Simulator::Now ();
-  std::vector<Ptr<WimaxConnection> >::const_iterator iter1;
+  std::vector<Ptr<WimaxConnection>>::const_iterator iter1;
   std::vector<ServiceFlow*>::iterator iter2;
-  ServiceFlowRecord *serviceFlowRecord;
+  ServiceFlowRecord* serviceFlowRecord;
   NS_LOG_INFO ("BS Scheduler: Selecting connection...");
   if (GetBs ()->GetBroadcastConnection ()->HasPackets ())
     {
@@ -240,7 +267,7 @@ bool BSSchedulerSimple::SelectConnection (Ptr<WimaxConnection> &connection)
     }
   else
     {
-      std::vector<Ptr<WimaxConnection> > connections;
+      std::vector<Ptr<WimaxConnection>> connections;
       std::vector<ServiceFlow*> serviceFlows;
 
       connections = GetBs ()->GetConnectionManager ()->GetConnections (Cid::BASIC);
@@ -269,42 +296,55 @@ bool BSSchedulerSimple::SelectConnection (Ptr<WimaxConnection> &connection)
       for (iter2 = serviceFlows.begin (); iter2 != serviceFlows.end (); ++iter2)
         {
           serviceFlowRecord = (*iter2)->GetRecord ();
-          NS_LOG_INFO ("processing UGS: HAS PACKET=" << (*iter2)->HasPackets () << "max Latency = "
-                                                     << MilliSeconds ((*iter2)->GetMaximumLatency ()) << "Delay = " << ((currentTime
-                                                                                           - serviceFlowRecord->GetDlTimeStamp ()) + GetBs ()->GetPhy ()->GetFrameDuration ()));
-          // if latency would exceed in case grant is allocated in next frame then allocate in current frame
-          if ((*iter2)->HasPackets () && ((currentTime - serviceFlowRecord->GetDlTimeStamp ())
-                                          + GetBs ()->GetPhy ()->GetFrameDuration ()) > MilliSeconds ((*iter2)->GetMaximumLatency ()))
+          NS_LOG_INFO ("processing UGS: HAS PACKET="
+                       << (*iter2)->HasPackets () << "max Latency = "
+                       << MilliSeconds ((*iter2)->GetMaximumLatency ()) << "Delay = "
+                       << ((currentTime - serviceFlowRecord->GetDlTimeStamp ())
+                           + GetBs ()->GetPhy ()->GetFrameDuration ()));
+          // if latency would exceed in case grant is allocated in next frame then allocate in
+          // current frame
+          if ((*iter2)->HasPackets ()
+              && ((currentTime - serviceFlowRecord->GetDlTimeStamp ())
+                  + GetBs ()->GetPhy ()->GetFrameDuration ())
+                     > MilliSeconds ((*iter2)->GetMaximumLatency ()))
             {
               serviceFlowRecord->SetDlTimeStamp (currentTime);
               connection = (*iter2)->GetConnection ();
-              NS_LOG_INFO ("Return UGS SF: CID = " << (*iter2)->GetCid () << "SFID = " << (*iter2)->GetSfid ());
+              NS_LOG_INFO ("Return UGS SF: CID = " << (*iter2)->GetCid ()
+                                                   << "SFID = " << (*iter2)->GetSfid ());
               return true;
             }
         }
 
-      serviceFlows = GetBs ()->GetServiceFlowManager ()->GetServiceFlows (ServiceFlow::SF_TYPE_RTPS);
+      serviceFlows
+          = GetBs ()->GetServiceFlowManager ()->GetServiceFlows (ServiceFlow::SF_TYPE_RTPS);
       for (iter2 = serviceFlows.begin (); iter2 != serviceFlows.end (); ++iter2)
         {
           serviceFlowRecord = (*iter2)->GetRecord ();
-          // if latency would exceed in case poll is allocated in next frame then allocate in current frame
-          if ((*iter2)->HasPackets () && ((currentTime - serviceFlowRecord->GetDlTimeStamp ())
-                                          + GetBs ()->GetPhy ()->GetFrameDuration ()) > MilliSeconds ((*iter2)->GetMaximumLatency ()))
+          // if latency would exceed in case poll is allocated in next frame then allocate in
+          // current frame
+          if ((*iter2)->HasPackets ()
+              && ((currentTime - serviceFlowRecord->GetDlTimeStamp ())
+                  + GetBs ()->GetPhy ()->GetFrameDuration ())
+                     > MilliSeconds ((*iter2)->GetMaximumLatency ()))
             {
               serviceFlowRecord->SetDlTimeStamp (currentTime);
               connection = (*iter2)->GetConnection ();
-              NS_LOG_INFO ("Return RTPS SF: CID = " << (*iter2)->GetCid () << "SFID = " << (*iter2)->GetSfid ());
+              NS_LOG_INFO ("Return RTPS SF: CID = " << (*iter2)->GetCid ()
+                                                    << "SFID = " << (*iter2)->GetSfid ());
               return true;
             }
         }
 
-      serviceFlows = GetBs ()->GetServiceFlowManager ()->GetServiceFlows (ServiceFlow::SF_TYPE_NRTPS);
+      serviceFlows
+          = GetBs ()->GetServiceFlowManager ()->GetServiceFlows (ServiceFlow::SF_TYPE_NRTPS);
       for (iter2 = serviceFlows.begin (); iter2 != serviceFlows.end (); ++iter2)
         {
-          //unused: serviceFlowRecord = (*iter2)->GetRecord ();
+          // unused: serviceFlowRecord = (*iter2)->GetRecord ();
           if ((*iter2)->HasPackets ())
             {
-              NS_LOG_INFO ("Return NRTPS SF: CID = " << (*iter2)->GetCid () << "SFID = " << (*iter2)->GetSfid ());
+              NS_LOG_INFO ("Return NRTPS SF: CID = " << (*iter2)->GetCid ()
+                                                     << "SFID = " << (*iter2)->GetSfid ());
               connection = (*iter2)->GetConnection ();
               return true;
             }
@@ -313,10 +353,11 @@ bool BSSchedulerSimple::SelectConnection (Ptr<WimaxConnection> &connection)
       serviceFlows = GetBs ()->GetServiceFlowManager ()->GetServiceFlows (ServiceFlow::SF_TYPE_BE);
       for (iter2 = serviceFlows.begin (); iter2 != serviceFlows.end (); ++iter2)
         {
-          //unused: serviceFlowRecord = (*iter2)->GetRecord ();
+          // unused: serviceFlowRecord = (*iter2)->GetRecord ();
           if ((*iter2)->HasPackets ())
             {
-              NS_LOG_INFO ("Return BE SF: CID = " << (*iter2)->GetCid () << "SFID = " << (*iter2)->GetSfid ());
+              NS_LOG_INFO ("Return BE SF: CID = " << (*iter2)->GetCid ()
+                                                  << "SFID = " << (*iter2)->GetSfid ());
               connection = (*iter2)->GetConnection ();
               return true;
             }
@@ -326,9 +367,10 @@ bool BSSchedulerSimple::SelectConnection (Ptr<WimaxConnection> &connection)
   return false;
 }
 
-Ptr<PacketBurst> BSSchedulerSimple::CreateUgsBurst (ServiceFlow *serviceFlow,
-                                                    WimaxPhy::ModulationType modulationType,
-                                                    uint32_t availableSymbols)
+Ptr<PacketBurst>
+BSSchedulerSimple::CreateUgsBurst (ServiceFlow* serviceFlow,
+                                   WimaxPhy::ModulationType modulationType,
+                                   uint32_t availableSymbols)
 {
   Time timeStamp;
   GenericMacHeader hdr;
@@ -340,13 +382,14 @@ Ptr<PacketBurst> BSSchedulerSimple::CreateUgsBurst (ServiceFlow *serviceFlow,
   Ptr<WimaxConnection> connection = serviceFlow->GetConnection ();
   while (serviceFlow->HasPackets ())
     {
-      uint32_t FirstPacketSize = connection->GetQueue ()->GetFirstPacketRequiredByte (MacHeaderType::HEADER_TYPE_GENERIC);
-      nrSymbolsRequired = GetBs ()->GetPhy ()->GetNrSymbols (FirstPacketSize,modulationType);
-      if (availableSymbols < nrSymbolsRequired && CheckForFragmentation (connection,
-                                                                         availableSymbols,
-                                                                         modulationType))
+      uint32_t FirstPacketSize = connection->GetQueue ()->GetFirstPacketRequiredByte (
+          MacHeaderType::HEADER_TYPE_GENERIC);
+      nrSymbolsRequired = GetBs ()->GetPhy ()->GetNrSymbols (FirstPacketSize, modulationType);
+      if (availableSymbols < nrSymbolsRequired
+          && CheckForFragmentation (connection, availableSymbols, modulationType))
         {
-          uint32_t availableByte = GetBs ()->GetPhy ()->GetNrBytes (availableSymbols, modulationType);
+          uint32_t availableByte
+              = GetBs ()->GetPhy ()->GetNrBytes (availableSymbols, modulationType);
           packet = connection->Dequeue (MacHeaderType::HEADER_TYPE_GENERIC, availableByte);
           availableSymbols = 0;
         }
@@ -364,4 +407,4 @@ Ptr<PacketBurst> BSSchedulerSimple::CreateUgsBurst (ServiceFlow *serviceFlow,
   return burst;
 }
 
-}
+} // namespace ns3

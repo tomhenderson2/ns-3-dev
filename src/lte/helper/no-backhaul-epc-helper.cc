@@ -19,42 +19,42 @@
  *         (based on the original point-to-point-epc-helper.cc)
  */
 
-#include "ns3/boolean.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/packet-socket-address.h"
-#include "ns3/point-to-point-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv6-static-routing-helper.h"
-#include "ns3/icmpv6-l4-protocol.h"
-#include "ns3/epc-enb-application.h"
-#include "ns3/epc-pgw-application.h"
-#include "ns3/epc-sgw-application.h"
-#include "ns3/epc-mme-application.h"
-#include "ns3/epc-x2.h"
-#include "ns3/lte-enb-rrc.h"
-#include "ns3/epc-ue-nas.h"
-#include "ns3/lte-enb-net-device.h"
-#include "ns3/lte-ue-net-device.h"
-
 #include "ns3/no-backhaul-epc-helper.h"
 
-namespace ns3 {
+#include "ns3/boolean.h"
+#include "ns3/epc-enb-application.h"
+#include "ns3/epc-mme-application.h"
+#include "ns3/epc-pgw-application.h"
+#include "ns3/epc-sgw-application.h"
+#include "ns3/epc-ue-nas.h"
+#include "ns3/epc-x2.h"
+#include "ns3/icmpv6-l4-protocol.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/log.h"
+#include "ns3/lte-enb-net-device.h"
+#include "ns3/lte-enb-rrc.h"
+#include "ns3/lte-ue-net-device.h"
+#include "ns3/packet-socket-address.h"
+#include "ns3/point-to-point-helper.h"
+#include "ns3/string.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("NoBackhaulEpcHelper");
 
 NS_OBJECT_ENSURE_REGISTERED (NoBackhaulEpcHelper);
 
-
 NoBackhaulEpcHelper::NoBackhaulEpcHelper ()
-  : m_gtpuUdpPort (2152),  // fixed by the standard
-    m_s11LinkDataRate (DataRate ("10Gb/s")),
-    m_s11LinkDelay (Seconds (0)),
-    m_s11LinkMtu (3000),
-    m_gtpcUdpPort (2123),  // fixed by the standard
-    m_s5LinkDataRate (DataRate ("10Gb/s")),
-    m_s5LinkDelay (Seconds (0)),
-    m_s5LinkMtu (3000)
+    : m_gtpuUdpPort (2152), // fixed by the standard
+      m_s11LinkDataRate (DataRate ("10Gb/s")),
+      m_s11LinkDelay (Seconds (0)),
+      m_s11LinkMtu (3000),
+      m_gtpcUdpPort (2123), // fixed by the standard
+      m_s5LinkDataRate (DataRate ("10Gb/s")),
+      m_s5LinkDelay (Seconds (0)),
+      m_s5LinkMtu (3000)
 {
   NS_LOG_FUNCTION (this);
   // To access the attribute value within the constructor
@@ -86,9 +86,11 @@ NoBackhaulEpcHelper::NoBackhaulEpcHelper ()
 
   // The Tun device resides in different 64 bit subnet.
   // We must create an unique route to tun device for all the packets destined
-  // to all 64 bit IPv6 prefixes of UEs, based by the unique 48 bit network prefix of this EPC network
+  // to all 64 bit IPv6 prefixes of UEs, based by the unique 48 bit network prefix of this EPC
+  // network
   Ipv6StaticRoutingHelper ipv6RoutingHelper;
-  Ptr<Ipv6StaticRouting> pgwStaticRouting = ipv6RoutingHelper.GetStaticRouting (m_pgw->GetObject<Ipv6> ());
+  Ptr<Ipv6StaticRouting> pgwStaticRouting
+      = ipv6RoutingHelper.GetStaticRouting (m_pgw->GetObject<Ipv6> ());
   pgwStaticRouting->AddNetworkRouteTo ("7777:f00d::", Ipv6Prefix (64), Ipv6Address ("::"), 1, 0);
 
   // create TUN device implementing tunneling of user data over GTP-U/UDP/IP in the PGW
@@ -108,15 +110,13 @@ NoBackhaulEpcHelper::NoBackhaulEpcHelper ()
   // the PGW it will be forwarded to the TUN device.
   Ipv4InterfaceContainer tunDeviceIpv4IfContainer = AssignUeIpv4Address (tunDeviceContainer);
 
-
   // the TUN device for IPv6 address is on the different subnet as the
   // UEs, it will forward the UE packets as we have inserted the route
   // for all UEs at the time of assigning UE addresses
   Ipv6InterfaceContainer tunDeviceIpv6IfContainer = AssignUeIpv6Address (tunDeviceContainer);
 
-
-  //Set Forwarding of the IPv6 interface
-  tunDeviceIpv6IfContainer.SetForwarding (0,true);
+  // Set Forwarding of the IPv6 interface
+  tunDeviceIpv6IfContainer.SetForwarding (0, true);
   tunDeviceIpv6IfContainer.SetDefaultRouteInAllNodes (0);
 
   // Create S5 link between PGW and SGW
@@ -125,57 +125,66 @@ NoBackhaulEpcHelper::NoBackhaulEpcHelper ()
   p2ph.SetDeviceAttribute ("Mtu", UintegerValue (m_s5LinkMtu));
   p2ph.SetChannelAttribute ("Delay", TimeValue (m_s5LinkDelay));
   NetDeviceContainer pgwSgwDevices = p2ph.Install (m_pgw, m_sgw);
-  NS_LOG_LOGIC ("IPv4 ifaces of the PGW after installing p2p dev: " << m_pgw->GetObject<Ipv4> ()->GetNInterfaces ());
-  NS_LOG_LOGIC ("IPv4 ifaces of the SGW after installing p2p dev: " << m_sgw->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("IPv4 ifaces of the PGW after installing p2p dev: "
+                << m_pgw->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("IPv4 ifaces of the SGW after installing p2p dev: "
+                << m_sgw->GetObject<Ipv4> ()->GetNInterfaces ());
   Ptr<NetDevice> pgwDev = pgwSgwDevices.Get (0);
   Ptr<NetDevice> sgwDev = pgwSgwDevices.Get (1);
   m_s5Ipv4AddressHelper.NewNetwork ();
   Ipv4InterfaceContainer pgwSgwIpIfaces = m_s5Ipv4AddressHelper.Assign (pgwSgwDevices);
-  NS_LOG_LOGIC ("IPv4 ifaces of the PGW after assigning Ipv4 addr to S5 dev: " << m_pgw->GetObject<Ipv4> ()->GetNInterfaces ());
-  NS_LOG_LOGIC ("IPv4 ifaces of the SGW after assigning Ipv4 addr to S5 dev: " << m_sgw->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("IPv4 ifaces of the PGW after assigning Ipv4 addr to S5 dev: "
+                << m_pgw->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("IPv4 ifaces of the SGW after assigning Ipv4 addr to S5 dev: "
+                << m_sgw->GetObject<Ipv4> ()->GetNInterfaces ());
 
   Ipv4Address pgwS5Address = pgwSgwIpIfaces.GetAddress (0);
   Ipv4Address sgwS5Address = pgwSgwIpIfaces.GetAddress (1);
 
   // Create S5-U socket in the PGW
-  Ptr<Socket> pgwS5uSocket = Socket::CreateSocket (m_pgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> pgwS5uSocket
+      = Socket::CreateSocket (m_pgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   retval = pgwS5uSocket->Bind (InetSocketAddress (pgwS5Address, m_gtpuUdpPort));
   NS_ASSERT (retval == 0);
 
   // Create S5-C socket in the PGW
-  Ptr<Socket> pgwS5cSocket = Socket::CreateSocket (m_pgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> pgwS5cSocket
+      = Socket::CreateSocket (m_pgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   retval = pgwS5cSocket->Bind (InetSocketAddress (pgwS5Address, m_gtpcUdpPort));
   NS_ASSERT (retval == 0);
 
   // Create EpcPgwApplication
-  m_pgwApp = CreateObject<EpcPgwApplication> (m_tunDevice, pgwS5Address, pgwS5uSocket, pgwS5cSocket);
+  m_pgwApp
+      = CreateObject<EpcPgwApplication> (m_tunDevice, pgwS5Address, pgwS5uSocket, pgwS5cSocket);
   m_pgw->AddApplication (m_pgwApp);
 
   // Connect EpcPgwApplication and virtual net device for tunneling
   m_tunDevice->SetSendCallback (MakeCallback (&EpcPgwApplication::RecvFromTunDevice, m_pgwApp));
 
-
   // Create S5-U socket in the SGW
-  Ptr<Socket> sgwS5uSocket = Socket::CreateSocket (m_sgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> sgwS5uSocket
+      = Socket::CreateSocket (m_sgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   retval = sgwS5uSocket->Bind (InetSocketAddress (sgwS5Address, m_gtpuUdpPort));
   NS_ASSERT (retval == 0);
 
   // Create S5-C socket in the SGW
-  Ptr<Socket> sgwS5cSocket = Socket::CreateSocket (m_sgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> sgwS5cSocket
+      = Socket::CreateSocket (m_sgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   retval = sgwS5cSocket->Bind (InetSocketAddress (sgwS5Address, m_gtpcUdpPort));
   NS_ASSERT (retval == 0);
 
   // Create S1-U socket in the SGW
-  Ptr<Socket> sgwS1uSocket = Socket::CreateSocket (m_sgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> sgwS1uSocket
+      = Socket::CreateSocket (m_sgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   retval = sgwS1uSocket->Bind (InetSocketAddress (Ipv4Address::GetAny (), m_gtpuUdpPort));
   NS_ASSERT (retval == 0);
 
   // Create EpcSgwApplication
-  m_sgwApp = CreateObject<EpcSgwApplication> (sgwS1uSocket, sgwS5Address, sgwS5uSocket, sgwS5cSocket);
+  m_sgwApp
+      = CreateObject<EpcSgwApplication> (sgwS1uSocket, sgwS5Address, sgwS5uSocket, sgwS5cSocket);
   m_sgw->AddApplication (m_sgwApp);
   m_sgwApp->AddPgw (pgwS5Address);
   m_pgwApp->AddSgw (sgwS5Address);
-
 
   // Create S11 link between MME and SGW
   PointToPointHelper s11P2ph;
@@ -183,28 +192,33 @@ NoBackhaulEpcHelper::NoBackhaulEpcHelper ()
   s11P2ph.SetDeviceAttribute ("Mtu", UintegerValue (m_s11LinkMtu));
   s11P2ph.SetChannelAttribute ("Delay", TimeValue (m_s11LinkDelay));
   NetDeviceContainer mmeSgwDevices = s11P2ph.Install (m_mme, m_sgw);
-  NS_LOG_LOGIC ("MME's IPv4 ifaces after installing p2p dev: " << m_mme->GetObject<Ipv4> ()->GetNInterfaces ());
-  NS_LOG_LOGIC ("SGW's IPv4 ifaces after installing p2p dev: " << m_sgw->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("MME's IPv4 ifaces after installing p2p dev: "
+                << m_mme->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("SGW's IPv4 ifaces after installing p2p dev: "
+                << m_sgw->GetObject<Ipv4> ()->GetNInterfaces ());
   Ptr<NetDevice> mmeDev = mmeSgwDevices.Get (0);
   Ptr<NetDevice> sgwS11Dev = mmeSgwDevices.Get (1);
   m_s11Ipv4AddressHelper.NewNetwork ();
   Ipv4InterfaceContainer mmeSgwIpIfaces = m_s11Ipv4AddressHelper.Assign (mmeSgwDevices);
-  NS_LOG_LOGIC ("MME's IPv4 ifaces after assigning Ipv4 addr to S11 dev: " << m_mme->GetObject<Ipv4> ()->GetNInterfaces ());
-  NS_LOG_LOGIC ("SGW's IPv4 ifaces after assigning Ipv4 addr to S11 dev: " << m_sgw->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("MME's IPv4 ifaces after assigning Ipv4 addr to S11 dev: "
+                << m_mme->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("SGW's IPv4 ifaces after assigning Ipv4 addr to S11 dev: "
+                << m_sgw->GetObject<Ipv4> ()->GetNInterfaces ());
 
   Ipv4Address mmeS11Address = mmeSgwIpIfaces.GetAddress (0);
   Ipv4Address sgwS11Address = mmeSgwIpIfaces.GetAddress (1);
 
   // Create S11 socket in the MME
-  Ptr<Socket> mmeS11Socket = Socket::CreateSocket (m_mme, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> mmeS11Socket
+      = Socket::CreateSocket (m_mme, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   retval = mmeS11Socket->Bind (InetSocketAddress (mmeS11Address, m_gtpcUdpPort));
   NS_ASSERT (retval == 0);
 
   // Create S11 socket in the SGW
-  Ptr<Socket> sgwS11Socket = Socket::CreateSocket (m_sgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> sgwS11Socket
+      = Socket::CreateSocket (m_sgw, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   retval = sgwS11Socket->Bind (InetSocketAddress (sgwS11Address, m_gtpcUdpPort));
   NS_ASSERT (retval == 0);
-
 
   // Create MME Application and connect with SGW via S11 interface
   m_mmeApp = CreateObject<EpcMmeApplication> ();
@@ -222,66 +236,67 @@ TypeId
 NoBackhaulEpcHelper::GetTypeId (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  static TypeId tid = TypeId ("ns3::NoBackhaulEpcHelper")
-    .SetParent<EpcHelper> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<NoBackhaulEpcHelper> ()
-    .AddAttribute ("S5LinkDataRate",
-                   "The data rate to be used for the next S5 link to be created",
-                   DataRateValue (DataRate ("10Gb/s")),
-                   MakeDataRateAccessor (&NoBackhaulEpcHelper::m_s5LinkDataRate),
-                   MakeDataRateChecker ())
-    .AddAttribute ("S5LinkDelay",
-                   "The delay to be used for the next S5 link to be created",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&NoBackhaulEpcHelper::m_s5LinkDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("S5LinkMtu",
-                   "The MTU of the next S5 link to be created",
-                   UintegerValue (2000),
-                   MakeUintegerAccessor (&NoBackhaulEpcHelper::m_s5LinkMtu),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("S11LinkDataRate",
-                   "The data rate to be used for the next S11 link to be created",
-                   DataRateValue (DataRate ("10Gb/s")),
-                   MakeDataRateAccessor (&NoBackhaulEpcHelper::m_s11LinkDataRate),
-                   MakeDataRateChecker ())
-    .AddAttribute ("S11LinkDelay",
-                   "The delay to be used for the next S11 link to be created",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&NoBackhaulEpcHelper::m_s11LinkDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("S11LinkMtu",
-                   "The MTU of the next S11 link to be created.",
-                   UintegerValue (2000),
-                   MakeUintegerAccessor (&NoBackhaulEpcHelper::m_s11LinkMtu),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("X2LinkDataRate",
-                   "The data rate to be used for the next X2 link to be created",
-                   DataRateValue (DataRate ("10Gb/s")),
-                   MakeDataRateAccessor (&NoBackhaulEpcHelper::m_x2LinkDataRate),
-                   MakeDataRateChecker ())
-    .AddAttribute ("X2LinkDelay",
-                   "The delay to be used for the next X2 link to be created",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&NoBackhaulEpcHelper::m_x2LinkDelay),
-                   MakeTimeChecker ())
-    .AddAttribute ("X2LinkMtu",
-                   "The MTU of the next X2 link to be created. Note that, because of some big X2 messages, you need a big MTU.",
-                   UintegerValue (3000),
-                   MakeUintegerAccessor (&NoBackhaulEpcHelper::m_x2LinkMtu),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("X2LinkPcapPrefix",
-                   "Prefix for Pcap generated by X2 link",
-                   StringValue ("x2"),
-                   MakeStringAccessor (&NoBackhaulEpcHelper::m_x2LinkPcapPrefix),
-                   MakeStringChecker ())
-    .AddAttribute ("X2LinkEnablePcap",
-                   "Enable Pcap for X2 link",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&NoBackhaulEpcHelper::m_x2LinkEnablePcap),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::NoBackhaulEpcHelper")
+            .SetParent<EpcHelper> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<NoBackhaulEpcHelper> ()
+            .AddAttribute ("S5LinkDataRate",
+                           "The data rate to be used for the next S5 link to be created",
+                           DataRateValue (DataRate ("10Gb/s")),
+                           MakeDataRateAccessor (&NoBackhaulEpcHelper::m_s5LinkDataRate),
+                           MakeDataRateChecker ())
+            .AddAttribute ("S5LinkDelay",
+                           "The delay to be used for the next S5 link to be created",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&NoBackhaulEpcHelper::m_s5LinkDelay),
+                           MakeTimeChecker ())
+            .AddAttribute ("S5LinkMtu",
+                           "The MTU of the next S5 link to be created",
+                           UintegerValue (2000),
+                           MakeUintegerAccessor (&NoBackhaulEpcHelper::m_s5LinkMtu),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("S11LinkDataRate",
+                           "The data rate to be used for the next S11 link to be created",
+                           DataRateValue (DataRate ("10Gb/s")),
+                           MakeDataRateAccessor (&NoBackhaulEpcHelper::m_s11LinkDataRate),
+                           MakeDataRateChecker ())
+            .AddAttribute ("S11LinkDelay",
+                           "The delay to be used for the next S11 link to be created",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&NoBackhaulEpcHelper::m_s11LinkDelay),
+                           MakeTimeChecker ())
+            .AddAttribute ("S11LinkMtu",
+                           "The MTU of the next S11 link to be created.",
+                           UintegerValue (2000),
+                           MakeUintegerAccessor (&NoBackhaulEpcHelper::m_s11LinkMtu),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("X2LinkDataRate",
+                           "The data rate to be used for the next X2 link to be created",
+                           DataRateValue (DataRate ("10Gb/s")),
+                           MakeDataRateAccessor (&NoBackhaulEpcHelper::m_x2LinkDataRate),
+                           MakeDataRateChecker ())
+            .AddAttribute ("X2LinkDelay",
+                           "The delay to be used for the next X2 link to be created",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&NoBackhaulEpcHelper::m_x2LinkDelay),
+                           MakeTimeChecker ())
+            .AddAttribute ("X2LinkMtu",
+                           "The MTU of the next X2 link to be created. Note that, because of some "
+                           "big X2 messages, you need a big MTU.",
+                           UintegerValue (3000),
+                           MakeUintegerAccessor (&NoBackhaulEpcHelper::m_x2LinkMtu),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("X2LinkPcapPrefix",
+                           "Prefix for Pcap generated by X2 link",
+                           StringValue ("x2"),
+                           MakeStringAccessor (&NoBackhaulEpcHelper::m_x2LinkPcapPrefix),
+                           MakeStringChecker ())
+            .AddAttribute ("X2LinkEnablePcap",
+                           "Enable Pcap for X2 link",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&NoBackhaulEpcHelper::m_x2LinkEnablePcap),
+                           MakeBooleanChecker ());
   return tid;
 }
 
@@ -295,7 +310,8 @@ void
 NoBackhaulEpcHelper::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
-  m_tunDevice->SetSendCallback (MakeNullCallback<bool, Ptr<Packet>, const Address&, const Address&, uint16_t> ());
+  m_tunDevice->SetSendCallback (
+      MakeNullCallback<bool, Ptr<Packet>, const Address&, const Address&, uint16_t> ());
   m_tunDevice = 0;
   m_sgwApp = 0;
   m_sgw->Dispose ();
@@ -305,9 +321,10 @@ NoBackhaulEpcHelper::DoDispose ()
   m_mme->Dispose ();
 }
 
-
 void
-NoBackhaulEpcHelper::AddEnb (Ptr<Node> enb, Ptr<NetDevice> lteEnbNetDevice, std::vector<uint16_t> cellIds)
+NoBackhaulEpcHelper::AddEnb (Ptr<Node> enb,
+                             Ptr<NetDevice> lteEnbNetDevice,
+                             std::vector<uint16_t> cellIds)
 {
   NS_LOG_FUNCTION (this << enb << lteEnbNetDevice << cellIds.size ());
   NS_ASSERT (enb == lteEnbNetDevice->GetNode ());
@@ -317,10 +334,12 @@ NoBackhaulEpcHelper::AddEnb (Ptr<Node> enb, Ptr<NetDevice> lteEnbNetDevice, std:
   // add an IPv4 stack to the previously created eNB
   InternetStackHelper internet;
   internet.Install (enb);
-  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB after node creation: " << enb->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB after node creation: "
+                << enb->GetObject<Ipv4> ()->GetNInterfaces ());
 
   // create LTE socket for the ENB
-  Ptr<Socket> enbLteSocket = Socket::CreateSocket (enb, TypeId::LookupByName ("ns3::PacketSocketFactory"));
+  Ptr<Socket> enbLteSocket
+      = Socket::CreateSocket (enb, TypeId::LookupByName ("ns3::PacketSocketFactory"));
   PacketSocketAddress enbLteSocketBindAddress;
   enbLteSocketBindAddress.SetSingleDevice (lteEnbNetDevice->GetIfIndex ());
   enbLteSocketBindAddress.SetProtocol (Ipv4L3Protocol::PROT_NUMBER);
@@ -334,7 +353,8 @@ NoBackhaulEpcHelper::AddEnb (Ptr<Node> enb, Ptr<NetDevice> lteEnbNetDevice, std:
   NS_ASSERT (retval == 0);
 
   // create LTE socket for the ENB
-  Ptr<Socket> enbLteSocket6 = Socket::CreateSocket (enb, TypeId::LookupByName ("ns3::PacketSocketFactory"));
+  Ptr<Socket> enbLteSocket6
+      = Socket::CreateSocket (enb, TypeId::LookupByName ("ns3::PacketSocketFactory"));
   PacketSocketAddress enbLteSocketBindAddress6;
   enbLteSocketBindAddress6.SetSingleDevice (lteEnbNetDevice->GetIfIndex ());
   enbLteSocketBindAddress6.SetProtocol (Ipv6L3Protocol::PROT_NUMBER);
@@ -348,17 +368,18 @@ NoBackhaulEpcHelper::AddEnb (Ptr<Node> enb, Ptr<NetDevice> lteEnbNetDevice, std:
   NS_ASSERT (retval == 0);
 
   NS_LOG_INFO ("Create EpcEnbApplication for cell ID " << cellIds.at (0));
-  Ptr<EpcEnbApplication> enbApp = CreateObject<EpcEnbApplication> (enbLteSocket, enbLteSocket6, cellIds.at (0));
+  Ptr<EpcEnbApplication> enbApp
+      = CreateObject<EpcEnbApplication> (enbLteSocket, enbLteSocket6, cellIds.at (0));
   enb->AddApplication (enbApp);
   NS_ASSERT (enb->GetNApplications () == 1);
-  NS_ASSERT_MSG (enb->GetApplication (0)->GetObject<EpcEnbApplication> (), "cannot retrieve EpcEnbApplication");
+  NS_ASSERT_MSG (enb->GetApplication (0)->GetObject<EpcEnbApplication> (),
+                 "cannot retrieve EpcEnbApplication");
   NS_LOG_LOGIC ("enb: " << enb << ", enb->GetApplication (0): " << enb->GetApplication (0));
 
   NS_LOG_INFO ("Create EpcX2 entity");
   Ptr<EpcX2> x2 = CreateObject<EpcX2> ();
   enb->AggregateObject (x2);
 }
-
 
 void
 NoBackhaulEpcHelper::AddX2Interface (Ptr<Node> enb1, Ptr<Node> enb2)
@@ -372,8 +393,10 @@ NoBackhaulEpcHelper::AddX2Interface (Ptr<Node> enb1, Ptr<Node> enb2)
   p2ph.SetDeviceAttribute ("Mtu", UintegerValue (m_x2LinkMtu));
   p2ph.SetChannelAttribute ("Delay", TimeValue (m_x2LinkDelay));
   NetDeviceContainer enbDevices = p2ph.Install (enb1, enb2);
-  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB #1 after installing p2p dev: " << enb1->GetObject<Ipv4> ()->GetNInterfaces ());
-  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB #2 after installing p2p dev: " << enb2->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB #1 after installing p2p dev: "
+                << enb1->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB #2 after installing p2p dev: "
+                << enb2->GetObject<Ipv4> ()->GetNInterfaces ());
 
   if (m_x2LinkEnablePcap)
     {
@@ -382,8 +405,10 @@ NoBackhaulEpcHelper::AddX2Interface (Ptr<Node> enb1, Ptr<Node> enb2)
 
   m_x2Ipv4AddressHelper.NewNetwork ();
   Ipv4InterfaceContainer enbIpIfaces = m_x2Ipv4AddressHelper.Assign (enbDevices);
-  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB #1 after assigning Ipv4 addr to X2 dev: " << enb1->GetObject<Ipv4> ()->GetNInterfaces ());
-  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB #2 after assigning Ipv4 addr to X2 dev: " << enb2->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB #1 after assigning Ipv4 addr to X2 dev: "
+                << enb1->GetObject<Ipv4> ()->GetNInterfaces ());
+  NS_LOG_LOGIC ("number of Ipv4 ifaces of the eNB #2 after assigning Ipv4 addr to X2 dev: "
+                << enb2->GetObject<Ipv4> ()->GetNInterfaces ());
 
   Ipv4Address enb1X2Address = enbIpIfaces.GetAddress (0);
   Ipv4Address enb2X2Address = enbIpIfaces.GetAddress (1);
@@ -399,10 +424,12 @@ NoBackhaulEpcHelper::AddX2Interface (Ptr<Node> enb1, Ptr<Node> enb2)
 }
 
 void
-NoBackhaulEpcHelper::DoAddX2Interface (const Ptr<EpcX2> &enb1X2, const Ptr<NetDevice> &enb1LteDev,
-                                       const Ipv4Address &enb1X2Address,
-                                       const Ptr<EpcX2> &enb2X2, const Ptr<NetDevice> &enb2LteDev,
-                                       const Ipv4Address &enb2X2Address) const
+NoBackhaulEpcHelper::DoAddX2Interface (const Ptr<EpcX2>& enb1X2,
+                                       const Ptr<NetDevice>& enb1LteDev,
+                                       const Ipv4Address& enb1X2Address,
+                                       const Ptr<EpcX2>& enb2X2,
+                                       const Ptr<NetDevice>& enb2LteDev,
+                                       const Ipv4Address& enb2X2Address) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -428,7 +455,6 @@ NoBackhaulEpcHelper::DoAddX2Interface (const Ptr<EpcX2> &enb1X2, const Ptr<NetDe
   enb2LteDevice->GetRrc ()->AddX2Neighbour (enb1CellId);
 }
 
-
 void
 NoBackhaulEpcHelper::AddUe (Ptr<NetDevice> ueDevice, uint64_t imsi)
 {
@@ -439,8 +465,10 @@ NoBackhaulEpcHelper::AddUe (Ptr<NetDevice> ueDevice, uint64_t imsi)
 }
 
 uint8_t
-NoBackhaulEpcHelper::ActivateEpsBearer (Ptr<NetDevice> ueDevice, uint64_t imsi,
-                                        Ptr<EpcTft> tft, EpsBearer bearer)
+NoBackhaulEpcHelper::ActivateEpsBearer (Ptr<NetDevice> ueDevice,
+                                        uint64_t imsi,
+                                        Ptr<EpcTft> tft,
+                                        EpsBearer bearer)
 {
   NS_LOG_FUNCTION (this << ueDevice << imsi);
 
@@ -450,11 +478,12 @@ NoBackhaulEpcHelper::ActivateEpsBearer (Ptr<NetDevice> ueDevice, uint64_t imsi,
   Ptr<Node> ueNode = ueDevice->GetNode ();
   Ptr<Ipv4> ueIpv4 = ueNode->GetObject<Ipv4> ();
   Ptr<Ipv6> ueIpv6 = ueNode->GetObject<Ipv6> ();
-  NS_ASSERT_MSG (ueIpv4 || ueIpv6, "UEs need to have IPv4/IPv6 installed before EPS bearers can be activated");
+  NS_ASSERT_MSG (ueIpv4 || ueIpv6,
+                 "UEs need to have IPv4/IPv6 installed before EPS bearers can be activated");
 
   if (ueIpv4)
     {
-      int32_t interface =  ueIpv4->GetInterfaceForDevice (ueDevice);
+      int32_t interface = ueIpv4->GetInterfaceForDevice (ueDevice);
       if (interface >= 0 && ueIpv4->GetNAddresses (interface) == 1)
         {
           Ipv4Address ueAddr = ueIpv4->GetAddress (interface, 0).GetLocal ();
@@ -464,7 +493,7 @@ NoBackhaulEpcHelper::ActivateEpsBearer (Ptr<NetDevice> ueDevice, uint64_t imsi,
     }
   if (ueIpv6)
     {
-      int32_t interface6 =  ueIpv6->GetInterfaceForDevice (ueDevice);
+      int32_t interface6 = ueIpv6->GetInterfaceForDevice (ueDevice);
       if (interface6 >= 0 && ueIpv6->GetNAddresses (interface6) == 2)
         {
           Ipv6Address ueAddr6 = ueIpv6->GetAddress (interface6, 1).GetAddress ();
@@ -479,9 +508,9 @@ NoBackhaulEpcHelper::ActivateEpsBearer (Ptr<NetDevice> ueDevice, uint64_t imsi,
 }
 
 void
-NoBackhaulEpcHelper::DoActivateEpsBearerForUe (const Ptr<NetDevice> &ueDevice,
-                                               const Ptr<EpcTft> &tft,
-                                               const EpsBearer &bearer) const
+NoBackhaulEpcHelper::DoActivateEpsBearerForUe (const Ptr<NetDevice>& ueDevice,
+                                               const Ptr<EpcTft>& tft,
+                                               const EpsBearer& bearer) const
 {
   NS_LOG_FUNCTION (this);
   Ptr<LteUeNetDevice> ueLteDevice = DynamicCast<LteUeNetDevice> (ueDevice);
@@ -512,9 +541,7 @@ NoBackhaulEpcHelper::AssignUeIpv4Address (NetDeviceContainer ueDevices)
 Ipv6InterfaceContainer
 NoBackhaulEpcHelper::AssignUeIpv6Address (NetDeviceContainer ueDevices)
 {
-  for (NetDeviceContainer::Iterator iter = ueDevices.Begin ();
-       iter != ueDevices.End ();
-       iter++)
+  for (NetDeviceContainer::Iterator iter = ueDevices.Begin (); iter != ueDevices.End (); iter++)
     {
       Ptr<Icmpv6L4Protocol> icmpv6 = (*iter)->GetNode ()->GetObject<Icmpv6L4Protocol> ();
       icmpv6->SetAttribute ("DAD", BooleanValue (false));
@@ -536,21 +563,23 @@ NoBackhaulEpcHelper::GetUeDefaultGatewayAddress6 ()
   return m_pgw->GetObject<Ipv6> ()->GetAddress (1, 1).GetAddress ();
 }
 
-
 Ptr<Node>
 NoBackhaulEpcHelper::GetSgwNode () const
 {
   return m_sgw;
 }
 
-
 void
-NoBackhaulEpcHelper::AddS1Interface (Ptr<Node> enb, Ipv4Address enbAddress, Ipv4Address sgwAddress, std::vector<uint16_t> cellIds)
+NoBackhaulEpcHelper::AddS1Interface (Ptr<Node> enb,
+                                     Ipv4Address enbAddress,
+                                     Ipv4Address sgwAddress,
+                                     std::vector<uint16_t> cellIds)
 {
   NS_LOG_FUNCTION (this << enb << enbAddress << sgwAddress << cellIds.size ());
 
   // create S1-U socket for the ENB
-  Ptr<Socket> enbS1uSocket = Socket::CreateSocket (enb, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+  Ptr<Socket> enbS1uSocket
+      = Socket::CreateSocket (enb, TypeId::LookupByName ("ns3::UdpSocketFactory"));
   int retval = enbS1uSocket->Bind (InetSocketAddress (enbAddress, m_gtpuUdpPort));
   NS_ASSERT (retval == 0);
 

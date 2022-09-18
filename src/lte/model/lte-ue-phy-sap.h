@@ -18,14 +18,13 @@
  * Author: Marco Miozzo <mmiozzo@cttc.es>
  */
 
-
-
 #ifndef LTE_UE_PHY_SAP_H
 #define LTE_UE_PHY_SAP_H
 
 #include <ns3/packet.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class LteControlMessage;
 
@@ -67,9 +66,7 @@ public:
    * establishment.
    */
   virtual void NotifyConnectionSuccessful () = 0;
-
 };
-
 
 /**
  * Service Access Point (SAP) offered by the PHY to the MAC
@@ -81,7 +78,6 @@ class LteUePhySapUser
 {
 public:
   virtual ~LteUePhySapUser ();
-
 
   /**
    * \brief Receive Phy Pdu funtion.
@@ -106,12 +102,8 @@ public:
    * \param msg the Ideal Control Message to receive
    */
   virtual void ReceiveLteControlMessage (Ptr<LteControlMessage> msg) = 0;
-
 };
 
-
-
 } // namespace ns3
-
 
 #endif // LTE_UE_PHY_SAP_H

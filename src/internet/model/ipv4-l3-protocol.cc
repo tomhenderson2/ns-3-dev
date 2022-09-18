@@ -18,33 +18,34 @@
 // Author: George F. Riley<riley@ece.gatech.edu>
 //
 
-#include "ns3/packet.h"
-#include "ns3/log.h"
-#include "ns3/callback.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/node.h"
-#include "ns3/socket.h"
-#include "ns3/net-device.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/boolean.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/object-vector.h"
-#include "ns3/ipv4-header.h"
-#include "ns3/boolean.h"
-#include "ns3/ipv4-routing-table-entry.h"
-#include "ns3/traffic-control-layer.h"
-
-#include "loopback-net-device.h"
-#include "arp-l3-protocol.h"
-#include "arp-cache.h"
 #include "ipv4-l3-protocol.h"
+
+#include "arp-cache.h"
+#include "arp-l3-protocol.h"
 #include "icmpv4-l4-protocol.h"
 #include "ipv4-interface.h"
 #include "ipv4-raw-socket-impl.h"
+#include "loopback-net-device.h"
 
-namespace ns3 {
+#include "ns3/boolean.h"
+#include "ns3/callback.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4-header.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/ipv4-routing-table-entry.h"
+#include "ns3/log.h"
+#include "ns3/net-device.h"
+#include "ns3/node.h"
+#include "ns3/object-vector.h"
+#include "ns3/packet.h"
+#include "ns3/socket.h"
+#include "ns3/string.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/traffic-control-layer.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4L3Protocol");
 
@@ -55,77 +56,79 @@ NS_OBJECT_ENSURE_REGISTERED (Ipv4L3Protocol);
 TypeId
 Ipv4L3Protocol::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Ipv4L3Protocol")
-    .SetParent<Ipv4> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv4L3Protocol> ()
-    .AddAttribute ("DefaultTtl",
-                   "The TTL value set by default on "
-                   "all outgoing packets generated on this node.",
-                   UintegerValue (64),
-                   MakeUintegerAccessor (&Ipv4L3Protocol::m_defaultTtl),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("FragmentExpirationTimeout",
-                   "When this timeout expires, the fragments "
-                   "will be cleared from the buffer.",
-                   TimeValue (Seconds (30)),
-                   MakeTimeAccessor (&Ipv4L3Protocol::m_fragmentExpirationTimeout),
-                   MakeTimeChecker ())
-    .AddAttribute ("EnableDuplicatePacketDetection",
-                   "Enable multicast duplicate packet detection based on RFC 6621",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&Ipv4L3Protocol::m_enableDpd),
-                   MakeBooleanChecker ())
-    .AddAttribute ("DuplicateExpire", "Expiration delay for duplicate cache entries",
-                   TimeValue (MilliSeconds (1)),
-                   MakeTimeAccessor (&Ipv4L3Protocol::m_expire),
-                   MakeTimeChecker ())
-    .AddAttribute ("PurgeExpiredPeriod",
-                   "Time between purges of expired duplicate packet entries, "
-                   "0 means never purge",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&Ipv4L3Protocol::m_purge),
-                   MakeTimeChecker (Seconds (0)))
-    .AddTraceSource ("Tx",
-                     "Send ipv4 packet to outgoing interface.",
-                     MakeTraceSourceAccessor (&Ipv4L3Protocol::m_txTrace),
-                     "ns3::Ipv4L3Protocol::TxRxTracedCallback")
-    .AddTraceSource ("Rx",
-                     "Receive ipv4 packet from incoming interface.",
-                     MakeTraceSourceAccessor (&Ipv4L3Protocol::m_rxTrace),
-                     "ns3::Ipv4L3Protocol::TxRxTracedCallback")
-    .AddTraceSource ("Drop",
-                     "Drop ipv4 packet",
-                     MakeTraceSourceAccessor (&Ipv4L3Protocol::m_dropTrace),
-                     "ns3::Ipv4L3Protocol::DropTracedCallback")
-    .AddAttribute ("InterfaceList",
-                   "The set of Ipv4 interfaces associated to this Ipv4 stack.",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&Ipv4L3Protocol::m_interfaces),
-                   MakeObjectVectorChecker<Ipv4Interface> ())
+  static TypeId tid
+      = TypeId ("ns3::Ipv4L3Protocol")
+            .SetParent<Ipv4> ()
+            .SetGroupName ("Internet")
+            .AddConstructor<Ipv4L3Protocol> ()
+            .AddAttribute ("DefaultTtl",
+                           "The TTL value set by default on "
+                           "all outgoing packets generated on this node.",
+                           UintegerValue (64),
+                           MakeUintegerAccessor (&Ipv4L3Protocol::m_defaultTtl),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("FragmentExpirationTimeout",
+                           "When this timeout expires, the fragments "
+                           "will be cleared from the buffer.",
+                           TimeValue (Seconds (30)),
+                           MakeTimeAccessor (&Ipv4L3Protocol::m_fragmentExpirationTimeout),
+                           MakeTimeChecker ())
+            .AddAttribute ("EnableDuplicatePacketDetection",
+                           "Enable multicast duplicate packet detection based on RFC 6621",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&Ipv4L3Protocol::m_enableDpd),
+                           MakeBooleanChecker ())
+            .AddAttribute ("DuplicateExpire",
+                           "Expiration delay for duplicate cache entries",
+                           TimeValue (MilliSeconds (1)),
+                           MakeTimeAccessor (&Ipv4L3Protocol::m_expire),
+                           MakeTimeChecker ())
+            .AddAttribute ("PurgeExpiredPeriod",
+                           "Time between purges of expired duplicate packet entries, "
+                           "0 means never purge",
+                           TimeValue (Seconds (1)),
+                           MakeTimeAccessor (&Ipv4L3Protocol::m_purge),
+                           MakeTimeChecker (Seconds (0)))
+            .AddTraceSource ("Tx",
+                             "Send ipv4 packet to outgoing interface.",
+                             MakeTraceSourceAccessor (&Ipv4L3Protocol::m_txTrace),
+                             "ns3::Ipv4L3Protocol::TxRxTracedCallback")
+            .AddTraceSource ("Rx",
+                             "Receive ipv4 packet from incoming interface.",
+                             MakeTraceSourceAccessor (&Ipv4L3Protocol::m_rxTrace),
+                             "ns3::Ipv4L3Protocol::TxRxTracedCallback")
+            .AddTraceSource ("Drop",
+                             "Drop ipv4 packet",
+                             MakeTraceSourceAccessor (&Ipv4L3Protocol::m_dropTrace),
+                             "ns3::Ipv4L3Protocol::DropTracedCallback")
+            .AddAttribute ("InterfaceList",
+                           "The set of Ipv4 interfaces associated to this Ipv4 stack.",
+                           ObjectVectorValue (),
+                           MakeObjectVectorAccessor (&Ipv4L3Protocol::m_interfaces),
+                           MakeObjectVectorChecker<Ipv4Interface> ())
 
-    .AddTraceSource ("SendOutgoing",
-                     "A newly-generated packet by this node is "
-                     "about to be queued for transmission",
-                     MakeTraceSourceAccessor (&Ipv4L3Protocol::m_sendOutgoingTrace),
-                     "ns3::Ipv4L3Protocol::SentTracedCallback")
-    .AddTraceSource ("UnicastForward",
-                     "A unicast IPv4 packet was received by this node "
-                     "and is being forwarded to another node",
-                     MakeTraceSourceAccessor (&Ipv4L3Protocol::m_unicastForwardTrace),
-                     "ns3::Ipv4L3Protocol::SentTracedCallback")
-    .AddTraceSource ("MulticastForward",
-                     "A multicast IPv4 packet was received by this node "
-                     "and is being forwarded to another node",
-                     MakeTraceSourceAccessor (&Ipv4L3Protocol::m_multicastForwardTrace),
-                     "ns3::Ipv4L3Protocol::SentTracedCallback")
-    .AddTraceSource ("LocalDeliver",
-                     "An IPv4 packet was received by/for this node, "
-                     "and it is being forward up the stack",
-                     MakeTraceSourceAccessor (&Ipv4L3Protocol::m_localDeliverTrace),
-                     "ns3::Ipv4L3Protocol::SentTracedCallback")
+            .AddTraceSource ("SendOutgoing",
+                             "A newly-generated packet by this node is "
+                             "about to be queued for transmission",
+                             MakeTraceSourceAccessor (&Ipv4L3Protocol::m_sendOutgoingTrace),
+                             "ns3::Ipv4L3Protocol::SentTracedCallback")
+            .AddTraceSource ("UnicastForward",
+                             "A unicast IPv4 packet was received by this node "
+                             "and is being forwarded to another node",
+                             MakeTraceSourceAccessor (&Ipv4L3Protocol::m_unicastForwardTrace),
+                             "ns3::Ipv4L3Protocol::SentTracedCallback")
+            .AddTraceSource ("MulticastForward",
+                             "A multicast IPv4 packet was received by this node "
+                             "and is being forwarded to another node",
+                             MakeTraceSourceAccessor (&Ipv4L3Protocol::m_multicastForwardTrace),
+                             "ns3::Ipv4L3Protocol::SentTracedCallback")
+            .AddTraceSource ("LocalDeliver",
+                             "An IPv4 packet was received by/for this node, "
+                             "and it is being forward up the stack",
+                             MakeTraceSourceAccessor (&Ipv4L3Protocol::m_localDeliverTrace),
+                             "ns3::Ipv4L3Protocol::SentTracedCallback")
 
-  ;
+      ;
   return tid;
 }
 
@@ -146,7 +149,7 @@ Ipv4L3Protocol::Insert (Ptr<IpL4Protocol> protocol)
   L4ListKey_t key = std::make_pair (protocol->GetProtocolNumber (), -1);
   if (m_protocols.find (key) != m_protocols.end ())
     {
-      NS_LOG_WARN ("Overwriting default protocol " << int(protocol->GetProtocolNumber ()));
+      NS_LOG_WARN ("Overwriting default protocol " << int (protocol->GetProtocolNumber ()));
     }
   m_protocols[key] = protocol;
 }
@@ -159,7 +162,8 @@ Ipv4L3Protocol::Insert (Ptr<IpL4Protocol> protocol, uint32_t interfaceIndex)
   L4ListKey_t key = std::make_pair (protocol->GetProtocolNumber (), interfaceIndex);
   if (m_protocols.find (key) != m_protocols.end ())
     {
-      NS_LOG_WARN ("Overwriting protocol " << int(protocol->GetProtocolNumber ()) << " on interface " << int(interfaceIndex));
+      NS_LOG_WARN ("Overwriting protocol " << int (protocol->GetProtocolNumber ())
+                                           << " on interface " << int (interfaceIndex));
     }
   m_protocols[key] = protocol;
 }
@@ -173,7 +177,8 @@ Ipv4L3Protocol::Remove (Ptr<IpL4Protocol> protocol)
   L4List_t::iterator iter = m_protocols.find (key);
   if (iter == m_protocols.end ())
     {
-      NS_LOG_WARN ("Trying to remove an non-existent default protocol " << int(protocol->GetProtocolNumber ()));
+      NS_LOG_WARN ("Trying to remove an non-existent default protocol "
+                   << int (protocol->GetProtocolNumber ()));
     }
   else
     {
@@ -190,7 +195,9 @@ Ipv4L3Protocol::Remove (Ptr<IpL4Protocol> protocol, uint32_t interfaceIndex)
   L4List_t::iterator iter = m_protocols.find (key);
   if (iter == m_protocols.end ())
     {
-      NS_LOG_WARN ("Trying to remove an non-existent protocol " << int(protocol->GetProtocolNumber ()) << " on interface " << int(interfaceIndex));
+      NS_LOG_WARN ("Trying to remove an non-existent protocol "
+                   << int (protocol->GetProtocolNumber ()) << " on interface "
+                   << int (interfaceIndex));
     }
   else
     {
@@ -252,6 +259,7 @@ Ipv4L3Protocol::CreateRawSocket (void)
   m_sockets.push_back (socket);
   return socket;
 }
+
 void
 Ipv4L3Protocol::DeleteRawSocket (Ptr<Socket> socket)
 {
@@ -266,6 +274,7 @@ Ipv4L3Protocol::DeleteRawSocket (Ptr<Socket> socket)
     }
   return;
 }
+
 /*
  * This method is called by AggregateObject and completes the aggregation
  * by setting the node in the ipv4 stack
@@ -276,7 +285,7 @@ Ipv4L3Protocol::NotifyNewAggregate ()
   NS_LOG_FUNCTION (this);
   if (!m_node)
     {
-      Ptr<Node>node = this->GetObject<Node>();
+      Ptr<Node> node = this->GetObject<Node> ();
       // verify that it's a valid node and that
       // the node has not been set before
       if (node)
@@ -294,7 +303,6 @@ Ipv4L3Protocol::SetRoutingProtocol (Ptr<Ipv4RoutingProtocol> routingProtocol)
   m_routingProtocol = routingProtocol;
   m_routingProtocol->SetIpv4 (this);
 }
-
 
 Ptr<Ipv4RoutingProtocol>
 Ipv4L3Protocol::GetRoutingProtocol (void) const
@@ -367,12 +375,14 @@ Ipv4L3Protocol::SetupLoopback (void)
     }
   interface->SetDevice (device);
   interface->SetNode (m_node);
-  Ipv4InterfaceAddress ifaceAddr = Ipv4InterfaceAddress (Ipv4Address::GetLoopback (), Ipv4Mask::GetLoopback ());
+  Ipv4InterfaceAddress ifaceAddr
+      = Ipv4InterfaceAddress (Ipv4Address::GetLoopback (), Ipv4Mask::GetLoopback ());
   interface->AddAddress (ifaceAddr);
   uint32_t index = AddIpv4Interface (interface);
   Ptr<Node> node = GetObject<Node> ();
   node->RegisterProtocolHandler (MakeCallback (&Ipv4L3Protocol::Receive, this),
-                                 Ipv4L3Protocol::PROT_NUMBER, device);
+                                 Ipv4L3Protocol::PROT_NUMBER,
+                                 device);
   interface->SetUp ();
   if (m_routingProtocol)
     {
@@ -398,14 +408,19 @@ Ipv4L3Protocol::AddInterface (Ptr<NetDevice> device)
   NS_ASSERT (tc);
 
   m_node->RegisterProtocolHandler (MakeCallback (&TrafficControlLayer::Receive, tc),
-                                   Ipv4L3Protocol::PROT_NUMBER, device);
+                                   Ipv4L3Protocol::PROT_NUMBER,
+                                   device);
   m_node->RegisterProtocolHandler (MakeCallback (&TrafficControlLayer::Receive, tc),
-                                   ArpL3Protocol::PROT_NUMBER, device);
+                                   ArpL3Protocol::PROT_NUMBER,
+                                   device);
 
   tc->RegisterProtocolHandler (MakeCallback (&Ipv4L3Protocol::Receive, this),
-                               Ipv4L3Protocol::PROT_NUMBER, device);
-  tc->RegisterProtocolHandler (MakeCallback (&ArpL3Protocol::Receive, PeekPointer (GetObject<ArpL3Protocol> ())),
-                               ArpL3Protocol::PROT_NUMBER, device);
+                               Ipv4L3Protocol::PROT_NUMBER,
+                               device);
+  tc->RegisterProtocolHandler (
+      MakeCallback (&ArpL3Protocol::Receive, PeekPointer (GetObject<ArpL3Protocol> ())),
+      ArpL3Protocol::PROT_NUMBER,
+      device);
 
   Ptr<Ipv4Interface> interface = CreateObject<Ipv4Interface> ();
   interface->SetNode (m_node);
@@ -416,7 +431,7 @@ Ipv4L3Protocol::AddInterface (Ptr<NetDevice> device)
 }
 
 uint32_t
-Ipv4L3Protocol::AddIpv4Interface (Ptr<Ipv4Interface>interface)
+Ipv4L3Protocol::AddIpv4Interface (Ptr<Ipv4Interface> interface)
 {
   NS_LOG_FUNCTION (this << interface);
   uint32_t index = m_interfaces.size ();
@@ -444,13 +459,11 @@ Ipv4L3Protocol::GetNInterfaces (void) const
 }
 
 int32_t
-Ipv4L3Protocol::GetInterfaceForAddress (
-  Ipv4Address address) const
+Ipv4L3Protocol::GetInterfaceForAddress (Ipv4Address address) const
 {
   NS_LOG_FUNCTION (this << address);
   int32_t interface = 0;
-  for (Ipv4InterfaceList::const_iterator i = m_interfaces.begin ();
-       i != m_interfaces.end ();
+  for (Ipv4InterfaceList::const_iterator i = m_interfaces.begin (); i != m_interfaces.end ();
        i++, interface++)
     {
       for (uint32_t j = 0; j < (*i)->GetNAddresses (); j++)
@@ -466,14 +479,11 @@ Ipv4L3Protocol::GetInterfaceForAddress (
 }
 
 int32_t
-Ipv4L3Protocol::GetInterfaceForPrefix (
-  Ipv4Address address,
-  Ipv4Mask mask) const
+Ipv4L3Protocol::GetInterfaceForPrefix (Ipv4Address address, Ipv4Mask mask) const
 {
   NS_LOG_FUNCTION (this << address << mask);
   int32_t interface = 0;
-  for (Ipv4InterfaceList::const_iterator i = m_interfaces.begin ();
-       i != m_interfaces.end ();
+  for (Ipv4InterfaceList::const_iterator i = m_interfaces.begin (); i != m_interfaces.end ();
        i++, interface++)
     {
       for (uint32_t j = 0; j < (*i)->GetNAddresses (); j++)
@@ -489,8 +499,7 @@ Ipv4L3Protocol::GetInterfaceForPrefix (
 }
 
 int32_t
-Ipv4L3Protocol::GetInterfaceForDevice (
-  Ptr<const NetDevice> device) const
+Ipv4L3Protocol::GetInterfaceForDevice (Ptr<const NetDevice> device) const
 {
   NS_LOG_FUNCTION (this << device);
 
@@ -526,13 +535,13 @@ Ipv4L3Protocol::IsDestinationAddress (Ipv4Address address, uint32_t iif) const
   if (address.IsMulticast ())
     {
 #ifdef NOTYET
-      if (MulticastCheckGroup (iif, address ))
+      if (MulticastCheckGroup (iif, address))
 #endif
-      if (true)
-        {
-          NS_LOG_LOGIC ("For me (Ipv4Addr multicast address)");
-          return true;
-        }
+        if (true)
+          {
+            NS_LOG_LOGIC ("For me (Ipv4Addr multicast address)");
+            return true;
+          }
     }
 
   if (address.IsBroadcast ())
@@ -541,7 +550,7 @@ Ipv4L3Protocol::IsDestinationAddress (Ipv4Address address, uint32_t iif) const
       return true;
     }
 
-  if (GetWeakEsModel ())  // Check other interfaces
+  if (GetWeakEsModel ()) // Check other interfaces
     {
       for (uint32_t j = 0; j < GetNInterfaces (); j++)
         {
@@ -554,7 +563,8 @@ Ipv4L3Protocol::IsDestinationAddress (Ipv4Address address, uint32_t iif) const
               Ipv4InterfaceAddress iaddr = GetAddress (j, i);
               if (address == iaddr.GetLocal ())
                 {
-                  NS_LOG_LOGIC ("For me (destination " << address << " match) on another interface");
+                  NS_LOG_LOGIC ("For me (destination " << address
+                                                       << " match) on another interface");
                   return true;
                 }
               //  This is a small corner case:  match another interface's broadcast address
@@ -570,14 +580,16 @@ Ipv4L3Protocol::IsDestinationAddress (Ipv4Address address, uint32_t iif) const
 }
 
 void
-Ipv4L3Protocol::Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t protocol, const Address &from,
-                          const Address &to, NetDevice::PacketType packetType)
+Ipv4L3Protocol::Receive (Ptr<NetDevice> device,
+                         Ptr<const Packet> p,
+                         uint16_t protocol,
+                         const Address& from,
+                         const Address& to,
+                         NetDevice::PacketType packetType)
 {
   NS_LOG_FUNCTION (this << device << p << protocol << from << to << packetType);
 
-  NS_LOG_LOGIC ("Packet from " << from << " received on node " <<
-                m_node->GetId ());
-
+  NS_LOG_LOGIC ("Packet from " << from << " received on node " << m_node->GetId ());
 
   int32_t interface = GetInterfaceForDevice (device);
   NS_ASSERT_MSG (interface != -1, "Received a packet from an interface that is not known to IPv4");
@@ -624,7 +636,7 @@ Ipv4L3Protocol::Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t p
   if (arpCache)
     {
       // case one, it's a a direct routing.
-      ArpCache::Entry *entry = arpCache->Lookup (ipHeader.GetSource ());
+      ArpCache::Entry* entry = arpCache->Lookup (ipHeader.GetSource ());
       if (entry)
         {
           if (entry->IsAlive ())
@@ -634,11 +646,11 @@ Ipv4L3Protocol::Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t p
         }
       else
         {
-          // It's not in the direct routing, so it's the router, and it could have multiple IP addresses.
-          // In doubt, update all of them.
-          // Note: it's a confirmed behavior for Linux routers.
-          std::list<ArpCache::Entry *> entryList = arpCache->LookupInverse (from);
-          std::list<ArpCache::Entry *>::iterator iter;
+          // It's not in the direct routing, so it's the router, and it could have multiple IP
+          // addresses. In doubt, update all of them. Note: it's a confirmed behavior for Linux
+          // routers.
+          std::list<ArpCache::Entry*> entryList = arpCache->LookupInverse (from);
+          std::list<ArpCache::Entry*>::iterator iter;
           for (iter = entryList.begin (); iter != entryList.end (); iter++)
             {
               if ((*iter)->IsAlive ())
@@ -656,7 +668,8 @@ Ipv4L3Protocol::Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t p
       socket->ForwardUp (packet, ipHeader, ipv4Interface);
     }
 
-  if (m_enableDpd && ipHeader.GetDestination ().IsMulticast () && UpdateDuplicate (packet, ipHeader))
+  if (m_enableDpd && ipHeader.GetDestination ().IsMulticast ()
+      && UpdateDuplicate (packet, ipHeader))
     {
       NS_LOG_LOGIC ("Dropping received packet -- duplicate.");
       m_dropTrace (ipHeader, packet, DROP_DUPLICATE, this, interface);
@@ -664,12 +677,13 @@ Ipv4L3Protocol::Receive ( Ptr<NetDevice> device, Ptr<const Packet> p, uint16_t p
     }
 
   NS_ASSERT_MSG (m_routingProtocol, "Need a routing protocol object to process packets");
-  if (!m_routingProtocol->RouteInput (packet, ipHeader, device,
+  if (!m_routingProtocol->RouteInput (packet,
+                                      ipHeader,
+                                      device,
                                       MakeCallback (&Ipv4L3Protocol::IpForward, this),
                                       MakeCallback (&Ipv4L3Protocol::IpMulticastForward, this),
                                       MakeCallback (&Ipv4L3Protocol::LocalDeliver, this),
-                                      MakeCallback (&Ipv4L3Protocol::RouteInputError, this)
-                                      ))
+                                      MakeCallback (&Ipv4L3Protocol::RouteInputError, this)))
     {
       NS_LOG_WARN ("No route found for forwarding packet.  Drop.");
       m_dropTrace (ipHeader, packet, DROP_NO_ROUTE, this, interface);
@@ -708,8 +722,9 @@ Ipv4L3Protocol::IsUnicast (Ipv4Address ad) const
           for (uint32_t j = 0; j < GetNAddresses (ifaceIndex); j++)
             {
               Ipv4InterfaceAddress ifAddr = GetAddress (ifaceIndex, j);
-              NS_LOG_LOGIC ("Testing address " << ad << " with subnet-directed broadcast " << ifAddr.GetBroadcast () );
-              if (ad == ifAddr.GetBroadcast () )
+              NS_LOG_LOGIC ("Testing address " << ad << " with subnet-directed broadcast "
+                                               << ifAddr.GetBroadcast ());
+              if (ad == ifAddr.GetBroadcast ())
                 {
                   return false;
                 }
@@ -728,9 +743,7 @@ Ipv4L3Protocol::IsUnicast (Ipv4Address ad, Ipv4Mask interfaceMask) const
 }
 
 void
-Ipv4L3Protocol::SendWithHeader (Ptr<Packet> packet,
-                                Ipv4Header ipHeader,
-                                Ptr<Ipv4Route> route)
+Ipv4L3Protocol::SendWithHeader (Ptr<Packet> packet, Ipv4Header ipHeader, Ptr<Ipv4Route> route)
 {
   NS_LOG_FUNCTION (this << packet << ipHeader << route);
   if (Node::ChecksumEnabled ())
@@ -741,8 +754,10 @@ Ipv4L3Protocol::SendWithHeader (Ptr<Packet> packet,
 }
 
 void
-Ipv4L3Protocol::CallTxTrace (const Ipv4Header & ipHeader, Ptr<Packet> packet,
-                             Ptr<Ipv4> ipv4, uint32_t interface)
+Ipv4L3Protocol::CallTxTrace (const Ipv4Header& ipHeader,
+                             Ptr<Packet> packet,
+                             Ptr<Ipv4> ipv4,
+                             uint32_t interface)
 {
   if (!m_txTrace.IsEmpty ())
     {
@@ -783,15 +798,17 @@ Ipv4L3Protocol::Send (Ptr<Packet> packet,
     }
 
   // can construct the header here
-  Ipv4Header ipHeader = BuildHeader (source, destination, protocol, packet->GetSize (), ttl, tos, mayFragment);
+  Ipv4Header ipHeader
+      = BuildHeader (source, destination, protocol, packet->GetSize (), ttl, tos, mayFragment);
 
   // Handle a few cases:
   // 1) packet is passed in with a route entry
   // 1a) packet is passed in with a route entry but route->GetGateway is not set (e.g., on-demand)
   // 1b) packet is passed in with a route entry and valid gateway
   // 2) packet is passed without a route and packet is destined to limited broadcast address
-  // 3) packet is passed without a route and packet is destined to a subnet-directed broadcast address
-  // 4) packet is passed without a route, packet is not broadcast (e.g., a raw socket call, or ICMP)
+  // 3) packet is passed without a route and packet is destined to a subnet-directed broadcast
+  // address 4) packet is passed without a route, packet is not broadcast (e.g., a raw socket call,
+  // or ICMP)
 
   // 1) packet is passed in with route entry
   if (route)
@@ -803,7 +820,8 @@ Ipv4L3Protocol::Send (Ptr<Packet> packet,
           // returned to the transport protocol with a source address but
           // there was no next hop available yet (since a route may need
           // to be queried).
-          NS_FATAL_ERROR ("Ipv4L3Protocol::Send case 1a: packet passed with a route but the Gateway address is uninitialized. This case not yet implemented.");
+          NS_FATAL_ERROR ("Ipv4L3Protocol::Send case 1a: packet passed with a route but the "
+                          "Gateway address is uninitialized. This case not yet implemented.");
         }
 
       // 1b) with a valid gateway
@@ -824,7 +842,8 @@ Ipv4L3Protocol::Send (Ptr<Packet> packet,
       NS_LOG_LOGIC ("Ipv4L3Protocol::Send case 2:  limited broadcast - no route");
       uint32_t ifaceIndex = 0;
       for (Ipv4InterfaceList::iterator ifaceIter = m_interfaces.begin ();
-           ifaceIter != m_interfaces.end (); ifaceIter++, ifaceIndex++)
+           ifaceIter != m_interfaces.end ();
+           ifaceIter++, ifaceIndex++)
         {
           Ptr<Ipv4Interface> outInterface = *ifaceIter;
           // ANY source matches any interface
@@ -855,18 +874,22 @@ Ipv4L3Protocol::Send (Ptr<Packet> packet,
 
   // 3) check: packet is destined to a subnet-directed broadcast address
   for (Ipv4InterfaceList::iterator ifaceIter = m_interfaces.begin ();
-       ifaceIter != m_interfaces.end (); ifaceIter++)
+       ifaceIter != m_interfaces.end ();
+       ifaceIter++)
     {
       Ptr<Ipv4Interface> outInterface = *ifaceIter;
       uint32_t ifaceIndex = GetInterfaceForDevice (outInterface->GetDevice ());
       for (uint32_t j = 0; j < GetNAddresses (ifaceIndex); j++)
         {
           Ipv4InterfaceAddress ifAddr = GetAddress (ifaceIndex, j);
-          NS_LOG_LOGIC ("Testing address " << ifAddr.GetLocal () << " with mask " << ifAddr.GetMask ());
+          NS_LOG_LOGIC ("Testing address " << ifAddr.GetLocal () << " with mask "
+                                           << ifAddr.GetMask ());
           if (destination.IsSubnetDirectedBroadcast (ifAddr.GetMask ())
-              && destination.CombineMask (ifAddr.GetMask ()) == ifAddr.GetLocal ().CombineMask (ifAddr.GetMask ())   )
+              && destination.CombineMask (ifAddr.GetMask ())
+                     == ifAddr.GetLocal ().CombineMask (ifAddr.GetMask ()))
             {
-              NS_LOG_LOGIC ("Ipv4L3Protocol::Send case 3:  subnet directed bcast to " << ifAddr.GetLocal () << " - no route");
+              NS_LOG_LOGIC ("Ipv4L3Protocol::Send case 3:  subnet directed bcast to "
+                            << ifAddr.GetLocal () << " - no route");
               // create a proxy route for this interface
               Ptr<Ipv4Route> route = Create<Ipv4Route> ();
               route->SetDestination (destination);
@@ -881,7 +904,8 @@ Ipv4L3Protocol::Send (Ptr<Packet> packet,
     }
 
   // 4) packet is not broadcast, and route is NULL (e.g., a raw socket call)
-  NS_LOG_LOGIC ("Ipv4L3Protocol::Send case 4:  not broadcast and passed in with no route " << destination);
+  NS_LOG_LOGIC ("Ipv4L3Protocol::Send case 4:  not broadcast and passed in with no route "
+                << destination);
   Socket::SocketErrno errno_;
   Ptr<NetDevice> oif (0); // unused for now
   Ptr<Ipv4Route> newRoute;
@@ -919,16 +943,16 @@ Ipv4L3Protocol::DecreaseIdentification (Ipv4Address source,
 }
 
 Ipv4Header
-Ipv4L3Protocol::BuildHeader (
-  Ipv4Address source,
-  Ipv4Address destination,
-  uint8_t protocol,
-  uint16_t payloadSize,
-  uint8_t ttl,
-  uint8_t tos,
-  bool mayFragment)
+Ipv4L3Protocol::BuildHeader (Ipv4Address source,
+                             Ipv4Address destination,
+                             uint8_t protocol,
+                             uint16_t payloadSize,
+                             uint8_t ttl,
+                             uint8_t tos,
+                             bool mayFragment)
 {
-  NS_LOG_FUNCTION (this << source << destination << (uint16_t)protocol << payloadSize << (uint16_t)ttl << (uint16_t)tos << mayFragment);
+  NS_LOG_FUNCTION (this << source << destination << (uint16_t)protocol << payloadSize
+                        << (uint16_t)ttl << (uint16_t)tos << mayFragment);
   Ipv4Header ipHeader;
   ipHeader.SetSource (source);
   ipHeader.SetDestination (destination);
@@ -966,9 +990,7 @@ Ipv4L3Protocol::BuildHeader (
 }
 
 void
-Ipv4L3Protocol::SendRealOut (Ptr<Ipv4Route> route,
-                             Ptr<Packet> packet,
-                             Ipv4Header const &ipHeader)
+Ipv4L3Protocol::SendRealOut (Ptr<Ipv4Route> route, Ptr<Packet> packet, const Ipv4Header& ipHeader)
 {
   NS_LOG_FUNCTION (this << route << packet << &ipHeader);
   if (!route)
@@ -981,7 +1003,8 @@ Ipv4L3Protocol::SendRealOut (Ptr<Ipv4Route> route,
   int32_t interface = GetInterfaceForDevice (outDev);
   NS_ASSERT (interface >= 0);
   Ptr<Ipv4Interface> outInterface = GetInterface (interface);
-  NS_LOG_LOGIC ("Send via NetDevice ifIndex " << outDev->GetIfIndex () << " ipv4InterfaceIndex " << interface);
+  NS_LOG_LOGIC ("Send via NetDevice ifIndex " << outDev->GetIfIndex () << " ipv4InterfaceIndex "
+                                              << interface);
 
   Ipv4Address target;
   std::string targetLabel;
@@ -999,13 +1022,16 @@ Ipv4L3Protocol::SendRealOut (Ptr<Ipv4Route> route,
   if (outInterface->IsUp ())
     {
       NS_LOG_LOGIC ("Send to " << targetLabel << " " << target);
-      if ( packet->GetSize () + ipHeader.GetSerializedSize () > outInterface->GetDevice ()->GetMtu () )
+      if (packet->GetSize () + ipHeader.GetSerializedSize ()
+          > outInterface->GetDevice ()->GetMtu ())
         {
           std::list<Ipv4PayloadHeaderPair> listFragments;
           DoFragmentation (packet, ipHeader, outInterface->GetDevice ()->GetMtu (), listFragments);
-          for ( std::list<Ipv4PayloadHeaderPair>::iterator it = listFragments.begin (); it != listFragments.end (); it++ )
+          for (std::list<Ipv4PayloadHeaderPair>::iterator it = listFragments.begin ();
+               it != listFragments.end ();
+               it++)
             {
-              NS_LOG_LOGIC ("Sending fragment " << *(it->first) );
+              NS_LOG_LOGIC ("Sending fragment " << *(it->first));
               CallTxTrace (it->second, it->first, this, interface);
               outInterface->Send (it->first, it->second, target);
             }
@@ -1020,7 +1046,9 @@ Ipv4L3Protocol::SendRealOut (Ptr<Ipv4Route> route,
 
 // This function analogous to Linux ip_mr_forward()
 void
-Ipv4L3Protocol::IpMulticastForward (Ptr<Ipv4MulticastRoute> mrtentry, Ptr<const Packet> p, const Ipv4Header &header)
+Ipv4L3Protocol::IpMulticastForward (Ptr<Ipv4MulticastRoute> mrtentry,
+                                    Ptr<const Packet> p,
+                                    const Ipv4Header& header)
 {
   NS_LOG_FUNCTION (this << mrtentry << p << header);
   NS_LOG_LOGIC ("Multicast forwarding logic for node: " << m_node->GetId ());
@@ -1031,7 +1059,7 @@ Ipv4L3Protocol::IpMulticastForward (Ptr<Ipv4MulticastRoute> mrtentry, Ptr<const 
   for (mapIter = ttlMap.begin (); mapIter != ttlMap.end (); mapIter++)
     {
       uint32_t interface = mapIter->first;
-      //uint32_t outputTtl = mapIter->second;  // Unused for now
+      // uint32_t outputTtl = mapIter->second;  // Unused for now
 
       Ptr<Packet> packet = p->Copy ();
       Ipv4Header ipHeader = header;
@@ -1057,7 +1085,7 @@ Ipv4L3Protocol::IpMulticastForward (Ptr<Ipv4MulticastRoute> mrtentry, Ptr<const 
 
 // This function analogous to Linux ip_forward()
 void
-Ipv4L3Protocol::IpForward (Ptr<Ipv4Route> rtentry, Ptr<const Packet> p, const Ipv4Header &header)
+Ipv4L3Protocol::IpForward (Ptr<Ipv4Route> rtentry, Ptr<const Packet> p, const Ipv4Header& header)
 {
   NS_LOG_FUNCTION (this << rtentry << p << header);
   NS_LOG_LOGIC ("Forwarding logic for node: " << m_node->GetId ());
@@ -1095,22 +1123,22 @@ Ipv4L3Protocol::IpForward (Ptr<Ipv4Route> rtentry, Ptr<const Packet> p, const Ip
 }
 
 void
-Ipv4L3Protocol::LocalDeliver (Ptr<const Packet> packet, Ipv4Header const&ip, uint32_t iif)
+Ipv4L3Protocol::LocalDeliver (Ptr<const Packet> packet, const Ipv4Header& ip, uint32_t iif)
 {
   NS_LOG_FUNCTION (this << packet << &ip << iif);
   Ptr<Packet> p = packet->Copy (); // need to pass a non-const packet up
   Ipv4Header ipHeader = ip;
 
-  if ( !ipHeader.IsLastFragment () || ipHeader.GetFragmentOffset () != 0 )
+  if (!ipHeader.IsLastFragment () || ipHeader.GetFragmentOffset () != 0)
     {
-      NS_LOG_LOGIC ("Received a fragment, processing " << *p );
+      NS_LOG_LOGIC ("Received a fragment, processing " << *p);
       bool isPacketComplete;
       isPacketComplete = ProcessFragment (p, ipHeader, iif);
-      if ( isPacketComplete == false)
+      if (isPacketComplete == false)
         {
           return;
         }
-      NS_LOG_LOGIC ("Got last fragment, Packet is complete " << *p );
+      NS_LOG_LOGIC ("Got last fragment, Packet is complete " << *p);
       ipHeader.SetFragmentOffset (0);
       ipHeader.SetPayloadSize (p->GetSize ());
     }
@@ -1123,37 +1151,37 @@ Ipv4L3Protocol::LocalDeliver (Ptr<const Packet> packet, Ipv4Header const&ip, uin
       // we need to make a copy in the unlikely event we hit the
       // RX_ENDPOINT_UNREACH codepath
       Ptr<Packet> copy = p->Copy ();
-      enum IpL4Protocol::RxStatus status =
-        protocol->Receive (p, ipHeader, GetInterface (iif));
+      enum IpL4Protocol::RxStatus status = protocol->Receive (p, ipHeader, GetInterface (iif));
       switch (status)
         {
-          case IpL4Protocol::RX_OK:
-          // fall through
-          case IpL4Protocol::RX_ENDPOINT_CLOSED:
-          // fall through
-          case IpL4Protocol::RX_CSUM_FAILED:
-            break;
-          case IpL4Protocol::RX_ENDPOINT_UNREACH:
-            if (ipHeader.GetDestination ().IsBroadcast () == true
-                || ipHeader.GetDestination ().IsMulticast () == true)
-              {
-                break; // Do not reply to broadcast or multicast
-              }
-            // Another case to suppress ICMP is a subnet-directed broadcast
-            bool subnetDirected = false;
-            for (uint32_t i = 0; i < GetNAddresses (iif); i++)
-              {
-                Ipv4InterfaceAddress addr = GetAddress (iif, i);
-                if (addr.GetLocal ().CombineMask (addr.GetMask ()) == ipHeader.GetDestination ().CombineMask (addr.GetMask ())
-                    && ipHeader.GetDestination ().IsSubnetDirectedBroadcast (addr.GetMask ()))
-                  {
-                    subnetDirected = true;
-                  }
-              }
-            if (subnetDirected == false)
-              {
-                GetIcmp ()->SendDestUnreachPort (ipHeader, copy);
-              }
+        case IpL4Protocol::RX_OK:
+        // fall through
+        case IpL4Protocol::RX_ENDPOINT_CLOSED:
+        // fall through
+        case IpL4Protocol::RX_CSUM_FAILED:
+          break;
+        case IpL4Protocol::RX_ENDPOINT_UNREACH:
+          if (ipHeader.GetDestination ().IsBroadcast () == true
+              || ipHeader.GetDestination ().IsMulticast () == true)
+            {
+              break; // Do not reply to broadcast or multicast
+            }
+          // Another case to suppress ICMP is a subnet-directed broadcast
+          bool subnetDirected = false;
+          for (uint32_t i = 0; i < GetNAddresses (iif); i++)
+            {
+              Ipv4InterfaceAddress addr = GetAddress (iif, i);
+              if (addr.GetLocal ().CombineMask (addr.GetMask ())
+                      == ipHeader.GetDestination ().CombineMask (addr.GetMask ())
+                  && ipHeader.GetDestination ().IsSubnetDirectedBroadcast (addr.GetMask ()))
+                {
+                  subnetDirected = true;
+                }
+            }
+          if (subnetDirected == false)
+            {
+              GetIcmp ()->SendDestUnreachPort (ipHeader, copy);
+            }
         }
     }
 }
@@ -1231,7 +1259,7 @@ Ipv4Address
 Ipv4L3Protocol::SourceAddressSelection (uint32_t interfaceIdx, Ipv4Address dest)
 {
   NS_LOG_FUNCTION (this << interfaceIdx << " " << dest);
-  if (GetNAddresses (interfaceIdx) == 1)  // common case
+  if (GetNAddresses (interfaceIdx) == 1) // common case
     {
       return GetAddress (interfaceIdx, 0).GetLocal ();
     }
@@ -1256,7 +1284,8 @@ Ipv4L3Protocol::SourceAddressSelection (uint32_t interfaceIdx, Ipv4Address dest)
 
 Ipv4Address
 Ipv4L3Protocol::SelectSourceAddress (Ptr<const NetDevice> device,
-                                     Ipv4Address dst, Ipv4InterfaceAddress::InterfaceAddressScope_e scope)
+                                     Ipv4Address dst,
+                                     Ipv4InterfaceAddress::InterfaceAddressScope_e scope)
 {
   NS_LOG_FUNCTION (this << device << dst << scope);
   Ipv4Address addr ("0.0.0.0");
@@ -1278,7 +1307,8 @@ Ipv4L3Protocol::SelectSourceAddress (Ptr<const NetDevice> device,
             {
               continue;
             }
-          if (dst.CombineMask (iaddr.GetMask ())  == iaddr.GetLocal ().CombineMask (iaddr.GetMask ()) )
+          if (dst.CombineMask (iaddr.GetMask ())
+              == iaddr.GetLocal ().CombineMask (iaddr.GetMask ()))
             {
               return iaddr.GetLocal ();
             }
@@ -1304,15 +1334,14 @@ Ipv4L3Protocol::SelectSourceAddress (Ptr<const NetDevice> device,
             {
               continue;
             }
-          if (iaddr.GetScope () != Ipv4InterfaceAddress::LINK
-              && iaddr.GetScope () <= scope)
+          if (iaddr.GetScope () != Ipv4InterfaceAddress::LINK && iaddr.GetScope () <= scope)
             {
               return iaddr.GetLocal ();
             }
         }
     }
-  NS_LOG_WARN ("Could not find source address for " << dst << " and scope "
-                                                    << scope << ", returning 0");
+  NS_LOG_WARN ("Could not find source address for " << dst << " and scope " << scope
+                                                    << ", returning 0");
   return addr;
 }
 
@@ -1369,7 +1398,10 @@ Ipv4L3Protocol::SetUp (uint32_t i)
     }
   else
     {
-      NS_LOG_LOGIC ("Interface " << int(i) << " is set to be down for IPv4. Reason: not respecting minimum IPv4 MTU (68 octects)");
+      NS_LOG_LOGIC (
+          "Interface "
+          << int (i)
+          << " is set to be down for IPv4. Reason: not respecting minimum IPv4 MTU (68 octects)");
     }
 }
 
@@ -1443,17 +1475,23 @@ Ipv4L3Protocol::GetWeakEsModel (void) const
 }
 
 void
-Ipv4L3Protocol::RouteInputError (Ptr<const Packet> p, const Ipv4Header & ipHeader, Socket::SocketErrno sockErrno)
+Ipv4L3Protocol::RouteInputError (Ptr<const Packet> p,
+                                 const Ipv4Header& ipHeader,
+                                 Socket::SocketErrno sockErrno)
 {
   NS_LOG_FUNCTION (this << p << ipHeader << sockErrno);
-  NS_LOG_LOGIC ("Route input failure-- dropping packet to " << ipHeader << " with errno " << sockErrno);
+  NS_LOG_LOGIC ("Route input failure-- dropping packet to " << ipHeader << " with errno "
+                                                            << sockErrno);
   m_dropTrace (ipHeader, p, DROP_ROUTE_ERROR, this, 0);
 
   // \todo Send an ICMP no route.
 }
 
 void
-Ipv4L3Protocol::DoFragmentation (Ptr<Packet> packet, const Ipv4Header & ipv4Header, uint32_t outIfaceMtu, std::list<Ipv4PayloadHeaderPair>& listFragments)
+Ipv4L3Protocol::DoFragmentation (Ptr<Packet> packet,
+                                 const Ipv4Header& ipv4Header,
+                                 uint32_t outIfaceMtu,
+                                 std::list<Ipv4PayloadHeaderPair>& listFragments)
 {
   // BEWARE: here we do assume that the header options are not present.
   // a much more complex handling is necessary in case there are options.
@@ -1464,8 +1502,8 @@ Ipv4L3Protocol::DoFragmentation (Ptr<Packet> packet, const Ipv4Header & ipv4Head
 
   Ptr<Packet> p = packet->Copy ();
 
-  NS_ASSERT_MSG ( (ipv4Header.GetSerializedSize () == 5 * 4),
-                  "IPv4 fragmentation implementation only works without option headers." );
+  NS_ASSERT_MSG ((ipv4Header.GetSerializedSize () == 5 * 4),
+                 "IPv4 fragmentation implementation only works without option headers.");
 
   uint16_t offset = 0;
   bool moreFragment = true;
@@ -1476,15 +1514,15 @@ Ipv4L3Protocol::DoFragmentation (Ptr<Packet> packet, const Ipv4Header & ipv4Head
   // IPv4 fragments are all 8 bytes aligned but the last.
   // The IP payload size is:
   // floor( ( outIfaceMtu - ipv4Header.GetSerializedSize() ) /8 ) *8
-  uint32_t fragmentSize = (outIfaceMtu - ipv4Header.GetSerializedSize () ) & ~uint32_t (0x7);
+  uint32_t fragmentSize = (outIfaceMtu - ipv4Header.GetSerializedSize ()) & ~uint32_t (0x7);
 
-  NS_LOG_LOGIC ("Fragmenting - Target Size: " << fragmentSize );
+  NS_LOG_LOGIC ("Fragmenting - Target Size: " << fragmentSize);
 
   do
     {
       Ipv4Header fragmentHeader = ipv4Header;
 
-      if (p->GetSize () > offset + fragmentSize )
+      if (p->GetSize () > offset + fragmentSize)
         {
           moreFragment = true;
           currentFragmentablePartSize = fragmentSize;
@@ -1504,9 +1542,9 @@ Ipv4L3Protocol::DoFragmentation (Ptr<Packet> packet, const Ipv4Header & ipv4Head
             }
         }
 
-      NS_LOG_LOGIC ("Fragment creation - " << offset << ", " << currentFragmentablePartSize  );
+      NS_LOG_LOGIC ("Fragment creation - " << offset << ", " << currentFragmentablePartSize);
       Ptr<Packet> fragment = p->CreateFragment (offset, currentFragmentablePartSize);
-      NS_LOG_LOGIC ("Fragment created - " << offset << ", " << fragment->GetSize ()  );
+      NS_LOG_LOGIC ("Fragment created - " << offset << ", " << fragment->GetSize ());
 
       fragmentHeader.SetFragmentOffset (offset + originalOffset);
       fragmentHeader.SetPayloadSize (currentFragmentablePartSize);
@@ -1516,7 +1554,7 @@ Ipv4L3Protocol::DoFragmentation (Ptr<Packet> packet, const Ipv4Header & ipv4Head
           fragmentHeader.EnableChecksum ();
         }
 
-      NS_LOG_LOGIC ("Fragment check - " << fragmentHeader.GetFragmentOffset ()  );
+      NS_LOG_LOGIC ("Fragment check - " << fragmentHeader.GetFragmentOffset ());
 
       NS_LOG_LOGIC ("New fragment Header " << fragmentHeader);
 
@@ -1529,7 +1567,6 @@ Ipv4L3Protocol::DoFragmentation (Ptr<Packet> packet, const Ipv4Header & ipv4Head
       listFragments.emplace_back (fragment, fragmentHeader);
 
       offset += currentFragmentablePartSize;
-
     }
   while (moreFragment);
 
@@ -1541,8 +1578,10 @@ Ipv4L3Protocol::ProcessFragment (Ptr<Packet>& packet, Ipv4Header& ipHeader, uint
 {
   NS_LOG_FUNCTION (this << packet << ipHeader << iif);
 
-  uint64_t addressCombination = uint64_t (ipHeader.GetSource ().Get ()) << 32 | uint64_t (ipHeader.GetDestination ().Get ());
-  uint32_t idProto = uint32_t (ipHeader.GetIdentification ()) << 16 | uint32_t (ipHeader.GetProtocol ());
+  uint64_t addressCombination = uint64_t (ipHeader.GetSource ().Get ()) << 32
+                                | uint64_t (ipHeader.GetDestination ().Get ());
+  uint32_t idProto
+      = uint32_t (ipHeader.GetIdentification ()) << 16 | uint32_t (ipHeader.GetProtocol ());
   FragmentKey_t key;
   bool ret = false;
   Ptr<Packet> p = packet->Copy ();
@@ -1566,11 +1605,12 @@ Ipv4L3Protocol::ProcessFragment (Ptr<Packet>& packet, Ipv4Header& ipHeader, uint
       fragments = it->second;
     }
 
-  NS_LOG_LOGIC ("Adding fragment - Size: " << packet->GetSize ( ) << " - Offset: " << (ipHeader.GetFragmentOffset ()) );
+  NS_LOG_LOGIC ("Adding fragment - Size: " << packet->GetSize ()
+                                           << " - Offset: " << (ipHeader.GetFragmentOffset ()));
 
-  fragments->AddFragment (p, ipHeader.GetFragmentOffset (), !ipHeader.IsLastFragment () );
+  fragments->AddFragment (p, ipHeader.GetFragmentOffset (), !ipHeader.IsLastFragment ());
 
-  if ( fragments->IsEntire () )
+  if (fragments->IsEntire ())
     {
       packet = fragments->GetPacket ();
       m_timeoutEventList.erase (fragments->GetTimeoutIter ());
@@ -1583,17 +1623,19 @@ Ipv4L3Protocol::ProcessFragment (Ptr<Packet>& packet, Ipv4Header& ipHeader, uint
 }
 
 Ipv4L3Protocol::Fragments::Fragments ()
-  : m_moreFragment (0)
+    : m_moreFragment (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-Ipv4L3Protocol::Fragments::AddFragment (Ptr<Packet> fragment, uint16_t fragmentOffset, bool moreFragment)
+Ipv4L3Protocol::Fragments::AddFragment (Ptr<Packet> fragment,
+                                        uint16_t fragmentOffset,
+                                        bool moreFragment)
 {
   NS_LOG_FUNCTION (this << fragment << fragmentOffset << moreFragment);
 
-  std::list<std::pair<Ptr<Packet>, uint16_t> >::iterator it;
+  std::list<std::pair<Ptr<Packet>, uint16_t>>::iterator it;
 
   for (it = m_fragments.begin (); it != m_fragments.end (); it++)
     {
@@ -1622,10 +1664,12 @@ Ipv4L3Protocol::Fragments::IsEntire () const
     {
       uint16_t lastEndOffset = 0;
 
-      for (std::list<std::pair<Ptr<Packet>, uint16_t> >::const_iterator it = m_fragments.begin (); it != m_fragments.end (); it++)
+      for (std::list<std::pair<Ptr<Packet>, uint16_t>>::const_iterator it = m_fragments.begin ();
+           it != m_fragments.end ();
+           it++)
         {
           // overlapping fragments do exist
-          NS_LOG_LOGIC ("Checking overlaps " << lastEndOffset << " - " << it->second );
+          NS_LOG_LOGIC ("Checking overlaps " << lastEndOffset << " - " << it->second);
 
           if (lastEndOffset < it->second)
             {
@@ -1634,7 +1678,7 @@ Ipv4L3Protocol::Fragments::IsEntire () const
             }
           // fragments might overlap in strange ways
           uint16_t fragmentEnd = it->first->GetSize () + it->second;
-          lastEndOffset = std::max ( lastEndOffset, fragmentEnd );
+          lastEndOffset = std::max (lastEndOffset, fragmentEnd);
         }
     }
 
@@ -1646,22 +1690,22 @@ Ipv4L3Protocol::Fragments::GetPacket () const
 {
   NS_LOG_FUNCTION (this);
 
-  std::list<std::pair<Ptr<Packet>, uint16_t> >::const_iterator it = m_fragments.begin ();
+  std::list<std::pair<Ptr<Packet>, uint16_t>>::const_iterator it = m_fragments.begin ();
 
   Ptr<Packet> p = it->first->Copy ();
   uint16_t lastEndOffset = p->GetSize ();
   it++;
 
-  for ( ; it != m_fragments.end (); it++)
+  for (; it != m_fragments.end (); it++)
     {
-      if ( lastEndOffset > it->second )
+      if (lastEndOffset > it->second)
         {
           // The fragments are overlapping.
           // We do not overwrite the "old" with the "new" because we do not know when each arrived.
           // This is different from what Linux does.
           // It is not possible to emulate a fragmentation attack.
           uint32_t newStart = lastEndOffset - it->second;
-          if ( it->first->GetSize () > newStart )
+          if (it->first->GetSize () > newStart)
             {
               uint32_t newSize = it->first->GetSize () - newStart;
               Ptr<Packet> tempFragment = it->first->CreateFragment (newStart, newSize);
@@ -1670,7 +1714,7 @@ Ipv4L3Protocol::Fragments::GetPacket () const
         }
       else
         {
-          NS_LOG_LOGIC ("Adding: " << *(it->first) );
+          NS_LOG_LOGIC ("Adding: " << *(it->first));
           p->AddAtEnd (it->first);
         }
       lastEndOffset = p->GetSize ();
@@ -1684,28 +1728,28 @@ Ipv4L3Protocol::Fragments::GetPartialPacket () const
 {
   NS_LOG_FUNCTION (this);
 
-  std::list<std::pair<Ptr<Packet>, uint16_t> >::const_iterator it = m_fragments.begin ();
+  std::list<std::pair<Ptr<Packet>, uint16_t>>::const_iterator it = m_fragments.begin ();
 
   Ptr<Packet> p = Create<Packet> ();
   uint16_t lastEndOffset = 0;
 
-  if ( m_fragments.begin ()->second > 0 )
+  if (m_fragments.begin ()->second > 0)
     {
       return p;
     }
 
-  for ( it = m_fragments.begin (); it != m_fragments.end (); it++)
+  for (it = m_fragments.begin (); it != m_fragments.end (); it++)
     {
-      if ( lastEndOffset > it->second )
+      if (lastEndOffset > it->second)
         {
           uint32_t newStart = lastEndOffset - it->second;
           uint32_t newSize = it->first->GetSize () - newStart;
           Ptr<Packet> tempFragment = it->first->CreateFragment (newStart, newSize);
           p->AddAtEnd (tempFragment);
         }
-      else if ( lastEndOffset == it->second )
+      else if (lastEndOffset == it->second)
         {
-          NS_LOG_LOGIC ("Adding: " << *(it->first) );
+          NS_LOG_LOGIC ("Adding: " << *(it->first));
           p->AddAtEnd (it->first);
         }
       lastEndOffset = p->GetSize ();
@@ -1727,9 +1771,8 @@ Ipv4L3Protocol::Fragments::GetTimeoutIter ()
   return m_timeoutIter;
 }
 
-
 void
-Ipv4L3Protocol::HandleFragmentsTimeout (FragmentKey_t key, Ipv4Header & ipHeader, uint32_t iif)
+Ipv4L3Protocol::HandleFragmentsTimeout (FragmentKey_t key, Ipv4Header& ipHeader, uint32_t iif)
 {
   NS_LOG_FUNCTION (this << &key << &ipHeader << iif);
 
@@ -1737,7 +1780,7 @@ Ipv4L3Protocol::HandleFragmentsTimeout (FragmentKey_t key, Ipv4Header & ipHeader
   Ptr<Packet> packet = it->second->GetPartialPacket ();
 
   // if we have at least 8 bytes, we can send an ICMP.
-  if ( packet->GetSize () > 8 )
+  if (packet->GetSize () > 8)
     {
       Ptr<Icmpv4L4Protocol> icmp = GetIcmp ();
       icmp->SendTimeExceededTtl (ipHeader, packet, true);
@@ -1751,7 +1794,7 @@ Ipv4L3Protocol::HandleFragmentsTimeout (FragmentKey_t key, Ipv4Header & ipHeader
 }
 
 bool
-Ipv4L3Protocol::UpdateDuplicate (Ptr<const Packet> p, const Ipv4Header &header)
+Ipv4L3Protocol::UpdateDuplicate (Ptr<const Packet> p, const Ipv4Header& header)
 {
   NS_LOG_FUNCTION (this << p << header);
 
@@ -1783,11 +1826,11 @@ Ipv4L3Protocol::UpdateDuplicate (Ptr<const Packet> p, const Ipv4Header &header)
       NS_ASSERT_MSG (bytes.size () >= 20, "Degenerate header serialization");
 
       // zero out mutable fields
-      bytes[1] = 0;               // DSCP / ECN
-      bytes[6] = bytes[7] = 0;    // Flags / Fragment offset
-      bytes[8] = 0;               // TTL
-      bytes[10] = bytes[11] = 0;  // Header checksum
-      if (header.GetSerializedSize () > 20)     // assume options should be 0'd
+      bytes[1] = 0;                         // DSCP / ECN
+      bytes[6] = bytes[7] = 0;              // Flags / Fragment offset
+      bytes[8] = 0;                         // TTL
+      bytes[10] = bytes[11] = 0;            // Header checksum
+      if (header.GetSerializedSize () > 20) // assume options should be 0'd
         {
           std::fill_n (bytes.begin () + 20, header.GetSerializedSize () - 20, 0);
         }
@@ -1803,12 +1846,10 @@ Ipv4L3Protocol::UpdateDuplicate (Ptr<const Packet> p, const Ipv4Header &header)
     }
 
   // assume this is a new entry
-  DupTuple_t key {hash, proto, src, dst};
-  NS_LOG_DEBUG ("Packet " << p->GetUid () << " key = (" <<
-                std::hex << std::get<0> (key) << ", " <<
-                std::dec << +std::get<1> (key) << ", " <<
-                std::get<2> (key) << ", " <<
-                std::get<3> (key) << ")");
+  DupTuple_t key{ hash, proto, src, dst };
+  NS_LOG_DEBUG ("Packet " << p->GetUid () << " key = (" << std::hex << std::get<0> (key) << ", "
+                          << std::dec << +std::get<1> (key) << ", " << std::get<2> (key) << ", "
+                          << std::get<3> (key) << ")");
 
   // place a new entry, on collision the existing entry iterator is returned
   DupMap_t::iterator iter;
@@ -1833,11 +1874,10 @@ Ipv4L3Protocol::RemoveDuplicates (void)
     {
       if (iter->second < expire)
         {
-          NS_LOG_LOGIC ("Remove key = (" <<
-                        std::hex << std::get<0> (iter->first) << ", " <<
-                        std::dec << +std::get<1> (iter->first) << ", " <<
-                        std::get<2> (iter->first) << ", " <<
-                        std::get<3> (iter->first) << ")");
+          NS_LOG_LOGIC ("Remove key = (" << std::hex << std::get<0> (iter->first) << ", "
+                                         << std::dec << +std::get<1> (iter->first) << ", "
+                                         << std::get<2> (iter->first) << ", "
+                                         << std::get<3> (iter->first) << ")");
           iter = m_dups.erase (iter);
           ++n;
         }
@@ -1863,7 +1903,8 @@ Ipv4L3Protocol::SetTimeout (FragmentKey_t key, Ipv4Header ipHeader, uint32_t iif
 
   if (m_timeoutEventList.empty ())
     {
-      m_timeoutEvent = Simulator::Schedule (m_fragmentExpirationTimeout, &Ipv4L3Protocol::HandleTimeout, this);
+      m_timeoutEvent
+          = Simulator::Schedule (m_fragmentExpirationTimeout, &Ipv4L3Protocol::HandleTimeout, this);
     }
   m_timeoutEventList.emplace_back (now, key, ipHeader, iif);
 

@@ -18,50 +18,54 @@
  * Author: Raj Bhattacharjea <raj.b@gatech.edu>
  */
 
-#include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/nstime.h"
-#include "ns3/boolean.h"
-#include "ns3/object-vector.h"
-
-#include "ns3/packet.h"
-#include "ns3/node.h"
-#include "ns3/simulator.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/ipv6-route.h"
-
 #include "tcp-l4-protocol.h"
-#include "tcp-header.h"
+
 #include "ipv4-end-point-demux.h"
-#include "ipv6-end-point-demux.h"
 #include "ipv4-end-point.h"
-#include "ipv6-end-point.h"
 #include "ipv4-l3-protocol.h"
+#include "ipv6-end-point-demux.h"
+#include "ipv6-end-point.h"
 #include "ipv6-l3-protocol.h"
 #include "ipv6-routing-protocol.h"
-#include "tcp-socket-factory-impl.h"
-#include "tcp-socket-base.h"
+#include "rtt-estimator.h"
 #include "tcp-congestion-ops.h"
 #include "tcp-cubic.h"
-#include "tcp-recovery-ops.h"
+#include "tcp-header.h"
 #include "tcp-prr-recovery.h"
-#include "rtt-estimator.h"
+#include "tcp-recovery-ops.h"
+#include "tcp-socket-base.h"
+#include "tcp-socket-factory-impl.h"
 
-#include <vector>
-#include <sstream>
+#include "ns3/assert.h"
+#include "ns3/boolean.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/ipv6-route.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/nstime.h"
+#include "ns3/object-vector.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+
 #include <iomanip>
+#include <sstream>
+#include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpL4Protocol");
 
 NS_OBJECT_ENSURE_REGISTERED (TcpL4Protocol);
 
-//TcpL4Protocol stuff----------------------------------------------------------
+// TcpL4Protocol stuff----------------------------------------------------------
 
 #undef NS_LOG_APPEND_CONTEXT
-#define NS_LOG_APPEND_CONTEXT                                   \
-  if (m_node) { std::clog << " [node " << m_node->GetId () << "] "; }
+#define NS_LOG_APPEND_CONTEXT                                                                      \
+  if (m_node)                                                                                      \
+    {                                                                                              \
+      std::clog << " [node " << m_node->GetId () << "] ";                                          \
+    }
 
 /* see http://www.iana.org/assignments/protocol-numbers */
 const uint8_t TcpL4Protocol::PROT_NUMBER = 6;
@@ -70,34 +74,35 @@ TypeId
 TcpL4Protocol::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpL4Protocol")
-    .SetParent<IpL4Protocol> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpL4Protocol> ()
-    .AddAttribute ("RttEstimatorType",
-                   "Type of RttEstimator objects.",
-                   TypeIdValue (RttMeanDeviation::GetTypeId ()),
-                   MakeTypeIdAccessor (&TcpL4Protocol::m_rttTypeId),
-                   MakeTypeIdChecker ())
-    .AddAttribute ("SocketType",
-                   "Socket type of TCP objects.",
-                   TypeIdValue (TcpCubic::GetTypeId ()),
-                   MakeTypeIdAccessor (&TcpL4Protocol::m_congestionTypeId),
-                   MakeTypeIdChecker ())
-    .AddAttribute ("RecoveryType",
-                   "Recovery type of TCP objects.",
-                   TypeIdValue (TcpPrrRecovery::GetTypeId ()),
-                   MakeTypeIdAccessor (&TcpL4Protocol::m_recoveryTypeId),
-                   MakeTypeIdChecker ())
-    .AddAttribute ("SocketList", "The list of sockets associated to this protocol.",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&TcpL4Protocol::m_sockets),
-                   MakeObjectVectorChecker<TcpSocketBase> ())
-  ;
+                          .SetParent<IpL4Protocol> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpL4Protocol> ()
+                          .AddAttribute ("RttEstimatorType",
+                                         "Type of RttEstimator objects.",
+                                         TypeIdValue (RttMeanDeviation::GetTypeId ()),
+                                         MakeTypeIdAccessor (&TcpL4Protocol::m_rttTypeId),
+                                         MakeTypeIdChecker ())
+                          .AddAttribute ("SocketType",
+                                         "Socket type of TCP objects.",
+                                         TypeIdValue (TcpCubic::GetTypeId ()),
+                                         MakeTypeIdAccessor (&TcpL4Protocol::m_congestionTypeId),
+                                         MakeTypeIdChecker ())
+                          .AddAttribute ("RecoveryType",
+                                         "Recovery type of TCP objects.",
+                                         TypeIdValue (TcpPrrRecovery::GetTypeId ()),
+                                         MakeTypeIdAccessor (&TcpL4Protocol::m_recoveryTypeId),
+                                         MakeTypeIdChecker ())
+                          .AddAttribute ("SocketList",
+                                         "The list of sockets associated to this protocol.",
+                                         ObjectVectorValue (),
+                                         MakeObjectVectorAccessor (&TcpL4Protocol::m_sockets),
+                                         MakeObjectVectorChecker<TcpSocketBase> ());
   return tid;
 }
 
 TcpL4Protocol::TcpL4Protocol ()
-  : m_endPoints (new Ipv4EndPointDemux ()), m_endPoints6 (new Ipv6EndPointDemux ())
+    : m_endPoints (new Ipv4EndPointDemux ()),
+      m_endPoints6 (new Ipv6EndPointDemux ())
 {
   NS_LOG_FUNCTION (this);
 }
@@ -124,7 +129,7 @@ TcpL4Protocol::NotifyNewAggregate ()
 
   if (!m_node)
     {
-      if (node && (ipv4 || ipv6 ))
+      if (node && (ipv4 || ipv6))
         {
           this->SetNode (node);
           Ptr<TcpSocketFactoryImpl> tcpFactory = CreateObject<TcpSocketFactoryImpl> ();
@@ -219,155 +224,165 @@ TcpL4Protocol::CreateSocket (void)
   return CreateSocket (m_congestionTypeId, m_recoveryTypeId);
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 TcpL4Protocol::Allocate (void)
 {
   NS_LOG_FUNCTION (this);
   return m_endPoints->Allocate ();
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 TcpL4Protocol::Allocate (Ipv4Address address)
 {
   NS_LOG_FUNCTION (this << address);
   return m_endPoints->Allocate (address);
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 TcpL4Protocol::Allocate (Ptr<NetDevice> boundNetDevice, uint16_t port)
 {
   NS_LOG_FUNCTION (this << boundNetDevice << port);
   return m_endPoints->Allocate (boundNetDevice, port);
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 TcpL4Protocol::Allocate (Ptr<NetDevice> boundNetDevice, Ipv4Address address, uint16_t port)
 {
   NS_LOG_FUNCTION (this << boundNetDevice << address << port);
   return m_endPoints->Allocate (boundNetDevice, address, port);
 }
 
-Ipv4EndPoint *
+Ipv4EndPoint*
 TcpL4Protocol::Allocate (Ptr<NetDevice> boundNetDevice,
-                         Ipv4Address localAddress, uint16_t localPort,
-                         Ipv4Address peerAddress, uint16_t peerPort)
+                         Ipv4Address localAddress,
+                         uint16_t localPort,
+                         Ipv4Address peerAddress,
+                         uint16_t peerPort)
 {
   NS_LOG_FUNCTION (this << boundNetDevice << localAddress << localPort << peerAddress << peerPort);
-  return m_endPoints->Allocate (boundNetDevice,
-                                localAddress, localPort,
-                                peerAddress, peerPort);
+  return m_endPoints->Allocate (boundNetDevice, localAddress, localPort, peerAddress, peerPort);
 }
 
 void
-TcpL4Protocol::DeAllocate (Ipv4EndPoint *endPoint)
+TcpL4Protocol::DeAllocate (Ipv4EndPoint* endPoint)
 {
   NS_LOG_FUNCTION (this << endPoint);
   m_endPoints->DeAllocate (endPoint);
 }
 
-Ipv6EndPoint *
+Ipv6EndPoint*
 TcpL4Protocol::Allocate6 (void)
 {
   NS_LOG_FUNCTION (this);
   return m_endPoints6->Allocate ();
 }
 
-Ipv6EndPoint *
+Ipv6EndPoint*
 TcpL4Protocol::Allocate6 (Ipv6Address address)
 {
   NS_LOG_FUNCTION (this << address);
   return m_endPoints6->Allocate (address);
 }
 
-Ipv6EndPoint *
+Ipv6EndPoint*
 TcpL4Protocol::Allocate6 (Ptr<NetDevice> boundNetDevice, uint16_t port)
 {
   NS_LOG_FUNCTION (this << boundNetDevice << port);
   return m_endPoints6->Allocate (boundNetDevice, port);
 }
 
-Ipv6EndPoint *
+Ipv6EndPoint*
 TcpL4Protocol::Allocate6 (Ptr<NetDevice> boundNetDevice, Ipv6Address address, uint16_t port)
 {
   NS_LOG_FUNCTION (this << boundNetDevice << address << port);
   return m_endPoints6->Allocate (boundNetDevice, address, port);
 }
 
-Ipv6EndPoint *
+Ipv6EndPoint*
 TcpL4Protocol::Allocate6 (Ptr<NetDevice> boundNetDevice,
-                          Ipv6Address localAddress, uint16_t localPort,
-                          Ipv6Address peerAddress, uint16_t peerPort)
+                          Ipv6Address localAddress,
+                          uint16_t localPort,
+                          Ipv6Address peerAddress,
+                          uint16_t peerPort)
 {
   NS_LOG_FUNCTION (this << boundNetDevice << localAddress << localPort << peerAddress << peerPort);
-  return m_endPoints6->Allocate (boundNetDevice,
-                                 localAddress, localPort,
-                                 peerAddress, peerPort);
+  return m_endPoints6->Allocate (boundNetDevice, localAddress, localPort, peerAddress, peerPort);
 }
 
 void
-TcpL4Protocol::DeAllocate (Ipv6EndPoint *endPoint)
+TcpL4Protocol::DeAllocate (Ipv6EndPoint* endPoint)
 {
   NS_LOG_FUNCTION (this << endPoint);
   m_endPoints6->DeAllocate (endPoint);
 }
 
 void
-TcpL4Protocol::ReceiveIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
-                            uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo,
-                            Ipv4Address payloadSource,Ipv4Address payloadDestination,
+TcpL4Protocol::ReceiveIcmp (Ipv4Address icmpSource,
+                            uint8_t icmpTtl,
+                            uint8_t icmpType,
+                            uint8_t icmpCode,
+                            uint32_t icmpInfo,
+                            Ipv4Address payloadSource,
+                            Ipv4Address payloadDestination,
                             const uint8_t payload[8])
 {
-  NS_LOG_FUNCTION (this << icmpSource << (uint16_t) icmpTtl << (uint16_t) icmpType << (uint16_t) icmpCode << icmpInfo
-                        << payloadSource << payloadDestination);
+  NS_LOG_FUNCTION (this << icmpSource << (uint16_t)icmpTtl << (uint16_t)icmpType
+                        << (uint16_t)icmpCode << icmpInfo << payloadSource << payloadDestination);
   uint16_t src, dst;
   src = payload[0] << 8;
   src |= payload[1];
   dst = payload[2] << 8;
   dst |= payload[3];
 
-  Ipv4EndPoint *endPoint = m_endPoints->SimpleLookup (payloadSource, src, payloadDestination, dst);
+  Ipv4EndPoint* endPoint = m_endPoints->SimpleLookup (payloadSource, src, payloadDestination, dst);
   if (endPoint != 0)
     {
       endPoint->ForwardIcmp (icmpSource, icmpTtl, icmpType, icmpCode, icmpInfo);
     }
   else
     {
-      NS_LOG_DEBUG ("no endpoint found source=" << payloadSource <<
-                    ", destination=" << payloadDestination <<
-                    ", src=" << src << ", dst=" << dst);
+      NS_LOG_DEBUG ("no endpoint found source=" << payloadSource
+                                                << ", destination=" << payloadDestination
+                                                << ", src=" << src << ", dst=" << dst);
     }
 }
 
 void
-TcpL4Protocol::ReceiveIcmp (Ipv6Address icmpSource, uint8_t icmpTtl,
-                            uint8_t icmpType, uint8_t icmpCode, uint32_t icmpInfo,
-                            Ipv6Address payloadSource,Ipv6Address payloadDestination,
+TcpL4Protocol::ReceiveIcmp (Ipv6Address icmpSource,
+                            uint8_t icmpTtl,
+                            uint8_t icmpType,
+                            uint8_t icmpCode,
+                            uint32_t icmpInfo,
+                            Ipv6Address payloadSource,
+                            Ipv6Address payloadDestination,
                             const uint8_t payload[8])
 {
-  NS_LOG_FUNCTION (this << icmpSource << (uint16_t) icmpTtl << (uint16_t) icmpType << (uint16_t) icmpCode << icmpInfo
-                        << payloadSource << payloadDestination);
+  NS_LOG_FUNCTION (this << icmpSource << (uint16_t)icmpTtl << (uint16_t)icmpType
+                        << (uint16_t)icmpCode << icmpInfo << payloadSource << payloadDestination);
   uint16_t src, dst;
   src = payload[0] << 8;
   src |= payload[1];
   dst = payload[2] << 8;
   dst |= payload[3];
 
-  Ipv6EndPoint *endPoint = m_endPoints6->SimpleLookup (payloadSource, src, payloadDestination, dst);
+  Ipv6EndPoint* endPoint = m_endPoints6->SimpleLookup (payloadSource, src, payloadDestination, dst);
   if (endPoint != 0)
     {
       endPoint->ForwardIcmp (icmpSource, icmpTtl, icmpType, icmpCode, icmpInfo);
     }
   else
     {
-      NS_LOG_DEBUG ("no endpoint found source=" << payloadSource <<
-                    ", destination=" << payloadDestination <<
-                    ", src=" << src << ", dst=" << dst);
+      NS_LOG_DEBUG ("no endpoint found source=" << payloadSource
+                                                << ", destination=" << payloadDestination
+                                                << ", src=" << src << ", dst=" << dst);
     }
 }
 
 enum IpL4Protocol::RxStatus
-TcpL4Protocol::PacketReceived (Ptr<Packet> packet, TcpHeader &incomingTcpHeader,
-                               const Address &source, const Address &destination)
+TcpL4Protocol::PacketReceived (Ptr<Packet> packet,
+                               TcpHeader& incomingTcpHeader,
+                               const Address& source,
+                               const Address& destination)
 {
   NS_LOG_FUNCTION (this << packet << incomingTcpHeader << source << destination);
 
@@ -379,10 +394,10 @@ TcpL4Protocol::PacketReceived (Ptr<Packet> packet, TcpHeader &incomingTcpHeader,
 
   packet->PeekHeader (incomingTcpHeader);
 
-  NS_LOG_LOGIC ("TcpL4Protocol " << this
-                                 << " receiving seq " << incomingTcpHeader.GetSequenceNumber ()
-                                 << " ack " << incomingTcpHeader.GetAckNumber ()
-                                 << " flags " << TcpHeader::FlagsToString (incomingTcpHeader.GetFlags ())
+  NS_LOG_LOGIC ("TcpL4Protocol " << this << " receiving seq "
+                                 << incomingTcpHeader.GetSequenceNumber () << " ack "
+                                 << incomingTcpHeader.GetAckNumber () << " flags "
+                                 << TcpHeader::FlagsToString (incomingTcpHeader.GetFlags ())
                                  << " data size " << packet->GetSize ());
 
   if (!incomingTcpHeader.IsChecksumOk ())
@@ -395,9 +410,9 @@ TcpL4Protocol::PacketReceived (Ptr<Packet> packet, TcpHeader &incomingTcpHeader,
 }
 
 void
-TcpL4Protocol::NoEndPointsFound (const TcpHeader &incomingHeader,
-                                 const Address &incomingSAddr,
-                                 const Address &incomingDAddr)
+TcpL4Protocol::NoEndPointsFound (const TcpHeader& incomingHeader,
+                                 const Address& incomingSAddr,
+                                 const Address& incomingDAddr)
 {
   NS_LOG_FUNCTION (this << incomingHeader << incomingSAddr << incomingDAddr);
 
@@ -417,8 +432,8 @@ TcpL4Protocol::NoEndPointsFound (const TcpHeader &incomingHeader,
         {
           outgoingTcpHeader.SetFlags (TcpHeader::RST | TcpHeader::ACK);
           outgoingTcpHeader.SetSequenceNumber (SequenceNumber32 (0));
-          outgoingTcpHeader.SetAckNumber (incomingHeader.GetSequenceNumber () +
-                                          SequenceNumber32 (1));
+          outgoingTcpHeader.SetAckNumber (incomingHeader.GetSequenceNumber ()
+                                          + SequenceNumber32 (1));
         }
 
       // Remember that parameters refer to the incoming packet; in reply,
@@ -433,7 +448,7 @@ TcpL4Protocol::NoEndPointsFound (const TcpHeader &incomingHeader,
 
 enum IpL4Protocol::RxStatus
 TcpL4Protocol::Receive (Ptr<Packet> packet,
-                        Ipv4Header const &incomingIpHeader,
+                        const Ipv4Header& incomingIpHeader,
                         Ptr<Ipv4Interface> incomingInterface)
 {
   NS_LOG_FUNCTION (this << packet << incomingIpHeader << incomingInterface);
@@ -441,7 +456,8 @@ TcpL4Protocol::Receive (Ptr<Packet> packet,
   TcpHeader incomingTcpHeader;
   IpL4Protocol::RxStatus checksumControl;
 
-  checksumControl = PacketReceived (packet, incomingTcpHeader,
+  checksumControl = PacketReceived (packet,
+                                    incomingTcpHeader,
                                     incomingIpHeader.GetSource (),
                                     incomingIpHeader.GetDestination ());
 
@@ -473,38 +489,40 @@ TcpL4Protocol::Receive (Ptr<Packet> packet,
           return (this->Receive (packet, ipv6Header, fakeInterface));
         }
 
-      NS_LOG_LOGIC ("TcpL4Protocol " << this << " received a packet but"
-                    " no endpoints matched." <<
-                    " destination IP: " << incomingIpHeader.GetDestination () <<
-                    " destination port: " << incomingTcpHeader.GetDestinationPort () <<
-                    " source IP: " << incomingIpHeader.GetSource () <<
-                    " source port: " << incomingTcpHeader.GetSourcePort ());
+      NS_LOG_LOGIC ("TcpL4Protocol "
+                    << this
+                    << " received a packet but"
+                       " no endpoints matched."
+                    << " destination IP: " << incomingIpHeader.GetDestination ()
+                    << " destination port: " << incomingTcpHeader.GetDestinationPort ()
+                    << " source IP: " << incomingIpHeader.GetSource ()
+                    << " source port: " << incomingTcpHeader.GetSourcePort ());
 
-      NoEndPointsFound (incomingTcpHeader, incomingIpHeader.GetSource (),
+      NoEndPointsFound (incomingTcpHeader,
+                        incomingIpHeader.GetSource (),
                         incomingIpHeader.GetDestination ());
 
       return IpL4Protocol::RX_ENDPOINT_CLOSED;
-
     }
 
   NS_ASSERT_MSG (endPoints.size () == 1, "Demux returned more than one endpoint");
-  NS_LOG_LOGIC ("TcpL4Protocol " << this << " received a packet and"
-                " now forwarding it up to endpoint/socket");
+  NS_LOG_LOGIC ("TcpL4Protocol " << this
+                                 << " received a packet and"
+                                    " now forwarding it up to endpoint/socket");
 
-  (*endPoints.begin ())->ForwardUp (packet, incomingIpHeader,
-                                    incomingTcpHeader.GetSourcePort (),
-                                    incomingInterface);
+  (*endPoints.begin ())
+      ->ForwardUp (packet, incomingIpHeader, incomingTcpHeader.GetSourcePort (), incomingInterface);
 
   return IpL4Protocol::RX_OK;
 }
 
 enum IpL4Protocol::RxStatus
 TcpL4Protocol::Receive (Ptr<Packet> packet,
-                        Ipv6Header const &incomingIpHeader,
+                        const Ipv6Header& incomingIpHeader,
                         Ptr<Ipv6Interface> interface)
 {
-  NS_LOG_FUNCTION (this << packet << incomingIpHeader.GetSource () <<
-                   incomingIpHeader.GetDestination ());
+  NS_LOG_FUNCTION (this << packet << incomingIpHeader.GetSource ()
+                        << incomingIpHeader.GetDestination ());
 
   TcpHeader incomingTcpHeader;
   IpL4Protocol::RxStatus checksumControl;
@@ -513,7 +531,8 @@ TcpL4Protocol::Receive (Ptr<Packet> packet,
   // Is it worth checking every received "v6" packet to see if it is v4-mapped in
   // order to avoid re-calculating TCP checksums for v4-mapped packets?
 
-  checksumControl = PacketReceived (packet, incomingTcpHeader,
+  checksumControl = PacketReceived (packet,
+                                    incomingTcpHeader,
                                     incomingIpHeader.GetSource (),
                                     incomingIpHeader.GetDestination ());
 
@@ -522,47 +541,53 @@ TcpL4Protocol::Receive (Ptr<Packet> packet,
       return checksumControl;
     }
 
-  Ipv6EndPointDemux::EndPoints endPoints =
-    m_endPoints6->Lookup (incomingIpHeader.GetDestination (),
-                          incomingTcpHeader.GetDestinationPort (),
-                          incomingIpHeader.GetSource (),
-                          incomingTcpHeader.GetSourcePort (), interface);
+  Ipv6EndPointDemux::EndPoints endPoints
+      = m_endPoints6->Lookup (incomingIpHeader.GetDestination (),
+                              incomingTcpHeader.GetDestinationPort (),
+                              incomingIpHeader.GetSource (),
+                              incomingTcpHeader.GetSourcePort (),
+                              interface);
   if (endPoints.empty ())
     {
-      NS_LOG_LOGIC ("TcpL4Protocol " << this << " received a packet but"
-                    " no endpoints matched." <<
-                    " destination IP: " << incomingIpHeader.GetDestination () <<
-                    " destination port: " << incomingTcpHeader.GetDestinationPort () <<
-                    " source IP: " << incomingIpHeader.GetSource () <<
-                    " source port: " << incomingTcpHeader.GetSourcePort ());
+      NS_LOG_LOGIC ("TcpL4Protocol "
+                    << this
+                    << " received a packet but"
+                       " no endpoints matched."
+                    << " destination IP: " << incomingIpHeader.GetDestination ()
+                    << " destination port: " << incomingTcpHeader.GetDestinationPort ()
+                    << " source IP: " << incomingIpHeader.GetSource ()
+                    << " source port: " << incomingTcpHeader.GetSourcePort ());
 
-      NoEndPointsFound (incomingTcpHeader, incomingIpHeader.GetSource (),
+      NoEndPointsFound (incomingTcpHeader,
+                        incomingIpHeader.GetSource (),
                         incomingIpHeader.GetDestination ());
 
       return IpL4Protocol::RX_ENDPOINT_CLOSED;
     }
 
   NS_ASSERT_MSG (endPoints.size () == 1, "Demux returned more than one endpoint");
-  NS_LOG_LOGIC ("TcpL4Protocol " << this << " received a packet and"
-                " now forwarding it up to endpoint/socket");
+  NS_LOG_LOGIC ("TcpL4Protocol " << this
+                                 << " received a packet and"
+                                    " now forwarding it up to endpoint/socket");
 
-  (*endPoints.begin ())->ForwardUp (packet, incomingIpHeader,
-                                    incomingTcpHeader.GetSourcePort (), interface);
+  (*endPoints.begin ())
+      ->ForwardUp (packet, incomingIpHeader, incomingTcpHeader.GetSourcePort (), interface);
 
   return IpL4Protocol::RX_OK;
 }
 
 void
-TcpL4Protocol::SendPacketV4 (Ptr<Packet> packet, const TcpHeader &outgoing,
-                             const Ipv4Address &saddr, const Ipv4Address &daddr,
+TcpL4Protocol::SendPacketV4 (Ptr<Packet> packet,
+                             const TcpHeader& outgoing,
+                             const Ipv4Address& saddr,
+                             const Ipv4Address& daddr,
                              Ptr<NetDevice> oif) const
 {
   NS_LOG_FUNCTION (this << packet << saddr << daddr << oif);
-  NS_LOG_LOGIC ("TcpL4Protocol " << this
-                                 << " sending seq " << outgoing.GetSequenceNumber ()
-                                 << " ack " << outgoing.GetAckNumber ()
-                                 << " flags " << TcpHeader::FlagsToString (outgoing.GetFlags ())
-                                 << " data size " << packet->GetSize ());
+  NS_LOG_LOGIC ("TcpL4Protocol " << this << " sending seq " << outgoing.GetSequenceNumber ()
+                                 << " ack " << outgoing.GetAckNumber () << " flags "
+                                 << TcpHeader::FlagsToString (outgoing.GetFlags ()) << " data size "
+                                 << packet->GetSize ());
   // XXX outgoingHeader cannot be logged
 
   TcpHeader outgoingHeader = outgoing;
@@ -576,8 +601,7 @@ TcpL4Protocol::SendPacketV4 (Ptr<Packet> packet, const TcpHeader &outgoing,
 
   packet->AddHeader (outgoingHeader);
 
-  Ptr<Ipv4> ipv4 =
-    m_node->GetObject<Ipv4> ();
+  Ptr<Ipv4> ipv4 = m_node->GetObject<Ipv4> ();
   if (ipv4)
     {
       Ipv4Header header;
@@ -604,21 +628,26 @@ TcpL4Protocol::SendPacketV4 (Ptr<Packet> packet, const TcpHeader &outgoing,
 }
 
 void
-TcpL4Protocol::SendPacketV6 (Ptr<Packet> packet, const TcpHeader &outgoing,
-                             const Ipv6Address &saddr, const Ipv6Address &daddr,
+TcpL4Protocol::SendPacketV6 (Ptr<Packet> packet,
+                             const TcpHeader& outgoing,
+                             const Ipv6Address& saddr,
+                             const Ipv6Address& daddr,
                              Ptr<NetDevice> oif) const
 {
   NS_LOG_FUNCTION (this << packet << saddr << daddr << oif);
-  NS_LOG_LOGIC ("TcpL4Protocol " << this
-                                 << " sending seq " << outgoing.GetSequenceNumber ()
-                                 << " ack " << outgoing.GetAckNumber ()
-                                 << " flags " << TcpHeader::FlagsToString (outgoing.GetFlags ())
-                                 << " data size " << packet->GetSize ());
+  NS_LOG_LOGIC ("TcpL4Protocol " << this << " sending seq " << outgoing.GetSequenceNumber ()
+                                 << " ack " << outgoing.GetAckNumber () << " flags "
+                                 << TcpHeader::FlagsToString (outgoing.GetFlags ()) << " data size "
+                                 << packet->GetSize ());
   // XXX outgoingHeader cannot be logged
 
   if (daddr.IsIpv4MappedAddress ())
     {
-      return (SendPacket (packet, outgoing, saddr.GetIpv4MappedAddress (), daddr.GetIpv4MappedAddress (), oif));
+      return (SendPacket (packet,
+                          outgoing,
+                          saddr.GetIpv4MappedAddress (),
+                          daddr.GetIpv4MappedAddress (),
+                          oif));
     }
   TcpHeader outgoingHeader = outgoing;
   /** \todo UrgentPointer */
@@ -658,8 +687,10 @@ TcpL4Protocol::SendPacketV6 (Ptr<Packet> packet, const TcpHeader &outgoing,
 }
 
 void
-TcpL4Protocol::SendPacket (Ptr<Packet> pkt, const TcpHeader &outgoing,
-                           const Address &saddr, const Address &daddr,
+TcpL4Protocol::SendPacket (Ptr<Packet> pkt,
+                           const TcpHeader& outgoing,
+                           const Address& saddr,
+                           const Address& daddr,
                            Ptr<NetDevice> oif) const
 {
   NS_LOG_FUNCTION (this << pkt << outgoing << saddr << daddr << oif);
@@ -667,8 +698,11 @@ TcpL4Protocol::SendPacket (Ptr<Packet> pkt, const TcpHeader &outgoing,
     {
       NS_ASSERT (Ipv4Address::IsMatchingType (daddr));
 
-      SendPacketV4 (pkt, outgoing, Ipv4Address::ConvertFrom (saddr),
-                    Ipv4Address::ConvertFrom (daddr), oif);
+      SendPacketV4 (pkt,
+                    outgoing,
+                    Ipv4Address::ConvertFrom (saddr),
+                    Ipv4Address::ConvertFrom (daddr),
+                    oif);
 
       return;
     }
@@ -676,8 +710,11 @@ TcpL4Protocol::SendPacket (Ptr<Packet> pkt, const TcpHeader &outgoing,
     {
       NS_ASSERT (Ipv6Address::IsMatchingType (daddr));
 
-      SendPacketV6 (pkt, outgoing, Ipv6Address::ConvertFrom (saddr),
-                    Ipv6Address::ConvertFrom (daddr), oif);
+      SendPacketV6 (pkt,
+                    outgoing,
+                    Ipv6Address::ConvertFrom (saddr),
+                    Ipv6Address::ConvertFrom (daddr),
+                    oif);
 
       return;
     }
@@ -707,7 +744,7 @@ void
 TcpL4Protocol::AddSocket (Ptr<TcpSocketBase> socket)
 {
   NS_LOG_FUNCTION (this << socket);
-  std::vector<Ptr<TcpSocketBase> >::iterator it = m_sockets.begin ();
+  std::vector<Ptr<TcpSocketBase>>::iterator it = m_sockets.begin ();
 
   while (it != m_sockets.end ())
     {
@@ -726,7 +763,7 @@ bool
 TcpL4Protocol::RemoveSocket (Ptr<TcpSocketBase> socket)
 {
   NS_LOG_FUNCTION (this << socket);
-  std::vector<Ptr<TcpSocketBase> >::iterator it = m_sockets.begin ();
+  std::vector<Ptr<TcpSocketBase>>::iterator it = m_sockets.begin ();
 
   while (it != m_sockets.end ())
     {
@@ -767,4 +804,3 @@ TcpL4Protocol::GetDownTarget6 (void) const
 }
 
 } // namespace ns3
-

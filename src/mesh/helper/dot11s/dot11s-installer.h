@@ -23,7 +23,8 @@
 
 #include "ns3/mesh-stack-installer.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup dot11s
@@ -32,7 +33,6 @@ namespace ns3 {
 class Dot11sStack : public MeshStack
 {
 public:
-
   /**
    * \brief Get the type ID.
    * \return the object TypeId
@@ -83,4 +83,3 @@ private:
 } // namespace ns3
 
 #endif
-

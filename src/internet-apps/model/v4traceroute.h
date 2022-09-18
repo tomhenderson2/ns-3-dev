@@ -18,19 +18,20 @@
  * Author: Alberto Gallegos Ramonet <ramonet@fc.ritsumei.ac.jp>
  */
 
-
 #ifndef V4TRACEROUTE_H
 #define V4TRACEROUTE_H
 
 #include "ns3/application.h"
-#include "ns3/traced-callback.h"
-#include "ns3/nstime.h"
 #include "ns3/average.h"
-#include "ns3/simulator.h"
+#include "ns3/nstime.h"
 #include "ns3/output-stream-wrapper.h"
+#include "ns3/simulator.h"
+#include "ns3/traced-callback.h"
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Socket;
 
@@ -51,9 +52,9 @@ class V4TraceRoute : public Application
 {
 public:
   /**
-  * \brief Get the type ID.
-  * \return the object TypeId
-  */
+   * \brief Get the type ID.
+   * \return the object TypeId
+   */
   static TypeId GetTypeId (void);
   V4TraceRoute ();
   virtual ~V4TraceRoute ();
@@ -121,7 +122,7 @@ private:
   /// The maximium Ttl (Max number of hops to trace)
   uint32_t m_maxTtl;
   /// The wait time until the response is considered lost.
-  Time  m_waitIcmpReplyTimeout;
+  Time m_waitIcmpReplyTimeout;
   /// The timer used to wait for the probes ICMP replies
   EventId m_waitIcmpReplyTimer;
   /// All sent but not answered packets. Map icmp seqno -> when sent
@@ -133,10 +134,8 @@ private:
   std::ostringstream m_routeIpv4;
   /// Stream of the traceroute used for the output file
   Ptr<OutputStreamWrapper> m_printStream;
-
-
 };
 
-} //ns3 namespace
+} // namespace ns3
 
 #endif /*V4TRACEROUTE_H*/

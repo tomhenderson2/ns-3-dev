@@ -21,14 +21,16 @@
 #ifndef MOBILITY_HELPER_H
 #define MOBILITY_HELPER_H
 
-#include <vector>
-#include "ns3/object-factory.h"
 #include "ns3/attribute.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
 #include "ns3/output-stream-wrapper.h"
 #include "ns3/position-allocator.h"
-#include "ns3/node-container.h"
 
-namespace ns3 {
+#include <vector>
+
+namespace ns3
+{
 
 class PositionAllocator;
 class MobilityModel;
@@ -83,15 +85,24 @@ public:
    * \param v9 the value of the attribute to set in the mobility model.
    */
   void SetPositionAllocator (std::string type,
-                             std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                             std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                             std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                             std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                             std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                             std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                             std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                             std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                             std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                             std::string n1 = "",
+                             const AttributeValue& v1 = EmptyAttributeValue (),
+                             std::string n2 = "",
+                             const AttributeValue& v2 = EmptyAttributeValue (),
+                             std::string n3 = "",
+                             const AttributeValue& v3 = EmptyAttributeValue (),
+                             std::string n4 = "",
+                             const AttributeValue& v4 = EmptyAttributeValue (),
+                             std::string n5 = "",
+                             const AttributeValue& v5 = EmptyAttributeValue (),
+                             std::string n6 = "",
+                             const AttributeValue& v6 = EmptyAttributeValue (),
+                             std::string n7 = "",
+                             const AttributeValue& v7 = EmptyAttributeValue (),
+                             std::string n8 = "",
+                             const AttributeValue& v8 = EmptyAttributeValue (),
+                             std::string n9 = "",
+                             const AttributeValue& v9 = EmptyAttributeValue ());
 
   /**
    * \param type the type of mobility model to use.
@@ -118,15 +129,24 @@ public:
    * mobility model for each node.
    */
   void SetMobilityModel (std::string type,
-                         std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                         std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                         std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                         std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue (),
-                         std::string n5 = "", const AttributeValue &v5 = EmptyAttributeValue (),
-                         std::string n6 = "", const AttributeValue &v6 = EmptyAttributeValue (),
-                         std::string n7 = "", const AttributeValue &v7 = EmptyAttributeValue (),
-                         std::string n8 = "", const AttributeValue &v8 = EmptyAttributeValue (),
-                         std::string n9 = "", const AttributeValue &v9 = EmptyAttributeValue ());
+                         std::string n1 = "",
+                         const AttributeValue& v1 = EmptyAttributeValue (),
+                         std::string n2 = "",
+                         const AttributeValue& v2 = EmptyAttributeValue (),
+                         std::string n3 = "",
+                         const AttributeValue& v3 = EmptyAttributeValue (),
+                         std::string n4 = "",
+                         const AttributeValue& v4 = EmptyAttributeValue (),
+                         std::string n5 = "",
+                         const AttributeValue& v5 = EmptyAttributeValue (),
+                         std::string n6 = "",
+                         const AttributeValue& v6 = EmptyAttributeValue (),
+                         std::string n7 = "",
+                         const AttributeValue& v7 = EmptyAttributeValue (),
+                         std::string n8 = "",
+                         const AttributeValue& v8 = EmptyAttributeValue (),
+                         std::string n9 = "",
+                         const AttributeValue& v9 = EmptyAttributeValue ());
 
   /**
    * \param reference item to push.
@@ -277,15 +297,14 @@ public:
   static double GetDistanceSquaredBetween (Ptr<Node> n1, Ptr<Node> n2);
 
 private:
-
   /**
    * Output course change events from mobility model to output stream
    * \param stream output stream
    * \param mobility mobility model
    */
   static void CourseChanged (Ptr<OutputStreamWrapper> stream, Ptr<const MobilityModel> mobility);
-  std::vector<Ptr<MobilityModel> > m_mobilityStack; //!< Internal stack of mobility models
-  ObjectFactory m_mobility; //!< Object factory to create mobility objects
+  std::vector<Ptr<MobilityModel>> m_mobilityStack; //!< Internal stack of mobility models
+  ObjectFactory m_mobility;                        //!< Object factory to create mobility objects
   Ptr<PositionAllocator> m_position; //!< Position allocator for use in hierarchical mobility model
 };
 

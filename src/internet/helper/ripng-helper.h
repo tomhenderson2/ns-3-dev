@@ -21,12 +21,13 @@
 #ifndef RIPNG_HELPER_H
 #define RIPNG_HELPER_H
 
-#include "ns3/object-factory.h"
 #include "ns3/ipv6-routing-helper.h"
 #include "ns3/node-container.h"
 #include "ns3/node.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup ipv6Helpers
@@ -51,12 +52,12 @@ public:
    * initialized instance (Copy Constructor).
    * \param o The object to copy from.
    */
-  RipNgHelper (const RipNgHelper &o);
+  RipNgHelper (const RipNgHelper& o);
 
   virtual ~RipNgHelper ();
 
   // Delete assignment operator to avoid misuse
-  RipNgHelper &operator= (const RipNgHelper &) = delete;
+  RipNgHelper& operator= (const RipNgHelper&) = delete;
 
   /**
    * \returns pointer to clone of this RipNgHelper
@@ -80,7 +81,7 @@ public:
    *
    * This method controls the attributes of ns3::RipNg
    */
-  void Set (std::string name, const AttributeValue &value);
+  void Set (std::string name, const AttributeValue& value);
 
   /**
    * Assign a fixed random variable stream number to the random variables
@@ -137,12 +138,10 @@ public:
 private:
   ObjectFactory m_factory; //!< Object Factory
 
-  std::map< Ptr<Node>, std::set<uint32_t> > m_interfaceExclusions; //!< Interface Exclusion set
-  std::map< Ptr<Node>, std::map<uint32_t, uint8_t> > m_interfaceMetrics; //!< Interface Metric set
+  std::map<Ptr<Node>, std::set<uint32_t>> m_interfaceExclusions;       //!< Interface Exclusion set
+  std::map<Ptr<Node>, std::map<uint32_t, uint8_t>> m_interfaceMetrics; //!< Interface Metric set
 };
 
 } // namespace ns3
 
-
 #endif /* RIPNG_HELPER_H */
-

@@ -18,18 +18,17 @@
  * Author: Jaume Nin <jnin@cttc.cat>
  */
 
-
 #ifndef EPS_GTPU_V1_H
 #define EPS_GTPU_V1_H
 
-#include <ns3/ptr.h>
 #include <ns3/header.h>
 #include <ns3/ipv4-header.h>
+#include <ns3/ptr.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
-
 
 /**
  * \ingroup lte
@@ -52,7 +51,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get extension header flag function
@@ -171,13 +170,14 @@ public:
    * \param b GtpuHeader object to compare
    * \returns true of equal
    */
-  bool operator == (const GtpuHeader& b) const;
+  bool operator== (const GtpuHeader& b) const;
 
 private:
   /**
-   * This field is used to determine the version of the GTPU-U protocol. The version number shall be set to 1.
+   * This field is used to determine the version of the GTPU-U protocol. The version number shall be
+   * set to 1.
    */
-  uint8_t m_version;   // really a 3 uint3_t
+  uint8_t m_version; // really a 3 uint3_t
 
   /**
    * This bit is used as a protocol discriminator between GTP (when PT is '1') and GTP' (when
@@ -243,7 +243,6 @@ private:
    * the GTP-PDU
    */
   uint8_t m_nextExtensionType;
-
 };
 
 } // namespace ns3

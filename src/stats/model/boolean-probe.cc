@@ -22,13 +22,15 @@
  */
 
 #include "ns3/boolean-probe.h"
-#include "ns3/object.h"
+
+#include "ns3/config.h"
 #include "ns3/log.h"
 #include "ns3/names.h"
-#include "ns3/config.h"
+#include "ns3/object.h"
 #include "ns3/trace-source-accessor.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BooleanProbe");
 
@@ -38,14 +40,13 @@ TypeId
 BooleanProbe::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::BooleanProbe")
-    .SetParent<Probe> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<BooleanProbe> ()
-    .AddTraceSource ( "Output",
-                      "The bool that serves as output for this probe",
-                      MakeTraceSourceAccessor (&BooleanProbe::m_output),
-                      "ns3::TracedValueCallback::Bool")
-  ;
+                          .SetParent<Probe> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<BooleanProbe> ()
+                          .AddTraceSource ("Output",
+                                           "The bool that serves as output for this probe",
+                                           MakeTraceSourceAccessor (&BooleanProbe::m_output),
+                                           "ns3::TracedValueCallback::Bool");
   return tid;
 }
 
@@ -66,6 +67,7 @@ BooleanProbe::GetValue (void) const
   NS_LOG_FUNCTION (this);
   return m_output;
 }
+
 void
 BooleanProbe::SetValue (bool newVal)
 {
@@ -87,7 +89,9 @@ BooleanProbe::ConnectByObject (std::string traceSource, Ptr<Object> obj)
 {
   NS_LOG_FUNCTION (this << traceSource << obj);
   NS_LOG_DEBUG ("Name of probe (if any) in names database: " << Names::FindPath (obj));
-  bool connected = obj->TraceConnectWithoutContext (traceSource, MakeCallback (&ns3::BooleanProbe::TraceSink, this));
+  bool connected
+      = obj->TraceConnectWithoutContext (traceSource,
+                                         MakeCallback (&ns3::BooleanProbe::TraceSink, this));
   return connected;
 }
 

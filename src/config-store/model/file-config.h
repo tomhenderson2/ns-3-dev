@@ -23,7 +23,8 @@
 
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup configstore

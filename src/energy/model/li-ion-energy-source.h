@@ -21,12 +21,13 @@
 #ifndef LI_ION_ENERGY_SOURCE_H
 #define LI_ION_ENERGY_SOURCE_H
 
-#include "ns3/traced-value.h"
 #include "ns3/energy-source.h"
-#include "ns3/nstime.h"
 #include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/traced-value.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -64,9 +65,11 @@ namespace ns3 {
  * fitting</a> page.
  *
  * References:
- * [1] C. M. Shepherd, "Design of Primary and Secondary Cells - Part 3. Battery discharge equation," U.S. Naval Research Laboratory, 1963
- * [2] Tremblay, O.; Dessaint, L.-A.; Dekkiche, A.-I., "A Generic Battery Model for the Dynamic Simulation of Hybrid Electric Vehicles," Ecole de Technologie Superieure, Universite du Quebec, 2007
- * [3] http://www.panasonic.com/industrial/includes/pdf/Panasonic_LiIon_CGR18650DA.pdf
+ * [1] C. M. Shepherd, "Design of Primary and Secondary Cells - Part 3. Battery discharge equation,"
+ * U.S. Naval Research Laboratory, 1963 [2] Tremblay, O.; Dessaint, L.-A.; Dekkiche, A.-I., "A
+ * Generic Battery Model for the Dynamic Simulation of Hybrid Electric Vehicles," Ecole de
+ * Technologie Superieure, Universite du Quebec, 2007 [3]
+ * http://www.panasonic.com/industrial/includes/pdf/Panasonic_LiIon_CGR18650DA.pdf
  *
  */
 class LiIonEnergySource : public EnergySource
@@ -191,19 +194,19 @@ private:
   TracedValue<double> m_remainingEnergyJ; //!< remaining energy, in Joules
   double m_drainedCapacity;               //!< capacity drained from the cell, in Ah
   double m_supplyVoltageV;                //!< actual voltage of the cell
-  double m_lowBatteryTh;                  //!< low battery threshold, as a fraction of the initial energy
-  EventId m_energyUpdateEvent;            //!< energy update event
-  Time m_lastUpdateTime;                  //!< last update time
-  Time m_energyUpdateInterval;            //!< energy update interval
-  double m_eFull;                         //!< initial voltage of the cell, in Volts
-  double m_eNom;                          //!< nominal voltage of the cell, in Volts
-  double m_eExp;                          //!< cell voltage at the end of the exponential zone, in Volts
-  double m_internalResistance;            //!< internal resistance of the cell, in Ohms
-  double m_qRated;                        //!< rated capacity of the cell, in Ah
-  double m_qNom;                          //!< cell capacity at the end of the nominal zone, in Ah
-  double m_qExp;                          //!< capacity value at the end of the exponential zone, in Ah
-  double m_typCurrent;                    //!< typical discharge current used to fit the curves
-  double m_minVoltTh;                     //!< minimum threshold voltage to consider the battery depleted
+  double m_lowBatteryTh;       //!< low battery threshold, as a fraction of the initial energy
+  EventId m_energyUpdateEvent; //!< energy update event
+  Time m_lastUpdateTime;       //!< last update time
+  Time m_energyUpdateInterval; //!< energy update interval
+  double m_eFull;              //!< initial voltage of the cell, in Volts
+  double m_eNom;               //!< nominal voltage of the cell, in Volts
+  double m_eExp;               //!< cell voltage at the end of the exponential zone, in Volts
+  double m_internalResistance; //!< internal resistance of the cell, in Ohms
+  double m_qRated;             //!< rated capacity of the cell, in Ah
+  double m_qNom;               //!< cell capacity at the end of the nominal zone, in Ah
+  double m_qExp;               //!< capacity value at the end of the exponential zone, in Ah
+  double m_typCurrent;         //!< typical discharge current used to fit the curves
+  double m_minVoltTh;          //!< minimum threshold voltage to consider the battery depleted
 };
 
 } // namespace ns3

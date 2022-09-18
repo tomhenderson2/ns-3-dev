@@ -50,21 +50,23 @@
 //       | SS3 |    | SS4 |    | SS5 |
 //       +-----+    +-----+    +-----+
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
-#include "ns3/wimax-module.h"
-#include "ns3/internet-module.h"
+#include "ns3/core-module.h"
 #include "ns3/global-route-manager.h"
+#include "ns3/internet-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/wimax-module.h"
+
 #include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("wimaxIpV4Simulation");
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   // default values
   int nbSS = 4, duration = 7, schedType = 0;
@@ -72,7 +74,6 @@ int main (int argc, char *argv[])
   WimaxHelper::SchedulerType scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
   LogComponentEnable ("UdpClient", LOG_LEVEL_INFO);
   LogComponentEnable ("UdpServer", LOG_LEVEL_INFO);
-
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nbSS", "number of subscriber station to create", nbSS);
@@ -83,17 +84,17 @@ int main (int argc, char *argv[])
 
   switch (schedType)
     {
-      case 0:
-        scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
-        break;
-      case 1:
-        scheduler = WimaxHelper::SCHED_TYPE_MBQOS;
-        break;
-      case 2:
-        scheduler = WimaxHelper::SCHED_TYPE_RTPS;
-        break;
-      default:
-        scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
+    case 0:
+      scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
+      break;
+    case 1:
+      scheduler = WimaxHelper::SCHED_TYPE_MBQOS;
+      break;
+    case 2:
+      scheduler = WimaxHelper::SCHED_TYPE_RTPS;
+      break;
+    default:
+      scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
     }
 
   NodeContainer ssNodes;
@@ -110,7 +111,10 @@ int main (int argc, char *argv[])
                           WimaxHelper::DEVICE_TYPE_SUBSCRIBER_STATION,
                           WimaxHelper::SIMPLE_PHY_TYPE_OFDM,
                           scheduler);
-  bsDevs = wimax.Install (bsNodes, WimaxHelper::DEVICE_TYPE_BASE_STATION, WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
+  bsDevs = wimax.Install (bsNodes,
+                          WimaxHelper::DEVICE_TYPE_BASE_STATION,
+                          WimaxHelper::SIMPLE_PHY_TYPE_OFDM,
+                          scheduler);
 
   Ptr<SubscriberStationNetDevice>* ss = new Ptr<SubscriberStationNetDevice>[nbSS];
 
@@ -138,7 +142,7 @@ int main (int argc, char *argv[])
   Ipv4InterfaceContainer BSinterface = address.Assign (bsDevs);
   if (verbose)
     {
-      wimax.EnableLogComponents ();  // Turn on all wimax logging
+      wimax.EnableLogComponents (); // Turn on all wimax logging
     }
   /*------------------------------*/
   UdpServerHelper* udpServer = new UdpServerHelper[nbSS / 2];
@@ -198,7 +202,6 @@ int main (int argc, char *argv[])
                                                              ServiceFlow::SF_TYPE_BE,
                                                              ulClassifierBe);
       ss[i + (nbSS / 2)]->AddServiceFlow (ulServiceFlowBe);
-
     }
 
   NS_LOG_INFO ("Starting simulation.....");

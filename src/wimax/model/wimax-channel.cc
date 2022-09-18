@@ -18,30 +18,34 @@
  * Author: Jahanzeb Farooq <jahanzeb.farooq@sophia.inria.fr>
  */
 
-#include "ns3/assert.h"
-#include "ns3/net-device.h"
 #include "wimax-channel.h"
+
 #include "wimax-phy.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/net-device.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WimaxChannel");
 
 NS_OBJECT_ENSURE_REGISTERED (WimaxChannel);
 
-TypeId WimaxChannel::GetTypeId (void)
+TypeId
+WimaxChannel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WimaxChannel")
-    .SetParent<Channel> ()
-    .SetGroupName ("Wimax");
+  static TypeId tid = TypeId ("ns3::WimaxChannel").SetParent<Channel> ().SetGroupName ("Wimax");
   return tid;
 }
 
 WimaxChannel::WimaxChannel (void)
-{}
+{
+}
 
 WimaxChannel::~WimaxChannel (void)
-{}
+{
+}
 
 void
 WimaxChannel::Attach (Ptr<WimaxPhy> phy)

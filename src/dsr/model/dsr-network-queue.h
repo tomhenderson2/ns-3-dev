@@ -32,20 +32,25 @@
 #ifndef DSR_NETWORK_QUEUE_H
 #define DSR_NETWORK_QUEUE_H
 
-#include <vector>
-#include "ns3/ipv4-routing-protocol.h"
-#include "ns3/simulator.h"
-#include "ns3/ipv4-header.h"
 #include "dsr-option-header.h"
 
-namespace ns3 {
-namespace dsr {
+#include "ns3/ipv4-header.h"
+#include "ns3/ipv4-routing-protocol.h"
+#include "ns3/simulator.h"
+
+#include <vector>
+
+namespace ns3
+{
+namespace dsr
+{
 
 enum DsrMessageType
 {
   DSR_CONTROL_PACKET = 1,
   DSR_DATA_PACKET = 2
 };
+
 /**
  * \ingroup dsr
  * \brief DSR Network Queue Entry
@@ -62,23 +67,30 @@ public:
    * \param exp expiration time
    * \param r Route
    */
-  DsrNetworkQueueEntry (Ptr<const Packet> pa = 0, Ipv4Address s = Ipv4Address (), Ipv4Address n = Ipv4Address (),
-                        Time exp = Simulator::Now (), Ptr<Ipv4Route> r = 0)
-    : m_packet (pa),
-      m_srcAddr (s),
-      m_nextHopAddr (n),
-      tstamp (exp),
-      m_ipv4Route (r)
-  {}
+  DsrNetworkQueueEntry (Ptr<const Packet> pa = 0,
+                        Ipv4Address s = Ipv4Address (),
+                        Ipv4Address n = Ipv4Address (),
+                        Time exp = Simulator::Now (),
+                        Ptr<Ipv4Route> r = 0)
+      : m_packet (pa),
+        m_srcAddr (s),
+        m_nextHopAddr (n),
+        tstamp (exp),
+        m_ipv4Route (r)
+  {
+  }
+
   /**
    * Compare send buffer entries
    * \param o entry to compare
    * \return true if equal
    */
-  bool operator== (DsrNetworkQueueEntry const & o) const
+  bool
+  operator== (const DsrNetworkQueueEntry& o) const
   {
-    return ((m_packet == o.m_packet) && (m_srcAddr == o.m_srcAddr) && (m_nextHopAddr == o.m_nextHopAddr)
-            && (tstamp == o.tstamp) && (m_ipv4Route == o.m_ipv4Route));
+    return ((m_packet == o.m_packet) && (m_srcAddr == o.m_srcAddr)
+            && (m_nextHopAddr == o.m_nextHopAddr) && (tstamp == o.tstamp)
+            && (m_ipv4Route == o.m_ipv4Route));
   }
 
   // Fields
@@ -86,79 +98,98 @@ public:
    * Get packet function
    * \returns the current packet
    */
-  Ptr<const Packet> GetPacket () const
+  Ptr<const Packet>
+  GetPacket () const
   {
     return m_packet;
   }
+
   /**
    * Set packet function
    * \param p the current packet
    */
-  void SetPacket (Ptr<const Packet> p)
+  void
+  SetPacket (Ptr<const Packet> p)
   {
     m_packet = p;
   }
+
   /**
    * Get IP route function
    * \returns the IP route
    */
-  Ptr<Ipv4Route> GetIpv4Route () const
+  Ptr<Ipv4Route>
+  GetIpv4Route () const
   {
     return m_ipv4Route;
   }
+
   /**
    * Set IP route function
    * \param route
    */
-  void SetIpv4Route (Ptr<Ipv4Route> route)
+  void
+  SetIpv4Route (Ptr<Ipv4Route> route)
   {
     m_ipv4Route = route;
   }
+
   /**
    * Get source address function
    * \returns the source IP address
    */
-  Ipv4Address GetSourceAddress () const
+  Ipv4Address
+  GetSourceAddress () const
   {
     return m_srcAddr;
   }
+
   /**
    * Set source address function
    * \param addr the source IP address
    */
-  void SetSourceAddress (Ipv4Address addr)
+  void
+  SetSourceAddress (Ipv4Address addr)
   {
     m_srcAddr = addr;
   }
+
   /**
    * Get next hop address function
    * \returns the next hop IP address
    */
-  Ipv4Address GetNextHopAddress () const
+  Ipv4Address
+  GetNextHopAddress () const
   {
     return m_nextHopAddr;
   }
+
   /**
    * Set next hop address function
    * \param addr the next hop IP address
    */
-  void SetNextHopAddress (Ipv4Address addr)
+  void
+  SetNextHopAddress (Ipv4Address addr)
   {
     m_nextHopAddr = addr;
   }
+
   /**
    * Get inserted time stamp function
    * \returns the inserted time stamp
    */
-  Time GetInsertedTimeStamp (void) const
+  Time
+  GetInsertedTimeStamp (void) const
   {
     return tstamp;
   }
+
   /**
    * Set inserted time stamp function
    * \param time the inserted timestamp
    */
-  void SetInsertedTimeStamp (Time time)
+  void
+  SetInsertedTimeStamp (Time time)
   {
     tstamp = time;
   }
@@ -166,9 +197,9 @@ public:
 private:
   /// Data packet
   Ptr<const Packet> m_packet; ///< the packet
-  Ipv4Address m_srcAddr; ///< source address
-  Ipv4Address m_nextHopAddr; ///< next hop address
-  Time tstamp; ///< timestamp
+  Ipv4Address m_srcAddr;      ///< source address
+  Ipv4Address m_nextHopAddr;  ///< next hop address
+  Time tstamp;                ///< timestamp
   /// Ipv4Route
   Ptr<Ipv4Route> m_ipv4Route;
 };
@@ -199,7 +230,7 @@ public:
    * \param entry the DSR queue entry
    * \returns true if found
    */
-  bool FindPacketWithNexthop (Ipv4Address nextHop, DsrNetworkQueueEntry & entry);
+  bool FindPacketWithNexthop (Ipv4Address nextHop, DsrNetworkQueueEntry& entry);
   /**
    * Try to find an entry with a particular next hop, and return true if found
    * \param nextHop the next hop IP address
@@ -214,7 +245,7 @@ public:
    * \return true if the given entry was put in the queue,
    *         false otherwise
    */
-  bool Enqueue (DsrNetworkQueueEntry & entry);
+  bool Enqueue (DsrNetworkQueueEntry& entry);
   /**
    * Return first found (the earliest) entry for given destination
    *
@@ -222,7 +253,7 @@ public:
    * \return true if an entry is returned,
    *         false otherwise
    */
-  bool Dequeue (DsrNetworkQueueEntry & entry);
+  bool Dequeue (DsrNetworkQueueEntry& entry);
   /**
    * Number of entries
    *
@@ -264,7 +295,8 @@ public:
    *
    * \return the current queue entry
    */
-  std::vector<DsrNetworkQueueEntry> & GetQueue ()
+  std::vector<DsrNetworkQueueEntry>&
+  GetQueue ()
   {
     return m_dsrNetworkQueue;
   }
@@ -275,9 +307,9 @@ private:
    */
   void Cleanup (void);
   std::vector<DsrNetworkQueueEntry> m_dsrNetworkQueue; //!< Queue (vector) of entries
-  uint32_t m_size; //!< Current queue size
-  uint32_t m_maxSize; //!< Maximum queue size
-  Time m_maxDelay; //!< Maximum entry lifetime
+  uint32_t m_size;                                     //!< Current queue size
+  uint32_t m_maxSize;                                  //!< Maximum queue size
+  Time m_maxDelay;                                     //!< Maximum entry lifetime
 };
 
 } // namespace dsr

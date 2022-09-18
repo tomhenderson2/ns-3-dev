@@ -23,98 +23,100 @@
  *          Biljana Bojovic <biljana.bojovic@cttc.es> (Carrier Aggregation)
  */
 
-#include "ns3/llc-snap-header.h"
-#include "ns3/simulator.h"
-#include "ns3/callback.h"
-#include "ns3/node.h"
-#include "ns3/packet.h"
-#include "lte-net-device.h"
-#include "ns3/packet-burst.h"
-#include "ns3/uinteger.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/pointer.h"
-#include "ns3/enum.h"
-#include "ns3/lte-enb-net-device.h"
 #include "lte-ue-net-device.h"
-#include "lte-ue-mac.h"
-#include "lte-ue-rrc.h"
-#include "ns3/ipv4-header.h"
-#include "ns3/ipv6-header.h"
-#include "ns3/ipv4.h"
-#include "ns3/ipv6.h"
-#include "lte-amc.h"
-#include "lte-ue-phy.h"
+
+#include "epc-tft.h"
 #include "epc-ue-nas.h"
+#include "lte-amc.h"
+#include "lte-net-device.h"
+#include "lte-ue-mac.h"
+#include "lte-ue-phy.h"
+#include "lte-ue-rrc.h"
+
+#include "ns3/callback.h"
+#include "ns3/enum.h"
+#include "ns3/ipv4-header.h"
+#include "ns3/ipv4.h"
+#include "ns3/ipv6-header.h"
+#include "ns3/ipv6.h"
+#include "ns3/llc-snap-header.h"
+#include "ns3/lte-enb-net-device.h"
+#include "ns3/node.h"
+#include "ns3/packet-burst.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/uinteger.h"
 #include <ns3/ipv4-l3-protocol.h>
 #include <ns3/ipv6-l3-protocol.h>
 #include <ns3/log.h>
-#include "epc-tft.h"
 #include <ns3/lte-ue-component-carrier-manager.h>
-#include <ns3/object-map.h>
 #include <ns3/object-factory.h>
+#include <ns3/object-map.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteUeNetDevice");
 
-NS_OBJECT_ENSURE_REGISTERED ( LteUeNetDevice);
+NS_OBJECT_ENSURE_REGISTERED (LteUeNetDevice);
 
-
-TypeId LteUeNetDevice::GetTypeId (void)
+TypeId
+LteUeNetDevice::GetTypeId (void)
 {
-  static TypeId
-    tid =
-    TypeId ("ns3::LteUeNetDevice")
-    .SetParent<LteNetDevice> ()
-    .AddConstructor<LteUeNetDevice> ()
-    .AddAttribute ("EpcUeNas",
-                   "The NAS associated to this UeNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&LteUeNetDevice::m_nas),
-                   MakePointerChecker <EpcUeNas> ())
-    .AddAttribute ("LteUeRrc",
-                   "The RRC associated to this UeNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&LteUeNetDevice::m_rrc),
-                   MakePointerChecker <LteUeRrc> ())
-    .AddAttribute ("LteUeComponentCarrierManager",
-                   "The ComponentCarrierManager associated to this UeNetDevice",
-                   PointerValue (),
-                   MakePointerAccessor (&LteUeNetDevice::m_componentCarrierManager),
-                   MakePointerChecker <LteUeComponentCarrierManager> ())
-    .AddAttribute ("ComponentCarrierMapUe", "List of all component Carrier.",
-                   ObjectMapValue (),
-                   MakeObjectMapAccessor (&LteUeNetDevice::m_ccMap),
-                   MakeObjectMapChecker<ComponentCarrierUe> ())
-    .AddAttribute ("Imsi",
-                   "International Mobile Subscriber Identity assigned to this UE",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteUeNetDevice::m_imsi),
-                   MakeUintegerChecker<uint64_t> ())
-    .AddAttribute ("DlEarfcn",
-                   "Downlink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
-                   "as per 3GPP 36.101 Section 5.7.3. ",
-                   UintegerValue (100),
-                   MakeUintegerAccessor (&LteUeNetDevice::SetDlEarfcn,
-                                         &LteUeNetDevice::GetDlEarfcn),
-                   MakeUintegerChecker<uint32_t> (0, 262143))
-    .AddAttribute ("CsgId",
-                   "The Closed Subscriber Group (CSG) identity that this UE is associated with, "
-                   "i.e., giving the UE access to cells which belong to this particular CSG. "
-                   "This restriction only applies to initial cell selection and EPC-enabled simulation. "
-                   "This does not revoke the UE's access to non-CSG cells. ",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteUeNetDevice::SetCsgId,
-                                         &LteUeNetDevice::GetCsgId),
-                   MakeUintegerChecker<uint32_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteUeNetDevice")
+            .SetParent<LteNetDevice> ()
+            .AddConstructor<LteUeNetDevice> ()
+            .AddAttribute ("EpcUeNas",
+                           "The NAS associated to this UeNetDevice",
+                           PointerValue (),
+                           MakePointerAccessor (&LteUeNetDevice::m_nas),
+                           MakePointerChecker<EpcUeNas> ())
+            .AddAttribute ("LteUeRrc",
+                           "The RRC associated to this UeNetDevice",
+                           PointerValue (),
+                           MakePointerAccessor (&LteUeNetDevice::m_rrc),
+                           MakePointerChecker<LteUeRrc> ())
+            .AddAttribute ("LteUeComponentCarrierManager",
+                           "The ComponentCarrierManager associated to this UeNetDevice",
+                           PointerValue (),
+                           MakePointerAccessor (&LteUeNetDevice::m_componentCarrierManager),
+                           MakePointerChecker<LteUeComponentCarrierManager> ())
+            .AddAttribute ("ComponentCarrierMapUe",
+                           "List of all component Carrier.",
+                           ObjectMapValue (),
+                           MakeObjectMapAccessor (&LteUeNetDevice::m_ccMap),
+                           MakeObjectMapChecker<ComponentCarrierUe> ())
+            .AddAttribute ("Imsi",
+                           "International Mobile Subscriber Identity assigned to this UE",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&LteUeNetDevice::m_imsi),
+                           MakeUintegerChecker<uint64_t> ())
+            .AddAttribute (
+                "DlEarfcn",
+                "Downlink E-UTRA Absolute Radio Frequency Channel Number (EARFCN) "
+                "as per 3GPP 36.101 Section 5.7.3. ",
+                UintegerValue (100),
+                MakeUintegerAccessor (&LteUeNetDevice::SetDlEarfcn, &LteUeNetDevice::GetDlEarfcn),
+                MakeUintegerChecker<uint32_t> (0, 262143))
+            .AddAttribute (
+                "CsgId",
+                "The Closed Subscriber Group (CSG) identity that this UE is associated with, "
+                "i.e., giving the UE access to cells which belong to this particular CSG. "
+                "This restriction only applies to initial cell selection and EPC-enabled "
+                "simulation. "
+                "This does not revoke the UE's access to non-CSG cells. ",
+                UintegerValue (0),
+                MakeUintegerAccessor (&LteUeNetDevice::SetCsgId, &LteUeNetDevice::GetCsgId),
+                MakeUintegerChecker<uint32_t> ());
 
   return tid;
 }
 
-
 LteUeNetDevice::LteUeNetDevice (void)
-  : m_isConstructed (false)
+    : m_isConstructed (false)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -150,8 +152,7 @@ LteUeNetDevice::UpdateConfig (void)
 
   if (m_isConstructed)
     {
-      NS_LOG_LOGIC (this << " Updating configuration: IMSI " << m_imsi
-                         << " CSG ID " << m_csgId);
+      NS_LOG_LOGIC (this << " Updating configuration: IMSI " << m_imsi << " CSG ID " << m_csgId);
       m_nas->SetImsi (m_imsi);
       m_rrc->SetImsi (m_imsi);
       m_nas->SetCsgId (m_csgId); // this also handles propagation to RRC
@@ -165,8 +166,6 @@ LteUeNetDevice::UpdateConfig (void)
     }
 }
 
-
-
 Ptr<LteUeMac>
 LteUeNetDevice::GetMac (void) const
 {
@@ -174,14 +173,12 @@ LteUeNetDevice::GetMac (void) const
   return m_ccMap.at (0)->GetMac ();
 }
 
-
 Ptr<LteUeRrc>
 LteUeNetDevice::GetRrc (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_rrc;
 }
-
 
 Ptr<LteUePhy>
 LteUeNetDevice::GetPhy (void) const
@@ -247,7 +244,6 @@ LteUeNetDevice::SetTargetEnb (Ptr<LteEnbNetDevice> enb)
   m_targetEnb = enb;
 }
 
-
 Ptr<LteEnbNetDevice>
 LteUeNetDevice::GetTargetEnb (void)
 {
@@ -255,14 +251,14 @@ LteUeNetDevice::GetTargetEnb (void)
   return m_targetEnb;
 }
 
-std::map < uint8_t, Ptr<ComponentCarrierUe> >
+std::map<uint8_t, Ptr<ComponentCarrierUe>>
 LteUeNetDevice::GetCcMap ()
 {
   return m_ccMap;
 }
 
 void
-LteUeNetDevice::SetCcMap (std::map< uint8_t, Ptr<ComponentCarrierUe> > ccm)
+LteUeNetDevice::SetCcMap (std::map<uint8_t, Ptr<ComponentCarrierUe>> ccm)
 {
   m_ccMap = ccm;
 }
@@ -274,7 +270,7 @@ LteUeNetDevice::DoInitialize (void)
   m_isConstructed = true;
   UpdateConfig ();
 
-  std::map< uint8_t, Ptr<ComponentCarrierUe> >::iterator it;
+  std::map<uint8_t, Ptr<ComponentCarrierUe>>::iterator it;
   for (it = m_ccMap.begin (); it != m_ccMap.end (); ++it)
     {
       it->second->GetPhy ()->Initialize ();
@@ -288,10 +284,10 @@ LteUeNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocol
 {
   NS_LOG_FUNCTION (this << packet << dest << protocolNumber);
   NS_ABORT_MSG_IF (protocolNumber != Ipv4L3Protocol::PROT_NUMBER
-                   && protocolNumber != Ipv6L3Protocol::PROT_NUMBER,
-                   "unsupported protocol " << protocolNumber << ", only IPv4 and IPv6 are supported");
+                       && protocolNumber != Ipv6L3Protocol::PROT_NUMBER,
+                   "unsupported protocol " << protocolNumber
+                                           << ", only IPv4 and IPv6 are supported");
   return m_nas->Send (packet, protocolNumber);
 }
-
 
 } // namespace ns3

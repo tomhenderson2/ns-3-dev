@@ -16,27 +16,28 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <unistd.h>
-#include <string>
-#include <cstring>
-#include <iostream>
-#include <iomanip>
-#include <sstream>
-#include <stdlib.h>
-#include <errno.h>
+#include "creator-utils.h"
 
-#include <sys/socket.h>
-#include <sys/un.h>
-#include <sys/ioctl.h>
+#include "encode-decode.h"
+
+#include <arpa/inet.h>
+#include <cstring>
+#include <errno.h>
+#include <iomanip>
+#include <iostream>
 #include <net/ethernet.h>
 #include <net/if.h>
 #include <netinet/in.h>
-#include <arpa/inet.h>
+#include <sstream>
+#include <stdlib.h>
+#include <string>
+#include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <unistd.h>
 
-#include "creator-utils.h"
-#include "encode-decode.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 /// Flag to enable / disable verbose log mode
 int gVerbose = 0;
@@ -51,7 +52,7 @@ int gVerbose = 0;
  * right process.
  */
 void
-SendSocket (const char *path, int fd, const int magic_number)
+SendSocket (const char* path, int fd, const int magic_number)
 {
   //
   // Open a Unix (local interprocess) socket to call back to the emu net
@@ -72,7 +73,7 @@ SendSocket (const char *path, int fd, const int magic_number)
   struct sockaddr_un clientAddr;
 
   LOG ("Decode address " << path);
-  bool rc = ns3::StringToBuffer (path, (uint8_t *)&clientAddr, &clientAddrLen);
+  bool rc = ns3::StringToBuffer (path, (uint8_t*)&clientAddr, &clientAddrLen);
   ABORT_IF (rc == false, "Unable to decode path", 0);
 
   LOG ("Connect");
@@ -100,7 +101,7 @@ SendSocket (const char *path, int fd, const int magic_number)
   struct iovec iov;
   uint32_t magic = magic_number;
   iov.iov_base = &magic;
-  iov.iov_len = sizeof(magic);
+  iov.iov_len = sizeof (magic);
 
   //
   // The CMSG macros you'll see below are used to create and access control
@@ -113,7 +114,7 @@ SendSocket (const char *path, int fd, const int magic_number)
   // an "ancillary element" but the msghdr uses the control message termimology
   // so we call it "control."
   //
-  size_t msg_size = sizeof(int);
+  size_t msg_size = sizeof (int);
   char control[CMSG_SPACE (msg_size)];
 
   //
@@ -147,7 +148,7 @@ SendSocket (const char *path, int fd, const int magic_number)
   // We have to put together the first (and only) cmsghdr that will describe
   // the whole package we're sending.
   //
-  struct cmsghdr *cmsg;
+  struct cmsghdr* cmsg;
   cmsg = CMSG_FIRSTHDR (&msg);
   cmsg->cmsg_level = SOL_SOCKET;
   cmsg->cmsg_type = SCM_RIGHTS;
@@ -162,7 +163,7 @@ SendSocket (const char *path, int fd, const int magic_number)
   // Finally, we get a pointer to the start of the ancillary data array and
   // put our file descriptor in.
   //
-  int *fdptr = (int*)(CMSG_DATA (cmsg));
+  int* fdptr = (int*)(CMSG_DATA (cmsg));
   *fdptr = fd; //
 
   //

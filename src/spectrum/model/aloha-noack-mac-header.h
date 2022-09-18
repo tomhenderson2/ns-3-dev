@@ -18,15 +18,15 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef ALOHA_NOACK_MAC_HEADER_H
 #define ALOHA_NOACK_MAC_HEADER_H
 
+#include <ns3/address-utils.h>
 #include <ns3/header.h>
 #include <ns3/mac48-address.h>
-#include <ns3/address-utils.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup spectrum
@@ -45,7 +45,7 @@ public:
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Set the source address
@@ -73,8 +73,6 @@ private:
   Mac48Address m_source;      //!< source address
   Mac48Address m_destination; //!< destination address
 };
-
-
 
 } // namespace ns3
 

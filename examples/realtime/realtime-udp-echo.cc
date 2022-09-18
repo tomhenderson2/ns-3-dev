@@ -25,18 +25,19 @@
 // - DropTail queues
 // - Tracing of queues and packet receptions to file "udp-echo.tr"
 
-#include <fstream>
+#include "ns3/applications-module.h"
 #include "ns3/core-module.h"
 #include "ns3/csma-module.h"
-#include "ns3/applications-module.h"
 #include "ns3/internet-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("RealtimeUdpEchoExample");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   //
   // Allow the user to override any of the defaults and the above Bind() at
@@ -49,8 +50,7 @@ main (int argc, char *argv[])
   // But since this is a realtime script, don't allow the user to mess with
   // that.
   //
-  GlobalValue::Bind ("SimulatorImplementationType",
-                     StringValue ("ns3::RealtimeSimulatorImpl"));
+  GlobalValue::Bind ("SimulatorImplementationType", StringValue ("ns3::RealtimeSimulatorImpl"));
 
   //
   // Explicitly create the nodes required by the topology (shown above).
@@ -85,7 +85,7 @@ main (int argc, char *argv[])
   //
   // Create a UdpEchoServer application on node one.
   //
-  uint16_t port = 9;  // well-known echo port number
+  uint16_t port = 9; // well-known echo port number
   UdpEchoServerHelper server (port);
   ApplicationContainer apps = server.Install (n.Get (1));
   apps.Start (Seconds (1.0));

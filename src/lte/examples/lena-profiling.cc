@@ -18,12 +18,13 @@
  * Author: Jaume Nin <jnin@cttc.es>
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/config-store.h"
+#include "ns3/core-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include <ns3/buildings-module.h>
+
 #include <iomanip>
 #include <string>
 #include <vector>
@@ -32,7 +33,7 @@
 using namespace ns3;
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   uint32_t nEnbPerFloor = 1;
   uint32_t nUe = 1;
@@ -42,10 +43,8 @@ main (int argc, char *argv[])
 
   cmd.AddValue ("nEnb", "Number of eNodeBs per floor", nEnbPerFloor);
   cmd.AddValue ("nUe", "Number of UEs", nUe);
-  cmd.AddValue ("nFloors", "Number of floors, 0 for Friis propagation model",
-                nFloors);
-  cmd.AddValue ("simTime", "Total duration of the simulation (in seconds)",
-                simTime);
+  cmd.AddValue ("nFloors", "Number of floors, 0 for Friis propagation model", nFloors);
+  cmd.AddValue ("simTime", "Total duration of the simulation (in seconds)", simTime);
   cmd.Parse (argc, argv);
 
   ConfigStore inputConfig;
@@ -63,12 +62,11 @@ main (int argc, char *argv[])
   uint32_t nEnb;
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  //lteHelper->EnableLogComponents ();
-  //LogComponentEnable ("BuildingsPropagationLossModel", LOG_LEVEL_ALL);
+  // lteHelper->EnableLogComponents ();
+  // LogComponentEnable ("BuildingsPropagationLossModel", LOG_LEVEL_ALL);
   if (nFloors == 0)
     {
-      lteHelper->SetAttribute ("PathlossModel",
-                               StringValue ("ns3::FriisPropagationLossModel"));
+      lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisPropagationLossModel"));
       nEnb = nEnbPerFloor;
     }
   else
@@ -102,7 +100,8 @@ main (int argc, char *argv[])
       uint32_t plantedEnb = 0;
       for (uint32_t row = 0; row < nRooms; row++)
         {
-          for (uint32_t column = 0; column < nRooms && plantedEnb < nEnbPerFloor; column++, plantedEnb++)
+          for (uint32_t column = 0; column < nRooms && plantedEnb < nEnbPerFloor;
+               column++, plantedEnb++)
             {
               Vector v (roomLength * (column + 0.5), roomLength * (row + 0.5), nodeHeight);
               positionAlloc->Add (v);
@@ -132,14 +131,12 @@ main (int argc, char *argv[])
           mobility.Install (ueNodes.at (i));
           BuildingsHelper::Install (ueNodes.at (i));
         }
-
     }
   else
     {
       building = CreateObject<Building> ();
-      building->SetBoundaries (Box (0.0, nRooms * roomLength,
-                                    0.0, nRooms * roomLength,
-                                    0.0, nFloors * roomHeight));
+      building->SetBoundaries (
+          Box (0.0, nRooms * roomLength, 0.0, nRooms * roomLength, 0.0, nFloors * roomHeight));
       building->SetBuildingType (Building::Residential);
       building->SetExtWallsType (Building::ConcreteWithWindows);
       building->SetNFloors (nFloors);
@@ -153,7 +150,8 @@ main (int argc, char *argv[])
           uint32_t plantedEnbPerFloor = 0;
           for (uint32_t row = 0; row < nRooms; row++)
             {
-              for (uint32_t column = 0; column < nRooms && plantedEnbPerFloor < nEnbPerFloor; column++, plantedEnb++, plantedEnbPerFloor++)
+              for (uint32_t column = 0; column < nRooms && plantedEnbPerFloor < nEnbPerFloor;
+                   column++, plantedEnb++, plantedEnbPerFloor++)
                 {
                   Vector v (roomLength * (column + 0.5),
                             roomLength * (row + 0.5),
@@ -168,7 +166,8 @@ main (int argc, char *argv[])
                   BuildingsHelper::Install (ueNodes.at (plantedEnb));
                   for (uint32_t ue = 0; ue < nUe; ue++)
                     {
-                      Ptr<MobilityModel> mmUe = ueNodes.at (plantedEnb).Get (ue)->GetObject<MobilityModel> ();
+                      Ptr<MobilityModel> mmUe
+                          = ueNodes.at (plantedEnb).Get (ue)->GetObject<MobilityModel> ();
                       Vector vUe (v.x, v.y, v.z);
                       mmUe->SetPosition (vUe);
                     }
@@ -176,7 +175,6 @@ main (int argc, char *argv[])
             }
         }
     }
-
 
   // Create Devices and install them in the Nodes (eNB and UE)
   NetDeviceContainer enbDevs;
@@ -191,7 +189,6 @@ main (int argc, char *argv[])
       EpsBearer bearer (q);
       lteHelper->ActivateDataRadioBearer (ueDev, bearer);
     }
-
 
   Simulator::Stop (Seconds (simTime));
   lteHelper->EnableTraces ();

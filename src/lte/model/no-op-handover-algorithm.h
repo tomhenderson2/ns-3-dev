@@ -26,8 +26,8 @@
 #include <ns3/lte-handover-management-sap.h>
 #include <ns3/lte-rrc-sap.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \brief Handover algorithm implementation which simply does nothing.
@@ -75,8 +75,6 @@ private:
 
 }; // end of class NoOpHandoverAlgorithm
 
-
 } // end of namespace ns3
-
 
 #endif /* NO_OP_HANDOVER_ALGORITHM_H */

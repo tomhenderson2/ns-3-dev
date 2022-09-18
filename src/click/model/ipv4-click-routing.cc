@@ -18,25 +18,25 @@
  * Authors: Lalith Suresh <suresh.lalith@gmail.com>
  */
 
-
 #ifdef NS3_CLICK
 
-#include "ns3/node.h"
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/mac48-address.h"
+#include "ipv4-click-routing.h"
+
 #include "ns3/ipv4-interface.h"
 #include "ns3/ipv4-l3-click-protocol.h"
+#include "ns3/log.h"
+#include "ns3/mac48-address.h"
+#include "ns3/node.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/simulator.h"
 
-#include "ipv4-click-routing.h"
-#include <string>
-#include <map>
-
-#include <cstdlib>
 #include <cstdarg>
+#include <cstdlib>
+#include <map>
+#include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4ClickRouting");
 
@@ -47,23 +47,22 @@ NS_LOG_COMPONENT_DEFINE ("Ipv4ClickRouting");
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv4ClickRouting);
 
-std::map < simclick_node_t *, Ptr<Ipv4ClickRouting> > Ipv4ClickRouting::m_clickInstanceFromSimNode;
+std::map<simclick_node_t*, Ptr<Ipv4ClickRouting>> Ipv4ClickRouting::m_clickInstanceFromSimNode;
 
 TypeId
 Ipv4ClickRouting::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ipv4ClickRouting")
-    .SetParent<Ipv4RoutingProtocol> ()
-    .AddConstructor<Ipv4ClickRouting> ()
-    .SetGroupName ("Click")
-  ;
+                          .SetParent<Ipv4RoutingProtocol> ()
+                          .AddConstructor<Ipv4ClickRouting> ()
+                          .SetGroupName ("Click");
 
   return tid;
 }
 
 Ipv4ClickRouting::Ipv4ClickRouting ()
-  : m_nonDefaultName (false),
-    m_ipv4 (0)
+    : m_nonDefaultName (false),
+      m_ipv4 (0)
 {
   m_random = CreateObject<UniformRandomVariable> ();
   m_simNode = new simclick_node_t;
@@ -73,7 +72,8 @@ Ipv4ClickRouting::Ipv4ClickRouting ()
 }
 
 Ipv4ClickRouting::~Ipv4ClickRouting ()
-{}
+{
+}
 
 void
 Ipv4ClickRouting::DoInitialize ()
@@ -168,7 +168,7 @@ Ipv4ClickRouting::GetNodeName ()
 }
 
 int
-Ipv4ClickRouting::GetInterfaceId (const char *ifname)
+Ipv4ClickRouting::GetInterfaceId (const char* ifname)
 {
   int retval = -1;
 
@@ -188,9 +188,9 @@ Ipv4ClickRouting::GetInterfaceId (const char *ifname)
     {
       retval = 0;
     }
-  else if (const char *devname = strstr (ifname, "eth"))
+  else if (const char* devname = strstr (ifname, "eth"))
     {
-      while (*devname && !isdigit ((unsigned char) *devname))
+      while (*devname && !isdigit ((unsigned char)*devname))
         {
           devname++;
         }
@@ -200,9 +200,9 @@ Ipv4ClickRouting::GetInterfaceId (const char *ifname)
           retval = atoi (devname) + INTERFACE_ID_FIRST;
         }
     }
-  else if (const char *devname = strstr (ifname, "drop"))
+  else if (const char* devname = strstr (ifname, "drop"))
     {
-      while (*devname && !isdigit ((unsigned char) *devname))
+      while (*devname && !isdigit ((unsigned char)*devname))
         {
           devname++;
         }
@@ -216,7 +216,7 @@ Ipv4ClickRouting::GetInterfaceId (const char *ifname)
   // more interfaces defined in the Click graph
   // for a Click node than are defined for it in
   // the simulation script
-  if (retval >= (int) m_ipv4->GetNInterfaces ())
+  if (retval >= (int)m_ipv4->GetNInterfaces ())
     {
       return -1;
     }
@@ -227,7 +227,7 @@ Ipv4ClickRouting::GetInterfaceId (const char *ifname)
 bool
 Ipv4ClickRouting::IsInterfaceReady (int ifid)
 {
-  if (ifid >= 0 && ifid < (int) m_ipv4->GetNInterfaces ())
+  if (ifid >= 0 && ifid < (int)m_ipv4->GetNInterfaces ())
     {
       return true;
     }
@@ -274,7 +274,7 @@ Ipv4ClickRouting::AddSimNodeToClickMapping ()
 }
 
 Ptr<Ipv4ClickRouting>
-Ipv4ClickRouting::GetClickInstanceFromSimNode (simclick_node_t *simnode)
+Ipv4ClickRouting::GetClickInstanceFromSimNode (simclick_node_t* simnode)
 {
   return m_clickInstanceFromSimNode[simnode];
 }
@@ -290,17 +290,17 @@ Ipv4ClickRouting::GetTimevalFromNow () const
 
   switch (Simulator::Now ().GetResolution ())
     {
-      case Time::NS:
-        remainder = Simulator::Now ().GetNanoSeconds () % 1000;
-        break;
-      case Time::PS:
-        remainder = Simulator::Now ().GetPicoSeconds () % 1000000;
-        break;
-      case Time::FS:
-        remainder = Simulator::Now ().GetFemtoSeconds () % 1000000000;
-        break;
-      default:
-        break;
+    case Time::NS:
+      remainder = Simulator::Now ().GetNanoSeconds () % 1000;
+      break;
+    case Time::PS:
+      remainder = Simulator::Now ().GetPicoSeconds () % 1000000;
+      break;
+    case Time::FS:
+      remainder = Simulator::Now ().GetFemtoSeconds () % 1000000000;
+      break;
+    default:
+      break;
     }
 
   if (remainder)
@@ -321,17 +321,19 @@ Ipv4ClickRouting::RunClickEvent ()
 {
   m_simNode->curtime = GetTimevalFromNow ();
 
-  NS_LOG_DEBUG ("RunClickEvent at " << m_simNode->curtime.tv_sec << " " <<
-                m_simNode->curtime.tv_usec << " " << Simulator::Now ());
+  NS_LOG_DEBUG ("RunClickEvent at " << m_simNode->curtime.tv_sec << " "
+                                    << m_simNode->curtime.tv_usec << " " << Simulator::Now ());
   simclick_click_run (m_simNode);
 }
 
 void
-Ipv4ClickRouting::HandleScheduleFromClick (const struct timeval *when)
+Ipv4ClickRouting::HandleScheduleFromClick (const struct timeval* when)
 {
-  NS_LOG_DEBUG ("HandleScheduleFromClick at " << when->tv_sec << " " << when->tv_usec << " " << Simulator::Now ());
+  NS_LOG_DEBUG ("HandleScheduleFromClick at " << when->tv_sec << " " << when->tv_usec << " "
+                                              << Simulator::Now ());
 
-  Time simtime  = Time::FromInteger (when->tv_sec, Time::S) + Time::FromInteger (when->tv_usec, Time::US);
+  Time simtime
+      = Time::FromInteger (when->tv_sec, Time::S) + Time::FromInteger (when->tv_usec, Time::US);
   Time simdelay = simtime - Simulator::Now ();
 
   Simulator::Schedule (simdelay, &Ipv4ClickRouting::RunClickEvent, this);
@@ -355,11 +357,12 @@ Ipv4ClickRouting::HandlePacketFromClick (int ifid, int ptype, const unsigned cha
       Ipv4Header ipHeader;
       p->RemoveHeader (ipHeader);
 
-      ipv4l3->LocalDeliver (p, ipHeader, (uint32_t) ifid);
+      ipv4l3->LocalDeliver (p, ipHeader, (uint32_t)ifid);
     }
   else if (ifid)
     {
-      NS_LOG_DEBUG ("Incoming packet from eth" << ifid - 1 << " of type " << ptype << ". Sending packet down the stack.");
+      NS_LOG_DEBUG ("Incoming packet from eth" << ifid - 1 << " of type " << ptype
+                                               << ". Sending packet down the stack.");
 
       Ptr<Packet> p = Create<Packet> (data, len);
 
@@ -379,7 +382,7 @@ Ipv4ClickRouting::SendPacketToClick (int ifid, int ptype, const unsigned char* d
   pinfo.id = 0;
   pinfo.fid = 0;
 
-  simclick_click_send (m_simNode,ifid,ptype,data,len,&pinfo);
+  simclick_click_send (m_simNode, ifid, ptype, data, len, &pinfo);
 }
 
 void
@@ -399,13 +402,13 @@ Ipv4ClickRouting::Send (Ptr<Packet> p, Ipv4Address src, Ipv4Address dst)
     }
 
   int len = p->GetSize ();
-  uint8_t *buf = new uint8_t [len];
+  uint8_t* buf = new uint8_t[len];
   p->CopyData (buf, len);
 
   // ... and send the packet on the corresponding Click interface.
   SendPacketToClick (0, SIMCLICK_PTYPE_IP, buf, len);
 
-  delete [] buf;
+  delete[] buf;
 }
 
 void
@@ -427,19 +430,20 @@ Ipv4ClickRouting::Receive (Ptr<Packet> p, Mac48Address receiverAddr, Mac48Addres
     }
 
   int len = p->GetSize ();
-  uint8_t *buf = new uint8_t [len];
+  uint8_t* buf = new uint8_t[len];
   p->CopyData (buf, len);
 
   // ... and send the packet to the corresponding Click interface
   SendPacketToClick (ifid, SIMCLICK_PTYPE_ETHER, buf, len);
 
-  delete [] buf;
+  delete[] buf;
 }
 
 std::string
 Ipv4ClickRouting::ReadHandler (std::string elementName, std::string handlerName)
 {
-  char *handle = simclick_click_read_handler (m_simNode, elementName.c_str (), handlerName.c_str (), 0, 0);
+  char* handle
+      = simclick_click_read_handler (m_simNode, elementName.c_str (), handlerName.c_str (), 0, 0);
   std::string ret (handle);
 
   // This is required because Click does not free
@@ -451,9 +455,14 @@ Ipv4ClickRouting::ReadHandler (std::string elementName, std::string handlerName)
 }
 
 int
-Ipv4ClickRouting::WriteHandler (std::string elementName, std::string handlerName, std::string writeString)
+Ipv4ClickRouting::WriteHandler (std::string elementName,
+                                std::string handlerName,
+                                std::string writeString)
 {
-  int r = simclick_click_write_handler (m_simNode, elementName.c_str (), handlerName.c_str (), writeString.c_str ());
+  int r = simclick_click_write_handler (m_simNode,
+                                        elementName.c_str (),
+                                        handlerName.c_str (),
+                                        writeString.c_str ());
 
   // Note: There are probably use-cases for returning
   // a write handler's error code, so don't assert.
@@ -473,7 +482,10 @@ Ipv4ClickRouting::SetPromisc (int ifid)
 }
 
 Ptr<Ipv4Route>
-Ipv4ClickRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr)
+Ipv4ClickRouting::RouteOutput (Ptr<Packet> p,
+                               const Ipv4Header& header,
+                               Ptr<NetDevice> oif,
+                               Socket::SocketErrno& sockerr)
 {
   Ptr<Ipv4Route> rtentry;
 
@@ -527,16 +539,15 @@ Ipv4ClickRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetD
       rtentry->SetGateway (destination);
       rtentry->SetOutputDevice (m_ipv4->GetNetDevice (interfaceId));
       sockerr = Socket::ERROR_NOTERROR;
-      NS_LOG_DEBUG ("Found route to " << rtentry->GetDestination ()
-                                      << " via nh " << rtentry->GetGateway ()
-                                      << " with source addr " << rtentry->GetSource ()
-                                      << " and output dev " << rtentry->GetOutputDevice ());
+      NS_LOG_DEBUG ("Found route to " << rtentry->GetDestination () << " via nh "
+                                      << rtentry->GetGateway () << " with source addr "
+                                      << rtentry->GetSource () << " and output dev "
+                                      << rtentry->GetOutputDevice ());
     }
   else
     {
-      NS_LOG_DEBUG ("Click node " << m_nodeName
-                                  << ": RouteOutput for dest=" << header.GetDestination ()
-                                  << " No route to host");
+      NS_LOG_DEBUG ("Click node " << m_nodeName << ": RouteOutput for dest="
+                                  << header.GetDestination () << " No route to host");
       sockerr = Socket::ERROR_NOROUTETOHOST;
     }
 
@@ -546,10 +557,13 @@ Ipv4ClickRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetD
 // This method should never be called since Click handles
 // forwarding directly
 bool
-Ipv4ClickRouting::RouteInput  (Ptr<const Packet> p, const Ipv4Header &header,
-                               Ptr<const NetDevice> idev, UnicastForwardCallback ucb,
-                               MulticastForwardCallback mcb, LocalDeliverCallback lcb,
-                               ErrorCallback ecb)
+Ipv4ClickRouting::RouteInput (Ptr<const Packet> p,
+                              const Ipv4Header& header,
+                              Ptr<const NetDevice> idev,
+                              UnicastForwardCallback ucb,
+                              MulticastForwardCallback mcb,
+                              LocalDeliverCallback lcb,
+                              ErrorCallback ecb)
 {
   NS_FATAL_ERROR ("Click router does not have a RouteInput() interface!");
   return false;
@@ -563,32 +577,36 @@ Ipv4ClickRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit
 
 void
 Ipv4ClickRouting::NotifyInterfaceUp (uint32_t i)
-{}
+{
+}
 
 void
 Ipv4ClickRouting::NotifyInterfaceDown (uint32_t i)
-{}
+{
+}
 
 void
 Ipv4ClickRouting::NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress address)
-{}
+{
+}
 
 void
 Ipv4ClickRouting::NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address)
-{}
-
+{
+}
 
 } // namespace ns3
 
 using ns3::g_log;
 
-static int simstrlcpy (char *buf, int len, const std::string &s)
+static int
+simstrlcpy (char* buf, int len, const std::string& s)
 {
   if (len)
     {
       len--;
 
-      if ((unsigned) len > s.length ())
+      if ((unsigned)len > s.length ())
         {
           len = s.length ();
         }
@@ -601,18 +619,24 @@ static int simstrlcpy (char *buf, int len, const std::string &s)
 
 // Sends a Packet from Click to the Simulator: Defined in simclick.h. Click
 // calls these methods.
-int simclick_sim_send (simclick_node_t *simnode,
-                       int ifid, int type, const unsigned char* data, int len,
-                       simclick_simpacketinfo *pinfo)
+int
+simclick_sim_send (simclick_node_t* simnode,
+                   int ifid,
+                   int type,
+                   const unsigned char* data,
+                   int len,
+                   simclick_simpacketinfo* pinfo)
 {
-  NS_LOG_DEBUG ("simclick_sim_send called at " << ns3::Simulator::Now ().As (ns3::Time::S) << ": " << ifid << " " << type << " " << data << " " << len);
+  NS_LOG_DEBUG ("simclick_sim_send called at " << ns3::Simulator::Now ().As (ns3::Time::S) << ": "
+                                               << ifid << " " << type << " " << data << " " << len);
 
   if (simnode == NULL)
     {
       return -1;
     }
 
-  ns3::Ptr<ns3::Ipv4ClickRouting> clickInstance = ns3::Ipv4ClickRouting::GetClickInstanceFromSimNode (simnode);
+  ns3::Ptr<ns3::Ipv4ClickRouting> clickInstance
+      = ns3::Ipv4ClickRouting::GetClickInstanceFromSimNode (simnode);
 
   clickInstance->HandlePacketFromClick (ifid, type, data, len);
 
@@ -620,210 +644,223 @@ int simclick_sim_send (simclick_node_t *simnode,
 }
 
 // Click Service Methods: Defined in simclick.h
-int simclick_sim_command (simclick_node_t *simnode, int cmd, ...)
+int
+simclick_sim_command (simclick_node_t* simnode, int cmd, ...)
 {
   va_list val;
   va_start (val, cmd);
 
   int retval = 0;
 
-  ns3::Ptr<ns3::Ipv4ClickRouting> clickInstance = ns3::Ipv4ClickRouting::GetClickInstanceFromSimNode (simnode);
+  ns3::Ptr<ns3::Ipv4ClickRouting> clickInstance
+      = ns3::Ipv4ClickRouting::GetClickInstanceFromSimNode (simnode);
   switch (cmd)
     {
-      case SIMCLICK_VERSION:
-        {
-          retval = 0;
-          break;
-        }
+    case SIMCLICK_VERSION:
+      {
+        retval = 0;
+        break;
+      }
 
-      case SIMCLICK_SUPPORTS:
-        {
-          int othercmd = va_arg (val, int);
-          retval = (othercmd >= SIMCLICK_VERSION && othercmd <= SIMCLICK_GET_DEFINES);
-          break;
-        }
+    case SIMCLICK_SUPPORTS:
+      {
+        int othercmd = va_arg (val, int);
+        retval = (othercmd >= SIMCLICK_VERSION && othercmd <= SIMCLICK_GET_DEFINES);
+        break;
+      }
 
-      case SIMCLICK_IFID_FROM_NAME:
-        {
-          const char *ifname = va_arg (val, const char *);
+    case SIMCLICK_IFID_FROM_NAME:
+      {
+        const char* ifname = va_arg (val, const char*);
 
-          retval = clickInstance->GetInterfaceId (ifname);
+        retval = clickInstance->GetInterfaceId (ifname);
 
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_IFID_FROM_NAME: " << ifname << " " << retval);
-          break;
-        }
+        NS_LOG_DEBUG (clickInstance->GetNodeName ()
+                      << " SIMCLICK_IFID_FROM_NAME: " << ifname << " " << retval);
+        break;
+      }
 
-      case SIMCLICK_IPADDR_FROM_NAME:
-        {
-          const char *ifname = va_arg (val, const char *);
-          char *buf = va_arg (val, char *);
-          int len = va_arg (val, int);
+    case SIMCLICK_IPADDR_FROM_NAME:
+      {
+        const char* ifname = va_arg (val, const char*);
+        char* buf = va_arg (val, char*);
+        int len = va_arg (val, int);
 
-          int ifid = clickInstance->GetInterfaceId (ifname);
+        int ifid = clickInstance->GetInterfaceId (ifname);
 
-          if (ifid >= 0)
-            {
-              retval = simstrlcpy (buf, len, clickInstance->GetIpAddressFromInterfaceId (ifid));
-            }
-          else
-            {
-              retval = -1;
-            }
+        if (ifid >= 0)
+          {
+            retval = simstrlcpy (buf, len, clickInstance->GetIpAddressFromInterfaceId (ifid));
+          }
+        else
+          {
+            retval = -1;
+          }
 
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_IPADDR_FROM_NAME: " << ifname << " " << buf << " " << len);
-          break;
-        }
+        NS_LOG_DEBUG (clickInstance->GetNodeName ()
+                      << " SIMCLICK_IPADDR_FROM_NAME: " << ifname << " " << buf << " " << len);
+        break;
+      }
 
-      case SIMCLICK_IPPREFIX_FROM_NAME:
-        {
-          const char *ifname = va_arg (val, const char *);
-          char *buf = va_arg (val, char *);
-          int len = va_arg (val, int);
+    case SIMCLICK_IPPREFIX_FROM_NAME:
+      {
+        const char* ifname = va_arg (val, const char*);
+        char* buf = va_arg (val, char*);
+        int len = va_arg (val, int);
 
-          int ifid = clickInstance->GetInterfaceId (ifname);
+        int ifid = clickInstance->GetInterfaceId (ifname);
 
-          if (ifid >= 0)
-            {
-              retval = simstrlcpy (buf, len, clickInstance->GetIpPrefixFromInterfaceId (ifid));
-            }
-          else
-            {
-              retval = -1;
-            }
+        if (ifid >= 0)
+          {
+            retval = simstrlcpy (buf, len, clickInstance->GetIpPrefixFromInterfaceId (ifid));
+          }
+        else
+          {
+            retval = -1;
+          }
 
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_IPPREFIX_FROM_NAME: " << ifname << " " << buf << " " << len);
-          break;
-        }
+        NS_LOG_DEBUG (clickInstance->GetNodeName ()
+                      << " SIMCLICK_IPPREFIX_FROM_NAME: " << ifname << " " << buf << " " << len);
+        break;
+      }
 
-      case SIMCLICK_MACADDR_FROM_NAME:
-        {
-          const char *ifname = va_arg (val, const char *);
-          char *buf = va_arg (val, char *);
-          int len = va_arg (val, int);
-          int ifid = clickInstance->GetInterfaceId (ifname);
+    case SIMCLICK_MACADDR_FROM_NAME:
+      {
+        const char* ifname = va_arg (val, const char*);
+        char* buf = va_arg (val, char*);
+        int len = va_arg (val, int);
+        int ifid = clickInstance->GetInterfaceId (ifname);
 
-          if (ifid >= 0)
-            {
-              retval = simstrlcpy (buf, len, clickInstance->GetMacAddressFromInterfaceId (ifid));
-            }
-          else
-            {
-              retval = -1;
-            }
+        if (ifid >= 0)
+          {
+            retval = simstrlcpy (buf, len, clickInstance->GetMacAddressFromInterfaceId (ifid));
+          }
+        else
+          {
+            retval = -1;
+          }
 
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_MACADDR_FROM_NAME: " << ifname << " " << buf << " " << len);
-          break;
-        }
+        NS_LOG_DEBUG (clickInstance->GetNodeName ()
+                      << " SIMCLICK_MACADDR_FROM_NAME: " << ifname << " " << buf << " " << len);
+        break;
+      }
 
-      case SIMCLICK_SCHEDULE:
-        {
-          const struct timeval *when = va_arg (val, const struct timeval *);
+    case SIMCLICK_SCHEDULE:
+      {
+        const struct timeval* when = va_arg (val, const struct timeval*);
 
-          clickInstance->HandleScheduleFromClick (when);
+        clickInstance->HandleScheduleFromClick (when);
 
-          retval = 0;
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_SCHEDULE at " << when->tv_sec << "s and " << when->tv_usec << "usecs.");
+        retval = 0;
+        NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_SCHEDULE at " << when->tv_sec
+                                                    << "s and " << when->tv_usec << "usecs.");
 
-          break;
-        }
+        break;
+      }
 
-      case SIMCLICK_GET_NODE_NAME:
-        {
-          char *buf = va_arg (val, char *);
-          int len = va_arg (val, int);
-          retval = simstrlcpy (buf, len, clickInstance->GetNodeName ());
+    case SIMCLICK_GET_NODE_NAME:
+      {
+        char* buf = va_arg (val, char*);
+        int len = va_arg (val, int);
+        retval = simstrlcpy (buf, len, clickInstance->GetNodeName ());
 
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_GET_NODE_NAME: " << buf << " " << len);
-          break;
-        }
+        NS_LOG_DEBUG (clickInstance->GetNodeName ()
+                      << " SIMCLICK_GET_NODE_NAME: " << buf << " " << len);
+        break;
+      }
 
-      case SIMCLICK_IF_PROMISC:
-        {
-          int ifid = va_arg (val, int);
-          clickInstance->SetPromisc (ifid);
+    case SIMCLICK_IF_PROMISC:
+      {
+        int ifid = va_arg (val, int);
+        clickInstance->SetPromisc (ifid);
 
-          retval = 0;
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_IF_PROMISC: " << ifid << " " << ns3::Simulator::Now ());
-          break;
-        }
+        retval = 0;
+        NS_LOG_DEBUG (clickInstance->GetNodeName ()
+                      << " SIMCLICK_IF_PROMISC: " << ifid << " " << ns3::Simulator::Now ());
+        break;
+      }
 
-      case SIMCLICK_IF_READY:
-        {
-          int ifid = va_arg (val, int); // Commented out so that optimized build works
+    case SIMCLICK_IF_READY:
+      {
+        int ifid = va_arg (val, int); // Commented out so that optimized build works
 
-          // We're not using a ClickQueue, so we're always ready (for the timebeing)
-          retval = clickInstance->IsInterfaceReady (ifid);
+        // We're not using a ClickQueue, so we're always ready (for the timebeing)
+        retval = clickInstance->IsInterfaceReady (ifid);
 
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_IF_READY: " << ifid << " " << ns3::Simulator::Now ());
-          break;
-        }
+        NS_LOG_DEBUG (clickInstance->GetNodeName ()
+                      << " SIMCLICK_IF_READY: " << ifid << " " << ns3::Simulator::Now ());
+        break;
+      }
 
-      case SIMCLICK_TRACE:
-        {
-          // Used only for tracing
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " Received a call for SIMCLICK_TRACE");
-          break;
-        }
+    case SIMCLICK_TRACE:
+      {
+        // Used only for tracing
+        NS_LOG_DEBUG (clickInstance->GetNodeName () << " Received a call for SIMCLICK_TRACE");
+        break;
+      }
 
-      case SIMCLICK_GET_NODE_ID:
-        {
-          // Used only for tracing
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " Received a call for SIMCLICK_GET_NODE_ID");
-          break;
-        }
+    case SIMCLICK_GET_NODE_ID:
+      {
+        // Used only for tracing
+        NS_LOG_DEBUG (clickInstance->GetNodeName () << " Received a call for SIMCLICK_GET_NODE_ID");
+        break;
+      }
 
-      case SIMCLICK_GET_RANDOM_INT:
-        {
-          uint32_t *randomValue = va_arg (val, uint32_t *);
-          uint32_t maxValue = va_arg (val, uint32_t);
+    case SIMCLICK_GET_RANDOM_INT:
+      {
+        uint32_t* randomValue = va_arg (val, uint32_t*);
+        uint32_t maxValue = va_arg (val, uint32_t);
 
-          *randomValue = static_cast<uint32_t> (clickInstance->GetRandomVariable ()->GetValue (0.0, static_cast<double> (maxValue) + 1.0));
-          retval = 0;
-          NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_RANDOM: " << *randomValue << " " << maxValue << " " << ns3::Simulator::Now ());
-          break;
-        }
+        *randomValue = static_cast<uint32_t> (
+            clickInstance->GetRandomVariable ()->GetValue (0.0,
+                                                           static_cast<double> (maxValue) + 1.0));
+        retval = 0;
+        NS_LOG_DEBUG (clickInstance->GetNodeName () << " SIMCLICK_RANDOM: " << *randomValue << " "
+                                                    << maxValue << " " << ns3::Simulator::Now ());
+        break;
+      }
 
-      case SIMCLICK_GET_DEFINES:
-        {
-          char *buf = va_arg (val, char *);
-          size_t *size = va_arg (val, size_t *);
-          uint32_t required = 0;
+    case SIMCLICK_GET_DEFINES:
+      {
+        char* buf = va_arg (val, char*);
+        size_t* size = va_arg (val, size_t*);
+        uint32_t required = 0;
 
-          // Try to fill the buffer with up to size bytes.
-          // If this is not enough space, write the required buffer size into
-          // the size variable and return an error code.
-          // Otherwise return the bytes actually writte into the buffer in size.
+        // Try to fill the buffer with up to size bytes.
+        // If this is not enough space, write the required buffer size into
+        // the size variable and return an error code.
+        // Otherwise return the bytes actually writte into the buffer in size.
 
-          // Append key/value pair, separated by \0.
-          std::map<std::string, std::string> defines = clickInstance->GetDefines ();
-          std::map<std::string, std::string>::const_iterator it = defines.begin ();
-          while (it != defines.end ())
-            {
-              size_t available = *size - required;
-              if (it->first.length () + it->second.length () + 2 <= available)
-                {
-                  simstrlcpy (buf + required, available, it->first);
-                  required += it->first.length () + 1;
-                  available -= it->first.length () + 1;
-                  simstrlcpy (buf + required, available, it->second);
-                  required += it->second.length () + 1;
-                }
-              else
-                {
-                  required += it->first.length () + it->second.length () + 2;
-                }
-              it++;
-            }
-          if (required > *size)
-            {
-              retval = -1;
-            }
-          else
-            {
-              retval = 0;
-            }
-          *size = required;
-        }
+        // Append key/value pair, separated by \0.
+        std::map<std::string, std::string> defines = clickInstance->GetDefines ();
+        std::map<std::string, std::string>::const_iterator it = defines.begin ();
+        while (it != defines.end ())
+          {
+            size_t available = *size - required;
+            if (it->first.length () + it->second.length () + 2 <= available)
+              {
+                simstrlcpy (buf + required, available, it->first);
+                required += it->first.length () + 1;
+                available -= it->first.length () + 1;
+                simstrlcpy (buf + required, available, it->second);
+                required += it->second.length () + 1;
+              }
+            else
+              {
+                required += it->first.length () + it->second.length () + 2;
+              }
+            it++;
+          }
+        if (required > *size)
+          {
+            retval = -1;
+          }
+        else
+          {
+            retval = 0;
+          }
+        *size = required;
+      }
     }
 
   va_end (val);

@@ -19,13 +19,13 @@
  *          Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include "ns3/core-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/point-to-point-module.h"
 //#include "ns3/gtk-config-store.h"
 
 using namespace ns3;
@@ -39,7 +39,7 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("LenaSimpleEpc");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   uint16_t numNodePairs = 2;
   Time simTime = MilliSeconds (1100);
@@ -72,7 +72,8 @@ main (int argc, char *argv[])
     {
       Config::SetDefault ("ns3::LteHelper::UseCa", BooleanValue (useCa));
       Config::SetDefault ("ns3::LteHelper::NumberOfComponentCarriers", UintegerValue (2));
-      Config::SetDefault ("ns3::LteHelper::EnbComponentCarrierManager", StringValue ("ns3::RrComponentCarrierManager"));
+      Config::SetDefault ("ns3::LteHelper::EnbComponentCarrierManager",
+                          StringValue ("ns3::RrComponentCarrierManager"));
     }
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
@@ -101,7 +102,8 @@ main (int argc, char *argv[])
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
 
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
   NodeContainer ueNodes;
@@ -134,7 +136,8 @@ main (int argc, char *argv[])
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
@@ -144,7 +147,6 @@ main (int argc, char *argv[])
       lteHelper->Attach (ueLteDevs.Get (i), enbLteDevs.Get (i));
       // side effect: the default EPS bearer will be activated
     }
-
 
   // Install and start applications on UEs and remote host
   uint16_t dlPort = 1100;
@@ -156,7 +158,8 @@ main (int argc, char *argv[])
     {
       if (!disableDl)
         {
-          PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+          PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
+                                               InetSocketAddress (Ipv4Address::GetAny (), dlPort));
           serverApps.Add (dlPacketSinkHelper.Install (ueNodes.Get (u)));
 
           UdpClientHelper dlClient (ueIpIface.GetAddress (u), dlPort);
@@ -168,7 +171,8 @@ main (int argc, char *argv[])
       if (!disableUl)
         {
           ++ulPort;
-          PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+          PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory",
+                                               InetSocketAddress (Ipv4Address::GetAny (), ulPort));
           serverApps.Add (ulPacketSinkHelper.Install (remoteHost));
 
           UdpClientHelper ulClient (remoteHostAddr, ulPort);
@@ -180,7 +184,8 @@ main (int argc, char *argv[])
       if (!disablePl && numNodePairs > 1)
         {
           ++otherPort;
-          PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), otherPort));
+          PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory",
+                                             InetSocketAddress (Ipv4Address::GetAny (), otherPort));
           serverApps.Add (packetSinkHelper.Install (ueNodes.Get (u)));
 
           UdpClientHelper client (ueIpIface.GetAddress (u), otherPort);
@@ -194,7 +199,7 @@ main (int argc, char *argv[])
   clientApps.Start (MilliSeconds (500));
   lteHelper->EnableTraces ();
   // Uncomment to enable PCAP tracing
-  //p2ph.EnablePcapAll("lena-simple-epc");
+  // p2ph.EnablePcapAll("lena-simple-epc");
 
   Simulator::Stop (simTime);
   Simulator::Run ();

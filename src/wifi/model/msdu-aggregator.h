@@ -21,14 +21,17 @@
 #ifndef MSDU_AGGREGATOR_H
 #define MSDU_AGGREGATOR_H
 
-#include "ns3/object.h"
-#include "ns3/nstime.h"
-#include "wifi-mode.h"
 #include "qos-utils.h"
 #include "wifi-mac-queue-item.h"
+#include "wifi-mode.h"
+
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 class QosTxop;
@@ -45,7 +48,7 @@ class MsduAggregator : public Object
 {
 public:
   /// EDCA queues typedef
-  typedef std::map<AcIndex, Ptr<QosTxop> > EdcaQueues;
+  typedef std::map<AcIndex, Ptr<QosTxop>> EdcaQueues;
 
   /**
    * \brief Get the type ID.
@@ -98,7 +101,8 @@ public:
    * \param availableTime the time available for the frame exchange
    * \return the resulting A-MSDU, if aggregation is possible, a null pointer otherwise.
    */
-  Ptr<WifiMacQueueItem> GetNextAmsdu (Ptr<const WifiMacQueueItem> peekedItem, WifiTxParameters& txParams,
+  Ptr<WifiMacQueueItem> GetNextAmsdu (Ptr<const WifiMacQueueItem> peekedItem,
+                                      WifiTxParameters& txParams,
                                       Time availableTime) const;
 
   /**
@@ -110,8 +114,8 @@ public:
    * \param modulation the modulation class.
    * \return the maximum A-MSDU size in bytes.
    */
-  uint16_t GetMaxAmsduSize (Mac48Address recipient, uint8_t tid,
-                            WifiModulationClass modulation) const;
+  uint16_t
+  GetMaxAmsduSize (Mac48Address recipient, uint8_t tid, WifiModulationClass modulation) const;
 
   /**
    *
@@ -142,10 +146,10 @@ protected:
   void DoDispose () override;
 
 private:
-  Ptr<WifiMac> m_mac;                   //!< the MAC of this station
-  Ptr<HtFrameExchangeManager> m_htFem;  //!< the HT Frame Exchange Manager of this station
+  Ptr<WifiMac> m_mac;                  //!< the MAC of this station
+  Ptr<HtFrameExchangeManager> m_htFem; //!< the HT Frame Exchange Manager of this station
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* MSDU_AGGREGATOR_H */

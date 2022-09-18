@@ -21,18 +21,19 @@
 #ifndef IPV6_ROUTING_PROTOCOL_H
 #define IPV6_ROUTING_PROTOCOL_H
 
-#include "ns3/packet.h"
-#include "ns3/callback.h"
-#include "ns3/object.h"
-#include "ns3/socket.h"
-
 #include "ipv6-header.h"
 #include "ipv6-interface-address.h"
 #include "ipv6.h"
-#include "ns3/output-stream-wrapper.h"
-#include "ns3/nstime.h"
 
-namespace ns3 {
+#include "ns3/callback.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/output-stream-wrapper.h"
+#include "ns3/packet.h"
+#include "ns3/socket.h"
+
+namespace ns3
+{
 
 class Ipv6MulticastRoute;
 class Ipv6Route;
@@ -66,16 +67,22 @@ public:
   static TypeId GetTypeId (void);
 
   /// Callback for unicast packets to be forwarded
-  typedef Callback<void, Ptr<const NetDevice>, Ptr<Ipv6Route>, Ptr<const Packet>, const Ipv6Header &> UnicastForwardCallback;
+  typedef Callback<void, Ptr<const NetDevice>, Ptr<Ipv6Route>, Ptr<const Packet>, const Ipv6Header&>
+      UnicastForwardCallback;
 
   /// Callback for multicast packets to be forwarded
-  typedef Callback<void, Ptr<const NetDevice>, Ptr<Ipv6MulticastRoute>, Ptr<const Packet>, const Ipv6Header &> MulticastForwardCallback;
+  typedef Callback<void,
+                   Ptr<const NetDevice>,
+                   Ptr<Ipv6MulticastRoute>,
+                   Ptr<const Packet>,
+                   const Ipv6Header&>
+      MulticastForwardCallback;
 
   /// Callback for packets to be locally delivered
-  typedef Callback<void, Ptr<const Packet>, const Ipv6Header &, uint32_t > LocalDeliverCallback;
+  typedef Callback<void, Ptr<const Packet>, const Ipv6Header&, uint32_t> LocalDeliverCallback;
 
   /// Callback for routing errors (e.g., no route found)
-  typedef Callback<void, Ptr<const Packet>, const Ipv6Header &, Socket::SocketErrno > ErrorCallback;
+  typedef Callback<void, Ptr<const Packet>, const Ipv6Header&, Socket::SocketErrno> ErrorCallback;
 
   /**
    * \brief Query routing cache for an existing route, for an outbound packet
@@ -93,7 +100,11 @@ public:
    *
    * \returns a code that indicates what happened in the lookup
    */
-  virtual Ptr<Ipv6Route> RouteOutput (Ptr<Packet> p, const Ipv6Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr) = 0;
+  virtual Ptr<Ipv6Route> RouteOutput (Ptr<Packet> p,
+                                      const Ipv6Header& header,
+                                      Ptr<NetDevice> oif,
+                                      Socket::SocketErrno& sockerr)
+      = 0;
 
   /**
    * \brief Route an input packet (to be forwarded or locally delivered)
@@ -116,9 +127,14 @@ public:
    * \returns true if the Ipv6RoutingProtocol takes responsibility for
    *          forwarding or delivering the packet, false otherwise
    */
-  virtual bool RouteInput  (Ptr<const Packet> p, const Ipv6Header &header, Ptr<const NetDevice> idev,
-                            UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                            LocalDeliverCallback lcb, ErrorCallback ecb) = 0;
+  virtual bool RouteInput (Ptr<const Packet> p,
+                           const Ipv6Header& header,
+                           Ptr<const NetDevice> idev,
+                           UnicastForwardCallback ucb,
+                           MulticastForwardCallback mcb,
+                           LocalDeliverCallback lcb,
+                           ErrorCallback ecb)
+      = 0;
 
   /**
    * \brief Notify when specified interface goes UP.
@@ -171,7 +187,12 @@ public:
    * \param interface output interface
    * \param prefixToUse prefix to use as source with this route
    */
-  virtual void NotifyAddRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address::GetZero ()) = 0;
+  virtual void NotifyAddRoute (Ipv6Address dst,
+                               Ipv6Prefix mask,
+                               Ipv6Address nextHop,
+                               uint32_t interface,
+                               Ipv6Address prefixToUse = Ipv6Address::GetZero ())
+      = 0;
 
   /**
    * \brief Notify route removing.
@@ -181,7 +202,12 @@ public:
    * \param interface output interface
    * \param prefixToUse prefix to use as source with this route
    */
-  virtual void NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse = Ipv6Address::GetZero ()) = 0;
+  virtual void NotifyRemoveRoute (Ipv6Address dst,
+                                  Ipv6Prefix mask,
+                                  Ipv6Address nextHop,
+                                  uint32_t interface,
+                                  Ipv6Address prefixToUse = Ipv6Address::GetZero ())
+      = 0;
 
   /**
    * \brief Typically, invoked directly or indirectly from ns3::Ipv6::SetRoutingProtocol
@@ -195,11 +221,10 @@ public:
    * \param stream The ostream the Routing table is printed to
    * \param unit The time unit to be used in the report
    */
-  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit = Time::S) const = 0;
-
+  virtual void PrintRoutingTable (Ptr<OutputStreamWrapper> stream,
+                                  Time::Unit unit = Time::S) const = 0;
 };
 
 } // namespace ns3
 
 #endif /* IPV6_ROUTING_PROTOCOL_H */
-

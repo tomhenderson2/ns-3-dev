@@ -23,7 +23,8 @@
 
 #include "wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -50,8 +51,7 @@ public:
   WifiInformationElementId ElementId () const override;
   uint8_t GetInformationFieldSize () const override;
   void SerializeInformationField (Buffer::Iterator start) const override;
-  uint8_t DeserializeInformationField (Buffer::Iterator start,
-                                       uint8_t length) override;
+  uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length) override;
 
   /**
    * Check if the two SSIDs are equal.
@@ -90,7 +90,7 @@ private:
  *
  * \return std::ostream
  */
-std::ostream &operator << (std::ostream &os, const Ssid &ssid);
+std::ostream& operator<< (std::ostream& os, const Ssid& ssid);
 /**
  * Serialize from the given istream to this SSID.
  *
@@ -99,10 +99,10 @@ std::ostream &operator << (std::ostream &os, const Ssid &ssid);
  *
  * \return std::istream
  */
-std::istream &operator >> (std::istream &is, Ssid &ssid);
+std::istream& operator>> (std::istream& is, Ssid& ssid);
 
 ATTRIBUTE_HELPER_HEADER (Ssid);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* SSID_H */

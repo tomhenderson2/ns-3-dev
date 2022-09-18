@@ -23,20 +23,23 @@
  * with Nicola Baldo and Dean Armstrong
  */
 
-#include "ns3/log.h"
-#include "ns3/double.h"
-#include "ns3/boolean.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/node.h"
-#include "ns3/simulator.h"
 #include "spectrum-wifi-phy.h"
+
+#include "interference-helper.h"
+#include "wifi-psdu.h"
 #include "wifi-spectrum-phy-interface.h"
 #include "wifi-spectrum-signal-parameters.h"
-#include "interference-helper.h"
 #include "wifi-utils.h"
-#include "wifi-psdu.h"
 
-namespace ns3 {
+#include "ns3/boolean.h"
+#include "ns3/double.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/simulator.h"
+#include "ns3/wifi-net-device.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SpectrumWifiPhy");
 
@@ -45,35 +48,38 @@ NS_OBJECT_ENSURE_REGISTERED (SpectrumWifiPhy);
 TypeId
 SpectrumWifiPhy::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SpectrumWifiPhy")
-    .SetParent<WifiPhy> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<SpectrumWifiPhy> ()
-    .AddAttribute ("DisableWifiReception",
-                   "Prevent Wi-Fi frame sync from ever happening",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&SpectrumWifiPhy::m_disableWifiReception),
-                   MakeBooleanChecker ())
-    .AddAttribute ("TxMaskInnerBandMinimumRejection",
-                   "Minimum rejection (dBr) for the inner band of the transmit spectrum mask",
-                   DoubleValue (-20.0),
-                   MakeDoubleAccessor (&SpectrumWifiPhy::m_txMaskInnerBandMinimumRejection),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxMaskOuterBandMinimumRejection",
-                   "Minimum rejection (dBr) for the outer band of the transmit spectrum mask",
-                   DoubleValue (-28.0),
-                   MakeDoubleAccessor (&SpectrumWifiPhy::m_txMaskOuterBandMinimumRejection),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxMaskOuterBandMaximumRejection",
-                   "Maximum rejection (dBr) for the outer band of the transmit spectrum mask",
-                   DoubleValue (-40.0),
-                   MakeDoubleAccessor (&SpectrumWifiPhy::m_txMaskOuterBandMaximumRejection),
-                   MakeDoubleChecker<double> ())
-    .AddTraceSource ("SignalArrival",
-                     "Signal arrival",
-                     MakeTraceSourceAccessor (&SpectrumWifiPhy::m_signalCb),
-                     "ns3::SpectrumWifiPhy::SignalArrivalCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::SpectrumWifiPhy")
+            .SetParent<WifiPhy> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<SpectrumWifiPhy> ()
+            .AddAttribute ("DisableWifiReception",
+                           "Prevent Wi-Fi frame sync from ever happening",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&SpectrumWifiPhy::m_disableWifiReception),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "TxMaskInnerBandMinimumRejection",
+                "Minimum rejection (dBr) for the inner band of the transmit spectrum mask",
+                DoubleValue (-20.0),
+                MakeDoubleAccessor (&SpectrumWifiPhy::m_txMaskInnerBandMinimumRejection),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "TxMaskOuterBandMinimumRejection",
+                "Minimum rejection (dBr) for the outer band of the transmit spectrum mask",
+                DoubleValue (-28.0),
+                MakeDoubleAccessor (&SpectrumWifiPhy::m_txMaskOuterBandMinimumRejection),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "TxMaskOuterBandMaximumRejection",
+                "Maximum rejection (dBr) for the outer band of the transmit spectrum mask",
+                DoubleValue (-40.0),
+                MakeDoubleAccessor (&SpectrumWifiPhy::m_txMaskOuterBandMaximumRejection),
+                MakeDoubleChecker<double> ())
+            .AddTraceSource ("SignalArrival",
+                             "Signal arrival",
+                             MakeTraceSourceAccessor (&SpectrumWifiPhy::m_signalCb),
+                             "ns3::SpectrumWifiPhy::SignalArrivalCallback");
   return tid;
 }
 
@@ -111,7 +117,8 @@ SpectrumWifiPhy::DoInitialize (void)
     }
   else
     {
-      NS_FATAL_ERROR ("SpectrumWifiPhy misses channel and WifiSpectrumPhyInterface objects at initialization time");
+      NS_FATAL_ERROR ("SpectrumWifiPhy misses channel and WifiSpectrumPhyInterface objects at "
+                      "initialization time");
     }
 }
 
@@ -133,8 +140,13 @@ SpectrumWifiPhy::GetRxSpectrumModel ()
       else
         {
           uint16_t channelWidth = GetChannelWidth ();
-          NS_LOG_DEBUG ("Creating spectrum model from frequency/width pair of (" << GetFrequency () << ", " << channelWidth << ")");
-          m_rxSpectrumModel = WifiSpectrumValueHelper::GetSpectrumModel (GetFrequency (), channelWidth, GetBandBandwidth (), GetGuardBandwidth (channelWidth));
+          NS_LOG_DEBUG ("Creating spectrum model from frequency/width pair of ("
+                        << GetFrequency () << ", " << channelWidth << ")");
+          m_rxSpectrumModel
+              = WifiSpectrumValueHelper::GetSpectrumModel (GetFrequency (),
+                                                           channelWidth,
+                                                           GetBandBandwidth (),
+                                                           GetGuardBandwidth (channelWidth));
           UpdateInterferenceHelperBands ();
         }
     }
@@ -178,26 +190,30 @@ SpectrumWifiPhy::UpdateInterferenceHelperBands (void)
                 {
                   for (unsigned int type = 0; type < 7; type++)
                     {
-                      HeRu::RuType ruType = static_cast <HeRu::RuType> (type);
+                      HeRu::RuType ruType = static_cast<HeRu::RuType> (type);
                       std::size_t nRus = HeRu::GetNRus (bw, ruType);
                       for (std::size_t phyIndex = 1; phyIndex <= nRus; phyIndex++)
                         {
-                          HeRu::SubcarrierGroup group = HeRu::GetSubcarrierGroup (bw, ruType, phyIndex);
-                          HeRu::SubcarrierRange range = std::make_pair (group.front ().first, group.back ().second);
-                          WifiSpectrumBand band = ConvertHeRuSubcarriers (bw, GetGuardBandwidth (channelWidth),
-                                                                          range, i);
-                          std::size_t index = (bw == 160 && phyIndex > nRus / 2
-                                               ? phyIndex - nRus / 2 : phyIndex);
-                          bool primary80IsLower80 = (GetOperatingChannel ().GetPrimaryChannelIndex (20)
-                                                     < bw / 40);
-                          bool primary80 = (bw < 160
-                                            || ruType == HeRu::RU_2x996_TONE
+                          HeRu::SubcarrierGroup group
+                              = HeRu::GetSubcarrierGroup (bw, ruType, phyIndex);
+                          HeRu::SubcarrierRange range
+                              = std::make_pair (group.front ().first, group.back ().second);
+                          WifiSpectrumBand band
+                              = ConvertHeRuSubcarriers (bw,
+                                                        GetGuardBandwidth (channelWidth),
+                                                        range,
+                                                        i);
+                          std::size_t index
+                              = (bw == 160 && phyIndex > nRus / 2 ? phyIndex - nRus / 2 : phyIndex);
+                          bool primary80IsLower80
+                              = (GetOperatingChannel ().GetPrimaryChannelIndex (20) < bw / 40);
+                          bool primary80 = (bw < 160 || ruType == HeRu::RU_2x996_TONE
                                             || (primary80IsLower80 && phyIndex <= nRus / 2)
                                             || (!primary80IsLower80 && phyIndex > nRus / 2));
                           HeRu::RuSpec ru (ruType, index, primary80);
                           ru.SetPhyIndex (bw, GetOperatingChannel ().GetPrimaryChannelIndex (20));
                           NS_ABORT_IF (ru.GetPhyIndex () != phyIndex);
-                          m_ruBands[channelWidth].insert ({band, ru});
+                          m_ruBands[channelWidth].insert ({ band, ru });
                         }
                     }
                 }
@@ -228,10 +244,14 @@ SpectrumWifiPhy::ResetSpectrumModel (void)
   NS_LOG_FUNCTION (this);
   NS_ASSERT_MSG (IsInitialized (), "Executing method before run-time");
   uint16_t channelWidth = GetChannelWidth ();
-  NS_LOG_DEBUG ("Run-time change of spectrum model from frequency/width pair of (" << GetFrequency () << ", " << channelWidth << ")");
+  NS_LOG_DEBUG ("Run-time change of spectrum model from frequency/width pair of ("
+                << GetFrequency () << ", " << channelWidth << ")");
   // Replace existing spectrum model with new one, and must call AddRx ()
   // on the SpectrumChannel to provide this new spectrum model to it
-  m_rxSpectrumModel = WifiSpectrumValueHelper::GetSpectrumModel (GetFrequency (), channelWidth, GetBandBandwidth (), GetGuardBandwidth (channelWidth));
+  m_rxSpectrumModel = WifiSpectrumValueHelper::GetSpectrumModel (GetFrequency (),
+                                                                 channelWidth,
+                                                                 GetBandBandwidth (),
+                                                                 GetGuardBandwidth (channelWidth));
   m_channel->AddRx (m_wifiSpectrumPhyInterface);
   UpdateInterferenceHelperBands ();
 }
@@ -253,13 +273,15 @@ SpectrumWifiPhy::StartRx (Ptr<SpectrumSignalParameters> rxParams)
   NS_LOG_FUNCTION (this << rxParams);
   Time rxDuration = rxParams->duration;
   Ptr<SpectrumValue> receivedSignalPsd = rxParams->psd;
-  NS_LOG_DEBUG ("Received signal with PSD " << *receivedSignalPsd << " and duration " << rxDuration.As (Time::NS));
+  NS_LOG_DEBUG ("Received signal with PSD " << *receivedSignalPsd << " and duration "
+                                            << rxDuration.As (Time::NS));
   uint32_t senderNodeId = 0;
   if (rxParams->txPhy)
     {
       senderNodeId = rxParams->txPhy->GetDevice ()->GetNode ()->GetId ();
     }
-  NS_LOG_DEBUG ("Received signal from " << senderNodeId << " with unfiltered power " << WToDbm (Integral (*receivedSignalPsd)) << " dBm");
+  NS_LOG_DEBUG ("Received signal from " << senderNodeId << " with unfiltered power "
+                                        << WToDbm (Integral (*receivedSignalPsd)) << " dBm");
 
   // Integrate over our receive bandwidth (i.e., all that the receive
   // spectral mask representing our filtering allows) to find the
@@ -272,38 +294,49 @@ SpectrumWifiPhy::StartRx (Ptr<SpectrumSignalParameters> rxParams)
   if ((channelWidth == 5) || (channelWidth == 10))
     {
       WifiSpectrumBand filteredBand = GetBand (channelWidth);
-      double rxPowerPerBandW = WifiSpectrumValueHelper::GetBandPowerW (receivedSignalPsd, filteredBand);
+      double rxPowerPerBandW
+          = WifiSpectrumValueHelper::GetBandPowerW (receivedSignalPsd, filteredBand);
       NS_LOG_DEBUG ("Signal power received (watts) before antenna gain: " << rxPowerPerBandW);
       rxPowerPerBandW *= DbToRatio (GetRxGain ());
       totalRxPowerW += rxPowerPerBandW;
-      rxPowerW.insert ({filteredBand, rxPowerPerBandW});
-      NS_LOG_DEBUG ("Signal power received after antenna gain for " << channelWidth << " MHz channel: " << rxPowerPerBandW << " W (" << WToDbm (rxPowerPerBandW) << " dBm)");
+      rxPowerW.insert ({ filteredBand, rxPowerPerBandW });
+      NS_LOG_DEBUG ("Signal power received after antenna gain for "
+                    << channelWidth << " MHz channel: " << rxPowerPerBandW << " W ("
+                    << WToDbm (rxPowerPerBandW) << " dBm)");
     }
 
-  for (uint16_t bw = 160; bw > 20; bw = bw / 2) //20 MHz is handled apart since the totalRxPowerW is computed through it
+  for (uint16_t bw = 160; bw > 20;
+       bw = bw / 2) // 20 MHz is handled apart since the totalRxPowerW is computed through it
     {
       for (uint8_t i = 0; i < (channelWidth / bw); i++)
         {
           NS_ASSERT (channelWidth >= bw);
           WifiSpectrumBand filteredBand = GetBand (bw, i);
-          double rxPowerPerBandW = WifiSpectrumValueHelper::GetBandPowerW (receivedSignalPsd, filteredBand);
-          NS_LOG_DEBUG ("Signal power received (watts) before antenna gain for " << bw << " MHz channel band " << +i << ": " << rxPowerPerBandW);
+          double rxPowerPerBandW
+              = WifiSpectrumValueHelper::GetBandPowerW (receivedSignalPsd, filteredBand);
+          NS_LOG_DEBUG ("Signal power received (watts) before antenna gain for "
+                        << bw << " MHz channel band " << +i << ": " << rxPowerPerBandW);
           rxPowerPerBandW *= DbToRatio (GetRxGain ());
-          rxPowerW.insert ({filteredBand, rxPowerPerBandW});
-          NS_LOG_DEBUG ("Signal power received after antenna gain for " << bw << " MHz channel band " << +i << ": " << rxPowerPerBandW << " W (" << WToDbm (rxPowerPerBandW) << " dBm)");
+          rxPowerW.insert ({ filteredBand, rxPowerPerBandW });
+          NS_LOG_DEBUG ("Signal power received after antenna gain for "
+                        << bw << " MHz channel band " << +i << ": " << rxPowerPerBandW << " W ("
+                        << WToDbm (rxPowerPerBandW) << " dBm)");
         }
     }
-
 
   for (uint8_t i = 0; i < (channelWidth / 20); i++)
     {
       WifiSpectrumBand filteredBand = GetBand (20, i);
-      double rxPowerPerBandW = WifiSpectrumValueHelper::GetBandPowerW (receivedSignalPsd, filteredBand);
-      NS_LOG_DEBUG ("Signal power received (watts) before antenna gain for 20 MHz channel band " << +i << ": " << rxPowerPerBandW);
+      double rxPowerPerBandW
+          = WifiSpectrumValueHelper::GetBandPowerW (receivedSignalPsd, filteredBand);
+      NS_LOG_DEBUG ("Signal power received (watts) before antenna gain for 20 MHz channel band "
+                    << +i << ": " << rxPowerPerBandW);
       rxPowerPerBandW *= DbToRatio (GetRxGain ());
       totalRxPowerW += rxPowerPerBandW;
-      rxPowerW.insert ({filteredBand, rxPowerPerBandW});
-      NS_LOG_DEBUG ("Signal power received after antenna gain for 20 MHz channel band " << +i << ": " << rxPowerPerBandW << " W (" << WToDbm (rxPowerPerBandW) << " dBm)");
+      rxPowerW.insert ({ filteredBand, rxPowerPerBandW });
+      NS_LOG_DEBUG ("Signal power received after antenna gain for 20 MHz channel band "
+                    << +i << ": " << rxPowerPerBandW << " W (" << WToDbm (rxPowerPerBandW)
+                    << " dBm)");
     }
 
   if (GetStandard () >= WIFI_STANDARD_80211ax)
@@ -311,17 +344,27 @@ SpectrumWifiPhy::StartRx (Ptr<SpectrumSignalParameters> rxParams)
       NS_ASSERT (!m_ruBands[channelWidth].empty ());
       for (const auto& bandRuPair : m_ruBands[channelWidth])
         {
-          double rxPowerPerBandW = WifiSpectrumValueHelper::GetBandPowerW (receivedSignalPsd, bandRuPair.first);
-          NS_LOG_DEBUG ("Signal power received (watts) before antenna gain for RU with type " << bandRuPair.second.GetRuType () << " and index " << bandRuPair.second.GetIndex () << " -> (" << bandRuPair.first.first << "; " << bandRuPair.first.second <<  "): " << rxPowerPerBandW);
+          double rxPowerPerBandW
+              = WifiSpectrumValueHelper::GetBandPowerW (receivedSignalPsd, bandRuPair.first);
+          NS_LOG_DEBUG ("Signal power received (watts) before antenna gain for RU with type "
+                        << bandRuPair.second.GetRuType () << " and index "
+                        << bandRuPair.second.GetIndex () << " -> (" << bandRuPair.first.first
+                        << "; " << bandRuPair.first.second << "): " << rxPowerPerBandW);
           rxPowerPerBandW *= DbToRatio (GetRxGain ());
-          NS_LOG_DEBUG ("Signal power received after antenna gain for RU with type " << bandRuPair.second.GetRuType () << " and index " << bandRuPair.second.GetIndex () << " -> (" << bandRuPair.first.first << "; " << bandRuPair.first.second <<  "): " << rxPowerPerBandW << " W (" << WToDbm (rxPowerPerBandW) << " dBm)");
-          rxPowerW.insert ({bandRuPair.first, rxPowerPerBandW});
+          NS_LOG_DEBUG ("Signal power received after antenna gain for RU with type "
+                        << bandRuPair.second.GetRuType () << " and index "
+                        << bandRuPair.second.GetIndex () << " -> (" << bandRuPair.first.first
+                        << "; " << bandRuPair.first.second << "): " << rxPowerPerBandW << " W ("
+                        << WToDbm (rxPowerPerBandW) << " dBm)");
+          rxPowerW.insert ({ bandRuPair.first, rxPowerPerBandW });
         }
     }
 
-  NS_LOG_DEBUG ("Total signal power received after antenna gain: " << totalRxPowerW << " W (" << WToDbm (totalRxPowerW) << " dBm)");
+  NS_LOG_DEBUG ("Total signal power received after antenna gain: "
+                << totalRxPowerW << " W (" << WToDbm (totalRxPowerW) << " dBm)");
 
-  Ptr<WifiSpectrumSignalParameters> wifiRxParams = DynamicCast<WifiSpectrumSignalParameters> (rxParams);
+  Ptr<WifiSpectrumSignalParameters> wifiRxParams
+      = DynamicCast<WifiSpectrumSignalParameters> (rxParams);
 
   // Log the signal arrival to the trace source
   m_signalCb (bool (wifiRxParams), senderNodeId, WToDbm (totalRxPowerW), rxDuration);
@@ -347,7 +390,9 @@ SpectrumWifiPhy::StartRx (Ptr<SpectrumSignalParameters> rxParams)
   if (totalRxPowerW < DbmToW (GetRxSensitivity ()) * (txWidth / 20.0))
     {
       NS_LOG_INFO ("Received signal too weak to process: " << WToDbm (totalRxPowerW) << " dBm");
-      m_interference->Add (wifiRxParams->ppdu, wifiRxParams->ppdu->GetTxVector (), rxDuration,
+      m_interference->Add (wifiRxParams->ppdu,
+                           wifiRxParams->ppdu->GetTxVector (),
+                           rxDuration,
                            rxPowerW);
       SwitchMaybeToCcaBusy (nullptr);
       return;
@@ -359,16 +404,18 @@ SpectrumWifiPhy::StartRx (Ptr<SpectrumSignalParameters> rxParams)
     {
       // if the channel width is a multiple of 20 MHz, then we consider the primary20 channel
       uint16_t width = (GetChannelWidth () % 20 == 0 ? 20 : GetChannelWidth ());
-      uint16_t p20MinFreq =
-        GetOperatingChannel ().GetPrimaryChannelCenterFrequency (width) - width / 2;
-      uint16_t p20MaxFreq =
-        GetOperatingChannel ().GetPrimaryChannelCenterFrequency (width) + width / 2;
+      uint16_t p20MinFreq
+          = GetOperatingChannel ().GetPrimaryChannelCenterFrequency (width) - width / 2;
+      uint16_t p20MaxFreq
+          = GetOperatingChannel ().GetPrimaryChannelCenterFrequency (width) + width / 2;
 
       if (!wifiRxParams->ppdu->CanBeReceived (p20MinFreq, p20MaxFreq))
         {
           NS_LOG_INFO ("Cannot receive the PPDU, consider it as interference");
-          m_interference->Add (wifiRxParams->ppdu, wifiRxParams->ppdu->GetTxVector (),
-                               rxDuration, rxPowerW);
+          m_interference->Add (wifiRxParams->ppdu,
+                               wifiRxParams->ppdu->GetTxVector (),
+                               rxDuration,
+                               rxPowerW);
           SwitchMaybeToCcaBusy (wifiRxParams->ppdu);
           return;
         }
@@ -413,8 +460,9 @@ SpectrumWifiPhy::Transmit (Ptr<WifiSpectrumSignalParameters> txParams)
 {
   NS_LOG_FUNCTION (this << txParams);
 
-  //Finish configuration
-  NS_ASSERT_MSG (m_wifiSpectrumPhyInterface, "SpectrumPhy() is not set; maybe forgot to call CreateWifiSpectrumPhyInterface?");
+  // Finish configuration
+  NS_ASSERT_MSG (m_wifiSpectrumPhyInterface,
+                 "SpectrumPhy() is not set; maybe forgot to call CreateWifiSpectrumPhyInterface?");
   txParams->txPhy = m_wifiSpectrumPhyInterface->GetObject<SpectrumPhy> ();
   txParams->txAntenna = m_antenna;
 
@@ -427,34 +475,34 @@ SpectrumWifiPhy::GetBandBandwidth (void) const
   uint32_t bandBandwidth = 0;
   switch (GetStandard ())
     {
-      case WIFI_STANDARD_80211a:
-      case WIFI_STANDARD_80211g:
-      case WIFI_STANDARD_80211b:
-      case WIFI_STANDARD_80211n:
-      case WIFI_STANDARD_80211ac:
-        // Use OFDM subcarrier width of 312.5 KHz as band granularity
-        bandBandwidth = 312500;
-        break;
-      case WIFI_STANDARD_80211p:
-        if (GetChannelWidth () == 5)
-          {
-            // Use OFDM subcarrier width of 78.125 KHz as band granularity
-            bandBandwidth = 78125;
-          }
-        else
-          {
-            // Use OFDM subcarrier width of 156.25 KHz as band granularity
-            bandBandwidth = 156250;
-          }
-        break;
-      case WIFI_STANDARD_80211ax:
-      case WIFI_STANDARD_80211be:
-        // Use OFDM subcarrier width of 78.125 KHz as band granularity
-        bandBandwidth = 78125;
-        break;
-      default:
-        NS_FATAL_ERROR ("Standard unknown: " << GetStandard ());
-        break;
+    case WIFI_STANDARD_80211a:
+    case WIFI_STANDARD_80211g:
+    case WIFI_STANDARD_80211b:
+    case WIFI_STANDARD_80211n:
+    case WIFI_STANDARD_80211ac:
+      // Use OFDM subcarrier width of 312.5 KHz as band granularity
+      bandBandwidth = 312500;
+      break;
+    case WIFI_STANDARD_80211p:
+      if (GetChannelWidth () == 5)
+        {
+          // Use OFDM subcarrier width of 78.125 KHz as band granularity
+          bandBandwidth = 78125;
+        }
+      else
+        {
+          // Use OFDM subcarrier width of 156.25 KHz as band granularity
+          bandBandwidth = 156250;
+        }
+      break;
+    case WIFI_STANDARD_80211ax:
+    case WIFI_STANDARD_80211be:
+      // Use OFDM subcarrier width of 78.125 KHz as band granularity
+      bandBandwidth = 78125;
+      break;
+    default:
+      NS_FATAL_ERROR ("Standard unknown: " << GetStandard ());
+      break;
     }
   return bandBandwidth;
 }
@@ -465,17 +513,17 @@ SpectrumWifiPhy::GetGuardBandwidth (uint16_t currentChannelWidth) const
   uint16_t guardBandwidth = 0;
   if (currentChannelWidth == 22)
     {
-      //handle case of DSSS transmission
+      // handle case of DSSS transmission
       guardBandwidth = 10;
     }
   else
     {
-      //In order to properly model out of band transmissions for OFDM, the guard
-      //band has been configured so as to expand the modeled spectrum up to the
-      //outermost referenced point in "Transmit spectrum mask" sections' PSDs of
-      //each PHY specification of 802.11-2016 standard. It thus ultimately corresponds
-      //to the currently considered channel bandwidth (which can be different from
-      //supported channel width).
+      // In order to properly model out of band transmissions for OFDM, the guard
+      // band has been configured so as to expand the modeled spectrum up to the
+      // outermost referenced point in "Transmit spectrum mask" sections' PSDs of
+      // each PHY specification of 802.11-2016 standard. It thus ultimately corresponds
+      // to the currently considered channel bandwidth (which can be different from
+      // supported channel width).
       guardBandwidth = currentChannelWidth;
     }
   return guardBandwidth;
@@ -493,13 +541,14 @@ SpectrumWifiPhy::GetBand (uint16_t bandWidth, uint8_t bandIndex)
       numBandsInChannel += 1; // symmetry around center frequency
     }
   size_t totalNumBands = GetRxSpectrumModel ()->GetNumBands ();
-  NS_ASSERT_MSG ((numBandsInChannel % 2 == 1) && (totalNumBands % 2 == 1), "Should have odd number of bands");
+  NS_ASSERT_MSG ((numBandsInChannel % 2 == 1) && (totalNumBands % 2 == 1),
+                 "Should have odd number of bands");
   NS_ASSERT_MSG ((bandIndex * bandWidth) < channelWidth, "Band index is out of bound");
   WifiSpectrumBand band;
   band.first = ((totalNumBands - numBandsInChannel) / 2) + (bandIndex * numBandsInBand);
   if (band.first >= totalNumBands / 2)
     {
-      //step past DC
+      // step past DC
       band.first += 1;
     }
   band.second = band.first + numBandsInBand - 1;
@@ -507,29 +556,32 @@ SpectrumWifiPhy::GetBand (uint16_t bandWidth, uint8_t bandIndex)
 }
 
 WifiSpectrumBand
-SpectrumWifiPhy::ConvertHeRuSubcarriers (uint16_t bandWidth, uint16_t guardBandwidth,
-                                         HeRu::SubcarrierRange range, uint8_t bandIndex) const
+SpectrumWifiPhy::ConvertHeRuSubcarriers (uint16_t bandWidth,
+                                         uint16_t guardBandwidth,
+                                         HeRu::SubcarrierRange range,
+                                         uint8_t bandIndex) const
 {
   WifiSpectrumBand convertedSubcarriers;
-  uint32_t nGuardBands = static_cast<uint32_t> (((2 * guardBandwidth * 1e6) / GetBandBandwidth ()) + 0.5);
+  uint32_t nGuardBands
+      = static_cast<uint32_t> (((2 * guardBandwidth * 1e6) / GetBandBandwidth ()) + 0.5);
   uint32_t centerFrequencyIndex = 0;
   switch (bandWidth)
     {
-      case 20:
-        centerFrequencyIndex = (nGuardBands / 2) + 6 + 122;
-        break;
-      case 40:
-        centerFrequencyIndex = (nGuardBands / 2) + 12 + 244;
-        break;
-      case 80:
-        centerFrequencyIndex = (nGuardBands / 2) + 12 + 500;
-        break;
-      case 160:
-        centerFrequencyIndex = (nGuardBands / 2) + 12 + 1012;
-        break;
-      default:
-        NS_FATAL_ERROR ("ChannelWidth " << bandWidth << " unsupported");
-        break;
+    case 20:
+      centerFrequencyIndex = (nGuardBands / 2) + 6 + 122;
+      break;
+    case 40:
+      centerFrequencyIndex = (nGuardBands / 2) + 12 + 244;
+      break;
+    case 80:
+      centerFrequencyIndex = (nGuardBands / 2) + 12 + 500;
+      break;
+    case 160:
+      centerFrequencyIndex = (nGuardBands / 2) + 12 + 1012;
+      break;
+    default:
+      NS_FATAL_ERROR ("ChannelWidth " << bandWidth << " unsupported");
+      break;
     }
 
   size_t numBandsInBand = static_cast<size_t> (bandWidth * 1e6 / GetBandBandwidth ());
@@ -548,4 +600,4 @@ SpectrumWifiPhy::GetTxMaskRejectionParams (void) const
                           m_txMaskOuterBandMaximumRejection);
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -20,15 +20,17 @@
 
 #include "vht-operation.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 VhtOperation::VhtOperation ()
-  : m_channelWidth (0),
-    m_channelCenterFrequencySegment0 (0),
-    m_channelCenterFrequencySegment1 (0),
-    m_basicVhtMcsAndNssSet (0),
-    m_vhtSupported (0)
-{}
+    : m_channelWidth (0),
+      m_channelCenterFrequencySegment0 (0),
+      m_channelCenterFrequencySegment1 (0),
+      m_basicVhtMcsAndNssSet (0),
+      m_vhtSupported (0)
+{
+}
 
 WifiInformationElementId
 VhtOperation::ElementId () const
@@ -45,7 +47,7 @@ VhtOperation::SetVhtSupported (uint8_t vhtSupported)
 uint8_t
 VhtOperation::GetInformationFieldSize () const
 {
-  //we should not be here if VHT is not supported
+  // we should not be here if VHT is not supported
   NS_ASSERT (m_vhtSupported > 0);
   return 5;
 }
@@ -137,7 +139,7 @@ VhtOperation::SerializeInformationField (Buffer::Iterator start) const
 {
   if (m_vhtSupported == 1)
     {
-      //write the corresponding value for each bit
+      // write the corresponding value for each bit
       start.WriteU8 (GetChannelWidth ());
       start.WriteU8 (GetChannelCenterFrequencySegment0 ());
       start.WriteU8 (GetChannelCenterFrequencySegment1 ());
@@ -160,8 +162,8 @@ VhtOperation::DeserializeInformationField (Buffer::Iterator start, uint8_t lengt
   return length;
 }
 
-std::ostream &
-operator << (std::ostream &os, const VhtOperation &VhtOperation)
+std::ostream&
+operator<< (std::ostream& os, const VhtOperation& VhtOperation)
 {
   os << +VhtOperation.GetChannelWidth () << "|"
      << +VhtOperation.GetChannelCenterFrequencySegment0 () << "|"
@@ -170,4 +172,4 @@ operator << (std::ostream &os, const VhtOperation &VhtOperation)
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -21,11 +21,12 @@
 
 #include "ns3/application.h"
 #include "ns3/event-id.h"
-#include "ns3/ptr.h"
 #include "ns3/ipv4-address.h"
+#include "ns3/ptr.h"
 #include "ns3/traced-callback.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Socket;
 class Packet;
@@ -128,13 +129,12 @@ public:
    * \param fillSize The number of bytes in the provided fill pattern.
    * \param dataSize The desired size of the final echo data.
    */
-  void SetFill (uint8_t *fill, uint32_t fillSize, uint32_t dataSize);
+  void SetFill (uint8_t* fill, uint32_t fillSize, uint32_t dataSize);
 
 protected:
   virtual void DoDispose (void);
 
 private:
-
   virtual void StartApplication (void);
   virtual void StopApplication (void);
 
@@ -158,30 +158,29 @@ private:
   void HandleRead (Ptr<Socket> socket);
 
   uint32_t m_count; //!< Maximum number of packets the application will send
-  Time m_interval; //!< Packet inter-send time
-  uint32_t m_size; //!< Size of the sent packet
+  Time m_interval;  //!< Packet inter-send time
+  uint32_t m_size;  //!< Size of the sent packet
 
   uint32_t m_dataSize; //!< packet payload size (must be equal to m_size)
-  uint8_t *m_data; //!< packet payload data
+  uint8_t* m_data;     //!< packet payload data
 
-  uint32_t m_sent; //!< Counter for sent packets
-  Ptr<Socket> m_socket; //!< Socket
+  uint32_t m_sent;       //!< Counter for sent packets
+  Ptr<Socket> m_socket;  //!< Socket
   Address m_peerAddress; //!< Remote peer address
-  uint16_t m_peerPort; //!< Remote peer port
-  EventId m_sendEvent; //!< Event to send the next packet
+  uint16_t m_peerPort;   //!< Remote peer port
+  EventId m_sendEvent;   //!< Event to send the next packet
 
   /// Callbacks for tracing the packet Tx events
-  TracedCallback<Ptr<const Packet> > m_txTrace;
+  TracedCallback<Ptr<const Packet>> m_txTrace;
 
   /// Callbacks for tracing the packet Rx events
-  TracedCallback<Ptr<const Packet> > m_rxTrace;
+  TracedCallback<Ptr<const Packet>> m_rxTrace;
 
   /// Callbacks for tracing the packet Tx events, includes source and destination addresses
-  TracedCallback<Ptr<const Packet>, const Address &, const Address &> m_txTraceWithAddresses;
+  TracedCallback<Ptr<const Packet>, const Address&, const Address&> m_txTraceWithAddresses;
 
   /// Callbacks for tracing the packet Rx events, includes source and destination addresses
-  TracedCallback<Ptr<const Packet>, const Address &, const Address &> m_rxTraceWithAddresses;
-
+  TracedCallback<Ptr<const Packet>, const Address&, const Address&> m_rxTraceWithAddresses;
 };
 
 } // namespace ns3

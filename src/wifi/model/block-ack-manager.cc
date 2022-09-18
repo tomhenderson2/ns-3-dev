@@ -18,18 +18,22 @@
  * Author: Mirko Banchi <mk.banchi@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/simulator.h"
 #include "block-ack-manager.h"
-#include "wifi-utils.h"
+
 #include "ctrl-headers.h"
 #include "mgt-headers.h"
-#include "wifi-mac-queue.h"
 #include "qos-utils.h"
+#include "wifi-mac-queue.h"
 #include "wifi-tx-vector.h"
+#include "wifi-utils.h"
+
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+
 #include <optional>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("BlockAckManager");
 
@@ -39,9 +43,9 @@ Bar::Bar ()
 }
 
 Bar::Bar (Ptr<const WifiMacQueueItem> bar, uint8_t tid, bool skipIfNoDataQueued)
-  : bar (bar),
-    tid (tid),
-    skipIfNoDataQueued (skipIfNoDataQueued)
+    : bar (bar),
+      tid (tid),
+      skipIfNoDataQueued (skipIfNoDataQueued)
 {
   NS_LOG_FUNCTION (this << *bar << +tid << skipIfNoDataQueued);
 }
@@ -51,15 +55,15 @@ NS_OBJECT_ENSURE_REGISTERED (BlockAckManager);
 TypeId
 BlockAckManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::BlockAckManager")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<BlockAckManager> ()
-    .AddTraceSource ("AgreementState",
-                     "The state of the ADDBA handshake",
-                     MakeTraceSourceAccessor (&BlockAckManager::m_agreementState),
-                     "ns3::BlockAckManager::AgreementStateTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::BlockAckManager")
+            .SetParent<Object> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<BlockAckManager> ()
+            .AddTraceSource ("AgreementState",
+                             "The state of the ADDBA handshake",
+                             MakeTraceSourceAccessor (&BlockAckManager::m_agreementState),
+                             "ns3::BlockAckManager::AgreementStateTracedCallback");
   return tid;
 }
 
@@ -90,7 +94,8 @@ BlockAckManager::ExistsAgreement (Mac48Address recipient, uint8_t tid) const
 }
 
 bool
-BlockAckManager::ExistsAgreementInState (Mac48Address recipient, uint8_t tid,
+BlockAckManager::ExistsAgreementInState (Mac48Address recipient,
+                                         uint8_t tid,
                                          OriginatorBlockAckAgreement::State state) const
 {
   AgreementsCI it;
@@ -99,25 +104,27 @@ BlockAckManager::ExistsAgreementInState (Mac48Address recipient, uint8_t tid,
     {
       switch (state)
         {
-          case OriginatorBlockAckAgreement::ESTABLISHED:
-            return it->second.first.IsEstablished ();
-          case OriginatorBlockAckAgreement::PENDING:
-            return it->second.first.IsPending ();
-          case OriginatorBlockAckAgreement::REJECTED:
-            return it->second.first.IsRejected ();
-          case OriginatorBlockAckAgreement::NO_REPLY:
-            return it->second.first.IsNoReply ();
-          case OriginatorBlockAckAgreement::RESET:
-            return it->second.first.IsReset ();
-          default:
-            NS_FATAL_ERROR ("Invalid state for block ack agreement");
+        case OriginatorBlockAckAgreement::ESTABLISHED:
+          return it->second.first.IsEstablished ();
+        case OriginatorBlockAckAgreement::PENDING:
+          return it->second.first.IsPending ();
+        case OriginatorBlockAckAgreement::REJECTED:
+          return it->second.first.IsRejected ();
+        case OriginatorBlockAckAgreement::NO_REPLY:
+          return it->second.first.IsNoReply ();
+        case OriginatorBlockAckAgreement::RESET:
+          return it->second.first.IsReset ();
+        default:
+          NS_FATAL_ERROR ("Invalid state for block ack agreement");
         }
     }
   return false;
 }
 
 void
-BlockAckManager::CreateAgreement (const MgtAddBaRequestHeader *reqHdr, Mac48Address recipient, bool htSupported)
+BlockAckManager::CreateAgreement (const MgtAddBaRequestHeader* reqHdr,
+                                  Mac48Address recipient,
+                                  bool htSupported)
 {
   NS_LOG_FUNCTION (this << reqHdr << recipient << htSupported);
   std::pair<Mac48Address, uint8_t> key (recipient, reqHdr->GetTid ());
@@ -160,8 +167,8 @@ BlockAckManager::DestroyAgreement (Mac48Address recipient, uint8_t tid)
   if (it != m_agreements.end ())
     {
       m_agreements.erase (it);
-      //remove scheduled BAR
-      for (std::list<Bar>::const_iterator i = m_bars.begin (); i != m_bars.end (); )
+      // remove scheduled BAR
+      for (std::list<Bar>::const_iterator i = m_bars.begin (); i != m_bars.end ();)
         {
           if (i->bar->GetHeader ().GetAddr1 () == recipient && i->tid == tid)
             {
@@ -176,7 +183,8 @@ BlockAckManager::DestroyAgreement (Mac48Address recipient, uint8_t tid)
 }
 
 void
-BlockAckManager::UpdateAgreement (const MgtAddBaResponseHeader *respHdr, Mac48Address recipient,
+BlockAckManager::UpdateAgreement (const MgtAddBaResponseHeader* respHdr,
+                                  Mac48Address recipient,
                                   uint16_t startingSeq)
 {
   NS_LOG_FUNCTION (this << respHdr << recipient << startingSeq);
@@ -200,7 +208,10 @@ BlockAckManager::UpdateAgreement (const MgtAddBaResponseHeader *respHdr, Mac48Ad
         }
       if (!it->second.first.IsEstablished ())
         {
-          m_agreementState (Simulator::Now (), recipient, tid, OriginatorBlockAckAgreement::ESTABLISHED);
+          m_agreementState (Simulator::Now (),
+                            recipient,
+                            tid,
+                            OriginatorBlockAckAgreement::ESTABLISHED);
         }
       agreement.SetState (OriginatorBlockAckAgreement::ESTABLISHED);
       if (agreement.GetTimeout () != 0)
@@ -209,7 +220,8 @@ BlockAckManager::UpdateAgreement (const MgtAddBaResponseHeader *respHdr, Mac48Ad
           agreement.m_inactivityEvent = Simulator::Schedule (timeout,
                                                              &BlockAckManager::InactivityTimeout,
                                                              this,
-                                                             recipient, tid);
+                                                             recipient,
+                                                             tid);
         }
     }
   m_unblockPackets (recipient, tid);
@@ -227,7 +239,8 @@ BlockAckManager::StorePacket (Ptr<WifiMacQueueItem> mpdu)
   AgreementsI agreementIt = m_agreements.find (std::make_pair (recipient, tid));
   NS_ASSERT (agreementIt != m_agreements.end ());
 
-  uint16_t mpduDist = agreementIt->second.first.GetDistance (mpdu->GetHeader ().GetSequenceNumber ());
+  uint16_t mpduDist
+      = agreementIt->second.first.GetDistance (mpdu->GetHeader ().GetSequenceNumber ());
 
   if (mpduDist >= SEQNO_SPACE_HALF_SIZE)
     {
@@ -246,10 +259,13 @@ BlockAckManager::StorePacket (Ptr<WifiMacQueueItem> mpdu)
           return;
         }
 
-      uint16_t dist = agreementIt->second.first.GetDistance ((*it)->GetHeader ().GetSequenceNumber ());
+      uint16_t dist
+          = agreementIt->second.first.GetDistance ((*it)->GetHeader ().GetSequenceNumber ());
 
       if (mpduDist > dist
-          || (mpduDist == dist && mpdu->GetHeader ().GetFragmentNumber () > (*it)->GetHeader ().GetFragmentNumber ()))
+          || (mpduDist == dist
+              && mpdu->GetHeader ().GetFragmentNumber ()
+                     > (*it)->GetHeader ().GetFragmentNumber ()))
         {
           break;
         }
@@ -277,8 +293,8 @@ BlockAckManager::GetBar (bool remove, uint8_t tid, Mac48Address address)
       Mac48Address recipient = nextBar->bar->GetHeader ().GetAddr1 ();
 
       if (address != Mac48Address::GetBroadcast () && tid != 8
-          && (!nextBar->bar->GetHeader ().IsBlockAckReq ()
-              || address != recipient || tid != nextBar->tid))
+          && (!nextBar->bar->GetHeader ().IsBlockAckReq () || address != recipient
+              || tid != nextBar->tid))
         {
           // we can only return a BAR addressed to the given station and for the given TID
           nextBar++;
@@ -301,7 +317,7 @@ BlockAckManager::GetBar (bool remove, uint8_t tid, Mac48Address address)
               continue;
             }
           // remove expired outstanding MPDUs and update the starting sequence number
-          for (auto mpduIt = it->second.second.begin (); mpduIt != it->second.second.end (); )
+          for (auto mpduIt = it->second.second.begin (); mpduIt != it->second.second.end ();)
             {
               if (!(*mpduIt)->IsQueued ())
                 {
@@ -369,8 +385,10 @@ BlockAckManager::SetBlockAckThreshold (uint8_t nPackets)
 }
 
 BlockAckManager::PacketQueueI
-BlockAckManager::HandleInFlightMpdu (PacketQueueI mpduIt, MpduStatus status,
-                                     const AgreementsI& it, const Time& now)
+BlockAckManager::HandleInFlightMpdu (PacketQueueI mpduIt,
+                                     MpduStatus status,
+                                     const AgreementsI& it,
+                                     const Time& now)
 {
   NS_LOG_FUNCTION (this << **mpduIt << +static_cast<uint8_t> (status));
 
@@ -428,7 +446,7 @@ BlockAckManager::HandleInFlightMpdu (PacketQueueI mpduIt, MpduStatus status,
 
   NS_ASSERT (status == TO_RETRANSMIT);
   (*mpduIt)->GetHeader ().SetRetry ();
-  (*mpduIt)->ResetInFlight ();  // no longer in flight; will be if retransmitted
+  (*mpduIt)->ResetInFlight (); // no longer in flight; will be if retransmitted
 
   return it->second.second.erase (mpduIt);
 }
@@ -484,9 +502,11 @@ BlockAckManager::NotifyMissedAck (Ptr<WifiMacQueueItem> mpdu)
     }
 }
 
-std::pair<uint16_t,uint16_t>
-BlockAckManager::NotifyGotBlockAck (const CtrlBAckResponseHeader& blockAck, Mac48Address recipient,
-                                    const std::set<uint8_t>& tids, size_t index)
+std::pair<uint16_t, uint16_t>
+BlockAckManager::NotifyGotBlockAck (const CtrlBAckResponseHeader& blockAck,
+                                    Mac48Address recipient,
+                                    const std::set<uint8_t>& tids,
+                                    size_t index)
 {
   NS_LOG_FUNCTION (this << blockAck << recipient << index);
   uint16_t nSuccessfulMpdus = 0;
@@ -514,16 +534,19 @@ BlockAckManager::NotifyGotBlockAck (const CtrlBAckResponseHeader& blockAck, Mac4
               For more details see section 11.5.3 in IEEE802.11e standard */
           it->second.first.m_inactivityEvent.Cancel ();
           Time timeout = MicroSeconds (1024 * it->second.first.GetTimeout ());
-          it->second.first.m_inactivityEvent = Simulator::Schedule (timeout,
-                                                                    &BlockAckManager::InactivityTimeout,
-                                                                    this,
-                                                                    recipient, tid);
+          it->second.first.m_inactivityEvent
+              = Simulator::Schedule (timeout,
+                                     &BlockAckManager::InactivityTimeout,
+                                     this,
+                                     recipient,
+                                     tid);
         }
 
-      NS_ASSERT (blockAck.IsCompressed () || blockAck.IsExtendedCompressed () || blockAck.IsMultiSta ());
+      NS_ASSERT (blockAck.IsCompressed () || blockAck.IsExtendedCompressed ()
+                 || blockAck.IsMultiSta ());
       Time now = Simulator::Now ();
 
-      for (auto queueIt = it->second.second.begin (); queueIt != it->second.second.end (); )
+      for (auto queueIt = it->second.second.begin (); queueIt != it->second.second.end ();)
         {
           uint16_t currentSeq = (*queueIt)->GetHeader ().GetSequenceNumber ();
           if (blockAck.IsPacketReceived (currentSeq, index))
@@ -547,7 +570,7 @@ BlockAckManager::NotifyGotBlockAck (const CtrlBAckResponseHeader& blockAck, Mac4
             }
         }
     }
-  return {nSuccessfulMpdus, nFailedMpdus};
+  return { nSuccessfulMpdus, nFailedMpdus };
 }
 
 void
@@ -561,7 +584,7 @@ BlockAckManager::NotifyMissedBlockAck (Mac48Address recipient, uint8_t tid)
 
       // remove all packets from the queue of outstanding packets (they will be
       // re-inserted if retransmitted)
-      for (auto mpduIt = it->second.second.begin (); mpduIt != it->second.second.end (); )
+      for (auto mpduIt = it->second.second.begin (); mpduIt != it->second.second.end ();)
         {
           mpduIt = HandleInFlightMpdu (mpduIt, TO_RETRANSMIT, it, now);
         }
@@ -606,9 +629,10 @@ BlockAckManager::NotifyDiscardedMpdu (Ptr<const WifiMacQueueItem> mpdu)
 
   // remove old MPDUs from the EDCA queue and from the in flight queue
   // (including the given MPDU which became old after advancing the transmit window)
-  for (auto mpduIt = it->second.second.begin (); mpduIt != it->second.second.end (); )
+  for (auto mpduIt = it->second.second.begin (); mpduIt != it->second.second.end ();)
     {
-      if (it->second.first.GetDistance ((*mpduIt)->GetHeader ().GetSequenceNumber ()) >= SEQNO_SPACE_HALF_SIZE)
+      if (it->second.first.GetDistance ((*mpduIt)->GetHeader ().GetSequenceNumber ())
+          >= SEQNO_SPACE_HALF_SIZE)
         {
           NS_LOG_DEBUG ("Dropping old MPDU: " << **mpduIt);
           m_queue->DequeueIfQueued (*mpduIt);
@@ -713,14 +737,19 @@ BlockAckManager::InactivityTimeout (Mac48Address recipient, uint8_t tid)
 }
 
 void
-BlockAckManager::NotifyAgreementEstablished (Mac48Address recipient, uint8_t tid, uint16_t startingSeq)
+BlockAckManager::NotifyAgreementEstablished (Mac48Address recipient,
+                                             uint8_t tid,
+                                             uint16_t startingSeq)
 {
   NS_LOG_FUNCTION (this << recipient << +tid << startingSeq);
   AgreementsI it = m_agreements.find (std::make_pair (recipient, tid));
   NS_ASSERT (it != m_agreements.end ());
   if (!it->second.first.IsEstablished ())
     {
-      m_agreementState (Simulator::Now (), recipient, tid, OriginatorBlockAckAgreement::ESTABLISHED);
+      m_agreementState (Simulator::Now (),
+                        recipient,
+                        tid,
+                        OriginatorBlockAckAgreement::ESTABLISHED);
     }
   it->second.first.SetState (OriginatorBlockAckAgreement::ESTABLISHED);
   it->second.first.SetStartingSequence (startingSeq);
@@ -774,14 +803,17 @@ BlockAckManager::SetQueue (const Ptr<WifiMacQueue> queue)
 }
 
 bool
-BlockAckManager::SwitchToBlockAckIfNeeded (Mac48Address recipient, uint8_t tid, uint16_t startingSeq)
+BlockAckManager::SwitchToBlockAckIfNeeded (Mac48Address recipient,
+                                           uint8_t tid,
+                                           uint16_t startingSeq)
 {
   NS_LOG_FUNCTION (this << recipient << +tid << startingSeq);
   NS_ASSERT (!ExistsAgreementInState (recipient, tid, OriginatorBlockAckAgreement::PENDING));
-  if (!ExistsAgreementInState (recipient, tid, OriginatorBlockAckAgreement::REJECTED) && ExistsAgreement (recipient, tid))
+  if (!ExistsAgreementInState (recipient, tid, OriginatorBlockAckAgreement::REJECTED)
+      && ExistsAgreement (recipient, tid))
     {
-      uint32_t packets = m_queue->GetNPacketsByTidAndAddress (tid, recipient) +
-        GetNBufferedPackets (recipient, tid);
+      uint32_t packets = m_queue->GetNPacketsByTidAndAddress (tid, recipient)
+                         + GetNBufferedPackets (recipient, tid);
       if (packets >= m_blockAckThreshold)
         {
           NotifyAgreementEstablished (recipient, tid, startingSeq);
@@ -791,7 +823,8 @@ BlockAckManager::SwitchToBlockAckIfNeeded (Mac48Address recipient, uint8_t tid, 
   return false;
 }
 
-bool BlockAckManager::NeedBarRetransmission (uint8_t tid, Mac48Address recipient)
+bool
+BlockAckManager::NeedBarRetransmission (uint8_t tid, Mac48Address recipient)
 {
   if (ExistsAgreementInState (recipient, tid, OriginatorBlockAckAgreement::ESTABLISHED))
     {
@@ -801,7 +834,7 @@ bool BlockAckManager::NeedBarRetransmission (uint8_t tid, Mac48Address recipient
       Time now = Simulator::Now ();
 
       // A BAR needs to be retransmitted if there is at least a non-expired in flight MPDU
-      for (auto mpduIt = it->second.second.begin (); mpduIt != it->second.second.end (); )
+      for (auto mpduIt = it->second.second.begin (); mpduIt != it->second.second.end ();)
         {
           // remove MPDU if old or with expired lifetime
           mpduIt = HandleInFlightMpdu (mpduIt, STAY_INFLIGHT, it, now);
@@ -820,7 +853,8 @@ bool BlockAckManager::NeedBarRetransmission (uint8_t tid, Mac48Address recipient
 }
 
 void
-BlockAckManager::SetBlockAckInactivityCallback (Callback<void, Mac48Address, uint8_t, bool> callback)
+BlockAckManager::SetBlockAckInactivityCallback (
+    Callback<void, Mac48Address, uint8_t, bool> callback)
 {
   NS_LOG_FUNCTION (this << &callback);
   m_blockAckInactivityTimeout = callback;
@@ -898,4 +932,4 @@ BlockAckManager::GetOriginatorStartingSequence (Mac48Address recipient, uint8_t 
   return seqNum;
 }
 
-} //namespace ns3
+} // namespace ns3

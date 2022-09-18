@@ -21,11 +21,13 @@
 #ifndef BLOCK_ACK_AGREEMENT_H
 #define BLOCK_ACK_AGREEMENT_H
 
-#include "ns3/mac48-address.h"
-#include "ns3/event-id.h"
 #include "block-ack-type.h"
 
-namespace ns3 {
+#include "ns3/event-id.h"
+#include "ns3/mac48-address.h"
+
+namespace ns3
+{
 /**
  * \brief Maintains information for a block ack agreement.
  * \ingroup wifi
@@ -185,6 +187,6 @@ protected:
   EventId m_inactivityEvent; //!< inactivity event
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* BLOCK_ACK_AGREEMENT_H */

@@ -16,10 +16,12 @@
  * Author: Junling Bu <linlinjavaer@gmail.com>
  */
 #include "channel-manager.h"
-#include "ns3/log.h"
-#include "ns3/assert.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ChannelManager");
 
@@ -29,10 +31,9 @@ TypeId
 ChannelManager::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ChannelManager")
-    .SetParent<Object> ()
-    .SetGroupName ("Wave")
-    .AddConstructor<ChannelManager> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Wave")
+                          .AddConstructor<ChannelManager> ();
   return tid;
 }
 
@@ -93,7 +94,7 @@ uint32_t
 ChannelManager::GetNumberOfWaveChannels (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
-  static  uint32_t NumberOfWaveChannels  = GetWaveChannels ().size ();
+  static uint32_t NumberOfWaveChannels = GetWaveChannels ().size ();
   return NumberOfWaveChannels;
 }
 
@@ -173,7 +174,7 @@ void
 ChannelManager::DoDispose (void)
 {
   NS_LOG_FUNCTION (this);
-  std::map<uint32_t, WaveChannel *> ::iterator i;
+  std::map<uint32_t, WaveChannel*>::iterator i;
   for (i = m_channels.begin (); i != m_channels.end (); ++i)
     {
       delete (i->second);

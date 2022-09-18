@@ -18,28 +18,25 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
 #ifndef SPECTRUM_ERROR_MODEL_H
 #define SPECTRUM_ERROR_MODEL_H
 
-#include <ns3/spectrum-value.h>
-#include <ns3/ptr.h>
-#include <ns3/packet.h>
 #include <ns3/nstime.h>
 #include <ns3/object.h>
+#include <ns3/packet.h>
+#include <ns3/ptr.h>
+#include <ns3/spectrum-value.h>
 
-namespace ns3 {
-
-
+namespace ns3
+{
 
 /**
  * \ingroup spectrum
  *
  */
-class SpectrumErrorModel :  public Object
+class SpectrumErrorModel : public Object
 {
 public:
-
   /**
    * Register this type.
    * \return The TypeId.
@@ -67,7 +64,6 @@ public:
   virtual bool IsRxCorrect () = 0;
 };
 
-
 /**
  * \ingroup spectrum
  *
@@ -93,14 +89,10 @@ public:
   bool IsRxCorrect ();
 
 private:
-  uint32_t m_bytes;             //!< Length of the packet being received
-  uint32_t m_deliverableBytes;  //!< Bytes that can be received according to the Shnanon's formula
-
+  uint32_t m_bytes;            //!< Length of the packet being received
+  uint32_t m_deliverableBytes; //!< Bytes that can be received according to the Shnanon's formula
 };
 
-
 } // namespace ns3
-
-
 
 #endif /* SPECTRUM_ERROR_MODEL_H */

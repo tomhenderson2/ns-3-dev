@@ -27,12 +27,13 @@
 #ifndef NS3_MPI_INTERFACE_H
 #define NS3_MPI_INTERFACE_H
 
+#include "mpi.h"
+
 #include <ns3/nstime.h>
 #include <ns3/packet.h>
 
-#include "mpi.h"
-
-namespace ns3 {
+namespace ns3
+{
 /**
  * \defgroup mpi MPI Distributed Simulation
  */
@@ -142,7 +143,7 @@ public:
    *
    * Serialize and send a packet to the specified node and net device
    */
-  static void SendPacket (Ptr<Packet> p, const Time &rxTime, uint32_t node, uint32_t dev);
+  static void SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev);
 
   /**
    * \brief Return the communicator used to run ns-3.
@@ -156,7 +157,6 @@ public:
   static MPI_Comm GetCommunicator ();
 
 private:
-
   /**
    * Common enable logic.
    */

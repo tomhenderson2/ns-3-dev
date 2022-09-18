@@ -21,12 +21,13 @@
 #ifndef DATA_COLLECTOR_H
 #define DATA_COLLECTOR_H
 
+#include "ns3/object.h"
+
 #include <list>
 #include <string>
 
-#include "ns3/object.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 class DataCalculator;
 
@@ -35,11 +36,11 @@ class DataCalculator;
 /**
  * List of Ptrs to DataCalculator objects
  */
-typedef std::list<Ptr<DataCalculator> > DataCalculatorList;
+typedef std::list<Ptr<DataCalculator>> DataCalculatorList;
 /**
  * List of pairs of strings representing metadata
  */
-typedef std::list<std::pair<std::string, std::string> > MetadataList;
+typedef std::list<std::pair<std::string, std::string>> MetadataList;
 
 /**
  * \ingroup dataoutput
@@ -76,39 +77,48 @@ public:
    * Return the experiment label
    * \return Experiment label
    */
-  std::string GetExperimentLabel () const
+  std::string
+  GetExperimentLabel () const
   {
     return m_experimentLabel;
   }
+
   /**
    * Return the strategy label
    * \return Strategy label
    */
-  std::string GetStrategyLabel () const
+  std::string
+  GetStrategyLabel () const
   {
     return m_strategyLabel;
   }
+
   /**
    * Return the input label
    * \return Input label
    */
-  std::string GetInputLabel () const
+  std::string
+  GetInputLabel () const
   {
     return m_inputLabel;
   }
+
   /**
    * Return the runID label
    * \return Run label
    */
-  std::string GetRunLabel () const
+  std::string
+  GetRunLabel () const
   {
     return m_runLabel;
   }
+
   /**
    * Return the description label
    * \return Description label
    */
-  std::string GetDescription () const
+  std::string
+  GetDescription () const
   {
     return m_description;
   }
@@ -175,6 +185,6 @@ private:
 };
 
 // end namespace ns3
-}
+} // namespace ns3
 
 #endif /* DATA_COLLECTOR_H */

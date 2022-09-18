@@ -18,14 +18,17 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
+#include "eht-phy.h"
+
+#include "eht-ppdu.h"
+
+#include "ns3/interference-helper.h"
 #include "ns3/wifi-phy.h"
 #include "ns3/wifi-psdu.h"
 #include "ns3/wifi-utils.h"
-#include "ns3/interference-helper.h"
-#include "eht-phy.h"
-#include "eht-ppdu.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EhtPhy");
 
@@ -34,23 +37,26 @@ NS_LOG_COMPONENT_DEFINE ("EhtPhy");
  *******************************************************/
 
 /* *NS_CHECK_STYLE_OFF* */
-const PhyEntity::PpduFormats EhtPhy::m_ehtPpduFormats {
-  { WIFI_PREAMBLE_EHT_MU,    { WIFI_PPDU_FIELD_PREAMBLE,      //L-STF + L-LTF
-                               WIFI_PPDU_FIELD_NON_HT_HEADER, //L-SIG + RL-SIG
-                               WIFI_PPDU_FIELD_U_SIG,         //U-SIG
-                               WIFI_PPDU_FIELD_EHT_SIG,       //EHT-SIG
-                               WIFI_PPDU_FIELD_TRAINING,      //EHT-STF + EHT-LTFs
-                               WIFI_PPDU_FIELD_DATA } },
-  { WIFI_PREAMBLE_EHT_TB,    { WIFI_PPDU_FIELD_PREAMBLE,      //L-STF + L-LTF
-                               WIFI_PPDU_FIELD_NON_HT_HEADER, //L-SIG + RL-SIG
-                               WIFI_PPDU_FIELD_U_SIG,         //U-SIG
-                               WIFI_PPDU_FIELD_TRAINING,      //EHT-STF + EHT-LTFs
-                               WIFI_PPDU_FIELD_DATA } }
+const PhyEntity::PpduFormats EhtPhy::m_ehtPpduFormats{
+  { WIFI_PREAMBLE_EHT_MU,
+    { WIFI_PPDU_FIELD_PREAMBLE,      // L-STF + L-LTF
+      WIFI_PPDU_FIELD_NON_HT_HEADER, // L-SIG + RL-SIG
+      WIFI_PPDU_FIELD_U_SIG,         // U-SIG
+      WIFI_PPDU_FIELD_EHT_SIG,       // EHT-SIG
+      WIFI_PPDU_FIELD_TRAINING,      // EHT-STF + EHT-LTFs
+      WIFI_PPDU_FIELD_DATA } },
+  { WIFI_PREAMBLE_EHT_TB,
+    { WIFI_PPDU_FIELD_PREAMBLE,      // L-STF + L-LTF
+      WIFI_PPDU_FIELD_NON_HT_HEADER, // L-SIG + RL-SIG
+      WIFI_PPDU_FIELD_U_SIG,         // U-SIG
+      WIFI_PPDU_FIELD_TRAINING,      // EHT-STF + EHT-LTFs
+      WIFI_PPDU_FIELD_DATA } }
 };
+
 /* *NS_CHECK_STYLE_ON* */
 
 EhtPhy::EhtPhy (bool buildModeList /* = true */)
-  : HePhy (false) //don't add HE modes to list
+    : HePhy (false) // don't add HE modes to list
 {
   NS_LOG_FUNCTION (this << buildModeList);
   m_bssMembershipSelector = EHT_PHY;
@@ -85,12 +91,12 @@ EhtPhy::GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const
 {
   switch (field)
     {
-      case WIFI_PPDU_FIELD_U_SIG:
-        return GetSigAMode (); //U-SIG is similar to SIG-A
-      case WIFI_PPDU_FIELD_EHT_SIG:
-        return GetSigBMode (txVector); //EHT-SIG is similar to SIG-B
-      default:
-        return HePhy::GetSigMode (field, txVector);
+    case WIFI_PPDU_FIELD_U_SIG:
+      return GetSigAMode (); // U-SIG is similar to SIG-A
+    case WIFI_PPDU_FIELD_EHT_SIG:
+      return GetSigBMode (txVector); // EHT-SIG is similar to SIG-B
+    default:
+      return HePhy::GetSigMode (field, txVector);
     }
 }
 
@@ -99,36 +105,40 @@ EhtPhy::GetDuration (WifiPpduField field, const WifiTxVector& txVector) const
 {
   switch (field)
     {
-      case WIFI_PPDU_FIELD_U_SIG:
-        return GetSigADuration (txVector.GetPreambleType ()); //U-SIG is similar to SIG-A
-      case WIFI_PPDU_FIELD_EHT_SIG:
-        return GetSigBDuration (txVector); //EHT-SIG is similar to SIG-B
-      case WIFI_PPDU_FIELD_SIG_A:
-        [[fallthrough]];
-      case WIFI_PPDU_FIELD_SIG_B:
-        return NanoSeconds (0);
-      default:
-        return HePhy::GetDuration (field, txVector);
+    case WIFI_PPDU_FIELD_U_SIG:
+      return GetSigADuration (txVector.GetPreambleType ()); // U-SIG is similar to SIG-A
+    case WIFI_PPDU_FIELD_EHT_SIG:
+      return GetSigBDuration (txVector); // EHT-SIG is similar to SIG-B
+    case WIFI_PPDU_FIELD_SIG_A:
+      [[fallthrough]];
+    case WIFI_PPDU_FIELD_SIG_B:
+      return NanoSeconds (0);
+    default:
+      return HePhy::GetDuration (field, txVector);
     }
 }
 
-const PhyEntity::PpduFormats &
+const PhyEntity::PpduFormats&
 EhtPhy::GetPpduFormats (void) const
 {
   return m_ehtPpduFormats;
 }
 
 Ptr<WifiPpdu>
-EhtPhy::BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, Time ppduDuration)
+EhtPhy::BuildPpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector, Time ppduDuration)
 {
   NS_LOG_FUNCTION (this << psdus << txVector << ppduDuration);
-  HePpdu::TxPsdFlag flag = (IsUlMu (txVector.GetPreambleType ())) ?
-    HePpdu::PSD_HE_TB_NON_OFDMA_PORTION :
-    HePpdu::PSD_NON_HE_TB;
-  return Create<EhtPpdu> (psdus, txVector,
-                          m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (txVector.GetChannelWidth ()),
-                          ppduDuration, m_wifiPhy->GetPhyBand (),
-                          ObtainNextUid (txVector), flag,
+  HePpdu::TxPsdFlag flag = (IsUlMu (txVector.GetPreambleType ()))
+                               ? HePpdu::PSD_HE_TB_NON_OFDMA_PORTION
+                               : HePpdu::PSD_NON_HE_TB;
+  return Create<EhtPpdu> (psdus,
+                          txVector,
+                          m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (
+                              txVector.GetChannelWidth ()),
+                          ppduDuration,
+                          m_wifiPhy->GetPhyBand (),
+                          ObtainNextUid (txVector),
+                          flag,
                           m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelIndex (20));
 }
 
@@ -138,12 +148,12 @@ EhtPhy::DoEndReceiveField (WifiPpduField field, Ptr<Event> event)
   NS_LOG_FUNCTION (this << field << *event);
   switch (field)
     {
-      case WIFI_PPDU_FIELD_U_SIG:
-        [[fallthrough]];
-      case WIFI_PPDU_FIELD_EHT_SIG:
-        return EndReceiveSig (event, field);
-      default:
-        return HePhy::DoEndReceiveField (field, event);
+    case WIFI_PPDU_FIELD_U_SIG:
+      [[fallthrough]];
+    case WIFI_PPDU_FIELD_EHT_SIG:
+      return EndReceiveSig (event, field);
+    default:
+      return HePhy::DoEndReceiveField (field, event);
     }
 }
 
@@ -153,12 +163,12 @@ EhtPhy::ProcessSig (Ptr<Event> event, PhyFieldRxStatus status, WifiPpduField fie
   NS_LOG_FUNCTION (this << *event << status << field);
   switch (field)
     {
-      case WIFI_PPDU_FIELD_U_SIG:
-        return ProcessSigA (event, status); //U-SIG is similar to SIG-A
-      case WIFI_PPDU_FIELD_EHT_SIG:
-        return ProcessSigB (event, status); //EHT-SIG is similar to SIG-B
-      default:
-        return HePhy::ProcessSig (event, status, field);
+    case WIFI_PPDU_FIELD_U_SIG:
+      return ProcessSigA (event, status); // U-SIG is similar to SIG-A
+    case WIFI_PPDU_FIELD_EHT_SIG:
+      return ProcessSigB (event, status); // EHT-SIG is similar to SIG-B
+    default:
+      return HePhy::ProcessSig (event, status, field);
     }
   return status;
 }
@@ -168,12 +178,12 @@ EhtPhy::GetFailureReason (WifiPpduField field) const
 {
   switch (field)
     {
-      case WIFI_PPDU_FIELD_U_SIG:
-        return U_SIG_FAILURE;
-      case WIFI_PPDU_FIELD_EHT_SIG:
-        return EHT_SIG_FAILURE;
-      default:
-        return HePhy::GetFailureReason (field);
+    case WIFI_PPDU_FIELD_U_SIG:
+      return U_SIG_FAILURE;
+    case WIFI_PPDU_FIELD_EHT_SIG:
+      return EHT_SIG_FAILURE;
+    default:
+      return HePhy::GetFailureReason (field);
     }
 }
 
@@ -189,40 +199,39 @@ EhtPhy::InitializeModes (void)
 WifiMode
 EhtPhy::GetEhtMcs (uint8_t index)
 {
-#define CASE(x) \
-  case x: \
-    return GetEhtMcs ## x (); \
+#define CASE(x)                                                                                    \
+  case x:                                                                                          \
+    return GetEhtMcs##x ();
 
   switch (index)
     {
-      CASE ( 0)
-      CASE ( 1)
-      CASE ( 2)
-      CASE ( 3)
-      CASE ( 4)
-      CASE ( 5)
-      CASE ( 6)
-      CASE ( 7)
-      CASE ( 8)
-      CASE ( 9)
+      CASE (0)
+      CASE (1)
+      CASE (2)
+      CASE (3)
+      CASE (4)
+      CASE (5)
+      CASE (6)
+      CASE (7)
+      CASE (8)
+      CASE (9)
       CASE (10)
       CASE (11)
       CASE (12)
       CASE (13)
-      default:
-        NS_ABORT_MSG ("Inexistent index (" << +index << ") requested for EHT");
-        return WifiMode ();
+    default:
+      NS_ABORT_MSG ("Inexistent index (" << +index << ") requested for EHT");
+      return WifiMode ();
     }
 #undef CASE
 }
 
-#define GET_EHT_MCS(x) \
-  WifiMode \
-  EhtPhy::GetEhtMcs ## x (void) \
-  { \
-    static WifiMode mcs = CreateEhtMcs (x); \
-    return mcs; \
-  }; \
+#define GET_EHT_MCS(x)                                                                             \
+  WifiMode EhtPhy::GetEhtMcs##x (void)                                                             \
+  {                                                                                                \
+    static WifiMode mcs = CreateEhtMcs (x);                                                        \
+    return mcs;                                                                                    \
+  };
 
 GET_EHT_MCS (0)
 GET_EHT_MCS (1)
@@ -261,12 +270,12 @@ EhtPhy::GetCodeRate (uint8_t mcsValue)
 {
   switch (mcsValue)
     {
-      case 12:
-        return WIFI_CODE_RATE_3_4;
-      case 13:
-        return WIFI_CODE_RATE_5_6;
-      default:
-        return HePhy::GetCodeRate (mcsValue);
+    case 12:
+      return WIFI_CODE_RATE_3_4;
+    case 13:
+      return WIFI_CODE_RATE_5_6;
+    default:
+      return HePhy::GetCodeRate (mcsValue);
     }
 }
 
@@ -275,12 +284,12 @@ EhtPhy::GetConstellationSize (uint8_t mcsValue)
 {
   switch (mcsValue)
     {
-      case 12:
-        [[fallthrough]];
-      case 13:
-        return 4096;
-      default:
-        return HePhy::GetConstellationSize (mcsValue);
+    case 12:
+      [[fallthrough]];
+    case 13:
+      return 4096;
+    default:
+      return HePhy::GetConstellationSize (mcsValue);
     }
 }
 
@@ -328,7 +337,8 @@ EhtPhy::GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInte
   return HtPhy::CalculateDataRate (GetSymbolDuration (NanoSeconds (guardInterval)),
                                    GetUsableSubcarriers (channelWidth),
                                    static_cast<uint16_t> (log2 (GetConstellationSize (mcsValue))),
-                                   HtPhy::GetCodeRatio (GetCodeRate (mcsValue)), nss);
+                                   HtPhy::GetCodeRatio (GetCodeRate (mcsValue)),
+                                   nss);
 }
 
 uint64_t
@@ -345,25 +355,27 @@ EhtPhy::CalculateNonHtReferenceRate (WifiCodeRate codeRate, uint16_t constellati
   uint64_t dataRate;
   switch (constellationSize)
     {
-      case 4096:
-        if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
-          {
-            dataRate = 54000000;
-          }
-        else
-          {
-            NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-          }
-        break;
-      default:
-        dataRate = HePhy::CalculateNonHtReferenceRate (codeRate, constellationSize);
+    case 4096:
+      if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
+        {
+          dataRate = 54000000;
+        }
+      else
+        {
+          NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding "
+                          "rate and modulation");
+        }
+      break;
+    default:
+      dataRate = HePhy::CalculateNonHtReferenceRate (codeRate, constellationSize);
     }
   return dataRate;
 }
 
-} //namespace ns3
+} // namespace ns3
 
-namespace {
+namespace
+{
 
 /**
  * Constructor class for EHT modes
@@ -378,4 +390,4 @@ public:
   }
 } g_constructor_eht; ///< the constructor for EHT modes
 
-}
+} // namespace

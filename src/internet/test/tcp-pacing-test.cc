@@ -18,11 +18,12 @@
  * Authors: Deepak Kumaraswamy <deepakkavoor99@gmail.com>
  *
  */
+#include "tcp-general-test.h"
+
+#include "ns3/config.h"
 #include "ns3/log.h"
 #include "ns3/simple-channel.h"
-#include "ns3/config.h"
 #include "ns3/test.h"
-#include "tcp-general-test.h"
 
 using namespace ns3;
 
@@ -87,8 +88,7 @@ NS_LOG_COMPONENT_DEFINE ("TcpPacingTestSuite");
  * m_expectedInterval and m_nextPacketInterval.
  *
  */
-class
-  TcpPacingTest : public TcpGeneralTest
+class TcpPacingTest : public TcpGeneralTest
 {
 public:
   /**
@@ -104,17 +104,23 @@ public:
    * \param congControl Type of congestion control.
    * \param desc The test description.
    */
-  TcpPacingTest (uint32_t segmentSize, uint32_t packetSize,
-                 uint32_t packets, uint16_t pacingSsRatio, uint16_t pacingCaRatio,
-                 uint32_t ssThresh, bool paceInitialWindow, uint32_t delAckMaxCount,
-                 const TypeId& congControl, const std::string &desc);
+  TcpPacingTest (uint32_t segmentSize,
+                 uint32_t packetSize,
+                 uint32_t packets,
+                 uint16_t pacingSsRatio,
+                 uint16_t pacingCaRatio,
+                 uint32_t ssThresh,
+                 bool paceInitialWindow,
+                 uint32_t delAckMaxCount,
+                 const TypeId& congControl,
+                 const std::string& desc);
 
 protected:
   virtual void CWndTrace (uint32_t oldValue, uint32_t newValue);
   virtual void RttTrace (Time oldTime, Time newTime);
   virtual void BytesInFlightTrace (uint32_t oldValue, uint32_t newValue);
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who);
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
   virtual void QueueDrop (SocketWho who);
   virtual void PhyDrop (SocketWho who);
   virtual void NormalClose (SocketWho who);
@@ -128,29 +134,32 @@ protected:
   virtual void ConfigureProperties ();
 
 private:
-  uint32_t m_segmentSize;             //!< Segment size
-  uint32_t m_packetSize;              //!< Size of the packets
-  uint32_t m_packets;                 //!< Number of packets
-  EventId  m_event;                   //!< Check event
-  bool     m_initial;                 //!< True on first run
-  uint32_t m_initialCwnd;             //!< Initial value of cWnd
-  uint32_t m_curCwnd;                 //!< Current sender cWnd
-  bool     m_isFullCwndSent;          //!< True if all bytes for that cWnd is sent and sender is waiting for an ACK
-  uint32_t m_bytesInFlight;           //!< Current bytes in flight
-  Time     m_prevTxTime;              //!< Time when Tx was previously called
-  uint16_t m_pacingSsRatio;           //!< Pacing factor during Slow Start
-  uint16_t m_pacingCaRatio;           //!< Pacing factor during Congestion Avoidance
-  uint32_t m_ssThresh;                //!< Slow start threshold
-  bool     m_paceInitialWindow;       //!< True if initial window should be paced
-  uint32_t m_delAckMaxCount;          //!< Delayed ack count for receiver
-  bool     m_isConnAboutToEnd;        //!< True when sender receives a FIN/ACK from receiver
-  Time     m_transmissionStartTime;   //!< Time at which sender starts data transmission
-  Time     m_expectedInterval;        //!< Theoretical estimate of the time at which next packet is scheduled for transmission
-  uint32_t m_packetsSent;             //!< Number of packets sent by sender so far
-  Time     m_nextPacketInterval;      //!< Time maintained by Tx () trace about interval at which next packet will be sent
-  Time     m_tracedRtt;               //!< Traced value of RTT, which may be different from the environment RTT in case of delayed ACKs
+  uint32_t m_segmentSize; //!< Segment size
+  uint32_t m_packetSize;  //!< Size of the packets
+  uint32_t m_packets;     //!< Number of packets
+  EventId m_event;        //!< Check event
+  bool m_initial;         //!< True on first run
+  uint32_t m_initialCwnd; //!< Initial value of cWnd
+  uint32_t m_curCwnd;     //!< Current sender cWnd
+  bool m_isFullCwndSent;  //!< True if all bytes for that cWnd is sent and sender is waiting for an
+                          //!< ACK
+  uint32_t m_bytesInFlight;     //!< Current bytes in flight
+  Time m_prevTxTime;            //!< Time when Tx was previously called
+  uint16_t m_pacingSsRatio;     //!< Pacing factor during Slow Start
+  uint16_t m_pacingCaRatio;     //!< Pacing factor during Congestion Avoidance
+  uint32_t m_ssThresh;          //!< Slow start threshold
+  bool m_paceInitialWindow;     //!< True if initial window should be paced
+  uint32_t m_delAckMaxCount;    //!< Delayed ack count for receiver
+  bool m_isConnAboutToEnd;      //!< True when sender receives a FIN/ACK from receiver
+  Time m_transmissionStartTime; //!< Time at which sender starts data transmission
+  Time m_expectedInterval;   //!< Theoretical estimate of the time at which next packet is scheduled
+                             //!< for transmission
+  uint32_t m_packetsSent;    //!< Number of packets sent by sender so far
+  Time m_nextPacketInterval; //!< Time maintained by Tx () trace about interval at which next packet
+                             //!< will be sent
+  Time m_tracedRtt; //!< Traced value of RTT, which may be different from the environment RTT in
+                    //!< case of delayed ACKs
 };
-
 
 TcpPacingTest::TcpPacingTest (uint32_t segmentSize,
                               uint32_t packetSize,
@@ -160,29 +169,29 @@ TcpPacingTest::TcpPacingTest (uint32_t segmentSize,
                               uint32_t ssThresh,
                               bool paceInitialWindow,
                               uint32_t delAckMaxCount,
-                              const TypeId &typeId,
-                              const std::string &desc)
-  : TcpGeneralTest (desc),
-    m_segmentSize (segmentSize),
-    m_packetSize (packetSize),
-    m_packets (packets),
-    m_initial (true),
-    m_initialCwnd (10),
-    m_curCwnd (0),
-    m_isFullCwndSent (true),
-    m_bytesInFlight (0),
-    m_prevTxTime (0),
-    m_pacingSsRatio (pacingSsRatio),
-    m_pacingCaRatio (pacingCaRatio),
-    m_ssThresh (ssThresh),
-    m_paceInitialWindow (paceInitialWindow),
-    m_delAckMaxCount (delAckMaxCount),
-    m_isConnAboutToEnd (false),
-    m_transmissionStartTime (Seconds (0)),
-    m_expectedInterval (Seconds (0)),
-    m_packetsSent (0),
-    m_nextPacketInterval (Seconds (0)),
-    m_tracedRtt (Seconds (0))
+                              const TypeId& typeId,
+                              const std::string& desc)
+    : TcpGeneralTest (desc),
+      m_segmentSize (segmentSize),
+      m_packetSize (packetSize),
+      m_packets (packets),
+      m_initial (true),
+      m_initialCwnd (10),
+      m_curCwnd (0),
+      m_isFullCwndSent (true),
+      m_bytesInFlight (0),
+      m_prevTxTime (0),
+      m_pacingSsRatio (pacingSsRatio),
+      m_pacingCaRatio (pacingCaRatio),
+      m_ssThresh (ssThresh),
+      m_paceInitialWindow (paceInitialWindow),
+      m_delAckMaxCount (delAckMaxCount),
+      m_isConnAboutToEnd (false),
+      m_transmissionStartTime (Seconds (0)),
+      m_expectedInterval (Seconds (0)),
+      m_packetsSent (0),
+      m_nextPacketInterval (Seconds (0)),
+      m_tracedRtt (Seconds (0))
 {
   m_congControlTypeId = typeId;
 }
@@ -199,7 +208,8 @@ TcpPacingTest::ConfigureEnvironment ()
   SetPropagationDelay (MilliSeconds (50));
 }
 
-void TcpPacingTest::ConfigureProperties ()
+void
+TcpPacingTest::ConfigureProperties ()
 {
   TcpGeneralTest::ConfigureProperties ();
   SetSegmentSize (SENDER, m_segmentSize);
@@ -208,8 +218,9 @@ void TcpPacingTest::ConfigureProperties ()
   SetPacingStatus (SENDER, true);
   SetPaceInitialWindow (SENDER, m_paceInitialWindow);
   SetDelAckMaxCount (RECEIVER, m_delAckMaxCount);
-  NS_LOG_DEBUG ("segSize: " << m_segmentSize << " ssthresh: " << m_ssThresh <<
-                " paceInitialWindow: " << m_paceInitialWindow << " delAckMaxCount " << m_delAckMaxCount);
+  NS_LOG_DEBUG ("segSize: " << m_segmentSize << " ssthresh: " << m_ssThresh
+                            << " paceInitialWindow: " << m_paceInitialWindow << " delAckMaxCount "
+                            << m_delAckMaxCount);
 }
 
 void
@@ -262,12 +273,13 @@ TcpPacingTest::UpdateExpectedInterval (void)
   else
     {
       // Use the estimate according to update equation
-      m_expectedInterval = Seconds ((m_segmentSize * m_tracedRtt.GetSeconds ()) / (factor * m_curCwnd));
+      m_expectedInterval
+          = Seconds ((m_segmentSize * m_tracedRtt.GetSeconds ()) / (factor * m_curCwnd));
     }
 }
 
 void
-TcpPacingTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpPacingTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
     {
@@ -288,7 +300,7 @@ TcpPacingTest::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
 }
 
 void
-TcpPacingTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpPacingTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 
@@ -301,17 +313,24 @@ TcpPacingTest::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
       // empty ACK, respectively, so start checking after three packets are sent
       bool beyondInitialDataSegment = (m_packetsSent > 3);
       Time actualInterval = Simulator::Now () - m_prevTxTime;
-      NS_LOG_DEBUG ("TX sent: packetsSent: " << m_packetsSent << " fullCwnd: " << m_isFullCwndSent << " nearEnd: " <<
-                    m_isConnAboutToEnd << " beyondInitialDataSegment " << beyondInitialDataSegment);
+      NS_LOG_DEBUG ("TX sent: packetsSent: " << m_packetsSent << " fullCwnd: " << m_isFullCwndSent
+                                             << " nearEnd: " << m_isConnAboutToEnd
+                                             << " beyondInitialDataSegment "
+                                             << beyondInitialDataSegment);
       if (!m_isFullCwndSent && !m_isConnAboutToEnd && beyondInitialDataSegment)
         {
-          // Consider a small error margin, and ensure that the actual and expected intervals lie within this error
+          // Consider a small error margin, and ensure that the actual and expected intervals lie
+          // within this error
           Time errorMargin = NanoSeconds (10);
-          NS_TEST_ASSERT_MSG_LT_OR_EQ (std::abs ((actualInterval - m_nextPacketInterval).GetSeconds ()), errorMargin.GetSeconds (), "Packet delivery in slow start didn't match pacing rate");
-          NS_LOG_DEBUG ("Pacing Check: interval (s): " << actualInterval.GetSeconds () <<
-                        " expected interval (s): " << m_nextPacketInterval.GetSeconds () <<
-                        " difference (s): " << std::abs ((actualInterval - m_nextPacketInterval).GetSeconds ()) <<
-                        " errorMargin (s): " << errorMargin.GetSeconds ());
+          NS_TEST_ASSERT_MSG_LT_OR_EQ (
+              std::abs ((actualInterval - m_nextPacketInterval).GetSeconds ()),
+              errorMargin.GetSeconds (),
+              "Packet delivery in slow start didn't match pacing rate");
+          NS_LOG_DEBUG ("Pacing Check: interval (s): "
+                        << actualInterval.GetSeconds () << " expected interval (s): "
+                        << m_nextPacketInterval.GetSeconds () << " difference (s): "
+                        << std::abs ((actualInterval - m_nextPacketInterval).GetSeconds ())
+                        << " errorMargin (s): " << errorMargin.GetSeconds ());
         }
 
       m_prevTxTime = Simulator::Now ();
@@ -362,7 +381,8 @@ TcpPacingTest::NormalClose (SocketWho who)
 class TcpPacingTestSuite : public TestSuite
 {
 public:
-  TcpPacingTestSuite () : TestSuite ("tcp-pacing-test", UNIT)
+  TcpPacingTestSuite ()
+      : TestSuite ("tcp-pacing-test", UNIT)
   {
     uint16_t pacingSsRatio = 200;
     uint16_t pacingCaRatio = 120;
@@ -376,19 +396,50 @@ public:
     std::string description;
 
     description = std::string ("Pacing case 1: Slow start only, no initial pacing");
-    AddTestCase (new TcpPacingTest (segmentSize, packetSize, numPackets, pacingSsRatio, pacingCaRatio, ssThresh, paceInitialWindow, delAckMaxCount, tid, description), TestCase::QUICK);
+    AddTestCase (new TcpPacingTest (segmentSize,
+                                    packetSize,
+                                    numPackets,
+                                    pacingSsRatio,
+                                    pacingCaRatio,
+                                    ssThresh,
+                                    paceInitialWindow,
+                                    delAckMaxCount,
+                                    tid,
+                                    description),
+                 TestCase::QUICK);
 
     paceInitialWindow = true;
     description = std::string ("Pacing case 2: Slow start only, initial pacing");
-    AddTestCase (new TcpPacingTest (segmentSize, packetSize, numPackets, pacingSsRatio, pacingCaRatio, ssThresh, paceInitialWindow, delAckMaxCount, tid, description), TestCase::QUICK);
+    AddTestCase (new TcpPacingTest (segmentSize,
+                                    packetSize,
+                                    numPackets,
+                                    pacingSsRatio,
+                                    pacingCaRatio,
+                                    ssThresh,
+                                    paceInitialWindow,
+                                    delAckMaxCount,
+                                    tid,
+                                    description),
+                 TestCase::QUICK);
 
     // set ssThresh to some smaller value to check that pacing
     // slows down in second half of slow start, then transitions to CA
-    description = std::string ("Pacing case 3: Slow start, followed by transition to Congestion avoidance, no initial pacing");
+    description = std::string ("Pacing case 3: Slow start, followed by transition to Congestion "
+                               "avoidance, no initial pacing");
     paceInitialWindow = false;
     ssThresh = 40;
     numPackets = 60;
-    AddTestCase (new TcpPacingTest (segmentSize, packetSize, numPackets, pacingSsRatio, pacingCaRatio, ssThresh, paceInitialWindow, delAckMaxCount, tid, description), TestCase::QUICK);
+    AddTestCase (new TcpPacingTest (segmentSize,
+                                    packetSize,
+                                    numPackets,
+                                    pacingSsRatio,
+                                    pacingCaRatio,
+                                    ssThresh,
+                                    paceInitialWindow,
+                                    delAckMaxCount,
+                                    tid,
+                                    description),
+                 TestCase::QUICK);
 
     // Repeat tests, but with more typical delAckMaxCount == 2
     delAckMaxCount = 2;
@@ -396,17 +447,48 @@ public:
     ssThresh = 1e9;
     numPackets = 40;
     description = std::string ("Pacing case 4: Slow start only, no initial pacing, delayed ACKs");
-    AddTestCase (new TcpPacingTest (segmentSize, packetSize, numPackets, pacingSsRatio, pacingCaRatio, ssThresh, paceInitialWindow, delAckMaxCount, tid, description), TestCase::QUICK);
+    AddTestCase (new TcpPacingTest (segmentSize,
+                                    packetSize,
+                                    numPackets,
+                                    pacingSsRatio,
+                                    pacingCaRatio,
+                                    ssThresh,
+                                    paceInitialWindow,
+                                    delAckMaxCount,
+                                    tid,
+                                    description),
+                 TestCase::QUICK);
 
     paceInitialWindow = true;
     description = std::string ("Pacing case 5: Slow start only, initial pacing, delayed ACKs");
-    AddTestCase (new TcpPacingTest (segmentSize, packetSize, numPackets, pacingSsRatio, pacingCaRatio, ssThresh, paceInitialWindow, delAckMaxCount, tid, description), TestCase::QUICK);
+    AddTestCase (new TcpPacingTest (segmentSize,
+                                    packetSize,
+                                    numPackets,
+                                    pacingSsRatio,
+                                    pacingCaRatio,
+                                    ssThresh,
+                                    paceInitialWindow,
+                                    delAckMaxCount,
+                                    tid,
+                                    description),
+                 TestCase::QUICK);
 
-    description = std::string ("Pacing case 6: Slow start, followed by transition to Congestion avoidance, no initial pacing, delayed ACKs");
+    description = std::string ("Pacing case 6: Slow start, followed by transition to Congestion "
+                               "avoidance, no initial pacing, delayed ACKs");
     paceInitialWindow = false;
     ssThresh = 40;
     numPackets = 60;
-    AddTestCase (new TcpPacingTest (segmentSize, packetSize, numPackets, pacingSsRatio, pacingCaRatio, ssThresh, paceInitialWindow, delAckMaxCount, tid, description), TestCase::QUICK);
+    AddTestCase (new TcpPacingTest (segmentSize,
+                                    packetSize,
+                                    numPackets,
+                                    pacingSsRatio,
+                                    pacingCaRatio,
+                                    ssThresh,
+                                    paceInitialWindow,
+                                    delAckMaxCount,
+                                    tid,
+                                    description),
+                 TestCase::QUICK);
   }
 };
 

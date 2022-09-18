@@ -18,22 +18,24 @@
  * Author: Sebastien Vincent <vincent@clarinet.u-strasbg.fr>
  */
 
-#include <netinet/in.h>
-#include <sys/socket.h>
-#include <sys/types.h>
+#include "ipv6-raw-socket-impl.h"
+
+#include "icmpv6-header.h"
+#include "icmpv6-l4-protocol.h"
+#include "ipv6-l3-protocol.h"
+
 #include "ns3/inet6-socket-address.h"
+#include "ns3/ipv6-packet-info-tag.h"
+#include "ns3/ipv6-route.h"
+#include "ns3/ipv6-routing-protocol.h"
+#include "ns3/log.h"
 #include "ns3/node.h"
 #include "ns3/packet.h"
 #include "ns3/uinteger.h"
-#include "ns3/log.h"
-#include "ns3/ipv6-route.h"
-#include "ns3/ipv6-routing-protocol.h"
-#include "ns3/ipv6-packet-info-tag.h"
 
-#include "ipv6-l3-protocol.h"
-#include "ipv6-raw-socket-impl.h"
-#include "icmpv6-header.h"
-#include "icmpv6-l4-protocol.h"
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <sys/types.h>
 
 namespace ns3
 {
@@ -42,16 +44,17 @@ NS_LOG_COMPONENT_DEFINE ("Ipv6RawSocketImpl");
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6RawSocketImpl);
 
-TypeId Ipv6RawSocketImpl::GetTypeId ()
+TypeId
+Ipv6RawSocketImpl::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ipv6RawSocketImpl")
-    .SetParent<Socket> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("Protocol", "Protocol number to match.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&Ipv6RawSocketImpl::m_protocol),
-                   MakeUintegerChecker<uint16_t> ())
-  ;
+                          .SetParent<Socket> ()
+                          .SetGroupName ("Internet")
+                          .AddAttribute ("Protocol",
+                                         "Protocol number to match.",
+                                         UintegerValue (0),
+                                         MakeUintegerAccessor (&Ipv6RawSocketImpl::m_protocol),
+                                         MakeUintegerChecker<uint16_t> ());
   return tid;
 }
 
@@ -69,38 +72,45 @@ Ipv6RawSocketImpl::Ipv6RawSocketImpl ()
 }
 
 Ipv6RawSocketImpl::~Ipv6RawSocketImpl ()
-{}
+{
+}
 
-void Ipv6RawSocketImpl::DoDispose ()
+void
+Ipv6RawSocketImpl::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
   m_node = 0;
   Socket::DoDispose ();
 }
 
-void Ipv6RawSocketImpl::SetNode (Ptr<Node> node)
+void
+Ipv6RawSocketImpl::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
   m_node = node;
 }
 
-Ptr<Node> Ipv6RawSocketImpl::GetNode () const
+Ptr<Node>
+Ipv6RawSocketImpl::GetNode () const
 {
   return m_node;
 }
 
-enum Socket::SocketErrno Ipv6RawSocketImpl::GetErrno () const
+enum Socket::SocketErrno
+Ipv6RawSocketImpl::GetErrno () const
 {
   NS_LOG_FUNCTION (this);
   return m_err;
 }
 
-enum Socket::SocketType Ipv6RawSocketImpl::GetSocketType () const
+enum Socket::SocketType
+Ipv6RawSocketImpl::GetSocketType () const
 {
   return NS3_SOCK_RAW;
 }
 
-int Ipv6RawSocketImpl::Bind (const Address& address)
+int
+Ipv6RawSocketImpl::Bind (const Address& address)
 {
   NS_LOG_FUNCTION (this << address);
 
@@ -114,19 +124,22 @@ int Ipv6RawSocketImpl::Bind (const Address& address)
   return 0;
 }
 
-int Ipv6RawSocketImpl::Bind ()
+int
+Ipv6RawSocketImpl::Bind ()
 {
   NS_LOG_FUNCTION (this);
   m_src = Ipv6Address::GetAny ();
   return 0;
 }
 
-int Ipv6RawSocketImpl::Bind6 ()
+int
+Ipv6RawSocketImpl::Bind6 ()
 {
-  return(Bind ());
+  return (Bind ());
 }
 
-int Ipv6RawSocketImpl::GetSockName (Address& address) const
+int
+Ipv6RawSocketImpl::GetSockName (Address& address) const
 {
   NS_LOG_FUNCTION (this);
   address = Inet6SocketAddress (m_src, 0);
@@ -149,7 +162,8 @@ Ipv6RawSocketImpl::GetPeerName (Address& address) const
   return 0;
 }
 
-int Ipv6RawSocketImpl::Close ()
+int
+Ipv6RawSocketImpl::Close ()
 {
   NS_LOG_FUNCTION (this);
   Ptr<Ipv6L3Protocol> ipv6 = m_node->GetObject<Ipv6L3Protocol> ();
@@ -162,21 +176,24 @@ int Ipv6RawSocketImpl::Close ()
   return 0;
 }
 
-int Ipv6RawSocketImpl::ShutdownSend ()
+int
+Ipv6RawSocketImpl::ShutdownSend ()
 {
   NS_LOG_FUNCTION (this);
   m_shutdownSend = true;
   return 0;
 }
 
-int Ipv6RawSocketImpl::ShutdownRecv ()
+int
+Ipv6RawSocketImpl::ShutdownRecv ()
 {
   NS_LOG_FUNCTION (this);
   m_shutdownRecv = true;
   return 0;
 }
 
-int Ipv6RawSocketImpl::Connect (const Address& address)
+int
+Ipv6RawSocketImpl::Connect (const Address& address)
 {
   NS_LOG_FUNCTION (this << address);
 
@@ -191,21 +208,24 @@ int Ipv6RawSocketImpl::Connect (const Address& address)
   return 0;
 }
 
-int Ipv6RawSocketImpl::Listen ()
+int
+Ipv6RawSocketImpl::Listen ()
 {
   NS_LOG_FUNCTION (this);
   m_err = Socket::ERROR_OPNOTSUPP;
   return -1;
 }
 
-int Ipv6RawSocketImpl::Send (Ptr<Packet> p, uint32_t flags)
+int
+Ipv6RawSocketImpl::Send (Ptr<Packet> p, uint32_t flags)
 {
   NS_LOG_FUNCTION (this << p << flags);
   Inet6SocketAddress to = Inet6SocketAddress (m_dst, m_protocol);
   return SendTo (p, flags, to);
 }
 
-int Ipv6RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags, const Address& toAddress)
+int
+Ipv6RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags, const Address& toAddress)
 {
   NS_LOG_FUNCTION (this << p << flags << toAddress);
 
@@ -244,7 +264,7 @@ int Ipv6RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags, const Address& toA
       hdr.SetDestination (dst);
       SocketErrno err = ERROR_NOTERROR;
       Ptr<Ipv6Route> route = 0;
-      Ptr<NetDevice> oif = m_boundnetdevice; //specify non-zero if bound to a specific device
+      Ptr<NetDevice> oif = m_boundnetdevice; // specify non-zero if bound to a specific device
 
       if (!m_src.IsAny ())
         {
@@ -264,12 +284,15 @@ int Ipv6RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags, const Address& toA
                * as we cannot determine source IPv6 address at application level
                */
               uint8_t type;
-              p->CopyData (&type, sizeof(type));
+              p->CopyData (&type, sizeof (type));
               if (type == Icmpv6Header::ICMPV6_ECHO_REQUEST)
                 {
                   Icmpv6Echo hdr (1);
                   p->RemoveHeader (hdr);
-                  hdr.CalculatePseudoHeaderChecksum (route->GetSource (), dst, p->GetSize () + hdr.GetSerializedSize (), Icmpv6L4Protocol::GetStaticProtocolNumber ());
+                  hdr.CalculatePseudoHeaderChecksum (route->GetSource (),
+                                                     dst,
+                                                     p->GetSize () + hdr.GetSerializedSize (),
+                                                     Icmpv6L4Protocol::GetStaticProtocolNumber ());
                   p->AddHeader (hdr);
                 }
             }
@@ -296,14 +319,16 @@ int Ipv6RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags, const Address& toA
   return 0;
 }
 
-Ptr<Packet> Ipv6RawSocketImpl::Recv (uint32_t maxSize, uint32_t flags)
+Ptr<Packet>
+Ipv6RawSocketImpl::Recv (uint32_t maxSize, uint32_t flags)
 {
   NS_LOG_FUNCTION (this << maxSize << flags);
   Address tmp;
   return RecvFrom (maxSize, flags, tmp);
 }
 
-Ptr<Packet> Ipv6RawSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress)
+Ptr<Packet>
+Ipv6RawSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress)
 {
   NS_LOG_FUNCTION (this << maxSize << flags << fromAddress);
 
@@ -331,16 +356,19 @@ Ptr<Packet> Ipv6RawSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags, Addre
 }
 
 void
-Ipv6RawSocketImpl::Ipv6JoinGroup (Ipv6Address address, Socket::Ipv6MulticastFilterMode filterMode, std::vector<Ipv6Address> sourceAddresses)
+Ipv6RawSocketImpl::Ipv6JoinGroup (Ipv6Address address,
+                                  Socket::Ipv6MulticastFilterMode filterMode,
+                                  std::vector<Ipv6Address> sourceAddresses)
 {
   NS_LOG_FUNCTION (this << address << &filterMode << &sourceAddresses);
 
   // We can join only one multicast group (or change its params)
-  NS_ASSERT_MSG ((m_ipv6MulticastGroupAddress == address || m_ipv6MulticastGroupAddress.IsAny ()), "Can join only one IPv6 multicast group.");
+  NS_ASSERT_MSG ((m_ipv6MulticastGroupAddress == address || m_ipv6MulticastGroupAddress.IsAny ()),
+                 "Can join only one IPv6 multicast group.");
 
   m_ipv6MulticastGroupAddress = address;
 
-  Ptr<Ipv6L3Protocol> ipv6l3 = m_node->GetObject <Ipv6L3Protocol> ();
+  Ptr<Ipv6L3Protocol> ipv6l3 = m_node->GetObject<Ipv6L3Protocol> ();
   if (ipv6l3)
     {
       if (filterMode == INCLUDE && sourceAddresses.empty ())
@@ -374,13 +402,15 @@ Ipv6RawSocketImpl::Ipv6JoinGroup (Ipv6Address address, Socket::Ipv6MulticastFilt
     }
 }
 
-uint32_t Ipv6RawSocketImpl::GetTxAvailable () const
+uint32_t
+Ipv6RawSocketImpl::GetTxAvailable () const
 {
   NS_LOG_FUNCTION (this);
   return 0xffffffff;
 }
 
-uint32_t Ipv6RawSocketImpl::GetRxAvailable () const
+uint32_t
+Ipv6RawSocketImpl::GetRxAvailable () const
 {
   NS_LOG_FUNCTION (this);
   uint32_t rx = 0;
@@ -393,7 +423,8 @@ uint32_t Ipv6RawSocketImpl::GetRxAvailable () const
   return rx;
 }
 
-bool Ipv6RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv6Header hdr, Ptr<NetDevice> device)
+bool
+Ipv6RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv6Header hdr, Ptr<NetDevice> device)
 {
   NS_LOG_FUNCTION (this << *p << hdr << device);
 
@@ -489,38 +520,37 @@ Ipv6RawSocketImpl::GetAllowBroadcast () const
 void
 Ipv6RawSocketImpl::Icmpv6FilterSetPassAll ()
 {
-  memset (&m_icmpFilter, 0xff, sizeof(Icmpv6Filter));
+  memset (&m_icmpFilter, 0xff, sizeof (Icmpv6Filter));
 }
 
 void
 Ipv6RawSocketImpl::Icmpv6FilterSetBlockAll ()
 {
-  memset (&m_icmpFilter, 0x00, sizeof(Icmpv6Filter));
+  memset (&m_icmpFilter, 0x00, sizeof (Icmpv6Filter));
 }
 
 void
 Ipv6RawSocketImpl::Icmpv6FilterSetPass (uint8_t type)
 {
-  (m_icmpFilter.icmpv6Filt[(type) >> 5]) |= (uint32_t (1) << ((type) & 31));
+  (m_icmpFilter.icmpv6Filt[(type) >> 5]) |= (uint32_t (1) << ((type)&31));
 }
 
 void
 Ipv6RawSocketImpl::Icmpv6FilterSetBlock (uint8_t type)
 {
-  (m_icmpFilter.icmpv6Filt[(type) >> 5]) &= ~(uint32_t (1) << ((type) & 31));
+  (m_icmpFilter.icmpv6Filt[(type) >> 5]) &= ~(uint32_t (1) << ((type)&31));
 }
 
 bool
 Ipv6RawSocketImpl::Icmpv6FilterWillPass (uint8_t type)
 {
-  return (((m_icmpFilter.icmpv6Filt[(type) >> 5]) & (uint32_t (1) << ((type) & 31))) != 0);
+  return (((m_icmpFilter.icmpv6Filt[(type) >> 5]) & (uint32_t (1) << ((type)&31))) != 0);
 }
 
 bool
 Ipv6RawSocketImpl::Icmpv6FilterWillBlock (uint8_t type)
 {
-  return (((m_icmpFilter.icmpv6Filt[(type) >> 5]) & (uint32_t (1) << ((type) & 31))) == 0);
+  return (((m_icmpFilter.icmpv6Filt[(type) >> 5]) & (uint32_t (1) << ((type)&31))) == 0);
 }
 
 } /* namespace ns3 */
-

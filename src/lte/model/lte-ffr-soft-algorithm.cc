@@ -20,10 +20,12 @@
  */
 
 #include "lte-ffr-soft-algorithm.h"
-#include <ns3/log.h>
-#include "ns3/boolean.h"
 
-namespace ns3 {
+#include "ns3/boolean.h"
+#include <ns3/log.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteFfrSoftAlgorithm");
 
@@ -32,81 +34,58 @@ NS_OBJECT_ENSURE_REGISTERED (LteFfrSoftAlgorithm);
 /// FfrSoftDownlinkDefaultConfiguration structure
 static const struct FfrSoftDownlinkDefaultConfiguration
 {
-  uint8_t cellId; ///< cell ID
-  uint8_t dlBandwidth; ///< DL bandwidth
+  uint8_t cellId;               ///< cell ID
+  uint8_t dlBandwidth;          ///< DL bandwidth
   uint8_t dlCommonSubBandwidth; ///< DL common subbandwidth
-  uint8_t dlEdgeSubBandOffset; ///< DL edge subband offset
-  uint8_t dlEdgeSubBandwidth; ///< DL edge subbandwidth
+  uint8_t dlEdgeSubBandOffset;  ///< DL edge subband offset
+  uint8_t dlEdgeSubBandwidth;   ///< DL edge subbandwidth
 } g_ffrSoftDownlinkDefaultConfiguration[] = {
-  { 1, 15, 2, 0, 4},
-  { 2, 15, 2, 4, 4},
-  { 3, 15, 2, 8, 4},
-  { 1, 25, 6, 0, 6},
-  { 2, 25, 6, 6, 6},
-  { 3, 25, 6, 12, 6},
-  { 1, 50, 21, 0, 9},
-  { 2, 50, 21, 9, 9},
-  { 3, 50, 21, 18, 11},
-  { 1, 75, 36, 0, 12},
-  { 2, 75, 36, 12, 12},
-  { 3, 75, 36, 24, 15},
-  { 1, 100, 28, 0, 24},
-  { 2, 100, 28, 24, 24},
-  { 3, 100, 28, 48, 24}
+  { 1, 15, 2, 0, 4 },    { 2, 15, 2, 4, 4 },     { 3, 15, 2, 8, 4 },    { 1, 25, 6, 0, 6 },
+  { 2, 25, 6, 6, 6 },    { 3, 25, 6, 12, 6 },    { 1, 50, 21, 0, 9 },   { 2, 50, 21, 9, 9 },
+  { 3, 50, 21, 18, 11 }, { 1, 75, 36, 0, 12 },   { 2, 75, 36, 12, 12 }, { 3, 75, 36, 24, 15 },
+  { 1, 100, 28, 0, 24 }, { 2, 100, 28, 24, 24 }, { 3, 100, 28, 48, 24 }
 }; ///< the soft downlink default configuration
 
 /// FfrSoftUplinkDefaultConfiguration structure
 static const struct FfrSoftUplinkDefaultConfiguration
 {
-  uint8_t cellId; ///< cell ID
-  uint8_t ulBandwidth; ///< UL bandwidth
+  uint8_t cellId;               ///< cell ID
+  uint8_t ulBandwidth;          ///< UL bandwidth
   uint8_t ulCommonSubBandwidth; ///< UL common subbandwidth
-  uint8_t ulEdgeSubBandOffset; ///< UL edge subband offset
-  uint8_t ulEdgeSubBandwidth; ///< edge subbandwidth
+  uint8_t ulEdgeSubBandOffset;  ///< UL edge subband offset
+  uint8_t ulEdgeSubBandwidth;   ///< edge subbandwidth
 } g_ffrSoftUplinkDefaultConfiguration[] = {
-  { 1, 15, 3, 0, 4},
-  { 2, 15, 3, 4, 4},
-  { 3, 15, 3, 8, 4},
-  { 1, 25, 6, 0, 6},
-  { 2, 25, 6, 6, 6},
-  { 3, 25, 6, 12, 6},
-  { 1, 50, 21, 0, 9},
-  { 2, 50, 21, 9, 9},
-  { 3, 50, 21, 18, 11},
-  { 1, 75, 36, 0, 12},
-  { 2, 75, 36, 12, 12},
-  { 3, 75, 36, 24, 15},
-  { 1, 100, 28, 0, 24},
-  { 2, 100, 28, 24, 24},
-  { 3, 100, 28, 48, 24}
+  { 1, 15, 3, 0, 4 },    { 2, 15, 3, 4, 4 },     { 3, 15, 3, 8, 4 },    { 1, 25, 6, 0, 6 },
+  { 2, 25, 6, 6, 6 },    { 3, 25, 6, 12, 6 },    { 1, 50, 21, 0, 9 },   { 2, 50, 21, 9, 9 },
+  { 3, 50, 21, 18, 11 }, { 1, 75, 36, 0, 12 },   { 2, 75, 36, 12, 12 }, { 3, 75, 36, 24, 15 },
+  { 1, 100, 28, 0, 24 }, { 2, 100, 28, 24, 24 }, { 3, 100, 28, 48, 24 }
 }; ///< the soft uplink default configuration
 
 /** \returns number of downlink configurations */
-const uint16_t NUM_DOWNLINK_CONFS (sizeof (g_ffrSoftDownlinkDefaultConfiguration) / sizeof (FfrSoftDownlinkDefaultConfiguration));
+const uint16_t NUM_DOWNLINK_CONFS (sizeof (g_ffrSoftDownlinkDefaultConfiguration)
+                                   / sizeof (FfrSoftDownlinkDefaultConfiguration));
 /** \returns number of uplink configurations */
-const uint16_t NUM_UPLINK_CONFS (sizeof (g_ffrSoftUplinkDefaultConfiguration) / sizeof (FfrSoftUplinkDefaultConfiguration));
-
+const uint16_t NUM_UPLINK_CONFS (sizeof (g_ffrSoftUplinkDefaultConfiguration)
+                                 / sizeof (FfrSoftUplinkDefaultConfiguration));
 
 LteFfrSoftAlgorithm::LteFfrSoftAlgorithm ()
-  : m_ffrSapUser (0),
-    m_ffrRrcSapUser (0),
-    m_dlEdgeSubBandOffset (0),
-    m_dlEdgeSubBandwidth (0),
-    m_ulEdgeSubBandOffset (0),
-    m_ulEdgeSubBandwidth (0),
-    m_measId (0)
+    : m_ffrSapUser (0),
+      m_ffrRrcSapUser (0),
+      m_dlEdgeSubBandOffset (0),
+      m_dlEdgeSubBandwidth (0),
+      m_ulEdgeSubBandOffset (0),
+      m_ulEdgeSubBandwidth (0),
+      m_measId (0)
 {
   NS_LOG_FUNCTION (this);
   m_ffrSapProvider = new MemberLteFfrSapProvider<LteFfrSoftAlgorithm> (this);
   m_ffrRrcSapProvider = new MemberLteFfrRrcSapProvider<LteFfrSoftAlgorithm> (this);
 }
 
-
 LteFfrSoftAlgorithm::~LteFfrSoftAlgorithm ()
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 void
 LteFfrSoftAlgorithm::DoDispose ()
@@ -116,94 +95,98 @@ LteFfrSoftAlgorithm::DoDispose ()
   delete m_ffrRrcSapProvider;
 }
 
-
 TypeId
 LteFfrSoftAlgorithm::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::LteFfrSoftAlgorithm")
-    .SetParent<LteFfrAlgorithm> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<LteFfrSoftAlgorithm> ()
-    .AddAttribute ("UlCommonSubBandwidth",
-                   "Uplink Medium (Common) SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (6),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_ulCommonSubBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("UlEdgeSubBandOffset",
-                   "Uplink Edge SubBand Offset in number of Resource Block Groups",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_ulEdgeSubBandOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("UlEdgeSubBandwidth",
-                   "Uplink Edge SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (6),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_ulEdgeSubBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlCommonSubBandwidth",
-                   "Downlink Medium (Common) SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (6),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_dlCommonSubBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlEdgeSubBandOffset",
-                   "Downlink Edge SubBand Offset in number of Resource Block Groups",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_dlEdgeSubBandOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlEdgeSubBandwidth",
-                   "Downlink Edge SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_dlEdgeSubBandwidth),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("CenterRsrqThreshold",
-                   "If the RSRQ of is worse than this threshold, UE should be served in Medium sub-band",
-                   UintegerValue (30),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_centerSubBandThreshold),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("EdgeRsrqThreshold",
-                   "If the RSRQ of is worse than this threshold, UE should be served in Edge sub-band",
-                   UintegerValue (20),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_edgeSubBandThreshold),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("CenterAreaPowerOffset",
-                   "PdschConfigDedicated::Pa value for Center Sub-band, default value dB0",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_centerAreaPowerOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("MediumAreaPowerOffset",
-                   "PdschConfigDedicated::Pa value for Medium Sub-band, default value dB0",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_mediumAreaPowerOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("EdgeAreaPowerOffset",
-                   "PdschConfigDedicated::Pa value for Edge Sub-band, default value dB0",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_edgeAreaPowerOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("CenterAreaTpc",
-                   "TPC value which will be set in DL-DCI for UEs in center area"
-                   "Absolute mode is used, default value 1 is mapped to -1 according to"
-                   "TS36.213 Table 5.1.1.1-2",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_centerAreaTpc),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("MediumAreaTpc",
-                   "TPC value which will be set in DL-DCI for UEs in medium area"
-                   "Absolute mode is used, default value 1 is mapped to -1 according to"
-                   "TS36.213 Table 5.1.1.1-2",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_mediumAreaTpc),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("EdgeAreaTpc",
-                   "TPC value which will be set in DL-DCI for UEs in edge area"
-                   "Absolute mode is used, default value 1 is mapped to -1 according to"
-                   "TS36.213 Table 5.1.1.1-2",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_edgeAreaTpc),
-                   MakeUintegerChecker<uint8_t> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteFfrSoftAlgorithm")
+            .SetParent<LteFfrAlgorithm> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<LteFfrSoftAlgorithm> ()
+            .AddAttribute ("UlCommonSubBandwidth",
+                           "Uplink Medium (Common) SubBandwidth Configuration in number of "
+                           "Resource Block Groups",
+                           UintegerValue (6),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_ulCommonSubBandwidth),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("UlEdgeSubBandOffset",
+                           "Uplink Edge SubBand Offset in number of Resource Block Groups",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_ulEdgeSubBandOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "UlEdgeSubBandwidth",
+                "Uplink Edge SubBandwidth Configuration in number of Resource Block Groups",
+                UintegerValue (6),
+                MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_ulEdgeSubBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("DlCommonSubBandwidth",
+                           "Downlink Medium (Common) SubBandwidth Configuration in number of "
+                           "Resource Block Groups",
+                           UintegerValue (6),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_dlCommonSubBandwidth),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("DlEdgeSubBandOffset",
+                           "Downlink Edge SubBand Offset in number of Resource Block Groups",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_dlEdgeSubBandOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "DlEdgeSubBandwidth",
+                "Downlink Edge SubBandwidth Configuration in number of Resource Block Groups",
+                UintegerValue (0),
+                MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_dlEdgeSubBandwidth),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("CenterRsrqThreshold",
+                           "If the RSRQ of is worse than this threshold, UE should be served in "
+                           "Medium sub-band",
+                           UintegerValue (30),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_centerSubBandThreshold),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "EdgeRsrqThreshold",
+                "If the RSRQ of is worse than this threshold, UE should be served in Edge sub-band",
+                UintegerValue (20),
+                MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_edgeSubBandThreshold),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("CenterAreaPowerOffset",
+                           "PdschConfigDedicated::Pa value for Center Sub-band, default value dB0",
+                           UintegerValue (5),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_centerAreaPowerOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("MediumAreaPowerOffset",
+                           "PdschConfigDedicated::Pa value for Medium Sub-band, default value dB0",
+                           UintegerValue (5),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_mediumAreaPowerOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("EdgeAreaPowerOffset",
+                           "PdschConfigDedicated::Pa value for Edge Sub-band, default value dB0",
+                           UintegerValue (5),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_edgeAreaPowerOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("CenterAreaTpc",
+                           "TPC value which will be set in DL-DCI for UEs in center area"
+                           "Absolute mode is used, default value 1 is mapped to -1 according to"
+                           "TS36.213 Table 5.1.1.1-2",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_centerAreaTpc),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("MediumAreaTpc",
+                           "TPC value which will be set in DL-DCI for UEs in medium area"
+                           "Absolute mode is used, default value 1 is mapped to -1 according to"
+                           "TS36.213 Table 5.1.1.1-2",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_mediumAreaTpc),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("EdgeAreaTpc",
+                           "TPC value which will be set in DL-DCI for UEs in edge area"
+                           "Absolute mode is used, default value 1 is mapped to -1 according to"
+                           "TS36.213 Table 5.1.1.1-2",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&LteFfrSoftAlgorithm::m_edgeAreaTpc),
+                           MakeUintegerChecker<uint8_t> ());
   return tid;
 }
-
 
 void
 LteFfrSoftAlgorithm::SetLteFfrSapUser (LteFfrSapUser* s)
@@ -211,7 +194,6 @@ LteFfrSoftAlgorithm::SetLteFfrSapUser (LteFfrSapUser* s)
   NS_LOG_FUNCTION (this << s);
   m_ffrSapUser = s;
 }
-
 
 LteFfrSapProvider*
 LteFfrSoftAlgorithm::GetLteFfrSapProvider ()
@@ -227,7 +209,6 @@ LteFfrSoftAlgorithm::SetLteFfrRrcSapUser (LteFfrRrcSapUser* s)
   m_ffrRrcSapUser = s;
 }
 
-
 LteFfrRrcSapProvider*
 LteFfrSoftAlgorithm::GetLteFfrRrcSapProvider ()
 {
@@ -235,15 +216,14 @@ LteFfrSoftAlgorithm::GetLteFfrRrcSapProvider ()
   return m_ffrRrcSapProvider;
 }
 
-
 void
 LteFfrSoftAlgorithm::DoInitialize ()
 {
   NS_LOG_FUNCTION (this);
   LteFfrAlgorithm::DoInitialize ();
 
-  NS_ASSERT_MSG (m_dlBandwidth > 14,"DlBandwidth must be at least 15 to use FFR algorithms");
-  NS_ASSERT_MSG (m_ulBandwidth > 14,"UlBandwidth must be at least 15 to use FFR algorithms");
+  NS_ASSERT_MSG (m_dlBandwidth > 14, "DlBandwidth must be at least 15 to use FFR algorithms");
+  NS_ASSERT_MSG (m_ulBandwidth > 14, "UlBandwidth must be at least 15 to use FFR algorithms");
 
   if (m_frCellTypeId != 0)
     {
@@ -252,7 +232,8 @@ LteFfrSoftAlgorithm::DoInitialize ()
     }
 
   NS_LOG_LOGIC (this << " requesting Event A1 measurements"
-                     << " (threshold = 0" << ")");
+                     << " (threshold = 0"
+                     << ")");
   LteRrcSap::ReportConfigEutra reportConfig;
   reportConfig.eventId = LteRrcSap::ReportConfigEutra::EVENT_A1;
   reportConfig.threshold1.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
@@ -322,29 +303,32 @@ LteFfrSoftAlgorithm::InitializeDownlinkRbgMaps ()
   m_dlMediumRbgMap.resize (m_dlBandwidth / rbgSize, false);
   m_dlEdgeRbgMap.resize (m_dlBandwidth / rbgSize, false);
 
-  NS_ASSERT_MSG (m_dlCommonSubBandwidth <= m_dlBandwidth,"DlCommonSubBandwidth higher than DlBandwidth");
+  NS_ASSERT_MSG (m_dlCommonSubBandwidth <= m_dlBandwidth,
+                 "DlCommonSubBandwidth higher than DlBandwidth");
   NS_ASSERT_MSG (m_dlCommonSubBandwidth + m_dlEdgeSubBandOffset <= m_dlBandwidth,
                  "DlCommonSubBandwidth + DlEdgeSubBandOffset higher than DlBandwidth");
-  NS_ASSERT_MSG (m_dlEdgeSubBandOffset <= m_dlBandwidth,"DlEdgeSubBandOffset higher than DlBandwidth");
-  NS_ASSERT_MSG (m_dlEdgeSubBandwidth <= m_dlBandwidth,"DlEdgeSubBandwidth higher than DlBandwidth");
-  NS_ASSERT_MSG ((m_dlCommonSubBandwidth + m_dlEdgeSubBandOffset + m_dlEdgeSubBandwidth) <= m_dlBandwidth,
-                 "(DlCommonSubBandwidth + DlEdgeSubBandOffset+DlEdgeSubBandwidth) higher than DlBandwidth");
+  NS_ASSERT_MSG (m_dlEdgeSubBandOffset <= m_dlBandwidth,
+                 "DlEdgeSubBandOffset higher than DlBandwidth");
+  NS_ASSERT_MSG (m_dlEdgeSubBandwidth <= m_dlBandwidth,
+                 "DlEdgeSubBandwidth higher than DlBandwidth");
+  NS_ASSERT_MSG (
+      (m_dlCommonSubBandwidth + m_dlEdgeSubBandOffset + m_dlEdgeSubBandwidth) <= m_dlBandwidth,
+      "(DlCommonSubBandwidth + DlEdgeSubBandOffset+DlEdgeSubBandwidth) higher than DlBandwidth");
 
-  for (uint8_t i = 0;
-       i < m_dlCommonSubBandwidth / rbgSize; i++)
+  for (uint8_t i = 0; i < m_dlCommonSubBandwidth / rbgSize; i++)
     {
       m_dlMediumRbgMap[i] = true;
       m_dlCenterRbgMap[i] = false;
     }
 
   for (uint8_t i = (m_dlCommonSubBandwidth + m_dlEdgeSubBandOffset) / rbgSize;
-       i < (m_dlCommonSubBandwidth + m_dlEdgeSubBandOffset + m_dlEdgeSubBandwidth) / rbgSize; i++)
+       i < (m_dlCommonSubBandwidth + m_dlEdgeSubBandOffset + m_dlEdgeSubBandwidth) / rbgSize;
+       i++)
     {
       m_dlEdgeRbgMap[i] = true;
       m_dlCenterRbgMap[i] = false;
     }
 }
-
 
 void
 LteFfrSoftAlgorithm::InitializeUplinkRbgMaps ()
@@ -359,30 +343,34 @@ LteFfrSoftAlgorithm::InitializeUplinkRbgMaps ()
   m_ulMediumRbgMap.resize (m_ulBandwidth, false);
   m_ulEdgeRbgMap.resize (m_ulBandwidth, false);
 
-  NS_ASSERT_MSG (m_ulCommonSubBandwidth <= m_ulBandwidth,"UlCommonSubBandwidth higher than UlBandwidth");
+  NS_ASSERT_MSG (m_ulCommonSubBandwidth <= m_ulBandwidth,
+                 "UlCommonSubBandwidth higher than UlBandwidth");
   NS_ASSERT_MSG (m_ulCommonSubBandwidth + m_ulEdgeSubBandOffset <= m_ulBandwidth,
                  "UlCommonSubBandwidth + UlEdgeSubBandOffset higher than UlBandwidth");
-  NS_ASSERT_MSG (m_ulEdgeSubBandOffset <= m_ulBandwidth,"UlEdgeSubBandOffset higher than UlBandwidth");
-  NS_ASSERT_MSG (m_ulEdgeSubBandwidth <= m_ulBandwidth,"UlEdgeSubBandwidth higher than UlBandwidth");
-  NS_ASSERT_MSG ((m_ulCommonSubBandwidth + m_ulEdgeSubBandOffset + m_ulEdgeSubBandwidth) <= m_ulBandwidth,
-                 "(UlCommonSubBandwidth + UlEdgeSubBandOffset+UlEdgeSubBandwidth) higher than UlBandwidth");
+  NS_ASSERT_MSG (m_ulEdgeSubBandOffset <= m_ulBandwidth,
+                 "UlEdgeSubBandOffset higher than UlBandwidth");
+  NS_ASSERT_MSG (m_ulEdgeSubBandwidth <= m_ulBandwidth,
+                 "UlEdgeSubBandwidth higher than UlBandwidth");
+  NS_ASSERT_MSG (
+      (m_ulCommonSubBandwidth + m_ulEdgeSubBandOffset + m_ulEdgeSubBandwidth) <= m_ulBandwidth,
+      "(UlCommonSubBandwidth + UlEdgeSubBandOffset+UlEdgeSubBandwidth) higher than UlBandwidth");
 
-  for (uint8_t i = 0;
-       i < m_ulCommonSubBandwidth; i++)
+  for (uint8_t i = 0; i < m_ulCommonSubBandwidth; i++)
     {
       m_ulMediumRbgMap[i] = true;
       m_ulCenterRbgMap[i] = false;
     }
 
   for (uint8_t i = (m_ulCommonSubBandwidth + m_ulEdgeSubBandOffset);
-       i < (m_ulCommonSubBandwidth + m_ulEdgeSubBandOffset + m_ulEdgeSubBandwidth); i++)
+       i < (m_ulCommonSubBandwidth + m_ulEdgeSubBandOffset + m_ulEdgeSubBandwidth);
+       i++)
     {
       m_ulEdgeRbgMap[i] = true;
       m_ulCenterRbgMap[i] = false;
     }
 }
 
-std::vector <bool>
+std::vector<bool>
 LteFfrSoftAlgorithm::DoGetAvailableDlRbg ()
 {
   NS_LOG_FUNCTION (this);
@@ -407,28 +395,27 @@ LteFfrSoftAlgorithm::DoIsDlRbgAvailableForUe (int rbgId, uint16_t rnti)
 
   bool isCenterRbg = m_dlCenterRbgMap[rbgId];
   bool isMediumRbg = m_dlMediumRbgMap[rbgId];
-  bool isEdgeRbg   = m_dlEdgeRbgMap[rbgId];
+  bool isEdgeRbg = m_dlEdgeRbgMap[rbgId];
 
-  std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+  std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
   if (it == m_ues.end ())
     {
-      m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+      m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
     }
 
   it = m_ues.find (rnti);
 
-  //if UE area is unknown, serve UE in medium (common) RBGs
+  // if UE area is unknown, serve UE in medium (common) RBGs
   if (it->second == AreaUnset)
     {
       return isMediumRbg;
     }
 
-
   bool isCenterUe = false;
   bool isMediumUe = false;
-  bool isEdgeUe   = false;
+  bool isEdgeUe = false;
 
-  if (it->second == CenterArea )
+  if (it->second == CenterArea)
     {
       isCenterUe = true;
     }
@@ -444,7 +431,7 @@ LteFfrSoftAlgorithm::DoIsDlRbgAvailableForUe (int rbgId, uint16_t rnti)
   return (isCenterRbg && isCenterUe) || (isMediumRbg && isMediumUe) || (isEdgeRbg && isEdgeUe);
 }
 
-std::vector <bool>
+std::vector<bool>
 LteFfrSoftAlgorithm::DoGetAvailableUlRbg ()
 {
   NS_LOG_FUNCTION (this);
@@ -469,28 +456,27 @@ LteFfrSoftAlgorithm::DoIsUlRbgAvailableForUe (int rbgId, uint16_t rnti)
 
   bool isCenterRbg = m_ulCenterRbgMap[rbgId];
   bool isMediumRbg = m_ulMediumRbgMap[rbgId];
-  bool isEdgeRbg   = m_ulEdgeRbgMap[rbgId];
+  bool isEdgeRbg = m_ulEdgeRbgMap[rbgId];
 
-  std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+  std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
   if (it == m_ues.end ())
     {
-      m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+      m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
     }
 
   it = m_ues.find (rnti);
 
-  //if UE area is unknown, serve UE in medium (common) RBGs
+  // if UE area is unknown, serve UE in medium (common) RBGs
   if (it->second == AreaUnset)
     {
       return isMediumRbg;
     }
 
-
   bool isCenterUe = false;
   bool isMediumUe = false;
-  bool isEdgeUe   = false;
+  bool isEdgeUe = false;
 
-  if (it->second == CenterArea )
+  if (it->second == CenterArea)
     {
       isCenterUe = true;
     }
@@ -507,21 +493,23 @@ LteFfrSoftAlgorithm::DoIsUlRbgAvailableForUe (int rbgId, uint16_t rnti)
 }
 
 void
-LteFfrSoftAlgorithm::DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
+LteFfrSoftAlgorithm::DoReportDlCqiInfo (
+    const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_WARN ("Method should not be called, because it is empty");
 }
 
 void
-LteFfrSoftAlgorithm::DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
+LteFfrSoftAlgorithm::DoReportUlCqiInfo (
+    const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_WARN ("Method should not be called, because it is empty");
 }
 
 void
-LteFfrSoftAlgorithm::DoReportUlCqiInfo (std::map <uint16_t, std::vector <double> > ulCqiMap)
+LteFfrSoftAlgorithm::DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_WARN ("Method should not be called, because it is empty");
@@ -534,26 +522,27 @@ LteFfrSoftAlgorithm::DoGetTpc (uint16_t rnti)
 
   if (!m_enabledInUplink)
     {
-      return 1;     // 1 is mapped to 0 for Accumulated mode, and to -1 in Absolute mode TS36.213 Table 5.1.1.1-2
+      return 1; // 1 is mapped to 0 for Accumulated mode, and to -1 in Absolute mode TS36.213
+                // Table 5.1.1.1-2
     }
 
-  //TS36.213 Table 5.1.1.1-2
-  //   TPC   |   Accumulated Mode  |  Absolute Mode
+  // TS36.213 Table 5.1.1.1-2
+  //    TPC   |   Accumulated Mode  |  Absolute Mode
   //------------------------------------------------
-  //    0    |         -1          |      -4
-  //    1    |          0          |      -1
-  //    2    |          1          |       1
-  //    3    |          3          |       4
+  //     0    |         -1          |      -4
+  //     1    |          0          |      -1
+  //     2    |          1          |       1
+  //     3    |          3          |       4
   //------------------------------------------------
-  // here Absolute mode is used
+  //  here Absolute mode is used
 
-  std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+  std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
   if (it == m_ues.end ())
     {
       return 1;
     }
 
-  if (it->second == CenterArea )
+  if (it->second == CenterArea)
     {
       return m_centerAreaTpc;
     }
@@ -585,7 +574,7 @@ LteFfrSoftAlgorithm::DoGetMinContinuousUlBandwidth ()
 
   for (uint8_t i = 0; i < m_ulCenterRbgMap.size (); i++)
     {
-      if ( m_ulCenterRbgMap[i] == true)
+      if (m_ulCenterRbgMap[i] == true)
         {
           centerSubBandwidth++;
         }
@@ -593,7 +582,7 @@ LteFfrSoftAlgorithm::DoGetMinContinuousUlBandwidth ()
 
   for (uint8_t i = 0; i < m_ulMediumRbgMap.size (); i++)
     {
-      if ( m_ulMediumRbgMap[i] == true)
+      if (m_ulMediumRbgMap[i] == true)
         {
           mediumSubBandwidth++;
         }
@@ -601,7 +590,7 @@ LteFfrSoftAlgorithm::DoGetMinContinuousUlBandwidth ()
 
   for (uint8_t i = 0; i < m_ulEdgeRbgMap.size (); i++)
     {
-      if ( m_ulEdgeRbgMap[i] == true)
+      if (m_ulEdgeRbgMap[i] == true)
         {
           edgeSubBandwidth++;
         }
@@ -609,14 +598,20 @@ LteFfrSoftAlgorithm::DoGetMinContinuousUlBandwidth ()
 
   uint8_t minContinuousUlBandwidth = m_ulBandwidth;
 
-  minContinuousUlBandwidth =
-    ((centerSubBandwidth > 0 ) && (centerSubBandwidth < minContinuousUlBandwidth)) ? centerSubBandwidth : minContinuousUlBandwidth;
+  minContinuousUlBandwidth
+      = ((centerSubBandwidth > 0) && (centerSubBandwidth < minContinuousUlBandwidth))
+            ? centerSubBandwidth
+            : minContinuousUlBandwidth;
 
-  minContinuousUlBandwidth =
-    ((mediumSubBandwidth > 0 ) && (mediumSubBandwidth < minContinuousUlBandwidth)) ? mediumSubBandwidth : minContinuousUlBandwidth;
+  minContinuousUlBandwidth
+      = ((mediumSubBandwidth > 0) && (mediumSubBandwidth < minContinuousUlBandwidth))
+            ? mediumSubBandwidth
+            : minContinuousUlBandwidth;
 
-  minContinuousUlBandwidth =
-    ((edgeSubBandwidth > 0 ) && (edgeSubBandwidth < minContinuousUlBandwidth)) ? edgeSubBandwidth : minContinuousUlBandwidth;
+  minContinuousUlBandwidth
+      = ((edgeSubBandwidth > 0) && (edgeSubBandwidth < minContinuousUlBandwidth))
+            ? edgeSubBandwidth
+            : minContinuousUlBandwidth;
 
   NS_LOG_INFO ("minContinuousUlBandwidth: " << (int)minContinuousUlBandwidth);
 
@@ -624,11 +619,10 @@ LteFfrSoftAlgorithm::DoGetMinContinuousUlBandwidth ()
 }
 
 void
-LteFfrSoftAlgorithm::DoReportUeMeas (uint16_t rnti,
-                                     LteRrcSap::MeasResults measResults)
+LteFfrSoftAlgorithm::DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults)
 {
-  NS_LOG_FUNCTION (this << rnti << (uint16_t) measResults.measId);
-  NS_LOG_INFO ("RNTI :" << rnti << " MeasId: " << (uint16_t) measResults.measId
+  NS_LOG_FUNCTION (this << rnti << (uint16_t)measResults.measId);
+  NS_LOG_INFO ("RNTI :" << rnti << " MeasId: " << (uint16_t)measResults.measId
                         << " RSRP: " << (uint16_t)measResults.measResultPCell.rsrpResult
                         << " RSRQ: " << (uint16_t)measResults.measResultPCell.rsrqResult);
 
@@ -637,15 +631,14 @@ LteFfrSoftAlgorithm::DoReportUeMeas (uint16_t rnti,
 
   if (measResults.measId != m_measId)
     {
-      NS_LOG_WARN ("Ignoring measId " << (uint16_t) measResults.measId);
+      NS_LOG_WARN ("Ignoring measId " << (uint16_t)measResults.measId);
     }
   else
     {
-
-      std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+      std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
       if (it == m_ues.end ())
         {
-          m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+          m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
         }
 
       it = m_ues.find (rnti);
@@ -663,7 +656,7 @@ LteFfrSoftAlgorithm::DoReportUeMeas (uint16_t rnti,
         }
       else if (measResults.measResultPCell.rsrqResult < m_edgeSubBandThreshold)
         {
-          if (it->second != EdgeArea )
+          if (it->second != EdgeArea)
             {
               NS_LOG_INFO ("UE RNTI: " << rnti << " will be served in Edge sub-band");
               it->second = EdgeArea;

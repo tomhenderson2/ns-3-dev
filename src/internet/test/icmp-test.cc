@@ -58,27 +58,24 @@
 //         Test that sends a single ICMPV6 echo packet with hopLimit = 1 from n0 to n4,
 //         however, the hopLimit is not enough and n1 reply to n0 with an ICMPV6 time exceed error.
 
-
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/ipv6-address-helper.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/simple-net-device-helper.h"
-#include "ns3/simulator.h"
-#include "ns3/icmpv6-header.h"
-#include "ns3/icmpv4.h"
-#include "ns3/socket.h"
-#include "ns3/socket-factory.h"
-#include "ns3/uinteger.h"
 #include "ns3/assert.h"
-#include "ns3/log.h"
+#include "ns3/icmpv4.h"
+#include "ns3/icmpv6-header.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/ipv6-static-routing-helper.h"
+#include "ns3/ipv6-address-helper.h"
 #include "ns3/ipv6-routing-helper.h"
+#include "ns3/ipv6-static-routing-helper.h"
 #include "ns3/log.h"
 #include "ns3/node.h"
-#include "ns3/internet-stack-helper.h"
-
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
 #include "ns3/test.h"
+#include "ns3/uinteger.h"
 
 using namespace ns3;
 
@@ -86,7 +83,6 @@ using namespace ns3;
  * \ingroup internet-apps
  * \defgroup icmp-test ICMP protocol tests
  */
-
 
 /**
  * \ingroup icmp-test
@@ -115,18 +111,16 @@ public:
 private:
   virtual void DoRun (void);
   Ptr<Packet> m_receivedPacket; //!< received packet
-
 };
 
-
 IcmpEchoReplyTestCase::IcmpEchoReplyTestCase ()
-  : TestCase ("ICMP:EchoReply test case")
-{}
-
+    : TestCase ("ICMP:EchoReply test case")
+{
+}
 
 IcmpEchoReplyTestCase::~IcmpEchoReplyTestCase ()
-{}
-
+{
+}
 
 void
 IcmpEchoReplyTestCase::SendData (Ptr<Socket> socket, Ipv4Address dst)
@@ -145,13 +139,12 @@ IcmpEchoReplyTestCase::SendData (Ptr<Socket> socket, Ipv4Address dst)
   Address realTo = InetSocketAddress (dst, 1234);
 
   NS_TEST_EXPECT_MSG_EQ (socket->SendTo (p, 0, realTo),
-                         (int) p->GetSize (), " Unable to send ICMP Echo Packet");
-
+                         (int)p->GetSize (),
+                         " Unable to send ICMP Echo Packet");
 }
 
-
 void
-IcmpEchoReplyTestCase::ReceivePkt (Ptr <Socket> socket)
+IcmpEchoReplyTestCase::ReceivePkt (Ptr<Socket> socket)
 {
   Address from;
   Ptr<Packet> p = socket->RecvFrom (0xffffffff, 0, from);
@@ -159,15 +152,15 @@ IcmpEchoReplyTestCase::ReceivePkt (Ptr <Socket> socket)
 
   Ipv4Header ipv4;
   p->RemoveHeader (ipv4);
-  NS_TEST_EXPECT_MSG_EQ (ipv4.GetProtocol (), 1," The received Packet is not an ICMP packet");
+  NS_TEST_EXPECT_MSG_EQ (ipv4.GetProtocol (), 1, " The received Packet is not an ICMP packet");
 
   Icmpv4Header icmp;
   p->RemoveHeader (icmp);
 
-  NS_TEST_EXPECT_MSG_EQ (icmp.GetType (), Icmpv4Header::ICMPV4_ECHO_REPLY,
+  NS_TEST_EXPECT_MSG_EQ (icmp.GetType (),
+                         Icmpv4Header::ICMPV4_ECHO_REPLY,
                          " The received Packet is not a ICMPV4_ECHO_REPLY");
 }
-
 
 void
 IcmpEchoReplyTestCase::DoRun ()
@@ -201,20 +194,24 @@ IcmpEchoReplyTestCase::DoRun ()
   socket->SetRecvCallback (MakeCallback (&IcmpEchoReplyTestCase::ReceivePkt, this));
 
   InetSocketAddress src = InetSocketAddress (Ipv4Address::GetAny (), 0);
-  NS_TEST_EXPECT_MSG_EQ (socket->Bind (src),0," Socket Binding failed");
+  NS_TEST_EXPECT_MSG_EQ (socket->Bind (src), 0, " Socket Binding failed");
 
   // Set a TTL big enough
   socket->SetIpTtl (1);
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0),
-                                  &IcmpEchoReplyTestCase::SendData, this, socket, i.GetAddress (1,0));
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &IcmpEchoReplyTestCase::SendData,
+                                  this,
+                                  socket,
+                                  i.GetAddress (1, 0));
   Simulator::Run ();
 
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 28, " Unexpected ICMPV4_ECHO_REPLY packet size");
-
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (),
+                         28,
+                         " Unexpected ICMPV4_ECHO_REPLY packet size");
 
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup icmp-test
@@ -243,18 +240,16 @@ public:
 private:
   virtual void DoRun (void);
   Ptr<Packet> m_receivedPacket; //!< received packet
-
 };
 
-
 IcmpTimeExceedTestCase::IcmpTimeExceedTestCase ()
-  : TestCase ("ICMP:TimeExceedReply test case")
-{}
-
+    : TestCase ("ICMP:TimeExceedReply test case")
+{
+}
 
 IcmpTimeExceedTestCase::~IcmpTimeExceedTestCase ()
-{}
-
+{
+}
 
 void
 IcmpTimeExceedTestCase::SendData (Ptr<Socket> socket, Ipv4Address dst)
@@ -273,9 +268,9 @@ IcmpTimeExceedTestCase::SendData (Ptr<Socket> socket, Ipv4Address dst)
   Address realTo = InetSocketAddress (dst, 1234);
 
   NS_TEST_EXPECT_MSG_EQ (socket->SendTo (p, 0, realTo),
-                         (int) p->GetSize (), " Unable to send ICMP Echo Packet");
+                         (int)p->GetSize (),
+                         " Unable to send ICMP Echo Packet");
 }
-
 
 void
 IcmpTimeExceedTestCase::ReceivePkt (Ptr<Socket> socket)
@@ -286,31 +281,32 @@ IcmpTimeExceedTestCase::ReceivePkt (Ptr<Socket> socket)
 
   Ipv4Header ipv4;
   p->RemoveHeader (ipv4);
-  NS_TEST_EXPECT_MSG_EQ (ipv4.GetProtocol (), 1,"The received packet is not an ICMP packet");
+  NS_TEST_EXPECT_MSG_EQ (ipv4.GetProtocol (), 1, "The received packet is not an ICMP packet");
 
-  NS_TEST_EXPECT_MSG_EQ (ipv4.GetSource (),Ipv4Address ("10.0.0.2"),
+  NS_TEST_EXPECT_MSG_EQ (ipv4.GetSource (),
+                         Ipv4Address ("10.0.0.2"),
                          "ICMP Time Exceed Response should come from 10.0.0.2");
 
   Icmpv4Header icmp;
   p->RemoveHeader (icmp);
 
-  NS_TEST_EXPECT_MSG_EQ (icmp.GetType (), Icmpv4Header::ICMPV4_TIME_EXCEEDED,
+  NS_TEST_EXPECT_MSG_EQ (icmp.GetType (),
+                         Icmpv4Header::ICMPV4_TIME_EXCEEDED,
                          "The received packet is not a ICMPV4_TIME_EXCEEDED packet ");
 }
-
 
 void
 IcmpTimeExceedTestCase::DoRun ()
 {
-  NodeContainer n, n0n1,n1n2;
+  NodeContainer n, n0n1, n1n2;
   n.Create (3);
   n0n1.Add (n.Get (0));
   n0n1.Add (n.Get (1));
   n1n2.Add (n.Get (1));
   n1n2.Add (n.Get (2));
 
-  Ptr<SimpleChannel> channel = CreateObject <SimpleChannel> ();
-  Ptr<SimpleChannel> channel2 = CreateObject <SimpleChannel> ();
+  Ptr<SimpleChannel> channel = CreateObject<SimpleChannel> ();
+  Ptr<SimpleChannel> channel2 = CreateObject<SimpleChannel> ();
 
   SimpleNetDeviceHelper simpleHelper;
   simpleHelper.SetNetDevicePointToPointMode (true);
@@ -319,18 +315,18 @@ IcmpTimeExceedTestCase::DoRun ()
   simpleHelper2.SetNetDevicePointToPointMode (true);
 
   NetDeviceContainer devices;
-  devices = simpleHelper.Install (n0n1,channel);
+  devices = simpleHelper.Install (n0n1, channel);
   NetDeviceContainer devices2;
-  devices2 = simpleHelper2.Install (n1n2,channel2);
+  devices2 = simpleHelper2.Install (n1n2, channel2);
 
   InternetStackHelper internet;
   internet.Install (n);
 
   Ipv4AddressHelper address;
-  address.SetBase ("10.0.0.0","255.255.255.255");
+  address.SetBase ("10.0.0.0", "255.255.255.255");
   Ipv4InterfaceContainer i = address.Assign (devices);
 
-  address.SetBase ("10.0.1.0","255.255.255.255");
+  address.SetBase ("10.0.1.0", "255.255.255.255");
   Ipv4InterfaceContainer i2 = address.Assign (devices2);
 
   Ipv4GlobalRoutingHelper::PopulateRoutingTables ();
@@ -341,20 +337,24 @@ IcmpTimeExceedTestCase::DoRun ()
   socket->SetRecvCallback (MakeCallback (&IcmpTimeExceedTestCase::ReceivePkt, this));
 
   InetSocketAddress src = InetSocketAddress (Ipv4Address::GetAny (), 0);
-  NS_TEST_EXPECT_MSG_EQ (socket->Bind (src),0," Socket Binding failed");
-
+  NS_TEST_EXPECT_MSG_EQ (socket->Bind (src), 0, " Socket Binding failed");
 
   // The ttl is not big enough , causing an ICMP Time Exceeded response
   socket->SetIpTtl (1);
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0),
-                                  &IcmpTimeExceedTestCase::SendData, this, socket, i2.GetAddress (1,0));
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &IcmpTimeExceedTestCase::SendData,
+                                  this,
+                                  socket,
+                                  i2.GetAddress (1, 0));
   Simulator::Run ();
 
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 56, " Unexpected ICMP Time Exceed Response packet size");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (),
+                         56,
+                         " Unexpected ICMP Time Exceed Response packet size");
 
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup icmp-test
@@ -383,18 +383,16 @@ public:
 private:
   virtual void DoRun (void);
   Ptr<Packet> m_receivedPacket; //!< received packet
-
 };
 
-
 IcmpV6EchoReplyTestCase::IcmpV6EchoReplyTestCase ()
-  : TestCase ("ICMPV6:EchoReply test case")
-{}
-
+    : TestCase ("ICMPV6:EchoReply test case")
+{
+}
 
 IcmpV6EchoReplyTestCase::~IcmpV6EchoReplyTestCase ()
-{}
-
+{
+}
 
 void
 IcmpV6EchoReplyTestCase::SendData (Ptr<Socket> socket, Ipv6Address dst)
@@ -413,13 +411,12 @@ IcmpV6EchoReplyTestCase::SendData (Ptr<Socket> socket, Ipv6Address dst)
   Address realTo = Inet6SocketAddress (dst, 1234);
 
   NS_TEST_EXPECT_MSG_EQ (socket->SendTo (p, 0, realTo),
-                         (int) p->GetSize (), " Unable to send ICMP Echo Packet");
-
+                         (int)p->GetSize (),
+                         " Unable to send ICMP Echo Packet");
 }
 
-
 void
-IcmpV6EchoReplyTestCase::ReceivePkt (Ptr <Socket> socket)
+IcmpV6EchoReplyTestCase::ReceivePkt (Ptr<Socket> socket)
 {
   Address from;
   Ptr<Packet> p = socket->RecvFrom (from);
@@ -442,7 +439,6 @@ IcmpV6EchoReplyTestCase::ReceivePkt (Ptr <Socket> socket)
         }
     }
 }
-
 
 void
 IcmpV6EchoReplyTestCase::DoRun ()
@@ -478,20 +474,25 @@ IcmpV6EchoReplyTestCase::DoRun ()
   socket->SetRecvCallback (MakeCallback (&IcmpV6EchoReplyTestCase::ReceivePkt, this));
 
   Inet6SocketAddress src = Inet6SocketAddress (Ipv6Address::GetAny (), 0);
-  NS_TEST_EXPECT_MSG_EQ (socket->Bind (src),0," SocketV6 Binding failed");
+  NS_TEST_EXPECT_MSG_EQ (socket->Bind (src), 0, " SocketV6 Binding failed");
 
   // Set a TTL big enough
   socket->SetIpTtl (1);
 
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0),
-                                  &IcmpV6EchoReplyTestCase::SendData, this, socket, i.GetAddress (1,1));
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &IcmpV6EchoReplyTestCase::SendData,
+                                  this,
+                                  socket,
+                                  i.GetAddress (1, 1));
   Simulator::Run ();
 
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 52, " Unexpected ICMPV6_ECHO_REPLY packet size");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (),
+                         52,
+                         " Unexpected ICMPV6_ECHO_REPLY packet size");
 
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup icmp-test
@@ -520,18 +521,16 @@ public:
 private:
   virtual void DoRun (void);
   Ptr<Packet> m_receivedPacket; //!< received packet
-
 };
 
-
 IcmpV6TimeExceedTestCase::IcmpV6TimeExceedTestCase ()
-  : TestCase ("ICMPV6:TimeExceed test case")
-{}
-
+    : TestCase ("ICMPV6:TimeExceed test case")
+{
+}
 
 IcmpV6TimeExceedTestCase::~IcmpV6TimeExceedTestCase ()
-{}
-
+{
+}
 
 void
 IcmpV6TimeExceedTestCase::SendData (Ptr<Socket> socket, Ipv6Address dst)
@@ -549,14 +548,11 @@ IcmpV6TimeExceedTestCase::SendData (Ptr<Socket> socket, Ipv6Address dst)
 
   Address realTo = Inet6SocketAddress (dst, 1234);
 
-
   socket->SendTo (p, 0, realTo);
-
 }
 
-
 void
-IcmpV6TimeExceedTestCase::ReceivePkt (Ptr <Socket> socket)
+IcmpV6TimeExceedTestCase::ReceivePkt (Ptr<Socket> socket)
 {
   Address from;
   Ptr<Packet> p = socket->RecvFrom (from);
@@ -566,7 +562,6 @@ IcmpV6TimeExceedTestCase::ReceivePkt (Ptr <Socket> socket)
     {
       Ipv6Header ipv6;
       p->RemoveHeader (ipv6);
-
 
       NS_TEST_EXPECT_MSG_EQ (ipv6.GetNextHeader (),
                              Ipv6Header::IPV6_ICMPV6,
@@ -583,19 +578,18 @@ IcmpV6TimeExceedTestCase::ReceivePkt (Ptr <Socket> socket)
     }
 }
 
-
 void
 IcmpV6TimeExceedTestCase::DoRun ()
 {
-  NodeContainer n, n0n1,n1n2;
+  NodeContainer n, n0n1, n1n2;
   n.Create (3);
   n0n1.Add (n.Get (0));
   n0n1.Add (n.Get (1));
   n1n2.Add (n.Get (1));
   n1n2.Add (n.Get (2));
 
-  Ptr<SimpleChannel> channel = CreateObject <SimpleChannel> ();
-  Ptr<SimpleChannel> channel2 = CreateObject <SimpleChannel> ();
+  Ptr<SimpleChannel> channel = CreateObject<SimpleChannel> ();
+  Ptr<SimpleChannel> channel2 = CreateObject<SimpleChannel> ();
 
   SimpleNetDeviceHelper simpleHelper;
   simpleHelper.SetNetDevicePointToPointMode (true);
@@ -604,10 +598,10 @@ IcmpV6TimeExceedTestCase::DoRun ()
   simpleHelper2.SetNetDevicePointToPointMode (true);
 
   NetDeviceContainer devices;
-  devices = simpleHelper.Install (n0n1,channel);
+  devices = simpleHelper.Install (n0n1, channel);
 
   NetDeviceContainer devices2;
-  devices2 = simpleHelper2.Install (n1n2,channel2);
+  devices2 = simpleHelper2.Install (n1n2, channel2);
 
   InternetStackHelper internet;
   internet.Install (n);
@@ -618,12 +612,12 @@ IcmpV6TimeExceedTestCase::DoRun ()
   address.SetBase (Ipv6Address ("2001:1::"), Ipv6Prefix (64));
 
   Ipv6InterfaceContainer interfaces = address.Assign (devices);
-  interfaces.SetForwarding (1,true);
+  interfaces.SetForwarding (1, true);
   interfaces.SetDefaultRouteInAllNodes (1);
   address.SetBase (Ipv6Address ("2001:2::"), Ipv6Prefix (64));
   Ipv6InterfaceContainer interfaces2 = address.Assign (devices2);
 
-  interfaces2.SetForwarding (0,true);
+  interfaces2.SetForwarding (0, true);
   interfaces2.SetDefaultRouteInAllNodes (0);
 
   Ptr<Socket> socket;
@@ -632,21 +626,26 @@ IcmpV6TimeExceedTestCase::DoRun ()
   socket->SetRecvCallback (MakeCallback (&IcmpV6TimeExceedTestCase::ReceivePkt, this));
 
   Inet6SocketAddress src = Inet6SocketAddress (Ipv6Address::GetAny (), 0);
-  NS_TEST_EXPECT_MSG_EQ (socket->Bind (src),0," SocketV6 Binding failed");
+  NS_TEST_EXPECT_MSG_EQ (socket->Bind (src), 0, " SocketV6 Binding failed");
 
   // In Ipv6 TTL is renamed hop limit in IPV6.
   // The hop limit is not big enough , causing an ICMPV6 Time Exceeded error
   socket->SetIpv6HopLimit (1);
 
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0),
-                                  &IcmpV6TimeExceedTestCase::SendData, this, socket, interfaces2.GetAddress (1,1));
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &IcmpV6TimeExceedTestCase::SendData,
+                                  this,
+                                  socket,
+                                  interfaces2.GetAddress (1, 1));
   Simulator::Run ();
 
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 100, " Unexpected ICMPV6_ECHO_REPLY packet size");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (),
+                         100,
+                         " Unexpected ICMPV6_ECHO_REPLY packet size");
 
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup icmp-test
@@ -662,7 +661,7 @@ public:
 };
 
 IcmpTestSuite::IcmpTestSuite ()
-  : TestSuite ("icmp", UNIT)
+    : TestSuite ("icmp", UNIT)
 {
   AddTestCase (new IcmpEchoReplyTestCase, TestCase::QUICK);
   AddTestCase (new IcmpTimeExceedTestCase, TestCase::QUICK);
@@ -671,4 +670,3 @@ IcmpTestSuite::IcmpTestSuite ()
 }
 
 static IcmpTestSuite icmpTestSuite; //!< Static variable for test initialization
-

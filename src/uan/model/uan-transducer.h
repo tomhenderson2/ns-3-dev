@@ -21,18 +21,19 @@
 #ifndef UAN_TRANSDUCER_H
 #define UAN_TRANSDUCER_H
 
+#include "uan-tx-mode.h"
+
 #include "ns3/object.h"
 #include "ns3/packet.h"
-#include "uan-tx-mode.h"
 #include "ns3/uan-prop-model.h"
 
 #include <list>
 
-namespace ns3 {
+namespace ns3
+{
 
 class UanPhy;
 class UanChannel;
-
 
 /**
  * \ingroup uan
@@ -42,10 +43,10 @@ class UanChannel;
 class UanPacketArrival
 {
 public:
-
   /** Default constructor. */
   UanPacketArrival ()
-  {}
+  {
+  }
 
   /**
    * Constructor.
@@ -56,13 +57,18 @@ public:
    * \param pdp Power delay profile of arriving packet.
    * \param arrTime Arrival time of packet.
    */
-  UanPacketArrival (Ptr<Packet> packet, double rxPowerDb, UanTxMode txMode, UanPdp pdp, Time arrTime)
-    : m_packet (packet),
-      m_rxPowerDb (rxPowerDb),
-      m_txMode (txMode),
-      m_pdp (pdp),
-      m_arrTime (arrTime)
-  {}
+  UanPacketArrival (Ptr<Packet> packet,
+                    double rxPowerDb,
+                    UanTxMode txMode,
+                    UanPdp pdp,
+                    Time arrTime)
+      : m_packet (packet),
+        m_rxPowerDb (rxPowerDb),
+        m_txMode (txMode),
+        m_pdp (pdp),
+        m_arrTime (arrTime)
+  {
+  }
 
   /** Destructor */
   ~UanPacketArrival ()
@@ -75,55 +81,64 @@ public:
    *
    * \return Pointer to packet.
    */
-  inline Ptr<Packet> GetPacket (void) const
+  inline Ptr<Packet>
+  GetPacket (void) const
   {
     return m_packet;
   }
+
   /**
    * Get the received signal strength.
    *
    * \return Received signal strength in dB re 1uPa
    */
-  inline double GetRxPowerDb (void) const
+  inline double
+  GetRxPowerDb (void) const
   {
     return m_rxPowerDb;
   }
+
   /**
    * Get the transmission mode of the packet.
    *
    * \return UanTxMode.
    */
-  inline const UanTxMode &GetTxMode (void) const
+  inline const UanTxMode&
+  GetTxMode (void) const
   {
     return m_txMode;
   }
+
   /**
    * Get the packet arrival time.
    *
    * \return Arrival time.
    */
-  inline Time GetArrivalTime (void) const
+  inline Time
+  GetArrivalTime (void) const
   {
     return m_arrTime;
   }
+
   /**
    * Get the propagation delay profile.
    *
    * \return PDP of arriving signal.
    */
-  inline UanPdp GetPdp (void) const
+  inline UanPdp
+  GetPdp (void) const
   {
     return m_pdp;
   }
 
 private:
-  Ptr<Packet> m_packet;  //!< The arrived packet.
-  double m_rxPowerDb;    //!< The received power, in dB.
-  UanTxMode m_txMode;    //!< The transmission mode.
-  UanPdp m_pdp;          //!< The propagation delay profile.
-  Time m_arrTime;        //!< The arrival time.
+  Ptr<Packet> m_packet; //!< The arrived packet.
+  double m_rxPowerDb;   //!< The received power, in dB.
+  UanTxMode m_txMode;   //!< The transmission mode.
+  UanPdp m_pdp;         //!< The propagation delay profile.
+  Time m_arrTime;       //!< The arrival time.
 
-};  // class UanPacketArrival
+}; // class UanPacketArrival
 
 /**
  * \ingroup uan
@@ -146,14 +161,14 @@ public:
   /** Transducer state. */
   enum State
   {
-    TX,  //!< Transmitting.
-    RX   //!< Receiving.
+    TX, //!< Transmitting.
+    RX  //!< Receiving.
   };
 
   /** List of arriving packets overlapping in time. */
   typedef std::list<UanPacketArrival> ArrivalList;
   /** List of UanPhy objects. */
-  typedef std::list<Ptr<UanPhy> > UanPhyList;
+  typedef std::list<Ptr<UanPhy>> UanPhyList;
 
   /**
    * Get the transducer state.
@@ -180,7 +195,7 @@ public:
    *
    * \return List of all packets currently crossing this node in the water.
    */
-  virtual const ArrivalList &GetArrivalList (void) const = 0;
+  virtual const ArrivalList& GetArrivalList (void) const = 0;
   /**
    * Set the receiver gain.
    *
@@ -218,7 +233,8 @@ public:
    * \param txPowerDb Outgoing Tx power of packet.
    * \param txMode Mode to transmit packet with.
    */
-  virtual void Transmit (Ptr<UanPhy> src, Ptr<Packet> packet, double txPowerDb, UanTxMode txMode) = 0;
+  virtual void Transmit (Ptr<UanPhy> src, Ptr<Packet> packet, double txPowerDb, UanTxMode txMode)
+      = 0;
   /**
    * Attach this transducer to a channel.
    *
@@ -244,13 +260,13 @@ public:
    *
    * \return List of attached physical layers.
    */
-  virtual const UanPhyList &GetPhyList (void) const = 0;
+  virtual const UanPhyList& GetPhyList (void) const = 0;
   /**
    * Clears all pointer references.
    */
   virtual void Clear (void) = 0;
 
-};  // class UanTransducer
+}; // class UanTransducer
 
 } // namespace ns3
 

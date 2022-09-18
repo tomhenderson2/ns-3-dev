@@ -25,13 +25,14 @@
  * The University of Kansas Lawrence, KS USA.
  */
 
-
 #include "tcp-illinois.h"
+
 #include "tcp-socket-state.h"
 
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpIllinois");
 NS_OBJECT_ENSURE_REGISTERED (TcpIllinois);
@@ -40,89 +41,96 @@ TypeId
 TcpIllinois::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpIllinois")
-    .SetParent<TcpNewReno> ()
-    .AddConstructor<TcpIllinois> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("AlphaMin", "Minimum alpha threshold",
-                   DoubleValue (0.3),
-                   MakeDoubleAccessor (&TcpIllinois::m_alphaMin),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("AlphaMax", "Maximum alpha threshold",
-                   DoubleValue (10.0),
-                   MakeDoubleAccessor (&TcpIllinois::m_alphaMax),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("AlphaBase", "Alpha base threshold",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&TcpIllinois::m_alphaBase),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("BetaMin", "Minimum beta threshold",
-                   DoubleValue (0.125),
-                   MakeDoubleAccessor (&TcpIllinois::m_betaMin),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("BetaMax", "Maximum beta threshold",
-                   DoubleValue (0.5),
-                   MakeDoubleAccessor (&TcpIllinois::m_betaMax),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("BetaBase", "Beta base threshold",
-                   DoubleValue (0.5),
-                   MakeDoubleAccessor (&TcpIllinois::m_betaBase),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("WinThresh", "Window threshold",
-                   UintegerValue (15),
-                   MakeUintegerAccessor (&TcpIllinois::m_winThresh),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Theta", "Theta threshold",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&TcpIllinois::m_theta),
-                   MakeUintegerChecker<uint32_t> ())
-  ;
+                          .SetParent<TcpNewReno> ()
+                          .AddConstructor<TcpIllinois> ()
+                          .SetGroupName ("Internet")
+                          .AddAttribute ("AlphaMin",
+                                         "Minimum alpha threshold",
+                                         DoubleValue (0.3),
+                                         MakeDoubleAccessor (&TcpIllinois::m_alphaMin),
+                                         MakeDoubleChecker<double> ())
+                          .AddAttribute ("AlphaMax",
+                                         "Maximum alpha threshold",
+                                         DoubleValue (10.0),
+                                         MakeDoubleAccessor (&TcpIllinois::m_alphaMax),
+                                         MakeDoubleChecker<double> ())
+                          .AddAttribute ("AlphaBase",
+                                         "Alpha base threshold",
+                                         DoubleValue (1.0),
+                                         MakeDoubleAccessor (&TcpIllinois::m_alphaBase),
+                                         MakeDoubleChecker<double> ())
+                          .AddAttribute ("BetaMin",
+                                         "Minimum beta threshold",
+                                         DoubleValue (0.125),
+                                         MakeDoubleAccessor (&TcpIllinois::m_betaMin),
+                                         MakeDoubleChecker<double> ())
+                          .AddAttribute ("BetaMax",
+                                         "Maximum beta threshold",
+                                         DoubleValue (0.5),
+                                         MakeDoubleAccessor (&TcpIllinois::m_betaMax),
+                                         MakeDoubleChecker<double> ())
+                          .AddAttribute ("BetaBase",
+                                         "Beta base threshold",
+                                         DoubleValue (0.5),
+                                         MakeDoubleAccessor (&TcpIllinois::m_betaBase),
+                                         MakeDoubleChecker<double> ())
+                          .AddAttribute ("WinThresh",
+                                         "Window threshold",
+                                         UintegerValue (15),
+                                         MakeUintegerAccessor (&TcpIllinois::m_winThresh),
+                                         MakeUintegerChecker<uint32_t> ())
+                          .AddAttribute ("Theta",
+                                         "Theta threshold",
+                                         UintegerValue (5),
+                                         MakeUintegerAccessor (&TcpIllinois::m_theta),
+                                         MakeUintegerChecker<uint32_t> ());
   return tid;
 }
 
 TcpIllinois::TcpIllinois (void)
-  : TcpNewReno (),
-    m_sumRtt (Time (0)),
-    m_cntRtt (0),
-    m_baseRtt (Time::Max ()),
-    m_maxRtt (Time::Min ()),
-    m_endSeq (0),
-    m_rttAbove (false),
-    m_rttLow (0),
-    m_alphaMin (0.3),
-    m_alphaMax (10.0),
-    m_alphaBase (1.0),
-    m_alpha (m_alphaMax),
-    m_betaMin (0.125),
-    m_betaMax (0.5),
-    m_betaBase (0.5),
-    m_beta (m_betaBase),
-    m_winThresh (15),
-    m_theta (5),
-    m_ackCnt (0)
+    : TcpNewReno (),
+      m_sumRtt (Time (0)),
+      m_cntRtt (0),
+      m_baseRtt (Time::Max ()),
+      m_maxRtt (Time::Min ()),
+      m_endSeq (0),
+      m_rttAbove (false),
+      m_rttLow (0),
+      m_alphaMin (0.3),
+      m_alphaMax (10.0),
+      m_alphaBase (1.0),
+      m_alpha (m_alphaMax),
+      m_betaMin (0.125),
+      m_betaMax (0.5),
+      m_betaBase (0.5),
+      m_beta (m_betaBase),
+      m_winThresh (15),
+      m_theta (5),
+      m_ackCnt (0)
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpIllinois::TcpIllinois (const TcpIllinois& sock)
-  : TcpNewReno (sock),
-    m_sumRtt (sock.m_sumRtt),
-    m_cntRtt (sock.m_cntRtt),
-    m_baseRtt (sock.m_baseRtt),
-    m_maxRtt (sock.m_maxRtt),
-    m_endSeq (sock.m_endSeq),
-    m_rttAbove (sock.m_rttAbove),
-    m_rttLow (sock.m_rttLow),
-    m_alphaMin (sock.m_alphaMin),
-    m_alphaMax (sock.m_alphaMax),
-    m_alphaBase (sock.m_alphaBase),
-    m_alpha (sock.m_alpha),
-    m_betaMin (sock.m_betaMin),
-    m_betaMax (sock.m_betaMax),
-    m_betaBase (sock.m_betaBase),
-    m_beta (sock.m_beta),
-    m_winThresh (sock.m_winThresh),
-    m_theta (sock.m_theta),
-    m_ackCnt (sock.m_ackCnt)
+    : TcpNewReno (sock),
+      m_sumRtt (sock.m_sumRtt),
+      m_cntRtt (sock.m_cntRtt),
+      m_baseRtt (sock.m_baseRtt),
+      m_maxRtt (sock.m_maxRtt),
+      m_endSeq (sock.m_endSeq),
+      m_rttAbove (sock.m_rttAbove),
+      m_rttLow (sock.m_rttLow),
+      m_alphaMin (sock.m_alphaMin),
+      m_alphaMax (sock.m_alphaMax),
+      m_alphaBase (sock.m_alphaBase),
+      m_alpha (sock.m_alpha),
+      m_betaMin (sock.m_betaMin),
+      m_betaMax (sock.m_betaMax),
+      m_betaBase (sock.m_betaBase),
+      m_beta (sock.m_beta),
+      m_winThresh (sock.m_winThresh),
+      m_theta (sock.m_theta),
+      m_ackCnt (sock.m_ackCnt)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -186,8 +194,8 @@ TcpIllinois::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
   if (tcb->m_cWnd < tcb->m_ssThresh)
     {
       TcpNewReno::SlowStart (tcb, segmentsAcked);
-      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd <<
-                   " ssthresh " << tcb->m_ssThresh);
+      NS_LOG_INFO ("In SlowStart, updated to cwnd " << tcb->m_cWnd << " ssthresh "
+                                                    << tcb->m_ssThresh);
     }
   else
     {
@@ -208,15 +216,14 @@ TcpIllinois::IncreaseWindow (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
       if (segCwnd != oldCwnd)
         {
           tcb->m_cWnd = segCwnd * tcb->m_segmentSize;
-          NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd <<
-                       " ssthresh " << tcb->m_ssThresh);
+          NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd << " ssthresh "
+                                                        << tcb->m_ssThresh);
         }
     }
 }
 
 void
-TcpIllinois::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked,
-                        const Time &rtt)
+TcpIllinois::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked, const Time& rtt)
 {
   NS_LOG_FUNCTION (this << tcb << packetsAcked << rtt);
 
@@ -234,8 +241,8 @@ TcpIllinois::PktsAcked (Ptr<TcpSocketState> tcb, uint32_t packetsAcked,
   ++m_cntRtt;
   m_sumRtt += rtt;
 
-  NS_LOG_INFO ("Updated baseRtt = " << m_baseRtt << " maxRtt = " << m_maxRtt <<
-               " cntRtt = " << m_cntRtt << " sumRtt = " << m_sumRtt);
+  NS_LOG_INFO ("Updated baseRtt = " << m_baseRtt << " maxRtt = " << m_maxRtt
+                                    << " cntRtt = " << m_cntRtt << " sumRtt = " << m_sumRtt);
 }
 
 uint32_t
@@ -325,7 +332,6 @@ TcpIllinois::CalculateBeta (double da, double dm)
        * k4 = (betaMax - betaMin) / (d3 - d2)
        */
       m_beta = (m_betaMin * d3 - m_betaMax * d2 + (m_betaMax - m_betaMin) * da) / (d3 - d2);
-
     }
 
   else if (da >= d3 || d3 <= d2)
@@ -355,7 +361,7 @@ TcpIllinois::CalculateMaxDelay () const
 }
 
 void
-TcpIllinois::Reset (const SequenceNumber32 &nextTxSequence)
+TcpIllinois::Reset (const SequenceNumber32& nextTxSequence)
 {
   NS_LOG_FUNCTION (this << nextTxSequence);
 

@@ -25,7 +25,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class TcpSocketState;
 
@@ -75,7 +76,7 @@ public:
    * \brief Copy constructor.
    * \param other object to copy.
    */
-  TcpRecoveryOps (const TcpRecoveryOps &other);
+  TcpRecoveryOps (const TcpRecoveryOps& other);
 
   /**
    * \brief Deconstructor
@@ -99,8 +100,11 @@ public:
    * \param unAckDataCount total bytes of data unacknowledged
    * \param deliveredBytes bytes (S)ACKed in the last (S)ACK
    */
-  virtual void EnterRecovery (Ptr<TcpSocketState> tcb, uint32_t dupAckCount,
-                              uint32_t unAckDataCount, uint32_t deliveredBytes) = 0;
+  virtual void EnterRecovery (Ptr<TcpSocketState> tcb,
+                              uint32_t dupAckCount,
+                              uint32_t unAckDataCount,
+                              uint32_t deliveredBytes)
+      = 0;
 
   /**
    * \brief Performs recovery based on the recovery algorithm
@@ -182,8 +186,10 @@ public:
 
   virtual std::string GetName () const override;
 
-  virtual void EnterRecovery (Ptr<TcpSocketState> tcb, uint32_t dupAckCount,
-                              uint32_t unAckDataCount, uint32_t deliveredBytes) override;
+  virtual void EnterRecovery (Ptr<TcpSocketState> tcb,
+                              uint32_t dupAckCount,
+                              uint32_t unAckDataCount,
+                              uint32_t deliveredBytes) override;
 
   virtual void DoRecovery (Ptr<TcpSocketState> tcb, uint32_t deliveredBytes) override;
 

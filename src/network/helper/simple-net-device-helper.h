@@ -20,15 +20,16 @@
 #ifndef SIMPLE_NETDEVICE_HELPER_H
 #define SIMPLE_NETDEVICE_HELPER_H
 
-#include <string>
-
 #include "ns3/attribute.h"
-#include "ns3/object-factory.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
+#include "ns3/object-factory.h"
 #include "ns3/simple-channel.h"
 
-namespace ns3 {
+#include <string>
+
+namespace ns3
+{
 
 /**
  * \brief build a set of SimpleNetDevice objects
@@ -40,8 +41,10 @@ public:
    * Construct a SimpleNetDeviceHelper.
    */
   SimpleNetDeviceHelper ();
+
   virtual ~SimpleNetDeviceHelper ()
-  {}
+  {
+  }
 
   /**
    * Each net device must have a queue to pass packets through.
@@ -62,10 +65,14 @@ public:
    * SimpleNetDevice created through SimpleNetDeviceHelper::Install.
    */
   void SetQueue (std::string type,
-                 std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                 std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                 std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                 std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue ());
+                 std::string n1 = "",
+                 const AttributeValue& v1 = EmptyAttributeValue (),
+                 std::string n2 = "",
+                 const AttributeValue& v2 = EmptyAttributeValue (),
+                 std::string n3 = "",
+                 const AttributeValue& v3 = EmptyAttributeValue (),
+                 std::string n4 = "",
+                 const AttributeValue& v4 = EmptyAttributeValue ());
 
   /**
    * Each net device must have a channel to pass packets through.
@@ -86,11 +93,14 @@ public:
    * SimpleNetDevice created through SimpleNetDeviceHelper::Install.
    */
   void SetChannel (std::string type,
-                   std::string n1 = "", const AttributeValue &v1 = EmptyAttributeValue (),
-                   std::string n2 = "", const AttributeValue &v2 = EmptyAttributeValue (),
-                   std::string n3 = "", const AttributeValue &v3 = EmptyAttributeValue (),
-                   std::string n4 = "", const AttributeValue &v4 = EmptyAttributeValue ());
-
+                   std::string n1 = "",
+                   const AttributeValue& v1 = EmptyAttributeValue (),
+                   std::string n2 = "",
+                   const AttributeValue& v2 = EmptyAttributeValue (),
+                   std::string n3 = "",
+                   const AttributeValue& v3 = EmptyAttributeValue (),
+                   std::string n4 = "",
+                   const AttributeValue& v4 = EmptyAttributeValue ());
 
   /**
    * \param n1 the name of the attribute to set
@@ -99,7 +109,7 @@ public:
    * Set these attributes on each ns3::SimpleNetDevice created
    * by SimpleNetDeviceHelper::Install
    */
-  void SetDeviceAttribute (std::string n1, const AttributeValue &v1);
+  void SetDeviceAttribute (std::string n1, const AttributeValue& v1);
 
   /**
    * \param n1 the name of the attribute to set
@@ -108,7 +118,7 @@ public:
    * Set these attributes on each ns3::CsmaChannel created
    * by SimpleNetDeviceHelper::Install
    */
-  void SetChannelAttribute (std::string n1, const AttributeValue &v1);
+  void SetChannelAttribute (std::string n1, const AttributeValue& v1);
 
   /**
    * SimpleNetDevice is Broadcast capable and ARP needing. This function
@@ -163,7 +173,7 @@ public:
    * \param c The NodeContainer holding the nodes to be changed.
    * \returns A container holding the added net devices.
    */
-  NetDeviceContainer Install (const NodeContainer &c) const;
+  NetDeviceContainer Install (const NodeContainer& c) const;
 
   /**
    * For each Ptr<node> in the provided container, this method creates an
@@ -175,7 +185,7 @@ public:
    * \param channel The channel to attach to the devices.
    * \returns A container holding the added net devices.
    */
-  NetDeviceContainer Install (const NodeContainer &c, Ptr<SimpleChannel> channel) const;
+  NetDeviceContainer Install (const NodeContainer& c, Ptr<SimpleChannel> channel) const;
 
 private:
   /**
@@ -189,11 +199,11 @@ private:
    */
   Ptr<NetDevice> InstallPriv (Ptr<Node> node, Ptr<SimpleChannel> channel) const;
 
-  ObjectFactory m_queueFactory; //!< Queue factory
-  ObjectFactory m_deviceFactory; //!< NetDevice factory
+  ObjectFactory m_queueFactory;   //!< Queue factory
+  ObjectFactory m_deviceFactory;  //!< NetDevice factory
   ObjectFactory m_channelFactory; //!< Channel factory
-  bool m_pointToPointMode; //!< Install PointToPoint SimpleNetDevice or Broadcast ones
-  bool m_enableFlowControl; //!< whether to enable flow control
+  bool m_pointToPointMode;        //!< Install PointToPoint SimpleNetDevice or Broadcast ones
+  bool m_enableFlowControl;       //!< whether to enable flow control
 };
 
 } // namespace ns3

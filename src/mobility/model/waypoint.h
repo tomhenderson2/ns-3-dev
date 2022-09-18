@@ -20,12 +20,13 @@
 #ifndef WAYPOINT_H
 #define WAYPOINT_H
 
-#include "ns3/attribute.h"
 #include "ns3/attribute-helper.h"
+#include "ns3/attribute.h"
 #include "ns3/nstime.h"
 #include "ns3/vector.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup mobility
@@ -41,7 +42,7 @@ public:
    *
    * Create a waypoint.
    */
-  Waypoint (const Time &waypointTime, const Vector &waypointPosition);
+  Waypoint (const Time& waypointTime, const Vector& waypointPosition);
 
   /**
    * Create a waypoint at time 0 and position (0,0,0).
@@ -57,14 +58,11 @@ public:
   Vector position;
 };
 
-ATTRIBUTE_HELPER_HEADER ( Waypoint);
+ATTRIBUTE_HELPER_HEADER (Waypoint);
 
-std::ostream &
-operator << (std::ostream &os, const Waypoint &waypoint);
-std::istream &
-operator >> (std::istream &is, Waypoint &waypoint);
+std::ostream& operator<< (std::ostream& os, const Waypoint& waypoint);
+std::istream& operator>> (std::istream& is, Waypoint& waypoint);
 
 } // namespace ns3
 
 #endif /* WAYPOINT_H */
-

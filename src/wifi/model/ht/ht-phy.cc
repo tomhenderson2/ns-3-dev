@@ -20,15 +20,18 @@
  */
 
 #include "ht-phy.h"
+
 #include "ht-ppdu.h"
-#include "ns3/wifi-psdu.h"
-#include "ns3/wifi-phy.h"
-#include "ns3/wifi-utils.h"
+
+#include "ns3/assert.h"
 #include "ns3/interference-helper.h"
 #include "ns3/log.h"
-#include "ns3/assert.h"
+#include "ns3/wifi-phy.h"
+#include "ns3/wifi-psdu.h"
+#include "ns3/wifi-utils.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("HtPhy");
 
@@ -37,17 +40,19 @@ NS_LOG_COMPONENT_DEFINE ("HtPhy");
  *******************************************************/
 
 /* *NS_CHECK_STYLE_OFF* */
-const PhyEntity::PpduFormats HtPhy::m_htPpduFormats {
-  { WIFI_PREAMBLE_HT_MF, { WIFI_PPDU_FIELD_PREAMBLE,      //L-STF + L-LTF
-                           WIFI_PPDU_FIELD_NON_HT_HEADER, //L-SIG
-                           WIFI_PPDU_FIELD_HT_SIG,        //HT-SIG
-                           WIFI_PPDU_FIELD_TRAINING,      //HT-STF + HT-LTFs
-                           WIFI_PPDU_FIELD_DATA } }
+const PhyEntity::PpduFormats HtPhy::m_htPpduFormats{
+  { WIFI_PREAMBLE_HT_MF,
+    { WIFI_PPDU_FIELD_PREAMBLE,      // L-STF + L-LTF
+      WIFI_PPDU_FIELD_NON_HT_HEADER, // L-SIG
+      WIFI_PPDU_FIELD_HT_SIG,        // HT-SIG
+      WIFI_PPDU_FIELD_TRAINING,      // HT-STF + HT-LTFs
+      WIFI_PPDU_FIELD_DATA } }
 };
+
 /* *NS_CHECK_STYLE_ON* */
 
 HtPhy::HtPhy (uint8_t maxNss /* = 1 */, bool buildModeList /* = true */)
-  : OfdmPhy (OFDM_PHY_DEFAULT, false) //don't add OFDM modes to list
+    : OfdmPhy (OFDM_PHY_DEFAULT, false) // don't add OFDM modes to list
 {
   NS_LOG_FUNCTION (this << +maxNss << buildModeList);
   m_maxSupportedNss = maxNss;
@@ -56,7 +61,8 @@ HtPhy::HtPhy (uint8_t maxNss /* = 1 */, bool buildModeList /* = true */)
   m_maxSupportedMcsIndexPerSs = m_maxMcsIndexPerSs;
   if (buildModeList)
     {
-      NS_ABORT_MSG_IF (maxNss == 0 || maxNss > 4, "Unsupported max Nss " << +maxNss << " for HT PHY");
+      NS_ABORT_MSG_IF (maxNss == 0 || maxNss > 4,
+                       "Unsupported max Nss " << +maxNss << " for HT PHY");
       BuildModeList ();
     }
 }
@@ -89,7 +95,7 @@ HtPhy::BuildModeList (void)
 WifiMode
 HtPhy::GetMcs (uint8_t index) const
 {
-  for (const auto & mcs : m_modeList)
+  for (const auto& mcs : m_modeList)
     {
       if (mcs.GetMcsValue () == index)
         {
@@ -105,7 +111,7 @@ HtPhy::GetMcs (uint8_t index) const
 bool
 HtPhy::IsMcsSupported (uint8_t index) const
 {
-  for (const auto & mcs : m_modeList)
+  for (const auto& mcs : m_modeList)
     {
       if (mcs.GetMcsValue () == index)
         {
@@ -121,7 +127,7 @@ HtPhy::HandlesMcsModes (void) const
   return true;
 }
 
-const PhyEntity::PpduFormats &
+const PhyEntity::PpduFormats&
 HtPhy::GetPpduFormats (void) const
 {
   return m_htPpduFormats;
@@ -132,14 +138,16 @@ HtPhy::GetSigMode (WifiPpduField field, const WifiTxVector& txVector) const
 {
   switch (field)
     {
-      case WIFI_PPDU_FIELD_PREAMBLE: //consider non-HT header mode for preamble (useful for InterferenceHelper)
-      case WIFI_PPDU_FIELD_NON_HT_HEADER:
-        return GetLSigMode ();
-      case WIFI_PPDU_FIELD_TRAINING: //consider HT-SIG mode for training (useful for InterferenceHelper)
-      case WIFI_PPDU_FIELD_HT_SIG:
-        return GetHtSigMode ();
-      default:
-        return PhyEntity::GetSigMode (field, txVector);
+    case WIFI_PPDU_FIELD_PREAMBLE: // consider non-HT header mode for preamble (useful for
+                                   // InterferenceHelper)
+    case WIFI_PPDU_FIELD_NON_HT_HEADER:
+      return GetLSigMode ();
+    case WIFI_PPDU_FIELD_TRAINING: // consider HT-SIG mode for training (useful for
+                                   // InterferenceHelper)
+    case WIFI_PPDU_FIELD_HT_SIG:
+      return GetHtSigMode ();
+    default:
+      return PhyEntity::GetSigMode (field, txVector);
     }
 }
 
@@ -152,7 +160,7 @@ HtPhy::GetLSigMode (void)
 WifiMode
 HtPhy::GetHtSigMode (void) const
 {
-  return GetLSigMode (); //same number of data tones as OFDM (i.e. 48)
+  return GetLSigMode (); // same number of data tones as OFDM (i.e. 48)
 }
 
 uint8_t
@@ -165,7 +173,10 @@ void
 HtPhy::SetMaxSupportedMcsIndexPerSs (uint8_t maxIndex)
 {
   NS_LOG_FUNCTION (this << +maxIndex);
-  NS_ABORT_MSG_IF (maxIndex > m_maxMcsIndexPerSs, "Provided max MCS index " << +maxIndex << " per SS greater than max standard-defined value " << +m_maxMcsIndexPerSs);
+  NS_ABORT_MSG_IF (maxIndex > m_maxMcsIndexPerSs,
+                   "Provided max MCS index " << +maxIndex
+                                             << " per SS greater than max standard-defined value "
+                                             << +m_maxMcsIndexPerSs);
   if (maxIndex != m_maxSupportedMcsIndexPerSs)
     {
       NS_LOG_LOGIC ("Rebuild mode list since max MCS index per spatial stream has changed");
@@ -201,38 +212,39 @@ HtPhy::GetDuration (WifiPpduField field, const WifiTxVector& txVector) const
 {
   switch (field)
     {
-      case WIFI_PPDU_FIELD_PREAMBLE:
-        return MicroSeconds (16); //L-STF + L-LTF or HT-GF-STF + HT-LTF1
-      case WIFI_PPDU_FIELD_NON_HT_HEADER:
-        return GetLSigDuration (txVector.GetPreambleType ());
-      case WIFI_PPDU_FIELD_TRAINING:
-        {
-          //We suppose here that STBC = 0.
-          //If STBC > 0, we need a different mapping between Nss and Nltf
-          // (see IEEE 802.11-2016 , section 19.3.9.4.6 "HT-LTF definition").
-          uint8_t nDataLtf = 8;
-          uint8_t nss = txVector.GetNssMax (); //so as to cover also HE MU case (see section 27.3.10.10 of IEEE P802.11ax/D4.0)
-          if (nss < 3)
-            {
-              nDataLtf = nss;
-            }
-          else if (nss < 5)
-            {
-              nDataLtf = 4;
-            }
-          else if (nss < 7)
-            {
-              nDataLtf = 6;
-            }
+    case WIFI_PPDU_FIELD_PREAMBLE:
+      return MicroSeconds (16); // L-STF + L-LTF or HT-GF-STF + HT-LTF1
+    case WIFI_PPDU_FIELD_NON_HT_HEADER:
+      return GetLSigDuration (txVector.GetPreambleType ());
+    case WIFI_PPDU_FIELD_TRAINING:
+      {
+        // We suppose here that STBC = 0.
+        // If STBC > 0, we need a different mapping between Nss and Nltf
+        //  (see IEEE 802.11-2016 , section 19.3.9.4.6 "HT-LTF definition").
+        uint8_t nDataLtf = 8;
+        uint8_t nss = txVector.GetNssMax (); // so as to cover also HE MU case (see
+                                             // section 27.3.10.10 of IEEE P802.11ax/D4.0)
+        if (nss < 3)
+          {
+            nDataLtf = nss;
+          }
+        else if (nss < 5)
+          {
+            nDataLtf = 4;
+          }
+        else if (nss < 7)
+          {
+            nDataLtf = 6;
+          }
 
-          uint8_t nExtensionLtf = (txVector.GetNess () < 3) ? txVector.GetNess () : 4;
+        uint8_t nExtensionLtf = (txVector.GetNess () < 3) ? txVector.GetNess () : 4;
 
-          return GetTrainingDuration (txVector, nDataLtf, nExtensionLtf);
-        }
-      case WIFI_PPDU_FIELD_HT_SIG:
-        return GetHtSigDuration ();
-      default:
-        return PhyEntity::GetDuration (field, txVector);
+        return GetTrainingDuration (txVector, nDataLtf, nExtensionLtf);
+      }
+    case WIFI_PPDU_FIELD_HT_SIG:
+      return GetHtSigDuration ();
+    default:
+      return PhyEntity::GetDuration (field, txVector);
     }
 }
 
@@ -244,10 +256,15 @@ HtPhy::GetLSigDuration (WifiPreamble preamble) const
 
 Time
 HtPhy::GetTrainingDuration (const WifiTxVector& txVector,
-                            uint8_t nDataLtf, uint8_t nExtensionLtf /* = 0 */) const
+                            uint8_t nDataLtf,
+                            uint8_t nExtensionLtf /* = 0 */) const
 {
-  NS_ABORT_MSG_IF (nDataLtf == 0 || nDataLtf > 4 || nExtensionLtf > 4 || (nDataLtf + nExtensionLtf) > 5,
-                   "Unsupported combination of data (" << +nDataLtf << ")  and extension (" << +nExtensionLtf << ")  LTFs numbers for HT"); //see IEEE 802.11-2016, section 19.3.9.4.6 "HT-LTF definition"
+  NS_ABORT_MSG_IF (nDataLtf == 0 || nDataLtf > 4 || nExtensionLtf > 4
+                       || (nDataLtf + nExtensionLtf) > 5,
+                   "Unsupported combination of data ("
+                       << +nDataLtf << ")  and extension (" << +nExtensionLtf
+                       << ")  LTFs numbers for HT"); // see IEEE 802.11-2016, section 19.3.9.4.6
+                                                     // "HT-LTF definition"
   Time duration = MicroSeconds (4) * (nDataLtf + nExtensionLtf);
   return MicroSeconds (4) * (1 /* HT-STF */ + nDataLtf + nExtensionLtf);
 }
@@ -255,76 +272,86 @@ HtPhy::GetTrainingDuration (const WifiTxVector& txVector,
 Time
 HtPhy::GetHtSigDuration (void) const
 {
-  return MicroSeconds (8); //HT-SIG
+  return MicroSeconds (8); // HT-SIG
 }
 
 Time
-HtPhy::GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, MpduType mpdutype,
-                           bool incFlag, uint32_t &totalAmpduSize, double &totalAmpduNumSymbols,
+HtPhy::GetPayloadDuration (uint32_t size,
+                           const WifiTxVector& txVector,
+                           WifiPhyBand band,
+                           MpduType mpdutype,
+                           bool incFlag,
+                           uint32_t& totalAmpduSize,
+                           double& totalAmpduNumSymbols,
                            uint16_t staId) const
 {
   WifiMode payloadMode = txVector.GetMode (staId);
-  uint8_t stbc = txVector.IsStbc () ? 2 : 1; //corresponding to m_STBC in Nsym computation (see IEEE 802.11-2016, equations (19-32) and (21-62))
+  uint8_t stbc = txVector.IsStbc () ? 2 : 1; // corresponding to m_STBC in Nsym computation (see
+                                             // IEEE 802.11-2016, equations (19-32) and (21-62))
   uint8_t nes = GetNumberBccEncoders (txVector);
-  //TODO: Update station managers to consider GI capabilities
+  // TODO: Update station managers to consider GI capabilities
   Time symbolDuration = GetSymbolDuration (txVector);
 
-  double numDataBitsPerSymbol = payloadMode.GetDataRate (txVector, staId) * symbolDuration.GetNanoSeconds () / 1e9;
+  double numDataBitsPerSymbol
+      = payloadMode.GetDataRate (txVector, staId) * symbolDuration.GetNanoSeconds () / 1e9;
   uint8_t service = GetNumberServiceBits ();
 
   double numSymbols = 0;
   switch (mpdutype)
     {
-      case FIRST_MPDU_IN_AGGREGATE:
-        {
-          //First packet in an A-MPDU
-          numSymbols = (stbc * (service + size * 8.0 + 6 * nes) / (stbc * numDataBitsPerSymbol));
-          if (incFlag == 1)
-            {
-              totalAmpduSize += size;
-              totalAmpduNumSymbols += numSymbols;
-            }
-          break;
-        }
-      case MIDDLE_MPDU_IN_AGGREGATE:
-        {
-          //consecutive packets in an A-MPDU
-          numSymbols = (stbc * size * 8.0) / (stbc * numDataBitsPerSymbol);
-          if (incFlag == 1)
-            {
-              totalAmpduSize += size;
-              totalAmpduNumSymbols += numSymbols;
-            }
-          break;
-        }
-      case LAST_MPDU_IN_AGGREGATE:
-        {
-          //last packet in an A-MPDU
-          uint32_t totalSize = totalAmpduSize + size;
-          numSymbols = lrint (stbc * ceil ((service + totalSize * 8.0 + 6 * nes) / (stbc * numDataBitsPerSymbol)));
-          NS_ASSERT (totalAmpduNumSymbols <= numSymbols);
-          numSymbols -= totalAmpduNumSymbols;
-          if (incFlag == 1)
-            {
-              totalAmpduSize = 0;
-              totalAmpduNumSymbols = 0;
-            }
-          break;
-        }
-      case NORMAL_MPDU:
-      case SINGLE_MPDU:
-        {
-          //Not an A-MPDU or single MPDU (i.e. the current payload contains both service and padding)
-          //The number of OFDM symbols in the data field when BCC encoding
-          //is used is given in equation 19-32 of the IEEE 802.11-2016 standard.
-          numSymbols = lrint (stbc * ceil ((service + size * 8.0 + 6.0 * nes) / (stbc * numDataBitsPerSymbol)));
-          break;
-        }
-      default:
-        NS_FATAL_ERROR ("Unknown MPDU type");
+    case FIRST_MPDU_IN_AGGREGATE:
+      {
+        // First packet in an A-MPDU
+        numSymbols = (stbc * (service + size * 8.0 + 6 * nes) / (stbc * numDataBitsPerSymbol));
+        if (incFlag == 1)
+          {
+            totalAmpduSize += size;
+            totalAmpduNumSymbols += numSymbols;
+          }
+        break;
+      }
+    case MIDDLE_MPDU_IN_AGGREGATE:
+      {
+        // consecutive packets in an A-MPDU
+        numSymbols = (stbc * size * 8.0) / (stbc * numDataBitsPerSymbol);
+        if (incFlag == 1)
+          {
+            totalAmpduSize += size;
+            totalAmpduNumSymbols += numSymbols;
+          }
+        break;
+      }
+    case LAST_MPDU_IN_AGGREGATE:
+      {
+        // last packet in an A-MPDU
+        uint32_t totalSize = totalAmpduSize + size;
+        numSymbols = lrint (
+            stbc * ceil ((service + totalSize * 8.0 + 6 * nes) / (stbc * numDataBitsPerSymbol)));
+        NS_ASSERT (totalAmpduNumSymbols <= numSymbols);
+        numSymbols -= totalAmpduNumSymbols;
+        if (incFlag == 1)
+          {
+            totalAmpduSize = 0;
+            totalAmpduNumSymbols = 0;
+          }
+        break;
+      }
+    case NORMAL_MPDU:
+    case SINGLE_MPDU:
+      {
+        // Not an A-MPDU or single MPDU (i.e. the current payload contains both service and padding)
+        // The number of OFDM symbols in the data field when BCC encoding
+        // is used is given in equation 19-32 of the IEEE 802.11-2016 standard.
+        numSymbols = lrint (
+            stbc * ceil ((service + size * 8.0 + 6.0 * nes) / (stbc * numDataBitsPerSymbol)));
+        break;
+      }
+    default:
+      NS_FATAL_ERROR ("Unknown MPDU type");
     }
 
-  Time payloadDuration = FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ()));
+  Time payloadDuration
+      = FemtoSeconds (static_cast<uint64_t> (numSymbols * symbolDuration.GetFemtoSeconds ()));
   if (mpdutype == NORMAL_MPDU || mpdutype == SINGLE_MPDU || mpdutype == LAST_MPDU_IN_AGGREGATE)
     {
       payloadDuration += GetSignalExtension (band);
@@ -355,12 +382,15 @@ HtPhy::GetSymbolDuration (const WifiTxVector& txVector) const
 }
 
 Ptr<WifiPpdu>
-HtPhy::BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, Time ppduDuration)
+HtPhy::BuildPpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector, Time ppduDuration)
 {
   NS_LOG_FUNCTION (this << psdus << txVector << ppduDuration);
-  return Create<HtPpdu> (psdus.begin ()->second, txVector,
-                         m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (txVector.GetChannelWidth ()),
-                         ppduDuration, m_wifiPhy->GetPhyBand (),
+  return Create<HtPpdu> (psdus.begin ()->second,
+                         txVector,
+                         m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (
+                             txVector.GetChannelWidth ()),
+                         ppduDuration,
+                         m_wifiPhy->GetPhyBand (),
                          ObtainNextUid (txVector));
 }
 
@@ -370,14 +400,14 @@ HtPhy::DoEndReceiveField (WifiPpduField field, Ptr<Event> event)
   NS_LOG_FUNCTION (this << field << *event);
   switch (field)
     {
-      case WIFI_PPDU_FIELD_HT_SIG:
-        return EndReceiveHtSig (event);
-      case WIFI_PPDU_FIELD_TRAINING:
-        return PhyFieldRxStatus (true); //always consider that training has been correctly received
-      case WIFI_PPDU_FIELD_NON_HT_HEADER:
-      //no break so as to go to OfdmPhy for processing
-      default:
-        return OfdmPhy::DoEndReceiveField (field, event);
+    case WIFI_PPDU_FIELD_HT_SIG:
+      return EndReceiveHtSig (event);
+    case WIFI_PPDU_FIELD_TRAINING:
+      return PhyFieldRxStatus (true); // always consider that training has been correctly received
+    case WIFI_PPDU_FIELD_NON_HT_HEADER:
+    // no break so as to go to OfdmPhy for processing
+    default:
+      return OfdmPhy::DoEndReceiveField (field, event);
     }
 }
 
@@ -411,7 +441,7 @@ HtPhy::IsAllConfigSupported (WifiPpduField field, Ptr<const WifiPpdu> ppdu) cons
 {
   if (field == WIFI_PPDU_FIELD_NON_HT_HEADER)
     {
-      return true; //wait till reception of HT-SIG (or SIG-A) to make decision
+      return true; // wait till reception of HT-SIG (or SIG-A) to make decision
     }
   return OfdmPhy::IsAllConfigSupported (field, ppdu);
 }
@@ -427,7 +457,8 @@ HtPhy::IsConfigSupported (Ptr<const WifiPpdu> ppdu) const
     }
   if (!IsModeSupported (txVector.GetMode ()))
     {
-      NS_LOG_DEBUG ("Drop packet because it was sent using an unsupported mode (" << txVector.GetMode () << ")");
+      NS_LOG_DEBUG ("Drop packet because it was sent using an unsupported mode ("
+                    << txVector.GetMode () << ")");
       return false;
     }
   return true;
@@ -440,9 +471,15 @@ HtPhy::GetTxPowerSpectralDensity (double txPowerW, Ptr<const WifiPpdu> ppdu) con
   uint16_t centerFrequency = GetCenterFrequencyForChannelWidth (txVector);
   uint16_t channelWidth = txVector.GetChannelWidth ();
   NS_LOG_FUNCTION (this << centerFrequency << channelWidth << txPowerW);
-  const auto & txMaskRejectionParams = GetTxMaskRejectionParams ();
-  Ptr<SpectrumValue> v = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (centerFrequency, channelWidth, txPowerW, GetGuardBandwidth (channelWidth),
-                                                                                      std::get<0> (txMaskRejectionParams), std::get<1> (txMaskRejectionParams), std::get<2> (txMaskRejectionParams));
+  const auto& txMaskRejectionParams = GetTxMaskRejectionParams ();
+  Ptr<SpectrumValue> v = WifiSpectrumValueHelper::CreateHtOfdmTxPowerSpectralDensity (
+      centerFrequency,
+      channelWidth,
+      txPowerW,
+      GetGuardBandwidth (channelWidth),
+      std::get<0> (txMaskRejectionParams),
+      std::get<1> (txMaskRejectionParams),
+      std::get<2> (txMaskRejectionParams));
   return v;
 }
 
@@ -458,22 +495,22 @@ HtPhy::InitializeModes (void)
 WifiMode
 HtPhy::GetHtMcs (uint8_t index)
 {
-#define CASE(x) \
-  case x: \
-    return GetHtMcs ## x (); \
+#define CASE(x)                                                                                    \
+  case x:                                                                                          \
+    return GetHtMcs##x ();
 
   switch (index)
     {
-      CASE ( 0)
-      CASE ( 1)
-      CASE ( 2)
-      CASE ( 3)
-      CASE ( 4)
-      CASE ( 5)
-      CASE ( 6)
-      CASE ( 7)
-      CASE ( 8)
-      CASE ( 9)
+      CASE (0)
+      CASE (1)
+      CASE (2)
+      CASE (3)
+      CASE (4)
+      CASE (5)
+      CASE (6)
+      CASE (7)
+      CASE (8)
+      CASE (9)
       CASE (10)
       CASE (11)
       CASE (12)
@@ -496,20 +533,19 @@ HtPhy::GetHtMcs (uint8_t index)
       CASE (29)
       CASE (30)
       CASE (31)
-      default:
-        NS_ABORT_MSG ("Inexistent (or not supported) index (" << +index << ") requested for HT");
-        return WifiMode ();
+    default:
+      NS_ABORT_MSG ("Inexistent (or not supported) index (" << +index << ") requested for HT");
+      return WifiMode ();
     }
 #undef CASE
 }
 
-#define GET_HT_MCS(x) \
-  WifiMode \
-  HtPhy::GetHtMcs ## x (void) \
-  { \
-    static WifiMode mcs = CreateHtMcs (x); \
-    return mcs; \
-  }; \
+#define GET_HT_MCS(x)                                                                              \
+  WifiMode HtPhy::GetHtMcs##x (void)                                                               \
+  {                                                                                                \
+    static WifiMode mcs = CreateHtMcs (x);                                                         \
+    return mcs;                                                                                    \
+  };
 
 GET_HT_MCS (0)
 GET_HT_MCS (1)
@@ -572,20 +608,20 @@ HtPhy::GetCodeRate (uint8_t mcsValue)
 {
   switch (mcsValue)
     {
-      case 0:
-      case 1:
-      case 3:
-        return WIFI_CODE_RATE_1_2;
-      case 2:
-      case 4:
-      case 6:
-        return WIFI_CODE_RATE_3_4;
-      case 5:
-        return WIFI_CODE_RATE_2_3;
-      case 7:
-        return WIFI_CODE_RATE_5_6;
-      default:
-        return WIFI_CODE_RATE_UNDEFINED;
+    case 0:
+    case 1:
+    case 3:
+      return WIFI_CODE_RATE_1_2;
+    case 2:
+    case 4:
+    case 6:
+      return WIFI_CODE_RATE_3_4;
+    case 5:
+      return WIFI_CODE_RATE_2_3;
+    case 7:
+      return WIFI_CODE_RATE_5_6;
+    default:
+      return WIFI_CODE_RATE_UNDEFINED;
     }
 }
 
@@ -600,20 +636,20 @@ HtPhy::GetConstellationSize (uint8_t mcsValue)
 {
   switch (mcsValue)
     {
-      case 0:
-        return 2;
-      case 1:
-      case 2:
-        return 4;
-      case 3:
-      case 4:
-        return 16;
-      case 5:
-      case 6:
-      case 7:
-        return 64;
-      default:
-        return 0;
+    case 0:
+      return 2;
+    case 1:
+    case 2:
+      return 4;
+    case 3:
+    case 4:
+      return 16;
+    case 5:
+    case 6:
+    case 7:
+      return 64;
+    default:
+      return 0;
     }
 }
 
@@ -645,10 +681,10 @@ HtPhy::GetCodeRatio (WifiCodeRate codeRate)
 {
   switch (codeRate)
     {
-      case WIFI_CODE_RATE_5_6:
-        return (5.0 / 6.0);
-      default:
-        return OfdmPhy::GetCodeRatio (codeRate);
+    case WIFI_CODE_RATE_5_6:
+      return (5.0 / 6.0);
+    default:
+      return OfdmPhy::GetCodeRatio (codeRate);
     }
 }
 
@@ -669,18 +705,22 @@ HtPhy::GetDataRate (uint8_t mcsValue, uint16_t channelWidth, uint16_t guardInter
   return CalculateDataRate (GetSymbolDuration (NanoSeconds (guardInterval)),
                             GetUsableSubcarriers (channelWidth),
                             static_cast<uint16_t> (log2 (GetHtConstellationSize (mcsValue))),
-                            GetCodeRatio (GetHtCodeRate (mcsValue)), nss);
+                            GetCodeRatio (GetHtCodeRate (mcsValue)),
+                            nss);
 }
 
 uint64_t
-HtPhy::CalculateDataRate (Time symbolDuration, uint16_t usableSubCarriers,
+HtPhy::CalculateDataRate (Time symbolDuration,
+                          uint16_t usableSubCarriers,
                           uint16_t numberOfBitsPerSubcarrier,
-                          double codingRate, uint8_t nss)
+                          double codingRate,
+                          uint8_t nss)
 {
-  return nss * OfdmPhy::CalculateDataRate (symbolDuration,
-                                           usableSubCarriers,
-                                           numberOfBitsPerSubcarrier,
-                                           codingRate);
+  return nss
+         * OfdmPhy::CalculateDataRate (symbolDuration,
+                                       usableSubCarriers,
+                                       numberOfBitsPerSubcarrier,
+                                       codingRate);
 }
 
 uint16_t
@@ -709,64 +749,68 @@ HtPhy::CalculateNonHtReferenceRate (WifiCodeRate codeRate, uint16_t constellatio
   uint64_t dataRate;
   switch (constellationSize)
     {
-      case 2:
-        if (codeRate == WIFI_CODE_RATE_1_2)
-          {
-            dataRate = 6000000;
-          }
-        else if (codeRate == WIFI_CODE_RATE_3_4)
-          {
-            dataRate = 9000000;
-          }
-        else
-          {
-            NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-          }
-        break;
-      case 4:
-        if (codeRate == WIFI_CODE_RATE_1_2)
-          {
-            dataRate = 12000000;
-          }
-        else if (codeRate == WIFI_CODE_RATE_3_4)
-          {
-            dataRate = 18000000;
-          }
-        else
-          {
-            NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-          }
-        break;
-      case 16:
-        if (codeRate == WIFI_CODE_RATE_1_2)
-          {
-            dataRate = 24000000;
-          }
-        else if (codeRate == WIFI_CODE_RATE_3_4)
-          {
-            dataRate = 36000000;
-          }
-        else
-          {
-            NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-          }
-        break;
-      case 64:
-        if (codeRate == WIFI_CODE_RATE_1_2 || codeRate == WIFI_CODE_RATE_2_3)
-          {
-            dataRate = 48000000;
-          }
-        else if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
-          {
-            dataRate = 54000000;
-          }
-        else
-          {
-            NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding rate and modulation");
-          }
-        break;
-      default:
-        NS_FATAL_ERROR ("Wrong constellation size");
+    case 2:
+      if (codeRate == WIFI_CODE_RATE_1_2)
+        {
+          dataRate = 6000000;
+        }
+      else if (codeRate == WIFI_CODE_RATE_3_4)
+        {
+          dataRate = 9000000;
+        }
+      else
+        {
+          NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding "
+                          "rate and modulation");
+        }
+      break;
+    case 4:
+      if (codeRate == WIFI_CODE_RATE_1_2)
+        {
+          dataRate = 12000000;
+        }
+      else if (codeRate == WIFI_CODE_RATE_3_4)
+        {
+          dataRate = 18000000;
+        }
+      else
+        {
+          NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding "
+                          "rate and modulation");
+        }
+      break;
+    case 16:
+      if (codeRate == WIFI_CODE_RATE_1_2)
+        {
+          dataRate = 24000000;
+        }
+      else if (codeRate == WIFI_CODE_RATE_3_4)
+        {
+          dataRate = 36000000;
+        }
+      else
+        {
+          NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding "
+                          "rate and modulation");
+        }
+      break;
+    case 64:
+      if (codeRate == WIFI_CODE_RATE_1_2 || codeRate == WIFI_CODE_RATE_2_3)
+        {
+          dataRate = 48000000;
+        }
+      else if (codeRate == WIFI_CODE_RATE_3_4 || codeRate == WIFI_CODE_RATE_5_6)
+        {
+          dataRate = 54000000;
+        }
+      else
+        {
+          NS_FATAL_ERROR ("Trying to get reference rate for a MCS with wrong combination of coding "
+                          "rate and modulation");
+        }
+      break;
+    default:
+      NS_FATAL_ERROR ("Wrong constellation size");
     }
   return dataRate;
 }
@@ -795,15 +839,18 @@ HtPhy::GetCcaIndication (const Ptr<const WifiPpdu> ppdu)
   Time delayUntilCcaEnd = GetDelayUntilCcaEnd (ccaThresholdDbm, GetPrimaryBand (20));
   if (delayUntilCcaEnd.IsStrictlyPositive ())
     {
-      return std::make_pair (delayUntilCcaEnd, WIFI_CHANLIST_PRIMARY); //if Primary is busy, ignore CCA for Secondary
+      return std::make_pair (delayUntilCcaEnd,
+                             WIFI_CHANLIST_PRIMARY); // if Primary is busy, ignore CCA for Secondary
     }
   if (ppdu)
     {
       const uint16_t primaryWidth = 20;
-      uint16_t p20MinFreq =
-        m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) - (primaryWidth / 2);
-      uint16_t p20MaxFreq =
-        m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth) + (primaryWidth / 2);
+      uint16_t p20MinFreq
+          = m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth)
+            - (primaryWidth / 2);
+      uint16_t p20MaxFreq
+          = m_wifiPhy->GetOperatingChannel ().GetPrimaryChannelCenterFrequency (primaryWidth)
+            + (primaryWidth / 2);
       if (ppdu->DoesOverlapChannel (p20MinFreq, p20MaxFreq))
         {
           /*
@@ -815,10 +862,12 @@ HtPhy::GetCcaIndication (const Ptr<const WifiPpdu> ppdu)
     }
 
   const uint16_t secondaryWidth = 20;
-  uint16_t s20MinFreq =
-    m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) - (secondaryWidth / 2);
-  uint16_t s20MaxFreq =
-    m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth) + (secondaryWidth / 2);
+  uint16_t s20MinFreq
+      = m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth)
+        - (secondaryWidth / 2);
+  uint16_t s20MaxFreq
+      = m_wifiPhy->GetOperatingChannel ().GetSecondaryChannelCenterFrequency (secondaryWidth)
+        + (secondaryWidth / 2);
   if (!ppdu || ppdu->DoesOverlapChannel (s20MinFreq, s20MaxFreq))
     {
       ccaThresholdDbm = GetCcaThreshold (ppdu, WIFI_CHANLIST_SECONDARY);
@@ -832,9 +881,10 @@ HtPhy::GetCcaIndication (const Ptr<const WifiPpdu> ppdu)
   return std::nullopt;
 }
 
-} //namespace ns3
+} // namespace ns3
 
-namespace {
+namespace
+{
 
 /**
  * Constructor class for HT modes
@@ -845,8 +895,9 @@ public:
   ConstructorHt ()
   {
     ns3::HtPhy::InitializeModes ();
-    ns3::WifiPhy::AddStaticPhyEntity (ns3::WIFI_MOD_CLASS_HT, ns3::Create<ns3::HtPhy> ()); //dummy Nss
+    ns3::WifiPhy::AddStaticPhyEntity (ns3::WIFI_MOD_CLASS_HT,
+                                      ns3::Create<ns3::HtPhy> ()); // dummy Nss
   }
 } g_constructor_ht; ///< the constructor for HT modes
 
-}
+} // namespace

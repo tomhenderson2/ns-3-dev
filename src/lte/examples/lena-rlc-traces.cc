@@ -18,17 +18,16 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/config-store-module.h"
-
+#include "ns3/core-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 
 using namespace ns3;
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   // Command line arguments
   CommandLine cmd (__FILE__);
@@ -44,7 +43,7 @@ int main (int argc, char *argv[])
 
   lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   // Enable LTE log components
-  //lteHelper->EnableLogComponents ();
+  // lteHelper->EnableLogComponents ();
 
   // Create Nodes: eNodeB and UE
   NodeContainer enbNodes;
@@ -79,13 +78,13 @@ int main (int argc, char *argv[])
   lteHelper->EnableMacTraces ();
   lteHelper->EnableRlcTraces ();
 
-
-  double distance_temp [] = { 1000,1000,1000};
+  double distance_temp[] = { 1000, 1000, 1000 };
   std::vector<double> userDistance;
   userDistance.assign (distance_temp, distance_temp + 3);
   for (int i = 0; i < 3; i++)
     {
-      Ptr<ConstantPositionMobilityModel> mm = ueNodes.Get (i)->GetObject<ConstantPositionMobilityModel> ();
+      Ptr<ConstantPositionMobilityModel> mm
+          = ueNodes.Get (i)->GetObject<ConstantPositionMobilityModel> ();
       mm->SetPosition (Vector (userDistance[i], 0.0, 0.0));
     }
 

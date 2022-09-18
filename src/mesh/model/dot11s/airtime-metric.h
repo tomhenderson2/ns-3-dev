@@ -24,8 +24,10 @@
 #include "ns3/mesh-wifi-interface-mac.h"
 #include "ns3/wifi-mac-header.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  *
@@ -80,7 +82,7 @@ private:
    */
   void SetHeaderTid (uint8_t tid);
 
-  Ptr<Packet> m_testFrame; ///< test frame
+  Ptr<Packet> m_testFrame;    ///< test frame
   WifiMacHeader m_testHeader; ///< test header
 };
 } // namespace dot11s

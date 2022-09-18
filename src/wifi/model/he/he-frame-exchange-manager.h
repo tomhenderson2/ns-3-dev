@@ -21,12 +21,15 @@
 #ifndef HE_FRAME_EXCHANGE_MANAGER_H
 #define HE_FRAME_EXCHANGE_MANAGER_H
 
-#include "ns3/vht-frame-exchange-manager.h"
 #include "mu-snr-tag.h"
+
+#include "ns3/vht-frame-exchange-manager.h"
+
 #include <map>
 #include <unordered_map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class MultiUserScheduler;
 class ApWifiMac;
@@ -36,11 +39,11 @@ class CtrlTriggerHeader;
 /**
  * Map of PSDUs indexed by STA-ID
  */
-typedef std::unordered_map <uint16_t /* staId */, Ptr<WifiPsdu> /* PSDU */> WifiPsduMap;
+typedef std::unordered_map<uint16_t /* staId */, Ptr<WifiPsdu> /* PSDU */> WifiPsduMap;
 /**
  * Map of const PSDUs indexed by STA-ID
  */
-typedef std::unordered_map <uint16_t /* staId */, Ptr<const WifiPsdu> /* PSDU */> WifiConstPsduMap;
+typedef std::unordered_map<uint16_t /* staId */, Ptr<const WifiPsdu> /* PSDU */> WifiConstPsduMap;
 
 /**
  * \ingroup wifi
@@ -94,11 +97,16 @@ public:
 protected:
   void DoDispose () override;
 
-  void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rxSignalInfo,
-                    const WifiTxVector& txVector, bool inAmpdu) override;
-  void EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSignalInfo& rxSignalInfo,
-                        const WifiTxVector& txVector, const std::vector<bool>& perMpduStatus) override;
-  Time GetTxDuration (uint32_t ppduPayloadSize, Mac48Address receiver,
+  void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu,
+                    RxSignalInfo rxSignalInfo,
+                    const WifiTxVector& txVector,
+                    bool inAmpdu) override;
+  void EndReceiveAmpdu (Ptr<const WifiPsdu> psdu,
+                        const RxSignalInfo& rxSignalInfo,
+                        const WifiTxVector& txVector,
+                        const std::vector<bool>& perMpduStatus) override;
+  Time GetTxDuration (uint32_t ppduPayloadSize,
+                      Mac48Address receiver,
                       const WifiTxParameters& txParams) const override;
   bool SendMpduFromBaManager (Ptr<QosTxop> edca, Time availableTime, bool initialFrame) override;
   void NormalAckTimeout (Ptr<WifiMacQueueItem> mpdu, const WifiTxVector& txVector) override;
@@ -211,9 +219,9 @@ protected:
    */
   void SendQosNullFramesInTbPpdu (const CtrlTriggerHeader& trigger, const WifiMacHeader& hdr);
 
-  Ptr<ApWifiMac> m_apMac;                             //!< MAC pointer (null if not an AP)
-  Ptr<StaWifiMac> m_staMac;                           //!< MAC pointer (null if not a STA)
-  WifiTxVector m_trigVector;                          //!< the TRIGVECTOR
+  Ptr<ApWifiMac> m_apMac;    //!< MAC pointer (null if not an AP)
+  Ptr<StaWifiMac> m_staMac;  //!< MAC pointer (null if not a STA)
+  WifiTxVector m_trigVector; //!< the TRIGVECTOR
 
 private:
   /**
@@ -229,16 +237,16 @@ private:
    */
   void ReceiveBasicTrigger (const CtrlTriggerHeader& trigger, const WifiMacHeader& hdr);
 
-  WifiPsduMap m_psduMap;                              //!< the A-MPDU being transmitted
-  WifiTxParameters m_txParams;                        //!< the TX parameters for the current PPDU
-  Ptr<MultiUserScheduler> m_muScheduler;              //!< Multi-user Scheduler (HE APs only)
-  Ptr<WifiMacQueueItem> m_triggerFrame;               //!< Trigger Frame being sent
-  std::set<Mac48Address> m_staExpectTbPpduFrom;       //!< set of stations expected to send a TB PPDU
-  EventId m_multiStaBaEvent;                          //!< Sending a Multi-STA BlockAck event
-  MuSnrTag m_muSnrTag;                                //!< Tag to attach to Multi-STA BlockAck frames
-  bool m_triggerFrameInAmpdu;                         //!< True if the received A-MPDU contains an MU-BAR
+  WifiPsduMap m_psduMap;                        //!< the A-MPDU being transmitted
+  WifiTxParameters m_txParams;                  //!< the TX parameters for the current PPDU
+  Ptr<MultiUserScheduler> m_muScheduler;        //!< Multi-user Scheduler (HE APs only)
+  Ptr<WifiMacQueueItem> m_triggerFrame;         //!< Trigger Frame being sent
+  std::set<Mac48Address> m_staExpectTbPpduFrom; //!< set of stations expected to send a TB PPDU
+  EventId m_multiStaBaEvent;                    //!< Sending a Multi-STA BlockAck event
+  MuSnrTag m_muSnrTag;                          //!< Tag to attach to Multi-STA BlockAck frames
+  bool m_triggerFrameInAmpdu;                   //!< True if the received A-MPDU contains an MU-BAR
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HE_FRAME_EXCHANGE_MANAGER_H */

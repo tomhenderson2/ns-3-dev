@@ -19,11 +19,13 @@
 #ifndef IPV6_QUEUE_DISC_ITEM_H
 #define IPV6_QUEUE_DISC_ITEM_H
 
-#include "ns3/packet.h"
-#include "ns3/queue-item.h"
 #include "ipv6-header.h"
 
-namespace ns3 {
+#include "ns3/packet.h"
+#include "ns3/queue-item.h"
+
+namespace ns3
+{
 
 /**
  * \ingroup ipv6
@@ -43,14 +45,17 @@ public:
    * \param protocol the protocol number
    * \param header the IPv6 header
    */
-  Ipv6QueueDiscItem (Ptr<Packet> p, const Address & addr, uint16_t protocol, const Ipv6Header & header);
+  Ipv6QueueDiscItem (Ptr<Packet> p,
+                     const Address& addr,
+                     uint16_t protocol,
+                     const Ipv6Header& header);
 
   virtual ~Ipv6QueueDiscItem ();
 
   // Delete default constructor, copy constructor and assignment operator to avoid misuse
   Ipv6QueueDiscItem () = delete;
-  Ipv6QueueDiscItem (const Ipv6QueueDiscItem &) = delete;
-  Ipv6QueueDiscItem & operator = (const Ipv6QueueDiscItem &) = delete;
+  Ipv6QueueDiscItem (const Ipv6QueueDiscItem&) = delete;
+  Ipv6QueueDiscItem& operator= (const Ipv6QueueDiscItem&) = delete;
 
   /**
    * \return the correct packet size (header plus payload).
@@ -60,7 +65,7 @@ public:
   /**
    * \return the header stored in this item..
    */
-  const Ipv6Header & GetHeader (void) const;
+  const Ipv6Header& GetHeader (void) const;
 
   /**
    * \brief Add the header to the packet
@@ -71,7 +76,7 @@ public:
    * \brief Print the item contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /*
    * The values for the fields of the Ipv6 header are taken from m_header and
@@ -80,7 +85,7 @@ public:
    * to be called before the header is added to the packet (i.e., before the
    * packet is dequeued from the queue disc)
    */
-  virtual bool GetUint8Value (Uint8Values field, uint8_t &value) const;
+  virtual bool GetUint8Value (Uint8Values field, uint8_t& value) const;
 
   /**
    * \brief Marks the packet by setting ECN_CE bits if the packet has
@@ -102,8 +107,8 @@ public:
   virtual uint32_t Hash (uint32_t perturbation) const;
 
 private:
-  Ipv6Header m_header;  //!< The IPv6 header.
-  bool m_headerAdded;   //!< True if the header has already been added to the packet.
+  Ipv6Header m_header; //!< The IPv6 header.
+  bool m_headerAdded;  //!< True if the header has already been added to the packet.
 };
 
 } // namespace ns3

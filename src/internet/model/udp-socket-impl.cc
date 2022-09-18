@@ -18,29 +18,33 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/log.h"
-#include "ns3/node.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/inet6-socket-address.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/ipv6-route.h"
-#include "ns3/ipv4.h"
-#include "ns3/ipv6.h"
-#include "ns3/ipv6-l3-protocol.h"
-#include "ns3/ipv4-header.h"
-#include "ns3/ipv4-routing-protocol.h"
-#include "ns3/ipv6-routing-protocol.h"
-#include "ns3/udp-socket-factory.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/ipv4-packet-info-tag.h"
-#include "ns3/ipv6-packet-info-tag.h"
 #include "udp-socket-impl.h"
-#include "udp-l4-protocol.h"
+
 #include "ipv4-end-point.h"
 #include "ipv6-end-point.h"
+#include "udp-l4-protocol.h"
+
+#include "ns3/inet-socket-address.h"
+#include "ns3/inet6-socket-address.h"
+#include "ns3/ipv4-header.h"
+#include "ns3/ipv4-packet-info-tag.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/ipv4-routing-protocol.h"
+#include "ns3/ipv4.h"
+#include "ns3/ipv6-l3-protocol.h"
+#include "ns3/ipv6-packet-info-tag.h"
+#include "ns3/ipv6-route.h"
+#include "ns3/ipv6-routing-protocol.h"
+#include "ns3/ipv6.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/udp-socket-factory.h"
+
 #include <limits>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("UdpSocketImpl");
 
@@ -55,36 +59,38 @@ static const uint32_t MAX_IPV4_UDP_DATAGRAM_SIZE = 65507; //!< Maximum UDP datag
 TypeId
 UdpSocketImpl::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UdpSocketImpl")
-    .SetParent<UdpSocket> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<UdpSocketImpl> ()
-    .AddTraceSource ("Drop",
-                     "Drop UDP packet due to receive buffer overflow",
-                     MakeTraceSourceAccessor (&UdpSocketImpl::m_dropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddAttribute ("IcmpCallback", "Callback invoked whenever an icmp error is received on this socket.",
-                   CallbackValue (),
-                   MakeCallbackAccessor (&UdpSocketImpl::m_icmpCallback),
-                   MakeCallbackChecker ())
-    .AddAttribute ("IcmpCallback6", "Callback invoked whenever an icmpv6 error is received on this socket.",
-                   CallbackValue (),
-                   MakeCallbackAccessor (&UdpSocketImpl::m_icmpCallback6),
-                   MakeCallbackChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::UdpSocketImpl")
+            .SetParent<UdpSocket> ()
+            .SetGroupName ("Internet")
+            .AddConstructor<UdpSocketImpl> ()
+            .AddTraceSource ("Drop",
+                             "Drop UDP packet due to receive buffer overflow",
+                             MakeTraceSourceAccessor (&UdpSocketImpl::m_dropTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddAttribute ("IcmpCallback",
+                           "Callback invoked whenever an icmp error is received on this socket.",
+                           CallbackValue (),
+                           MakeCallbackAccessor (&UdpSocketImpl::m_icmpCallback),
+                           MakeCallbackChecker ())
+            .AddAttribute ("IcmpCallback6",
+                           "Callback invoked whenever an icmpv6 error is received on this socket.",
+                           CallbackValue (),
+                           MakeCallbackAccessor (&UdpSocketImpl::m_icmpCallback6),
+                           MakeCallbackChecker ());
   return tid;
 }
 
 UdpSocketImpl::UdpSocketImpl ()
-  : m_endPoint (0),
-    m_endPoint6 (0),
-    m_node (0),
-    m_udp (0),
-    m_errno (ERROR_NOTERROR),
-    m_shutdownSend (false),
-    m_shutdownRecv (false),
-    m_connected (false),
-    m_rxAvailable (0)
+    : m_endPoint (0),
+      m_endPoint6 (0),
+      m_node (0),
+      m_udp (0),
+      m_errno (ERROR_NOTERROR),
+      m_shutdownSend (false),
+      m_shutdownRecv (false),
+      m_connected (false),
+      m_rxAvailable (0)
 {
   NS_LOG_FUNCTION (this);
   m_allowBroadcast = false;
@@ -139,15 +145,14 @@ UdpSocketImpl::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
   m_node = node;
-
 }
+
 void
 UdpSocketImpl::SetUdp (Ptr<UdpL4Protocol> udp)
 {
   NS_LOG_FUNCTION (this << udp);
   m_udp = udp;
 }
-
 
 enum Socket::SocketErrno
 UdpSocketImpl::GetErrno (void) const
@@ -201,7 +206,6 @@ UdpSocketImpl::DeallocateEndPoint (void)
     }
 }
 
-
 int
 UdpSocketImpl::FinishBind (void)
 {
@@ -209,16 +213,22 @@ UdpSocketImpl::FinishBind (void)
   bool done = false;
   if (m_endPoint != 0)
     {
-      m_endPoint->SetRxCallback (MakeCallback (&UdpSocketImpl::ForwardUp, Ptr<UdpSocketImpl> (this)));
-      m_endPoint->SetIcmpCallback (MakeCallback (&UdpSocketImpl::ForwardIcmp, Ptr<UdpSocketImpl> (this)));
-      m_endPoint->SetDestroyCallback (MakeCallback (&UdpSocketImpl::Destroy, Ptr<UdpSocketImpl> (this)));
+      m_endPoint->SetRxCallback (
+          MakeCallback (&UdpSocketImpl::ForwardUp, Ptr<UdpSocketImpl> (this)));
+      m_endPoint->SetIcmpCallback (
+          MakeCallback (&UdpSocketImpl::ForwardIcmp, Ptr<UdpSocketImpl> (this)));
+      m_endPoint->SetDestroyCallback (
+          MakeCallback (&UdpSocketImpl::Destroy, Ptr<UdpSocketImpl> (this)));
       done = true;
     }
   if (m_endPoint6 != 0)
     {
-      m_endPoint6->SetRxCallback (MakeCallback (&UdpSocketImpl::ForwardUp6, Ptr<UdpSocketImpl> (this)));
-      m_endPoint6->SetIcmpCallback (MakeCallback (&UdpSocketImpl::ForwardIcmp6, Ptr<UdpSocketImpl> (this)));
-      m_endPoint6->SetDestroyCallback (MakeCallback (&UdpSocketImpl::Destroy6, Ptr<UdpSocketImpl> (this)));
+      m_endPoint6->SetRxCallback (
+          MakeCallback (&UdpSocketImpl::ForwardUp6, Ptr<UdpSocketImpl> (this)));
+      m_endPoint6->SetIcmpCallback (
+          MakeCallback (&UdpSocketImpl::ForwardIcmp6, Ptr<UdpSocketImpl> (this)));
+      m_endPoint6->SetDestroyCallback (
+          MakeCallback (&UdpSocketImpl::Destroy6, Ptr<UdpSocketImpl> (this)));
       done = true;
     }
   if (done)
@@ -253,7 +263,7 @@ UdpSocketImpl::Bind6 (void)
 }
 
 int
-UdpSocketImpl::Bind (const Address &address)
+UdpSocketImpl::Bind (const Address& address)
 {
   NS_LOG_FUNCTION (this << address);
 
@@ -290,7 +300,6 @@ UdpSocketImpl::Bind (const Address &address)
         {
           m_endPoint->BindToNetDevice (m_boundnetdevice);
         }
-
     }
   else if (Inet6SocketAddress::IsMatchingType (address))
     {
@@ -327,7 +336,7 @@ UdpSocketImpl::Bind (const Address &address)
 
       if (ipv6.IsMulticast ())
         {
-          Ptr<Ipv6L3Protocol> ipv6l3 = m_node->GetObject <Ipv6L3Protocol> ();
+          Ptr<Ipv6L3Protocol> ipv6l3 = m_node->GetObject<Ipv6L3Protocol> ();
           if (ipv6l3)
             {
               if (!m_boundnetdevice)
@@ -393,7 +402,7 @@ UdpSocketImpl::Close (void)
 }
 
 int
-UdpSocketImpl::Connect (const Address & address)
+UdpSocketImpl::Connect (const Address& address)
 {
   NS_LOG_FUNCTION (this << address);
   if (InetSocketAddress::IsMatchingType (address) == true)
@@ -481,13 +490,13 @@ UdpSocketImpl::DoSend (Ptr<Packet> p)
     }
 
   m_errno = ERROR_AFNOSUPPORT;
-  return(-1);
+  return (-1);
 }
 
 int
 UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv4Address dest, uint16_t port, uint8_t tos)
 {
-  NS_LOG_FUNCTION (this << p << dest << port << (uint16_t) tos);
+  NS_LOG_FUNCTION (this << p << dest << port << (uint16_t)tos);
   if (m_boundnetdevice)
     {
       NS_LOG_LOGIC ("Bound interface number " << m_boundnetdevice->GetIfIndex ());
@@ -507,7 +516,7 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv4Address dest, uint16_t port, uint8_t
       return -1;
     }
 
-  if (p->GetSize () > GetTxAvailable () )
+  if (p->GetSize () > GetTxAvailable ())
     {
       m_errno = ERROR_MSGSIZE;
       return -1;
@@ -579,7 +588,7 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv4Address dest, uint16_t port, uint8_t
           return -1;
         }
       NS_LOG_LOGIC ("Limited broadcast start.");
-      for (uint32_t i = 0; i < ipv4->GetNInterfaces (); i++ )
+      for (uint32_t i = 0; i < ipv4->GetNInterfaces (); i++)
         {
           // Get the primary address
           Ipv4InterfaceAddress iaddr = ipv4->GetAddress (i, 0);
@@ -597,8 +606,7 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv4Address dest, uint16_t port, uint8_t
                 }
             }
           NS_LOG_LOGIC ("Sending one copy from " << addri << " to " << dest);
-          m_udp->Send (p->Copy (), addri, dest,
-                       m_endPoint->GetLocalPort (), port);
+          m_udp->Send (p->Copy (), addri, dest, m_endPoint->GetLocalPort (), port);
           NotifyDataSent (p->GetSize ());
           NotifySend (GetTxAvailable ());
         }
@@ -607,8 +615,12 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv4Address dest, uint16_t port, uint8_t
     }
   else if (m_endPoint->GetLocalAddress () != Ipv4Address::GetAny ())
     {
-      m_udp->Send (p->Copy (), m_endPoint->GetLocalAddress (), dest,
-                   m_endPoint->GetLocalPort (), port, 0);
+      m_udp->Send (p->Copy (),
+                   m_endPoint->GetLocalAddress (),
+                   dest,
+                   m_endPoint->GetLocalPort (),
+                   port,
+                   0);
       NotifyDataSent (p->GetSize ());
       NotifySend (GetTxAvailable ());
       return p->GetSize ();
@@ -620,7 +632,7 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv4Address dest, uint16_t port, uint8_t
       header.SetProtocol (UdpL4Protocol::PROT_NUMBER);
       Socket::SocketErrno errno_;
       Ptr<Ipv4Route> route;
-      Ptr<NetDevice> oif = m_boundnetdevice; //specify non-zero if bound to a specific device
+      Ptr<NetDevice> oif = m_boundnetdevice; // specify non-zero if bound to a specific device
       // TBD-- we could cache the route and just check its validity
       route = ipv4->GetRoutingProtocol ()->RouteOutput (p, header, oif, errno_);
       if (route)
@@ -643,8 +655,12 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv4Address dest, uint16_t port, uint8_t
             }
 
           header.SetSource (route->GetSource ());
-          m_udp->Send (p->Copy (), header.GetSource (), header.GetDestination (),
-                       m_endPoint->GetLocalPort (), port, route);
+          m_udp->Send (p->Copy (),
+                       header.GetSource (),
+                       header.GetDestination (),
+                       m_endPoint->GetLocalPort (),
+                       port,
+                       route);
           NotifyDataSent (p->GetSize ());
           return p->GetSize ();
         }
@@ -694,7 +710,7 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv6Address dest, uint16_t port)
       return -1;
     }
 
-  if (p->GetSize () > GetTxAvailable () )
+  if (p->GetSize () > GetTxAvailable ())
     {
       m_errno = ERROR_MSGSIZE;
       return -1;
@@ -745,8 +761,12 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv6Address dest, uint16_t port)
 
   if (m_endPoint6->GetLocalAddress () != Ipv6Address::GetAny ())
     {
-      m_udp->Send (p->Copy (), m_endPoint6->GetLocalAddress (), dest,
-                   m_endPoint6->GetLocalPort (), port, 0);
+      m_udp->Send (p->Copy (),
+                   m_endPoint6->GetLocalAddress (),
+                   dest,
+                   m_endPoint6->GetLocalPort (),
+                   port,
+                   0);
       NotifyDataSent (p->GetSize ());
       NotifySend (GetTxAvailable ());
       return p->GetSize ();
@@ -758,15 +778,19 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv6Address dest, uint16_t port)
       header.SetNextHeader (UdpL4Protocol::PROT_NUMBER);
       Socket::SocketErrno errno_;
       Ptr<Ipv6Route> route;
-      Ptr<NetDevice> oif = m_boundnetdevice; //specify non-zero if bound to a specific device
+      Ptr<NetDevice> oif = m_boundnetdevice; // specify non-zero if bound to a specific device
       // TBD-- we could cache the route and just check its validity
       route = ipv6->GetRoutingProtocol ()->RouteOutput (p, header, oif, errno_);
       if (route)
         {
           NS_LOG_LOGIC ("Route exists");
           header.SetSource (route->GetSource ());
-          m_udp->Send (p->Copy (), header.GetSource (), header.GetDestination (),
-                       m_endPoint6->GetLocalPort (), port, route);
+          m_udp->Send (p->Copy (),
+                       header.GetSource (),
+                       header.GetDestination (),
+                       m_endPoint6->GetLocalPort (),
+                       port,
+                       route);
           NotifyDataSent (p->GetSize ());
           return p->GetSize ();
         }
@@ -788,7 +812,6 @@ UdpSocketImpl::DoSendTo (Ptr<Packet> p, Ipv6Address dest, uint16_t port)
   return 0;
 }
 
-
 // maximum message size for UDP broadcast is limited by MTU
 // size of underlying link; we are not checking that now.
 // \todo Check MTU size of underlying link
@@ -802,7 +825,7 @@ UdpSocketImpl::GetTxAvailable (void) const
 }
 
 int
-UdpSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags, const Address &address)
+UdpSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags, const Address& address)
 {
   NS_LOG_FUNCTION (this << p << flags << address);
   if (InetSocketAddress::IsMatchingType (address))
@@ -843,12 +866,11 @@ UdpSocketImpl::Recv (uint32_t maxSize, uint32_t flags)
 }
 
 Ptr<Packet>
-UdpSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags,
-                         Address &fromAddress)
+UdpSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress)
 {
   NS_LOG_FUNCTION (this << maxSize << flags);
 
-  if (m_deliveryQueue.empty () )
+  if (m_deliveryQueue.empty ())
     {
       m_errno = ERROR_AGAIN;
       return 0;
@@ -869,7 +891,7 @@ UdpSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags,
 }
 
 int
-UdpSocketImpl::GetSockName (Address &address) const
+UdpSocketImpl::GetSockName (Address& address) const
 {
   NS_LOG_FUNCTION (this << address);
   if (m_endPoint != 0)
@@ -890,7 +912,7 @@ UdpSocketImpl::GetSockName (Address &address) const
 }
 
 int
-UdpSocketImpl::GetPeerName (Address &address) const
+UdpSocketImpl::GetPeerName (Address& address) const
 {
   NS_LOG_FUNCTION (this << address);
 
@@ -921,7 +943,7 @@ UdpSocketImpl::GetPeerName (Address &address) const
 }
 
 int
-UdpSocketImpl::MulticastJoinGroup (uint32_t interface, const Address &groupAddress)
+UdpSocketImpl::MulticastJoinGroup (uint32_t interface, const Address& groupAddress)
 {
   NS_LOG_FUNCTION (interface << groupAddress);
   /*
@@ -935,7 +957,7 @@ UdpSocketImpl::MulticastJoinGroup (uint32_t interface, const Address &groupAddre
 }
 
 int
-UdpSocketImpl::MulticastLeaveGroup (uint32_t interface, const Address &groupAddress)
+UdpSocketImpl::MulticastLeaveGroup (uint32_t interface, const Address& groupAddress)
 {
   NS_LOG_FUNCTION (interface << groupAddress);
   /*
@@ -969,7 +991,7 @@ UdpSocketImpl::BindToNetDevice (Ptr<NetDevice> netdevice)
       // and to upgrade it to the actual bound NetDevice.
       if (m_endPoint6->GetLocalAddress ().IsMulticast ())
         {
-          Ptr<Ipv6L3Protocol> ipv6l3 = m_node->GetObject <Ipv6L3Protocol> ();
+          Ptr<Ipv6L3Protocol> ipv6l3 = m_node->GetObject<Ipv6L3Protocol> ();
           if (ipv6l3)
             {
               // Cleanup old one
@@ -1000,7 +1022,9 @@ UdpSocketImpl::BindToNetDevice (Ptr<NetDevice> netdevice)
 }
 
 void
-UdpSocketImpl::ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
+UdpSocketImpl::ForwardUp (Ptr<Packet> packet,
+                          Ipv4Header header,
+                          uint16_t port,
                           Ptr<Ipv4Interface> incomingInterface)
 {
   NS_LOG_FUNCTION (this << packet << header << port);
@@ -1021,7 +1045,7 @@ UdpSocketImpl::ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
       packet->AddPacketTag (tag);
     }
 
-  //Check only version 4 options
+  // Check only version 4 options
   if (IsIpRecvTos ())
     {
       SocketIpTosTag ipTosTag;
@@ -1060,7 +1084,10 @@ UdpSocketImpl::ForwardUp (Ptr<Packet> packet, Ipv4Header header, uint16_t port,
 }
 
 void
-UdpSocketImpl::ForwardUp6 (Ptr<Packet> packet, Ipv6Header header, uint16_t port, Ptr<Ipv6Interface> incomingInterface)
+UdpSocketImpl::ForwardUp6 (Ptr<Packet> packet,
+                           Ipv6Header header,
+                           uint16_t port,
+                           Ptr<Ipv6Interface> incomingInterface)
 {
   NS_LOG_FUNCTION (this << packet << header.GetSource () << port);
 
@@ -1120,12 +1147,14 @@ UdpSocketImpl::ForwardUp6 (Ptr<Packet> packet, Ipv6Header header, uint16_t port,
 }
 
 void
-UdpSocketImpl::ForwardIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
-                            uint8_t icmpType, uint8_t icmpCode,
+UdpSocketImpl::ForwardIcmp (Ipv4Address icmpSource,
+                            uint8_t icmpTtl,
+                            uint8_t icmpType,
+                            uint8_t icmpCode,
                             uint32_t icmpInfo)
 {
-  NS_LOG_FUNCTION (this << icmpSource << (uint32_t)icmpTtl << (uint32_t)icmpType <<
-                   (uint32_t)icmpCode << icmpInfo);
+  NS_LOG_FUNCTION (this << icmpSource << (uint32_t)icmpTtl << (uint32_t)icmpType
+                        << (uint32_t)icmpCode << icmpInfo);
   if (!m_icmpCallback.IsNull ())
     {
       m_icmpCallback (icmpSource, icmpTtl, icmpType, icmpCode, icmpInfo);
@@ -1133,12 +1162,14 @@ UdpSocketImpl::ForwardIcmp (Ipv4Address icmpSource, uint8_t icmpTtl,
 }
 
 void
-UdpSocketImpl::ForwardIcmp6 (Ipv6Address icmpSource, uint8_t icmpTtl,
-                             uint8_t icmpType, uint8_t icmpCode,
+UdpSocketImpl::ForwardIcmp6 (Ipv6Address icmpSource,
+                             uint8_t icmpTtl,
+                             uint8_t icmpType,
+                             uint8_t icmpCode,
                              uint32_t icmpInfo)
 {
-  NS_LOG_FUNCTION (this << icmpSource << (uint32_t)icmpTtl << (uint32_t)icmpType <<
-                   (uint32_t)icmpCode << icmpInfo);
+  NS_LOG_FUNCTION (this << icmpSource << (uint32_t)icmpTtl << (uint32_t)icmpType
+                        << (uint32_t)icmpCode << icmpInfo);
   if (!m_icmpCallback6.IsNull ())
     {
       m_icmpCallback6 (icmpSource, icmpTtl, icmpType, icmpCode, icmpInfo);
@@ -1198,6 +1229,7 @@ UdpSocketImpl::SetMtuDiscover (bool discover)
 {
   m_mtuDiscover = discover;
 }
+
 bool
 UdpSocketImpl::GetMtuDiscover (void) const
 {
@@ -1218,16 +1250,19 @@ UdpSocketImpl::GetAllowBroadcast () const
 }
 
 void
-UdpSocketImpl::Ipv6JoinGroup (Ipv6Address address, Socket::Ipv6MulticastFilterMode filterMode, std::vector<Ipv6Address> sourceAddresses)
+UdpSocketImpl::Ipv6JoinGroup (Ipv6Address address,
+                              Socket::Ipv6MulticastFilterMode filterMode,
+                              std::vector<Ipv6Address> sourceAddresses)
 {
   NS_LOG_FUNCTION (this << address << &filterMode << &sourceAddresses);
 
   // We can join only one multicast group (or change its params)
-  NS_ASSERT_MSG ((m_ipv6MulticastGroupAddress == address || m_ipv6MulticastGroupAddress.IsAny ()), "Can join only one IPv6 multicast group.");
+  NS_ASSERT_MSG ((m_ipv6MulticastGroupAddress == address || m_ipv6MulticastGroupAddress.IsAny ()),
+                 "Can join only one IPv6 multicast group.");
 
   m_ipv6MulticastGroupAddress = address;
 
-  Ptr<Ipv6L3Protocol> ipv6l3 = m_node->GetObject <Ipv6L3Protocol> ();
+  Ptr<Ipv6L3Protocol> ipv6l3 = m_node->GetObject<Ipv6L3Protocol> ();
   if (ipv6l3)
     {
       if (filterMode == INCLUDE && sourceAddresses.empty ())

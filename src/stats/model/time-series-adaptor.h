@@ -23,10 +23,11 @@
 
 #include "ns3/data-collection-object.h"
 #include "ns3/object.h"
-#include "ns3/type-id.h"
 #include "ns3/traced-value.h"
+#include "ns3/type-id.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup aggregator
@@ -118,7 +119,7 @@ public:
    * \param [in] now The current time, in seconds.
    * \param [in] data The new data value.
    */
-  typedef void (* OutputTracedCallback) (const double now, const double data);
+  typedef void (*OutputTracedCallback) (const double now, const double data);
 
 private:
   TracedCallback<double, double> m_output; //!< output trace

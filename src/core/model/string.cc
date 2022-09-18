@@ -25,7 +25,8 @@
  * ns3::StringValue attribute value implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 ATTRIBUTE_CHECKER_IMPLEMENT_WITH_NAME (String, "std::string");
 ATTRIBUTE_VALUE_IMPLEMENT_WITH_NAME (std::string, String);

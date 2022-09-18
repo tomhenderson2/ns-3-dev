@@ -25,23 +25,25 @@
 
 #include "mpi-receiver.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 TypeId
 MpiReceiver::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MpiReceiver")
-    .SetParent<Object> ()
-    .SetGroupName ("Mpi")
-    .AddConstructor <MpiReceiver> ();
+                          .SetParent<Object> ()
+                          .SetGroupName ("Mpi")
+                          .AddConstructor<MpiReceiver> ();
   return tid;
 }
 
 MpiReceiver::~MpiReceiver ()
-{}
+{
+}
 
 void
-MpiReceiver::SetReceiveCallback (Callback<void, Ptr<Packet> > callback)
+MpiReceiver::SetReceiveCallback (Callback<void, Ptr<Packet>> callback)
 {
   m_rxCallback = callback;
 }
@@ -56,7 +58,7 @@ MpiReceiver::Receive (Ptr<Packet> p)
 void
 MpiReceiver::DoDispose (void)
 {
-  m_rxCallback = MakeNullCallback<void, Ptr<Packet> >();
+  m_rxCallback = MakeNullCallback<void, Ptr<Packet>> ();
 }
 
 } // namespace ns3

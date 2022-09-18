@@ -21,27 +21,31 @@
  *          Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "ns3/log.h"
 #include "wifi-mac-queue-item.h"
+
+#include "msdu-aggregator.h"
 #include "wifi-mac-trailer.h"
 #include "wifi-utils.h"
-#include "msdu-aggregator.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiMacQueueItem");
 
-WifiMacQueueItem::WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader & header)
-  : WifiMacQueueItem (p, header, Simulator::Now ())
-{}
+WifiMacQueueItem::WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader& header)
+    : WifiMacQueueItem (p, header, Simulator::Now ())
+{
+}
 
-WifiMacQueueItem::WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader & header, Time tstamp)
-  : m_packet (p),
-    m_header (header),
-    m_tstamp (tstamp),
-    m_queueAc (AC_UNDEF)
+WifiMacQueueItem::WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader& header, Time tstamp)
+    : m_packet (p),
+      m_header (header),
+      m_tstamp (tstamp),
+      m_queueAc (AC_UNDEF)
 {
   if (header.IsQosData () && header.IsQosAmsdu ())
     {
@@ -51,7 +55,8 @@ WifiMacQueueItem::WifiMacQueueItem (Ptr<const Packet> p, const WifiMacHeader & h
 }
 
 WifiMacQueueItem::~WifiMacQueueItem ()
-{}
+{
+}
 
 Ptr<WifiMacQueueItem>
 WifiMacQueueItem::GetItem (void) const
@@ -168,14 +173,14 @@ WifiMacQueueItem::DoAggregate (Ptr<const WifiMacQueueItem> msdu)
    *   1  |   1    | Addr3 | Addr4
    */
   hdr.SetDestinationAddr (msdu->GetHeader ().IsToDs () ? msdu->GetHeader ().GetAddr3 ()
-                          : msdu->GetHeader ().GetAddr1 ());
-  hdr.SetSourceAddr (!msdu->GetHeader ().IsFromDs () ? msdu->GetHeader ().GetAddr2 ()
-                     : (!msdu->GetHeader ().IsToDs ()
-                        ? msdu->GetHeader ().GetAddr3 ()
-                        : msdu->GetHeader ().GetAddr4 ()));
+                                                       : msdu->GetHeader ().GetAddr1 ());
+  hdr.SetSourceAddr (!msdu->GetHeader ().IsFromDs ()
+                         ? msdu->GetHeader ().GetAddr2 ()
+                         : (!msdu->GetHeader ().IsToDs () ? msdu->GetHeader ().GetAddr3 ()
+                                                          : msdu->GetHeader ().GetAddr4 ()));
   hdr.SetLength (static_cast<uint16_t> (msdu->GetPacket ()->GetSize ()));
 
-  m_msduList.push_back ({msdu->GetPacket (), hdr});
+  m_msduList.push_back ({ msdu->GetPacket (), hdr });
 
   // build the A-MSDU
   NS_ASSERT (m_packet);
@@ -199,9 +204,9 @@ WifiMacQueueItem::DoAggregate (Ptr<const WifiMacQueueItem> msdu)
   m_packet = amsdu;
 
   /* "The expiration of the A-MSDU lifetime timer occurs only when the lifetime
-    * timer of all of the constituent MSDUs of the A-MSDU have expired" (Section
-    * 10.12 of 802.11-2016)
-    */
+   * timer of all of the constituent MSDUs of the A-MSDU have expired" (Section
+   * 10.12 of 802.11-2016)
+   */
   // The timestamp of the A-MSDU is the most recent among those of the MSDUs
   m_tstamp = Max (m_tstamp, msdu->GetTimeStamp ());
 }
@@ -252,10 +257,8 @@ WifiMacQueueItem::end (void)
 void
 WifiMacQueueItem::Print (std::ostream& os) const
 {
-  os << m_header.GetTypeString ()
-     << ", payloadSize=" << GetPacketSize ()
-     << ", to=" << m_header.GetAddr1 ()
-     << ", seqN=" << m_header.GetSequenceNumber ()
+  os << m_header.GetTypeString () << ", payloadSize=" << GetPacketSize ()
+     << ", to=" << m_header.GetAddr1 () << ", seqN=" << m_header.GetSequenceNumber ()
      << ", duration/ID=" << m_header.GetDuration ()
      << ", lifetime=" << (Simulator::Now () - m_tstamp).As (Time::US);
   if (m_header.IsQosData ())
@@ -274,15 +277,14 @@ WifiMacQueueItem::Print (std::ostream& os) const
           os << ", ack=BlockAck";
         }
     }
-  os << ", packet=" << m_packet
-     << ", queued=" << IsQueued ()
-     << ", inflight=" << IsInFlight ();
+  os << ", packet=" << m_packet << ", queued=" << IsQueued () << ", inflight=" << IsInFlight ();
 }
 
-std::ostream & operator << (std::ostream &os, const WifiMacQueueItem &item)
+std::ostream&
+operator<< (std::ostream& os, const WifiMacQueueItem& item)
 {
   item.Print (os);
   return os;
 }
 
-} //namespace ns3
+} // namespace ns3

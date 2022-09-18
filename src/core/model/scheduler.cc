@@ -19,6 +19,7 @@
  */
 
 #include "scheduler.h"
+
 #include "assert.h"
 #include "log.h"
 
@@ -28,7 +29,8 @@
  * ns3::Scheduler implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Scheduler");
 
@@ -42,10 +44,7 @@ Scheduler::~Scheduler ()
 TypeId
 Scheduler::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Scheduler")
-    .SetParent<Object> ()
-    .SetGroupName ("Core")
-  ;
+  static TypeId tid = TypeId ("ns3::Scheduler").SetParent<Object> ().SetGroupName ("Core");
   return tid;
 }
 

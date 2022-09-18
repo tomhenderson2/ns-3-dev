@@ -20,15 +20,17 @@
 #ifndef DOPPLER_PROCESS_H
 #define DOPPLER_PROCESS_H
 
-#include "ns3/object.h"
 #include "ns3/nstime.h"
+#include "ns3/object.h"
 #include "ns3/random-variable-stream.h"
+
 #include <complex>
 
 namespace ns3
 {
 class PropagationLossModel;
 class JakesPropagationLossModel;
+
 /**
  * \ingroup fading
  *
@@ -45,7 +47,8 @@ class JakesPropagationLossModel;
  * with
  * \f[ \alpha_n = \frac{2\pi n - \pi + \theta}{4M},  n=1,2, \ldots,M\f]
  * where
- *\f$\theta\f$, \f$\phi\f$, and \f$\psi_n\f$ are statically independent and uniformly distributed over \f$[-\pi, \pi)\f$ for all \f$n\f$.
+ *\f$\theta\f$, \f$\phi\f$, and \f$\psi_n\f$ are statically independent and uniformly distributed
+ *over \f$[-\pi, \pi)\f$ for all \f$n\f$.
  *
  *
  * [1] Y. R. Zheng and C. Xiao, "Simulation Models With Correct
@@ -104,12 +107,11 @@ private:
     std::complex<double> GetValueAt (Time t) const;
 
     std::complex<double> m_amplitude; //!< Complex number \f$Re=\cos(\psi_n), Im = i\sin(\psi_n)]\f$
-    double m_phase; //!< Phase \f$\phi_n\f$ of the oscillator
+    double m_phase;                   //!< Phase \f$\phi_n\f$ of the oscillator
     double m_omega; //!< Rotation speed of the oscillator \f$\omega_d \cos(\alpha_n)\f$
   };
 
 private:
-
   /**
    * Set the number of Oscillators to use
    * @param nOscillators the number of oscillators
@@ -128,9 +130,9 @@ private:
   void ConstructOscillators ();
 
 private:
-  std::vector<Oscillator> m_oscillators; //!< Vector of oscillators
-  double m_omegaDopplerMax; //!< max rotation speed Doppler frequency
-  unsigned int m_nOscillators;  //!< number of oscillators
+  std::vector<Oscillator> m_oscillators;        //!< Vector of oscillators
+  double m_omegaDopplerMax;                     //!< max rotation speed Doppler frequency
+  unsigned int m_nOscillators;                  //!< number of oscillators
   Ptr<UniformRandomVariable> m_uniformVariable; //!< random stream
   Ptr<const JakesPropagationLossModel> m_jakes; //!< pointer to the propagation loss model
 };

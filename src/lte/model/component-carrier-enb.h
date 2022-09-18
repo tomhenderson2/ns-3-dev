@@ -18,21 +18,22 @@
  * Author: Danilo Abrignani <danilo.abrignani@unibo.it>
  */
 
-
 #ifndef COMPONENT_CARRIER_ENB_H
 #define COMPONENT_CARRIER_ENB_H
 
 #include "component-carrier.h"
-#include <ns3/object.h>
-#include <ns3/packet.h>
-#include <ns3/nstime.h>
+
 #include "ns3/lte-phy.h"
 #include <ns3/lte-enb-phy.h>
+#include <ns3/nstime.h>
+#include <ns3/object.h>
+#include <ns3/packet.h>
 #include <ns3/pointer.h>
+
 //#include <ns3/lte-enb-mac.h>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 class LteEnbMac;
 class FfMacScheduler;
@@ -103,14 +104,14 @@ public:
   void SetFfrAlgorithm (Ptr<LteFfrAlgorithm> s);
 
 protected:
-
   virtual void DoInitialize (void);
 
 private:
-  Ptr<LteEnbPhy> m_phy; ///< the Phy instance of this eNodeB component carrier
-  Ptr<LteEnbMac> m_mac; ///< the MAC instance of this eNodeB component carrier
+  Ptr<LteEnbPhy> m_phy;            ///< the Phy instance of this eNodeB component carrier
+  Ptr<LteEnbMac> m_mac;            ///< the MAC instance of this eNodeB component carrier
   Ptr<FfMacScheduler> m_scheduler; ///< the scheduler instance of this eNodeB component carrier
-  Ptr<LteFfrAlgorithm> m_ffrAlgorithm; ///< the FFR algorithm instance of this eNodeB component carrier
+  Ptr<LteFfrAlgorithm>
+      m_ffrAlgorithm; ///< the FFR algorithm instance of this eNodeB component carrier
 };
 
 } // namespace ns3

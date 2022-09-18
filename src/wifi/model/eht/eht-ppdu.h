@@ -29,7 +29,8 @@
  * Declaration of ns3::EhtPpdu class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief EHT PPDU (11be)
@@ -54,8 +55,14 @@ public:
    * \param flag the flag indicating the type of Tx PSD to build
    * \param p20Index the index of the primary 20 MHz channel
    */
-  EhtPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, uint16_t txCenterFreq,
-           Time ppduDuration, WifiPhyBand band, uint64_t uid, TxPsdFlag flag, uint8_t p20Index);
+  EhtPpdu (const WifiConstPsduMap& psdus,
+           const WifiTxVector& txVector,
+           uint16_t txCenterFreq,
+           Time ppduDuration,
+           WifiPhyBand band,
+           uint64_t uid,
+           TxPsdFlag flag,
+           uint8_t p20Index);
   /**
    * Destructor for EhtPpdu.
    */
@@ -68,8 +75,8 @@ protected:
   bool IsDlMu (void) const override;
   bool IsUlMu (void) const override;
   WifiTxVector DoGetTxVector (void) const override;
-}; //class EhtPpdu
+}; // class EhtPpdu
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* EHT_PPDU_H */

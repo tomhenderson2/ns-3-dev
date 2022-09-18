@@ -19,10 +19,12 @@
  */
 
 #include "ipv4-routing-table-entry.h"
+
 #include "ns3/assert.h"
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4RoutingTableEntry");
 
@@ -35,20 +37,20 @@ Ipv4RoutingTableEntry::Ipv4RoutingTableEntry ()
   NS_LOG_FUNCTION (this);
 }
 
-Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (Ipv4RoutingTableEntry const &route)
-  : m_dest (route.m_dest),
-    m_destNetworkMask (route.m_destNetworkMask),
-    m_gateway (route.m_gateway),
-    m_interface (route.m_interface)
+Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (const Ipv4RoutingTableEntry& route)
+    : m_dest (route.m_dest),
+      m_destNetworkMask (route.m_destNetworkMask),
+      m_gateway (route.m_gateway),
+      m_interface (route.m_interface)
 {
   NS_LOG_FUNCTION (this << route);
 }
 
-Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (Ipv4RoutingTableEntry const *route)
-  : m_dest (route->m_dest),
-    m_destNetworkMask (route->m_destNetworkMask),
-    m_gateway (route->m_gateway),
-    m_interface (route->m_interface)
+Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (const Ipv4RoutingTableEntry* route)
+    : m_dest (route->m_dest),
+      m_destNetworkMask (route->m_destNetworkMask),
+      m_gateway (route->m_gateway),
+      m_interface (route->m_interface)
 {
   NS_LOG_FUNCTION (this << route);
 }
@@ -56,36 +58,40 @@ Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (Ipv4RoutingTableEntry const *route
 Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (Ipv4Address dest,
                                               Ipv4Address gateway,
                                               uint32_t interface)
-  : m_dest (dest),
-    m_destNetworkMask (Ipv4Mask::GetOnes ()),
-    m_gateway (gateway),
-    m_interface (interface)
-{}
-Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (Ipv4Address dest,
-                                              uint32_t interface)
-  : m_dest (dest),
-    m_destNetworkMask (Ipv4Mask::GetOnes ()),
-    m_gateway (Ipv4Address::GetZero ()),
-    m_interface (interface)
-{}
+    : m_dest (dest),
+      m_destNetworkMask (Ipv4Mask::GetOnes ()),
+      m_gateway (gateway),
+      m_interface (interface)
+{
+}
+
+Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (Ipv4Address dest, uint32_t interface)
+    : m_dest (dest),
+      m_destNetworkMask (Ipv4Mask::GetOnes ()),
+      m_gateway (Ipv4Address::GetZero ()),
+      m_interface (interface)
+{
+}
+
 Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (Ipv4Address network,
                                               Ipv4Mask networkMask,
                                               Ipv4Address gateway,
                                               uint32_t interface)
-  : m_dest (network),
-    m_destNetworkMask (networkMask),
-    m_gateway (gateway),
-    m_interface (interface)
+    : m_dest (network),
+      m_destNetworkMask (networkMask),
+      m_gateway (gateway),
+      m_interface (interface)
 {
   NS_LOG_FUNCTION (this << network << networkMask << gateway << interface);
 }
+
 Ipv4RoutingTableEntry::Ipv4RoutingTableEntry (Ipv4Address network,
                                               Ipv4Mask networkMask,
                                               uint32_t interface)
-  : m_dest (network),
-    m_destNetworkMask (networkMask),
-    m_gateway (Ipv4Address::GetZero ()),
-    m_interface (interface)
+    : m_dest (network),
+      m_destNetworkMask (networkMask),
+      m_gateway (Ipv4Address::GetZero ()),
+      m_interface (interface)
 {
   NS_LOG_FUNCTION (this << network << networkMask << interface);
 }
@@ -103,18 +109,21 @@ Ipv4RoutingTableEntry::IsHost (void) const
       return false;
     }
 }
+
 Ipv4Address
 Ipv4RoutingTableEntry::GetDest (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_dest;
 }
+
 bool
 Ipv4RoutingTableEntry::IsNetwork (void) const
 {
   NS_LOG_FUNCTION (this);
   return !IsHost ();
 }
+
 bool
 Ipv4RoutingTableEntry::IsDefault (void) const
 {
@@ -128,18 +137,21 @@ Ipv4RoutingTableEntry::IsDefault (void) const
       return false;
     }
 }
+
 Ipv4Address
 Ipv4RoutingTableEntry::GetDestNetwork (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_dest;
 }
+
 Ipv4Mask
 Ipv4RoutingTableEntry::GetDestNetworkMask (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_destNetworkMask;
 }
+
 bool
 Ipv4RoutingTableEntry::IsGateway (void) const
 {
@@ -153,12 +165,14 @@ Ipv4RoutingTableEntry::IsGateway (void) const
       return true;
     }
 }
+
 Ipv4Address
 Ipv4RoutingTableEntry::GetGateway (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_gateway;
 }
+
 uint32_t
 Ipv4RoutingTableEntry::GetInterface (void) const
 {
@@ -167,20 +181,19 @@ Ipv4RoutingTableEntry::GetInterface (void) const
 }
 
 Ipv4RoutingTableEntry
-Ipv4RoutingTableEntry::CreateHostRouteTo (Ipv4Address dest,
-                                          Ipv4Address nextHop,
-                                          uint32_t interface)
+Ipv4RoutingTableEntry::CreateHostRouteTo (Ipv4Address dest, Ipv4Address nextHop, uint32_t interface)
 {
   NS_LOG_FUNCTION (dest << nextHop << interface);
   return Ipv4RoutingTableEntry (dest, nextHop, interface);
 }
+
 Ipv4RoutingTableEntry
-Ipv4RoutingTableEntry::CreateHostRouteTo (Ipv4Address dest,
-                                          uint32_t interface)
+Ipv4RoutingTableEntry::CreateHostRouteTo (Ipv4Address dest, uint32_t interface)
 {
   NS_LOG_FUNCTION (dest << interface);
   return Ipv4RoutingTableEntry (dest, interface);
 }
+
 Ipv4RoutingTableEntry
 Ipv4RoutingTableEntry::CreateNetworkRouteTo (Ipv4Address network,
                                              Ipv4Mask networkMask,
@@ -188,28 +201,27 @@ Ipv4RoutingTableEntry::CreateNetworkRouteTo (Ipv4Address network,
                                              uint32_t interface)
 {
   NS_LOG_FUNCTION (network << networkMask << nextHop << interface);
-  return Ipv4RoutingTableEntry (network, networkMask,
-                                nextHop, interface);
+  return Ipv4RoutingTableEntry (network, networkMask, nextHop, interface);
 }
+
 Ipv4RoutingTableEntry
 Ipv4RoutingTableEntry::CreateNetworkRouteTo (Ipv4Address network,
                                              Ipv4Mask networkMask,
                                              uint32_t interface)
 {
   NS_LOG_FUNCTION (network << networkMask << interface);
-  return Ipv4RoutingTableEntry (network, networkMask,
-                                interface);
+  return Ipv4RoutingTableEntry (network, networkMask, interface);
 }
+
 Ipv4RoutingTableEntry
-Ipv4RoutingTableEntry::CreateDefaultRoute (Ipv4Address nextHop,
-                                           uint32_t interface)
+Ipv4RoutingTableEntry::CreateDefaultRoute (Ipv4Address nextHop, uint32_t interface)
 {
   NS_LOG_FUNCTION (nextHop << interface);
   return Ipv4RoutingTableEntry (Ipv4Address::GetZero (), Ipv4Mask::GetZero (), nextHop, interface);
 }
 
-
-std::ostream& operator<< (std::ostream& os, Ipv4RoutingTableEntry const& route)
+std::ostream&
+operator<< (std::ostream& os, const Ipv4RoutingTableEntry& route)
 {
   if (route.IsDefault ())
     {
@@ -220,30 +232,25 @@ std::ostream& operator<< (std::ostream& os, Ipv4RoutingTableEntry const& route)
     {
       if (route.IsGateway ())
         {
-          os << "host=" << route.GetDest () <<
-            ", out=" << route.GetInterface () <<
-            ", next hop=" << route.GetGateway ();
+          os << "host=" << route.GetDest () << ", out=" << route.GetInterface ()
+             << ", next hop=" << route.GetGateway ();
         }
       else
         {
-          os << "host=" << route.GetDest () <<
-            ", out=" << route.GetInterface ();
+          os << "host=" << route.GetDest () << ", out=" << route.GetInterface ();
         }
     }
   else if (route.IsNetwork ())
     {
       if (route.IsGateway ())
         {
-          os << "network=" << route.GetDestNetwork () <<
-            ", mask=" << route.GetDestNetworkMask () <<
-            ",out=" << route.GetInterface () <<
-            ", next hop=" << route.GetGateway ();
+          os << "network=" << route.GetDestNetwork () << ", mask=" << route.GetDestNetworkMask ()
+             << ",out=" << route.GetInterface () << ", next hop=" << route.GetGateway ();
         }
       else
         {
-          os << "network=" << route.GetDestNetwork () <<
-            ", mask=" << route.GetDestNetworkMask () <<
-            ",out=" << route.GetInterface ();
+          os << "network=" << route.GetDestNetwork () << ", mask=" << route.GetDestNetworkMask ()
+             << ",out=" << route.GetInterface ();
         }
     }
   else
@@ -253,12 +260,11 @@ std::ostream& operator<< (std::ostream& os, Ipv4RoutingTableEntry const& route)
   return os;
 }
 
-bool operator== (const Ipv4RoutingTableEntry a, const Ipv4RoutingTableEntry b)
+bool
+operator== (const Ipv4RoutingTableEntry a, const Ipv4RoutingTableEntry b)
 {
-  return (a.GetDest () == b.GetDest ()
-          && a.GetDestNetworkMask () == b.GetDestNetworkMask ()
-          && a.GetGateway () == b.GetGateway ()
-          && a.GetInterface () == b.GetInterface ());
+  return (a.GetDest () == b.GetDest () && a.GetDestNetworkMask () == b.GetDestNetworkMask ()
+          && a.GetGateway () == b.GetGateway () && a.GetInterface () == b.GetInterface ());
 }
 
 /*****************************************************
@@ -270,31 +276,31 @@ Ipv4MulticastRoutingTableEntry::Ipv4MulticastRoutingTableEntry ()
   NS_LOG_FUNCTION (this);
 }
 
-Ipv4MulticastRoutingTableEntry::Ipv4MulticastRoutingTableEntry (Ipv4MulticastRoutingTableEntry const &route)
-  :
-    m_origin (route.m_origin),
-    m_group (route.m_group),
-    m_inputInterface (route.m_inputInterface),
-    m_outputInterfaces (route.m_outputInterfaces)
-{
-  NS_LOG_FUNCTION (this << route);
-}
-
-Ipv4MulticastRoutingTableEntry::Ipv4MulticastRoutingTableEntry (Ipv4MulticastRoutingTableEntry const *route)
-  :
-    m_origin (route->m_origin),
-    m_group (route->m_group),
-    m_inputInterface (route->m_inputInterface),
-    m_outputInterfaces (route->m_outputInterfaces)
+Ipv4MulticastRoutingTableEntry::Ipv4MulticastRoutingTableEntry (
+    const Ipv4MulticastRoutingTableEntry& route)
+    : m_origin (route.m_origin),
+      m_group (route.m_group),
+      m_inputInterface (route.m_inputInterface),
+      m_outputInterfaces (route.m_outputInterfaces)
 {
   NS_LOG_FUNCTION (this << route);
 }
 
 Ipv4MulticastRoutingTableEntry::Ipv4MulticastRoutingTableEntry (
-  Ipv4Address origin,
-  Ipv4Address group,
-  uint32_t inputInterface,
-  std::vector<uint32_t> outputInterfaces)
+    const Ipv4MulticastRoutingTableEntry* route)
+    : m_origin (route->m_origin),
+      m_group (route->m_group),
+      m_inputInterface (route->m_inputInterface),
+      m_outputInterfaces (route->m_outputInterfaces)
+{
+  NS_LOG_FUNCTION (this << route);
+}
+
+Ipv4MulticastRoutingTableEntry::Ipv4MulticastRoutingTableEntry (
+    Ipv4Address origin,
+    Ipv4Address group,
+    uint32_t inputInterface,
+    std::vector<uint32_t> outputInterfaces)
 {
   NS_LOG_FUNCTION (this << origin << group << inputInterface << &outputInterfaces);
   m_origin = origin;
@@ -359,26 +365,23 @@ Ipv4MulticastRoutingTableEntry::CreateMulticastRoute (Ipv4Address origin,
 }
 
 std::ostream&
-operator<< (std::ostream& os, Ipv4MulticastRoutingTableEntry const& route)
+operator<< (std::ostream& os, const Ipv4MulticastRoutingTableEntry& route)
 {
-  os << "origin=" << route.GetOrigin () <<
-    ", group=" << route.GetGroup () <<
-    ", input interface=" << route.GetInputInterface () <<
-    ", output interfaces=";
+  os << "origin=" << route.GetOrigin () << ", group=" << route.GetGroup ()
+     << ", input interface=" << route.GetInputInterface () << ", output interfaces=";
 
   for (uint32_t i = 0; i < route.GetNOutputInterfaces (); ++i)
     {
       os << route.GetOutputInterface (i) << " ";
-
     }
 
   return os;
 }
 
-bool operator== (const Ipv4MulticastRoutingTableEntry a, const Ipv4MulticastRoutingTableEntry b)
+bool
+operator== (const Ipv4MulticastRoutingTableEntry a, const Ipv4MulticastRoutingTableEntry b)
 {
-  return (a.GetOrigin () == b.GetOrigin ()
-          && a.GetGroup () == b.GetGroup ()
+  return (a.GetOrigin () == b.GetOrigin () && a.GetGroup () == b.GetGroup ()
           && a.GetInputInterface () == b.GetInputInterface ()
           && a.GetOutputInterfaces () == b.GetOutputInterfaces ());
 }

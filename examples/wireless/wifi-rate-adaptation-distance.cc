@@ -38,33 +38,37 @@
  * - (if logging is enabled) the changes of rate to standard output.
  *
  * Example usage:
- * ./ns3 run "wifi-rate-adaptation-distance --standard=802.11a --staManager=ns3::MinstrelWifiManager --apManager=ns3::MinstrelWifiManager --outputFileName=minstrel"
+ * ./ns3 run "wifi-rate-adaptation-distance --standard=802.11a --staManager=ns3::MinstrelWifiManager
+ * --apManager=ns3::MinstrelWifiManager --outputFileName=minstrel"
  *
  * Another example (moving towards the AP):
- * ./ns3 run "wifi-rate-adaptation-distance --standard=802.11a --staManager=ns3::MinstrelWifiManager --apManager=ns3::MinstrelWifiManager --outputFileName=minstrel --stepsSize=1 --STA1_x=-200"
+ * ./ns3 run "wifi-rate-adaptation-distance --standard=802.11a --staManager=ns3::MinstrelWifiManager
+ * --apManager=ns3::MinstrelWifiManager --outputFileName=minstrel --stepsSize=1 --STA1_x=-200"
  *
  * Example for HT rates with SGI and channel width of 40MHz:
- * ./ns3 run "wifi-rate-adaptation-distance --staManager=ns3::MinstrelHtWifiManager --apManager=ns3::MinstrelHtWifiManager --outputFileName=minstrelHt --shortGuardInterval=true --channelWidth=40"
+ * ./ns3 run "wifi-rate-adaptation-distance --staManager=ns3::MinstrelHtWifiManager
+ * --apManager=ns3::MinstrelHtWifiManager --outputFileName=minstrelHt --shortGuardInterval=true
+ * --channelWidth=40"
  *
  * To enable the log of rate changes:
  * export NS_LOG=RateAdaptationDistance=level_info
  */
 
-#include "ns3/gnuplot.h"
+#include "ns3/boolean.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/uinteger.h"
-#include "ns3/boolean.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
+#include "ns3/gnuplot.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/on-off-helper.h"
-#include "ns3/yans-wifi-channel.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
+#include "ns3/on-off-helper.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/ssid.h"
+#include "ns3/uinteger.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
@@ -87,7 +91,7 @@ public:
    * \param packet received packet
    * \param from sender
    */
-  void RxCallback (std::string path, Ptr<const Packet> packet, const Address &from);
+  void RxCallback (std::string path, Ptr<const Packet> packet, const Address& from);
   /**
    * Set node position
    * \param node the node
@@ -123,7 +127,7 @@ NodeStatistics::NodeStatistics (NetDeviceContainer aps, NetDeviceContainer stas)
 }
 
 void
-NodeStatistics::RxCallback (std::string path, Ptr<const Packet> packet, const Address &from)
+NodeStatistics::RxCallback (std::string path, Ptr<const Packet> packet, const Address& from)
 {
   m_bytesTotal += packet->GetSize ();
 }
@@ -151,7 +155,12 @@ NodeStatistics::AdvancePosition (Ptr<Node> node, int stepsSize, int stepsTime)
   m_output.Add (pos.x, mbs);
   pos.x += stepsSize;
   SetPosition (node, pos);
-  Simulator::Schedule (Seconds (stepsTime), &NodeStatistics::AdvancePosition, this, node, stepsSize, stepsTime);
+  Simulator::Schedule (Seconds (stepsTime),
+                       &NodeStatistics::AdvancePosition,
+                       this,
+                       node,
+                       stepsSize,
+                       stepsTime);
 }
 
 Gnuplot2dDataset
@@ -160,13 +169,14 @@ NodeStatistics::GetDatafile ()
   return m_output;
 }
 
-
-void RateCallback (std::string path, uint64_t rate, Mac48Address dest)
+void
+RateCallback (std::string path, uint64_t rate, Mac48Address dest)
 {
-  NS_LOG_INFO ((Simulator::Now ()).GetSeconds () << " " << dest << " Rate " <<  rate / 1000000.0);
+  NS_LOG_INFO ((Simulator::Now ()).GetSeconds () << " " << dest << " Rate " << rate / 1000000.0);
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   uint32_t rtsThreshold = 65535;
   std::string staManager = "ns3::MinstrelHtWifiManager";
@@ -188,7 +198,9 @@ int main (int argc, char *argv[])
   cmd.AddValue ("staManager", "PRC Manager of the STA", staManager);
   cmd.AddValue ("apManager", "PRC Manager of the AP", apManager);
   cmd.AddValue ("standard", "Wifi Phy Standard", standard);
-  cmd.AddValue ("shortGuardInterval", "Enable Short Guard Interval in all stations", shortGuardInterval);
+  cmd.AddValue ("shortGuardInterval",
+                "Enable Short Guard Interval in all stations",
+                shortGuardInterval);
   cmd.AddValue ("channelWidth", "Channel width of all the stations", chWidth);
   cmd.AddValue ("rtsThreshold", "RTS threshold", rtsThreshold);
   cmd.AddValue ("BeMaxAmpduSize", "BE Mac A-MPDU size", BeMaxAmpduSize);
@@ -208,7 +220,7 @@ int main (int argc, char *argv[])
   NodeContainer wifiApNodes;
   wifiApNodes.Create (1);
 
-  //Define the STAs
+  // Define the STAs
   NodeContainer wifiStaNodes;
   wifiStaNodes.Create (1);
 
@@ -237,20 +249,18 @@ int main (int argc, char *argv[])
         }
       WifiMacHelper wifiMac;
 
-      //Configure the STA node
+      // Configure the STA node
       wifi.SetRemoteStationManager (staManager, "RtsCtsThreshold", UintegerValue (rtsThreshold));
 
       Ssid ssid = Ssid ("AP");
-      wifiMac.SetType ("ns3::StaWifiMac",
-                       "Ssid", SsidValue (ssid));
+      wifiMac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
       wifiStaDevices.Add (wifi.Install (wifiPhy, wifiMac, wifiStaNodes.Get (0)));
 
-      //Configure the AP node
+      // Configure the AP node
       wifi.SetRemoteStationManager (apManager, "RtsCtsThreshold", UintegerValue (rtsThreshold));
 
       ssid = Ssid ("AP");
-      wifiMac.SetType ("ns3::ApWifiMac",
-                       "Ssid", SsidValue (ssid));
+      wifiMac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
       wifiApDevices.Add (wifi.Install (wifiPhy, wifiMac, wifiApNodes.Get (0)));
     }
   else if (standard == "802.11n-2.4GHz" || standard == "802.11n-5GHz" || standard == "802.11ac")
@@ -266,38 +276,40 @@ int main (int argc, char *argv[])
 
       WifiMacHelper wifiMac;
 
-      //Configure the STA node
+      // Configure the STA node
       wifi.SetRemoteStationManager (staManager, "RtsCtsThreshold", UintegerValue (rtsThreshold));
 
       Ssid ssid = Ssid ("AP");
-      wifiMac.SetType ("ns3::StaWifiMac",
-                       "Ssid", SsidValue (ssid));
+      wifiMac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
       wifiStaDevices.Add (wifi.Install (wifiPhy, wifiMac, wifiStaNodes.Get (0)));
 
-      //Configure the AP node
+      // Configure the AP node
       wifi.SetRemoteStationManager (apManager, "RtsCtsThreshold", UintegerValue (rtsThreshold));
 
       ssid = Ssid ("AP");
-      wifiMac.SetType ("ns3::ApWifiMac",
-                       "Ssid", SsidValue (ssid));
+      wifiMac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
       wifiApDevices.Add (wifi.Install (wifiPhy, wifiMac, wifiApNodes.Get (0)));
 
-      Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/BE_MaxAmpduSize", UintegerValue (BeMaxAmpduSize));
+      Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/BE_MaxAmpduSize",
+                   UintegerValue (BeMaxAmpduSize));
     }
 
   wifiDevices.Add (wifiStaDevices);
   wifiDevices.Add (wifiApDevices);
 
   // Set channel width
-  Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/ChannelWidth", UintegerValue (chWidth));
+  Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/ChannelWidth",
+               UintegerValue (chWidth));
 
   // Set guard interval
-  Config::Set ("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/ShortGuardIntervalSupported", BooleanValue (shortGuardInterval));
+  Config::Set (
+      "/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/HtConfiguration/ShortGuardIntervalSupported",
+      BooleanValue (shortGuardInterval));
 
   // Configure the mobility.
   MobilityHelper mobility;
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  //Initial position of AP and STA
+  // Initial position of AP and STA
   positionAlloc->Add (Vector (ap1_x, ap1_y, 0.0));
   positionAlloc->Add (Vector (sta1_x, sta1_y, 0.0));
   mobility.SetPositionAllocator (positionAlloc);
@@ -305,13 +317,18 @@ int main (int argc, char *argv[])
   mobility.Install (wifiApNodes.Get (0));
   mobility.Install (wifiStaNodes.Get (0));
 
-  //Statistics counter
+  // Statistics counter
   NodeStatistics atpCounter = NodeStatistics (wifiApDevices, wifiStaDevices);
 
-  //Move the STA by stepsSize meters every stepsTime seconds
-  Simulator::Schedule (Seconds (0.5 + stepsTime), &NodeStatistics::AdvancePosition, &atpCounter, wifiStaNodes.Get (0), stepsSize, stepsTime);
+  // Move the STA by stepsSize meters every stepsTime seconds
+  Simulator::Schedule (Seconds (0.5 + stepsTime),
+                       &NodeStatistics::AdvancePosition,
+                       &atpCounter,
+                       wifiStaNodes.Get (0),
+                       stepsSize,
+                       stepsTime);
 
-  //Configure the IP stack
+  // Configure the IP stack
   InternetStackHelper stack;
   stack.Install (wifiApNodes);
   stack.Install (wifiStaNodes);
@@ -321,7 +338,7 @@ int main (int argc, char *argv[])
   Ipv4Address sinkAddress = i.GetAddress (0);
   uint16_t port = 9;
 
-  //Configure the CBR generator
+  // Configure the CBR generator
   PacketSinkHelper sink ("ns3::UdpSocketFactory", InetSocketAddress (sinkAddress, port));
   ApplicationContainer apps_sink = sink.Install (wifiStaNodes.Get (0));
 
@@ -338,12 +355,13 @@ int main (int argc, char *argv[])
   //-- Setup stats and data collection
   //--------------------------------------------
 
-  //Register packet receptions to calculate throughput
+  // Register packet receptions to calculate throughput
   Config::Connect ("/NodeList/1/ApplicationList/*/$ns3::PacketSink/Rx",
                    MakeCallback (&NodeStatistics::RxCallback, &atpCounter));
 
-  //Callbacks to print every change of rate
-  Config::ConnectFailSafe ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$" + apManager + "/RateChange",
+  // Callbacks to print every change of rate
+  Config::ConnectFailSafe ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$"
+                               + apManager + "/RateChange",
                            MakeCallback (RateCallback));
 
   Simulator::Stop (Seconds (simuTime));

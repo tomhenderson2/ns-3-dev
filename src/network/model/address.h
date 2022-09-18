@@ -21,13 +21,15 @@
 #ifndef ADDRESS_H
 #define ADDRESS_H
 
-#include <stdint.h>
-#include <ostream>
-#include "ns3/attribute.h"
 #include "ns3/attribute-helper.h"
+#include "ns3/attribute.h"
 #include "ns3/tag-buffer.h"
 
-namespace ns3 {
+#include <ostream>
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup network
@@ -116,18 +118,18 @@ public:
    *        byte order.
    * \param len the length of the buffer.
    */
-  Address (uint8_t type, const uint8_t *buffer, uint8_t len);
+  Address (uint8_t type, const uint8_t* buffer, uint8_t len);
   /**
    * \brief Create an address from another address.
    * \param address the address to copy
    */
-  Address (const Address & address);
+  Address (const Address& address);
   /**
    * \brief Basic assignment operator.
    * \param address the address to copy
    * \returns the address
    */
-  Address &operator = (const Address &address);
+  Address& operator= (const Address& address);
 
   /**
    * \returns true if this address is invalid, false otherwise.
@@ -158,7 +160,7 @@ public:
    * must be at least the size of the internal buffer plus a byte for the type
    * and a byte for the length.
    */
-  uint32_t CopyAllTo (uint8_t *buffer, uint8_t len) const;
+  uint32_t CopyAllTo (uint8_t* buffer, uint8_t len) const;
   /**
    * \param buffer pointer to a buffer of bytes which contain
    *        a serialized representation of the address in network
@@ -169,7 +171,7 @@ public:
    * Copy the address bytes from buffer into to the internal buffer of this
    * address instance.
    */
-  uint32_t CopyFrom (const uint8_t *buffer, uint8_t len);
+  uint32_t CopyFrom (const uint8_t* buffer, uint8_t len);
   /**
    * \param buffer pointer to a buffer of bytes which contain
    *        a copy of all the members of this Address class.
@@ -180,7 +182,7 @@ public:
    *
    * \see CopyAllTo
    */
-  uint32_t CopyAllFrom (const uint8_t *buffer, uint8_t len);
+  uint32_t CopyAllFrom (const uint8_t* buffer, uint8_t len);
   /**
    * \param type a type id as returned by Address::Register
    * \param len the length associated to this type id.
@@ -233,7 +235,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are equal
    */
-  friend bool operator == (const Address &a, const Address &b);
+  friend bool operator== (const Address& a, const Address& b);
 
   /**
    * \brief Not equal to operator.
@@ -242,7 +244,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are not equal
    */
-  friend bool operator != (const Address &a, const Address &b);
+  friend bool operator!= (const Address& a, const Address& b);
 
   /**
    * \brief Less than operator.
@@ -251,7 +253,7 @@ private:
    * \param b the first operand
    * \returns true if the operand a is less than operand b
    */
-  friend bool operator < (const Address &a, const Address &b);
+  friend bool operator<(const Address& a, const Address& b);
 
   /**
    * \brief Stream insertion operator.
@@ -260,7 +262,7 @@ private:
    * \param address the address
    * \returns a reference to the stream
    */
-  friend std::ostream& operator<< (std::ostream& os, const Address & address);
+  friend std::ostream& operator<< (std::ostream& os, const Address& address);
 
   /**
    * \brief Stream extraction operator.
@@ -269,21 +271,20 @@ private:
    * \param address the address
    * \returns a reference to the stream
    */
-  friend std::istream& operator>> (std::istream& is, Address & address);
+  friend std::istream& operator>> (std::istream& is, Address& address);
 
-  uint8_t m_type; //!< Type of the address
-  uint8_t m_len;  //!< Length of the address
+  uint8_t m_type;           //!< Type of the address
+  uint8_t m_len;            //!< Length of the address
   uint8_t m_data[MAX_SIZE]; //!< The address value
 };
 
 ATTRIBUTE_HELPER_HEADER (Address);
 
-bool operator == (const Address &a, const Address &b);
-bool operator != (const Address &a, const Address &b);
-bool operator < (const Address &a, const Address &b);
-std::ostream& operator<< (std::ostream& os, const Address & address);
-std::istream& operator>> (std::istream& is, Address & address);
-
+bool operator== (const Address& a, const Address& b);
+bool operator!= (const Address& a, const Address& b);
+bool operator<(const Address& a, const Address& b);
+std::ostream& operator<< (std::ostream& os, const Address& address);
+std::istream& operator>> (std::istream& is, Address& address);
 
 } // namespace ns3
 

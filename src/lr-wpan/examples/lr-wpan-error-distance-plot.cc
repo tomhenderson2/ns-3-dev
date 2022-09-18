@@ -23,28 +23,28 @@
 // LogDistance propagation loss model, the 2.4 GHz OQPSK error model, a
 // default transmit power of 0 dBm, and a default packet size of 20 bytes of
 // 802.15.4 payload.
-#include <ns3/test.h>
-#include <ns3/log.h>
-#include <ns3/callback.h>
-#include <ns3/packet.h>
-#include <ns3/simulator.h>
-#include <ns3/lr-wpan-error-model.h>
-#include <ns3/propagation-loss-model.h>
-#include <ns3/lr-wpan-net-device.h>
-#include <ns3/spectrum-value.h>
-#include <ns3/lr-wpan-spectrum-value-helper.h>
-#include <ns3/lr-wpan-mac.h>
-#include <ns3/node.h>
-#include <ns3/net-device.h>
-#include <ns3/single-model-spectrum-channel.h>
-#include <ns3/multi-model-spectrum-channel.h>
-#include <ns3/mac16-address.h>
-#include <ns3/constant-position-mobility-model.h>
-#include <ns3/uinteger.h>
-#include <ns3/nstime.h>
 #include <ns3/abort.h>
+#include <ns3/callback.h>
 #include <ns3/command-line.h>
+#include <ns3/constant-position-mobility-model.h>
 #include <ns3/gnuplot.h>
+#include <ns3/log.h>
+#include <ns3/lr-wpan-error-model.h>
+#include <ns3/lr-wpan-mac.h>
+#include <ns3/lr-wpan-net-device.h>
+#include <ns3/lr-wpan-spectrum-value-helper.h>
+#include <ns3/mac16-address.h>
+#include <ns3/multi-model-spectrum-channel.h>
+#include <ns3/net-device.h>
+#include <ns3/node.h>
+#include <ns3/nstime.h>
+#include <ns3/packet.h>
+#include <ns3/propagation-loss-model.h>
+#include <ns3/simulator.h>
+#include <ns3/single-model-spectrum-channel.h>
+#include <ns3/spectrum-value.h>
+#include <ns3/test.h>
+#include <ns3/uinteger.h>
 
 #include <fstream>
 #include <iostream>
@@ -68,13 +68,14 @@ LrWpanErrorDistanceCallback (McpsDataIndicationParams params, Ptr<Packet> p)
   g_received++;
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::ostringstream os;
   std::ofstream berfile ("802.15.4-psr-distance.plt");
 
   int minDistance = 1;
-  int maxDistance = 200;  // meters
+  int maxDistance = 200; // meters
   int increment = 1;
   int maxPackets = 1000;
   int packetSize = 20;
@@ -89,13 +90,14 @@ int main (int argc, char *argv[])
 
   cmd.Parse (argc, argv);
 
-  os << "Packet (MSDU) size = " << packetSize << " bytes; tx power = " << txPower << " dBm; channel = " << channelNumber;
+  os << "Packet (MSDU) size = " << packetSize << " bytes; tx power = " << txPower
+     << " dBm; channel = " << channelNumber;
 
   Gnuplot psrplot = Gnuplot ("802.15.4-psr-distance.eps");
   Gnuplot2dDataset psrdataset ("802.15.4-psr-vs-distance");
 
-  Ptr<Node> n0 = CreateObject <Node> ();
-  Ptr<Node> n1 = CreateObject <Node> ();
+  Ptr<Node> n0 = CreateObject<Node> ();
+  Ptr<Node> n1 = CreateObject<Node> ();
   Ptr<LrWpanNetDevice> dev0 = CreateObject<LrWpanNetDevice> ();
   Ptr<LrWpanNetDevice> dev1 = CreateObject<LrWpanNetDevice> ();
   dev0->SetAddress (Mac16Address ("00:01"));
@@ -129,23 +131,25 @@ int main (int argc, char *argv[])
   params.m_txOptions = 0;
 
   Ptr<Packet> p;
-  mob0->SetPosition (Vector (0,0,0));
-  mob1->SetPosition (Vector (minDistance,0,0));
-  for (int j = minDistance; j < maxDistance;  )
+  mob0->SetPosition (Vector (0, 0, 0));
+  mob1->SetPosition (Vector (minDistance, 0, 0));
+  for (int j = minDistance; j < maxDistance;)
     {
       for (int i = 0; i < maxPackets; i++)
         {
           p = Create<Packet> (packetSize);
           Simulator::Schedule (Seconds (i),
                                &LrWpanMac::McpsDataRequest,
-                               dev0->GetMac (), params, p);
+                               dev0->GetMac (),
+                               params,
+                               p);
         }
       Simulator::Run ();
       NS_LOG_DEBUG ("Received " << g_received << " packets for distance " << j);
       psrdataset.Add (j, g_received / 1000.0);
       g_received = 0;
       j += increment;
-      mob1->SetPosition (Vector (j,0,0));
+      mob1->SetPosition (Vector (j, 0, 0));
     }
 
   psrplot.AddDataset (psrdataset);
@@ -153,7 +157,7 @@ int main (int argc, char *argv[])
   psrplot.SetTitle (os.str ());
   psrplot.SetTerminal ("postscript eps color enh \"Times-BoldItalic\"");
   psrplot.SetLegend ("distance (m)", "Packet Success Rate (PSR)");
-  psrplot.SetExtra  ("set xrange [0:200]\n\
+  psrplot.SetExtra ("set xrange [0:200]\n\
 set yrange [0:1]\n\
 set grid\n\
 set style line 1 linewidth 5\n\
@@ -164,4 +168,3 @@ set style increment user");
   Simulator::Destroy ();
   return 0;
 }
-

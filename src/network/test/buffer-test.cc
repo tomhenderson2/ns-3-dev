@@ -19,8 +19,8 @@
  */
 
 #include "ns3/buffer.h"
-#include "ns3/random-variable-stream.h"
 #include "ns3/double.h"
+#include "ns3/random-variable-stream.h"
 #include "ns3/test.h"
 
 using namespace ns3;
@@ -52,17 +52,17 @@ public:
   BufferTest ();
 };
 
-
 BufferTest::BufferTest ()
-  : TestCase ("Buffer")
-{}
+    : TestCase ("Buffer")
+{
+}
 
 void
 BufferTest::EnsureWrittenBytes (Buffer b, uint32_t n, uint8_t array[])
 {
   bool success = true;
-  uint8_t *expected = array;
-  uint8_t const*got;
+  uint8_t* expected = array;
+  const uint8_t* got;
   got = b.PeekData ();
   for (uint32_t j = 0; j < n; j++)
     {
@@ -98,10 +98,10 @@ BufferTest::EnsureWrittenBytes (Buffer b, uint32_t n, uint8_t array[])
  * Works only when variadic macros are
  * available which is the case for gcc.
  */
-#define ENSURE_WRITTEN_BYTES(buffer, n, ...) \
-  {                                          \
-    uint8_t bytes[] = { __VA_ARGS__};        \
-    EnsureWrittenBytes (buffer, n, bytes);   \
+#define ENSURE_WRITTEN_BYTES(buffer, n, ...)                                                       \
+  {                                                                                                \
+    uint8_t bytes[] = { __VA_ARGS__ };                                                             \
+    EnsureWrittenBytes (buffer, n, bytes);                                                         \
   }
 
 void
@@ -179,7 +179,9 @@ BufferTest::DoRun (void)
   i.WriteHtolsbU64 (0x0123456789ABCDEFllu);
   ENSURE_WRITTEN_BYTES (buff64, 8, 0xef, 0xcd, 0xab, 0x89, 0x67, 0x45, 0x23, 0x01);
   i = buff64.Begin ();
-  NS_TEST_ASSERT_MSG_EQ (i.ReadLsbtohU64 (), 0x0123456789abcdefllu, "Could not read expected value");
+  NS_TEST_ASSERT_MSG_EQ (i.ReadLsbtohU64 (),
+                         0x0123456789abcdefllu,
+                         "Could not read expected value");
   i = buff64.Begin ();
   i.WriteHtonU64 (0x0123456789ABCDEFllu);
   ENSURE_WRITTEN_BYTES (buff64, 8, 0x01, 0x23, 0x45, 0x67, 0x89, 0xab, 0xcd, 0xef);
@@ -190,16 +192,16 @@ BufferTest::DoRun (void)
   {
     Buffer a = o;
 #if defined(__clang__)
-  #if __has_warning ("-Wself-assign-overloaded")
-    #pragma clang diagnostic push
-    #pragma clang diagnostic ignored "-Wself-assign-overloaded"
-  #endif
+#if __has_warning("-Wself-assign-overloaded")
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wself-assign-overloaded"
+#endif
 #endif
     a = a;
 #if defined(__clang__)
-  #if __has_warning ("-Wself-assign-overloaded")
-    #pragma clang diagnostic pop
-  #endif
+#if __has_warning("-Wself-assign-overloaded")
+#pragma clang diagnostic pop
+#endif
 #endif
   }
 
@@ -215,16 +217,16 @@ BufferTest::DoRun (void)
   ENSURE_WRITTEN_BYTES (buffer, 2, 0, 0);
   buffer.AddAtStart (4);
   buffer.Begin ().WriteHtonU32 (0xdeadbeaf);
-  ENSURE_WRITTEN_BYTES (buffer, 6,  0xde, 0xad, 0xbe, 0xaf, 0, 0);
+  ENSURE_WRITTEN_BYTES (buffer, 6, 0xde, 0xad, 0xbe, 0xaf, 0, 0);
   buffer.RemoveAtStart (2);
-  ENSURE_WRITTEN_BYTES (buffer, 4,  0xbe, 0xaf, 0, 0);
+  ENSURE_WRITTEN_BYTES (buffer, 4, 0xbe, 0xaf, 0, 0);
   buffer.AddAtEnd (4);
   i = buffer.Begin ();
   i.Next (4);
   i.WriteHtonU32 (0xdeadbeaf);
-  ENSURE_WRITTEN_BYTES (buffer, 8,  0xbe, 0xaf, 0, 0, 0xde, 0xad, 0xbe, 0xaf);
+  ENSURE_WRITTEN_BYTES (buffer, 8, 0xbe, 0xaf, 0, 0, 0xde, 0xad, 0xbe, 0xaf);
   buffer.RemoveAtStart (5);
-  ENSURE_WRITTEN_BYTES (buffer, 3,  0xad, 0xbe, 0xaf);
+  ENSURE_WRITTEN_BYTES (buffer, 3, 0xad, 0xbe, 0xaf);
   // test Remove end
   buffer = Buffer (5);
   ENSURE_WRITTEN_BYTES (buffer, 5, 0, 0, 0, 0, 0);
@@ -316,7 +318,9 @@ BufferTest::DoRun (void)
     iter.Prev (chunkSize);
     iter.Write (inputBuffer.PeekData (), chunkSize);
 
-    NS_TEST_EXPECT_MSG_EQ (memcmp (inputBuffer.PeekData (), outputBuffer.PeekData (), chunkSize), 0, "memcp works");
+    NS_TEST_EXPECT_MSG_EQ (memcmp (inputBuffer.PeekData (), outputBuffer.PeekData (), chunkSize),
+                           0,
+                           "memcp works");
   }
 
   buffer = Buffer (5);
@@ -359,15 +363,17 @@ BufferTest::DoRun (void)
   i.Write ((const uint8_t*)ct.c_str (), ct.size ());
   uint32_t sizeBuffer = buffer.GetSize ();
   NS_TEST_ASSERT_MSG_EQ (sizeBuffer, ct.size (), "Buffer bad size");
-  uint8_t const* evilBuffer = buffer.PeekData ();
-  NS_TEST_ASSERT_MSG_NE ( evilBuffer, 0, "Buffer PeekData failed");
-  uint8_t *cBuf = (uint8_t*) malloc ( sizeBuffer );
+  const uint8_t* evilBuffer = buffer.PeekData ();
+  NS_TEST_ASSERT_MSG_NE (evilBuffer, 0, "Buffer PeekData failed");
+  uint8_t* cBuf = (uint8_t*)malloc (sizeBuffer);
   uint32_t copyLen = buffer.CopyData (cBuf, sizeBuffer);
   NS_TEST_ASSERT_MSG_EQ (copyLen, sizeBuffer, "CopyData return bad size");
-  for (uint8_t i = 0; i < sizeBuffer; i++ )
+  for (uint8_t i = 0; i < sizeBuffer; i++)
     {
-      NS_TEST_ASSERT_MSG_EQ ( cBuf [i], *(((const uint8_t*)ct.c_str ()) + i), "Bad buffer copied data");
-      NS_TEST_ASSERT_MSG_EQ ( evilBuffer [i], cBuf [i], "Bad buffer peeked");
+      NS_TEST_ASSERT_MSG_EQ (cBuf[i],
+                             *(((const uint8_t*)ct.c_str ()) + i),
+                             "Bad buffer copied data");
+      NS_TEST_ASSERT_MSG_EQ (evilBuffer[i], cBuf[i], "Bad buffer peeked");
     }
   free (cBuf);
 
@@ -404,7 +410,7 @@ public:
 };
 
 BufferTestSuite::BufferTestSuite ()
-  : TestSuite ("buffer", UNIT)
+    : TestSuite ("buffer", UNIT)
 {
   AddTestCase (new BufferTest, TestCase::QUICK);
 }

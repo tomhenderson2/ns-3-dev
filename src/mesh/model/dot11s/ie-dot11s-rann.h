@@ -24,8 +24,10 @@
 #include "ns3/mac48-address.h"
 #include "ns3/mesh-information-element-vector.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \ingroup dot11s
  * \brief Root announcement (RANN) element
@@ -110,15 +112,15 @@ public:
   virtual void SerializeInformationField (Buffer::Iterator i) const;
   virtual uint8_t DeserializeInformationField (Buffer::Iterator start, uint8_t length);
   virtual uint8_t GetInformationFieldSize () const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
 private:
-  uint8_t m_flags; ///< flags
-  uint8_t m_hopcount; ///< hop count
-  uint8_t m_ttl; ///< TTL
+  uint8_t m_flags;                  ///< flags
+  uint8_t m_hopcount;               ///< hop count
+  uint8_t m_ttl;                    ///< TTL
   Mac48Address m_originatorAddress; ///< originator address
-  uint32_t m_destSeqNumber; ///< destination sequence number
-  uint32_t m_metric; ///< metric
+  uint32_t m_destSeqNumber;         ///< destination sequence number
+  uint32_t m_metric;                ///< metric
 
   /**
    * equality operator
@@ -127,11 +129,11 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IeRann & a, const IeRann & b);
+  friend bool operator== (const IeRann& a, const IeRann& b);
 };
 
-bool operator== (const IeRann & a, const IeRann & b);
-std::ostream &operator << (std::ostream &os, const IeRann &rann);
+bool operator== (const IeRann& a, const IeRann& b);
+std::ostream& operator<< (std::ostream& os, const IeRann& rann);
 } // namespace dot11s
 } // namespace ns3
 

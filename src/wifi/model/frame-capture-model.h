@@ -23,7 +23,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Event;
 class Time;
@@ -70,6 +71,6 @@ private:
   Time m_captureWindow; //!< Capture window duration
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* FRAME_CAPTURE_MODEL_H */

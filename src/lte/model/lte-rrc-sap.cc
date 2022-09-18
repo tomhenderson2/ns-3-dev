@@ -20,10 +20,12 @@
 
 #include "lte-rrc-sap.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 LteRrcSap::~LteRrcSap ()
-{}
+{
+}
 
 LteRrcSap::ReportConfigEutra::ReportConfigEutra ()
 {
@@ -44,6 +46,5 @@ LteRrcSap::ReportConfigEutra::ReportConfigEutra ()
   reportInterval = MS480;
   reportAmount = 255;
 }
-
 
 } // namespace ns3

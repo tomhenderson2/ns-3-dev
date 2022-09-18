@@ -1,19 +1,23 @@
 /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
-#include <netinet/in.h>
-#include <sys/socket.h>
-#include <sys/types.h>
 #include "ipv4-raw-socket-impl.h"
-#include "ipv4-l3-protocol.h"
+
 #include "icmpv4.h"
-#include "ns3/ipv4-packet-info-tag.h"
+#include "ipv4-l3-protocol.h"
+
+#include "ns3/boolean.h"
 #include "ns3/inet-socket-address.h"
+#include "ns3/ipv4-packet-info-tag.h"
+#include "ns3/log.h"
 #include "ns3/node.h"
 #include "ns3/packet.h"
 #include "ns3/uinteger.h"
-#include "ns3/boolean.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4RawSocketImpl");
 
@@ -22,32 +26,34 @@ NS_OBJECT_ENSURE_REGISTERED (Ipv4RawSocketImpl);
 TypeId
 Ipv4RawSocketImpl::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Ipv4RawSocketImpl")
-    .SetParent<Socket> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("Protocol", "Protocol number to match.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&Ipv4RawSocketImpl::m_protocol),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("IcmpFilter",
-                   "Any icmp header whose type field matches a bit in this filter is dropped. Type must be less than 32.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&Ipv4RawSocketImpl::m_icmpFilter),
-                   MakeUintegerChecker<uint32_t> ())
-    //
-    //  from raw (7), linux, returned length of Send/Recv should be
-    //
-    //            | IP_HDRINC on  |      off    |
-    //  ----------+---------------+-------------+-
-    //  Send(Ipv4)| hdr + payload | payload     |
-    //  Recv(Ipv4)| hdr + payload | hdr+payload |
-    //  ----------+---------------+-------------+-
-    .AddAttribute ("IpHeaderInclude",
-                   "Include IP Header information (a.k.a setsockopt (IP_HDRINCL)).",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&Ipv4RawSocketImpl::m_iphdrincl),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Ipv4RawSocketImpl")
+            .SetParent<Socket> ()
+            .SetGroupName ("Internet")
+            .AddAttribute ("Protocol",
+                           "Protocol number to match.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&Ipv4RawSocketImpl::m_protocol),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("IcmpFilter",
+                           "Any icmp header whose type field matches a bit in this filter is "
+                           "dropped. Type must be less than 32.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&Ipv4RawSocketImpl::m_icmpFilter),
+                           MakeUintegerChecker<uint32_t> ())
+            //
+            //  from raw (7), linux, returned length of Send/Recv should be
+            //
+            //            | IP_HDRINC on  |      off    |
+            //  ----------+---------------+-------------+-
+            //  Send(Ipv4)| hdr + payload | payload     |
+            //  Recv(Ipv4)| hdr + payload | hdr+payload |
+            //  ----------+---------------+-------------+-
+            .AddAttribute ("IpHeaderInclude",
+                           "Include IP Header information (a.k.a setsockopt (IP_HDRINCL)).",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&Ipv4RawSocketImpl::m_iphdrincl),
+                           MakeBooleanChecker ());
   return tid;
 }
 
@@ -98,8 +104,9 @@ Ipv4RawSocketImpl::GetNode (void) const
   NS_LOG_FUNCTION (this);
   return m_node;
 }
+
 int
-Ipv4RawSocketImpl::Bind (const Address &address)
+Ipv4RawSocketImpl::Bind (const Address& address)
 {
   NS_LOG_FUNCTION (this << address);
   if (!InetSocketAddress::IsMatchingType (address))
@@ -111,6 +118,7 @@ Ipv4RawSocketImpl::Bind (const Address &address)
   m_src = ad.GetIpv4 ();
   return 0;
 }
+
 int
 Ipv4RawSocketImpl::Bind (void)
 {
@@ -118,21 +126,24 @@ Ipv4RawSocketImpl::Bind (void)
   m_src = Ipv4Address::GetAny ();
   return 0;
 }
+
 int
 Ipv4RawSocketImpl::Bind6 (void)
 {
   NS_LOG_FUNCTION (this);
   return (-1);
 }
+
 int
-Ipv4RawSocketImpl::GetSockName (Address &address) const
+Ipv4RawSocketImpl::GetSockName (Address& address) const
 {
   NS_LOG_FUNCTION (this << address);
   address = InetSocketAddress (m_src, 0);
   return 0;
 }
+
 int
-Ipv4RawSocketImpl::GetPeerName (Address &address) const
+Ipv4RawSocketImpl::GetPeerName (Address& address) const
 {
   NS_LOG_FUNCTION (this << address);
 
@@ -146,6 +157,7 @@ Ipv4RawSocketImpl::GetPeerName (Address &address) const
 
   return 0;
 }
+
 int
 Ipv4RawSocketImpl::Close (void)
 {
@@ -157,6 +169,7 @@ Ipv4RawSocketImpl::Close (void)
     }
   return 0;
 }
+
 int
 Ipv4RawSocketImpl::ShutdownSend (void)
 {
@@ -164,6 +177,7 @@ Ipv4RawSocketImpl::ShutdownSend (void)
   m_shutdownSend = true;
   return 0;
 }
+
 int
 Ipv4RawSocketImpl::ShutdownRecv (void)
 {
@@ -171,8 +185,9 @@ Ipv4RawSocketImpl::ShutdownRecv (void)
   m_shutdownRecv = true;
   return 0;
 }
+
 int
-Ipv4RawSocketImpl::Connect (const Address &address)
+Ipv4RawSocketImpl::Connect (const Address& address)
 {
   NS_LOG_FUNCTION (this << address);
   if (!InetSocketAddress::IsMatchingType (address))
@@ -186,6 +201,7 @@ Ipv4RawSocketImpl::Connect (const Address &address)
 
   return 0;
 }
+
 int
 Ipv4RawSocketImpl::Listen (void)
 {
@@ -193,12 +209,14 @@ Ipv4RawSocketImpl::Listen (void)
   m_err = Socket::ERROR_OPNOTSUPP;
   return -1;
 }
+
 uint32_t
 Ipv4RawSocketImpl::GetTxAvailable (void) const
 {
   NS_LOG_FUNCTION (this);
   return 0xffffffff;
 }
+
 int
 Ipv4RawSocketImpl::Send (Ptr<Packet> p, uint32_t flags)
 {
@@ -207,9 +225,9 @@ Ipv4RawSocketImpl::Send (Ptr<Packet> p, uint32_t flags)
   to.SetTos (GetIpTos ());
   return SendTo (p, flags, to);
 }
+
 int
-Ipv4RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags,
-                           const Address &toAddress)
+Ipv4RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags, const Address& toAddress)
 {
   NS_LOG_FUNCTION (this << p << flags << toAddress);
   if (!InetSocketAddress::IsMatchingType (toAddress))
@@ -267,7 +285,7 @@ Ipv4RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags,
 
   if (dst.IsBroadcast () || subnetDirectedBroadcast)
     {
-      Ptr <NetDevice> boundNetDevice = m_boundnetdevice;
+      Ptr<NetDevice> boundNetDevice = m_boundnetdevice;
       if (ipv4->GetNInterfaces () == 1)
         {
           boundNetDevice = ipv4->GetNetDevice (0);
@@ -284,7 +302,7 @@ Ipv4RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags,
         {
           header.SetDestination (dst);
           header.SetProtocol (m_protocol);
-          Ptr<Ipv4Route> route = Create <Ipv4Route> ();
+          Ptr<Ipv4Route> route = Create<Ipv4Route> ();
           route->SetSource (src);
           route->SetDestination (dst);
           route->SetOutputDevice (boundNetDevice);
@@ -296,7 +314,7 @@ Ipv4RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags,
           dst = header.GetDestination ();
           src = header.GetSource ();
           pktSize += header.GetSerializedSize ();
-          Ptr<Ipv4Route> route = Create <Ipv4Route> ();
+          Ptr<Ipv4Route> route = Create<Ipv4Route> ();
           route->SetSource (src);
           route->SetDestination (dst);
           route->SetOutputDevice (boundNetDevice);
@@ -306,7 +324,6 @@ Ipv4RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags,
       NotifySend (GetTxAvailable ());
       return pktSize;
     }
-
 
   if (ipv4->GetRoutingProtocol ())
     {
@@ -322,9 +339,10 @@ Ipv4RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags,
           dst = header.GetDestination ();
           src = header.GetSource ();
         }
-      SocketErrno errno_ = ERROR_NOTERROR; //do not use errno as it is the standard C last error number
+      SocketErrno errno_
+          = ERROR_NOTERROR; // do not use errno as it is the standard C last error number
       Ptr<Ipv4Route> route;
-      Ptr<NetDevice> oif = m_boundnetdevice; //specify non-zero if bound to a source address
+      Ptr<NetDevice> oif = m_boundnetdevice; // specify non-zero if bound to a source address
       if (!oif && src != Ipv4Address::GetAny ())
         {
           int32_t index = ipv4->GetInterfaceForAddress (src);
@@ -360,6 +378,7 @@ Ipv4RawSocketImpl::SendTo (Ptr<Packet> p, uint32_t flags,
     }
   return 0;
 }
+
 uint32_t
 Ipv4RawSocketImpl::GetRxAvailable (void) const
 {
@@ -371,6 +390,7 @@ Ipv4RawSocketImpl::GetRxAvailable (void) const
     }
   return rx;
 }
+
 Ptr<Packet>
 Ipv4RawSocketImpl::Recv (uint32_t maxSize, uint32_t flags)
 {
@@ -378,9 +398,9 @@ Ipv4RawSocketImpl::Recv (uint32_t maxSize, uint32_t flags)
   Address tmp;
   return RecvFrom (maxSize, flags, tmp);
 }
+
 Ptr<Packet>
-Ipv4RawSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags,
-                             Address &fromAddress)
+Ipv4RawSocketImpl::RecvFrom (uint32_t maxSize, uint32_t flags, Address& fromAddress)
 {
   NS_LOG_FUNCTION (this << maxSize << flags << fromAddress);
   if (m_recv.empty ())
@@ -412,7 +432,9 @@ Ipv4RawSocketImpl::SetProtocol (uint16_t protocol)
 }
 
 bool
-Ipv4RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv4Header ipHeader, Ptr<Ipv4Interface> incomingInterface)
+Ipv4RawSocketImpl::ForwardUp (Ptr<const Packet> p,
+                              Ipv4Header ipHeader,
+                              Ptr<Ipv4Interface> incomingInterface)
 {
   NS_LOG_FUNCTION (this << *p << ipHeader << incomingInterface);
   if (m_shutdownRecv)
@@ -446,7 +468,7 @@ Ipv4RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv4Header ipHeader, Ptr<Ipv4
           copy->AddPacketTag (tag);
         }
 
-      //Check only version 4 options
+      // Check only version 4 options
       if (IsIpRecvTos ())
         {
           SocketIpTosTag ipTosTag;
@@ -466,8 +488,7 @@ Ipv4RawSocketImpl::ForwardUp (Ptr<const Packet> p, Ipv4Header ipHeader, Ptr<Ipv4
           Icmpv4Header icmpHeader;
           copy->PeekHeader (icmpHeader);
           uint8_t type = icmpHeader.GetType ();
-          if (type < 32
-              && ((uint32_t (1) << type) & m_icmpFilter))
+          if (type < 32 && ((uint32_t (1) << type) & m_icmpFilter))
             {
               // filter out icmp packet.
               return false;

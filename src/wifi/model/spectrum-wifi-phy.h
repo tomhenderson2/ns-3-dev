@@ -26,15 +26,18 @@
 #ifndef SPECTRUM_WIFI_PHY_H
 #define SPECTRUM_WIFI_PHY_H
 
+#include "wifi-phy.h"
+
 #include "ns3/antenna-model.h"
 #include "ns3/spectrum-channel.h"
 #include "ns3/spectrum-model.h"
-#include "wifi-phy.h"
+
 #include <map>
 
 class SpectrumWifiPhyFilterTest;
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiSpectrumPhyInterface;
 struct WifiSpectrumSignalParameters;
@@ -133,7 +136,10 @@ public:
    * \param rxPower received signal power (dBm)
    * \param duration Signal duration
    */
-  typedef void (* SignalArrivalCallback) (bool signalType, uint32_t senderNodeId, double rxPower, Time duration);
+  typedef void (*SignalArrivalCallback) (bool signalType,
+                                         uint32_t senderNodeId,
+                                         double rxPower,
+                                         Time duration);
 
   // The following method calls the base WifiPhy class method
   // but also generates a new SpectrumModel if called during runtime
@@ -170,10 +176,13 @@ private:
    * \param bandIndex the index (starting at 0) of the band within the operating channel
    * \return the converted subcarriers
    *
-   * This is a helper function to convert HE RU subcarriers, which are relative to the center frequency subcarrier, to the indexes used by the Spectrum model.
+   * This is a helper function to convert HE RU subcarriers, which are relative to the center
+   * frequency subcarrier, to the indexes used by the Spectrum model.
    */
-  WifiSpectrumBand ConvertHeRuSubcarriers (uint16_t bandWidth, uint16_t guardBandwidth,
-                                           HeRu::SubcarrierRange range, uint8_t bandIndex = 0) const override;
+  WifiSpectrumBand ConvertHeRuSubcarriers (uint16_t bandWidth,
+                                           uint16_t guardBandwidth,
+                                           HeRu::SubcarrierRange range,
+                                           uint8_t bandIndex = 0) const override;
 
   /**
    * Perform run-time spectrum model change
@@ -193,16 +202,20 @@ private:
   /// Map a spectrum band associated with an RU to the RU specification
   typedef std::map<WifiSpectrumBand, HeRu::RuSpec> RuBand;
 
-  std::map<uint16_t, RuBand> m_ruBands;  /**< For each channel width, store all the distinct spectrum
-                                              bands associated with every RU in a channel of that width */
-  bool m_disableWifiReception;                              //!< forces this PHY to fail to sync on any signal
-  TracedCallback<bool, uint32_t, double, Time> m_signalCb;  //!< Signal callback
+  std::map<uint16_t, RuBand>
+      m_ruBands;               /**< For each channel width, store all the distinct spectrum
+                                    bands associated with every RU in a channel of that width */
+  bool m_disableWifiReception; //!< forces this PHY to fail to sync on any signal
+  TracedCallback<bool, uint32_t, double, Time> m_signalCb; //!< Signal callback
 
-  double m_txMaskInnerBandMinimumRejection; //!< The minimum rejection (in dBr) for the inner band of the transmit spectrum mask
-  double m_txMaskOuterBandMinimumRejection; //!< The minimum rejection (in dBr) for the outer band of the transmit spectrum mask
-  double m_txMaskOuterBandMaximumRejection; //!< The maximum rejection (in dBr) for the outer band of the transmit spectrum mask
+  double m_txMaskInnerBandMinimumRejection; //!< The minimum rejection (in dBr) for the inner band
+                                            //!< of the transmit spectrum mask
+  double m_txMaskOuterBandMinimumRejection; //!< The minimum rejection (in dBr) for the outer band
+                                            //!< of the transmit spectrum mask
+  double m_txMaskOuterBandMaximumRejection; //!< The maximum rejection (in dBr) for the outer band
+                                            //!< of the transmit spectrum mask
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* SPECTRUM_WIFI_PHY_H */

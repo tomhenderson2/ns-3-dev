@@ -19,39 +19,39 @@
  *
  */
 
+#include "three-gpp-http-header.h"
+
 #include <ns3/log.h>
 #include <ns3/packet.h>
+
 #include <sstream>
-#include "three-gpp-http-header.h"
 
 NS_LOG_COMPONENT_DEFINE ("ThreeGppHttpHeader");
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (ThreeGppHttpHeader);
 
 ThreeGppHttpHeader::ThreeGppHttpHeader ()
-  : Header (),
-    m_contentType (NOT_SET),
-    m_contentLength (0),
-    m_clientTs (0),
-    m_serverTs (0)
+    : Header (),
+      m_contentType (NOT_SET),
+      m_contentLength (0),
+      m_clientTs (0),
+      m_serverTs (0)
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 // static
 TypeId
 ThreeGppHttpHeader::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::ThreeGppHttpHeader")
-    .SetParent<Header> ()
-    .AddConstructor<ThreeGppHttpHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .AddConstructor<ThreeGppHttpHeader> ();
   return tid;
 }
-
 
 TypeId
 ThreeGppHttpHeader::GetInstanceTypeId () const
@@ -59,13 +59,11 @@ ThreeGppHttpHeader::GetInstanceTypeId () const
   return GetTypeId ();
 }
 
-
 uint32_t
 ThreeGppHttpHeader::GetSerializedSize () const
 {
   return 2 + 4 + 8 + 8;
 }
-
 
 void
 ThreeGppHttpHeader::Serialize (Buffer::Iterator start) const
@@ -76,7 +74,6 @@ ThreeGppHttpHeader::Serialize (Buffer::Iterator start) const
   start.WriteU64 (m_clientTs);
   start.WriteU64 (m_serverTs);
 }
-
 
 uint32_t
 ThreeGppHttpHeader::Deserialize (Buffer::Iterator start)
@@ -103,17 +100,14 @@ ThreeGppHttpHeader::Deserialize (Buffer::Iterator start)
   return bytesRead;
 }
 
-
 void
-ThreeGppHttpHeader::Print (std::ostream &os) const
+ThreeGppHttpHeader::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
-  os << "(Content-Type: " << m_contentType
-     << " Content-Length: " << m_contentLength
+  os << "(Content-Type: " << m_contentType << " Content-Length: " << m_contentLength
      << " Client TS: " << TimeStep (m_clientTs).As (Time::S)
      << " Server TS: " << TimeStep (m_serverTs).As (Time::S) << ")";
 }
-
 
 std::string
 ThreeGppHttpHeader::ToString () const
@@ -124,28 +118,26 @@ ThreeGppHttpHeader::ToString () const
   return oss.str ();
 }
 
-
 void
 ThreeGppHttpHeader::SetContentType (ThreeGppHttpHeader::ContentType_t contentType)
 {
   NS_LOG_FUNCTION (this << static_cast<uint16_t> (contentType));
   switch (contentType)
     {
-      case NOT_SET:
-        m_contentType = 0;
-        break;
-      case MAIN_OBJECT:
-        m_contentType = 1;
-        break;
-      case EMBEDDED_OBJECT:
-        m_contentType = 2;
-        break;
-      default:
-        NS_FATAL_ERROR ("Unknown Content-Type: " << contentType);
-        break;
+    case NOT_SET:
+      m_contentType = 0;
+      break;
+    case MAIN_OBJECT:
+      m_contentType = 1;
+      break;
+    case EMBEDDED_OBJECT:
+      m_contentType = 2;
+      break;
+    default:
+      NS_FATAL_ERROR ("Unknown Content-Type: " << contentType);
+      break;
     }
 }
-
 
 ThreeGppHttpHeader::ContentType_t
 ThreeGppHttpHeader::GetContentType () const
@@ -153,22 +145,21 @@ ThreeGppHttpHeader::GetContentType () const
   ContentType_t ret;
   switch (m_contentType)
     {
-      case 0:
-        ret = NOT_SET;
-        break;
-      case 1:
-        ret = MAIN_OBJECT;
-        break;
-      case 2:
-        ret = EMBEDDED_OBJECT;
-        break;
-      default:
-        NS_FATAL_ERROR ("Unknown Content-Type: " << m_contentType);
-        break;
+    case 0:
+      ret = NOT_SET;
+      break;
+    case 1:
+      ret = MAIN_OBJECT;
+      break;
+    case 2:
+      ret = EMBEDDED_OBJECT;
+      break;
+    default:
+      NS_FATAL_ERROR ("Unknown Content-Type: " << m_contentType);
+      break;
     }
   return ret;
 }
-
 
 void
 ThreeGppHttpHeader::SetContentLength (uint32_t contentLength)
@@ -177,13 +168,11 @@ ThreeGppHttpHeader::SetContentLength (uint32_t contentLength)
   m_contentLength = contentLength;
 }
 
-
 uint32_t
 ThreeGppHttpHeader::GetContentLength () const
 {
   return m_contentLength;
 }
-
 
 void
 ThreeGppHttpHeader::SetClientTs (Time clientTs)
@@ -192,13 +181,11 @@ ThreeGppHttpHeader::SetClientTs (Time clientTs)
   m_clientTs = clientTs.GetTimeStep ();
 }
 
-
 Time
 ThreeGppHttpHeader::GetClientTs () const
 {
   return TimeStep (m_clientTs);
 }
-
 
 void
 ThreeGppHttpHeader::SetServerTs (Time serverTs)
@@ -207,12 +194,10 @@ ThreeGppHttpHeader::SetServerTs (Time serverTs)
   m_serverTs = serverTs.GetTimeStep ();
 }
 
-
 Time
 ThreeGppHttpHeader::GetServerTs () const
 {
   return TimeStep (m_serverTs);
 }
-
 
 } // namespace ns3

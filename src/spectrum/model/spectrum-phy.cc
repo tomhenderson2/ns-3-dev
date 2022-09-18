@@ -19,26 +19,24 @@
  */
 
 #include "spectrum-phy.h"
-#include <ns3/net-device.h>
-#include <ns3/mobility-model.h>
-#include <ns3/spectrum-value.h>
-#include <ns3/spectrum-channel.h>
-#include <ns3/log.h>
 
-namespace ns3 {
+#include <ns3/log.h>
+#include <ns3/mobility-model.h>
+#include <ns3/net-device.h>
+#include <ns3/spectrum-channel.h>
+#include <ns3/spectrum-value.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SpectrumPhy");
 
 NS_OBJECT_ENSURE_REGISTERED (SpectrumPhy);
 
-
 TypeId
 SpectrumPhy::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SpectrumPhy")
-    .SetParent<Object> ()
-    .SetGroupName ("Spectrum")
-  ;
+  static TypeId tid = TypeId ("ns3::SpectrumPhy").SetParent<Object> ().SetGroupName ("Spectrum");
   return tid;
 }
 
@@ -51,4 +49,4 @@ SpectrumPhy::~SpectrumPhy ()
 {
   NS_LOG_FUNCTION (this);
 }
-} // namespace
+} // namespace ns3

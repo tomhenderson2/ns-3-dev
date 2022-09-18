@@ -25,7 +25,8 @@
 #include "ns3/nstime.h"
 #include "ns3/propagation-loss-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup propagation
@@ -49,7 +50,6 @@ namespace ns3 {
 
 class Cost231PropagationLossModel : public PropagationLossModel
 {
-
 public:
   /**
    * \brief Get the type ID.
@@ -59,8 +59,8 @@ public:
   Cost231PropagationLossModel ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  Cost231PropagationLossModel (const Cost231PropagationLossModel &) = delete;
-  Cost231PropagationLossModel & operator = (const Cost231PropagationLossModel &) = delete;
+  Cost231PropagationLossModel (const Cost231PropagationLossModel&) = delete;
+  Cost231PropagationLossModel& operator= (const Cost231PropagationLossModel&) = delete;
 
   /**
    * Get the propagation loss
@@ -129,17 +129,18 @@ public:
   void SetShadowing (double shadowing);
 
 private:
-  double DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
+  double
+  DoCalcRxPower (double txPowerDbm, Ptr<MobilityModel> a, Ptr<MobilityModel> b) const override;
   int64_t DoAssignStreams (int64_t stream) override;
 
   double m_BSAntennaHeight; //!< BS Antenna Height [m]
   double m_SSAntennaHeight; //!< SS Antenna Height [m]
-  double m_lambda; //!< The wavelength
-  double m_minDistance; //!< minimum distance [m]
-  double m_frequency; //!< frequency [Hz]
-  double m_shadowing; //!< Shadowing loss [dB]
+  double m_lambda;          //!< The wavelength
+  double m_minDistance;     //!< minimum distance [m]
+  double m_frequency;       //!< frequency [Hz]
+  double m_shadowing;       //!< Shadowing loss [dB]
 };
 
-}
+} // namespace ns3
 
 #endif /* COST231PROPAGATIONMODEL_H */

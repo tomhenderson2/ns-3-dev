@@ -35,11 +35,11 @@
 // The stopTime defaults to 100 seconds but can be changed by an argument.
 //
 
-#include <string>
-
 #include "ns3/core-module.h"
-#include "ns3/time-probe.h"
 #include "ns3/gnuplot-helper.h"
+#include "ns3/time-probe.h"
+
+#include <string>
 
 using namespace ns3;
 
@@ -65,8 +65,8 @@ private:
   /// Generate data.
   void Emit (void);
 
-  TracedValue<Time> m_interval;  //!< Interarrival time between events.
-  Time m_last;                   //!< Current interarrival time.
+  TracedValue<Time> m_interval;         //!< Interarrival time between events.
+  Time m_last;                          //!< Current interarrival time.
   Ptr<ExponentialRandomVariable> m_var; //!< Random number generator.
 };
 
@@ -76,20 +76,19 @@ TypeId
 Emitter::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Emitter")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<Emitter> ()
-    .AddTraceSource ("Interval",
-                     "Trace source",
-                     MakeTraceSourceAccessor (&Emitter::m_interval),
-                     "ns3::TracedValueCallback::Time")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<Emitter> ()
+                          .AddTraceSource ("Interval",
+                                           "Trace source",
+                                           MakeTraceSourceAccessor (&Emitter::m_interval),
+                                           "ns3::TracedValueCallback::Time");
   return tid;
 }
 
 Emitter::Emitter (void)
-  : m_interval (Seconds (0)),
-    m_last (Seconds (0))
+    : m_interval (Seconds (0)),
+      m_last (Seconds (0))
 {
   m_var = CreateObject<ExponentialRandomVariable> ();
 }
@@ -118,7 +117,8 @@ NotifyViaTraceSource (std::string context, Time oldVal, Time newVal)
   GlobalValue::GetValueByName ("verbose", verbose);
   if (verbose.Get ())
     {
-      std::cout << "context: " << context << " old " << oldVal.As (Time::S) << " new " << newVal.As (Time::S) << std::endl;
+      std::cout << "context: " << context << " old " << oldVal.As (Time::S) << " new "
+                << newVal.As (Time::S) << std::endl;
     }
 }
 
@@ -139,7 +139,8 @@ static ns3::GlobalValue g_verbose ("verbose",
                                    ns3::BooleanValue (false),
                                    ns3::MakeBooleanChecker ());
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   double stopTime = 100.0;
   bool verbose = false;
@@ -164,7 +165,9 @@ int main (int argc, char *argv[])
   // The below shows typical functionality without a probe
   // (connect a sink function to a trace source)
   //
-  connected = emitter->TraceConnect ("Interval", "raw trace source", MakeCallback (&NotifyViaTraceSource));
+  connected = emitter->TraceConnect ("Interval",
+                                     "raw trace source",
+                                     MakeCallback (&NotifyViaTraceSource));
   NS_ASSERT_MSG (connected, "Trace source not connected");
 
   //

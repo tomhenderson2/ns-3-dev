@@ -23,7 +23,8 @@
 
 #include "ns3/wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -77,33 +78,43 @@ public:
   void SetSupportedMcsAndNss (uint16_t ctrl);
 
   /**
-   * Return the 4 first octets of the HE MAC Capabilities Info field in the HE Capabilities information element.
+   * Return the 4 first octets of the HE MAC Capabilities Info field in the HE Capabilities
+   * information element.
    *
-   * \return the 4 first octets of the HE MAC Capabilities Info field in the HE Capabilities information element
+   * \return the 4 first octets of the HE MAC Capabilities Info field in the HE Capabilities
+   * information element
    */
   uint32_t GetHeMacCapabilitiesInfo1 () const;
   /**
-   * Return the last 2 octets of the HE MAC Capabilities Info field in the HE Capabilities information element.
+   * Return the last 2 octets of the HE MAC Capabilities Info field in the HE Capabilities
+   * information element.
    *
-   * \return the last 2 octets of the HE MAC Capabilities Info field in the HE Capabilities information element
+   * \return the last 2 octets of the HE MAC Capabilities Info field in the HE Capabilities
+   * information element
    */
   uint16_t GetHeMacCapabilitiesInfo2 () const;
   /**
-   * Return the 8 first octets of the HE PHY Capabilities Info field in the HE Capabilities information element.
+   * Return the 8 first octets of the HE PHY Capabilities Info field in the HE Capabilities
+   * information element.
    *
-   * \return the 8 first octets of the HE PHY Capabilities Info field in the HE Capabilities information element
+   * \return the 8 first octets of the HE PHY Capabilities Info field in the HE Capabilities
+   * information element
    */
   uint64_t GetHePhyCapabilitiesInfo1 () const;
   /**
-   * Return the octets 9-10 of the HE PHY Capabilities Info field in the HE Capabilities information element.
+   * Return the octets 9-10 of the HE PHY Capabilities Info field in the HE Capabilities information
+   * element.
    *
-   * \return the octets 9-10 of the HE PHY Capabilities Info field in the HE Capabilities information element
+   * \return the octets 9-10 of the HE PHY Capabilities Info field in the HE Capabilities
+   * information element
    */
   uint16_t GetHePhyCapabilitiesInfo2 () const;
   /**
-   * Return the last octet of the HE PHY Capabilities Info field in the HE Capabilities information element.
+   * Return the last octet of the HE PHY Capabilities Info field in the HE Capabilities information
+   * element.
    *
-   * \return the last octet of the HE PHY Capabilities Info field in the HE Capabilities information element
+   * \return the last octet of the HE PHY Capabilities Info field in the HE Capabilities information
+   * element
    */
   uint8_t GetHePhyCapabilitiesInfo3 () const;
   /**
@@ -123,7 +134,8 @@ public:
   /**
    * Set indication whether the transmission and reception of LDPC encoded packets is supported.
    *
-   * \param ldpcCodingInPayload indication whether the transmission and reception of LDPC encoded packets is supported
+   * \param ldpcCodingInPayload indication whether the transmission and reception of LDPC encoded
+   * packets is supported
    */
   void SetLdpcCodingInPayload (uint8_t ldpcCodingInPayload);
   /**
@@ -135,7 +147,8 @@ public:
   /**
    * Set 4xHE-LTF and 800ns GI in HE SU PPDU and HE MU PPDU reception support
    *
-   * \param heSuPpdu4xHeLtf800nsGi 4xHE-LTF and 800ns GI in HE SU PPDU and HE MU PPDU reception support
+   * \param heSuPpdu4xHeLtf800nsGi 4xHE-LTF and 800ns GI in HE SU PPDU and HE MU PPDU reception
+   * support
    */
   void SetHePpdu4xHeLtf800nsGi (bool heSuPpdu4xHeLtf800nsGi);
   /**
@@ -223,42 +236,42 @@ public:
 private:
   // MAC Capabilities Info fields
   // IEEE 802.11ax-2021 9.4.2.248.2 HE MAC Capabilities Information field
-  uint8_t m_plusHtcHeSupport;                            //!< HTC HE support
-  uint8_t m_twtRequesterSupport;                         //!< TWT requester support
-  uint8_t m_twtResponderSupport;                         //!< TWT responder support
-  uint8_t m_fragmentationSupport;                        //!< fragmentation support
-  uint8_t m_maximumNumberOfFragmentedMsdus;              //!< maximum number of fragmentation MSDUs
-  uint8_t m_minimumFragmentSize;                         //!< minimum fragment size
-  uint8_t m_triggerFrameMacPaddingDuration;              //!< trigger frame MAC padding duration
-  uint8_t m_multiTidAggregationRxSupport;                //!< multi-TID aggregation Rx support
-  uint8_t m_heLinkAdaptation;                            //!< HE link adaptation
-  uint8_t m_allAckSupport;                               //!< all Ack support
-  uint8_t m_trsSupport;                                  //!< TRS support
-  uint8_t m_bsrSupport;                                  //!< BSR support
-  uint8_t m_broadcastTwtSupport;                         //!< broadcast TXT support
-  uint8_t m_32bitBaBitmapSupport;                        //!< 32-bit BA bitmap support
-  uint8_t m_muCascadeSupport;                            //!< MU cascade support
-  uint8_t m_ackEnabledAggregationSupport;                //!< ack enabled aggregation support
-  uint8_t m_omControlSupport;                            //!< operation mode control support
-  uint8_t m_ofdmaRaSupport;                              //!< OFDMA RA support
-  uint8_t m_maxAmpduLengthExponent;                      //!< maximum A-MPDU length exponent extension
-  uint8_t m_amsduFragmentationSupport;                   //!< A-MSDU fragmentation support
-  uint8_t m_flexibleTwtScheduleSupport;                  //!< flexible TWT schedule support
-  uint8_t m_rxControlFrameToMultiBss;                    //!< receive control frame to multi-BSS
-  uint8_t m_bsrpBqrpAmpduAggregation;                    //!< BSRP BQRP A-MPDU aggregation
-  uint8_t m_qtpSupport;                                  //!< QTP support
-  uint8_t m_bqrSupport;                                  //!< BQR support
-  uint8_t m_psrResponder;                                //!< PSR responder
-  uint8_t m_ndpFeedbackReportSupport;                    //!< NDP feedback report support
-  uint8_t m_opsSupport;                                  //!< OPS support
-  uint8_t m_amsduNotUnderBaInAmpduSupport;               //!< AMSDU not under BA in Ack enabled A-MPDU support
-  uint8_t m_multiTidAggregationTxSupport;                //!< Multi-TID aggregation TX support
-  uint8_t m_heSubchannelSelectiveTxSupport;              //!< HE subchannel selective transmission support
-  uint8_t m_ul2x996ToneRuSupport;                        //!< UL 2x996 tone RU support
-  uint8_t m_omControlUlMuDataDisableRxSupport;           //!< OM control UL MU data disable RX support
-  uint8_t m_heDynamicSmPowerSave;                        //!< HE dynamic SM power save
-  uint8_t m_puncturedSoundingSupport;                    //!< punctured sounding support
-  uint8_t m_heVhtTriggerFrameRxSupport;                  //!< HE and VHT trigger frame RX support
+  uint8_t m_plusHtcHeSupport;                  //!< HTC HE support
+  uint8_t m_twtRequesterSupport;               //!< TWT requester support
+  uint8_t m_twtResponderSupport;               //!< TWT responder support
+  uint8_t m_fragmentationSupport;              //!< fragmentation support
+  uint8_t m_maximumNumberOfFragmentedMsdus;    //!< maximum number of fragmentation MSDUs
+  uint8_t m_minimumFragmentSize;               //!< minimum fragment size
+  uint8_t m_triggerFrameMacPaddingDuration;    //!< trigger frame MAC padding duration
+  uint8_t m_multiTidAggregationRxSupport;      //!< multi-TID aggregation Rx support
+  uint8_t m_heLinkAdaptation;                  //!< HE link adaptation
+  uint8_t m_allAckSupport;                     //!< all Ack support
+  uint8_t m_trsSupport;                        //!< TRS support
+  uint8_t m_bsrSupport;                        //!< BSR support
+  uint8_t m_broadcastTwtSupport;               //!< broadcast TXT support
+  uint8_t m_32bitBaBitmapSupport;              //!< 32-bit BA bitmap support
+  uint8_t m_muCascadeSupport;                  //!< MU cascade support
+  uint8_t m_ackEnabledAggregationSupport;      //!< ack enabled aggregation support
+  uint8_t m_omControlSupport;                  //!< operation mode control support
+  uint8_t m_ofdmaRaSupport;                    //!< OFDMA RA support
+  uint8_t m_maxAmpduLengthExponent;            //!< maximum A-MPDU length exponent extension
+  uint8_t m_amsduFragmentationSupport;         //!< A-MSDU fragmentation support
+  uint8_t m_flexibleTwtScheduleSupport;        //!< flexible TWT schedule support
+  uint8_t m_rxControlFrameToMultiBss;          //!< receive control frame to multi-BSS
+  uint8_t m_bsrpBqrpAmpduAggregation;          //!< BSRP BQRP A-MPDU aggregation
+  uint8_t m_qtpSupport;                        //!< QTP support
+  uint8_t m_bqrSupport;                        //!< BQR support
+  uint8_t m_psrResponder;                      //!< PSR responder
+  uint8_t m_ndpFeedbackReportSupport;          //!< NDP feedback report support
+  uint8_t m_opsSupport;                        //!< OPS support
+  uint8_t m_amsduNotUnderBaInAmpduSupport;     //!< AMSDU not under BA in Ack enabled A-MPDU support
+  uint8_t m_multiTidAggregationTxSupport;      //!< Multi-TID aggregation TX support
+  uint8_t m_heSubchannelSelectiveTxSupport;    //!< HE subchannel selective transmission support
+  uint8_t m_ul2x996ToneRuSupport;              //!< UL 2x996 tone RU support
+  uint8_t m_omControlUlMuDataDisableRxSupport; //!< OM control UL MU data disable RX support
+  uint8_t m_heDynamicSmPowerSave;              //!< HE dynamic SM power save
+  uint8_t m_puncturedSoundingSupport;          //!< punctured sounding support
+  uint8_t m_heVhtTriggerFrameRxSupport;        //!< HE and VHT trigger frame RX support
 
   // PHY Capabilities Info fields
   // IEEE 802.11ax-2021 9.4.2.248.3 HE PHY Capabilities Information field
@@ -285,41 +298,44 @@ private:
   uint8_t m_muBeamformer;                            //!< MU beamformer
   uint8_t m_beamformeeStsForSmallerOrEqualThan80Mhz; //!< beam formee STS for < 80 MHz
   uint8_t m_beamformeeStsForLargerThan80Mhz;         //!< beamformee STS for > 80MHz
-  uint8_t m_numberOfSoundingDimensionsForSmallerOrEqualThan80Mhz; //!< # of sounding dimensions for < 80 MHz
-  uint8_t m_numberOfSoundingDimensionsForLargerThan80Mhz;         //!< # of sounding dimensions for > 80 MHz
-  uint8_t m_ngEqual16ForSuFeedbackSupport;          //!< equal 16 for SU feedback
-  uint8_t m_ngEqual16ForMuFeedbackSupport;          //!< equal 16 for MU feedback
-  uint8_t m_codebookSize42SuFeedback;               //!< Codebook Size = {4, 2} SU feedback
-  uint8_t m_codebookSize75MuFeedback;               //!< Codebook Size = {7, 5} MU feedback
-  uint8_t m_triggeredSuBfFeedback;                  //!< Triggered SU beamforming feedback
-  uint8_t m_triggeredMuBfFeedback;                  //!< Triggered MU beamforming feedback
-  uint8_t m_triggeredCqiFeedback;                   //!< Triggered CQI feedback
-  uint8_t m_erPartialBandwidth;                     //!< Extended range partial bandwidth
-  uint8_t m_dlMuMimoOnPartialBandwidth;             //!< DL MU-MIMO on partial bandwidth
-  uint8_t m_ppeThresholdPresent;                    //!< PPE threshold present
-  uint8_t m_psrBasedSrSupport;                      //!< PSR based SR support
-  uint8_t m_powerBoostFactorAlphaSupport;           //!< power boost factor alpha support
-  uint8_t m_hePpdu4xHeLtf800nsGi;                   //!< 4 times HE-LFT and 800ns GI support for HE-PPDUs
-  uint8_t m_maxNc;                                  //!< Max Nc for HE compressed beamforming/CQI report
-  uint8_t m_stbcTxGt80MHz;                          //!< STBC Tx > 80MHz
-  uint8_t m_stbcRxGt80MHz;                          //!< STBC RX > 80MHz
-  uint8_t m_heErSuPpdu4xHeLtf08sGi;                 //!< HE ER SU PPDU with 4x HE LTF and 0.8us GI
-  uint8_t m_hePpdu20MHzIn40MHz24GHz;                //!< 20MHz in 40MHz HE PPDU in 2.4GHz band
-  uint8_t m_hePpdu20MHzIn160MHz;                    //!< 20MHz in 160/80+80MHz HE PPDU
-  uint8_t m_hePpdu80MHzIn160MHz;                    //!< 80MHz in 160/80+80MHz HE PPDU
-  uint8_t m_heErSuPpdu1xHeLtf08Gi;                  //!< HE ER SU PPDU with 1x HE LTF and 0.8us GI
-  uint8_t m_midamble2xAnd1xHeLtf;                   //!< Midamble TX/RX 2x and 1x HE-LTF
-  uint8_t m_dcmMaxRu;                               //!< DCM Max RU
-  uint8_t m_longerThan16HeSigbOfdm;                 //!< Longer than 16 HE SIG-=B OFDM symbols support
-  uint8_t m_nonTriggeredCqiFeedback;                //!< Non-Triggered CQI feedback
-  uint8_t m_tx1024QamLt242Ru;                       //!< TX 1024 QAM < 242 =-tone RU support
-  uint8_t m_rx1024QamLt242Ru;                       //!< TX 1024 QAM < 242 =-tone RU support
-  uint8_t m_rxFullBwSuInHeMuCompressedSigB;         //!< RX full BW SU using HE MU PPDU with compressed SIGB
-  uint8_t m_rxFullBwSuInHeMuNonCompressedSigB;      //!< RX full BW SU using HE MU PPDU with non-compressed SIGB
-  uint8_t m_nominalPacketPadding;                   //!< Nominal packet padding
-  uint8_t m_maxHeLtfRxInHeMuMoreThanOneRu;          ///< max HE-LTF symbols STA can Rx in HE MU PPDU with more than one RU
+  uint8_t m_numberOfSoundingDimensionsForSmallerOrEqualThan80Mhz; //!< # of sounding dimensions for
+                                                                  //!< < 80 MHz
+  uint8_t m_numberOfSoundingDimensionsForLargerThan80Mhz; //!< # of sounding dimensions for > 80 MHz
+  uint8_t m_ngEqual16ForSuFeedbackSupport;                //!< equal 16 for SU feedback
+  uint8_t m_ngEqual16ForMuFeedbackSupport;                //!< equal 16 for MU feedback
+  uint8_t m_codebookSize42SuFeedback;                     //!< Codebook Size = {4, 2} SU feedback
+  uint8_t m_codebookSize75MuFeedback;                     //!< Codebook Size = {7, 5} MU feedback
+  uint8_t m_triggeredSuBfFeedback;                        //!< Triggered SU beamforming feedback
+  uint8_t m_triggeredMuBfFeedback;                        //!< Triggered MU beamforming feedback
+  uint8_t m_triggeredCqiFeedback;                         //!< Triggered CQI feedback
+  uint8_t m_erPartialBandwidth;                           //!< Extended range partial bandwidth
+  uint8_t m_dlMuMimoOnPartialBandwidth;                   //!< DL MU-MIMO on partial bandwidth
+  uint8_t m_ppeThresholdPresent;                          //!< PPE threshold present
+  uint8_t m_psrBasedSrSupport;                            //!< PSR based SR support
+  uint8_t m_powerBoostFactorAlphaSupport;                 //!< power boost factor alpha support
+  uint8_t m_hePpdu4xHeLtf800nsGi;           //!< 4 times HE-LFT and 800ns GI support for HE-PPDUs
+  uint8_t m_maxNc;                          //!< Max Nc for HE compressed beamforming/CQI report
+  uint8_t m_stbcTxGt80MHz;                  //!< STBC Tx > 80MHz
+  uint8_t m_stbcRxGt80MHz;                  //!< STBC RX > 80MHz
+  uint8_t m_heErSuPpdu4xHeLtf08sGi;         //!< HE ER SU PPDU with 4x HE LTF and 0.8us GI
+  uint8_t m_hePpdu20MHzIn40MHz24GHz;        //!< 20MHz in 40MHz HE PPDU in 2.4GHz band
+  uint8_t m_hePpdu20MHzIn160MHz;            //!< 20MHz in 160/80+80MHz HE PPDU
+  uint8_t m_hePpdu80MHzIn160MHz;            //!< 80MHz in 160/80+80MHz HE PPDU
+  uint8_t m_heErSuPpdu1xHeLtf08Gi;          //!< HE ER SU PPDU with 1x HE LTF and 0.8us GI
+  uint8_t m_midamble2xAnd1xHeLtf;           //!< Midamble TX/RX 2x and 1x HE-LTF
+  uint8_t m_dcmMaxRu;                       //!< DCM Max RU
+  uint8_t m_longerThan16HeSigbOfdm;         //!< Longer than 16 HE SIG-=B OFDM symbols support
+  uint8_t m_nonTriggeredCqiFeedback;        //!< Non-Triggered CQI feedback
+  uint8_t m_tx1024QamLt242Ru;               //!< TX 1024 QAM < 242 =-tone RU support
+  uint8_t m_rx1024QamLt242Ru;               //!< TX 1024 QAM < 242 =-tone RU support
+  uint8_t m_rxFullBwSuInHeMuCompressedSigB; //!< RX full BW SU using HE MU PPDU with compressed SIGB
+  uint8_t m_rxFullBwSuInHeMuNonCompressedSigB; //!< RX full BW SU using HE MU PPDU with
+                                               //!< non-compressed SIGB
+  uint8_t m_nominalPacketPadding;              //!< Nominal packet padding
+  uint8_t m_maxHeLtfRxInHeMuMoreThanOneRu;     ///< max HE-LTF symbols STA can Rx in HE MU PPDU with
+                                               ///< more than one RU
 
-  //MCS and NSS field information
+  // MCS and NSS field information
   uint8_t m_highestNssSupportedM1; //!< highest NSS support M1
   uint8_t m_highestMcsSupported;   //!< highest MCS support
   std::vector<uint8_t> m_txBwMap;  //!< transmit BW map
@@ -335,8 +351,8 @@ private:
  * \param HeCapabilities the HE capabilities
  * \returns the output stream
  */
-std::ostream &operator << (std::ostream &os, const HeCapabilities &HeCapabilities);
+std::ostream& operator<< (std::ostream& os, const HeCapabilities& HeCapabilities);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HE_CAPABILITY_H */

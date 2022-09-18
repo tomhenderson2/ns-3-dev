@@ -23,18 +23,20 @@
  * Author: Tom Herbert <therbert@google.com>
  */
 
+#include "dynamic-queue-limits.h"
+
 #include "ns3/log.h"
-#include "ns3/uinteger.h"
 #include "ns3/simulator.h"
 #include "ns3/string.h"
-#include "dynamic-queue-limits.h"
+#include "ns3/uinteger.h"
 
 // Set some static maximums
 static const uint32_t UINTMAX = std::numeric_limits<uint32_t>::max ();
 static const uint32_t DQL_MAX_OBJECT = UINTMAX / 16;
 static const uint32_t DQL_MAX_LIMIT = (UINTMAX / 2) - DQL_MAX_OBJECT;
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DynamicQueueLimits");
 
@@ -44,30 +46,29 @@ TypeId
 DynamicQueueLimits::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DynamicQueueLimits")
-    .SetParent<Object> ()
-    .SetParent<QueueLimits> ()
-    .SetGroupName ("Network")
-    .AddConstructor<DynamicQueueLimits> ()
-    .AddAttribute ("HoldTime",
-                   "The DQL algorithm hold time",
-                   StringValue ("1s"),
-                   MakeTimeAccessor (&DynamicQueueLimits::m_slackHoldTime),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxLimit",
-                   "Maximum limit",
-                   UintegerValue (DQL_MAX_LIMIT),
-                   MakeUintegerAccessor (&DynamicQueueLimits::m_maxLimit),
-                   MakeUintegerChecker<uint32_t> (0, DQL_MAX_LIMIT))
-    .AddAttribute ("MinLimit",
-                   "Minimum limit",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&DynamicQueueLimits::m_minLimit),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddTraceSource ("Limit",
-                     "Limit value calculated by DQL",
-                     MakeTraceSourceAccessor (&DynamicQueueLimits::m_limit),
-                     "ns3::TracedValueCallback::Uint32")
-  ;
+                          .SetParent<Object> ()
+                          .SetParent<QueueLimits> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<DynamicQueueLimits> ()
+                          .AddAttribute ("HoldTime",
+                                         "The DQL algorithm hold time",
+                                         StringValue ("1s"),
+                                         MakeTimeAccessor (&DynamicQueueLimits::m_slackHoldTime),
+                                         MakeTimeChecker ())
+                          .AddAttribute ("MaxLimit",
+                                         "Maximum limit",
+                                         UintegerValue (DQL_MAX_LIMIT),
+                                         MakeUintegerAccessor (&DynamicQueueLimits::m_maxLimit),
+                                         MakeUintegerChecker<uint32_t> (0, DQL_MAX_LIMIT))
+                          .AddAttribute ("MinLimit",
+                                         "Minimum limit",
+                                         UintegerValue (0),
+                                         MakeUintegerAccessor (&DynamicQueueLimits::m_minLimit),
+                                         MakeUintegerChecker<uint32_t> ())
+                          .AddTraceSource ("Limit",
+                                           "Limit value calculated by DQL",
+                                           MakeTraceSourceAccessor (&DynamicQueueLimits::m_limit),
+                                           "ns3::TracedValueCallback::Uint32");
   return tid;
 }
 

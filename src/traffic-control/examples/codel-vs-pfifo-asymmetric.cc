@@ -47,30 +47,30 @@
  * and congestion window values are also traced.
  */
 
-#include <iostream>
-#include <fstream>
-#include <string>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
 #include "ns3/config-store-module.h"
-#include "ns3/error-model.h"
-#include "ns3/tcp-header.h"
-#include "ns3/udp-header.h"
+#include "ns3/core-module.h"
 #include "ns3/enum.h"
+#include "ns3/error-model.h"
 #include "ns3/event-id.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+#include "ns3/tcp-header.h"
 #include "ns3/traffic-control-module.h"
+#include "ns3/udp-header.h"
+
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("CoDelPfifoFastAsymmetricTest");
 
 static void
-CwndTracer (Ptr<OutputStreamWrapper>stream, uint32_t oldval, uint32_t newval)
+CwndTracer (Ptr<OutputStreamWrapper> stream, uint32_t oldval, uint32_t newval)
 {
   *stream->GetStream () << oldval << " " << newval << std::endl;
 }
@@ -87,12 +87,14 @@ TraceCwnd (std::string cwndTrFileName)
   else
     {
       Ptr<OutputStreamWrapper> stream = ascii.CreateFileStream (cwndTrFileName.c_str ());
-      Config::ConnectWithoutContext ("/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",MakeBoundCallback (&CwndTracer, stream));
+      Config::ConnectWithoutContext (
+          "/NodeList/0/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+          MakeBoundCallback (&CwndTracer, stream));
     }
 }
 
 static void
-SojournTracer (Ptr<OutputStreamWrapper>stream, Time newval)
+SojournTracer (Ptr<OutputStreamWrapper> stream, Time newval)
 {
   *stream->GetStream () << newval << std::endl;
 }
@@ -109,12 +111,14 @@ TraceSojourn (std::string sojournTrFileName)
   else
     {
       Ptr<OutputStreamWrapper> stream = ascii.CreateFileStream (sojournTrFileName.c_str ());
-      Config::ConnectWithoutContext ("/NodeList/2/$ns3::TrafficControlLayer/RootQueueDiscList/0/$ns3::CoDelQueueDisc/SojournTime", MakeBoundCallback (&SojournTracer, stream));
+      Config::ConnectWithoutContext ("/NodeList/2/$ns3::TrafficControlLayer/RootQueueDiscList/0/"
+                                     "$ns3::CoDelQueueDisc/SojournTime",
+                                     MakeBoundCallback (&SojournTracer, stream));
     }
 }
 
 static void
-QueueLengthTracer (Ptr<OutputStreamWrapper>stream, uint32_t oldval, uint32_t newval)
+QueueLengthTracer (Ptr<OutputStreamWrapper> stream, uint32_t oldval, uint32_t newval)
 {
   *stream->GetStream () << oldval << " " << newval << std::endl;
 }
@@ -131,12 +135,14 @@ TraceQueueLength (std::string queueLengthTrFileName)
   else
     {
       Ptr<OutputStreamWrapper> stream = ascii.CreateFileStream (queueLengthTrFileName.c_str ());
-      Config::ConnectWithoutContext ("/NodeList/2/$ns3::TrafficControlLayer/RootQueueDiscList/0/BytesInQueue", MakeBoundCallback (&QueueLengthTracer, stream));
+      Config::ConnectWithoutContext (
+          "/NodeList/2/$ns3::TrafficControlLayer/RootQueueDiscList/0/BytesInQueue",
+          MakeBoundCallback (&QueueLengthTracer, stream));
     }
 }
 
 static void
-EveryDropTracer (Ptr<OutputStreamWrapper>stream, Ptr<const QueueDiscItem> item)
+EveryDropTracer (Ptr<OutputStreamWrapper> stream, Ptr<const QueueDiscItem> item)
 {
   *stream->GetStream () << Simulator::Now ().GetSeconds () << " " << item << std::endl;
 }
@@ -153,12 +159,14 @@ TraceEveryDrop (std::string everyDropTrFileName)
   else
     {
       Ptr<OutputStreamWrapper> stream = ascii.CreateFileStream (everyDropTrFileName.c_str ());
-      Config::ConnectWithoutContext ("/NodeList/2/$ns3::TrafficControlLayer/RootQueueDiscList/0/Drop", MakeBoundCallback (&EveryDropTracer, stream));
+      Config::ConnectWithoutContext (
+          "/NodeList/2/$ns3::TrafficControlLayer/RootQueueDiscList/0/Drop",
+          MakeBoundCallback (&EveryDropTracer, stream));
     }
 }
 
 static void
-DroppingStateTracer (Ptr<OutputStreamWrapper>stream, bool oldVal, bool newVal)
+DroppingStateTracer (Ptr<OutputStreamWrapper> stream, bool oldVal, bool newVal)
 {
   if (oldVal == false && newVal == true)
     {
@@ -168,7 +176,7 @@ DroppingStateTracer (Ptr<OutputStreamWrapper>stream, bool oldVal, bool newVal)
   else if (oldVal == true && newVal == false)
     {
       NS_LOG_INFO ("Leaving the dropping state");
-      *stream->GetStream () << Simulator::Now ().GetSeconds ()  << std::endl;
+      *stream->GetStream () << Simulator::Now ().GetSeconds () << std::endl;
     }
 }
 
@@ -184,7 +192,9 @@ TraceDroppingState (std::string dropStateTrFileName)
   else
     {
       Ptr<OutputStreamWrapper> stream = ascii.CreateFileStream (dropStateTrFileName.c_str ());
-      Config::ConnectWithoutContext ("/NodeList/2/$ns3::TrafficControlLayer/RootQueueDiscList/0/$ns3::CoDelQueueDisc/DropState", MakeBoundCallback (&DroppingStateTracer, stream));
+      Config::ConnectWithoutContext ("/NodeList/2/$ns3::TrafficControlLayer/RootQueueDiscList/0/"
+                                     "$ns3::CoDelQueueDisc/DropState",
+                                     MakeBoundCallback (&DroppingStateTracer, stream));
     }
 }
 
@@ -211,7 +221,8 @@ CreateOnOffFlow (AddressValue remoteAddress, Ptr<Node> sender, float stopTime)
   sourceApp.Stop (Seconds (stopTime - 3));
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string serverCmtsDelay = "15ms";
   std::string cmtsRouterDelay = "6ms";
@@ -223,17 +234,17 @@ int main (int argc, char *argv[])
   std::string routerLanDataRate = "10Gbps";
   std::string hostLanDataRate = "10Gbps";
 
-  std::string routerWanQueueDiscType = "CoDel";           // outbound cable router queue
-  uint32_t pktSize = 1458;                // in bytes. 1458 to prevent fragments
-  uint32_t queueSize = 1000;              // in packets
-  uint32_t numOfUpLoadBulkFlows = 1;      // # of upload bulk transfer flows
-  uint32_t numOfDownLoadBulkFlows = 1;    // # of download bulk transfer flows
-  uint32_t numOfUpLoadOnOffFlows = 1;     // # of upload onoff flows
-  uint32_t numOfDownLoadOnOffFlows = 1;   // # of download onoff flows
+  std::string routerWanQueueDiscType = "CoDel"; // outbound cable router queue
+  uint32_t pktSize = 1458;                      // in bytes. 1458 to prevent fragments
+  uint32_t queueSize = 1000;                    // in packets
+  uint32_t numOfUpLoadBulkFlows = 1;            // # of upload bulk transfer flows
+  uint32_t numOfDownLoadBulkFlows = 1;          // # of download bulk transfer flows
+  uint32_t numOfUpLoadOnOffFlows = 1;           // # of upload onoff flows
+  uint32_t numOfDownLoadOnOffFlows = 1;         // # of download onoff flows
   bool isPcapEnabled = true;
 
   float startTime = 0.1f;
-  float simDuration = 60;        //in seconds
+  float simDuration = 60; // in seconds
 
   std::string fileNamePrefix = "codel-vs-pfifo-fast-asymmetric";
   bool logging = true;
@@ -248,14 +259,22 @@ int main (int argc, char *argv[])
   cmd.AddValue ("routerWanDataRate", "Router WAN net device data rate", routerWanDataRate);
   cmd.AddValue ("routerLanDataRate", "Router LAN net device data rate", routerLanDataRate);
   cmd.AddValue ("hostLanDataRate", "Host LAN net device data rate", hostLanDataRate);
-  cmd.AddValue ("routerWanQueueDiscType", "Router WAN queue disc type: "
-                "PfifoFast, CoDel", routerWanQueueDiscType);
+  cmd.AddValue ("routerWanQueueDiscType",
+                "Router WAN queue disc type: "
+                "PfifoFast, CoDel",
+                routerWanQueueDiscType);
   cmd.AddValue ("queueSize", "Queue size in packets", queueSize);
   cmd.AddValue ("pktSize", "Packet size in bytes", pktSize);
-  cmd.AddValue ("numOfUpLoadBulkFlows", "Number of upload bulk transfer flows", numOfUpLoadBulkFlows);
-  cmd.AddValue ("numOfDownLoadBulkFlows", "Number of download bulk transfer flows", numOfDownLoadBulkFlows);
+  cmd.AddValue ("numOfUpLoadBulkFlows",
+                "Number of upload bulk transfer flows",
+                numOfUpLoadBulkFlows);
+  cmd.AddValue ("numOfDownLoadBulkFlows",
+                "Number of download bulk transfer flows",
+                numOfDownLoadBulkFlows);
   cmd.AddValue ("numOfUpLoadOnOffFlows", "Number of upload OnOff flows", numOfUpLoadOnOffFlows);
-  cmd.AddValue ("numOfDownLoadOnOffFlows", "Number of download OnOff flows", numOfDownLoadOnOffFlows);
+  cmd.AddValue ("numOfDownLoadOnOffFlows",
+                "Number of download OnOff flows",
+                numOfDownLoadOnOffFlows);
   cmd.AddValue ("startTime", "Simulation start time", startTime);
   cmd.AddValue ("simDuration", "Simulation duration in seconds", simDuration);
   cmd.AddValue ("isPcapEnabled", "Flag to enable/disable pcap", isPcapEnabled);
@@ -267,15 +286,18 @@ int main (int argc, char *argv[])
   std::string pcapFileName = fileNamePrefix + "-" + routerWanQueueDiscType;
   std::string cwndTrFileName = fileNamePrefix + "-" + routerWanQueueDiscType + "-cwnd" + ".tr";
   std::string attributeFileName = fileNamePrefix + "-" + routerWanQueueDiscType + ".attr";
-  std::string sojournTrFileName = fileNamePrefix + "-" + routerWanQueueDiscType + "-sojourn" + ".tr";
-  std::string queueLengthTrFileName = fileNamePrefix + "-" + routerWanQueueDiscType + "-length" + ".tr";
+  std::string sojournTrFileName
+      = fileNamePrefix + "-" + routerWanQueueDiscType + "-sojourn" + ".tr";
+  std::string queueLengthTrFileName
+      = fileNamePrefix + "-" + routerWanQueueDiscType + "-length" + ".tr";
   std::string everyDropTrFileName = fileNamePrefix + "-" + routerWanQueueDiscType + "-drop" + ".tr";
-  std::string dropStateTrFileName = fileNamePrefix + "-" + routerWanQueueDiscType + "-drop-state" + ".tr";
+  std::string dropStateTrFileName
+      = fileNamePrefix + "-" + routerWanQueueDiscType + "-drop-state" + ".tr";
   if (logging)
     {
-      //LogComponentEnable ("CoDelPfifoFastAsymmetricTest", LOG_LEVEL_ALL);
-      //LogComponentEnable ("BulkSendApplication", LOG_LEVEL_INFO);
-      //LogComponentEnable ("PfifoFastQueue", LOG_LEVEL_ALL);
+      // LogComponentEnable ("CoDelPfifoFastAsymmetricTest", LOG_LEVEL_ALL);
+      // LogComponentEnable ("BulkSendApplication", LOG_LEVEL_INFO);
+      // LogComponentEnable ("PfifoFastQueue", LOG_LEVEL_ALL);
       LogComponentEnable ("CoDelQueueDisc", LOG_LEVEL_FUNCTION);
     }
 
@@ -316,27 +338,33 @@ int main (int argc, char *argv[])
   NetDeviceContainer serverCmtsDev = p2p.Install (serverCmts);
   Names::Add ("server/lan", serverCmtsDev.Get (0));
   Names::Add ("cmts/lan", serverCmtsDev.Get (1));
-  Ptr<PointToPointNetDevice> serverLanDev = DynamicCast<PointToPointNetDevice> (serverCmtsDev.Get (0));
+  Ptr<PointToPointNetDevice> serverLanDev
+      = DynamicCast<PointToPointNetDevice> (serverCmtsDev.Get (0));
   serverLanDev->SetAttribute ("DataRate", StringValue (serverLanDataRate));
-  Ptr<PointToPointNetDevice> cmtsLanDev = DynamicCast<PointToPointNetDevice> (serverCmtsDev.Get (1));
+  Ptr<PointToPointNetDevice> cmtsLanDev
+      = DynamicCast<PointToPointNetDevice> (serverCmtsDev.Get (1));
   cmtsLanDev->SetAttribute ("DataRate", StringValue (cmtsLanDataRate));
 
   p2p.SetChannelAttribute ("Delay", StringValue (cmtsRouterDelay));
   NetDeviceContainer cmtsRouterDev = p2p.Install (cmtsRouter);
   Names::Add ("cmts/wan", cmtsRouterDev.Get (0));
   Names::Add ("router/wan", cmtsRouterDev.Get (1));
-  Ptr<PointToPointNetDevice> cmtsWanDev = DynamicCast<PointToPointNetDevice> (cmtsRouterDev.Get (0));
+  Ptr<PointToPointNetDevice> cmtsWanDev
+      = DynamicCast<PointToPointNetDevice> (cmtsRouterDev.Get (0));
   cmtsWanDev->SetAttribute ("DataRate", StringValue (cmtsWanDataRate));
-  Ptr<PointToPointNetDevice> routerWanDev = DynamicCast<PointToPointNetDevice> (cmtsRouterDev.Get (1));
+  Ptr<PointToPointNetDevice> routerWanDev
+      = DynamicCast<PointToPointNetDevice> (cmtsRouterDev.Get (1));
   routerWanDev->SetAttribute ("DataRate", StringValue (routerWanDataRate));
 
   p2p.SetChannelAttribute ("Delay", StringValue (routerHostDelay));
   NetDeviceContainer routerHostDev = p2p.Install (routerHost);
   Names::Add ("router/lan", routerHostDev.Get (0));
   Names::Add ("host/lan", routerHostDev.Get (1));
-  Ptr<PointToPointNetDevice> routerLanDev = DynamicCast<PointToPointNetDevice> (routerHostDev.Get (0));
+  Ptr<PointToPointNetDevice> routerLanDev
+      = DynamicCast<PointToPointNetDevice> (routerHostDev.Get (0));
   routerLanDev->SetAttribute ("DataRate", StringValue (routerLanDataRate));
-  Ptr<PointToPointNetDevice> hostLanDev = DynamicCast<PointToPointNetDevice> (routerHostDev.Get (1));
+  Ptr<PointToPointNetDevice> hostLanDev
+      = DynamicCast<PointToPointNetDevice> (routerHostDev.Get (1));
   hostLanDev->SetAttribute ("DataRate", StringValue (hostLanDataRate));
 
   NS_LOG_INFO ("Install Internet stack on all nodes");

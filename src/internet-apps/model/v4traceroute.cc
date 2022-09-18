@@ -23,22 +23,22 @@
  *
  */
 
-
 #include "v4traceroute.h"
-#include "ns3/icmpv4.h"
-#include "ns3/icmpv4-l4-protocol.h"
+
 #include "ns3/assert.h"
-#include "ns3/log.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/socket.h"
-#include "ns3/uinteger.h"
 #include "ns3/boolean.h"
+#include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/icmpv4.h"
 #include "ns3/inet-socket-address.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/log.h"
 #include "ns3/packet.h"
+#include "ns3/socket.h"
 #include "ns3/trace-source-accessor.h"
+#include "ns3/uinteger.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("V4TraceRoute");
 NS_OBJECT_ENSURE_REGISTERED (V4TraceRoute);
@@ -47,63 +47,67 @@ TypeId
 V4TraceRoute::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::V4TraceRoute")
-    .SetParent<Application> ()
-    .SetGroupName ("Internet-Apps")
-    .AddConstructor<V4TraceRoute> ()
-    .AddAttribute ("Remote",
-                   "The address of the machine we want to trace.",
-                   Ipv4AddressValue (),
-                   MakeIpv4AddressAccessor (&V4TraceRoute::m_remote),
-                   MakeIpv4AddressChecker ())
-    .AddAttribute ("Verbose",
-                   "Produce usual output.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&V4TraceRoute::m_verbose),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Interval", "Wait interval between sent packets.",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&V4TraceRoute::m_interval),
-                   MakeTimeChecker ())
-    .AddAttribute ("Size", "The number of data bytes to be sent, real packet will be 8 (ICMP) + 20 (IP) bytes longer.",
-                   UintegerValue (56),
-                   MakeUintegerAccessor (&V4TraceRoute::m_size),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MaxHop", "The maximum number of hops to trace.",
-                   UintegerValue (30),
-                   MakeUintegerAccessor (&V4TraceRoute::m_maxTtl),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("ProbeNum", "The number of packets send to each hop.",
-                   UintegerValue (3),
-                   MakeUintegerAccessor (&V4TraceRoute::m_maxProbes),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("Timeout", "The waiting time for a route response before a timeout.",
-                   TimeValue (Seconds (5)),
-                   MakeTimeAccessor (&V4TraceRoute::m_waitIcmpReplyTimeout),
-                   MakeTimeChecker ())
-  ;
+                          .SetParent<Application> ()
+                          .SetGroupName ("Internet-Apps")
+                          .AddConstructor<V4TraceRoute> ()
+                          .AddAttribute ("Remote",
+                                         "The address of the machine we want to trace.",
+                                         Ipv4AddressValue (),
+                                         MakeIpv4AddressAccessor (&V4TraceRoute::m_remote),
+                                         MakeIpv4AddressChecker ())
+                          .AddAttribute ("Verbose",
+                                         "Produce usual output.",
+                                         BooleanValue (true),
+                                         MakeBooleanAccessor (&V4TraceRoute::m_verbose),
+                                         MakeBooleanChecker ())
+                          .AddAttribute ("Interval",
+                                         "Wait interval between sent packets.",
+                                         TimeValue (Seconds (0)),
+                                         MakeTimeAccessor (&V4TraceRoute::m_interval),
+                                         MakeTimeChecker ())
+                          .AddAttribute ("Size",
+                                         "The number of data bytes to be sent, real packet will be "
+                                         "8 (ICMP) + 20 (IP) bytes longer.",
+                                         UintegerValue (56),
+                                         MakeUintegerAccessor (&V4TraceRoute::m_size),
+                                         MakeUintegerChecker<uint32_t> ())
+                          .AddAttribute ("MaxHop",
+                                         "The maximum number of hops to trace.",
+                                         UintegerValue (30),
+                                         MakeUintegerAccessor (&V4TraceRoute::m_maxTtl),
+                                         MakeUintegerChecker<uint32_t> ())
+                          .AddAttribute ("ProbeNum",
+                                         "The number of packets send to each hop.",
+                                         UintegerValue (3),
+                                         MakeUintegerAccessor (&V4TraceRoute::m_maxProbes),
+                                         MakeUintegerChecker<uint16_t> ())
+                          .AddAttribute ("Timeout",
+                                         "The waiting time for a route response before a timeout.",
+                                         TimeValue (Seconds (5)),
+                                         MakeTimeAccessor (&V4TraceRoute::m_waitIcmpReplyTimeout),
+                                         MakeTimeChecker ());
   return tid;
 }
 
-
 V4TraceRoute::V4TraceRoute ()
-  : m_interval (Seconds (0)),
-    m_size (56),
-    m_socket (0),
-    m_seq (0),
-    m_verbose (true),
-    m_probeCount (0),
-    m_maxProbes (3),
-    m_ttl (1),
-    m_maxTtl (30),
-    m_waitIcmpReplyTimeout (Seconds (5))
+    : m_interval (Seconds (0)),
+      m_size (56),
+      m_socket (0),
+      m_seq (0),
+      m_verbose (true),
+      m_probeCount (0),
+      m_maxProbes (3),
+      m_ttl (1),
+      m_maxTtl (30),
+      m_waitIcmpReplyTimeout (Seconds (5))
 {
   m_osRoute.clear ();
   m_routeIpv4.clear ();
 }
 
 V4TraceRoute::~V4TraceRoute ()
-{}
-
+{
+}
 
 void
 V4TraceRoute::Print (Ptr<OutputStreamWrapper> stream)
@@ -120,22 +124,18 @@ V4TraceRoute::StartApplication (void)
 
   if (m_verbose)
     {
-      NS_LOG_UNCOND ("Traceroute to " << m_remote << ", "
-                                      << m_maxTtl << " hops Max, "
-                                      << m_size << " bytes of data.");
+      NS_LOG_UNCOND ("Traceroute to " << m_remote << ", " << m_maxTtl << " hops Max, " << m_size
+                                      << " bytes of data.");
     }
 
   if (m_printStream)
     {
-      *m_printStream->GetStream () << "Traceroute to " << m_remote << ", "
-                                   << m_maxTtl << " hops Max, "
-                                   << m_size << " bytes of data.\n";
+      *m_printStream->GetStream () << "Traceroute to " << m_remote << ", " << m_maxTtl
+                                   << " hops Max, " << m_size << " bytes of data.\n";
     }
-
 
   m_socket = Socket::CreateSocket (GetNode (), TypeId::LookupByName ("ns3::Ipv4RawSocketFactory"));
   m_socket->SetAttribute ("Protocol", UintegerValue (Icmpv4L4Protocol::PROT_NUMBER));
-
 
   NS_ASSERT (m_socket);
   m_socket->SetRecvCallback (MakeCallback (&V4TraceRoute::Receive, this));
@@ -147,8 +147,6 @@ V4TraceRoute::StartApplication (void)
 
   m_next = Simulator::ScheduleNow (&V4TraceRoute::StartWaitReplyTimer, this);
 }
-
-
 
 void
 V4TraceRoute::StopApplication (void)
@@ -195,7 +193,6 @@ V4TraceRoute::DoDispose (void)
   Application::DoDispose ();
 }
 
-
 uint32_t
 V4TraceRoute::GetApplicationId (void) const
 {
@@ -231,25 +228,21 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
       Icmpv4Header icmp;
       p->RemoveHeader (icmp);
 
-
-
       if (icmp.GetType () == Icmpv4Header::ICMPV4_TIME_EXCEEDED)
         {
-
           Icmpv4TimeExceeded timeoutResp;
           p->RemoveHeader (timeoutResp);
 
           // GetData () gets 64 bits of data, but the received packet
           // only contains 32 bits of data.
-          uint8_t data [8];
+          uint8_t data[8];
           timeoutResp.GetData (data);
 
           // Get the 7th and 8th Octect to obtain the Sequence number from
           // the original packet.
           uint16_t recvSeq;
-          recvSeq = (uint16_t) data[7] << 0;
-          recvSeq |= (uint16_t) data [6] << 8;
-
+          recvSeq = (uint16_t)data[7] << 0;
+          recvSeq |= (uint16_t)data[6] << 8;
 
           std::map<uint16_t, Time>::iterator i = m_sent.find (recvSeq);
           if (i != m_sent.end ())
@@ -271,9 +264,8 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
 
                   if (m_printStream)
                     {
-                      *m_printStream->GetStream () << m_ttl << " "
-                                                   << m_routeIpv4.str () << " "
-                                                   << m_osRoute.str () << "\n";
+                      *m_printStream->GetStream ()
+                          << m_ttl << " " << m_routeIpv4.str () << " " << m_osRoute.str () << "\n";
                     }
                   m_osRoute.str ("");
                   m_osRoute.clear ();
@@ -289,12 +281,13 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
 
               if (m_ttl < m_maxTtl + 1)
                 {
-                  m_next = Simulator::Schedule (m_interval, &V4TraceRoute::StartWaitReplyTimer, this);
+                  m_next
+                      = Simulator::Schedule (m_interval, &V4TraceRoute::StartWaitReplyTimer, this);
                 }
             }
-
         }
-      else if (icmp.GetType () == Icmpv4Header::ICMPV4_ECHO_REPLY && m_remote == realFrom.GetIpv4 ())
+      else if (icmp.GetType () == Icmpv4Header::ICMPV4_ECHO_REPLY
+               && m_remote == realFrom.GetIpv4 ())
         {
           // When UDP is used, TraceRoute should stop until ICMPV4_DEST_UNREACH
           // (with code (3) PORT_UNREACH) is received, however, the current
@@ -327,12 +320,12 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
 
                       if (m_probeCount == m_maxProbes)
                         {
-                          NS_LOG_UNCOND (m_ttl << " " << m_routeIpv4.str () << " " << m_osRoute.str ());
+                          NS_LOG_UNCOND (m_ttl << " " << m_routeIpv4.str () << " "
+                                               << m_osRoute.str ());
                           if (m_printStream)
                             {
-                              *m_printStream->GetStream () << m_ttl << " "
-                                                           << m_routeIpv4.str () << " "
-                                                           << m_osRoute.str () << "\n";
+                              *m_printStream->GetStream () << m_ttl << " " << m_routeIpv4.str ()
+                                                           << " " << m_osRoute.str () << "\n";
                             }
 
                           m_osRoute.clear ();
@@ -367,9 +360,6 @@ V4TraceRoute::Receive (Ptr<Socket> socket)
         }
     }
 }
-
-
-
 
 void
 V4TraceRoute::Send ()
@@ -415,11 +405,9 @@ V4TraceRoute::Send ()
   m_sent.insert (std::make_pair (m_seq - 1, Simulator::Now ()));
   m_socket->SetIpTtl (m_ttl);
 
-
   InetSocketAddress dst = InetSocketAddress (m_remote, 0);
   m_socket->SendTo (p, 0, dst);
 }
-
 
 void
 V4TraceRoute::StartWaitReplyTimer (void)
@@ -427,15 +415,15 @@ V4TraceRoute::StartWaitReplyTimer (void)
   NS_LOG_FUNCTION (this);
   if (!m_waitIcmpReplyTimer.IsRunning ())
     {
-      NS_LOG_LOGIC ("Starting WaitIcmpReplyTimer at " << Simulator::Now () << " for " <<
-                    m_waitIcmpReplyTimeout);
+      NS_LOG_LOGIC ("Starting WaitIcmpReplyTimer at " << Simulator::Now () << " for "
+                                                      << m_waitIcmpReplyTimeout);
 
       m_waitIcmpReplyTimer = Simulator::Schedule (m_waitIcmpReplyTimeout,
-                                                  &V4TraceRoute::HandleWaitReplyTimeout, this);
+                                                  &V4TraceRoute::HandleWaitReplyTimeout,
+                                                  this);
       Send ();
     }
 }
-
 
 void
 V4TraceRoute::HandleWaitReplyTimeout (void)
@@ -455,9 +443,8 @@ V4TraceRoute::HandleWaitReplyTimeout (void)
 
       if (m_printStream)
         {
-          *m_printStream->GetStream () << m_ttl
-                                       << " " << m_routeIpv4.str () << " "
-                                       << m_osRoute.str () << "\n";
+          *m_printStream->GetStream ()
+              << m_ttl << " " << m_routeIpv4.str () << " " << m_osRoute.str () << "\n";
         }
       m_osRoute.str ("");
       m_osRoute.clear ();
@@ -466,5 +453,4 @@ V4TraceRoute::HandleWaitReplyTimeout (void)
     }
 }
 
-
-} // ns3 namespace
+} // namespace ns3

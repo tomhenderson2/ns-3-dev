@@ -25,7 +25,8 @@
 #include "ns3/nstime.h"
 #include "ns3/traced-value.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -85,32 +86,40 @@ public:
    *
    * Not implemented
    */
-  virtual void ChangeState (int newState)
-  {}
+  virtual void
+  ChangeState (int newState)
+  {
+  }
 
   /**
    * \brief Handles energy depletion.
    *
    * Not implemented
    */
-  virtual void HandleEnergyDepletion (void)
-  {}
+  virtual void
+  HandleEnergyDepletion (void)
+  {
+  }
 
   /**
    * \brief Handles energy recharged.
    *
    * Not implemented
    */
-  virtual void HandleEnergyRecharged (void)
-  {}
+  virtual void
+  HandleEnergyRecharged (void)
+  {
+  }
 
   /**
    * \brief Handles energy changed.
    *
    * Not implemented
    */
-  virtual void HandleEnergyChanged (void)
-  {}
+  virtual void
+  HandleEnergyChanged (void)
+  {
+  }
 
   /**
    * \param current the current draw of device.
@@ -129,10 +138,10 @@ private:
    */
   virtual double DoGetCurrentA (void) const;
 
-  Time m_lastUpdateTime;        //!< Last update time
-  double m_actualCurrentA;      //!< actual curred (in Ampere)
-  Ptr<EnergySource> m_source;   //!< Energy source
-  Ptr<Node> m_node;             //!< Node
+  Time m_lastUpdateTime;                        //!< Last update time
+  double m_actualCurrentA;                      //!< actual curred (in Ampere)
+  Ptr<EnergySource> m_source;                   //!< Energy source
+  Ptr<Node> m_node;                             //!< Node
   TracedValue<double> m_totalEnergyConsumption; //!< Total energy consumption trace
 };
 

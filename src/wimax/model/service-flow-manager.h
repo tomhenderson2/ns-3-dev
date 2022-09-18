@@ -22,12 +22,15 @@
 #ifndef SERVICE_FLOW_MANAGER_H
 #define SERVICE_FLOW_MANAGER_H
 
-#include <stdint.h>
-#include "ns3/event-id.h"
 #include "mac-messages.h"
-#include "ns3/buffer.h"
 
-namespace ns3 {
+#include "ns3/buffer.h"
+#include "ns3/event-id.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Packet;
 class ServiceFlow;
@@ -37,7 +40,8 @@ class WimaxConnection;
 
 /**
  * \ingroup wimax
- * The same service flow manager class serves both for BS and SS though some functions are exclusive to only one of them.
+ * The same service flow manager class serves both for BS and SS though some functions are exclusive
+ * to only one of them.
  */
 class ServiceFlowManager : public Object
 {
@@ -63,7 +67,7 @@ public:
    * Add service flow function
    * \param serviceFlow the service flow
    */
-  void AddServiceFlow (ServiceFlow * serviceFlow);
+  void AddServiceFlow (ServiceFlow* serviceFlow);
   /**
    * Get service flow by flow id
    * \param sfid the service flow id
@@ -124,7 +128,7 @@ public:
                            ServiceFlow::Direction dir) const;
 
 private:
-  std::vector<ServiceFlow*> * m_serviceFlows; ///< the service flows
+  std::vector<ServiceFlow*>* m_serviceFlows; ///< the service flows
 };
 
 } // namespace ns3

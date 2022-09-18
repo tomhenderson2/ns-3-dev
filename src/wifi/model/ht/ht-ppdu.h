@@ -31,7 +31,8 @@
  * Declaration of ns3::HtPpdu class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiPsdu;
 
@@ -44,7 +45,6 @@ class WifiPsdu;
 class HtPpdu : public OfdmPpdu
 {
 public:
-
   /**
    * HT PHY header (HT-SIG1/2).
    * See section 19.3.9 in IEEE 802.11-2016.
@@ -62,7 +62,7 @@ public:
     static TypeId GetTypeId (void);
 
     TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream &os) const override;
+    void Print (std::ostream& os) const override;
     uint32_t GetSerializedSize (void) const override;
     void Serialize (Buffer::Iterator start) const override;
     uint32_t Deserialize (Buffer::Iterator start) override;
@@ -134,7 +134,7 @@ public:
     uint16_t m_htLength;   ///< HT length
     uint8_t m_aggregation; ///< Aggregation
     uint8_t m_sgi;         ///< Short Guard Interval
-  }; //HtSigHeader
+  };                       // HtSigHeader
 
   /**
    * Create an HT PPDU.
@@ -146,8 +146,12 @@ public:
    * \param band the WifiPhyBand used for the transmission of this PPDU
    * \param uid the unique ID of this PPDU
    */
-  HtPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t txCenterFreq,
-          Time ppduDuration, WifiPhyBand band, uint64_t uid);
+  HtPpdu (Ptr<const WifiPsdu> psdu,
+          const WifiTxVector& txVector,
+          uint16_t txCenterFreq,
+          Time ppduDuration,
+          WifiPhyBand band,
+          uint64_t uid);
   /**
    * Destructor for HtPpdu.
    */
@@ -159,9 +163,9 @@ public:
 private:
   WifiTxVector DoGetTxVector (void) const override;
 
-  HtSigHeader m_htSig;  //!< the HT-SIG PHY header
-}; //class HtPpdu
+  HtSigHeader m_htSig; //!< the HT-SIG PHY header
+};                     // class HtPpdu
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HT_PPDU_H */

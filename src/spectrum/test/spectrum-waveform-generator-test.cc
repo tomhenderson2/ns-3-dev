@@ -18,15 +18,12 @@
  * Author: Luis Pacheco <luisbelem@gmail.com>
  */
 #include <ns3/core-module.h>
-#include <ns3/test.h>
 #include <ns3/spectrum-module.h>
-
+#include <ns3/test.h>
 
 NS_LOG_COMPONENT_DEFINE ("WaveformGeneratorTest");
 
 using namespace ns3;
-
-
 
 /**
  * \ingroup spectrum-tests
@@ -53,11 +50,11 @@ private:
    * Trace if the waveform is active
    * \param newPkt unused.
    */
-  void    TraceWave (Ptr<const Packet> newPkt);
-  double  m_period;     //!< waveform period (seconds)
-  double  m_dutyCycle;  //!< waveform duty cycle
-  double  m_stop;       //!< stop time (seconds)
-  int     m_fails;      //!< failure check
+  void TraceWave (Ptr<const Packet> newPkt);
+  double m_period;    //!< waveform period (seconds)
+  double m_dutyCycle; //!< waveform duty cycle
+  double m_stop;      //!< stop time (seconds)
+  int m_fails;        //!< failure check
 };
 
 void
@@ -70,16 +67,17 @@ WaveformGeneratorTestCase::TraceWave (Ptr<const Packet> newPkt)
 }
 
 WaveformGeneratorTestCase::WaveformGeneratorTestCase (double period, double dutyCycle, double stop)
-  : TestCase ("Check stop method"),
-    m_period (period),
-    m_dutyCycle (dutyCycle),
-    m_stop (stop),
-    m_fails (0)
-{}
+    : TestCase ("Check stop method"),
+      m_period (period),
+      m_dutyCycle (dutyCycle),
+      m_stop (stop),
+      m_fails (0)
+{
+}
 
 WaveformGeneratorTestCase::~WaveformGeneratorTestCase ()
-{}
-
+{
+}
 
 void
 WaveformGeneratorTestCase::DoRun (void)
@@ -99,9 +97,13 @@ WaveformGeneratorTestCase::DoRun (void)
   waveformGeneratorHelper.SetPhyAttribute ("DutyCycle", DoubleValue (m_dutyCycle));
   NetDeviceContainer waveformGeneratorDevices = waveformGeneratorHelper.Install (n);
 
-  Ptr<WaveformGenerator> wave = waveformGeneratorDevices.Get (0)->GetObject<NonCommunicatingNetDevice> ()->GetPhy ()->GetObject<WaveformGenerator> ();
+  Ptr<WaveformGenerator> wave = waveformGeneratorDevices.Get (0)
+                                    ->GetObject<NonCommunicatingNetDevice> ()
+                                    ->GetPhy ()
+                                    ->GetObject<WaveformGenerator> ();
 
-  wave->TraceConnectWithoutContext ("TxStart", MakeCallback (&WaveformGeneratorTestCase::TraceWave,this));
+  wave->TraceConnectWithoutContext ("TxStart",
+                                    MakeCallback (&WaveformGeneratorTestCase::TraceWave, this));
 
   Simulator::Schedule (Seconds (1.0), &WaveformGenerator::Start, wave);
   Simulator::Schedule (Seconds (m_stop), &WaveformGenerator::Stop, wave);
@@ -113,7 +115,6 @@ WaveformGeneratorTestCase::DoRun (void)
 
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup spectrum-tests
@@ -127,7 +128,7 @@ public:
 };
 
 WaveformGeneratorTestSuite::WaveformGeneratorTestSuite ()
-  : TestSuite ("waveform-generator", SYSTEM)
+    : TestSuite ("waveform-generator", SYSTEM)
 {
   NS_LOG_INFO ("creating WaveformGeneratorTestSuite");
 

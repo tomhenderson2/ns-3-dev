@@ -36,7 +36,8 @@
  * ns3::CsvReader declaration
  *
  */
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup core
@@ -304,7 +305,7 @@ public:
    * \return \c true if the specified column has data and the data
    * was converted to the specified data type.
    */
-  template<class T>
+  template <class T>
   bool GetValue (std::size_t columnIndex, T& value) const;
 
   /**
@@ -392,29 +393,28 @@ private:
    */
   typedef std::vector<std::string> Columns;
 
-  char m_delimiter;              //!< Character used to separate fields.
-  std::size_t m_rowsRead;        //!< Number of lines processed.
-  Columns m_columns;             //!< Fields extracted from the current line.
-  bool m_blankRow;               //!< Line contains no data (blank line or comment only).
-  std::ifstream m_fileStream;    //!< File stream containing the data.
+  char m_delimiter;           //!< Character used to separate fields.
+  std::size_t m_rowsRead;     //!< Number of lines processed.
+  Columns m_columns;          //!< Fields extracted from the current line.
+  bool m_blankRow;            //!< Line contains no data (blank line or comment only).
+  std::ifstream m_fileStream; //!< File stream containing the data.
 
   /**
    * Pointer to the input stream containing the data.
    */
   std::istream* m_stream;
 
-};  // class CsvReader
-
+}; // class CsvReader
 
 /****************************************************
  *      Template implementations.
  ***************************************************/
 
-template<class T>
+template <class T>
 bool
 CsvReader::GetValue (std::size_t columnIndex, T& value) const
 {
-  if ( columnIndex >= ColumnCount () )
+  if (columnIndex >= ColumnCount ())
     {
       return false;
     }
@@ -424,6 +424,6 @@ CsvReader::GetValue (std::size_t columnIndex, T& value) const
   return GetValueAs (std::move (cell), value);
 }
 
-}   //  namespace ns3
+} //  namespace ns3
 
-#endif  //  NS3_CSV_READER_H_
+#endif //  NS3_CSV_READER_H_

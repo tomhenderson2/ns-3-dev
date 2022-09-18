@@ -18,44 +18,48 @@
  * Author: David Gross <gdavid.devel@gmail.com>
  */
 
-#include <list>
-#include <ctime>
+#include "ipv6-extension.h"
 
-#include "ns3/log.h"
-#include "ns3/assert.h"
-#include "ns3/uinteger.h"
-#include "ns3/object-vector.h"
-#include "ns3/ipv6-address.h"
-#include "ns3/ipv6-header.h"
-#include "ns3/ipv6-l3-protocol.h"
-#include "ns3/ipv6-static-routing.h"
-#include "ns3/ipv6-list-routing.h"
-#include "ns3/ipv6-route.h"
-#include "ns3/trace-source-accessor.h"
 #include "icmpv6-l4-protocol.h"
 #include "ipv6-extension-demux.h"
-#include "ipv6-extension.h"
 #include "ipv6-extension-header.h"
 #include "ipv6-option-demux.h"
 #include "ipv6-option.h"
 #include "udp-header.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/ipv6-address.h"
+#include "ns3/ipv6-header.h"
+#include "ns3/ipv6-l3-protocol.h"
+#include "ns3/ipv6-list-routing.h"
+#include "ns3/ipv6-route.h"
+#include "ns3/ipv6-static-routing.h"
+#include "ns3/log.h"
+#include "ns3/object-vector.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/uinteger.h"
+
+#include <ctime>
+#include <list>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv6Extension");
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6Extension);
 
-TypeId Ipv6Extension::GetTypeId ()
+TypeId
+Ipv6Extension::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ipv6Extension")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("ExtensionNumber", "The IPv6 extension number.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&Ipv6Extension::GetExtensionNumber),
-                   MakeUintegerChecker<uint8_t> ())
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Internet")
+                          .AddAttribute ("ExtensionNumber",
+                                         "The IPv6 extension number.",
+                                         UintegerValue (0),
+                                         MakeUintegerAccessor (&Ipv6Extension::GetExtensionNumber),
+                                         MakeUintegerChecker<uint8_t> ());
   return tid;
 }
 
@@ -65,31 +69,36 @@ Ipv6Extension::Ipv6Extension ()
 }
 
 Ipv6Extension::~Ipv6Extension ()
-{}
+{
+}
 
-void Ipv6Extension::SetNode (Ptr<Node> node)
+void
+Ipv6Extension::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
 
   m_node = node;
 }
 
-Ptr<Node> Ipv6Extension::GetNode () const
+Ptr<Node>
+Ipv6Extension::GetNode () const
 {
   return m_node;
 }
 
-uint8_t Ipv6Extension::ProcessOptions (Ptr<Packet>& packet,
-                                       uint8_t offset,
-                                       uint8_t length,
-                                       Ipv6Header const& ipv6Header,
-                                       Ipv6Address dst,
-                                       uint8_t *nextHeader,
-                                       bool& stopProcessing,
-                                       bool& isDropped,
-                                       Ipv6L3Protocol::DropReason& dropReason)
+uint8_t
+Ipv6Extension::ProcessOptions (Ptr<Packet>& packet,
+                               uint8_t offset,
+                               uint8_t length,
+                               const Ipv6Header& ipv6Header,
+                               Ipv6Address dst,
+                               uint8_t* nextHeader,
+                               bool& stopProcessing,
+                               bool& isDropped,
+                               Ipv6L3Protocol::DropReason& dropReason)
 {
-  NS_LOG_FUNCTION (this << packet << offset << length << ipv6Header << dst << nextHeader << isDropped);
+  NS_LOG_FUNCTION (this << packet << offset << length << ipv6Header << dst << nextHeader
+                        << isDropped);
 
   // For ICMPv6 Error packets
   Ptr<Packet> malformedPacket = packet->Copy ();
@@ -104,7 +113,7 @@ uint8_t Ipv6Extension::ProcessOptions (Ptr<Packet>& packet,
 
   uint8_t processedSize = 0;
   uint32_t size = p->GetSize ();
-  uint8_t *data = new uint8_t[size];
+  uint8_t* data = new uint8_t[size];
   p->CopyData (data, size);
 
   uint8_t optionType = 0;
@@ -120,55 +129,61 @@ uint8_t Ipv6Extension::ProcessOptions (Ptr<Packet>& packet,
           optionType >>= 6;
           switch (optionType)
             {
-              case 0:
-                optionLength = *(data + processedSize + 1) + 2;
-                break;
+            case 0:
+              optionLength = *(data + processedSize + 1) + 2;
+              break;
 
-              case 1:
-                NS_LOG_LOGIC ("Unknown Option. Drop!");
-                optionLength = 0;
-                isDropped = true;
-                stopProcessing = true;
-                dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
-                break;
+            case 1:
+              NS_LOG_LOGIC ("Unknown Option. Drop!");
+              optionLength = 0;
+              isDropped = true;
+              stopProcessing = true;
+              dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
+              break;
 
-              case 2:
-                NS_LOG_LOGIC ("Unknown Option. Drop!");
-                icmpv6->SendErrorParameterError (malformedPacket, ipv6Header.GetSource (), Icmpv6Header::ICMPV6_UNKNOWN_OPTION, offset + processedSize);
-                optionLength = 0;
-                isDropped = true;
-                stopProcessing = true;
-                dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
-                break;
+            case 2:
+              NS_LOG_LOGIC ("Unknown Option. Drop!");
+              icmpv6->SendErrorParameterError (malformedPacket,
+                                               ipv6Header.GetSource (),
+                                               Icmpv6Header::ICMPV6_UNKNOWN_OPTION,
+                                               offset + processedSize);
+              optionLength = 0;
+              isDropped = true;
+              stopProcessing = true;
+              dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
+              break;
 
-              case 3:
-                NS_LOG_LOGIC ("Unknown Option. Drop!");
+            case 3:
+              NS_LOG_LOGIC ("Unknown Option. Drop!");
 
-                if (!ipv6Header.GetDestination ().IsMulticast ())
-                  {
-                    icmpv6->SendErrorParameterError (malformedPacket, ipv6Header.GetSource (), Icmpv6Header::ICMPV6_UNKNOWN_OPTION, offset + processedSize);
-                  }
-                optionLength = 0;
-                isDropped = true;
-                stopProcessing = true;
-                dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
-                break;
+              if (!ipv6Header.GetDestination ().IsMulticast ())
+                {
+                  icmpv6->SendErrorParameterError (malformedPacket,
+                                                   ipv6Header.GetSource (),
+                                                   Icmpv6Header::ICMPV6_UNKNOWN_OPTION,
+                                                   offset + processedSize);
+                }
+              optionLength = 0;
+              isDropped = true;
+              stopProcessing = true;
+              dropReason = Ipv6L3Protocol::DROP_UNKNOWN_OPTION;
+              break;
 
-              default:
-                break;
+            default:
+              break;
             }
-
         }
       else
         {
-          optionLength = ipv6Option->Process (packet, offset + processedSize, ipv6Header, isDropped);
+          optionLength
+              = ipv6Option->Process (packet, offset + processedSize, ipv6Header, isDropped);
         }
 
       processedSize += optionLength;
       p->RemoveAtStart (optionLength);
     }
 
-  delete [] data;
+  delete[] data;
 
   return processedSize;
 }
@@ -183,35 +198,39 @@ Ipv6Extension::AssignStreams (int64_t stream)
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6ExtensionHopByHop);
 
-TypeId Ipv6ExtensionHopByHop::GetTypeId ()
+TypeId
+Ipv6ExtensionHopByHop::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ipv6ExtensionHopByHop")
-    .SetParent<Ipv6Extension> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv6ExtensionHopByHop> ()
-  ;
+                          .SetParent<Ipv6Extension> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv6ExtensionHopByHop> ();
   return tid;
 }
 
 Ipv6ExtensionHopByHop::Ipv6ExtensionHopByHop ()
-{}
+{
+}
 
 Ipv6ExtensionHopByHop::~Ipv6ExtensionHopByHop ()
-{}
+{
+}
 
-uint8_t Ipv6ExtensionHopByHop::GetExtensionNumber () const
+uint8_t
+Ipv6ExtensionHopByHop::GetExtensionNumber () const
 {
   return EXT_NUMBER;
 }
 
-uint8_t Ipv6ExtensionHopByHop::Process (Ptr<Packet>& packet,
-                                        uint8_t offset,
-                                        Ipv6Header const& ipv6Header,
-                                        Ipv6Address dst,
-                                        uint8_t *nextHeader,
-                                        bool& stopProcessing,
-                                        bool& isDropped,
-                                        Ipv6L3Protocol::DropReason& dropReason)
+uint8_t
+Ipv6ExtensionHopByHop::Process (Ptr<Packet>& packet,
+                                uint8_t offset,
+                                const Ipv6Header& ipv6Header,
+                                Ipv6Address dst,
+                                uint8_t* nextHeader,
+                                bool& stopProcessing,
+                                bool& isDropped,
+                                Ipv6L3Protocol::DropReason& dropReason)
 {
   NS_LOG_FUNCTION (this << packet << offset << ipv6Header << dst << nextHeader << isDropped);
 
@@ -229,43 +248,54 @@ uint8_t Ipv6ExtensionHopByHop::Process (Ptr<Packet>& packet,
   offset += processedSize;
   uint8_t length = hopbyhopHeader.GetLength () - hopbyhopHeader.GetOptionsOffset ();
 
-  processedSize += ProcessOptions (packet, offset, length, ipv6Header, dst, nextHeader, stopProcessing, isDropped, dropReason);
+  processedSize += ProcessOptions (packet,
+                                   offset,
+                                   length,
+                                   ipv6Header,
+                                   dst,
+                                   nextHeader,
+                                   stopProcessing,
+                                   isDropped,
+                                   dropReason);
 
   return processedSize;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (Ipv6ExtensionDestination);
 
-TypeId Ipv6ExtensionDestination::GetTypeId ()
+TypeId
+Ipv6ExtensionDestination::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ipv6ExtensionDestination")
-    .SetParent<Ipv6Extension> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv6ExtensionDestination> ()
-  ;
+                          .SetParent<Ipv6Extension> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv6ExtensionDestination> ();
   return tid;
 }
 
 Ipv6ExtensionDestination::Ipv6ExtensionDestination ()
-{}
+{
+}
 
 Ipv6ExtensionDestination::~Ipv6ExtensionDestination ()
-{}
+{
+}
 
-uint8_t Ipv6ExtensionDestination::GetExtensionNumber () const
+uint8_t
+Ipv6ExtensionDestination::GetExtensionNumber () const
 {
   return EXT_NUMBER;
 }
 
-uint8_t Ipv6ExtensionDestination::Process (Ptr<Packet>& packet,
-                                           uint8_t offset,
-                                           Ipv6Header const& ipv6Header,
-                                           Ipv6Address dst,
-                                           uint8_t *nextHeader,
-                                           bool& stopProcessing,
-                                           bool& isDropped,
-                                           Ipv6L3Protocol::DropReason& dropReason)
+uint8_t
+Ipv6ExtensionDestination::Process (Ptr<Packet>& packet,
+                                   uint8_t offset,
+                                   const Ipv6Header& ipv6Header,
+                                   Ipv6Address dst,
+                                   uint8_t* nextHeader,
+                                   bool& stopProcessing,
+                                   bool& isDropped,
+                                   Ipv6L3Protocol::DropReason& dropReason)
 {
   NS_LOG_FUNCTION (this << packet << offset << ipv6Header << dst << nextHeader << isDropped);
 
@@ -283,37 +313,48 @@ uint8_t Ipv6ExtensionDestination::Process (Ptr<Packet>& packet,
   offset += processedSize;
   uint8_t length = destinationHeader.GetLength () - destinationHeader.GetOptionsOffset ();
 
-  processedSize += ProcessOptions (packet, offset, length, ipv6Header, dst, nextHeader, stopProcessing, isDropped, dropReason);
+  processedSize += ProcessOptions (packet,
+                                   offset,
+                                   length,
+                                   ipv6Header,
+                                   dst,
+                                   nextHeader,
+                                   stopProcessing,
+                                   isDropped,
+                                   dropReason);
 
   return processedSize;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (Ipv6ExtensionFragment);
 
-TypeId Ipv6ExtensionFragment::GetTypeId ()
+TypeId
+Ipv6ExtensionFragment::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::Ipv6ExtensionFragment")
-    .SetParent<Ipv6Extension> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv6ExtensionFragment> ()
-    .AddAttribute ("FragmentExpirationTimeout",
-                   "When this timeout expires, the fragments "
-                   "will be cleared from the buffer.",
-                   TimeValue (Seconds (60)),
-                   MakeTimeAccessor (&Ipv6ExtensionFragment::m_fragmentExpirationTimeout),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Ipv6ExtensionFragment")
+            .SetParent<Ipv6Extension> ()
+            .SetGroupName ("Internet")
+            .AddConstructor<Ipv6ExtensionFragment> ()
+            .AddAttribute ("FragmentExpirationTimeout",
+                           "When this timeout expires, the fragments "
+                           "will be cleared from the buffer.",
+                           TimeValue (Seconds (60)),
+                           MakeTimeAccessor (&Ipv6ExtensionFragment::m_fragmentExpirationTimeout),
+                           MakeTimeChecker ());
   return tid;
 }
 
 Ipv6ExtensionFragment::Ipv6ExtensionFragment ()
-{}
+{
+}
 
 Ipv6ExtensionFragment::~Ipv6ExtensionFragment ()
-{}
+{
+}
 
-void Ipv6ExtensionFragment::DoDispose ()
+void
+Ipv6ExtensionFragment::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -331,19 +372,21 @@ void Ipv6ExtensionFragment::DoDispose ()
   Ipv6Extension::DoDispose ();
 }
 
-uint8_t Ipv6ExtensionFragment::GetExtensionNumber () const
+uint8_t
+Ipv6ExtensionFragment::GetExtensionNumber () const
 {
   return EXT_NUMBER;
 }
 
-uint8_t Ipv6ExtensionFragment::Process (Ptr<Packet>& packet,
-                                        uint8_t offset,
-                                        Ipv6Header const& ipv6Header,
-                                        Ipv6Address dst,
-                                        uint8_t *nextHeader,
-                                        bool& stopProcessing,
-                                        bool& isDropped,
-                                        Ipv6L3Protocol::DropReason& dropReason)
+uint8_t
+Ipv6ExtensionFragment::Process (Ptr<Packet>& packet,
+                                uint8_t offset,
+                                const Ipv6Header& ipv6Header,
+                                Ipv6Address dst,
+                                uint8_t* nextHeader,
+                                bool& stopProcessing,
+                                bool& isDropped,
+                                Ipv6L3Protocol::DropReason& dropReason)
 {
   NS_LOG_FUNCTION (this << packet << offset << ipv6Header << dst << nextHeader << isDropped);
 
@@ -374,7 +417,9 @@ uint8_t Ipv6ExtensionFragment::Process (Ptr<Packet>& packet,
     {
       fragments = Create<Fragments> ();
       m_fragments.insert (std::make_pair (fragmentKey, fragments));
-      NS_LOG_DEBUG ("Insert new fragment key: src: " << src << " IP hdr id " << identification << " m_fragments.size() " << m_fragments.size () << " offset " << fragmentOffset);
+      NS_LOG_DEBUG ("Insert new fragment key: src: "
+                    << src << " IP hdr id " << identification << " m_fragments.size() "
+                    << m_fragments.size () << " offset " << fragmentOffset);
       FragmentsTimeoutsListI_t iter = SetTimeout (fragmentKey, ipHeader);
       fragments->SetTimeoutIter (iter);
     }
@@ -398,7 +443,9 @@ uint8_t Ipv6ExtensionFragment::Process (Ptr<Packet>& packet,
       packet = fragments->GetPacket ();
       m_timeoutEventList.erase (fragments->GetTimeoutIter ());
       m_fragments.erase (fragmentKey);
-      NS_LOG_DEBUG ("Finished fragment with IP hdr id " << fragmentKey.second << " erase timeout, m_fragments.size(): " << m_fragments.size ());
+      NS_LOG_DEBUG ("Finished fragment with IP hdr id "
+                    << fragmentKey.second
+                    << " erase timeout, m_fragments.size(): " << m_fragments.size ());
       stopProcessing = false;
     }
   else
@@ -409,7 +456,11 @@ uint8_t Ipv6ExtensionFragment::Process (Ptr<Packet>& packet,
   return 0;
 }
 
-void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Header, uint32_t maxFragmentSize, std::list<Ipv6PayloadHeaderPair>& listFragments)
+void
+Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet,
+                                     Ipv6Header ipv6Header,
+                                     uint32_t maxFragmentSize,
+                                     std::list<Ipv6PayloadHeaderPair>& listFragments)
 {
   NS_LOG_FUNCTION (this << packet << ipv6Header << maxFragmentSize);
   Ptr<Packet> p = packet->Copy ();
@@ -418,17 +469,18 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
   uint8_t ipv6HeaderSize = ipv6Header.GetSerializedSize ();
 
   uint8_t type;
-  p->CopyData (&type, sizeof(type));
+  p->CopyData (&type, sizeof (type));
 
   bool moreHeader = true;
   if (!(nextHeader == Ipv6Header::IPV6_EXT_HOP_BY_HOP || nextHeader == Ipv6Header::IPV6_EXT_ROUTING
-        || (nextHeader == Ipv6Header::IPV6_EXT_DESTINATION && type == Ipv6Header::IPV6_EXT_ROUTING)))
+        || (nextHeader == Ipv6Header::IPV6_EXT_DESTINATION
+            && type == Ipv6Header::IPV6_EXT_ROUTING)))
     {
       moreHeader = false;
       ipv6Header.SetNextHeader (Ipv6Header::IPV6_EXT_FRAGMENTATION);
     }
 
-  std::list<std::pair<Ipv6ExtensionHeader *, uint8_t> > unfragmentablePart;
+  std::list<std::pair<Ipv6ExtensionHeader*, uint8_t>> unfragmentablePart;
   uint32_t unfragmentablePartSize = 0;
 
   Ptr<Ipv6ExtensionDemux> extensionDemux = GetNode ()->GetObject<Ipv6ExtensionDemux> ();
@@ -439,17 +491,19 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
     {
       if (nextHeader == Ipv6Header::IPV6_EXT_HOP_BY_HOP)
         {
-          Ipv6ExtensionHopByHopHeader *hopbyhopHeader = new Ipv6ExtensionHopByHopHeader ();
+          Ipv6ExtensionHopByHopHeader* hopbyhopHeader = new Ipv6ExtensionHopByHopHeader ();
           p->RemoveHeader (*hopbyhopHeader);
 
           nextHeader = hopbyhopHeader->GetNextHeader ();
           extensionHeaderLength = hopbyhopHeader->GetLength ();
 
           uint8_t type;
-          p->CopyData (&type, sizeof(type));
+          p->CopyData (&type, sizeof (type));
 
-          if (!(nextHeader == Ipv6Header::IPV6_EXT_HOP_BY_HOP || nextHeader == Ipv6Header::IPV6_EXT_ROUTING
-                || (nextHeader == Ipv6Header::IPV6_EXT_DESTINATION && type == Ipv6Header::IPV6_EXT_ROUTING)))
+          if (!(nextHeader == Ipv6Header::IPV6_EXT_HOP_BY_HOP
+                || nextHeader == Ipv6Header::IPV6_EXT_ROUTING
+                || (nextHeader == Ipv6Header::IPV6_EXT_DESTINATION
+                    && type == Ipv6Header::IPV6_EXT_ROUTING)))
             {
               moreHeader = false;
               hopbyhopHeader->SetNextHeader (Ipv6Header::IPV6_EXT_FRAGMENTATION);
@@ -461,9 +515,9 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
       else if (nextHeader == Ipv6Header::IPV6_EXT_ROUTING)
         {
           uint8_t buf[2];
-          p->CopyData (buf, sizeof(buf));
+          p->CopyData (buf, sizeof (buf));
           uint8_t numberAddress = buf[1] / 2;
-          Ipv6ExtensionLooseRoutingHeader *routingHeader = new Ipv6ExtensionLooseRoutingHeader ();
+          Ipv6ExtensionLooseRoutingHeader* routingHeader = new Ipv6ExtensionLooseRoutingHeader ();
           routingHeader->SetNumberAddress (numberAddress);
           p->RemoveHeader (*routingHeader);
 
@@ -471,9 +525,11 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
           extensionHeaderLength = routingHeader->GetLength ();
 
           uint8_t type;
-          p->CopyData (&type, sizeof(type));
-          if (!(nextHeader == Ipv6Header::IPV6_EXT_HOP_BY_HOP || nextHeader == Ipv6Header::IPV6_EXT_ROUTING
-                || (nextHeader == Ipv6Header::IPV6_EXT_DESTINATION && type == Ipv6Header::IPV6_EXT_ROUTING)))
+          p->CopyData (&type, sizeof (type));
+          if (!(nextHeader == Ipv6Header::IPV6_EXT_HOP_BY_HOP
+                || nextHeader == Ipv6Header::IPV6_EXT_ROUTING
+                || (nextHeader == Ipv6Header::IPV6_EXT_DESTINATION
+                    && type == Ipv6Header::IPV6_EXT_ROUTING)))
             {
               moreHeader = false;
               routingHeader->SetNextHeader (Ipv6Header::IPV6_EXT_FRAGMENTATION);
@@ -484,16 +540,18 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
         }
       else if (nextHeader == Ipv6Header::IPV6_EXT_DESTINATION)
         {
-          Ipv6ExtensionDestinationHeader *destinationHeader = new Ipv6ExtensionDestinationHeader ();
+          Ipv6ExtensionDestinationHeader* destinationHeader = new Ipv6ExtensionDestinationHeader ();
           p->RemoveHeader (*destinationHeader);
 
           nextHeader = destinationHeader->GetNextHeader ();
           extensionHeaderLength = destinationHeader->GetLength ();
 
           uint8_t type;
-          p->CopyData (&type, sizeof(type));
-          if (!(nextHeader == Ipv6Header::IPV6_EXT_HOP_BY_HOP || nextHeader == Ipv6Header::IPV6_EXT_ROUTING
-                || (nextHeader == Ipv6Header::IPV6_EXT_DESTINATION && type == Ipv6Header::IPV6_EXT_ROUTING)))
+          p->CopyData (&type, sizeof (type));
+          if (!(nextHeader == Ipv6Header::IPV6_EXT_HOP_BY_HOP
+                || nextHeader == Ipv6Header::IPV6_EXT_ROUTING
+                || (nextHeader == Ipv6Header::IPV6_EXT_DESTINATION
+                    && type == Ipv6Header::IPV6_EXT_ROUTING)))
             {
               moreHeader = false;
               destinationHeader->SetNextHeader (Ipv6Header::IPV6_EXT_FRAGMENTATION);
@@ -507,11 +565,12 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
   Ipv6ExtensionFragmentHeader fragmentHeader;
   uint8_t fragmentHeaderSize = fragmentHeader.GetSerializedSize ();
 
-  uint32_t maxFragmentablePartSize = maxFragmentSize - ipv6HeaderSize - unfragmentablePartSize - fragmentHeaderSize;
+  uint32_t maxFragmentablePartSize
+      = maxFragmentSize - ipv6HeaderSize - unfragmentablePartSize - fragmentHeaderSize;
   uint32_t currentFragmentablePartSize = 0;
 
   bool moreFragment = true;
-  uint32_t identification = (uint32_t) m_uvar->GetValue (0, (uint32_t)-1);
+  uint32_t identification = (uint32_t)m_uvar->GetValue (0, (uint32_t)-1);
   uint16_t offset = 0;
 
   do
@@ -528,7 +587,6 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
           currentFragmentablePartSize = p->GetSize () - offset;
         }
 
-
       fragmentHeader.SetNextHeader (nextHeader);
       fragmentHeader.SetOffset (offset);
       fragmentHeader.SetMoreFragment (moreFragment);
@@ -539,26 +597,29 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
 
       fragment->AddHeader (fragmentHeader);
 
-      for (std::list<std::pair<Ipv6ExtensionHeader *, uint8_t> >::iterator it = unfragmentablePart.begin (); it != unfragmentablePart.end (); it++)
+      for (std::list<std::pair<Ipv6ExtensionHeader*, uint8_t>>::iterator it
+           = unfragmentablePart.begin ();
+           it != unfragmentablePart.end ();
+           it++)
         {
           if (it->second == Ipv6Header::IPV6_EXT_HOP_BY_HOP)
             {
-              Ipv6ExtensionHopByHopHeader * p =
-                dynamic_cast<Ipv6ExtensionHopByHopHeader *> (it->first);
+              Ipv6ExtensionHopByHopHeader* p
+                  = dynamic_cast<Ipv6ExtensionHopByHopHeader*> (it->first);
               NS_ASSERT (p != 0);
               fragment->AddHeader (*p);
             }
           else if (it->second == Ipv6Header::IPV6_EXT_ROUTING)
             {
-              Ipv6ExtensionLooseRoutingHeader * p =
-                dynamic_cast<Ipv6ExtensionLooseRoutingHeader *> (it->first);
+              Ipv6ExtensionLooseRoutingHeader* p
+                  = dynamic_cast<Ipv6ExtensionLooseRoutingHeader*> (it->first);
               NS_ASSERT (p != 0);
               fragment->AddHeader (*p);
             }
           else if (it->second == Ipv6Header::IPV6_EXT_DESTINATION)
             {
-              Ipv6ExtensionDestinationHeader * p =
-                dynamic_cast<Ipv6ExtensionDestinationHeader *> (it->first);
+              Ipv6ExtensionDestinationHeader* p
+                  = dynamic_cast<Ipv6ExtensionDestinationHeader*> (it->first);
               NS_ASSERT (p != 0);
               fragment->AddHeader (*p);
             }
@@ -574,7 +635,10 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
     }
   while (moreFragment);
 
-  for (std::list<std::pair<Ipv6ExtensionHeader *, uint8_t> >::iterator it = unfragmentablePart.begin (); it != unfragmentablePart.end (); it++)
+  for (std::list<std::pair<Ipv6ExtensionHeader*, uint8_t>>::iterator it
+       = unfragmentablePart.begin ();
+       it != unfragmentablePart.end ();
+       it++)
     {
       delete it->first;
     }
@@ -582,15 +646,15 @@ void Ipv6ExtensionFragment::GetFragments (Ptr<Packet> packet, Ipv6Header ipv6Hea
   unfragmentablePart.clear ();
 }
 
-
-void Ipv6ExtensionFragment::HandleFragmentsTimeout (FragmentKey_t fragmentKey,
-                                                    Ipv6Header ipHeader)
+void
+Ipv6ExtensionFragment::HandleFragmentsTimeout (FragmentKey_t fragmentKey, Ipv6Header ipHeader)
 {
   NS_LOG_FUNCTION (this << fragmentKey.first << fragmentKey.second << ipHeader);
   Ptr<Fragments> fragments;
 
   MapFragments_t::iterator it = m_fragments.find (fragmentKey);
-  NS_ASSERT_MSG (it != m_fragments.end (), "IPv6 Fragment timeout reached for non-existent fragment");
+  NS_ASSERT_MSG (it != m_fragments.end (),
+                 "IPv6 Fragment timeout reached for non-existent fragment");
   fragments = it->second;
 
   Ptr<Packet> packet = fragments->GetPartialPacket ();
@@ -611,16 +675,22 @@ void Ipv6ExtensionFragment::HandleFragmentsTimeout (FragmentKey_t fragmentKey,
   m_fragments.erase (fragmentKey);
 }
 
-
-Ipv6ExtensionFragment::FragmentsTimeoutsListI_t Ipv6ExtensionFragment::SetTimeout (FragmentKey_t key, Ipv6Header ipHeader)
+Ipv6ExtensionFragment::FragmentsTimeoutsListI_t
+Ipv6ExtensionFragment::SetTimeout (FragmentKey_t key, Ipv6Header ipHeader)
 {
   NS_LOG_FUNCTION (this << key.first << key.second << ipHeader);
   if (m_timeoutEventList.empty ())
     {
-      NS_LOG_DEBUG ("Scheduling timeout for IP hdr id " << key.second << " at time " << (Simulator::Now () + m_fragmentExpirationTimeout).GetSeconds ());
-      m_timeoutEvent = Simulator::Schedule (m_fragmentExpirationTimeout, &Ipv6ExtensionFragment::HandleTimeout, this);
+      NS_LOG_DEBUG ("Scheduling timeout for IP hdr id "
+                    << key.second << " at time "
+                    << (Simulator::Now () + m_fragmentExpirationTimeout).GetSeconds ());
+      m_timeoutEvent = Simulator::Schedule (m_fragmentExpirationTimeout,
+                                            &Ipv6ExtensionFragment::HandleTimeout,
+                                            this);
     }
-  NS_LOG_DEBUG ("Adding timeout at " << (Simulator::Now () + m_fragmentExpirationTimeout).GetSeconds () << " with key " << key.second);
+  NS_LOG_DEBUG ("Adding timeout at "
+                << (Simulator::Now () + m_fragmentExpirationTimeout).GetSeconds () << " with key "
+                << key.second);
   m_timeoutEventList.emplace_back (Simulator::Now () + m_fragmentExpirationTimeout, key, ipHeader);
 
   Ipv6ExtensionFragment::FragmentsTimeoutsListI_t iter = --m_timeoutEventList.end ();
@@ -628,16 +698,18 @@ Ipv6ExtensionFragment::FragmentsTimeoutsListI_t Ipv6ExtensionFragment::SetTimeou
   return (iter);
 }
 
-void Ipv6ExtensionFragment::HandleTimeout (void)
+void
+Ipv6ExtensionFragment::HandleTimeout (void)
 {
   NS_LOG_FUNCTION (this);
   Time now = Simulator::Now ();
 
   // std::list Time, Fragment_key_t, Ipv6Header
   // Fragment key is a pair: Ipv6Address, uint32_t ipHeaderId
-  for (auto & element : m_timeoutEventList)
+  for (auto& element : m_timeoutEventList)
     {
-      NS_LOG_DEBUG ("Handle time " << std::get<0> (element).GetSeconds () << " IP hdr id " << std::get<1> (element).second);
+      NS_LOG_DEBUG ("Handle time " << std::get<0> (element).GetSeconds () << " IP hdr id "
+                                   << std::get<1> (element).second);
     }
   while (!m_timeoutEventList.empty () && std::get<0> (*m_timeoutEventList.begin ()) == now)
     {
@@ -658,19 +730,22 @@ void Ipv6ExtensionFragment::HandleTimeout (void)
   return;
 }
 
-
-
 Ipv6ExtensionFragment::Fragments::Fragments ()
-  : m_moreFragment (0)
-{}
+    : m_moreFragment (0)
+{
+}
 
 Ipv6ExtensionFragment::Fragments::~Fragments ()
-{}
+{
+}
 
-void Ipv6ExtensionFragment::Fragments::AddFragment (Ptr<Packet> fragment, uint16_t fragmentOffset, bool moreFragment)
+void
+Ipv6ExtensionFragment::Fragments::AddFragment (Ptr<Packet> fragment,
+                                               uint16_t fragmentOffset,
+                                               bool moreFragment)
 {
   NS_LOG_FUNCTION (this << fragment << fragmentOffset << moreFragment);
-  std::list<std::pair<Ptr<Packet>, uint16_t> >::iterator it;
+  std::list<std::pair<Ptr<Packet>, uint16_t>>::iterator it;
 
   for (it = m_packetFragments.begin (); it != m_packetFragments.end (); it++)
     {
@@ -688,13 +763,15 @@ void Ipv6ExtensionFragment::Fragments::AddFragment (Ptr<Packet> fragment, uint16
   m_packetFragments.insert (it, std::pair<Ptr<Packet>, uint16_t> (fragment, fragmentOffset));
 }
 
-void Ipv6ExtensionFragment::Fragments::SetUnfragmentablePart (Ptr<Packet> unfragmentablePart)
+void
+Ipv6ExtensionFragment::Fragments::SetUnfragmentablePart (Ptr<Packet> unfragmentablePart)
 {
   NS_LOG_FUNCTION (this << unfragmentablePart);
   m_unfragmentable = unfragmentablePart;
 }
 
-bool Ipv6ExtensionFragment::Fragments::IsEntire () const
+bool
+Ipv6ExtensionFragment::Fragments::IsEntire () const
 {
   bool ret = !m_moreFragment && m_packetFragments.size () > 0;
 
@@ -702,7 +779,10 @@ bool Ipv6ExtensionFragment::Fragments::IsEntire () const
     {
       uint16_t lastEndOffset = 0;
 
-      for (std::list<std::pair<Ptr<Packet>, uint16_t> >::const_iterator it = m_packetFragments.begin (); it != m_packetFragments.end (); it++)
+      for (std::list<std::pair<Ptr<Packet>, uint16_t>>::const_iterator it
+           = m_packetFragments.begin ();
+           it != m_packetFragments.end ();
+           it++)
         {
           if (lastEndOffset != it->second)
             {
@@ -717,11 +797,14 @@ bool Ipv6ExtensionFragment::Fragments::IsEntire () const
   return ret;
 }
 
-Ptr<Packet> Ipv6ExtensionFragment::Fragments::GetPacket () const
+Ptr<Packet>
+Ipv6ExtensionFragment::Fragments::GetPacket () const
 {
-  Ptr<Packet> p =  m_unfragmentable->Copy ();
+  Ptr<Packet> p = m_unfragmentable->Copy ();
 
-  for (std::list<std::pair<Ptr<Packet>, uint16_t> >::const_iterator it = m_packetFragments.begin (); it != m_packetFragments.end (); it++)
+  for (std::list<std::pair<Ptr<Packet>, uint16_t>>::const_iterator it = m_packetFragments.begin ();
+       it != m_packetFragments.end ();
+       it++)
     {
       p->AddAtEnd (it->first);
     }
@@ -729,11 +812,12 @@ Ptr<Packet> Ipv6ExtensionFragment::Fragments::GetPacket () const
   return p;
 }
 
-Ptr<Packet> Ipv6ExtensionFragment::Fragments::GetPartialPacket () const
+Ptr<Packet>
+Ipv6ExtensionFragment::Fragments::GetPartialPacket () const
 {
   Ptr<Packet> p;
 
-  if ( m_unfragmentable )
+  if (m_unfragmentable)
     {
       p = m_unfragmentable->Copy ();
     }
@@ -744,7 +828,9 @@ Ptr<Packet> Ipv6ExtensionFragment::Fragments::GetPartialPacket () const
 
   uint16_t lastEndOffset = 0;
 
-  for (std::list<std::pair<Ptr<Packet>, uint16_t> >::const_iterator it = m_packetFragments.begin (); it != m_packetFragments.end (); it++)
+  for (std::list<std::pair<Ptr<Packet>, uint16_t>>::const_iterator it = m_packetFragments.begin ();
+       it != m_packetFragments.end ();
+       it++)
     {
       if (lastEndOffset != it->second)
         {
@@ -757,55 +843,61 @@ Ptr<Packet> Ipv6ExtensionFragment::Fragments::GetPartialPacket () const
   return p;
 }
 
-void Ipv6ExtensionFragment::Fragments::SetTimeoutIter (FragmentsTimeoutsListI_t iter)
+void
+Ipv6ExtensionFragment::Fragments::SetTimeoutIter (FragmentsTimeoutsListI_t iter)
 {
   NS_LOG_FUNCTION (this);
   m_timeoutIter = iter;
   return;
 }
 
-Ipv6ExtensionFragment::FragmentsTimeoutsListI_t Ipv6ExtensionFragment::Fragments::GetTimeoutIter ()
+Ipv6ExtensionFragment::FragmentsTimeoutsListI_t
+Ipv6ExtensionFragment::Fragments::GetTimeoutIter ()
 {
   return m_timeoutIter;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (Ipv6ExtensionRouting);
 
-TypeId Ipv6ExtensionRouting::GetTypeId ()
+TypeId
+Ipv6ExtensionRouting::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ipv6ExtensionRouting")
-    .SetParent<Ipv6Extension> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv6ExtensionRouting> ()
-  ;
+                          .SetParent<Ipv6Extension> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv6ExtensionRouting> ();
   return tid;
 }
 
 Ipv6ExtensionRouting::Ipv6ExtensionRouting ()
-{}
+{
+}
 
 Ipv6ExtensionRouting::~Ipv6ExtensionRouting ()
-{}
+{
+}
 
-uint8_t Ipv6ExtensionRouting::GetExtensionNumber () const
+uint8_t
+Ipv6ExtensionRouting::GetExtensionNumber () const
 {
   return EXT_NUMBER;
 }
 
-uint8_t Ipv6ExtensionRouting::GetTypeRouting () const
+uint8_t
+Ipv6ExtensionRouting::GetTypeRouting () const
 {
   return 0;
 }
 
-uint8_t Ipv6ExtensionRouting::Process (Ptr<Packet>& packet,
-                                       uint8_t offset,
-                                       Ipv6Header const& ipv6Header,
-                                       Ipv6Address dst,
-                                       uint8_t *nextHeader,
-                                       bool& stopProcessing,
-                                       bool& isDropped,
-                                       Ipv6L3Protocol::DropReason& dropReason)
+uint8_t
+Ipv6ExtensionRouting::Process (Ptr<Packet>& packet,
+                               uint8_t offset,
+                               const Ipv6Header& ipv6Header,
+                               Ipv6Address dst,
+                               uint8_t* nextHeader,
+                               bool& stopProcessing,
+                               bool& isDropped,
+                               Ipv6L3Protocol::DropReason& dropReason)
 {
   NS_LOG_FUNCTION (this << packet << offset << ipv6Header << dst << nextHeader << isDropped);
 
@@ -817,7 +909,7 @@ uint8_t Ipv6ExtensionRouting::Process (Ptr<Packet>& packet,
   p->RemoveAtStart (offset);
 
   uint8_t buf[4];
-  packet->CopyData (buf, sizeof(buf));
+  packet->CopyData (buf, sizeof (buf));
 
   uint8_t routingNextHeader = buf[0];
   uint8_t routingLength = buf[1];
@@ -831,8 +923,10 @@ uint8_t Ipv6ExtensionRouting::Process (Ptr<Packet>& packet,
 
   Ptr<Icmpv6L4Protocol> icmpv6 = GetNode ()->GetObject<Ipv6L3Protocol> ()->GetIcmpv6 ();
 
-  Ptr<Ipv6ExtensionRoutingDemux> ipv6ExtensionRoutingDemux = GetNode ()->GetObject<Ipv6ExtensionRoutingDemux> ();
-  Ptr<Ipv6ExtensionRouting> ipv6ExtensionRouting = ipv6ExtensionRoutingDemux->GetExtensionRouting (routingTypeRouting);
+  Ptr<Ipv6ExtensionRoutingDemux> ipv6ExtensionRoutingDemux
+      = GetNode ()->GetObject<Ipv6ExtensionRoutingDemux> ();
+  Ptr<Ipv6ExtensionRouting> ipv6ExtensionRouting
+      = ipv6ExtensionRoutingDemux->GetExtensionRouting (routingTypeRouting);
 
   if (!ipv6ExtensionRouting)
     {
@@ -844,7 +938,10 @@ uint8_t Ipv6ExtensionRouting::Process (Ptr<Packet>& packet,
         {
           NS_LOG_LOGIC ("Malformed header. Drop!");
 
-          icmpv6->SendErrorParameterError (malformedPacket, ipv6Header.GetSource (), Icmpv6Header::ICMPV6_MALFORMED_HEADER, offset + 1);
+          icmpv6->SendErrorParameterError (malformedPacket,
+                                           ipv6Header.GetSource (),
+                                           Icmpv6Header::ICMPV6_MALFORMED_HEADER,
+                                           offset + 1);
           dropReason = Ipv6L3Protocol::DROP_MALFORMED_HEADER;
           isDropped = true;
           stopProcessing = true;
@@ -853,35 +950,49 @@ uint8_t Ipv6ExtensionRouting::Process (Ptr<Packet>& packet,
       return routingLength;
     }
 
-  return ipv6ExtensionRouting->Process (packet, offset, ipv6Header, dst, (uint8_t *)0, stopProcessing, isDropped, dropReason);
+  return ipv6ExtensionRouting->Process (packet,
+                                        offset,
+                                        ipv6Header,
+                                        dst,
+                                        (uint8_t*)0,
+                                        stopProcessing,
+                                        isDropped,
+                                        dropReason);
 }
-
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6ExtensionRoutingDemux);
 
-TypeId Ipv6ExtensionRoutingDemux::GetTypeId ()
+TypeId
+Ipv6ExtensionRoutingDemux::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::Ipv6ExtensionRoutingDemux")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("RoutingExtensions", "The set of IPv6 Routing extensions registered with this demux.",
-                   ObjectVectorValue (),
-                   MakeObjectVectorAccessor (&Ipv6ExtensionRoutingDemux::m_extensionsRouting),
-                   MakeObjectVectorChecker<Ipv6ExtensionRouting> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Ipv6ExtensionRoutingDemux")
+            .SetParent<Object> ()
+            .SetGroupName ("Internet")
+            .AddAttribute (
+                "RoutingExtensions",
+                "The set of IPv6 Routing extensions registered with this demux.",
+                ObjectVectorValue (),
+                MakeObjectVectorAccessor (&Ipv6ExtensionRoutingDemux::m_extensionsRouting),
+                MakeObjectVectorChecker<Ipv6ExtensionRouting> ());
   return tid;
 }
 
 Ipv6ExtensionRoutingDemux::Ipv6ExtensionRoutingDemux ()
-{}
+{
+}
 
 Ipv6ExtensionRoutingDemux::~Ipv6ExtensionRoutingDemux ()
-{}
+{
+}
 
-void Ipv6ExtensionRoutingDemux::DoDispose ()
+void
+Ipv6ExtensionRoutingDemux::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
-  for (Ipv6ExtensionRoutingList_t::iterator it = m_extensionsRouting.begin (); it != m_extensionsRouting.end (); it++)
+  for (Ipv6ExtensionRoutingList_t::iterator it = m_extensionsRouting.begin ();
+       it != m_extensionsRouting.end ();
+       it++)
     {
       (*it)->Dispose ();
       *it = 0;
@@ -891,21 +1002,26 @@ void Ipv6ExtensionRoutingDemux::DoDispose ()
   Object::DoDispose ();
 }
 
-void Ipv6ExtensionRoutingDemux::SetNode (Ptr<Node> node)
+void
+Ipv6ExtensionRoutingDemux::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
   m_node = node;
 }
 
-void Ipv6ExtensionRoutingDemux::Insert (Ptr<Ipv6ExtensionRouting> extensionRouting)
+void
+Ipv6ExtensionRoutingDemux::Insert (Ptr<Ipv6ExtensionRouting> extensionRouting)
 {
   NS_LOG_FUNCTION (this << extensionRouting);
   m_extensionsRouting.push_back (extensionRouting);
 }
 
-Ptr<Ipv6ExtensionRouting> Ipv6ExtensionRoutingDemux::GetExtensionRouting (uint8_t typeRouting)
+Ptr<Ipv6ExtensionRouting>
+Ipv6ExtensionRoutingDemux::GetExtensionRouting (uint8_t typeRouting)
 {
-  for (Ipv6ExtensionRoutingList_t::iterator i = m_extensionsRouting.begin (); i != m_extensionsRouting.end (); i++)
+  for (Ipv6ExtensionRoutingList_t::iterator i = m_extensionsRouting.begin ();
+       i != m_extensionsRouting.end ();
+       i++)
     {
       if ((*i)->GetTypeRouting () == typeRouting)
         {
@@ -915,44 +1031,48 @@ Ptr<Ipv6ExtensionRouting> Ipv6ExtensionRoutingDemux::GetExtensionRouting (uint8_
   return 0;
 }
 
-void Ipv6ExtensionRoutingDemux::Remove (Ptr<Ipv6ExtensionRouting> extensionRouting)
+void
+Ipv6ExtensionRoutingDemux::Remove (Ptr<Ipv6ExtensionRouting> extensionRouting)
 {
   NS_LOG_FUNCTION (this << extensionRouting);
   m_extensionsRouting.remove (extensionRouting);
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (Ipv6ExtensionLooseRouting);
 
-TypeId Ipv6ExtensionLooseRouting::GetTypeId ()
+TypeId
+Ipv6ExtensionLooseRouting::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ipv6ExtensionLooseRouting")
-    .SetParent<Ipv6ExtensionRouting> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv6ExtensionLooseRouting> ()
-  ;
+                          .SetParent<Ipv6ExtensionRouting> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv6ExtensionLooseRouting> ();
   return tid;
 }
 
 Ipv6ExtensionLooseRouting::Ipv6ExtensionLooseRouting ()
-{}
+{
+}
 
 Ipv6ExtensionLooseRouting::~Ipv6ExtensionLooseRouting ()
-{}
+{
+}
 
-uint8_t Ipv6ExtensionLooseRouting::GetTypeRouting () const
+uint8_t
+Ipv6ExtensionLooseRouting::GetTypeRouting () const
 {
   return TYPE_ROUTING;
 }
 
-uint8_t Ipv6ExtensionLooseRouting::Process (Ptr<Packet>& packet,
-                                            uint8_t offset,
-                                            Ipv6Header const& ipv6Header,
-                                            Ipv6Address dst,
-                                            uint8_t *nextHeader,
-                                            bool& stopProcessing,
-                                            bool& isDropped,
-                                            Ipv6L3Protocol::DropReason& dropReason)
+uint8_t
+Ipv6ExtensionLooseRouting::Process (Ptr<Packet>& packet,
+                                    uint8_t offset,
+                                    const Ipv6Header& ipv6Header,
+                                    Ipv6Address dst,
+                                    uint8_t* nextHeader,
+                                    bool& stopProcessing,
+                                    bool& isDropped,
+                                    Ipv6L3Protocol::DropReason& dropReason)
 {
   NS_LOG_FUNCTION (this << packet << offset << ipv6Header << dst << nextHeader << isDropped);
 
@@ -973,7 +1093,7 @@ uint8_t Ipv6ExtensionLooseRouting::Process (Ptr<Packet>& packet,
 
   // Get the number of routers' address field
   uint8_t buf[2];
-  p->CopyData (buf, sizeof(buf));
+  p->CopyData (buf, sizeof (buf));
   uint8_t numberAddress = buf[1] / 2;
   Ipv6ExtensionLooseRoutingHeader routingHeader;
   routingHeader.SetNumberAddress (numberAddress);
@@ -1004,7 +1124,10 @@ uint8_t Ipv6ExtensionLooseRouting::Process (Ptr<Packet>& packet,
   if (length % 2 != 0)
     {
       NS_LOG_LOGIC ("Malformed header. Drop!");
-      icmpv6->SendErrorParameterError (malformedPacket, srcAddress, Icmpv6Header::ICMPV6_MALFORMED_HEADER, offset + 1);
+      icmpv6->SendErrorParameterError (malformedPacket,
+                                       srcAddress,
+                                       Icmpv6Header::ICMPV6_MALFORMED_HEADER,
+                                       offset + 1);
       dropReason = Ipv6L3Protocol::DROP_MALFORMED_HEADER;
       isDropped = true;
       stopProcessing = true;
@@ -1014,7 +1137,10 @@ uint8_t Ipv6ExtensionLooseRouting::Process (Ptr<Packet>& packet,
   if (segmentsLeft > nbAddress)
     {
       NS_LOG_LOGIC ("Malformed header. Drop!");
-      icmpv6->SendErrorParameterError (malformedPacket, srcAddress, Icmpv6Header::ICMPV6_MALFORMED_HEADER, offset + 3);
+      icmpv6->SendErrorParameterError (malformedPacket,
+                                       srcAddress,
+                                       Icmpv6Header::ICMPV6_MALFORMED_HEADER,
+                                       offset + 3);
       dropReason = Ipv6L3Protocol::DROP_MALFORMED_HEADER;
       isDropped = true;
       stopProcessing = true;
@@ -1079,38 +1205,41 @@ uint8_t Ipv6ExtensionLooseRouting::Process (Ptr<Packet>& packet,
   return routingHeader.GetSerializedSize ();
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (Ipv6ExtensionESP);
 
-TypeId Ipv6ExtensionESP::GetTypeId ()
+TypeId
+Ipv6ExtensionESP::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ipv6ExtensionESP")
-    .SetParent<Ipv6Extension> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv6ExtensionESP> ()
-  ;
+                          .SetParent<Ipv6Extension> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv6ExtensionESP> ();
   return tid;
 }
 
 Ipv6ExtensionESP::Ipv6ExtensionESP ()
-{}
+{
+}
 
 Ipv6ExtensionESP::~Ipv6ExtensionESP ()
-{}
+{
+}
 
-uint8_t Ipv6ExtensionESP::GetExtensionNumber () const
+uint8_t
+Ipv6ExtensionESP::GetExtensionNumber () const
 {
   return EXT_NUMBER;
 }
 
-uint8_t Ipv6ExtensionESP::Process (Ptr<Packet>& packet,
-                                   uint8_t offset,
-                                   Ipv6Header const& ipv6Header,
-                                   Ipv6Address dst,
-                                   uint8_t *nextHeader,
-                                   bool& stopProcessing,
-                                   bool& isDropped,
-                                   Ipv6L3Protocol::DropReason& dropReason)
+uint8_t
+Ipv6ExtensionESP::Process (Ptr<Packet>& packet,
+                           uint8_t offset,
+                           const Ipv6Header& ipv6Header,
+                           Ipv6Address dst,
+                           uint8_t* nextHeader,
+                           bool& stopProcessing,
+                           bool& isDropped,
+                           Ipv6L3Protocol::DropReason& dropReason)
 {
   NS_LOG_FUNCTION (this << packet << offset << ipv6Header << dst << nextHeader << isDropped);
 
@@ -1119,38 +1248,41 @@ uint8_t Ipv6ExtensionESP::Process (Ptr<Packet>& packet,
   return 0;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (Ipv6ExtensionAH);
 
-TypeId Ipv6ExtensionAH::GetTypeId ()
+TypeId
+Ipv6ExtensionAH::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ipv6ExtensionAH")
-    .SetParent<Ipv6Extension> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv6ExtensionAH> ()
-  ;
+                          .SetParent<Ipv6Extension> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv6ExtensionAH> ();
   return tid;
 }
 
 Ipv6ExtensionAH::Ipv6ExtensionAH ()
-{}
+{
+}
 
 Ipv6ExtensionAH::~Ipv6ExtensionAH ()
-{}
+{
+}
 
-uint8_t Ipv6ExtensionAH::GetExtensionNumber () const
+uint8_t
+Ipv6ExtensionAH::GetExtensionNumber () const
 {
   return EXT_NUMBER;
 }
 
-uint8_t Ipv6ExtensionAH::Process (Ptr<Packet>& packet,
-                                  uint8_t offset,
-                                  Ipv6Header const& ipv6Header,
-                                  Ipv6Address dst,
-                                  uint8_t *nextHeader,
-                                  bool& stopProcessing,
-                                  bool& isDropped,
-                                  Ipv6L3Protocol::DropReason& dropReason)
+uint8_t
+Ipv6ExtensionAH::Process (Ptr<Packet>& packet,
+                          uint8_t offset,
+                          const Ipv6Header& ipv6Header,
+                          Ipv6Address dst,
+                          uint8_t* nextHeader,
+                          bool& stopProcessing,
+                          bool& isDropped,
+                          Ipv6L3Protocol::DropReason& dropReason)
 {
   NS_LOG_FUNCTION (this << packet << offset << ipv6Header << dst << nextHeader << isDropped);
 
@@ -1160,4 +1292,3 @@ uint8_t Ipv6ExtensionAH::Process (Ptr<Packet>& packet,
 }
 
 } /* namespace ns3 */
-

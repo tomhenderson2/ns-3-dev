@@ -18,32 +18,37 @@
  * Author: Leonard Tracy <lentracy@gmail.com>
  */
 
+#include "uan-net-device.h"
+
+#include "uan-channel.h"
+#include "uan-mac.h"
+#include "uan-phy.h"
+#include "uan-transducer.h"
+
+#include "ns3/assert.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/pointer.h"
 #include "ns3/trace-source-accessor.h"
 #include "ns3/traced-callback.h"
-#include "ns3/pointer.h"
-#include "ns3/node.h"
-#include "ns3/assert.h"
-#include "uan-net-device.h"
-#include "uan-phy.h"
-#include "uan-mac.h"
-#include "uan-channel.h"
-#include "uan-transducer.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("UanNetDevice");
 
 NS_OBJECT_ENSURE_REGISTERED (UanNetDevice);
 
 UanNetDevice::UanNetDevice ()
-  : NetDevice (),
-    m_mtu (64000),
-    m_cleared (false)
-{}
+    : NetDevice (),
+      m_mtu (64000),
+      m_cleared (false)
+{
+}
 
 UanNetDevice::~UanNetDevice ()
-{}
+{
+}
 
 void
 UanNetDevice::Clear ()
@@ -97,33 +102,40 @@ UanNetDevice::DoDispose ()
 TypeId
 UanNetDevice::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::UanNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("Uan")
-    .AddAttribute ("Channel", "The channel attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&UanNetDevice::DoGetChannel, &UanNetDevice::SetChannel),
-                   MakePointerChecker<UanChannel> ())
-    .AddAttribute ("Phy", "The PHY layer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&UanNetDevice::GetPhy, &UanNetDevice::SetPhy),
-                   MakePointerChecker<UanPhy> ())
-    .AddAttribute ("Mac", "The MAC layer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&UanNetDevice::GetMac, &UanNetDevice::SetMac),
-                   MakePointerChecker<UanMac> ())
-    .AddAttribute ("Transducer", "The Transducer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&UanNetDevice::GetTransducer,
-                                        &UanNetDevice::SetTransducer),
-                   MakePointerChecker<UanTransducer> ())
-    .AddTraceSource ("Rx", "Received payload from the MAC layer.",
-                     MakeTraceSourceAccessor (&UanNetDevice::m_rxLogger),
-                     "ns3::UanNetDevice::RxTxTracedCallback")
-    .AddTraceSource ("Tx", "Send payload to the MAC layer.",
-                     MakeTraceSourceAccessor (&UanNetDevice::m_txLogger),
-                     "ns3::UanNetDevice::RxTxTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::UanNetDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("Uan")
+            .AddAttribute (
+                "Channel",
+                "The channel attached to this device.",
+                PointerValue (),
+                MakePointerAccessor (&UanNetDevice::DoGetChannel, &UanNetDevice::SetChannel),
+                MakePointerChecker<UanChannel> ())
+            .AddAttribute ("Phy",
+                           "The PHY layer attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&UanNetDevice::GetPhy, &UanNetDevice::SetPhy),
+                           MakePointerChecker<UanPhy> ())
+            .AddAttribute ("Mac",
+                           "The MAC layer attached to this device.",
+                           PointerValue (),
+                           MakePointerAccessor (&UanNetDevice::GetMac, &UanNetDevice::SetMac),
+                           MakePointerChecker<UanMac> ())
+            .AddAttribute (
+                "Transducer",
+                "The Transducer attached to this device.",
+                PointerValue (),
+                MakePointerAccessor (&UanNetDevice::GetTransducer, &UanNetDevice::SetTransducer),
+                MakePointerChecker<UanTransducer> ())
+            .AddTraceSource ("Rx",
+                             "Received payload from the MAC layer.",
+                             MakeTraceSourceAccessor (&UanNetDevice::m_rxLogger),
+                             "ns3::UanNetDevice::RxTxTracedCallback")
+            .AddTraceSource ("Tx",
+                             "Send payload to the MAC layer.",
+                             MakeTraceSourceAccessor (&UanNetDevice::m_txLogger),
+                             "ns3::UanNetDevice::RxTxTracedCallback");
   return tid;
 }
 
@@ -143,7 +155,6 @@ UanNetDevice::SetMac (Ptr<UanMac> mac)
         }
       m_mac->SetForwardUpCb (MakeCallback (&UanNetDevice::ForwardUp, this));
     }
-
 }
 
 void
@@ -165,7 +176,6 @@ UanNetDevice::SetPhy (Ptr<UanPhy> phy)
           m_phy->SetTransducer (m_trans);
           NS_LOG_DEBUG ("Added PHY to trans");
         }
-
     }
 }
 
@@ -178,7 +188,6 @@ UanNetDevice::SetChannel (Ptr<UanChannel> channel)
       NS_LOG_DEBUG ("Set CHANNEL");
       if (m_trans)
         {
-
           m_channel->AddDevice (this, m_trans);
           NS_LOG_DEBUG ("Added self to channel device list");
           m_trans->SetChannel (m_channel);
@@ -195,8 +204,8 @@ Ptr<UanChannel>
 UanNetDevice::DoGetChannel (void) const
 {
   return m_channel;
-
 }
+
 Ptr<UanMac>
 UanNetDevice::GetMac () const
 {
@@ -251,7 +260,7 @@ UanNetDevice::GetMtu () const
 bool
 UanNetDevice::IsLinkUp () const
 {
-  return  (m_linkup && m_phy);
+  return (m_linkup && m_phy);
 }
 
 bool
@@ -289,6 +298,7 @@ UanNetDevice::IsBridge (void) const
 {
   return false;
 }
+
 bool
 UanNetDevice::IsPointToPoint () const
 {
@@ -296,9 +306,9 @@ UanNetDevice::IsPointToPoint () const
 }
 
 bool
-UanNetDevice::Send (Ptr<Packet> packet, const Address &dest, uint16_t protocolNumber)
+UanNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
 {
-  uint8_t tmp [6];
+  uint8_t tmp[6];
   dest.CopyTo (tmp);
   Mac8Address udest (tmp[0]);
 
@@ -315,6 +325,7 @@ UanNetDevice::SendFrom (Ptr<Packet> packet,
   NS_ASSERT_MSG (0, "Not yet implemented");
   return false;
 }
+
 Ptr<Node>
 UanNetDevice::GetNode () const
 {
@@ -340,12 +351,11 @@ UanNetDevice::SetReceiveCallback (NetDevice::ReceiveCallback cb)
 }
 
 void
-UanNetDevice::ForwardUp (Ptr<Packet> pkt, uint16_t protocolNumber, const Mac8Address &src)
+UanNetDevice::ForwardUp (Ptr<Packet> pkt, uint16_t protocolNumber, const Mac8Address& src)
 {
   NS_LOG_DEBUG ("Forwarding packet up to application");
   m_rxLogger (pkt, src);
   m_forwardUp (this, pkt, protocolNumber, src);
-
 }
 
 Ptr<UanTransducer>
@@ -353,10 +363,10 @@ UanNetDevice::GetTransducer (void) const
 {
   return m_trans;
 }
+
 void
 UanNetDevice::SetTransducer (Ptr<UanTransducer> trans)
 {
-
   if (trans)
     {
       m_trans = trans;
@@ -374,7 +384,6 @@ UanNetDevice::SetTransducer (Ptr<UanTransducer> trans)
           NS_LOG_DEBUG ("Added self to channel device list");
         }
     }
-
 }
 
 void
@@ -382,7 +391,6 @@ UanNetDevice::AddLinkChangeCallback (Callback<void> callback)
 {
   m_linkChanges.ConnectWithoutContext (callback);
 }
-
 
 void
 UanNetDevice::SetPromiscReceiveCallback (PromiscReceiveCallback cb)
@@ -423,4 +431,3 @@ UanNetDevice::GetTxModeIndex ()
 }
 
 } // namespace ns3
-

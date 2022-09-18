@@ -17,18 +17,18 @@
  * Author: Hossam Khader <hossamkhader@gmail.com>
  */
 
+#include "ns3/acoustic-modem-energy-model-helper.h"
+#include "ns3/basic-energy-source-helper.h"
 #include "ns3/core-module.h"
+#include "ns3/energy-source-container.h"
 #include "ns3/internet-module.h"
-#include "ns3/node-container.h"
 #include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
-#include "ns3/basic-energy-source-helper.h"
-#include "ns3/energy-source-container.h"
-#include "ns3/uan-helper.h"
-#include "ns3/uan-channel.h"
-#include "ns3/acoustic-modem-energy-model-helper.h"
+#include "ns3/node-container.h"
 #include "ns3/sixlowpan-helper.h"
 #include "ns3/sixlowpan-net-device.h"
+#include "ns3/uan-channel.h"
+#include "ns3/uan-helper.h"
 
 using namespace ns3;
 
@@ -42,7 +42,6 @@ using namespace ns3;
  */
 
 NS_LOG_COMPONENT_DEFINE ("Uan6lowpanExample");
-
 
 class UanExperiment
 {
@@ -99,13 +98,13 @@ public:
   void Teardown ();
 
 private:
-  NodeContainer m_nodes; //!< UAN nodes
-  std::map<Ptr<Node>, Ptr<Socket> > m_sockets; //!< send and receive sockets
+  NodeContainer m_nodes;                      //!< UAN nodes
+  std::map<Ptr<Node>, Ptr<Socket>> m_sockets; //!< send and receive sockets
 };
 
-
 UanExperiment::UanExperiment ()
-{}
+{
+}
 
 void
 UanExperiment::SetupPositions ()
@@ -156,8 +155,10 @@ UanExperiment::SetupCommunications ()
   while (node != m_nodes.End ())
     {
       (*node)->GetObject<Icmpv6L4Protocol> ()->SetAttribute ("DAD", BooleanValue (false));
-      (*node)->GetObject<Icmpv6L4Protocol> ()->SetAttribute ("ReachableTime", TimeValue (Seconds (3600)));
-      (*node)->GetObject<Icmpv6L4Protocol> ()->SetAttribute ("RetransmissionTime", TimeValue (Seconds (1000)));
+      (*node)->GetObject<Icmpv6L4Protocol> ()->SetAttribute ("ReachableTime",
+                                                             TimeValue (Seconds (3600)));
+      (*node)->GetObject<Icmpv6L4Protocol> ()->SetAttribute ("RetransmissionTime",
+                                                             TimeValue (Seconds (1000)));
       node++;
     }
 }
@@ -174,9 +175,10 @@ UanExperiment::PrintReceivedPacket (Ptr<Socket> socket)
 
       if (Inet6SocketAddress::IsMatchingType (srcAddress))
         {
-          NS_LOG_UNCOND ( "Time: " << Simulator::Now ().GetHours () << "h" << " | Node: " <<
-                          Inet6SocketAddress::ConvertFrom (srcAddress).GetIpv6 () << " | Energy: " <<
-                          +energyReading << "%");
+          NS_LOG_UNCOND ("Time: " << Simulator::Now ().GetHours () << "h"
+                                  << " | Node: "
+                                  << Inet6SocketAddress::ConvertFrom (srcAddress).GetIpv6 ()
+                                  << " | Energy: " << +energyReading << "%");
         }
     }
 }
@@ -187,7 +189,8 @@ UanExperiment::SetupApplications ()
   NodeContainer::Iterator node = m_nodes.Begin ();
   while (node != m_nodes.End ())
     {
-      m_sockets[*node] = Socket::CreateSocket (*node, TypeId::LookupByName ("ns3::UdpSocketFactory"));
+      m_sockets[*node]
+          = Socket::CreateSocket (*node, TypeId::LookupByName ("ns3::UdpSocketFactory"));
       if ((*node)->GetObject<Ipv6> ())
         {
           Inet6SocketAddress ipv6_local = Inet6SocketAddress (Ipv6Address::GetAny (), 9);
@@ -205,11 +208,13 @@ UanExperiment::SendPackets ()
   Ptr<UniformRandomVariable> uniformRandomVariable = CreateObject<UniformRandomVariable> ();
 
   NodeContainer::Iterator node = m_nodes.Begin ();
-  Ipv6Address dst = (*node)->GetObject<Ipv6L3Protocol> ()->GetInterface (1)->GetAddress (1).GetAddress ();
+  Ipv6Address dst
+      = (*node)->GetObject<Ipv6L3Protocol> ()->GetInterface (1)->GetAddress (1).GetAddress ();
   node++;
   while (node != m_nodes.End ())
     {
-      uint8_t energy = ((*node)->GetObject<EnergySourceContainer> ()->Get (0)->GetEnergyFraction ()) * 100;
+      uint8_t energy
+          = ((*node)->GetObject<EnergySourceContainer> ()->Get (0)->GetEnergyFraction ()) * 100;
 
       Ptr<Packet> pkt = Create<Packet> (&energy, 1);
 
@@ -223,7 +228,8 @@ UanExperiment::SendPackets ()
 void
 UanExperiment::SendSinglePacket (Ptr<Node> node, Ptr<Packet> pkt, Ipv6Address dst)
 {
-  NS_LOG_UNCOND ( Simulator::Now ().GetHours () << "h" << " packet sent to " << dst );
+  NS_LOG_UNCOND (Simulator::Now ().GetHours () << "h"
+                                               << " packet sent to " << dst);
   Inet6SocketAddress ipv6_destination = Inet6SocketAddress (Ipv6Address::ConvertFrom (dst), 9);
   m_sockets[node]->SendTo (pkt, 0, ipv6_destination);
 }
@@ -242,7 +248,7 @@ UanExperiment::Prepare ()
 void
 UanExperiment::Teardown ()
 {
-  std::map<Ptr<Node>, Ptr<Socket> >::iterator socket;
+  std::map<Ptr<Node>, Ptr<Socket>>::iterator socket;
 
   for (socket = m_sockets.begin (); socket != m_sockets.end (); socket++)
     {
@@ -251,7 +257,7 @@ UanExperiment::Teardown ()
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);

@@ -18,26 +18,24 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
+#include <ns3/adhoc-aloha-noack-ideal-phy-helper.h>
+#include <ns3/applications-module.h>
+#include <ns3/core-module.h>
+#include <ns3/friis-spectrum-propagation-loss.h>
+#include <ns3/log.h>
+#include <ns3/mobility-module.h>
+#include <ns3/network-module.h>
+#include <ns3/propagation-delay-model.h>
+#include <ns3/single-model-spectrum-channel.h>
+#include <ns3/spectrum-analyzer.h>
+#include <ns3/spectrum-helper.h>
+#include <ns3/spectrum-model-300kHz-300GHz-log.h>
+#include <ns3/spectrum-model-ism2400MHz-res1MHz.h>
+#include <ns3/waveform-generator.h>
+#include <ns3/wifi-spectrum-value-helper.h>
 
 #include <iostream>
-
-#include <ns3/core-module.h>
-#include <ns3/network-module.h>
-#include <ns3/spectrum-model-ism2400MHz-res1MHz.h>
-#include <ns3/spectrum-model-300kHz-300GHz-log.h>
-#include <ns3/wifi-spectrum-value-helper.h>
-#include <ns3/single-model-spectrum-channel.h>
-#include <ns3/waveform-generator.h>
-#include <ns3/spectrum-analyzer.h>
-#include <ns3/log.h>
 #include <string>
-#include <ns3/friis-spectrum-propagation-loss.h>
-#include <ns3/propagation-delay-model.h>
-#include <ns3/mobility-module.h>
-#include <ns3/spectrum-helper.h>
-#include <ns3/applications-module.h>
-#include <ns3/adhoc-aloha-noack-ideal-phy-helper.h>
 
 using namespace ns3;
 
@@ -53,7 +51,6 @@ PhyTxStartTrace (std::string context, Ptr<const Packet> p)
       std::cout << context << " PHY TX START p: " << p << std::endl;
     }
 }
-
 
 void
 PhyTxEndTrace (std::string context, Ptr<const Packet> p)
@@ -91,7 +88,6 @@ PhyRxEndErrorTrace (std::string context, Ptr<const Packet> p)
     }
 }
 
-
 void
 ReceivePacket (Ptr<Socket> socket)
 {
@@ -117,7 +113,8 @@ SetupPacketReceive (Ptr<Node> node)
   return sink;
 }
 
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
   CommandLine cmd (__FILE__);
   cmd.AddValue ("verbose", "Print trace information if true", g_verbose);
@@ -135,7 +132,6 @@ int main (int argc, char** argv)
 
   mobility.Install (c);
 
-
   SpectrumChannelHelper channelHelper = SpectrumChannelHelper::Default ();
   Ptr<SpectrumChannel> channel = channelHelper.Create ();
 
@@ -143,12 +139,12 @@ int main (int argc, char** argv)
 
   double txPower = 0.1; // Watts
   uint32_t channelNumber = 1;
-  Ptr<SpectrumValue> txPsd =  sf.CreateTxPowerSpectralDensity (txPower, channelNumber);
+  Ptr<SpectrumValue> txPsd = sf.CreateTxPowerSpectralDensity (txPower, channelNumber);
 
   // for the noise, we use the Power Spectral Density of thermal noise
   // at room temperature. The value of the PSD will be constant over the band of interest.
-  const double k = 1.381e-23; //Boltzmann's constant
-  const double T = 290; // temperature in Kelvin
+  const double k = 1.381e-23;   // Boltzmann's constant
+  const double T = 290;         // temperature in Kelvin
   double noisePsdValue = k * T; // watts per hertz
   Ptr<SpectrumValue> noisePsd = sf.CreateConstant (noisePsdValue);
 
@@ -184,7 +180,6 @@ int main (int argc, char** argv)
   Config::Connect ("/NodeList/*/DeviceList/*/Phy/RxStart", MakeCallback (&PhyRxStartTrace));
   Config::Connect ("/NodeList/*/DeviceList/*/Phy/RxEndOk", MakeCallback (&PhyRxEndOkTrace));
   Config::Connect ("/NodeList/*/DeviceList/*/Phy/RxEndError", MakeCallback (&PhyRxEndErrorTrace));
-
 
   Simulator::Run ();
 

@@ -19,34 +19,30 @@
  *
  */
 
-#include <ns3/test.h>
-
-#include <ns3/log.h>
-#include <ns3/nstime.h>
+#include <ns3/boolean.h>
 #include <ns3/callback.h>
 #include <ns3/config.h>
-#include <ns3/boolean.h>
-#include <ns3/double.h>
-#include <ns3/uinteger.h>
-#include <ns3/simulator.h>
-
-#include <ns3/node-container.h>
-#include <ns3/net-device-container.h>
-#include <ns3/ipv4-interface-container.h>
-
-#include <ns3/lte-helper.h>
-#include <ns3/point-to-point-epc-helper.h>
-#include <ns3/internet-stack-helper.h>
-#include <ns3/point-to-point-helper.h>
-#include <ns3/ipv4-address-helper.h>
-#include <ns3/ipv4-static-routing-helper.h>
-#include <ns3/mobility-helper.h>
-
 #include <ns3/data-rate.h>
+#include <ns3/double.h>
+#include <ns3/internet-stack-helper.h>
+#include <ns3/ipv4-address-helper.h>
+#include <ns3/ipv4-interface-container.h>
+#include <ns3/ipv4-static-routing-helper.h>
 #include <ns3/ipv4-static-routing.h>
-#include <ns3/position-allocator.h>
+#include <ns3/log.h>
 #include <ns3/lte-enb-net-device.h>
 #include <ns3/lte-enb-phy.h>
+#include <ns3/lte-helper.h>
+#include <ns3/mobility-helper.h>
+#include <ns3/net-device-container.h>
+#include <ns3/node-container.h>
+#include <ns3/nstime.h>
+#include <ns3/point-to-point-epc-helper.h>
+#include <ns3/point-to-point-helper.h>
+#include <ns3/position-allocator.h>
+#include <ns3/simulator.h>
+#include <ns3/test.h>
+#include <ns3/uinteger.h>
 
 using namespace ns3;
 
@@ -87,9 +83,12 @@ public:
    * \param handoverAlgorithmType the type of handover algorithm to be used in
    *                              all eNodeBs
    */
-  LteHandoverTargetTestCase (std::string name, Vector uePosition,
-                             uint8_t gridSizeX, uint8_t gridSizeY,
-                             uint16_t sourceCellId, uint16_t targetCellId,
+  LteHandoverTargetTestCase (std::string name,
+                             Vector uePosition,
+                             uint8_t gridSizeX,
+                             uint8_t gridSizeY,
+                             uint16_t sourceCellId,
+                             uint16_t targetCellId,
                              std::string handoverAlgorithmType);
 
   virtual ~LteHandoverTargetTestCase ();
@@ -107,8 +106,10 @@ public:
    * \param rnti the RNTI
    * \param targetCellId the target cell ID
    */
-  void HandoverStartCallback (std::string context, uint64_t imsi,
-                              uint16_t sourceCellId, uint16_t rnti,
+  void HandoverStartCallback (std::string context,
+                              uint64_t imsi,
+                              uint16_t sourceCellId,
+                              uint16_t rnti,
                               uint16_t targetCellId);
 
   /**
@@ -131,32 +132,34 @@ private:
   virtual void DoTeardown ();
 
   // simulation parameters
-  Vector m_uePosition; ///< UE positions
-  uint8_t m_gridSizeX; ///< X grid size
-  uint8_t m_gridSizeY; ///< Y grid size
-  uint16_t m_sourceCellId; ///< source cell ID
-  uint16_t m_targetCellId; ///< target cell ID
+  Vector m_uePosition;                 ///< UE positions
+  uint8_t m_gridSizeX;                 ///< X grid size
+  uint8_t m_gridSizeY;                 ///< Y grid size
+  uint16_t m_sourceCellId;             ///< source cell ID
+  uint16_t m_targetCellId;             ///< target cell ID
   std::string m_handoverAlgorithmType; ///< handover algorithm type
 
   Ptr<LteEnbNetDevice> m_sourceEnbDev; ///< source ENB device
-  bool m_hasHandoverOccurred; ///< has handover occurred?
+  bool m_hasHandoverOccurred;          ///< has handover occurred?
 
 }; // end of class LteHandoverTargetTestCase
 
-
-LteHandoverTargetTestCase::LteHandoverTargetTestCase (std::string name, Vector uePosition,
-                                                      uint8_t gridSizeX, uint8_t gridSizeY,
-                                                      uint16_t sourceCellId, uint16_t targetCellId,
+LteHandoverTargetTestCase::LteHandoverTargetTestCase (std::string name,
+                                                      Vector uePosition,
+                                                      uint8_t gridSizeX,
+                                                      uint8_t gridSizeY,
+                                                      uint16_t sourceCellId,
+                                                      uint16_t targetCellId,
                                                       std::string handoverAlgorithmType)
-  : TestCase (name),
-    m_uePosition (uePosition),
-    m_gridSizeX (gridSizeX),
-    m_gridSizeY (gridSizeY),
-    m_sourceCellId (sourceCellId),
-    m_targetCellId (targetCellId),
-    m_handoverAlgorithmType (handoverAlgorithmType),
-    m_sourceEnbDev (0),
-    m_hasHandoverOccurred (false)
+    : TestCase (name),
+      m_uePosition (uePosition),
+      m_gridSizeX (gridSizeX),
+      m_gridSizeY (gridSizeY),
+      m_sourceCellId (sourceCellId),
+      m_targetCellId (targetCellId),
+      m_handoverAlgorithmType (handoverAlgorithmType),
+      m_sourceEnbDev (0),
+      m_hasHandoverOccurred (false)
 {
   NS_LOG_INFO (this << " name=" << name);
 
@@ -175,30 +178,30 @@ LteHandoverTargetTestCase::LteHandoverTargetTestCase (std::string name, Vector u
     }
 }
 
-
 LteHandoverTargetTestCase::~LteHandoverTargetTestCase ()
 {
   NS_LOG_FUNCTION (this);
 }
 
-
 void
-LteHandoverTargetTestCase::HandoverStartCallback (std::string context, uint64_t imsi,
-                                                  uint16_t sourceCellId, uint16_t rnti,
+LteHandoverTargetTestCase::HandoverStartCallback (std::string context,
+                                                  uint64_t imsi,
+                                                  uint16_t sourceCellId,
+                                                  uint16_t rnti,
                                                   uint16_t targetCellId)
 {
   NS_LOG_FUNCTION (this << context << imsi << sourceCellId << rnti << targetCellId);
 
   uint64_t timeNowMs = Simulator::Now ().GetMilliSeconds ();
-  NS_TEST_ASSERT_MSG_GT (timeNowMs, 500,
-                         "Handover occurred but too early");
-  NS_TEST_ASSERT_MSG_EQ (sourceCellId, m_sourceCellId,
+  NS_TEST_ASSERT_MSG_GT (timeNowMs, 500, "Handover occurred but too early");
+  NS_TEST_ASSERT_MSG_EQ (sourceCellId,
+                         m_sourceCellId,
                          "Handover occurred but with wrong source cell");
-  NS_TEST_ASSERT_MSG_EQ (targetCellId, m_targetCellId,
+  NS_TEST_ASSERT_MSG_EQ (targetCellId,
+                         m_targetCellId,
                          "Handover occurred but with wrong target cell");
   m_hasHandoverOccurred = true;
 }
-
 
 void
 LteHandoverTargetTestCase::CellShutdownCallback ()
@@ -215,7 +218,6 @@ LteHandoverTargetTestCase::CellShutdownCallback ()
     }
 }
 
-
 void
 LteHandoverTargetTestCase::DoRun ()
 {
@@ -228,25 +230,20 @@ LteHandoverTargetTestCase::DoRun ()
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
   Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
-  lteHelper->SetAttribute ("PathlossModel",
-                           StringValue ("ns3::FriisSpectrumPropagationLossModel"));
+  lteHelper->SetAttribute ("PathlossModel", StringValue ("ns3::FriisSpectrumPropagationLossModel"));
   lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (true));
 
   if (m_handoverAlgorithmType == "ns3::A2A4RsrqHandoverAlgorithm")
     {
       lteHelper->SetHandoverAlgorithmType ("ns3::A2A4RsrqHandoverAlgorithm");
-      lteHelper->SetHandoverAlgorithmAttribute ("ServingCellThreshold",
-                                                UintegerValue (30));
-      lteHelper->SetHandoverAlgorithmAttribute ("NeighbourCellOffset",
-                                                UintegerValue (1));
+      lteHelper->SetHandoverAlgorithmAttribute ("ServingCellThreshold", UintegerValue (30));
+      lteHelper->SetHandoverAlgorithmAttribute ("NeighbourCellOffset", UintegerValue (1));
     }
   else if (m_handoverAlgorithmType == "ns3::A3RsrpHandoverAlgorithm")
     {
       lteHelper->SetHandoverAlgorithmType ("ns3::A3RsrpHandoverAlgorithm");
-      lteHelper->SetHandoverAlgorithmAttribute ("Hysteresis",
-                                                DoubleValue (1.5));
-      lteHelper->SetHandoverAlgorithmAttribute ("TimeToTrigger",
-                                                TimeValue (MilliSeconds (128)));
+      lteHelper->SetHandoverAlgorithmAttribute ("Hysteresis", DoubleValue (1.5));
+      lteHelper->SetHandoverAlgorithmAttribute ("TimeToTrigger", TimeValue (MilliSeconds (128)));
     }
   else
     {
@@ -278,12 +275,18 @@ LteHandoverTargetTestCase::DoRun ()
   // Set up eNodeB position
   MobilityHelper enbMobility;
   enbMobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                    "MinX", DoubleValue (0.0),
-                                    "MinY", DoubleValue (0.0),
-                                    "DeltaX", DoubleValue (130.0),
-                                    "DeltaY", DoubleValue (130.0),
-                                    "GridWidth", UintegerValue (m_gridSizeX),
-                                    "LayoutType", StringValue ("RowFirst"));
+                                    "MinX",
+                                    DoubleValue (0.0),
+                                    "MinY",
+                                    DoubleValue (0.0),
+                                    "DeltaX",
+                                    DoubleValue (130.0),
+                                    "DeltaY",
+                                    DoubleValue (130.0),
+                                    "GridWidth",
+                                    UintegerValue (m_gridSizeX),
+                                    "LayoutType",
+                                    StringValue ("RowFirst"));
   enbMobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   enbMobility.Install (enbNodes);
 
@@ -317,7 +320,8 @@ LteHandoverTargetTestCase::DoRun ()
 
   // Routing of the Internet Host (towards the LTE network)
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
   // Create Devices and install them in the Nodes (eNB and UE)
@@ -336,7 +340,8 @@ LteHandoverTargetTestCase::DoRun ()
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
@@ -345,8 +350,7 @@ LteHandoverTargetTestCase::DoRun ()
 
   // Connect to trace sources in all eNodeB
   Config::Connect ("/NodeList/*/DeviceList/*/LteEnbRrc/HandoverStart",
-                   MakeCallback (&LteHandoverTargetTestCase::HandoverStartCallback,
-                                 this));
+                   MakeCallback (&LteHandoverTargetTestCase::HandoverStartCallback, this));
 
   // Get the source eNodeB
   Ptr<NetDevice> sourceEnb = enbDevs.Get (m_sourceCellId - 1);
@@ -358,8 +362,7 @@ LteHandoverTargetTestCase::DoRun ()
   lteHelper->Attach (ueDevs.Get (0), sourceEnb);
 
   // Schedule a "shutdown" of the source eNodeB
-  Simulator::Schedule (Seconds (0.5),
-                       &LteHandoverTargetTestCase::CellShutdownCallback, this);
+  Simulator::Schedule (Seconds (0.5), &LteHandoverTargetTestCase::CellShutdownCallback, this);
 
   // Run simulation
   Simulator::Stop (Seconds (1));
@@ -368,15 +371,12 @@ LteHandoverTargetTestCase::DoRun ()
 
 } // end of void LteX2HandoverTargetTestCase::DoRun ()
 
-
 void
 LteHandoverTargetTestCase::DoTeardown ()
 {
   NS_LOG_FUNCTION (this);
   NS_TEST_ASSERT_MSG_EQ (m_hasHandoverOccurred, true, "Handover did not occur");
 }
-
-
 
 /**
  * \brief Test suite ``lte-handover-target``, verifying that handover
@@ -392,9 +392,8 @@ public:
   LteHandoverTargetTestSuite ();
 };
 
-
 LteHandoverTargetTestSuite::LteHandoverTargetTestSuite ()
-  : TestSuite ("lte-handover-target", SYSTEM)
+    : TestSuite ("lte-handover-target", SYSTEM)
 {
   // LogComponentEnable ("LteHandoverTargetTest", LOG_PREFIX_ALL);
   // LogComponentEnable ("LteHandoverTargetTest", LOG_LEVEL_ALL);
@@ -410,11 +409,19 @@ LteHandoverTargetTestSuite::LteHandoverTargetTestSuite ()
    *    1 --- 2   o = UE
    */
   AddTestCase (new LteHandoverTargetTestCase ("4 cells and A2-A4-RSRQ algorithm",
-                                              Vector (20, 40, 0), 2, 2, 1, 3,
+                                              Vector (20, 40, 0),
+                                              2,
+                                              2,
+                                              1,
+                                              3,
                                               "ns3::A2A4RsrqHandoverAlgorithm"),
                TestCase::QUICK);
   AddTestCase (new LteHandoverTargetTestCase ("4 cells and strongest cell algorithm",
-                                              Vector (20, 40, 0), 2, 2, 1, 3,
+                                              Vector (20, 40, 0),
+                                              2,
+                                              2,
+                                              1,
+                                              3,
                                               "ns3::A3RsrpHandoverAlgorithm"),
                TestCase::QUICK);
 
@@ -425,15 +432,22 @@ LteHandoverTargetTestSuite::LteHandoverTargetTestSuite ()
    *    1 --- 2 --- 3   o = UE
    */
   AddTestCase (new LteHandoverTargetTestCase ("6 cells and A2-A4-RSRQ algorithm",
-                                              Vector (150, 90, 0), 3, 2, 5, 2,
+                                              Vector (150, 90, 0),
+                                              3,
+                                              2,
+                                              5,
+                                              2,
                                               "ns3::A2A4RsrqHandoverAlgorithm"),
                TestCase::EXTENSIVE);
   AddTestCase (new LteHandoverTargetTestCase ("6 cells and strongest cell algorithm",
-                                              Vector (150, 90, 0), 3, 2, 5, 2,
+                                              Vector (150, 90, 0),
+                                              3,
+                                              2,
+                                              5,
+                                              2,
                                               "ns3::A3RsrpHandoverAlgorithm"),
                TestCase::EXTENSIVE);
 
 } // end of LteHandoverTargetTestSuite ()
-
 
 static LteHandoverTargetTestSuite g_lteHandoverTargetTestSuiteInstance;

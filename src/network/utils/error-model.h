@@ -63,11 +63,13 @@
 #ifndef ERROR_MODEL_H
 #define ERROR_MODEL_H
 
-#include <list>
 #include "ns3/object.h"
 #include "ns3/random-variable-stream.h"
 
-namespace ns3 {
+#include <list>
+
+namespace ns3
+{
 
 class Packet;
 
@@ -257,11 +259,10 @@ private:
   virtual void DoReset (void);
 
   enum ErrorUnit m_unit; //!< Error rate unit
-  double m_rate; //!< Error rate
+  double m_rate;         //!< Error rate
 
   Ptr<RandomVariableStream> m_ranvar; //!< rng stream
 };
-
 
 /**
  * \brief Determine which bursts of packets are errored corresponding to
@@ -327,32 +328,30 @@ public:
   void SetRandomBurstSize (Ptr<RandomVariableStream> burstSz);
 
   /**
-    * Assign a fixed random variable stream number to the random variables
-    * used by this model.  Return the number of streams (possibly zero) that
-    * have been assigned.
-    *
-    * \param stream first stream index to use
-    * \return the number of stream indices assigned by this model
-    */
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.
+   *
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this model
+   */
   int64_t AssignStreams (int64_t stream);
 
 private:
   virtual bool DoCorrupt (Ptr<Packet> p);
   virtual void DoReset (void);
 
-  double m_burstRate;                         //!< the burst error event
-  Ptr<RandomVariableStream> m_burstStart;     //!< the error decision variable
-  Ptr<RandomVariableStream> m_burstSize;      //!< the number of packets being flagged as errored
+  double m_burstRate;                     //!< the burst error event
+  Ptr<RandomVariableStream> m_burstStart; //!< the error decision variable
+  Ptr<RandomVariableStream> m_burstSize;  //!< the number of packets being flagged as errored
 
   /**
    * keep track of the number of packets being errored
    * until it reaches m_burstSize
    */
   uint32_t m_counter;
-  uint32_t m_currentBurstSz;                  //!< the current burst size
-
+  uint32_t m_currentBurstSz; //!< the current burst size
 };
-
 
 /**
  * \brief Provide a list of Packet uids to corrupt
@@ -396,7 +395,7 @@ public:
    *
    * This method overwrites any previously provided list.
    */
-  void SetList (const std::list<uint32_t> &packetlist);
+  void SetList (const std::list<uint32_t>& packetlist);
 
 private:
   virtual bool DoCorrupt (Ptr<Packet> p);
@@ -408,7 +407,6 @@ private:
   typedef std::list<uint32_t>::const_iterator PacketListCI;
 
   PacketList m_packetList; //!< container of Uid of packets to corrupt
-
 };
 
 /**
@@ -443,7 +441,7 @@ public:
    *
    * This method overwrites any previously provided list.
    */
-  void SetList (const std::list<uint32_t> &packetlist);
+  void SetList (const std::list<uint32_t>& packetlist);
 
 private:
   virtual bool DoCorrupt (Ptr<Packet> p);
@@ -456,7 +454,6 @@ private:
 
   PacketList m_packetList; //!< container of sequence number of packets to corrupt
   uint32_t m_timesInvoked; //!< number of times the error model has been invoked
-
 };
 
 /**
@@ -479,7 +476,6 @@ private:
   virtual void DoReset (void);
 
   uint8_t m_counter; //!< internal state counter.
-
 };
 
 } // namespace ns3

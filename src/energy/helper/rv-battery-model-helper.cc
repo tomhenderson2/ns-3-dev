@@ -19,9 +19,11 @@
  */
 
 #include "rv-battery-model-helper.h"
+
 #include "ns3/energy-source.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 RvBatteryModelHelper::RvBatteryModelHelper ()
 {
@@ -29,10 +31,11 @@ RvBatteryModelHelper::RvBatteryModelHelper ()
 }
 
 RvBatteryModelHelper::~RvBatteryModelHelper ()
-{}
+{
+}
 
 void
-RvBatteryModelHelper::Set (std::string name, const AttributeValue &v)
+RvBatteryModelHelper::Set (std::string name, const AttributeValue& v)
 {
   m_rvBatteryModel.Set (name, v);
 }

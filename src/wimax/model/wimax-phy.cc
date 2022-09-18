@@ -18,81 +18,88 @@
  * Author: Jahanzeb Farooq <jahanzeb.farooq@sophia.inria.fr>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "ns3/node.h"
-#include "wimax-net-device.h"
 #include "wimax-phy.h"
-#include "wimax-channel.h"
-#include "ns3/packet-burst.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/pointer.h"
-#include "ns3/uinteger.h"
-#include "ns3/double.h"
 
-namespace ns3 {
+#include "wimax-channel.h"
+#include "wimax-net-device.h"
+
+#include "ns3/double.h"
+#include "ns3/node.h"
+#include "ns3/packet-burst.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WimaxPhy");
 
 NS_OBJECT_ENSURE_REGISTERED (WimaxPhy);
 
-TypeId WimaxPhy::GetTypeId (void)
+TypeId
+WimaxPhy::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WimaxPhy")
-    .SetParent<Object> ()
-    .SetGroupName ("Wimax")
+  static TypeId tid
+      = TypeId ("ns3::WimaxPhy")
+            .SetParent<Object> ()
+            .SetGroupName ("Wimax")
 
-    // No AddConstructor because this is an abstract class.
+            // No AddConstructor because this is an abstract class.
 
-    .AddAttribute ("Channel",
-                   "Wimax channel",
-                   PointerValue (),
-                   MakePointerAccessor (&WimaxPhy::GetChannel, &WimaxPhy::Attach),
-                   MakePointerChecker<WimaxChannel> ())
+            .AddAttribute ("Channel",
+                           "Wimax channel",
+                           PointerValue (),
+                           MakePointerAccessor (&WimaxPhy::GetChannel, &WimaxPhy::Attach),
+                           MakePointerChecker<WimaxChannel> ())
 
-    .AddAttribute ("FrameDuration",
-                   "The frame duration in seconds.",
-                   TimeValue (Seconds (0.01)),
-                   MakeTimeAccessor (&WimaxPhy::SetFrameDuration, &WimaxPhy::GetFrameDurationSec),
-                   MakeTimeChecker ())
+            .AddAttribute (
+                "FrameDuration",
+                "The frame duration in seconds.",
+                TimeValue (Seconds (0.01)),
+                MakeTimeAccessor (&WimaxPhy::SetFrameDuration, &WimaxPhy::GetFrameDurationSec),
+                MakeTimeChecker ())
 
-    .AddAttribute ("Frequency",
-                   "The central frequency in KHz.",
-                   UintegerValue (5000000),
-                   MakeUintegerAccessor (&WimaxPhy::SetFrequency, &WimaxPhy::GetFrequency),
-                   MakeUintegerChecker<uint32_t> (1000000, 11000000))
+            .AddAttribute ("Frequency",
+                           "The central frequency in KHz.",
+                           UintegerValue (5000000),
+                           MakeUintegerAccessor (&WimaxPhy::SetFrequency, &WimaxPhy::GetFrequency),
+                           MakeUintegerChecker<uint32_t> (1000000, 11000000))
 
-    .AddAttribute ("Bandwidth",
-                   "The channel bandwidth in Hz.",
-                   UintegerValue (10000000),
-                   MakeUintegerAccessor (&WimaxPhy::SetChannelBandwidth, &WimaxPhy::GetChannelBandwidth),
-                   MakeUintegerChecker<uint32_t> (5000000, 30000000))
+            .AddAttribute ("Bandwidth",
+                           "The channel bandwidth in Hz.",
+                           UintegerValue (10000000),
+                           MakeUintegerAccessor (&WimaxPhy::SetChannelBandwidth,
+                                                 &WimaxPhy::GetChannelBandwidth),
+                           MakeUintegerChecker<uint32_t> (5000000, 30000000))
 
-  ;
+      ;
   return tid;
 }
 
 WimaxPhy::WimaxPhy (void)
-  : m_state (PHY_STATE_IDLE),
-    m_nrCarriers (0),
-    m_frameDuration (Seconds (0.01)),
-    m_frequency (5000000),
-    m_channelBandwidth (10000000),
-    m_psDuration (Seconds (0)),
-    m_symbolDuration (Seconds (0)),
-    m_psPerSymbol (0),
-    m_psPerFrame (0),
-    m_symbolsPerFrame (0)
+    : m_state (PHY_STATE_IDLE),
+      m_nrCarriers (0),
+      m_frameDuration (Seconds (0.01)),
+      m_frequency (5000000),
+      m_channelBandwidth (10000000),
+      m_psDuration (Seconds (0)),
+      m_symbolDuration (Seconds (0)),
+      m_psPerSymbol (0),
+      m_psPerFrame (0),
+      m_symbolsPerFrame (0)
 {
   m_mobility = 0;
   m_duplex = 0;
   m_txFrequency = 0;
   m_rxFrequency = 0;
-
 }
 
 WimaxPhy::~WimaxPhy (void)
-{}
+{
+}
 
 void
 WimaxPhy::DoDispose (void)
@@ -129,8 +136,9 @@ WimaxPhy::GetDevice (void) const
 void
 WimaxPhy::StartScanning (uint64_t frequency, Time timeout, Callback<void, bool, uint64_t> callback)
 {
-  NS_ASSERT_MSG (m_state == PHY_STATE_IDLE || m_state == PHY_STATE_SCANNING,
-                 "Error while scanning: The PHY state should be PHY_STATE_SCANNING or PHY_STATE_IDLE");
+  NS_ASSERT_MSG (
+      m_state == PHY_STATE_IDLE || m_state == PHY_STATE_SCANNING,
+      "Error while scanning: The PHY state should be PHY_STATE_SCANNING or PHY_STATE_IDLE");
 
   m_state = PHY_STATE_SCANNING;
   m_scanningFrequency = frequency;
@@ -145,12 +153,12 @@ WimaxPhy::EndScanning (void)
 }
 
 void
-WimaxPhy::SetReceiveCallback (Callback<void, Ptr<const PacketBurst> > callback)
+WimaxPhy::SetReceiveCallback (Callback<void, Ptr<const PacketBurst>> callback)
 {
   m_rxCallback = callback;
 }
 
-Callback<void, Ptr<const PacketBurst> >
+Callback<void, Ptr<const PacketBurst>>
 WimaxPhy::GetReceiveCallback (void) const
 {
   return m_rxCallback;
@@ -194,7 +202,8 @@ WimaxPhy::SetState (PhyState state)
   m_state = state;
 }
 
-WimaxPhy::PhyState WimaxPhy::GetState (void) const
+WimaxPhy::PhyState
+WimaxPhy::GetState (void) const
 {
   return m_state;
 }
@@ -416,6 +425,7 @@ WimaxPhy::GetSymbolsPerFrame (void) const
 {
   return m_symbolsPerFrame;
 }
+
 Ptr<Object>
 WimaxPhy::GetMobility (void)
 {
@@ -426,7 +436,6 @@ void
 WimaxPhy::SetMobility (Ptr<Object> mobility)
 {
   m_mobility = mobility;
-
 }
 
 } // namespace ns3

@@ -16,11 +16,11 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#include "ns3/address.h"
 #include "ns3/application.h"
 #include "ns3/node.h"
 #include "ns3/ptr.h"
 #include "ns3/socket.h"
-#include "ns3/address.h"
 
 namespace ns3
 {
@@ -64,10 +64,10 @@ public:
 private:
   virtual void StartApplication (void);
   virtual void StopApplication (void);
-  Address m_peer;         //!< Peer's address.
-  Ptr<Node> m_node;       //!< Node pointer
-  Ptr<Socket> m_socket;   //!< Socket.
-  bool m_isSetup;         //!< True if the socket is connected.
-  bool m_isConnected;     //!< True if the socket setup has been done.
+  Address m_peer;       //!< Peer's address.
+  Ptr<Node> m_node;     //!< Node pointer
+  Ptr<Socket> m_socket; //!< Socket.
+  bool m_isSetup;       //!< True if the socket is connected.
+  bool m_isConnected;   //!< True if the socket setup has been done.
 };
-}
+} // namespace ns3

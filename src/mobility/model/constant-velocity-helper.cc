@@ -17,37 +17,41 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include "ns3/simulator.h"
-#include "ns3/rectangle.h"
-#include "ns3/box.h"
-#include "ns3/log.h"
 #include "constant-velocity-helper.h"
 
-namespace ns3 {
+#include "ns3/box.h"
+#include "ns3/log.h"
+#include "ns3/rectangle.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ConstantVelocityHelper");
 
 ConstantVelocityHelper::ConstantVelocityHelper ()
-  : m_paused (true)
+    : m_paused (true)
 {
   NS_LOG_FUNCTION (this);
 }
-ConstantVelocityHelper::ConstantVelocityHelper (const Vector &position)
-  : m_position (position),
-    m_paused (true)
+
+ConstantVelocityHelper::ConstantVelocityHelper (const Vector& position)
+    : m_position (position),
+      m_paused (true)
 {
   NS_LOG_FUNCTION (this << position);
 }
-ConstantVelocityHelper::ConstantVelocityHelper (const Vector &position,
-                                                const Vector &vel)
-  : m_position (position),
-    m_velocity (vel),
-    m_paused (true)
+
+ConstantVelocityHelper::ConstantVelocityHelper (const Vector& position, const Vector& vel)
+    : m_position (position),
+      m_velocity (vel),
+      m_paused (true)
 {
   NS_LOG_FUNCTION (this << position << vel);
 }
+
 void
-ConstantVelocityHelper::SetPosition (const Vector &position)
+ConstantVelocityHelper::SetPosition (const Vector& position)
 {
   NS_LOG_FUNCTION (this << position);
   m_position = position;
@@ -68,8 +72,9 @@ ConstantVelocityHelper::GetVelocity (void) const
   NS_LOG_FUNCTION (this);
   return m_paused ? Vector (0.0, 0.0, 0.0) : m_velocity;
 }
+
 void
-ConstantVelocityHelper::SetVelocity (const Vector &vel)
+ConstantVelocityHelper::SetVelocity (const Vector& vel)
 {
   NS_LOG_FUNCTION (this << vel);
   m_velocity = vel;
@@ -95,7 +100,7 @@ ConstantVelocityHelper::Update (void) const
 }
 
 void
-ConstantVelocityHelper::UpdateWithBounds (const Rectangle &bounds) const
+ConstantVelocityHelper::UpdateWithBounds (const Rectangle& bounds) const
 {
   NS_LOG_FUNCTION (this << bounds);
   Update ();
@@ -106,7 +111,7 @@ ConstantVelocityHelper::UpdateWithBounds (const Rectangle &bounds) const
 }
 
 void
-ConstantVelocityHelper::UpdateWithBounds (const Box &bounds) const
+ConstantVelocityHelper::UpdateWithBounds (const Box& bounds) const
 {
   NS_LOG_FUNCTION (this << bounds);
   Update ();

@@ -18,10 +18,12 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include "ns3/log.h"
 #include "microwave-oven-spectrum-value-helper.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("MicrowaveOvenSpectrumValue");
 
@@ -54,8 +56,6 @@ public:
   }
 } g_MicrowaveOvenSpectrumModel5MhzInitializerInstance; //!< MWO model #2
 
-
-
 /**
  * \ingroup spectrum
  * Init a static class containing the MWO #1 model (6Mhz)
@@ -80,14 +80,10 @@ public:
   }
 } g_MicrowaveOvenSpectrumModel6MhzInitializerInstance; //!< MWO model #1
 
-
-
-
-
 Ptr<SpectrumValue>
 MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo1 ()
 {
-  Ptr<SpectrumValue> psd = Create <SpectrumValue> (g_MicrowaveOvenSpectrumModel6Mhz);
+  Ptr<SpectrumValue> psd = Create<SpectrumValue> (g_MicrowaveOvenSpectrumModel6Mhz);
 
   // values from this paper:
   // Tanim M. Taher, Matthew J. Misurac, Joseph L. LoCicero, and Donald R. Ucci,
@@ -125,8 +121,6 @@ MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo1 ()
   return psd;
 }
 
-
-
 Ptr<SpectrumValue>
 MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo2 ()
 {
@@ -139,7 +133,7 @@ MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo2 ()
   // two samples per division. The values used here are an approximation
   // of what appears in the figure.
 
-  Ptr<SpectrumValue> psd = Create <SpectrumValue> (g_MicrowaveOvenSpectrumModel5Mhz);
+  Ptr<SpectrumValue> psd = Create<SpectrumValue> (g_MicrowaveOvenSpectrumModel5Mhz);
 
   (*psd)[0] = -68;
   (*psd)[1] = -68;
@@ -167,7 +161,5 @@ MicrowaveOvenSpectrumValueHelper::CreatePowerSpectralDensityMwo2 ()
 
   return psd;
 }
-
-
 
 } // namespace ns3

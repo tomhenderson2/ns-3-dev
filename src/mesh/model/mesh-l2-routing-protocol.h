@@ -22,11 +22,12 @@
 #ifndef MESH_L2_ROUTING_PROTOCOL_H
 #define MESH_L2_ROUTING_PROTOCOL_H
 
-#include "ns3/object.h"
 #include "ns3/mac48-address.h"
+#include "ns3/object.h"
 #include "ns3/packet.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 class MeshPointDevice;
@@ -36,8 +37,9 @@ class MeshPointDevice;
  *
  * \brief Interface for L2 mesh routing protocol and mesh point communication.
  *
- * Every mesh routing protocol must implement this interface. Each mesh point (MeshPointDevice) is supposed
- * to know single L2RoutingProtocol to work with, see MeshPointDevice::SetRoutingProtocol ().
+ * Every mesh routing protocol must implement this interface. Each mesh point (MeshPointDevice) is
+ * supposed to know single L2RoutingProtocol to work with, see MeshPointDevice::SetRoutingProtocol
+ * ().
  *
  * This interface is similar to ipv4 routing protocol base class.
  */
@@ -71,16 +73,18 @@ public:
    *
    * \param protocol    ethernet 'Protocol' field, needed to form a proper MAC-layer header
    *
-   * \param uint32_t    outcoming interface to use or 0xffffffff if packet should be sent by ALL interfaces
+   * \param uint32_t    outcoming interface to use or 0xffffffff if packet should be sent by ALL
+   * interfaces
    */
-  typedef Callback<void, /* return type */
-                   bool, /* flag */
-                   Ptr<Packet>, /* packet */
+  typedef Callback<void,         /* return type */
+                   bool,         /* flag */
+                   Ptr<Packet>,  /* packet */
                    Mac48Address, /* src */
                    Mac48Address, /* dst */
-                   uint16_t, /* protocol */
-                   uint32_t /* out interface ID */
-                   > RouteReplyCallback;
+                   uint16_t,     /* protocol */
+                   uint32_t      /* out interface ID */
+                   >
+      RouteReplyCallback;
   /**
    * Request routing information, all packets must go through this request.
    *
@@ -97,8 +101,13 @@ public:
    * \param routeReply    callback to be invoked after route discovery procedure, supposed
    *                      to really send packet using routing information.
    */
-  virtual bool RequestRoute (uint32_t sourceIface, const Mac48Address source, const Mac48Address destination, Ptr<
-                               const Packet> packet, uint16_t protocolType, RouteReplyCallback routeReply) = 0;
+  virtual bool RequestRoute (uint32_t sourceIface,
+                             const Mac48Address source,
+                             const Mac48Address destination,
+                             Ptr<const Packet> packet,
+                             uint16_t protocolType,
+                             RouteReplyCallback routeReply)
+      = 0;
   /**
    * \brief When packet is ready to go to upper layer, protocol must
    * remove all its information: tags, header, etc. So,
@@ -113,22 +122,24 @@ public:
    * \attention protocol type is passed by reference, because may be
    * changed
    */
-  virtual bool RemoveRoutingStuff (uint32_t fromIface, const Mac48Address source, const Mac48Address destination, Ptr<
-                                     Packet> packet, uint16_t & protocolType) = 0;
+  virtual bool RemoveRoutingStuff (uint32_t fromIface,
+                                   const Mac48Address source,
+                                   const Mac48Address destination,
+                                   Ptr<Packet> packet,
+                                   uint16_t& protocolType)
+      = 0;
   /**
    * Set host mesh point, analog of SetNode (...) methods for upper layer protocols.
    *
    * \param mp the mesh point device
    */
-  void
-  SetMeshPoint (Ptr<MeshPointDevice> mp);
+  void SetMeshPoint (Ptr<MeshPointDevice> mp);
   /**
    * Each mesh protocol must be installed on the mesh point to work.
    *
    * \returns the mesh point device
    */
-  Ptr<MeshPointDevice>
-  GetMeshPoint () const;
+  Ptr<MeshPointDevice> GetMeshPoint () const;
 
 protected:
   /// Host mesh point

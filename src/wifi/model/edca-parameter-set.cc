@@ -19,19 +19,22 @@
  */
 
 #include "edca-parameter-set.h"
+
 #include <cmath>
 
-namespace ns3 {
+namespace ns3
+{
 
 EdcaParameterSet::EdcaParameterSet ()
-  : m_qosInfo (0),
-    m_reserved (0),
-    m_acBE (0),
-    m_acBK (0),
-    m_acVI (0),
-    m_acVO (0),
-    m_qosSupported (0)
-{}
+    : m_qosInfo (0),
+      m_reserved (0),
+      m_acBE (0),
+      m_acBK (0),
+      m_acVI (0),
+      m_acVO (0),
+      m_qosSupported (0)
+{
+}
 
 WifiInformationElementId
 EdcaParameterSet::ElementId () const
@@ -349,4 +352,4 @@ EdcaParameterSet::DeserializeInformationField (Buffer::Iterator start, uint8_t l
   return length;
 }
 
-} //namespace ns3
+} // namespace ns3

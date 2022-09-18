@@ -19,16 +19,17 @@
 #ifndef POINT_TO_POINT_STAR_HELPER_H
 #define POINT_TO_POINT_STAR_HELPER_H
 
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-interface-container.h"
+#include "ns3/ipv6-address-helper.h"
+#include "ns3/ipv6-interface-container.h"
+#include "ns3/point-to-point-helper.h"
+
 #include <string>
 
-#include "ns3/point-to-point-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/ipv6-address-helper.h"
-#include "ns3/internet-stack-helper.h"
-#include "ns3/ipv4-interface-container.h"
-#include "ns3/ipv6-interface-container.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \defgroup point-to-point-layout Point-to-Point Layout Helpers
@@ -55,8 +56,7 @@ public:
    * \param p2pHelper the link helper for p2p links,
    *        used to link nodes together
    */
-  PointToPointStarHelper (uint32_t numSpokes,
-                          PointToPointHelper p2pHelper);
+  PointToPointStarHelper (uint32_t numSpokes, PointToPointHelper p2pHelper);
 
   ~PointToPointStarHelper ();
 
@@ -139,14 +139,14 @@ public:
   void BoundingBox (double ulx, double uly, double lrx, double lry);
 
 private:
-  NodeContainer m_hub;              //!< Hub node
-  NetDeviceContainer m_hubDevices;  //!< Hub node NetDevices
-  NodeContainer m_spokes;                     //!< Spoke nodes
-  NetDeviceContainer m_spokeDevices;          //!< Spoke nodes NetDevices
-  Ipv4InterfaceContainer m_hubInterfaces;     //!< IPv4 hub interfaces
-  Ipv4InterfaceContainer m_spokeInterfaces;   //!< IPv4 spoke nodes interfaces
-  Ipv6InterfaceContainer m_hubInterfaces6;    //!< IPv6 hub interfaces
-  Ipv6InterfaceContainer m_spokeInterfaces6;  //!< IPv6 spoke nodes interfaces
+  NodeContainer m_hub;                       //!< Hub node
+  NetDeviceContainer m_hubDevices;           //!< Hub node NetDevices
+  NodeContainer m_spokes;                    //!< Spoke nodes
+  NetDeviceContainer m_spokeDevices;         //!< Spoke nodes NetDevices
+  Ipv4InterfaceContainer m_hubInterfaces;    //!< IPv4 hub interfaces
+  Ipv4InterfaceContainer m_spokeInterfaces;  //!< IPv4 spoke nodes interfaces
+  Ipv6InterfaceContainer m_hubInterfaces6;   //!< IPv6 hub interfaces
+  Ipv6InterfaceContainer m_spokeInterfaces6; //!< IPv6 spoke nodes interfaces
 };
 
 } // namespace ns3

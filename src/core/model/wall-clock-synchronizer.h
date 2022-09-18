@@ -30,7 +30,8 @@
  * ns3::WallClockSynchronizer declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * @ingroup realtime

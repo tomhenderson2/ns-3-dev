@@ -22,19 +22,17 @@
  *
  */
 
-#include <ctime>
-
-#include <sstream>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/network-module.h"
 #include "ns3/nix-vector-helper.h"
-
+#include "ns3/point-to-point-module.h"
 #include "ns3/topology-read-module.h"
+
+#include <ctime>
 #include <list>
+#include <sstream>
 
 /**
  * \file
@@ -73,31 +71,28 @@ NS_LOG_COMPONENT_DEFINE ("TopologyCreationExperiment");
  * \param p received packet
  * \param ad sender address
  */
-static void SinkRx (Ptr<const Packet> p, const Address &ad)
+static void
+SinkRx (Ptr<const Packet> p, const Address& ad)
 {
   Ipv4Header ipv4;
   p->PeekHeader (ipv4);
   std::cout << "TTL: " << (unsigned)ipv4.GetTtl () << std::endl;
 }
 
-
 // ----------------------------------------------------------------------
 // -- main
 // ----------------------------------------------
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
-
   std::string format ("Inet");
   std::string input ("src/topology-read/examples/Inet_small_toposample.txt");
 
   // Set up command line parameters used to control the experiment.
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("format", "Format to use for data input [Orbis|Inet|Rocketfuel].",
-                format);
-  cmd.AddValue ("input", "Name of the input file.",
-                input);
+  cmd.AddValue ("format", "Format to use for data input [Orbis|Inet|Rocketfuel].", format);
+  cmd.AddValue ("input", "Name of the input file.", input);
   cmd.Parse (argc, argv);
-
 
   // ------------------------------------------------------------
   // -- Read topology data.
@@ -130,7 +125,7 @@ int main (int argc, char *argv[])
 
   // Setup NixVector Routing
   Ipv4NixVectorHelper nixRouting;
-  stack.SetRoutingHelper (nixRouting);  // has effect on the next Install ()
+  stack.SetRoutingHelper (nixRouting); // has effect on the next Install ()
   stack.Install (nodes);
 
   NS_LOG_INFO ("creating IPv4 addresses");
@@ -143,7 +138,7 @@ int main (int argc, char *argv[])
   NodeContainer* nc = new NodeContainer[totlinks];
   TopologyReader::ConstLinksIterator iter;
   int i = 0;
-  for ( iter = inFile->LinksBegin (); iter != inFile->LinksEnd (); iter++, i++ )
+  for (iter = inFile->LinksBegin (); iter != inFile->LinksEnd (); iter++, i++)
     {
       nc[i] = NodeContainer (iter->GetFromNode (), iter->GetToNode ());
     }
@@ -168,7 +163,6 @@ int main (int argc, char *argv[])
       address.NewNetwork ();
     }
 
-
   uint32_t totalNodes = nodes.GetN ();
   Ptr<UniformRandomVariable> unifRandom = CreateObject<UniformRandomVariable> ();
   unifRandom->SetAttribute ("Min", DoubleValue (0));
@@ -178,23 +172,23 @@ int main (int argc, char *argv[])
 
   Ptr<Node> randomServerNode = nodes.Get (randomServerNumber);
   Ptr<Ipv4> ipv4Server = randomServerNode->GetObject<Ipv4> ();
-  Ipv4InterfaceAddress iaddrServer = ipv4Server->GetAddress (1,0);
+  Ipv4InterfaceAddress iaddrServer = ipv4Server->GetAddress (1, 0);
   Ipv4Address ipv4AddrServer = iaddrServer.GetLocal ();
 
   // ------------------------------------------------------------
   // -- Send around packets to check the ttl
   // --------------------------------------------
   Config::SetDefault ("ns3::Ipv4RawSocketImpl::Protocol", StringValue ("2"));
-  InetSocketAddress dst = InetSocketAddress ( ipv4AddrServer );
+  InetSocketAddress dst = InetSocketAddress (ipv4AddrServer);
 
   OnOffHelper onoff = OnOffHelper ("ns3::Ipv4RawSocketFactory", dst);
   onoff.SetConstantRate (DataRate (15000));
   onoff.SetAttribute ("PacketSize", UintegerValue (1200));
 
   NodeContainer clientNodes;
-  for ( unsigned int i = 0; i < nodes.GetN (); i++ )
+  for (unsigned int i = 0; i < nodes.GetN (); i++)
     {
-      if (i != randomServerNumber )
+      if (i != randomServerNumber)
         {
           Ptr<Node> clientNode = nodes.Get (i);
           clientNodes.Add (clientNode);

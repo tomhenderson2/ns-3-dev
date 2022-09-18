@@ -2,15 +2,15 @@
 
 // Include a header file from your module to test.
 #include "ns3/double-probe.h"
-#include "ns3/test.h"
+#include "ns3/names.h"
+#include "ns3/nstime.h"
+#include "ns3/object.h"
 #include "ns3/random-variable-stream.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
 #include "ns3/trace-source-accessor.h"
 #include "ns3/traced-value.h"
-#include "ns3/nstime.h"
-#include "ns3/simulator.h"
-#include "ns3/object.h"
 #include "ns3/type-id.h"
-#include "ns3/names.h"
 
 using namespace ns3;
 
@@ -27,62 +27,73 @@ public:
    * \return The object TypeId.
    */
   static TypeId GetTypeId (void);
+
   SampleEmitter ()
   {
     m_var = CreateObject<ExponentialRandomVariable> ();
   }
+
   virtual ~SampleEmitter ()
-  {}
+  {
+  }
+
   /// Start emission of data.
-  void Start ()
+  void
+  Start ()
   {
     Reschedule ();
   }
+
   /// Reschedule a report \sa Report
-  void Reschedule ()
+  void
+  Reschedule ()
   {
     m_time = m_var->GetValue ();
     Simulator::Schedule (Seconds (m_time), &SampleEmitter::Report, this);
     m_time += Simulator::Now ().GetSeconds ();
   }
+
   /// \return the time delta of the next report.
-  double GetTime ()
+  double
+  GetTime ()
   {
     return m_time;
   }
+
   /// \return a random variable, different for each reschedule.
-  double GetValue ()
+  double
+  GetValue ()
   {
     return aux;
   }
 
 private:
   /// Reports a new value and reschedules \sa Reschedule
-  void Report ()
+  void
+  Report ()
   {
     aux = m_var->GetValue ();
     m_trace = aux;
     Reschedule ();
   }
-  Ptr<ExponentialRandomVariable> m_var; //!< Random value generator.
-  double m_time;  //!< Delta time between reschedules.
-  TracedValue<double> m_trace; //!< Trace
-  double aux; //!< Emitted value.
-};
 
+  Ptr<ExponentialRandomVariable> m_var; //!< Random value generator.
+  double m_time;                        //!< Delta time between reschedules.
+  TracedValue<double> m_trace;          //!< Trace
+  double aux;                           //!< Emitted value.
+};
 
 TypeId
 SampleEmitter::GetTypeId (void)
 {
   static TypeId tid = TypeId ("SampleEmitter")
-    .SetParent<Object> ()
-    .AddTraceSource ("Emitter", "XX",
-                     MakeTraceSourceAccessor (&SampleEmitter::m_trace),
-                     "ns3::TracedValueCallback::Double")
-  ;
+                          .SetParent<Object> ()
+                          .AddTraceSource ("Emitter",
+                                           "XX",
+                                           MakeTraceSourceAccessor (&SampleEmitter::m_trace),
+                                           "ns3::TracedValueCallback::Double");
   return tid;
 }
-
 
 /**
  * \ingroup stats-tests
@@ -105,27 +116,36 @@ private:
    * \param newValue New value
    */
   void TraceSink (std::string context, double oldValue, double newValue);
-  uint32_t m_objectProbed;  //!< Number of probes by Object
-  uint32_t m_pathProbed;    //!< Number of probed by Path
-  Ptr<SampleEmitter> m_s;   //!< Sample emitter pointer
+  uint32_t m_objectProbed; //!< Number of probes by Object
+  uint32_t m_pathProbed;   //!< Number of probed by Path
+  Ptr<SampleEmitter> m_s;  //!< Sample emitter pointer
 };
 
 ProbeTestCase1::ProbeTestCase1 ()
-  : TestCase ("basic probe test case"),
-    m_objectProbed (0),
-    m_pathProbed (0)
-{}
+    : TestCase ("basic probe test case"),
+      m_objectProbed (0),
+      m_pathProbed (0)
+{
+}
 
 ProbeTestCase1::~ProbeTestCase1 ()
-{}
+{
+}
 
 void
 ProbeTestCase1::TraceSink (std::string context, double oldValue, double newValue)
 {
-  NS_TEST_ASSERT_MSG_GT (Simulator::Now (), Seconds (100), "Probed a value outside of the time window");
-  NS_TEST_ASSERT_MSG_LT (Simulator::Now (), Seconds (200), "Probed a value outside of the time window");
+  NS_TEST_ASSERT_MSG_GT (Simulator::Now (),
+                         Seconds (100),
+                         "Probed a value outside of the time window");
+  NS_TEST_ASSERT_MSG_LT (Simulator::Now (),
+                         Seconds (200),
+                         "Probed a value outside of the time window");
 
-  NS_TEST_ASSERT_MSG_EQ_TOL (m_s->GetValue (), newValue, 0.00001, "Value probed different than value in the variable");
+  NS_TEST_ASSERT_MSG_EQ_TOL (m_s->GetValue (),
+                             newValue,
+                             0.00001,
+                             "Value probed different than value in the variable");
 
   if (context == "testProbe")
     {
@@ -184,7 +204,6 @@ ProbeTestCase1::DoRun (void)
   Simulator::Destroy ();
 }
 
-
 /**
  * \ingroup stats-tests
  *
@@ -197,11 +216,10 @@ public:
 };
 
 ProbeTestSuite::ProbeTestSuite ()
-  : TestSuite ("double-probe", UNIT)
+    : TestSuite ("double-probe", UNIT)
 {
   AddTestCase (new ProbeTestCase1, TestCase::QUICK);
 }
 
 /// Static variable for test initialization
 static ProbeTestSuite probeTestSuite;
-

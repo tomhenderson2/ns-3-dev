@@ -19,115 +19,136 @@
  *                              <amine.ismail@udcast.com>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "ns3/node.h"
-#include "ns3/uinteger.h"
-#include "ns3/double.h"
-#include "ns3/string.h"
-#include "wimax-net-device.h"
 #include "simple-ofdm-wimax-phy.h"
-#include "wimax-channel.h"
-#include "ns3/packet-burst.h"
-#include "wimax-mac-header.h"
-#include "simple-ofdm-wimax-channel.h"
-#include "ns3/trace-source-accessor.h"
-#include <string>
-#include <cmath>
 
-namespace ns3 {
+#include "simple-ofdm-wimax-channel.h"
+#include "wimax-channel.h"
+#include "wimax-mac-header.h"
+#include "wimax-net-device.h"
+
+#include "ns3/double.h"
+#include "ns3/node.h"
+#include "ns3/packet-burst.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/uinteger.h"
+
+#include <cmath>
+#include <string>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SimpleOfdmWimaxPhy");
 
 NS_OBJECT_ENSURE_REGISTERED (SimpleOfdmWimaxPhy);
 
-TypeId SimpleOfdmWimaxPhy::GetTypeId (void)
+TypeId
+SimpleOfdmWimaxPhy::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SimpleOfdmWimaxPhy")
-    .SetParent<WimaxPhy> ()
-    .SetGroupName ("Wimax")
+  static TypeId tid
+      = TypeId ("ns3::SimpleOfdmWimaxPhy")
+            .SetParent<WimaxPhy> ()
+            .SetGroupName ("Wimax")
 
-    .AddConstructor<SimpleOfdmWimaxPhy> ()
+            .AddConstructor<SimpleOfdmWimaxPhy> ()
 
-    .AddAttribute ("NoiseFigure",
-                   "Loss (dB) in the Signal-to-Noise-Ratio due to non-idealities in the receiver.",
-                   DoubleValue (5),
-                   MakeDoubleAccessor (&SimpleOfdmWimaxPhy::SetNoiseFigure, &SimpleOfdmWimaxPhy::GetNoiseFigure),
-                   MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "NoiseFigure",
+                "Loss (dB) in the Signal-to-Noise-Ratio due to non-idealities in the receiver.",
+                DoubleValue (5),
+                MakeDoubleAccessor (&SimpleOfdmWimaxPhy::SetNoiseFigure,
+                                    &SimpleOfdmWimaxPhy::GetNoiseFigure),
+                MakeDoubleChecker<double> ())
 
-    .AddAttribute ("TxPower",
-                   "Transmission power (dB).",
-                   DoubleValue (30),
-                   MakeDoubleAccessor (&SimpleOfdmWimaxPhy::SetTxPower, &SimpleOfdmWimaxPhy::GetTxPower),
-                   MakeDoubleChecker<double> ())
+            .AddAttribute ("TxPower",
+                           "Transmission power (dB).",
+                           DoubleValue (30),
+                           MakeDoubleAccessor (&SimpleOfdmWimaxPhy::SetTxPower,
+                                               &SimpleOfdmWimaxPhy::GetTxPower),
+                           MakeDoubleChecker<double> ())
 
-    .AddAttribute ("G",
-                   "This is the ratio of CP time to useful time.",
-                   DoubleValue (0.25),
-                   MakeDoubleAccessor (&SimpleOfdmWimaxPhy::DoSetGValue, &SimpleOfdmWimaxPhy::DoGetGValue),
-                   MakeDoubleChecker<double> ())
+            .AddAttribute ("G",
+                           "This is the ratio of CP time to useful time.",
+                           DoubleValue (0.25),
+                           MakeDoubleAccessor (&SimpleOfdmWimaxPhy::DoSetGValue,
+                                               &SimpleOfdmWimaxPhy::DoGetGValue),
+                           MakeDoubleChecker<double> ())
 
-    .AddAttribute ("TxGain",
-                   "Transmission gain (dB).",
-                   DoubleValue (0),
-                   MakeDoubleAccessor (&SimpleOfdmWimaxPhy::SetTxGain, &SimpleOfdmWimaxPhy::GetTxGain),
-                   MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "TxGain",
+                "Transmission gain (dB).",
+                DoubleValue (0),
+                MakeDoubleAccessor (&SimpleOfdmWimaxPhy::SetTxGain, &SimpleOfdmWimaxPhy::GetTxGain),
+                MakeDoubleChecker<double> ())
 
-    .AddAttribute ("RxGain",
-                   "Reception gain (dB).",
-                   DoubleValue (0),
-                   MakeDoubleAccessor (&SimpleOfdmWimaxPhy::SetRxGain, &SimpleOfdmWimaxPhy::GetRxGain),
-                   MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "RxGain",
+                "Reception gain (dB).",
+                DoubleValue (0),
+                MakeDoubleAccessor (&SimpleOfdmWimaxPhy::SetRxGain, &SimpleOfdmWimaxPhy::GetRxGain),
+                MakeDoubleChecker<double> ())
 
-    .AddAttribute ("Nfft",
-                   "FFT size",
-                   UintegerValue (256),
-                   MakeUintegerAccessor (&SimpleOfdmWimaxPhy::DoSetNfft, &SimpleOfdmWimaxPhy::DoGetNfft),
-                   MakeUintegerChecker<uint16_t> (256, 1024))
+            .AddAttribute ("Nfft",
+                           "FFT size",
+                           UintegerValue (256),
+                           MakeUintegerAccessor (&SimpleOfdmWimaxPhy::DoSetNfft,
+                                                 &SimpleOfdmWimaxPhy::DoGetNfft),
+                           MakeUintegerChecker<uint16_t> (256, 1024))
 
-    .AddAttribute ("TraceFilePath",
-                   "Path to the directory containing SNR to block error rate files",
-                   StringValue (""),
-                   MakeStringAccessor (&SimpleOfdmWimaxPhy::GetTraceFilePath,
-                                       &SimpleOfdmWimaxPhy::SetTraceFilePath),
-                   MakeStringChecker ())
+            .AddAttribute ("TraceFilePath",
+                           "Path to the directory containing SNR to block error rate files",
+                           StringValue (""),
+                           MakeStringAccessor (&SimpleOfdmWimaxPhy::GetTraceFilePath,
+                                               &SimpleOfdmWimaxPhy::SetTraceFilePath),
+                           MakeStringChecker ())
 
-    .AddTraceSource ("Rx", "Receive trace",
-                     MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_traceRx),
-                     "ns3::PacketBurst::TracedCallback")
-    .AddTraceSource ("Tx", "Transmit trace",
-                     MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_traceTx),
-                     "ns3::PacketBurst::TracedCallback")
+            .AddTraceSource ("Rx",
+                             "Receive trace",
+                             MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_traceRx),
+                             "ns3::PacketBurst::TracedCallback")
+            .AddTraceSource ("Tx",
+                             "Transmit trace",
+                             MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_traceTx),
+                             "ns3::PacketBurst::TracedCallback")
 
-    .AddTraceSource ("PhyTxBegin",
-                     "Trace source indicating a packet has begun transmitting over the channel medium",
-                     MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyTxBeginTrace),
-                     "ns3::PacketBurst::TracedCallback")
+            .AddTraceSource (
+                "PhyTxBegin",
+                "Trace source indicating a packet has begun transmitting over the channel medium",
+                MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyTxBeginTrace),
+                "ns3::PacketBurst::TracedCallback")
 
-    .AddTraceSource ("PhyTxEnd",
-                     "Trace source indicating a packet has been completely transmitted over the channel",
-                     MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyTxEndTrace),
-                     "ns3::PacketBurst::TracedCallback")
+            .AddTraceSource (
+                "PhyTxEnd",
+                "Trace source indicating a packet has been completely transmitted over the channel",
+                MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyTxEndTrace),
+                "ns3::PacketBurst::TracedCallback")
 
-    .AddTraceSource ("PhyTxDrop",
-                     "Trace source indicating a packet has been dropped by the device during transmission",
-                     MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyTxDropTrace),
-                     "ns3::PacketBurst::TracedCallback")
+            .AddTraceSource ("PhyTxDrop",
+                             "Trace source indicating a packet has been dropped by the device "
+                             "during transmission",
+                             MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyTxDropTrace),
+                             "ns3::PacketBurst::TracedCallback")
 
-    .AddTraceSource ("PhyRxBegin",
-                     "Trace source indicating a packet has begun being received from the channel medium by the device",
-                     MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyRxBeginTrace),
-                     "ns3::PacketBurst::TracedCallback")
+            .AddTraceSource ("PhyRxBegin",
+                             "Trace source indicating a packet has begun being received from the "
+                             "channel medium by the device",
+                             MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyRxBeginTrace),
+                             "ns3::PacketBurst::TracedCallback")
 
-    .AddTraceSource ("PhyRxEnd",
-                     "Trace source indicating a packet has been completely received from the channel medium by the device",
-                     MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyRxEndTrace),
-                     "ns3::PacketBurst::TracedCallback")
+            .AddTraceSource ("PhyRxEnd",
+                             "Trace source indicating a packet has been completely received from "
+                             "the channel medium by the device",
+                             MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyRxEndTrace),
+                             "ns3::PacketBurst::TracedCallback")
 
-    .AddTraceSource ("PhyRxDrop",
-                     "Trace source indicating a packet has been dropped by the device during reception",
-                     MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyRxDropTrace),
-                     "ns3::PacketBurst::TracedCallback");
+            .AddTraceSource (
+                "PhyRxDrop",
+                "Trace source indicating a packet has been dropped by the device during reception",
+                MakeTraceSourceAccessor (&SimpleOfdmWimaxPhy::m_phyRxDropTrace),
+                "ns3::PacketBurst::TracedCallback");
   return tid;
 }
 
@@ -151,13 +172,13 @@ SimpleOfdmWimaxPhy::InitSimpleOfdmWimaxPhy (void)
   m_rxGain = 0;
   m_txGain = 0;
   m_nfft = 256;
-  m_g = (double) 1 / 4;
+  m_g = (double)1 / 4;
   SetNrCarriers (192);
   m_fecBlocks = new std::list<bvec>;
   m_receivedFecBlocks = new std::list<bvec>;
   m_currentBurstSize = 0;
-  m_noiseFigure = 5; // dB
-  m_txPower = 30; // dBm
+  m_noiseFigure = 5;       // dB
+  m_txPower = 30;          // dBm
   SetBandwidth (10000000); // 10Mhz
   m_nbErroneousBlock = 0;
   m_nrRecivedFecBlocks = 0;
@@ -169,11 +190,11 @@ SimpleOfdmWimaxPhy::SimpleOfdmWimaxPhy (void)
   m_URNG = CreateObject<UniformRandomVariable> ();
 
   InitSimpleOfdmWimaxPhy ();
-  m_snrToBlockErrorRateManager->SetTraceFilePath ((char*) "");
+  m_snrToBlockErrorRateManager->SetTraceFilePath ((char*)"");
   m_snrToBlockErrorRateManager->LoadTraces ();
 }
 
-SimpleOfdmWimaxPhy::SimpleOfdmWimaxPhy (char * tracesPath)
+SimpleOfdmWimaxPhy::SimpleOfdmWimaxPhy (char* tracesPath)
 {
   InitSimpleOfdmWimaxPhy ();
   m_snrToBlockErrorRateManager->SetTraceFilePath (tracesPath);
@@ -181,7 +202,8 @@ SimpleOfdmWimaxPhy::SimpleOfdmWimaxPhy (char * tracesPath)
 }
 
 SimpleOfdmWimaxPhy::~SimpleOfdmWimaxPhy (void)
-{}
+{
+}
 
 void
 SimpleOfdmWimaxPhy::ActivateLoss (bool loss)
@@ -190,7 +212,7 @@ SimpleOfdmWimaxPhy::ActivateLoss (bool loss)
 }
 
 void
-SimpleOfdmWimaxPhy::SetSNRToBlockErrorRateTracesPath (char * tracesPath)
+SimpleOfdmWimaxPhy::SetSNRToBlockErrorRateTracesPath (char* tracesPath)
 {
   m_snrToBlockErrorRateManager->SetTraceFilePath (tracesPath);
   m_snrToBlockErrorRateManager->ReLoadTraces ();
@@ -213,6 +235,7 @@ SimpleOfdmWimaxPhy::GetTxPower (void) const
 {
   return m_txPower;
 }
+
 void
 SimpleOfdmWimaxPhy::SetTxPower (double txPower)
 {
@@ -224,6 +247,7 @@ SimpleOfdmWimaxPhy::GetNoiseFigure (void) const
 {
   return m_noiseFigure;
 }
+
 void
 SimpleOfdmWimaxPhy::SetNoiseFigure (double noiseFigure)
 {
@@ -248,14 +272,13 @@ SimpleOfdmWimaxPhy::DoAttach (Ptr<WimaxChannel> channel)
 }
 
 void
-SimpleOfdmWimaxPhy::Send (SendParams *params)
+SimpleOfdmWimaxPhy::Send (SendParams* params)
 {
-  OfdmSendParams *o_params = dynamic_cast<OfdmSendParams*> (params);
+  OfdmSendParams* o_params = dynamic_cast<OfdmSendParams*> (params);
   NS_ASSERT (o_params != 0);
   Send (o_params->GetBurst (),
-        (WimaxPhy::ModulationType) o_params->GetModulationType (),
+        (WimaxPhy::ModulationType)o_params->GetModulationType (),
         o_params->GetDirection ());
-
 }
 
 WimaxPhy::PhyType
@@ -269,7 +292,6 @@ SimpleOfdmWimaxPhy::Send (Ptr<PacketBurst> burst,
                           WimaxPhy::ModulationType modulationType,
                           uint8_t direction)
 {
-
   if (GetState () != PHY_STATE_TX)
     {
       m_currentBurstSize = burst->GetSize ();
@@ -294,7 +316,8 @@ SimpleOfdmWimaxPhy::StartSendDummyFecBlock (bool isFirstBlock,
       m_blockTime = GetBlockTransmissionTime (modulationType);
     }
 
-  SimpleOfdmWimaxChannel *channel = dynamic_cast<SimpleOfdmWimaxChannel*> (PeekPointer (GetChannel ()));
+  SimpleOfdmWimaxChannel* channel
+      = dynamic_cast<SimpleOfdmWimaxChannel*> (PeekPointer (GetChannel ()));
   NS_ASSERT (channel != 0);
 
   if (m_nrRemainingBlocksToSend == 1)
@@ -317,13 +340,15 @@ SimpleOfdmWimaxPhy::StartSendDummyFecBlock (bool isFirstBlock,
                  m_currentBurst);
 
   m_nrRemainingBlocksToSend--;
-  Simulator::Schedule (m_blockTime, &SimpleOfdmWimaxPhy::EndSendFecBlock, this, modulationType, direction);
+  Simulator::Schedule (m_blockTime,
+                       &SimpleOfdmWimaxPhy::EndSendFecBlock,
+                       this,
+                       modulationType,
+                       direction);
 }
 
-
 void
-SimpleOfdmWimaxPhy::EndSendFecBlock (WimaxPhy::ModulationType modulationType,
-                                     uint8_t direction)
+SimpleOfdmWimaxPhy::EndSendFecBlock (WimaxPhy::ModulationType modulationType, uint8_t direction)
 {
   m_nrFecBlocksSent++;
   SetState (PHY_STATE_IDLE);
@@ -336,7 +361,7 @@ SimpleOfdmWimaxPhy::EndSendFecBlock (WimaxPhy::ModulationType modulationType,
     }
   else
     {
-      StartSendDummyFecBlock (false,modulationType,direction);
+      StartSendDummyFecBlock (false, modulationType, direction);
     }
 }
 
@@ -355,12 +380,12 @@ SimpleOfdmWimaxPhy::StartReceive (uint32_t burstSize,
                                   double rxPower,
                                   Ptr<PacketBurst> burst)
 {
-
   uint8_t drop = 0;
   double Nwb = -114 + m_noiseFigure + 10 * std::log (GetBandwidth () / 1000000000.0) / 2.303;
   double SNR = rxPower - Nwb;
 
-  SNRToBlockErrorRateRecord * record = m_snrToBlockErrorRateManager->GetSNRToBlockErrorRateRecord (SNR, modulationType);
+  SNRToBlockErrorRateRecord* record
+      = m_snrToBlockErrorRateManager->GetSNRToBlockErrorRateRecord (SNR, modulationType);
   double I1 = record->GetI1 ();
   double I2 = record->GetI2 ();
 
@@ -387,51 +412,53 @@ SimpleOfdmWimaxPhy::StartReceive (uint32_t burstSize,
     }
   delete record;
 
-  NS_LOG_INFO ("PHY: Receive rxPower=" << rxPower << ", Nwb=" << Nwb << ", SNR=" << SNR << ", Modulation="
-                                       << modulationType << ", BlocErrorRate=" << blockErrorRate << ", drop=" << (int) drop);
+  NS_LOG_INFO ("PHY: Receive rxPower=" << rxPower << ", Nwb=" << Nwb << ", SNR=" << SNR
+                                       << ", Modulation=" << modulationType << ", BlocErrorRate="
+                                       << blockErrorRate << ", drop=" << (int)drop);
 
   switch (GetState ())
     {
-      case PHY_STATE_SCANNING:
-        if (frequency == GetScanningFrequency ())
-          {
-            Simulator::Cancel (GetChnlSrchTimeoutEvent ());
-            SetScanningCallback ();
-            SetSimplex (frequency);
-            SetState (PHY_STATE_IDLE);
-          }
-        break;
-      case PHY_STATE_IDLE:
-        if (frequency == GetRxFrequency ())
-          {
-            if (isFirstBlock)
-              {
-                NotifyRxBegin (burst);
-                m_receivedFecBlocks->clear ();
-                m_nrRecivedFecBlocks = 0;
-                SetBlockParameters (burstSize, modulationType);
-                m_blockTime = GetBlockTransmissionTime (modulationType);
-              }
+    case PHY_STATE_SCANNING:
+      if (frequency == GetScanningFrequency ())
+        {
+          Simulator::Cancel (GetChnlSrchTimeoutEvent ());
+          SetScanningCallback ();
+          SetSimplex (frequency);
+          SetState (PHY_STATE_IDLE);
+        }
+      break;
+    case PHY_STATE_IDLE:
+      if (frequency == GetRxFrequency ())
+        {
+          if (isFirstBlock)
+            {
+              NotifyRxBegin (burst);
+              m_receivedFecBlocks->clear ();
+              m_nrRecivedFecBlocks = 0;
+              SetBlockParameters (burstSize, modulationType);
+              m_blockTime = GetBlockTransmissionTime (modulationType);
+            }
 
-            Simulator::Schedule (m_blockTime,
-                                 &SimpleOfdmWimaxPhy::EndReceiveFecBlock,
-                                 this,
-                                 burstSize,
-                                 modulationType,
-                                 direction,
-                                 drop,
-                                 burst);
+          Simulator::Schedule (m_blockTime,
+                               &SimpleOfdmWimaxPhy::EndReceiveFecBlock,
+                               this,
+                               burstSize,
+                               modulationType,
+                               direction,
+                               drop,
+                               burst);
 
-            SetState (PHY_STATE_RX);
-          }
-        break;
-      case PHY_STATE_RX:
-        // drop
-        break;
-      case PHY_STATE_TX:
-        if (IsDuplex () && frequency == GetRxFrequency ())
-          {}
-        break;
+          SetState (PHY_STATE_RX);
+        }
+      break;
+    case PHY_STATE_RX:
+      // drop
+      break;
+    case PHY_STATE_TX:
+      if (IsDuplex () && frequency == GetRxFrequency ())
+        {
+        }
+      break;
     }
 }
 
@@ -450,15 +477,12 @@ SimpleOfdmWimaxPhy::EndReceiveFecBlock (uint32_t burstSize,
       m_nbErroneousBlock++;
     }
 
-  if ((uint32_t) m_nrRecivedFecBlocks * m_blockSize == burstSize * 8 + m_paddingBits)
+  if ((uint32_t)m_nrRecivedFecBlocks * m_blockSize == burstSize * 8 + m_paddingBits)
     {
       NotifyRxEnd (burst);
       if (m_nbErroneousBlock == 0)
         {
-          Simulator::Schedule (Seconds (0),
-                               &SimpleOfdmWimaxPhy::EndReceive,
-                               this,
-                               burst);
+          Simulator::Schedule (Seconds (0), &SimpleOfdmWimaxPhy::EndReceive, this, burst);
         }
       else
         {
@@ -482,13 +506,13 @@ SimpleOfdmWimaxPhy::ConvertBurstToBits (Ptr<const PacketBurst> burst)
 {
   bvec buffer (burst->GetSize () * 8, 0);
 
-  std::list<Ptr<Packet> > packets = burst->GetPackets ();
+  std::list<Ptr<Packet>> packets = burst->GetPackets ();
 
   uint32_t j = 0;
-  for (std::list<Ptr<Packet> >::iterator iter = packets.begin (); iter != packets.end (); ++iter)
+  for (std::list<Ptr<Packet>>::iterator iter = packets.begin (); iter != packets.end (); ++iter)
     {
       Ptr<Packet> packet = *iter;
-      uint8_t *pstart = (uint8_t*) std::malloc (packet->GetSize ());
+      uint8_t* pstart = (uint8_t*)std::malloc (packet->GetSize ());
       std::memset (pstart, 0, packet->GetSize ());
       packet->CopyData (pstart, packet->GetSize ());
       bvec temp (8);
@@ -498,7 +522,7 @@ SimpleOfdmWimaxPhy::ConvertBurstToBits (Ptr<const PacketBurst> burst)
         {
           for (uint8_t l = 0; l < 8; l++)
             {
-              temp[l] = (bool)((((uint8_t) pstart[i]) >> (7 - l)) & 0x01);
+              temp[l] = (bool)((((uint8_t)pstart[i]) >> (7 - l)) & 0x01);
               buffer.at (j * 8 + l) = temp[l];
             }
           j++;
@@ -521,13 +545,12 @@ Ptr<PacketBurst>
 SimpleOfdmWimaxPhy::ConvertBitsToBurst (bvec buffer)
 {
   uint8_t init[buffer.size () / 8];
-  uint8_t *pstart = init;
+  uint8_t* pstart = init;
   uint8_t temp;
   int32_t j = 0;
   // recreating byte buffer from bit buffer (bvec)
   for (uint32_t i = 0; i < buffer.size (); i += 8)
     {
-
       temp = 0;
       for (int l = 0; l < 8; l++)
         {
@@ -570,13 +593,11 @@ SimpleOfdmWimaxPhy::ConvertBitsToBurst (bvec buffer)
 }
 
 void
-SimpleOfdmWimaxPhy::CreateFecBlocks (const bvec &buffer, WimaxPhy::ModulationType modulationType)
+SimpleOfdmWimaxPhy::CreateFecBlocks (const bvec& buffer, WimaxPhy::ModulationType modulationType)
 {
-
   bvec fecBlock (m_blockSize);
   for (uint32_t i = 0, j = m_nrBlocks; j > 0; i += m_blockSize, j--)
     {
-
       if (j == 1 && m_paddingBits > 0) // last block can be smaller than block size
         {
           fecBlock = bvec (buffer.begin () + i, buffer.end ());
@@ -594,7 +615,6 @@ SimpleOfdmWimaxPhy::CreateFecBlocks (const bvec &buffer, WimaxPhy::ModulationTyp
 bvec
 SimpleOfdmWimaxPhy::RecreateBuffer ()
 {
-
   bvec buffer (m_blockSize * (unsigned long)m_nrBlocks);
   bvec block (m_blockSize);
   uint32_t i = 0;
@@ -611,9 +631,9 @@ SimpleOfdmWimaxPhy::RecreateBuffer ()
 void
 SimpleOfdmWimaxPhy::DoSetDataRates (void)
 {
-  m_dataRateBpsk12 = CalculateDataRate (MODULATION_TYPE_BPSK_12); // 6912000 bps
-  m_dataRateQpsk12 = CalculateDataRate (MODULATION_TYPE_QPSK_12); // 13824000
-  m_dataRateQpsk34 = CalculateDataRate (MODULATION_TYPE_QPSK_34); // 20736000
+  m_dataRateBpsk12 = CalculateDataRate (MODULATION_TYPE_BPSK_12);    // 6912000 bps
+  m_dataRateQpsk12 = CalculateDataRate (MODULATION_TYPE_QPSK_12);    // 13824000
+  m_dataRateQpsk34 = CalculateDataRate (MODULATION_TYPE_QPSK_34);    // 20736000
   m_dataRateQam16_12 = CalculateDataRate (MODULATION_TYPE_QAM16_12); // 27648000
   m_dataRateQam16_34 = CalculateDataRate (MODULATION_TYPE_QAM16_34); // 41472000
   m_dataRateQam64_23 = CalculateDataRate (MODULATION_TYPE_QAM64_23); // 55224000
@@ -622,39 +642,39 @@ SimpleOfdmWimaxPhy::DoSetDataRates (void)
 
 void
 SimpleOfdmWimaxPhy::GetModulationFecParams (WimaxPhy::ModulationType modulationType,
-                                            uint8_t &bitsPerSymbol,
-                                            double &fecCode) const
+                                            uint8_t& bitsPerSymbol,
+                                            double& fecCode) const
 {
   switch (modulationType)
     {
-      case MODULATION_TYPE_BPSK_12:
-        bitsPerSymbol = 1;
-        fecCode = (double) 1 / 2;
-        break;
-      case MODULATION_TYPE_QPSK_12:
-        bitsPerSymbol = 2;
-        fecCode = (double) 1 / 2;
-        break;
-      case MODULATION_TYPE_QPSK_34:
-        bitsPerSymbol = 2;
-        fecCode = (double) 3 / 4;
-        break;
-      case MODULATION_TYPE_QAM16_12:
-        bitsPerSymbol = 4;
-        fecCode = (double) 1 / 2;
-        break;
-      case MODULATION_TYPE_QAM16_34:
-        bitsPerSymbol = 4;
-        fecCode = (double) 3 / 4;
-        break;
-      case MODULATION_TYPE_QAM64_23:
-        bitsPerSymbol = 6;
-        fecCode = (double) 2 / 3;
-        break;
-      case MODULATION_TYPE_QAM64_34:
-        bitsPerSymbol = 6;
-        fecCode = 0.75;
-        break;
+    case MODULATION_TYPE_BPSK_12:
+      bitsPerSymbol = 1;
+      fecCode = (double)1 / 2;
+      break;
+    case MODULATION_TYPE_QPSK_12:
+      bitsPerSymbol = 2;
+      fecCode = (double)1 / 2;
+      break;
+    case MODULATION_TYPE_QPSK_34:
+      bitsPerSymbol = 2;
+      fecCode = (double)3 / 4;
+      break;
+    case MODULATION_TYPE_QAM16_12:
+      bitsPerSymbol = 4;
+      fecCode = (double)1 / 2;
+      break;
+    case MODULATION_TYPE_QAM16_34:
+      bitsPerSymbol = 4;
+      fecCode = (double)3 / 4;
+      break;
+    case MODULATION_TYPE_QAM64_23:
+      bitsPerSymbol = 6;
+      fecCode = (double)2 / 3;
+      break;
+    case MODULATION_TYPE_QAM64_34:
+      bitsPerSymbol = 6;
+      fecCode = 0.75;
+      break;
     }
 }
 
@@ -668,7 +688,7 @@ SimpleOfdmWimaxPhy::CalculateDataRate (WimaxPhy::ModulationType modulationType) 
   uint16_t bitsTransmittedPerSymbol = (uint16_t)(bitsPerSymbol * GetNrCarriers () * fecCode);
   // 96, 192, 288, 384, 576, 767 and 864 bits per symbol for the seven modulations, respectively
 
-  return (uint32_t) symbolsPerSecond * bitsTransmittedPerSymbol;
+  return (uint32_t)symbolsPerSecond * bitsTransmittedPerSymbol;
 }
 
 uint32_t
@@ -676,27 +696,27 @@ SimpleOfdmWimaxPhy::DoGetDataRate (WimaxPhy::ModulationType modulationType) cons
 {
   switch (modulationType)
     {
-      case MODULATION_TYPE_BPSK_12:
-        return m_dataRateBpsk12;
-        break;
-      case MODULATION_TYPE_QPSK_12:
-        return m_dataRateQpsk12;
-        break;
-      case MODULATION_TYPE_QPSK_34:
-        return m_dataRateQpsk34;
-        break;
-      case MODULATION_TYPE_QAM16_12:
-        return m_dataRateQam16_12;
-        break;
-      case MODULATION_TYPE_QAM16_34:
-        return m_dataRateQam16_34;
-        break;
-      case MODULATION_TYPE_QAM64_23:
-        return m_dataRateQam64_23;
-        break;
-      case MODULATION_TYPE_QAM64_34:
-        return m_dataRateQam64_34;
-        break;
+    case MODULATION_TYPE_BPSK_12:
+      return m_dataRateBpsk12;
+      break;
+    case MODULATION_TYPE_QPSK_12:
+      return m_dataRateQpsk12;
+      break;
+    case MODULATION_TYPE_QPSK_34:
+      return m_dataRateQpsk34;
+      break;
+    case MODULATION_TYPE_QAM16_12:
+      return m_dataRateQam16_12;
+      break;
+    case MODULATION_TYPE_QAM16_34:
+      return m_dataRateQam16_34;
+      break;
+    case MODULATION_TYPE_QAM64_23:
+      return m_dataRateQam64_23;
+      break;
+    case MODULATION_TYPE_QAM64_34:
+      return m_dataRateQam64_34;
+      break;
     }
   NS_FATAL_ERROR ("Invalid modulation type");
   return 0;
@@ -705,31 +725,35 @@ SimpleOfdmWimaxPhy::DoGetDataRate (WimaxPhy::ModulationType modulationType) cons
 Time
 SimpleOfdmWimaxPhy::GetBlockTransmissionTime (WimaxPhy::ModulationType modulationType) const
 {
-  return Seconds ((double) GetFecBlockSize (modulationType) / DoGetDataRate (modulationType));
+  return Seconds ((double)GetFecBlockSize (modulationType) / DoGetDataRate (modulationType));
 }
 
 Time
-SimpleOfdmWimaxPhy::DoGetTransmissionTime (uint32_t size, WimaxPhy::ModulationType modulationType) const
+SimpleOfdmWimaxPhy::DoGetTransmissionTime (uint32_t size,
+                                           WimaxPhy::ModulationType modulationType) const
 {
   /*adding 3 extra nano second to cope with the loss of precision problem.
    the time is internally stored in a 64 bit hence a floating-point time would loss
    precision, e.g., 0.00001388888888888889 seconds will become 13888888888 femtoseconds.*/
-  return Seconds (DoGetNrSymbols (size, modulationType) * GetSymbolDuration ().GetSeconds ()) + NanoSeconds (3);
+  return Seconds (DoGetNrSymbols (size, modulationType) * GetSymbolDuration ().GetSeconds ())
+         + NanoSeconds (3);
 }
 
 uint64_t
 SimpleOfdmWimaxPhy::DoGetNrSymbols (uint32_t size, WimaxPhy::ModulationType modulationType) const
 {
-  Time transmissionTime = Seconds ((double)(GetNrBlocks (size, modulationType) * GetFecBlockSize (modulationType))
-                                   / DoGetDataRate (modulationType));
-  return (uint64_t) std::ceil (transmissionTime.GetSeconds () / GetSymbolDuration ().GetSeconds ());
+  Time transmissionTime
+      = Seconds ((double)(GetNrBlocks (size, modulationType) * GetFecBlockSize (modulationType))
+                 / DoGetDataRate (modulationType));
+  return (uint64_t)std::ceil (transmissionTime.GetSeconds () / GetSymbolDuration ().GetSeconds ());
 }
 
 uint64_t
 SimpleOfdmWimaxPhy::DoGetNrBytes (uint32_t symbols, WimaxPhy::ModulationType modulationType) const
 {
   Time transmissionTime = Seconds (symbols * GetSymbolDuration ().GetSeconds ());
-  return (uint64_t) std::floor ((transmissionTime.GetSeconds () * DoGetDataRate (modulationType)) / 8);
+  return (uint64_t)std::floor ((transmissionTime.GetSeconds () * DoGetDataRate (modulationType))
+                               / 8);
 }
 
 uint32_t
@@ -738,30 +762,30 @@ SimpleOfdmWimaxPhy::GetFecBlockSize (WimaxPhy::ModulationType modulationType) co
   uint32_t blockSize = 0;
   switch (modulationType)
     {
-      case MODULATION_TYPE_BPSK_12:
-        blockSize = 12;
-        break;
-      case MODULATION_TYPE_QPSK_12:
-        blockSize = 24;
-        break;
-      case MODULATION_TYPE_QPSK_34:
-        blockSize = 36;
-        break;
-      case MODULATION_TYPE_QAM16_12:
-        blockSize = 48;
-        break;
-      case MODULATION_TYPE_QAM16_34:
-        blockSize = 72;
-        break;
-      case MODULATION_TYPE_QAM64_23:
-        blockSize = 96;
-        break;
-      case MODULATION_TYPE_QAM64_34:
-        blockSize = 108;
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid modulation type");
-        break;
+    case MODULATION_TYPE_BPSK_12:
+      blockSize = 12;
+      break;
+    case MODULATION_TYPE_QPSK_12:
+      blockSize = 24;
+      break;
+    case MODULATION_TYPE_QPSK_34:
+      blockSize = 36;
+      break;
+    case MODULATION_TYPE_QAM16_12:
+      blockSize = 48;
+      break;
+    case MODULATION_TYPE_QAM16_34:
+      blockSize = 72;
+      break;
+    case MODULATION_TYPE_QAM64_23:
+      blockSize = 96;
+      break;
+    case MODULATION_TYPE_QAM64_34:
+      blockSize = 108;
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid modulation type");
+      break;
     }
   return blockSize * 8; // in bits
 }
@@ -773,30 +797,30 @@ SimpleOfdmWimaxPhy::GetCodedFecBlockSize (WimaxPhy::ModulationType modulationTyp
   uint32_t blockSize = 0;
   switch (modulationType)
     {
-      case MODULATION_TYPE_BPSK_12:
-        blockSize = 24;
-        break;
-      case MODULATION_TYPE_QPSK_12:
-        blockSize = 48;
-        break;
-      case MODULATION_TYPE_QPSK_34:
-        blockSize = 48;
-        break;
-      case MODULATION_TYPE_QAM16_12:
-        blockSize = 96;
-        break;
-      case MODULATION_TYPE_QAM16_34:
-        blockSize = 96;
-        break;
-      case MODULATION_TYPE_QAM64_23:
-        blockSize = 144;
-        break;
-      case MODULATION_TYPE_QAM64_34:
-        blockSize = 144;
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid modulation type");
-        break;
+    case MODULATION_TYPE_BPSK_12:
+      blockSize = 24;
+      break;
+    case MODULATION_TYPE_QPSK_12:
+      blockSize = 48;
+      break;
+    case MODULATION_TYPE_QPSK_34:
+      blockSize = 48;
+      break;
+    case MODULATION_TYPE_QAM16_12:
+      blockSize = 96;
+      break;
+    case MODULATION_TYPE_QAM16_34:
+      blockSize = 96;
+      break;
+    case MODULATION_TYPE_QAM64_23:
+      blockSize = 144;
+      break;
+    case MODULATION_TYPE_QAM64_34:
+      blockSize = 144;
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid modulation type");
+      break;
     }
   return blockSize * 8; // in bits
 }
@@ -808,7 +832,8 @@ SimpleOfdmWimaxPhy::SetBlockParameters (uint32_t burstSize, WimaxPhy::Modulation
   m_nrBlocks = GetNrBlocks (burstSize, modulationType);
   m_paddingBits = (m_nrBlocks * m_blockSize) - (burstSize * 8);
   m_nrRemainingBlocksToSend = m_nrBlocks;
-  NS_ASSERT_MSG (static_cast<uint32_t> (m_nrBlocks * m_blockSize) >= (burstSize * 8), "Size of padding bytes < 0");
+  NS_ASSERT_MSG (static_cast<uint32_t> (m_nrBlocks * m_blockSize) >= (burstSize * 8),
+                 "Size of padding bytes < 0");
 }
 
 uint16_t
@@ -833,46 +858,46 @@ SimpleOfdmWimaxPhy::DoGetFrameDurationCode (void) const
   uint8_t retval = 0;
   switch (duration)
     {
-      case 25:
-        {
-          retval = FRAME_DURATION_2_POINT_5_MS;
-          break;
-        }
-      case 40:
-        {
-          retval = FRAME_DURATION_4_MS;
-          break;
-        }
-      case 50:
-        {
-          retval = FRAME_DURATION_5_MS;
-          break;
-        }
-      case 80:
-        {
-          retval = FRAME_DURATION_8_MS;
-          break;
-        }
-      case 100:
-        {
-          retval = FRAME_DURATION_10_MS;
-          break;
-        }
-      case 125:
-        {
-          retval = FRAME_DURATION_12_POINT_5_MS;
-          break;
-        }
-      case 200:
-        {
-          retval = FRAME_DURATION_20_MS;
-          break;
-        }
-      default:
-        {
-          NS_FATAL_ERROR ("Invalid frame duration = " << duration);
-          retval = 0;
-        }
+    case 25:
+      {
+        retval = FRAME_DURATION_2_POINT_5_MS;
+        break;
+      }
+    case 40:
+      {
+        retval = FRAME_DURATION_4_MS;
+        break;
+      }
+    case 50:
+      {
+        retval = FRAME_DURATION_5_MS;
+        break;
+      }
+    case 80:
+      {
+        retval = FRAME_DURATION_8_MS;
+        break;
+      }
+    case 100:
+      {
+        retval = FRAME_DURATION_10_MS;
+        break;
+      }
+    case 125:
+      {
+        retval = FRAME_DURATION_12_POINT_5_MS;
+        break;
+      }
+    case 200:
+      {
+        retval = FRAME_DURATION_20_MS;
+        break;
+      }
+    default:
+      {
+        NS_FATAL_ERROR ("Invalid frame duration = " << duration);
+        retval = 0;
+      }
     }
   return retval;
 }
@@ -882,29 +907,29 @@ SimpleOfdmWimaxPhy::DoGetFrameDuration (uint8_t frameDurationCode) const
 {
   switch (frameDurationCode)
     {
-      case FRAME_DURATION_2_POINT_5_MS:
-        return Seconds (2.5);
-        break;
-      case FRAME_DURATION_4_MS:
-        return Seconds (4);
-        break;
-      case FRAME_DURATION_5_MS:
-        return Seconds (5);
-        break;
-      case FRAME_DURATION_8_MS:
-        return Seconds (8);
-        break;
-      case FRAME_DURATION_10_MS:
-        return Seconds (10);
-        break;
-      case FRAME_DURATION_12_POINT_5_MS:
-        return Seconds (12.5);
-        break;
-      case FRAME_DURATION_20_MS:
-        return Seconds (20);
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid modulation type");
+    case FRAME_DURATION_2_POINT_5_MS:
+      return Seconds (2.5);
+      break;
+    case FRAME_DURATION_4_MS:
+      return Seconds (4);
+      break;
+    case FRAME_DURATION_5_MS:
+      return Seconds (5);
+      break;
+    case FRAME_DURATION_8_MS:
+      return Seconds (8);
+      break;
+    case FRAME_DURATION_10_MS:
+      return Seconds (10);
+      break;
+    case FRAME_DURATION_12_POINT_5_MS:
+      return Seconds (12.5);
+      break;
+    case FRAME_DURATION_20_MS:
+      return Seconds (20);
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid modulation type");
     }
   return Seconds (0);
 }
@@ -926,33 +951,36 @@ SimpleOfdmWimaxPhy::GetNrBlocks (uint32_t burstSize, WimaxPhy::ModulationType mo
 
   return nrBlocks;
 }
+
 /*---------------------PHY parameters functions-----------------------*/
 
 void
 SimpleOfdmWimaxPhy::DoSetPhyParameters (void)
 {
   /*Calculations as per section 8.3.2.
-   Currently assuming license-exempt 5 GHz band. For channel bandwidth 20 MHz (Table B.28, page 812) and frame duration 10 ms
-   (Table 232, page 460) i.e, 100 frames per second, sampling frequency is 23040000, symbol (OFDM symbol) duration is
-   1.388888888888889e-05 seconds, PS duration is 1.7361111111111112e-07 seconds. Hence PSs per frame is 57600, symbols per frame
-   is 720 and PSs per symbol is 80. Note that defining these parameters (symbol and PS duration) as Time may not result in exaclty
-   these values therefore lrint has been used (otherwise should be defined as double).
-   For licensed bands set channel bandwidth according to Table B.26, page 810.*/
+   Currently assuming license-exempt 5 GHz band. For channel bandwidth 20 MHz (Table B.28, page 812)
+   and frame duration 10 ms (Table 232, page 460) i.e, 100 frames per second, sampling frequency is
+   23040000, symbol (OFDM symbol) duration is 1.388888888888889e-05 seconds, PS duration
+   is 1.7361111111111112e-07 seconds. Hence PSs per frame is 57600, symbols per frame is 720 and PSs
+   per symbol is 80. Note that defining these parameters (symbol and PS duration) as Time may not
+   result in exaclty these values therefore lrint has been used (otherwise should be defined as
+   double). For licensed bands set channel bandwidth according to Table B.26, page 810.*/
 
   double samplingFrequency = DoGetSamplingFrequency ();
-  Time psDuration = Seconds ((double) 4 / samplingFrequency);
+  Time psDuration = Seconds ((double)4 / samplingFrequency);
 
   SetPsDuration (psDuration);
   uint16_t psPerFrame = (uint16_t)(GetFrameDuration ().GetSeconds () / psDuration.GetSeconds ());
   SetPsPerFrame (psPerFrame);
   double subcarrierSpacing = samplingFrequency / DoGetNfft ();
-  double tb = (double) 1 / subcarrierSpacing; // Tb (useful symbol time)
-  double tg = DoGetGValue () * tb; // Tg (cyclic prefix time)
-  Time symbolDuration = Seconds (tb + tg); // OFDM Symbol Time
+  double tb = (double)1 / subcarrierSpacing; // Tb (useful symbol time)
+  double tg = DoGetGValue () * tb;           // Tg (cyclic prefix time)
+  Time symbolDuration = Seconds (tb + tg);   // OFDM Symbol Time
   SetSymbolDuration (symbolDuration);
   uint16_t psPerSymbol = lrint (symbolDuration.GetSeconds () / psDuration.GetSeconds ());
   SetPsPerSymbol (psPerSymbol);
-  uint32_t symbolsPerFrame = lrint (GetFrameDuration ().GetSeconds () / symbolDuration.GetSeconds ());
+  uint32_t symbolsPerFrame
+      = lrint (GetFrameDuration ().GetSeconds () / symbolDuration.GetSeconds ());
   SetSymbolsPerFrame (symbolsPerFrame);
 }
 
@@ -960,14 +988,12 @@ void
 SimpleOfdmWimaxPhy::DoSetNfft (uint16_t nfft)
 {
   m_nfft = nfft;
-
 }
 
 uint16_t
 SimpleOfdmWimaxPhy::DoGetNfft (void) const
 {
   return m_nfft;
-
 }
 
 double
@@ -979,23 +1005,23 @@ SimpleOfdmWimaxPhy::DoGetSamplingFactor (void) const
 
   if (channelBandwidth % 1750000 == 0)
     {
-      return (double) 8 / 7;
+      return (double)8 / 7;
     }
   else if (channelBandwidth % 1500000 == 0)
     {
-      return (double) 86 / 75;
+      return (double)86 / 75;
     }
   else if (channelBandwidth % 1250000 == 0)
     {
-      return (double) 144 / 125;
+      return (double)144 / 125;
     }
   else if (channelBandwidth % 2750000 == 0)
     {
-      return (double) 316 / 275;
+      return (double)316 / 275;
     }
   else if (channelBandwidth % 2000000 == 0)
     {
-      return (double) 57 / 50;
+      return (double)57 / 50;
     }
   else
     {
@@ -1003,7 +1029,7 @@ SimpleOfdmWimaxPhy::DoGetSamplingFactor (void) const
       NS_FATAL_ERROR ("wrong channel bandwidth for OFDM PHY");
     }
 
-  return (double) 8 / 7;
+  return (double)8 / 7;
 }
 
 double
@@ -1017,7 +1043,6 @@ SimpleOfdmWimaxPhy::DoGetSamplingFrequency (void) const
 double
 SimpleOfdmWimaxPhy::DoGetGValue (void) const
 {
-
   return m_g;
 }
 
@@ -1025,7 +1050,6 @@ void
 SimpleOfdmWimaxPhy::DoSetGValue (double g)
 {
   m_g = g;
-
 }
 
 void
@@ -1061,8 +1085,7 @@ SimpleOfdmWimaxPhy::GetTraceFilePath (void) const
 void
 SimpleOfdmWimaxPhy::SetTraceFilePath (std::string path)
 {
-
-  m_snrToBlockErrorRateManager->SetTraceFilePath ((char*) path.c_str ());
+  m_snrToBlockErrorRateManager->SetTraceFilePath ((char*)path.c_str ());
   m_snrToBlockErrorRateManager->LoadTraces ();
 }
 

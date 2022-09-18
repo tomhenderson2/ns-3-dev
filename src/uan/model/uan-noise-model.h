@@ -23,7 +23,8 @@
 
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup uan
@@ -52,7 +53,7 @@ public:
 
   virtual void DoDispose (void);
 
-};  // class UanNoiseModel
+}; // class UanNoiseModel
 
 } // namespace ns3
 

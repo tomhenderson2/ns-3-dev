@@ -18,20 +18,22 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
 #include "wifi-default-ack-manager.h"
-#include "wifi-tx-parameters.h"
-#include "wifi-mac-queue-item.h"
-#include "qos-utils.h"
-#include "wifi-mac-queue.h"
-#include "wifi-protection.h"
+
 #include "ap-wifi-mac.h"
 #include "ctrl-headers.h"
-#include "ns3/he-phy.h"
+#include "qos-utils.h"
+#include "wifi-mac-queue-item.h"
+#include "wifi-mac-queue.h"
+#include "wifi-protection.h"
+#include "wifi-tx-parameters.h"
+
 #include "ns3/he-frame-exchange-manager.h"
+#include "ns3/he-phy.h"
+#include "ns3/log.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiDefaultAckManager");
 
@@ -40,40 +42,44 @@ NS_OBJECT_ENSURE_REGISTERED (WifiDefaultAckManager);
 TypeId
 WifiDefaultAckManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiDefaultAckManager")
-    .SetParent<WifiAckManager> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<WifiDefaultAckManager> ()
-    .AddAttribute ("UseExplicitBar",
-                   "Specify whether to send Block Ack Requests (if true) or use"
-                   " Implicit Block Ack Request ack policy (if false).",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&WifiDefaultAckManager::m_useExplicitBar),
-                   MakeBooleanChecker ())
-    .AddAttribute ("BaThreshold",
-                   "Immediate acknowledgment is requested upon transmission of a frame "
-                   "whose sequence number is distant at least BaThreshold multiplied "
-                   "by the transmit window size from the starting sequence number of "
-                   "the transmit window. Set to zero to request a response for every "
-                   "transmitted frame.",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&WifiDefaultAckManager::m_baThreshold),
-                   MakeDoubleChecker<double> (0.0, 1.0))
-    .AddAttribute ("DlMuAckSequenceType",
-                   "Type of the acknowledgment sequence for DL MU PPDUs.",
-                   EnumValue (WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE),
-                   MakeEnumAccessor (&WifiDefaultAckManager::m_dlMuAckType),
-                   MakeEnumChecker (WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE, "DL_MU_BAR_BA_SEQUENCE",
-                                    WifiAcknowledgment::DL_MU_TF_MU_BAR, "DL_MU_TF_MU_BAR",
-                                    WifiAcknowledgment::DL_MU_AGGREGATE_TF, "DL_MU_AGGREGATE_TF"))
-    .AddAttribute ("MaxBlockAckMcs",
-                   "The MCS used to send a BlockAck in a TB PPDU is the minimum between "
-                   "the MCS used for the PSDU sent in the preceding DL MU PPDU and the "
-                   "value of this attribute.",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&WifiDefaultAckManager::m_maxMcsForBlockAckInTbPpdu),
-                   MakeUintegerChecker<uint8_t> (0, 11))
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WifiDefaultAckManager")
+            .SetParent<WifiAckManager> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<WifiDefaultAckManager> ()
+            .AddAttribute ("UseExplicitBar",
+                           "Specify whether to send Block Ack Requests (if true) or use"
+                           " Implicit Block Ack Request ack policy (if false).",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&WifiDefaultAckManager::m_useExplicitBar),
+                           MakeBooleanChecker ())
+            .AddAttribute ("BaThreshold",
+                           "Immediate acknowledgment is requested upon transmission of a frame "
+                           "whose sequence number is distant at least BaThreshold multiplied "
+                           "by the transmit window size from the starting sequence number of "
+                           "the transmit window. Set to zero to request a response for every "
+                           "transmitted frame.",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&WifiDefaultAckManager::m_baThreshold),
+                           MakeDoubleChecker<double> (0.0, 1.0))
+            .AddAttribute ("DlMuAckSequenceType",
+                           "Type of the acknowledgment sequence for DL MU PPDUs.",
+                           EnumValue (WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE),
+                           MakeEnumAccessor (&WifiDefaultAckManager::m_dlMuAckType),
+                           MakeEnumChecker (WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE,
+                                            "DL_MU_BAR_BA_SEQUENCE",
+                                            WifiAcknowledgment::DL_MU_TF_MU_BAR,
+                                            "DL_MU_TF_MU_BAR",
+                                            WifiAcknowledgment::DL_MU_AGGREGATE_TF,
+                                            "DL_MU_AGGREGATE_TF"))
+            .AddAttribute (
+                "MaxBlockAckMcs",
+                "The MCS used to send a BlockAck in a TB PPDU is the minimum between "
+                "the MCS used for the PSDU sent in the preceding DL MU PPDU and the "
+                "value of this attribute.",
+                UintegerValue (5),
+                MakeUintegerAccessor (&WifiDefaultAckManager::m_maxMcsForBlockAckInTbPpdu),
+                MakeUintegerChecker<uint8_t> (0, 11));
   return tid;
 }
 
@@ -102,7 +108,9 @@ WifiDefaultAckManager::GetMaxDistFromStartingSeq (Ptr<const WifiMacQueueItem> mp
                    "An established Block Ack agreement is required");
 
   uint16_t startingSeq = edca->GetBaStartingSequence (receiver, tid);
-  uint16_t maxDistFromStartingSeq = (mpdu->GetHeader ().GetSequenceNumber () - startingSeq + SEQNO_SPACE_SIZE) % SEQNO_SPACE_SIZE;
+  uint16_t maxDistFromStartingSeq
+      = (mpdu->GetHeader ().GetSequenceNumber () - startingSeq + SEQNO_SPACE_SIZE)
+        % SEQNO_SPACE_SIZE;
   NS_ABORT_MSG_IF (maxDistFromStartingSeq >= SEQNO_SPACE_HALF_SIZE,
                    "The given QoS data frame is too old");
 
@@ -118,7 +126,8 @@ WifiDefaultAckManager::GetMaxDistFromStartingSeq (Ptr<const WifiMacQueueItem> mp
     {
       if (!QosUtilsIsOldPacket (startingSeq, seqNumber))
         {
-          uint16_t currDistToStartingSeq = (seqNumber - startingSeq + SEQNO_SPACE_SIZE) % SEQNO_SPACE_SIZE;
+          uint16_t currDistToStartingSeq
+              = (seqNumber - startingSeq + SEQNO_SPACE_SIZE) % SEQNO_SPACE_SIZE;
 
           if (currDistToStartingSeq > maxDistFromStartingSeq)
             {
@@ -150,9 +159,11 @@ WifiDefaultAckManager::IsResponseNeeded (Ptr<const WifiMacQueueItem> mpdu,
   // * this is the initial frame of a transmission opportunity and it is not
   //   protected by RTS/CTS (see Annex G.3 of IEEE 802.11-2016)
   if (m_baThreshold > 0
-      && GetMaxDistFromStartingSeq (mpdu, txParams) < m_baThreshold * edca->GetBaBufferSize (receiver, tid)
+      && GetMaxDistFromStartingSeq (mpdu, txParams)
+             < m_baThreshold * edca->GetBaBufferSize (receiver, tid)
       && (edca->GetWifiMacQueue ()->GetNPackets (tid, receiver)
-          - edca->GetBaManager ()->GetNBufferedPackets (receiver, tid) > 1)
+              - edca->GetBaManager ()->GetNBufferedPackets (receiver, tid)
+          > 1)
       && !(edca->GetTxopLimit (m_linkId).IsStrictlyPositive ()
            && edca->GetRemainingTxop (m_linkId) == edca->GetTxopLimit (m_linkId)
            && !(txParams.m_protection && txParams.m_protection->method == WifiProtection::RTS_CTS)))
@@ -174,15 +185,15 @@ WifiDefaultAckManager::TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
     {
       switch (m_dlMuAckType)
         {
-          case WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE:
-            return GetAckInfoIfBarBaSequence (mpdu, txParams);
-          case WifiAcknowledgment::DL_MU_TF_MU_BAR:
-            return GetAckInfoIfTfMuBar (mpdu, txParams);
-          case WifiAcknowledgment::DL_MU_AGGREGATE_TF:
-            return GetAckInfoIfAggregatedMuBar (mpdu, txParams);
-          default:
-            NS_ABORT_MSG ("Unknown DL acknowledgment method");
-            return nullptr;
+        case WifiAcknowledgment::DL_MU_BAR_BA_SEQUENCE:
+          return GetAckInfoIfBarBaSequence (mpdu, txParams);
+        case WifiAcknowledgment::DL_MU_TF_MU_BAR:
+          return GetAckInfoIfTfMuBar (mpdu, txParams);
+        case WifiAcknowledgment::DL_MU_AGGREGATE_TF:
+          return GetAckInfoIfAggregatedMuBar (mpdu, txParams);
+        default:
+          NS_ABORT_MSG ("Unknown DL acknowledgment method");
+          return nullptr;
         }
     }
 
@@ -242,24 +253,25 @@ WifiDefaultAckManager::TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
 
   if (receiver.IsGroup ())
     {
-      NS_ABORT_MSG_IF (txParams.GetSize (receiver) > 0,
-                       "Unicast frames only can be aggregated");
+      NS_ABORT_MSG_IF (txParams.GetSize (receiver) > 0, "Unicast frames only can be aggregated");
       WifiNoAck* acknowledgment = new WifiNoAck;
       if (hdr.IsQosData ())
         {
-          acknowledgment->SetQosAckPolicy (receiver, hdr.GetQosTid (),
-                                           WifiMacHeader::NO_ACK);
+          acknowledgment->SetQosAckPolicy (receiver, hdr.GetQosTid (), WifiMacHeader::NO_ACK);
         }
       return std::unique_ptr<WifiAcknowledgment> (acknowledgment);
     }
 
   if ((!hdr.IsQosData ()
-       || !m_mac->GetQosTxop (hdr.GetQosTid ())->GetBaAgreementEstablished (receiver, hdr.GetQosTid ()))
+       || !m_mac->GetQosTxop (hdr.GetQosTid ())
+               ->GetBaAgreementEstablished (receiver, hdr.GetQosTid ()))
       && !hdr.IsBlockAckReq ())
     {
-      NS_LOG_DEBUG ("Non-QoS data frame or Block Ack agreement not established, request Normal Ack");
+      NS_LOG_DEBUG (
+          "Non-QoS data frame or Block Ack agreement not established, request Normal Ack");
       WifiNormalAck* acknowledgment = new WifiNormalAck;
-      acknowledgment->ackTxVector = m_mac->GetWifiRemoteStationManager ()->GetAckTxVector (receiver, txParams.m_txVector);
+      acknowledgment->ackTxVector
+          = m_mac->GetWifiRemoteStationManager ()->GetAckTxVector (receiver, txParams.m_txVector);
       if (hdr.IsQosData ())
         {
           acknowledgment->SetQosAckPolicy (receiver, hdr.GetQosTid (), WifiMacHeader::NORMAL_ACK);
@@ -282,29 +294,26 @@ WifiDefaultAckManager::TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
       WifiNoAck* acknowledgment = new WifiNoAck;
       if (hdr.IsQosData ())
         {
-          acknowledgment->SetQosAckPolicy (receiver, hdr.GetQosTid (),
-                                           WifiMacHeader::BLOCK_ACK);
+          acknowledgment->SetQosAckPolicy (receiver, hdr.GetQosTid (), WifiMacHeader::BLOCK_ACK);
         }
       return std::unique_ptr<WifiAcknowledgment> (acknowledgment);
     }
 
   // we get here if a response is needed
   uint8_t tid = GetTid (mpdu->GetPacket (), hdr);
-  if (!hdr.IsBlockAckReq ()
-      && txParams.GetSize (receiver) == 0
-      && hdr.GetSequenceNumber ()
-      == m_mac->GetQosTxop (tid)->GetBaStartingSequence (receiver, tid))
+  if (!hdr.IsBlockAckReq () && txParams.GetSize (receiver) == 0
+      && hdr.GetSequenceNumber () == m_mac->GetQosTxop (tid)->GetBaStartingSequence (receiver, tid))
     {
       NS_LOG_DEBUG ("Sending a single MPDU, no previous frame to ack: request Normal Ack");
       WifiNormalAck* acknowledgment = new WifiNormalAck;
-      acknowledgment->ackTxVector = m_mac->GetWifiRemoteStationManager ()->GetAckTxVector (receiver, txParams.m_txVector);
+      acknowledgment->ackTxVector
+          = m_mac->GetWifiRemoteStationManager ()->GetAckTxVector (receiver, txParams.m_txVector);
       acknowledgment->SetQosAckPolicy (receiver, tid, WifiMacHeader::NORMAL_ACK);
       return std::unique_ptr<WifiAcknowledgment> (acknowledgment);
     }
 
   // we get here if multiple MPDUs are being/have been sent
-  if (!hdr.IsBlockAckReq ()
-      && (txParams.GetSize (receiver) == 0 || m_useExplicitBar))
+  if (!hdr.IsBlockAckReq () && (txParams.GetSize (receiver) == 0 || m_useExplicitBar))
     {
       // in case of single MPDU, there are previous unacknowledged frames, thus
       // we cannot use Implicit Block Ack Request policy, otherwise we get a
@@ -312,7 +321,9 @@ WifiDefaultAckManager::TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
       NS_LOG_DEBUG ("Request to schedule a Block Ack Request");
 
       WifiBarBlockAck* acknowledgment = new WifiBarBlockAck;
-      acknowledgment->blockAckReqTxVector = m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector);
+      acknowledgment->blockAckReqTxVector
+          = m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver,
+                                                                        txParams.m_txVector);
       acknowledgment->blockAckTxVector = acknowledgment->blockAckReqTxVector;
       acknowledgment->barType = m_mac->GetQosTxop (tid)->GetBlockAckReqType (receiver, tid);
       acknowledgment->baType = m_mac->GetQosTxop (tid)->GetBlockAckType (receiver, tid);
@@ -322,7 +333,8 @@ WifiDefaultAckManager::TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
 
   NS_LOG_DEBUG ("A-MPDU using Implicit Block Ack Request policy or BlockAckReq, request Block Ack");
   WifiBlockAck* acknowledgment = new WifiBlockAck;
-  acknowledgment->blockAckTxVector = m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector);
+  acknowledgment->blockAckTxVector
+      = m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector);
   acknowledgment->baType = m_mac->GetQosTxop (tid)->GetBlockAckType (receiver, tid);
   acknowledgment->SetQosAckPolicy (receiver, tid, WifiMacHeader::NORMAL_ACK);
   return std::unique_ptr<WifiAcknowledgment> (acknowledgment);
@@ -388,7 +400,6 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
       NS_ASSERT (acknowledgment->stationsReplyingWithNormalAck.size () == 1
                  && acknowledgment->stationsReplyingWithNormalAck.begin ()->first == receiver);
 
-
       // acknowledgment points to the m_acknowledgment member of txParams, which is
       // passed as const reference because it must not be modified. Therefore, we
       // make a copy of the object pointed to by acknowledgment and make changes to
@@ -396,13 +407,12 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
       acknowledgment = new WifiDlMuBarBaSequence (*acknowledgment);
       acknowledgment->stationsReplyingWithNormalAck.clear ();
 
-      acknowledgment->stationsReplyingWithBlockAck.emplace
-        (receiver,
-        WifiDlMuBarBaSequence::BlockAckInfo
-      {
-        m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector),
-        edca->GetBlockAckType (receiver, tid)
-      });
+      acknowledgment->stationsReplyingWithBlockAck.emplace (
+          receiver,
+          WifiDlMuBarBaSequence::BlockAckInfo{
+              m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver,
+                                                                          txParams.m_txVector),
+              edca->GetBlockAckType (receiver, tid) });
       return std::unique_ptr<WifiDlMuBarBaSequence> (acknowledgment);
     }
 
@@ -427,16 +437,17 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
           acknowledgment = new WifiDlMuBarBaSequence;
         }
 
-      NS_LOG_DEBUG ("Adding STA " << receiver << " to the list of stations receiving a BlockAckReq");
-      acknowledgment->stationsSendBlockAckReqTo.emplace
-        (receiver,
-        WifiDlMuBarBaSequence::BlockAckReqInfo
-      {
-        m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector),
-        edca->GetBlockAckReqType (receiver, tid),
-        m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver, txParams.m_txVector),
-        edca->GetBlockAckType (receiver, tid)
-      });
+      NS_LOG_DEBUG ("Adding STA " << receiver
+                                  << " to the list of stations receiving a BlockAckReq");
+      acknowledgment->stationsSendBlockAckReqTo.emplace (
+          receiver,
+          WifiDlMuBarBaSequence::BlockAckReqInfo{
+              m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver,
+                                                                          txParams.m_txVector),
+              edca->GetBlockAckReqType (receiver, tid),
+              m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (receiver,
+                                                                          txParams.m_txVector),
+              edca->GetBlockAckType (receiver, tid) });
 
       acknowledgment->SetQosAckPolicy (receiver, tid, WifiMacHeader::BLOCK_ACK);
       return std::unique_ptr<WifiDlMuBarBaSequence> (acknowledgment);
@@ -455,13 +466,12 @@ WifiDefaultAckManager::GetAckInfoIfBarBaSequence (Ptr<const WifiMacQueueItem> mp
       acknowledgment = new WifiDlMuBarBaSequence;
     }
 
-  NS_LOG_DEBUG ("Adding STA " << receiver << " as the station that will immediately reply with a Normal Ack");
-  acknowledgment->stationsReplyingWithNormalAck.emplace
-    (receiver,
-    WifiDlMuBarBaSequence::AckInfo
-    {
-      m_mac->GetWifiRemoteStationManager ()->GetAckTxVector (receiver, txParams.m_txVector)
-    });
+  NS_LOG_DEBUG ("Adding STA " << receiver
+                              << " as the station that will immediately reply with a Normal Ack");
+  acknowledgment->stationsReplyingWithNormalAck.emplace (
+      receiver,
+      WifiDlMuBarBaSequence::AckInfo{
+          m_mac->GetWifiRemoteStationManager ()->GetAckTxVector (receiver, txParams.m_txVector) });
 
   acknowledgment->SetQosAckPolicy (receiver, tid, WifiMacHeader::NORMAL_ACK);
   return std::unique_ptr<WifiDlMuBarBaSequence> (acknowledgment);
@@ -520,24 +530,26 @@ WifiDefaultAckManager::GetAckInfoIfTfMuBar (Ptr<const WifiMacQueueItem> mpdu,
       blockAckTxVector.SetChannelWidth (txParams.m_txVector.GetChannelWidth ());
       blockAckTxVector.SetGuardInterval (txParams.m_txVector.GetGuardInterval ());
       const auto& userInfo = txParams.m_txVector.GetHeMuUserInfo (staId);
-      blockAckTxVector.SetHeMuUserInfo (staId, {userInfo.ru,
-                                                HePhy::GetHeMcs (std::min (userInfo.mcs.GetMcsValue (),
-                                                                           m_maxMcsForBlockAckInTbPpdu)),
-                                                userInfo.nss});
+      blockAckTxVector.SetHeMuUserInfo (
+          staId,
+          { userInfo.ru,
+            HePhy::GetHeMcs (std::min (userInfo.mcs.GetMcsValue (), m_maxMcsForBlockAckInTbPpdu)),
+            userInfo.nss });
 
-      NS_LOG_DEBUG ("Adding STA " << receiver << " to the list of stations that will be solicited by the MU-BAR");
+      NS_LOG_DEBUG (
+          "Adding STA " << receiver
+                        << " to the list of stations that will be solicited by the MU-BAR");
       Ptr<QosTxop> edca = m_mac->GetQosTxop (QosUtilsMapTidToAc (tid));
-      acknowledgment->stationsReplyingWithBlockAck.emplace
-        (receiver,
-        WifiDlMuTfMuBar::BlockAckInfo
-      {
-        edca->GetBaManager ()->GetBlockAckReqHeader (receiver, tid),
-        blockAckTxVector,
-        edca->GetBlockAckType (receiver, tid)
-      });
+      acknowledgment->stationsReplyingWithBlockAck.emplace (
+          receiver,
+          WifiDlMuTfMuBar::BlockAckInfo{
+              edca->GetBaManager ()->GetBlockAckReqHeader (receiver, tid),
+              blockAckTxVector,
+              edca->GetBlockAckType (receiver, tid) });
 
       acknowledgment->barTypes.push_back (edca->GetBlockAckReqType (receiver, tid));
-      acknowledgment->muBarTxVector = m_mac->GetWifiRemoteStationManager ()->GetRtsTxVector (receiver);
+      acknowledgment->muBarTxVector
+          = m_mac->GetWifiRemoteStationManager ()->GetRtsTxVector (receiver);
       acknowledgment->SetQosAckPolicy (receiver, tid, WifiMacHeader::BLOCK_ACK);
       return std::unique_ptr<WifiDlMuTfMuBar> (acknowledgment);
     }
@@ -604,22 +616,22 @@ WifiDefaultAckManager::GetAckInfoIfAggregatedMuBar (Ptr<const WifiMacQueueItem> 
       blockAckTxVector.SetChannelWidth (txParams.m_txVector.GetChannelWidth ());
       blockAckTxVector.SetGuardInterval (txParams.m_txVector.GetGuardInterval ());
       const auto& userInfo = txParams.m_txVector.GetHeMuUserInfo (staId);
-      blockAckTxVector.SetHeMuUserInfo (staId, {userInfo.ru,
-                                                HePhy::GetHeMcs (std::min (userInfo.mcs.GetMcsValue (),
-                                                                           m_maxMcsForBlockAckInTbPpdu)),
-                                                userInfo.nss});
+      blockAckTxVector.SetHeMuUserInfo (
+          staId,
+          { userInfo.ru,
+            HePhy::GetHeMcs (std::min (userInfo.mcs.GetMcsValue (), m_maxMcsForBlockAckInTbPpdu)),
+            userInfo.nss });
 
-      NS_LOG_DEBUG ("Adding STA " << receiver << " to the list of stations that will reply with a Block Ack");
+      NS_LOG_DEBUG ("Adding STA " << receiver
+                                  << " to the list of stations that will reply with a Block Ack");
       Ptr<QosTxop> edca = m_mac->GetQosTxop (QosUtilsMapTidToAc (tid));
-      acknowledgment->stationsReplyingWithBlockAck.emplace
-        (receiver,
-        WifiDlMuAggregateTf::BlockAckInfo
-      {
-        GetMuBarSize ({edca->GetBlockAckReqType (receiver, tid)}),
-        edca->GetBaManager ()->GetBlockAckReqHeader (receiver, tid),
-        blockAckTxVector,
-        edca->GetBlockAckType (receiver, tid)
-      });
+      acknowledgment->stationsReplyingWithBlockAck.emplace (
+          receiver,
+          WifiDlMuAggregateTf::BlockAckInfo{
+              GetMuBarSize ({ edca->GetBlockAckReqType (receiver, tid) }),
+              edca->GetBaManager ()->GetBlockAckReqHeader (receiver, tid),
+              blockAckTxVector,
+              edca->GetBlockAckType (receiver, tid) });
 
       acknowledgment->SetQosAckPolicy (receiver, tid, WifiMacHeader::NO_EXPLICIT_ACK);
       return std::unique_ptr<WifiDlMuAggregateTf> (acknowledgment);
@@ -627,8 +639,9 @@ WifiDefaultAckManager::GetAckInfoIfAggregatedMuBar (Ptr<const WifiMacQueueItem> 
 
   // an MPDU addressed to the same receiver has been already added
   NS_ASSERT (acknowledgment);
-  NS_ABORT_MSG_IF (!hdr.IsQosData (),
-                   "QoS data and MU-BAR Trigger frames only can be aggregated when transmitting a DL MU PPDU");
+  NS_ABORT_MSG_IF (
+      !hdr.IsQosData (),
+      "QoS data and MU-BAR Trigger frames only can be aggregated when transmitting a DL MU PPDU");
 
   // no change is needed
   return nullptr;
@@ -675,20 +688,25 @@ WifiDefaultAckManager::TryUlMuTransmission (Ptr<const WifiMacQueueItem> mpdu,
             {
               tid++;
             }
-          NS_ASSERT_MSG (tid < 8, "No Block Ack agreement established with originator " << staAddress);
+          NS_ASSERT_MSG (tid < 8,
+                         "No Block Ack agreement established with originator " << staAddress);
 
           std::size_t index = acknowledgment->baType.m_bitmapLen.size ();
-          acknowledgment->stationsReceivingMultiStaBa.emplace (std::make_pair (staAddress, tid), index);
+          acknowledgment->stationsReceivingMultiStaBa.emplace (std::make_pair (staAddress, tid),
+                                                               index);
 
           // we assume the Block Acknowledgment context is used for the multi-STA BlockAck frame
           // (since it requires the longest TX time due to the presence of a bitmap)
-          acknowledgment->baType.m_bitmapLen.push_back (heFem->GetBlockAckType (staAddress, tid).m_bitmapLen.at (0));
+          acknowledgment->baType.m_bitmapLen.push_back (
+              heFem->GetBlockAckType (staAddress, tid).m_bitmapLen.at (0));
         }
 
       uint16_t staId = trigger.begin ()->GetAid12 ();
       acknowledgment->tbPpduTxVector = trigger.GetHeTbTxVector (staId);
-      acknowledgment->multiStaBaTxVector = m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (apMac->GetStaList ().find (staId)->second,
-                                                                                                       acknowledgment->tbPpduTxVector);
+      acknowledgment->multiStaBaTxVector
+          = m_mac->GetWifiRemoteStationManager ()->GetBlockAckTxVector (
+              apMac->GetStaList ().find (staId)->second,
+              acknowledgment->tbPpduTxVector);
       return std::unique_ptr<WifiUlMuMultiStaBa> (acknowledgment);
     }
   else if (trigger.IsBsrp ())
@@ -699,4 +717,4 @@ WifiDefaultAckManager::TryUlMuTransmission (Ptr<const WifiMacQueueItem> mpdu,
   return nullptr;
 }
 
-} //namespace ns3
+} // namespace ns3

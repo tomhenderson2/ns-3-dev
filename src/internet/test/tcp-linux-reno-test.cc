@@ -16,14 +16,15 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  */
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/simple-channel.h"
-#include "ns3/node.h"
-#include "ns3/config.h"
-#include "ns3/tcp-header.h"
 #include "tcp-general-test.h"
+
+#include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+#include "ns3/simple-channel.h"
+#include "ns3/tcp-header.h"
 #include "ns3/tcp-linux-reno.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -44,8 +45,7 @@ NS_LOG_COMPONENT_DEFINE ("TcpLinuxRenoTest");
  *
  * This is the Slow Start test.
  */
-class
-  TcpLinuxRenoSSTest : public TcpGeneralTest
+class TcpLinuxRenoSSTest : public TcpGeneralTest
 {
 public:
   /**
@@ -59,10 +59,14 @@ public:
    * \param congControl Type of congestion control.
    * \param desc The test description.
    */
-  TcpLinuxRenoSSTest (uint32_t segmentSize, uint32_t packetSize, uint32_t packets,
-                      uint32_t initialCwnd, uint32_t delayedAck,
+  TcpLinuxRenoSSTest (uint32_t segmentSize,
+                      uint32_t packetSize,
+                      uint32_t packets,
+                      uint32_t initialCwnd,
+                      uint32_t delayedAck,
                       uint32_t expectedCwnd,
-                      TypeId& congControl, const std::string &desc);
+                      TypeId& congControl,
+                      const std::string& desc);
 
 protected:
   virtual void CWndTrace (uint32_t oldValue, uint32_t newValue);
@@ -73,18 +77,18 @@ protected:
   virtual void ConfigureProperties ();
   virtual void DoTeardown ();
 
-  bool   m_initial;             //!< First cycle flag.
+  bool m_initial; //!< First cycle flag.
 
 private:
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
-  uint32_t m_segmentSize;       //!< Segment size.
-  uint32_t m_packetSize;        //!< Packet size.
-  uint32_t m_packets;           //!< Packet counter.
-  uint32_t m_initialCwnd;       //!< Initial congestion window
-  uint32_t m_delayedAck;        //!< Delayed Acknowledgement
-  uint32_t m_lastCwnd;          //!< Last cWnd value reported
-  uint32_t m_expectedCwnd;      //!< Expected final cWnd value
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  uint32_t m_segmentSize;  //!< Segment size.
+  uint32_t m_packetSize;   //!< Packet size.
+  uint32_t m_packets;      //!< Packet counter.
+  uint32_t m_initialCwnd;  //!< Initial congestion window
+  uint32_t m_delayedAck;   //!< Delayed Acknowledgement
+  uint32_t m_lastCwnd;     //!< Last cWnd value reported
+  uint32_t m_expectedCwnd; //!< Expected final cWnd value
 };
 
 TcpLinuxRenoSSTest::TcpLinuxRenoSSTest (uint32_t segmentSize,
@@ -93,17 +97,17 @@ TcpLinuxRenoSSTest::TcpLinuxRenoSSTest (uint32_t segmentSize,
                                         uint32_t initialCwnd,
                                         uint32_t delayedAck,
                                         uint32_t expectedCwnd,
-                                        TypeId &typeId,
-                                        const std::string &desc)
-  : TcpGeneralTest (desc),
-    m_initial (true),
-    m_segmentSize (segmentSize),
-    m_packetSize (packetSize),
-    m_packets (packets),
-    m_initialCwnd (initialCwnd),
-    m_delayedAck (delayedAck),
-    m_lastCwnd (0),
-    m_expectedCwnd (expectedCwnd)
+                                        TypeId& typeId,
+                                        const std::string& desc)
+    : TcpGeneralTest (desc),
+      m_initial (true),
+      m_segmentSize (segmentSize),
+      m_packetSize (packetSize),
+      m_packets (packets),
+      m_initialCwnd (initialCwnd),
+      m_delayedAck (delayedAck),
+      m_lastCwnd (0),
+      m_expectedCwnd (expectedCwnd)
 {
   m_congControlTypeId = typeId;
 }
@@ -150,7 +154,9 @@ TcpLinuxRenoSSTest::CWndTrace (uint32_t oldValue, uint32_t newValue)
   if (m_initial)
     {
       m_initial = false;
-      NS_TEST_ASSERT_MSG_EQ (newValue, m_initialCwnd * m_segmentSize, "The first update is for ACK of SYN and should initialize cwnd");
+      NS_TEST_ASSERT_MSG_EQ (newValue,
+                             m_initialCwnd * m_segmentSize,
+                             "The first update is for ACK of SYN and should initialize cwnd");
       return;
     }
 
@@ -163,27 +169,28 @@ TcpLinuxRenoSSTest::CWndTrace (uint32_t oldValue, uint32_t newValue)
   NS_TEST_ASSERT_MSG_EQ (increase, m_delayedAck * segSize, "Increase different than segsize");
   NS_TEST_ASSERT_MSG_LT_OR_EQ (newValue, GetInitialSsThresh (SENDER), "cWnd increased over ssth");
 
-  NS_LOG_INFO ("Incremented cWnd by " << m_delayedAck * segSize << " bytes in Slow Start " <<
-               "achieving a value of " << newValue);
+  NS_LOG_INFO ("Incremented cWnd by " << m_delayedAck * segSize << " bytes in Slow Start "
+                                      << "achieving a value of " << newValue);
 }
 
 void
-TcpLinuxRenoSSTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
+TcpLinuxRenoSSTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 }
 
 void
-TcpLinuxRenoSSTest::Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
+TcpLinuxRenoSSTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 }
-
 
 void
 TcpLinuxRenoSSTest::DoTeardown (void)
 {
-  NS_TEST_ASSERT_MSG_EQ (m_lastCwnd, m_expectedCwnd, "Congestion window did not evolve as expected");
+  NS_TEST_ASSERT_MSG_EQ (m_lastCwnd,
+                         m_expectedCwnd,
+                         "Congestion window did not evolve as expected");
   TcpGeneralTest::DoTeardown (); // call up to base class method to finish
 }
 
@@ -202,8 +209,7 @@ TcpLinuxRenoSSTest::DoTeardown (void)
  *
  * This is the Congestion avoidance test.
  */
-class
-  TcpLinuxRenoCongAvoidTest : public TcpGeneralTest
+class TcpLinuxRenoCongAvoidTest : public TcpGeneralTest
 {
 public:
   /**
@@ -218,11 +224,15 @@ public:
    * \param congControl Type of congestion control.
    * \param desc The test description.
    */
-  TcpLinuxRenoCongAvoidTest (uint32_t segmentSize, uint32_t packetSize,
-                             uint32_t packets, uint32_t initialCwnd,
-                             uint32_t initialSSThresh, uint32_t delayedAck,
+  TcpLinuxRenoCongAvoidTest (uint32_t segmentSize,
+                             uint32_t packetSize,
+                             uint32_t packets,
+                             uint32_t initialCwnd,
+                             uint32_t initialSSThresh,
+                             uint32_t delayedAck,
                              uint32_t expectedCwnd,
-                             TypeId& congControl, const std::string &desc);
+                             TypeId& congControl,
+                             const std::string& desc);
 
 protected:
   virtual void CWndTrace (uint32_t oldValue, uint32_t newValue);
@@ -234,22 +244,21 @@ protected:
   virtual void DoTeardown ();
 
 private:
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
-  virtual void Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
-  uint32_t m_segmentSize;       //!< Segment size.
-  uint32_t m_packetSize;        //!< Size of the packets used in socket writes.
-  uint32_t m_packets;           //!< Number of packets to send to the socket.
-  uint32_t m_initialCwnd;       //!< Initial congestion window (segments)
-  uint32_t m_initialSSThresh;   //!< Initial slow start threshold (bytes)
-  uint32_t m_delayedAck;        //!< Delayed Acknowledgement
-  uint32_t m_lastCwnd;          //!< Last cWnd value reported
-  uint32_t m_expectedCwnd;      //!< Expected final cWnd value
-  uint32_t m_increment;         //!< Congestion window increment.
-  bool m_initial;               //!< True on first run.
-  bool m_inCongAvoidance;       //!< True if in congestion avoidance
-  bool m_inSlowStartPhase;      //!< True if in slow start
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  virtual void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  uint32_t m_segmentSize;     //!< Segment size.
+  uint32_t m_packetSize;      //!< Size of the packets used in socket writes.
+  uint32_t m_packets;         //!< Number of packets to send to the socket.
+  uint32_t m_initialCwnd;     //!< Initial congestion window (segments)
+  uint32_t m_initialSSThresh; //!< Initial slow start threshold (bytes)
+  uint32_t m_delayedAck;      //!< Delayed Acknowledgement
+  uint32_t m_lastCwnd;        //!< Last cWnd value reported
+  uint32_t m_expectedCwnd;    //!< Expected final cWnd value
+  uint32_t m_increment;       //!< Congestion window increment.
+  bool m_initial;             //!< True on first run.
+  bool m_inCongAvoidance;     //!< True if in congestion avoidance
+  bool m_inSlowStartPhase;    //!< True if in slow start
 };
-
 
 TcpLinuxRenoCongAvoidTest::TcpLinuxRenoCongAvoidTest (uint32_t segmentSize,
                                                       uint32_t packetSize,
@@ -258,21 +267,21 @@ TcpLinuxRenoCongAvoidTest::TcpLinuxRenoCongAvoidTest (uint32_t segmentSize,
                                                       uint32_t initialSSThresh,
                                                       uint32_t delayedAck,
                                                       uint32_t expectedCwnd,
-                                                      TypeId &typeId,
-                                                      const std::string &desc)
-  : TcpGeneralTest (desc),
-    m_segmentSize (segmentSize),
-    m_packetSize (packetSize),
-    m_packets (packets),
-    m_initialCwnd (initialCwnd),
-    m_initialSSThresh (initialSSThresh),
-    m_delayedAck (delayedAck),
-    m_lastCwnd (0),
-    m_expectedCwnd (expectedCwnd),
-    m_increment (0),
-    m_initial (true),
-    m_inCongAvoidance (false),
-    m_inSlowStartPhase (true)
+                                                      TypeId& typeId,
+                                                      const std::string& desc)
+    : TcpGeneralTest (desc),
+      m_segmentSize (segmentSize),
+      m_packetSize (packetSize),
+      m_packets (packets),
+      m_initialCwnd (initialCwnd),
+      m_initialSSThresh (initialSSThresh),
+      m_delayedAck (delayedAck),
+      m_lastCwnd (0),
+      m_expectedCwnd (expectedCwnd),
+      m_increment (0),
+      m_initial (true),
+      m_inCongAvoidance (false),
+      m_inSlowStartPhase (true)
 {
   m_congControlTypeId = typeId;
 }
@@ -286,7 +295,8 @@ TcpLinuxRenoCongAvoidTest::ConfigureEnvironment ()
   SetMTU (1500);
 }
 
-void TcpLinuxRenoCongAvoidTest::ConfigureProperties ()
+void
+TcpLinuxRenoCongAvoidTest::ConfigureProperties ()
 {
   TcpGeneralTest::ConfigureProperties ();
   SetSegmentSize (SENDER, m_segmentSize);
@@ -304,11 +314,14 @@ TcpLinuxRenoCongAvoidTest::CWndTrace (uint32_t oldValue, uint32_t newValue)
   if (m_initial)
     {
       m_initial = false;
-      NS_TEST_ASSERT_MSG_EQ (newValue, m_initialCwnd * m_segmentSize, "The first update is for ACK of SYN and should initialize cwnd");
+      NS_TEST_ASSERT_MSG_EQ (newValue,
+                             m_initialCwnd * m_segmentSize,
+                             "The first update is for ACK of SYN and should initialize cwnd");
       return;
     }
 
-  if ((newValue >= m_initialSSThresh * m_segmentSize) && !m_inCongAvoidance && (oldValue != m_initialSSThresh))
+  if ((newValue >= m_initialSSThresh * m_segmentSize) && !m_inCongAvoidance
+      && (oldValue != m_initialSSThresh))
     {
       m_inCongAvoidance = true;
       m_inSlowStartPhase = false;
@@ -338,13 +351,13 @@ TcpLinuxRenoCongAvoidTest::PhyDrop (SocketWho who)
 }
 
 void
-TcpLinuxRenoCongAvoidTest::Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
+TcpLinuxRenoCongAvoidTest::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 }
 
 void
-TcpLinuxRenoCongAvoidTest::Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who)
+TcpLinuxRenoCongAvoidTest::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   NS_LOG_FUNCTION (this << p << h << who);
 }
@@ -352,7 +365,9 @@ TcpLinuxRenoCongAvoidTest::Rx (const Ptr<const Packet> p, const TcpHeader&h, Soc
 void
 TcpLinuxRenoCongAvoidTest::DoTeardown (void)
 {
-  NS_TEST_ASSERT_MSG_EQ (m_lastCwnd, m_expectedCwnd, "Congestion window did not evolve as expected");
+  NS_TEST_ASSERT_MSG_EQ (m_lastCwnd,
+                         m_expectedCwnd,
+                         "Congestion window did not evolve as expected");
   TcpGeneralTest::DoTeardown (); // call up to base class method to finish
 }
 
@@ -365,7 +380,8 @@ TcpLinuxRenoCongAvoidTest::DoTeardown (void)
 class TcpLinuxRenoTestSuite : public TestSuite
 {
 public:
-  TcpLinuxRenoTestSuite () : TestSuite ("tcp-linux-reno-test", UNIT)
+  TcpLinuxRenoTestSuite ()
+      : TestSuite ("tcp-linux-reno-test", UNIT)
   {
     TypeId cong_control_type = TcpLinuxReno::GetTypeId ();
     // Test the behavior of Slow Start phase with small segment size
@@ -391,52 +407,58 @@ public:
     //                            <-  ACK of 7
     // cwnd should be at 9 segments
     //                            <-  FIN/ACK
-    AddTestCase (new TcpLinuxRenoSSTest (524,   // segment size
-                                         524,   // socket send size
-                                         7,     // socket sends (i.e. packets)
-                                         2,     // initial cwnd
-                                         1,     // delayed ack count
+    AddTestCase (new TcpLinuxRenoSSTest (524,     // segment size
+                                         524,     // socket send size
+                                         7,       // socket sends (i.e. packets)
+                                         2,       // initial cwnd
+                                         1,       // delayed ack count
                                          9 * 524, // expected final cWnd
                                          cong_control_type,
-                                         "Slow Start MSS = 524, socket send size = 524, delack = 1 " + cong_control_type.GetName ()),
+                                         "Slow Start MSS = 524, socket send size = 524, delack = 1 "
+                                             + cong_control_type.GetName ()),
                  TestCase::QUICK);
 
     // Next, enabling delayed acks should not have an effect on the final
     // cWnd achieved
-    AddTestCase (new TcpLinuxRenoSSTest (524,   // segment size
-                                         524,   // socket send size
-                                         7,     // socket sends
-                                         2,     // initial cwnd
-                                         2,     // delayed ack count
+    AddTestCase (new TcpLinuxRenoSSTest (524,     // segment size
+                                         524,     // socket send size
+                                         7,       // socket sends
+                                         2,       // initial cwnd
+                                         2,       // delayed ack count
                                          9 * 524, // expected final cWnd
                                          cong_control_type,
-                                         "Slow Start MSS = 524, socket send size = 524, delack = 2 " + cong_control_type.GetName ()),
+                                         "Slow Start MSS = 524, socket send size = 524, delack = 2 "
+                                             + cong_control_type.GetName ()),
                  TestCase::QUICK);
 
     // Test the behavior of Slow Start phase with standard segment size
     // (1500 bytes) and delayed acknowledgement of 1 and 2 segments
     //
     // We still expect m_cWnd to end up at 9 segments
-    AddTestCase (new TcpLinuxRenoSSTest (1500,  // segment size
-                                         1500,  // socket send size
-                                         7,     // socket sends
-                                         2,     // initial cwnd
-                                         1,     // delayed ack count
-                                         9 * 1500, // expected final cWnd
-                                         cong_control_type,
-                                         "Slow Start MSS = 1500, socket send size = 524, delack = 1 " + cong_control_type.GetName ()),
-                 TestCase::QUICK);
+    AddTestCase (
+        new TcpLinuxRenoSSTest (1500,     // segment size
+                                1500,     // socket send size
+                                7,        // socket sends
+                                2,        // initial cwnd
+                                1,        // delayed ack count
+                                9 * 1500, // expected final cWnd
+                                cong_control_type,
+                                "Slow Start MSS = 1500, socket send size = 524, delack = 1 "
+                                    + cong_control_type.GetName ()),
+        TestCase::QUICK);
 
     // Enable delayed acks; we still expect m_cWnd to end up at 9 segments
-    AddTestCase (new TcpLinuxRenoSSTest (1500,  // segment size
-                                         1500,  // socket send size
-                                         7,     // socket sends
-                                         2,     // initial cwnd
-                                         2,     // delayed ack count
-                                         9 * 1500, // expected final cWnd
-                                         cong_control_type,
-                                         "Slow Start MSS = 1500, socket send size = 524, delack = 2 " + cong_control_type.GetName ()),
-                 TestCase::QUICK);
+    AddTestCase (
+        new TcpLinuxRenoSSTest (1500,     // segment size
+                                1500,     // socket send size
+                                7,        // socket sends
+                                2,        // initial cwnd
+                                2,        // delayed ack count
+                                9 * 1500, // expected final cWnd
+                                cong_control_type,
+                                "Slow Start MSS = 1500, socket send size = 524, delack = 2 "
+                                    + cong_control_type.GetName ()),
+        TestCase::QUICK);
 
     // Test the behavior of Congestion Avoidance phase with small segment size
     // (524 bytes) and delayed acknowledgement of 1 and 2.  One important thing
@@ -466,15 +488,17 @@ public:
     // (time 13s           )      <- ACK of 6
     // increase m_cWndCnt to 3, equal to window, so increase m_cWnd by one seg.
     // Final value of m_cWnd should be 4 * 524 = 2096
-    AddTestCase (new TcpLinuxRenoCongAvoidTest (524,    // segment size
-                                                524,    // socket send size
-                                                6,      // socket sends
-                                                1,      // initial cwnd
-                                                2 * 524, // initial ssthresh
-                                                1,      // delayed ack count
-                                                4 * 524, // expected final cWnd
-                                                cong_control_type,
-                                                "Congestion Avoidance MSS = 524, socket send size = 524, delack = 1 " + cong_control_type.GetName ()),
+    AddTestCase (new TcpLinuxRenoCongAvoidTest (
+                     524,     // segment size
+                     524,     // socket send size
+                     6,       // socket sends
+                     1,       // initial cwnd
+                     2 * 524, // initial ssthresh
+                     1,       // delayed ack count
+                     4 * 524, // expected final cWnd
+                     cong_control_type,
+                     "Congestion Avoidance MSS = 524, socket send size = 524, delack = 1 "
+                         + cong_control_type.GetName ()),
                  TestCase::QUICK);
 
     // Repeat with delayed acks enabled:  should result in same final cWnd
@@ -494,15 +518,17 @@ public:
     // (time 13s           )      <- ACK of 6 (ack of 1 segment due to FIN)
     // increase m_cWndCnt to 3, equal to window, so increase m_cWnd by one seg.
     // Final value of m_cWnd should be 4 * 524 = 2096
-    AddTestCase (new TcpLinuxRenoCongAvoidTest (524,    // segment size
-                                                524,    // socket send size
-                                                6,      // socket sends
-                                                1,      // initial cwnd
-                                                2,      // initial ssthresh
-                                                2,      // delayed ack count
-                                                4 * 524, // expected final cWnd
-                                                cong_control_type,
-                                                "Congestion Avoidance MSS = 524, socket send size = 524, delack = 2 " + cong_control_type.GetName ()),
+    AddTestCase (new TcpLinuxRenoCongAvoidTest (
+                     524,     // segment size
+                     524,     // socket send size
+                     6,       // socket sends
+                     1,       // initial cwnd
+                     2,       // initial ssthresh
+                     2,       // delayed ack count
+                     4 * 524, // expected final cWnd
+                     cong_control_type,
+                     "Congestion Avoidance MSS = 524, socket send size = 524, delack = 2 "
+                         + cong_control_type.GetName ()),
                  TestCase::QUICK);
 
     // Test the behavior of Congestion Avoidance phase with standard segment size (i.e 1500 bytes)
@@ -511,26 +537,30 @@ public:
     // size (1500 bytes) and delayed acknowledgement of 1 and 2.
     // This should result in the same pattern of segment exchanges as
     // above.
-    AddTestCase (new TcpLinuxRenoCongAvoidTest (1500,   // segment size
-                                                1500,   // socket send size
-                                                6,      // socket sends
-                                                1,      // initial cwnd
-                                                2,      // initial ssthresh
-                                                1,      // delayed ack count
-                                                4 * 1500, // expected final cWnd
-                                                cong_control_type,
-                                                "Congestion Avoidance MSS = 1500, socket send size = 1500, delack = 1 " + cong_control_type.GetName ()),
+    AddTestCase (new TcpLinuxRenoCongAvoidTest (
+                     1500,     // segment size
+                     1500,     // socket send size
+                     6,        // socket sends
+                     1,        // initial cwnd
+                     2,        // initial ssthresh
+                     1,        // delayed ack count
+                     4 * 1500, // expected final cWnd
+                     cong_control_type,
+                     "Congestion Avoidance MSS = 1500, socket send size = 1500, delack = 1 "
+                         + cong_control_type.GetName ()),
                  TestCase::QUICK);
 
-    AddTestCase (new TcpLinuxRenoCongAvoidTest (1500,   // segment size
-                                                1500,   // socket send size
-                                                6,      // socket sends
-                                                1,      // initial cwnd
-                                                2,      // initial ssthresh
-                                                2,      // delayed ack count
-                                                4 * 1500, // expected final cWnd
-                                                cong_control_type,
-                                                "Congestion Avoidance MSS = 1500, socket send size = 1500, delack = 2 " + cong_control_type.GetName ()),
+    AddTestCase (new TcpLinuxRenoCongAvoidTest (
+                     1500,     // segment size
+                     1500,     // socket send size
+                     6,        // socket sends
+                     1,        // initial cwnd
+                     2,        // initial ssthresh
+                     2,        // delayed ack count
+                     4 * 1500, // expected final cWnd
+                     cong_control_type,
+                     "Congestion Avoidance MSS = 1500, socket send size = 1500, delack = 2 "
+                         + cong_control_type.GetName ()),
                  TestCase::QUICK);
   }
 };

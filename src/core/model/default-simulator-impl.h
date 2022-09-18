@@ -22,6 +22,7 @@
 #define DEFAULT_SIMULATOR_IMPL_H
 
 #include "simulator-impl.h"
+
 #include <list>
 #include <mutex>
 #include <thread>
@@ -32,7 +33,8 @@
  * ns3::DefaultSimulatorImpl declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 // Forward
 class Scheduler;
@@ -60,17 +62,17 @@ public:
   virtual void Destroy ();
   virtual bool IsFinished (void) const;
   virtual void Stop (void);
-  virtual void Stop (const Time &delay);
-  virtual EventId Schedule (const Time &delay, EventImpl *event);
-  virtual void ScheduleWithContext (uint32_t context, const Time &delay, EventImpl *event);
-  virtual EventId ScheduleNow (EventImpl *event);
-  virtual EventId ScheduleDestroy (EventImpl *event);
-  virtual void Remove (const EventId &id);
-  virtual void Cancel (const EventId &id);
-  virtual bool IsExpired (const EventId &id) const;
+  virtual void Stop (const Time& delay);
+  virtual EventId Schedule (const Time& delay, EventImpl* event);
+  virtual void ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* event);
+  virtual EventId ScheduleNow (EventImpl* event);
+  virtual EventId ScheduleDestroy (EventImpl* event);
+  virtual void Remove (const EventId& id);
+  virtual void Cancel (const EventId& id);
+  virtual bool IsExpired (const EventId& id) const;
   virtual void Run (void);
   virtual Time Now (void) const;
-  virtual Time GetDelayLeft (const EventId &id) const;
+  virtual Time GetDelayLeft (const EventId& id) const;
   virtual Time GetMaximumSimulationTime (void) const;
   virtual void SetScheduler (ObjectFactory schedulerFactory);
   virtual uint32_t GetSystemId (void) const;
@@ -93,7 +95,7 @@ private:
     /** Event timestamp. */
     uint64_t timestamp;
     /** The event implementation. */
-    EventImpl *event;
+    EventImpl* event;
   };
   /** Container type for the events from a different context. */
   typedef std::list<struct EventWithContext> EventsWithContext;

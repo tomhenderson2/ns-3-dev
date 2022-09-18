@@ -21,35 +21,32 @@
  * This is the test code for ipv4-raw-socket-impl.cc.
  */
 
-#include "ns3/test.h"
-#include "ns3/socket-factory.h"
+#include "ns3/arp-l3-protocol.h"
+#include "ns3/boolean.h"
+#include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/inet-socket-address.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv4-list-routing.h"
 #include "ns3/ipv4-raw-socket-factory.h"
-#include "ns3/simulator.h"
-#include "ns3/simple-channel.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/simple-net-device-helper.h"
-#include "ns3/socket.h"
-
+#include "ns3/ipv4-static-routing.h"
 #include "ns3/log.h"
 #include "ns3/node.h"
-#include "ns3/inet-socket-address.h"
-#include "ns3/boolean.h"
+#include "ns3/simple-channel.h"
+#include "ns3/simple-net-device-helper.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/socket-factory.h"
+#include "ns3/socket.h"
+#include "ns3/test.h"
 
-#include "ns3/arp-l3-protocol.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/icmpv4-l4-protocol.h"
-#include "ns3/ipv4-list-routing.h"
-#include "ns3/ipv4-static-routing.h"
-#include "ns3/internet-stack-helper.h"
-
-#include <string>
 #include <limits>
 #include <netinet/in.h>
+#include <string>
 #include <sys/socket.h>
 #include <sys/types.h>
 
 using namespace ns3;
-
 
 /**
  * \ingroup internet-test
@@ -59,8 +56,8 @@ using namespace ns3;
  */
 class Ipv4RawSocketImplTest : public TestCase
 {
-  Ptr<Packet> m_receivedPacket;   //!< Received packet (1).
-  Ptr<Packet> m_receivedPacket2;  //!< Received packet (2).
+  Ptr<Packet> m_receivedPacket;  //!< Received packet (1).
+  Ptr<Packet> m_receivedPacket2; //!< Received packet (2).
 
   /**
    * \brief Send data.
@@ -97,14 +94,14 @@ public:
    * \param packet The received packet.
    * \param from The sender.
    */
-  void ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from);
+  void ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address& from);
   /**
    * \brief Receive data.
    * \param socket The receiving socket.
    * \param packet The received packet.
    * \param from The sender.
    */
-  void ReceivePacket2 (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from);
+  void ReceivePacket2 (Ptr<Socket> socket, Ptr<Packet> packet, const Address& from);
   /**
    * \brief Receive data.
    * \param socket The receiving socket.
@@ -117,47 +114,54 @@ public:
   void ReceivePkt2 (Ptr<Socket> socket);
 };
 
-
 Ipv4RawSocketImplTest::Ipv4RawSocketImplTest ()
-  : TestCase ("IPv4 Raw socket implementation")
-{}
+    : TestCase ("IPv4 Raw socket implementation")
+{
+}
 
-void Ipv4RawSocketImplTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
+void
+Ipv4RawSocketImplTest::ReceivePacket (Ptr<Socket> socket, Ptr<Packet> packet, const Address& from)
 {
   m_receivedPacket = packet;
 }
 
-void Ipv4RawSocketImplTest::ReceivePacket2 (Ptr<Socket> socket, Ptr<Packet> packet, const Address &from)
+void
+Ipv4RawSocketImplTest::ReceivePacket2 (Ptr<Socket> socket, Ptr<Packet> packet, const Address& from)
 {
   m_receivedPacket2 = packet;
 }
 
-void Ipv4RawSocketImplTest::ReceivePkt (Ptr<Socket> socket)
+void
+Ipv4RawSocketImplTest::ReceivePkt (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket = socket->Recv (2, MSG_PEEK);
   NS_TEST_ASSERT_MSG_EQ (m_receivedPacket->GetSize (), 2, "ReceivedPacket size is not equal to 2");
   m_receivedPacket = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket->GetSize (), "Received packet size is not equal to Rx buffer size");
+  NS_TEST_ASSERT_MSG_EQ (availableData,
+                         m_receivedPacket->GetSize (),
+                         "Received packet size is not equal to Rx buffer size");
 }
 
-void Ipv4RawSocketImplTest::ReceivePkt2 (Ptr<Socket> socket)
+void
+Ipv4RawSocketImplTest::ReceivePkt2 (Ptr<Socket> socket)
 {
   uint32_t availableData;
   availableData = socket->GetRxAvailable ();
   m_receivedPacket2 = socket->Recv (2, MSG_PEEK);
   NS_TEST_ASSERT_MSG_EQ (m_receivedPacket2->GetSize (), 2, "ReceivedPacket size is not equal to 2");
   m_receivedPacket2 = socket->Recv (std::numeric_limits<uint32_t>::max (), 0);
-  NS_TEST_ASSERT_MSG_EQ (availableData, m_receivedPacket2->GetSize (), "Received packet size is not equal to Rx buffer size");
+  NS_TEST_ASSERT_MSG_EQ (availableData,
+                         m_receivedPacket2->GetSize (),
+                         "Received packet size is not equal to Rx buffer size");
 }
 
 void
 Ipv4RawSocketImplTest::DoSendData (Ptr<Socket> socket, std::string to)
 {
   Address realTo = InetSocketAddress (Ipv4Address (to.c_str ()), 0);
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo),
-                         123, to);
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (Create<Packet> (123), 0, realTo), 123, to);
 }
 
 void
@@ -165,8 +169,12 @@ Ipv4RawSocketImplTest::SendData (Ptr<Socket> socket, std::string to)
 {
   m_receivedPacket = Create<Packet> ();
   m_receivedPacket2 = Create<Packet> ();
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0),
-                                  &Ipv4RawSocketImplTest::DoSendData, this, socket, to);
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &Ipv4RawSocketImplTest::DoSendData,
+                                  this,
+                                  socket,
+                                  to);
   Simulator::Run ();
 }
 
@@ -184,8 +192,7 @@ Ipv4RawSocketImplTest::DoSendData_IpHdr (Ptr<Socket> socket, std::string to)
   ipHeader.SetTtl (255);
   p->AddHeader (ipHeader);
 
-  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (p, 0, realTo),
-                         143, to);
+  NS_TEST_EXPECT_MSG_EQ (socket->SendTo (p, 0, realTo), 143, to);
   socket->SetAttribute ("IpHeaderInclude", BooleanValue (false));
 }
 
@@ -194,8 +201,12 @@ Ipv4RawSocketImplTest::SendData_IpHdr (Ptr<Socket> socket, std::string to)
 {
   m_receivedPacket = Create<Packet> ();
   m_receivedPacket2 = Create<Packet> ();
-  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (), Seconds (0),
-                                  &Ipv4RawSocketImplTest::DoSendData_IpHdr, this, socket, to);
+  Simulator::ScheduleWithContext (socket->GetNode ()->GetId (),
+                                  Seconds (0),
+                                  &Ipv4RawSocketImplTest::DoSendData_IpHdr,
+                                  this,
+                                  socket,
+                                  to);
   Simulator::Run ();
 }
 
@@ -253,12 +264,16 @@ Ipv4RawSocketImplTest::DoRun (void)
   // Create the IPv4 Raw sockets
   Ptr<SocketFactory> rxSocketFactory = rxNode->GetObject<Ipv4RawSocketFactory> ();
   Ptr<Socket> rxSocket = rxSocketFactory->CreateSocket ();
-  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("0.0.0.0"), 0)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket->Bind (InetSocketAddress (Ipv4Address ("0.0.0.0"), 0)),
+                         0,
+                         "trivial");
   rxSocket->SetRecvCallback (MakeCallback (&Ipv4RawSocketImplTest::ReceivePkt, this));
 
   Ptr<Socket> rxSocket2 = rxSocketFactory->CreateSocket ();
   rxSocket2->SetRecvCallback (MakeCallback (&Ipv4RawSocketImplTest::ReceivePkt2, this));
-  NS_TEST_EXPECT_MSG_EQ (rxSocket2->Bind (InetSocketAddress (Ipv4Address ("10.0.1.1"), 0)), 0, "trivial");
+  NS_TEST_EXPECT_MSG_EQ (rxSocket2->Bind (InetSocketAddress (Ipv4Address ("10.0.1.1"), 0)),
+                         0,
+                         "trivial");
 
   Ptr<SocketFactory> txSocketFactory = txNode->GetObject<Ipv4RawSocketFactory> ();
   Ptr<Socket> txSocket = txSocketFactory->CreateSocket ();
@@ -268,7 +283,9 @@ Ipv4RawSocketImplTest::DoRun (void)
   // Unicast test
   SendData (txSocket, "10.0.0.1");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 143, "recv: 10.0.0.1");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 0, "second interface should not receive it");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (),
+                         0,
+                         "second interface should not receive it");
 
   m_receivedPacket->RemoveAllByteTags ();
   m_receivedPacket2->RemoveAllByteTags ();
@@ -276,7 +293,9 @@ Ipv4RawSocketImplTest::DoRun (void)
   // Unicast w/ header test
   SendData_IpHdr (txSocket, "10.0.0.1");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 143, "recv(hdrincl): 10.0.0.1");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 0, "second interface should not receive it");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (),
+                         0,
+                         "second interface should not receive it");
 
   m_receivedPacket->RemoveAllByteTags ();
   m_receivedPacket2->RemoveAllByteTags ();
@@ -297,7 +316,10 @@ Ipv4RawSocketImplTest::DoRun (void)
   txSocket->Bind (InetSocketAddress (Ipv4Address ("10.0.0.2"), 0));
   SendData (txSocket, "224.0.0.9");
   NS_TEST_EXPECT_MSG_EQ (m_receivedPacket->GetSize (), 143, "recv: 224.0.0.9");
-  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (), 0, "second socket should not receive it (it is bound specifically to the second interface's address");
+  NS_TEST_EXPECT_MSG_EQ (m_receivedPacket2->GetSize (),
+                         0,
+                         "second socket should not receive it (it is bound specifically to the "
+                         "second interface's address");
 
   m_receivedPacket->RemoveAllByteTags ();
   m_receivedPacket2->RemoveAllByteTags ();
@@ -326,7 +348,9 @@ Ipv4RawSocketImplTest::DoRun (void)
   Address peerAddress;
   int err = txSocket->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, -1, "socket GetPeerName() should fail when socket is not connected");
-  NS_TEST_EXPECT_MSG_EQ (txSocket->GetErrno (), Socket::ERROR_NOTCONN, "socket error code should be ERROR_NOTCONN");
+  NS_TEST_EXPECT_MSG_EQ (txSocket->GetErrno (),
+                         Socket::ERROR_NOTCONN,
+                         "socket error code should be ERROR_NOTCONN");
 
   InetSocketAddress peer ("10.0.0.1", 1234);
   err = txSocket->Connect (peer);
@@ -335,11 +359,12 @@ Ipv4RawSocketImplTest::DoRun (void)
   err = txSocket->GetPeerName (peerAddress);
   NS_TEST_EXPECT_MSG_EQ (err, 0, "socket GetPeerName() should succeed when socket is connected");
   peer.SetPort (0);
-  NS_TEST_EXPECT_MSG_EQ (peerAddress, peer, "address from socket GetPeerName() should equal the connected address");
+  NS_TEST_EXPECT_MSG_EQ (peerAddress,
+                         peer,
+                         "address from socket GetPeerName() should equal the connected address");
 
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup internet-test
@@ -350,7 +375,8 @@ Ipv4RawSocketImplTest::DoRun (void)
 class Ipv4RawTestSuite : public TestSuite
 {
 public:
-  Ipv4RawTestSuite () : TestSuite ("ipv4-raw", UNIT)
+  Ipv4RawTestSuite ()
+      : TestSuite ("ipv4-raw", UNIT)
   {
     AddTestCase (new Ipv4RawSocketImplTest, TestCase::QUICK);
   }

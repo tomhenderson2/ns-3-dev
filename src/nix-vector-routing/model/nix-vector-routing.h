@@ -26,26 +26,27 @@
 #ifndef NIX_VECTOR_ROUTING_H
 #define NIX_VECTOR_ROUTING_H
 
+#include "ns3/bridge-net-device.h"
 #include "ns3/channel.h"
-#include "ns3/node-container.h"
-#include "ns3/node-list.h"
-#include "ns3/net-device-container.h"
-#include "ns3/ipv4-routing-protocol.h"
+#include "ns3/ipv4-interface.h"
+#include "ns3/ipv4-l3-protocol.h"
 #include "ns3/ipv4-route.h"
+#include "ns3/ipv4-routing-protocol.h"
+#include "ns3/ipv6-interface.h"
+#include "ns3/ipv6-l3-protocol.h"
 #include "ns3/ipv6-route.h"
 #include "ns3/ipv6-routing-protocol.h"
+#include "ns3/net-device-container.h"
 #include "ns3/nix-vector.h"
-#include "ns3/bridge-net-device.h"
+#include "ns3/node-container.h"
+#include "ns3/node-list.h"
 #include "ns3/nstime.h"
-#include "ns3/ipv4-interface.h"
-#include "ns3/ipv6-interface.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/ipv6-l3-protocol.h"
 
 #include <map>
 #include <unordered_map>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \defgroup nix-vector-routing Nix-Vector Routing
@@ -64,13 +65,15 @@ namespace ns3 {
  * exposed here; it is in nix-vector-routing.cc.
  */
 template <typename T>
-class NixVectorRouting : public std::enable_if<std::is_same<Ipv4RoutingProtocol, T>::value || std::is_same<Ipv6RoutingProtocol, T>::value, T>::type
+class NixVectorRouting : public std::enable_if<std::is_same<Ipv4RoutingProtocol, T>::value
+                                                   || std::is_same<Ipv6RoutingProtocol, T>::value,
+                                               T>::type
 {
   /// Alias for determining whether the parent is Ipv4RoutingProtocol or Ipv6RoutingProtocol
-  using IsIpv4 = std::is_same <Ipv4RoutingProtocol, T>;
+  using IsIpv4 = std::is_same<Ipv4RoutingProtocol, T>;
 
   /// Alias for Ipv4 and Ipv6 classes
-  using Ip = typename std::conditional <IsIpv4::value, Ipv4, Ipv6>::type;
+  using Ip = typename std::conditional<IsIpv4::value, Ipv4, Ipv6>::type;
 
   /// Alias for Ipv4Address and Ipv6Address classes
   using IpAddress = typename std::conditional<IsIpv4::value, Ipv4Address, Ipv6Address>::type;
@@ -79,19 +82,22 @@ class NixVectorRouting : public std::enable_if<std::is_same<Ipv4RoutingProtocol,
   using IpRoute = typename std::conditional<IsIpv4::value, Ipv4Route, Ipv6Route>::type;
 
   /// Alias for Ipv4AddressHash and Ipv6AddressHash classes
-  using IpAddressHash = typename std::conditional<IsIpv4::value, Ipv4AddressHash, Ipv6AddressHash>::type;
+  using IpAddressHash =
+      typename std::conditional<IsIpv4::value, Ipv4AddressHash, Ipv6AddressHash>::type;
 
   /// Alias for Ipv4Header and Ipv6Header classes
   using IpHeader = typename std::conditional<IsIpv4::value, Ipv4Header, Ipv6Header>::type;
 
   /// Alias for Ipv4InterfaceAddress and Ipv6InterfaceAddress classes
-  using IpInterfaceAddress = typename std::conditional<IsIpv4::value, Ipv4InterfaceAddress, Ipv6InterfaceAddress>::type;
+  using IpInterfaceAddress =
+      typename std::conditional<IsIpv4::value, Ipv4InterfaceAddress, Ipv6InterfaceAddress>::type;
 
   /// Alias for Ipv4Interface and Ipv6Interface classes
   using IpInterface = typename std::conditional<IsIpv4::value, Ipv4Interface, Ipv6Interface>::type;
 
   /// Alias for Ipv4L3Protocol and Ipv4L3Protocol classes
-  using IpL3Protocol = typename std::conditional<IsIpv4::value, Ipv4L3Protocol, Ipv6L3Protocol>::type;
+  using IpL3Protocol =
+      typename std::conditional<IsIpv4::value, Ipv4L3Protocol, Ipv6L3Protocol>::type;
 
 public:
   NixVectorRouting ();
@@ -132,10 +138,12 @@ public:
    * \note IpAddress is alias for either Ipv4Address or Ipv6Address
    *       depending on on whether the network is IPv4 or IPv6 respectively.
    */
-  void PrintRoutingPath (Ptr<Node> source, IpAddress dest, Ptr<OutputStreamWrapper> stream, Time::Unit unit) const;
+  void PrintRoutingPath (Ptr<Node> source,
+                         IpAddress dest,
+                         Ptr<OutputStreamWrapper> stream,
+                         Time::Unit unit) const;
 
 private:
-
   /**
    * Flushes the cache which stores nix-vector based on
    * destination IP
@@ -173,7 +181,7 @@ private:
    * \param foundInCache Address found in cache
    * \returns The NixVector to be used in routing.
    */
-  Ptr<NixVector> GetNixVectorInCache (const IpAddress &address,  bool &foundInCache) const;
+  Ptr<NixVector> GetNixVectorInCache (const IpAddress& address, bool& foundInCache) const;
 
   /**
    * Checks the cache based on dest IP for the IpRoute
@@ -189,7 +197,9 @@ private:
    * \param [in] channel the channel to check
    * \param [out] netDeviceContainer the NetDeviceContainer of the NetDevices in the channel.
    */
-  void GetAdjacentNetDevices (Ptr<NetDevice> netDevice, Ptr<Channel> channel, NetDeviceContainer & netDeviceContainer) const;
+  void GetAdjacentNetDevices (Ptr<NetDevice> netDevice,
+                              Ptr<Channel> channel,
+                              NetDeviceContainer& netDeviceContainer) const;
 
   /**
    * Iterates through the node list and finds the one
@@ -215,7 +225,10 @@ private:
    * \param [out] nixVector the NixVector to be used for routing
    * \returns true on success, false otherwise.
    */
-  bool BuildNixVector (const std::vector< Ptr<Node> > & parentVector, uint32_t source, uint32_t dest, Ptr<NixVector> nixVector) const;
+  bool BuildNixVector (const std::vector<Ptr<Node>>& parentVector,
+                       uint32_t source,
+                       uint32_t dest,
+                       Ptr<NixVector> nixVector) const;
 
   /**
    * Simply iterates through the nodes net-devices and determines
@@ -225,14 +238,12 @@ private:
    */
   uint32_t FindTotalNeighbors (Ptr<Node> node) const;
 
-
   /**
    * Determine if the NetDevice is bridged
    * \param nd the NetDevice to check
    * \returns the bridging NetDevice (or null if the NetDevice is not bridged)
    */
   Ptr<BridgeNetDevice> NetDeviceIsBridged (Ptr<NetDevice> nd) const;
-
 
   /**
    * Nix index is with respect to the neighbors.  The net-device index must be
@@ -242,7 +253,8 @@ private:
    * \param [out] gatewayIp IP address of the gateway
    * \returns the index of the NetDevice in the node.
    */
-  uint32_t FindNetDeviceForNixIndex (Ptr<Node> node, uint32_t nodeIndex, IpAddress & gatewayIp) const;
+  uint32_t
+  FindNetDeviceForNixIndex (Ptr<Node> node, uint32_t nodeIndex, IpAddress& gatewayIp) const;
 
   /**
    * \brief Breadth first search algorithm.
@@ -256,7 +268,7 @@ private:
   bool BFS (uint32_t numberOfNodes,
             Ptr<Node> source,
             Ptr<Node> dest,
-            std::vector< Ptr<Node> > & parentVector,
+            std::vector<Ptr<Node>>& parentVector,
             Ptr<NetDevice> oif) const;
 
   /**
@@ -272,33 +284,44 @@ private:
   void DoDispose (void);
 
   /// Map of IpAddress to NixVector
-  typedef std::map<IpAddress, Ptr<NixVector> > NixMap_t;
+  typedef std::map<IpAddress, Ptr<NixVector>> NixMap_t;
   /// Map of IpAddress to IpRoute
-  typedef std::map<IpAddress, Ptr<IpRoute> > IpRouteMap_t;
+  typedef std::map<IpAddress, Ptr<IpRoute>> IpRouteMap_t;
 
   /// Callback for IPv4 unicast packets to be forwarded
-  typedef Callback<void, Ptr<IpRoute>, Ptr<const Packet>, const IpHeader &> UnicastForwardCallbackv4;
+  typedef Callback<void, Ptr<IpRoute>, Ptr<const Packet>, const IpHeader&> UnicastForwardCallbackv4;
 
   /// Callback for IPv6 unicast packets to be forwarded
-  typedef Callback<void, Ptr<const NetDevice>, Ptr<IpRoute>, Ptr<const Packet>, const IpHeader &> UnicastForwardCallbackv6;
+  typedef Callback<void, Ptr<const NetDevice>, Ptr<IpRoute>, Ptr<const Packet>, const IpHeader&>
+      UnicastForwardCallbackv6;
 
   /// Callback for unicast packets to be forwarded
-  typedef typename std::conditional<IsIpv4::value, UnicastForwardCallbackv4, UnicastForwardCallbackv6>::type UnicastForwardCallback;
+  typedef typename std::conditional<IsIpv4::value,
+                                    UnicastForwardCallbackv4,
+                                    UnicastForwardCallbackv6>::type UnicastForwardCallback;
 
   /// Callback for IPv4 multicast packets to be forwarded
-  typedef Callback<void, Ptr<Ipv4MulticastRoute>, Ptr<const Packet>, const IpHeader &> MulticastForwardCallbackv4;
+  typedef Callback<void, Ptr<Ipv4MulticastRoute>, Ptr<const Packet>, const IpHeader&>
+      MulticastForwardCallbackv4;
 
   /// Callback for IPv6 multicast packets to be forwarded
-  typedef Callback<void, Ptr<const NetDevice>, Ptr<Ipv6MulticastRoute>, Ptr<const Packet>, const IpHeader &> MulticastForwardCallbackv6;
+  typedef Callback<void,
+                   Ptr<const NetDevice>,
+                   Ptr<Ipv6MulticastRoute>,
+                   Ptr<const Packet>,
+                   const IpHeader&>
+      MulticastForwardCallbackv6;
 
   /// Callback for multicast packets to be forwarded
-  typedef typename std::conditional<IsIpv4::value, MulticastForwardCallbackv4, MulticastForwardCallbackv6>::type MulticastForwardCallback;
+  typedef typename std::conditional<IsIpv4::value,
+                                    MulticastForwardCallbackv4,
+                                    MulticastForwardCallbackv6>::type MulticastForwardCallback;
 
   /// Callback for packets to be locally delivered
-  typedef Callback<void, Ptr<const Packet>, const IpHeader &, uint32_t > LocalDeliverCallback;
+  typedef Callback<void, Ptr<const Packet>, const IpHeader&, uint32_t> LocalDeliverCallback;
 
   /// Callback for routing errors (e.g., no route found)
-  typedef Callback<void, Ptr<const Packet>, const IpHeader &, Socket::SocketErrno > ErrorCallback;
+  typedef Callback<void, Ptr<const Packet>, const IpHeader&, Socket::SocketErrno> ErrorCallback;
 
   /* From Ipv4RoutingProtocol and Ipv6RoutingProtocol */
   /**
@@ -315,7 +338,10 @@ private:
    * \sa Ipv4RoutingProtocol::RouteOutput
    * \sa Ipv6RoutingProtocol::RouteOutput
    */
-  virtual Ptr<IpRoute> RouteOutput (Ptr<Packet> p, const IpHeader &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr);
+  virtual Ptr<IpRoute> RouteOutput (Ptr<Packet> p,
+                                    const IpHeader& header,
+                                    Ptr<NetDevice> oif,
+                                    Socket::SocketErrno& sockerr);
 
   /**
    * \brief Route an input packet (to be forwarded or locally delivered)
@@ -336,9 +362,13 @@ private:
    * \sa Ipv4RoutingProtocol::RouteInput
    * \sa Ipv6RoutingProtocol::RouteInput
    */
-  virtual bool RouteInput (Ptr<const Packet> p, const IpHeader &header, Ptr<const NetDevice> idev,
-                           UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                           LocalDeliverCallback lcb, ErrorCallback ecb);
+  virtual bool RouteInput (Ptr<const Packet> p,
+                           const IpHeader& header,
+                           Ptr<const NetDevice> idev,
+                           UnicastForwardCallback ucb,
+                           MulticastForwardCallback mcb,
+                           LocalDeliverCallback lcb,
+                           ErrorCallback ecb);
 
   /**
    * \param interface the index of the interface we are being notified about
@@ -416,7 +446,11 @@ private:
    *
    * \sa Ipv6RoutingProtocol::NotifyAddRoute
    */
-  virtual void NotifyAddRoute (IpAddress dst, Ipv6Prefix mask, IpAddress nextHop, uint32_t interface, IpAddress prefixToUse = IpAddress::GetZero ());
+  virtual void NotifyAddRoute (IpAddress dst,
+                               Ipv6Prefix mask,
+                               IpAddress nextHop,
+                               uint32_t interface,
+                               IpAddress prefixToUse = IpAddress::GetZero ());
 
   /**
    * \brief Notify route removing.
@@ -429,7 +463,11 @@ private:
    *
    * \sa Ipv6RoutingProtocol::NotifyRemoveRoute
    */
-  virtual void NotifyRemoveRoute (IpAddress dst, Ipv6Prefix mask, IpAddress nextHop, uint32_t interface, IpAddress prefixToUse = IpAddress::GetZero ());
+  virtual void NotifyRemoveRoute (IpAddress dst,
+                                  Ipv6Prefix mask,
+                                  IpAddress nextHop,
+                                  uint32_t interface,
+                                  IpAddress prefixToUse = IpAddress::GetZero ());
 
   /**
    * Flushes routing caches if required.
@@ -458,12 +496,11 @@ private:
   /** Cache stores IpRoutes based on destination ip */
   mutable IpRouteMap_t m_ipRouteCache;
 
-  Ptr<Ip> m_ip; //!< IP object
+  Ptr<Ip> m_ip;     //!< IP object
   Ptr<Node> m_node; //!< Node object
 
   /** Total neighbors used for nix-vector to determine number of bits */
   uint32_t m_totalNeighbors;
-
 
   /**
    * Mapping of IP address to ns-3 node.
@@ -472,14 +509,14 @@ private:
    * GetNodeByIp() method.  NIX vector routing assumes IP addresses
    * are unique so mapping can be done without duplication.
    **/
-  typedef std::unordered_map<IpAddress, ns3::Ptr<ns3::Node>, IpAddressHash > IpAddressToNodeMap;
+  typedef std::unordered_map<IpAddress, ns3::Ptr<ns3::Node>, IpAddressHash> IpAddressToNodeMap;
   static IpAddressToNodeMap g_ipAddressToNodeMap; //!< Address to node map.
 
   /// Mapping of Ptr<NetDevice> to Ptr<IpInterface>.
-  typedef std::unordered_map<Ptr<NetDevice>, Ptr<IpInterface> > NetDeviceToIpInterfaceMap;
-  static NetDeviceToIpInterfaceMap g_netdeviceToIpInterfaceMap; //!< NetDevice pointer to IpInterface pointer map
+  typedef std::unordered_map<Ptr<NetDevice>, Ptr<IpInterface>> NetDeviceToIpInterfaceMap;
+  static NetDeviceToIpInterfaceMap
+      g_netdeviceToIpInterfaceMap; //!< NetDevice pointer to IpInterface pointer map
 };
-
 
 /**
  * \ingroup nix-vector-routing

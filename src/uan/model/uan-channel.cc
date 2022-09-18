@@ -18,25 +18,28 @@
  * Author: Leonard Tracy <lentracy@gmail.com>
  */
 
-#include "ns3/object.h"
-#include "ns3/packet.h"
-#include "ns3/simulator.h"
+#include "uan-channel.h"
+
+#include "uan-net-device.h"
+#include "uan-noise-model-default.h"
+#include "uan-phy.h"
+#include "uan-prop-model-ideal.h"
+#include "uan-prop-model.h"
+#include "uan-transducer.h"
+#include "uan-tx-mode.h"
+
+#include "ns3/log.h"
 #include "ns3/mobility-model.h"
 #include "ns3/net-device.h"
 #include "ns3/node.h"
-#include "ns3/log.h"
+#include "ns3/object.h"
+#include "ns3/packet.h"
 #include "ns3/pointer.h"
+#include "ns3/simulator.h"
 #include "ns3/string.h"
-#include "uan-channel.h"
-#include "uan-phy.h"
-#include "uan-prop-model.h"
-#include "uan-tx-mode.h"
-#include "uan-net-device.h"
-#include "uan-transducer.h"
-#include "uan-noise-model-default.h"
-#include "uan-prop-model-ideal.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("UanChannel");
 
@@ -46,32 +49,33 @@ TypeId
 UanChannel::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::UanChannel")
-    .SetParent<Channel> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanChannel> ()
-    .AddAttribute ("PropagationModel",
-                   "A pointer to the propagation model.",
-                   StringValue ("ns3::UanPropModelIdeal"),
-                   MakePointerAccessor (&UanChannel::m_prop),
-                   MakePointerChecker<UanPropModel> ())
-    .AddAttribute ("NoiseModel",
-                   "A pointer to the model of the channel ambient noise.",
-                   StringValue ("ns3::UanNoiseModelDefault"),
-                   MakePointerAccessor (&UanChannel::m_noise),
-                   MakePointerChecker<UanNoiseModel> ())
-  ;
+                          .SetParent<Channel> ()
+                          .SetGroupName ("Uan")
+                          .AddConstructor<UanChannel> ()
+                          .AddAttribute ("PropagationModel",
+                                         "A pointer to the propagation model.",
+                                         StringValue ("ns3::UanPropModelIdeal"),
+                                         MakePointerAccessor (&UanChannel::m_prop),
+                                         MakePointerChecker<UanPropModel> ())
+                          .AddAttribute ("NoiseModel",
+                                         "A pointer to the model of the channel ambient noise.",
+                                         StringValue ("ns3::UanNoiseModelDefault"),
+                                         MakePointerAccessor (&UanChannel::m_noise),
+                                         MakePointerChecker<UanNoiseModel> ());
 
   return tid;
 }
 
 UanChannel::UanChannel ()
-  : Channel (),
-    m_prop (0),
-    m_cleared (false)
-{}
+    : Channel (),
+      m_prop (0),
+      m_cleared (false)
+{
+}
 
 UanChannel::~UanChannel ()
-{}
+{
+}
 
 void
 UanChannel::Clear ()
@@ -106,7 +110,6 @@ UanChannel::Clear ()
       m_noise->Clear ();
       m_noise = 0;
     }
-
 }
 
 void
@@ -115,6 +118,7 @@ UanChannel::DoDispose ()
   Clear ();
   Channel::DoDispose ();
 }
+
 void
 UanChannel::SetPropagationModel (Ptr<UanPropModel> prop)
 {
@@ -142,16 +146,16 @@ UanChannel::AddDevice (Ptr<UanNetDevice> dev, Ptr<UanTransducer> trans)
 }
 
 void
-UanChannel::TxPacket (Ptr<UanTransducer> src, Ptr<Packet> packet,
-                      double txPowerDb, UanTxMode txMode)
+UanChannel::TxPacket (Ptr<UanTransducer> src,
+                      Ptr<Packet> packet,
+                      double txPowerDb,
+                      UanTxMode txMode)
 {
   Ptr<MobilityModel> senderMobility = 0;
 
   NS_LOG_DEBUG ("Channel scheduling");
-  for (UanDeviceList::const_iterator i = m_devList.begin (); i
-       != m_devList.end (); i++)
+  for (UanDeviceList::const_iterator i = m_devList.begin (); i != m_devList.end (); i++)
     {
-
       if (src == i->second)
         {
           senderMobility = i->first->GetNode ()->GetObject<MobilityModel> ();
@@ -169,18 +173,17 @@ UanChannel::TxPacket (Ptr<UanTransducer> src, Ptr<Packet> packet,
           Ptr<MobilityModel> rcvrMobility = i->first->GetNode ()->GetObject<MobilityModel> ();
           Time delay = m_prop->GetDelay (senderMobility, rcvrMobility, txMode);
           UanPdp pdp = m_prop->GetPdp (senderMobility, rcvrMobility, txMode);
-          double rxPowerDb = txPowerDb - m_prop->GetPathLossDb (senderMobility,
-                                                                rcvrMobility,
-                                                                txMode);
+          double rxPowerDb
+              = txPowerDb - m_prop->GetPathLossDb (senderMobility, rcvrMobility, txMode);
 
-          NS_LOG_DEBUG ("txPowerDb=" << txPowerDb << "dB, rxPowerDb="
-                                     << rxPowerDb << "dB, distance="
-                                     << senderMobility->GetDistanceFrom (rcvrMobility)
-                                     << "m, delay=" << delay);
+          NS_LOG_DEBUG ("txPowerDb="
+                        << txPowerDb << "dB, rxPowerDb=" << rxPowerDb << "dB, distance="
+                        << senderMobility->GetDistanceFrom (rcvrMobility) << "m, delay=" << delay);
 
           uint32_t dstNodeId = i->first->GetNode ()->GetId ();
           Ptr<Packet> copy = packet->Copy ();
-          Simulator::ScheduleWithContext (dstNodeId, delay,
+          Simulator::ScheduleWithContext (dstNodeId,
+                                          delay,
                                           &UanChannel::SendUp,
                                           this,
                                           j,
@@ -199,9 +202,9 @@ UanChannel::SetNoiseModel (Ptr<UanNoiseModel> noise)
   NS_ASSERT (noise);
   m_noise = noise;
 }
+
 void
-UanChannel::SendUp (uint32_t i, Ptr<Packet> packet, double rxPowerDb,
-                    UanTxMode txMode, UanPdp pdp)
+UanChannel::SendUp (uint32_t i, Ptr<Packet> packet, double rxPowerDb, UanTxMode txMode, UanPdp pdp)
 {
   NS_LOG_DEBUG ("Channel:  In sendup");
   m_devList[i].second->Receive (packet, rxPowerDb, txMode, pdp);

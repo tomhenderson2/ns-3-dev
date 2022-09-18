@@ -19,21 +19,20 @@
  *
  */
 
+#include <ns3/boolean.h>
+#include <ns3/double.h>
 #include <ns3/friis-spectrum-propagation-loss.h>
+#include <ns3/integer.h>
+#include <ns3/internet-stack-helper.h>
 #include <ns3/log.h>
 #include <ns3/lte-enb-net-device.h>
 #include <ns3/lte-helper.h>
-#include <ns3/test.h>
-#include <ns3/point-to-point-epc-helper.h>
-#include <ns3/mobility-helper.h>
-#include <ns3/boolean.h>
-#include <ns3/double.h>
-#include <ns3/integer.h>
-#include <ns3/log.h>
-#include <ns3/simulator.h>
 #include <ns3/lte-ue-net-device.h>
-#include <ns3/internet-stack-helper.h>
 #include <ns3/lte-ue-rrc.h>
+#include <ns3/mobility-helper.h>
+#include <ns3/point-to-point-epc-helper.h>
+#include <ns3/simulator.h>
+#include <ns3/test.h>
 
 using namespace ns3;
 
@@ -72,7 +71,8 @@ public:
    * \param targetCellId The target cell ID
    */
   void UeHandoverStartCallback (uint64_t imsi,
-                                uint16_t sourceCellId, uint16_t rnti,
+                                uint16_t sourceCellId,
+                                uint16_t rnti,
                                 uint16_t targetCellId);
 
 private:
@@ -86,7 +86,7 @@ private:
    */
   virtual void DoTeardown ();
 
-  bool m_useIdealRrc; ///< whether LTE is configured to use ideal RRC
+  bool m_useIdealRrc;                  ///< whether LTE is configured to use ideal RRC
   uint8_t m_numberOfComponentCarriers; ///< Number of component carriers
 
   Ptr<LteEnbNetDevice> m_sourceEnbDev; ///< Source eNB device
@@ -94,12 +94,14 @@ private:
   bool m_hasUeHandoverStarted; ///< true if UE started handover
 };
 
-LteSecondaryCellHandoverTestCase::LteSecondaryCellHandoverTestCase (std::string name, bool useIdealRrc)
-  : TestCase {name},
-    m_useIdealRrc {useIdealRrc},
-    m_numberOfComponentCarriers {2},
-    m_hasUeHandoverStarted {false}
-{}
+LteSecondaryCellHandoverTestCase::LteSecondaryCellHandoverTestCase (std::string name,
+                                                                    bool useIdealRrc)
+    : TestCase{ name },
+      m_useIdealRrc{ useIdealRrc },
+      m_numberOfComponentCarriers{ 2 },
+      m_hasUeHandoverStarted{ false }
+{
+}
 
 void
 LteSecondaryCellHandoverTestCase::ShutdownCell (uint32_t cellId)
@@ -110,7 +112,8 @@ LteSecondaryCellHandoverTestCase::ShutdownCell (uint32_t cellId)
 
 void
 LteSecondaryCellHandoverTestCase::UeHandoverStartCallback (uint64_t imsi,
-                                                           uint16_t sourceCellId, uint16_t rnti,
+                                                           uint16_t sourceCellId,
+                                                           uint16_t rnti,
                                                            uint16_t targetCellId)
 {
   NS_LOG_FUNCTION (this << imsi << sourceCellId << rnti << targetCellId);
@@ -130,9 +133,11 @@ LteSecondaryCellHandoverTestCase::DoRun ()
 
   // Create helpers.
   auto lteHelper = CreateObject<LteHelper> ();
-  lteHelper->SetAttribute ("PathlossModel", TypeIdValue (ns3::FriisSpectrumPropagationLossModel::GetTypeId ()));
+  lteHelper->SetAttribute ("PathlossModel",
+                           TypeIdValue (ns3::FriisSpectrumPropagationLossModel::GetTypeId ()));
   lteHelper->SetAttribute ("UseIdealRrc", BooleanValue (m_useIdealRrc));
-  lteHelper->SetAttribute ("NumberOfComponentCarriers", UintegerValue (m_numberOfComponentCarriers));
+  lteHelper->SetAttribute ("NumberOfComponentCarriers",
+                           UintegerValue (m_numberOfComponentCarriers));
 
   // Configure handover algorithm.
   lteHelper->SetHandoverAlgorithmType ("ns3::A3RsrpHandoverAlgorithm");
@@ -163,12 +168,17 @@ LteSecondaryCellHandoverTestCase::DoRun ()
   epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueDev));
 
   uint16_t sourceCellId = m_sourceEnbDev->GetCellId ();
-  Simulator::Schedule (Seconds (0.5), &LteSecondaryCellHandoverTestCase::ShutdownCell, this, sourceCellId);
+  Simulator::Schedule (Seconds (0.5),
+                       &LteSecondaryCellHandoverTestCase::ShutdownCell,
+                       this,
+                       sourceCellId);
 
   // Setup traces.
-  ueDev->GetRrc ()->TraceConnectWithoutContext ("HandoverStart", MakeCallback (&LteSecondaryCellHandoverTestCase::UeHandoverStartCallback, this));
+  ueDev->GetRrc ()->TraceConnectWithoutContext (
+      "HandoverStart",
+      MakeCallback (&LteSecondaryCellHandoverTestCase::UeHandoverStartCallback, this));
 
-  std::map<uint8_t, Ptr<ComponentCarrierUe> > ueCcMap = ueDev->GetCcMap ();
+  std::map<uint8_t, Ptr<ComponentCarrierUe>> ueCcMap = ueDev->GetCcMap ();
   ueDev->SetDlEarfcn (ueCcMap.at (0)->GetDlEarfcn ());
   lteHelper->Attach (ueDev, m_sourceEnbDev, 0);
 
@@ -198,7 +208,7 @@ public:
 };
 
 LteSecondaryCellHandoverTestSuite::LteSecondaryCellHandoverTestSuite ()
-  : TestSuite {"lte-secondary-cell-handover", SYSTEM}
+    : TestSuite{ "lte-secondary-cell-handover", SYSTEM }
 {
   AddTestCase (new LteSecondaryCellHandoverTestCase ("Ideal RRC", true), TestCase::QUICK);
   AddTestCase (new LteSecondaryCellHandoverTestCase ("Real RRC", false), TestCase::QUICK);

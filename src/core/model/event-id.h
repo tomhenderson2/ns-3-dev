@@ -20,9 +20,10 @@
 #ifndef EVENT_ID_H
 #define EVENT_ID_H
 
-#include <stdint.h>
-#include "ptr.h"
 #include "event-impl.h"
+#include "ptr.h"
+
+#include <stdint.h>
 
 /**
  * \file
@@ -30,7 +31,8 @@
  * ns3::EventId declarations.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class EventImpl;
 
@@ -53,7 +55,6 @@ class EventImpl;
 class EventId
 {
 public:
-
   /** Special values of the event UID. */
   enum UID
   {
@@ -79,7 +80,7 @@ public:
    * \param [in] context The execution context for this event.
    * \param [in] uid The unique id for this EventId.
    */
-  EventId (const Ptr<EventImpl> &impl, uint64_t ts, uint32_t context, uint32_t uid);
+  EventId (const Ptr<EventImpl>& impl, uint64_t ts, uint32_t context, uint32_t uid);
   /**
    * This method is syntactic sugar for the ns3::Simulator::Cancel
    * method.
@@ -111,7 +112,7 @@ public:
    */
   /**@{*/
   /** \return The underlying EventImpl pointer. */
-  EventImpl * PeekEventImpl (void) const;
+  EventImpl* PeekEventImpl (void) const;
   /** \return The virtual time stamp. */
   uint64_t GetTs (void) const;
   /** \return The event context. */
@@ -126,54 +127,48 @@ public:
    * \param [in] b The second EventId.
    * \return \c true if the \pname{a} and \pname{b} represent the same event.
    */
-  friend bool operator == (const EventId &a, const EventId &b);
+  friend bool operator== (const EventId& a, const EventId& b);
   /**
    * Test if two EventId's are not equal.
    * \param [in] a The first EventId.
    * \param [in] b The second EventId.
    * \return \c true if the \pname{a} and \pname{b} are not the same event.
    */
-  friend bool operator != (const EventId &a, const EventId &b);
+  friend bool operator!= (const EventId& a, const EventId& b);
   /**
    * Less than operator for two EventId's, based on time stamps.
    * \param [in] a The first EventId.
    * \param [in] b The second EventId.
    * \return \c true if \pname{a} occurs before \pname{b}.
    */
-  friend bool operator <  (const EventId &a, const EventId &b);
+  friend bool operator<(const EventId& a, const EventId& b);
 
 private:
-  Ptr<EventImpl> m_eventImpl;  /**< The underlying event implementation. */
-  uint64_t m_ts;               /**< The virtual time stamp. */
-  uint32_t m_context;          /**< The context. */
-  uint32_t m_uid;              /**< The unique id. */
+  Ptr<EventImpl> m_eventImpl; /**< The underlying event implementation. */
+  uint64_t m_ts;              /**< The virtual time stamp. */
+  uint32_t m_context;         /**< The context. */
+  uint32_t m_uid;             /**< The unique id. */
 };
 
 /*************************************************
  **  Inline implementations
  ************************************************/
 
-inline
-bool
-operator == (const EventId &a, const EventId &b)
+inline bool
+operator== (const EventId& a, const EventId& b)
 {
-  return
-    a.m_uid == b.m_uid
-    && a.m_context == b.m_context
-    && a.m_ts == b.m_ts
-    && a.m_eventImpl == b.m_eventImpl;
+  return a.m_uid == b.m_uid && a.m_context == b.m_context && a.m_ts == b.m_ts
+         && a.m_eventImpl == b.m_eventImpl;
 }
 
-inline
-bool
-operator != (const EventId &a, const EventId &b)
+inline bool
+operator!= (const EventId& a, const EventId& b)
 {
   return !(a == b);
 }
 
-inline
-bool
-operator <  (const EventId &a, const EventId &b)
+inline bool
+operator<(const EventId& a, const EventId& b)
 {
   return (a.GetTs () < b.GetTs ());
 }

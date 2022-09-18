@@ -22,15 +22,15 @@
 #define VIRTUAL_NET_DEVICE_H
 
 #include "ns3/address.h"
-#include "ns3/node.h"
-#include "ns3/net-device.h"
 #include "ns3/callback.h"
+#include "ns3/net-device.h"
+#include "ns3/node.h"
 #include "ns3/packet.h"
 #include "ns3/ptr.h"
 #include "ns3/traced-callback.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \defgroup virtual-net-device Virtual Device
@@ -109,7 +109,6 @@ public:
    */
   bool SetMtu (const uint16_t mtu);
 
-
   /**
    * \param packet packet sent from below up to Network Device
    * \param protocol Protocol type
@@ -121,10 +120,11 @@ public:
    * Forward a "virtually received" packet up
    * the node's protocol stack.
    */
-  bool Receive (Ptr<Packet> packet, uint16_t protocol,
-                const Address &source, const Address &destination,
+  bool Receive (Ptr<Packet> packet,
+                uint16_t protocol,
+                const Address& source,
+                const Address& destination,
                 PacketType packetType);
-
 
   // inherited from NetDevice base class.
   virtual void SetIfIndex (const uint32_t index);
@@ -142,7 +142,10 @@ public:
   virtual Address GetMulticast (Ipv6Address addr) const;
   virtual bool IsPointToPoint (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -152,30 +155,27 @@ public:
   virtual bool IsBridge (void) const;
 
 protected:
-
   virtual void DoDispose (void);
 
 private:
-
-  Address m_myAddress;    //!< MAC address
-  SendCallback m_sendCb;  //!< send callback
-  TracedCallback<Ptr<const Packet> > m_macRxTrace;            //!< Rx trace
-  TracedCallback<Ptr<const Packet> > m_macTxTrace;            //!< Tx trace
-  TracedCallback<Ptr<const Packet> > m_macPromiscRxTrace;     //!< Promisc Rx trace
-  TracedCallback<Ptr<const Packet> > m_snifferTrace;          //!< Sniffer trace
-  TracedCallback<Ptr<const Packet> > m_promiscSnifferTrace;   //!< Promisc Sniffer trace
-  Ptr<Node> m_node;                               //!< Pointer to the node
-  ReceiveCallback m_rxCallback;                   //!< Rx callback
-  PromiscReceiveCallback m_promiscRxCallback;     //!< Promisc Rx callback
-  std::string m_name;       //!< Name of the device
-  uint32_t m_index;         //!< Device index
-  uint16_t m_mtu;           //!< MTU
-  bool m_needsArp;          //!< True if the device needs ARP
-  bool m_supportsSendFrom;  //!< True if the device supports SendFrm
-  bool m_isPointToPoint;    //!< True if the device is a PointToPoint type device
+  Address m_myAddress;                                     //!< MAC address
+  SendCallback m_sendCb;                                   //!< send callback
+  TracedCallback<Ptr<const Packet>> m_macRxTrace;          //!< Rx trace
+  TracedCallback<Ptr<const Packet>> m_macTxTrace;          //!< Tx trace
+  TracedCallback<Ptr<const Packet>> m_macPromiscRxTrace;   //!< Promisc Rx trace
+  TracedCallback<Ptr<const Packet>> m_snifferTrace;        //!< Sniffer trace
+  TracedCallback<Ptr<const Packet>> m_promiscSnifferTrace; //!< Promisc Sniffer trace
+  Ptr<Node> m_node;                                        //!< Pointer to the node
+  ReceiveCallback m_rxCallback;                            //!< Rx callback
+  PromiscReceiveCallback m_promiscRxCallback;              //!< Promisc Rx callback
+  std::string m_name;                                      //!< Name of the device
+  uint32_t m_index;                                        //!< Device index
+  uint16_t m_mtu;                                          //!< MTU
+  bool m_needsArp;                                         //!< True if the device needs ARP
+  bool m_supportsSendFrom;                                 //!< True if the device supports SendFrm
+  bool m_isPointToPoint; //!< True if the device is a PointToPoint type device
 };
 
 } // namespace ns3
 
 #endif
-

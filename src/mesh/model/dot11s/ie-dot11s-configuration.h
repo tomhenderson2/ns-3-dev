@@ -19,24 +19,25 @@
  *          Aleksey Kovalenko <kovalenko@iitp.ru>
  */
 
-
 #ifndef MESH_CONFIGURATION_H
 #define MESH_CONFIGURATION_H
 
 #include "ns3/mesh-information-element-vector.h"
 
-namespace ns3 {
-namespace dot11s {
+namespace ns3
+{
+namespace dot11s
+{
 
-//according to IEEE 802.11 - 2012
+// according to IEEE 802.11 - 2012
 
-//in 7.3.2.98.2 Active Path Selection Protocol Identifier - 802.11s-2011
+// in 7.3.2.98.2 Active Path Selection Protocol Identifier - 802.11s-2011
 enum dot11sPathSelectionProtocol
 {
   PROTOCOL_HWMP = 0x01,
 };
 
-//in 7.3.2.98.3 Active Path Selection Metric Identifier - 802.11s-2011
+// in 7.3.2.98.3 Active Path Selection Metric Identifier - 802.11s-2011
 enum dot11sPathSelectionMetric
 {
   METRIC_AIRTIME = 0x01,
@@ -46,23 +47,25 @@ enum dot11sPathSelectionMetric
 enum dot11sCongestionControlMode
 {
   CONGESTION_SIGNALING = 0x01,
-  CONGESTION_NULL      = 0x00,
+  CONGESTION_NULL = 0x00,
 };
 
 // in 7.3.2.98.5 Synchronization Method Identifier - 802.11s-2011
 enum dot11sSynchronizationProtocolIdentifier
 {
-  SYNC_NEIGHBOUR_OFFSET = 0x01,  //Neighbor offset synchronization method
-  SYNC_NULL             = 0x00,  //Reserved
+  SYNC_NEIGHBOUR_OFFSET = 0x01, // Neighbor offset synchronization method
+  SYNC_NULL = 0x00,             // Reserved
 };
 
 // in 7.3.2.98.6 Authentication Protocol Identifier - 802.11s-2011
 enum dot11sAuthenticationProtocol
 {
-  AUTH_NULL = 0x00,  //No authentication method is required to establish mesh peerings within the MBSS
-  AUTH_SAE  = 0x01,  //SAE defined in 8.2a
-  AUTH_IEEE = 0x02,  //IEEE 802.1X authentication
+  AUTH_NULL
+  = 0x00, // No authentication method is required to establish mesh peerings within the MBSS
+  AUTH_SAE = 0x01,  // SAE defined in 8.2a
+  AUTH_IEEE = 0x02, // IEEE 802.1X authentication
 };
+
 /**
  * \ingroup dot11s
  * A set of values indicating whether a mesh STA is a possible candidate
@@ -95,13 +98,13 @@ public:
    * \returns the Mesh Capability byte
    */
   uint8_t GetUint8 () const;
-  bool acceptPeerLinks; ///< accept peer links
-  bool MCCASupported; ///< MCCA supported
-  bool MCCAEnabled; ///< MCCA enabled
-  bool forwarding; ///< forwarding?
+  bool acceptPeerLinks;    ///< accept peer links
+  bool MCCASupported;      ///< MCCA supported
+  bool MCCAEnabled;        ///< MCCA enabled
+  bool forwarding;         ///< forwarding?
   bool beaconTimingReport; ///< beacon timing report
-  bool TBTTAdjustment; ///< TBTT adjustment
-  bool powerSaveLevel; ///< power save level
+  bool TBTTAdjustment;     ///< TBTT adjustment
+  bool powerSaveLevel;     ///< power save level
   /**
    * This is a utility function to test if the bit at position n is true
    * \param cap byte to test
@@ -116,7 +119,7 @@ public:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const Dot11sMeshCapability & a, const Dot11sMeshCapability & b);
+  friend bool operator== (const Dot11sMeshCapability& a, const Dot11sMeshCapability& b);
 };
 
 /**
@@ -164,7 +167,7 @@ public:
    * Mesh capability
    * \returns the dot11s mesh capability
    */
-  Dot11sMeshCapability const& MeshCapability ();
+  const Dot11sMeshCapability& MeshCapability ();
 
   // Inherited from WifiInformationElement
   virtual WifiInformationElementId ElementId () const;
@@ -177,7 +180,7 @@ private:
   /** Active Path Selection Protocol ID */
   dot11sPathSelectionProtocol m_APSPId;
   /** Active Path Metric ID */
-  dot11sPathSelectionMetric   m_APSMId;
+  dot11sPathSelectionMetric m_APSMId;
   /** Congestion Control Mode ID */
   dot11sCongestionControlMode m_CCMId;
   /** Sync protocol ID */
@@ -194,11 +197,12 @@ private:
    * \param b rhs
    * \returns true if equal
    */
-  friend bool operator== (const IeConfiguration & a, const IeConfiguration & b);
+  friend bool operator== (const IeConfiguration& a, const IeConfiguration& b);
 };
-bool operator== (const IeConfiguration & a, const IeConfiguration & b);
-bool operator== (const Dot11sMeshCapability & a, const Dot11sMeshCapability & b);
-std::ostream &operator << (std::ostream &os, const IeConfiguration &config);
+
+bool operator== (const IeConfiguration& a, const IeConfiguration& b);
+bool operator== (const Dot11sMeshCapability& a, const Dot11sMeshCapability& b);
+std::ostream& operator<< (std::ostream& os, const IeConfiguration& config);
 } // namespace dot11s
 } // namespace ns3
 #endif

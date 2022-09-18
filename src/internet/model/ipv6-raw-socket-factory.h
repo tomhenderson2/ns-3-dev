@@ -73,4 +73,3 @@ public:
 } // namespace ns3
 
 #endif /* IPV6_RAW_SOCKET_FACTORY_H */
-

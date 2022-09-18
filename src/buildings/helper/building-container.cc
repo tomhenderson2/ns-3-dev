@@ -20,18 +20,22 @@
  *         Nicola Baldo (wrote building-container.cc based on node-container.cc)
  */
 #include "building-container.h"
+
 #include "ns3/building-list.h"
 #include "ns3/names.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 BuildingContainer::BuildingContainer ()
-{}
+{
+}
 
 BuildingContainer::BuildingContainer (Ptr<Building> building)
 {
   m_buildings.push_back (building);
 }
+
 BuildingContainer::BuildingContainer (std::string buildingName)
 {
   Ptr<Building> building = Names::Find<Building> (buildingName);
@@ -43,6 +47,7 @@ BuildingContainer::Begin (void) const
 {
   return m_buildings.begin ();
 }
+
 BuildingContainer::Iterator
 BuildingContainer::End (void) const
 {
@@ -54,11 +59,13 @@ BuildingContainer::GetN (void) const
 {
   return m_buildings.size ();
 }
+
 Ptr<Building>
 BuildingContainer::Get (uint32_t i) const
 {
   return m_buildings[i];
 }
+
 void
 BuildingContainer::Create (uint32_t n)
 {
@@ -67,6 +74,7 @@ BuildingContainer::Create (uint32_t n)
       m_buildings.push_back (CreateObject<Building> ());
     }
 }
+
 void
 BuildingContainer::Add (BuildingContainer other)
 {
@@ -75,11 +83,13 @@ BuildingContainer::Add (BuildingContainer other)
       m_buildings.push_back (*i);
     }
 }
+
 void
 BuildingContainer::Add (Ptr<Building> building)
 {
   m_buildings.push_back (building);
 }
+
 void
 BuildingContainer::Add (std::string buildingName)
 {

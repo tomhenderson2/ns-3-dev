@@ -19,19 +19,19 @@
  *
  */
 
-#include <ns3/object.h>
-#include <ns3/log.h>
-#include <ns3/test.h>
-#include <ns3/simulator.h>
-#include <ns3/ptr.h>
+#include <ns3/callback.h>
 #include <ns3/constant-position-mobility-model.h>
-#include <ns3/node-container.h>
-#include <ns3/mobility-helper.h>
-#include <ns3/net-device-container.h>
-#include <ns3/lte-ue-rrc.h>
+#include <ns3/log.h>
 #include <ns3/lte-helper.h>
 #include <ns3/lte-spectrum-value-helper.h>
-#include <ns3/callback.h>
+#include <ns3/lte-ue-rrc.h>
+#include <ns3/mobility-helper.h>
+#include <ns3/net-device-container.h>
+#include <ns3/node-container.h>
+#include <ns3/object.h>
+#include <ns3/ptr.h>
+#include <ns3/simulator.h>
+#include <ns3/test.h>
 
 using namespace ns3;
 
@@ -66,8 +66,8 @@ struct ConfigToCheck
 {
   uint16_t m_dlBandwidth; ///< Downlink bandwidth
   uint16_t m_ulBandwidth; ///< Uplink bandwidth
-  uint32_t m_dlEarfcn; ///< Downlink EARFCN
-  uint32_t m_ulEarfcn; ///< Uplink EARFCN
+  uint32_t m_dlEarfcn;    ///< Downlink EARFCN
+  uint32_t m_ulEarfcn;    ///< Uplink EARFCN
 };
 
 NS_LOG_COMPONENT_DEFINE ("TestCarrierAggregationConfig");
@@ -89,12 +89,18 @@ public:
    * \param configToCheck Vector containing all the configurations to check
    * \param simulationDuration Duration of the simulation
    */
-  CarrierAggregationConfigTestCase (uint32_t numberOfNodes, uint16_t numberOfComponentCarriers, std::vector<ConfigToCheck> configToCheck, Time simulationDuration)
-    : TestCase (BuildNameString (numberOfNodes, numberOfComponentCarriers, configToCheck, simulationDuration)),
-      m_numberOfNodes (numberOfNodes),
-      m_numberOfComponentCarriers (numberOfComponentCarriers),
-      m_configToCheck (configToCheck),
-      m_simulationDuration (simulationDuration)
+  CarrierAggregationConfigTestCase (uint32_t numberOfNodes,
+                                    uint16_t numberOfComponentCarriers,
+                                    std::vector<ConfigToCheck> configToCheck,
+                                    Time simulationDuration)
+      : TestCase (BuildNameString (numberOfNodes,
+                                   numberOfComponentCarriers,
+                                   configToCheck,
+                                   simulationDuration)),
+        m_numberOfNodes (numberOfNodes),
+        m_numberOfComponentCarriers (numberOfComponentCarriers),
+        m_configToCheck (configToCheck),
+        m_simulationDuration (simulationDuration)
   {
     m_connectionCounter = 0.0;
   }
@@ -111,7 +117,10 @@ private:
    * \param simulationDuration Duration of the simulation
    * \returns the name string
    */
-  std::string BuildNameString (uint32_t numberOfNodes, uint16_t numberOfComponentCarriers, std::vector<ConfigToCheck> configToCheck, Time simulationDuration);
+  std::string BuildNameString (uint32_t numberOfNodes,
+                               uint16_t numberOfComponentCarriers,
+                               std::vector<ConfigToCheck> configToCheck,
+                               Time simulationDuration);
   /**
    * Evaluate function
    *
@@ -119,38 +128,44 @@ private:
    * \param ueRrc Pointer to the UE RRC
    * \param sCellToAddModList List of the configuration parameters for secondary cell
    */
-  void Evaluate (std::string context, Ptr<LteUeRrc> ueRrc, std::list<LteRrcSap::SCellToAddMod> sCellToAddModList);
+  void Evaluate (std::string context,
+                 Ptr<LteUeRrc> ueRrc,
+                 std::list<LteRrcSap::SCellToAddMod> sCellToAddModList);
   /**
    * Equally spaced component carriers function
    *
    * \return Vector of maps containing the per component carrier configuration
    */
-  std::vector<std::map<uint16_t, ConfigToCheck> > EquallySpacedCcs ();
+  std::vector<std::map<uint16_t, ConfigToCheck>> EquallySpacedCcs ();
 
-  uint32_t m_numberOfNodes; ///< Numer of nodes
-  uint16_t m_numberOfComponentCarriers; ///< Number of component carriers
+  uint32_t m_numberOfNodes;                   ///< Numer of nodes
+  uint16_t m_numberOfComponentCarriers;       ///< Number of component carriers
   std::vector<ConfigToCheck> m_configToCheck; ///< Vector containing all the configurations to check
-  uint32_t m_connectionCounter; ///< Connection counter
-  Time m_simulationDuration; ///< Simulation duration
-  std::vector<std::map<uint16_t, ConfigToCheck> > m_configToCheckContainer; ///< Vector of maps containing the per component carrier configuration
+  uint32_t m_connectionCounter;               ///< Connection counter
+  Time m_simulationDuration;                  ///< Simulation duration
+  std::vector<std::map<uint16_t, ConfigToCheck>>
+      m_configToCheckContainer; ///< Vector of maps containing the per component carrier
+                                ///< configuration
 };
 
 std::string
-CarrierAggregationConfigTestCase::BuildNameString (uint32_t numberOfNodes, uint16_t numberOfComponentCarriers, std::vector<ConfigToCheck> configToCheck, Time simulationDuration)
+CarrierAggregationConfigTestCase::BuildNameString (uint32_t numberOfNodes,
+                                                   uint16_t numberOfComponentCarriers,
+                                                   std::vector<ConfigToCheck> configToCheck,
+                                                   Time simulationDuration)
 {
   std::ostringstream oss;
   oss << " nodes " << numberOfNodes << " carriers " << numberOfComponentCarriers
-      << " configurations " << configToCheck.size ()
-      << " duration " << simulationDuration;
+      << " configurations " << configToCheck.size () << " duration " << simulationDuration;
   return oss.str ();
 }
 
-std::vector<std::map<uint16_t, ConfigToCheck> >
+std::vector<std::map<uint16_t, ConfigToCheck>>
 CarrierAggregationConfigTestCase::EquallySpacedCcs ()
 {
-  std::vector<std::map<uint16_t, ConfigToCheck> > configToCheckContainer;
+  std::vector<std::map<uint16_t, ConfigToCheck>> configToCheckContainer;
 
-  for (auto &it: m_configToCheck)
+  for (auto& it : m_configToCheck)
     {
       std::map<uint16_t, ConfigToCheck> ccmap;
       uint32_t ulEarfcn = it.m_ulEarfcn;
@@ -163,12 +178,13 @@ CarrierAggregationConfigTestCase::EquallySpacedCcs ()
       for (uint16_t i = 0; i < m_numberOfComponentCarriers; i++)
         {
           // Make sure we stay within the same band.
-          if (LteSpectrumValueHelper::GetUplinkCarrierBand (ulEarfcn) !=
-              LteSpectrumValueHelper::GetUplinkCarrierBand (it.m_ulEarfcn)
-              || LteSpectrumValueHelper::GetDownlinkCarrierBand (dlEarfcn) !=
-              LteSpectrumValueHelper::GetDownlinkCarrierBand (it.m_dlEarfcn))
+          if (LteSpectrumValueHelper::GetUplinkCarrierBand (ulEarfcn)
+                  != LteSpectrumValueHelper::GetUplinkCarrierBand (it.m_ulEarfcn)
+              || LteSpectrumValueHelper::GetDownlinkCarrierBand (dlEarfcn)
+                     != LteSpectrumValueHelper::GetDownlinkCarrierBand (it.m_dlEarfcn))
             {
-              NS_FATAL_ERROR ("Band is not wide enough to allocate " << m_numberOfComponentCarriers << " CCs");
+              NS_FATAL_ERROR ("Band is not wide enough to allocate " << m_numberOfComponentCarriers
+                                                                     << " CCs");
             }
 
           ConfigToCheck cc;
@@ -179,13 +195,11 @@ CarrierAggregationConfigTestCase::EquallySpacedCcs ()
 
           ccmap.insert (std::pair<uint16_t, ConfigToCheck> (i, cc));
 
-          NS_LOG_INFO ("UL BW: " << it.m_ulBandwidth <<
-                       ", DL BW: " << it.m_dlBandwidth <<
-                       ", UL Earfcn: " << ulEarfcn <<
-                       ", DL Earfcn: " << dlEarfcn);
+          NS_LOG_INFO ("UL BW: " << it.m_ulBandwidth << ", DL BW: " << it.m_dlBandwidth
+                                 << ", UL Earfcn: " << ulEarfcn << ", DL Earfcn: " << dlEarfcn);
 
-          // The spacing between the center frequencies of two contiguous CCs should be multiple of 300 kHz.
-          // Round spacing up to 300 kHz.
+          // The spacing between the center frequencies of two contiguous CCs should be multiple of
+          // 300 kHz. Round spacing up to 300 kHz.
           uint32_t frequencyShift = 300 * (1 + (maxBandwidthKhz - 1) / 300);
 
           // Unit of EARFCN corresponds to 100kHz.
@@ -201,7 +215,9 @@ CarrierAggregationConfigTestCase::EquallySpacedCcs ()
 }
 
 void
-CarrierAggregationConfigTestCase::Evaluate (std::string context, Ptr<LteUeRrc> ueRrc, std::list<LteRrcSap::SCellToAddMod> sCellToAddModList)
+CarrierAggregationConfigTestCase::Evaluate (std::string context,
+                                            Ptr<LteUeRrc> ueRrc,
+                                            std::list<LteRrcSap::SCellToAddMod> sCellToAddModList)
 {
   NS_LOG_INFO ("Secondary carriers configured");
 
@@ -224,45 +240,63 @@ CarrierAggregationConfigTestCase::Evaluate (std::string context, Ptr<LteUeRrc> u
       configToCheckMap = m_configToCheckContainer[n1 - n2];
     }
 
-  NS_LOG_INFO ("PCarrier - UL BW: " << static_cast<uint16_t> (ueRrc->GetUlBandwidth ()) <<
-               ", DL BW: " << static_cast<uint16_t> (ueRrc->GetDlBandwidth ()) <<
-               ", UL Earfcn: " << ueRrc->GetUlEarfcn () <<
-               ", DL Earfcn: " << ueRrc->GetDlEarfcn ());
+  NS_LOG_INFO ("PCarrier - UL BW: "
+               << static_cast<uint16_t> (ueRrc->GetUlBandwidth ())
+               << ", DL BW: " << static_cast<uint16_t> (ueRrc->GetDlBandwidth ()) << ", UL Earfcn: "
+               << ueRrc->GetUlEarfcn () << ", DL Earfcn: " << ueRrc->GetDlEarfcn ());
 
-  for (auto scell: sCellToAddModList)
+  for (auto scell : sCellToAddModList)
     {
-      NS_LOG_INFO ("SCarrier - UL BW: " << static_cast<uint16_t> (scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulBandwidth) <<
-                   ", DL BW: " << static_cast<uint16_t> (scell.radioResourceConfigCommonSCell.nonUlConfiguration.dlBandwidth) <<
-                   ", UL Earfcn: " << scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulCarrierFreq <<
-                   ", DL Earfcn: " << scell.cellIdentification.dlCarrierFreq);
+      NS_LOG_INFO ("SCarrier - UL BW: "
+                   << static_cast<uint16_t> (scell.radioResourceConfigCommonSCell.ulConfiguration
+                                                 .ulFreqInfo.ulBandwidth)
+                   << ", DL BW: "
+                   << static_cast<uint16_t> (
+                          scell.radioResourceConfigCommonSCell.nonUlConfiguration.dlBandwidth)
+                   << ", UL Earfcn: "
+                   << scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulCarrierFreq
+                   << ", DL Earfcn: " << scell.cellIdentification.dlCarrierFreq);
     }
 
   ConfigToCheck pCConfig = configToCheckMap[0]; // Primary Carrier
-  ConfigToCheck sCConfig; // Secondary Carriers
+  ConfigToCheck sCConfig;                       // Secondary Carriers
 
-  NS_TEST_ASSERT_MSG_EQ (pCConfig.m_dlBandwidth, static_cast<uint16_t> (ueRrc->GetDlBandwidth ()),
+  NS_TEST_ASSERT_MSG_EQ (pCConfig.m_dlBandwidth,
+                         static_cast<uint16_t> (ueRrc->GetDlBandwidth ()),
                          "Primary Carrier DL bandwidth configuration failed");
-  NS_TEST_ASSERT_MSG_EQ (pCConfig.m_ulBandwidth, static_cast<uint16_t> (ueRrc->GetUlBandwidth ()),
+  NS_TEST_ASSERT_MSG_EQ (pCConfig.m_ulBandwidth,
+                         static_cast<uint16_t> (ueRrc->GetUlBandwidth ()),
                          "Primary Carrier UL bandwidth configuration failed");
-  NS_TEST_ASSERT_MSG_EQ (pCConfig.m_dlEarfcn, ueRrc->GetDlEarfcn (),
+  NS_TEST_ASSERT_MSG_EQ (pCConfig.m_dlEarfcn,
+                         ueRrc->GetDlEarfcn (),
                          "Primary Carrier DL EARFCN configuration failed");
-  NS_TEST_ASSERT_MSG_EQ (pCConfig.m_ulEarfcn, ueRrc->GetUlEarfcn (),
+  NS_TEST_ASSERT_MSG_EQ (pCConfig.m_ulEarfcn,
+                         ueRrc->GetUlEarfcn (),
                          "Primary Carrier UL EARFCN configuration failed");
 
   uint32_t ConfigToCheckMapIndex = 1;
 
-  for (auto scell: sCellToAddModList)
+  for (auto scell : sCellToAddModList)
     {
       sCConfig = configToCheckMap[ConfigToCheckMapIndex];
 
-      NS_TEST_ASSERT_MSG_EQ (sCConfig.m_dlBandwidth, static_cast<uint16_t> (scell.radioResourceConfigCommonSCell.nonUlConfiguration.dlBandwidth),
-                             "Secondary Carrier DL bandwidth configuration failed");
-      NS_TEST_ASSERT_MSG_EQ (sCConfig.m_ulBandwidth, static_cast<uint16_t> (scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulBandwidth),
-                             "Secondary Carrier UL bandwidth configuration failed");
-      NS_TEST_ASSERT_MSG_EQ (sCConfig.m_dlEarfcn, scell.cellIdentification.dlCarrierFreq,
+      NS_TEST_ASSERT_MSG_EQ (
+          sCConfig.m_dlBandwidth,
+          static_cast<uint16_t> (
+              scell.radioResourceConfigCommonSCell.nonUlConfiguration.dlBandwidth),
+          "Secondary Carrier DL bandwidth configuration failed");
+      NS_TEST_ASSERT_MSG_EQ (
+          sCConfig.m_ulBandwidth,
+          static_cast<uint16_t> (
+              scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulBandwidth),
+          "Secondary Carrier UL bandwidth configuration failed");
+      NS_TEST_ASSERT_MSG_EQ (sCConfig.m_dlEarfcn,
+                             scell.cellIdentification.dlCarrierFreq,
                              "Secondary Carrier DL EARFCN configuration failed");
-      NS_TEST_ASSERT_MSG_EQ (sCConfig.m_ulEarfcn, scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulCarrierFreq,
-                             "Secondary Carrier UL EARFCN configuration failed");
+      NS_TEST_ASSERT_MSG_EQ (
+          sCConfig.m_ulEarfcn,
+          scell.radioResourceConfigCommonSCell.ulConfiguration.ulFreqInfo.ulCarrierFreq,
+          "Secondary Carrier UL EARFCN configuration failed");
       ConfigToCheckMapIndex++;
     }
 }
@@ -271,8 +305,10 @@ void
 CarrierAggregationConfigTestCase::DoRun ()
 {
   Config::SetDefault ("ns3::LteHelper::UseCa", BooleanValue (true));
-  Config::SetDefault ("ns3::LteHelper::NumberOfComponentCarriers", UintegerValue (m_numberOfComponentCarriers));
-  Config::SetDefault ("ns3::LteHelper::EnbComponentCarrierManager", StringValue ("ns3::RrComponentCarrierManager"));
+  Config::SetDefault ("ns3::LteHelper::NumberOfComponentCarriers",
+                      UintegerValue (m_numberOfComponentCarriers));
+  Config::SetDefault ("ns3::LteHelper::EnbComponentCarrierManager",
+                      StringValue ("ns3::RrComponentCarrierManager"));
 
   int64_t stream = 1;
 
@@ -323,7 +359,8 @@ CarrierAggregationConfigTestCase::DoRun ()
       lteHelper->AssignStreams (ueDevs, stream);
     }
 
-  // Calculate the DlBandwidth, UlBandwidth, DlEarfcn and UlEarfcn to which the values from UE RRC would be compared
+  // Calculate the DlBandwidth, UlBandwidth, DlEarfcn and UlEarfcn to which the values from UE RRC
+  // would be compared
   m_configToCheckContainer = EquallySpacedCcs ();
 
   // Attach a UE to an eNB
@@ -361,13 +398,13 @@ public:
 };
 
 CarrierAggregationConfigTestSuite::CarrierAggregationConfigTestSuite ()
-  : TestSuite ("lte-carrier-aggregation-configuration", SYSTEM)
+    : TestSuite ("lte-carrier-aggregation-configuration", SYSTEM)
 {
   std::vector<ConfigToCheck> configToCheck;
 
   // Test1 with 1 eNB and 1 UE.
-  // We put a configuration different than the default configuration done in LteHelper for the sake of
-  // creating PHY and MAC instances equal to the number of component carriers.
+  // We put a configuration different than the default configuration done in LteHelper for the sake
+  // of creating PHY and MAC instances equal to the number of component carriers.
 
   ConfigToCheck configToCheckTest1;
   configToCheckTest1.m_dlBandwidth = 50;
@@ -379,9 +416,13 @@ CarrierAggregationConfigTestSuite::CarrierAggregationConfigTestSuite ()
   uint16_t numberOfComponentCarriers = 2;
   Time simulationDuration = Seconds (1);
 
-  AddTestCase (new CarrierAggregationConfigTestCase (numberOfNodes, numberOfComponentCarriers, configToCheck, simulationDuration), TestCase::QUICK);
+  AddTestCase (new CarrierAggregationConfigTestCase (numberOfNodes,
+                                                     numberOfComponentCarriers,
+                                                     configToCheck,
+                                                     simulationDuration),
+               TestCase::QUICK);
 
-//   configToCheck.erase(configToCheck.begin(), configToCheck.end());
+  //   configToCheck.erase(configToCheck.begin(), configToCheck.end());
   configToCheck.clear ();
 
   // Test2 with 2 eNBs and 2 UEs.
@@ -402,7 +443,11 @@ CarrierAggregationConfigTestSuite::CarrierAggregationConfigTestSuite ()
   numberOfNodes = 2;
   simulationDuration = Seconds (2);
 
-  AddTestCase (new CarrierAggregationConfigTestCase (numberOfNodes, numberOfComponentCarriers, configToCheck, simulationDuration), TestCase::QUICK);
+  AddTestCase (new CarrierAggregationConfigTestCase (numberOfNodes,
+                                                     numberOfComponentCarriers,
+                                                     configToCheck,
+                                                     simulationDuration),
+               TestCase::QUICK);
 }
 
 static CarrierAggregationConfigTestSuite g_carrierAggregationConfigTestSuite;

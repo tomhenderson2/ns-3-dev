@@ -71,13 +71,13 @@
  *
  * Example usage (selecting Aparf rather than Parf):
  * \code{.sh}
- *   ./ns3 run "wifi-power-adaptation-distance --manager=ns3::AparfWifiManager --outputFileName=aparf"
- * \endcode
+ *   ./ns3 run "wifi-power-adaptation-distance --manager=ns3::AparfWifiManager
+ * --outputFileName=aparf" \endcode
  *
  * Another example (moving towards the AP):
  * \code{.sh}
- *   ./ns3 run "wifi-power-adaptation-distance --manager=ns3::AparfWifiManager --outputFileName=aparf --stepsSize=-1 --STA1_x=200"
- * \endcode
+ *   ./ns3 run "wifi-power-adaptation-distance --manager=ns3::AparfWifiManager
+ * --outputFileName=aparf --stepsSize=-1 --STA1_x=200" \endcode
  *
  * To enable the log of rate and power changes:
  * \code{.sh}
@@ -85,24 +85,24 @@
  * \endcode
  */
 
-#include "ns3/gnuplot.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/uinteger.h"
 #include "ns3/double.h"
-#include "ns3/log.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
+#include "ns3/gnuplot.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/on-off-helper.h"
-#include "ns3/yans-wifi-channel.h"
-#include "ns3/wifi-net-device.h"
-#include "ns3/wifi-mac.h"
-#include "ns3/wifi-mac-header.h"
+#include "ns3/log.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/mobility-model.h"
+#include "ns3/on-off-helper.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/ssid.h"
+#include "ns3/uinteger.h"
+#include "ns3/wifi-mac-header.h"
+#include "ns3/wifi-mac.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
@@ -140,7 +140,7 @@ public:
    * \param packet The received packet.
    * \param from The sender address.
    */
-  void RxCallback (std::string path, Ptr<const Packet> packet, const Address &from);
+  void RxCallback (std::string path, Ptr<const Packet> packet, const Address& from);
   /**
    * \brief Callback called by WifiNetDevice/RemoteStationManager/x/PowerChange.
    *
@@ -196,7 +196,7 @@ public:
 
 private:
   /// Time, DataRate pair vector.
-  typedef std::vector<std::pair<Time, DataRate> > TxTime;
+  typedef std::vector<std::pair<Time, DataRate>> TxTime;
   /**
    * \brief Setup the WifiPhy object.
    *
@@ -213,12 +213,12 @@ private:
 
   std::map<Mac48Address, double> m_currentPower;  //!< Current Tx power for each sender.
   std::map<Mac48Address, DataRate> m_currentRate; //!< Current Tx rate for each sender.
-  uint32_t m_bytesTotal;  //!< Number of received bytes on a given state.
-  double m_totalEnergy;   //!< Energy used on a given state.
-  double m_totalTime;     //!< Time spent on a given state.
-  TxTime m_timeTable;     //!< Time, DataRate table.
-  Gnuplot2dDataset m_output;  //!< Throughput output data.
-  Gnuplot2dDataset m_output_power;  //!< Power output data.
+  uint32_t m_bytesTotal;                          //!< Number of received bytes on a given state.
+  double m_totalEnergy;                           //!< Energy used on a given state.
+  double m_totalTime;                             //!< Time spent on a given state.
+  TxTime m_timeTable;                             //!< Time, DataRate table.
+  Gnuplot2dDataset m_output;                      //!< Throughput output data.
+  Gnuplot2dDataset m_output_power;                //!< Power output data.
 };
 
 NodeStatistics::NodeStatistics (NetDeviceContainer aps, NetDeviceContainer stas)
@@ -248,7 +248,7 @@ NodeStatistics::NodeStatistics (NetDeviceContainer aps, NetDeviceContainer stas)
 void
 NodeStatistics::SetupPhy (Ptr<WifiPhy> phy)
 {
-  for (const auto & mode : phy->GetModeList ())
+  for (const auto& mode : phy->GetModeList ())
     {
       WifiTxVector txVector;
       txVector.SetMode (mode);
@@ -284,25 +284,32 @@ NodeStatistics::PhyCallback (std::string path, Ptr<const Packet> packet, double 
 
   if (head.GetType () == WIFI_MAC_DATA)
     {
-      m_totalEnergy += pow (10.0, m_currentPower[dest] / 10.0) * GetCalcTxTime (m_currentRate[dest]).GetSeconds ();
+      m_totalEnergy += pow (10.0, m_currentPower[dest] / 10.0)
+                       * GetCalcTxTime (m_currentRate[dest]).GetSeconds ();
       m_totalTime += GetCalcTxTime (m_currentRate[dest]).GetSeconds ();
     }
 }
 
 void
-NodeStatistics::PowerCallback (std::string path, double oldPower, double newPower, Mac48Address dest)
+NodeStatistics::PowerCallback (std::string path,
+                               double oldPower,
+                               double newPower,
+                               Mac48Address dest)
 {
   m_currentPower[dest] = newPower;
 }
 
 void
-NodeStatistics::RateCallback (std::string path, DataRate oldRate, DataRate newRate, Mac48Address dest)
+NodeStatistics::RateCallback (std::string path,
+                              DataRate oldRate,
+                              DataRate newRate,
+                              Mac48Address dest)
 {
   m_currentRate[dest] = newRate;
 }
 
 void
-NodeStatistics::RxCallback (std::string path, Ptr<const Packet> packet, const Address &from)
+NodeStatistics::RxCallback (std::string path, Ptr<const Packet> packet, const Address& from)
 {
   m_bytesTotal += packet->GetSize ();
 }
@@ -334,8 +341,14 @@ NodeStatistics::AdvancePosition (Ptr<Node> node, int stepsSize, int stepsTime)
   m_output.Add (pos.x, mbs);
   pos.x += stepsSize;
   SetPosition (node, pos);
-  NS_LOG_INFO ("At time " << Simulator::Now ().GetSeconds () << " sec; setting new position to " << pos);
-  Simulator::Schedule (Seconds (stepsTime), &NodeStatistics::AdvancePosition, this, node, stepsSize, stepsTime);
+  NS_LOG_INFO ("At time " << Simulator::Now ().GetSeconds () << " sec; setting new position to "
+                          << pos);
+  Simulator::Schedule (Seconds (stepsTime),
+                       &NodeStatistics::AdvancePosition,
+                       this,
+                       node,
+                       stepsSize,
+                       stepsTime);
 }
 
 Gnuplot2dDataset
@@ -350,17 +363,22 @@ NodeStatistics::GetPowerDatafile ()
   return m_output_power;
 }
 
-void PowerCallback (std::string path, double oldPower, double newPower, Mac48Address dest)
+void
+PowerCallback (std::string path, double oldPower, double newPower, Mac48Address dest)
 {
-  NS_LOG_INFO ((Simulator::Now ()).GetSeconds () << " " << dest << " Old power=" << oldPower << " New power=" << newPower);
+  NS_LOG_INFO ((Simulator::Now ()).GetSeconds ()
+               << " " << dest << " Old power=" << oldPower << " New power=" << newPower);
 }
 
-void RateCallback (std::string path, DataRate oldRate, DataRate newRate, Mac48Address dest)
+void
+RateCallback (std::string path, DataRate oldRate, DataRate newRate, Mac48Address dest)
 {
-  NS_LOG_INFO ((Simulator::Now ()).GetSeconds () << " " << dest << " Old rate=" << oldRate << " New rate=" <<  newRate);
+  NS_LOG_INFO ((Simulator::Now ()).GetSeconds ()
+               << " " << dest << " Old rate=" << oldRate << " New rate=" << newRate);
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   double maxPower = 17;
   double minPower = 0;
@@ -386,8 +404,10 @@ int main (int argc, char *argv[])
   cmd.AddValue ("stepsSize", "Distance between steps", stepsSize);
   cmd.AddValue ("maxPower", "Maximum available transmission level (dbm).", maxPower);
   cmd.AddValue ("minPower", "Minimum available transmission level (dbm).", minPower);
-  cmd.AddValue ("powerLevels", "Number of transmission power levels available between "
-                "TxPowerStart and TxPowerEnd included.", powerLevels);
+  cmd.AddValue ("powerLevels",
+                "Number of transmission power levels available between "
+                "TxPowerStart and TxPowerEnd included.",
+                powerLevels);
   cmd.AddValue ("AP1_x", "Position of AP1 in x coordinate", ap1_x);
   cmd.AddValue ("AP1_y", "Position of AP1 in y coordinate", ap1_y);
   cmd.AddValue ("STA1_x", "Position of STA1 in x coordinate", sta1_x);
@@ -401,11 +421,11 @@ int main (int argc, char *argv[])
 
   uint32_t simuTime = (steps + 1) * stepsTime;
 
-  //Define the APs
+  // Define the APs
   NodeContainer wifiApNodes;
   wifiApNodes.Create (1);
 
-  //Define the STAs
+  // Define the STAs
   NodeContainer wifiStaNodes;
   wifiStaNodes.Create (1);
 
@@ -421,34 +441,38 @@ int main (int argc, char *argv[])
   NetDeviceContainer wifiStaDevices;
   NetDeviceContainer wifiDevices;
 
-  //Configure the STA node
-  wifi.SetRemoteStationManager ("ns3::MinstrelWifiManager", "RtsCtsThreshold", UintegerValue (rtsThreshold));
+  // Configure the STA node
+  wifi.SetRemoteStationManager ("ns3::MinstrelWifiManager",
+                                "RtsCtsThreshold",
+                                UintegerValue (rtsThreshold));
   wifiPhy.Set ("TxPowerStart", DoubleValue (maxPower));
   wifiPhy.Set ("TxPowerEnd", DoubleValue (maxPower));
 
   Ssid ssid = Ssid ("AP");
-  wifiMac.SetType ("ns3::StaWifiMac",
-                   "Ssid", SsidValue (ssid));
+  wifiMac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
   wifiStaDevices.Add (wifi.Install (wifiPhy, wifiMac, wifiStaNodes.Get (0)));
 
-  //Configure the AP node
-  wifi.SetRemoteStationManager (manager, "DefaultTxPowerLevel", UintegerValue (powerLevels - 1), "RtsCtsThreshold", UintegerValue (rtsThreshold));
+  // Configure the AP node
+  wifi.SetRemoteStationManager (manager,
+                                "DefaultTxPowerLevel",
+                                UintegerValue (powerLevels - 1),
+                                "RtsCtsThreshold",
+                                UintegerValue (rtsThreshold));
   wifiPhy.Set ("TxPowerStart", DoubleValue (minPower));
   wifiPhy.Set ("TxPowerEnd", DoubleValue (maxPower));
   wifiPhy.Set ("TxPowerLevels", UintegerValue (powerLevels));
 
   ssid = Ssid ("AP");
-  wifiMac.SetType ("ns3::ApWifiMac",
-                   "Ssid", SsidValue (ssid));
+  wifiMac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
   wifiApDevices.Add (wifi.Install (wifiPhy, wifiMac, wifiApNodes.Get (0)));
 
   wifiDevices.Add (wifiStaDevices);
   wifiDevices.Add (wifiApDevices);
 
-  //Configure the mobility.
+  // Configure the mobility.
   MobilityHelper mobility;
   Ptr<ListPositionAllocator> positionAlloc = CreateObject<ListPositionAllocator> ();
-  //Initial position of AP and STA
+  // Initial position of AP and STA
   positionAlloc->Add (Vector (ap1_x, ap1_y, 0.0));
   NS_LOG_INFO ("Setting initial AP position to " << Vector (ap1_x, ap1_y, 0.0));
   positionAlloc->Add (Vector (sta1_x, sta1_y, 0.0));
@@ -458,13 +482,18 @@ int main (int argc, char *argv[])
   mobility.Install (wifiApNodes.Get (0));
   mobility.Install (wifiStaNodes.Get (0));
 
-  //Statistics counter
+  // Statistics counter
   NodeStatistics statistics = NodeStatistics (wifiApDevices, wifiStaDevices);
 
-  //Move the STA by stepsSize meters every stepsTime seconds
-  Simulator::Schedule (Seconds (0.5 + stepsTime), &NodeStatistics::AdvancePosition, &statistics, wifiStaNodes.Get (0), stepsSize, stepsTime);
+  // Move the STA by stepsSize meters every stepsTime seconds
+  Simulator::Schedule (Seconds (0.5 + stepsTime),
+                       &NodeStatistics::AdvancePosition,
+                       &statistics,
+                       wifiStaNodes.Get (0),
+                       stepsSize,
+                       stepsTime);
 
-  //Configure the IP stack
+  // Configure the IP stack
   InternetStackHelper stack;
   stack.Install (wifiApNodes);
   stack.Install (wifiStaNodes);
@@ -474,7 +503,7 @@ int main (int argc, char *argv[])
   Ipv4Address sinkAddress = i.GetAddress (0);
   uint16_t port = 9;
 
-  //Configure the CBR generator
+  // Configure the CBR generator
   PacketSinkHelper sink ("ns3::UdpSocketFactory", InetSocketAddress (sinkAddress, port));
   ApplicationContainer apps_sink = sink.Install (wifiStaNodes.Get (0));
 
@@ -491,23 +520,27 @@ int main (int argc, char *argv[])
   //-- Setup stats and data collection
   //--------------------------------------------
 
-  //Register packet receptions to calculate throughput
+  // Register packet receptions to calculate throughput
   Config::Connect ("/NodeList/1/ApplicationList/*/$ns3::PacketSink/Rx",
                    MakeCallback (&NodeStatistics::RxCallback, &statistics));
 
-  //Register power and rate changes to calculate the Average Transmit Power
-  Config::Connect ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$" + manager + "/PowerChange",
+  // Register power and rate changes to calculate the Average Transmit Power
+  Config::Connect ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$" + manager
+                       + "/PowerChange",
                    MakeCallback (&NodeStatistics::PowerCallback, &statistics));
-  Config::Connect ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$" + manager + "/RateChange",
+  Config::Connect ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$" + manager
+                       + "/RateChange",
                    MakeCallback (&NodeStatistics::RateCallback, &statistics));
 
   Config::Connect ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/Phy/PhyTxBegin",
                    MakeCallback (&NodeStatistics::PhyCallback, &statistics));
 
-  //Callbacks to print every change of power and rate
-  Config::Connect ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$" + manager + "/PowerChange",
+  // Callbacks to print every change of power and rate
+  Config::Connect ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$" + manager
+                       + "/PowerChange",
                    MakeCallback (PowerCallback));
-  Config::Connect ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$" + manager + "/RateChange",
+  Config::Connect ("/NodeList/0/DeviceList/*/$ns3::WifiNetDevice/RemoteStationManager/$" + manager
+                       + "/RateChange",
                    MakeCallback (RateCallback));
 
   Simulator::Stop (Seconds (simuTime));

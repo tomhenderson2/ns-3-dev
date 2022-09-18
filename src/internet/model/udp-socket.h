@@ -23,13 +23,14 @@
 #ifndef UDP_SOCKET_H
 #define UDP_SOCKET_H
 
+#include "ns3/callback.h"
+#include "ns3/object.h"
+#include "ns3/ptr.h"
 #include "ns3/socket.h"
 #include "ns3/traced-callback.h"
-#include "ns3/callback.h"
-#include "ns3/ptr.h"
-#include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Node;
 class Packet;
@@ -81,7 +82,7 @@ public:
    * This enables host multihoming, and the ability to join the same
    * group on different interfaces.
    */
-  virtual int MulticastJoinGroup (uint32_t interface, const Address &groupAddress) = 0;
+  virtual int MulticastJoinGroup (uint32_t interface, const Address& groupAddress) = 0;
 
   /**
    * \brief Corresponds to socket option MCAST_LEAVE_GROUP
@@ -101,7 +102,7 @@ public:
    *
    * \attention IGMP is not yet implemented in ns-3
    */
-  virtual int MulticastLeaveGroup (uint32_t interface, const Address &groupAddress) = 0;
+  virtual int MulticastLeaveGroup (uint32_t interface, const Address& groupAddress) = 0;
 
 private:
   // Indirect the attribute setting and getting through private virtual methods
@@ -172,5 +173,3 @@ private:
 } // namespace ns3
 
 #endif /* UDP_SOCKET_H */
-
-

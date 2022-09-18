@@ -20,11 +20,12 @@
 #ifndef BOX_H
 #define BOX_H
 
-#include "ns3/attribute.h"
 #include "ns3/attribute-helper.h"
+#include "ns3/attribute.h"
 #include "ns3/vector.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup mobility
@@ -46,6 +47,7 @@ public:
     UP,
     DOWN
   };
+
   /**
    * \param _xMin x coordinates of left boundary.
    * \param _xMax x coordinates of right boundary.
@@ -56,9 +58,7 @@ public:
    *
    * Create a box.
    */
-  Box (double _xMin, double _xMax,
-       double _yMin, double _yMax,
-       double _zMin, double _zMax);
+  Box (double _xMin, double _xMax, double _yMin, double _yMax, double _zMin, double _zMax);
   /**
    * Create a zero-sized box located at coordinates (0.0,0.0,0.0)
    */
@@ -70,14 +70,14 @@ public:
    *
    * This method compares the x, y, and z coordinates of the input position.
    */
-  bool IsInside (const Vector &position) const;
+  bool IsInside (const Vector& position) const;
   /**
    * \param position the position to test.
    * \returns the side of the cube the input position is closest to.
    *
    * This method compares the x, y, and z coordinates of the input position.
    */
-  Side GetClosestSide (const Vector &position) const;
+  Side GetClosestSide (const Vector& position) const;
   /**
    * \param current the current position
    * \param speed the current speed
@@ -88,7 +88,7 @@ public:
    * This method compares only the x and y coordinates of the input position
    * and speed. It ignores the z coordinate.
    */
-  Vector CalculateIntersection (const Vector &current, const Vector &speed) const;
+  Vector CalculateIntersection (const Vector& current, const Vector& speed) const;
   /**
    * \brief Checks if a line-segment between position l1 and position l2
    *        intersects a box.
@@ -105,7 +105,7 @@ public:
    * \param l2 position
    * \return true if there is a intersection, false otherwise
    */
-  bool IsIntersect (const Vector &l1, const Vector &l2) const;
+  bool IsIntersect (const Vector& l1, const Vector& l2) const;
 
   /** The x coordinate of the left bound of the box */
   double xMin;
@@ -121,8 +121,8 @@ public:
   double zMax;
 };
 
-std::ostream &operator << (std::ostream &os, const Box &box);
-std::istream &operator >> (std::istream &is, Box &box);
+std::ostream& operator<< (std::ostream& os, const Box& box);
+std::istream& operator>> (std::istream& is, Box& box);
 
 ATTRIBUTE_HELPER_HEADER (Box);
 

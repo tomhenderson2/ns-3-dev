@@ -19,12 +19,15 @@
  */
 
 #include "netmap-net-device.h"
-#include "ns3/uinteger.h"
-#include <sys/ioctl.h>
-#include <unistd.h>
-#include <thread>
 
-namespace ns3 {
+#include "ns3/uinteger.h"
+
+#include <sys/ioctl.h>
+#include <thread>
+#include <unistd.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("NetmapNetDevice");
 
@@ -32,17 +35,19 @@ TypeId
 NetDeviceQueueLock::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NetDeviceQueueLock")
-    .SetParent<NetDeviceQueue> ()
-    .SetGroupName ("Network")
-    .AddConstructor<NetDeviceQueueLock> ();
+                          .SetParent<NetDeviceQueue> ()
+                          .SetGroupName ("Network")
+                          .AddConstructor<NetDeviceQueueLock> ();
   return tid;
 }
 
 NetDeviceQueueLock::NetDeviceQueueLock ()
-{}
+{
+}
 
 NetDeviceQueueLock::~NetDeviceQueueLock ()
-{}
+{
+}
 
 bool
 NetDeviceQueueLock::IsStopped (void) const
@@ -94,10 +99,11 @@ NetDeviceQueueLock::NotifyTransmittedBytes (uint32_t bytes)
 }
 
 NetmapNetDeviceFdReader::NetmapNetDeviceFdReader ()
-  : m_bufferSize (65536),
-    // Defaults to maximum TCP window size
-    m_nifp (nullptr)
-{}
+    : m_bufferSize (65536),
+      // Defaults to maximum TCP window size
+      m_nifp (nullptr)
+{
+}
 
 void
 NetmapNetDeviceFdReader::SetBufferSize (uint32_t bufferSize)
@@ -107,7 +113,7 @@ NetmapNetDeviceFdReader::SetBufferSize (uint32_t bufferSize)
 }
 
 void
-NetmapNetDeviceFdReader::SetNetmapIfp (struct netmap_if *nifp)
+NetmapNetDeviceFdReader::SetNetmapIfp (struct netmap_if* nifp)
 {
   NS_LOG_FUNCTION (this << nifp);
   m_nifp = nifp;
@@ -118,12 +124,12 @@ NetmapNetDeviceFdReader::DoRead (void)
 {
   NS_LOG_FUNCTION (this);
 
-  uint8_t *buf = (uint8_t *) malloc (m_bufferSize);
+  uint8_t* buf = (uint8_t*)malloc (m_bufferSize);
   NS_ABORT_MSG_IF (buf == 0, "malloc() failed");
 
   NS_LOG_LOGIC ("Calling read on fd " << m_fd);
 
-  struct netmap_ring *rxring;
+  struct netmap_ring* rxring;
   uint16_t len = 0;
   uint32_t rxRingIndex = 0;
 
@@ -136,7 +142,7 @@ NetmapNetDeviceFdReader::DoRead (void)
       if (!nm_ring_empty (rxring))
         {
           uint32_t i = rxring->cur;
-          uint8_t *buffer = (uint8_t *) NETMAP_BUF (rxring, rxring->slot[i].buf_idx);
+          uint8_t* buffer = (uint8_t*)NETMAP_BUF (rxring, rxring->slot[i].buf_idx);
           len = rxring->slot[i].len;
           NS_LOG_DEBUG ("Received a packet of " << len << " bytes");
 
@@ -169,15 +175,17 @@ NS_OBJECT_ENSURE_REGISTERED (NetmapNetDevice);
 TypeId
 NetmapNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::NetmapNetDevice")
-    .SetParent<FdNetDevice> ()
-    .SetGroupName ("FdNetDevice")
-    .AddConstructor<NetmapNetDevice> ()
-    .AddAttribute ("SyncAndNotifyQueuePeriod",
-                   "The period of time (in number of us) after which the device syncs the netmap ring and notifies queue status.",
-                   UintegerValue (50),
-                   MakeUintegerAccessor (&NetmapNetDevice::m_syncAndNotifyQueuePeriod),
-                   MakeUintegerChecker<uint8_t> ());
+  static TypeId tid
+      = TypeId ("ns3::NetmapNetDevice")
+            .SetParent<FdNetDevice> ()
+            .SetGroupName ("FdNetDevice")
+            .AddConstructor<NetmapNetDevice> ()
+            .AddAttribute ("SyncAndNotifyQueuePeriod",
+                           "The period of time (in number of us) after which the device syncs the "
+                           "netmap ring and notifies queue status.",
+                           UintegerValue (50),
+                           MakeUintegerAccessor (&NetmapNetDevice::m_syncAndNotifyQueuePeriod),
+                           MakeUintegerChecker<uint8_t> ());
   return tid;
 }
 
@@ -222,7 +230,6 @@ NetmapNetDevice::DoFinishStartingDevice (void)
   m_syncAndNotifyQueueThread = std::thread (&NetmapNetDevice::SyncAndNotifyQueue, this);
 }
 
-
 void
 NetmapNetDevice::DoFinishStoppingDevice (void)
 {
@@ -243,7 +250,7 @@ NetmapNetDevice::GetBytesInNetmapTxRing ()
 {
   NS_LOG_FUNCTION (this);
 
-  struct netmap_ring *txring;
+  struct netmap_ring* txring;
   txring = NETMAP_TXRING (m_nifp, 0);
 
   int tail = txring->tail;
@@ -272,7 +279,7 @@ NetmapNetDevice::SetNetDeviceQueue (Ptr<NetDeviceQueue> queue)
 }
 
 void
-NetmapNetDevice::SetNetmapInterfaceRepresentation (struct netmap_if *nifp)
+NetmapNetDevice::SetNetmapInterfaceRepresentation (struct netmap_if* nifp)
 {
   NS_LOG_FUNCTION (this << nifp);
 
@@ -302,7 +309,7 @@ NetmapNetDevice::GetSpaceInNetmapTxRing () const
 {
   NS_LOG_FUNCTION (this);
 
-  struct netmap_ring *txring;
+  struct netmap_ring* txring;
   txring = NETMAP_TXRING (m_nifp, 0);
 
   return nm_ring_space (txring);
@@ -314,7 +321,7 @@ NetmapNetDevice::SyncAndNotifyQueue ()
 {
   NS_LOG_FUNCTION (this);
 
-  struct netmap_ring *txring = NETMAP_TXRING (m_nifp, 0);
+  struct netmap_ring* txring = NETMAP_TXRING (m_nifp, 0);
 
   uint32_t prevTotalTransmittedBytes = 0;
 
@@ -348,17 +355,17 @@ NetmapNetDevice::SyncAndNotifyQueue ()
     }
 
   ioctl (GetFileDescriptor (), NIOCTXSYNC, NULL);
-
 }
 
 ssize_t
-NetmapNetDevice::Write (uint8_t *buffer, size_t length)
+NetmapNetDevice::Write (uint8_t* buffer, size_t length)
 {
   NS_LOG_FUNCTION (this << buffer << length);
 
-  struct netmap_ring *txring;
+  struct netmap_ring* txring;
 
-  // we use one ring also in case of multiqueue device to perform an accurate flow control on that ring
+  // we use one ring also in case of multiqueue device to perform an accurate flow control on that
+  // ring
   txring = NETMAP_TXRING (m_nifp, 0);
 
   uint16_t ret = -1;
@@ -371,9 +378,8 @@ NetmapNetDevice::Write (uint8_t *buffer, size_t length)
 
   if (!nm_ring_empty (txring))
     {
-
       uint32_t i = txring->cur;
-      uint8_t *buf = (uint8_t *) NETMAP_BUF (txring, txring->slot[i].buf_idx);
+      uint8_t* buf = (uint8_t*)NETMAP_BUF (txring, txring->slot[i].buf_idx);
 
       memcpy (buf, buffer, length);
       txring->slot[i].len = length;

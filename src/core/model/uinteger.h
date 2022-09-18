@@ -20,10 +20,11 @@
 #ifndef UINTEGER_H
 #define UINTEGER_H
 
-#include "attribute.h"
 #include "attribute-helper.h"
-#include <stdint.h>
+#include "attribute.h"
+
 #include <limits>
+#include <stdint.h>
 
 /**
  * \file
@@ -31,7 +32,8 @@
  * ns3::UintegerValue attribute value declarations and template implementations.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 //  Additional docs for class UintegerValue:
 /**
@@ -74,24 +76,25 @@ Ptr<const AttributeChecker> MakeUintegerChecker (uint64_t min, uint64_t max);
 
 } // namespace ns3
 
-
 /***************************************************************
  *  Implementation of the templates declared above.
  ***************************************************************/
 
 #include "type-name.h"
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace internal {
+namespace internal
+{
 
 Ptr<const AttributeChecker> MakeUintegerChecker (uint64_t min, uint64_t max, std::string name);
 
 } // namespace internal
 
-
 template <typename T>
-Ptr<const AttributeChecker> MakeUintegerChecker (void)
+Ptr<const AttributeChecker>
+MakeUintegerChecker (void)
 {
   return internal::MakeUintegerChecker (std::numeric_limits<T>::min (),
                                         std::numeric_limits<T>::max (),
@@ -99,19 +102,17 @@ Ptr<const AttributeChecker> MakeUintegerChecker (void)
 }
 
 template <typename T>
-Ptr<const AttributeChecker> MakeUintegerChecker (uint64_t min)
+Ptr<const AttributeChecker>
+MakeUintegerChecker (uint64_t min)
 {
-  return internal::MakeUintegerChecker (min,
-                                        std::numeric_limits<T>::max (),
-                                        TypeNameGet<T> ());
+  return internal::MakeUintegerChecker (min, std::numeric_limits<T>::max (), TypeNameGet<T> ());
 }
 
 template <typename T>
-Ptr<const AttributeChecker> MakeUintegerChecker (uint64_t min, uint64_t max)
+Ptr<const AttributeChecker>
+MakeUintegerChecker (uint64_t min, uint64_t max)
 {
-  return internal::MakeUintegerChecker (min,
-                                        max,
-                                        TypeNameGet<T> ());
+  return internal::MakeUintegerChecker (min, max, TypeNameGet<T> ());
 }
 
 } // namespace ns3

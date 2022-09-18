@@ -25,41 +25,47 @@
  *         James P.G. Sterbenz <jpgs@ittc.ku.edu>, director
  */
 
-#include "ns3/test.h"
-#include "ns3/simple-net-device.h"
-#include "ns3/simple-channel.h"
 #include "ns3/address.h"
-#include "ns3/mac48-address.h"
-#include "ns3/packet.h"
 #include "ns3/callback.h"
-#include "ns3/node.h"
-#include "ns3/simulator.h"
-#include "ns3/error-model.h"
-#include "ns3/pointer.h"
 #include "ns3/double.h"
-#include "ns3/string.h"
-#include "ns3/rng-seed-manager.h"
+#include "ns3/error-model.h"
+#include "ns3/mac48-address.h"
+#include "ns3/node.h"
+#include "ns3/packet.h"
+#include "ns3/pointer.h"
 #include "ns3/queue.h"
+#include "ns3/rng-seed-manager.h"
+#include "ns3/simple-channel.h"
+#include "ns3/simple-net-device.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
-static void SendPacket (int num, Ptr<NetDevice> device, Address& addr)
+static void
+SendPacket (int num, Ptr<NetDevice> device, Address& addr)
 {
   for (int i = 0; i < num; i++)
     {
-      Ptr<Packet> pkt = Create<Packet> (1000);  // 1000 dummy bytes of data
+      Ptr<Packet> pkt = Create<Packet> (1000); // 1000 dummy bytes of data
       device->Send (pkt, addr, 0);
     }
 }
 
 // Two nodes, two devices, one channel
-static void BuildSimpleTopology (Ptr<Node> a, Ptr<Node> b, Ptr<SimpleNetDevice> input, Ptr<SimpleNetDevice> output, Ptr<SimpleChannel> channel)
+static void
+BuildSimpleTopology (Ptr<Node> a,
+                     Ptr<Node> b,
+                     Ptr<SimpleNetDevice> input,
+                     Ptr<SimpleNetDevice> output,
+                     Ptr<SimpleChannel> channel)
 {
   ObjectFactory queueFactory;
   queueFactory.SetTypeId ("ns3::DropTailQueue<Packet>");
   queueFactory.Set ("MaxSize", StringValue ("100000p")); // Much larger than we need
-  Ptr<Queue<Packet> > queueA = queueFactory.Create<Queue<Packet> > ();
-  Ptr<Queue<Packet> > queueB = queueFactory.Create<Queue<Packet> > ();
+  Ptr<Queue<Packet>> queueA = queueFactory.Create<Queue<Packet>> ();
+  Ptr<Queue<Packet>> queueB = queueFactory.Create<Queue<Packet>> ();
 
   input->SetQueue (queueA);
   output->SetQueue (queueB);
@@ -108,14 +114,21 @@ private:
 
 // Add some help text to this case to describe what it is intended to test
 ErrorModelSimple::ErrorModelSimple ()
-  : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"), m_count (0), m_drops (0)
-{}
+    : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"),
+      m_count (0),
+      m_drops (0)
+{
+}
 
 ErrorModelSimple::~ErrorModelSimple ()
-{}
+{
+}
 
 bool
-ErrorModelSimple::Receive (Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, const Address& addr)
+ErrorModelSimple::Receive (Ptr<NetDevice> nd,
+                           Ptr<const Packet> p,
+                           uint16_t protocol,
+                           const Address& addr)
 {
   m_count++;
   return true;
@@ -154,7 +167,8 @@ ErrorModelSimple::DoRun (void)
 
   // The below hooks will cause drops and receptions to be counted
   output->SetAttribute ("ReceiveErrorModel", PointerValue (em));
-  output->TraceConnectWithoutContext ("PhyRxDrop", MakeCallback (&ErrorModelSimple::DropEvent, this));
+  output->TraceConnectWithoutContext ("PhyRxDrop",
+                                      MakeCallback (&ErrorModelSimple::DropEvent, this));
 
   // Send 10000 packets
   Simulator::Schedule (Seconds (0), &SendPacket, 10000, input, output->GetAddress ());
@@ -203,14 +217,21 @@ private:
 
 // Add some help text to this case to describe what it is intended to test
 BurstErrorModelSimple::BurstErrorModelSimple ()
-  : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"), m_count (0), m_drops (0)
-{}
+    : TestCase ("ErrorModel and PhyRxDrop trace for SimpleNetDevice"),
+      m_count (0),
+      m_drops (0)
+{
+}
 
 BurstErrorModelSimple::~BurstErrorModelSimple ()
-{}
+{
+}
 
 bool
-BurstErrorModelSimple::Receive (Ptr<NetDevice> nd, Ptr<const Packet> p, uint16_t protocol, const Address& addr)
+BurstErrorModelSimple::Receive (Ptr<NetDevice> nd,
+                                Ptr<const Packet> p,
+                                uint16_t protocol,
+                                const Address& addr)
 {
   m_count++;
   return true;
@@ -251,7 +272,8 @@ BurstErrorModelSimple::DoRun (void)
 
   // The below hooks will cause drops and receptions to be counted
   output->SetAttribute ("ReceiveErrorModel", PointerValue (em));
-  output->TraceConnectWithoutContext ("PhyRxDrop", MakeCallback (&BurstErrorModelSimple::DropEvent, this));
+  output->TraceConnectWithoutContext ("PhyRxDrop",
+                                      MakeCallback (&BurstErrorModelSimple::DropEvent, this));
 
   // Send 10000 packets
   Simulator::Schedule (Seconds (0), &SendPacket, 10000, input, output->GetAddress ());
@@ -284,7 +306,7 @@ public:
 };
 
 ErrorModelTestSuite::ErrorModelTestSuite ()
-  : TestSuite ("error-model", UNIT)
+    : TestSuite ("error-model", UNIT)
 {
   AddTestCase (new ErrorModelSimple, TestCase::QUICK);
   AddTestCase (new BurstErrorModelSimple, TestCase::QUICK);

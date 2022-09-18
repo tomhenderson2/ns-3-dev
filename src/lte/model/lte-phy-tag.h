@@ -23,7 +23,8 @@
 
 #include "ns3/tag.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * Tag used to define PHY parameters
@@ -49,13 +50,12 @@ public:
    */
   LtePhyTag (uint16_t cellId);
 
-
   virtual ~LtePhyTag ();
 
   virtual void Serialize (TagBuffer i) const;
   virtual void Deserialize (TagBuffer i);
   virtual uint32_t GetSerializedSize () const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * Get cell ID
@@ -66,10 +66,7 @@ public:
 
 private:
   uint16_t m_cellId; ///< the cell ID
-
 };
-
-
 
 } // namespace ns3
 

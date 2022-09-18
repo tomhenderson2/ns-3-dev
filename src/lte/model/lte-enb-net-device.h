@@ -17,23 +17,26 @@
  *
  * Author: Giuseppe Piro  <g.piro@poliba.it>
  * Author: Marco Miozzo <marco.miozzo@cttc.es> : Update to FF API Architecture
- * Author: Danilo Abrignani <danilo.abrignani@unibo.it> : Integrated with new architecture - GSoC 2015 - Carrier Aggregation
+ * Author: Danilo Abrignani <danilo.abrignani@unibo.it> : Integrated with new architecture - GSoC
+ * 2015 - Carrier Aggregation
  */
 
 #ifndef LTE_ENB_NET_DEVICE_H
 #define LTE_ENB_NET_DEVICE_H
 
-#include "ns3/lte-net-device.h"
-#include "ns3/event-id.h"
-#include "ns3/mac48-address.h"
-#include "ns3/traced-callback.h"
-#include "ns3/nstime.h"
-#include "ns3/lte-phy.h"
 #include "ns3/component-carrier-enb.h"
-#include <vector>
-#include <map>
+#include "ns3/event-id.h"
+#include "ns3/lte-net-device.h"
+#include "ns3/lte-phy.h"
+#include "ns3/mac48-address.h"
+#include "ns3/nstime.h"
+#include "ns3/traced-callback.h"
 
-namespace ns3 {
+#include <map>
+#include <vector>
+
+namespace ns3
+{
 
 class Packet;
 class PacketBurst;
@@ -209,14 +212,14 @@ public:
    *
    */
 
-  void SetCcMap (std::map< uint8_t, Ptr<ComponentCarrierBaseStation> > ccm);
+  void SetCcMap (std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> ccm);
 
   /**
    * \returns  The Component Carrier Map of the Enb.
    *
    */
 
-  std::map< uint8_t, Ptr<ComponentCarrierBaseStation> >  GetCcMap (void) const;
+  std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> GetCcMap (void) const;
 
 protected:
   // inherited from Object
@@ -224,7 +227,7 @@ protected:
 
 private:
   bool m_isConstructed; ///< is constructed?
-  bool m_isConfigured; ///< is configured?
+  bool m_isConfigured;  ///< is configured?
 
   /**
    * \brief Propagate attributes and configuration to sub-modules.
@@ -244,22 +247,28 @@ private:
 
   Ptr<LteAnr> m_anr; ///< ANR
 
-  Ptr<LteFfrAlgorithm> m_ffrAlgorithm; /**< DEPRECATED - It is maintained for backward compatibility after adding CA feature*/
+  Ptr<LteFfrAlgorithm> m_ffrAlgorithm; /**< DEPRECATED - It is maintained for backward compatibility
+                                          after adding CA feature*/
 
   uint16_t m_cellId; /**< Cell Identifier. Part of the CGI, see TS 29.274, section 8.21.1  */
 
-  uint16_t m_dlBandwidth; /**<DEPRECATE - It is maintained for backward compatibility after adding CA feature- downlink bandwidth in RBs */
-  uint16_t m_ulBandwidth; /**<DEPRECATE - It is maintained for backward compatibility after adding CA feature- uplink bandwidth in RBs */
+  uint16_t m_dlBandwidth; /**<DEPRECATE - It is maintained for backward compatibility after adding
+                             CA feature- downlink bandwidth in RBs */
+  uint16_t m_ulBandwidth; /**<DEPRECATE - It is maintained for backward compatibility after adding
+                             CA feature- uplink bandwidth in RBs */
 
-  uint32_t m_dlEarfcn;  /**<DEPRECATE - It is maintained for backward compatibility after adding CA feature- downlink carrier frequency */
-  uint32_t m_ulEarfcn;  /**<DEPRECATE - It is maintained for backward compatibility after adding CA feature- uplink carrier frequency */
+  uint32_t m_dlEarfcn; /**<DEPRECATE - It is maintained for backward compatibility after adding CA
+                          feature- downlink carrier frequency */
+  uint32_t m_ulEarfcn; /**<DEPRECATE - It is maintained for backward compatibility after adding CA
+                          feature- uplink carrier frequency */
 
-  uint16_t m_csgId; ///< CSG ID
+  uint16_t m_csgId;     ///< CSG ID
   bool m_csgIndication; ///< CSG indication
 
-  std::map < uint8_t, Ptr<ComponentCarrierBaseStation> > m_ccMap; /**< ComponentCarrier map */
+  std::map<uint8_t, Ptr<ComponentCarrierBaseStation>> m_ccMap; /**< ComponentCarrier map */
 
-  Ptr<LteEnbComponentCarrierManager> m_componentCarrierManager; ///< the component carrier manager of this eNb
+  Ptr<LteEnbComponentCarrierManager>
+      m_componentCarrierManager; ///< the component carrier manager of this eNb
 
 }; // end of class LteEnbNetDevice
 

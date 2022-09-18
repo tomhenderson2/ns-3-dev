@@ -18,6 +18,7 @@
  */
 
 #include "make-event.h"
+
 #include "log.h"
 
 /**
@@ -26,35 +27,43 @@
  * ns3::MakeEvent(void(*f)(void)) implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("MakeEvent");
 
 // This is the only non-templated version of MakeEvent.
-EventImpl * MakeEvent (void (*f)(void))
+EventImpl*
+MakeEvent (void (*f) (void))
 {
   NS_LOG_FUNCTION (f);
+
   // zero arg version
   class EventFunctionImpl0 : public EventImpl
   {
   public:
-    typedef void (*F)(void);
+    typedef void (*F) (void);
 
     EventFunctionImpl0 (F function)
-      : m_function (function)
-    {}
+        : m_function (function)
+    {
+    }
+
     virtual ~EventFunctionImpl0 ()
-    {}
+    {
+    }
 
   protected:
-    virtual void Notify (void)
+    virtual void
+    Notify (void)
     {
-      (*m_function)();
+      (*m_function) ();
     }
 
   private:
     F m_function;
-  } *ev = new EventFunctionImpl0 (f);
+  }* ev = new EventFunctionImpl0 (f);
+
   return ev;
 }
 

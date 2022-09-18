@@ -24,9 +24,11 @@
  */
 
 #include "energy-source.h"
+
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("EnergySource");
 
@@ -35,10 +37,7 @@ NS_OBJECT_ENSURE_REGISTERED (EnergySource);
 TypeId
 EnergySource::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::EnergySource")
-    .SetParent<Object> ()
-    .SetGroupName ("Energy")
-  ;
+  static TypeId tid = TypeId ("ns3::EnergySource").SetParent<Object> ().SetGroupName ("Energy");
   return tid;
 }
 
@@ -172,16 +171,18 @@ EnergySource::CalculateTotalCurrent (void)
 
   double totalHarvestedPower = 0.0;
 
-  std::vector< Ptr<EnergyHarvester> >::const_iterator harvester;
+  std::vector<Ptr<EnergyHarvester>>::const_iterator harvester;
   for (harvester = m_harvesters.begin (); harvester != m_harvesters.end (); harvester++)
     {
       totalHarvestedPower += (*harvester)->GetPower ();
     }
 
-  NS_LOG_DEBUG ("EnergySource(" << GetNode ()->GetId () << "): Total harvested power = " << totalHarvestedPower);
+  NS_LOG_DEBUG ("EnergySource(" << GetNode ()->GetId ()
+                                << "): Total harvested power = " << totalHarvestedPower);
 
   double currentHarvestersA = totalHarvestedPower / GetSupplyVoltage ();
-  NS_LOG_DEBUG ("EnergySource(" << GetNode ()->GetId () << "): Current from harvesters = " << currentHarvestersA);
+  NS_LOG_DEBUG ("EnergySource(" << GetNode ()->GetId ()
+                                << "): Current from harvesters = " << currentHarvestersA);
 
   totalCurrentA -= currentHarvestersA;
 

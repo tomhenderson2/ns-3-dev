@@ -30,7 +30,8 @@
 
 #include "tcp-congestion-ops.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class TcpSocketState;
 
@@ -136,17 +137,16 @@ public:
    *
    * \return the slow start threshold value
    */
-  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb,
-                                uint32_t bytesInFlight);
+  virtual uint32_t GetSsThresh (Ptr<const TcpSocketState> tcb, uint32_t bytesInFlight);
 
   virtual Ptr<TcpCongestionOps> Fork ();
 
   /**
-    * \brief Reset Illinois parameters to default values upon a loss
-    *
-    * \param tcb internal congestion state
-    * \param newState new congestion state to which the TCP is going to switch
-    */
+   * \brief Reset Illinois parameters to default values upon a loss
+   *
+   * \param tcb internal congestion state
+   * \param newState new congestion state to which the TCP is going to switch
+   */
   virtual void CongestionStateSet (Ptr<TcpSocketState> tcb,
                                    const TcpSocketState::TcpCongState_t newState);
 
@@ -166,11 +166,9 @@ public:
    * \param segmentsAcked count of segments ACKed
    * \param rtt last RTT
    */
-  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked,
-                          const Time& rtt);
+  virtual void PktsAcked (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked, const Time& rtt);
 
 protected:
-
 private:
   /**
    * \brief Recalculate alpha and beta every RTT
@@ -225,7 +223,7 @@ private:
    *
    * \param nextTxSequence Next sequence to transmit
    */
-  void Reset (const SequenceNumber32 &nextTxSequence);
+  void Reset (const SequenceNumber32& nextTxSequence);
 
 private:
   Time m_sumRtt;             //!< Sum of all RTT measurements during last RTT
@@ -246,7 +244,6 @@ private:
   uint32_t m_winThresh;      //!< Window threshold for adaptive sizing
   uint32_t m_theta;          //!< Number of RTTs required before setting alpha to its max
   uint32_t m_ackCnt;         //!< Number of received ACK
-
 };
 
 } // namespace ns3

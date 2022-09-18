@@ -21,10 +21,12 @@
 #ifndef DL_FRAME_PREFIX_IE_H
 #define DL_FRAME_PREFIX_IE_H
 
-#include <stdint.h>
 #include "ns3/header.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
@@ -109,14 +111,13 @@ public:
   Buffer::Iterator Read (Buffer::Iterator start);
 
 private:
-  uint8_t m_rateId; ///< rate ID
-  uint8_t m_diuc; ///< DIUC
+  uint8_t m_rateId;          ///< rate ID
+  uint8_t m_diuc;            ///< DIUC
   uint8_t m_preamblePresent; ///< preamble present
-  uint16_t m_length; ///< length
-  uint16_t m_startTime; ///< start time
+  uint16_t m_length;         ///< length
+  uint16_t m_startTime;      ///< start time
 
   // shall actually contain m_startTime if DIUC is 0. see Table 225, page 452
-
 };
 
 } // namespace ns3
@@ -126,11 +127,13 @@ private:
 #ifndef OFDM_DOWNLINK_FRAME_PREFIX_H
 #define OFDM_DOWNLINK_FRAME_PREFIX_H
 
-#include <stdint.h>
 #include "ns3/header.h"
 #include "ns3/mac48-address.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * OfdmDownlinkFramePrefix
@@ -204,17 +207,18 @@ public:
    * \returns the name
    */
   std::string GetName (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
 
 private:
   Mac48Address m_baseStationId; ///< base station ID
-  uint32_t m_frameNumber; ///< shall actually be only 4 LSB of the same field in OFDM DCD Channel Encodings
+  uint32_t m_frameNumber; ///< shall actually be only 4 LSB of the same field in OFDM DCD Channel
+                          ///< Encodings
   uint8_t m_configurationChangeCount; ///< shall actually be only 4 LSB of the same field in DCD
   std::vector<DlFramePrefixIe> m_dlFramePrefixElements; ///< vector of dl frame prefix elements
-  uint8_t m_hcs; ///< Header Check Sequence
+  uint8_t m_hcs;                                        ///< Header Check Sequence
 };
 
 } // namespace ns3

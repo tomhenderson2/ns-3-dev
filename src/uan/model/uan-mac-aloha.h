@@ -22,11 +22,11 @@
 #define UAN_MAC_ALOHA_H
 
 #include "uan-mac.h"
+
 #include "ns3/mac8-address.h"
 
 namespace ns3
 {
-
 
 class UanPhy;
 class UanTxMode;
@@ -53,9 +53,8 @@ public:
    */
   static TypeId GetTypeId (void);
 
-
   // Inherited methods
-  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address &dest);
+  virtual bool Enqueue (Ptr<Packet> pkt, uint16_t protocolNumber, const Address& dest);
   virtual void SetForwardUpCb (Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> cb);
   virtual void AttachPhy (Ptr<UanPhy> phy);
   virtual void Clear (void);
@@ -65,7 +64,7 @@ private:
   /** PHY layer attached to this MAC. */
   Ptr<UanPhy> m_phy;
   /** Forwarding up callback. */
-  Callback<void, Ptr<Packet>, uint16_t, const Mac8Address& > m_forUpCb;
+  Callback<void, Ptr<Packet>, uint16_t, const Mac8Address&> m_forUpCb;
   /** Flag when we've been cleared. */
   bool m_cleared;
 
@@ -89,7 +88,7 @@ private:
 protected:
   virtual void DoDispose ();
 
-};  // class UanMacAloha
+}; // class UanMacAloha
 
 } // namespace ns3
 

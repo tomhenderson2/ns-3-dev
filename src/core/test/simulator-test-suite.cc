@@ -17,13 +17,13 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include "ns3/test.h"
-#include "ns3/simulator.h"
-#include "ns3/list-scheduler.h"
-#include "ns3/heap-scheduler.h"
-#include "ns3/map-scheduler.h"
 #include "ns3/calendar-scheduler.h"
+#include "ns3/heap-scheduler.h"
+#include "ns3/list-scheduler.h"
+#include "ns3/map-scheduler.h"
 #include "ns3/priority-queue-scheduler.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -88,16 +88,18 @@ public:
   bool m_destroy;
   /** @} */
 
-  EventId m_idC;        //!< Event C.
-  EventId m_destroyId;  //!< Event to check event lifetime.
+  EventId m_idC;                    //!< Event C.
+  EventId m_destroyId;              //!< Event to check event lifetime.
   ObjectFactory m_schedulerFactory; //!< Scheduler factory.
 };
 
 SimulatorEventsTestCase::SimulatorEventsTestCase (ObjectFactory schedulerFactory)
-  : TestCase ("Check that basic event handling is working with " +
-              schedulerFactory.GetTypeId ().GetName ()),
-    m_schedulerFactory (schedulerFactory)
-{}
+    : TestCase ("Check that basic event handling is working with "
+                + schedulerFactory.GetTypeId ().GetName ()),
+      m_schedulerFactory (schedulerFactory)
+{
+}
+
 uint64_t
 SimulatorEventsTestCase::NowUs (void)
 {
@@ -147,7 +149,8 @@ SimulatorEventsTestCase::EventD (int d)
 
 void
 SimulatorEventsTestCase::Eventfoo0 (void)
-{}
+{
+}
 
 void
 SimulatorEventsTestCase::Destroy (void)
@@ -157,6 +160,7 @@ SimulatorEventsTestCase::Destroy (void)
       m_destroy = true;
     }
 }
+
 void
 SimulatorEventsTestCase::DoRun (void)
 {
@@ -183,7 +187,9 @@ SimulatorEventsTestCase::DoRun (void)
 
   EventId anId = Simulator::ScheduleNow (&SimulatorEventsTestCase::Eventfoo0, this);
   EventId anotherId = anId;
-  NS_TEST_EXPECT_MSG_EQ (!(anId.IsExpired () || anotherId.IsExpired ()), true, "Event should not have expired yet.");
+  NS_TEST_EXPECT_MSG_EQ (!(anId.IsExpired () || anotherId.IsExpired ()),
+                         true,
+                         "Event should not have expired yet.");
 
   Simulator::Remove (anId);
   NS_TEST_EXPECT_MSG_EQ (anId.IsExpired (), true, "Event was removed: it is now expired");
@@ -193,12 +199,16 @@ SimulatorEventsTestCase::DoRun (void)
   m_destroyId = Simulator::ScheduleDestroy (&SimulatorEventsTestCase::Destroy, this);
   NS_TEST_EXPECT_MSG_EQ (!m_destroyId.IsExpired (), true, "Event should not have expired yet");
   m_destroyId.Cancel ();
-  NS_TEST_EXPECT_MSG_EQ (m_destroyId.IsExpired (), true, "Event was canceled: should have expired now");
+  NS_TEST_EXPECT_MSG_EQ (m_destroyId.IsExpired (),
+                         true,
+                         "Event was canceled: should have expired now");
 
   m_destroyId = Simulator::ScheduleDestroy (&SimulatorEventsTestCase::Destroy, this);
   NS_TEST_EXPECT_MSG_EQ (!m_destroyId.IsExpired (), true, "Event should not have expired yet");
   Simulator::Remove (m_destroyId);
-  NS_TEST_EXPECT_MSG_EQ (m_destroyId.IsExpired (), true, "Event was canceled: should have expired now");
+  NS_TEST_EXPECT_MSG_EQ (m_destroyId.IsExpired (),
+                         true,
+                         "Event was canceled: should have expired now");
 
   m_destroyId = Simulator::ScheduleDestroy (&SimulatorEventsTestCase::Destroy, this);
   NS_TEST_EXPECT_MSG_EQ (!m_destroyId.IsExpired (), true, "Event should not have expired yet");
@@ -212,7 +222,6 @@ SimulatorEventsTestCase::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (m_destroy, true, "Event should have run");
 }
 
-
 /**
  * \ingroup simulator-tests
  *
@@ -224,15 +233,22 @@ class SimulatorTemplateTestCase : public TestCase
 {
 public:
   SimulatorTemplateTestCase ();
+
   /**
    * Ref and Unref - only here for testing of Ptr<>
    *
    * @{
    */
-  void Ref (void) const
-  {}
-  void Unref (void) const
-  {}
+  void
+  Ref (void) const
+  {
+  }
+
+  void
+  Unref (void) const
+  {
+  }
+
   /** @} */
 
 private:
@@ -244,86 +260,263 @@ private:
    *
    * @{
    */
-  void bar0 (void) {}
-  void bar1 (int) {}
-  void bar2 (int, int) {}
-  void bar3 (int, int, int) {}
-  void bar4 (int, int, int, int) {}
-  void bar5 (int, int, int, int, int) {}
-  void baz1 (int &) {}
-  void baz2 (int &, int &) {}
-  void baz3 (int &, int &, int &) {}
-  void baz4 (int &, int &, int &, int &) {}
-  void baz5 (int &, int &, int &, int &, int &) {}
-  void cbaz1 (const int &) {}
-  void cbaz2 (const int &, const int &) {}
-  void cbaz3 (const int &, const int &, const int &) {}
-  void cbaz4 (const int &, const int &, const int &, const int &) {}
-  void cbaz5 (const int &, const int &, const int &, const int &, const int &) {}
+  void
+  bar0 (void)
+  {
+  }
 
-  void bar0c (void) const {}
-  void bar1c (int) const {}
-  void bar2c (int, int) const {}
-  void bar3c (int, int, int) const {}
-  void bar4c (int, int, int, int) const {}
-  void bar5c (int, int, int, int, int) const {}
-  void baz1c (int &) const {}
-  void baz2c (int &, int &) const {}
-  void baz3c (int &, int &, int &) const {}
-  void baz4c (int &, int &, int &, int &) const {}
-  void baz5c (int &, int &, int &, int &, int &) const {}
-  void cbaz1c (const int &) const {}
-  void cbaz2c (const int &, const int &) const {}
-  void cbaz3c (const int &, const int &, const int &) const {}
-  void cbaz4c (const int &, const int &, const int &, const int &) const {}
-  void cbaz5c (const int &, const int &, const int &, const int &, const int &) const {}
+  void
+  bar1 (int)
+  {
+  }
+
+  void
+  bar2 (int, int)
+  {
+  }
+
+  void
+  bar3 (int, int, int)
+  {
+  }
+
+  void
+  bar4 (int, int, int, int)
+  {
+  }
+
+  void
+  bar5 (int, int, int, int, int)
+  {
+  }
+
+  void
+  baz1 (int&)
+  {
+  }
+
+  void
+  baz2 (int&, int&)
+  {
+  }
+
+  void
+  baz3 (int&, int&, int&)
+  {
+  }
+
+  void
+  baz4 (int&, int&, int&, int&)
+  {
+  }
+
+  void
+  baz5 (int&, int&, int&, int&, int&)
+  {
+  }
+
+  void
+  cbaz1 (const int&)
+  {
+  }
+
+  void
+  cbaz2 (const int&, const int&)
+  {
+  }
+
+  void
+  cbaz3 (const int&, const int&, const int&)
+  {
+  }
+
+  void
+  cbaz4 (const int&, const int&, const int&, const int&)
+  {
+  }
+
+  void
+  cbaz5 (const int&, const int&, const int&, const int&, const int&)
+  {
+  }
+
+  void
+  bar0c (void) const
+  {
+  }
+
+  void
+  bar1c (int) const
+  {
+  }
+
+  void
+  bar2c (int, int) const
+  {
+  }
+
+  void
+  bar3c (int, int, int) const
+  {
+  }
+
+  void
+  bar4c (int, int, int, int) const
+  {
+  }
+
+  void
+  bar5c (int, int, int, int, int) const
+  {
+  }
+
+  void
+  baz1c (int&) const
+  {
+  }
+
+  void
+  baz2c (int&, int&) const
+  {
+  }
+
+  void
+  baz3c (int&, int&, int&) const
+  {
+  }
+
+  void
+  baz4c (int&, int&, int&, int&) const
+  {
+  }
+
+  void
+  baz5c (int&, int&, int&, int&, int&) const
+  {
+  }
+
+  void
+  cbaz1c (const int&) const
+  {
+  }
+
+  void
+  cbaz2c (const int&, const int&) const
+  {
+  }
+
+  void
+  cbaz3c (const int&, const int&, const int&) const
+  {
+  }
+
+  void
+  cbaz4c (const int&, const int&, const int&, const int&) const
+  {
+  }
+
+  void
+  cbaz5c (const int&, const int&, const int&, const int&, const int&) const
+  {
+  }
+
   /** @} */
   /* *NS_CHECK_STYLE_ON* */
-
 };
 
 /**
-  * Function used for scheduling.
-  *
-  * @{
-  */
-static void foo0 (void)
-{}
-static void foo1 (int)
-{}
-static void foo2 (int, int)
-{}
-static void foo3 (int, int, int)
-{}
-static void foo4 (int, int, int, int)
-{}
-static void foo5 (int, int, int, int, int)
-{}
-static void ber1 (int &)
-{}
-static void ber2 (int &, int &)
-{}
-static void ber3 (int &, int &, int &)
-{}
-static void ber4 (int &, int &, int &, int &)
-{}
-static void ber5 (int &, int &, int &, int &, int &)
-{}
-static void cber1 (const int &)
-{}
-static void cber2 (const int &, const int &)
-{}
-static void cber3 (const int &, const int &, const int &)
-{}
-static void cber4 (const int &, const int &, const int &, const int &)
-{}
-static void cber5 (const int &, const int &, const int &, const int &, const int &)
-{}
+ * Function used for scheduling.
+ *
+ * @{
+ */
+static void
+foo0 (void)
+{
+}
+
+static void
+foo1 (int)
+{
+}
+
+static void
+foo2 (int, int)
+{
+}
+
+static void
+foo3 (int, int, int)
+{
+}
+
+static void
+foo4 (int, int, int, int)
+{
+}
+
+static void
+foo5 (int, int, int, int, int)
+{
+}
+
+static void
+ber1 (int&)
+{
+}
+
+static void
+ber2 (int&, int&)
+{
+}
+
+static void
+ber3 (int&, int&, int&)
+{
+}
+
+static void
+ber4 (int&, int&, int&, int&)
+{
+}
+
+static void
+ber5 (int&, int&, int&, int&, int&)
+{
+}
+
+static void
+cber1 (const int&)
+{
+}
+
+static void
+cber2 (const int&, const int&)
+{
+}
+
+static void
+cber3 (const int&, const int&, const int&)
+{
+}
+
+static void
+cber4 (const int&, const int&, const int&, const int&)
+{
+}
+
+static void
+cber5 (const int&, const int&, const int&, const int&, const int&)
+{
+}
+
 /** @} */
 
 SimulatorTemplateTestCase::SimulatorTemplateTestCase ()
-  : TestCase ("Check that all templates are instantiated correctly. This is a compilation test, it cannot fail at runtime.")
-{}
+    : TestCase ("Check that all templates are instantiated correctly. This is a compilation test, "
+                "it cannot fail at runtime.")
+{
+}
+
 void
 SimulatorTemplateTestCase::DoRun (void)
 {
@@ -378,25 +571,93 @@ SimulatorTemplateTestCase::DoRun (void)
   Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::baz5c, this, 0, 0, 0, 0, 0);
 
   // Test of schedule const methods with Ptr<> pointers
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar0c, Ptr<const SimulatorTemplateTestCase> (this));
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar1c, Ptr<const SimulatorTemplateTestCase> (this), 0);
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar2c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0);
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar3c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0, 0);
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar4c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0, 0, 0);
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar5c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0, 0, 0, 0);
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar0c, Ptr<const SimulatorTemplateTestCase> (this));
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar1c, Ptr<const SimulatorTemplateTestCase> (this), 0);
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar2c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0);
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar3c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0, 0);
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar4c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0, 0, 0);
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar5c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0, 0, 0, 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar0c, Ptr<const SimulatorTemplateTestCase> (this));
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar1c, Ptr<const SimulatorTemplateTestCase> (this), 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar2c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar3c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0, 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar4c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0, 0, 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar5c, Ptr<const SimulatorTemplateTestCase> (this), 0, 0, 0, 0, 0);
-
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar0c,
+                       Ptr<const SimulatorTemplateTestCase> (this));
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar1c,
+                       Ptr<const SimulatorTemplateTestCase> (this),
+                       0);
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar2c,
+                       Ptr<const SimulatorTemplateTestCase> (this),
+                       0,
+                       0);
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar3c,
+                       Ptr<const SimulatorTemplateTestCase> (this),
+                       0,
+                       0,
+                       0);
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar4c,
+                       Ptr<const SimulatorTemplateTestCase> (this),
+                       0,
+                       0,
+                       0,
+                       0);
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar5c,
+                       Ptr<const SimulatorTemplateTestCase> (this),
+                       0,
+                       0,
+                       0,
+                       0,
+                       0);
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar0c,
+                          Ptr<const SimulatorTemplateTestCase> (this));
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar1c,
+                          Ptr<const SimulatorTemplateTestCase> (this),
+                          0);
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar2c,
+                          Ptr<const SimulatorTemplateTestCase> (this),
+                          0,
+                          0);
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar3c,
+                          Ptr<const SimulatorTemplateTestCase> (this),
+                          0,
+                          0,
+                          0);
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar4c,
+                          Ptr<const SimulatorTemplateTestCase> (this),
+                          0,
+                          0,
+                          0,
+                          0);
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar5c,
+                          Ptr<const SimulatorTemplateTestCase> (this),
+                          0,
+                          0,
+                          0,
+                          0,
+                          0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar0c,
+                              Ptr<const SimulatorTemplateTestCase> (this));
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar1c,
+                              Ptr<const SimulatorTemplateTestCase> (this),
+                              0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar2c,
+                              Ptr<const SimulatorTemplateTestCase> (this),
+                              0,
+                              0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar3c,
+                              Ptr<const SimulatorTemplateTestCase> (this),
+                              0,
+                              0,
+                              0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar4c,
+                              Ptr<const SimulatorTemplateTestCase> (this),
+                              0,
+                              0,
+                              0,
+                              0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar5c,
+                              Ptr<const SimulatorTemplateTestCase> (this),
+                              0,
+                              0,
+                              0,
+                              0,
+                              0);
 
   // Test schedule of raw functions
   Simulator::Schedule (Seconds (0.0), &foo0);
@@ -433,7 +694,6 @@ SimulatorTemplateTestCase::DoRun (void)
   Simulator::ScheduleDestroy (&cber4, 0, 0, 0, 0);
   Simulator::ScheduleDestroy (&cber5, 0, 0, 0, 0, 0);
 
-
   // Test schedule of normal member methods
   Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar0, this);
   Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar1, this, 0);
@@ -469,31 +729,96 @@ SimulatorTemplateTestCase::DoRun (void)
   Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::cbaz4, this, 0, 0, 0, 0);
   Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::cbaz5, this, 0, 0, 0, 0, 0);
 
-
   // test schedule of normal methods with Ptr<> pointers
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar0, Ptr<SimulatorTemplateTestCase> (this));
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar1, Ptr<SimulatorTemplateTestCase> (this), 0);
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar2, Ptr<SimulatorTemplateTestCase> (this), 0, 0);
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar3, Ptr<SimulatorTemplateTestCase> (this), 0, 0, 0);
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar4, Ptr<SimulatorTemplateTestCase> (this), 0, 0, 0, 0);
-  Simulator::Schedule (Seconds (0.0), &SimulatorTemplateTestCase::bar5, Ptr<SimulatorTemplateTestCase> (this), 0, 0, 0, 0, 0);
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar0,
+                       Ptr<SimulatorTemplateTestCase> (this));
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar1,
+                       Ptr<SimulatorTemplateTestCase> (this),
+                       0);
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar2,
+                       Ptr<SimulatorTemplateTestCase> (this),
+                       0,
+                       0);
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar3,
+                       Ptr<SimulatorTemplateTestCase> (this),
+                       0,
+                       0,
+                       0);
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar4,
+                       Ptr<SimulatorTemplateTestCase> (this),
+                       0,
+                       0,
+                       0,
+                       0);
+  Simulator::Schedule (Seconds (0.0),
+                       &SimulatorTemplateTestCase::bar5,
+                       Ptr<SimulatorTemplateTestCase> (this),
+                       0,
+                       0,
+                       0,
+                       0,
+                       0);
   Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar0, Ptr<SimulatorTemplateTestCase> (this));
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar1, Ptr<SimulatorTemplateTestCase> (this), 0);
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar2, Ptr<SimulatorTemplateTestCase> (this), 0, 0);
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar3, Ptr<SimulatorTemplateTestCase> (this), 0, 0, 0);
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar4, Ptr<SimulatorTemplateTestCase> (this), 0, 0, 0, 0);
-  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar5, Ptr<SimulatorTemplateTestCase> (this), 0, 0, 0, 0, 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar0, Ptr<SimulatorTemplateTestCase> (this));
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar1, Ptr<SimulatorTemplateTestCase> (this), 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar2, Ptr<SimulatorTemplateTestCase> (this), 0, 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar3, Ptr<SimulatorTemplateTestCase> (this), 0, 0, 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar4, Ptr<SimulatorTemplateTestCase> (this), 0, 0, 0, 0);
-  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar5, Ptr<SimulatorTemplateTestCase> (this), 0, 0, 0, 0, 0);
-
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar1,
+                          Ptr<SimulatorTemplateTestCase> (this),
+                          0);
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar2,
+                          Ptr<SimulatorTemplateTestCase> (this),
+                          0,
+                          0);
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar3,
+                          Ptr<SimulatorTemplateTestCase> (this),
+                          0,
+                          0,
+                          0);
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar4,
+                          Ptr<SimulatorTemplateTestCase> (this),
+                          0,
+                          0,
+                          0,
+                          0);
+  Simulator::ScheduleNow (&SimulatorTemplateTestCase::bar5,
+                          Ptr<SimulatorTemplateTestCase> (this),
+                          0,
+                          0,
+                          0,
+                          0,
+                          0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar0,
+                              Ptr<SimulatorTemplateTestCase> (this));
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar1,
+                              Ptr<SimulatorTemplateTestCase> (this),
+                              0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar2,
+                              Ptr<SimulatorTemplateTestCase> (this),
+                              0,
+                              0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar3,
+                              Ptr<SimulatorTemplateTestCase> (this),
+                              0,
+                              0,
+                              0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar4,
+                              Ptr<SimulatorTemplateTestCase> (this),
+                              0,
+                              0,
+                              0,
+                              0);
+  Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::bar5,
+                              Ptr<SimulatorTemplateTestCase> (this),
+                              0,
+                              0,
+                              0,
+                              0,
+                              0);
 
   // the code below does not compile, as expected.
-  //Simulator::Schedule (Seconds (0.0), &cber1, 0.0);
-
+  // Simulator::Schedule (Seconds (0.0), &cber1, 0.0);
 
   // This code appears to be duplicate test code.
   Simulator::Schedule (Seconds (0.0), &ber1, 0);
@@ -527,11 +852,9 @@ SimulatorTemplateTestCase::DoRun (void)
   Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::baz4, this, 0, 0, 0, 0);
   Simulator::ScheduleDestroy (&SimulatorTemplateTestCase::baz5, this, 0, 0, 0, 0, 0);
 
-
   Simulator::Run ();
   Simulator::Destroy ();
 }
-
 
 /**
  * \ingroup simulator-tests
@@ -542,7 +865,7 @@ class SimulatorTestSuite : public TestSuite
 {
 public:
   SimulatorTestSuite ()
-    : TestSuite ("simulator")
+      : TestSuite ("simulator")
   {
     ObjectFactory factory;
     factory.SetTypeId (ListScheduler::GetTypeId ());

@@ -18,16 +18,19 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/names.h"
-#include "ns3/log.h"
 #include "application-container.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/names.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ApplicationContainer");
 
 ApplicationContainer::ApplicationContainer ()
-{}
+{
+}
 
 ApplicationContainer::ApplicationContainer (Ptr<Application> app)
 {
@@ -40,12 +43,12 @@ ApplicationContainer::ApplicationContainer (std::string name)
   m_applications.push_back (app);
 }
 
-
 ApplicationContainer::Iterator
 ApplicationContainer::Begin (void) const
 {
   return m_applications.begin ();
 }
+
 ApplicationContainer::Iterator
 ApplicationContainer::End (void) const
 {
@@ -57,11 +60,13 @@ ApplicationContainer::GetN (void) const
 {
   return m_applications.size ();
 }
+
 Ptr<Application>
 ApplicationContainer::Get (uint32_t i) const
 {
   return m_applications[i];
 }
+
 void
 ApplicationContainer::Add (ApplicationContainer other)
 {
@@ -70,11 +75,13 @@ ApplicationContainer::Add (ApplicationContainer other)
       m_applications.push_back (*i);
     }
 }
+
 void
 ApplicationContainer::Add (Ptr<Application> application)
 {
   m_applications.push_back (application);
 }
+
 void
 ApplicationContainer::Add (std::string name)
 {
@@ -91,6 +98,7 @@ ApplicationContainer::Start (Time start)
       app->SetStartTime (start);
     }
 }
+
 void
 ApplicationContainer::StartWithJitter (Time start, Ptr<RandomVariableStream> rv)
 {
@@ -102,6 +110,7 @@ ApplicationContainer::StartWithJitter (Time start, Ptr<RandomVariableStream> rv)
       app->SetStartTime (start + Seconds (value));
     }
 }
+
 void
 ApplicationContainer::Stop (Time stop)
 {
@@ -111,6 +120,5 @@ ApplicationContainer::Stop (Time stop)
       app->SetStopTime (stop);
     }
 }
-
 
 } // namespace ns3

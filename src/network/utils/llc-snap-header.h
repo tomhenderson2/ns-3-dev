@@ -21,11 +21,13 @@
 #ifndef LLC_SNAP_HEADER_H
 #define LLC_SNAP_HEADER_H
 
-#include <stdint.h>
-#include <string>
 #include "ns3/header.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <string>
+
+namespace ns3
+{
 
 /**
  * The length in octects of the LLC/SNAP header
@@ -37,7 +39,8 @@ static const uint16_t LLC_SNAP_HEADER_LENGTH = 8;
  *
  * \brief Header for the LLC/SNAP encapsulation
  *
- * For a list of EtherTypes, see http://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+ * For a list of EtherTypes, see
+ * http://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
  */
 class LlcSnapHeader : public Header
 {
@@ -61,7 +64,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual uint32_t GetSerializedSize (void) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);

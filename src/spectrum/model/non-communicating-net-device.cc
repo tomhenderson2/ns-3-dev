@@ -18,17 +18,18 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-#include "ns3/log.h"
-#include "ns3/simulator.h"
-#include "ns3/enum.h"
-#include "ns3/boolean.h"
-#include "ns3/uinteger.h"
-#include "ns3/pointer.h"
-#include "ns3/channel.h"
 #include "non-communicating-net-device.h"
 
+#include "ns3/boolean.h"
+#include "ns3/channel.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/pointer.h"
+#include "ns3/simulator.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("NonCommunicatingNetDevice");
 
@@ -38,15 +39,15 @@ TypeId
 NonCommunicatingNetDevice::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NonCommunicatingNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<NonCommunicatingNetDevice> ()
-    .AddAttribute ("Phy", "The PHY layer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&NonCommunicatingNetDevice::GetPhy,
-                                        &NonCommunicatingNetDevice::SetPhy),
-                   MakePointerChecker<Object> ())
-  ;
+                          .SetParent<NetDevice> ()
+                          .SetGroupName ("Spectrum")
+                          .AddConstructor<NonCommunicatingNetDevice> ()
+                          .AddAttribute ("Phy",
+                                         "The PHY layer attached to this device.",
+                                         PointerValue (),
+                                         MakePointerAccessor (&NonCommunicatingNetDevice::GetPhy,
+                                                              &NonCommunicatingNetDevice::SetPhy),
+                                         MakePointerChecker<Object> ());
   return tid;
 }
 
@@ -69,7 +70,6 @@ NonCommunicatingNetDevice::DoDispose ()
   m_phy = 0;
   NetDevice::DoDispose ();
 }
-
 
 void
 NonCommunicatingNetDevice::SetIfIndex (const uint32_t index)
@@ -161,7 +161,6 @@ NonCommunicatingNetDevice::IsBridge (void) const
   return false;
 }
 
-
 Ptr<Node>
 NonCommunicatingNetDevice::GetNode (void) const
 {
@@ -184,14 +183,12 @@ NonCommunicatingNetDevice::SetPhy (Ptr<Object> phy)
   m_phy = phy;
 }
 
-
 Ptr<Object>
 NonCommunicatingNetDevice::GetPhy () const
 {
   NS_LOG_FUNCTION (this);
   return m_phy;
 }
-
 
 void
 NonCommunicatingNetDevice::SetChannel (Ptr<Channel> c)
@@ -206,7 +203,6 @@ NonCommunicatingNetDevice::GetChannel (void) const
   NS_LOG_FUNCTION (this);
   return m_channel;
 }
-
 
 bool
 NonCommunicatingNetDevice::NeedsArp (void) const
@@ -247,20 +243,21 @@ NonCommunicatingNetDevice::SupportsSendFrom () const
   return false;
 }
 
-
 bool
-NonCommunicatingNetDevice::Send (Ptr<Packet> packet,const Address& dest, uint16_t protocolNumber)
+NonCommunicatingNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (packet << dest << protocolNumber);
   return false;
 }
 
 bool
-NonCommunicatingNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& dest, uint16_t protocolNumber)
+NonCommunicatingNetDevice::SendFrom (Ptr<Packet> packet,
+                                     const Address& src,
+                                     const Address& dest,
+                                     uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (packet << src << dest << protocolNumber);
   return false;
 }
-
 
 } // namespace ns3

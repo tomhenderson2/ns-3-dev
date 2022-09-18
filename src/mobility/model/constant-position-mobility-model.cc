@@ -19,7 +19,8 @@
  */
 #include "constant-position-mobility-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (ConstantPositionMobilityModel);
 
@@ -27,29 +28,33 @@ TypeId
 ConstantPositionMobilityModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ConstantPositionMobilityModel")
-    .SetParent<MobilityModel> ()
-    .SetGroupName ("Mobility")
-    .AddConstructor<ConstantPositionMobilityModel> ()
-  ;
+                          .SetParent<MobilityModel> ()
+                          .SetGroupName ("Mobility")
+                          .AddConstructor<ConstantPositionMobilityModel> ();
   return tid;
 }
 
 ConstantPositionMobilityModel::ConstantPositionMobilityModel ()
-{}
+{
+}
+
 ConstantPositionMobilityModel::~ConstantPositionMobilityModel ()
-{}
+{
+}
 
 Vector
 ConstantPositionMobilityModel::DoGetPosition (void) const
 {
   return m_position;
 }
+
 void
-ConstantPositionMobilityModel::DoSetPosition (const Vector &position)
+ConstantPositionMobilityModel::DoSetPosition (const Vector& position)
 {
   m_position = position;
   NotifyCourseChange ();
 }
+
 Vector
 ConstantPositionMobilityModel::DoGetVelocity (void) const
 {

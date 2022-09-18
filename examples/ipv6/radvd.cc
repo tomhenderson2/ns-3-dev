@@ -31,21 +31,23 @@
 // //
 // // - Tracing of queues and packet receptions to file "radvd.tr"
 
-#include <fstream>
+#include "ns3/radvd.h"
+
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
-
-#include "ns3/radvd.h"
+#include "ns3/internet-module.h"
 #include "ns3/radvd-interface.h"
 #include "ns3/radvd-prefix.h"
+
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("RadvdExample");
 
-int main (int argc, char** argv)
+int
+main (int argc, char** argv)
 {
   bool verbose = false;
 
@@ -90,19 +92,20 @@ int main (int argc, char** argv)
   /* first subnet */
   ipv6.SetBase (Ipv6Address ("2001:1::"), Ipv6Prefix (64));
   NetDeviceContainer tmp;
-  tmp.Add (d1.Get (0)); /* n0 */
+  tmp.Add (d1.Get (0));                                          /* n0 */
   Ipv6InterfaceContainer iic1 = ipv6.AssignWithoutAddress (tmp); /* n0 interface */
 
   NetDeviceContainer tmp2;
   tmp2.Add (d1.Get (1)); /* R */
-  Ipv6InterfaceContainer iicr1 = ipv6.Assign (tmp2); /* R interface to the first subnet is just statically assigned */
+  Ipv6InterfaceContainer iicr1
+      = ipv6.Assign (tmp2); /* R interface to the first subnet is just statically assigned */
   iicr1.SetForwarding (0, true);
   iic1.Add (iicr1);
 
   /* second subnet R - n1 */
   ipv6.SetBase (Ipv6Address ("2001:2::"), Ipv6Prefix (64));
   NetDeviceContainer tmp3;
-  tmp3.Add (d2.Get (0)); /* R */
+  tmp3.Add (d2.Get (0));                             /* R */
   Ipv6InterfaceContainer iicr2 = ipv6.Assign (tmp3); /* R interface */
   iicr2.SetForwarding (0, true);
 
@@ -134,7 +137,8 @@ int main (int argc, char** argv)
   Ping6Helper ping6;
 
   /* ping6.SetLocal (iic1.GetAddress (0, 1)); */
-  ping6.SetRemote (Ipv6Address ("2001:2::200:ff:fe00:4")); /* should be n1 address after autoconfiguration */
+  ping6.SetRemote (
+      Ipv6Address ("2001:2::200:ff:fe00:4")); /* should be n1 address after autoconfiguration */
   ping6.SetIfIndex (iic1.GetInterfaceIndex (0));
 
   ping6.SetAttribute ("MaxPackets", UintegerValue (maxPacketCount));
@@ -153,4 +157,3 @@ int main (int argc, char** argv)
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
 }
-

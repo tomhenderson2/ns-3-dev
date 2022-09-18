@@ -23,8 +23,8 @@
 
 #include "wifi-protection-manager.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 class WifiTxParameters;
 class WifiMacQueueItem;
@@ -50,8 +50,8 @@ public:
 
   virtual std::unique_ptr<WifiProtection> TryAddMpdu (Ptr<const WifiMacQueueItem> mpdu,
                                                       const WifiTxParameters& txParams) override;
-  virtual std::unique_ptr<WifiProtection> TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu,
-                                                            const WifiTxParameters& txParams) override;
+  virtual std::unique_ptr<WifiProtection>
+  TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu, const WifiTxParameters& txParams) override;
 
 protected:
   /**
@@ -62,10 +62,10 @@ protected:
    * \param txVector the TxVector used to transmit the PSDU
    * \return the selected protection method
    */
-  virtual std::unique_ptr<WifiProtection> GetPsduProtection (const WifiMacHeader& hdr, uint32_t size,
-                                                             const WifiTxVector& txVector) const;
+  virtual std::unique_ptr<WifiProtection>
+  GetPsduProtection (const WifiMacHeader& hdr, uint32_t size, const WifiTxVector& txVector) const;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_DEFAULT_PROTECTION_MANAGER_H */

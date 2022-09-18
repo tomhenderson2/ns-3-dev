@@ -23,7 +23,8 @@
 
 #include "ns3/packet.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * Service Access Point (SAP) offered by the UM-RLC and AM-RLC entities to the PDCP entity
@@ -42,9 +43,9 @@ public:
    */
   struct TransmitPdcpPduParameters
   {
-    Ptr<Packet> pdcpPdu;  /**< the PDCP PDU */
-    uint16_t    rnti; /**< the C-RNTI identifying the UE */
-    uint8_t     lcid; /**< the logical channel id corresponding to the sending RLC instance */
+    Ptr<Packet> pdcpPdu; /**< the PDCP PDU */
+    uint16_t rnti;       /**< the C-RNTI identifying the UE */
+    uint8_t lcid;        /**< the logical channel id corresponding to the sending RLC instance */
   };
 
   /**
@@ -55,7 +56,6 @@ public:
    */
   virtual void TransmitPdcpPdu (TransmitPdcpPduParameters params) = 0;
 };
-
 
 /**
  * Service Access Point (SAP) offered by the UM-RLC and AM-RLC entities to the PDCP entity
@@ -70,13 +70,12 @@ public:
   virtual ~LteRlcSapUser ();
 
   /**
-  * Called by the RLC entity to notify the PDCP entity of the reception of a new PDCP PDU
-  *
-  * \param p the PDCP PDU
-  */
+   * Called by the RLC entity to notify the PDCP entity of the reception of a new PDCP PDU
+   *
+   * \param p the PDCP PDU
+   */
   virtual void ReceivePdcpPdu (Ptr<Packet> p) = 0;
 };
-
 
 /// LteRlcSpecificLteRlcSapProvider
 template <class C>
@@ -103,19 +102,21 @@ private:
 
 template <class C>
 LteRlcSpecificLteRlcSapProvider<C>::LteRlcSpecificLteRlcSapProvider (C* rlc)
-  : m_rlc (rlc)
-{}
+    : m_rlc (rlc)
+{
+}
 
 template <class C>
 LteRlcSpecificLteRlcSapProvider<C>::LteRlcSpecificLteRlcSapProvider ()
-{}
+{
+}
 
 template <class C>
-void LteRlcSpecificLteRlcSapProvider<C>::TransmitPdcpPdu (TransmitPdcpPduParameters params)
+void
+LteRlcSpecificLteRlcSapProvider<C>::TransmitPdcpPdu (TransmitPdcpPduParameters params)
 {
   m_rlc->DoTransmitPdcpPdu (params.pdcpPdu);
 }
-
 
 /// LteRlcSpecificLteRlcSapUser class
 template <class C>
@@ -139,19 +140,21 @@ private:
 
 template <class C>
 LteRlcSpecificLteRlcSapUser<C>::LteRlcSpecificLteRlcSapUser (C* pdcp)
-  : m_pdcp (pdcp)
-{}
+    : m_pdcp (pdcp)
+{
+}
 
 template <class C>
 LteRlcSpecificLteRlcSapUser<C>::LteRlcSpecificLteRlcSapUser ()
-{}
+{
+}
 
 template <class C>
-void LteRlcSpecificLteRlcSapUser<C>::ReceivePdcpPdu (Ptr<Packet> p)
+void
+LteRlcSpecificLteRlcSapUser<C>::ReceivePdcpPdu (Ptr<Packet> p)
 {
   m_pdcp->DoReceivePdcpPdu (p);
 }
-
 
 } // namespace ns3
 

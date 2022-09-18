@@ -18,47 +18,47 @@
  * Author: Vignesh Babu <ns3-dev@esk.fraunhofer.de>
  */
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-module.h"
-#include <iostream>
-#include <vector>
-#include <stdio.h>
+
 #include <iomanip>
+#include <iostream>
+#include <stdio.h>
+#include <vector>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("LenaRadioLinkFailure");
 
-//Global values to check the simulation
-//behavior during and after the simulation.
+// Global values to check the simulation
+// behavior during and after the simulation.
 uint16_t counterN310FirsteNB = 0;
 Time t310StartTimeFirstEnb = Seconds (0);
 uint32_t ByteCounter = 0;
 uint32_t oldByteCounter = 0;
 
-
 void
 PrintUePosition (uint64_t imsi)
 {
-
   for (NodeList::Iterator it = NodeList::Begin (); it != NodeList::End (); ++it)
     {
       Ptr<Node> node = *it;
       int nDevs = node->GetNDevices ();
       for (int j = 0; j < nDevs; j++)
         {
-          Ptr<LteUeNetDevice> uedev = node->GetDevice (j)->GetObject <LteUeNetDevice> ();
+          Ptr<LteUeNetDevice> uedev = node->GetDevice (j)->GetObject<LteUeNetDevice> ();
           if (uedev)
             {
               if (imsi == uedev->GetImsi ())
                 {
                   Vector pos = node->GetObject<MobilityModel> ()->GetPosition ();
-                  std::cout << "IMSI : " << uedev->GetImsi () << " at " << pos.x << "," << pos.y << std::endl;
+                  std::cout << "IMSI : " << uedev->GetImsi () << " at " << pos.x << "," << pos.y
+                            << std::endl;
                 }
             }
         }
@@ -66,38 +66,24 @@ PrintUePosition (uint64_t imsi)
 }
 
 void
-NotifyConnectionEstablishedUe (std::string context,
-                               uint64_t imsi,
-                               uint16_t cellid,
-                               uint16_t rnti)
+NotifyConnectionEstablishedUe (std::string context, uint64_t imsi, uint16_t cellid, uint16_t rnti)
 {
-
-  std::cout << Simulator::Now ().As (Time::S) << " " << context
-            << " UE IMSI " << imsi
-            << ": connected to cell id " << cellid
-            << " with RNTI " << rnti
-            << std::endl;
+  std::cout << Simulator::Now ().As (Time::S) << " " << context << " UE IMSI " << imsi
+            << ": connected to cell id " << cellid << " with RNTI " << rnti << std::endl;
 }
 
 void
-NotifyConnectionEstablishedEnb (std::string context,
-                                uint64_t imsi,
-                                uint16_t cellId,
-                                uint16_t rnti)
+NotifyConnectionEstablishedEnb (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
 {
-
-  std::cout << Simulator::Now ().As (Time::S) << " " << context
-            << " eNB cell id " << cellId
-            << ": successful connection of UE with IMSI " << imsi
-            << " RNTI " << rnti
-            << std::endl;
-  //In this example, a UE should experience RLF at least one time in
-  //cell 1. For the case, when there is only one eNB with ideal RRC,
-  //a UE might reconnects to the eNB multiple times due to more than
-  //one RLF. To handle this, we reset the counter here so, even if the UE
-  //connects multiple time to cell 1 we count N310
-  //indication correctly, i.e., for each RLF UE RRC should receive
-  //configured number of N310 indications.
+  std::cout << Simulator::Now ().As (Time::S) << " " << context << " eNB cell id " << cellId
+            << ": successful connection of UE with IMSI " << imsi << " RNTI " << rnti << std::endl;
+  // In this example, a UE should experience RLF at least one time in
+  // cell 1. For the case, when there is only one eNB with ideal RRC,
+  // a UE might reconnects to the eNB multiple times due to more than
+  // one RLF. To handle this, we reset the counter here so, even if the UE
+  // connects multiple time to cell 1 we count N310
+  // indication correctly, i.e., for each RLF UE RRC should receive
+  // configured number of N310 indications.
   if (cellId == 1)
     {
       counterN310FirsteNB = 0;
@@ -105,65 +91,65 @@ NotifyConnectionEstablishedEnb (std::string context,
 }
 
 /// Map each of UE RRC states to its string representation.
-static const std::string g_ueRrcStateName[LteUeRrc::NUM_STATES] =
-{
-  "IDLE_START",
-  "IDLE_CELL_SEARCH",
-  "IDLE_WAIT_MIB_SIB1",
-  "IDLE_WAIT_MIB",
-  "IDLE_WAIT_SIB1",
-  "IDLE_CAMPED_NORMALLY",
-  "IDLE_WAIT_SIB2",
-  "IDLE_RANDOM_ACCESS",
-  "IDLE_CONNECTING",
-  "CONNECTED_NORMALLY",
-  "CONNECTED_HANDOVER",
-  "CONNECTED_PHY_PROBLEM",
-  "CONNECTED_REESTABLISHING"
-};
+static const std::string g_ueRrcStateName[LteUeRrc::NUM_STATES] = { "IDLE_START",
+                                                                    "IDLE_CELL_SEARCH",
+                                                                    "IDLE_WAIT_MIB_SIB1",
+                                                                    "IDLE_WAIT_MIB",
+                                                                    "IDLE_WAIT_SIB1",
+                                                                    "IDLE_CAMPED_NORMALLY",
+                                                                    "IDLE_WAIT_SIB2",
+                                                                    "IDLE_RANDOM_ACCESS",
+                                                                    "IDLE_CONNECTING",
+                                                                    "CONNECTED_NORMALLY",
+                                                                    "CONNECTED_HANDOVER",
+                                                                    "CONNECTED_PHY_PROBLEM",
+                                                                    "CONNECTED_REESTABLISHING" };
 
 /**
  * \param s The UE RRC state.
  * \return The string representation of the given state.
  */
-static const std::string & ToString (LteUeRrc::State s)
+static const std::string&
+ToString (LteUeRrc::State s)
 {
   return g_ueRrcStateName[s];
 }
 
 void
-UeStateTransition (uint64_t imsi, uint16_t cellId, uint16_t rnti, LteUeRrc::State oldState, LteUeRrc::State newState)
+UeStateTransition (uint64_t imsi,
+                   uint16_t cellId,
+                   uint16_t rnti,
+                   LteUeRrc::State oldState,
+                   LteUeRrc::State newState)
 {
-
-  std::cout << Simulator::Now ().As (Time::S)
-            << " UE with IMSI " << imsi << " RNTI " << rnti
-            << " connected to cell " << cellId << " transitions from "
-            << ToString (oldState) << " to " << ToString (newState)
-            << std::endl;
+  std::cout << Simulator::Now ().As (Time::S) << " UE with IMSI " << imsi << " RNTI " << rnti
+            << " connected to cell " << cellId << " transitions from " << ToString (oldState)
+            << " to " << ToString (newState) << std::endl;
 }
 
 void
 EnbRrcTimeout (uint64_t imsi, uint16_t rnti, uint16_t cellId, std::string cause)
 {
-
-  std::cout << Simulator::Now ().As (Time::S)
-            << " IMSI " << imsi << ", RNTI " << rnti << ", Cell id " << cellId
-            << ", ENB RRC " << cause << std::endl;
+  std::cout << Simulator::Now ().As (Time::S) << " IMSI " << imsi << ", RNTI " << rnti
+            << ", Cell id " << cellId << ", ENB RRC " << cause << std::endl;
 }
 
 void
 NotifyConnectionReleaseAtEnodeB (uint64_t imsi, uint16_t cellId, uint16_t rnti)
 {
-  std::cout << Simulator::Now ()
-            << " IMSI " << imsi << ", RNTI " << rnti << ", Cell id " << cellId
+  std::cout << Simulator::Now () << " IMSI " << imsi << ", RNTI " << rnti << ", Cell id " << cellId
             << ", UE context destroyed at eNodeB" << std::endl;
 }
 
-void PhySyncDetection (uint16_t n310, uint64_t imsi, uint16_t rnti, uint16_t cellId, std::string type, uint8_t count)
+void
+PhySyncDetection (uint16_t n310,
+                  uint64_t imsi,
+                  uint16_t rnti,
+                  uint16_t cellId,
+                  std::string type,
+                  uint8_t count)
 {
-
-  std::cout << Simulator::Now ().As (Time::S)
-            << " IMSI " << imsi << ", RNTI " << rnti
+  std::cout << Simulator::Now ().As (Time::S) << " IMSI " << imsi << ", RNTI " << rnti
             << ", Cell id " << cellId << ", " << type << ", no of sync indications: " << +count
             << std::endl;
 
@@ -178,54 +164,51 @@ void PhySyncDetection (uint16_t n310, uint64_t imsi, uint16_t rnti, uint16_t cel
     }
 }
 
-void RadioLinkFailure (Time t310, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+void
+RadioLinkFailure (Time t310, uint64_t imsi, uint16_t cellId, uint16_t rnti)
 {
-  std::cout << Simulator::Now ()
-            << " IMSI " << imsi << ", RNTI " << rnti
-            << ", Cell id " << cellId << ", radio link failure detected"
-            << std::endl << std::endl;
+  std::cout << Simulator::Now () << " IMSI " << imsi << ", RNTI " << rnti << ", Cell id " << cellId
+            << ", radio link failure detected" << std::endl
+            << std::endl;
 
   PrintUePosition (imsi);
 
   if (cellId == 1)
     {
-      NS_ABORT_MSG_IF ((Simulator::Now () - t310StartTimeFirstEnb) != t310, "T310 timer expired at wrong time");
+      NS_ABORT_MSG_IF ((Simulator::Now () - t310StartTimeFirstEnb) != t310,
+                       "T310 timer expired at wrong time");
     }
 }
 
 void
 NotifyRandomAccessErrorUe (uint64_t imsi, uint16_t cellId, uint16_t rnti)
 {
-  std::cout << Simulator::Now ().As (Time::S)
-            << " IMSI " << imsi << ", RNTI " << rnti << ", Cell id " << cellId
-            << ", UE RRC Random access Failed" << std::endl;
+  std::cout << Simulator::Now ().As (Time::S) << " IMSI " << imsi << ", RNTI " << rnti
+            << ", Cell id " << cellId << ", UE RRC Random access Failed" << std::endl;
 }
 
 void
-NotifyConnectionTimeoutUe (uint64_t imsi, uint16_t cellId, uint16_t rnti,
-                           uint8_t connEstFailCount)
+NotifyConnectionTimeoutUe (uint64_t imsi, uint16_t cellId, uint16_t rnti, uint8_t connEstFailCount)
 {
-  std::cout << Simulator::Now ().As (Time::S)
-            << " IMSI " << imsi << ", RNTI " << rnti
-            << ", Cell id " << cellId
-            << ", T300 expiration counter " << (uint16_t) connEstFailCount
+  std::cout << Simulator::Now ().As (Time::S) << " IMSI " << imsi << ", RNTI " << rnti
+            << ", Cell id " << cellId << ", T300 expiration counter " << (uint16_t)connEstFailCount
             << ", UE RRC Connection timeout" << std::endl;
 }
 
 void
-NotifyRaResponseTimeoutUe (uint64_t imsi, bool contention,
+NotifyRaResponseTimeoutUe (uint64_t imsi,
+                           bool contention,
                            uint8_t preambleTxCounter,
                            uint8_t maxPreambleTxLimit)
 {
-  std::cout << Simulator::Now ().As (Time::S)
-            << " IMSI " << imsi << ", Contention flag " << contention
-            << ", preamble Tx Counter " << (uint16_t) preambleTxCounter
-            << ", Max Preamble Tx Limit " << (uint16_t) maxPreambleTxLimit
+  std::cout << Simulator::Now ().As (Time::S) << " IMSI " << imsi << ", Contention flag "
+            << contention << ", preamble Tx Counter " << (uint16_t)preambleTxCounter
+            << ", Max Preamble Tx Limit " << (uint16_t)maxPreambleTxLimit
             << ", UE RA response timeout" << std::endl;
 }
 
 void
-ReceivePacket (Ptr<const Packet> packet, const Address &)
+ReceivePacket (Ptr<const Packet> packet, const Address&)
 {
   ByteCounter += packet->GetSize ();
 }
@@ -245,9 +228,9 @@ Throughput (bool firstWrite, Time binSize, std::string fileName)
       output.open (fileName.c_str (), std::ofstream::app);
     }
 
-  //Instantaneous throughput every 200 ms
+  // Instantaneous throughput every 200 ms
 
-  double  throughput = (ByteCounter - oldByteCounter) * 8 / binSize.GetSeconds () / 1024 / 1024;
+  double throughput = (ByteCounter - oldByteCounter) * 8 / binSize.GetSeconds () / 1024 / 1024;
   output << Simulator::Now ().As (Time::S) << " " << throughput << std::endl;
   oldByteCounter = ByteCounter;
   Simulator::Schedule (binSize, &Throughput, firstWrite, binSize, fileName);
@@ -269,7 +252,7 @@ Throughput (bool firstWrite, Time binSize, std::string fileName)
  * ./ns3 run "lena-radio-link-failure --numberOfEnbs=1 --simTime=25"
  */
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   // Configurable parameters
   Time simTime = Seconds (25);
@@ -298,7 +281,8 @@ main (int argc, char *argv[])
 
   if (enableNsLogs)
     {
-      LogLevel logLevel = (LogLevel) (LOG_PREFIX_FUNC | LOG_PREFIX_NODE | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
+      LogLevel logLevel
+          = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_NODE | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
       LogComponentEnable ("LteUeRrc", logLevel);
       LogComponentEnable ("LteUeMac", logLevel);
       LogComponentEnable ("LteUePhy", logLevel);
@@ -315,8 +299,10 @@ main (int argc, char *argv[])
   double eNodeB_txPower = 43;
 
   Config::SetDefault ("ns3::LteHelper::UseIdealRrc", BooleanValue (useIdealRrc));
-  Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled", BooleanValue (enableCtrlErrorModel));
-  Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled", BooleanValue (enableDataErrorModel));
+  Config::SetDefault ("ns3::LteSpectrumPhy::CtrlErrorModelEnabled",
+                      BooleanValue (enableCtrlErrorModel));
+  Config::SetDefault ("ns3::LteSpectrumPhy::DataErrorModelEnabled",
+                      BooleanValue (enableDataErrorModel));
 
   Config::SetDefault ("ns3::LteRlcUm::MaxTxBufferSize", UintegerValue (60 * 1024));
 
@@ -326,7 +312,8 @@ main (int argc, char *argv[])
 
   lteHelper->SetPathlossModelType (TypeId::LookupByName ("ns3::LogDistancePropagationLossModel"));
   lteHelper->SetPathlossModelAttribute ("Exponent", DoubleValue (3.9));
-  lteHelper->SetPathlossModelAttribute ("ReferenceLoss", DoubleValue (38.57)); //ref. loss in dB at 1m for 2.025GHz
+  lteHelper->SetPathlossModelAttribute ("ReferenceLoss",
+                                        DoubleValue (38.57)); // ref. loss in dB at 1m for 2.025GHz
   lteHelper->SetPathlossModelAttribute ("ReferenceDistance", DoubleValue (1));
 
   //----power related (equal for all base stations)----
@@ -339,10 +326,10 @@ main (int argc, char *argv[])
   Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (true));
 
   //----frequency related----
-  lteHelper->SetEnbDeviceAttribute ("DlEarfcn", UintegerValue (100)); //2120MHz
-  lteHelper->SetEnbDeviceAttribute ("UlEarfcn", UintegerValue (18100)); //1930MHz
-  lteHelper->SetEnbDeviceAttribute ("DlBandwidth", UintegerValue (25)); //5MHz
-  lteHelper->SetEnbDeviceAttribute ("UlBandwidth", UintegerValue (25)); //5MHz
+  lteHelper->SetEnbDeviceAttribute ("DlEarfcn", UintegerValue (100));   // 2120MHz
+  lteHelper->SetEnbDeviceAttribute ("UlEarfcn", UintegerValue (18100)); // 1930MHz
+  lteHelper->SetEnbDeviceAttribute ("DlBandwidth", UintegerValue (25)); // 5MHz
+  lteHelper->SetEnbDeviceAttribute ("UlBandwidth", UintegerValue (25)); // 5MHz
 
   //----others----
   lteHelper->SetSchedulerType ("ns3::PfFfMacScheduler");
@@ -352,7 +339,7 @@ main (int argc, char *argv[])
 
   Config::SetDefault ("ns3::FfMacScheduler::UlCqiFilter", EnumValue (FfMacScheduler::SRS_UL_CQI));
 
-  //Radio link failure detection parameters
+  // Radio link failure detection parameters
   Config::SetDefault ("ns3::LteUeRrc::N310", UintegerValue (n310));
   Config::SetDefault ("ns3::LteUeRrc::N311", UintegerValue (n311));
   Config::SetDefault ("ns3::LteUeRrc::T310", TimeValue (t310));
@@ -375,7 +362,8 @@ main (int argc, char *argv[])
   Ipv4InterfaceContainer internetIpIfaces = ipv4h.Assign (internetDevices);
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
   NS_LOG_INFO ("Create eNodeB and UE nodes");
@@ -409,7 +397,8 @@ main (int argc, char *argv[])
 
   for (int i = 0; i < numberOfUes; i++)
     {
-      ueNodes.Get (i)->GetObject<ConstantVelocityMobilityModel> ()->SetVelocity (Vector (30, 0.0, 0.0));
+      ueNodes.Get (i)->GetObject<ConstantVelocityMobilityModel> ()->SetVelocity (
+          Vector (30, 0.0, 0.0));
     }
 
   NS_LOG_INFO ("Install LTE Devices in eNB and UEs and fix random number stream");
@@ -422,7 +411,6 @@ main (int argc, char *argv[])
   randomStream += lteHelper->AssignStreams (enbDevs, randomStream);
   ueDevs = lteHelper->InstallUeDevice (ueNodes);
   randomStream += lteHelper->AssignStreams (ueDevs, randomStream);
-
 
   NS_LOG_INFO ("Install the IP stack on the UEs");
   internet.Install (ueNodes);
@@ -440,7 +428,7 @@ main (int argc, char *argv[])
 
   uint64_t bitRate = dataRateValue.Get ().GetBitRate ();
 
-  uint32_t packetSize = 1024; //bytes
+  uint32_t packetSize = 1024; // bytes
 
   NS_LOG_DEBUG ("bit rate " << bitRate);
 
@@ -450,12 +438,12 @@ main (int argc, char *argv[])
 
   NS_LOG_DEBUG ("UDP will use application interval " << udpInterval.As (Time::S) << " sec");
 
-
   for (uint32_t u = 0; u < numberOfUes; ++u)
     {
       Ptr<Node> ue = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
 
       for (uint32_t b = 0; b < numBearersPerUe; ++b)
@@ -475,7 +463,8 @@ main (int argc, char *argv[])
           dlClientHelper.SetAttribute ("MaxPackets", UintegerValue (1000000));
           dlClientApps.Add (dlClientHelper.Install (remoteHost));
 
-          PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+          PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
+                                               InetSocketAddress (Ipv4Address::GetAny (), dlPort));
           dlServerApps.Add (dlPacketSinkHelper.Install (ue));
 
           NS_LOG_LOGIC ("installing UDP UL app for UE " << u + 1);
@@ -485,7 +474,8 @@ main (int argc, char *argv[])
           ulClientHelper.SetAttribute ("MaxPackets", UintegerValue (1000000));
           ulClientApps.Add (ulClientHelper.Install (ue));
 
-          PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+          PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory",
+                                               InetSocketAddress (Ipv4Address::GetAny (), ulPort));
           ulServerApps.Add (ulPacketSinkHelper.Install (remoteHost));
 
           Ptr<EpcTft> tft = Create<EpcTft> ();
@@ -532,10 +522,11 @@ main (int argc, char *argv[])
                                  MakeCallback (&NotifyRandomAccessErrorUe));
   Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionTimeout",
                                  MakeCallback (&NotifyConnectionTimeoutUe));
-  Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/$ns3::LteUeNetDevice/ComponentCarrierMapUe/*/LteUeMac/RaResponseTimeout",
+  Config::ConnectWithoutContext ("/NodeList/*/DeviceList/*/$ns3::LteUeNetDevice/"
+                                 "ComponentCarrierMapUe/*/LteUeMac/RaResponseTimeout",
                                  MakeCallback (&NotifyRaResponseTimeoutUe));
 
-  //Trace sink for the packet sink of UE
+  // Trace sink for the packet sink of UE
   std::ostringstream oss;
   oss << "/NodeList/" << ueNodes.Get (0)->GetId () << "/ApplicationList/0/$ns3::PacketSink/Rx";
   Config::ConnectWithoutContext (oss.str (), MakeCallback (&ReceivePacket));
@@ -552,9 +543,11 @@ main (int argc, char *argv[])
 
   Simulator::Run ();
 
-  NS_ABORT_MSG_IF (counterN310FirsteNB != n310, "UE RRC should receive "
-                   << n310 << " out-of-sync indications in Cell 1."
-                   " Total received = " << counterN310FirsteNB);
+  NS_ABORT_MSG_IF (counterN310FirsteNB != n310,
+                   "UE RRC should receive " << n310
+                                            << " out-of-sync indications in Cell 1."
+                                               " Total received = "
+                                            << counterN310FirsteNB);
 
   Simulator::Destroy ();
 

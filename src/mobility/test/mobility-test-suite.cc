@@ -23,14 +23,14 @@
  * involved).
  */
 
-#include "ns3/test.h"
 #include "ns3/boolean.h"
-#include "ns3/simulator.h"
-#include "ns3/scheduler.h"
-#include "ns3/vector.h"
-#include "ns3/mobility-model.h"
-#include "ns3/waypoint-mobility-model.h"
 #include "ns3/mobility-helper.h"
+#include "ns3/mobility-model.h"
+#include "ns3/scheduler.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
+#include "ns3/vector.h"
+#include "ns3/waypoint-mobility-model.h"
 
 using namespace ns3;
 
@@ -60,18 +60,20 @@ private:
    */
   void CourseChangeCallback (std::string path, Ptr<const MobilityModel> model);
   virtual void DoRun (void);
-  Ptr<Node> m_node; ///< mode
+  Ptr<Node> m_node;                 ///< mode
   Ptr<WaypointMobilityModel> m_mob; ///< modility model
-  int m_courseChanges; ///< course changes
+  int m_courseChanges;              ///< course changes
 };
 
 WaypointLazyNotifyFalse::WaypointLazyNotifyFalse ()
-  : TestCase ("Test behavior when LazyNotify is false"),
-    m_courseChanges (0)
-{}
+    : TestCase ("Test behavior when LazyNotify is false"),
+      m_courseChanges (0)
+{
+}
 
 WaypointLazyNotifyFalse::~WaypointLazyNotifyFalse ()
-{}
+{
+}
 
 void
 WaypointLazyNotifyFalse::TestXPosition (double expectedXPos)
@@ -84,7 +86,10 @@ void
 WaypointLazyNotifyFalse::CourseChangeCallback (std::string path, Ptr<const MobilityModel> model)
 {
   // All waypoints (at 10 second intervals) should trigger a course change
-  NS_TEST_EXPECT_MSG_EQ_TOL (m_courseChanges * 10.0, Simulator::Now ().GetSeconds (), 0.001, "Course change not notified correctly");
+  NS_TEST_EXPECT_MSG_EQ_TOL (m_courseChanges * 10.0,
+                             Simulator::Now ().GetSeconds (),
+                             0.001,
+                             "Course change not notified correctly");
   m_courseChanges++;
 }
 
@@ -132,16 +137,18 @@ private:
    */
   void CourseChangeCallback (std::string path, Ptr<const MobilityModel> model);
   virtual void DoRun (void);
-  Ptr<Node> m_node; ///< node
+  Ptr<Node> m_node;                 ///< node
   Ptr<WaypointMobilityModel> m_mob; ///< modility model
 };
 
 WaypointLazyNotifyTrue::WaypointLazyNotifyTrue ()
-  : TestCase ("Test behavior when LazyNotify is true")
-{}
+    : TestCase ("Test behavior when LazyNotify is true")
+{
+}
 
 WaypointLazyNotifyTrue::~WaypointLazyNotifyTrue ()
-{}
+{
+}
 
 void
 WaypointLazyNotifyTrue::TestXPosition (double expectedXPos)
@@ -155,7 +162,10 @@ WaypointLazyNotifyTrue::CourseChangeCallback (std::string path, Ptr<const Mobili
 {
   // This should trigger at time 15 only, since that is the first time that
   // position is updated due to LazyNotify
-  NS_TEST_EXPECT_MSG_EQ_TOL (15, Simulator::Now ().GetSeconds (), 0.001, "Course change not notified correctly");
+  NS_TEST_EXPECT_MSG_EQ_TOL (15,
+                             Simulator::Now ().GetSeconds (),
+                             0.001,
+                             "Course change not notified correctly");
 }
 
 void
@@ -211,21 +221,25 @@ private:
 };
 
 WaypointInitialPositionIsWaypoint::WaypointInitialPositionIsWaypoint ()
-  : TestCase ("Test behavior of Waypoint InitialPositionIsWaypoint")
-{}
+    : TestCase ("Test behavior of Waypoint InitialPositionIsWaypoint")
+{
+}
 
 WaypointInitialPositionIsWaypoint::~WaypointInitialPositionIsWaypoint ()
-{}
+{
+}
 
 void
-WaypointInitialPositionIsWaypoint::TestXPosition (Ptr<const WaypointMobilityModel> model, double expectedXPos)
+WaypointInitialPositionIsWaypoint::TestXPosition (Ptr<const WaypointMobilityModel> model,
+                                                  double expectedXPos)
 {
   Vector pos = model->GetPosition ();
   NS_TEST_EXPECT_MSG_EQ_TOL (pos.x, expectedXPos, 0.001, "Position not equal");
 }
 
 void
-WaypointInitialPositionIsWaypoint::TestNumWaypoints (Ptr<const WaypointMobilityModel> model, uint32_t num)
+WaypointInitialPositionIsWaypoint::TestNumWaypoints (Ptr<const WaypointMobilityModel> model,
+                                                     uint32_t num)
 {
   NS_TEST_EXPECT_MSG_EQ (model->WaypointsLeft (), num, "Unexpected number of waypoints left");
 }
@@ -240,9 +254,17 @@ WaypointInitialPositionIsWaypoint::DoRun (void)
   m_mob1->SetAttributeFailSafe ("InitialPositionIsWaypoint", BooleanValue (false));
   m_mob1->SetPosition (Vector (10.0, 10.0, 10.0));
   // At time 1s, there should be no waypoints
-  Simulator::Schedule (Seconds (1.0), &WaypointInitialPositionIsWaypoint::TestNumWaypoints, this, m_mob1, 0);
+  Simulator::Schedule (Seconds (1.0),
+                       &WaypointInitialPositionIsWaypoint::TestNumWaypoints,
+                       this,
+                       m_mob1,
+                       0);
   // At time 15s, the model should still be at x position 10.0
-  Simulator::Schedule (Seconds (15.0), &WaypointInitialPositionIsWaypoint::TestXPosition, this, m_mob1, 10.0);
+  Simulator::Schedule (Seconds (15.0),
+                       &WaypointInitialPositionIsWaypoint::TestXPosition,
+                       this,
+                       m_mob1,
+                       10.0);
 
   // Case 2:  InitialPositionIsWaypoint == false, and we call SetPosition
   // after adding a waypoint.
@@ -255,13 +277,29 @@ WaypointInitialPositionIsWaypoint::DoRun (void)
   m_mob2->SetPosition (Vector (10.0, 10.0, 10.0));
   // At time 3, no waypoints have been hit, so position should be 10 and
   // numWaypoints should be 2, or 1 excluding the next one
-  Simulator::Schedule (Seconds (3.0), &WaypointInitialPositionIsWaypoint::TestXPosition, this, m_mob2, 10.0);
-  Simulator::Schedule (Seconds (3.0), &WaypointInitialPositionIsWaypoint::TestNumWaypoints, this, m_mob2, 1);
+  Simulator::Schedule (Seconds (3.0),
+                       &WaypointInitialPositionIsWaypoint::TestXPosition,
+                       this,
+                       m_mob2,
+                       10.0);
+  Simulator::Schedule (Seconds (3.0),
+                       &WaypointInitialPositionIsWaypoint::TestNumWaypoints,
+                       this,
+                       m_mob2,
+                       1);
   // At time 8, check that X position is 18 (i.e. position is interpolating
   // between 15 and 20) and there is one waypoint left, but we exclude
   // the next one so we test for zero waypoints
-  Simulator::Schedule (Seconds (8.0), &WaypointInitialPositionIsWaypoint::TestXPosition, this, m_mob2, 18.0);
-  Simulator::Schedule (Seconds (8.0), &WaypointInitialPositionIsWaypoint::TestNumWaypoints, this, m_mob2, 0);
+  Simulator::Schedule (Seconds (8.0),
+                       &WaypointInitialPositionIsWaypoint::TestXPosition,
+                       this,
+                       m_mob2,
+                       18.0);
+  Simulator::Schedule (Seconds (8.0),
+                       &WaypointInitialPositionIsWaypoint::TestNumWaypoints,
+                       this,
+                       m_mob2,
+                       0);
 
   // Case 3:  InitialPositionIsWaypoint == true, and we call SetPosition
   // without any waypoints added.
@@ -269,9 +307,17 @@ WaypointInitialPositionIsWaypoint::DoRun (void)
   m_mob3->SetAttributeFailSafe ("InitialPositionIsWaypoint", BooleanValue (true));
   m_mob3->SetPosition (Vector (10.0, 10.0, 10.0));
   // At time 1s, there should be zero waypoints not counting the next one
-  Simulator::Schedule (Seconds (1.0), &WaypointInitialPositionIsWaypoint::TestNumWaypoints, this, m_mob3, 0);
+  Simulator::Schedule (Seconds (1.0),
+                       &WaypointInitialPositionIsWaypoint::TestNumWaypoints,
+                       this,
+                       m_mob3,
+                       0);
   // At time 15s, the model should still be at x position 10.0
-  Simulator::Schedule (Seconds (15.0), &WaypointInitialPositionIsWaypoint::TestXPosition, this, m_mob3, 10.0);
+  Simulator::Schedule (Seconds (15.0),
+                       &WaypointInitialPositionIsWaypoint::TestXPosition,
+                       this,
+                       m_mob3,
+                       10.0);
 
   // Case 4:  InitialPositionIsWaypoint == true, and we call SetPosition
   // after adding a waypoint.
@@ -286,12 +332,28 @@ WaypointInitialPositionIsWaypoint::DoRun (void)
   // waypoint, at which time it jumps to the waypoint and begins moving
   m_mob4->SetPosition (Vector (10.0, 10.0, 10.0));
   // At time 3, position should be fixed still at 10
-  Simulator::Schedule (Seconds (3.0), &WaypointInitialPositionIsWaypoint::TestXPosition, this, m_mob4, 10.0);
-  Simulator::Schedule (Seconds (3.0), &WaypointInitialPositionIsWaypoint::TestNumWaypoints, this, m_mob4, 1);
+  Simulator::Schedule (Seconds (3.0),
+                       &WaypointInitialPositionIsWaypoint::TestXPosition,
+                       this,
+                       m_mob4,
+                       10.0);
+  Simulator::Schedule (Seconds (3.0),
+                       &WaypointInitialPositionIsWaypoint::TestNumWaypoints,
+                       this,
+                       m_mob4,
+                       1);
   // At time 6, we should be moving between 15 and 20
-  Simulator::Schedule (Seconds (6.0), &WaypointInitialPositionIsWaypoint::TestXPosition, this, m_mob4, 16.0);
+  Simulator::Schedule (Seconds (6.0),
+                       &WaypointInitialPositionIsWaypoint::TestXPosition,
+                       this,
+                       m_mob4,
+                       16.0);
   // At time 15, we should be fixed at 20
-  Simulator::Schedule (Seconds (15.0), &WaypointInitialPositionIsWaypoint::TestXPosition, this, m_mob4, 20.0);
+  Simulator::Schedule (Seconds (15.0),
+                       &WaypointInitialPositionIsWaypoint::TestXPosition,
+                       this,
+                       m_mob4,
+                       20.0);
 
   // case 5:  If waypoint and SetPosition both called at time 0,
   // SetPosition takes precedence
@@ -309,7 +371,11 @@ WaypointInitialPositionIsWaypoint::DoRun (void)
   // Here, since waypoints already exist, the below SetPosition will cancel
   // out wpt51 above, and model will stay at initial position until time 5
   m_mob5->SetPosition (Vector (10.0, 10.0, 10.0));
-  Simulator::Schedule (Seconds (3.0), &WaypointInitialPositionIsWaypoint::TestXPosition, this, m_mob5, 10.0);
+  Simulator::Schedule (Seconds (3.0),
+                       &WaypointInitialPositionIsWaypoint::TestXPosition,
+                       this,
+                       m_mob5,
+                       10.0);
 
   Simulator::Run ();
   Simulator::Destroy ();
@@ -338,14 +404,17 @@ private:
 };
 
 WaypointMobilityModelViaHelper::WaypointMobilityModelViaHelper ()
-  : TestCase ("Test behavior using MobilityHelper and PositionAllocator")
-{}
+    : TestCase ("Test behavior using MobilityHelper and PositionAllocator")
+{
+}
 
 WaypointMobilityModelViaHelper::~WaypointMobilityModelViaHelper ()
-{}
+{
+}
 
 void
-WaypointMobilityModelViaHelper::TestXPosition (Ptr<const WaypointMobilityModel> mob, double expectedXPos)
+WaypointMobilityModelViaHelper::TestXPosition (Ptr<const WaypointMobilityModel> mob,
+                                               double expectedXPos)
 {
   Vector pos = mob->GetPosition ();
   NS_TEST_EXPECT_MSG_EQ_TOL (pos.x, expectedXPos, 0.001, "Position not equal");
@@ -365,7 +434,8 @@ WaypointMobilityModelViaHelper::DoRun (void)
   // set by the position allocator is ignored.  The first waypoint set will
   // set the initial position (with velocity 0 until first waypoint time)
   mobility.SetMobilityModel ("ns3::WaypointMobilityModel",
-                             "InitialPositionIsWaypoint", BooleanValue (false));
+                             "InitialPositionIsWaypoint",
+                             BooleanValue (false));
   mobility.Install (c);
 
   // Get back a pointer to this
@@ -378,7 +448,11 @@ WaypointMobilityModelViaHelper::DoRun (void)
   // At time 3 (before first waypoint, position is 20
   Simulator::Schedule (Seconds (3), &WaypointMobilityModelViaHelper::TestXPosition, this, mob, 20);
   // At time 7.5 (midway between points 1 and 2, position is 15
-  Simulator::Schedule (Seconds (7.5), &WaypointMobilityModelViaHelper::TestXPosition, this, mob, 15);
+  Simulator::Schedule (Seconds (7.5),
+                       &WaypointMobilityModelViaHelper::TestXPosition,
+                       this,
+                       mob,
+                       15);
 
   // When InitialPositionIsWaypoint is true, the position allocator creates
   // the first waypoint, and movement occurs between this origin and the
@@ -390,7 +464,8 @@ WaypointMobilityModelViaHelper::DoRun (void)
   positionAlloc2->Add (Vector (0.0, 0.0, 0.0));
   mobility2.SetPositionAllocator (positionAlloc2);
   mobility2.SetMobilityModel ("ns3::WaypointMobilityModel",
-                              "InitialPositionIsWaypoint", BooleanValue (true));
+                              "InitialPositionIsWaypoint",
+                              BooleanValue (true));
   mobility2.Install (c2);
   Ptr<WaypointMobilityModel> mob2 = c2.Get (0)->GetObject<WaypointMobilityModel> ();
   Waypoint wpt3 (Seconds (5.0), Vector (20.0, 20.0, 20.0));
@@ -415,7 +490,7 @@ public:
 };
 
 MobilityTestSuite::MobilityTestSuite ()
-  : TestSuite ("mobility", UNIT)
+    : TestSuite ("mobility", UNIT)
 {
   AddTestCase (new WaypointLazyNotifyFalse, TestCase::QUICK);
   AddTestCase (new WaypointLazyNotifyTrue, TestCase::QUICK);

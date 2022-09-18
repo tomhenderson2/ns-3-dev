@@ -40,20 +40,21 @@
 // - R1 send an ICMPv6 Redirection to STA1 with Target STA2 and Destination R2
 // - Next Echo Request from STA1 to STA2 are directly sent to R2
 
-#include <fstream>
 #include "ns3/core-module.h"
-#include "ns3/internet-module.h"
 #include "ns3/csma-module.h"
 #include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/ipv6-routing-table-entry.h"
 #include "ns3/ipv6-static-routing-helper.h"
 
-#include "ns3/ipv6-routing-table-entry.h"
+#include <fstream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("Icmpv6RedirectExample");
 
-int main (int argc, char **argv)
+int
+main (int argc, char** argv)
 {
   bool verbose = false;
 
@@ -109,7 +110,9 @@ int main (int argc, char **argv)
 
   // manually inject a static route to the second router.
   Ptr<Ipv6StaticRouting> routing = routingHelper.GetStaticRouting (r1->GetObject<Ipv6> ());
-  routing->AddHostRouteTo (iic2.GetAddress (1, 1), iic1.GetAddress (2, 0), iic1.GetInterfaceIndex (1));
+  routing->AddHostRouteTo (iic2.GetAddress (1, 1),
+                           iic1.GetAddress (2, 0),
+                           iic1.GetInterfaceIndex (1));
 
   Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> (&std::cout);
   routingHelper.PrintRoutingTableAt (Seconds (0.0), r1, routingStream);
@@ -140,4 +143,3 @@ int main (int argc, char **argv)
   Simulator::Destroy ();
   NS_LOG_INFO ("Done.");
 }
-

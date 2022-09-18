@@ -16,30 +16,33 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include <vector>
-
-#include "ns3/log.h"
-#include "ns3/ptr.h"
-#include "ns3/names.h"
-#include "ns3/node.h"
-#include "ns3/ipv6.h"
-#include "ns3/ipv6-route.h"
-#include "ns3/ipv6-list-routing.h"
-#include "ns3/assert.h"
-#include "ns3/ipv6-address.h"
-#include "ns3/ipv6-routing-protocol.h"
-
 #include "ipv6-static-routing-helper.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/ipv6-address.h"
+#include "ns3/ipv6-list-routing.h"
+#include "ns3/ipv6-route.h"
+#include "ns3/ipv6-routing-protocol.h"
+#include "ns3/ipv6.h"
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/node.h"
+#include "ns3/ptr.h"
+
+#include <vector>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv6StaticRoutingHelper");
 
 Ipv6StaticRoutingHelper::Ipv6StaticRoutingHelper ()
-{}
+{
+}
 
-Ipv6StaticRoutingHelper::Ipv6StaticRoutingHelper (const Ipv6StaticRoutingHelper &o)
-{}
+Ipv6StaticRoutingHelper::Ipv6StaticRoutingHelper (const Ipv6StaticRoutingHelper& o)
+{
+}
 
 Ipv6StaticRoutingHelper*
 Ipv6StaticRoutingHelper::Copy (void) const
@@ -68,7 +71,7 @@ Ipv6StaticRoutingHelper::GetStaticRouting (Ptr<Ipv6> ipv6) const
     {
       Ptr<Ipv6ListRouting> lrp = DynamicCast<Ipv6ListRouting> (ipv6rp);
       int16_t priority;
-      for (uint32_t i = 0; i < lrp->GetNRoutingProtocols ();  i++)
+      for (uint32_t i = 0; i < lrp->GetNRoutingProtocols (); i++)
         {
           NS_LOG_LOGIC ("Searching for static routing in list");
           Ptr<Ipv6RoutingProtocol> temp = lrp->GetRoutingProtocol (i, priority);
@@ -84,12 +87,11 @@ Ipv6StaticRoutingHelper::GetStaticRouting (Ptr<Ipv6> ipv6) const
 }
 
 void
-Ipv6StaticRoutingHelper::AddMulticastRoute (
-  Ptr<Node> n,
-  Ipv6Address source,
-  Ipv6Address group,
-  Ptr<NetDevice> input,
-  NetDeviceContainer output)
+Ipv6StaticRoutingHelper::AddMulticastRoute (Ptr<Node> n,
+                                            Ipv6Address source,
+                                            Ipv6Address group,
+                                            Ptr<NetDevice> input,
+                                            NetDeviceContainer output)
 {
   Ptr<Ipv6> ipv6 = n->GetObject<Ipv6> ();
 
@@ -122,36 +124,33 @@ Ipv6StaticRoutingHelper::AddMulticastRoute (
 }
 
 void
-Ipv6StaticRoutingHelper::AddMulticastRoute (
-  Ptr<Node> n,
-  Ipv6Address source,
-  Ipv6Address group,
-  std::string inputName,
-  NetDeviceContainer output)
+Ipv6StaticRoutingHelper::AddMulticastRoute (Ptr<Node> n,
+                                            Ipv6Address source,
+                                            Ipv6Address group,
+                                            std::string inputName,
+                                            NetDeviceContainer output)
 {
   Ptr<NetDevice> input = Names::Find<NetDevice> (inputName);
   AddMulticastRoute (n, source, group, input, output);
 }
 
 void
-Ipv6StaticRoutingHelper::AddMulticastRoute (
-  std::string nName,
-  Ipv6Address source,
-  Ipv6Address group,
-  Ptr<NetDevice> input,
-  NetDeviceContainer output)
+Ipv6StaticRoutingHelper::AddMulticastRoute (std::string nName,
+                                            Ipv6Address source,
+                                            Ipv6Address group,
+                                            Ptr<NetDevice> input,
+                                            NetDeviceContainer output)
 {
   Ptr<Node> n = Names::Find<Node> (nName);
   AddMulticastRoute (n, source, group, input, output);
 }
 
 void
-Ipv6StaticRoutingHelper::AddMulticastRoute (
-  std::string nName,
-  Ipv6Address source,
-  Ipv6Address group,
-  std::string inputName,
-  NetDeviceContainer output)
+Ipv6StaticRoutingHelper::AddMulticastRoute (std::string nName,
+                                            Ipv6Address source,
+                                            Ipv6Address group,
+                                            std::string inputName,
+                                            NetDeviceContainer output)
 {
   Ptr<NetDevice> input = Names::Find<NetDevice> (inputName);
   Ptr<Node> n = Names::Find<Node> (nName);

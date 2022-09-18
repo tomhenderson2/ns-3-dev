@@ -17,51 +17,59 @@
  *
  * Author: Kirill Andreev <andreev@iitp.ru>
  */
-#include "ns3/assert.h"
-#include "ns3/simulator.h"
-#include "ns3/test.h"
-#include "ns3/log.h"
-
 #include "flame-rtable.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("FlameRtable");
 
-namespace flame {
+namespace flame
+{
 
 NS_OBJECT_ENSURE_REGISTERED (FlameRtable);
 
 TypeId
 FlameRtable::GetTypeId ()
 {
-  static TypeId tid =
-    TypeId ("ns3::flame::FlameRtable")
-    .SetParent<Object> ()
-    .SetGroupName ("Mesh")
-    .AddConstructor<FlameRtable> ()
-    .AddAttribute ( "Lifetime",
-                    "The lifetime of the routing entry",
-                    TimeValue (Seconds (120)), MakeTimeAccessor (
-                      &FlameRtable::m_lifetime),
-                    MakeTimeChecker ()
-                    )
-  ;
+  static TypeId tid = TypeId ("ns3::flame::FlameRtable")
+                          .SetParent<Object> ()
+                          .SetGroupName ("Mesh")
+                          .AddConstructor<FlameRtable> ()
+                          .AddAttribute ("Lifetime",
+                                         "The lifetime of the routing entry",
+                                         TimeValue (Seconds (120)),
+                                         MakeTimeAccessor (&FlameRtable::m_lifetime),
+                                         MakeTimeChecker ());
   return tid;
 }
-FlameRtable::FlameRtable () :
-  m_lifetime (Seconds (120))
-{}
+
+FlameRtable::FlameRtable ()
+    : m_lifetime (Seconds (120))
+{
+}
+
 FlameRtable::~FlameRtable ()
-{}
+{
+}
+
 void
 FlameRtable::DoDispose ()
 {
   m_routes.clear ();
 }
+
 void
-FlameRtable::AddPath (const Mac48Address destination, const Mac48Address retransmitter,
-                      const uint32_t interface, const uint8_t cost, const uint16_t seqnum)
+FlameRtable::AddPath (const Mac48Address destination,
+                      const Mac48Address retransmitter,
+                      const uint32_t interface,
+                      const uint8_t cost,
+                      const uint16_t seqnum)
 {
   std::map<Mac48Address, Route>::iterator i = m_routes.find (destination);
   if (i == m_routes.end ())
@@ -82,6 +90,7 @@ FlameRtable::AddPath (const Mac48Address destination, const Mac48Address retrans
   i->second.cost = cost;
   i->second.whenExpire = Simulator::Now () + m_lifetime;
 }
+
 FlameRtable::LookupResult
 FlameRtable::Lookup (Mac48Address destination)
 {
@@ -96,19 +105,24 @@ FlameRtable::Lookup (Mac48Address destination)
       m_routes.erase (i);
       return LookupResult ();
     }
-  return LookupResult (i->second.retransmitter, i->second.interface, i->second.cost, i->second.seqnum);
+  return LookupResult (i->second.retransmitter,
+                       i->second.interface,
+                       i->second.cost,
+                       i->second.seqnum);
 }
+
 bool
-FlameRtable::LookupResult::operator== (const FlameRtable::LookupResult & o) const
+FlameRtable::LookupResult::operator== (const FlameRtable::LookupResult& o) const
 {
-  return (retransmitter == o.retransmitter && ifIndex == o.ifIndex && cost == o.cost && seqnum == o.seqnum);
+  return (retransmitter == o.retransmitter && ifIndex == o.ifIndex && cost == o.cost
+          && seqnum == o.seqnum);
 }
 
 bool
 FlameRtable::LookupResult::IsValid () const
 {
-  return !(retransmitter == Mac48Address::GetBroadcast () && ifIndex == INTERFACE_ANY && cost == MAX_COST
-           && seqnum == 0);
+  return !(retransmitter == Mac48Address::GetBroadcast () && ifIndex == INTERFACE_ANY
+           && cost == MAX_COST && seqnum == 0);
 }
 
 } // namespace flame

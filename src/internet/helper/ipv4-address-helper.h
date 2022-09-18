@@ -19,11 +19,13 @@
 #ifndef IPV4_ADDRESS_HELPER_H
 #define IPV4_ADDRESS_HELPER_H
 
-#include "ns3/ipv4-address.h"
-#include "ns3/net-device-container.h"
 #include "ipv4-interface-container.h"
 
-namespace ns3 {
+#include "ns3/ipv4-address.h"
+#include "ns3/net-device-container.h"
+
+namespace ns3
+{
 
 /**
  * \ingroup ipv4Helpers
@@ -61,8 +63,7 @@ public:
    * @param mask the address mask
    * @param base the host part to start from
    */
-  Ipv4AddressHelper (Ipv4Address network, Ipv4Mask mask,
-                     Ipv4Address base = "0.0.0.1");
+  Ipv4AddressHelper (Ipv4Address network, Ipv4Mask mask, Ipv4Address base = "0.0.0.1");
 
   /**
    * @brief Set the base network number, network mask and base address.
@@ -92,8 +93,7 @@ public:
    * IP address allocation.  Will be combined (ORed) with the network number to
    * generate the first IP address.  Defaults to 0.0.0.1.
    */
-  void SetBase (Ipv4Address network, Ipv4Mask mask,
-                Ipv4Address base = "0.0.0.1");
+  void SetBase (Ipv4Address network, Ipv4Mask mask, Ipv4Address base = "0.0.0.1");
 
   /**
    * @brief Increment the network number and reset the IP address counter to
@@ -177,7 +177,7 @@ public:
    * @see SetBase
    * @see NewNetwork
    */
-  Ipv4InterfaceContainer Assign (const NetDeviceContainer &c);
+  Ipv4InterfaceContainer Assign (const NetDeviceContainer& c);
 
 private:
   /**

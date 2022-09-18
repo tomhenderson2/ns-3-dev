@@ -21,12 +21,14 @@
 #ifndef RV_BATTERY_MODEL_H
 #define RV_BATTERY_MODEL_H
 
-#include "ns3/traced-value.h"
-#include "ns3/nstime.h"
-#include "ns3/event-id.h"
 #include "energy-source.h"
 
-namespace ns3 {
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/traced-value.h"
+
+namespace ns3
+{
 
 /**
  * \ingroup energy
@@ -222,10 +224,10 @@ private:
 private:
   double m_openCircuitVoltage; //!< Open circuit voltage (in Volts)
   double m_cutoffVoltage;      //!< Cutoff voltage (in Volts)
-  double m_alpha; //!< alpha value of RV model, in Coulomb
-  double m_beta;  //!< beta value of RV model, in second^-1
+  double m_alpha;              //!< alpha value of RV model, in Coulomb
+  double m_beta;               //!< beta value of RV model, in second^-1
 
-  double m_previousLoad;  //!< load value (total current) of previous sampling
+  double m_previousLoad;          //!< load value (total current) of previous sampling
   std::vector<double> m_load;     //!< load profile
   std::vector<Time> m_timeStamps; //!< time stamps of load profile
   Time m_lastSampleTime;          //!< Last sample time
@@ -250,7 +252,7 @@ private:
    */
   TracedValue<double> m_batteryLevel;
 
-  double m_lowBatteryTh;           //!< low battery threshold, as a fraction of the initial energy
+  double m_lowBatteryTh; //!< low battery threshold, as a fraction of the initial energy
 
   /**
    * Sampling interval.
@@ -259,9 +261,9 @@ private:
   Time m_samplingInterval;
   EventId m_currentSampleEvent; //!< Current sample event
 
-  TracedValue<Time> m_lifetime;   //!< time of death of the battery
+  TracedValue<Time> m_lifetime; //!< time of death of the battery
 };
 
 } // namespace ns3
 
-#endif  /* RV_BATTERY_MODEL_H */
+#endif /* RV_BATTERY_MODEL_H */

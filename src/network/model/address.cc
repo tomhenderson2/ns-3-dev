@@ -18,43 +18,47 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
+#include "address.h"
+
 #include "ns3/assert.h"
 #include "ns3/log.h"
-#include "address.h"
-#include <cstring>
-#include <iostream>
-#include <iomanip>
 
-namespace ns3 {
+#include <cstring>
+#include <iomanip>
+#include <iostream>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Address");
 
 Address::Address ()
-  : m_type (0),
-    m_len (0)
+    : m_type (0),
+      m_len (0)
 {
   // Buffer left uninitialized
   NS_LOG_FUNCTION (this);
-
 }
 
-Address::Address (uint8_t type, const uint8_t *buffer, uint8_t len)
-  : m_type (type),
-    m_len (len)
+Address::Address (uint8_t type, const uint8_t* buffer, uint8_t len)
+    : m_type (type),
+      m_len (len)
 {
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (type) << &buffer << static_cast<uint32_t> (len));
   NS_ASSERT (m_len <= MAX_SIZE);
   std::memcpy (m_data, buffer, m_len);
 }
-Address::Address (const Address & address)
-  : m_type (address.m_type),
-    m_len (address.m_len)
+
+Address::Address (const Address& address)
+    : m_type (address.m_type),
+      m_len (address.m_len)
 {
   NS_ASSERT (m_len <= MAX_SIZE);
   std::memcpy (m_data, address.m_data, m_len);
 }
-Address &
-Address::operator = (const Address &address)
+
+Address&
+Address::operator= (const Address& address)
 {
   NS_ASSERT (m_len <= MAX_SIZE);
   m_type = address.m_type;
@@ -78,6 +82,7 @@ Address::GetLength (void) const
   NS_ASSERT (m_len <= MAX_SIZE);
   return m_len;
 }
+
 uint32_t
 Address::CopyTo (uint8_t buffer[MAX_SIZE]) const
 {
@@ -86,8 +91,9 @@ Address::CopyTo (uint8_t buffer[MAX_SIZE]) const
   std::memcpy (buffer, m_data, m_len);
   return m_len;
 }
+
 uint32_t
-Address::CopyAllTo (uint8_t *buffer, uint8_t len) const
+Address::CopyAllTo (uint8_t* buffer, uint8_t len) const
 {
   NS_LOG_FUNCTION (this << &buffer << static_cast<uint32_t> (len));
   NS_ASSERT (len - m_len > 1);
@@ -98,7 +104,7 @@ Address::CopyAllTo (uint8_t *buffer, uint8_t len) const
 }
 
 uint32_t
-Address::CopyFrom (const uint8_t *buffer, uint8_t len)
+Address::CopyFrom (const uint8_t* buffer, uint8_t len)
 {
   NS_LOG_FUNCTION (this << &buffer << static_cast<uint32_t> (len));
   NS_ASSERT (len <= MAX_SIZE);
@@ -106,8 +112,9 @@ Address::CopyFrom (const uint8_t *buffer, uint8_t len)
   m_len = len;
   return m_len;
 }
+
 uint32_t
-Address::CopyAllFrom (const uint8_t *buffer, uint8_t len)
+Address::CopyAllFrom (const uint8_t* buffer, uint8_t len)
 {
   NS_LOG_FUNCTION (this << &buffer << static_cast<uint32_t> (len));
   NS_ASSERT (len >= 2);
@@ -118,6 +125,7 @@ Address::CopyAllFrom (const uint8_t *buffer, uint8_t len)
   std::memcpy (m_data, buffer + 2, m_len);
   return m_len + 2;
 }
+
 bool
 Address::CheckCompatible (uint8_t type, uint8_t len) const
 {
@@ -127,6 +135,7 @@ Address::CheckCompatible (uint8_t type, uint8_t len) const
   /// Mac address type/length detection is discussed in \bugid{1568}
   return (m_len == len && m_type == type) || (m_len >= len && m_type == 0);
 }
+
 bool
 Address::IsMatchingType (uint8_t type) const
 {
@@ -156,7 +165,7 @@ Address::Serialize (TagBuffer buffer) const
   NS_LOG_FUNCTION (this << &buffer);
   buffer.WriteU8 (m_type);
   buffer.WriteU8 (m_len);
-  buffer.Write (m_data,  m_len);
+  buffer.Write (m_data, m_len);
 }
 
 void
@@ -171,8 +180,8 @@ Address::Deserialize (TagBuffer buffer)
 
 ATTRIBUTE_HELPER_CPP (Address);
 
-
-bool operator == (const Address &a, const Address &b)
+bool
+operator== (const Address& a, const Address& b)
 {
   /* Two addresses can be equal even if their types are
    * different if one of the two types is zero. a type of
@@ -183,9 +192,7 @@ bool operator == (const Address &a, const Address &b)
    * we do not know its type: we really want to be able to
    * compare addresses without knowing their real type.
    */
-  if (a.m_type != b.m_type
-      && a.m_type != 0
-      && b.m_type != 0)
+  if (a.m_type != b.m_type && a.m_type != 0 && b.m_type != 0)
     {
       return false;
     }
@@ -195,11 +202,15 @@ bool operator == (const Address &a, const Address &b)
     }
   return std::memcmp (a.m_data, b.m_data, a.m_len) == 0;
 }
-bool operator != (const Address &a, const Address &b)
+
+bool
+operator!= (const Address& a, const Address& b)
 {
   return !(a == b);
 }
-bool operator < (const Address &a, const Address &b)
+
+bool
+operator<(const Address& a, const Address& b)
 {
   if (a.m_type < b.m_type)
     {
@@ -232,23 +243,26 @@ bool operator < (const Address &a, const Address &b)
   return false;
 }
 
-std::ostream& operator<< (std::ostream& os, const Address & address)
+std::ostream&
+operator<< (std::ostream& os, const Address& address)
 {
   os.setf (std::ios::hex, std::ios::basefield);
   os.fill ('0');
-  os << std::setw (2) << (uint32_t) address.m_type << "-" << std::setw (2) << (uint32_t) address.m_len << "-";
+  os << std::setw (2) << (uint32_t)address.m_type << "-" << std::setw (2) << (uint32_t)address.m_len
+     << "-";
   for (uint8_t i = 0; i < (address.m_len - 1); ++i)
     {
       os << std::setw (2) << (uint32_t)address.m_data[i] << ":";
     }
   // Final byte not suffixed by ":"
-  os << std::setw (2) << (uint32_t) address.m_data[address.m_len - 1];
+  os << std::setw (2) << (uint32_t)address.m_data[address.m_len - 1];
   os.setf (std::ios::dec, std::ios::basefield);
   os.fill (' ');
   return os;
 }
 
-std::istream& operator>> (std::istream& is, Address & address)
+std::istream&
+operator>> (std::istream& is, Address& address)
 {
   std::string v;
   is >> v;
@@ -283,7 +297,5 @@ std::istream& operator>> (std::istream& is, Address & address)
     }
   return is;
 }
-
-
 
 } // namespace ns3

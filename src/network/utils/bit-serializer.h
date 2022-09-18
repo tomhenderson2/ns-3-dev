@@ -23,7 +23,8 @@
 
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup packet
@@ -95,7 +96,7 @@ public:
    * \param [in] size The size of the buffer.
    * \returns The number of bytes actually used in the buffer.
    */
-  uint8_t GetBytes (uint8_t *buffer, uint32_t size);
+  uint8_t GetBytes (uint8_t* buffer, uint32_t size);
 
 private:
   /**
@@ -109,7 +110,7 @@ private:
   void PadAtEnd ();
 
   std::vector<bool> m_blob; //!< Blob of serialized bits.
-  bool m_padAtEnd; //!< True if the padding must be added at the end of the blob.
+  bool m_padAtEnd;          //!< True if the padding must be added at the end of the blob.
 };
 
 } // namespace ns3

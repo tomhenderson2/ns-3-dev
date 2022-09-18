@@ -84,21 +84,21 @@
 //
 
 #include "ns3/abort.h"
+#include "ns3/ap-wifi-mac.h"
+#include "ns3/application-container.h"
 #include "ns3/command-line.h"
 #include "ns3/config.h"
-#include "ns3/string.h"
 #include "ns3/double.h"
+#include "ns3/he-configuration.h"
+#include "ns3/mobility-helper.h"
+#include "ns3/multi-model-spectrum-channel.h"
+#include "ns3/packet-socket-client.h"
+#include "ns3/packet-socket-helper.h"
+#include "ns3/packet-socket-server.h"
 #include "ns3/spectrum-wifi-helper.h"
 #include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
-#include "ns3/application-container.h"
-#include "ns3/multi-model-spectrum-channel.h"
+#include "ns3/string.h"
 #include "ns3/wifi-net-device.h"
-#include "ns3/ap-wifi-mac.h"
-#include "ns3/he-configuration.h"
-#include "ns3/packet-socket-helper.h"
-#include "ns3/packet-socket-client.h"
-#include "ns3/packet-socket-server.h"
 
 using namespace ns3;
 
@@ -113,32 +113,32 @@ ContextToNodeId (std::string context)
 }
 
 void
-SocketRx (std::string context, Ptr<const Packet> p, const Address &addr)
+SocketRx (std::string context, Ptr<const Packet> p, const Address& addr)
 {
   uint32_t nodeId = ContextToNodeId (context);
   bytesReceived[nodeId] += p->GetSize ();
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-  double duration = 10.0; // seconds
-  double d1 = 30.0; // meters
-  double d2 = 30.0; // meters
-  double d3 = 150.0; // meters
-  double powSta1 = 10.0; // dBm
-  double powSta2 = 10.0; // dBm
-  double powAp1 = 21.0; // dBm
-  double powAp2 = 21.0; // dBm
-  double ccaEdTrSta1 = -62; // dBm
-  double ccaEdTrSta2 = -62; // dBm
-  double ccaEdTrAp1 = -62; // dBm
-  double ccaEdTrAp2 = -62; // dBm
-  double minimumRssi = -82; // dBm
-  int channelBandwidth = 20; // MHz
+  double duration = 10.0;      // seconds
+  double d1 = 30.0;            // meters
+  double d2 = 30.0;            // meters
+  double d3 = 150.0;           // meters
+  double powSta1 = 10.0;       // dBm
+  double powSta2 = 10.0;       // dBm
+  double powAp1 = 21.0;        // dBm
+  double powAp2 = 21.0;        // dBm
+  double ccaEdTrSta1 = -62;    // dBm
+  double ccaEdTrSta2 = -62;    // dBm
+  double ccaEdTrAp1 = -62;     // dBm
+  double ccaEdTrAp2 = -62;     // dBm
+  double minimumRssi = -82;    // dBm
+  int channelBandwidth = 20;   // MHz
   uint32_t payloadSize = 1500; // bytes
-  uint32_t mcs = 0; // MCS value
-  double interval = 0.001; // seconds
+  uint32_t mcs = 0;            // MCS value
+  double interval = 0.001;     // seconds
   bool enableObssPd = true;
   double obssPdThreshold = -72.0; // dBm
 
@@ -158,7 +158,9 @@ main (int argc, char *argv[])
   cmd.AddValue ("ccaEdTrAp1", "CCA-ED Threshold of AP1 (dBm)", ccaEdTrAp1);
   cmd.AddValue ("ccaEdTrAp2", "CCA-ED Threshold of AP2 (dBm)", ccaEdTrAp2);
   cmd.AddValue ("minimumRssi", "Minimum RSSI for the ThresholdPreambleDetectionModel", minimumRssi);
-  cmd.AddValue ("channelBandwidth", "Bandwidth of the channel in MHz [20, 40, or 80]", channelBandwidth);
+  cmd.AddValue ("channelBandwidth",
+                "Bandwidth of the channel in MHz [20, 40, or 80]",
+                channelBandwidth);
   cmd.AddValue ("obssPdThreshold", "Threshold for the OBSS PD Algorithm", obssPdThreshold);
   cmd.AddValue ("mcs", "The constant MCS value to transmit HE PPDUs", mcs);
   cmd.Parse (argc, argv);
@@ -173,43 +175,48 @@ main (int argc, char *argv[])
   Ptr<MultiModelSpectrumChannel> spectrumChannel = CreateObject<MultiModelSpectrumChannel> ();
   Ptr<FriisPropagationLossModel> lossModel = CreateObject<FriisPropagationLossModel> ();
   spectrumChannel->AddPropagationLossModel (lossModel);
-  Ptr<ConstantSpeedPropagationDelayModel> delayModel = CreateObject<ConstantSpeedPropagationDelayModel> ();
+  Ptr<ConstantSpeedPropagationDelayModel> delayModel
+      = CreateObject<ConstantSpeedPropagationDelayModel> ();
   spectrumChannel->SetPropagationDelayModel (delayModel);
 
   spectrumPhy.SetChannel (spectrumChannel);
   spectrumPhy.SetErrorRateModel ("ns3::YansErrorRateModel");
   switch (channelBandwidth)
     {
-      case 20:
-        spectrumPhy.Set ("ChannelSettings", StringValue ("{36, 20, BAND_5GHZ, 0}"));
-        break;
-      case 40:
-        spectrumPhy.Set ("ChannelSettings", StringValue ("{62, 40, BAND_5GHZ, 0}"));
-        break;
-      case 80:
-        spectrumPhy.Set ("ChannelSettings", StringValue ("{171, 80, BAND_5GHZ, 0}"));
-        break;
-      default:
-        NS_ABORT_MSG ("Unrecognized channel bandwidth: " << channelBandwidth);
-        break;
+    case 20:
+      spectrumPhy.Set ("ChannelSettings", StringValue ("{36, 20, BAND_5GHZ, 0}"));
+      break;
+    case 40:
+      spectrumPhy.Set ("ChannelSettings", StringValue ("{62, 40, BAND_5GHZ, 0}"));
+      break;
+    case 80:
+      spectrumPhy.Set ("ChannelSettings", StringValue ("{171, 80, BAND_5GHZ, 0}"));
+      break;
+    default:
+      NS_ABORT_MSG ("Unrecognized channel bandwidth: " << channelBandwidth);
+      break;
     }
   spectrumPhy.SetPreambleDetectionModel ("ns3::ThresholdPreambleDetectionModel",
-                                         "MinimumRssi", DoubleValue (minimumRssi));
+                                         "MinimumRssi",
+                                         DoubleValue (minimumRssi));
 
   WifiHelper wifi;
   wifi.SetStandard (WIFI_STANDARD_80211ax);
   if (enableObssPd)
     {
       wifi.SetObssPdAlgorithm ("ns3::ConstantObssPdAlgorithm",
-                               "ObssPdLevel", DoubleValue (obssPdThreshold));
+                               "ObssPdLevel",
+                               DoubleValue (obssPdThreshold));
     }
 
   WifiMacHelper mac;
   std::ostringstream oss;
   oss << "HeMcs" << mcs;
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue (oss.str ()),
-                                "ControlMode", StringValue (oss.str ()));
+                                "DataMode",
+                                StringValue (oss.str ()),
+                                "ControlMode",
+                                StringValue (oss.str ()));
 
   spectrumPhy.Set ("TxPowerStart", DoubleValue (powSta1));
   spectrumPhy.Set ("TxPowerEnd", DoubleValue (powSta1));
@@ -217,8 +224,7 @@ main (int argc, char *argv[])
   spectrumPhy.Set ("RxSensitivity", DoubleValue (-92.0));
 
   Ssid ssidA = Ssid ("A");
-  mac.SetType ("ns3::StaWifiMac",
-               "Ssid", SsidValue (ssidA));
+  mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssidA));
   NetDeviceContainer staDeviceA = wifi.Install (spectrumPhy, mac, wifiStaNodes.Get (0));
 
   spectrumPhy.Set ("TxPowerStart", DoubleValue (powAp1));
@@ -226,8 +232,7 @@ main (int argc, char *argv[])
   spectrumPhy.Set ("CcaEdThreshold", DoubleValue (ccaEdTrAp1));
   spectrumPhy.Set ("RxSensitivity", DoubleValue (-92.0));
 
-  mac.SetType ("ns3::ApWifiMac",
-               "Ssid", SsidValue (ssidA));
+  mac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssidA));
   NetDeviceContainer apDeviceA = wifi.Install (spectrumPhy, mac, wifiApNodes.Get (0));
 
   Ptr<WifiNetDevice> apDevice = apDeviceA.Get (0)->GetObject<WifiNetDevice> ();
@@ -243,8 +248,7 @@ main (int argc, char *argv[])
   spectrumPhy.Set ("RxSensitivity", DoubleValue (-92.0));
 
   Ssid ssidB = Ssid ("B");
-  mac.SetType ("ns3::StaWifiMac",
-               "Ssid", SsidValue (ssidB));
+  mac.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssidB));
   NetDeviceContainer staDeviceB = wifi.Install (spectrumPhy, mac, wifiStaNodes.Get (1));
 
   spectrumPhy.Set ("TxPowerStart", DoubleValue (powAp2));
@@ -252,8 +256,7 @@ main (int argc, char *argv[])
   spectrumPhy.Set ("CcaEdThreshold", DoubleValue (ccaEdTrAp2));
   spectrumPhy.Set ("RxSensitivity", DoubleValue (-92.0));
 
-  mac.SetType ("ns3::ApWifiMac",
-               "Ssid", SsidValue (ssidB));
+  mac.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssidB));
   NetDeviceContainer apDeviceB = wifi.Install (spectrumPhy, mac, wifiApNodes.Get (1));
 
   Ptr<WifiNetDevice> ap2Device = apDeviceB.Get (0)->GetObject<WifiNetDevice> ();
@@ -279,7 +282,7 @@ main (int argc, char *argv[])
   packetSocket.Install (wifiStaNodes);
   ApplicationContainer apps;
 
-  //BSS 1
+  // BSS 1
   {
     PacketSocketAddress socketAddr;
     socketAddr.SetSingleDevice (staDeviceA.Get (0)->GetIfIndex ());
@@ -313,7 +316,8 @@ main (int argc, char *argv[])
     wifiApNodes.Get (1)->AddApplication (server);
   }
 
-  Config::Connect ("/NodeList/*/ApplicationList/*/$ns3::PacketSocketServer/Rx", MakeCallback (&SocketRx));
+  Config::Connect ("/NodeList/*/ApplicationList/*/$ns3::PacketSocketServer/Rx",
+                   MakeCallback (&SocketRx));
 
   Simulator::Stop (Seconds (duration));
   Simulator::Run ();

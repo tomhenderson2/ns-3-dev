@@ -21,11 +21,13 @@
 #undef HAVE_PTHREAD_H
 #undef HAVE_SYS_STAT_H
 #include "visual-simulator-impl.h"
+
 #include "ns3/default-simulator-impl.h"
 #include "ns3/log.h"
 #include "ns3/packet-metadata.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("VisualSimulatorImpl");
 
@@ -44,25 +46,24 @@ GetDefaultSimulatorImplFactory ()
   factory.SetTypeId (DefaultSimulatorImpl::GetTypeId ());
   return factory;
 }
-}
-
+} // namespace
 
 TypeId
 VisualSimulatorImpl::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::VisualSimulatorImpl")
-    .SetParent<SimulatorImpl> ()
-    .SetGroupName ("Visualizer")
-    .AddConstructor<VisualSimulatorImpl> ()
-    .AddAttribute ("SimulatorImplFactory",
-                   "Factory for the underlying simulator implementation used by the visualizer.",
-                   ObjectFactoryValue (GetDefaultSimulatorImplFactory ()),
-                   MakeObjectFactoryAccessor (&VisualSimulatorImpl::m_simulatorImplFactory),
-                   MakeObjectFactoryChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::VisualSimulatorImpl")
+            .SetParent<SimulatorImpl> ()
+            .SetGroupName ("Visualizer")
+            .AddConstructor<VisualSimulatorImpl> ()
+            .AddAttribute (
+                "SimulatorImplFactory",
+                "Factory for the underlying simulator implementation used by the visualizer.",
+                ObjectFactoryValue (GetDefaultSimulatorImplFactory ()),
+                MakeObjectFactoryAccessor (&VisualSimulatorImpl::m_simulatorImplFactory),
+                MakeObjectFactoryChecker ());
   return tid;
 }
-
 
 VisualSimulatorImpl::VisualSimulatorImpl ()
 {
@@ -70,7 +71,8 @@ VisualSimulatorImpl::VisualSimulatorImpl ()
 }
 
 VisualSimulatorImpl::~VisualSimulatorImpl ()
-{}
+{
+}
 
 void
 VisualSimulatorImpl::DoDispose (void)
@@ -88,7 +90,6 @@ VisualSimulatorImpl::NotifyConstructionCompleted ()
 {
   m_simulator = m_simulatorImplFactory.Create<SimulatorImpl> ();
 }
-
 
 void
 VisualSimulatorImpl::Destroy ()
@@ -120,28 +121,24 @@ VisualSimulatorImpl::Run (void)
 {
   if (!Py_IsInitialized ())
     {
-      #if PY_MAJOR_VERSION >= 3
-      const wchar_t *argv[] = { L"python", NULL};
+#if PY_MAJOR_VERSION >= 3
+      const wchar_t* argv[] = { L"python", NULL };
       Py_Initialize ();
-      PySys_SetArgv (1, (wchar_t**) argv);
-      #else
-      const char *argv[] = { "python", NULL};
+      PySys_SetArgv (1, (wchar_t**)argv);
+#else
+      const char* argv[] = { "python", NULL };
       Py_Initialize ();
-      PySys_SetArgv (1, (char**) argv);
-      #endif
-      PyRun_SimpleString (
-        "import visualizer\n"
-        "visualizer.start();\n"
-        );
+      PySys_SetArgv (1, (char**)argv);
+#endif
+      PyRun_SimpleString ("import visualizer\n"
+                          "visualizer.start();\n");
     }
   else
     {
       PyGILState_STATE __py_gil_state = PyGILState_Ensure ();
 
-      PyRun_SimpleString (
-        "import visualizer\n"
-        "visualizer.start();\n"
-        );
+      PyRun_SimpleString ("import visualizer\n"
+                          "visualizer.start();\n");
 
       PyGILState_Release (__py_gil_state);
     }
@@ -154,7 +151,7 @@ VisualSimulatorImpl::Stop (void)
 }
 
 void
-VisualSimulatorImpl::Stop (Time const &delay)
+VisualSimulatorImpl::Stop (const Time& delay)
 {
   m_simulator->Stop (delay);
 }
@@ -163,25 +160,25 @@ VisualSimulatorImpl::Stop (Time const &delay)
 // Schedule an event for a _relative_ time in the future.
 //
 EventId
-VisualSimulatorImpl::Schedule (Time const &delay, EventImpl *event)
+VisualSimulatorImpl::Schedule (const Time& delay, EventImpl* event)
 {
   return m_simulator->Schedule (delay, event);
 }
 
 void
-VisualSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay, EventImpl *event)
+VisualSimulatorImpl::ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* event)
 {
   m_simulator->ScheduleWithContext (context, delay, event);
 }
 
 EventId
-VisualSimulatorImpl::ScheduleNow (EventImpl *event)
+VisualSimulatorImpl::ScheduleNow (EventImpl* event)
 {
   return m_simulator->ScheduleNow (event);
 }
 
 EventId
-VisualSimulatorImpl::ScheduleDestroy (EventImpl *event)
+VisualSimulatorImpl::ScheduleDestroy (EventImpl* event)
 {
   return m_simulator->ScheduleDestroy (event);
 }
@@ -193,25 +190,25 @@ VisualSimulatorImpl::Now (void) const
 }
 
 Time
-VisualSimulatorImpl::GetDelayLeft (const EventId &id) const
+VisualSimulatorImpl::GetDelayLeft (const EventId& id) const
 {
   return m_simulator->GetDelayLeft (id);
 }
 
 void
-VisualSimulatorImpl::Remove (const EventId &id)
+VisualSimulatorImpl::Remove (const EventId& id)
 {
   m_simulator->Remove (id);
 }
 
 void
-VisualSimulatorImpl::Cancel (const EventId &id)
+VisualSimulatorImpl::Cancel (const EventId& id)
 {
   m_simulator->Cancel (id);
 }
 
 bool
-VisualSimulatorImpl::IsExpired (const EventId &id) const
+VisualSimulatorImpl::IsExpired (const EventId& id) const
 {
   return m_simulator->IsExpired (id);
 }
@@ -240,7 +237,4 @@ VisualSimulatorImpl::RunRealSimulator (void)
   m_simulator->Run ();
 }
 
-
 } // namespace ns3
-
-

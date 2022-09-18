@@ -21,13 +21,14 @@
 #ifndef IPV4_FLOW_CLASSIFIER_H
 #define IPV4_FLOW_CLASSIFIER_H
 
-#include <stdint.h>
-#include <map>
-
-#include "ns3/ipv4-header.h"
 #include "ns3/flow-classifier.h"
+#include "ns3/ipv4-header.h"
 
-namespace ns3 {
+#include <map>
+#include <stdint.h>
+
+namespace ns3
+{
 
 class Packet;
 
@@ -38,7 +39,6 @@ class Packet;
 class Ipv4FlowClassifier : public FlowClassifier
 {
 public:
-
   /// Structure to classify a packet
   struct FiveTuple
   {
@@ -61,8 +61,10 @@ public:
   /// \param ipPayload packet's IP payload
   /// \param out_flowId packet's FlowId
   /// \param out_packetId packet's identifier
-  bool Classify (const Ipv4Header &ipHeader, Ptr<const Packet> ipPayload,
-                 uint32_t *out_flowId, uint32_t *out_packetId);
+  bool Classify (const Ipv4Header& ipHeader,
+                 Ptr<const Packet> ipPayload,
+                 uint32_t* out_flowId,
+                 uint32_t* out_packetId);
 
   /// Searches for the FiveTuple corresponding to the given flowId
   /// \param flowId the FlowId to search for
@@ -86,19 +88,17 @@ public:
   /// that DSCP value
   /// \param flowId the identifier of the flow of interest
   /// \returns the vector of DSCP values
-  std::vector<std::pair<Ipv4Header::DscpType, uint32_t> > GetDscpCounts (FlowId flowId) const;
+  std::vector<std::pair<Ipv4Header::DscpType, uint32_t>> GetDscpCounts (FlowId flowId) const;
 
-  virtual void SerializeToXmlStream (std::ostream &os, uint16_t indent) const;
+  virtual void SerializeToXmlStream (std::ostream& os, uint16_t indent) const;
 
 private:
-
   /// Map to Flows Identifiers to FlowIds
   std::map<FiveTuple, FlowId> m_flowMap;
   /// Map to FlowIds to FlowPacketId
   std::map<FlowId, FlowPacketId> m_flowPktIdMap;
   /// Map FlowIds to (DSCP value, packet count) pairs
-  std::map<FlowId, std::map<Ipv4Header::DscpType, uint32_t> > m_flowDscpMap;
-
+  std::map<FlowId, std::map<Ipv4Header::DscpType, uint32_t>> m_flowDscpMap;
 };
 
 /**
@@ -108,7 +108,7 @@ private:
  * \param t2 the first operand
  * \returns true if the operands are equal
  */
-bool operator < (const Ipv4FlowClassifier::FiveTuple &t1, const Ipv4FlowClassifier::FiveTuple &t2);
+bool operator<(const Ipv4FlowClassifier::FiveTuple& t1, const Ipv4FlowClassifier::FiveTuple& t2);
 
 /**
  * \brief Equal to operator.
@@ -117,8 +117,7 @@ bool operator < (const Ipv4FlowClassifier::FiveTuple &t1, const Ipv4FlowClassifi
  * \param t2 the first operand
  * \returns true if the operands are equal
  */
-bool operator == (const Ipv4FlowClassifier::FiveTuple &t1, const Ipv4FlowClassifier::FiveTuple &t2);
-
+bool operator== (const Ipv4FlowClassifier::FiveTuple& t1, const Ipv4FlowClassifier::FiveTuple& t2);
 
 } // namespace ns3
 

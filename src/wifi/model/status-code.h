@@ -23,7 +23,8 @@
 
 #include "ns3/buffer.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * Status code for association response.
@@ -89,8 +90,8 @@ private:
  *
  * \return std::ostream
  */
-std::ostream &operator << (std::ostream &os, const StatusCode &code);
+std::ostream& operator<< (std::ostream& os, const StatusCode& code);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* STATUS_CODE_H */

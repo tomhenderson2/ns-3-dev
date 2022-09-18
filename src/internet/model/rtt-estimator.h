@@ -21,14 +21,14 @@
 // Georgia Tech Network Simulator - Round Trip Time Estimation Class
 // George F. Riley.  Georgia Tech, Spring 2002
 
-
 #ifndef RTT_ESTIMATOR_H
 #define RTT_ESTIMATOR_H
 
 #include "ns3/nstime.h"
 #include "ns3/object.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup tcp
@@ -64,7 +64,7 @@ public:
    * \brief Add a new measurement to the estimator. Pure virtual function.
    * \param t the new RTT measure.
    */
-  virtual void  Measurement (Time t) = 0;
+  virtual void Measurement (Time t) = 0;
 
   /**
    * \brief Copy object (including current internal state)
@@ -103,9 +103,9 @@ private:
   Time m_initialEstimatedRtt; //!< Initial RTT estimation
 
 protected:
-  Time         m_estimatedRtt;            //!< Current estimate
-  Time         m_estimatedVariation;   //!< Current estimate variation
-  uint32_t     m_nSamples;                //!< Number of samples
+  Time m_estimatedRtt;       //!< Current estimate
+  Time m_estimatedVariation; //!< Current estimate variation
+  uint32_t m_nSamples;       //!< Number of samples
 };
 
 /**
@@ -183,9 +183,8 @@ private:
    * \param m time measurement
    */
   void FloatingPointUpdate (Time m);
-  double       m_alpha;       //!< Filter gain for average
-  double       m_beta;        //!< Filter gain for variation
-
+  double m_alpha; //!< Filter gain for average
+  double m_beta;  //!< Filter gain for variation
 };
 
 } // namespace ns3

@@ -18,14 +18,16 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
+#include "amrr-wifi-manager.h"
+
 #include "ns3/log.h"
 #include "ns3/simulator.h"
-#include "amrr-wifi-manager.h"
 #include "ns3/wifi-tx-vector.h"
 
-#define Min(a,b) ((a < b) ? a : b)
+#define Min(a, b) ((a < b) ? a : b)
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("AmrrWifiManager");
 
@@ -37,63 +39,66 @@ NS_LOG_COMPONENT_DEFINE ("AmrrWifiManager");
  */
 struct AmrrWifiRemoteStation : public WifiRemoteStation
 {
-  Time m_nextModeUpdate; ///< next mode update time
-  uint32_t m_tx_ok;      ///< transmit OK
-  uint32_t m_tx_err;     ///< transmit error
-  uint32_t m_tx_retr;    ///< transmit retry
-  uint32_t m_retry;      ///< retry
-  uint8_t m_txrate;      ///< transmit rate
+  Time m_nextModeUpdate;       ///< next mode update time
+  uint32_t m_tx_ok;            ///< transmit OK
+  uint32_t m_tx_err;           ///< transmit error
+  uint32_t m_tx_retr;          ///< transmit retry
+  uint32_t m_retry;            ///< retry
+  uint8_t m_txrate;            ///< transmit rate
   uint32_t m_successThreshold; ///< success threshold
-  uint32_t m_success;    ///< success
-  bool m_recovery;       ///< recovery
+  uint32_t m_success;          ///< success
+  bool m_recovery;             ///< recovery
 };
-
 
 NS_OBJECT_ENSURE_REGISTERED (AmrrWifiManager);
 
 TypeId
 AmrrWifiManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::AmrrWifiManager")
-    .SetParent<WifiRemoteStationManager> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<AmrrWifiManager> ()
-    .AddAttribute ("UpdatePeriod",
-                   "The interval between decisions about rate control changes",
-                   TimeValue (Seconds (1.0)),
-                   MakeTimeAccessor (&AmrrWifiManager::m_updatePeriod),
-                   MakeTimeChecker ())
-    .AddAttribute ("FailureRatio",
-                   "Ratio of minimum erroneous transmissions needed to switch to a lower rate",
-                   DoubleValue (1.0 / 3.0),
-                   MakeDoubleAccessor (&AmrrWifiManager::m_failureRatio),
-                   MakeDoubleChecker<double> (0.0, 1.0))
-    .AddAttribute ("SuccessRatio",
-                   "Ratio of maximum erroneous transmissions needed to switch to a higher rate",
-                   DoubleValue (1.0 / 10.0),
-                   MakeDoubleAccessor (&AmrrWifiManager::m_successRatio),
-                   MakeDoubleChecker<double> (0.0, 1.0))
-    .AddAttribute ("MaxSuccessThreshold",
-                   "Maximum number of consecutive success periods needed to switch to a higher rate",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&AmrrWifiManager::m_maxSuccessThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MinSuccessThreshold",
-                   "Minimum number of consecutive success periods needed to switch to a higher rate",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&AmrrWifiManager::m_minSuccessThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddTraceSource ("Rate",
-                     "Traced value for rate changes (b/s)",
-                     MakeTraceSourceAccessor (&AmrrWifiManager::m_currentRate),
-                     "ns3::TracedValueCallback::Uint64")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::AmrrWifiManager")
+            .SetParent<WifiRemoteStationManager> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<AmrrWifiManager> ()
+            .AddAttribute ("UpdatePeriod",
+                           "The interval between decisions about rate control changes",
+                           TimeValue (Seconds (1.0)),
+                           MakeTimeAccessor (&AmrrWifiManager::m_updatePeriod),
+                           MakeTimeChecker ())
+            .AddAttribute (
+                "FailureRatio",
+                "Ratio of minimum erroneous transmissions needed to switch to a lower rate",
+                DoubleValue (1.0 / 3.0),
+                MakeDoubleAccessor (&AmrrWifiManager::m_failureRatio),
+                MakeDoubleChecker<double> (0.0, 1.0))
+            .AddAttribute (
+                "SuccessRatio",
+                "Ratio of maximum erroneous transmissions needed to switch to a higher rate",
+                DoubleValue (1.0 / 10.0),
+                MakeDoubleAccessor (&AmrrWifiManager::m_successRatio),
+                MakeDoubleChecker<double> (0.0, 1.0))
+            .AddAttribute (
+                "MaxSuccessThreshold",
+                "Maximum number of consecutive success periods needed to switch to a higher rate",
+                UintegerValue (10),
+                MakeUintegerAccessor (&AmrrWifiManager::m_maxSuccessThreshold),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "MinSuccessThreshold",
+                "Minimum number of consecutive success periods needed to switch to a higher rate",
+                UintegerValue (1),
+                MakeUintegerAccessor (&AmrrWifiManager::m_minSuccessThreshold),
+                MakeUintegerChecker<uint32_t> ())
+            .AddTraceSource ("Rate",
+                             "Traced value for rate changes (b/s)",
+                             MakeTraceSourceAccessor (&AmrrWifiManager::m_currentRate),
+                             "ns3::TracedValueCallback::Uint64");
   return tid;
 }
 
 AmrrWifiManager::AmrrWifiManager ()
-  : WifiRemoteStationManager (),
-    m_currentRate (0)
+    : WifiRemoteStationManager (),
+      m_currentRate (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -121,11 +126,11 @@ AmrrWifiManager::DoInitialize ()
     }
 }
 
-WifiRemoteStation *
+WifiRemoteStation*
 AmrrWifiManager::DoCreateStation (void) const
 {
   NS_LOG_FUNCTION (this);
-  AmrrWifiRemoteStation *station = new AmrrWifiRemoteStation ();
+  AmrrWifiRemoteStation* station = new AmrrWifiRemoteStation ();
   station->m_nextModeUpdate = Simulator::Now () + m_updatePeriod;
   station->m_tx_ok = 0;
   station->m_tx_err = 0;
@@ -139,68 +144,73 @@ AmrrWifiManager::DoCreateStation (void) const
 }
 
 void
-AmrrWifiManager::DoReportRxOk (WifiRemoteStation *station,
-                               double rxSnr, WifiMode txMode)
+AmrrWifiManager::DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode)
 {
   NS_LOG_FUNCTION (this << station << rxSnr << txMode);
 }
 
 void
-AmrrWifiManager::DoReportRtsFailed (WifiRemoteStation *station)
+AmrrWifiManager::DoReportRtsFailed (WifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
 }
 
 void
-AmrrWifiManager::DoReportDataFailed (WifiRemoteStation *st)
+AmrrWifiManager::DoReportDataFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  AmrrWifiRemoteStation *station = static_cast<AmrrWifiRemoteStation*> (st);
+  AmrrWifiRemoteStation* station = static_cast<AmrrWifiRemoteStation*> (st);
   station->m_retry++;
   station->m_tx_retr++;
 }
 
 void
-AmrrWifiManager::DoReportRtsOk (WifiRemoteStation *st,
-                                double ctsSnr, WifiMode ctsMode, double rtsSnr)
+AmrrWifiManager::DoReportRtsOk (WifiRemoteStation* st,
+                                double ctsSnr,
+                                WifiMode ctsMode,
+                                double rtsSnr)
 {
   NS_LOG_FUNCTION (this << st << ctsSnr << ctsMode << rtsSnr);
 }
 
 void
-AmrrWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, WifiMode ackMode,
-                                 double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss)
+AmrrWifiManager::DoReportDataOk (WifiRemoteStation* st,
+                                 double ackSnr,
+                                 WifiMode ackMode,
+                                 double dataSnr,
+                                 uint16_t dataChannelWidth,
+                                 uint8_t dataNss)
 {
   NS_LOG_FUNCTION (this << st << ackSnr << ackMode << dataSnr << dataChannelWidth << +dataNss);
-  AmrrWifiRemoteStation *station = static_cast<AmrrWifiRemoteStation*> (st);
+  AmrrWifiRemoteStation* station = static_cast<AmrrWifiRemoteStation*> (st);
   station->m_retry = 0;
   station->m_tx_ok++;
 }
 
 void
-AmrrWifiManager::DoReportFinalRtsFailed (WifiRemoteStation *station)
+AmrrWifiManager::DoReportFinalRtsFailed (WifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
 }
 
 void
-AmrrWifiManager::DoReportFinalDataFailed (WifiRemoteStation *st)
+AmrrWifiManager::DoReportFinalDataFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  AmrrWifiRemoteStation *station = static_cast<AmrrWifiRemoteStation*> (st);
+  AmrrWifiRemoteStation* station = static_cast<AmrrWifiRemoteStation*> (st);
   station->m_retry = 0;
   station->m_tx_err++;
 }
 
 bool
-AmrrWifiManager::IsMinRate (AmrrWifiRemoteStation *station) const
+AmrrWifiManager::IsMinRate (AmrrWifiRemoteStation* station) const
 {
   NS_LOG_FUNCTION (this << station);
   return (station->m_txrate == 0);
 }
 
 bool
-AmrrWifiManager::IsMaxRate (AmrrWifiRemoteStation *station) const
+AmrrWifiManager::IsMaxRate (AmrrWifiRemoteStation* station) const
 {
   NS_LOG_FUNCTION (this << station);
   NS_ASSERT (station->m_txrate + 1 <= GetNSupported (station));
@@ -208,28 +218,28 @@ AmrrWifiManager::IsMaxRate (AmrrWifiRemoteStation *station) const
 }
 
 bool
-AmrrWifiManager::IsSuccess (AmrrWifiRemoteStation *station) const
+AmrrWifiManager::IsSuccess (AmrrWifiRemoteStation* station) const
 {
   NS_LOG_FUNCTION (this << station);
   return (station->m_tx_retr + station->m_tx_err) < station->m_tx_ok * m_successRatio;
 }
 
 bool
-AmrrWifiManager::IsFailure (AmrrWifiRemoteStation *station) const
+AmrrWifiManager::IsFailure (AmrrWifiRemoteStation* station) const
 {
   NS_LOG_FUNCTION (this << station);
   return (station->m_tx_retr + station->m_tx_err) > station->m_tx_ok * m_failureRatio;
 }
 
 bool
-AmrrWifiManager::IsEnough (AmrrWifiRemoteStation *station) const
+AmrrWifiManager::IsEnough (AmrrWifiRemoteStation* station) const
 {
   NS_LOG_FUNCTION (this << station);
   return (station->m_tx_retr + station->m_tx_err + station->m_tx_ok) > 10;
 }
 
 void
-AmrrWifiManager::ResetCnt (AmrrWifiRemoteStation *station)
+AmrrWifiManager::ResetCnt (AmrrWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   station->m_tx_ok = 0;
@@ -238,7 +248,7 @@ AmrrWifiManager::ResetCnt (AmrrWifiRemoteStation *station)
 }
 
 void
-AmrrWifiManager::IncreaseRate (AmrrWifiRemoteStation *station)
+AmrrWifiManager::IncreaseRate (AmrrWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   station->m_txrate++;
@@ -246,14 +256,14 @@ AmrrWifiManager::IncreaseRate (AmrrWifiRemoteStation *station)
 }
 
 void
-AmrrWifiManager::DecreaseRate (AmrrWifiRemoteStation *station)
+AmrrWifiManager::DecreaseRate (AmrrWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   station->m_txrate--;
 }
 
 void
-AmrrWifiManager::UpdateMode (AmrrWifiRemoteStation *station)
+AmrrWifiManager::UpdateMode (AmrrWifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
   if (Simulator::Now () < station->m_nextModeUpdate)
@@ -268,11 +278,12 @@ AmrrWifiManager::UpdateMode (AmrrWifiRemoteStation *station)
   if (IsSuccess (station) && IsEnough (station))
     {
       station->m_success++;
-      NS_LOG_DEBUG ("++ success=" << station->m_success << " successThreshold=" << station->m_successThreshold <<
-                    " tx_ok=" << station->m_tx_ok << " tx_err=" << station->m_tx_err << " tx_retr=" << station->m_tx_retr <<
-                    " rate=" << +station->m_txrate << " n-supported-rates=" << +GetNSupported (station));
-      if (station->m_success >= station->m_successThreshold
-          && !IsMaxRate (station))
+      NS_LOG_DEBUG (
+          "++ success=" << station->m_success << " successThreshold=" << station->m_successThreshold
+                        << " tx_ok=" << station->m_tx_ok << " tx_err=" << station->m_tx_err
+                        << " tx_retr=" << station->m_tx_retr << " rate=" << +station->m_txrate
+                        << " n-supported-rates=" << +GetNSupported (station));
+      if (station->m_success >= station->m_successThreshold && !IsMaxRate (station))
         {
           station->m_recovery = true;
           station->m_success = 0;
@@ -287,16 +298,18 @@ AmrrWifiManager::UpdateMode (AmrrWifiRemoteStation *station)
   else if (IsFailure (station))
     {
       station->m_success = 0;
-      NS_LOG_DEBUG ("-- success=" << station->m_success << " successThreshold=" << station->m_successThreshold <<
-                    " tx_ok=" << station->m_tx_ok << " tx_err=" << station->m_tx_err << " tx_retr=" << station->m_tx_retr <<
-                    " rate=" << +station->m_txrate << " n-supported-rates=" << +GetNSupported (station));
+      NS_LOG_DEBUG (
+          "-- success=" << station->m_success << " successThreshold=" << station->m_successThreshold
+                        << " tx_ok=" << station->m_tx_ok << " tx_err=" << station->m_tx_err
+                        << " tx_retr=" << station->m_tx_retr << " rate=" << +station->m_txrate
+                        << " n-supported-rates=" << +GetNSupported (station));
       if (!IsMinRate (station))
         {
           if (station->m_recovery)
             {
               station->m_successThreshold *= 2;
-              station->m_successThreshold = std::min (station->m_successThreshold,
-                                                      m_maxSuccessThreshold);
+              station->m_successThreshold
+                  = std::min (station->m_successThreshold, m_maxSuccessThreshold);
             }
           else
             {
@@ -319,10 +332,10 @@ AmrrWifiManager::UpdateMode (AmrrWifiRemoteStation *station)
 }
 
 WifiTxVector
-AmrrWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowedWidth)
+AmrrWifiManager::DoGetDataTxVector (WifiRemoteStation* st, uint16_t allowedWidth)
 {
   NS_LOG_FUNCTION (this << st << allowedWidth);
-  AmrrWifiRemoteStation *station = static_cast<AmrrWifiRemoteStation*> (st);
+  AmrrWifiRemoteStation* station = static_cast<AmrrWifiRemoteStation*> (st);
   UpdateMode (station);
   NS_ASSERT (station->m_txrate < GetNSupported (station));
   uint8_t rateIndex;
@@ -375,14 +388,23 @@ AmrrWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowedWidth
       NS_LOG_DEBUG ("New datarate: " << rate);
       m_currentRate = rate;
     }
-  return WifiTxVector (mode, GetDefaultTxPowerLevel (), GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), 800, 1, 1, 0, channelWidth, GetAggregation (station));
+  return WifiTxVector (
+      mode,
+      GetDefaultTxPowerLevel (),
+      GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()),
+      800,
+      1,
+      1,
+      0,
+      channelWidth,
+      GetAggregation (station));
 }
 
 WifiTxVector
-AmrrWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
+AmrrWifiManager::DoGetRtsTxVector (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  AmrrWifiRemoteStation *station = static_cast<AmrrWifiRemoteStation*> (st);
+  AmrrWifiRemoteStation* station = static_cast<AmrrWifiRemoteStation*> (st);
   uint16_t channelWidth = GetChannelWidth (station);
   if (channelWidth > 20 && channelWidth != 22)
     {
@@ -398,7 +420,16 @@ AmrrWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
     {
       mode = GetNonErpSupported (station, 0);
     }
-  return WifiTxVector (mode, GetDefaultTxPowerLevel (), GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), 800, 1, 1, 0, channelWidth, GetAggregation (station));
+  return WifiTxVector (
+      mode,
+      GetDefaultTxPowerLevel (),
+      GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()),
+      800,
+      1,
+      1,
+      0,
+      channelWidth,
+      GetAggregation (station));
 }
 
-} //namespace ns3
+} // namespace ns3

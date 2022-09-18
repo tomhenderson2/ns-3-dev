@@ -20,13 +20,15 @@
 #ifdef NS3_OPENFLOW
 
 #include "openflow-switch-helper.h"
-#include "ns3/log.h"
-#include "ns3/openflow-switch-net-device.h"
-#include "ns3/openflow-interface.h"
-#include "ns3/node.h"
-#include "ns3/names.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/node.h"
+#include "ns3/openflow-interface.h"
+#include "ns3/openflow-switch-net-device.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("OpenFlowSwitchHelper");
 
@@ -37,14 +39,16 @@ OpenFlowSwitchHelper::OpenFlowSwitchHelper ()
 }
 
 void
-OpenFlowSwitchHelper::SetDeviceAttribute (std::string n1, const AttributeValue &v1)
+OpenFlowSwitchHelper::SetDeviceAttribute (std::string n1, const AttributeValue& v1)
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_deviceFactory.Set (n1, v1);
 }
 
 NetDeviceContainer
-OpenFlowSwitchHelper::Install (Ptr<Node> node, NetDeviceContainer c, Ptr<ns3::ofi::Controller> controller)
+OpenFlowSwitchHelper::Install (Ptr<Node> node,
+                               NetDeviceContainer c,
+                               Ptr<ns3::ofi::Controller> controller)
 {
   NS_LOG_FUNCTION_NOARGS ();
   NS_LOG_INFO ("**** Install switch device on node " << node->GetId ());

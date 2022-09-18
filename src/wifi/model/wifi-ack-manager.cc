@@ -18,13 +18,15 @@
  * Author: Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
 #include "wifi-ack-manager.h"
-#include "wifi-psdu.h"
+
 #include "wifi-mac.h"
+#include "wifi-psdu.h"
 
+#include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiAckManager");
 
@@ -33,15 +35,12 @@ NS_OBJECT_ENSURE_REGISTERED (WifiAckManager);
 TypeId
 WifiAckManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiAckManager")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-  ;
+  static TypeId tid = TypeId ("ns3::WifiAckManager").SetParent<Object> ().SetGroupName ("Wifi");
   return tid;
 }
 
 WifiAckManager::WifiAckManager ()
-  : m_linkId (0)
+    : m_linkId (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -74,7 +73,8 @@ WifiAckManager::SetLinkId (uint8_t linkId)
 }
 
 void
-WifiAckManager::SetQosAckPolicy (Ptr<WifiMacQueueItem> item, const WifiAcknowledgment* acknowledgment)
+WifiAckManager::SetQosAckPolicy (Ptr<WifiMacQueueItem> item,
+                                 const WifiAcknowledgment* acknowledgment)
 {
   NS_LOG_FUNCTION (*item << acknowledgment);
 
@@ -107,4 +107,4 @@ WifiAckManager::SetQosAckPolicy (Ptr<WifiPsdu> psdu, const WifiAcknowledgment* a
     }
 }
 
-} //namespace ns3
+} // namespace ns3

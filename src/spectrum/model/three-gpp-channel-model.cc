@@ -21,29 +21,32 @@
  */
 
 #include "three-gpp-channel-model.h"
-#include "ns3/log.h"
-#include "ns3/phased-array-model.h"
-#include "ns3/node.h"
+
 #include "ns3/double.h"
-#include "ns3/string.h"
 #include "ns3/integer.h"
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
+#include "ns3/node.h"
+#include "ns3/phased-array-model.h"
+#include "ns3/pointer.h"
+#include "ns3/string.h"
+#include <ns3/simulator.h>
+
 #include <algorithm>
 #include <random>
-#include "ns3/log.h"
-#include <ns3/simulator.h>
-#include "ns3/mobility-model.h"
-#include "ns3/pointer.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ThreeGppChannelModel");
 
 NS_OBJECT_ENSURE_REGISTERED (ThreeGppChannelModel);
 
-/// The ray offset angles within a cluster, given for rms angle spread normalized to 1. (Table 7.5-3)
-static const double offSetAlpha[20] = {
-  0.0447, -0.0447, 0.1413, -0.1413, 0.2492, -0.2492, 0.3715, -0.3715, 0.5129, -0.5129,
-  0.6797, -0.6797, 0.8844, -0.8844, 1.1481, -1.1481, 1.5195, -1.5195, 2.1551, -2.1551};
+/// The ray offset angles within a cluster, given for rms angle spread normalized to 1.
+/// (Table 7.5-3)
+static const double offSetAlpha[20]
+    = { 0.0447, -0.0447, 0.1413, -0.1413, 0.2492, -0.2492, 0.3715, -0.3715, 0.5129, -0.5129,
+        0.6797, -0.6797, 0.8844, -0.8844, 1.1481, -1.1481, 1.5195, -1.5195, 2.1551, -2.1551 };
 
 /**
  * The square root matrix for <em>RMa LOS</em>, which is generated using the
@@ -54,13 +57,13 @@ static const double offSetAlpha[20] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_RMa_LOS[7][7] = {
-  {1, 0, 0, 0, 0, 0, 0},
-  {0, 1, 0, 0, 0, 0, 0},
-  {-0.5, 0, 0.866025, 0, 0, 0, 0},
-  {0, 0, 0, 1, 0, 0, 0},
-  {0, 0, 0, 0, 1, 0, 0},
-  {0.01, 0, -0.0519615, 0.73, -0.2, 0.651383, 0},
-  {-0.17, -0.02, 0.21362, -0.14, 0.24, 0.142773, 0.909661},
+  { 1, 0, 0, 0, 0, 0, 0 },
+  { 0, 1, 0, 0, 0, 0, 0 },
+  { -0.5, 0, 0.866025, 0, 0, 0, 0 },
+  { 0, 0, 0, 1, 0, 0, 0 },
+  { 0, 0, 0, 0, 1, 0, 0 },
+  { 0.01, 0, -0.0519615, 0.73, -0.2, 0.651383, 0 },
+  { -0.17, -0.02, 0.21362, -0.14, 0.24, 0.142773, 0.909661 },
 };
 
 /**
@@ -73,12 +76,12 @@ static const double sqrtC_RMa_LOS[7][7] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_RMa_NLOS[6][6] = {
-  {1, 0, 0, 0, 0, 0},
-  {-0.5, 0.866025, 0, 0, 0, 0},
-  {0.6, -0.11547, 0.791623, 0, 0, 0},
-  {0, 0, 0, 1, 0, 0},
-  {-0.04, -0.138564, 0.540662, -0.18, 0.809003, 0},
-  {-0.25, -0.606218, -0.240013, 0.26, -0.231685, 0.625392},
+  { 1, 0, 0, 0, 0, 0 },
+  { -0.5, 0.866025, 0, 0, 0, 0 },
+  { 0.6, -0.11547, 0.791623, 0, 0, 0 },
+  { 0, 0, 0, 1, 0, 0 },
+  { -0.04, -0.138564, 0.540662, -0.18, 0.809003, 0 },
+  { -0.25, -0.606218, -0.240013, 0.26, -0.231685, 0.625392 },
 };
 
 /**
@@ -90,12 +93,12 @@ static const double sqrtC_RMa_NLOS[6][6] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_RMa_O2I[6][6] = {
-  {1, 0, 0, 0, 0, 0},
-  {0, 1, 0, 0, 0, 0},
-  {0, 0, 1, 0, 0, 0},
-  {0, 0, -0.7, 0.714143, 0, 0},
-  {0, 0, 0.66, -0.123225, 0.741091, 0},
-  {0, 0, 0.47, 0.152631, -0.393194, 0.775373},
+  { 1, 0, 0, 0, 0, 0 },
+  { 0, 1, 0, 0, 0, 0 },
+  { 0, 0, 1, 0, 0, 0 },
+  { 0, 0, -0.7, 0.714143, 0, 0 },
+  { 0, 0, 0.66, -0.123225, 0.741091, 0 },
+  { 0, 0, 0.47, 0.152631, -0.393194, 0.775373 },
 };
 
 /**
@@ -107,13 +110,13 @@ static const double sqrtC_RMa_O2I[6][6] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_UMa_LOS[7][7] = {
-  {1, 0, 0, 0, 0, 0, 0},
-  {0, 1, 0, 0, 0, 0, 0},
-  {-0.4, -0.4, 0.824621, 0, 0, 0, 0},
-  {-0.5, 0, 0.242536, 0.83137, 0, 0, 0},
-  {-0.5, -0.2, 0.630593, -0.484671, 0.278293, 0, 0},
-  {0, 0, -0.242536, 0.672172, 0.642214, 0.27735, 0},
-  {-0.8, 0, -0.388057, -0.367926, 0.238537, -3.58949e-15, 0.130931},
+  { 1, 0, 0, 0, 0, 0, 0 },
+  { 0, 1, 0, 0, 0, 0, 0 },
+  { -0.4, -0.4, 0.824621, 0, 0, 0, 0 },
+  { -0.5, 0, 0.242536, 0.83137, 0, 0, 0 },
+  { -0.5, -0.2, 0.630593, -0.484671, 0.278293, 0, 0 },
+  { 0, 0, -0.242536, 0.672172, 0.642214, 0.27735, 0 },
+  { -0.8, 0, -0.388057, -0.367926, 0.238537, -3.58949e-15, 0.130931 },
 };
 
 /**
@@ -126,12 +129,12 @@ static const double sqrtC_UMa_LOS[7][7] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_UMa_NLOS[6][6] = {
-  {1, 0, 0, 0, 0, 0},
-  {-0.4, 0.916515, 0, 0, 0, 0},
-  {-0.6, 0.174574, 0.78072, 0, 0, 0},
-  {0, 0.654654, 0.365963, 0.661438, 0, 0},
-  {0, -0.545545, 0.762422, 0.118114, 0.327327, 0},
-  {-0.4, -0.174574, -0.396459, 0.392138, 0.49099, 0.507445},
+  { 1, 0, 0, 0, 0, 0 },
+  { -0.4, 0.916515, 0, 0, 0, 0 },
+  { -0.6, 0.174574, 0.78072, 0, 0, 0 },
+  { 0, 0.654654, 0.365963, 0.661438, 0, 0 },
+  { 0, -0.545545, 0.762422, 0.118114, 0.327327, 0 },
+  { -0.4, -0.174574, -0.396459, 0.392138, 0.49099, 0.507445 },
 };
 
 /**
@@ -143,12 +146,12 @@ static const double sqrtC_UMa_NLOS[6][6] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_UMa_O2I[6][6] = {
-  {1, 0, 0, 0, 0, 0},
-  {-0.5, 0.866025, 0, 0, 0, 0},
-  {0.2, 0.57735, 0.791623, 0, 0, 0},
-  {0, 0.46188, -0.336861, 0.820482, 0, 0},
-  {0, -0.69282, 0.252646, 0.493742, 0.460857, 0},
-  {0, -0.23094, 0.16843, 0.808554, -0.220827, 0.464515},
+  { 1, 0, 0, 0, 0, 0 },
+  { -0.5, 0.866025, 0, 0, 0, 0 },
+  { 0.2, 0.57735, 0.791623, 0, 0, 0 },
+  { 0, 0.46188, -0.336861, 0.820482, 0, 0 },
+  { 0, -0.69282, 0.252646, 0.493742, 0.460857, 0 },
+  { 0, -0.23094, 0.16843, 0.808554, -0.220827, 0.464515 },
 
 };
 
@@ -161,13 +164,13 @@ static const double sqrtC_UMa_O2I[6][6] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_UMi_LOS[7][7] = {
-  {1, 0, 0, 0, 0, 0, 0},
-  {0.5, 0.866025, 0, 0, 0, 0, 0},
-  {-0.4, -0.57735, 0.711805, 0, 0, 0, 0},
-  {-0.5, 0.057735, 0.468293, 0.726201, 0, 0, 0},
-  {-0.4, -0.11547, 0.805464, -0.23482, 0.350363, 0, 0},
-  {0, 0, 0, 0.688514, 0.461454, 0.559471, 0},
-  {0, 0, 0.280976, 0.231921, -0.490509, 0.11916, 0.782603},
+  { 1, 0, 0, 0, 0, 0, 0 },
+  { 0.5, 0.866025, 0, 0, 0, 0, 0 },
+  { -0.4, -0.57735, 0.711805, 0, 0, 0, 0 },
+  { -0.5, 0.057735, 0.468293, 0.726201, 0, 0, 0 },
+  { -0.4, -0.11547, 0.805464, -0.23482, 0.350363, 0, 0 },
+  { 0, 0, 0, 0.688514, 0.461454, 0.559471, 0 },
+  { 0, 0, 0.280976, 0.231921, -0.490509, 0.11916, 0.782603 },
 };
 
 /**
@@ -180,12 +183,12 @@ static const double sqrtC_UMi_LOS[7][7] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_UMi_NLOS[6][6] = {
-  {1, 0, 0, 0, 0, 0},
-  {-0.7, 0.714143, 0, 0, 0, 0},
-  {0, 0, 1, 0, 0, 0},
-  {-0.4, 0.168034, 0, 0.90098, 0, 0},
-  {0, -0.70014, 0.5, 0.130577, 0.4927, 0},
-  {0, 0, 0.5, 0.221981, -0.566238, 0.616522},
+  { 1, 0, 0, 0, 0, 0 },
+  { -0.7, 0.714143, 0, 0, 0, 0 },
+  { 0, 0, 1, 0, 0, 0 },
+  { -0.4, 0.168034, 0, 0.90098, 0, 0 },
+  { 0, -0.70014, 0.5, 0.130577, 0.4927, 0 },
+  { 0, 0, 0.5, 0.221981, -0.566238, 0.616522 },
 };
 
 /**
@@ -197,12 +200,12 @@ static const double sqrtC_UMi_NLOS[6][6] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_UMi_O2I[6][6] = {
-  {1, 0, 0, 0, 0, 0},
-  {-0.5, 0.866025, 0, 0, 0, 0},
-  {0.2, 0.57735, 0.791623, 0, 0, 0},
-  {0, 0.46188, -0.336861, 0.820482, 0, 0},
-  {0, -0.69282, 0.252646, 0.493742, 0.460857, 0},
-  {0, -0.23094, 0.16843, 0.808554, -0.220827, 0.464515},
+  { 1, 0, 0, 0, 0, 0 },
+  { -0.5, 0.866025, 0, 0, 0, 0 },
+  { 0.2, 0.57735, 0.791623, 0, 0, 0 },
+  { 0, 0.46188, -0.336861, 0.820482, 0, 0 },
+  { 0, -0.69282, 0.252646, 0.493742, 0.460857, 0 },
+  { 0, -0.23094, 0.16843, 0.808554, -0.220827, 0.464515 },
 };
 
 /**
@@ -214,13 +217,13 @@ static const double sqrtC_UMi_O2I[6][6] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_office_LOS[7][7] = {
-  {1, 0, 0, 0, 0, 0, 0},
-  {0.5, 0.866025, 0, 0, 0, 0, 0},
-  {-0.8, -0.11547, 0.588784, 0, 0, 0, 0},
-  {-0.4, 0.23094, 0.520847, 0.717903, 0, 0, 0},
-  {-0.5, 0.288675, 0.73598, -0.348236, 0.0610847, 0, 0},
-  {0.2, -0.11547, 0.418943, 0.541106, 0.219905, 0.655744, 0},
-  {0.3, -0.057735, 0.73598, -0.348236, 0.0610847, -0.304997, 0.383375},
+  { 1, 0, 0, 0, 0, 0, 0 },
+  { 0.5, 0.866025, 0, 0, 0, 0, 0 },
+  { -0.8, -0.11547, 0.588784, 0, 0, 0, 0 },
+  { -0.4, 0.23094, 0.520847, 0.717903, 0, 0, 0 },
+  { -0.5, 0.288675, 0.73598, -0.348236, 0.0610847, 0, 0 },
+  { 0.2, -0.11547, 0.418943, 0.541106, 0.219905, 0.655744, 0 },
+  { 0.3, -0.057735, 0.73598, -0.348236, 0.0610847, -0.304997, 0.383375 },
 };
 
 /**
@@ -233,12 +236,12 @@ static const double sqrtC_office_LOS[7][7] = {
  * https://github.com/nyuwireless-unipd/ns3-mmwave/blob/master/src/mmwave/model/BeamFormingMatrix/SqrtMatrix.m
  */
 static const double sqrtC_office_NLOS[6][6] = {
-  {1, 0, 0, 0, 0, 0},
-  {-0.5, 0.866025, 0, 0, 0, 0},
-  {0, 0.46188, 0.886942, 0, 0, 0},
-  {-0.4, -0.23094, 0.120263, 0.878751, 0, 0},
-  {0, -0.311769, 0.55697, -0.249198, 0.728344, 0},
-  {0, -0.069282, 0.295397, 0.430696, 0.468462, 0.709214},
+  { 1, 0, 0, 0, 0, 0 },
+  { -0.5, 0.866025, 0, 0, 0, 0 },
+  { 0, 0.46188, 0.886942, 0, 0, 0 },
+  { -0.4, -0.23094, 0.120263, 0.878751, 0, 0 },
+  { 0, -0.311769, 0.55697, -0.249198, 0.728344, 0 },
+  { 0, -0.069282, 0.295397, 0.430696, 0.468462, 0.709214 },
 };
 
 ThreeGppChannelModel::ThreeGppChannelModel ()
@@ -274,63 +277,66 @@ ThreeGppChannelModel::DoDispose ()
 TypeId
 ThreeGppChannelModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ThreeGppChannelModel")
-    .SetGroupName ("Spectrum")
-    .SetParent<MatrixBasedChannelModel> ()
-    .AddConstructor<ThreeGppChannelModel> ()
-    .AddAttribute ("Frequency",
-                   "The operating Frequency in Hz",
-                   DoubleValue (500.0e6),
-                   MakeDoubleAccessor (&ThreeGppChannelModel::SetFrequency,
-                                       &ThreeGppChannelModel::GetFrequency),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Scenario",
-                   "The 3GPP scenario (RMa, UMa, UMi-StreetCanyon, InH-OfficeOpen, InH-OfficeMixed)",
-                   StringValue ("UMa"),
-                   MakeStringAccessor (&ThreeGppChannelModel::SetScenario,
-                                       &ThreeGppChannelModel::GetScenario),
-                   MakeStringChecker ())
-    .AddAttribute ("ChannelConditionModel",
-                   "Pointer to the channel condition model",
-                   PointerValue (),
-                   MakePointerAccessor (&ThreeGppChannelModel::SetChannelConditionModel,
-                                        &ThreeGppChannelModel::GetChannelConditionModel),
-                   MakePointerChecker<ChannelConditionModel> ())
-    .AddAttribute ("UpdatePeriod",
-                   "Specify the channel coherence time",
-                   TimeValue (MilliSeconds (0)),
-                   MakeTimeAccessor (&ThreeGppChannelModel::m_updatePeriod),
-                   MakeTimeChecker ())
-    // attributes for the blockage model
-    .AddAttribute ("Blockage",
-                   "Enable blockage model A (sec 7.6.4.1)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&ThreeGppChannelModel::m_blockage),
-                   MakeBooleanChecker ())
-    .AddAttribute ("NumNonselfBlocking",
-                   "number of non-self-blocking regions",
-                   IntegerValue (4),
-                   MakeIntegerAccessor (&ThreeGppChannelModel::m_numNonSelfBlocking),
-                   MakeIntegerChecker<uint16_t> ())
-    .AddAttribute ("PortraitMode",
-                   "true for portrait mode, false for landscape mode",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&ThreeGppChannelModel::m_portraitMode),
-                   MakeBooleanChecker ())
-    .AddAttribute ("BlockerSpeed",
-                   "The speed of moving blockers, the unit is m/s",
-                   DoubleValue (1),
-                   MakeDoubleAccessor (&ThreeGppChannelModel::m_blockerSpeed),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("vScatt",
-                   "Maximum speed of the vehicle in the layout (see 3GPP TR 37.885 v15.3.0, Sec. 6.2.3)."
-                   "Used to compute the additional contribution for the Doppler of"
-                   "delayed (reflected) paths",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&ThreeGppChannelModel::m_vScatt),
-                   MakeDoubleChecker<double> (0.0))
+  static TypeId tid
+      = TypeId ("ns3::ThreeGppChannelModel")
+            .SetGroupName ("Spectrum")
+            .SetParent<MatrixBasedChannelModel> ()
+            .AddConstructor<ThreeGppChannelModel> ()
+            .AddAttribute ("Frequency",
+                           "The operating Frequency in Hz",
+                           DoubleValue (500.0e6),
+                           MakeDoubleAccessor (&ThreeGppChannelModel::SetFrequency,
+                                               &ThreeGppChannelModel::GetFrequency),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "Scenario",
+                "The 3GPP scenario (RMa, UMa, UMi-StreetCanyon, InH-OfficeOpen, InH-OfficeMixed)",
+                StringValue ("UMa"),
+                MakeStringAccessor (&ThreeGppChannelModel::SetScenario,
+                                    &ThreeGppChannelModel::GetScenario),
+                MakeStringChecker ())
+            .AddAttribute ("ChannelConditionModel",
+                           "Pointer to the channel condition model",
+                           PointerValue (),
+                           MakePointerAccessor (&ThreeGppChannelModel::SetChannelConditionModel,
+                                                &ThreeGppChannelModel::GetChannelConditionModel),
+                           MakePointerChecker<ChannelConditionModel> ())
+            .AddAttribute ("UpdatePeriod",
+                           "Specify the channel coherence time",
+                           TimeValue (MilliSeconds (0)),
+                           MakeTimeAccessor (&ThreeGppChannelModel::m_updatePeriod),
+                           MakeTimeChecker ())
+            // attributes for the blockage model
+            .AddAttribute ("Blockage",
+                           "Enable blockage model A (sec 7.6.4.1)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&ThreeGppChannelModel::m_blockage),
+                           MakeBooleanChecker ())
+            .AddAttribute ("NumNonselfBlocking",
+                           "number of non-self-blocking regions",
+                           IntegerValue (4),
+                           MakeIntegerAccessor (&ThreeGppChannelModel::m_numNonSelfBlocking),
+                           MakeIntegerChecker<uint16_t> ())
+            .AddAttribute ("PortraitMode",
+                           "true for portrait mode, false for landscape mode",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&ThreeGppChannelModel::m_portraitMode),
+                           MakeBooleanChecker ())
+            .AddAttribute ("BlockerSpeed",
+                           "The speed of moving blockers, the unit is m/s",
+                           DoubleValue (1),
+                           MakeDoubleAccessor (&ThreeGppChannelModel::m_blockerSpeed),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("vScatt",
+                           "Maximum speed of the vehicle in the layout (see 3GPP TR 37.885 "
+                           "v15.3.0, Sec. 6.2.3)."
+                           "Used to compute the additional contribution for the Doppler of"
+                           "delayed (reflected) paths",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&ThreeGppChannelModel::m_vScatt),
+                           MakeDoubleChecker<double> (0.0))
 
-  ;
+      ;
   return tid;
 }
 
@@ -352,7 +358,8 @@ void
 ThreeGppChannelModel::SetFrequency (double f)
 {
   NS_LOG_FUNCTION (this);
-  NS_ASSERT_MSG (f >= 500.0e6 && f <= 100.0e9, "Frequency should be between 0.5 and 100 GHz but is " << f);
+  NS_ASSERT_MSG (f >= 500.0e6 && f <= 100.0e9,
+                 "Frequency should be between 0.5 and 100 GHz but is " << f);
   m_frequency = f;
 }
 
@@ -364,12 +371,12 @@ ThreeGppChannelModel::GetFrequency () const
 }
 
 void
-ThreeGppChannelModel::SetScenario (const std::string &scenario)
+ThreeGppChannelModel::SetScenario (const std::string& scenario)
 {
   NS_LOG_FUNCTION (this);
   NS_ASSERT_MSG (scenario == "RMa" || scenario == "UMa" || scenario == "UMi-StreetCanyon"
-                 || scenario == "InH-OfficeOpen" || scenario == "InH-OfficeMixed"
-                 || scenario == "V2V-Urban" || scenario == "V2V-Highway",
+                     || scenario == "InH-OfficeOpen" || scenario == "InH-OfficeMixed"
+                     || scenario == "V2V-Urban" || scenario == "V2V-Highway",
                  "Unknown scenario, choose between: RMa, UMa, UMi-StreetCanyon, "
                  "InH-OfficeOpen, InH-OfficeMixed, V2V-Urban or V2V-Highway");
   m_scenario = scenario;
@@ -383,8 +390,10 @@ ThreeGppChannelModel::GetScenario () const
 }
 
 Ptr<const ThreeGppChannelModel::ParamsTable>
-ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondition, double hBS,
-                                        double hUT, double distance2D) const
+ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondition,
+                                        double hBS,
+                                        double hUT,
+                                        double distance2D) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -416,7 +425,8 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
           table3gpp->m_uLgZSA = 0.47;
           table3gpp->m_sigLgZSA = 0.40;
           table3gpp->m_uLgZSD = 0.34;
-          table3gpp->m_sigLgZSD = std::max (-1.0, -0.17 * (distance2D / 1000) - 0.01 * (hUT - 1.5) + 0.22);
+          table3gpp->m_sigLgZSD
+              = std::max (-1.0, -0.17 * (distance2D / 1000) - 0.01 * (hUT - 1.5) + 0.22);
           table3gpp->m_offsetZOD = 0;
           table3gpp->m_cDS = 3.91e-9;
           table3gpp->m_cASD = 2;
@@ -449,7 +459,8 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
           table3gpp->m_sigLgASA = 0.13;
           table3gpp->m_uLgZSA = 0.58;
           table3gpp->m_sigLgZSA = 0.37;
-          table3gpp->m_uLgZSD = std::max (-1.0, -0.19 * (distance2D / 1000) - 0.01 * (hUT - 1.5) + 0.28);
+          table3gpp->m_uLgZSD
+              = std::max (-1.0, -0.19 * (distance2D / 1000) - 0.01 * (hUT - 1.5) + 0.28);
           table3gpp->m_sigLgZSD = 0.30;
           table3gpp->m_offsetZOD = atan ((35 - 3.5) / distance2D) - atan ((35 - 1.5) / distance2D);
           table3gpp->m_cDS = 3.91e-9;
@@ -483,7 +494,8 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
           table3gpp->m_sigLgASA = 0.21;
           table3gpp->m_uLgZSA = 0.93;
           table3gpp->m_sigLgZSA = 0.22;
-          table3gpp->m_uLgZSD = std::max (-1.0, -0.19 * (distance2D / 1000) - 0.01 * (hUT - 1.5) + 0.28);
+          table3gpp->m_uLgZSD
+              = std::max (-1.0, -0.19 * (distance2D / 1000) - 0.01 * (hUT - 1.5) + 0.28);
           table3gpp->m_sigLgZSD = 0.30;
           table3gpp->m_offsetZOD = atan ((35 - 3.5) / distance2D) - atan ((35 - 1.5) / distance2D);
           table3gpp->m_cDS = 3.91e-9;
@@ -520,7 +532,8 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
           table3gpp->m_sigLgASA = 0.20;
           table3gpp->m_uLgZSA = 0.95;
           table3gpp->m_sigLgZSA = 0.16;
-          table3gpp->m_uLgZSD = std::max (-0.5, -2.1 * distance2D / 1000 - 0.01 * (hUT - 1.5) + 0.75);
+          table3gpp->m_uLgZSD
+              = std::max (-0.5, -2.1 * distance2D / 1000 - 0.01 * (hUT - 1.5) + 0.75);
           table3gpp->m_sigLgZSD = 0.40;
           table3gpp->m_offsetZOD = 0;
           table3gpp->m_cDS = std::max (0.25, -3.4084 * log10 (fcGHz) + 6.5622) * 1e-9;
@@ -620,11 +633,8 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
                       table3gpp->m_sqrtC[row][column] = sqrtC_UMa_O2I[row][column];
                     }
                 }
-
             }
-
         }
-
     }
   else if (m_scenario == "UMi-StreetCanyon")
     {
@@ -640,7 +650,8 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
           table3gpp->m_sigLgASA = 0.014 * log10 (1 + fcGHz) + 0.28;
           table3gpp->m_uLgZSA = -0.1 * log10 (1 + fcGHz) + 0.73;
           table3gpp->m_sigLgZSA = -0.04 * log10 (1 + fcGHz) + 0.34;
-          table3gpp->m_uLgZSD = std::max (-0.21, -14.8 * distance2D / 1000 + 0.01 * std::abs (hUT - hBS) + 0.83);
+          table3gpp->m_uLgZSD
+              = std::max (-0.21, -14.8 * distance2D / 1000 + 0.01 * std::abs (hUT - hBS) + 0.83);
           table3gpp->m_sigLgZSD = 0.35;
           table3gpp->m_offsetZOD = 0;
           table3gpp->m_cDS = 5e-9;
@@ -664,7 +675,8 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
         }
       else
         {
-          double uLgZSD = std::max (-0.5, -3.1 * distance2D / 1000 + 0.01 * std::max (hUT - hBS, 0.0) + 0.2);
+          double uLgZSD
+              = std::max (-0.5, -3.1 * distance2D / 1000 + 0.01 * std::max (hUT - hBS, 0.0) + 0.2);
           double offsetZOD = -1 * std::pow (10, -1.5 * log10 (std::max (10.0, distance2D)) + 3.3);
           if (!los && !o2i)
             {
@@ -865,7 +877,7 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
           table3gpp->m_cASD = 22;
           table3gpp->m_cASA = 22;
           table3gpp->m_cZSA = 7;
-          table3gpp->m_uK = 0; // N/A
+          table3gpp->m_uK = 0;   // N/A
           table3gpp->m_sigK = 0; // N/A
           table3gpp->m_rTau = 2.1;
           table3gpp->m_uXpr = 8;
@@ -991,7 +1003,9 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
         }
       else if (channelCondition->IsNlos ())
         {
-          NS_LOG_WARN ("The fast fading parameters for the NLOS condition in the Highway scenario are not defined in TR 37.885, use the ones defined in TDoc R1-1803671 instead");
+          NS_LOG_WARN (
+              "The fast fading parameters for the NLOS condition in the Highway scenario are not "
+              "defined in TR 37.885, use the ones defined in TDoc R1-1803671 instead");
 
           table3gpp->m_numOfCluster = 19;
           table3gpp->m_raysPerCluster = 20;
@@ -1010,7 +1024,7 @@ ThreeGppChannelModel::GetThreeGppTable (Ptr<const ChannelCondition> channelCondi
           table3gpp->m_cASD = 22;
           table3gpp->m_cASA = 22;
           table3gpp->m_cZSA = 7;
-          table3gpp->m_uK = 0; // N/A
+          table3gpp->m_uK = 0;   // N/A
           table3gpp->m_sigK = 0; // N/A
           table3gpp->m_rTau = 2.1;
           table3gpp->m_uXpr = 8;
@@ -1054,20 +1068,21 @@ ThreeGppChannelModel::ChannelParamsNeedsUpdate (Ptr<const ThreeGppChannelParams>
     }
 
   // if the coherence time is over the channel has to be updated
-  if (!m_updatePeriod.IsZero () && Simulator::Now () - channelParams->m_generatedTime > m_updatePeriod)
+  if (!m_updatePeriod.IsZero ()
+      && Simulator::Now () - channelParams->m_generatedTime > m_updatePeriod)
     {
-      NS_LOG_DEBUG ("Generation time " << channelParams->m_generatedTime.As (Time::NS) << " now " << Now ().As (Time::NS));
+      NS_LOG_DEBUG ("Generation time " << channelParams->m_generatedTime.As (Time::NS) << " now "
+                                       << Now ().As (Time::NS));
       update = true;
     }
 
   return update;
 }
 
-
 bool
-ThreeGppChannelModel::ChannelMatrixNeedsUpdate (Ptr<const ThreeGppChannelParams> channelParams, Ptr<const ChannelMatrix> channelMatrix)
+ThreeGppChannelModel::ChannelMatrixNeedsUpdate (Ptr<const ThreeGppChannelParams> channelParams,
+                                                Ptr<const ChannelMatrix> channelMatrix)
 {
-
   if (channelParams->m_generatedTime > channelMatrix->m_generatedTime)
     {
       return true;
@@ -1087,7 +1102,8 @@ ThreeGppChannelModel::GetChannel (Ptr<const MobilityModel> aMob,
   NS_LOG_FUNCTION (this);
 
   // Compute the channel params key. The key is reciprocal, i.e., key (a, b) = key (b, a)
-  uint64_t channelParamsKey = GetKey (aMob->GetObject<Node> ()->GetId (), bMob->GetObject<Node> ()->GetId ());
+  uint64_t channelParamsKey
+      = GetKey (aMob->GetObject<Node> ()->GetId (), bMob->GetObject<Node> ()->GetId ());
   // Compute the channel matrix key. The key is reciprocal, i.e., key (a, b) = key (b, a)
   uint64_t channelMatrixKey = GetKey (aAntenna->GetId (), bAntenna->GetId ());
 
@@ -1102,7 +1118,6 @@ ThreeGppChannelModel::GetChannel (Ptr<const MobilityModel> aMob,
   bool notFoundMatrix = false;
   Ptr<ChannelMatrix> channelMatrix;
   Ptr<ThreeGppChannelParams> channelParams;
-
 
   if (m_channelParamsMap.find (channelParamsKey) != m_channelParamsMap.end ())
     {
@@ -1130,14 +1145,14 @@ ThreeGppChannelModel::GetChannel (Ptr<const MobilityModel> aMob,
 
   if (notFoundParams || updateParams)
     {
-      //Step 4: Generate large scale parameters. All LSPS are uncorrelated.
-      //Step 5: Generate Delays.
-      //Step 6: Generate cluster powers.
-      //Step 7: Generate arrival and departure angles for both azimuth and elevation.
-      //Step 8: Coupling of rays within a cluster for both azimuth and elevation
-      //shuffle all the arrays to perform random coupling
-      //Step 9: Generate the cross polarization power ratios
-      //Step 10: Draw initial phases
+      // Step 4: Generate large scale parameters. All LSPS are uncorrelated.
+      // Step 5: Generate Delays.
+      // Step 6: Generate cluster powers.
+      // Step 7: Generate arrival and departure angles for both azimuth and elevation.
+      // Step 8: Coupling of rays within a cluster for both azimuth and elevation
+      // shuffle all the arrays to perform random coupling
+      // Step 9: Generate the cross polarization power ratios
+      // Step 10: Draw initial phases
       channelParams = GenerateChannelParameters (condition, table3gpp, aMob, bMob);
       // store or replace the channel parameters
       m_channelParamsMap[channelParamsKey] = channelParams;
@@ -1162,7 +1177,10 @@ ThreeGppChannelModel::GetChannel (Ptr<const MobilityModel> aMob,
     {
       // channel matrix not found or has to be updated, generate a new one
       channelMatrix = GetNewChannel (channelParams, table3gpp, aMob, bMob, aAntenna, bAntenna);
-      channelMatrix->m_antennaPair = std::make_pair (aAntenna->GetId (), bAntenna->GetId ()); // save antenna pair, with the exact order of s and u antennas at the moment of the channel generation
+      channelMatrix->m_antennaPair = std::make_pair (
+          aAntenna->GetId (),
+          bAntenna->GetId ()); // save antenna pair, with the exact order of s and u antennas at the
+                               // moment of the channel generation
 
       // store or replace the channel matrix in the channel map
       m_channelMatrixMap[channelMatrixKey] = channelMatrix;
@@ -1172,13 +1190,13 @@ ThreeGppChannelModel::GetChannel (Ptr<const MobilityModel> aMob,
 }
 
 Ptr<const MatrixBasedChannelModel::ChannelParams>
-ThreeGppChannelModel::GetParams (Ptr<const MobilityModel> aMob,
-                                 Ptr<const MobilityModel> bMob) const
+ThreeGppChannelModel::GetParams (Ptr<const MobilityModel> aMob, Ptr<const MobilityModel> bMob) const
 {
   NS_LOG_FUNCTION (this);
 
   // Compute the channel key. The key is reciprocal, i.e., key (a, b) = key (b, a)
-  uint64_t channelParamsKey = GetKey (aMob->GetObject<Node> ()->GetId (), bMob->GetObject<Node> ()->GetId ());
+  uint64_t channelParamsKey
+      = GetKey (aMob->GetObject<Node> ()->GetId (), bMob->GetObject<Node> ()->GetId ());
 
   if (m_channelParamsMap.find (channelParamsKey) != m_channelParamsMap.end ())
     {
@@ -1191,23 +1209,22 @@ ThreeGppChannelModel::GetParams (Ptr<const MobilityModel> aMob,
     }
 }
 
-
 Ptr<ThreeGppChannelModel::ThreeGppChannelParams>
 ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelCondition> channelCondition,
                                                  const Ptr<const ParamsTable> table3gpp,
                                                  const Ptr<const MobilityModel> aMob,
                                                  const Ptr<const MobilityModel> bMob) const
 {
-
   NS_LOG_FUNCTION (this);
   // create a channel matrix instance
   Ptr<ThreeGppChannelParams> channelParams = Create<ThreeGppChannelParams> ();
   channelParams->m_generatedTime = Simulator::Now ();
-  channelParams->m_nodeIds = std::make_pair (aMob->GetObject<Node> ()->GetId (), bMob->GetObject<Node> ()->GetId ());
+  channelParams->m_nodeIds
+      = std::make_pair (aMob->GetObject<Node> ()->GetId (), bMob->GetObject<Node> ()->GetId ());
   channelParams->m_losCondition = channelCondition->GetLosCondition ();
   channelParams->m_o2iCondition = channelCondition->GetO2iCondition ();
 
-  //Step 4: Generate large scale parameters. All LSPS are uncorrelated.
+  // Step 4: Generate large scale parameters. All LSPS are uncorrelated.
   DoubleVector LSPsIndep, LSPs;
   uint8_t paramNum = 6;
   if (channelParams->m_losCondition == ChannelCondition::LOS)
@@ -1215,7 +1232,7 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
       paramNum = 7;
     }
 
-  //Generate paramNum independent LSPs.
+  // Generate paramNum independent LSPs.
   for (uint8_t iter = 0; iter < paramNum; iter++)
     {
       LSPsIndep.push_back (m_normalRv->GetValue ());
@@ -1248,7 +1265,6 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
       ASA = pow (10, LSPs[3] * table3gpp->m_sigLgASA + table3gpp->m_uLgASA);
       ZSD = pow (10, LSPs[4] * table3gpp->m_sigLgZSD + table3gpp->m_uLgZSD);
       ZSA = pow (10, LSPs[5] * table3gpp->m_sigLgZSA + table3gpp->m_uLgZSA);
-
     }
   ASD = std::min (ASD, 104.0);
   ASA = std::min (ASA, 104.0);
@@ -1262,7 +1278,7 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
   NS_LOG_INFO ("K-factor=" << kFactor << ", DS=" << DS << ", ASD=" << ASD << ", ASA=" << ASA
                            << ", ZSD=" << ZSD << ", ZSA=" << ZSA);
 
-  //Step 5: Generate Delays.
+  // Step 5: Generate Delays.
   DoubleVector clusterDelay;
   double minTau = 100.0;
   for (uint8_t cIndex = 0; cIndex < table3gpp->m_numOfCluster; cIndex++)
@@ -1284,13 +1300,16 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
   /* since the scaled Los delays are not to be used in cluster power generation,
    * we will generate cluster power first and resume to compute Los cluster delay later.*/
 
-  //Step 6: Generate cluster powers.
+  // Step 6: Generate cluster powers.
   DoubleVector clusterPower;
   double powerSum = 0;
   for (uint8_t cIndex = 0; cIndex < table3gpp->m_numOfCluster; cIndex++)
     {
-      double power = exp (-1 * clusterDelay[cIndex] * (table3gpp->m_rTau - 1) / table3gpp->m_rTau / DS) *
-        pow (10, -1 * m_normalRv->GetValue () * table3gpp->m_perClusterShadowingStd / 10);                       //(7.5-5)
+      double power
+          = exp (-1 * clusterDelay[cIndex] * (table3gpp->m_rTau - 1) / table3gpp->m_rTau / DS)
+            * pow (10,
+                   -1 * m_normalRv->GetValue () * table3gpp->m_perClusterShadowingStd
+                       / 10); //(7.5-5)
       powerSum += power;
       clusterPower.push_back (power);
     }
@@ -1300,10 +1319,12 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
 
   for (uint8_t cIndex = 0; cIndex < table3gpp->m_numOfCluster; cIndex++)
     {
-      channelParams->m_clusterPower[cIndex] = channelParams->m_clusterPower[cIndex] / powerSum; //(7.5-6)
+      channelParams->m_clusterPower[cIndex]
+          = channelParams->m_clusterPower[cIndex] / powerSum; //(7.5-6)
     }
 
-  DoubleVector clusterPowerForAngles; // this power is only for equation (7.5-9) and (7.5-14), not for (7.5-22)
+  DoubleVector clusterPowerForAngles; // this power is only for equation (7.5-9) and (7.5-14), not
+                                      // for (7.5-22)
   if (channelParams->m_losCondition == ChannelCondition::LOS)
     {
       double kLinear = pow (10, kFactor / 10);
@@ -1312,12 +1333,13 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
         {
           if (cIndex == 0)
             {
-              clusterPowerForAngles.push_back (channelParams->m_clusterPower[cIndex] / (1 + kLinear) +
-                                               kLinear / (1 + kLinear));                  //(7.5-8)
+              clusterPowerForAngles.push_back (channelParams->m_clusterPower[cIndex] / (1 + kLinear)
+                                               + kLinear / (1 + kLinear)); //(7.5-8)
             }
           else
             {
-              clusterPowerForAngles.push_back (channelParams->m_clusterPower[cIndex] / (1 + kLinear)); //(7.5-8)
+              clusterPowerForAngles.push_back (channelParams->m_clusterPower[cIndex]
+                                               / (1 + kLinear)); //(7.5-8)
             }
           if (powerMax < clusterPowerForAngles[cIndex])
             {
@@ -1337,12 +1359,12 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
         }
     }
 
-  //remove clusters with less than -25 dB power compared to the maxim cluster power;
-  //double thresh = pow(10, -2.5);
+  // remove clusters with less than -25 dB power compared to the maxim cluster power;
+  // double thresh = pow(10, -2.5);
   double thresh = 0.0032;
   for (uint8_t cIndex = table3gpp->m_numOfCluster; cIndex > 0; cIndex--)
     {
-      if (clusterPowerForAngles[cIndex - 1] < thresh * powerMax )
+      if (clusterPowerForAngles[cIndex - 1] < thresh * powerMax)
         {
           clusterPowerForAngles.erase (clusterPowerForAngles.begin () + cIndex - 1);
           channelParams->m_clusterPower.erase (channelParams->m_clusterPower.begin () + cIndex - 1);
@@ -1355,95 +1377,98 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
   // Resume step 5 to compute the delay for LoS condition.
   if (channelParams->m_losCondition == ChannelCondition::LOS)
     {
-      double cTau = 0.7705 - 0.0433 * kFactor + 2e-4 * pow (kFactor,2) + 17e-6 * pow (kFactor,3);         //(7.5-3)
+      double cTau = 0.7705 - 0.0433 * kFactor + 2e-4 * pow (kFactor, 2)
+                    + 17e-6 * pow (kFactor, 3); //(7.5-3)
       for (uint8_t cIndex = 0; cIndex < channelParams->m_reducedClusterNumber; cIndex++)
         {
           clusterDelay[cIndex] = clusterDelay[cIndex] / cTau; //(7.5-4)
         }
     }
 
-  //Step 7: Generate arrival and departure angles for both azimuth and elevation.
+  // Step 7: Generate arrival and departure angles for both azimuth and elevation.
 
   double cNlos;
-  //According to table 7.5-6, only cluster number equals to 8, 10, 11, 12, 19 and 20 is valid.
-  //Not sure why the other cases are in Table 7.5-2.
+  // According to table 7.5-6, only cluster number equals to 8, 10, 11, 12, 19 and 20 is valid.
+  // Not sure why the other cases are in Table 7.5-2.
   switch (table3gpp->m_numOfCluster) // Table 7.5-2
     {
-      case 4:
-        cNlos = 0.779;
-        break;
-      case 5:
-        cNlos = 0.860;
-        break;
-      case 8:
-        cNlos = 1.018;
-        break;
-      case 10:
-        cNlos = 1.090;
-        break;
-      case 11:
-        cNlos = 1.123;
-        break;
-      case 12:
-        cNlos = 1.146;
-        break;
-      case 14:
-        cNlos = 1.190;
-        break;
-      case 15:
-        cNlos = 1.221;
-        break;
-      case 16:
-        cNlos = 1.226;
-        break;
-      case 19:
-        cNlos = 1.273;
-        break;
-      case 20:
-        cNlos = 1.289;
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid cluster number");
+    case 4:
+      cNlos = 0.779;
+      break;
+    case 5:
+      cNlos = 0.860;
+      break;
+    case 8:
+      cNlos = 1.018;
+      break;
+    case 10:
+      cNlos = 1.090;
+      break;
+    case 11:
+      cNlos = 1.123;
+      break;
+    case 12:
+      cNlos = 1.146;
+      break;
+    case 14:
+      cNlos = 1.190;
+      break;
+    case 15:
+      cNlos = 1.221;
+      break;
+    case 16:
+      cNlos = 1.226;
+      break;
+    case 19:
+      cNlos = 1.273;
+      break;
+    case 20:
+      cNlos = 1.289;
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid cluster number");
     }
 
   double cPhi = cNlos;
 
   if (channelParams->m_losCondition == ChannelCondition::LOS)
     {
-      cPhi *= (1.1035 - 0.028 * kFactor - 2e-3 * pow (kFactor, 2) + 1e-4 * pow (kFactor, 3)); //(7.5-10))
+      cPhi *= (1.1035 - 0.028 * kFactor - 2e-3 * pow (kFactor, 2)
+               + 1e-4 * pow (kFactor, 3)); //(7.5-10))
     }
 
-  switch (table3gpp->m_numOfCluster) //Table 7.5-4
+  switch (table3gpp->m_numOfCluster) // Table 7.5-4
     {
-      case 8:
-        cNlos = 0.889;
-        break;
-      case 10:
-        cNlos = 0.957;
-        break;
-      case 11:
-        cNlos = 1.031;
-        break;
-      case 12:
-        cNlos = 1.104;
-        break;
-      case 15:
-        cNlos = 1.1088;
-        break;
-      case 19:
-        cNlos = 1.184;
-        break;
-      case 20:
-        cNlos = 1.178;
-        break;
-      default:
-        NS_FATAL_ERROR ("Invalid cluster number");
+    case 8:
+      cNlos = 0.889;
+      break;
+    case 10:
+      cNlos = 0.957;
+      break;
+    case 11:
+      cNlos = 1.031;
+      break;
+    case 12:
+      cNlos = 1.104;
+      break;
+    case 15:
+      cNlos = 1.1088;
+      break;
+    case 19:
+      cNlos = 1.184;
+      break;
+    case 20:
+      cNlos = 1.178;
+      break;
+    default:
+      NS_FATAL_ERROR ("Invalid cluster number");
     }
 
   double cTheta = cNlos;
   if (channelCondition->IsLos ())
     {
-      cTheta *= (1.3086 + 0.0339 * kFactor - 0.0077 * pow (kFactor, 2) + 2e-4 * pow (kFactor, 3)); //(7.5-15)
+      cTheta *= (1.3086 + 0.0339 * kFactor - 0.0077 * pow (kFactor, 2)
+                 + 2e-4 * pow (kFactor, 3)); //(7.5-15)
     }
 
   DoubleVector clusterAoa, clusterAod, clusterZoa, clusterZod;
@@ -1468,23 +1493,29 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
         {
           Xn = -1;
         }
-      clusterAoa[cIndex] = clusterAoa[cIndex] * Xn + (m_normalRv->GetValue () * ASA / 7) + RadiansToDegrees (uAngle.GetAzimuth ());        //(7.5-11)
-      clusterAod[cIndex] = clusterAod[cIndex] * Xn + (m_normalRv->GetValue () * ASD / 7) + RadiansToDegrees (sAngle.GetAzimuth ());
+      clusterAoa[cIndex] = clusterAoa[cIndex] * Xn + (m_normalRv->GetValue () * ASA / 7)
+                           + RadiansToDegrees (uAngle.GetAzimuth ()); //(7.5-11)
+      clusterAod[cIndex] = clusterAod[cIndex] * Xn + (m_normalRv->GetValue () * ASD / 7)
+                           + RadiansToDegrees (sAngle.GetAzimuth ());
       if (channelCondition->IsO2i ())
         {
-          clusterZoa[cIndex] = clusterZoa[cIndex] * Xn + (m_normalRv->GetValue () * ZSA / 7) + 90;            //(7.5-16)
+          clusterZoa[cIndex]
+              = clusterZoa[cIndex] * Xn + (m_normalRv->GetValue () * ZSA / 7) + 90; //(7.5-16)
         }
       else
         {
-          clusterZoa[cIndex] = clusterZoa[cIndex] * Xn + (m_normalRv->GetValue () * ZSA / 7) + RadiansToDegrees (uAngle.GetInclination ());            //(7.5-16)
+          clusterZoa[cIndex] = clusterZoa[cIndex] * Xn + (m_normalRv->GetValue () * ZSA / 7)
+                               + RadiansToDegrees (uAngle.GetInclination ()); //(7.5-16)
         }
-      clusterZod[cIndex] = clusterZod[cIndex] * Xn + (m_normalRv->GetValue () * ZSD / 7) + RadiansToDegrees (sAngle.GetInclination ()) + table3gpp->m_offsetZOD;        //(7.5-19)
+      clusterZod[cIndex] = clusterZod[cIndex] * Xn + (m_normalRv->GetValue () * ZSD / 7)
+                           + RadiansToDegrees (sAngle.GetInclination ())
+                           + table3gpp->m_offsetZOD; //(7.5-19)
     }
 
   if (channelParams->m_losCondition == ChannelCondition::LOS)
     {
-      // The 7.5-12 can be rewrite as Theta_n,ZOA = Theta_n,ZOA - (Theta_1,ZOA - Theta_LOS,ZOA) = Theta_n,ZOA - diffZOA,
-      // Similar as AOD, ZSA and ZSD.
+      // The 7.5-12 can be rewrite as Theta_n,ZOA = Theta_n,ZOA - (Theta_1,ZOA - Theta_LOS,ZOA) =
+      // Theta_n,ZOA - diffZOA, Similar as AOD, ZSA and ZSD.
       double diffAoa = clusterAoa[0] - RadiansToDegrees (uAngle.GetAzimuth ());
       double diffAod = clusterAod[0] - RadiansToDegrees (sAngle.GetAzimuth ());
       double diffZsa = clusterZoa[0] - RadiansToDegrees (uAngle.GetInclination ());
@@ -1505,20 +1536,20 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
       DoubleVector angleDegree;
       switch (ind)
         {
-          case 0:
-            angleDegree = clusterAoa;
-            break;
-          case 1:
-            angleDegree = clusterZoa;
-            break;
-          case 2:
-            angleDegree = clusterAod;
-            break;
-          case 3:
-            angleDegree = clusterZod;
-            break;
-          default:
-            NS_FATAL_ERROR ("Programming Error");
+        case 0:
+          angleDegree = clusterAoa;
+          break;
+        case 1:
+          angleDegree = clusterZoa;
+          break;
+        case 2:
+          angleDegree = clusterAod;
+          break;
+        case 3:
+          angleDegree = clusterZod;
+          break;
+        default:
+          NS_FATAL_ERROR ("Programming Error");
         }
       for (uint8_t nIndex = 0; nIndex < sizeTemp; nIndex++)
         {
@@ -1542,20 +1573,20 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
         }
       switch (ind)
         {
-          case 0:
-            clusterAoa = angleDegree;
-            break;
-          case 1:
-            clusterZoa = angleDegree;
-            break;
-          case 2:
-            clusterAod = angleDegree;
-            break;
-          case 3:
-            clusterZod = angleDegree;
-            break;
-          default:
-            NS_FATAL_ERROR ("Programming Error");
+        case 0:
+          clusterAoa = angleDegree;
+          break;
+        case 1:
+          clusterZoa = angleDegree;
+          break;
+        case 2:
+          clusterAod = angleDegree;
+          break;
+        case 3:
+          clusterZod = angleDegree;
+          break;
+        default:
+          NS_FATAL_ERROR ("Programming Error");
         }
     }
 
@@ -1565,7 +1596,8 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
       attenuationDb = CalcAttenuationOfBlockage (channelParams, clusterAoa, clusterZoa);
       for (uint8_t cInd = 0; cInd < channelParams->m_reducedClusterNumber; cInd++)
         {
-          channelParams->m_clusterPower[cInd] = channelParams->m_clusterPower[cInd] / pow (10,attenuationDb[cInd] / 10);
+          channelParams->m_clusterPower[cInd]
+              = channelParams->m_clusterPower[cInd] / pow (10, attenuationDb[cInd] / 10);
         }
     }
   else
@@ -1576,12 +1608,24 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
   // store attenuation
   channelParams->m_attenuation_dB = attenuationDb;
 
-  //Step 8: Coupling of rays within a cluster for both azimuth and elevation
-  //shuffle all the arrays to perform random coupling
-  MatrixBasedChannelModel::Double2DVector rayAoaRadian (channelParams->m_reducedClusterNumber, DoubleVector (table3gpp->m_raysPerCluster, 0)); //rayAoaRadian[n][m], where n is cluster index, m is ray index
-  MatrixBasedChannelModel::Double2DVector rayAodRadian (channelParams->m_reducedClusterNumber, DoubleVector (table3gpp->m_raysPerCluster, 0)); //rayAodRadian[n][m], where n is cluster index, m is ray index
-  MatrixBasedChannelModel::Double2DVector rayZoaRadian (channelParams->m_reducedClusterNumber, DoubleVector (table3gpp->m_raysPerCluster, 0)); //rayZoaRadian[n][m], where n is cluster index, m is ray index
-  MatrixBasedChannelModel::Double2DVector rayZodRadian (channelParams->m_reducedClusterNumber, DoubleVector (table3gpp->m_raysPerCluster, 0)); //rayZodRadian[n][m], where n is cluster index, m is ray index
+  // Step 8: Coupling of rays within a cluster for both azimuth and elevation
+  // shuffle all the arrays to perform random coupling
+  MatrixBasedChannelModel::Double2DVector rayAoaRadian (
+      channelParams->m_reducedClusterNumber,
+      DoubleVector (table3gpp->m_raysPerCluster,
+                    0)); // rayAoaRadian[n][m], where n is cluster index, m is ray index
+  MatrixBasedChannelModel::Double2DVector rayAodRadian (
+      channelParams->m_reducedClusterNumber,
+      DoubleVector (table3gpp->m_raysPerCluster,
+                    0)); // rayAodRadian[n][m], where n is cluster index, m is ray index
+  MatrixBasedChannelModel::Double2DVector rayZoaRadian (
+      channelParams->m_reducedClusterNumber,
+      DoubleVector (table3gpp->m_raysPerCluster,
+                    0)); // rayZoaRadian[n][m], where n is cluster index, m is ray index
+  MatrixBasedChannelModel::Double2DVector rayZodRadian (
+      channelParams->m_reducedClusterNumber,
+      DoubleVector (table3gpp->m_raysPerCluster,
+                    0)); // rayZodRadian[n][m], where n is cluster index, m is ray index
 
   for (uint8_t nInd = 0; nInd < channelParams->m_reducedClusterNumber; nInd++)
     {
@@ -1589,11 +1633,14 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
         {
           double tempAoa = clusterAoa[nInd] + table3gpp->m_cASA * offSetAlpha[mInd]; //(7.5-13)
           double tempZoa = clusterZoa[nInd] + table3gpp->m_cZSA * offSetAlpha[mInd]; //(7.5-18)
-          std::tie (rayAoaRadian[nInd][mInd], rayZoaRadian[nInd][mInd]) = WrapAngles (DegreesToRadians (tempAoa), DegreesToRadians (tempZoa));
+          std::tie (rayAoaRadian[nInd][mInd], rayZoaRadian[nInd][mInd])
+              = WrapAngles (DegreesToRadians (tempAoa), DegreesToRadians (tempZoa));
 
           double tempAod = clusterAod[nInd] + table3gpp->m_cASD * offSetAlpha[mInd]; //(7.5-13)
-          double tempZod = clusterZod[nInd] + 0.375 * pow (10,table3gpp->m_uLgZSD) * offSetAlpha[mInd]; //(7.5-20)
-          std::tie (rayAodRadian[nInd][mInd], rayZodRadian[nInd][mInd]) = WrapAngles (DegreesToRadians (tempAod), DegreesToRadians (tempZod));
+          double tempZod = clusterZod[nInd]
+                           + 0.375 * pow (10, table3gpp->m_uLgZSD) * offSetAlpha[mInd]; //(7.5-20)
+          std::tie (rayAodRadian[nInd][mInd], rayZodRadian[nInd][mInd])
+              = WrapAngles (DegreesToRadians (tempAod), DegreesToRadians (tempZod));
         }
     }
 
@@ -1611,20 +1658,23 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
   channelParams->m_rayZodRadian = rayZodRadian;
   channelParams->m_rayZoaRadian = rayZoaRadian;
 
-  //Step 9: Generate the cross polarization power ratios
-  //Step 10: Draw initial phases
-  Double2DVector crossPolarizationPowerRatios; // vector containing the cross polarization power ratios, as defined by 7.5-21
-  Double3DVector clusterPhase; //rayAoaRadian[n][m], where n is cluster index, m is ray index
+  // Step 9: Generate the cross polarization power ratios
+  // Step 10: Draw initial phases
+  Double2DVector crossPolarizationPowerRatios; // vector containing the cross polarization power
+                                               // ratios, as defined by 7.5-21
+  Double3DVector clusterPhase; // rayAoaRadian[n][m], where n is cluster index, m is ray index
   for (uint8_t nInd = 0; nInd < channelParams->m_reducedClusterNumber; nInd++)
     {
       DoubleVector temp; // used to store the XPR values
-      Double2DVector temp2; // used to store the PHI values for all the possible combination of polarization
+      Double2DVector
+          temp2; // used to store the PHI values for all the possible combination of polarization
       for (uint8_t mInd = 0; mInd < table3gpp->m_raysPerCluster; mInd++)
         {
-          double uXprLinear = pow (10, table3gpp->m_uXpr / 10); // convert to linear
+          double uXprLinear = pow (10, table3gpp->m_uXpr / 10);     // convert to linear
           double sigXprLinear = pow (10, table3gpp->m_sigXpr / 10); // convert to linear
 
-          temp.push_back (std::pow (10, (m_normalRv->GetValue () * sigXprLinear + uXprLinear) / 10));
+          temp.push_back (
+              std::pow (10, (m_normalRv->GetValue () * sigXprLinear + uXprLinear) / 10));
           DoubleVector temp3; // used to store the PHI valuse
           for (uint8_t pInd = 0; pInd < 4; pInd++)
             {
@@ -1719,8 +1769,6 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
       clusterZod.push_back (clusterZod[min]);
       clusterZod.push_back (clusterZod[max]);
       clusterZod.push_back (clusterZod[max]);
-
-
     }
 
   channelParams->m_delay = clusterDelay;
@@ -1743,8 +1791,11 @@ ThreeGppChannelModel::GenerateChannelParameters (const Ptr<const ChannelConditio
 
   DoubleVector dopplerTermAlpha, dopplerTermD;
 
-  // 2 or 4 is added to account for additional subrays for the 1st and 2nd clusters, if there is only one cluster then would be added 2 more subrays (see creation of Husn channel matrix)
-  uint8_t updatedClusterNumber = (channelParams->m_reducedClusterNumber == 1) ? channelParams->m_reducedClusterNumber + 2 : channelParams->m_reducedClusterNumber + 4;
+  // 2 or 4 is added to account for additional subrays for the 1st and 2nd clusters, if there is
+  // only one cluster then would be added 2 more subrays (see creation of Husn channel matrix)
+  uint8_t updatedClusterNumber = (channelParams->m_reducedClusterNumber == 1)
+                                     ? channelParams->m_reducedClusterNumber + 2
+                                     : channelParams->m_reducedClusterNumber + 4;
 
   for (uint8_t cIndex = 0; cIndex < updatedClusterNumber; cIndex++)
     {
@@ -1770,8 +1821,7 @@ ThreeGppChannelModel::GetNewChannel (Ptr<const ThreeGppChannelParams> channelPar
                                      const Ptr<const MobilityModel> sMob,
                                      const Ptr<const MobilityModel> uMob,
                                      Ptr<const PhasedArrayModel> sAntenna,
-                                     Ptr<const PhasedArrayModel> uAntenna
-                                     ) const
+                                     Ptr<const PhasedArrayModel> uAntenna) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -1781,7 +1831,8 @@ ThreeGppChannelModel::GetNewChannel (Ptr<const ThreeGppChannelParams> channelPar
   Ptr<ChannelMatrix> channelMatrix = Create<ChannelMatrix> ();
   channelMatrix->m_generatedTime = Simulator::Now ();
   // save in which order is generated this matrix
-  channelMatrix->m_nodeIds = std::make_pair (sMob->GetObject<Node> ()->GetId (), uMob->GetObject<Node> ()->GetId ());
+  channelMatrix->m_nodeIds
+      = std::make_pair (sMob->GetObject<Node> ()->GetId (), uMob->GetObject<Node> ()->GetId ());
   // check if channelParams structure is generated in direction s-to-u or u-to-s
   bool isSameDirection = (channelParams->m_nodeIds == channelMatrix->m_nodeIds);
 
@@ -1809,9 +1860,9 @@ ThreeGppChannelModel::GetNewChannel (Ptr<const ThreeGppChannelParams> channelPar
       rayZoaRadian = channelParams->m_rayZodRadian;
     }
 
-  //Step 11: Generate channel coefficients for each cluster n and each receiver
-  // and transmitter element pair u,s.
-  Complex3DVector hUsn;  //channel coffecient hUsn[u][s][n];
+  // Step 11: Generate channel coefficients for each cluster n and each receiver
+  //  and transmitter element pair u,s.
+  Complex3DVector hUsn; // channel coffecient hUsn[u][s][n];
   // where u and s are receive and transmit antenna element, n is cluster index.
   // NOTE Since each of the strongest 2 clusters are divided into 3 sub-clusters,
   // the total cluster will be numReducedCLuster + 4.
@@ -1830,18 +1881,19 @@ ThreeGppChannelModel::GetNewChannel (Ptr<const ThreeGppChannelParams> channelPar
 
   NS_ASSERT (channelParams->m_reducedClusterNumber <= channelParams->m_clusterPhase.size ());
   NS_ASSERT (channelParams->m_reducedClusterNumber <= channelParams->m_clusterPower.size ());
-  NS_ASSERT (channelParams->m_reducedClusterNumber <= channelParams->m_crossPolarizationPowerRatios.size ());
+  NS_ASSERT (channelParams->m_reducedClusterNumber
+             <= channelParams->m_crossPolarizationPowerRatios.size ());
   NS_ASSERT (channelParams->m_reducedClusterNumber <= rayZoaRadian.size ());
   NS_ASSERT (channelParams->m_reducedClusterNumber <= rayZodRadian.size ());
   NS_ASSERT (channelParams->m_reducedClusterNumber <= rayAoaRadian.size ());
   NS_ASSERT (channelParams->m_reducedClusterNumber <= rayAodRadian.size ());
   NS_ASSERT (table3gpp->m_raysPerCluster <= channelParams->m_clusterPhase[0].size ());
-  NS_ASSERT (table3gpp->m_raysPerCluster <= channelParams->m_crossPolarizationPowerRatios[0].size ());
+  NS_ASSERT (table3gpp->m_raysPerCluster
+             <= channelParams->m_crossPolarizationPowerRatios[0].size ());
   NS_ASSERT (table3gpp->m_raysPerCluster <= rayZoaRadian[0].size ());
   NS_ASSERT (table3gpp->m_raysPerCluster <= rayZodRadian[0].size ());
   NS_ASSERT (table3gpp->m_raysPerCluster <= rayAoaRadian[0].size ());
   NS_ASSERT (table3gpp->m_raysPerCluster <= rayAodRadian[0].size ());
-
 
   double x = sMob->GetPosition ().x - uMob->GetPosition ().x;
   double y = sMob->GetPosition ().y - uMob->GetPosition ().y;
@@ -1856,7 +1908,6 @@ ThreeGppChannelModel::GetNewChannel (Ptr<const ThreeGppChannelParams> channelPar
   Angles sAngle (uMob->GetPosition (), sMob->GetPosition ());
   Angles uAngle (sMob->GetPosition (), uMob->GetPosition ());
 
-
   // The following for loops computes the channel coefficients
   for (uint64_t uIndex = 0; uIndex < uSize; uIndex++)
     {
@@ -1868,40 +1919,59 @@ ThreeGppChannelModel::GetNewChannel (Ptr<const ThreeGppChannelParams> channelPar
 
           for (uint8_t nIndex = 0; nIndex < channelParams->m_reducedClusterNumber; nIndex++)
             {
-              //Compute the N-2 weakest cluster, assuming 0 slant angle and a
-              //polarization slant angle configured in the array (7.5-22)
+              // Compute the N-2 weakest cluster, assuming 0 slant angle and a
+              // polarization slant angle configured in the array (7.5-22)
               if (nIndex != channelParams->m_cluster1st && nIndex != channelParams->m_cluster2nd)
                 {
-                  std::complex<double> rays (0,0);
+                  std::complex<double> rays (0, 0);
                   for (uint8_t mIndex = 0; mIndex < table3gpp->m_raysPerCluster; mIndex++)
                     {
                       DoubleVector initialPhase = channelParams->m_clusterPhase[nIndex][mIndex];
                       double k = channelParams->m_crossPolarizationPowerRatios[nIndex][mIndex];
-                      //lambda_0 is accounted in the antenna spacing uLoc and sLoc.
-                      double rxPhaseDiff = 2 * M_PI * (sin (rayZoaRadian[nIndex][mIndex]) * cos (rayAoaRadian[nIndex][mIndex]) * uLoc.x
-                                                       + sin (rayZoaRadian[nIndex][mIndex]) * sin (rayAoaRadian[nIndex][mIndex]) * uLoc.y
-                                                       + cos (rayZoaRadian[nIndex][mIndex]) * uLoc.z);
+                      // lambda_0 is accounted in the antenna spacing uLoc and sLoc.
+                      double rxPhaseDiff = 2 * M_PI
+                                           * (sin (rayZoaRadian[nIndex][mIndex])
+                                                  * cos (rayAoaRadian[nIndex][mIndex]) * uLoc.x
+                                              + sin (rayZoaRadian[nIndex][mIndex])
+                                                    * sin (rayAoaRadian[nIndex][mIndex]) * uLoc.y
+                                              + cos (rayZoaRadian[nIndex][mIndex]) * uLoc.z);
 
-                      double txPhaseDiff = 2 * M_PI * (sin (rayZodRadian[nIndex][mIndex]) * cos (rayAodRadian[nIndex][mIndex]) * sLoc.x
-                                                       + sin (rayZodRadian[nIndex][mIndex]) * sin (rayAodRadian[nIndex][mIndex]) * sLoc.y
-                                                       + cos (rayZodRadian[nIndex][mIndex]) * sLoc.z);
-                      // NOTE Doppler is computed in the CalcBeamformingGain function and is simplified to only account for the center angle of each cluster.
+                      double txPhaseDiff = 2 * M_PI
+                                           * (sin (rayZodRadian[nIndex][mIndex])
+                                                  * cos (rayAodRadian[nIndex][mIndex]) * sLoc.x
+                                              + sin (rayZodRadian[nIndex][mIndex])
+                                                    * sin (rayAodRadian[nIndex][mIndex]) * sLoc.y
+                                              + cos (rayZodRadian[nIndex][mIndex]) * sLoc.z);
+                      // NOTE Doppler is computed in the CalcBeamformingGain function and is
+                      // simplified to only account for the center angle of each cluster.
 
-                      double rxFieldPatternPhi, rxFieldPatternTheta, txFieldPatternPhi, txFieldPatternTheta;
-                      std::tie (rxFieldPatternPhi, rxFieldPatternTheta) = uAntenna->GetElementFieldPattern (Angles (channelParams->m_rayAoaRadian[nIndex][mIndex], channelParams->m_rayZoaRadian[nIndex][mIndex]));
-                      std::tie (txFieldPatternPhi, txFieldPatternTheta) = sAntenna->GetElementFieldPattern (Angles (channelParams->m_rayAodRadian[nIndex][mIndex], channelParams->m_rayZodRadian[nIndex][mIndex]));
+                      double rxFieldPatternPhi, rxFieldPatternTheta, txFieldPatternPhi,
+                          txFieldPatternTheta;
+                      std::tie (rxFieldPatternPhi, rxFieldPatternTheta)
+                          = uAntenna->GetElementFieldPattern (
+                              Angles (channelParams->m_rayAoaRadian[nIndex][mIndex],
+                                      channelParams->m_rayZoaRadian[nIndex][mIndex]));
+                      std::tie (txFieldPatternPhi, txFieldPatternTheta)
+                          = sAntenna->GetElementFieldPattern (
+                              Angles (channelParams->m_rayAodRadian[nIndex][mIndex],
+                                      channelParams->m_rayZodRadian[nIndex][mIndex]));
                       NS_ASSERT (4 <= initialPhase.size ());
-                      rays += (std::complex<double> (cos (initialPhase[0]), sin (initialPhase[0])) * rxFieldPatternTheta * txFieldPatternTheta +
-                               std::complex<double> (cos (initialPhase[1]), sin (initialPhase[1])) * std::sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi +
-                               std::complex<double> (cos (initialPhase[2]), sin (initialPhase[2])) * std::sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta +
-                               std::complex<double> (cos (initialPhase[3]), sin (initialPhase[3])) * rxFieldPatternPhi * txFieldPatternPhi)
-                        * std::complex<double> (cos (rxPhaseDiff), sin (rxPhaseDiff))
-                        * std::complex<double> (cos (txPhaseDiff), sin (txPhaseDiff));
+                      rays += (std::complex<double> (cos (initialPhase[0]), sin (initialPhase[0]))
+                                   * rxFieldPatternTheta * txFieldPatternTheta
+                               + std::complex<double> (cos (initialPhase[1]), sin (initialPhase[1]))
+                                     * std::sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi
+                               + std::complex<double> (cos (initialPhase[2]), sin (initialPhase[2]))
+                                     * std::sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta
+                               + std::complex<double> (cos (initialPhase[3]), sin (initialPhase[3]))
+                                     * rxFieldPatternPhi * txFieldPatternPhi)
+                              * std::complex<double> (cos (rxPhaseDiff), sin (rxPhaseDiff))
+                              * std::complex<double> (cos (txPhaseDiff), sin (txPhaseDiff));
                     }
-                  rays *= sqrt (channelParams->m_clusterPower[nIndex] / table3gpp->m_raysPerCluster);
+                  rays
+                      *= sqrt (channelParams->m_clusterPower[nIndex] / table3gpp->m_raysPerCluster);
                   hUsn[uIndex][sIndex][nIndex] = rays;
                 }
-              else  //(7.5-28)
+              else //(7.5-28)
                 {
                   std::complex<double> raysSub1 (0, 0);
                   std::complex<double> raysSub2 (0, 0);
@@ -1911,52 +1981,72 @@ ThreeGppChannelModel::GetNewChannel (Ptr<const ThreeGppChannelParams> channelPar
                     {
                       double k = channelParams->m_crossPolarizationPowerRatios[nIndex][mIndex];
 
-                      //ZML:Just remind me that the angle offsets for the 3 subclusters were not generated correctly.
+                      // ZML:Just remind me that the angle offsets for the 3 subclusters were not
+                      // generated correctly.
                       DoubleVector initialPhase = channelParams->m_clusterPhase[nIndex][mIndex];
                       NS_ASSERT (4 <= initialPhase.size ());
 
-                      double rxPhaseDiff = 2 * M_PI * (sin (rayZoaRadian[nIndex][mIndex]) * cos (rayAoaRadian[nIndex][mIndex]) * uLoc.x
-                                                       + sin (rayZoaRadian[nIndex][mIndex]) * sin (rayAoaRadian[nIndex][mIndex]) * uLoc.y
-                                                       + cos (rayZoaRadian[nIndex][mIndex]) * uLoc.z);
-                      double txPhaseDiff = 2 * M_PI * (sin (rayZodRadian[nIndex][mIndex]) * cos (rayAodRadian[nIndex][mIndex]) * sLoc.x
-                                                       + sin (rayZodRadian[nIndex][mIndex]) * sin (rayAodRadian[nIndex][mIndex]) * sLoc.y
-                                                       + cos (rayZodRadian[nIndex][mIndex]) * sLoc.z);
+                      double rxPhaseDiff = 2 * M_PI
+                                           * (sin (rayZoaRadian[nIndex][mIndex])
+                                                  * cos (rayAoaRadian[nIndex][mIndex]) * uLoc.x
+                                              + sin (rayZoaRadian[nIndex][mIndex])
+                                                    * sin (rayAoaRadian[nIndex][mIndex]) * uLoc.y
+                                              + cos (rayZoaRadian[nIndex][mIndex]) * uLoc.z);
+                      double txPhaseDiff = 2 * M_PI
+                                           * (sin (rayZodRadian[nIndex][mIndex])
+                                                  * cos (rayAodRadian[nIndex][mIndex]) * sLoc.x
+                                              + sin (rayZodRadian[nIndex][mIndex])
+                                                    * sin (rayAodRadian[nIndex][mIndex]) * sLoc.y
+                                              + cos (rayZodRadian[nIndex][mIndex]) * sLoc.z);
 
-                      double rxFieldPatternPhi, rxFieldPatternTheta, txFieldPatternPhi, txFieldPatternTheta;
-                      std::tie (rxFieldPatternPhi, rxFieldPatternTheta) = uAntenna->GetElementFieldPattern (Angles (rayAoaRadian[nIndex][mIndex], rayZoaRadian[nIndex][mIndex]));
-                      std::tie (txFieldPatternPhi, txFieldPatternTheta) = sAntenna->GetElementFieldPattern (Angles (rayAodRadian[nIndex][mIndex], rayZodRadian[nIndex][mIndex]));
+                      double rxFieldPatternPhi, rxFieldPatternTheta, txFieldPatternPhi,
+                          txFieldPatternTheta;
+                      std::tie (rxFieldPatternPhi, rxFieldPatternTheta)
+                          = uAntenna->GetElementFieldPattern (
+                              Angles (rayAoaRadian[nIndex][mIndex], rayZoaRadian[nIndex][mIndex]));
+                      std::tie (txFieldPatternPhi, txFieldPatternTheta)
+                          = sAntenna->GetElementFieldPattern (
+                              Angles (rayAodRadian[nIndex][mIndex], rayZodRadian[nIndex][mIndex]));
 
-                      std::complex<double> raySub = (std::complex<double> (cos (initialPhase[0]), sin (initialPhase[0])) * rxFieldPatternTheta * txFieldPatternTheta +
-                                                     std::complex<double> (cos (initialPhase[1]), sin (initialPhase[1])) * sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi +
-                                                     std::complex<double> (cos (initialPhase[2]), sin (initialPhase[2])) * sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta +
-                                                     std::complex<double> (cos (initialPhase[3]), sin (initialPhase[3])) * rxFieldPatternPhi * txFieldPatternPhi)
-                        * std::complex<double> (cos (rxPhaseDiff), sin (rxPhaseDiff))
-                        * std::complex<double> (cos (txPhaseDiff), sin (txPhaseDiff));
+                      std::complex<double> raySub
+                          = (std::complex<double> (cos (initialPhase[0]), sin (initialPhase[0]))
+                                 * rxFieldPatternTheta * txFieldPatternTheta
+                             + std::complex<double> (cos (initialPhase[1]), sin (initialPhase[1]))
+                                   * sqrt (1 / k) * rxFieldPatternTheta * txFieldPatternPhi
+                             + std::complex<double> (cos (initialPhase[2]), sin (initialPhase[2]))
+                                   * sqrt (1 / k) * rxFieldPatternPhi * txFieldPatternTheta
+                             + std::complex<double> (cos (initialPhase[3]), sin (initialPhase[3]))
+                                   * rxFieldPatternPhi * txFieldPatternPhi)
+                            * std::complex<double> (cos (rxPhaseDiff), sin (rxPhaseDiff))
+                            * std::complex<double> (cos (txPhaseDiff), sin (txPhaseDiff));
 
                       switch (mIndex)
                         {
-                          case 9:
-                          case 10:
-                          case 11:
-                          case 12:
-                          case 17:
-                          case 18:
-                            raysSub2 += raySub;
-                            break;
-                          case 13:
-                          case 14:
-                          case 15:
-                          case 16:
-                            raysSub3 += raySub;
-                            break;
-                          default:                      //case 1,2,3,4,5,6,7,8,19,20
-                            raysSub1 += raySub;
-                            break;
+                        case 9:
+                        case 10:
+                        case 11:
+                        case 12:
+                        case 17:
+                        case 18:
+                          raysSub2 += raySub;
+                          break;
+                        case 13:
+                        case 14:
+                        case 15:
+                        case 16:
+                          raysSub3 += raySub;
+                          break;
+                        default: // case 1,2,3,4,5,6,7,8,19,20
+                          raysSub1 += raySub;
+                          break;
                         }
                     }
-                  raysSub1 *= sqrt (channelParams->m_clusterPower[nIndex] / table3gpp->m_raysPerCluster);
-                  raysSub2 *= sqrt (channelParams->m_clusterPower[nIndex] / table3gpp->m_raysPerCluster);
-                  raysSub3 *= sqrt (channelParams->m_clusterPower[nIndex] / table3gpp->m_raysPerCluster);
+                  raysSub1
+                      *= sqrt (channelParams->m_clusterPower[nIndex] / table3gpp->m_raysPerCluster);
+                  raysSub2
+                      *= sqrt (channelParams->m_clusterPower[nIndex] / table3gpp->m_raysPerCluster);
+                  raysSub3
+                      *= sqrt (channelParams->m_clusterPower[nIndex] / table3gpp->m_raysPerCluster);
                   hUsn[uIndex][sIndex][nIndex] = raysSub1;
                   hUsn[uIndex][sIndex].push_back (raysSub2);
                   hUsn[uIndex][sIndex].push_back (raysSub3);
@@ -1966,48 +2056,62 @@ ThreeGppChannelModel::GetNewChannel (Ptr<const ThreeGppChannelParams> channelPar
           if (channelParams->m_losCondition == ChannelCondition::LOS) //(7.5-29) && (7.5-30)
             {
               std::complex<double> ray (0, 0);
-              double rxPhaseDiff = 2 * M_PI * (sin (uAngle.GetInclination ()) * cos (uAngle.GetAzimuth ()) * uLoc.x
-                                               + sin (uAngle.GetInclination ()) * sin (uAngle.GetAzimuth ()) * uLoc.y
-                                               + cos (uAngle.GetInclination ()) * uLoc.z);
-              double txPhaseDiff = 2 * M_PI * (sin (sAngle.GetInclination ()) * cos (sAngle.GetAzimuth ()) * sLoc.x
-                                               + sin (sAngle.GetInclination ()) * sin (sAngle.GetAzimuth ()) * sLoc.y
-                                               + cos (sAngle.GetInclination ()) * sLoc.z);
+              double rxPhaseDiff
+                  = 2 * M_PI
+                    * (sin (uAngle.GetInclination ()) * cos (uAngle.GetAzimuth ()) * uLoc.x
+                       + sin (uAngle.GetInclination ()) * sin (uAngle.GetAzimuth ()) * uLoc.y
+                       + cos (uAngle.GetInclination ()) * uLoc.z);
+              double txPhaseDiff
+                  = 2 * M_PI
+                    * (sin (sAngle.GetInclination ()) * cos (sAngle.GetAzimuth ()) * sLoc.x
+                       + sin (sAngle.GetInclination ()) * sin (sAngle.GetAzimuth ()) * sLoc.y
+                       + cos (sAngle.GetInclination ()) * sLoc.z);
 
               double rxFieldPatternPhi, rxFieldPatternTheta, txFieldPatternPhi, txFieldPatternTheta;
-              std::tie (rxFieldPatternPhi, rxFieldPatternTheta) = uAntenna->GetElementFieldPattern (Angles (uAngle.GetAzimuth (), uAngle.GetInclination ()));
-              std::tie (txFieldPatternPhi, txFieldPatternTheta) = sAntenna->GetElementFieldPattern (Angles (sAngle.GetAzimuth (), sAngle.GetInclination ()));
+              std::tie (rxFieldPatternPhi, rxFieldPatternTheta) = uAntenna->GetElementFieldPattern (
+                  Angles (uAngle.GetAzimuth (), uAngle.GetInclination ()));
+              std::tie (txFieldPatternPhi, txFieldPatternTheta) = sAntenna->GetElementFieldPattern (
+                  Angles (sAngle.GetAzimuth (), sAngle.GetInclination ()));
 
               double lambda = 3e8 / m_frequency; // the wavelength of the carrier frequency
 
-              ray = (rxFieldPatternTheta * txFieldPatternTheta - rxFieldPatternPhi * txFieldPatternPhi)
-                * std::complex<double> (cos (-2 * M_PI * distance3D / lambda), sin (-2 * M_PI * distance3D / lambda))
-                * std::complex<double> (cos (rxPhaseDiff), sin (rxPhaseDiff))
-                * std::complex<double> (cos (txPhaseDiff), sin (txPhaseDiff));
+              ray = (rxFieldPatternTheta * txFieldPatternTheta
+                     - rxFieldPatternPhi * txFieldPatternPhi)
+                    * std::complex<double> (cos (-2 * M_PI * distance3D / lambda),
+                                            sin (-2 * M_PI * distance3D / lambda))
+                    * std::complex<double> (cos (rxPhaseDiff), sin (rxPhaseDiff))
+                    * std::complex<double> (cos (txPhaseDiff), sin (txPhaseDiff));
 
               double kLinear = pow (10, channelParams->m_K_factor / 10);
               // the LOS path should be attenuated if blockage is enabled.
-              hUsn[uIndex][sIndex][0] = sqrt (1 / (kLinear + 1)) * hUsn[uIndex][sIndex][0] + sqrt (kLinear / (1 + kLinear)) * ray / pow (10, channelParams->m_attenuation_dB[0] / 10);           //(7.5-30) for tau = tau1
+              hUsn[uIndex][sIndex][0]
+                  = sqrt (1 / (kLinear + 1)) * hUsn[uIndex][sIndex][0]
+                    + sqrt (kLinear / (1 + kLinear)) * ray
+                          / pow (10,
+                                 channelParams->m_attenuation_dB[0] / 10); //(7.5-30) for tau = tau1
               double tempSize = hUsn[uIndex][sIndex].size ();
               for (uint8_t nIndex = 1; nIndex < tempSize; nIndex++)
                 {
-                  hUsn[uIndex][sIndex][nIndex] *= sqrt (1 / (kLinear + 1)); //(7.5-30) for tau = tau2...taunN
+                  hUsn[uIndex][sIndex][nIndex]
+                      *= sqrt (1 / (kLinear + 1)); //(7.5-30) for tau = tau2...taunN
                 }
             }
         }
     }
 
   NS_LOG_DEBUG ("Husn (sAntenna, uAntenna):" << sAntenna->GetId () << ", " << uAntenna->GetId ());
-  for (auto& i:hUsn)
+  for (auto& i : hUsn)
     {
-      for (auto& j:i)
+      for (auto& j : i)
         {
-          for (auto& k:j)
+          for (auto& k : j)
             {
               NS_LOG_DEBUG (" " << k << ",");
             }
         }
     }
-  NS_LOG_INFO ("size of coefficient matrix =[" << hUsn.size () << "][" << hUsn[0].size () << "][" << hUsn[0][0].size () << "]");
+  NS_LOG_INFO ("size of coefficient matrix =[" << hUsn.size () << "][" << hUsn[0].size () << "]["
+                                               << hUsn[0][0].size () << "]");
   channelMatrix->m_channel = hUsn;
   return channelMatrix;
 }
@@ -2034,9 +2138,10 @@ ThreeGppChannelModel::WrapAngles (double azimuthRad, double inclinationRad)
 }
 
 MatrixBasedChannelModel::DoubleVector
-ThreeGppChannelModel::CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel::ThreeGppChannelParams> channelParams,
-                                                 const DoubleVector &clusterAOA,
-                                                 const DoubleVector &clusterZOA) const
+ThreeGppChannelModel::CalcAttenuationOfBlockage (
+    const Ptr<ThreeGppChannelModel::ThreeGppChannelParams> channelParams,
+    const DoubleVector& clusterAOA,
+    const DoubleVector& clusterZOA) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -2044,14 +2149,14 @@ ThreeGppChannelModel::CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel:
   uint8_t clusterNum = clusterAOA.size ();
   for (uint8_t cInd = 0; cInd < clusterNum; cInd++)
     {
-      powerAttenuation.push_back (0); //Initial power attenuation for all clusters to be 0 dB;
+      powerAttenuation.push_back (0); // Initial power attenuation for all clusters to be 0 dB;
     }
-  //step a: the number of non-self blocking blockers is stored in m_numNonSelfBlocking.
+  // step a: the number of non-self blocking blockers is stored in m_numNonSelfBlocking.
 
-  //step b:Generate the size and location of each blocker
-  //generate self blocking (i.e., for blockage from the human body)
-  //table 7.6.4.1-1 Self-blocking region parameters.
-  // Defaults: landscape mode
+  // step b:Generate the size and location of each blocker
+  // generate self blocking (i.e., for blockage from the human body)
+  // table 7.6.4.1-1 Self-blocking region parameters.
+  //  Defaults: landscape mode
   double phiSb = 40;
   double xSb = 160;
   double thetaSb = 110;
@@ -2064,42 +2169,45 @@ ThreeGppChannelModel::CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel:
       ySb = 80;
     }
 
-  //generate or update non-self blocking
-  if (channelParams->m_nonSelfBlocking.size () == 0) //generate new blocking regions
+  // generate or update non-self blocking
+  if (channelParams->m_nonSelfBlocking.size () == 0) // generate new blocking regions
     {
       for (uint16_t blockInd = 0; blockInd < m_numNonSelfBlocking; blockInd++)
         {
-          //draw value from table 7.6.4.1-2 Blocking region parameters
+          // draw value from table 7.6.4.1-2 Blocking region parameters
           DoubleVector table;
-          table.push_back (m_normalRv->GetValue ()); //phi_k: store the normal RV that will be mapped to uniform (0,360) later.
+          table.push_back (m_normalRv->GetValue ()); // phi_k: store the normal RV that will be
+                                                     // mapped to uniform (0,360) later.
           if (m_scenario == "InH-OfficeMixed" || m_scenario == "InH-OfficeOpen")
             {
-              table.push_back (m_uniformRv->GetValue (15, 45)); //x_k
-              table.push_back (90);  //Theta_k
-              table.push_back (m_uniformRv->GetValue (5, 15)); //y_k
-              table.push_back (2);  //r
+              table.push_back (m_uniformRv->GetValue (15, 45)); // x_k
+              table.push_back (90);                             // Theta_k
+              table.push_back (m_uniformRv->GetValue (5, 15));  // y_k
+              table.push_back (2);                              // r
             }
           else
             {
-              table.push_back (m_uniformRv->GetValue (5, 15)); //x_k
-              table.push_back (90);  //Theta_k
-              table.push_back (5);  //y_k
-              table.push_back (10);  //r
+              table.push_back (m_uniformRv->GetValue (5, 15)); // x_k
+              table.push_back (90);                            // Theta_k
+              table.push_back (5);                             // y_k
+              table.push_back (10);                            // r
             }
           channelParams->m_nonSelfBlocking.push_back (table);
         }
     }
   else
     {
-      double deltaX = sqrt (pow (channelParams->m_preLocUT.x - channelParams->m_locUT.x, 2) + pow (channelParams->m_preLocUT.y - channelParams->m_locUT.y, 2));
-      //if deltaX and speed are both 0, the autocorrelation is 1, skip updating
+      double deltaX = sqrt (pow (channelParams->m_preLocUT.x - channelParams->m_locUT.x, 2)
+                            + pow (channelParams->m_preLocUT.y - channelParams->m_locUT.y, 2));
+      // if deltaX and speed are both 0, the autocorrelation is 1, skip updating
       if (deltaX > 1e-6 || m_blockerSpeed > 1e-6)
         {
           double corrDis;
-          //draw value from table 7.6.4.1-4: Spatial correlation distance for different m_scenarios.
+          // draw value from table 7.6.4.1-4: Spatial correlation distance for different
+          // m_scenarios.
           if (m_scenario == "InH-OfficeMixed" || m_scenario == "InH-OfficeOpen")
             {
-              //InH, correlation distance = 5;
+              // InH, correlation distance = 5;
               corrDis = 5;
             }
           else
@@ -2108,7 +2216,7 @@ ThreeGppChannelModel::CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel:
                 {
                   corrDis = 5;
                 }
-              else  //LOS or NLOS
+              else // LOS or NLOS
                 {
                   corrDis = 10;
                 }
@@ -2117,46 +2225,53 @@ ThreeGppChannelModel::CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel:
           if (m_blockerSpeed > 1e-6) // speed not equal to 0
             {
               double corrT = corrDis / m_blockerSpeed;
-              R = exp (-1 * (deltaX / corrDis + (Now ().GetSeconds () - channelParams->m_generatedTime.GetSeconds ()) / corrT));
+              R = exp (-1
+                       * (deltaX / corrDis
+                          + (Now ().GetSeconds () - channelParams->m_generatedTime.GetSeconds ())
+                                / corrT));
             }
           else
             {
               R = exp (-1 * (deltaX / corrDis));
             }
 
-          NS_LOG_INFO ("Distance change:" << deltaX << " Speed:" << m_blockerSpeed
-                                          << " Time difference:" << Now ().GetSeconds () - channelParams->m_generatedTime.GetSeconds ()
-                                          << " correlation:" << R);
+          NS_LOG_INFO ("Distance change:"
+                       << deltaX << " Speed:" << m_blockerSpeed << " Time difference:"
+                       << Now ().GetSeconds () - channelParams->m_generatedTime.GetSeconds ()
+                       << " correlation:" << R);
 
-          //In order to generate correlated uniform random variables, we first generate correlated normal random variables and map the normal RV to uniform RV.
-          //Notice the correlation will change if the RV is transformed from normal to uniform.
-          //To compensate the distortion, the correlation of the normal RV is computed
-          //such that the uniform RV would have the desired correlation when transformed from normal RV.
+          // In order to generate correlated uniform random variables, we first generate correlated
+          // normal random variables and map the normal RV to uniform RV. Notice the correlation
+          // will change if the RV is transformed from normal to uniform. To compensate the
+          // distortion, the correlation of the normal RV is computed such that the uniform RV would
+          // have the desired correlation when transformed from normal RV.
 
-          //The following formula was obtained from MATLAB numerical simulation.
+          // The following formula was obtained from MATLAB numerical simulation.
 
-          if (R * R * (-0.069) + R * 1.074 - 0.002 < 1) //transform only when the correlation of normal RV is smaller than 1
+          if (R * R * (-0.069) + R * 1.074 - 0.002
+              < 1) // transform only when the correlation of normal RV is smaller than 1
             {
               R = R * R * (-0.069) + R * 1.074 - 0.002;
             }
           for (uint16_t blockInd = 0; blockInd < m_numNonSelfBlocking; blockInd++)
             {
-
-              //Generate a new correlated normal RV with the following formula
-              channelParams->m_nonSelfBlocking[blockInd][PHI_INDEX] =
-                R * channelParams->m_nonSelfBlocking[blockInd][PHI_INDEX] + sqrt (1 - R * R) * m_normalRv->GetValue ();
+              // Generate a new correlated normal RV with the following formula
+              channelParams->m_nonSelfBlocking[blockInd][PHI_INDEX]
+                  = R * channelParams->m_nonSelfBlocking[blockInd][PHI_INDEX]
+                    + sqrt (1 - R * R) * m_normalRv->GetValue ();
             }
         }
-
     }
 
-  //step c: Determine the attenuation of each blocker due to blockers
+  // step c: Determine the attenuation of each blocker due to blockers
   for (uint8_t cInd = 0; cInd < clusterNum; cInd++)
     {
-      NS_ASSERT_MSG (clusterAOA[cInd] >= 0 && clusterAOA[cInd] <= 360, "the AOA should be the range of [0,360]");
-      NS_ASSERT_MSG (clusterZOA[cInd] >= 0 && clusterZOA[cInd] <= 180, "the ZOA should be the range of [0,180]");
+      NS_ASSERT_MSG (clusterAOA[cInd] >= 0 && clusterAOA[cInd] <= 360,
+                     "the AOA should be the range of [0,360]");
+      NS_ASSERT_MSG (clusterZOA[cInd] >= 0 && clusterZOA[cInd] <= 180,
+                     "the ZOA should be the range of [0,180]");
 
-      //check self blocking
+      // check self blocking
       NS_LOG_INFO ("AOA=" << clusterAOA[cInd] << " Block Region[" << phiSb - xSb / 2 << ","
                           << phiSb + xSb / 2 << "]");
       NS_LOG_INFO ("ZOA=" << clusterZOA[cInd] << " Block Region[" << thetaSb - ySb / 2 << ","
@@ -2164,16 +2279,20 @@ ThreeGppChannelModel::CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel:
       if (std::abs (clusterAOA[cInd] - phiSb) < (xSb / 2)
           && std::abs (clusterZOA[cInd] - thetaSb) < (ySb / 2))
         {
-          powerAttenuation[cInd] += 30;               //anttenuate by 30 dB.
-          NS_LOG_INFO ("Cluster[" << +cInd << "] is blocked by self blocking region and reduce 30 dB power,"
-                       "the attenuation is [" << powerAttenuation[cInd] << " dB]");
+          powerAttenuation[cInd] += 30; // anttenuate by 30 dB.
+          NS_LOG_INFO ("Cluster[" << +cInd
+                                  << "] is blocked by self blocking region and reduce 30 dB power,"
+                                     "the attenuation is ["
+                                  << powerAttenuation[cInd] << " dB]");
         }
 
-      //check non-self blocking
+      // check non-self blocking
       for (uint16_t blockInd = 0; blockInd < m_numNonSelfBlocking; blockInd++)
         {
-          //The normal RV is transformed to uniform RV with the desired correlation.
-          double phiK = (0.5 * erfc (-1 * channelParams->m_nonSelfBlocking[blockInd][PHI_INDEX] / sqrt (2))) * 360;
+          // The normal RV is transformed to uniform RV with the desired correlation.
+          double phiK
+              = (0.5 * erfc (-1 * channelParams->m_nonSelfBlocking[blockInd][PHI_INDEX] / sqrt (2)))
+                * 360;
           while (phiK > 360)
             {
               phiK -= 360;
@@ -2188,18 +2307,21 @@ ThreeGppChannelModel::CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel:
           double thetaK = channelParams->m_nonSelfBlocking[blockInd][THETA_INDEX];
           double yK = channelParams->m_nonSelfBlocking[blockInd][Y_INDEX];
 
-          NS_LOG_INFO ("AOA=" << clusterAOA[cInd] << " Block Region[" << phiK - xK << "," << phiK + xK << "]");
-          NS_LOG_INFO ("ZOA=" << clusterZOA[cInd] << " Block Region[" << thetaK - yK << "," << thetaK + yK << "]");
+          NS_LOG_INFO ("AOA=" << clusterAOA[cInd] << " Block Region[" << phiK - xK << ","
+                              << phiK + xK << "]");
+          NS_LOG_INFO ("ZOA=" << clusterZOA[cInd] << " Block Region[" << thetaK - yK << ","
+                              << thetaK + yK << "]");
 
-          if ( std::abs (clusterAOA[cInd] - phiK) < (xK)
-               && std::abs (clusterZOA[cInd] - thetaK) < (yK))
+          if (std::abs (clusterAOA[cInd] - phiK) < (xK)
+              && std::abs (clusterZOA[cInd] - thetaK) < (yK))
             {
-              double A1 = clusterAOA[cInd] - (phiK + xK / 2); //(7.6-24)
-              double A2 = clusterAOA[cInd] - (phiK - xK / 2); //(7.6-25)
+              double A1 = clusterAOA[cInd] - (phiK + xK / 2);   //(7.6-24)
+              double A2 = clusterAOA[cInd] - (phiK - xK / 2);   //(7.6-25)
               double Z1 = clusterZOA[cInd] - (thetaK + yK / 2); //(7.6-26)
               double Z2 = clusterZOA[cInd] - (thetaK - yK / 2); //(7.6-27)
               int signA1, signA2, signZ1, signZ2;
-              //draw sign for the above parameters according to table 7.6.4.1-3 Description of signs
+              // draw sign for the above parameters according to table 7.6.4.1-3 Description of
+              // signs
               if (xK / 2 < clusterAOA[cInd] - phiK && clusterAOA[cInd] - phiK <= xK)
                 {
                   signA1 = -1;
@@ -2234,15 +2356,27 @@ ThreeGppChannelModel::CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel:
                   signZ2 = 1;
                 }
               double lambda = 3e8 / m_frequency;
-              double fA1 = atan (signA1 * M_PI / 2 * sqrt (M_PI / lambda *
-                                                           channelParams->m_nonSelfBlocking[blockInd][R_INDEX] * (1 / cos (DegreesToRadians (A1)) - 1))) / M_PI; //(7.6-23)
-              double fA2 = atan (signA2 * M_PI / 2 * sqrt (M_PI / lambda *
-                                                           channelParams->m_nonSelfBlocking[blockInd][R_INDEX] * (1 / cos (DegreesToRadians (A2)) - 1))) / M_PI;
-              double fZ1 = atan (signZ1 * M_PI / 2 * sqrt (M_PI / lambda *
-                                                           channelParams->m_nonSelfBlocking[blockInd][R_INDEX] * (1 / cos (DegreesToRadians (Z1)) - 1))) / M_PI;
-              double fZ2 = atan (signZ2 * M_PI / 2 * sqrt (M_PI / lambda *
-                                                           channelParams->m_nonSelfBlocking[blockInd][R_INDEX] * (1 / cos (DegreesToRadians (Z2)) - 1))) / M_PI;
-              double lDb = -20 * log10 (1 - (fA1 + fA2) * (fZ1 + fZ2));                  //(7.6-22)
+              double fA1 = atan (signA1 * M_PI / 2
+                                 * sqrt (M_PI / lambda
+                                         * channelParams->m_nonSelfBlocking[blockInd][R_INDEX]
+                                         * (1 / cos (DegreesToRadians (A1)) - 1)))
+                           / M_PI; //(7.6-23)
+              double fA2 = atan (signA2 * M_PI / 2
+                                 * sqrt (M_PI / lambda
+                                         * channelParams->m_nonSelfBlocking[blockInd][R_INDEX]
+                                         * (1 / cos (DegreesToRadians (A2)) - 1)))
+                           / M_PI;
+              double fZ1 = atan (signZ1 * M_PI / 2
+                                 * sqrt (M_PI / lambda
+                                         * channelParams->m_nonSelfBlocking[blockInd][R_INDEX]
+                                         * (1 / cos (DegreesToRadians (Z1)) - 1)))
+                           / M_PI;
+              double fZ2 = atan (signZ2 * M_PI / 2
+                                 * sqrt (M_PI / lambda
+                                         * channelParams->m_nonSelfBlocking[blockInd][R_INDEX]
+                                         * (1 / cos (DegreesToRadians (Z2)) - 1)))
+                           / M_PI;
+              double lDb = -20 * log10 (1 - (fA1 + fA2) * (fZ1 + fZ2)); //(7.6-22)
               powerAttenuation[cInd] += lDb;
               NS_LOG_INFO ("Cluster[" << +cInd << "] is blocked by no-self blocking, the loss is ["
                                       << lDb << "] dB");
@@ -2253,7 +2387,7 @@ ThreeGppChannelModel::CalcAttenuationOfBlockage (const Ptr<ThreeGppChannelModel:
 }
 
 void
-ThreeGppChannelModel::Shuffle (double * first, double * last) const
+ThreeGppChannelModel::Shuffle (double* first, double* last) const
 {
   for (auto i = (last - first) - 1; i > 0; --i)
     {
@@ -2272,4 +2406,4 @@ ThreeGppChannelModel::AssignStreams (int64_t stream)
   return 4;
 }
 
-}  // namespace ns3
+} // namespace ns3

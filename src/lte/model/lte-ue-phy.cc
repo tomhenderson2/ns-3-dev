@@ -23,33 +23,35 @@
  *          Vignesh Babu <ns3-dev@esk.fraunhofer.de> (RLF extensions)
  */
 
-#include <ns3/object-factory.h>
-#include <ns3/log.h>
-#include <ns3/node.h>
-#include <cfloat>
-#include <cmath>
-#include <ns3/simulator.h>
-#include <ns3/double.h>
 #include "lte-ue-phy.h"
+
+#include "ff-mac-common.h"
+#include "lte-amc.h"
+#include "lte-chunk-processor.h"
+#include "lte-enb-net-device.h"
 #include "lte-enb-phy.h"
 #include "lte-net-device.h"
-#include "lte-ue-net-device.h"
-#include "lte-enb-net-device.h"
 #include "lte-spectrum-value-helper.h"
-#include "lte-amc.h"
 #include "lte-ue-mac.h"
-#include "ff-mac-common.h"
-#include "lte-chunk-processor.h"
-#include <ns3/lte-common.h>
-#include <ns3/pointer.h>
-#include <ns3/boolean.h>
-#include <ns3/lte-ue-power-control.h>
+#include "lte-ue-net-device.h"
 
-namespace ns3 {
+#include <ns3/boolean.h>
+#include <ns3/double.h>
+#include <ns3/log.h>
+#include <ns3/lte-common.h>
+#include <ns3/lte-ue-power-control.h>
+#include <ns3/node.h>
+#include <ns3/object-factory.h>
+#include <ns3/pointer.h>
+#include <ns3/simulator.h>
+
+#include <cfloat>
+#include <cmath>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteUePhy");
-
-
 
 /**
  * Duration of the data portion of a UL subframe.
@@ -65,9 +67,6 @@ static const Time UL_DATA_DURATION = NanoSeconds (1e6 - 71429 - 1);
  * Equals to "TTI length - 1 symbol for SRS".
  */
 static const Time UL_SRS_DELAY_FROM_SUBFRAME_START = NanoSeconds (1e6 - 71429);
-
-
-
 
 ////////////////////////////////////////
 // member SAP forwarders
@@ -94,8 +93,10 @@ private:
   LteUePhy* m_phy; ///< the Phy
 };
 
-UeMemberLteUePhySapProvider::UeMemberLteUePhySapProvider (LteUePhy* phy) : m_phy (phy)
-{}
+UeMemberLteUePhySapProvider::UeMemberLteUePhySapProvider (LteUePhy* phy)
+    : m_phy (phy)
+{
+}
 
 void
 UeMemberLteUePhySapProvider::SendMacPdu (Ptr<Packet> p)
@@ -121,30 +122,24 @@ UeMemberLteUePhySapProvider::NotifyConnectionSuccessful ()
   m_phy->DoNotifyConnectionSuccessful ();
 }
 
-
 ////////////////////////////////////////
 // LteUePhy methods
 ////////////////////////////////////////
 
 /// Map each of UE PHY states to its string representation.
-static const std::string g_uePhyStateName[LteUePhy::NUM_STATES] =
-{
-  "CELL_SEARCH",
-  "SYNCHRONIZED"
-};
+static const std::string g_uePhyStateName[LteUePhy::NUM_STATES] = { "CELL_SEARCH", "SYNCHRONIZED" };
 
 /**
  * \param s The UE PHY state.
  * \return The string representation of the given state.
  */
-static inline const std::string & ToString (LteUePhy::State s)
+static inline const std::string&
+ToString (LteUePhy::State s)
 {
   return g_uePhyStateName[s];
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (LteUePhy);
-
 
 LteUePhy::LteUePhy ()
 {
@@ -153,22 +148,22 @@ LteUePhy::LteUePhy ()
 }
 
 LteUePhy::LteUePhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy)
-  : LtePhy (dlPhy, ulPhy),
-    m_uePhySapUser (0),
-    m_ueCphySapUser (0),
-    m_state (CELL_SEARCH),
-    m_subframeNo (0),
-    m_rsReceivedPowerUpdated (false),
-    m_rsInterferencePowerUpdated (false),
-    m_dataInterferencePowerUpdated (false),
-    m_pssReceived (false),
-    m_ueMeasurementsFilterPeriod (MilliSeconds (200)),
-    m_ueMeasurementsFilterLast (MilliSeconds (0)),
-    m_rsrpSinrSampleCounter (0),
-    m_imsi (0)
+    : LtePhy (dlPhy, ulPhy),
+      m_uePhySapUser (0),
+      m_ueCphySapUser (0),
+      m_state (CELL_SEARCH),
+      m_subframeNo (0),
+      m_rsReceivedPowerUpdated (false),
+      m_rsInterferencePowerUpdated (false),
+      m_dataInterferencePowerUpdated (false),
+      m_pssReceived (false),
+      m_ueMeasurementsFilterPeriod (MilliSeconds (200)),
+      m_ueMeasurementsFilterLast (MilliSeconds (0)),
+      m_rsrpSinrSampleCounter (0),
+      m_imsi (0)
 {
-  m_amc = CreateObject <LteAmc> ();
-  m_powerControl = CreateObject <LteUePowerControl> ();
+  m_amc = CreateObject<LteAmc> ();
+  m_powerControl = CreateObject<LteUePowerControl> ();
   m_uePhySapProvider = new UeMemberLteUePhySapProvider (this);
   m_ueCphySapProvider = new MemberLteUeCphySapProvider<LteUePhy> (this);
   m_macChTtiDelay = UL_PUSCH_TTIS_DELAY;
@@ -179,7 +174,6 @@ LteUePhy::LteUePhy (Ptr<LteSpectrumPhy> dlPhy, Ptr<LteSpectrumPhy> ulPhy)
 
   DoReset ();
 }
-
 
 LteUePhy::~LteUePhy ()
 {
@@ -195,165 +189,163 @@ LteUePhy::DoDispose ()
   LtePhy::DoDispose ();
 }
 
-
-
 TypeId
 LteUePhy::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::LteUePhy")
-    .SetParent<LtePhy> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<LteUePhy> ()
-    .AddAttribute ("TxPower",
-                   "Transmission power in dBm",
-                   DoubleValue (10.0),
-                   MakeDoubleAccessor (&LteUePhy::SetTxPower,
-                                       &LteUePhy::GetTxPower),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("NoiseFigure",
-                   "Loss (dB) in the Signal-to-Noise-Ratio due to non-idealities in the receiver."
-                   " According to Wikipedia (http://en.wikipedia.org/wiki/Noise_figure), this is "
-                   "\"the difference in decibels (dB) between"
-                   " the noise output of the actual receiver to the noise output of an "
-                   " ideal receiver with the same overall gain and bandwidth when the receivers "
-                   " are connected to sources at the standard noise temperature T0.\" "
-                   "In this model, we consider T0 = 290K.",
-                   DoubleValue (9.0),
-                   MakeDoubleAccessor (&LteUePhy::SetNoiseFigure,
-                                       &LteUePhy::GetNoiseFigure),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxMode1Gain",
-                   "Transmission mode 1 gain in dB",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&LteUePhy::SetTxMode1Gain),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxMode2Gain",
-                   "Transmission mode 2 gain in dB",
-                   DoubleValue (4.2),
-                   MakeDoubleAccessor (&LteUePhy::SetTxMode2Gain),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxMode3Gain",
-                   "Transmission mode 3 gain in dB",
-                   DoubleValue (-2.8),
-                   MakeDoubleAccessor (&LteUePhy::SetTxMode3Gain),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxMode4Gain",
-                   "Transmission mode 4 gain in dB",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&LteUePhy::SetTxMode4Gain),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxMode5Gain",
-                   "Transmission mode 5 gain in dB",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&LteUePhy::SetTxMode5Gain),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxMode6Gain",
-                   "Transmission mode 6 gain in dB",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&LteUePhy::SetTxMode6Gain),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxMode7Gain",
-                   "Transmission mode 7 gain in dB",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&LteUePhy::SetTxMode7Gain),
-                   MakeDoubleChecker<double> ())
-    .AddTraceSource ("ReportCurrentCellRsrpSinr",
-                     "RSRP and SINR statistics.",
-                     MakeTraceSourceAccessor (&LteUePhy::m_reportCurrentCellRsrpSinrTrace),
-                     "ns3::LteUePhy::RsrpSinrTracedCallback")
-    .AddAttribute ("RsrpSinrSamplePeriod",
-                   "The sampling period for reporting RSRP-SINR stats (default value 1)",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteUePhy::m_rsrpSinrSamplePeriod),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddTraceSource ("ReportUlPhyResourceBlocks",
-                     "UL transmission PHY layer resource blocks.",
-                     MakeTraceSourceAccessor (&LteUePhy::m_reportUlPhyResourceBlocks),
-                     "ns3::LteUePhy::UlPhyResourceBlocksTracedCallback")
-    .AddTraceSource ("ReportPowerSpectralDensity",
-                     "Power Spectral Density data.",
-                     MakeTraceSourceAccessor (&LteUePhy::m_reportPowerSpectralDensity),
-                     "ns3::LteUePhy::PowerSpectralDensityTracedCallback")
-    .AddTraceSource ("UlPhyTransmission",
-                     "DL transmission PHY layer statistics.",
-                     MakeTraceSourceAccessor (&LteUePhy::m_ulPhyTransmission),
-                     "ns3::PhyTransmissionStatParameters::TracedCallback")
-    .AddAttribute ("DlSpectrumPhy",
-                   "The downlink LteSpectrumPhy associated to this LtePhy",
-                   TypeId::ATTR_GET,
-                   PointerValue (),
-                   MakePointerAccessor (&LteUePhy::GetDlSpectrumPhy),
-                   MakePointerChecker <LteSpectrumPhy> ())
-    .AddAttribute ("UlSpectrumPhy",
-                   "The uplink LteSpectrumPhy associated to this LtePhy",
-                   TypeId::ATTR_GET,
-                   PointerValue (),
-                   MakePointerAccessor (&LteUePhy::GetUlSpectrumPhy),
-                   MakePointerChecker <LteSpectrumPhy> ())
-    .AddAttribute ("RsrqUeMeasThreshold",
-                   "Receive threshold for PSS on RSRQ [dB]",
-                   DoubleValue (-1000.0),
-                   MakeDoubleAccessor (&LteUePhy::m_pssReceptionThreshold),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("UeMeasurementsFilterPeriod",
-                   "Time period for reporting UE measurements, i.e., the"
-                   "length of layer-1 filtering.",
-                   TimeValue (MilliSeconds (200)),
-                   MakeTimeAccessor (&LteUePhy::m_ueMeasurementsFilterPeriod),
-                   MakeTimeChecker ())
-    .AddAttribute ("DownlinkCqiPeriodicity",
-                   "Periodicity in milliseconds for reporting the"
-                   "wideband and subband downlink CQIs to the eNB",
-                   TimeValue (MilliSeconds (1)),
-                   MakeTimeAccessor (&LteUePhy::SetDownlinkCqiPeriodicity),
-                   MakeTimeChecker ())
-    .AddTraceSource ("ReportUeMeasurements",
-                     "Report UE measurements RSRP (dBm) and RSRQ (dB).",
-                     MakeTraceSourceAccessor (&LteUePhy::m_reportUeMeasurements),
-                     "ns3::LteUePhy::RsrpRsrqTracedCallback")
-    .AddTraceSource ("StateTransition",
-                     "Trace fired upon every UE PHY state transition",
-                     MakeTraceSourceAccessor (&LteUePhy::m_stateTransitionTrace),
-                     "ns3::LteUePhy::StateTracedCallback")
-    .AddAttribute ("EnableUplinkPowerControl",
-                   "If true, Uplink Power Control will be enabled.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&LteUePhy::m_enableUplinkPowerControl),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Qout",
-                   "corresponds to 10% block error rate of a hypothetical PDCCH transmission"
-                   "taking into account the PCFICH errors with transmission parameters."
-                   "see 3GPP TS 36.213 4.2.1 and TS 36.133 7.6",
-                   DoubleValue (-5),
-                   MakeDoubleAccessor (&LteUePhy::m_qOut),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Qin",
-                   "corresponds to 2% block error rate of a hypothetical PDCCH transmission"
-                   "taking into account the PCFICH errors with transmission parameters."
-                   "see 3GPP TS 36.213 4.2.1 and TS 36.133 7.6",
-                   DoubleValue (-3.9),
-                   MakeDoubleAccessor (&LteUePhy::m_qIn),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("NumQoutEvalSf",
-                   "This specifies the total number of consecutive subframes"
-                   "which corresponds to the Qout evaluation period",
-                   UintegerValue (200), //see 3GPP 3GPP TS 36.133 7.6.2.1
-                   MakeUintegerAccessor (&LteUePhy::SetNumQoutEvalSf,
-                                         &LteUePhy::GetNumQoutEvalSf),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("NumQinEvalSf",
-                   "This specifies the total number of consecutive subframes"
-                   "which corresponds to the Qin evaluation period",
-                   UintegerValue (100), //see 3GPP 3GPP TS 36.133 7.6.2.1
-                   MakeUintegerAccessor (&LteUePhy::SetNumQinEvalSf,
-                                         &LteUePhy::GetNumQinEvalSf),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("EnableRlfDetection",
-                   "If true, RLF detection will be enabled.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&LteUePhy::m_enableRlfDetection),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteUePhy")
+            .SetParent<LtePhy> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<LteUePhy> ()
+            .AddAttribute ("TxPower",
+                           "Transmission power in dBm",
+                           DoubleValue (10.0),
+                           MakeDoubleAccessor (&LteUePhy::SetTxPower, &LteUePhy::GetTxPower),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "NoiseFigure",
+                "Loss (dB) in the Signal-to-Noise-Ratio due to non-idealities in the receiver."
+                " According to Wikipedia (http://en.wikipedia.org/wiki/Noise_figure), this is "
+                "\"the difference in decibels (dB) between"
+                " the noise output of the actual receiver to the noise output of an "
+                " ideal receiver with the same overall gain and bandwidth when the receivers "
+                " are connected to sources at the standard noise temperature T0.\" "
+                "In this model, we consider T0 = 290K.",
+                DoubleValue (9.0),
+                MakeDoubleAccessor (&LteUePhy::SetNoiseFigure, &LteUePhy::GetNoiseFigure),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("TxMode1Gain",
+                           "Transmission mode 1 gain in dB",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&LteUePhy::SetTxMode1Gain),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxMode2Gain",
+                           "Transmission mode 2 gain in dB",
+                           DoubleValue (4.2),
+                           MakeDoubleAccessor (&LteUePhy::SetTxMode2Gain),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxMode3Gain",
+                           "Transmission mode 3 gain in dB",
+                           DoubleValue (-2.8),
+                           MakeDoubleAccessor (&LteUePhy::SetTxMode3Gain),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxMode4Gain",
+                           "Transmission mode 4 gain in dB",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&LteUePhy::SetTxMode4Gain),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxMode5Gain",
+                           "Transmission mode 5 gain in dB",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&LteUePhy::SetTxMode5Gain),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxMode6Gain",
+                           "Transmission mode 6 gain in dB",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&LteUePhy::SetTxMode6Gain),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxMode7Gain",
+                           "Transmission mode 7 gain in dB",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&LteUePhy::SetTxMode7Gain),
+                           MakeDoubleChecker<double> ())
+            .AddTraceSource ("ReportCurrentCellRsrpSinr",
+                             "RSRP and SINR statistics.",
+                             MakeTraceSourceAccessor (&LteUePhy::m_reportCurrentCellRsrpSinrTrace),
+                             "ns3::LteUePhy::RsrpSinrTracedCallback")
+            .AddAttribute ("RsrpSinrSamplePeriod",
+                           "The sampling period for reporting RSRP-SINR stats (default value 1)",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&LteUePhy::m_rsrpSinrSamplePeriod),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddTraceSource ("ReportUlPhyResourceBlocks",
+                             "UL transmission PHY layer resource blocks.",
+                             MakeTraceSourceAccessor (&LteUePhy::m_reportUlPhyResourceBlocks),
+                             "ns3::LteUePhy::UlPhyResourceBlocksTracedCallback")
+            .AddTraceSource ("ReportPowerSpectralDensity",
+                             "Power Spectral Density data.",
+                             MakeTraceSourceAccessor (&LteUePhy::m_reportPowerSpectralDensity),
+                             "ns3::LteUePhy::PowerSpectralDensityTracedCallback")
+            .AddTraceSource ("UlPhyTransmission",
+                             "DL transmission PHY layer statistics.",
+                             MakeTraceSourceAccessor (&LteUePhy::m_ulPhyTransmission),
+                             "ns3::PhyTransmissionStatParameters::TracedCallback")
+            .AddAttribute ("DlSpectrumPhy",
+                           "The downlink LteSpectrumPhy associated to this LtePhy",
+                           TypeId::ATTR_GET,
+                           PointerValue (),
+                           MakePointerAccessor (&LteUePhy::GetDlSpectrumPhy),
+                           MakePointerChecker<LteSpectrumPhy> ())
+            .AddAttribute ("UlSpectrumPhy",
+                           "The uplink LteSpectrumPhy associated to this LtePhy",
+                           TypeId::ATTR_GET,
+                           PointerValue (),
+                           MakePointerAccessor (&LteUePhy::GetUlSpectrumPhy),
+                           MakePointerChecker<LteSpectrumPhy> ())
+            .AddAttribute ("RsrqUeMeasThreshold",
+                           "Receive threshold for PSS on RSRQ [dB]",
+                           DoubleValue (-1000.0),
+                           MakeDoubleAccessor (&LteUePhy::m_pssReceptionThreshold),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("UeMeasurementsFilterPeriod",
+                           "Time period for reporting UE measurements, i.e., the"
+                           "length of layer-1 filtering.",
+                           TimeValue (MilliSeconds (200)),
+                           MakeTimeAccessor (&LteUePhy::m_ueMeasurementsFilterPeriod),
+                           MakeTimeChecker ())
+            .AddAttribute ("DownlinkCqiPeriodicity",
+                           "Periodicity in milliseconds for reporting the"
+                           "wideband and subband downlink CQIs to the eNB",
+                           TimeValue (MilliSeconds (1)),
+                           MakeTimeAccessor (&LteUePhy::SetDownlinkCqiPeriodicity),
+                           MakeTimeChecker ())
+            .AddTraceSource ("ReportUeMeasurements",
+                             "Report UE measurements RSRP (dBm) and RSRQ (dB).",
+                             MakeTraceSourceAccessor (&LteUePhy::m_reportUeMeasurements),
+                             "ns3::LteUePhy::RsrpRsrqTracedCallback")
+            .AddTraceSource ("StateTransition",
+                             "Trace fired upon every UE PHY state transition",
+                             MakeTraceSourceAccessor (&LteUePhy::m_stateTransitionTrace),
+                             "ns3::LteUePhy::StateTracedCallback")
+            .AddAttribute ("EnableUplinkPowerControl",
+                           "If true, Uplink Power Control will be enabled.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&LteUePhy::m_enableUplinkPowerControl),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "Qout",
+                "corresponds to 10% block error rate of a hypothetical PDCCH transmission"
+                "taking into account the PCFICH errors with transmission parameters."
+                "see 3GPP TS 36.213 4.2.1 and TS 36.133 7.6",
+                DoubleValue (-5),
+                MakeDoubleAccessor (&LteUePhy::m_qOut),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("Qin",
+                           "corresponds to 2% block error rate of a hypothetical PDCCH transmission"
+                           "taking into account the PCFICH errors with transmission parameters."
+                           "see 3GPP TS 36.213 4.2.1 and TS 36.133 7.6",
+                           DoubleValue (-3.9),
+                           MakeDoubleAccessor (&LteUePhy::m_qIn),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "NumQoutEvalSf",
+                "This specifies the total number of consecutive subframes"
+                "which corresponds to the Qout evaluation period",
+                UintegerValue (200), // see 3GPP 3GPP TS 36.133 7.6.2.1
+                MakeUintegerAccessor (&LteUePhy::SetNumQoutEvalSf, &LteUePhy::GetNumQoutEvalSf),
+                MakeUintegerChecker<uint16_t> ())
+            .AddAttribute (
+                "NumQinEvalSf",
+                "This specifies the total number of consecutive subframes"
+                "which corresponds to the Qin evaluation period",
+                UintegerValue (100), // see 3GPP 3GPP TS 36.133 7.6.2.1
+                MakeUintegerAccessor (&LteUePhy::SetNumQinEvalSf, &LteUePhy::GetNumQinEvalSf),
+                MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("EnableRlfDetection",
+                           "If true, RLF detection will be enabled.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&LteUePhy::m_enableRlfDetection),
+                           MakeBooleanChecker ());
   return tid;
 }
 
@@ -367,8 +359,8 @@ LteUePhy::DoInitialize ()
   NS_ABORT_MSG_IF (!node, "Node is not available in the LteNetDevice of LteUePhy");
   uint32_t nodeId = node->GetId ();
 
-  //ScheduleWithContext() is needed here to set context for logs,
-  //because Initialize() is called outside of Node::AddDevice().
+  // ScheduleWithContext() is needed here to set context for logs,
+  // because Initialize() is called outside of Node::AddDevice().
 
   Simulator::ScheduleWithContext (nodeId, Seconds (0), &LteUePhy::SubframeIndication, this, 1, 1);
 
@@ -388,7 +380,6 @@ LteUePhy::GetLteUePhySapProvider ()
   NS_LOG_FUNCTION (this);
   return (m_uePhySapProvider);
 }
-
 
 void
 LteUePhy::SetLteUeCphySapUser (LteUeCphySapUser* s)
@@ -462,7 +453,8 @@ void
 LteUePhy::SetNumQoutEvalSf (uint16_t numSubframes)
 {
   NS_LOG_FUNCTION (this << numSubframes);
-  NS_ABORT_MSG_IF (numSubframes % 10 != 0, "Number of subframes used for Qout "
+  NS_ABORT_MSG_IF (numSubframes % 10 != 0,
+                   "Number of subframes used for Qout "
                    "evaluation must be multiple of 10");
   m_numOfQoutEvalSf = numSubframes;
 }
@@ -471,7 +463,8 @@ void
 LteUePhy::SetNumQinEvalSf (uint16_t numSubframes)
 {
   NS_LOG_FUNCTION (this << numSubframes);
-  NS_ABORT_MSG_IF (numSubframes % 10 != 0, "Number of subframes used for Qin "
+  NS_ABORT_MSG_IF (numSubframes % 10 != 0,
+                   "Number of subframes used for Qin "
                    "evaluation must be multiple of 10");
   m_numOfQinEvalSf = numSubframes;
 }
@@ -498,7 +491,6 @@ LteUePhy::DoSendMacPdu (Ptr<Packet> p)
   SetMacPdu (p);
 }
 
-
 void
 LteUePhy::PhyPduReceived (Ptr<Packet> p)
 {
@@ -506,7 +498,7 @@ LteUePhy::PhyPduReceived (Ptr<Packet> p)
 }
 
 void
-LteUePhy::SetSubChannelsForTransmission (std::vector <int> mask)
+LteUePhy::SetSubChannelsForTransmission (std::vector<int> mask)
 {
   NS_LOG_FUNCTION (this);
 
@@ -516,37 +508,37 @@ LteUePhy::SetSubChannelsForTransmission (std::vector <int> mask)
   m_uplinkSpectrumPhy->SetTxPowerSpectralDensity (txPsd);
 }
 
-
 void
-LteUePhy::SetSubChannelsForReception (std::vector <int> mask)
+LteUePhy::SetSubChannelsForReception (std::vector<int> mask)
 {
   NS_LOG_FUNCTION (this);
   m_subChannelsForReception = mask;
 }
 
-
-std::vector <int>
+std::vector<int>
 LteUePhy::GetSubChannelsForTransmission ()
 {
   NS_LOG_FUNCTION (this);
   return m_subChannelsForTransmission;
 }
 
-
-std::vector <int>
+std::vector<int>
 LteUePhy::GetSubChannelsForReception ()
 {
   NS_LOG_FUNCTION (this);
   return m_subChannelsForReception;
 }
 
-
 Ptr<SpectrumValue>
 LteUePhy::CreateTxPowerSpectralDensity ()
 {
   NS_LOG_FUNCTION (this);
   LteSpectrumValueHelper psdHelper;
-  Ptr<SpectrumValue> psd = psdHelper.CreateUlTxPowerSpectralDensity (m_ulEarfcn, m_ulBandwidth, m_txPower, GetSubChannelsForTransmission ());
+  Ptr<SpectrumValue> psd
+      = psdHelper.CreateUlTxPowerSpectralDensity (m_ulEarfcn,
+                                                  m_ulBandwidth,
+                                                  m_txPower,
+                                                  GetSubChannelsForTransmission ());
   m_reportPowerSpectralDensity (m_rnti, psd);
 
   return psd;
@@ -587,7 +579,8 @@ LteUePhy::GenerateCqiRsrpRsrq (const SpectrumValue& sinr)
       if (Simulator::Now () > m_p10CqiLast + m_p10CqiPeriodicity)
         {
           NS_LOG_DEBUG ("Reporting P10 CQI at : " << Simulator::Now ().As (Time::MS)
-                                                  << ". Last reported at : " << m_p10CqiLast.As (Time::MS));
+                                                  << ". Last reported at : "
+                                                  << m_p10CqiLast.As (Time::MS));
           Ptr<LteUeNetDevice> thisDevice = GetDevice ()->GetObject<LteUeNetDevice> ();
           Ptr<DlCqiLteControlMessage> msg = CreateDlCqiFeedbackMessage (sinr);
           if (msg)
@@ -597,10 +590,11 @@ LteUePhy::GenerateCqiRsrpRsrq (const SpectrumValue& sinr)
           m_p10CqiLast = Simulator::Now ();
         }
       // check aperiodic high-layer configured subband CQI
-      if  (Simulator::Now () > m_a30CqiLast + m_a30CqiPeriodicity)
+      if (Simulator::Now () > m_a30CqiLast + m_a30CqiPeriodicity)
         {
           NS_LOG_DEBUG ("Reporting A30 CQI at : " << Simulator::Now ().As (Time::MS)
-                                                  << ". Last reported at : " << m_a30CqiLast.As (Time::MS));
+                                                  << ". Last reported at : "
+                                                  << m_a30CqiLast.As (Time::MS));
           Ptr<LteUeNetDevice> thisDevice = GetDevice ()->GetObject<LteUeNetDevice> ();
           Ptr<DlCqiLteControlMessage> msg = CreateDlCqiFeedbackMessage (sinr);
           if (msg)
@@ -620,7 +614,8 @@ LteUePhy::GenerateCqiRsrpRsrq (const SpectrumValue& sinr)
       double sum = 0.0;
       uint8_t rbNum = 0;
       Values::const_iterator it;
-      for (it = m_rsReceivedPower.ConstValuesBegin (); it != m_rsReceivedPower.ConstValuesEnd (); it++)
+      for (it = m_rsReceivedPower.ConstValuesBegin (); it != m_rsReceivedPower.ConstValuesEnd ();
+           it++)
         {
           // convert PSD [W/Hz] to linear power [W] for the single RE
           // we consider only one RE for the RS since the channel is
@@ -633,16 +628,22 @@ LteUePhy::GenerateCqiRsrpRsrq (const SpectrumValue& sinr)
       // averaged SINR among RBs
       double avSinr = ComputeAvgSinr (sinr);
 
-      NS_LOG_INFO (this << " cellId " << m_cellId << " rnti " << m_rnti << " RSRP " << rsrp << " SINR " << avSinr << " ComponentCarrierId " << (uint16_t) m_componentCarrierId);
-      //trigger RLF detection only when UE has an active RRC connection
-      //and RLF detection attribute is set to true
+      NS_LOG_INFO (this << " cellId " << m_cellId << " rnti " << m_rnti << " RSRP " << rsrp
+                        << " SINR " << avSinr << " ComponentCarrierId "
+                        << (uint16_t)m_componentCarrierId);
+      // trigger RLF detection only when UE has an active RRC connection
+      // and RLF detection attribute is set to true
       if (m_isConnected && m_enableRlfDetection)
         {
           double avrgSinrForRlf = ComputeAvgSinr (m_ctrlSinrForRlf);
           RlfDetection (10 * log10 (avrgSinrForRlf));
         }
 
-      m_reportCurrentCellRsrpSinrTrace (m_cellId, m_rnti, rsrp, avSinr, (uint16_t) m_componentCarrierId);
+      m_reportCurrentCellRsrpSinrTrace (m_cellId,
+                                        m_rnti,
+                                        rsrp,
+                                        avSinr,
+                                        (uint16_t)m_componentCarrierId);
       m_rsrpSinrSampleCounter = 0;
     }
 
@@ -651,7 +652,7 @@ LteUePhy::GenerateCqiRsrpRsrq (const SpectrumValue& sinr)
       // measure instantaneous RSRQ now
       NS_ASSERT_MSG (m_rsInterferencePowerUpdated, " RS interference power info obsolete");
 
-      std::list <PssElement>::iterator itPss = m_pssList.begin ();
+      std::list<PssElement>::iterator itPss = m_pssList.begin ();
       while (itPss != m_pssList.end ())
         {
           uint16_t rbNum = 0;
@@ -675,10 +676,10 @@ LteUePhy::GenerateCqiRsrpRsrq (const SpectrumValue& sinr)
 
           if (rsrq_dB > m_pssReceptionThreshold)
             {
-              NS_LOG_INFO (this << " PSS RNTI " << m_rnti << " cellId " << m_cellId
-                                << " has RSRQ " << rsrq_dB << " and RBnum " << rbNum);
+              NS_LOG_INFO (this << " PSS RNTI " << m_rnti << " cellId " << m_cellId << " has RSRQ "
+                                << rsrq_dB << " and RBnum " << rbNum);
               // store measurements
-              std::map <uint16_t, UeMeasurementsElement>::iterator itMeasMap;
+              std::map<uint16_t, UeMeasurementsElement>::iterator itMeasMap;
               itMeasMap = m_ueMeasurementsMap.find ((*itPss).cellId);
               if (itMeasMap != m_ueMeasurementsMap.end ())
                 {
@@ -748,10 +749,10 @@ LteUePhy::GenerateMixedCqiReport (const SpectrumValue& sinr)
     }
 
   NS_ASSERT (m_state != CELL_SEARCH);
-  //NOTE: The SINR received by this method is
-  //based on CTRL, which is not used to compute
-  //PDSCH (i.e., data) based SINR. It is used
-  //for RLF detection.
+  // NOTE: The SINR received by this method is
+  // based on CTRL, which is not used to compute
+  // PDSCH (i.e., data) based SINR. It is used
+  // for RLF detection.
   m_ctrlSinrForRlf = sinr;
 
   SpectrumValue mixedSinr = (m_rsReceivedPower * m_paLinear);
@@ -823,7 +824,8 @@ LteUePhy::ReportRsReceivedPower (const SpectrumValue& power)
       double sum = 0;
       uint32_t rbNum = 0;
       Values::const_iterator it;
-      for (it = m_rsReceivedPower.ConstValuesBegin (); it != m_rsReceivedPower.ConstValuesEnd (); it++)
+      for (it = m_rsReceivedPower.ConstValuesBegin (); it != m_rsReceivedPower.ConstValuesEnd ();
+           it++)
         {
           double powerTxW = ((*it) * 180000);
           sum += powerTxW;
@@ -840,7 +842,6 @@ Ptr<DlCqiLteControlMessage>
 LteUePhy::CreateDlCqiFeedbackMessage (const SpectrumValue& sinr)
 {
   NS_LOG_FUNCTION (this);
-
 
   // apply transmission mode gain
   NS_ASSERT (m_transmissionMode < m_txModeGain.size ());
@@ -867,10 +868,10 @@ LteUePhy::CreateDlCqiFeedbackMessage (const SpectrumValue& sinr)
               cqiSum += cqi.at (i);
               activeSubChannels++;
             }
-          NS_LOG_DEBUG (this << " subch " << i << " cqi " <<  cqi.at (i));
+          NS_LOG_DEBUG (this << " subch " << i << " cqi " << cqi.at (i));
         }
       dlcqi.m_rnti = m_rnti;
-      dlcqi.m_ri = 1; // not yet used
+      dlcqi.m_ri = 1;                          // not yet used
       dlcqi.m_cqiType = CqiListElement_s::P10; // Peridic CQI using PUCCH wideband
       NS_ASSERT_MSG (nLayer > 0, " nLayer negative");
       NS_ASSERT_MSG (nLayer < 3, " nLayer limit is 2s");
@@ -878,7 +879,7 @@ LteUePhy::CreateDlCqiFeedbackMessage (const SpectrumValue& sinr)
         {
           if (activeSubChannels > 0)
             {
-              dlcqi.m_wbCqi.push_back ((uint16_t) cqiSum / activeSubChannels);
+              dlcqi.m_wbCqi.push_back ((uint16_t)cqiSum / activeSubChannels);
             }
           else
             {
@@ -886,7 +887,8 @@ LteUePhy::CreateDlCqiFeedbackMessage (const SpectrumValue& sinr)
               dlcqi.m_wbCqi.push_back (1);
             }
         }
-      //NS_LOG_DEBUG (this << " Generate P10 CQI feedback " << (uint16_t) cqiSum / activeSubChannels);
+      // NS_LOG_DEBUG (this << " Generate P10 CQI feedback " << (uint16_t) cqiSum /
+      // activeSubChannels);
       dlcqi.m_wbPmi = 0; // not yet used
       // dl.cqi.m_sbMeasResult others CQI report modes: not yet implemented
     }
@@ -899,7 +901,8 @@ LteUePhy::CreateDlCqiFeedbackMessage (const SpectrumValue& sinr)
       double cqiSum = 0.0;
       int cqiNum = 0;
       SbMeasResult_s rbgMeas;
-      //NS_LOG_DEBUG (this << " Create A30 CQI feedback, RBG " << rbgSize << " cqiNum " << nbSubChannels << " band "  << (uint16_t)m_dlBandwidth);
+      // NS_LOG_DEBUG (this << " Create A30 CQI feedback, RBG " << rbgSize << " cqiNum " <<
+      // nbSubChannels << " band "  << (uint16_t)m_dlBandwidth);
       for (int i = 0; i < nbSubChannels; i++)
         {
           if (cqi.at (i) != -1)
@@ -911,12 +914,12 @@ LteUePhy::CreateDlCqiFeedbackMessage (const SpectrumValue& sinr)
           if (cqiNum == rbgSize)
             {
               // average the CQIs of the different RBGs
-              //NS_LOG_DEBUG (this << " RBG CQI "  << (uint16_t) cqiSum / rbgSize);
+              // NS_LOG_DEBUG (this << " RBG CQI "  << (uint16_t) cqiSum / rbgSize);
               HigherLayerSelected_s hlCqi;
               hlCqi.m_sbPmi = 0; // not yet used
               for (int i = 0; i < nLayer; i++)
                 {
-                  hlCqi.m_sbCqi.push_back ((uint16_t) cqiSum / rbgSize);
+                  hlCqi.m_sbCqi.push_back ((uint16_t)cqiSum / rbgSize);
                 }
               rbgMeas.m_higherLayerSelected.push_back (hlCqi);
               cqiSum = 0.0;
@@ -924,9 +927,9 @@ LteUePhy::CreateDlCqiFeedbackMessage (const SpectrumValue& sinr)
             }
         }
       dlcqi.m_rnti = m_rnti;
-      dlcqi.m_ri = 1; // not yet used
+      dlcqi.m_ri = 1;                          // not yet used
       dlcqi.m_cqiType = CqiListElement_s::A30; // Aperidic CQI using PUSCH
-      //dlcqi.m_wbCqi.push_back ((uint16_t) cqiSum / nbSubChannels);
+      // dlcqi.m_wbCqi.push_back ((uint16_t) cqiSum / nbSubChannels);
       dlcqi.m_wbPmi = 0; // not yet used
       dlcqi.m_sbMeasResult = rbgMeas;
     }
@@ -934,7 +937,6 @@ LteUePhy::CreateDlCqiFeedbackMessage (const SpectrumValue& sinr)
   msg->SetDlCqi (dlcqi);
   return msg;
 }
-
 
 void
 LteUePhy::ReportUeMeasurements ()
@@ -944,7 +946,7 @@ LteUePhy::ReportUeMeasurements ()
 
   LteUeCphySapUser::UeMeasurementsParameters ret;
 
-  std::map <uint16_t, UeMeasurementsElement>::iterator it;
+  std::map<uint16_t, UeMeasurementsElement>::iterator it;
   for (it = m_ueMeasurementsMap.begin (); it != m_ueMeasurementsMap.end (); it++)
     {
       double avg_rsrp = (*it).second.rsrpSum / (double)(*it).second.rsrpNum;
@@ -954,11 +956,10 @@ LteUePhy::ReportUeMeasurements ()
        * UE RRC must take this into account when receiving measurement reports.
        * TODO remove this shortcoming by calculating RSRQ during CELL_SEARCH
        */
-      NS_LOG_DEBUG (this << " CellId " << (*it).first
-                         << " RSRP " << avg_rsrp
-                         << " (nSamples " << (uint16_t)(*it).second.rsrpNum << ")"
-                         << " RSRQ " << avg_rsrq
-                         << " (nSamples " << (uint16_t)(*it).second.rsrqNum << ")"
+      NS_LOG_DEBUG (this << " CellId " << (*it).first << " RSRP " << avg_rsrp << " (nSamples "
+                         << (uint16_t)(*it).second.rsrpNum << ")"
+                         << " RSRQ " << avg_rsrq << " (nSamples " << (uint16_t)(*it).second.rsrqNum
+                         << ")"
                          << " ComponentCarrierID " << (uint16_t)m_componentCarrierId);
 
       LteUeCphySapUser::UeMeasurementsElement newEl;
@@ -969,7 +970,12 @@ LteUePhy::ReportUeMeasurements ()
       ret.m_componentCarrierId = m_componentCarrierId;
 
       // report to UE measurements trace
-      m_reportUeMeasurements (m_rnti, (*it).first, avg_rsrp, avg_rsrq, ((*it).first == m_cellId ? 1 : 0), m_componentCarrierId);
+      m_reportUeMeasurements (m_rnti,
+                              (*it).first,
+                              avg_rsrp,
+                              avg_rsrq,
+                              ((*it).first == m_cellId ? 1 : 0),
+                              m_componentCarrierId);
     }
 
   // report to RRC
@@ -1024,15 +1030,14 @@ LteUePhy::DoNotifyConnectionSuccessful ()
     }
 }
 
-
-
 void
-LteUePhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgList)
+LteUePhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage>> msgList)
 {
   NS_LOG_FUNCTION (this);
 
-  std::list<Ptr<LteControlMessage> >::iterator it;
-  NS_LOG_DEBUG (this << " I am rnti = " << m_rnti << " and I received msgs " << (uint16_t) msgList.size ());
+  std::list<Ptr<LteControlMessage>>::iterator it;
+  NS_LOG_DEBUG (this << " I am rnti = " << m_rnti << " and I received msgs "
+                     << (uint16_t)msgList.size ());
   for (it = msgList.begin (); it != msgList.end (); it++)
     {
       Ptr<LteControlMessage> msg = (*it);
@@ -1053,7 +1058,7 @@ LteUePhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgLi
               NS_FATAL_ERROR ("Resource Allocation type not implemented");
             }
 
-          std::vector <int> dlRb;
+          std::vector<int> dlRb;
 
           // translate the DCI to Spectrum framework
           uint32_t mask = 0x1;
@@ -1064,7 +1069,8 @@ LteUePhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgLi
                   for (int k = 0; k < GetRbgSize (); k++)
                     {
                       dlRb.push_back ((i * GetRbgSize ()) + k);
-//             NS_LOG_DEBUG(this << " RNTI " << m_rnti << " RBG " << i << " DL-DCI allocated PRB " << (i*GetRbgSize()) + k);
+                      //             NS_LOG_DEBUG(this << " RNTI " << m_rnti << " RBG " << i << "
+                      //             DL-DCI allocated PRB " << (i*GetRbgSize()) + k);
                     }
                 }
               mask = (mask << 1);
@@ -1074,17 +1080,23 @@ LteUePhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgLi
               m_powerControl->ReportTpc (dci.m_tpc);
             }
 
-
           // send TB info to LteSpectrumPhy
-          NS_LOG_DEBUG (this << " UE " << m_rnti << " DL-DCI " << dci.m_rnti << " bitmap "  << dci.m_rbBitmap);
+          NS_LOG_DEBUG (this << " UE " << m_rnti << " DL-DCI " << dci.m_rnti << " bitmap "
+                             << dci.m_rbBitmap);
           for (uint8_t i = 0; i < dci.m_tbsSize.size (); i++)
             {
-              m_downlinkSpectrumPhy->AddExpectedTb (dci.m_rnti, dci.m_ndi.at (i), dci.m_tbsSize.at (i), dci.m_mcs.at (i), dlRb, i, dci.m_harqProcess, dci.m_rv.at (i), true /* DL */);
+              m_downlinkSpectrumPhy->AddExpectedTb (dci.m_rnti,
+                                                    dci.m_ndi.at (i),
+                                                    dci.m_tbsSize.at (i),
+                                                    dci.m_mcs.at (i),
+                                                    dlRb,
+                                                    i,
+                                                    dci.m_harqProcess,
+                                                    dci.m_rv.at (i),
+                                                    true /* DL */);
             }
 
           SetSubChannelsForReception (dlRb);
-
-
         }
       else if (msg->GetMessageType () == LteControlMessage::UL_DCI)
         {
@@ -1097,11 +1109,11 @@ LteUePhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgLi
               continue;
             }
           NS_LOG_INFO (this << " UL DCI");
-          std::vector <int> ulRb;
+          std::vector<int> ulRb;
           for (int i = 0; i < dci.m_rbLen; i++)
             {
               ulRb.push_back (i + dci.m_rbStart);
-              //NS_LOG_DEBUG (this << " UE RB " << i + dci.m_rbStart);
+              // NS_LOG_DEBUG (this << " UE RB " << i + dci.m_rbStart);
             }
           m_reportUlPhyResourceBlocks (m_rnti, ulRb);
           QueueSubChannelsForTransmission (ulRb);
@@ -1128,7 +1140,10 @@ LteUePhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgLi
           Ptr<RarLteControlMessage> rarMsg = DynamicCast<RarLteControlMessage> (msg);
           if (rarMsg->GetRaRnti () == m_raRnti)
             {
-              for (std::list<RarLteControlMessage::Rar>::const_iterator it = rarMsg->RarListBegin (); it != rarMsg->RarListEnd (); ++it)
+              for (std::list<RarLteControlMessage::Rar>::const_iterator it
+                   = rarMsg->RarListBegin ();
+                   it != rarMsg->RarListEnd ();
+                   ++it)
                 {
                   if (it->rapId != m_raPreambleId)
                     {
@@ -1139,7 +1154,7 @@ LteUePhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgLi
                     {
                       NS_LOG_INFO ("received RAR RNTI " << m_raRnti);
                       // set the uplink bandwidth according to the UL grant
-                      std::vector <int> ulRb;
+                      std::vector<int> ulRb;
                       for (int i = 0; i < it->rarPayload.m_grant.m_rbLen; i++)
                         {
                           ulRb.push_back (i + it->rarPayload.m_grant.m_rbStart);
@@ -1174,12 +1189,8 @@ LteUePhy::ReceiveLteControlMessageList (std::list<Ptr<LteControlMessage> > msgLi
           // pass the message to UE-MAC
           m_uePhySapUser->ReceiveLteControlMessage (msg);
         }
-
     }
-
-
 }
-
 
 void
 LteUePhy::ReceivePss (uint16_t cellId, Ptr<SpectrumValue> p)
@@ -1199,12 +1210,12 @@ LteUePhy::ReceivePss (uint16_t cellId, Ptr<SpectrumValue> p)
 
   // measure instantaneous RSRP now
   double rsrp_dBm = 10 * log10 (1000 * (sum / (double)nRB));
-  NS_LOG_INFO (this << " PSS RNTI " << m_rnti << " cellId " << m_cellId
-                    << " has RSRP " << rsrp_dBm << " and RBnum " << nRB);
+  NS_LOG_INFO (this << " PSS RNTI " << m_rnti << " cellId " << m_cellId << " has RSRP " << rsrp_dBm
+                    << " and RBnum " << nRB);
   // note that m_pssReceptionThreshold does not apply here
 
   // store measurements
-  std::map <uint16_t, UeMeasurementsElement>::iterator itMeasMap = m_ueMeasurementsMap.find (cellId);
+  std::map<uint16_t, UeMeasurementsElement>::iterator itMeasMap = m_ueMeasurementsMap.find (cellId);
   if (itMeasMap == m_ueMeasurementsMap.end ())
     {
       // insert new entry
@@ -1213,7 +1224,7 @@ LteUePhy::ReceivePss (uint16_t cellId, Ptr<SpectrumValue> p)
       newEl.rsrpNum = 1;
       newEl.rsrqSum = 0;
       newEl.rsrqNum = 0;
-      m_ueMeasurementsMap.insert (std::pair <uint16_t, UeMeasurementsElement> (cellId, newEl));
+      m_ueMeasurementsMap.insert (std::pair<uint16_t, UeMeasurementsElement> (cellId, newEl));
     }
   else
     {
@@ -1234,13 +1245,11 @@ LteUePhy::ReceivePss (uint16_t cellId, Ptr<SpectrumValue> p)
 
 } // end of void LteUePhy::ReceivePss (uint16_t cellId, Ptr<SpectrumValue> p)
 
-
 void
-LteUePhy::QueueSubChannelsForTransmission (std::vector <int> rbMap)
+LteUePhy::QueueSubChannelsForTransmission (std::vector<int> rbMap)
 {
   m_subChannelsForTransmissionQueue.at (m_macChTtiDelay - 1) = rbMap;
 }
-
 
 void
 LteUePhy::SubframeIndication (uint32_t frameNo, uint32_t subframeNo)
@@ -1257,7 +1266,7 @@ LteUePhy::SubframeIndication (uint32_t frameNo, uint32_t subframeNo)
   if (m_ulConfigured)
     {
       // update uplink transmission mask according to previous UL-CQIs
-      std::vector <int> rbMask = m_subChannelsForTransmissionQueue.at (0);
+      std::vector<int> rbMask = m_subChannelsForTransmissionQueue.at (0);
       SetSubChannelsForTransmission (m_subChannelsForTransmissionQueue.at (0));
 
       // shift the queue
@@ -1269,20 +1278,23 @@ LteUePhy::SubframeIndication (uint32_t frameNo, uint32_t subframeNo)
 
       if (m_srsConfigured && (m_srsStartTime <= Simulator::Now ()))
         {
-
-          NS_ASSERT_MSG (subframeNo > 0 && subframeNo <= 10, "the SRS index check code assumes that subframeNo starts at 1");
+          NS_ASSERT_MSG (subframeNo > 0 && subframeNo <= 10,
+                         "the SRS index check code assumes that subframeNo starts at 1");
           if ((((frameNo - 1) * 10 + (subframeNo - 1)) % m_srsPeriodicity) == m_srsSubframeOffset)
             {
-              NS_LOG_INFO ("frame " << frameNo << " subframe " << subframeNo << " sending SRS (offset=" << m_srsSubframeOffset << ", period=" << m_srsPeriodicity << ")");
+              NS_LOG_INFO ("frame " << frameNo << " subframe " << subframeNo
+                                    << " sending SRS (offset=" << m_srsSubframeOffset
+                                    << ", period=" << m_srsPeriodicity << ")");
               m_sendSrsEvent = Simulator::Schedule (UL_SRS_DELAY_FROM_SUBFRAME_START,
                                                     &LteUePhy::SendSrs,
                                                     this);
             }
         }
 
-      std::list<Ptr<LteControlMessage> > ctrlMsg = GetControlMessages ();
+      std::list<Ptr<LteControlMessage>> ctrlMsg = GetControlMessages ();
       // send packets in queue
-      NS_LOG_LOGIC (this << " UE - start slot for PUSCH + PUCCH - RNTI " << m_rnti << " CELLID " << m_cellId);
+      NS_LOG_LOGIC (this << " UE - start slot for PUSCH + PUCCH - RNTI " << m_rnti << " CELLID "
+                         << m_cellId);
       // send the current burts of packets
       Ptr<PacketBurst> pb = GetPacketBurst ();
       if (pb)
@@ -1300,7 +1312,7 @@ LteUePhy::SubframeIndication (uint32_t frameNo, uint32_t subframeNo)
           if (ctrlMsg.size () > 0)
             {
               NS_LOG_LOGIC (this << " UE - start TX PUCCH (NO PUSCH)");
-              std::vector <int> dlRb;
+              std::vector<int> dlRb;
 
               if (m_enableUplinkPowerControl)
                 {
@@ -1315,7 +1327,7 @@ LteUePhy::SubframeIndication (uint32_t frameNo, uint32_t subframeNo)
               NS_LOG_LOGIC (this << " UE - UL NOTHING TO SEND");
             }
         }
-    }  // m_configured
+    } // m_configured
 
   // trigger the MAC
   m_uePhySapUser->SubframeIndication (frameNo, subframeNo);
@@ -1329,17 +1341,20 @@ LteUePhy::SubframeIndication (uint32_t frameNo, uint32_t subframeNo)
     }
 
   // schedule next subframe indication
-  Simulator::Schedule (Seconds (GetTti ()), &LteUePhy::SubframeIndication, this, frameNo, subframeNo);
+  Simulator::Schedule (Seconds (GetTti ()),
+                       &LteUePhy::SubframeIndication,
+                       this,
+                       frameNo,
+                       subframeNo);
 }
-
 
 void
 LteUePhy::SendSrs ()
 {
-  NS_LOG_FUNCTION (this << " UE " << m_rnti << " start tx SRS, cell Id " << (uint32_t) m_cellId);
+  NS_LOG_FUNCTION (this << " UE " << m_rnti << " start tx SRS, cell Id " << (uint32_t)m_cellId);
   NS_ASSERT (m_cellId > 0);
   // set the current tx power spectral density (full bandwidth)
-  std::vector <int> dlRb;
+  std::vector<int> dlRb;
   for (uint8_t i = 0; i < m_ulBandwidth; i++)
     {
       dlRb.push_back (i);
@@ -1353,7 +1368,6 @@ LteUePhy::SendSrs ()
   SetSubChannelsForTransmission (dlRb);
   m_uplinkSpectrumPhy->StartTxUlSrsFrame ();
 }
-
 
 void
 LteUePhy::DoReset ()
@@ -1369,7 +1383,7 @@ LteUePhy::DoReset ()
   m_dlConfigured = false;
   m_ulConfigured = false;
   m_raPreambleId = 255; // value out of range
-  m_raRnti = 11; // value out of range
+  m_raRnti = 11;        // value out of range
   m_rsrpSinrSampleCounter = 0;
   m_p10CqiLast = Simulator::Now ();
   m_a30CqiLast = Simulator::Now ();
@@ -1384,12 +1398,12 @@ LteUePhy::DoReset ()
   m_subChannelsForTransmissionQueue.clear ();
   for (int i = 0; i < m_macChTtiDelay; i++)
     {
-      Ptr<PacketBurst> pb = CreateObject <PacketBurst> ();
+      Ptr<PacketBurst> pb = CreateObject<PacketBurst> ();
       m_packetBurstQueue.push_back (pb);
-      std::list<Ptr<LteControlMessage> > l;
+      std::list<Ptr<LteControlMessage>> l;
       m_controlMessagesQueue.push_back (l);
     }
-  std::vector <int> ulRb;
+  std::vector<int> ulRb;
   m_subChannelsForTransmissionQueue.resize (m_macChTtiDelay, ulRb);
 
   m_sendSrsEvent.Cancel ();
@@ -1460,17 +1474,17 @@ LteUePhy::DoGetDlEarfcn ()
 void
 LteUePhy::DoSetDlBandwidth (uint16_t dlBandwidth)
 {
-  NS_LOG_FUNCTION (this << (uint32_t) dlBandwidth);
+  NS_LOG_FUNCTION (this << (uint32_t)dlBandwidth);
   if (m_dlBandwidth != dlBandwidth or !m_dlConfigured)
     {
       m_dlBandwidth = dlBandwidth;
 
       static const int Type0AllocationRbg[4] = {
-        10,     // RGB size 1
-        26,     // RGB size 2
-        63,     // RGB size 3
-        110     // RGB size 4
-      };  // see table 7.1.6.1-1 of 36.213
+        10, // RGB size 1
+        26, // RGB size 2
+        63, // RGB size 3
+        110 // RGB size 4
+      };    // see table 7.1.6.1-1 of 36.213
       for (int i = 0; i < 4; i++)
         {
           if (dlBandwidth < Type0AllocationRbg[i])
@@ -1480,13 +1494,14 @@ LteUePhy::DoSetDlBandwidth (uint16_t dlBandwidth)
             }
         }
 
-      m_noisePsd = LteSpectrumValueHelper::CreateNoisePowerSpectralDensity (m_dlEarfcn, m_dlBandwidth, m_noiseFigure);
+      m_noisePsd = LteSpectrumValueHelper::CreateNoisePowerSpectralDensity (m_dlEarfcn,
+                                                                            m_dlBandwidth,
+                                                                            m_noiseFigure);
       m_downlinkSpectrumPhy->SetNoisePowerSpectralDensity (m_noisePsd);
       m_downlinkSpectrumPhy->GetChannel ()->AddRx (m_downlinkSpectrumPhy);
     }
   m_dlConfigured = true;
 }
-
 
 void
 LteUePhy::DoConfigureUplink (uint32_t ulEarfcn, uint16_t ulBandwidth)
@@ -1529,23 +1544,24 @@ LteUePhy::DoSetSrsConfigurationIndex (uint16_t srcCi)
   m_srsSubframeOffset = GetSrsSubframeOffset (srcCi);
   m_srsConfigured = true;
 
-  // a guard time is needed for the case where the SRS periodicity is changed dynamically at run time
-  // if we use a static one, we can have a 0ms guard time
+  // a guard time is needed for the case where the SRS periodicity is changed dynamically at run
+  // time if we use a static one, we can have a 0ms guard time
   m_srsStartTime = Simulator::Now () + MilliSeconds (0);
-  NS_LOG_DEBUG (this << " UE SRS P " << m_srsPeriodicity << " RNTI " << m_rnti << " offset " << m_srsSubframeOffset << " cellId " << m_cellId << " CI " << srcCi);
+  NS_LOG_DEBUG (this << " UE SRS P " << m_srsPeriodicity << " RNTI " << m_rnti << " offset "
+                     << m_srsSubframeOffset << " cellId " << m_cellId << " CI " << srcCi);
 }
 
 void
 LteUePhy::DoSetPa (double pa)
 {
   NS_LOG_FUNCTION (this << pa);
-  m_paLinear = pow (10,(pa / 10));
+  m_paLinear = pow (10, (pa / 10));
 }
 
 void
 LteUePhy::DoSetRsrpFilterCoefficient (uint8_t rsrpFilterCoefficient)
 {
-  NS_LOG_FUNCTION (this << (uint16_t) (rsrpFilterCoefficient));
+  NS_LOG_FUNCTION (this << (uint16_t)(rsrpFilterCoefficient));
   m_powerControl->SetRsrpFilterCoefficient (rsrpFilterCoefficient);
 }
 
@@ -1553,7 +1569,7 @@ void
 LteUePhy::DoResetPhyAfterRlf ()
 {
   NS_LOG_FUNCTION (this);
-  m_downlinkSpectrumPhy->m_harqPhyModule->ClearDlHarqBuffer (m_rnti); //flush HARQ buffers
+  m_downlinkSpectrumPhy->m_harqPhyModule->ClearDlHarqBuffer (m_rnti); // flush HARQ buffers
   m_dataInterferencePowerUpdated = false;
   m_rsInterferencePowerUpdated = false;
   m_pssReceived = false;
@@ -1599,9 +1615,10 @@ LteUePhy::RlfDetection (double sinrDb)
   NS_LOG_FUNCTION (this << sinrDb);
   m_sinrDbFrame += sinrDb;
   m_numOfSubframes++;
-  NS_LOG_LOGIC ("No of Subframes: " << m_numOfSubframes << " UE synchronized: " << m_downlinkInSync);
-  //check for out_of_snyc indications first when UE is both DL and UL synchronized
-  //m_downlinkInSync=true indicates that the evaluation is for out-of-sync indications
+  NS_LOG_LOGIC ("No of Subframes: " << m_numOfSubframes
+                                    << " UE synchronized: " << m_downlinkInSync);
+  // check for out_of_snyc indications first when UE is both DL and UL synchronized
+  // m_downlinkInSync=true indicates that the evaluation is for out-of-sync indications
   if (m_downlinkInSync && m_numOfSubframes == 10)
     {
       /**
@@ -1610,7 +1627,7 @@ LteUePhy::RlfDetection (double sinrDb)
        */
       if ((m_sinrDbFrame / m_numOfSubframes) < m_qOut)
         {
-          m_numOfFrames++; //increment the counter if a frame cannot be decoded
+          m_numOfFrames++; // increment the counter if a frame cannot be decoded
           NS_LOG_LOGIC ("No of Frames which cannot be decoded: " << m_numOfFrames);
         }
       else
@@ -1640,8 +1657,8 @@ LteUePhy::RlfDetection (double sinrDb)
       m_ueCphySapUser->NotifyOutOfSync ();
       m_numOfFrames = 0;
     }
-  //check for in_snyc indications when T310 timer is started
-  //m_downlinkInSync=false indicates that the evaluation is for in-sync indications
+  // check for in_snyc indications when T310 timer is started
+  // m_downlinkInSync=false indicates that the evaluation is for in-sync indications
   if (!m_downlinkInSync && m_numOfSubframes == 10)
     {
       /**
@@ -1651,7 +1668,7 @@ LteUePhy::RlfDetection (double sinrDb)
        */
       if ((m_sinrDbFrame / m_numOfSubframes) > m_qIn)
         {
-          m_numOfFrames++; //increment the counter if a frame can be decoded
+          m_numOfFrames++; // increment the counter if a frame can be decoded
           NS_LOG_LOGIC ("No of Frames successfully decoded: " << m_numOfFrames);
         }
       else
@@ -1669,8 +1686,8 @@ LteUePhy::RlfDetection (double sinrDb)
       m_sinrDbFrame = 0;
     }
   /**
-   * Once the number of consecutive frames which can be decoded equals the Qin evaluation period (i.e 100ms),
-   * then an in-sync indication is sent to the RRC layer
+   * Once the number of consecutive frames which can be decoded equals the Qin evaluation period
+   * (i.e 100ms), then an in-sync indication is sent to the RRC layer
    */
   if (!m_downlinkInSync && (m_numOfFrames * 10) == m_numOfQinEvalSf)
     {
@@ -1680,7 +1697,6 @@ LteUePhy::RlfDetection (double sinrDb)
       m_numOfFrames = 0;
     }
 }
-
 
 void
 LteUePhy::SetTxMode1Gain (double gain)
@@ -1724,7 +1740,6 @@ LteUePhy::SetTxMode7Gain (double gain)
   SetTxModeGain (7, gain);
 }
 
-
 void
 LteUePhy::SetTxModeGain (uint8_t txMode, double gain)
 {
@@ -1735,7 +1750,7 @@ LteUePhy::SetTxModeGain (uint8_t txMode, double gain)
     {
       m_txModeGain.resize (txMode);
     }
-  std::vector <double> temp;
+  std::vector<double> temp;
   temp = m_txModeGain;
   m_txModeGain.clear ();
   for (uint8_t i = 0; i < temp.size (); i++)
@@ -1753,8 +1768,6 @@ LteUePhy::SetTxModeGain (uint8_t txMode, double gain)
   m_downlinkSpectrumPhy->SetTxModeGain (txMode, gain);
 }
 
-
-
 void
 LteUePhy::EnqueueDlHarqFeedback (DlInfoListElement_s m)
 {
@@ -1771,7 +1784,6 @@ LteUePhy::SetHarqPhyModule (Ptr<LteHarqPhy> harq)
   m_harqPhyModule = harq;
 }
 
-
 LteUePhy::State
 LteUePhy::GetState () const
 {
@@ -1779,18 +1791,15 @@ LteUePhy::GetState () const
   return m_state;
 }
 
-
 void
 LteUePhy::SwitchToState (State newState)
 {
   NS_LOG_FUNCTION (this << newState);
   State oldState = m_state;
   m_state = newState;
-  NS_LOG_INFO (this << " cellId=" << m_cellId << " rnti=" << m_rnti
-                    << " UePhy " << ToString (oldState)
-                    << " --> " << ToString (newState));
+  NS_LOG_INFO (this << " cellId=" << m_cellId << " rnti=" << m_rnti << " UePhy "
+                    << ToString (oldState) << " --> " << ToString (newState));
   m_stateTransitionTrace (m_cellId, m_rnti, oldState, newState);
 }
-
 
 } // namespace ns3

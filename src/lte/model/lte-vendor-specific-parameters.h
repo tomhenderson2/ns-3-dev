@@ -23,15 +23,14 @@
 
 #include <ns3/ff-mac-common.h>
 
-
 #define SRS_CQI_RNTI_VSP 1
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
-* \brief Define the RNTI that has generated the
-*/
+ * \brief Define the RNTI that has generated the
+ */
 class SrsCqiRntiVsp : public VendorSpecificValue
 {
 public:
@@ -54,9 +53,6 @@ private:
   uint16_t m_rnti; ///< the rnti
 };
 
-
-
-}  // namespace ns3
+} // namespace ns3
 
 #endif /* LTE_VENDOR_SPECIFIC_PARAMETERS */
-

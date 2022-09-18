@@ -18,36 +18,39 @@
  * Author: Sebastien Vincent <vincent@clarinet.u-strasbg.fr>
  */
 
-#include <iomanip>
+#include "ipv6-static-routing.h"
+
+#include "ipv6-routing-table-entry.h"
+
+#include "ns3/ipv6-route.h"
 #include "ns3/log.h"
+#include "ns3/names.h"
+#include "ns3/net-device.h"
 #include "ns3/node.h"
 #include "ns3/packet.h"
 #include "ns3/simulator.h"
-#include "ns3/ipv6-route.h"
-#include "ns3/net-device.h"
-#include "ns3/names.h"
 
-#include "ipv6-static-routing.h"
-#include "ipv6-routing-table-entry.h"
+#include <iomanip>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv6StaticRouting");
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv6StaticRouting);
 
-TypeId Ipv6StaticRouting::GetTypeId ()
+TypeId
+Ipv6StaticRouting::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::Ipv6StaticRouting")
-    .SetParent<Ipv6RoutingProtocol> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv6StaticRouting> ()
-  ;
+                          .SetParent<Ipv6RoutingProtocol> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv6StaticRouting> ();
   return tid;
 }
 
 Ipv6StaticRouting::Ipv6StaticRouting ()
-  : m_ipv6 (0)
+    : m_ipv6 (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -57,7 +60,8 @@ Ipv6StaticRouting::~Ipv6StaticRouting ()
   NS_LOG_FUNCTION (this);
 }
 
-void Ipv6StaticRouting::SetIpv6 (Ptr<Ipv6> ipv6)
+void
+Ipv6StaticRouting::SetIpv6 (Ptr<Ipv6> ipv6)
 {
   NS_LOG_FUNCTION (this << ipv6);
   NS_ASSERT (!m_ipv6 && ipv6);
@@ -89,19 +93,19 @@ Ipv6StaticRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Uni
 
   *os << std::resetiosflags (std::ios::adjustfield) << std::setiosflags (std::ios::left);
 
-  *os << "Node: " << m_ipv6->GetObject<Node> ()->GetId ()
-      << ", Time: " << Now ().As (unit)
+  *os << "Node: " << m_ipv6->GetObject<Node> ()->GetId () << ", Time: " << Now ().As (unit)
       << ", Local time: " << m_ipv6->GetObject<Node> ()->GetLocalTime ().As (unit)
       << ", Ipv6StaticRouting table" << std::endl;
 
   if (GetNRoutes () > 0)
     {
-      *os << "Destination                    Next Hop                   Flag Met Ref Use If" << std::endl;
+      *os << "Destination                    Next Hop                   Flag Met Ref Use If"
+          << std::endl;
       for (uint32_t j = 0; j < GetNRoutes (); j++)
         {
           std::ostringstream dest, gw, mask, flags;
           Ipv6RoutingTableEntry route = GetRoute (j);
-          dest << route.GetDest () << "/" << int(route.GetDestNetworkPrefix ().GetPrefixLength ());
+          dest << route.GetDest () << "/" << int (route.GetDestNetworkPrefix ().GetPrefixLength ());
           *os << std::setw (31) << dest.str ();
           gw << route.GetGateway ();
           *os << std::setw (27) << gw.str ();
@@ -117,9 +121,11 @@ Ipv6StaticRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Uni
           *os << std::setw (5) << flags.str ();
           *os << std::setw (4) << GetMetric (j);
           // Ref ct not implemented
-          *os << "-" << "   ";
+          *os << "-"
+              << "   ";
           // Use not implemented
-          *os << "-" << "   ";
+          *os << "-"
+              << "   ";
           if (Names::FindName (m_ipv6->GetNetDevice (route.GetInterface ())) != "")
             {
               *os << Names::FindName (m_ipv6->GetNetDevice (route.GetInterface ()));
@@ -136,7 +142,12 @@ Ipv6StaticRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Uni
   (*os).copyfmt (oldState);
 }
 
-void Ipv6StaticRouting::AddHostRouteTo (Ipv6Address dst, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse, uint32_t metric)
+void
+Ipv6StaticRouting::AddHostRouteTo (Ipv6Address dst,
+                                   Ipv6Address nextHop,
+                                   uint32_t interface,
+                                   Ipv6Address prefixToUse,
+                                   uint32_t metric)
 {
   NS_LOG_FUNCTION (this << dst << nextHop << interface << prefixToUse << metric);
   if (nextHop.IsLinkLocal ())
@@ -147,17 +158,24 @@ void Ipv6StaticRouting::AddHostRouteTo (Ipv6Address dst, Ipv6Address nextHop, ui
   AddNetworkRouteTo (dst, Ipv6Prefix::GetOnes (), nextHop, interface, prefixToUse, metric);
 }
 
-void Ipv6StaticRouting::AddHostRouteTo (Ipv6Address dst, uint32_t interface, uint32_t metric)
+void
+Ipv6StaticRouting::AddHostRouteTo (Ipv6Address dst, uint32_t interface, uint32_t metric)
 {
   NS_LOG_FUNCTION (this << dst << interface << metric);
   AddNetworkRouteTo (dst, Ipv6Prefix::GetOnes (), interface, metric);
 }
 
-void Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, uint32_t metric)
+void
+Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network,
+                                      Ipv6Prefix networkPrefix,
+                                      Ipv6Address nextHop,
+                                      uint32_t interface,
+                                      uint32_t metric)
 {
   NS_LOG_FUNCTION (this << network << networkPrefix << nextHop << interface << metric);
 
-  Ipv6RoutingTableEntry route = Ipv6RoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, nextHop, interface);
+  Ipv6RoutingTableEntry route
+      = Ipv6RoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, nextHop, interface);
 
   if (!LookupRoute (route, metric))
     {
@@ -166,15 +184,26 @@ void Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix netwo
     }
 }
 
-void Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse, uint32_t metric)
+void
+Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network,
+                                      Ipv6Prefix networkPrefix,
+                                      Ipv6Address nextHop,
+                                      uint32_t interface,
+                                      Ipv6Address prefixToUse,
+                                      uint32_t metric)
 {
-  NS_LOG_FUNCTION (this << network << networkPrefix << nextHop << interface << prefixToUse << metric);
+  NS_LOG_FUNCTION (this << network << networkPrefix << nextHop << interface << prefixToUse
+                        << metric);
   if (nextHop.IsLinkLocal ())
     {
       NS_LOG_WARN ("Ipv6StaticRouting::AddNetworkRouteTo - Next hop should be link-local");
     }
 
-  Ipv6RoutingTableEntry route = Ipv6RoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, nextHop, interface, prefixToUse);
+  Ipv6RoutingTableEntry route = Ipv6RoutingTableEntry::CreateNetworkRouteTo (network,
+                                                                             networkPrefix,
+                                                                             nextHop,
+                                                                             interface,
+                                                                             prefixToUse);
   if (!LookupRoute (route, metric))
     {
       Ipv6RoutingTableEntry* routePtr = new Ipv6RoutingTableEntry (route);
@@ -182,11 +211,16 @@ void Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix netwo
     }
 }
 
-void Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix networkPrefix, uint32_t interface, uint32_t metric)
+void
+Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network,
+                                      Ipv6Prefix networkPrefix,
+                                      uint32_t interface,
+                                      uint32_t metric)
 {
   NS_LOG_FUNCTION (this << network << networkPrefix << interface);
 
-  Ipv6RoutingTableEntry route = Ipv6RoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, interface);
+  Ipv6RoutingTableEntry route
+      = Ipv6RoutingTableEntry::CreateNetworkRouteTo (network, networkPrefix, interface);
   if (!LookupRoute (route, metric))
     {
       Ipv6RoutingTableEntry* routePtr = new Ipv6RoutingTableEntry (route);
@@ -194,47 +228,67 @@ void Ipv6StaticRouting::AddNetworkRouteTo (Ipv6Address network, Ipv6Prefix netwo
     }
 }
 
-void Ipv6StaticRouting::SetDefaultRoute (Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse, uint32_t metric)
+void
+Ipv6StaticRouting::SetDefaultRoute (Ipv6Address nextHop,
+                                    uint32_t interface,
+                                    Ipv6Address prefixToUse,
+                                    uint32_t metric)
 {
   NS_LOG_FUNCTION (this << nextHop << interface << prefixToUse);
-  AddNetworkRouteTo (Ipv6Address ("::"), Ipv6Prefix::GetZero (), nextHop, interface, prefixToUse, metric);
+  AddNetworkRouteTo (Ipv6Address ("::"),
+                     Ipv6Prefix::GetZero (),
+                     nextHop,
+                     interface,
+                     prefixToUse,
+                     metric);
 }
 
-void Ipv6StaticRouting::AddMulticastRoute (Ipv6Address origin, Ipv6Address group, uint32_t inputInterface, std::vector<uint32_t> outputInterfaces)
+void
+Ipv6StaticRouting::AddMulticastRoute (Ipv6Address origin,
+                                      Ipv6Address group,
+                                      uint32_t inputInterface,
+                                      std::vector<uint32_t> outputInterfaces)
 {
   NS_LOG_FUNCTION (this << origin << group << inputInterface);
   Ipv6MulticastRoutingTableEntry* route = new Ipv6MulticastRoutingTableEntry ();
-  *route = Ipv6MulticastRoutingTableEntry::CreateMulticastRoute (origin, group, inputInterface, outputInterfaces);
+  *route = Ipv6MulticastRoutingTableEntry::CreateMulticastRoute (origin,
+                                                                 group,
+                                                                 inputInterface,
+                                                                 outputInterfaces);
   m_multicastRoutes.push_back (route);
 }
 
-void Ipv6StaticRouting::SetDefaultMulticastRoute (uint32_t outputInterface)
+void
+Ipv6StaticRouting::SetDefaultMulticastRoute (uint32_t outputInterface)
 {
   NS_LOG_FUNCTION (this << outputInterface);
-  Ipv6RoutingTableEntry *route = new Ipv6RoutingTableEntry ();
+  Ipv6RoutingTableEntry* route = new Ipv6RoutingTableEntry ();
   Ipv6Address network = Ipv6Address ("ff00::"); /* RFC 3513 */
   Ipv6Prefix networkMask = Ipv6Prefix (8);
   *route = Ipv6RoutingTableEntry::CreateNetworkRouteTo (network, networkMask, outputInterface);
   m_networkRoutes.push_back (std::make_pair (route, 0));
 }
 
-uint32_t Ipv6StaticRouting::GetNMulticastRoutes () const
+uint32_t
+Ipv6StaticRouting::GetNMulticastRoutes () const
 {
   NS_LOG_FUNCTION (this);
   return m_multicastRoutes.size ();
 }
 
-Ipv6MulticastRoutingTableEntry Ipv6StaticRouting::GetMulticastRoute (uint32_t index) const
+Ipv6MulticastRoutingTableEntry
+Ipv6StaticRouting::GetMulticastRoute (uint32_t index) const
 {
   NS_LOG_FUNCTION (this << index);
-  NS_ASSERT_MSG (index < m_multicastRoutes.size (), "Ipv6StaticRouting::GetMulticastRoute () : Index out of range");
+  NS_ASSERT_MSG (index < m_multicastRoutes.size (),
+                 "Ipv6StaticRouting::GetMulticastRoute () : Index out of range");
 
   if (index < m_multicastRoutes.size ())
     {
       uint32_t tmp = 0;
       for (MulticastRoutesCI i = m_multicastRoutes.begin (); i != m_multicastRoutes.end (); i++)
         {
-          if (tmp  == index)
+          if (tmp == index)
             {
               return *i;
             }
@@ -244,14 +298,16 @@ Ipv6MulticastRoutingTableEntry Ipv6StaticRouting::GetMulticastRoute (uint32_t in
   return 0;
 }
 
-bool Ipv6StaticRouting::RemoveMulticastRoute (Ipv6Address origin, Ipv6Address group, uint32_t inputInterface)
+bool
+Ipv6StaticRouting::RemoveMulticastRoute (Ipv6Address origin,
+                                         Ipv6Address group,
+                                         uint32_t inputInterface)
 {
   NS_LOG_FUNCTION (this << origin << group << inputInterface);
   for (MulticastRoutesI i = m_multicastRoutes.begin (); i != m_multicastRoutes.end (); i++)
     {
-      Ipv6MulticastRoutingTableEntry *route = *i;
-      if (origin == route->GetOrigin ()
-          && group == route->GetGroup ()
+      Ipv6MulticastRoutingTableEntry* route = *i;
+      if (origin == route->GetOrigin () && group == route->GetGroup ()
           && inputInterface == route->GetInputInterface ())
         {
           delete *i;
@@ -262,7 +318,8 @@ bool Ipv6StaticRouting::RemoveMulticastRoute (Ipv6Address origin, Ipv6Address gr
   return false;
 }
 
-void Ipv6StaticRouting::RemoveMulticastRoute (uint32_t index)
+void
+Ipv6StaticRouting::RemoveMulticastRoute (uint32_t index)
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t tmp = 0;
@@ -279,7 +336,8 @@ void Ipv6StaticRouting::RemoveMulticastRoute (uint32_t index)
     }
 }
 
-bool Ipv6StaticRouting::HasNetworkDest (Ipv6Address network, uint32_t interfaceIndex)
+bool
+Ipv6StaticRouting::HasNetworkDest (Ipv6Address network, uint32_t interfaceIndex)
 {
   NS_LOG_FUNCTION (this << network << interfaceIndex);
 
@@ -300,7 +358,8 @@ bool Ipv6StaticRouting::HasNetworkDest (Ipv6Address network, uint32_t interfaceI
   return false;
 }
 
-bool Ipv6StaticRouting::LookupRoute (const Ipv6RoutingTableEntry &route, uint32_t metric)
+bool
+Ipv6StaticRouting::LookupRoute (const Ipv6RoutingTableEntry& route, uint32_t metric)
 {
   for (NetworkRoutesI j = m_networkRoutes.begin (); j != m_networkRoutes.end (); j++)
     {
@@ -310,8 +369,7 @@ bool Ipv6StaticRouting::LookupRoute (const Ipv6RoutingTableEntry &route, uint32_
           && rtentry->GetDestNetworkPrefix () == route.GetDestNetworkPrefix ()
           && rtentry->GetGateway () == route.GetGateway ()
           && rtentry->GetInterface () == route.GetInterface ()
-          && rtentry->GetPrefixToUse () == route.GetPrefixToUse ()
-          && j->second == metric)
+          && rtentry->GetPrefixToUse () == route.GetPrefixToUse () && j->second == metric)
         {
           return true;
         }
@@ -319,7 +377,8 @@ bool Ipv6StaticRouting::LookupRoute (const Ipv6RoutingTableEntry &route, uint32_
   return false;
 }
 
-Ptr<Ipv6Route> Ipv6StaticRouting::LookupStatic (Ipv6Address dst, Ptr<NetDevice> interface)
+Ptr<Ipv6Route>
+Ipv6StaticRouting::LookupStatic (Ipv6Address dst, Ptr<NetDevice> interface)
 {
   NS_LOG_FUNCTION (this << dst << interface);
   Ptr<Ipv6Route> rtentry = 0;
@@ -329,9 +388,12 @@ Ptr<Ipv6Route> Ipv6StaticRouting::LookupStatic (Ipv6Address dst, Ptr<NetDevice> 
   /* when sending on link-local multicast, there have to be interface specified */
   if (dst.IsLinkLocalMulticast ())
     {
-      NS_ASSERT_MSG (interface, "Try to send on link-local multicast address, and no interface index is given!");
+      NS_ASSERT_MSG (
+          interface,
+          "Try to send on link-local multicast address, and no interface index is given!");
       rtentry = Create<Ipv6Route> ();
-      rtentry->SetSource (m_ipv6->SourceAddressSelection (m_ipv6->GetInterfaceForDevice (interface), dst));
+      rtentry->SetSource (
+          m_ipv6->SourceAddressSelection (m_ipv6->GetInterfaceForDevice (interface), dst));
       rtentry->SetDestination (dst);
       rtentry->SetGateway (Ipv6Address::GetZero ());
       rtentry->SetOutputDevice (interface);
@@ -346,11 +408,13 @@ Ptr<Ipv6Route> Ipv6StaticRouting::LookupStatic (Ipv6Address dst, Ptr<NetDevice> 
       uint16_t maskLen = mask.GetPrefixLength ();
       Ipv6Address entry = j->GetDestNetwork ();
 
-      NS_LOG_LOGIC ("Searching for route to " << dst << ", mask length " << maskLen << ", metric " << metric);
+      NS_LOG_LOGIC ("Searching for route to " << dst << ", mask length " << maskLen << ", metric "
+                                              << metric);
 
       if (mask.IsMatch (dst, entry))
         {
-          NS_LOG_LOGIC ("Found global network route " << *j << ", mask length " << maskLen << ", metric " << metric);
+          NS_LOG_LOGIC ("Found global network route " << *j << ", mask length " << maskLen
+                                                      << ", metric " << metric);
 
           /* if interface is given, check the route will output on this interface */
           if (!interface || interface == m_ipv6->GetNetDevice (j->GetInterface ()))
@@ -380,15 +444,19 @@ Ptr<Ipv6Route> Ipv6StaticRouting::LookupStatic (Ipv6Address dst, Ptr<NetDevice> 
 
               if (route->GetGateway ().IsAny ())
                 {
-                  rtentry->SetSource (m_ipv6->SourceAddressSelection (interfaceIdx, route->GetDest ()));
+                  rtentry->SetSource (
+                      m_ipv6->SourceAddressSelection (interfaceIdx, route->GetDest ()));
                 }
               else if (route->GetDest ().IsAny ()) /* default route */
                 {
-                  rtentry->SetSource (m_ipv6->SourceAddressSelection (interfaceIdx, route->GetPrefixToUse ().IsAny () ? dst : route->GetPrefixToUse ()));
+                  rtentry->SetSource (m_ipv6->SourceAddressSelection (
+                      interfaceIdx,
+                      route->GetPrefixToUse ().IsAny () ? dst : route->GetPrefixToUse ()));
                 }
               else
                 {
-                  rtentry->SetSource (m_ipv6->SourceAddressSelection (interfaceIdx, route->GetGateway ()));
+                  rtentry->SetSource (
+                      m_ipv6->SourceAddressSelection (interfaceIdx, route->GetGateway ()));
                 }
 
               rtentry->SetDestination (route->GetDest ());
@@ -404,22 +472,26 @@ Ptr<Ipv6Route> Ipv6StaticRouting::LookupStatic (Ipv6Address dst, Ptr<NetDevice> 
 
   if (rtentry)
     {
-      NS_LOG_LOGIC ("Matching route via " << rtentry->GetDestination () << " (Through " << rtentry->GetGateway () << ") at the end");
+      NS_LOG_LOGIC ("Matching route via " << rtentry->GetDestination () << " (Through "
+                                          << rtentry->GetGateway () << ") at the end");
     }
   return rtentry;
 }
 
-void Ipv6StaticRouting::DoDispose ()
+void
+Ipv6StaticRouting::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
 
-  for (NetworkRoutesI j = m_networkRoutes.begin ();  j != m_networkRoutes.end (); j = m_networkRoutes.erase (j))
+  for (NetworkRoutesI j = m_networkRoutes.begin (); j != m_networkRoutes.end ();
+       j = m_networkRoutes.erase (j))
     {
       delete j->first;
     }
   m_networkRoutes.clear ();
 
-  for (MulticastRoutesI i = m_multicastRoutes.begin (); i != m_multicastRoutes.end (); i = m_multicastRoutes.erase (i))
+  for (MulticastRoutesI i = m_multicastRoutes.begin (); i != m_multicastRoutes.end ();
+       i = m_multicastRoutes.erase (i))
     {
       delete (*i);
     }
@@ -429,7 +501,8 @@ void Ipv6StaticRouting::DoDispose ()
   Ipv6RoutingProtocol::DoDispose ();
 }
 
-Ptr<Ipv6MulticastRoute> Ipv6StaticRouting::LookupStatic (Ipv6Address origin, Ipv6Address group, uint32_t interface)
+Ptr<Ipv6MulticastRoute>
+Ipv6StaticRouting::LookupStatic (Ipv6Address origin, Ipv6Address group, uint32_t interface)
 {
   NS_LOG_FUNCTION (this << origin << group << interface);
   Ptr<Ipv6MulticastRoute> mrtentry = 0;
@@ -467,8 +540,10 @@ Ptr<Ipv6MulticastRoute> Ipv6StaticRouting::LookupStatic (Ipv6Address origin, Ipv
                 {
                   if (route->GetOutputInterface (j))
                     {
-                      NS_LOG_LOGIC ("Setting output interface index " << route->GetOutputInterface (j));
-                      mrtentry->SetOutputTtl (route->GetOutputInterface (j), Ipv6MulticastRoute::MAX_TTL - 1);
+                      NS_LOG_LOGIC ("Setting output interface index "
+                                    << route->GetOutputInterface (j));
+                      mrtentry->SetOutputTtl (route->GetOutputInterface (j),
+                                              Ipv6MulticastRoute::MAX_TTL - 1);
                     }
                 }
               return mrtentry;
@@ -478,12 +553,14 @@ Ptr<Ipv6MulticastRoute> Ipv6StaticRouting::LookupStatic (Ipv6Address origin, Ipv
   return mrtentry;
 }
 
-uint32_t Ipv6StaticRouting::GetNRoutes () const
+uint32_t
+Ipv6StaticRouting::GetNRoutes () const
 {
   return m_networkRoutes.size ();
 }
 
-Ipv6RoutingTableEntry Ipv6StaticRouting::GetDefaultRoute ()
+Ipv6RoutingTableEntry
+Ipv6StaticRouting::GetDefaultRoute ()
 {
   NS_LOG_FUNCTION (this);
   Ipv6Address dst ("::");
@@ -521,7 +598,8 @@ Ipv6RoutingTableEntry Ipv6StaticRouting::GetDefaultRoute ()
     }
 }
 
-Ipv6RoutingTableEntry Ipv6StaticRouting::GetRoute (uint32_t index) const
+Ipv6RoutingTableEntry
+Ipv6StaticRouting::GetRoute (uint32_t index) const
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t tmp = 0;
@@ -539,7 +617,8 @@ Ipv6RoutingTableEntry Ipv6StaticRouting::GetRoute (uint32_t index) const
   return 0;
 }
 
-uint32_t Ipv6StaticRouting::GetMetric (uint32_t index) const
+uint32_t
+Ipv6StaticRouting::GetMetric (uint32_t index) const
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t tmp = 0;
@@ -557,7 +636,8 @@ uint32_t Ipv6StaticRouting::GetMetric (uint32_t index) const
   return 0;
 }
 
-void Ipv6StaticRouting::RemoveRoute (uint32_t index)
+void
+Ipv6StaticRouting::RemoveRoute (uint32_t index)
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t tmp = 0;
@@ -575,7 +655,11 @@ void Ipv6StaticRouting::RemoveRoute (uint32_t index)
   NS_ASSERT (false);
 }
 
-void Ipv6StaticRouting::RemoveRoute (Ipv6Address network, Ipv6Prefix prefix, uint32_t ifIndex, Ipv6Address prefixToUse)
+void
+Ipv6StaticRouting::RemoveRoute (Ipv6Address network,
+                                Ipv6Prefix prefix,
+                                uint32_t ifIndex,
+                                Ipv6Address prefixToUse)
 {
   NS_LOG_FUNCTION (this << network << prefix << ifIndex);
 
@@ -592,7 +676,11 @@ void Ipv6StaticRouting::RemoveRoute (Ipv6Address network, Ipv6Prefix prefix, uin
     }
 }
 
-Ptr<Ipv6Route> Ipv6StaticRouting::RouteOutput (Ptr<Packet> p, const Ipv6Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr)
+Ptr<Ipv6Route>
+Ipv6StaticRouting::RouteOutput (Ptr<Packet> p,
+                                const Ipv6Header& header,
+                                Ptr<NetDevice> oif,
+                                Socket::SocketErrno& sockerr)
 {
   NS_LOG_FUNCTION (this << header << oif);
   Ipv6Address destination = header.GetDestination ();
@@ -621,9 +709,14 @@ Ptr<Ipv6Route> Ipv6StaticRouting::RouteOutput (Ptr<Packet> p, const Ipv6Header &
   return rtentry;
 }
 
-bool Ipv6StaticRouting::RouteInput (Ptr<const Packet> p, const Ipv6Header &header, Ptr<const NetDevice> idev,
-                                    UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                                    LocalDeliverCallback lcb, ErrorCallback ecb)
+bool
+Ipv6StaticRouting::RouteInput (Ptr<const Packet> p,
+                               const Ipv6Header& header,
+                               Ptr<const NetDevice> idev,
+                               UnicastForwardCallback ucb,
+                               MulticastForwardCallback mcb,
+                               LocalDeliverCallback lcb,
+                               ErrorCallback ecb)
 {
   NS_LOG_FUNCTION (this << p << header << header.GetSource () << header.GetDestination () << idev);
   NS_ASSERT (m_ipv6);
@@ -637,7 +730,8 @@ bool Ipv6StaticRouting::RouteInput (Ptr<const Packet> p, const Ipv6Header &heade
     {
       NS_LOG_LOGIC ("Multicast destination");
       Ptr<Ipv6MulticastRoute> mrtentry = LookupStatic (header.GetSource (),
-                                                       header.GetDestination (), m_ipv6->GetInterfaceForDevice (idev));
+                                                       header.GetDestination (),
+                                                       m_ipv6->GetInterfaceForDevice (idev));
 
       // \todo check if we want to forward up the packet
       if (mrtentry)
@@ -670,7 +764,7 @@ bool Ipv6StaticRouting::RouteInput (Ptr<const Packet> p, const Ipv6Header &heade
   if (rtentry)
     {
       NS_LOG_LOGIC ("Found unicast destination- calling unicast callback");
-      ucb (idev, rtentry, p, header);  // unicast forwarding callback
+      ucb (idev, rtentry, p, header); // unicast forwarding callback
       return true;
     }
   else
@@ -680,14 +774,14 @@ bool Ipv6StaticRouting::RouteInput (Ptr<const Packet> p, const Ipv6Header &heade
     }
 }
 
-void Ipv6StaticRouting::NotifyInterfaceUp (uint32_t i)
+void
+Ipv6StaticRouting::NotifyInterfaceUp (uint32_t i)
 {
   for (uint32_t j = 0; j < m_ipv6->GetNAddresses (i); j++)
     {
       Ipv6InterfaceAddress addr = m_ipv6->GetAddress (i, j);
 
-      if (addr.GetAddress () != Ipv6Address ()
-          && addr.GetPrefix () != Ipv6Prefix ())
+      if (addr.GetAddress () != Ipv6Address () && addr.GetPrefix () != Ipv6Prefix ())
         {
           if (addr.GetPrefix () == Ipv6Prefix (128))
             {
@@ -699,19 +793,21 @@ void Ipv6StaticRouting::NotifyInterfaceUp (uint32_t i)
               if (addr.GetOnLink ())
                 {
                   AddNetworkRouteTo (addr.GetAddress ().CombinePrefix (addr.GetPrefix ()),
-                                     addr.GetPrefix (), i);
+                                     addr.GetPrefix (),
+                                     i);
                 }
             }
         }
     }
 }
 
-void Ipv6StaticRouting::NotifyInterfaceDown (uint32_t i)
+void
+Ipv6StaticRouting::NotifyInterfaceDown (uint32_t i)
 {
   NS_LOG_FUNCTION (this << i);
 
   /* remove all static routes that are going through this interface */
-  for (NetworkRoutesI it = m_networkRoutes.begin (); it != m_networkRoutes.end (); )
+  for (NetworkRoutesI it = m_networkRoutes.begin (); it != m_networkRoutes.end ();)
     {
       if (it->first->GetInterface () == i)
         {
@@ -725,7 +821,8 @@ void Ipv6StaticRouting::NotifyInterfaceDown (uint32_t i)
     }
 }
 
-void Ipv6StaticRouting::NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address)
+void
+Ipv6StaticRouting::NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddress address)
 {
   if (!m_ipv6->IsUp (interface))
     {
@@ -733,7 +830,8 @@ void Ipv6StaticRouting::NotifyAddAddress (uint32_t interface, Ipv6InterfaceAddre
     }
 }
 
-void Ipv6StaticRouting::NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address)
+void
+Ipv6StaticRouting::NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAddress address)
 {
   if (!m_ipv6->IsUp (interface))
     {
@@ -745,10 +843,9 @@ void Ipv6StaticRouting::NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAd
 
   // Remove all static routes that are going through this interface
   // which reference this network
-  for (NetworkRoutesI it = m_networkRoutes.begin (); it != m_networkRoutes.end (); )
+  for (NetworkRoutesI it = m_networkRoutes.begin (); it != m_networkRoutes.end ();)
     {
-      if (it->first->GetInterface () == interface
-          && it->first->IsNetwork ()
+      if (it->first->GetInterface () == interface && it->first->IsNetwork ()
           && it->first->GetDestNetwork () == networkAddress
           && it->first->GetDestNetworkPrefix () == networkMask)
         {
@@ -762,7 +859,12 @@ void Ipv6StaticRouting::NotifyRemoveAddress (uint32_t interface, Ipv6InterfaceAd
     }
 }
 
-void Ipv6StaticRouting::NotifyAddRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse)
+void
+Ipv6StaticRouting::NotifyAddRoute (Ipv6Address dst,
+                                   Ipv6Prefix mask,
+                                   Ipv6Address nextHop,
+                                   uint32_t interface,
+                                   Ipv6Address prefixToUse)
 {
   NS_LOG_INFO (this << dst << mask << nextHop << interface << prefixToUse);
   if (nextHop == Ipv6Address::GetZero ())
@@ -787,7 +889,12 @@ void Ipv6StaticRouting::NotifyAddRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Ad
     }
 }
 
-void Ipv6StaticRouting::NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv6Address nextHop, uint32_t interface, Ipv6Address prefixToUse)
+void
+Ipv6StaticRouting::NotifyRemoveRoute (Ipv6Address dst,
+                                      Ipv6Prefix mask,
+                                      Ipv6Address nextHop,
+                                      uint32_t interface,
+                                      Ipv6Address prefixToUse)
 {
   NS_LOG_FUNCTION (this << dst << mask << nextHop << interface);
   if (dst != Ipv6Address::GetZero ())
@@ -817,4 +924,3 @@ void Ipv6StaticRouting::NotifyRemoveRoute (Ipv6Address dst, Ipv6Prefix mask, Ipv
 }
 
 } /* namespace ns3 */
-

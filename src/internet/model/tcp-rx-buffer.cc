@@ -18,11 +18,13 @@
  * Author: Adrian Sai-wah Tam <adrian.sw.tam@gmail.com>
  */
 
-#include "ns3/packet.h"
-#include "ns3/log.h"
 #include "tcp-rx-buffer.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/packet.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpRxBuffer");
 
@@ -32,14 +34,13 @@ TypeId
 TcpRxBuffer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpRxBuffer")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<TcpRxBuffer> ()
-    .AddTraceSource ("NextRxSequence",
-                     "Next sequence number expected (RCV.NXT)",
-                     MakeTraceSourceAccessor (&TcpRxBuffer::m_nextRxSeq),
-                     "ns3::SequenceNumber32TracedValueCallback")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<TcpRxBuffer> ()
+                          .AddTraceSource ("NextRxSequence",
+                                           "Next sequence number expected (RCV.NXT)",
+                                           MakeTraceSourceAccessor (&TcpRxBuffer::m_nextRxSeq),
+                                           "ns3::SequenceNumber32TracedValueCallback");
   return tid;
 }
 
@@ -51,11 +52,17 @@ TcpRxBuffer::GetTypeId (void)
  * initialized below is insignificant.
  */
 TcpRxBuffer::TcpRxBuffer (uint32_t n)
-  : m_nextRxSeq (n), m_gotFin (false), m_size (0), m_maxBuffer (32768), m_availBytes (0)
-{}
+    : m_nextRxSeq (n),
+      m_gotFin (false),
+      m_size (0),
+      m_maxBuffer (32768),
+      m_availBytes (0)
+{
+}
 
 TcpRxBuffer::~TcpRxBuffer ()
-{}
+{
+}
 
 SequenceNumber32
 TcpRxBuffer::NextRxSequence (void) const
@@ -138,7 +145,7 @@ TcpRxBuffer::Finished (void)
 }
 
 bool
-TcpRxBuffer::Add (Ptr<Packet> p, TcpHeader const& tcph)
+TcpRxBuffer::Add (Ptr<Packet> p, const TcpHeader& tcph)
 {
   NS_LOG_FUNCTION (this << p << tcph);
 
@@ -204,7 +211,7 @@ TcpRxBuffer::Add (Ptr<Packet> p, TcpHeader const& tcph)
     }
   // Insert packet into buffer
   NS_ASSERT (m_data.find (headSeq) == m_data.end ()); // Shouldn't be there yet
-  m_data [ headSeq ] = p;
+  m_data[headSeq] = p;
 
   if (headSeq > m_nextRxSeq)
     {
@@ -214,7 +221,7 @@ TcpRxBuffer::Add (Ptr<Packet> p, TcpHeader const& tcph)
 
   NS_LOG_LOGIC ("Buffered packet of seqno=" << headSeq << " len=" << p->GetSize ());
   // Update variables
-  m_size += p->GetSize ();      // Occupancy
+  m_size += p->GetSize (); // Occupancy
   for (i = m_data.begin (); i != m_data.end (); ++i)
     {
       if (i->first < m_nextRxSeq)
@@ -246,7 +253,7 @@ TcpRxBuffer::GetSackListSize () const
 }
 
 void
-TcpRxBuffer::UpdateSackList (const SequenceNumber32 &head, const SequenceNumber32 &tail)
+TcpRxBuffer::UpdateSackList (const SequenceNumber32& head, const SequenceNumber32& tail)
 {
   NS_LOG_FUNCTION (this << head << tail);
   NS_ASSERT (head > m_nextRxSeq);
@@ -343,12 +350,12 @@ TcpRxBuffer::UpdateSackList (const SequenceNumber32 &head, const SequenceNumber3
 }
 
 void
-TcpRxBuffer::ClearSackList (const SequenceNumber32 &seq)
+TcpRxBuffer::ClearSackList (const SequenceNumber32& seq)
 {
   NS_LOG_FUNCTION (this << seq);
 
   TcpOptionSack::SackList::iterator it;
-  for (it = m_sackList.begin (); it != m_sackList.end (); )
+  for (it = m_sackList.begin (); it != m_sackList.end ();)
     {
       TcpOptionSack::SackBlock block = *it;
       NS_ASSERT (block.first < block.second);
@@ -376,12 +383,13 @@ TcpRxBuffer::Extract (uint32_t maxSize)
   NS_LOG_FUNCTION (this << maxSize);
 
   uint32_t extractSize = std::min (maxSize, m_availBytes);
-  NS_LOG_LOGIC ("Requested to extract " << extractSize << " bytes from TcpRxBuffer of size=" << m_size);
+  NS_LOG_LOGIC ("Requested to extract " << extractSize
+                                        << " bytes from TcpRxBuffer of size=" << m_size);
   if (extractSize == 0)
     {
-      return nullptr;                    // No contiguous block to return
+      return nullptr; // No contiguous block to return
     }
-  NS_ASSERT (m_data.size ()); // At least we have something to extract
+  NS_ASSERT (m_data.size ());             // At least we have something to extract
   Ptr<Packet> outPkt = Create<Packet> (); // The packet that contains all the data to return
   BufIterator i;
   while (extractSize)
@@ -401,7 +409,8 @@ TcpRxBuffer::Extract (uint32_t maxSize)
       else
         { // Partial is extracted and done
           outPkt->AddAtEnd (i->second->CreateFragment (0, extractSize));
-          m_data[i->first + SequenceNumber32 (extractSize)] = i->second->CreateFragment (extractSize, pktSize - extractSize);
+          m_data[i->first + SequenceNumber32 (extractSize)]
+              = i->second->CreateFragment (extractSize, pktSize - extractSize);
           m_data.erase (i);
           m_size -= extractSize;
           m_availBytes -= extractSize;
@@ -413,9 +422,9 @@ TcpRxBuffer::Extract (uint32_t maxSize)
       NS_LOG_LOGIC ("Nothing extracted.");
       return nullptr;
     }
-  NS_LOG_LOGIC ("Extracted " << outPkt->GetSize ( ) << " bytes, bufsize=" << m_size
+  NS_LOG_LOGIC ("Extracted " << outPkt->GetSize () << " bytes, bufsize=" << m_size
                              << ", num pkts in buffer=" << m_data.size ());
   return outPkt;
 }
 
-} //namespace ns3
+} // namespace ns3

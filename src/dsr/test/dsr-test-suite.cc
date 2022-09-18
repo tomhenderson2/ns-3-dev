@@ -29,25 +29,25 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 
-#include <vector>
-#include "ns3/ptr.h"
 #include "ns3/boolean.h"
-#include "ns3/test.h"
+#include "ns3/double.h"
+#include "ns3/dsr-fs-header.h"
+#include "ns3/dsr-helper.h"
+#include "ns3/dsr-main-helper.h"
+#include "ns3/dsr-option-header.h"
+#include "ns3/dsr-rcache.h"
+#include "ns3/dsr-rreq-table.h"
+#include "ns3/dsr-rsendbuff.h"
+#include "ns3/ipv4-address-helper.h"
 #include "ns3/ipv4-route.h"
 #include "ns3/mesh-helper.h"
+#include "ns3/ptr.h"
 #include "ns3/simulator.h"
-#include "ns3/double.h"
-#include "ns3/uinteger.h"
 #include "ns3/string.h"
-#include "ns3/ipv4-address-helper.h"
+#include "ns3/test.h"
+#include "ns3/uinteger.h"
 
-#include "ns3/dsr-fs-header.h"
-#include "ns3/dsr-option-header.h"
-#include "ns3/dsr-rreq-table.h"
-#include "ns3/dsr-rcache.h"
-#include "ns3/dsr-rsendbuff.h"
-#include "ns3/dsr-main-helper.h"
-#include "ns3/dsr-helper.h"
+#include <vector>
 
 using namespace ns3;
 using namespace dsr;
@@ -57,7 +57,6 @@ using namespace dsr;
  * \ingroup dsr
  * \defgroup dsr-test DSR routing module tests
  */
-
 
 /**
  * \ingroup dsr-test
@@ -71,14 +70,18 @@ class DsrFsHeaderTest : public TestCase
 public:
   DsrFsHeaderTest ();
   ~DsrFsHeaderTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
 };
+
 DsrFsHeaderTest::DsrFsHeaderTest ()
-  : TestCase ("DSR Fixed size Header")
-{}
+    : TestCase ("DSR Fixed size Header")
+{
+}
+
 DsrFsHeaderTest::~DsrFsHeaderTest ()
-{}
+{
+}
+
 void
 DsrFsHeaderTest::DoRun ()
 {
@@ -86,14 +89,19 @@ DsrFsHeaderTest::DoRun ()
   dsr::DsrOptionRreqHeader rreqHeader;
   header.AddDsrOption (rreqHeader); // has an alignment of 4n+0
 
-  NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 2, 0, "length of routing header is not a multiple of 4");
+  NS_TEST_EXPECT_MSG_EQ (header.GetSerializedSize () % 2,
+                         0,
+                         "length of routing header is not a multiple of 4");
   Buffer buf;
   buf.AddAtStart (header.GetSerializedSize ());
   header.Serialize (buf.Begin ());
 
   const uint8_t* data = buf.PeekData ();
-  NS_TEST_EXPECT_MSG_EQ (*(data + 8), rreqHeader.GetType (), "expect the rreqHeader after fixed size header");
+  NS_TEST_EXPECT_MSG_EQ (*(data + 8),
+                         rreqHeader.GetType (),
+                         "expect the rreqHeader after fixed size header");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -107,14 +115,18 @@ class DsrRreqHeaderTest : public TestCase
 public:
   DsrRreqHeaderTest ();
   ~DsrRreqHeaderTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
 };
+
 DsrRreqHeaderTest::DsrRreqHeaderTest ()
-  : TestCase ("DSR RREQ")
-{}
+    : TestCase ("DSR RREQ")
+{
+}
+
 DsrRreqHeaderTest::~DsrRreqHeaderTest ()
-{}
+{
+}
+
 void
 DsrRreqHeaderTest::DoRun ()
 {
@@ -143,6 +155,7 @@ DsrRreqHeaderTest::DoRun ()
   uint32_t bytes = p->RemoveHeader (h2);
   NS_TEST_EXPECT_MSG_EQ (bytes, 20, "Total RREP is 20 bytes long");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -156,14 +169,18 @@ class DsrRrepHeaderTest : public TestCase
 public:
   DsrRrepHeaderTest ();
   ~DsrRrepHeaderTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
 };
+
 DsrRrepHeaderTest::DsrRrepHeaderTest ()
-  : TestCase ("DSR RREP")
-{}
+    : TestCase ("DSR RREP")
+{
+}
+
 DsrRrepHeaderTest::~DsrRrepHeaderTest ()
-{}
+{
+}
+
 void
 DsrRrepHeaderTest::DoRun ()
 {
@@ -188,6 +205,7 @@ DsrRrepHeaderTest::DoRun ()
   uint32_t bytes = p->RemoveHeader (h2);
   NS_TEST_EXPECT_MSG_EQ (bytes, 16, "Total RREP is 16 bytes long");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -201,14 +219,18 @@ class DsrSRHeaderTest : public TestCase
 public:
   DsrSRHeaderTest ();
   ~DsrSRHeaderTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
 };
+
 DsrSRHeaderTest::DsrSRHeaderTest ()
-  : TestCase ("DSR Source Route")
-{}
+    : TestCase ("DSR Source Route")
+{
+}
+
 DsrSRHeaderTest::~DsrSRHeaderTest ()
-{}
+{
+}
+
 void
 DsrSRHeaderTest::DoRun ()
 {
@@ -237,6 +259,7 @@ DsrSRHeaderTest::DoRun ()
   uint32_t bytes = p->RemoveHeader (h2);
   NS_TEST_EXPECT_MSG_EQ (bytes, 16, "Total RREP is 16 bytes long");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -250,14 +273,18 @@ class DsrRerrHeaderTest : public TestCase
 public:
   DsrRerrHeaderTest ();
   ~DsrRerrHeaderTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
 };
+
 DsrRerrHeaderTest::DsrRerrHeaderTest ()
-  : TestCase ("DSR RERR")
-{}
+    : TestCase ("DSR RERR")
+{
+}
+
 DsrRerrHeaderTest::~DsrRerrHeaderTest ()
-{}
+{
+}
+
 void
 DsrRerrHeaderTest::DoRun ()
 {
@@ -280,6 +307,7 @@ DsrRerrHeaderTest::DoRun ()
   uint32_t bytes = p->RemoveHeader (h2);
   NS_TEST_EXPECT_MSG_EQ (bytes, 20, "Total RREP is 20 bytes long");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -293,14 +321,18 @@ class DsrAckReqHeaderTest : public TestCase
 public:
   DsrAckReqHeaderTest ();
   ~DsrAckReqHeaderTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
 };
+
 DsrAckReqHeaderTest::DsrAckReqHeaderTest ()
-  : TestCase ("DSR Ack Req")
-{}
+    : TestCase ("DSR Ack Req")
+{
+}
+
 DsrAckReqHeaderTest::~DsrAckReqHeaderTest ()
-{}
+{
+}
+
 void
 DsrAckReqHeaderTest::DoRun ()
 {
@@ -320,6 +352,7 @@ DsrAckReqHeaderTest::DoRun ()
   uint32_t bytes = p->RemoveHeader (h2);
   NS_TEST_EXPECT_MSG_EQ (bytes, 4, "Total RREP is 4 bytes long");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -333,14 +366,18 @@ class DsrAckHeaderTest : public TestCase
 public:
   DsrAckHeaderTest ();
   ~DsrAckHeaderTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
 };
+
 DsrAckHeaderTest::DsrAckHeaderTest ()
-  : TestCase ("DSR ACK")
-{}
+    : TestCase ("DSR ACK")
+{
+}
+
 DsrAckHeaderTest::~DsrAckHeaderTest ()
-{}
+{
+}
+
 void
 DsrAckHeaderTest::DoRun ()
 {
@@ -364,6 +401,7 @@ DsrAckHeaderTest::DoRun ()
   uint32_t bytes = p->RemoveHeader (h2);
   NS_TEST_EXPECT_MSG_EQ (bytes, 12, "Total RREP is 12 bytes long");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -377,14 +415,18 @@ class DsrCacheEntryTest : public TestCase
 public:
   DsrCacheEntryTest ();
   ~DsrCacheEntryTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
 };
+
 DsrCacheEntryTest::DsrCacheEntryTest ()
-  : TestCase ("DSR ACK")
-{}
+    : TestCase ("DSR ACK")
+{
+}
+
 DsrCacheEntryTest::~DsrCacheEntryTest ()
-{}
+{
+}
+
 void
 DsrCacheEntryTest::DoRun ()
 {
@@ -421,6 +463,7 @@ DsrCacheEntryTest::DoRun ()
   NS_TEST_EXPECT_MSG_EQ (rcache->DeleteRoute (Ipv4Address ("1.1.1.1")), true, "trivial");
   NS_TEST_EXPECT_MSG_EQ (rcache->DeleteRoute (Ipv4Address ("1.1.1.1")), false, "trivial");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -434,8 +477,7 @@ class DsrSendBuffTest : public TestCase
 public:
   DsrSendBuffTest ();
   ~DsrSendBuffTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
   /// Check size limit function
   void CheckSizeLimit ();
   /// Check timeout function
@@ -443,12 +485,17 @@ public:
 
   dsr::DsrSendBuffer q; ///< send buffer
 };
+
 DsrSendBuffTest::DsrSendBuffTest ()
-  : TestCase ("DSR SendBuff"),
-    q ()
-{}
+    : TestCase ("DSR SendBuff"),
+      q ()
+{
+}
+
 DsrSendBuffTest::~DsrSendBuffTest ()
-{}
+{
+}
+
 void
 DsrSendBuffTest::DoRun ()
 {
@@ -492,11 +539,14 @@ DsrSendBuffTest::DoRun ()
 
   CheckSizeLimit ();
 
-  Simulator::Schedule (q.GetSendBufferTimeout () + Seconds (1), &DsrSendBuffTest::CheckTimeout, this);
+  Simulator::Schedule (q.GetSendBufferTimeout () + Seconds (1),
+                       &DsrSendBuffTest::CheckTimeout,
+                       this);
 
   Simulator::Run ();
   Simulator::Destroy ();
 }
+
 void
 DsrSendBuffTest::CheckSizeLimit ()
 {
@@ -516,11 +566,13 @@ DsrSendBuffTest::CheckSizeLimit ()
     }
   NS_TEST_EXPECT_MSG_EQ (q.GetSize (), 3, "trivial");
 }
+
 void
 DsrSendBuffTest::CheckTimeout ()
 {
   NS_TEST_EXPECT_MSG_EQ (q.GetSize (), 0, "Must be empty now");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -534,14 +586,18 @@ class DsrRreqTableTest : public TestCase
 public:
   DsrRreqTableTest ();
   ~DsrRreqTableTest ();
-  virtual void
-  DoRun (void);
+  virtual void DoRun (void);
 };
+
 DsrRreqTableTest::DsrRreqTableTest ()
-  : TestCase ("DSR RreqTable")
-{}
+    : TestCase ("DSR RreqTable")
+{
+}
+
 DsrRreqTableTest::~DsrRreqTableTest ()
-{}
+{
+}
+
 void
 DsrRreqTableTest::DoRun ()
 {
@@ -550,6 +606,7 @@ DsrRreqTableTest::DoRun ()
   rt.m_reqNo = 2;
   NS_TEST_EXPECT_MSG_EQ (rt.m_reqNo, 2, "trivial");
 }
+
 // -----------------------------------------------------------------------------
 /**
  * \ingroup dsr-test
@@ -561,7 +618,8 @@ DsrRreqTableTest::DoRun ()
 class DsrTestSuite : public TestSuite
 {
 public:
-  DsrTestSuite () : TestSuite ("routing-dsr", UNIT)
+  DsrTestSuite ()
+      : TestSuite ("routing-dsr", UNIT)
   {
     AddTestCase (new DsrFsHeaderTest, TestCase::QUICK);
     AddTestCase (new DsrRreqHeaderTest, TestCase::QUICK);

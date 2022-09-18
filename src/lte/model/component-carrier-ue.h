@@ -18,20 +18,21 @@
  * Author: Danilo Abrignani <danilo.abrignani@unibo.it>
  */
 
-
 #ifndef COMPONENT_CARRIER_UE_H
 #define COMPONENT_CARRIER_UE_H
 
+#include "ns3/lte-phy.h"
+#include <ns3/component-carrier.h>
+#include <ns3/lte-ue-phy.h>
+#include <ns3/nstime.h>
 #include <ns3/object.h>
 #include <ns3/packet.h>
-#include <ns3/nstime.h>
-#include "ns3/lte-phy.h"
-#include <ns3/lte-ue-phy.h>
-#include <ns3/component-carrier.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class LteUeMac;
+
 /**
  * \ingroup lte
  *
@@ -50,7 +51,6 @@ public:
 
   virtual ~ComponentCarrierUe (void);
   virtual void DoDispose (void);
-
 
   /**
    * \return a pointer to the physical layer.
@@ -79,16 +79,10 @@ protected:
   virtual void DoInitialize (void);
 
 private:
-
   Ptr<LteUePhy> m_phy; ///< the Phy instance of this eNodeB component carrier
   Ptr<LteUeMac> m_mac; ///< the MAC instance of this eNodeB component carrier
-
 };
 
-
-
 } // namespace ns3
-
-
 
 #endif /* COMPONENT_CARRIER_UE_H */

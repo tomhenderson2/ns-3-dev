@@ -20,10 +20,11 @@
 #ifndef TCP_SOCKET_FACTORY_IMPL_H
 #define TCP_SOCKET_FACTORY_IMPL_H
 
-#include "ns3/tcp-socket-factory.h"
 #include "ns3/ptr.h"
+#include "ns3/tcp-socket-factory.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class TcpL4Protocol;
 

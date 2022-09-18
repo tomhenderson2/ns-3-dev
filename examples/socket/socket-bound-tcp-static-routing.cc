@@ -30,18 +30,18 @@
              Source
 */
 
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <cassert>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-list-routing-helper.h"
+#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
@@ -52,7 +52,6 @@ static uint32_t currentTxBytes = 0;
 static const uint32_t writeSize = 1040;
 uint8_t data[writeSize];
 
-
 void StartFlow (Ptr<Socket>, Ipv4Address, uint16_t);
 void WriteUntilBufferFull (Ptr<Socket>, uint32_t);
 
@@ -62,9 +61,8 @@ void srcSocketRecv (Ptr<Socket> socket);
 void dstSocketRecv (Ptr<Socket> socket);
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
-
   // Allow the user to override any of the defaults and the above
   // DefaultValue::Bind ()s at run-time, via command-line arguments
   CommandLine cmd (__FILE__);
@@ -133,8 +131,8 @@ main (int argc, char *argv[])
 
   // Two routes to same destination - setting separate metrics.
   // You can switch these to see how traffic gets diverted via different routes
-  staticRoutingSrc->AddHostRouteTo (Ipv4Address ("10.20.1.2"), Ipv4Address ("10.1.1.2"), 1,5);
-  staticRoutingSrc->AddHostRouteTo (Ipv4Address ("10.20.1.2"), Ipv4Address ("10.1.2.2"), 2,10);
+  staticRoutingSrc->AddHostRouteTo (Ipv4Address ("10.20.1.2"), Ipv4Address ("10.1.1.2"), 1, 5);
+  staticRoutingSrc->AddHostRouteTo (Ipv4Address ("10.20.1.2"), Ipv4Address ("10.1.2.2"), 2, 10);
 
   // Creating static routes from DST to Source pointing to Rtr1 VIA Rtr2(!)
   staticRoutingDst->AddHostRouteTo (Ipv4Address ("10.1.1.1"), Ipv4Address ("10.20.1.1"), 1);
@@ -148,16 +146,20 @@ main (int argc, char *argv[])
   // There are no apps that can utilize the Socket Option so doing the work directly..
   // Taken from tcp-large-transfer example
 
-  Ptr<Socket> srcSocket1 = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::TcpSocketFactory"));
-  Ptr<Socket> srcSocket2 = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::TcpSocketFactory"));
-  Ptr<Socket> srcSocket3 = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::TcpSocketFactory"));
-  Ptr<Socket> srcSocket4 = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::TcpSocketFactory"));
-
+  Ptr<Socket> srcSocket1
+      = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::TcpSocketFactory"));
+  Ptr<Socket> srcSocket2
+      = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::TcpSocketFactory"));
+  Ptr<Socket> srcSocket3
+      = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::TcpSocketFactory"));
+  Ptr<Socket> srcSocket4
+      = Socket::CreateSocket (nSrc, TypeId::LookupByName ("ns3::TcpSocketFactory"));
 
   uint16_t dstport = 12345;
   Ipv4Address dstaddr ("10.20.1.2");
 
-  PacketSinkHelper sink ("ns3::TcpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dstport));
+  PacketSinkHelper sink ("ns3::TcpSocketFactory",
+                         InetSocketAddress (Ipv4Address::GetAny (), dstport));
   ApplicationContainer apps = sink.Install (nDst);
   apps.Start (Seconds (0.0));
   apps.Stop (Seconds (10.0));
@@ -170,16 +172,16 @@ main (int argc, char *argv[])
   LogComponentEnable ("SocketBoundTcpRoutingExample", LOG_LEVEL_INFO);
 
   // First packet as normal (goes via Rtr1)
-  Simulator::Schedule (Seconds (0.1),&StartFlow, srcSocket1, dstaddr, dstport);
+  Simulator::Schedule (Seconds (0.1), &StartFlow, srcSocket1, dstaddr, dstport);
   // Second via Rtr1 explicitly
-  Simulator::Schedule (Seconds (1.0),&BindSock, srcSocket2, SrcToRtr1);
-  Simulator::Schedule (Seconds (1.1),&StartFlow, srcSocket2, dstaddr, dstport);
+  Simulator::Schedule (Seconds (1.0), &BindSock, srcSocket2, SrcToRtr1);
+  Simulator::Schedule (Seconds (1.1), &StartFlow, srcSocket2, dstaddr, dstport);
   // Third via Rtr2 explicitly
-  Simulator::Schedule (Seconds (2.0),&BindSock, srcSocket3, SrcToRtr2);
-  Simulator::Schedule (Seconds (2.1),&StartFlow, srcSocket3, dstaddr, dstport);
+  Simulator::Schedule (Seconds (2.0), &BindSock, srcSocket3, SrcToRtr2);
+  Simulator::Schedule (Seconds (2.1), &StartFlow, srcSocket3, dstaddr, dstport);
   // Fourth again as normal (goes via Rtr1)
-  Simulator::Schedule (Seconds (3.0),&BindSock, srcSocket4, Ptr<NetDevice> (0));
-  Simulator::Schedule (Seconds (3.1),&StartFlow, srcSocket4, dstaddr, dstport);
+  Simulator::Schedule (Seconds (3.0), &BindSock, srcSocket4, Ptr<NetDevice> (0));
+  Simulator::Schedule (Seconds (3.1), &StartFlow, srcSocket4, dstaddr, dstport);
   // If you uncomment what's below, it results in ASSERT failing since you can't
   // bind to a socket not existing on a node
   // Simulator::Schedule(Seconds(4.0),&BindSock, srcSocket, dDstRtrdDst.Get(0));
@@ -189,20 +191,20 @@ main (int argc, char *argv[])
   return 0;
 }
 
-void BindSock (Ptr<Socket> sock, Ptr<NetDevice> netdev)
+void
+BindSock (Ptr<Socket> sock, Ptr<NetDevice> netdev)
 {
   sock->BindToNetDevice (netdev);
   return;
 }
 
-void StartFlow (Ptr<Socket> localSocket,
-                Ipv4Address servAddress,
-                uint16_t servPort)
+void
+StartFlow (Ptr<Socket> localSocket, Ipv4Address servAddress, uint16_t servPort)
 {
-  NS_LOG_INFO ("Starting flow at time " <<  Simulator::Now ().GetSeconds ());
+  NS_LOG_INFO ("Starting flow at time " << Simulator::Now ().GetSeconds ());
   currentTxBytes = 0;
   localSocket->Bind ();
-  localSocket->Connect (InetSocketAddress (servAddress, servPort)); //connect
+  localSocket->Connect (InetSocketAddress (servAddress, servPort)); // connect
 
   // tell the tcp implementation to call WriteUntilBufferFull again
   // if we blocked and new tx buffer space becomes available
@@ -210,7 +212,8 @@ void StartFlow (Ptr<Socket> localSocket,
   WriteUntilBufferFull (localSocket, localSocket->GetTxAvailable ());
 }
 
-void WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t txSpace)
+void
+WriteUntilBufferFull (Ptr<Socket> localSocket, uint32_t txSpace)
 {
   while (currentTxBytes < totalTxBytes && localSocket->GetTxAvailable () > 0)
     {

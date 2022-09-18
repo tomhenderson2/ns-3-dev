@@ -18,17 +18,20 @@
  */
 
 #include "three-gpp-propagation-loss-model.h"
-#include "ns3/log.h"
-#include "ns3/mobility-model.h"
+
+#include "ns3/boolean.h"
 #include "ns3/channel-condition-model.h"
 #include "ns3/double.h"
-#include "ns3/boolean.h"
-#include "ns3/pointer.h"
-#include <cmath>
+#include "ns3/log.h"
+#include "ns3/mobility-model.h"
 #include "ns3/node.h"
+#include "ns3/pointer.h"
 #include "ns3/simulator.h"
 
-namespace ns3 {
+#include <cmath>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ThreeGppPropagationLossModel");
 
@@ -41,29 +44,33 @@ NS_OBJECT_ENSURE_REGISTERED (ThreeGppPropagationLossModel);
 TypeId
 ThreeGppPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ThreeGppPropagationLossModel")
-    .SetParent<PropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddAttribute ("Frequency", "The centre frequency in Hz.",
-                   DoubleValue (500.0e6),
-                   MakeDoubleAccessor (&ThreeGppPropagationLossModel::SetFrequency,
-                                       &ThreeGppPropagationLossModel::GetFrequency),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("ShadowingEnabled", "Enable/disable shadowing.",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&ThreeGppPropagationLossModel::m_shadowingEnabled),
-                   MakeBooleanChecker ())
-    .AddAttribute ("ChannelConditionModel", "Pointer to the channel condition model.",
-                   PointerValue (),
-                   MakePointerAccessor (&ThreeGppPropagationLossModel::SetChannelConditionModel,
-                                        &ThreeGppPropagationLossModel::GetChannelConditionModel),
-                   MakePointerChecker<ChannelConditionModel> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ThreeGppPropagationLossModel")
+            .SetParent<PropagationLossModel> ()
+            .SetGroupName ("Propagation")
+            .AddAttribute ("Frequency",
+                           "The centre frequency in Hz.",
+                           DoubleValue (500.0e6),
+                           MakeDoubleAccessor (&ThreeGppPropagationLossModel::SetFrequency,
+                                               &ThreeGppPropagationLossModel::GetFrequency),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("ShadowingEnabled",
+                           "Enable/disable shadowing.",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&ThreeGppPropagationLossModel::m_shadowingEnabled),
+                           MakeBooleanChecker ())
+            .AddAttribute (
+                "ChannelConditionModel",
+                "Pointer to the channel condition model.",
+                PointerValue (),
+                MakePointerAccessor (&ThreeGppPropagationLossModel::SetChannelConditionModel,
+                                     &ThreeGppPropagationLossModel::GetChannelConditionModel),
+                MakePointerChecker<ChannelConditionModel> ());
   return tid;
 }
 
 ThreeGppPropagationLossModel::ThreeGppPropagationLossModel ()
-  : PropagationLossModel ()
+    : PropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -104,7 +111,8 @@ void
 ThreeGppPropagationLossModel::SetFrequency (double f)
 {
   NS_LOG_FUNCTION (this);
-  NS_ASSERT_MSG (f >= 500.0e6 && f <= 100.0e9, "Frequency should be between 0.5 and 100 GHz but is " << f);
+  NS_ASSERT_MSG (f >= 500.0e6 && f <= 100.0e9,
+                 "Frequency should be between 0.5 and 100 GHz but is " << f);
   m_frequency = f;
 }
 
@@ -150,7 +158,11 @@ ThreeGppPropagationLossModel::DoCalcRxPower (double txPowerDbm,
 }
 
 double
-ThreeGppPropagationLossModel::GetLoss (Ptr<ChannelCondition> cond, double distance2d, double distance3d, double hUt, double hBs) const
+ThreeGppPropagationLossModel::GetLoss (Ptr<ChannelCondition> cond,
+                                       double distance2d,
+                                       double distance3d,
+                                       double hUt,
+                                       double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -175,7 +187,10 @@ ThreeGppPropagationLossModel::GetLoss (Ptr<ChannelCondition> cond, double distan
 }
 
 double
-ThreeGppPropagationLossModel::GetLossNlosv (double distance2D, double distance3D, double hUt, double hBs) const
+ThreeGppPropagationLossModel::GetLossNlosv (double distance2D,
+                                            double distance3D,
+                                            double hUt,
+                                            double hBs) const
 {
   NS_LOG_FUNCTION (this);
   NS_FATAL_ERROR ("Unsupported channel condition (NLOSv)");
@@ -183,7 +198,9 @@ ThreeGppPropagationLossModel::GetLossNlosv (double distance2D, double distance3D
 }
 
 double
-ThreeGppPropagationLossModel::GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const
+ThreeGppPropagationLossModel::GetShadowing (Ptr<MobilityModel> a,
+                                            Ptr<MobilityModel> b,
+                                            ChannelCondition::LosConditionValue cond) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -192,9 +209,9 @@ ThreeGppPropagationLossModel::GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityMo
   // compute the channel key
   uint32_t key = GetKey (a, b);
 
-  bool notFound = false; // indicates if the shadowing value has not been computed yet
-  bool newCondition = false; // indicates if the channel condition has changed
-  Vector newDistance; // the distance vector, that is not a distance but a difference
+  bool notFound = false;           // indicates if the shadowing value has not been computed yet
+  bool newCondition = false;       // indicates if the channel condition has changed
+  Vector newDistance;              // the distance vector, that is not a distance but a difference
   auto it = m_shadowingMap.end (); // the shadowing map iterator
   if (m_shadowingMap.find (key) != m_shadowingMap.end ())
     {
@@ -220,14 +237,18 @@ ThreeGppPropagationLossModel::GetShadowing (Ptr<MobilityModel> a, Ptr<MobilityMo
   else
     {
       // compute a new correlated shadowing loss
-      Vector2D displacement (newDistance.x - it->second.m_distance.x, newDistance.y - it->second.m_distance.y);
+      Vector2D displacement (newDistance.x - it->second.m_distance.x,
+                             newDistance.y - it->second.m_distance.y);
       double R = exp (-1 * displacement.GetLength () / GetShadowingCorrelationDistance (cond));
-      shadowingValue =  R * it->second.m_shadowing + sqrt (1 - R * R) * m_normRandomVariable->GetValue () * GetShadowingStd (a, b, cond);
+      shadowingValue
+          = R * it->second.m_shadowing
+            + sqrt (1 - R * R) * m_normRandomVariable->GetValue () * GetShadowingStd (a, b, cond);
     }
 
   // update the entry in the map
   it->second.m_shadowing = shadowingValue;
-  it->second.m_distance = newDistance; // Save the (0,0,0) vector in case it's the first time we are calculating this value
+  it->second.m_distance = newDistance; // Save the (0,0,0) vector in case it's the first time we are
+                                       // calculating this value
   it->second.m_condition = cond;
 
   return shadowingValue;
@@ -301,23 +322,24 @@ TypeId
 ThreeGppRmaPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppRmaPropagationLossModel")
-    .SetParent<ThreeGppPropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppRmaPropagationLossModel> ()
-    .AddAttribute ("AvgBuildingHeight", "The average building height in meters.",
-                   DoubleValue (5.0),
-                   MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_h),
-                   MakeDoubleChecker<double> (5.0, 50.0))
-    .AddAttribute ("AvgStreetWidth", "The average street width in meters.",
-                   DoubleValue (20.0),
-                   MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_w),
-                   MakeDoubleChecker<double> (5.0, 50.0))
-  ;
+                          .SetParent<ThreeGppPropagationLossModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<ThreeGppRmaPropagationLossModel> ()
+                          .AddAttribute ("AvgBuildingHeight",
+                                         "The average building height in meters.",
+                                         DoubleValue (5.0),
+                                         MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_h),
+                                         MakeDoubleChecker<double> (5.0, 50.0))
+                          .AddAttribute ("AvgStreetWidth",
+                                         "The average street width in meters.",
+                                         DoubleValue (20.0),
+                                         MakeDoubleAccessor (&ThreeGppRmaPropagationLossModel::m_w),
+                                         MakeDoubleChecker<double> (5.0, 50.0));
   return tid;
 }
 
 ThreeGppRmaPropagationLossModel::ThreeGppRmaPropagationLossModel ()
-  : ThreeGppPropagationLossModel ()
+    : ThreeGppPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -331,20 +353,26 @@ ThreeGppRmaPropagationLossModel::~ThreeGppRmaPropagationLossModel ()
 }
 
 double
-ThreeGppRmaPropagationLossModel::GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const
+ThreeGppRmaPropagationLossModel::GetLossLos (double distance2D,
+                                             double distance3D,
+                                             double hUt,
+                                             double hBs) const
 {
   NS_LOG_FUNCTION (this);
-  NS_ASSERT_MSG (m_frequency <= 30.0e9, "RMa scenario is valid for frequencies between 0.5 and 30 GHz.");
+  NS_ASSERT_MSG (m_frequency <= 30.0e9,
+                 "RMa scenario is valid for frequencies between 0.5 and 30 GHz.");
 
   // check if hBS and hUT are within the specified validity range
   if (hUt < 1.0 || hUt > 10.0)
     {
-      NS_LOG_WARN ("The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
+      NS_LOG_WARN (
+          "The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
     }
 
   if (hBs < 10.0 || hBs > 150.0)
     {
-      NS_LOG_WARN ("The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
+      NS_LOG_WARN (
+          "The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
     }
 
   // NOTE The model is intended to be used for BS-UT links, however we may need to
@@ -360,7 +388,8 @@ ThreeGppRmaPropagationLossModel::GetLossLos (double distance2D, double distance3
   // check if the distance is outside the validity range
   if (distance2D < 10.0 || distance2D > 10.0e3)
     {
-      NS_LOG_WARN ("The 2D distance is outside the validity range, the pathloss value may not be accurate");
+      NS_LOG_WARN (
+          "The 2D distance is outside the validity range, the pathloss value may not be accurate");
     }
 
   // compute the pathloss (see 3GPP TR 38.901, Table 7.4.1-1)
@@ -382,20 +411,26 @@ ThreeGppRmaPropagationLossModel::GetLossLos (double distance2D, double distance3
 }
 
 double
-ThreeGppRmaPropagationLossModel::GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const
+ThreeGppRmaPropagationLossModel::GetLossNlos (double distance2D,
+                                              double distance3D,
+                                              double hUt,
+                                              double hBs) const
 {
   NS_LOG_FUNCTION (this);
-  NS_ASSERT_MSG (m_frequency <= 30.0e9, "RMa scenario is valid for frequencies between 0.5 and 30 GHz.");
+  NS_ASSERT_MSG (m_frequency <= 30.0e9,
+                 "RMa scenario is valid for frequencies between 0.5 and 30 GHz.");
 
   // check if hBs and hUt are within the validity range
   if (hUt < 1.0 || hUt > 10.0)
     {
-      NS_LOG_WARN ("The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
+      NS_LOG_WARN (
+          "The height of the UT should be between 1 and 10 m (see TR 38.901, Table 7.4.1-1)");
     }
 
   if (hBs < 10.0 || hBs > 150.0)
     {
-      NS_LOG_WARN ("The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
+      NS_LOG_WARN (
+          "The height of the BS should be between 10 and 150 m (see TR 38.901, Table 7.4.1-1)");
     }
 
   // NOTE The model is intended to be used for BS-UT links, however we may need to
@@ -408,11 +443,15 @@ ThreeGppRmaPropagationLossModel::GetLossNlos (double distance2D, double distance
   // check if the distance is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
     {
-      NS_LOG_WARN ("The 2D distance is outside the validity range, the pathloss value may not be accurate");
+      NS_LOG_WARN (
+          "The 2D distance is outside the validity range, the pathloss value may not be accurate");
     }
 
   // compute the pathloss
-  double plNlos = 161.04 - 7.1 * log10 (m_w) + 7.5 * log10 (m_h) - (24.37 - 3.7 * pow ((m_h / hBs), 2)) * log10 (hBs) + (43.42 - 3.1 * log10 (hBs)) * (log10 (distance3D) - 3.0) + 20.0 * log10 (m_frequency / 1e9) - (3.2 * pow (log10 (11.75 * hUt), 2) - 4.97);
+  double plNlos = 161.04 - 7.1 * log10 (m_w) + 7.5 * log10 (m_h)
+                  - (24.37 - 3.7 * pow ((m_h / hBs), 2)) * log10 (hBs)
+                  + (43.42 - 3.1 * log10 (hBs)) * (log10 (distance3D) - 3.0)
+                  + 20.0 * log10 (m_frequency / 1e9) - (3.2 * pow (log10 (11.75 * hUt), 2) - 4.97);
 
   double loss = std::max (GetLossLos (distance2D, distance3D, hUt, hBs), plNlos);
 
@@ -422,7 +461,9 @@ ThreeGppRmaPropagationLossModel::GetLossNlos (double distance2D, double distance
 }
 
 double
-ThreeGppRmaPropagationLossModel::GetShadowingStd (Ptr<MobilityModel> a, Ptr<MobilityModel> b, ChannelCondition::LosConditionValue cond) const
+ThreeGppRmaPropagationLossModel::GetShadowingStd (Ptr<MobilityModel> a,
+                                                  Ptr<MobilityModel> b,
+                                                  ChannelCondition::LosConditionValue cond) const
 {
   NS_LOG_FUNCTION (this);
   double shadowingStd;
@@ -457,7 +498,8 @@ ThreeGppRmaPropagationLossModel::GetShadowingStd (Ptr<MobilityModel> a, Ptr<Mobi
 }
 
 double
-ThreeGppRmaPropagationLossModel::GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const
+ThreeGppRmaPropagationLossModel::GetShadowingCorrelationDistance (
+    ChannelCondition::LosConditionValue cond) const
 {
   NS_LOG_FUNCTION (this);
   double correlationDistance;
@@ -480,9 +522,14 @@ ThreeGppRmaPropagationLossModel::GetShadowingCorrelationDistance (ChannelConditi
 }
 
 double
-ThreeGppRmaPropagationLossModel::Pl1 (double frequency, double distance3D, double h, [[maybe_unused]] double w)
+ThreeGppRmaPropagationLossModel::Pl1 (double frequency,
+                                      double distance3D,
+                                      double h,
+                                      [[maybe_unused]] double w)
 {
-  double loss = 20.0 * log10 (40.0 * M_PI * distance3D * frequency / 1e9 / 3.0) + std::min (0.03 * pow (h, 1.72), 10.0) * log10 (distance3D) - std::min (0.044 * pow (h, 1.72), 14.77) + 0.002 * log10 (h) * distance3D;
+  double loss = 20.0 * log10 (40.0 * M_PI * distance3D * frequency / 1e9 / 3.0)
+                + std::min (0.03 * pow (h, 1.72), 10.0) * log10 (distance3D)
+                - std::min (0.044 * pow (h, 1.72), 14.77) + 0.002 * log10 (h) * distance3D;
   return loss;
 }
 
@@ -501,15 +548,14 @@ TypeId
 ThreeGppUmaPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppUmaPropagationLossModel")
-    .SetParent<ThreeGppPropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppUmaPropagationLossModel> ()
-  ;
+                          .SetParent<ThreeGppPropagationLossModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<ThreeGppUmaPropagationLossModel> ();
   return tid;
 }
 
 ThreeGppUmaPropagationLossModel::ThreeGppUmaPropagationLossModel ()
-  : ThreeGppPropagationLossModel ()
+    : ThreeGppPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
   m_uniformVar = CreateObject<UniformRandomVariable> ();
@@ -562,14 +608,18 @@ ThreeGppUmaPropagationLossModel::GetBpDistance (double hUt, double hBs, double d
 }
 
 double
-ThreeGppUmaPropagationLossModel::GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const
+ThreeGppUmaPropagationLossModel::GetLossLos (double distance2D,
+                                             double distance3D,
+                                             double hUt,
+                                             double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
   // check if hBS and hUT are within the validity range
   if (hUt < 1.5 || hUt > 22.5)
     {
-      NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
+      NS_LOG_WARN (
+          "The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
     }
 
   if (hBs != 25.0)
@@ -591,7 +641,8 @@ ThreeGppUmaPropagationLossModel::GetLossLos (double distance2D, double distance3
   // check if the distance is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
     {
-      NS_LOG_WARN ("The 2D distance is outside the validity range, the pathloss value may not be accurate");
+      NS_LOG_WARN (
+          "The 2D distance is outside the validity range, the pathloss value may not be accurate");
     }
 
   // compute the pathloss (see 3GPP TR 38.901, Table 7.4.1-1)
@@ -604,7 +655,8 @@ ThreeGppUmaPropagationLossModel::GetLossLos (double distance2D, double distance3
   else
     {
       // use PL2
-      loss = 28.0 + 40.0 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9) - 9.0 * log10 (pow (distanceBp, 2) + pow (hBs - hUt, 2));
+      loss = 28.0 + 40.0 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9)
+             - 9.0 * log10 (pow (distanceBp, 2) + pow (hBs - hUt, 2));
     }
 
   NS_LOG_DEBUG ("Loss " << loss);
@@ -613,14 +665,18 @@ ThreeGppUmaPropagationLossModel::GetLossLos (double distance2D, double distance3
 }
 
 double
-ThreeGppUmaPropagationLossModel::GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const
+ThreeGppUmaPropagationLossModel::GetLossNlos (double distance2D,
+                                              double distance3D,
+                                              double hUt,
+                                              double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
   // check if hBS and hUT are within the vaalidity range
   if (hUt < 1.5 || hUt > 22.5)
     {
-      NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
+      NS_LOG_WARN (
+          "The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1)");
     }
 
   if (hBs != 25.0)
@@ -638,11 +694,13 @@ ThreeGppUmaPropagationLossModel::GetLossNlos (double distance2D, double distance
   // check if the distance is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
     {
-      NS_LOG_WARN ("The 2D distance is outside the validity range, the pathloss value may not be accurate");
+      NS_LOG_WARN (
+          "The 2D distance is outside the validity range, the pathloss value may not be accurate");
     }
 
   // compute the pathloss
-  double plNlos = 13.54 + 39.08 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9) - 0.6 * (hUt - 1.5);
+  double plNlos
+      = 13.54 + 39.08 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9) - 0.6 * (hUt - 1.5);
   double loss = std::max (GetLossLos (distance2D, distance3D, hUt, hBs), plNlos);
   NS_LOG_DEBUG ("Loss " << loss);
 
@@ -674,7 +732,8 @@ ThreeGppUmaPropagationLossModel::GetShadowingStd ([[maybe_unused]] Ptr<MobilityM
 }
 
 double
-ThreeGppUmaPropagationLossModel::GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const
+ThreeGppUmaPropagationLossModel::GetShadowingCorrelationDistance (
+    ChannelCondition::LosConditionValue cond) const
 {
   NS_LOG_FUNCTION (this);
   double correlationDistance;
@@ -714,14 +773,14 @@ TypeId
 ThreeGppUmiStreetCanyonPropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppUmiStreetCanyonPropagationLossModel")
-    .SetParent<ThreeGppPropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppUmiStreetCanyonPropagationLossModel> ()
-  ;
+                          .SetParent<ThreeGppPropagationLossModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<ThreeGppUmiStreetCanyonPropagationLossModel> ();
   return tid;
 }
+
 ThreeGppUmiStreetCanyonPropagationLossModel::ThreeGppUmiStreetCanyonPropagationLossModel ()
-  : ThreeGppPropagationLossModel ()
+    : ThreeGppPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -735,8 +794,10 @@ ThreeGppUmiStreetCanyonPropagationLossModel::~ThreeGppUmiStreetCanyonPropagation
 }
 
 double
-ThreeGppUmiStreetCanyonPropagationLossModel::GetBpDistance (double hUt, double hBs,
-                                                            [[maybe_unused]] double distance2D) const
+ThreeGppUmiStreetCanyonPropagationLossModel::GetBpDistance (
+    double hUt,
+    double hBs,
+    [[maybe_unused]] double distance2D) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -750,14 +811,19 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetBpDistance (double hUt, double h
 }
 
 double
-ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (double distance2D, double distance3D, double hUt, double hBs) const
+ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (double distance2D,
+                                                         double distance3D,
+                                                         double hUt,
+                                                         double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
   // check if hBS and hUT are within the validity range
   if (hUt < 1.5 || hUt >= 10.0)
     {
-      NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
+      NS_LOG_WARN (
+          "The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). "
+          "We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
     }
 
   if (hBs != 10.0)
@@ -779,7 +845,8 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (double distance2D, doub
   // check if the distance is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
     {
-      NS_LOG_WARN ("The 2D distance is outside the validity range, the pathloss value may not be accurate");
+      NS_LOG_WARN (
+          "The 2D distance is outside the validity range, the pathloss value may not be accurate");
     }
 
   // compute the pathloss (see 3GPP TR 38.901, Table 7.4.1-1)
@@ -792,7 +859,8 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (double distance2D, doub
   else
     {
       // use PL2
-      loss = 32.4 + 40.0 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9) - 9.5 * log10 (pow (distanceBp, 2) + pow (hBs - hUt, 2));
+      loss = 32.4 + 40.0 * log10 (distance3D) + 20.0 * log10 (m_frequency / 1e9)
+             - 9.5 * log10 (pow (distanceBp, 2) + pow (hBs - hUt, 2));
     }
 
   NS_LOG_DEBUG ("Loss " << loss);
@@ -801,14 +869,19 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossLos (double distance2D, doub
 }
 
 double
-ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const
+ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (double distance2D,
+                                                          double distance3D,
+                                                          double hUt,
+                                                          double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
   // check if hBS and hUT are within the validity range
   if (hUt < 1.5 || hUt >= 10.0)
     {
-      NS_LOG_WARN ("The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
+      NS_LOG_WARN (
+          "The height of the UT should be between 1.5 and 22.5 m (see TR 38.901, Table 7.4.1-1). "
+          "We further assume hUT < hBS, then hUT is upper bounded by hBS, which should be 10 m");
     }
 
   if (hBs != 10.0)
@@ -826,11 +899,13 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetLossNlos (double distance2D, dou
   // check if the distance is outside the validity range
   if (distance2D < 10.0 || distance2D > 5.0e3)
     {
-      NS_LOG_WARN ("The 2D distance is outside the validity range, the pathloss value may not be accurate");
+      NS_LOG_WARN (
+          "The 2D distance is outside the validity range, the pathloss value may not be accurate");
     }
 
   // compute the pathloss
-  double plNlos = 22.4 + 35.3 * log10 (distance3D) + 21.3 * log10 (m_frequency / 1e9) - 0.3 * (hUt - 1.5);
+  double plNlos
+      = 22.4 + 35.3 * log10 (distance3D) + 21.3 * log10 (m_frequency / 1e9) - 0.3 * (hUt - 1.5);
   double loss = std::max (GetLossLos (distance2D, distance3D, hUt, hBs), plNlos);
   NS_LOG_DEBUG ("Loss " << loss);
 
@@ -867,9 +942,10 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetUtAndBsHeights (double za, doubl
 }
 
 double
-ThreeGppUmiStreetCanyonPropagationLossModel::GetShadowingStd ([[maybe_unused]] Ptr<MobilityModel> a,
-                                                              [[maybe_unused]] Ptr<MobilityModel> b,
-                                                              ChannelCondition::LosConditionValue cond) const
+ThreeGppUmiStreetCanyonPropagationLossModel::GetShadowingStd (
+    [[maybe_unused]] Ptr<MobilityModel> a,
+    [[maybe_unused]] Ptr<MobilityModel> b,
+    ChannelCondition::LosConditionValue cond) const
 {
   NS_LOG_FUNCTION (this);
   double shadowingStd;
@@ -891,7 +967,8 @@ ThreeGppUmiStreetCanyonPropagationLossModel::GetShadowingStd ([[maybe_unused]] P
 }
 
 double
-ThreeGppUmiStreetCanyonPropagationLossModel::GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const
+ThreeGppUmiStreetCanyonPropagationLossModel::GetShadowingCorrelationDistance (
+    ChannelCondition::LosConditionValue cond) const
 {
   NS_LOG_FUNCTION (this);
   double correlationDistance;
@@ -921,14 +998,14 @@ TypeId
 ThreeGppIndoorOfficePropagationLossModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppIndoorOfficePropagationLossModel")
-    .SetParent<ThreeGppPropagationLossModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppIndoorOfficePropagationLossModel> ()
-  ;
+                          .SetParent<ThreeGppPropagationLossModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<ThreeGppIndoorOfficePropagationLossModel> ();
   return tid;
 }
+
 ThreeGppIndoorOfficePropagationLossModel::ThreeGppIndoorOfficePropagationLossModel ()
-  : ThreeGppPropagationLossModel ()
+    : ThreeGppPropagationLossModel ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -952,7 +1029,8 @@ ThreeGppIndoorOfficePropagationLossModel::GetLossLos ([[maybe_unused]] double di
   // check if the distance is outside the validity range
   if (distance3D < 1.0 || distance3D > 150.0)
     {
-      NS_LOG_WARN ("The 3D distance is outside the validity range, the pathloss value may not be accurate");
+      NS_LOG_WARN (
+          "The 3D distance is outside the validity range, the pathloss value may not be accurate");
     }
 
   // compute the pathloss (see 3GPP TR 38.901, Table 7.4.1-1)
@@ -964,14 +1042,18 @@ ThreeGppIndoorOfficePropagationLossModel::GetLossLos ([[maybe_unused]] double di
 }
 
 double
-ThreeGppIndoorOfficePropagationLossModel::GetLossNlos (double distance2D, double distance3D, double hUt, double hBs) const
+ThreeGppIndoorOfficePropagationLossModel::GetLossNlos (double distance2D,
+                                                       double distance3D,
+                                                       double hUt,
+                                                       double hBs) const
 {
   NS_LOG_FUNCTION (this);
 
   // check if the distance is outside the validity range
   if (distance3D < 1.0 || distance3D > 150.0)
     {
-      NS_LOG_WARN ("The 3D distance is outside the validity range, the pathloss value may not be accurate");
+      NS_LOG_WARN (
+          "The 3D distance is outside the validity range, the pathloss value may not be accurate");
     }
 
   // compute the pathloss
@@ -984,9 +1066,10 @@ ThreeGppIndoorOfficePropagationLossModel::GetLossNlos (double distance2D, double
 }
 
 double
-ThreeGppIndoorOfficePropagationLossModel::GetShadowingStd ([[maybe_unused]] Ptr<MobilityModel> a,
-                                                           [[maybe_unused]] Ptr<MobilityModel> b,
-                                                           ChannelCondition::LosConditionValue cond) const
+ThreeGppIndoorOfficePropagationLossModel::GetShadowingStd (
+    [[maybe_unused]] Ptr<MobilityModel> a,
+    [[maybe_unused]] Ptr<MobilityModel> b,
+    ChannelCondition::LosConditionValue cond) const
 {
   NS_LOG_FUNCTION (this);
   double shadowingStd;
@@ -1008,7 +1091,8 @@ ThreeGppIndoorOfficePropagationLossModel::GetShadowingStd ([[maybe_unused]] Ptr<
 }
 
 double
-ThreeGppIndoorOfficePropagationLossModel::GetShadowingCorrelationDistance (ChannelCondition::LosConditionValue cond) const
+ThreeGppIndoorOfficePropagationLossModel::GetShadowingCorrelationDistance (
+    ChannelCondition::LosConditionValue cond) const
 {
   NS_LOG_FUNCTION (this);
 

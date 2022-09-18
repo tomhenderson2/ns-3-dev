@@ -20,16 +20,17 @@
 #ifndef EMU_FD_NET_DEVICE_HELPER_H
 #define EMU_FD_NET_DEVICE_HELPER_H
 
-#include <string>
-
 #include "ns3/attribute.h"
-#include "ns3/fd-net-device.h"
 #include "ns3/fd-net-device-helper.h"
-#include "ns3/object-factory.h"
+#include "ns3/fd-net-device.h"
 #include "ns3/net-device-container.h"
 #include "ns3/node-container.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+#include <string>
+
+namespace ns3
+{
 
 /**
  * \ingroup fd-net-device
@@ -44,8 +45,10 @@ public:
    * Construct a EmuFdNetDeviceHelper.
    */
   EmuFdNetDeviceHelper ();
+
   virtual ~EmuFdNetDeviceHelper ()
-  {}
+  {
+  }
 
   /**
    * Get the device name of this device.
@@ -68,7 +71,6 @@ public:
   void HostQdiscBypass (bool hostQdiscBypass);
 
 protected:
-
   /**
    * This method creates an ns3::FdNetDevice attached to a physical network
    * interface

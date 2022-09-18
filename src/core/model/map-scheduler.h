@@ -22,8 +22,9 @@
 #define MAP_SCHEDULER_H
 
 #include "scheduler.h"
-#include <stdint.h>
+
 #include <map>
+#include <stdint.h>
 #include <utility>
 
 /**
@@ -32,7 +33,8 @@
  * ns3::MapScheduler declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup scheduler
@@ -74,11 +76,11 @@ public:
   virtual ~MapScheduler ();
 
   // Inherited
-  virtual void Insert (const Scheduler::Event &ev);
+  virtual void Insert (const Scheduler::Event& ev);
   virtual bool IsEmpty (void) const;
   virtual Scheduler::Event PeekNext (void) const;
   virtual Scheduler::Event RemoveNext (void);
-  virtual void Remove (const Scheduler::Event &ev);
+  virtual void Remove (const Scheduler::Event& ev);
 
 private:
   /** Event list type: a Map from EventKey to EventImpl. */

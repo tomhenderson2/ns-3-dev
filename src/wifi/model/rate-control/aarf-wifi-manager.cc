@@ -18,14 +18,16 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/log.h"
 #include "aarf-wifi-manager.h"
+
+#include "ns3/log.h"
 #include "ns3/wifi-tx-vector.h"
 
-#define Min(a,b) ((a < b) ? a : b)
-#define Max(a,b) ((a > b) ? a : b)
+#define Min(a, b) ((a < b) ? a : b)
+#define Max(a, b) ((a > b) ? a : b)
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("AarfWifiManager");
 
@@ -37,13 +39,13 @@ NS_LOG_COMPONENT_DEFINE ("AarfWifiManager");
  */
 struct AarfWifiRemoteStation : public WifiRemoteStation
 {
-  uint32_t m_timer; ///< timer
-  uint32_t m_success; ///< success
-  uint32_t m_failed; ///< failed
-  bool m_recovery; ///< recovery
-  uint32_t m_timerTimeout; ///< timer timeout
+  uint32_t m_timer;            ///< timer
+  uint32_t m_success;          ///< success
+  uint32_t m_failed;           ///< failed
+  bool m_recovery;             ///< recovery
+  uint32_t m_timerTimeout;     ///< timer timeout
   uint32_t m_successThreshold; ///< success threshold
-  uint8_t m_rate; ///< rate
+  uint8_t m_rate;              ///< rate
 };
 
 NS_OBJECT_ENSURE_REGISTERED (AarfWifiManager);
@@ -51,45 +53,46 @@ NS_OBJECT_ENSURE_REGISTERED (AarfWifiManager);
 TypeId
 AarfWifiManager::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::AarfWifiManager")
-    .SetParent<WifiRemoteStationManager> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<AarfWifiManager> ()
-    .AddAttribute ("SuccessK", "Multiplication factor for the success threshold in the AARF algorithm.",
-                   DoubleValue (2.0),
-                   MakeDoubleAccessor (&AarfWifiManager::m_successK),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TimerK",
-                   "Multiplication factor for the timer threshold in the AARF algorithm.",
-                   DoubleValue (2.0),
-                   MakeDoubleAccessor (&AarfWifiManager::m_timerK),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("MaxSuccessThreshold",
-                   "Maximum value of the success threshold in the AARF algorithm.",
-                   UintegerValue (60),
-                   MakeUintegerAccessor (&AarfWifiManager::m_maxSuccessThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MinTimerThreshold",
-                   "The minimum value for the 'timer' threshold in the AARF algorithm.",
-                   UintegerValue (15),
-                   MakeUintegerAccessor (&AarfWifiManager::m_minTimerThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MinSuccessThreshold",
-                   "The minimum value for the success threshold in the AARF algorithm.",
-                   UintegerValue (10),
-                   MakeUintegerAccessor (&AarfWifiManager::m_minSuccessThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddTraceSource ("Rate",
-                     "Traced value for rate changes (b/s)",
-                     MakeTraceSourceAccessor (&AarfWifiManager::m_currentRate),
-                     "ns3::TracedValueCallback::Uint64")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::AarfWifiManager")
+            .SetParent<WifiRemoteStationManager> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<AarfWifiManager> ()
+            .AddAttribute ("SuccessK",
+                           "Multiplication factor for the success threshold in the AARF algorithm.",
+                           DoubleValue (2.0),
+                           MakeDoubleAccessor (&AarfWifiManager::m_successK),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TimerK",
+                           "Multiplication factor for the timer threshold in the AARF algorithm.",
+                           DoubleValue (2.0),
+                           MakeDoubleAccessor (&AarfWifiManager::m_timerK),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("MaxSuccessThreshold",
+                           "Maximum value of the success threshold in the AARF algorithm.",
+                           UintegerValue (60),
+                           MakeUintegerAccessor (&AarfWifiManager::m_maxSuccessThreshold),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MinTimerThreshold",
+                           "The minimum value for the 'timer' threshold in the AARF algorithm.",
+                           UintegerValue (15),
+                           MakeUintegerAccessor (&AarfWifiManager::m_minTimerThreshold),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("MinSuccessThreshold",
+                           "The minimum value for the success threshold in the AARF algorithm.",
+                           UintegerValue (10),
+                           MakeUintegerAccessor (&AarfWifiManager::m_minSuccessThreshold),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddTraceSource ("Rate",
+                             "Traced value for rate changes (b/s)",
+                             MakeTraceSourceAccessor (&AarfWifiManager::m_currentRate),
+                             "ns3::TracedValueCallback::Uint64");
   return tid;
 }
 
 AarfWifiManager::AarfWifiManager ()
-  : WifiRemoteStationManager (),
-    m_currentRate (0)
+    : WifiRemoteStationManager (),
+      m_currentRate (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -117,11 +120,11 @@ AarfWifiManager::DoInitialize ()
     }
 }
 
-WifiRemoteStation *
+WifiRemoteStation*
 AarfWifiManager::DoCreateStation (void) const
 {
   NS_LOG_FUNCTION (this);
-  AarfWifiRemoteStation *station = new AarfWifiRemoteStation ();
+  AarfWifiRemoteStation* station = new AarfWifiRemoteStation ();
 
   station->m_successThreshold = m_minSuccessThreshold;
   station->m_timerTimeout = m_minTimerThreshold;
@@ -135,10 +138,11 @@ AarfWifiManager::DoCreateStation (void) const
 }
 
 void
-AarfWifiManager::DoReportRtsFailed (WifiRemoteStation *station)
+AarfWifiManager::DoReportRtsFailed (WifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
 }
+
 /**
  * It is important to realize that "recovery" mode starts after failure of
  * the first transmission after a rate increase and ends at the first successful
@@ -151,10 +155,10 @@ AarfWifiManager::DoReportRtsFailed (WifiRemoteStation *station)
  * \param st the station that we failed to send Data
  */
 void
-AarfWifiManager::DoReportDataFailed (WifiRemoteStation *st)
+AarfWifiManager::DoReportDataFailed (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
-  AarfWifiRemoteStation *station = static_cast<AarfWifiRemoteStation*> (st);
+  AarfWifiRemoteStation* station = static_cast<AarfWifiRemoteStation*> (st);
   station->m_timer++;
   station->m_failed++;
   station->m_success = 0;
@@ -164,11 +168,11 @@ AarfWifiManager::DoReportDataFailed (WifiRemoteStation *st)
       NS_ASSERT (station->m_failed >= 1);
       if (station->m_failed == 1)
         {
-          //need recovery fallback
-          station->m_successThreshold = (int)(Min (station->m_successThreshold * m_successK,
-                                                   m_maxSuccessThreshold));
-          station->m_timerTimeout = (int)(Max (station->m_timerTimeout * m_timerK,
-                                               m_minSuccessThreshold));
+          // need recovery fallback
+          station->m_successThreshold
+              = (int)(Min (station->m_successThreshold * m_successK, m_maxSuccessThreshold));
+          station->m_timerTimeout
+              = (int)(Max (station->m_timerTimeout * m_timerK, m_minSuccessThreshold));
           if (station->m_rate != 0)
             {
               station->m_rate--;
@@ -181,7 +185,7 @@ AarfWifiManager::DoReportDataFailed (WifiRemoteStation *st)
       NS_ASSERT (station->m_failed >= 1);
       if (((station->m_failed - 1) % 2) == 1)
         {
-          //need normal fallback
+          // need normal fallback
           station->m_timerTimeout = m_minTimerThreshold;
           station->m_successThreshold = m_minSuccessThreshold;
           if (station->m_rate != 0)
@@ -197,31 +201,37 @@ AarfWifiManager::DoReportDataFailed (WifiRemoteStation *st)
 }
 
 void
-AarfWifiManager::DoReportRxOk (WifiRemoteStation *station,
-                               double rxSnr, WifiMode txMode)
+AarfWifiManager::DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode)
 {
   NS_LOG_FUNCTION (this << station << rxSnr << txMode);
 }
 
 void
-AarfWifiManager::DoReportRtsOk (WifiRemoteStation *station,
-                                double ctsSnr, WifiMode ctsMode, double rtsSnr)
+AarfWifiManager::DoReportRtsOk (WifiRemoteStation* station,
+                                double ctsSnr,
+                                WifiMode ctsMode,
+                                double rtsSnr)
 {
   NS_LOG_FUNCTION (this << station << ctsSnr << ctsMode << rtsSnr);
   NS_LOG_DEBUG ("station=" << station << " rts ok");
 }
 
 void
-AarfWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, WifiMode ackMode,
-                                 double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss)
+AarfWifiManager::DoReportDataOk (WifiRemoteStation* st,
+                                 double ackSnr,
+                                 WifiMode ackMode,
+                                 double dataSnr,
+                                 uint16_t dataChannelWidth,
+                                 uint8_t dataNss)
 {
   NS_LOG_FUNCTION (this << st << ackSnr << ackMode << dataSnr << dataChannelWidth << +dataNss);
-  AarfWifiRemoteStation *station = static_cast<AarfWifiRemoteStation*> (st);
+  AarfWifiRemoteStation* station = static_cast<AarfWifiRemoteStation*> (st);
   station->m_timer++;
   station->m_success++;
   station->m_failed = 0;
   station->m_recovery = false;
-  NS_LOG_DEBUG ("station=" << station << " data ok success=" << station->m_success << ", timer=" << station->m_timer);
+  NS_LOG_DEBUG ("station=" << station << " data ok success=" << station->m_success
+                           << ", timer=" << station->m_timer);
   if ((station->m_success == station->m_successThreshold
        || station->m_timer == station->m_timerTimeout)
       && (station->m_rate < (GetNSupported (station) - 1)))
@@ -235,22 +245,22 @@ AarfWifiManager::DoReportDataOk (WifiRemoteStation *st, double ackSnr, WifiMode 
 }
 
 void
-AarfWifiManager::DoReportFinalRtsFailed (WifiRemoteStation *station)
+AarfWifiManager::DoReportFinalRtsFailed (WifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
 }
 
 void
-AarfWifiManager::DoReportFinalDataFailed (WifiRemoteStation *station)
+AarfWifiManager::DoReportFinalDataFailed (WifiRemoteStation* station)
 {
   NS_LOG_FUNCTION (this << station);
 }
 
 WifiTxVector
-AarfWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowedWidth)
+AarfWifiManager::DoGetDataTxVector (WifiRemoteStation* st, uint16_t allowedWidth)
 {
   NS_LOG_FUNCTION (this << st << allowedWidth);
-  AarfWifiRemoteStation *station = static_cast<AarfWifiRemoteStation*> (st);
+  AarfWifiRemoteStation* station = static_cast<AarfWifiRemoteStation*> (st);
   uint16_t channelWidth = GetChannelWidth (station);
   if (channelWidth > 20 && channelWidth != 22)
     {
@@ -263,16 +273,25 @@ AarfWifiManager::DoGetDataTxVector (WifiRemoteStation *st, uint16_t allowedWidth
       NS_LOG_DEBUG ("New datarate: " << rate);
       m_currentRate = rate;
     }
-  return WifiTxVector (mode, GetDefaultTxPowerLevel (), GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), 800, 1, 1, 0, channelWidth, GetAggregation (station));
+  return WifiTxVector (
+      mode,
+      GetDefaultTxPowerLevel (),
+      GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()),
+      800,
+      1,
+      1,
+      0,
+      channelWidth,
+      GetAggregation (station));
 }
 
 WifiTxVector
-AarfWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
+AarfWifiManager::DoGetRtsTxVector (WifiRemoteStation* st)
 {
   NS_LOG_FUNCTION (this << st);
   /// \todo we could/should implement the AARF algorithm for
   /// RTS only by picking a single rate within the BasicRateSet.
-  AarfWifiRemoteStation *station = static_cast<AarfWifiRemoteStation*> (st);
+  AarfWifiRemoteStation* station = static_cast<AarfWifiRemoteStation*> (st);
   uint16_t channelWidth = GetChannelWidth (station);
   if (channelWidth > 20 && channelWidth != 22)
     {
@@ -287,7 +306,16 @@ AarfWifiManager::DoGetRtsTxVector (WifiRemoteStation *st)
     {
       mode = GetNonErpSupported (station, 0);
     }
-  return WifiTxVector (mode, GetDefaultTxPowerLevel (), GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()), 800, 1, 1, 0, channelWidth, GetAggregation (station));
+  return WifiTxVector (
+      mode,
+      GetDefaultTxPowerLevel (),
+      GetPreambleForTransmission (mode.GetModulationClass (), GetShortPreambleEnabled ()),
+      800,
+      1,
+      1,
+      0,
+      channelWidth,
+      GetAggregation (station));
 }
 
-} //namespace ns3
+} // namespace ns3

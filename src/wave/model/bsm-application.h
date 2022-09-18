@@ -23,11 +23,12 @@
 #define BSM_APPLICATION_H
 
 #include "ns3/application.h"
-#include "ns3/wave-bsm-stats.h"
-#include "ns3/random-variable-stream.h"
 #include "ns3/internet-stack-helper.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/wave-bsm-stats.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup wave
  * \brief The BsmApplication class sends and receives the
@@ -70,32 +71,32 @@ public:
    * \param mode
    * \param txDelay
    */
-  void Setup (Ipv4InterfaceContainer & i,
+  void Setup (Ipv4InterfaceContainer& i,
               int nodeId,
               Time totalTime,
               uint32_t wavePacketSize, // bytes
               Time waveInterval,
               double gpsAccuracyNs,
-              std::vector <double> rangesSq,          // m ^ 2
+              std::vector<double> rangesSq, // m ^ 2
               Ptr<WaveBsmStats> waveBsmStats,
-              std::vector<int> * nodesMoving,
+              std::vector<int>* nodesMoving,
               int mode,
               Time txDelay);
 
   /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model.  Return the number of streams (possibly zero) that
-  * have been assigned.  The Install() method should have previously been
-  * called by the user.
-  *
-  * \param streamIndex first stream index to use
-  * \return the number of stream indices assigned by this helper
-  */
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model.  Return the number of streams (possibly zero) that
+   * have been assigned.  The Install() method should have previously been
+   * called by the user.
+   *
+   * \param streamIndex first stream index to use
+   * \return the number of stream indices assigned by this helper
+   */
   int64_t AssignStreams (int64_t streamIndex);
 
   /**
-  * (Arbitrary) port number that is used to create a socket for transmitting WAVE BSMs.
-  */
+   * (Arbitrary) port number that is used to create a socket for transmitting WAVE BSMs.
+   */
   static int wavePort;
 
 protected:
@@ -103,8 +104,8 @@ protected:
 
 private:
   // inherited from Application base class.
-  virtual void StartApplication (void);    ///< Called at time specified by Start
-  virtual void StopApplication (void);     ///< Called at time specified by Stop
+  virtual void StartApplication (void); ///< Called at time specified by Start
+  virtual void StopApplication (void);  ///< Called at time specified by Stop
 
   /**
    * \brief Creates and transmits a WAVE BSM packet
@@ -115,8 +116,10 @@ private:
    * should be transmitted
    * \param sendingNodeId
    */
-  void GenerateWaveTraffic (Ptr<Socket> socket, uint32_t pktSize,
-                            uint32_t pktCount, Time pktInterval,
+  void GenerateWaveTraffic (Ptr<Socket> socket,
+                            uint32_t pktSize,
+                            uint32_t pktCount,
+                            Time pktInterval,
                             uint32_t sendingNodeId);
 
   /**
@@ -130,8 +133,7 @@ private:
    * \param txNode the sending node
    * \param rxNode the receiving node
    */
-  void HandleReceivedBsmPacket (Ptr<Node> txNode,
-                                Ptr<Node> rxNode);
+  void HandleReceivedBsmPacket (Ptr<Node> txNode, Ptr<Node> rxNode);
 
   /**
    * \brief Get the node for the desired id
@@ -149,16 +151,16 @@ private:
 
   Ptr<WaveBsmStats> m_waveBsmStats; ///< BSM stats
   /// tx safety range squared, for optimization
-  std::vector <double> m_txSafetyRangesSq;
-  Time m_TotalSimTime; ///< total sim time
-  uint32_t m_wavePacketSize; ///< bytes
-  uint32_t m_numWavePackets; ///< number of wave packets
-  Time m_waveInterval; ///< wave interval
-  double m_gpsAccuracyNs; ///< GPS accuracy
-  Ipv4InterfaceContainer * m_adhocTxInterfaces; ///< transmit interfaces
-  std::vector<int> * m_nodesMoving; ///< nodes moving
-  Ptr<UniformRandomVariable> m_unirv; ///< random variable
-  int m_nodeId; ///< node ID
+  std::vector<double> m_txSafetyRangesSq;
+  Time m_TotalSimTime;                         ///< total sim time
+  uint32_t m_wavePacketSize;                   ///< bytes
+  uint32_t m_numWavePackets;                   ///< number of wave packets
+  Time m_waveInterval;                         ///< wave interval
+  double m_gpsAccuracyNs;                      ///< GPS accuracy
+  Ipv4InterfaceContainer* m_adhocTxInterfaces; ///< transmit interfaces
+  std::vector<int>* m_nodesMoving;             ///< nodes moving
+  Ptr<UniformRandomVariable> m_unirv;          ///< random variable
+  int m_nodeId;                                ///< node ID
   /// WAVE channel access mode.  0=continuous PHY; 1=channel-switching
   int m_chAccessMode;
   /**

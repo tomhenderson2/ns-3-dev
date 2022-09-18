@@ -23,9 +23,7 @@
 
 #include "ns3/test.h"
 
-
 using namespace ns3;
-
 
 /**
  * \ingroup lte-test
@@ -38,7 +36,6 @@ class LteLinkAdaptationTestSuite : public TestSuite
 public:
   LteLinkAdaptationTestSuite ();
 };
-
 
 /**
  * \ingroup lte-test
@@ -70,8 +67,8 @@ public:
 private:
   virtual void DoRun (void);
 
-  double m_snrDb; ///< the SNR in dB
-  double m_loss; ///< the loss
+  double m_snrDb;      ///< the SNR in dB
+  double m_loss;       ///< the loss
   uint16_t m_mcsIndex; ///< the MCS index
 };
 

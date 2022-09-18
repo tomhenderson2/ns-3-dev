@@ -22,19 +22,23 @@
  *
  */
 
-#include <algorithm>
-#include "ns3/log.h"
-#include "ns3/assert.h"
-#include "ns3/nstime.h"
-#include "ns3/ipv4-packet-info-tag.h"
-#include "ns3/socket.h"
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "ns3/ipv4.h"
 #include "dhcp-server.h"
+
 #include "dhcp-header.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/ipv4-packet-info-tag.h"
+#include "ns3/ipv4.h"
+#include "ns3/log.h"
+#include "ns3/nstime.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+#include "ns3/socket.h"
+
+#include <algorithm>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DhcpServer");
 NS_OBJECT_ENSURE_REGISTERED (DhcpServer);
@@ -43,50 +47,49 @@ TypeId
 DhcpServer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DhcpServer")
-    .SetParent<Application> ()
-    .AddConstructor<DhcpServer> ()
-    .SetGroupName ("Internet-Apps")
-    .AddAttribute ("LeaseTime",
-                   "Lease for which address will be leased.",
-                   TimeValue (Seconds (30)),
-                   MakeTimeAccessor (&DhcpServer::m_lease),
-                   MakeTimeChecker ())
-    .AddAttribute ("RenewTime",
-                   "Time after which client should renew.",
-                   TimeValue (Seconds (15)),
-                   MakeTimeAccessor (&DhcpServer::m_renew),
-                   MakeTimeChecker ())
-    .AddAttribute ("RebindTime",
-                   "Time after which client should rebind.",
-                   TimeValue (Seconds (25)),
-                   MakeTimeAccessor (&DhcpServer::m_rebind),
-                   MakeTimeChecker ())
-    .AddAttribute ("PoolAddresses",
-                   "Pool of addresses to provide on request.",
-                   Ipv4AddressValue (),
-                   MakeIpv4AddressAccessor (&DhcpServer::m_poolAddress),
-                   MakeIpv4AddressChecker ())
-    .AddAttribute ("FirstAddress",
-                   "The First valid address that can be given.",
-                   Ipv4AddressValue (),
-                   MakeIpv4AddressAccessor (&DhcpServer::m_minAddress),
-                   MakeIpv4AddressChecker ())
-    .AddAttribute ("LastAddress",
-                   "The Last valid address that can be given.",
-                   Ipv4AddressValue (),
-                   MakeIpv4AddressAccessor (&DhcpServer::m_maxAddress),
-                   MakeIpv4AddressChecker ())
-    .AddAttribute ("PoolMask",
-                   "Mask of the pool of addresses.",
-                   Ipv4MaskValue (),
-                   MakeIpv4MaskAccessor (&DhcpServer::m_poolMask),
-                   MakeIpv4MaskChecker ())
-    .AddAttribute ("Gateway",
-                   "Address of default gateway",
-                   Ipv4AddressValue (),
-                   MakeIpv4AddressAccessor (&DhcpServer::m_gateway),
-                   MakeIpv4AddressChecker ())
-  ;
+                          .SetParent<Application> ()
+                          .AddConstructor<DhcpServer> ()
+                          .SetGroupName ("Internet-Apps")
+                          .AddAttribute ("LeaseTime",
+                                         "Lease for which address will be leased.",
+                                         TimeValue (Seconds (30)),
+                                         MakeTimeAccessor (&DhcpServer::m_lease),
+                                         MakeTimeChecker ())
+                          .AddAttribute ("RenewTime",
+                                         "Time after which client should renew.",
+                                         TimeValue (Seconds (15)),
+                                         MakeTimeAccessor (&DhcpServer::m_renew),
+                                         MakeTimeChecker ())
+                          .AddAttribute ("RebindTime",
+                                         "Time after which client should rebind.",
+                                         TimeValue (Seconds (25)),
+                                         MakeTimeAccessor (&DhcpServer::m_rebind),
+                                         MakeTimeChecker ())
+                          .AddAttribute ("PoolAddresses",
+                                         "Pool of addresses to provide on request.",
+                                         Ipv4AddressValue (),
+                                         MakeIpv4AddressAccessor (&DhcpServer::m_poolAddress),
+                                         MakeIpv4AddressChecker ())
+                          .AddAttribute ("FirstAddress",
+                                         "The First valid address that can be given.",
+                                         Ipv4AddressValue (),
+                                         MakeIpv4AddressAccessor (&DhcpServer::m_minAddress),
+                                         MakeIpv4AddressChecker ())
+                          .AddAttribute ("LastAddress",
+                                         "The Last valid address that can be given.",
+                                         Ipv4AddressValue (),
+                                         MakeIpv4AddressAccessor (&DhcpServer::m_maxAddress),
+                                         MakeIpv4AddressChecker ())
+                          .AddAttribute ("PoolMask",
+                                         "Mask of the pool of addresses.",
+                                         Ipv4MaskValue (),
+                                         MakeIpv4MaskAccessor (&DhcpServer::m_poolMask),
+                                         MakeIpv4MaskChecker ())
+                          .AddAttribute ("Gateway",
+                                         "Address of default gateway",
+                                         Ipv4AddressValue (),
+                                         MakeIpv4AddressAccessor (&DhcpServer::m_gateway),
+                                         MakeIpv4AddressChecker ());
   return tid;
 }
 
@@ -107,11 +110,12 @@ DhcpServer::DoDispose (void)
   Application::DoDispose ();
 }
 
-void DhcpServer::StartApplication (void)
+void
+DhcpServer::StartApplication (void)
 {
   NS_LOG_FUNCTION (this);
 
-  NS_ASSERT_MSG (m_minAddress < m_maxAddress,"Invalid Address range");
+  NS_ASSERT_MSG (m_minAddress < m_maxAddress, "Invalid Address range");
 
   Ipv4Address myOwnAddress;
 
@@ -122,7 +126,7 @@ void DhcpServer::StartApplication (void)
 
   uint32_t addrIndex;
 
-  //add the DHCP local address to the leased addresses list, if it is defined!
+  // add the DHCP local address to the leased addresses list, if it is defined!
   Ptr<Ipv4> ipv4 = GetNode ()->GetObject<Ipv4> ();
   int32_t ifIndex = ipv4->GetInterfaceForPrefix (m_poolAddress, m_poolMask);
 
@@ -133,7 +137,8 @@ void DhcpServer::StartApplication (void)
 
   for (addrIndex = 0; addrIndex < ipv4->GetNAddresses (ifIndex); addrIndex++)
     {
-      if (ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().CombineMask (m_poolMask) == m_poolAddress
+      if (ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().CombineMask (m_poolMask)
+              == m_poolAddress
           && ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().Get () >= m_minAddress.Get ()
           && ipv4->GetAddress (ifIndex, addrIndex).GetLocal ().Get () <= m_maxAddress.Get ())
         {
@@ -168,20 +173,22 @@ void DhcpServer::StartApplication (void)
   m_expiredEvent = Simulator::Schedule (Seconds (1), &DhcpServer::TimerHandler, this);
 }
 
-void DhcpServer::StopApplication ()
+void
+DhcpServer::StopApplication ()
 {
   NS_LOG_FUNCTION (this);
 
   if (m_socket)
     {
-      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
     }
 
   m_leasedAddresses.clear ();
   m_expiredEvent.Cancel ();
 }
 
-void DhcpServer::TimerHandler ()
+void
+DhcpServer::TimerHandler ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -195,9 +202,8 @@ void DhcpServer::TimerHandler ()
           i->second.second--;
           if (i->second.second == 0)
             {
-              NS_LOG_INFO ("Address leased state expired, address removed - " <<
-                           "chaddr: " << i->first <<
-                           " IP address " << i->second.first);
+              NS_LOG_INFO ("Address leased state expired, address removed - "
+                           << "chaddr: " << i->first << " IP address " << i->second.first);
               i->second.second = 0;
               m_expiredAddresses.push_front (i->first);
             }
@@ -206,7 +212,8 @@ void DhcpServer::TimerHandler ()
   m_expiredEvent = Simulator::Schedule (Seconds (1), &DhcpServer::TimerHandler, this);
 }
 
-void DhcpServer::NetHandler (Ptr<Socket> socket)
+void
+DhcpServer::NetHandler (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);
 
@@ -233,13 +240,15 @@ void DhcpServer::NetHandler (Ptr<Socket> socket)
     {
       SendOffer (iDev, header, senderAddr);
     }
-  if (header.GetType () == DhcpHeader::DHCPREQ && (header.GetReq ()).Get () >= m_minAddress.Get () && (header.GetReq ()).Get () <= m_maxAddress.Get ())
+  if (header.GetType () == DhcpHeader::DHCPREQ && (header.GetReq ()).Get () >= m_minAddress.Get ()
+      && (header.GetReq ()).Get () <= m_maxAddress.Get ())
     {
       SendAck (iDev, header, senderAddr);
     }
 }
 
-void DhcpServer::SendOffer (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddress from)
+void
+DhcpServer::SendOffer (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddress from)
 {
   NS_LOG_FUNCTION (this << iDev << header << from);
 
@@ -249,20 +258,22 @@ void DhcpServer::SendOffer (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAd
   Ptr<Packet> packet = 0;
   Ipv4Address offeredAddress;
 
-  NS_LOG_INFO ("DHCP DISCOVER from: " << from.GetIpv4 () << " source port: " <<  from.GetPort ());
+  NS_LOG_INFO ("DHCP DISCOVER from: " << from.GetIpv4 () << " source port: " << from.GetPort ());
 
   LeasedAddressIter iter = m_leasedAddresses.find (sourceChaddr);
   if (iter != m_leasedAddresses.end ())
     {
       // We know this client from some time ago
-      if (m_leasedAddresses[sourceChaddr].second != 0 && m_leasedAddresses[sourceChaddr].second != 0xffffffff)
+      if (m_leasedAddresses[sourceChaddr].second != 0
+          && m_leasedAddresses[sourceChaddr].second != 0xffffffff)
         {
-          NS_LOG_LOGIC ("This client is sending a DISCOVER but it has still a lease active - perhaps it didn't shut down gracefully: " << sourceChaddr);
+          NS_LOG_LOGIC ("This client is sending a DISCOVER but it has still a lease active - "
+                        "perhaps it didn't shut down gracefully: "
+                        << sourceChaddr);
         }
 
       m_expiredAddresses.remove (sourceChaddr);
       offeredAddress = m_leasedAddresses[sourceChaddr].first;
-
     }
   else
     {
@@ -297,7 +308,10 @@ void DhcpServer::SendOffer (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAd
       newDhcpHeader.SetYiaddr (offeredAddress);
 
       Ptr<Ipv4> ipv4 = GetNode ()->GetObject<Ipv4> ();
-      Ipv4Address myAddress = ipv4->SelectSourceAddress (iDev, offeredAddress, Ipv4InterfaceAddress::InterfaceAddressScope_e::GLOBAL);
+      Ipv4Address myAddress
+          = ipv4->SelectSourceAddress (iDev,
+                                       offeredAddress,
+                                       Ipv4InterfaceAddress::InterfaceAddressScope_e::GLOBAL);
 
       newDhcpHeader.SetDhcps (myAddress);
       newDhcpHeader.SetMask (m_poolMask.Get ());
@@ -312,9 +326,13 @@ void DhcpServer::SendOffer (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAd
         }
       packet->AddHeader (newDhcpHeader);
 
-      if ((m_socket->SendTo (packet, 0, InetSocketAddress (Ipv4Address ("255.255.255.255"), from.GetPort ()))) >= 0)
+      if ((m_socket->SendTo (packet,
+                             0,
+                             InetSocketAddress (Ipv4Address ("255.255.255.255"), from.GetPort ())))
+          >= 0)
         {
-          NS_LOG_INFO ("DHCP OFFER" << " Offered Address: " << offeredAddress);
+          NS_LOG_INFO ("DHCP OFFER"
+                       << " Offered Address: " << offeredAddress);
         }
       else
         {
@@ -323,7 +341,8 @@ void DhcpServer::SendOffer (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAd
     }
 }
 
-void DhcpServer::SendAck (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddress from)
+void
+DhcpServer::SendAck (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddress from)
 {
   NS_LOG_FUNCTION (this << iDev << header << from);
 
@@ -333,9 +352,8 @@ void DhcpServer::SendAck (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddr
   Ptr<Packet> packet = 0;
   Ipv4Address address = header.GetReq ();
 
-  NS_LOG_INFO ("DHCP REQUEST from: " << from.GetIpv4 () <<
-               " source port: " <<  from.GetPort () <<
-               " - refreshed addr: " << address);
+  NS_LOG_INFO ("DHCP REQUEST from: " << from.GetIpv4 () << " source port: " << from.GetPort ()
+                                     << " - refreshed addr: " << address);
 
   LeasedAddressIter iter;
   iter = m_leasedAddresses.find (sourceChaddr);
@@ -353,7 +371,9 @@ void DhcpServer::SendAck (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddr
       packet->AddHeader (newDhcpHeader);
       if (from.GetIpv4 () != address)
         {
-          m_socket->SendTo (packet, 0, InetSocketAddress (Ipv4Address ("255.255.255.255"), from.GetPort ()));
+          m_socket->SendTo (packet,
+                            0,
+                            InetSocketAddress (Ipv4Address ("255.255.255.255"), from.GetPort ()));
         }
       else
         {
@@ -373,7 +393,9 @@ void DhcpServer::SendAck (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddr
       packet->AddHeader (newDhcpHeader);
       if (from.GetIpv4 () != address)
         {
-          m_socket->SendTo (packet, 0, InetSocketAddress (Ipv4Address ("255.255.255.255"), from.GetPort ()));
+          m_socket->SendTo (packet,
+                            0,
+                            InetSocketAddress (Ipv4Address ("255.255.255.255"), from.GetPort ()));
         }
       else
         {
@@ -383,13 +405,15 @@ void DhcpServer::SendAck (Ptr<NetDevice> iDev, DhcpHeader header, InetSocketAddr
     }
 }
 
-void DhcpServer::AddStaticDhcpEntry (Address chaddr, Ipv4Address addr)
+void
+DhcpServer::AddStaticDhcpEntry (Address chaddr, Ipv4Address addr)
 {
   NS_LOG_FUNCTION (this << chaddr << addr);
   Address cleanedCaddr;
 
   NS_ASSERT_MSG (addr.Get () >= m_minAddress.Get () && addr.Get () <= m_maxAddress.Get (),
-                 "Required address is not in the pool " << addr << " is not in [" << m_minAddress << ", " << m_maxAddress << "]");
+                 "Required address is not in the pool " << addr << " is not in [" << m_minAddress
+                                                        << ", " << m_maxAddress << "]");
 
   // We need to cleanup the type from the stored chaddr, or later we'll fail to compare it.
   // Moreover, the length is always 16, because chaddr is 16 bytes.
@@ -402,9 +426,11 @@ void DhcpServer::AddStaticDhcpEntry (Address chaddr, Ipv4Address addr)
   NS_ASSERT_MSG (m_leasedAddresses.find (cleanedCaddr) == m_leasedAddresses.end (),
                  "Client has already an active lease: " << m_leasedAddresses[cleanedCaddr].first);
 
-  AvailableAddress::iterator it = find (m_availableAddresses.begin (), m_availableAddresses.end (), addr);
-  NS_ASSERT_MSG (it == m_availableAddresses.end (),
-                 "Required address is not available (perhaps it has been already assigned): " << addr);
+  AvailableAddress::iterator it
+      = find (m_availableAddresses.begin (), m_availableAddresses.end (), addr);
+  NS_ASSERT_MSG (
+      it == m_availableAddresses.end (),
+      "Required address is not available (perhaps it has been already assigned): " << addr);
 
   m_availableAddresses.remove (addr);
   m_leasedAddresses[cleanedCaddr] = std::make_pair (addr, 0xffffffff);

@@ -22,12 +22,14 @@
 #ifndef SIMPLE_UE_COMPONENT_CARRIER_MANAGER_H
 #define SIMPLE_UE_COMPONENT_CARRIER_MANAGER_H
 
-#include <ns3/lte-ue-component-carrier-manager.h>
-#include <ns3/lte-ue-ccm-rrc-sap.h>
 #include <ns3/lte-rrc-sap.h>
+#include <ns3/lte-ue-ccm-rrc-sap.h>
+#include <ns3/lte-ue-component-carrier-manager.h>
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 class LteUeCcmRrcSapProvider;
 
 /**
@@ -54,11 +56,9 @@ public:
   // inherited from LteComponentCarrierManager
   virtual LteMacSapProvider* GetLteMacSapProvider ();
 
-
-
   /// let the forwarder class access the protected and private members
   friend class MemberLteUeCcmRrcSapProvider<SimpleUeComponentCarrierManager>;
-  //friend class MemberLteUeCcmRrcSapUser<SimpleUeComponentCarrierManager>;
+  // friend class MemberLteUeCcmRrcSapUser<SimpleUeComponentCarrierManager>;
 
   /// allow SimpleUeCcmMacSapProvider class friend access
   friend class SimpleUeCcmMacSapProvider;
@@ -66,7 +66,6 @@ public:
   friend class SimpleUeCcmMacSapUser;
 
 protected:
-
   // inherited from Object
   virtual void DoInitialize ();
   virtual void DoDispose ();
@@ -103,7 +102,7 @@ protected:
    * \param rxPduParams the LteMacSapUser::ReceivePduParameters
    */
   void DoReceivePdu (LteMacSapUser::ReceivePduParameters rxPduParams);
-  //forwarded from LteUeCcmRrcSapProvider
+  // forwarded from LteUeCcmRrcSapProvider
   /**
    * \brief Add LC function
    * \param lcId the LCID
@@ -111,7 +110,8 @@ protected:
    * \param msu the MSU
    * \returns updated LC config list
    */
-  virtual std::vector<LteUeCcmRrcSapProvider::LcsConfig> DoAddLc (uint8_t lcId,  LteUeCmacSapProvider::LogicalChannelConfig lcConfig, LteMacSapUser* msu);
+  virtual std::vector<LteUeCcmRrcSapProvider::LcsConfig>
+  DoAddLc (uint8_t lcId, LteUeCmacSapProvider::LogicalChannelConfig lcConfig, LteMacSapUser* msu);
   /**
    * \brief Remove LC function
    * \param lcid the LCID
@@ -125,7 +125,10 @@ protected:
    * \param msu the MSU
    * \returns LteMacSapUser *
    */
-  virtual LteMacSapUser* DoConfigureSignalBearer (uint8_t lcId,  LteUeCmacSapProvider::LogicalChannelConfig lcConfig, LteMacSapUser* msu);
+  virtual LteMacSapUser*
+  DoConfigureSignalBearer (uint8_t lcId,
+                           LteUeCmacSapProvider::LogicalChannelConfig lcConfig,
+                           LteMacSapUser* msu);
   /**
    * \brief Reset LC map
    *
@@ -133,14 +136,11 @@ protected:
   void DoReset ();
 
 protected:
-
-  LteMacSapUser* m_ccmMacSapUser;//!< Interface to the UE RLC instance.
+  LteMacSapUser* m_ccmMacSapUser;         //!< Interface to the UE RLC instance.
   LteMacSapProvider* m_ccmMacSapProvider; //!< Receive API calls from the UE RLC instance
 
 }; // end of class SimpleUeComponentCarrierManager
 
-
 } // end of namespace ns3
-
 
 #endif /* SIMPLE_UE_COMPONENT_CARRIER_MANAGER_H */

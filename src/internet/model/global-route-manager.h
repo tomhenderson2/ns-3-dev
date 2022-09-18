@@ -22,7 +22,8 @@
 #ifndef GLOBAL_ROUTE_MANAGER_H
 #define GLOBAL_ROUTE_MANAGER_H
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup globalrouting
@@ -41,32 +42,32 @@ class GlobalRouteManager
 {
 public:
   // Delete copy constructor and assignment operator to avoid misuse
-  GlobalRouteManager (const GlobalRouteManager &) = delete;
-  GlobalRouteManager &operator= (const GlobalRouteManager &) = delete;
+  GlobalRouteManager (const GlobalRouteManager&) = delete;
+  GlobalRouteManager& operator= (const GlobalRouteManager&) = delete;
 
-/**
- * @brief Allocate a 32-bit router ID from monotonically increasing counter.
- * @returns A new new RouterId.
- */
+  /**
+   * @brief Allocate a 32-bit router ID from monotonically increasing counter.
+   * @returns A new new RouterId.
+   */
   static uint32_t AllocateRouterId ();
 
-/**
- * @brief Delete all static routes on all nodes that have a
- * GlobalRouterInterface
- *
- */
+  /**
+   * @brief Delete all static routes on all nodes that have a
+   * GlobalRouterInterface
+   *
+   */
   static void DeleteGlobalRoutes ();
 
-/**
- * @brief Build the routing database by gathering Link State Advertisements
- * from each node exporting a GlobalRouter interface.
- */
+  /**
+   * @brief Build the routing database by gathering Link State Advertisements
+   * from each node exporting a GlobalRouter interface.
+   */
   static void BuildGlobalRoutingDatabase ();
 
-/**
- * @brief Compute routes using a Dijkstra SPF computation and populate
- * per-node forwarding tables
- */
+  /**
+   * @brief Compute routes using a Dijkstra SPF computation and populate
+   * per-node forwarding tables
+   */
   static void InitializeRoutes ();
 };
 

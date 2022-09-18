@@ -18,10 +18,11 @@
  */
 
 #include "tcp-general-test.h"
-#include "ns3/node.h"
+
 #include "ns3/log.h"
-#include "ns3/tcp-option-sack-permitted.h"
+#include "ns3/node.h"
 #include "ns3/tcp-header.h"
+#include "ns3/tcp-option-sack-permitted.h"
 
 using namespace ns3;
 
@@ -56,13 +57,13 @@ protected:
   virtual Ptr<TcpSocketMsgBase> CreateReceiverSocket (Ptr<Node> node);
   virtual Ptr<TcpSocketMsgBase> CreateSenderSocket (Ptr<Node> node);
 
-  virtual void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  virtual void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
 
   Configuration m_configuration; //!< The configuration
 };
 
 SackPermittedTestCase::SackPermittedTestCase (SackPermittedTestCase::Configuration conf)
-  : TcpGeneralTest ("Testing the TCP Sack Permitted option")
+    : TcpGeneralTest ("Testing the TCP Sack Permitted option")
 {
   m_configuration = conf;
 }
@@ -74,21 +75,21 @@ SackPermittedTestCase::CreateReceiverSocket (Ptr<Node> node)
 
   switch (m_configuration)
     {
-      case DISABLED:
-        socket->SetAttribute ("Sack", BooleanValue (false));
-        break;
+    case DISABLED:
+      socket->SetAttribute ("Sack", BooleanValue (false));
+      break;
 
-      case ENABLED_RECEIVER:
-        socket->SetAttribute ("Sack", BooleanValue (true));
-        break;
+    case ENABLED_RECEIVER:
+      socket->SetAttribute ("Sack", BooleanValue (true));
+      break;
 
-      case ENABLED_SENDER:
-        socket->SetAttribute ("Sack", BooleanValue (false));
-        break;
+    case ENABLED_SENDER:
+      socket->SetAttribute ("Sack", BooleanValue (false));
+      break;
 
-      case ENABLED:
-        socket->SetAttribute ("Sack", BooleanValue (true));
-        break;
+    case ENABLED:
+      socket->SetAttribute ("Sack", BooleanValue (true));
+      break;
     }
 
   return socket;
@@ -101,45 +102,47 @@ SackPermittedTestCase::CreateSenderSocket (Ptr<Node> node)
 
   switch (m_configuration)
     {
-      case DISABLED:
-        socket->SetAttribute ("Sack", BooleanValue (false));
-        break;
+    case DISABLED:
+      socket->SetAttribute ("Sack", BooleanValue (false));
+      break;
 
-      case ENABLED_RECEIVER:
-        socket->SetAttribute ("Sack", BooleanValue (false));
-        break;
+    case ENABLED_RECEIVER:
+      socket->SetAttribute ("Sack", BooleanValue (false));
+      break;
 
-      case ENABLED_SENDER:
-        socket->SetAttribute ("Sack", BooleanValue (true));
-        break;
+    case ENABLED_SENDER:
+      socket->SetAttribute ("Sack", BooleanValue (true));
+      break;
 
-      case ENABLED:
-        socket->SetAttribute ("Sack", BooleanValue (true));
-        break;
+    case ENABLED:
+      socket->SetAttribute ("Sack", BooleanValue (true));
+      break;
     }
 
   return socket;
 }
 
 void
-SackPermittedTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+SackPermittedTestCase::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
-
   if (!(h.GetFlags () & TcpHeader::SYN))
     {
-      NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), false,
+      NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED),
+                             false,
                              "SackPermitted in non-SYN segment");
       return;
     }
 
   if (m_configuration == DISABLED)
     {
-      NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), false,
+      NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED),
+                             false,
                              "SackPermitted disabled but option enabled");
     }
   else if (m_configuration == ENABLED)
     {
-      NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), true,
+      NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED),
+                             true,
                              "SackPermitted enabled but option disabled");
     }
 
@@ -150,12 +153,14 @@ SackPermittedTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, Socket
         {
           if (m_configuration == ENABLED_RECEIVER)
             {
-              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), false,
+              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED),
+                                     false,
                                      "SackPermitted disabled but option enabled");
             }
           else if (m_configuration == ENABLED_SENDER)
             {
-              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), true,
+              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED),
+                                     true,
                                      "SackPermitted enabled but option disabled");
             }
         }
@@ -163,7 +168,8 @@ SackPermittedTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, Socket
         {
           if (m_configuration != ENABLED)
             {
-              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), false,
+              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED),
+                                     false,
                                      "SackPermitted disabled but option enabled");
             }
         }
@@ -175,12 +181,14 @@ SackPermittedTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, Socket
           // Sender has not sent SackPermitted, so implementation should disable ts
           if (m_configuration == ENABLED_RECEIVER)
             {
-              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), false,
+              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED),
+                                     false,
                                      "sender has not ts, but receiver sent anyway");
             }
           else if (m_configuration == ENABLED_SENDER)
             {
-              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), false,
+              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED),
+                                     false,
                                      "receiver has not ts enabled but sent anyway");
             }
         }
@@ -188,7 +196,8 @@ SackPermittedTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, Socket
         {
           if (m_configuration != ENABLED)
             {
-              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED), false,
+              NS_TEST_ASSERT_MSG_EQ (h.HasOption (TcpOption::SACKPERMITTED),
+                                     false,
                                      "SackPermitted disabled but option enabled");
             }
         }
@@ -206,14 +215,16 @@ class TcpSackPermittedTestSuite : public TestSuite
 public:
   /** \brief Constructor */
   TcpSackPermittedTestSuite ()
-    : TestSuite ("tcp-sack-permitted", UNIT)
+      : TestSuite ("tcp-sack-permitted", UNIT)
   {
     AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::DISABLED), TestCase::QUICK);
-    AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED_RECEIVER), TestCase::QUICK);
-    AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED_SENDER), TestCase::QUICK);
+    AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED_RECEIVER),
+                 TestCase::QUICK);
+    AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED_SENDER),
+                 TestCase::QUICK);
     AddTestCase (new SackPermittedTestCase (SackPermittedTestCase::ENABLED), TestCase::QUICK);
   }
-
 };
 
-static TcpSackPermittedTestSuite g_tcpSackPermittedTestSuite; //!< Static variable for test initialization
+static TcpSackPermittedTestSuite
+    g_tcpSackPermittedTestSuite; //!< Static variable for test initialization

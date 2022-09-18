@@ -19,34 +19,37 @@
  *          Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include <algorithm>
+#include "wifi-phy.h"
+
+#include "error-rate-model.h"
+#include "frame-capture-model.h"
+#include "interference-helper.h"
+#include "preamble-detection-model.h"
+#include "wifi-net-device.h"
+#include "wifi-ppdu.h"
+#include "wifi-psdu.h"
+#include "wifi-radio-energy-model.h"
+#include "wifi-utils.h"
+
+#include "ns3/channel.h"
+#include "ns3/dsss-phy.h"
+#include "ns3/eht-phy.h" //also includes OFDM, HT, VHT and HE
+#include "ns3/erp-ofdm-phy.h"
+#include "ns3/error-model.h"
 #include "ns3/ht-configuration.h"
-#include "ns3/vht-configuration.h"
-#include "ns3/simulator.h"
 #include "ns3/log.h"
+#include "ns3/mobility-model.h"
 #include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/simulator.h"
 #include "ns3/string.h"
 #include "ns3/tuple.h"
-#include "ns3/channel.h"
-#include "ns3/mobility-model.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/error-model.h"
-#include "wifi-net-device.h"
-#include "wifi-phy.h"
-#include "wifi-utils.h"
-#include "interference-helper.h"
-#include "frame-capture-model.h"
-#include "preamble-detection-model.h"
-#include "wifi-radio-energy-model.h"
-#include "error-rate-model.h"
-#include "wifi-net-device.h"
-#include "wifi-psdu.h"
-#include "wifi-ppdu.h"
-#include "ns3/dsss-phy.h"
-#include "ns3/erp-ofdm-phy.h"
-#include "ns3/eht-phy.h" //also includes OFDM, HT, VHT and HE
+#include "ns3/vht-configuration.h"
 
-namespace ns3 {
+#include <algorithm>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("WifiPhy");
 
@@ -59,287 +62,293 @@ NS_OBJECT_ENSURE_REGISTERED (WifiPhy);
 TypeId
 WifiPhy::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::WifiPhy")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddAttribute ("Channel",
-                   "The channel attached to this PHY",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiPhy::GetChannel),
-                   MakePointerChecker<Channel> ())
-    .AddAttribute ("ChannelSettings",
-                   "Tuple {channel number, channel width (MHz), PHY band, primary20 index} "
-                   "describing the settings of the operating channel. The primary20 index is "
-                   "the index of the primary 20 MHz channel within the operating channel "
-                   "(0 indicates the 20 MHz subchannel with the lowest center frequency) and "
-                   "is only valid if the width of the operating channel is a multiple of 20 MHz. "
-                   "If the standard for this object has not been set yet, the value of this "
-                   "attribute is saved and will be used to set the operating channel when the "
-                   "standard is configured. If the PHY band is left unspecified, the default "
-                   "band for the configured standard is used. If the channel width and the "
-                   "channel number are both 0, the default channel width for the configured "
-                   "standard and band are used. If the channel number is 0, the default "
-                   "channel number for the configured standard, band and channel width is used."
-                   "Note that the channel width can be left unspecified (0) if the channel "
-                   "number uniquely identify a frequency channel for the given standard and band. ",
-                   StringValue ("{0, 0, BAND_UNSPECIFIED, 0}"),
-                   MakeTupleAccessor <UintegerValue, UintegerValue, EnumValue, UintegerValue> (&WifiPhy::SetOperatingChannel),
-                   MakeTupleChecker<UintegerValue, UintegerValue, EnumValue, UintegerValue>
-                     (MakeUintegerChecker<uint8_t> (0, 233),
-                     MakeUintegerChecker<uint16_t> (0, 160),
-                     MakeEnumChecker (WifiPhyBand::WIFI_PHY_BAND_2_4GHZ, "BAND_2_4GHZ",
-                                      WifiPhyBand::WIFI_PHY_BAND_5GHZ, "BAND_5GHZ",
-                                      WifiPhyBand::WIFI_PHY_BAND_6GHZ, "BAND_6GHZ",
-                                      WifiPhyBand::WIFI_PHY_BAND_UNSPECIFIED, "BAND_UNSPECIFIED"),
-                     MakeUintegerChecker<uint8_t> (0, 7)))
-    .AddAttribute ("Frequency",
-                   "The center frequency (MHz) of the current operating channel.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiPhy::GetFrequency),
-                   MakeUintegerChecker<uint16_t> ())
-    .AddAttribute ("ChannelNumber",
-                   "The channel number of the current operating channel.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiPhy::GetChannelNumber),
-                   MakeUintegerChecker<uint8_t> (0, 233))
-    .AddAttribute ("ChannelWidth",
-                   "The width in MHz of the current operating channel (5, 10, 20, 22, 40, 80 or 160).",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiPhy::GetChannelWidth),
-                   MakeUintegerChecker<uint16_t> (5, 160))
-    .AddAttribute ("Primary20MHzIndex",
-                   "The index of the primary 20 MHz channel within the current operating channel "
-                   "(0 indicates the 20 MHz subchannel with the lowest center frequency).",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&WifiPhy::GetPrimary20Index),
-                   MakeUintegerChecker<uint8_t> (0, 7))
-    .AddAttribute ("RxSensitivity",
-                   "The energy of a received signal should be higher than "
-                   "this threshold (dBm) for the PHY to detect the signal. "
-                   "This threshold refers to a width of 20 MHz and will be "
-                   "scaled to match the width of the received signal.",
-                   DoubleValue (-101.0),
-                   MakeDoubleAccessor (&WifiPhy::SetRxSensitivity,
-                                       &WifiPhy::GetRxSensitivity),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("CcaEdThreshold",
-                   "The energy of all received signals should be higher than "
-                   "this threshold (dBm) in the primary channel to allow the PHY layer "
-                   "to declare CCA BUSY state.",
-                   DoubleValue (-62.0),
-                   MakeDoubleAccessor (&WifiPhy::SetCcaEdThreshold,
-                                       &WifiPhy::GetCcaEdThreshold),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("CcaSensitivity",
-                   "The energy of a received wifi signal should be higher than "
-                   "this threshold (dBm) in the primary channel to allow the PHY layer "
-                   "to declare CCA BUSY state.",
-                   DoubleValue (-82.0),
-                   MakeDoubleAccessor (&WifiPhy::SetCcaSensitivityThreshold,
-                                       &WifiPhy::GetCcaSensitivityThreshold),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxGain",
-                   "Transmission gain (dB).",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&WifiPhy::SetTxGain,
-                                       &WifiPhy::GetTxGain),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("RxGain",
-                   "Reception gain (dB).",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&WifiPhy::SetRxGain,
-                                       &WifiPhy::GetRxGain),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxPowerLevels",
-                   "Number of transmission power levels available between "
-                   "TxPowerStart and TxPowerEnd included.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&WifiPhy::m_nTxPower),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("TxPowerEnd",
-                   "Maximum available transmission level (dBm).",
-                   DoubleValue (16.0206),
-                   MakeDoubleAccessor (&WifiPhy::SetTxPowerEnd,
-                                       &WifiPhy::GetTxPowerEnd),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("TxPowerStart",
-                   "Minimum available transmission level (dBm).",
-                   DoubleValue (16.0206),
-                   MakeDoubleAccessor (&WifiPhy::SetTxPowerStart,
-                                       &WifiPhy::GetTxPowerStart),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("RxNoiseFigure",
-                   "Loss (dB) in the Signal-to-Noise-Ratio due to non-idealities in the receiver."
-                   " According to Wikipedia (http://en.wikipedia.org/wiki/Noise_figure), this is "
-                   "\"the difference in decibels (dB) between"
-                   " the noise output of the actual receiver to the noise output of an "
-                   " ideal receiver with the same overall gain and bandwidth when the receivers "
-                   " are connected to sources at the standard noise temperature T0 (usually 290 K)\".",
-                   DoubleValue (7),
-                   MakeDoubleAccessor (&WifiPhy::SetRxNoiseFigure),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("State",
-                   "The state of the PHY layer.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiPhy::m_state),
-                   MakePointerChecker<WifiPhyStateHelper> ())
-    .AddAttribute ("ChannelSwitchDelay",
-                   "Delay between two short frames transmitted on different frequencies.",
-                   TimeValue (MicroSeconds (250)),
-                   MakeTimeAccessor (&WifiPhy::m_channelSwitchDelay),
-                   MakeTimeChecker (Seconds (0)))
-    .AddAttribute ("Antennas",
-                   "The number of antennas on the device.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&WifiPhy::GetNumberOfAntennas,
-                                         &WifiPhy::SetNumberOfAntennas),
-                   MakeUintegerChecker<uint8_t> (1, 8))
-    .AddAttribute ("MaxSupportedTxSpatialStreams",
-                   "The maximum number of supported TX spatial streams."
-                   "This parameter is only valuable for 802.11n/ac/ax STAs and APs.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&WifiPhy::GetMaxSupportedTxSpatialStreams,
-                                         &WifiPhy::SetMaxSupportedTxSpatialStreams),
-                   MakeUintegerChecker<uint8_t> (1, 8))
-    .AddAttribute ("MaxSupportedRxSpatialStreams",
-                   "The maximum number of supported RX spatial streams."
-                   "This parameter is only valuable for 802.11n/ac/ax STAs and APs.",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&WifiPhy::GetMaxSupportedRxSpatialStreams,
-                                         &WifiPhy::SetMaxSupportedRxSpatialStreams),
-                   MakeUintegerChecker<uint8_t> (1, 8))
-    .AddAttribute ("ShortPlcpPreambleSupported",
-                   "Whether or not short PHY preamble is supported."
-                   "This parameter is only valuable for 802.11b STAs and APs."
-                   "Note: 802.11g APs and STAs always support short PHY preamble.",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&WifiPhy::GetShortPhyPreambleSupported,
-                                        &WifiPhy::SetShortPhyPreambleSupported),
-                   MakeBooleanChecker ())
-    .AddAttribute ("FrameCaptureModel",
-                   "Ptr to an object that implements the frame capture model",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiPhy::m_frameCaptureModel),
-                   MakePointerChecker <FrameCaptureModel> ())
-    .AddAttribute ("PreambleDetectionModel",
-                   "Ptr to an object that implements the preamble detection model",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiPhy::m_preambleDetectionModel),
-                   MakePointerChecker <PreambleDetectionModel> ())
-    .AddAttribute ("PostReceptionErrorModel",
-                   "An optional packet error model can be added to the receive "
-                   "packet process after any propagation-based (SNR-based) error "
-                   "models have been applied. Typically this is used to force "
-                   "specific packet drops, for testing purposes.",
-                   PointerValue (),
-                   MakePointerAccessor (&WifiPhy::m_postReceptionErrorModel),
-                   MakePointerChecker<ErrorModel> ())
-    .AddAttribute ("Sifs",
-                   "The duration of the Short Interframe Space. "
-                   "NOTE that the default value is overwritten by the value defined "
-                   "by the standard; if you want to set this attribute, you have to "
-                   "do it after that the PHY object is initialized.",
-                   TimeValue (MicroSeconds (0)),
-                   MakeTimeAccessor (&WifiPhy::m_sifs),
-                   MakeTimeChecker ())
-    .AddAttribute ("Slot",
-                   "The duration of a slot. "
-                   "NOTE that the default value is overwritten by the value defined "
-                   "by the standard; if you want to set this attribute, you have to "
-                   "do it after that the PHY object is initialized.",
-                   TimeValue (MicroSeconds (0)),
-                   MakeTimeAccessor (&WifiPhy::m_slot),
-                   MakeTimeChecker ())
-    .AddAttribute ("Pifs",
-                   "The duration of the PCF Interframe Space. "
-                   "NOTE that the default value is overwritten by the value defined "
-                   "by the standard; if you want to set this attribute, you have to "
-                   "do it after that the PHY object is initialized.",
-                   TimeValue (MicroSeconds (0)),
-                   MakeTimeAccessor (&WifiPhy::m_pifs),
-                   MakeTimeChecker ())
-    .AddAttribute ("PowerDensityLimit",
-                   "The mean equivalent isotropically radiated power density"
-                   "limit (in dBm/MHz) set by regulators.",
-                   DoubleValue (100.0), //set to a high value so as to have no effect
-                   MakeDoubleAccessor (&WifiPhy::m_powerDensityLimit),
-                   MakeDoubleChecker<double> ())
-    .AddTraceSource ("PhyTxBegin",
-                     "Trace source indicating a packet "
-                     "has begun transmitting over the channel medium",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyTxBeginTrace),
-                     "ns3::WifiPhy::PhyTxBeginTracedCallback")
-    .AddTraceSource ("PhyTxPsduBegin",
-                     "Trace source indicating a PSDU "
-                     "has begun transmitting over the channel medium",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyTxPsduBeginTrace),
-                     "ns3::WifiPhy::PsduTxBeginCallback")
-    .AddTraceSource ("PhyTxEnd",
-                     "Trace source indicating a packet "
-                     "has been completely transmitted over the channel.",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyTxEndTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyTxDrop",
-                     "Trace source indicating a packet "
-                     "has been dropped by the device during transmission",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyTxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyRxBegin",
-                     "Trace source indicating a packet "
-                     "has begun being received from the channel medium "
-                     "by the device",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyRxBeginTrace),
-                     "ns3::WifiPhy::PhyRxBeginTracedCallback")
-    .AddTraceSource ("PhyRxPayloadBegin",
-                     "Trace source indicating the reception of the "
-                     "payload of a PPDU has begun",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyRxPayloadBeginTrace),
-                     "ns3::WifiPhy::PhyRxPayloadBeginTracedCallback")
-    .AddTraceSource ("PhyRxEnd",
-                     "Trace source indicating a packet "
-                     "has been completely received from the channel medium "
-                     "by the device",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyRxEndTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("PhyRxDrop",
-                     "Trace source indicating a packet "
-                     "has been dropped by the device during reception",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyRxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MonitorSnifferRx",
-                     "Trace source simulating a wifi device in monitor mode "
-                     "sniffing all received frames",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyMonitorSniffRxTrace),
-                     "ns3::WifiPhy::MonitorSnifferRxTracedCallback")
-    .AddTraceSource ("MonitorSnifferTx",
-                     "Trace source simulating the capability of a wifi device "
-                     "in monitor mode to sniff all frames being transmitted",
-                     MakeTraceSourceAccessor (&WifiPhy::m_phyMonitorSniffTxTrace),
-                     "ns3::WifiPhy::MonitorSnifferTxTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::WifiPhy")
+            .SetParent<Object> ()
+            .SetGroupName ("Wifi")
+            .AddAttribute ("Channel",
+                           "The channel attached to this PHY",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiPhy::GetChannel),
+                           MakePointerChecker<Channel> ())
+            .AddAttribute (
+                "ChannelSettings",
+                "Tuple {channel number, channel width (MHz), PHY band, primary20 index} "
+                "describing the settings of the operating channel. The primary20 index is "
+                "the index of the primary 20 MHz channel within the operating channel "
+                "(0 indicates the 20 MHz subchannel with the lowest center frequency) and "
+                "is only valid if the width of the operating channel is a multiple of 20 MHz. "
+                "If the standard for this object has not been set yet, the value of this "
+                "attribute is saved and will be used to set the operating channel when the "
+                "standard is configured. If the PHY band is left unspecified, the default "
+                "band for the configured standard is used. If the channel width and the "
+                "channel number are both 0, the default channel width for the configured "
+                "standard and band are used. If the channel number is 0, the default "
+                "channel number for the configured standard, band and channel width is used."
+                "Note that the channel width can be left unspecified (0) if the channel "
+                "number uniquely identify a frequency channel for the given standard and band. ",
+                StringValue ("{0, 0, BAND_UNSPECIFIED, 0}"),
+                MakeTupleAccessor<UintegerValue, UintegerValue, EnumValue, UintegerValue> (
+                    &WifiPhy::SetOperatingChannel),
+                MakeTupleChecker<UintegerValue, UintegerValue, EnumValue, UintegerValue> (
+                    MakeUintegerChecker<uint8_t> (0, 233),
+                    MakeUintegerChecker<uint16_t> (0, 160),
+                    MakeEnumChecker (WifiPhyBand::WIFI_PHY_BAND_2_4GHZ,
+                                     "BAND_2_4GHZ",
+                                     WifiPhyBand::WIFI_PHY_BAND_5GHZ,
+                                     "BAND_5GHZ",
+                                     WifiPhyBand::WIFI_PHY_BAND_6GHZ,
+                                     "BAND_6GHZ",
+                                     WifiPhyBand::WIFI_PHY_BAND_UNSPECIFIED,
+                                     "BAND_UNSPECIFIED"),
+                    MakeUintegerChecker<uint8_t> (0, 7)))
+            .AddAttribute ("Frequency",
+                           "The center frequency (MHz) of the current operating channel.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WifiPhy::GetFrequency),
+                           MakeUintegerChecker<uint16_t> ())
+            .AddAttribute ("ChannelNumber",
+                           "The channel number of the current operating channel.",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&WifiPhy::GetChannelNumber),
+                           MakeUintegerChecker<uint8_t> (0, 233))
+            .AddAttribute (
+                "ChannelWidth",
+                "The width in MHz of the current operating channel (5, 10, 20, 22, 40, 80 or 160).",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiPhy::GetChannelWidth),
+                MakeUintegerChecker<uint16_t> (5, 160))
+            .AddAttribute (
+                "Primary20MHzIndex",
+                "The index of the primary 20 MHz channel within the current operating channel "
+                "(0 indicates the 20 MHz subchannel with the lowest center frequency).",
+                UintegerValue (0),
+                MakeUintegerAccessor (&WifiPhy::GetPrimary20Index),
+                MakeUintegerChecker<uint8_t> (0, 7))
+            .AddAttribute (
+                "RxSensitivity",
+                "The energy of a received signal should be higher than "
+                "this threshold (dBm) for the PHY to detect the signal. "
+                "This threshold refers to a width of 20 MHz and will be "
+                "scaled to match the width of the received signal.",
+                DoubleValue (-101.0),
+                MakeDoubleAccessor (&WifiPhy::SetRxSensitivity, &WifiPhy::GetRxSensitivity),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "CcaEdThreshold",
+                "The energy of all received signals should be higher than "
+                "this threshold (dBm) in the primary channel to allow the PHY layer "
+                "to declare CCA BUSY state.",
+                DoubleValue (-62.0),
+                MakeDoubleAccessor (&WifiPhy::SetCcaEdThreshold, &WifiPhy::GetCcaEdThreshold),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("CcaSensitivity",
+                           "The energy of a received wifi signal should be higher than "
+                           "this threshold (dBm) in the primary channel to allow the PHY layer "
+                           "to declare CCA BUSY state.",
+                           DoubleValue (-82.0),
+                           MakeDoubleAccessor (&WifiPhy::SetCcaSensitivityThreshold,
+                                               &WifiPhy::GetCcaSensitivityThreshold),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxGain",
+                           "Transmission gain (dB).",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&WifiPhy::SetTxGain, &WifiPhy::GetTxGain),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("RxGain",
+                           "Reception gain (dB).",
+                           DoubleValue (0.0),
+                           MakeDoubleAccessor (&WifiPhy::SetRxGain, &WifiPhy::GetRxGain),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("TxPowerLevels",
+                           "Number of transmission power levels available between "
+                           "TxPowerStart and TxPowerEnd included.",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&WifiPhy::m_nTxPower),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("TxPowerEnd",
+                           "Maximum available transmission level (dBm).",
+                           DoubleValue (16.0206),
+                           MakeDoubleAccessor (&WifiPhy::SetTxPowerEnd, &WifiPhy::GetTxPowerEnd),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "TxPowerStart",
+                "Minimum available transmission level (dBm).",
+                DoubleValue (16.0206),
+                MakeDoubleAccessor (&WifiPhy::SetTxPowerStart, &WifiPhy::GetTxPowerStart),
+                MakeDoubleChecker<double> ())
+            .AddAttribute (
+                "RxNoiseFigure",
+                "Loss (dB) in the Signal-to-Noise-Ratio due to non-idealities in the receiver."
+                " According to Wikipedia (http://en.wikipedia.org/wiki/Noise_figure), this is "
+                "\"the difference in decibels (dB) between"
+                " the noise output of the actual receiver to the noise output of an "
+                " ideal receiver with the same overall gain and bandwidth when the receivers "
+                " are connected to sources at the standard noise temperature T0 (usually 290 K)\".",
+                DoubleValue (7),
+                MakeDoubleAccessor (&WifiPhy::SetRxNoiseFigure),
+                MakeDoubleChecker<double> ())
+            .AddAttribute ("State",
+                           "The state of the PHY layer.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiPhy::m_state),
+                           MakePointerChecker<WifiPhyStateHelper> ())
+            .AddAttribute ("ChannelSwitchDelay",
+                           "Delay between two short frames transmitted on different frequencies.",
+                           TimeValue (MicroSeconds (250)),
+                           MakeTimeAccessor (&WifiPhy::m_channelSwitchDelay),
+                           MakeTimeChecker (Seconds (0)))
+            .AddAttribute (
+                "Antennas",
+                "The number of antennas on the device.",
+                UintegerValue (1),
+                MakeUintegerAccessor (&WifiPhy::GetNumberOfAntennas, &WifiPhy::SetNumberOfAntennas),
+                MakeUintegerChecker<uint8_t> (1, 8))
+            .AddAttribute ("MaxSupportedTxSpatialStreams",
+                           "The maximum number of supported TX spatial streams."
+                           "This parameter is only valuable for 802.11n/ac/ax STAs and APs.",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&WifiPhy::GetMaxSupportedTxSpatialStreams,
+                                                 &WifiPhy::SetMaxSupportedTxSpatialStreams),
+                           MakeUintegerChecker<uint8_t> (1, 8))
+            .AddAttribute ("MaxSupportedRxSpatialStreams",
+                           "The maximum number of supported RX spatial streams."
+                           "This parameter is only valuable for 802.11n/ac/ax STAs and APs.",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&WifiPhy::GetMaxSupportedRxSpatialStreams,
+                                                 &WifiPhy::SetMaxSupportedRxSpatialStreams),
+                           MakeUintegerChecker<uint8_t> (1, 8))
+            .AddAttribute ("ShortPlcpPreambleSupported",
+                           "Whether or not short PHY preamble is supported."
+                           "This parameter is only valuable for 802.11b STAs and APs."
+                           "Note: 802.11g APs and STAs always support short PHY preamble.",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&WifiPhy::GetShortPhyPreambleSupported,
+                                                &WifiPhy::SetShortPhyPreambleSupported),
+                           MakeBooleanChecker ())
+            .AddAttribute ("FrameCaptureModel",
+                           "Ptr to an object that implements the frame capture model",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiPhy::m_frameCaptureModel),
+                           MakePointerChecker<FrameCaptureModel> ())
+            .AddAttribute ("PreambleDetectionModel",
+                           "Ptr to an object that implements the preamble detection model",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiPhy::m_preambleDetectionModel),
+                           MakePointerChecker<PreambleDetectionModel> ())
+            .AddAttribute ("PostReceptionErrorModel",
+                           "An optional packet error model can be added to the receive "
+                           "packet process after any propagation-based (SNR-based) error "
+                           "models have been applied. Typically this is used to force "
+                           "specific packet drops, for testing purposes.",
+                           PointerValue (),
+                           MakePointerAccessor (&WifiPhy::m_postReceptionErrorModel),
+                           MakePointerChecker<ErrorModel> ())
+            .AddAttribute ("Sifs",
+                           "The duration of the Short Interframe Space. "
+                           "NOTE that the default value is overwritten by the value defined "
+                           "by the standard; if you want to set this attribute, you have to "
+                           "do it after that the PHY object is initialized.",
+                           TimeValue (MicroSeconds (0)),
+                           MakeTimeAccessor (&WifiPhy::m_sifs),
+                           MakeTimeChecker ())
+            .AddAttribute ("Slot",
+                           "The duration of a slot. "
+                           "NOTE that the default value is overwritten by the value defined "
+                           "by the standard; if you want to set this attribute, you have to "
+                           "do it after that the PHY object is initialized.",
+                           TimeValue (MicroSeconds (0)),
+                           MakeTimeAccessor (&WifiPhy::m_slot),
+                           MakeTimeChecker ())
+            .AddAttribute ("Pifs",
+                           "The duration of the PCF Interframe Space. "
+                           "NOTE that the default value is overwritten by the value defined "
+                           "by the standard; if you want to set this attribute, you have to "
+                           "do it after that the PHY object is initialized.",
+                           TimeValue (MicroSeconds (0)),
+                           MakeTimeAccessor (&WifiPhy::m_pifs),
+                           MakeTimeChecker ())
+            .AddAttribute ("PowerDensityLimit",
+                           "The mean equivalent isotropically radiated power density"
+                           "limit (in dBm/MHz) set by regulators.",
+                           DoubleValue (100.0), // set to a high value so as to have no effect
+                           MakeDoubleAccessor (&WifiPhy::m_powerDensityLimit),
+                           MakeDoubleChecker<double> ())
+            .AddTraceSource ("PhyTxBegin",
+                             "Trace source indicating a packet "
+                             "has begun transmitting over the channel medium",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyTxBeginTrace),
+                             "ns3::WifiPhy::PhyTxBeginTracedCallback")
+            .AddTraceSource ("PhyTxPsduBegin",
+                             "Trace source indicating a PSDU "
+                             "has begun transmitting over the channel medium",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyTxPsduBeginTrace),
+                             "ns3::WifiPhy::PsduTxBeginCallback")
+            .AddTraceSource ("PhyTxEnd",
+                             "Trace source indicating a packet "
+                             "has been completely transmitted over the channel.",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyTxEndTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PhyTxDrop",
+                             "Trace source indicating a packet "
+                             "has been dropped by the device during transmission",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyTxDropTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PhyRxBegin",
+                             "Trace source indicating a packet "
+                             "has begun being received from the channel medium "
+                             "by the device",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyRxBeginTrace),
+                             "ns3::WifiPhy::PhyRxBeginTracedCallback")
+            .AddTraceSource ("PhyRxPayloadBegin",
+                             "Trace source indicating the reception of the "
+                             "payload of a PPDU has begun",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyRxPayloadBeginTrace),
+                             "ns3::WifiPhy::PhyRxPayloadBeginTracedCallback")
+            .AddTraceSource ("PhyRxEnd",
+                             "Trace source indicating a packet "
+                             "has been completely received from the channel medium "
+                             "by the device",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyRxEndTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("PhyRxDrop",
+                             "Trace source indicating a packet "
+                             "has been dropped by the device during reception",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyRxDropTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MonitorSnifferRx",
+                             "Trace source simulating a wifi device in monitor mode "
+                             "sniffing all received frames",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyMonitorSniffRxTrace),
+                             "ns3::WifiPhy::MonitorSnifferRxTracedCallback")
+            .AddTraceSource ("MonitorSnifferTx",
+                             "Trace source simulating the capability of a wifi device "
+                             "in monitor mode to sniff all frames being transmitted",
+                             MakeTraceSourceAccessor (&WifiPhy::m_phyMonitorSniffTxTrace),
+                             "ns3::WifiPhy::MonitorSnifferTxTracedCallback");
   return tid;
 }
 
 WifiPhy::WifiPhy ()
-  : m_txMpduReferenceNumber (0xffffffff),
-    m_rxMpduReferenceNumber (0xffffffff),
-    m_endPhyRxEvent (),
-    m_endTxEvent (),
-    m_currentEvent (0),
-    m_previouslyRxPpduUid (UINT64_MAX),
-    m_standard (WIFI_STANDARD_UNSPECIFIED),
-    m_band (WIFI_PHY_BAND_UNSPECIFIED),
-    m_sifs (Seconds (0)),
-    m_slot (Seconds (0)),
-    m_pifs (Seconds (0)),
-    m_ackTxTime (Seconds (0)),
-    m_blockAckTxTime (Seconds (0)),
-    m_powerRestricted (false),
-    m_channelAccessRequested (false),
-    m_txSpatialStreams (1),
-    m_rxSpatialStreams (1),
-    m_wifiRadioEnergyModel (0),
-    m_timeLastPreambleDetected (Seconds (0))
+    : m_txMpduReferenceNumber (0xffffffff),
+      m_rxMpduReferenceNumber (0xffffffff),
+      m_endPhyRxEvent (),
+      m_endTxEvent (),
+      m_currentEvent (0),
+      m_previouslyRxPpduUid (UINT64_MAX),
+      m_standard (WIFI_STANDARD_UNSPECIFIED),
+      m_band (WIFI_PHY_BAND_UNSPECIFIED),
+      m_sifs (Seconds (0)),
+      m_slot (Seconds (0)),
+      m_pifs (Seconds (0)),
+      m_ackTxTime (Seconds (0)),
+      m_blockAckTxTime (Seconds (0)),
+      m_powerRestricted (false),
+      m_channelAccessRequested (false),
+      m_txSpatialStreams (1),
+      m_rxSpatialStreams (1),
+      m_wifiRadioEnergyModel (0),
+      m_timeLastPreambleDetected (Seconds (0))
 {
   NS_LOG_FUNCTION (this);
   m_random = CreateObject<UniformRandomVariable> ();
@@ -357,7 +366,7 @@ WifiPhy::DoDispose (void)
   NS_LOG_FUNCTION (this);
   m_endTxEvent.Cancel ();
   m_endPhyRxEvent.Cancel ();
-  for (auto & phyEntity : m_phyEntities)
+  for (auto& phyEntity : m_phyEntities)
     {
       phyEntity.second->CancelAllEvents ();
     }
@@ -375,23 +384,23 @@ WifiPhy::DoDispose (void)
   m_random = 0;
   m_state = 0;
   m_currentEvent = 0;
-  for (auto & preambleEvent : m_currentPreambleEvents)
+  for (auto& preambleEvent : m_currentPreambleEvents)
     {
       preambleEvent.second = 0;
     }
   m_currentPreambleEvents.clear ();
 
-  for (auto & phyEntity : m_phyEntities)
+  for (auto& phyEntity : m_phyEntities)
     {
       phyEntity.second = 0;
     }
   m_phyEntities.clear ();
 }
 
-std::map<WifiModulationClass, Ptr<PhyEntity> > &
+std::map<WifiModulationClass, Ptr<PhyEntity>>&
 WifiPhy::GetStaticPhyEntities (void)
 {
-  static std::map<WifiModulationClass, Ptr<PhyEntity> > g_staticPhyEntities;
+  static std::map<WifiModulationClass, Ptr<PhyEntity>> g_staticPhyEntities;
   return g_staticPhyEntities;
 }
 
@@ -414,13 +423,13 @@ WifiPhy::SetReceiveErrorCallback (RxErrorCallback callback)
 }
 
 void
-WifiPhy::RegisterListener (WifiPhyListener *listener)
+WifiPhy::RegisterListener (WifiPhyListener* listener)
 {
   m_state->RegisterListener (listener);
 }
 
 void
-WifiPhy::UnregisterListener (WifiPhyListener *listener)
+WifiPhy::UnregisterListener (WifiPhyListener* listener)
 {
   m_state->UnregisterListener (listener);
 }
@@ -642,7 +651,8 @@ WifiPhy::GetPowerDbm (uint8_t power) const
     }
   else
     {
-      NS_ASSERT_MSG (m_txPowerBaseDbm == m_txPowerEndDbm, "cannot have TxPowerEnd != TxPowerStart with TxPowerLevels == 1");
+      NS_ASSERT_MSG (m_txPowerBaseDbm == m_txPowerEndDbm,
+                     "cannot have TxPowerEnd != TxPowerStart with TxPowerLevels == 1");
       dbm = m_txPowerBaseDbm;
     }
   return dbm;
@@ -686,7 +696,9 @@ void
 WifiPhy::AddStaticPhyEntity (WifiModulationClass modulation, Ptr<PhyEntity> phyEntity)
 {
   NS_LOG_FUNCTION (modulation);
-  NS_ASSERT_MSG (GetStaticPhyEntities ().find (modulation) == GetStaticPhyEntities ().end (), "The PHY entity has already been added. The setting should only be done once per modulation class");
+  NS_ASSERT_MSG (GetStaticPhyEntities ().find (modulation) == GetStaticPhyEntities ().end (),
+                 "The PHY entity has already been added. The setting should only be done once per "
+                 "modulation class");
   GetStaticPhyEntities ()[modulation] = phyEntity;
 }
 
@@ -694,8 +706,11 @@ void
 WifiPhy::AddPhyEntity (WifiModulationClass modulation, Ptr<PhyEntity> phyEntity)
 {
   NS_LOG_FUNCTION (this << modulation);
-  NS_ABORT_MSG_IF (GetStaticPhyEntities ().find (modulation) == GetStaticPhyEntities ().end (), "Cannot add an unimplemented PHY to supported list. Update the former first.");
-  NS_ASSERT_MSG (m_phyEntities.find (modulation) == m_phyEntities.end (), "The PHY entity has already been added. The setting should only be done once per modulation class");
+  NS_ABORT_MSG_IF (GetStaticPhyEntities ().find (modulation) == GetStaticPhyEntities ().end (),
+                   "Cannot add an unimplemented PHY to supported list. Update the former first.");
+  NS_ASSERT_MSG (m_phyEntities.find (modulation) == m_phyEntities.end (),
+                 "The PHY entity has already been added. The setting should only be done once per "
+                 "modulation class");
   phyEntity->SetOwner (this);
   m_phyEntities[modulation] = phyEntity;
 }
@@ -769,7 +784,7 @@ WifiPhy::Configure80211b (void)
   NS_LOG_FUNCTION (this);
   Ptr<DsssPhy> phyEntity = Create<DsssPhy> ();
   AddPhyEntity (WIFI_MOD_CLASS_HR_DSSS, phyEntity);
-  AddPhyEntity (WIFI_MOD_CLASS_DSSS, phyEntity); //when plain DSSS modes are used
+  AddPhyEntity (WIFI_MOD_CLASS_DSSS, phyEntity); // when plain DSSS modes are used
 
   // See Table 16-4 "HR/DSSS PHY characteristics" of 802.11-2016
   SetSifs (MicroSeconds (10));
@@ -897,34 +912,34 @@ WifiPhy::ConfigureStandard (WifiStandard standard)
 
   switch (standard)
     {
-      case WIFI_STANDARD_80211a:
-        Configure80211a ();
-        break;
-      case WIFI_STANDARD_80211b:
-        Configure80211b ();
-        break;
-      case WIFI_STANDARD_80211g:
-        Configure80211g ();
-        break;
-      case WIFI_STANDARD_80211p:
-        Configure80211p ();
-        break;
-      case WIFI_STANDARD_80211n:
-        Configure80211n ();
-        break;
-      case WIFI_STANDARD_80211ac:
-        Configure80211ac ();
-        break;
-      case WIFI_STANDARD_80211ax:
-        Configure80211ax ();
-        break;
-      case WIFI_STANDARD_80211be:
-        Configure80211be ();
-        break;
-      case WIFI_STANDARD_UNSPECIFIED:
-      default:
-        NS_ASSERT_MSG (false, "Unsupported standard");
-        break;
+    case WIFI_STANDARD_80211a:
+      Configure80211a ();
+      break;
+    case WIFI_STANDARD_80211b:
+      Configure80211b ();
+      break;
+    case WIFI_STANDARD_80211g:
+      Configure80211g ();
+      break;
+    case WIFI_STANDARD_80211p:
+      Configure80211p ();
+      break;
+    case WIFI_STANDARD_80211n:
+      Configure80211n ();
+      break;
+    case WIFI_STANDARD_80211ac:
+      Configure80211ac ();
+      break;
+    case WIFI_STANDARD_80211ax:
+      Configure80211ax ();
+      break;
+    case WIFI_STANDARD_80211be:
+      Configure80211be ();
+      break;
+    case WIFI_STANDARD_UNSPECIFIED:
+    default:
+      NS_ASSERT_MSG (false, "Unsupported standard");
+      break;
     }
 }
 
@@ -933,7 +948,6 @@ WifiPhy::GetPhyBand (void) const
 {
   return m_band;
 }
-
 
 WifiStandard
 WifiPhy::GetStandard (void) const
@@ -1019,7 +1033,7 @@ WifiPhy::GetDelayUntilChannelSwitch (void)
   m_currentPreambleEvents.clear ();
   if (!IsInitialized ())
     {
-      //this is not channel switch, this is initialization
+      // this is not channel switch, this is initialization
       NS_LOG_DEBUG ("Before initialization, nothing to do");
       return Seconds (0);
     }
@@ -1029,33 +1043,33 @@ WifiPhy::GetDelayUntilChannelSwitch (void)
   NS_ASSERT (!IsStateSwitching ());
   switch (m_state->GetState ())
     {
-      case WifiPhyState::RX:
-        NS_LOG_DEBUG ("drop packet because of channel switching while reception");
-        m_endPhyRxEvent.Cancel ();
-        for (auto & phyEntity : m_phyEntities)
-          {
-            phyEntity.second->CancelAllEvents ();
-          }
-        break;
-      case WifiPhyState::TX:
-        NS_LOG_DEBUG ("channel switching postponed until end of current transmission");
-        delay = GetDelayUntilIdle ();
-        break;
-      case WifiPhyState::CCA_BUSY:
-      case WifiPhyState::IDLE:
-        m_endPhyRxEvent.Cancel ();
-        for (auto & phyEntity : m_phyEntities)
-          {
-            phyEntity.second->CancelAllEvents ();
-          }
-        break;
-      case WifiPhyState::SLEEP:
-        NS_LOG_DEBUG ("channel switching ignored in sleep mode");
-        delay = Seconds (-1); // negative value to indicate switching not possible
-        break;
-      default:
-        NS_ASSERT (false);
-        break;
+    case WifiPhyState::RX:
+      NS_LOG_DEBUG ("drop packet because of channel switching while reception");
+      m_endPhyRxEvent.Cancel ();
+      for (auto& phyEntity : m_phyEntities)
+        {
+          phyEntity.second->CancelAllEvents ();
+        }
+      break;
+    case WifiPhyState::TX:
+      NS_LOG_DEBUG ("channel switching postponed until end of current transmission");
+      delay = GetDelayUntilIdle ();
+      break;
+    case WifiPhyState::CCA_BUSY:
+    case WifiPhyState::IDLE:
+      m_endPhyRxEvent.Cancel ();
+      for (auto& phyEntity : m_phyEntities)
+        {
+          phyEntity.second->CancelAllEvents ();
+        }
+      break;
+    case WifiPhyState::SLEEP:
+      NS_LOG_DEBUG ("channel switching ignored in sleep mode");
+      delay = Seconds (-1); // negative value to indicate switching not possible
+      break;
+    default:
+      NS_ASSERT (false);
+      break;
     }
 
   return delay;
@@ -1079,7 +1093,10 @@ WifiPhy::DoChannelSwitch (void)
         }
       if (number == 0)
         {
-          number = WifiPhyOperatingChannel::GetDefaultChannelNumber (width, m_standard, static_cast<WifiPhyBand> (band));
+          number
+              = WifiPhyOperatingChannel::GetDefaultChannelNumber (width,
+                                                                  m_standard,
+                                                                  static_cast<WifiPhyBand> (band));
         }
     }
 
@@ -1098,21 +1115,22 @@ WifiPhy::DoChannelSwitch (void)
       if (auto htConfig = m_device->GetHtConfiguration ();
           htConfig && !htConfig->Get40MHzOperationSupported () && chWidth > 20)
         {
-          NS_ABORT_MSG ("Attempting to set a " << chWidth << " MHz channel on"
-                        "a station only supporting 20 MHz operation");
+          NS_ABORT_MSG ("Attempting to set a " << chWidth
+                                               << " MHz channel on"
+                                                  "a station only supporting 20 MHz operation");
         }
 
       if (auto vhtConfig = m_device->GetVhtConfiguration ();
           vhtConfig && !vhtConfig->Get160MHzOperationSupported () && chWidth > 80)
         {
-          NS_ABORT_MSG ("Attempting to set a " << chWidth << " MHz channel on"
-                        "a station supporting up to 80 MHz operation");
+          NS_ABORT_MSG ("Attempting to set a " << chWidth
+                                               << " MHz channel on"
+                                                  "a station supporting up to 80 MHz operation");
         }
     }
 
   NS_LOG_DEBUG ("switching channel");
-  m_operatingChannel.Set (std::get<0> (m_channelSettings), 0, chWidth,
-                          m_standard, m_band);
+  m_operatingChannel.Set (std::get<0> (m_channelSettings), 0, chWidth, m_standard, m_band);
   m_operatingChannel.SetPrimary20Index (std::get<3> (m_channelSettings));
 
   if (changingPhyBand)
@@ -1126,12 +1144,12 @@ WifiPhy::DoChannelSwitch (void)
       m_state->SwitchToChannelSwitching (GetChannelSwitchDelay ());
       m_interference->EraseEvents ();
       /*
-      * Needed here to be able to correctly sensed the medium for the first
-      * time after the switching. The actual switching is not performed until
-      * after m_channelSwitchDelay. Packets received during the switching
-      * state are added to the event list and are employed later to figure
-      * out the state of the medium after the switching.
-      */
+       * Needed here to be able to correctly sensed the medium for the first
+       * time after the switching. The actual switching is not performed until
+       * after m_channelSwitchDelay. Packets received during the switching
+       * state are added to the event list and are employed later to figure
+       * out the state of the medium after the switching.
+       */
     }
 }
 
@@ -1167,7 +1185,8 @@ WifiPhy::SetMaxSupportedTxSpatialStreams (uint8_t streams)
           Ptr<HtPhy> htPhy = DynamicCast<HtPhy> (phyEntity->second);
           if (htPhy)
             {
-              htPhy->SetMaxSupportedNss (m_txSpatialStreams); //this is essential to have the right MCSs configured
+              htPhy->SetMaxSupportedNss (
+                  m_txSpatialStreams); // this is essential to have the right MCSs configured
             }
 
           if (!m_capabilitiesChangedCallback.IsNull ())
@@ -1206,7 +1225,7 @@ std::list<uint8_t>
 WifiPhy::GetBssMembershipSelectorList (void) const
 {
   std::list<uint8_t> list;
-  for (const auto & phyEntity : m_phyEntities)
+  for (const auto& phyEntity : m_phyEntities)
     {
       Ptr<HtPhy> htPhy = DynamicCast<HtPhy> (phyEntity.second);
       if (htPhy)
@@ -1225,29 +1244,29 @@ WifiPhy::SetSleepMode (void)
   m_channelAccessRequested = false;
   switch (m_state->GetState ())
     {
-      case WifiPhyState::TX:
-        NS_LOG_DEBUG ("setting sleep mode postponed until end of current transmission");
-        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
-        break;
-      case WifiPhyState::RX:
-        NS_LOG_DEBUG ("setting sleep mode postponed until end of current reception");
-        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
-        break;
-      case WifiPhyState::SWITCHING:
-        NS_LOG_DEBUG ("setting sleep mode postponed until end of channel switching");
-        Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
-        break;
-      case WifiPhyState::CCA_BUSY:
-      case WifiPhyState::IDLE:
-        NS_LOG_DEBUG ("setting sleep mode");
-        m_state->SwitchToSleep ();
-        break;
-      case WifiPhyState::SLEEP:
-        NS_LOG_DEBUG ("already in sleep mode");
-        break;
-      default:
-        NS_ASSERT (false);
-        break;
+    case WifiPhyState::TX:
+      NS_LOG_DEBUG ("setting sleep mode postponed until end of current transmission");
+      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
+      break;
+    case WifiPhyState::RX:
+      NS_LOG_DEBUG ("setting sleep mode postponed until end of current reception");
+      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
+      break;
+    case WifiPhyState::SWITCHING:
+      NS_LOG_DEBUG ("setting sleep mode postponed until end of channel switching");
+      Simulator::Schedule (GetDelayUntilIdle (), &WifiPhy::SetSleepMode, this);
+      break;
+    case WifiPhyState::CCA_BUSY:
+    case WifiPhyState::IDLE:
+      NS_LOG_DEBUG ("setting sleep mode");
+      m_state->SwitchToSleep ();
+      break;
+    case WifiPhyState::SLEEP:
+      NS_LOG_DEBUG ("already in sleep mode");
+      break;
+    default:
+      NS_ASSERT (false);
+      break;
     }
 }
 
@@ -1259,7 +1278,7 @@ WifiPhy::SetOffMode (void)
   m_channelAccessRequested = false;
   m_endPhyRxEvent.Cancel ();
   m_endTxEvent.Cancel ();
-  for (auto & phyEntity : m_phyEntities)
+  for (auto& phyEntity : m_phyEntities)
     {
       phyEntity.second->CancelAllEvents ();
     }
@@ -1273,27 +1292,27 @@ WifiPhy::ResumeFromSleep (void)
   m_currentPreambleEvents.clear ();
   switch (m_state->GetState ())
     {
-      case WifiPhyState::TX:
-      case WifiPhyState::RX:
-      case WifiPhyState::IDLE:
-      case WifiPhyState::CCA_BUSY:
-      case WifiPhyState::SWITCHING:
-        {
-          NS_LOG_DEBUG ("not in sleep mode, there is nothing to resume");
-          break;
-        }
-      case WifiPhyState::SLEEP:
-        {
-          NS_LOG_DEBUG ("resuming from sleep mode");
-          m_state->SwitchFromSleep ();
-          SwitchMaybeToCcaBusy (nullptr);
-          break;
-        }
-      default:
-        {
-          NS_ASSERT (false);
-          break;
-        }
+    case WifiPhyState::TX:
+    case WifiPhyState::RX:
+    case WifiPhyState::IDLE:
+    case WifiPhyState::CCA_BUSY:
+    case WifiPhyState::SWITCHING:
+      {
+        NS_LOG_DEBUG ("not in sleep mode, there is nothing to resume");
+        break;
+      }
+    case WifiPhyState::SLEEP:
+      {
+        NS_LOG_DEBUG ("resuming from sleep mode");
+        m_state->SwitchFromSleep ();
+        SwitchMaybeToCcaBusy (nullptr);
+        break;
+      }
+    default:
+      {
+        NS_ASSERT (false);
+        break;
+      }
     }
 }
 
@@ -1303,28 +1322,28 @@ WifiPhy::ResumeFromOff (void)
   NS_LOG_FUNCTION (this);
   switch (m_state->GetState ())
     {
-      case WifiPhyState::TX:
-      case WifiPhyState::RX:
-      case WifiPhyState::IDLE:
-      case WifiPhyState::CCA_BUSY:
-      case WifiPhyState::SWITCHING:
-      case WifiPhyState::SLEEP:
-        {
-          NS_LOG_DEBUG ("not in off mode, there is nothing to resume");
-          break;
-        }
-      case WifiPhyState::OFF:
-        {
-          NS_LOG_DEBUG ("resuming from off mode");
-          m_state->SwitchFromOff ();
-          SwitchMaybeToCcaBusy (nullptr);
-          break;
-        }
-      default:
-        {
-          NS_ASSERT (false);
-          break;
-        }
+    case WifiPhyState::TX:
+    case WifiPhyState::RX:
+    case WifiPhyState::IDLE:
+    case WifiPhyState::CCA_BUSY:
+    case WifiPhyState::SWITCHING:
+    case WifiPhyState::SLEEP:
+      {
+        NS_LOG_DEBUG ("not in off mode, there is nothing to resume");
+        break;
+      }
+    case WifiPhyState::OFF:
+      {
+        NS_LOG_DEBUG ("resuming from off mode");
+        m_state->SwitchFromOff ();
+        SwitchMaybeToCcaBusy (nullptr);
+        break;
+      }
+    default:
+      {
+        NS_ASSERT (false);
+        break;
+      }
     }
 }
 
@@ -1341,48 +1360,79 @@ WifiPhy::GetStartOfPacketDuration (const WifiTxVector& txVector)
 }
 
 Time
-WifiPhy::GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, MpduType mpdutype, uint16_t staId)
+WifiPhy::GetPayloadDuration (uint32_t size,
+                             const WifiTxVector& txVector,
+                             WifiPhyBand band,
+                             MpduType mpdutype,
+                             uint16_t staId)
 {
   uint32_t totalAmpduSize;
   double totalAmpduNumSymbols;
-  return GetPayloadDuration (size, txVector, band, mpdutype, false, totalAmpduSize, totalAmpduNumSymbols, staId);
+  return GetPayloadDuration (size,
+                             txVector,
+                             band,
+                             mpdutype,
+                             false,
+                             totalAmpduSize,
+                             totalAmpduNumSymbols,
+                             staId);
 }
 
 Time
-WifiPhy::GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, MpduType mpdutype,
-                             bool incFlag, uint32_t &totalAmpduSize, double &totalAmpduNumSymbols,
+WifiPhy::GetPayloadDuration (uint32_t size,
+                             const WifiTxVector& txVector,
+                             WifiPhyBand band,
+                             MpduType mpdutype,
+                             bool incFlag,
+                             uint32_t& totalAmpduSize,
+                             double& totalAmpduNumSymbols,
                              uint16_t staId)
 {
-  return GetStaticPhyEntity (txVector.GetModulationClass ())->GetPayloadDuration (size, txVector, band, mpdutype,
-                                                                                  incFlag, totalAmpduSize, totalAmpduNumSymbols,
-                                                                                  staId);
+  return GetStaticPhyEntity (txVector.GetModulationClass ())
+      ->GetPayloadDuration (size,
+                            txVector,
+                            band,
+                            mpdutype,
+                            incFlag,
+                            totalAmpduSize,
+                            totalAmpduNumSymbols,
+                            staId);
 }
 
 Time
 WifiPhy::CalculatePhyPreambleAndHeaderDuration (const WifiTxVector& txVector)
 {
-  return GetStaticPhyEntity (txVector.GetModulationClass ())->CalculatePhyPreambleAndHeaderDuration (txVector);
+  return GetStaticPhyEntity (txVector.GetModulationClass ())
+      ->CalculatePhyPreambleAndHeaderDuration (txVector);
 }
 
 Time
-WifiPhy::CalculateTxDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, uint16_t staId)
+WifiPhy::CalculateTxDuration (uint32_t size,
+                              const WifiTxVector& txVector,
+                              WifiPhyBand band,
+                              uint16_t staId)
 {
   Time duration = CalculatePhyPreambleAndHeaderDuration (txVector)
-    + GetPayloadDuration (size, txVector, band, NORMAL_MPDU, staId);
+                  + GetPayloadDuration (size, txVector, band, NORMAL_MPDU, staId);
   NS_ASSERT (duration.IsStrictlyPositive ());
   return duration;
 }
 
 Time
-WifiPhy::CalculateTxDuration (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, WifiPhyBand band)
+WifiPhy::CalculateTxDuration (Ptr<const WifiPsdu> psdu,
+                              const WifiTxVector& txVector,
+                              WifiPhyBand band)
 {
   return CalculateTxDuration (GetWifiConstPsduMap (psdu, txVector), txVector, band);
 }
 
 Time
-WifiPhy::CalculateTxDuration (WifiConstPsduMap psduMap, const WifiTxVector& txVector, WifiPhyBand band)
+WifiPhy::CalculateTxDuration (WifiConstPsduMap psduMap,
+                              const WifiTxVector& txVector,
+                              WifiPhyBand band)
 {
-  return GetStaticPhyEntity (txVector.GetModulationClass ())->CalculateTxDuration (psduMap, txVector, band);
+  return GetStaticPhyEntity (txVector.GetModulationClass ())
+      ->CalculateTxDuration (psduMap, txVector, band);
 }
 
 uint32_t
@@ -1396,7 +1446,7 @@ WifiPhy::NotifyTxBegin (WifiConstPsduMap psdus, double txPowerW)
 {
   if (!m_phyTxBeginTrace.IsEmpty ())
     {
-      for (auto const& psdu : psdus)
+      for (const auto& psdu : psdus)
         {
           for (auto& mpdu : *PeekPointer (psdu.second))
             {
@@ -1411,7 +1461,7 @@ WifiPhy::NotifyTxEnd (WifiConstPsduMap psdus)
 {
   if (!m_phyTxEndTrace.IsEmpty ())
     {
-      for (auto const& psdu : psdus)
+      for (const auto& psdu : psdus)
         {
           for (auto& mpdu : *PeekPointer (psdu.second))
             {
@@ -1470,14 +1520,19 @@ WifiPhy::NotifyRxDrop (Ptr<const WifiPsdu> psdu, WifiPhyRxfailureReason reason)
 }
 
 void
-WifiPhy::NotifyMonitorSniffRx (Ptr<const WifiPsdu> psdu, uint16_t channelFreqMhz, WifiTxVector txVector,
-                               SignalNoiseDbm signalNoise, std::vector<bool> statusPerMpdu, uint16_t staId)
+WifiPhy::NotifyMonitorSniffRx (Ptr<const WifiPsdu> psdu,
+                               uint16_t channelFreqMhz,
+                               WifiTxVector txVector,
+                               SignalNoiseDbm signalNoise,
+                               std::vector<bool> statusPerMpdu,
+                               uint16_t staId)
 {
   MpduInfo aMpdu;
   if (psdu->IsAggregate ())
     {
-      //Expand A-MPDU
-      NS_ASSERT_MSG (txVector.IsAggregation (), "TxVector with aggregate flag expected here according to PSDU");
+      // Expand A-MPDU
+      NS_ASSERT_MSG (txVector.IsAggregation (),
+                     "TxVector with aggregate flag expected here according to PSDU");
       aMpdu.mpduRefNumber = ++m_rxMpduReferenceNumber;
       size_t nMpdus = psdu->GetNMpdus ();
       NS_ASSERT_MSG (statusPerMpdu.size () == nMpdus, "Should have one reception status per MPDU");
@@ -1486,9 +1541,14 @@ WifiPhy::NotifyMonitorSniffRx (Ptr<const WifiPsdu> psdu, uint16_t channelFreqMhz
           aMpdu.type = (psdu->IsSingle ()) ? SINGLE_MPDU : FIRST_MPDU_IN_AGGREGATE;
           for (size_t i = 0; i < nMpdus;)
             {
-              if (statusPerMpdu.at (i)) //packet received without error, hand over to sniffer
+              if (statusPerMpdu.at (i)) // packet received without error, hand over to sniffer
                 {
-                  m_phyMonitorSniffRxTrace (psdu->GetAmpduSubframe (i), channelFreqMhz, txVector, aMpdu, signalNoise, staId);
+                  m_phyMonitorSniffRxTrace (psdu->GetAmpduSubframe (i),
+                                            channelFreqMhz,
+                                            txVector,
+                                            aMpdu,
+                                            signalNoise,
+                                            staId);
                 }
               ++i;
               aMpdu.type = (i == (nMpdus - 1)) ? LAST_MPDU_IN_AGGREGATE : MIDDLE_MPDU_IN_AGGREGATE;
@@ -1497,23 +1557,33 @@ WifiPhy::NotifyMonitorSniffRx (Ptr<const WifiPsdu> psdu, uint16_t channelFreqMhz
     }
   else
     {
-      NS_ASSERT_MSG (statusPerMpdu.size () == 1, "Should have one reception status for normal MPDU");
+      NS_ASSERT_MSG (statusPerMpdu.size () == 1,
+                     "Should have one reception status for normal MPDU");
       if (!m_phyMonitorSniffRxTrace.IsEmpty ())
         {
           aMpdu.type = NORMAL_MPDU;
-          m_phyMonitorSniffRxTrace (psdu->GetPacket (), channelFreqMhz, txVector, aMpdu, signalNoise, staId);
+          m_phyMonitorSniffRxTrace (psdu->GetPacket (),
+                                    channelFreqMhz,
+                                    txVector,
+                                    aMpdu,
+                                    signalNoise,
+                                    staId);
         }
     }
 }
 
 void
-WifiPhy::NotifyMonitorSniffTx (Ptr<const WifiPsdu> psdu, uint16_t channelFreqMhz, WifiTxVector txVector, uint16_t staId)
+WifiPhy::NotifyMonitorSniffTx (Ptr<const WifiPsdu> psdu,
+                               uint16_t channelFreqMhz,
+                               WifiTxVector txVector,
+                               uint16_t staId)
 {
   MpduInfo aMpdu;
   if (psdu->IsAggregate ())
     {
-      //Expand A-MPDU
-      NS_ASSERT_MSG (txVector.IsAggregation (), "TxVector with aggregate flag expected here according to PSDU");
+      // Expand A-MPDU
+      NS_ASSERT_MSG (txVector.IsAggregation (),
+                     "TxVector with aggregate flag expected here according to PSDU");
       aMpdu.mpduRefNumber = ++m_rxMpduReferenceNumber;
       if (!m_phyMonitorSniffTxTrace.IsEmpty ())
         {
@@ -1521,7 +1591,11 @@ WifiPhy::NotifyMonitorSniffTx (Ptr<const WifiPsdu> psdu, uint16_t channelFreqMhz
           aMpdu.type = (psdu->IsSingle ()) ? SINGLE_MPDU : FIRST_MPDU_IN_AGGREGATE;
           for (size_t i = 0; i < nMpdus;)
             {
-              m_phyMonitorSniffTxTrace (psdu->GetAmpduSubframe (i), channelFreqMhz, txVector, aMpdu, staId);
+              m_phyMonitorSniffTxTrace (psdu->GetAmpduSubframe (i),
+                                        channelFreqMhz,
+                                        txVector,
+                                        aMpdu,
+                                        staId);
               ++i;
               aMpdu.type = (i == (nMpdus - 1)) ? LAST_MPDU_IN_AGGREGATE : MIDDLE_MPDU_IN_AGGREGATE;
             }
@@ -1571,7 +1645,7 @@ WifiPhy::Send (WifiConstPsduMap psdus, const WifiTxVector& txVector)
   if (m_state->IsStateSleep ())
     {
       NS_LOG_DEBUG ("Dropping packet because in sleep mode");
-      for (auto const& psdu : psdus)
+      for (const auto& psdu : psdus)
         {
           NotifyTxDrop (psdu.second);
         }
@@ -1581,16 +1655,18 @@ WifiPhy::Send (WifiConstPsduMap psdus, const WifiTxVector& txVector)
   Time txDuration = CalculateTxDuration (psdus, txVector, GetPhyBand ());
 
   bool noEndPreambleDetectionEvent = true;
-  for (const auto & it : m_phyEntities)
+  for (const auto& it : m_phyEntities)
     {
       noEndPreambleDetectionEvent &= it.second->NoEndPreambleDetectionEvents ();
     }
-  if (!noEndPreambleDetectionEvent || (m_currentEvent && (m_currentEvent->GetEndTime () > (Simulator::Now () + m_state->GetDelayUntilIdle ()))))
+  if (!noEndPreambleDetectionEvent
+      || (m_currentEvent
+          && (m_currentEvent->GetEndTime () > (Simulator::Now () + m_state->GetDelayUntilIdle ()))))
     {
       AbortCurrentReception (RECEPTION_ABORTED_BY_TX);
     }
 
-  for (auto & it : m_phyEntities)
+  for (auto& it : m_phyEntities)
     {
       it.second->CancelRunningEndPreambleDetectionEvents ();
     }
@@ -1612,8 +1688,9 @@ WifiPhy::Send (WifiConstPsduMap psdus, const WifiTxVector& txVector)
       return;
     }
 
-  Ptr<WifiPpdu> ppdu = GetPhyEntity (txVector.GetModulationClass ())->BuildPpdu (psdus, txVector, txDuration);
-  m_previouslyRxPpduUid = UINT64_MAX; //reset (after creation of PPDU) to use it only once
+  Ptr<WifiPpdu> ppdu
+      = GetPhyEntity (txVector.GetModulationClass ())->BuildPpdu (psdus, txVector, txDuration);
+  m_previouslyRxPpduUid = UINT64_MAX; // reset (after creation of PPDU) to use it only once
 
   double txPowerW = DbmToW (GetTxPowerForTransmission (ppdu) + GetTxGain ());
   NotifyTxBegin (psdus, txPowerW);
@@ -1621,18 +1698,20 @@ WifiPhy::Send (WifiConstPsduMap psdus, const WifiTxVector& txVector)
     {
       m_phyTxPsduBeginTrace (psdus, txVector, txPowerW);
     }
-  for (auto const& psdu : psdus)
+  for (const auto& psdu : psdus)
     {
       NotifyMonitorSniffTx (psdu.second, GetFrequency (), txVector, psdu.first);
     }
   m_state->SwitchToTx (txDuration, psdus, GetPowerDbm (txVector.GetTxPowerLevel ()), txVector);
 
-  if (m_wifiRadioEnergyModel && m_wifiRadioEnergyModel->GetMaximumTimeInState (WifiPhyState::TX) < txDuration)
+  if (m_wifiRadioEnergyModel
+      && m_wifiRadioEnergyModel->GetMaximumTimeInState (WifiPhyState::TX) < txDuration)
     {
       ppdu->SetTruncatedTx ();
     }
 
-  m_endTxEvent = Simulator::Schedule (txDuration, &WifiPhy::NotifyTxEnd, this, psdus); //TODO: fix for MU
+  m_endTxEvent
+      = Simulator::Schedule (txDuration, &WifiPhy::NotifyTxEnd, this, psdus); // TODO: fix for MU
 
   StartTx (ppdu);
 
@@ -1654,7 +1733,7 @@ WifiPhy::Reset (void)
   NS_LOG_FUNCTION (this);
   m_currentPreambleEvents.clear ();
   m_currentEvent = 0;
-  for (auto & phyEntity : m_phyEntities)
+  for (auto& phyEntity : m_phyEntities)
     {
       phyEntity.second->CancelAllEvents ();
     }
@@ -1662,7 +1741,9 @@ WifiPhy::Reset (void)
 }
 
 void
-WifiPhy::StartReceivePreamble (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBand& rxPowersW, Time rxDuration)
+WifiPhy::StartReceivePreamble (Ptr<const WifiPpdu> ppdu,
+                               RxPowerWattPerChannelBand& rxPowersW,
+                               Time rxDuration)
 {
   WifiModulationClass modulation = ppdu->GetTxVector ().GetModulationClass ();
   auto it = m_phyEntities.find (modulation);
@@ -1672,7 +1753,8 @@ WifiPhy::StartReceivePreamble (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBa
     }
   else
     {
-      //TODO find a fallback PHY for receiving the PPDU (e.g. 11a for 11ax due to preamble structure)
+      // TODO find a fallback PHY for receiving the PPDU (e.g. 11a for 11ax due to preamble
+      // structure)
       NS_LOG_DEBUG ("Unsupported modulation received (" << modulation << "), consider as noise");
       m_interference->Add (ppdu, ppdu->GetTxVector (), rxDuration, rxPowersW);
       SwitchMaybeToCcaBusy (nullptr);
@@ -1680,8 +1762,10 @@ WifiPhy::StartReceivePreamble (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBa
 }
 
 WifiSpectrumBand
-WifiPhy::ConvertHeRuSubcarriers (uint16_t bandWidth, uint16_t guardBandwidth,
-                                 HeRu::SubcarrierRange range, uint8_t bandIndex) const
+WifiPhy::ConvertHeRuSubcarriers (uint16_t bandWidth,
+                                 uint16_t guardBandwidth,
+                                 HeRu::SubcarrierRange range,
+                                 uint8_t bandIndex) const
 {
   NS_ASSERT_MSG (false, "802.11ax can only be used with SpectrumWifiPhy");
   WifiSpectrumBand convertedSubcarriers;
@@ -1708,7 +1792,7 @@ WifiPhy::NotifyChannelAccessRequested (void)
 bool
 WifiPhy::IsModeSupported (WifiMode mode) const
 {
-  for (const auto & phyEntity : m_phyEntities)
+  for (const auto& phyEntity : m_phyEntities)
     {
       if (phyEntity.second->IsModeSupported (mode))
         {
@@ -1721,10 +1805,10 @@ WifiPhy::IsModeSupported (WifiMode mode) const
 WifiMode
 WifiPhy::GetDefaultMode (void) const
 {
-  //Start from oldest standards and move up (guaranteed by fact that WifModulationClass is ordered)
-  for (const auto & phyEntity : m_phyEntities)
+  // Start from oldest standards and move up (guaranteed by fact that WifModulationClass is ordered)
+  for (const auto& phyEntity : m_phyEntities)
     {
-      for (const auto & mode : *(phyEntity.second))
+      for (const auto& mode : *(phyEntity.second))
         {
           return mode;
         }
@@ -1748,11 +1832,11 @@ std::list<WifiMode>
 WifiPhy::GetModeList (void) const
 {
   std::list<WifiMode> list;
-  for (const auto & phyEntity : m_phyEntities)
+  for (const auto& phyEntity : m_phyEntities)
     {
-      if (!phyEntity.second->HandlesMcsModes ()) //to exclude MCSs from search
+      if (!phyEntity.second->HandlesMcsModes ()) // to exclude MCSs from search
         {
-          for (const auto & mode : *(phyEntity.second))
+          for (const auto& mode : *(phyEntity.second))
             {
               list.emplace_back (mode);
             }
@@ -1768,9 +1852,9 @@ WifiPhy::GetModeList (WifiModulationClass modulation) const
   const auto phyEntity = m_phyEntities.find (modulation);
   if (phyEntity != m_phyEntities.end ())
     {
-      if (!phyEntity->second->HandlesMcsModes ()) //to exclude MCSs from search
+      if (!phyEntity->second->HandlesMcsModes ()) // to exclude MCSs from search
         {
-          for (const auto & mode : *(phyEntity->second))
+          for (const auto& mode : *(phyEntity->second))
             {
               list.emplace_back (mode);
             }
@@ -1783,9 +1867,9 @@ uint16_t
 WifiPhy::GetNMcs (void) const
 {
   uint16_t numMcs = 0;
-  for (const auto & phyEntity : m_phyEntities)
+  for (const auto& phyEntity : m_phyEntities)
     {
-      if (phyEntity.second->HandlesMcsModes ()) //to exclude non-MCS modes from search
+      if (phyEntity.second->HandlesMcsModes ()) // to exclude non-MCS modes from search
         {
           numMcs += phyEntity.second->GetNumModes ();
         }
@@ -1797,11 +1881,11 @@ std::list<WifiMode>
 WifiPhy::GetMcsList (void) const
 {
   std::list<WifiMode> list;
-  for (const auto & phyEntity : m_phyEntities)
+  for (const auto& phyEntity : m_phyEntities)
     {
-      if (phyEntity.second->HandlesMcsModes ()) //to exclude non-MCS modes from search
+      if (phyEntity.second->HandlesMcsModes ()) // to exclude non-MCS modes from search
         {
-          for (const auto & mode : *(phyEntity.second))
+          for (const auto& mode : *(phyEntity.second))
             {
               list.emplace_back (mode);
             }
@@ -1817,9 +1901,9 @@ WifiPhy::GetMcsList (WifiModulationClass modulation) const
   auto phyEntity = m_phyEntities.find (modulation);
   if (phyEntity != m_phyEntities.end ())
     {
-      if (phyEntity->second->HandlesMcsModes ()) //to exclude non-MCS modes from search
+      if (phyEntity->second->HandlesMcsModes ()) // to exclude non-MCS modes from search
         {
-          for (const auto & mode : *(phyEntity->second))
+          for (const auto& mode : *(phyEntity->second))
             {
               list.emplace_back (mode);
             }
@@ -1913,9 +1997,10 @@ void
 WifiPhy::AbortCurrentReception (WifiPhyRxfailureReason reason)
 {
   NS_LOG_FUNCTION (this << reason);
-  if (reason != OBSS_PD_CCA_RESET || m_currentEvent) //Otherwise abort has already been called previously
+  if (reason != OBSS_PD_CCA_RESET
+      || m_currentEvent) // Otherwise abort has already been called previously
     {
-      for (auto & phyEntity : m_phyEntities)
+      for (auto& phyEntity : m_phyEntities)
         {
           phyEntity.second->CancelAllEvents ();
         }
@@ -1959,8 +2044,12 @@ WifiPhy::ResetCca (bool powerRestricted, double txPowerMaxSiso, double txPowerMa
       m_txPowerMaxSiso = txPowerMaxSiso;
       m_txPowerMaxMimo = txPowerMaxMimo;
       NS_ASSERT ((m_currentEvent->GetEndTime () - Simulator::Now ()).IsPositive ());
-      Simulator::Schedule (m_currentEvent->GetEndTime () - Simulator::Now (), &WifiPhy::EndReceiveInterBss, this);
-      Simulator::ScheduleNow (&WifiPhy::AbortCurrentReception, this, OBSS_PD_CCA_RESET); //finish processing field first
+      Simulator::Schedule (m_currentEvent->GetEndTime () - Simulator::Now (),
+                           &WifiPhy::EndReceiveInterBss,
+                           this);
+      Simulator::ScheduleNow (&WifiPhy::AbortCurrentReception,
+                              this,
+                              OBSS_PD_CCA_RESET); // finish processing field first
     }
 }
 
@@ -1987,20 +2076,23 @@ WifiPhy::GetTxPowerForTransmission (Ptr<const WifiPpdu> ppdu) const
         }
     }
 
-  //Apply power density constraint on EIRP
+  // Apply power density constraint on EIRP
   uint16_t channelWidth = ppdu->GetTransmissionChannelWidth ();
-  double txPowerDbmPerMhz = (txPowerDbm + GetTxGain ()) - RatioToDb (channelWidth); //account for antenna gain since EIRP
-  NS_LOG_INFO ("txPowerDbm=" << txPowerDbm << " with txPowerDbmPerMhz=" << txPowerDbmPerMhz << " over " << channelWidth << " MHz");
+  double txPowerDbmPerMhz = (txPowerDbm + GetTxGain ())
+                            - RatioToDb (channelWidth); // account for antenna gain since EIRP
+  NS_LOG_INFO ("txPowerDbm=" << txPowerDbm << " with txPowerDbmPerMhz=" << txPowerDbmPerMhz
+                             << " over " << channelWidth << " MHz");
   txPowerDbm = std::min (txPowerDbmPerMhz, m_powerDensityLimit) + RatioToDb (channelWidth);
-  txPowerDbm -= GetTxGain (); //remove antenna gain since will be added right afterwards
-  NS_LOG_INFO ("txPowerDbm=" << txPowerDbm << " after applying m_powerDensityLimit=" << m_powerDensityLimit);
+  txPowerDbm -= GetTxGain (); // remove antenna gain since will be added right afterwards
+  NS_LOG_INFO ("txPowerDbm=" << txPowerDbm
+                             << " after applying m_powerDensityLimit=" << m_powerDensityLimit);
   return txPowerDbm;
 }
 
 Ptr<const WifiPsdu>
 WifiPhy::GetAddressedPsduInPpdu (Ptr<const WifiPpdu> ppdu) const
 {
-  //TODO: wrapper. See if still needed
+  // TODO: wrapper. See if still needed
   return GetPhyEntity (ppdu->GetModulation ())->GetAddressedPsduInPpdu (ppdu);
 }
 
@@ -2023,7 +2115,8 @@ WifiPhy::AssignStreams (int64_t stream)
   return (currentStream - stream);
 }
 
-std::ostream& operator<< (std::ostream& os, RxSignalInfo rxSignalInfo)
+std::ostream&
+operator<< (std::ostream& os, RxSignalInfo rxSignalInfo)
 {
   os << "SNR:" << RatioToDb (rxSignalInfo.snr) << " dB"
      << ", RSSI:" << rxSignalInfo.rssi << " dBm";
@@ -2036,4 +2129,4 @@ WifiPhy::GetPrimaryChannelNumber (uint16_t primaryChannelWidth) const
   return m_operatingChannel.GetPrimaryChannelNumber (primaryChannelWidth, m_standard);
 }
 
-} //namespace ns3
+} // namespace ns3

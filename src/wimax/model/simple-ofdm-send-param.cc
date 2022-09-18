@@ -20,10 +20,12 @@
  */
 
 #include "simple-ofdm-send-param.h"
-#include "simple-ofdm-wimax-phy.h"
-#include "simple-ofdm-wimax-channel.h"
 
-namespace ns3 {
+#include "simple-ofdm-wimax-channel.h"
+#include "simple-ofdm-wimax-phy.h"
+
+namespace ns3
+{
 simpleOfdmSendParam::simpleOfdmSendParam (void)
 {
   // m_fecBlock = 0;
@@ -33,9 +35,9 @@ simpleOfdmSendParam::simpleOfdmSendParam (void)
   m_modulationType = WimaxPhy::MODULATION_TYPE_QPSK_12;
   m_direction = 0;
   m_rxPowerDbm = 0;
-
 }
-simpleOfdmSendParam::simpleOfdmSendParam (const bvec &fecBlock,
+
+simpleOfdmSendParam::simpleOfdmSendParam (const bvec& fecBlock,
                                           uint32_t burstSize,
                                           bool isFirstBlock,
                                           uint64_t Frequency,
@@ -43,7 +45,6 @@ simpleOfdmSendParam::simpleOfdmSendParam (const bvec &fecBlock,
                                           uint8_t direction,
                                           double rxPowerDbm)
 {
-
   m_fecBlock = fecBlock;
   m_burstSize = burstSize;
   m_isFirstBlock = isFirstBlock;
@@ -71,10 +72,11 @@ simpleOfdmSendParam::simpleOfdmSendParam (uint32_t burstSize,
 }
 
 simpleOfdmSendParam::~simpleOfdmSendParam (void)
-{}
+{
+}
 
 void
-simpleOfdmSendParam::SetFecBlock (const bvec &fecBlock)
+simpleOfdmSendParam::SetFecBlock (const bvec& fecBlock)
 {
   m_fecBlock = fecBlock;
 }
@@ -84,26 +86,31 @@ simpleOfdmSendParam::SetBurstSize (uint32_t burstSize)
 {
   m_burstSize = burstSize;
 }
+
 void
 simpleOfdmSendParam::SetIsFirstBlock (bool isFirstBlock)
 {
   m_isFirstBlock = isFirstBlock;
 }
+
 void
 simpleOfdmSendParam::SetFrequency (uint64_t Frequency)
 {
   m_frequency = Frequency;
 }
+
 void
 simpleOfdmSendParam::SetModulationType (WimaxPhy::ModulationType modulationType)
 {
   m_modulationType = modulationType;
 }
+
 void
 simpleOfdmSendParam::SetDirection (uint8_t direction)
 {
   m_direction = direction;
 }
+
 void
 simpleOfdmSendParam::SetRxPowerDbm (double rxPowerDbm)
 {
@@ -115,40 +122,47 @@ simpleOfdmSendParam::GetFecBlock (void)
 {
   return m_fecBlock;
 }
+
 uint32_t
 simpleOfdmSendParam::GetBurstSize (void)
 {
   return m_burstSize;
 }
+
 bool
 simpleOfdmSendParam::GetIsFirstBlock (void)
 {
   return m_isFirstBlock;
 }
+
 uint64_t
 simpleOfdmSendParam::GetFrequency (void)
 {
   return m_frequency;
 }
+
 WimaxPhy::ModulationType
 simpleOfdmSendParam::GetModulationType (void)
 {
   return m_modulationType;
 }
+
 uint8_t
 simpleOfdmSendParam::GetDirection (void)
 {
   return m_direction;
 }
+
 double
 simpleOfdmSendParam::GetRxPowerDbm (void)
 {
   return m_rxPowerDbm;
 }
+
 Ptr<PacketBurst>
 simpleOfdmSendParam::GetBurst (void)
 {
   return m_burst;
 }
 
-}
+} // namespace ns3

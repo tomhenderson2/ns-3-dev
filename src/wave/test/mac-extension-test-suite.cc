@@ -15,17 +15,18 @@
  *
  * Author: Junling Bu <linlinjavaer@gmail.com>
  */
-#include <cmath>
-#include "ns3/test.h"
 #include "ns3/config.h"
-#include "ns3/string.h"
-#include "ns3/node-list.h"
-#include "ns3/mobility-model.h"
-#include "ns3/yans-wifi-helper.h"
 #include "ns3/mobility-helper.h"
-#include "ns3/wave-net-device.h"
-#include "ns3/wave-mac-helper.h"
+#include "ns3/mobility-model.h"
+#include "ns3/node-list.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
 #include "ns3/wave-helper.h"
+#include "ns3/wave-mac-helper.h"
+#include "ns3/wave-net-device.h"
+#include "ns3/yans-wifi-helper.h"
+
+#include <cmath>
 
 using namespace ns3;
 
@@ -33,7 +34,6 @@ using namespace ns3;
  * \ingroup wave
  * \defgroup wave-test wave module tests
  */
-
 
 /**
  * \ingroup wave-test
@@ -80,7 +80,6 @@ private:
   void TestIntervalAfter (bool cchi, bool schi, bool guardi);
   virtual void DoRun (void);
   Ptr<ChannelCoordinator> m_coordinator; ///< coordinator
-
 };
 
 /**
@@ -97,43 +96,66 @@ public:
    *
    * \param coordinatorTest channel coordination test case
    */
-  CoordinationTestListener (ChannelCoordinationTestCase *coordinatorTest)
-    : m_coordinatorTest (coordinatorTest)
-  {}
+  CoordinationTestListener (ChannelCoordinationTestCase* coordinatorTest)
+      : m_coordinatorTest (coordinatorTest)
+  {
+  }
+
   virtual ~CoordinationTestListener (void)
-  {}
-  virtual void NotifyCchSlotStart (Time duration)
+  {
+  }
+
+  virtual void
+  NotifyCchSlotStart (Time duration)
   {
     m_coordinatorTest->NotifyCchStartNow (duration);
   }
-  virtual void NotifySchSlotStart (Time duration)
+
+  virtual void
+  NotifySchSlotStart (Time duration)
   {
     m_coordinatorTest->NotifySchStartNow (duration);
   }
-  virtual void NotifyGuardSlotStart (Time duration, bool cchi)
+
+  virtual void
+  NotifyGuardSlotStart (Time duration, bool cchi)
   {
     m_coordinatorTest->NotifyGuardStartNow (duration, cchi);
   }
-  ChannelCoordinationTestCase *m_coordinatorTest; ///< coordinator test
+
+  ChannelCoordinationTestCase* m_coordinatorTest; ///< coordinator test
 };
 
 ChannelCoordinationTestCase::ChannelCoordinationTestCase (void)
-  : TestCase ("channel-coordination")
-{}
+    : TestCase ("channel-coordination")
+{
+}
+
 ChannelCoordinationTestCase::~ChannelCoordinationTestCase (void)
-{}
+{
+}
 
 void
 ChannelCoordinationTestCase::TestIntervalAfter (bool cchi, bool schi, bool guardi)
 {
   uint32_t now = Now ().GetMilliSeconds ();
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsCchInterval (), cchi, "now is " << now  << "ms "
-                         "check whether is CCH interval");
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsSchInterval (), schi, "now is " << now  << "ms "
-                         "check whether is SCH interval");
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsGuardInterval (), guardi, "now is " << now  << "ms "
-                         "check whether is Guard interval");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsCchInterval (),
+                         cchi,
+                         "now is " << now
+                                   << "ms "
+                                      "check whether is CCH interval");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsSchInterval (),
+                         schi,
+                         "now is " << now
+                                   << "ms "
+                                      "check whether is SCH interval");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsGuardInterval (),
+                         guardi,
+                         "now is " << now
+                                   << "ms "
+                                      "check whether is Guard interval");
 }
+
 void
 ChannelCoordinationTestCase::NotifyCchStartNow (Time duration)
 {
@@ -201,45 +223,169 @@ ChannelCoordinationTestCase::DoRun ()
 {
   // first test configure method
   m_coordinator = CreateObject<ChannelCoordinator> ();
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->GetCchInterval (), MilliSeconds (50), "normally CCH interval is 50ms");
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->GetSchInterval (), MilliSeconds (50), "normally SCH interval is 50ms");
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->GetSyncInterval (), MilliSeconds (100), "normally Sync interval is 50ms");
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->GetGuardInterval (), MilliSeconds (4), "normally Guard interval is 50ms");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->GetCchInterval (),
+                         MilliSeconds (50),
+                         "normally CCH interval is 50ms");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->GetSchInterval (),
+                         MilliSeconds (50),
+                         "normally SCH interval is 50ms");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->GetSyncInterval (),
+                         MilliSeconds (100),
+                         "normally Sync interval is 50ms");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->GetGuardInterval (),
+                         MilliSeconds (4),
+                         "normally Guard interval is 50ms");
   m_coordinator->SetCchInterval (MilliSeconds (40));
   m_coordinator->SetSchInterval (MilliSeconds (60));
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsValidConfig (), true, "valid configuration of channel intervals");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsValidConfig (),
+                         true,
+                         "valid configuration of channel intervals");
   m_coordinator->SetCchInterval (MilliSeconds (40));
   m_coordinator->SetSchInterval (MilliSeconds (50));
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsValidConfig (), false, "invalid configuration of channel intervals");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsValidConfig (),
+                         false,
+                         "invalid configuration of channel intervals");
   m_coordinator->SetGuardInterval (MilliSeconds (50));
   m_coordinator->SetCchInterval (MilliSeconds (40));
   m_coordinator->SetSchInterval (MilliSeconds (50));
-  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsValidConfig (), false, "invalid configuration of channel intervals");
+  NS_TEST_EXPECT_MSG_EQ (m_coordinator->IsValidConfig (),
+                         false,
+                         "invalid configuration of channel intervals");
 
   // second test member method
   m_coordinator = CreateObject<ChannelCoordinator> ();
-  Simulator::Schedule (MilliSeconds (0), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, true);
-  Simulator::Schedule (MilliSeconds (1), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, true);
-  Simulator::Schedule (MilliSeconds (3), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, true);
-  Simulator::Schedule (MilliSeconds (4), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, false);
-  Simulator::Schedule (MilliSeconds (5), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, false);
-  Simulator::Schedule (MilliSeconds (50), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, true);
-  Simulator::Schedule (MilliSeconds (51), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, true);
-  Simulator::Schedule (MilliSeconds (53), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, true);
-  Simulator::Schedule (MilliSeconds (54), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, false);
-  Simulator::Schedule (MilliSeconds (55), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, false);
-  Simulator::Schedule (MilliSeconds (100), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, true);
-  Simulator::Schedule (MilliSeconds (200), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, true);
-  Simulator::Schedule (MilliSeconds (201), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, true);
-  Simulator::Schedule (MilliSeconds (203), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, true);
-  Simulator::Schedule (MilliSeconds (204), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, false);
-  Simulator::Schedule (MilliSeconds (205), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, false);
-  Simulator::Schedule (MilliSeconds (250), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, true);
-  Simulator::Schedule (MilliSeconds (251), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, true);
-  Simulator::Schedule (MilliSeconds (253), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, true);
-  Simulator::Schedule (MilliSeconds (254), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, false);
-  Simulator::Schedule (MilliSeconds (255), &ChannelCoordinationTestCase::TestIntervalAfter, this, false, true, false);
-  Simulator::Schedule (MilliSeconds (300), &ChannelCoordinationTestCase::TestIntervalAfter, this, true, false, true);
+  Simulator::Schedule (MilliSeconds (0),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       true);
+  Simulator::Schedule (MilliSeconds (1),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       true);
+  Simulator::Schedule (MilliSeconds (3),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       true);
+  Simulator::Schedule (MilliSeconds (4),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       false);
+  Simulator::Schedule (MilliSeconds (5),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       false);
+  Simulator::Schedule (MilliSeconds (50),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       true);
+  Simulator::Schedule (MilliSeconds (51),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       true);
+  Simulator::Schedule (MilliSeconds (53),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       true);
+  Simulator::Schedule (MilliSeconds (54),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       false);
+  Simulator::Schedule (MilliSeconds (55),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       false);
+  Simulator::Schedule (MilliSeconds (100),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       true);
+  Simulator::Schedule (MilliSeconds (200),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       true);
+  Simulator::Schedule (MilliSeconds (201),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       true);
+  Simulator::Schedule (MilliSeconds (203),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       true);
+  Simulator::Schedule (MilliSeconds (204),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       false);
+  Simulator::Schedule (MilliSeconds (205),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       false);
+  Simulator::Schedule (MilliSeconds (250),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       true);
+  Simulator::Schedule (MilliSeconds (251),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       true);
+  Simulator::Schedule (MilliSeconds (253),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       true);
+  Simulator::Schedule (MilliSeconds (254),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       false);
+  Simulator::Schedule (MilliSeconds (255),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       false,
+                       true,
+                       false);
+  Simulator::Schedule (MilliSeconds (300),
+                       &ChannelCoordinationTestCase::TestIntervalAfter,
+                       this,
+                       true,
+                       false,
+                       true);
   Simulator::Stop (Seconds (1.0));
   Simulator::Run ();
   Simulator::Destroy ();
@@ -267,7 +413,7 @@ public:
    * \param nodesNumber the number of nodes
    * \returns the collection of nodes
    */
-  static NetDeviceContainer  CreatWaveDevice (uint32_t nodesNumber = 2);
+  static NetDeviceContainer CreatWaveDevice (uint32_t nodesNumber = 2);
 };
 
 #define PI 3.14159265
@@ -290,11 +436,11 @@ TestCaseHelper::CreatWaveDevice (uint32_t nodesNumber)
       double x = cos (angle) * 10;
       double y = sin (angle) * 10;
       Ptr<MobilityModel> model = NodeList::GetNode (n)->GetObject<MobilityModel> ();
-      model->SetPosition (Vector (x, y,0));
+      model->SetPosition (Vector (x, y, 0));
     }
 
   YansWifiChannelHelper wifiChannel = YansWifiChannelHelper::Default ();
-  YansWavePhyHelper wifiPhy =  YansWavePhyHelper::Default ();
+  YansWavePhyHelper wifiPhy = YansWavePhyHelper::Default ();
   wifiPhy.SetChannel (wifiChannel.Create ());
   QosWaveMacHelper waveMac = QosWaveMacHelper::Default ();
   WaveHelper waveHelper = WaveHelper::Default ();
@@ -324,13 +470,13 @@ public:
    * \param shouldSucceed is used to check whether packet sent should be successful.
    * \param txInfo transmit info
    */
-  void SendWsmp (bool shouldSucceed, const TxInfo &txInfo);
+  void SendWsmp (bool shouldSucceed, const TxInfo& txInfo);
   /**
    * Send VSA management frames
    * \param shouldSucceed is used to check whether packet sent should be successful.
    * \param vsaInfo VSA info
    */
-  void SendWsa (bool shouldSucceed, const VsaInfo &vsaInfo);
+  void SendWsa (bool shouldSucceed, const VsaInfo& vsaInfo);
 
 private:
   virtual void DoRun (void);
@@ -342,25 +488,29 @@ private:
    * \param sender the sender address
    * \returns true if successful
    */
-  bool Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address &sender);
+  bool Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address& sender);
   /**
    * Receive VSA function
    * \param pkt the packet
    * \param address the address
    * \returns true if successful
    */
-  bool ReceiveVsa (Ptr<const Packet> pkt,const Address & address, uint32_t, uint32_t);
+  bool ReceiveVsa (Ptr<const Packet> pkt, const Address& address, uint32_t, uint32_t);
 
-  Ptr<WaveNetDevice>  m_sender; ///< sender
+  Ptr<WaveNetDevice> m_sender; ///< sender
 };
 
 ChannelRoutingTestCase::ChannelRoutingTestCase (void)
-  : TestCase ("channel-routing")
-{}
+    : TestCase ("channel-routing")
+{
+}
+
 ChannelRoutingTestCase::~ChannelRoutingTestCase (void)
-{}
+{
+}
+
 void
-ChannelRoutingTestCase::SendWsmp (bool shouldSucceed, const TxInfo &txInfo)
+ChannelRoutingTestCase::SendWsmp (bool shouldSucceed, const TxInfo& txInfo)
 {
   Ptr<Packet> packet = Create<Packet> (100);
   const Address dest = Mac48Address::GetBroadcast ();
@@ -368,6 +518,7 @@ ChannelRoutingTestCase::SendWsmp (bool shouldSucceed, const TxInfo &txInfo)
   bool result = m_sender->SendX (packet, dest, protocol, txInfo);
   NS_TEST_EXPECT_MSG_EQ (result, shouldSucceed, "test SendWsmp method error");
 }
+
 void
 ChannelRoutingTestCase::SendIp (bool shouldSucceed, bool ipv6)
 {
@@ -381,7 +532,7 @@ ChannelRoutingTestCase::SendIp (bool shouldSucceed, bool ipv6)
 }
 
 void
-ChannelRoutingTestCase::SendWsa (bool shouldSucceed, const VsaInfo &vsaInfo)
+ChannelRoutingTestCase::SendWsa (bool shouldSucceed, const VsaInfo& vsaInfo)
 {
   bool result = m_sender->StartVsa (vsaInfo);
   NS_TEST_EXPECT_MSG_EQ (result, shouldSucceed, "test SendWsa method error");
@@ -395,39 +546,112 @@ ChannelRoutingTestCase::DoRun ()
     NetDeviceContainer devices = TestCaseHelper::CreatWaveDevice (1);
     m_sender = DynamicCast<WaveNetDevice> (devices.Get (0));
 
-    Simulator::Schedule (Seconds (0.1), &ChannelRoutingTestCase::SendWsmp, this, true, TxInfo (CCH));
-    Simulator::Schedule (Seconds (0.1), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (SCH1));
-    Simulator::Schedule (Seconds (0.1), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (SCH2));
+    Simulator::Schedule (Seconds (0.1),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         true,
+                         TxInfo (CCH));
+    Simulator::Schedule (Seconds (0.1),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (SCH1));
+    Simulator::Schedule (Seconds (0.1),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (SCH2));
 
     const SchInfo schInfo = SchInfo (SCH1, false, EXTENDED_ALTERNATING);
     Simulator::Schedule (Seconds (0.2), &WaveNetDevice::StartSch, m_sender, schInfo);
 
-    Simulator::Schedule (Seconds (0.3), &ChannelRoutingTestCase::SendWsmp, this, true, TxInfo (CCH));
-    Simulator::Schedule (Seconds (0.3), &ChannelRoutingTestCase::SendWsmp, this, true, TxInfo (SCH1));
-    Simulator::Schedule (Seconds (0.3), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (SCH2));
-    Simulator::Schedule (Seconds (0.3), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (SCH3));
-    Simulator::Schedule (Seconds (0.3), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (SCH4));
-    Simulator::Schedule (Seconds (0.3), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (SCH5));
-    Simulator::Schedule (Seconds (0.3), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (SCH6));
+    Simulator::Schedule (Seconds (0.3),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         true,
+                         TxInfo (CCH));
+    Simulator::Schedule (Seconds (0.3),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         true,
+                         TxInfo (SCH1));
+    Simulator::Schedule (Seconds (0.3),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (SCH2));
+    Simulator::Schedule (Seconds (0.3),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (SCH3));
+    Simulator::Schedule (Seconds (0.3),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (SCH4));
+    Simulator::Schedule (Seconds (0.3),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (SCH5));
+    Simulator::Schedule (Seconds (0.3),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (SCH6));
 
     // invalid channel number
     Simulator::Schedule (Seconds (0.4), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (0));
     // invalid user priority
-    Simulator::Schedule (Seconds (0.4), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (CCH, 8));
+    Simulator::Schedule (Seconds (0.4),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (CCH, 8));
     // invalid tx parameters
-    Simulator::Schedule (Seconds (0.4), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (CCH, 7, WifiMode ("OfdmRate6Mbps"), WIFI_PREAMBLE_LONG, 7));
-    Simulator::Schedule (Seconds (0.4), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (CCH, 7, WifiMode ("OfdmRate3MbpsBW10MHz"), WIFI_PREAMBLE_LONG, 10));
+    Simulator::Schedule (Seconds (0.4),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (CCH, 7, WifiMode ("OfdmRate6Mbps"), WIFI_PREAMBLE_LONG, 7));
+    Simulator::Schedule (
+        Seconds (0.4),
+        &ChannelRoutingTestCase::SendWsmp,
+        this,
+        false,
+        TxInfo (CCH, 7, WifiMode ("OfdmRate3MbpsBW10MHz"), WIFI_PREAMBLE_LONG, 10));
     // valid tx parameters
-    Simulator::Schedule (Seconds (0.4), &ChannelRoutingTestCase::SendWsmp, this, true, TxInfo (CCH, 7, WifiMode ("OfdmRate3MbpsBW10MHz"), WIFI_PREAMBLE_LONG, 7));
-    Simulator::Schedule (Seconds (0.4), &ChannelRoutingTestCase::SendWsmp, this, true, TxInfo (CCH, 7, WifiMode (), WIFI_PREAMBLE_LONG, 8));
+    Simulator::Schedule (Seconds (0.4),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         true,
+                         TxInfo (CCH, 7, WifiMode ("OfdmRate3MbpsBW10MHz"), WIFI_PREAMBLE_LONG, 7));
+    Simulator::Schedule (Seconds (0.4),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         true,
+                         TxInfo (CCH, 7, WifiMode (), WIFI_PREAMBLE_LONG, 8));
 
     // release channel access at 0.6s
     Simulator::Schedule (Seconds (0.5), &WaveNetDevice::StopSch, m_sender, SCH1);
 
     // the packet will be dropped because channel access is not assigned again
-    Simulator::Schedule (Seconds (0.6), &ChannelRoutingTestCase::SendWsmp, this, true, TxInfo (CCH));
-    Simulator::Schedule (Seconds (0.6), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (SCH1));
-    Simulator::Schedule (Seconds (0.6), &ChannelRoutingTestCase::SendWsmp, this, false, TxInfo (SCH2));
+    Simulator::Schedule (Seconds (0.6),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         true,
+                         TxInfo (CCH));
+    Simulator::Schedule (Seconds (0.6),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (SCH1));
+    Simulator::Schedule (Seconds (0.6),
+                         &ChannelRoutingTestCase::SendWsmp,
+                         this,
+                         false,
+                         TxInfo (SCH2));
 
     Simulator::Stop (Seconds (1.0));
     Simulator::Run ();
@@ -456,14 +680,14 @@ ChannelRoutingTestCase::DoRun ()
     Simulator::Schedule (Seconds (0.5), &ChannelRoutingTestCase::SendIp, this, true, ipv4);
 
     // unregister txprofile
-    Simulator::Schedule (Seconds (0.5), &WaveNetDevice::DeleteTxProfile, m_sender,SCH1);
+    Simulator::Schedule (Seconds (0.5), &WaveNetDevice::DeleteTxProfile, m_sender, SCH1);
 
     Simulator::Schedule (Seconds (0.6), &ChannelRoutingTestCase::SendIp, this, false, ipv6);
     Simulator::Schedule (Seconds (0.6), &ChannelRoutingTestCase::SendIp, this, false, ipv4);
 
     // release channel access
     // mac entities have no channel resource even phy device has ability to send
-    Simulator::Schedule (Seconds (0.7),&WaveNetDevice::StopSch, m_sender, SCH1);
+    Simulator::Schedule (Seconds (0.7), &WaveNetDevice::StopSch, m_sender, SCH1);
 
     Simulator::Schedule (Seconds (0.8), &ChannelRoutingTestCase::SendIp, this, false, ipv6);
     Simulator::Schedule (Seconds (0.8), &ChannelRoutingTestCase::SendIp, this, false, ipv4);
@@ -480,7 +704,8 @@ ChannelRoutingTestCase::DoRun ()
 
     Ptr<Packet> packet = Create<Packet> (100);
     const Mac48Address dest = Mac48Address::GetBroadcast ();
-    VsaInfo vsaInfo = VsaInfo (dest, OrganizationIdentifier (), 3, packet, SCH1, 50, VSA_TRANSMIT_IN_BOTHI);
+    VsaInfo vsaInfo
+        = VsaInfo (dest, OrganizationIdentifier (), 3, packet, SCH1, 50, VSA_TRANSMIT_IN_BOTHI);
     Simulator::Schedule (Seconds (0.1), &ChannelRoutingTestCase::SendWsa, this, false, vsaInfo);
 
     vsaInfo.channelNumber = 0;
@@ -501,7 +726,7 @@ ChannelRoutingTestCase::DoRun ()
 
     Simulator::Schedule (Seconds (0.49), &WaveNetDevice::StopVsa, m_sender, CCH);
     Simulator::Schedule (Seconds (0.49), &WaveNetDevice::StopVsa, m_sender, SCH1);
-    Simulator::Schedule (Seconds (0.49),&WaveNetDevice::StopSch, m_sender, SCH1);
+    Simulator::Schedule (Seconds (0.49), &WaveNetDevice::StopSch, m_sender, SCH1);
 
     vsaInfo.channelNumber = CCH;
     Simulator::Schedule (Seconds (0.5), &ChannelRoutingTestCase::SendWsa, this, true, vsaInfo);
@@ -536,7 +761,7 @@ private:
    * \param info the schedule info
    * \param shouldSucceed true if it should succeed
    */
-  void TestContinuous (SchInfo &info, bool shouldSucceed);
+  void TestContinuous (SchInfo& info, bool shouldSucceed);
   /**
    * Test continuous after function
    * \param channelNumber the channel number
@@ -548,7 +773,7 @@ private:
    * \param info the schedule info
    * \param shouldSucceed true if it should succeed
    */
-  void TestExtended (SchInfo &info, bool shouldSucceed);
+  void TestExtended (SchInfo& info, bool shouldSucceed);
   /**
    * Test extended after function
    * \param channelNumber the channel number
@@ -560,7 +785,7 @@ private:
    * \param info the schedule info
    * \param shouldSucceed true if it should succeed
    */
-  void TestAlternating (SchInfo &info, bool shouldSucceed);
+  void TestAlternating (SchInfo& info, bool shouldSucceed);
   /**
    * Test alternating after function
    * \param channelNumber the channel number
@@ -582,124 +807,141 @@ private:
    * \param sender the sender address
    * \returns true if successful
    */
-  bool Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address &sender);
+  bool Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address& sender);
 
   virtual void DoRun (void);
 
   NetDeviceContainer m_devices; ///< the devices
-  Ptr<WaveNetDevice>  m_sender; ///< sender
-  uint32_t m_received; ///< received
+  Ptr<WaveNetDevice> m_sender;  ///< sender
+  uint32_t m_received;          ///< received
 };
 
 ChannelAccessTestCase::ChannelAccessTestCase (void)
-  : TestCase ("channel-access")
-{}
+    : TestCase ("channel-access")
+{
+}
+
 ChannelAccessTestCase::~ChannelAccessTestCase (void)
-{}
+{
+}
+
 void
-ChannelAccessTestCase::TestContinuous (SchInfo &info, bool shouldSucceed)
+ChannelAccessTestCase::TestContinuous (SchInfo& info, bool shouldSucceed)
 {
   bool result = m_sender->StartSch (info);
   NS_TEST_EXPECT_MSG_EQ (result, shouldSucceed, "TestContinuous fail at " << Now ().As (Time::S));
 }
+
 void
 ChannelAccessTestCase::TestContinuousAfter (uint32_t channelNumber, bool isAccessAssigned)
 {
   bool result = m_sender->GetChannelScheduler ()->IsContinuousAccessAssigned (channelNumber);
-  NS_TEST_EXPECT_MSG_EQ (result, isAccessAssigned, "TestContinuousAfter fail at " << Now ().As (Time::S));
+  NS_TEST_EXPECT_MSG_EQ (result,
+                         isAccessAssigned,
+                         "TestContinuousAfter fail at " << Now ().As (Time::S));
 }
+
 void
-ChannelAccessTestCase::TestExtended (SchInfo &info, bool shouldSucceed)
+ChannelAccessTestCase::TestExtended (SchInfo& info, bool shouldSucceed)
 {
   bool result = m_sender->StartSch (info);
   NS_TEST_EXPECT_MSG_EQ (result, shouldSucceed, "TestExtended fail at " << Now ().As (Time::S));
 }
+
 void
 ChannelAccessTestCase::TestExtendedAfter (uint32_t channelNumber, bool isAccessAssigned)
 {
   bool result = m_sender->GetChannelScheduler ()->IsExtendedAccessAssigned (channelNumber);
-  NS_TEST_EXPECT_MSG_EQ (result, isAccessAssigned, "TestExtendedAfter fail at " << Now ().As (Time::S));
+  NS_TEST_EXPECT_MSG_EQ (result,
+                         isAccessAssigned,
+                         "TestExtendedAfter fail at " << Now ().As (Time::S));
 }
 
 void
-ChannelAccessTestCase::TestAlternating (SchInfo &info, bool shouldSucceed)
+ChannelAccessTestCase::TestAlternating (SchInfo& info, bool shouldSucceed)
 {
   bool result = m_sender->StartSch (info);
   NS_TEST_EXPECT_MSG_EQ (result, shouldSucceed, "TestAlternating fail at " << Now ().As (Time::S));
 }
+
 void
 ChannelAccessTestCase::TestAlternatingAfter (uint32_t channelNumber, bool isAccessAssigned)
 {
   bool result = m_sender->GetChannelScheduler ()->IsAlternatingAccessAssigned (channelNumber);
-  NS_TEST_EXPECT_MSG_EQ (result, isAccessAssigned, "TestAlternating fail at " << Now ().As (Time::S));
+  NS_TEST_EXPECT_MSG_EQ (result,
+                         isAccessAssigned,
+                         "TestAlternating fail at " << Now ().As (Time::S));
 }
 
 void
-ChannelAccessTestCase::SendX  (uint32_t channel, uint32_t receiverId)
+ChannelAccessTestCase::SendX (uint32_t channel, uint32_t receiverId)
 {
   const static uint16_t WSMP_PROT_NUMBER = 0x88DC;
   const Mac48Address dest = Mac48Address::GetBroadcast ();
   const TxInfo txInfo = TxInfo (channel);
 
-  uint8_t *data = new uint8_t [112];
-  data [0] = (receiverId >> 24) & 0xFF;
-  data [1] = (receiverId >> 16) & 0xFF;
-  data [2] = (receiverId >> 8) & 0xFF;
-  data [3] = (receiverId >> 0) & 0xFF;
+  uint8_t* data = new uint8_t[112];
+  data[0] = (receiverId >> 24) & 0xFF;
+  data[1] = (receiverId >> 16) & 0xFF;
+  data[2] = (receiverId >> 8) & 0xFF;
+  data[3] = (receiverId >> 0) & 0xFF;
 
   uint64_t ts = Simulator::Now ().GetTimeStep ();
-  data [4] = (ts >> 56) & 0xFF;
-  data [5] = (ts >> 48) & 0xFF;
-  data [6] = (ts >> 40) & 0xFF;
-  data [7] = (ts >> 32) & 0xFF;
-  data [8] = (ts >> 24) & 0xFF;
-  data [9] = (ts >> 16) & 0xFF;
-  data [10] = (ts >> 8) & 0xFF;
-  data [11] = (ts >> 0) & 0xFF;
+  data[4] = (ts >> 56) & 0xFF;
+  data[5] = (ts >> 48) & 0xFF;
+  data[6] = (ts >> 40) & 0xFF;
+  data[7] = (ts >> 32) & 0xFF;
+  data[8] = (ts >> 24) & 0xFF;
+  data[9] = (ts >> 16) & 0xFF;
+  data[10] = (ts >> 8) & 0xFF;
+  data[11] = (ts >> 0) & 0xFF;
 
   Ptr<Packet> p = Create<Packet> (data, 112);
 
-  m_sender->SendX  (p, dest, WSMP_PROT_NUMBER, txInfo);
+  m_sender->SendX (p, dest, WSMP_PROT_NUMBER, txInfo);
 
-  delete [] data;
+  delete[] data;
 }
 
 bool
-ChannelAccessTestCase::Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address &sender)
+ChannelAccessTestCase::Receive (Ptr<NetDevice> dev,
+                                Ptr<const Packet> pkt,
+                                uint16_t mode,
+                                const Address& sender)
 {
-  uint8_t *data = new uint8_t [pkt->GetSize ()];
+  uint8_t* data = new uint8_t[pkt->GetSize ()];
   pkt->CopyData (data, pkt->GetSize ());
 
-  uint32_t seq = data [0];
+  uint32_t seq = data[0];
   seq <<= 8;
-  seq |= data [1];
+  seq |= data[1];
   seq <<= 8;
-  seq |= data [2];
+  seq |= data[2];
   seq <<= 8;
-  seq |= data [3];
+  seq |= data[3];
 
-  uint64_t ts = data [4];
+  uint64_t ts = data[4];
   ts <<= 8;
-  ts |= data [5];
+  ts |= data[5];
   ts <<= 8;
-  ts |= data [6];
+  ts |= data[6];
   ts <<= 8;
-  ts |= data [7];
+  ts |= data[7];
   ts <<= 8;
-  ts |= data [8];
+  ts |= data[8];
   ts <<= 8;
-  ts |= data [9];
+  ts |= data[9];
   ts <<= 8;
-  ts |= data [10];
+  ts |= data[10];
   ts <<= 8;
-  ts |= data [11];
+  ts |= data[11];
   Time sendTime = TimeStep (ts);
 
-  delete [] data;
+  delete[] data;
 
-//  SeqTsHeader seqTs;
-//  ConstCast<Packet> (pkt)->RemoveHeader (seqTs);
-  uint32_t curNodeId =  dev->GetNode ()->GetId ();
+  //  SeqTsHeader seqTs;
+  //  ConstCast<Packet> (pkt)->RemoveHeader (seqTs);
+  uint32_t curNodeId = dev->GetNode ()->GetId ();
   NS_TEST_EXPECT_MSG_EQ (curNodeId, seq, "fail to assign channel access");
   m_received++;
   return true;
@@ -723,12 +965,36 @@ ChannelAccessTestCase::DoRun ()
     // BE ATTENTION !!!
     // because channel access is assigned in non-immediate mode, the first CCH Interval will be
     // the wait time with DefaultCchAccess assigned, thus there is no ContinuousAccess assigned.
-    Simulator::Schedule (Seconds (2), &ChannelAccessTestCase::TestContinuousAfter, this, SCH1, false);
-    Simulator::Schedule (Seconds (2.01), &ChannelAccessTestCase::TestContinuousAfter, this, SCH1, false);
-    Simulator::Schedule (Seconds (2.049), &ChannelAccessTestCase::TestContinuousAfter, this, SCH1, false);
-    Simulator::Schedule (Seconds (2.05), &ChannelAccessTestCase::TestContinuousAfter, this, SCH1, false);
-    Simulator::Schedule (Seconds (2.051), &ChannelAccessTestCase::TestContinuousAfter, this, SCH1, true);
-    Simulator::Schedule (Seconds (2.99), &ChannelAccessTestCase::TestContinuousAfter, this, SCH1, true);
+    Simulator::Schedule (Seconds (2),
+                         &ChannelAccessTestCase::TestContinuousAfter,
+                         this,
+                         SCH1,
+                         false);
+    Simulator::Schedule (Seconds (2.01),
+                         &ChannelAccessTestCase::TestContinuousAfter,
+                         this,
+                         SCH1,
+                         false);
+    Simulator::Schedule (Seconds (2.049),
+                         &ChannelAccessTestCase::TestContinuousAfter,
+                         this,
+                         SCH1,
+                         false);
+    Simulator::Schedule (Seconds (2.05),
+                         &ChannelAccessTestCase::TestContinuousAfter,
+                         this,
+                         SCH1,
+                         false);
+    Simulator::Schedule (Seconds (2.051),
+                         &ChannelAccessTestCase::TestContinuousAfter,
+                         this,
+                         SCH1,
+                         true);
+    Simulator::Schedule (Seconds (2.99),
+                         &ChannelAccessTestCase::TestContinuousAfter,
+                         this,
+                         SCH1,
+                         true);
 
     // it's OK to assign same access again,
     Simulator::Schedule (Seconds (3), &ChannelAccessTestCase::TestContinuous, this, info, true);
@@ -817,19 +1083,52 @@ ChannelAccessTestCase::DoRun ()
     // because channel access is assigned in non-immediate mode, the first CCH Interval will be
     // the wait time with DefaultCchAccess assigned, while there is no ExtendedAccess assigned.
     Simulator::Schedule (Seconds (2), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, false);
-    Simulator::Schedule (Seconds (2.01), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, false);
-    Simulator::Schedule (Seconds (2.049), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, false);
-    Simulator::Schedule (Seconds (2.05), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, false);
-    Simulator::Schedule (Seconds (2.051), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, true);
-    Simulator::Schedule (Seconds (2.99), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, true);
+    Simulator::Schedule (Seconds (2.01),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH1,
+                         false);
+    Simulator::Schedule (Seconds (2.049),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH1,
+                         false);
+    Simulator::Schedule (Seconds (2.05),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH1,
+                         false);
+    Simulator::Schedule (Seconds (2.051),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH1,
+                         true);
+    Simulator::Schedule (Seconds (2.99),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH1,
+                         true);
 
     // the end of extended access is (2s +  100ms + 100ms * 10) = 3.1s
     Simulator::Schedule (Seconds (3), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, true);
-    Simulator::Schedule (Seconds (3.1), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, true);
-    Simulator::Schedule (Seconds (3.2), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, false);
-    Simulator::Schedule (Seconds (3.3), &ChannelAccessTestCase::TestExtendedAfter, this, SCH1, false);
+    Simulator::Schedule (Seconds (3.1),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH1,
+                         true);
+    Simulator::Schedule (Seconds (3.2),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH1,
+                         false);
+    Simulator::Schedule (Seconds (3.3),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH1,
+                         false);
 
-    // succeed to assign extended access for other SCH since previous extended access is released automatically
+    // succeed to assign extended access for other SCH since previous extended access is released
+    // automatically
     info = SchInfo (SCH2, false, 10);
     Simulator::Schedule (Seconds (4), &ChannelAccessTestCase::TestExtended, this, info, true);
 
@@ -837,8 +1136,16 @@ ChannelAccessTestCase::DoRun ()
     Simulator::Schedule (Seconds (5), &WaveNetDevice::StopSch, m_sender, SCH2);
 
     Simulator::Schedule (Seconds (5), &ChannelAccessTestCase::TestExtendedAfter, this, SCH2, false);
-    Simulator::Schedule (Seconds (5.1), &ChannelAccessTestCase::TestExtendedAfter, this, SCH2, false);
-    Simulator::Schedule (Seconds (5.2), &ChannelAccessTestCase::TestExtendedAfter, this, SCH2, false);
+    Simulator::Schedule (Seconds (5.1),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH2,
+                         false);
+    Simulator::Schedule (Seconds (5.2),
+                         &ChannelAccessTestCase::TestExtendedAfter,
+                         this,
+                         SCH2,
+                         false);
 
     Simulator::Stop (Seconds (6.0));
     Simulator::Run ();
@@ -918,12 +1225,36 @@ ChannelAccessTestCase::DoRun ()
     // No matter whether channel access is assigned in immediate mode or non-immediate mode,
     // the channel access will assigned immediately which is different from the test results in
     // ExtendedAccess assignment and ContinuousAccess assignment.
-    Simulator::Schedule (Seconds (2), &ChannelAccessTestCase::TestAlternatingAfter, this, SCH1, true);
-    Simulator::Schedule (Seconds (2.01), &ChannelAccessTestCase::TestAlternatingAfter, this, SCH1, true);
-    Simulator::Schedule (Seconds (2.049), &ChannelAccessTestCase::TestAlternatingAfter, this, SCH1, true);
-    Simulator::Schedule (Seconds (2.05), &ChannelAccessTestCase::TestAlternatingAfter, this, SCH1, true);
-    Simulator::Schedule (Seconds (2.051), &ChannelAccessTestCase::TestAlternatingAfter, this, SCH1, true);
-    Simulator::Schedule (Seconds (2.99), &ChannelAccessTestCase::TestAlternatingAfter, this, SCH1, true);
+    Simulator::Schedule (Seconds (2),
+                         &ChannelAccessTestCase::TestAlternatingAfter,
+                         this,
+                         SCH1,
+                         true);
+    Simulator::Schedule (Seconds (2.01),
+                         &ChannelAccessTestCase::TestAlternatingAfter,
+                         this,
+                         SCH1,
+                         true);
+    Simulator::Schedule (Seconds (2.049),
+                         &ChannelAccessTestCase::TestAlternatingAfter,
+                         this,
+                         SCH1,
+                         true);
+    Simulator::Schedule (Seconds (2.05),
+                         &ChannelAccessTestCase::TestAlternatingAfter,
+                         this,
+                         SCH1,
+                         true);
+    Simulator::Schedule (Seconds (2.051),
+                         &ChannelAccessTestCase::TestAlternatingAfter,
+                         this,
+                         SCH1,
+                         true);
+    Simulator::Schedule (Seconds (2.99),
+                         &ChannelAccessTestCase::TestAlternatingAfter,
+                         this,
+                         SCH1,
+                         true);
 
     Simulator::Schedule (Seconds (3), &ChannelAccessTestCase::TestAlternating, this, info, true);
     info = SchInfo (SCH2, false, EXTENDED_ALTERNATING);
@@ -1025,7 +1356,7 @@ private:
    * \param txInfo the transmit info
    * \param sequence the sequence
    */
-  void SendPacket  (uint32_t packetSize, const TxInfo & txInfo, uint32_t sequence);
+  void SendPacket (uint32_t packetSize, const TxInfo& txInfo, uint32_t sequence);
   /**
    * Receive function
    * \param dev the device
@@ -1034,100 +1365,113 @@ private:
    * \param sender the sender address
    * \returns true if successful
    */
-  bool Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address &sender);
+  bool Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address& sender);
 
-  NetDeviceContainer m_devices; ///< devices
-  Ptr<WaveNetDevice>  m_sender; ///< sender
-  Ptr<WaveNetDevice>  m_receiver; ///< receiver
+  NetDeviceContainer m_devices;  ///< devices
+  Ptr<WaveNetDevice> m_sender;   ///< sender
+  Ptr<WaveNetDevice> m_receiver; ///< receiver
 };
 
 AnnexC_TestCase::AnnexC_TestCase (void)
-  : TestCase ("annex-c")
-{}
+    : TestCase ("annex-c")
+{
+}
 
 AnnexC_TestCase::~AnnexC_TestCase (void)
-{}
+{
+}
 
 void
-AnnexC_TestCase::SendPacket  (uint32_t packetSize, const TxInfo & txInfo, uint32_t sequence)
+AnnexC_TestCase::SendPacket (uint32_t packetSize, const TxInfo& txInfo, uint32_t sequence)
 {
   const static uint16_t WSMP_PROT_NUMBER = 0x88DC;
   const Mac48Address dest = Mac48Address::ConvertFrom (m_receiver->GetAddress ());
 
-  uint8_t *data = new uint8_t [packetSize];
-  data [0] = (sequence >> 24) & 0xFF;
-  data [1] = (sequence >> 16) & 0xFF;
-  data [2] = (sequence >> 8) & 0xFF;
-  data [3] = (sequence >> 0) & 0xFF;
+  uint8_t* data = new uint8_t[packetSize];
+  data[0] = (sequence >> 24) & 0xFF;
+  data[1] = (sequence >> 16) & 0xFF;
+  data[2] = (sequence >> 8) & 0xFF;
+  data[3] = (sequence >> 0) & 0xFF;
 
   uint64_t ts = Simulator::Now ().GetTimeStep ();
-  data [4] = (ts >> 56) & 0xFF;
-  data [5] = (ts >> 48) & 0xFF;
-  data [6] = (ts >> 40) & 0xFF;
-  data [7] = (ts >> 32) & 0xFF;
-  data [8] = (ts >> 24) & 0xFF;
-  data [9] = (ts >> 16) & 0xFF;
-  data [10] = (ts >> 8) & 0xFF;
-  data [11] = (ts >> 0) & 0xFF;
+  data[4] = (ts >> 56) & 0xFF;
+  data[5] = (ts >> 48) & 0xFF;
+  data[6] = (ts >> 40) & 0xFF;
+  data[7] = (ts >> 32) & 0xFF;
+  data[8] = (ts >> 24) & 0xFF;
+  data[9] = (ts >> 16) & 0xFF;
+  data[10] = (ts >> 8) & 0xFF;
+  data[11] = (ts >> 0) & 0xFF;
 
   Ptr<Packet> p = Create<Packet> (data, packetSize);
 
-  m_sender->SendX  (p, dest, WSMP_PROT_NUMBER, txInfo);
+  m_sender->SendX (p, dest, WSMP_PROT_NUMBER, txInfo);
 
-  delete [] data;
+  delete[] data;
 }
 
 bool
-AnnexC_TestCase::Receive (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t mode, const Address &sender)
+AnnexC_TestCase::Receive (Ptr<NetDevice> dev,
+                          Ptr<const Packet> pkt,
+                          uint16_t mode,
+                          const Address& sender)
 {
-  uint8_t *data = new uint8_t [pkt->GetSize ()];
+  uint8_t* data = new uint8_t[pkt->GetSize ()];
   pkt->CopyData (data, pkt->GetSize ());
 
-  uint32_t seq = data [0];
+  uint32_t seq = data[0];
   seq <<= 8;
-  seq |= data [1];
+  seq |= data[1];
   seq <<= 8;
-  seq |= data [2];
+  seq |= data[2];
   seq <<= 8;
-  seq |= data [3];
+  seq |= data[3];
 
-  uint64_t ts = data [4];
+  uint64_t ts = data[4];
   ts <<= 8;
-  ts |= data [5];
+  ts |= data[5];
   ts <<= 8;
-  ts |= data [6];
+  ts |= data[6];
   ts <<= 8;
-  ts |= data [7];
+  ts |= data[7];
   ts <<= 8;
-  ts |= data [8];
+  ts |= data[8];
   ts <<= 8;
-  ts |= data [9];
+  ts |= data[9];
   ts <<= 8;
-  ts |= data [10];
+  ts |= data[10];
   ts <<= 8;
-  ts |= data [11];
+  ts |= data[11];
   Time sendTime = TimeStep (ts);
 
-  delete [] data;
+  delete[] data;
 
   Time curTime = Now ();
   Time duration = curTime - sendTime;
 
   if (seq == 1)
     {
-      NS_TEST_EXPECT_MSG_GT (duration, ChannelCoordinator::GetDefaultSchInterval (), "fail to test Annex C when packet sequence is " << seq);
+      NS_TEST_EXPECT_MSG_GT (duration,
+                             ChannelCoordinator::GetDefaultSchInterval (),
+                             "fail to test Annex C when packet sequence is " << seq);
     }
   else if (seq == 2)
     {
-      NS_TEST_EXPECT_MSG_LT (duration, ChannelCoordinator::GetDefaultSchInterval (), "fail to test Annex C when packet sequence is " << seq);
+      NS_TEST_EXPECT_MSG_LT (duration,
+                             ChannelCoordinator::GetDefaultSchInterval (),
+                             "fail to test Annex C when packet sequence is " << seq);
     }
   else if (seq == 3)
     {
-      NS_TEST_EXPECT_MSG_GT (duration, ChannelCoordinator::GetDefaultCchInterval (), "fail to test Annex C when packet sequence is " << seq);
+      NS_TEST_EXPECT_MSG_GT (duration,
+                             ChannelCoordinator::GetDefaultCchInterval (),
+                             "fail to test Annex C when packet sequence is " << seq);
     }
   else if (seq == 4)
     {
-      NS_TEST_EXPECT_MSG_LT (duration, ChannelCoordinator::GetDefaultCchInterval (), "fail to test Annex C when packet sequence is " << seq);
+      NS_TEST_EXPECT_MSG_LT (duration,
+                             ChannelCoordinator::GetDefaultCchInterval (),
+                             "fail to test Annex C when packet sequence is " << seq);
     }
   return true;
 }
@@ -1149,21 +1493,21 @@ AnnexC_TestCase::DoRun (void)
   Simulator::Schedule (MilliSeconds (0), &WaveNetDevice::StartSch, m_sender, infoSender);
 
   TxInfo txInfo = TxInfo (CCH, 0, WifiMode ("OfdmRate3MbpsBW10MHz"), WIFI_PREAMBLE_LONG, 0);
-  // the packet size with 2312 bytes costs 6.42s, which will cancel this transmission in the CCH Interval
-  // so the receiver will receive this packet in next CCH Interval
+  // the packet size with 2312 bytes costs 6.42s, which will cancel this transmission in the CCH
+  // Interval so the receiver will receive this packet in next CCH Interval
   Simulator::Schedule (MilliSeconds (45), &AnnexC_TestCase::SendPacket, this, 2304, txInfo, 1);
 
-  // the packet size with 312 bytes costs 1.104ms, which will not cancel transmission in the CCH Interval
-  // so the receiver can this packet is this CCH Interval
+  // the packet size with 312 bytes costs 1.104ms, which will not cancel transmission in the CCH
+  // Interval so the receiver can this packet is this CCH Interval
   Simulator::Schedule (MilliSeconds (145), &AnnexC_TestCase::SendPacket, this, 312, txInfo, 2);
 
   txInfo = TxInfo (SCH1, 0, WifiMode ("OfdmRate3MbpsBW10MHz"), WIFI_PREAMBLE_LONG, 0);
-  // the packet size with 2312 bytes costs 6.42ms, which will cancel this transmission in the SCH Interval
-  // so the receiver will receive this packet in next SCH Interval
+  // the packet size with 2312 bytes costs 6.42ms, which will cancel this transmission in the SCH
+  // Interval so the receiver will receive this packet in next SCH Interval
   Simulator::Schedule (MilliSeconds (295), &AnnexC_TestCase::SendPacket, this, 2304, txInfo, 3);
 
-  // the packet size with 312 bytes costs 1.104ms, which will not cancel transmission in the SCH Interval
-  // so the receiver can this packet is this SCH Interval
+  // the packet size with 312 bytes costs 1.104ms, which will not cancel transmission in the SCH
+  // Interval so the receiver can this packet is this SCH Interval
   Simulator::Schedule (MilliSeconds (395), &AnnexC_TestCase::SendPacket, this, 312, txInfo, 4);
 
   Simulator::Stop (Seconds (1.0));
@@ -1184,7 +1528,7 @@ public:
 };
 
 WaveMacTestSuite::WaveMacTestSuite ()
-  : TestSuite ("wave-mac-extension", UNIT)
+    : TestSuite ("wave-mac-extension", UNIT)
 {
   // TestDuration for TestCase can be QUICK, EXTENSIVE or TAKES_FOREVER
   AddTestCase (new ChannelCoordinationTestCase, TestCase::QUICK);

@@ -25,120 +25,122 @@
  * Most of the comments are also ported from the same.
  */
 
-#include "ns3/log.h"
-#include "ns3/enum.h"
-#include "ns3/uinteger.h"
-#include "ns3/double.h"
-#include "ns3/simulator.h"
-#include "ns3/abort.h"
 #include "pie-queue-disc.h"
-#include "ns3/drop-tail-queue.h"
 
-namespace ns3 {
+#include "ns3/abort.h"
+#include "ns3/double.h"
+#include "ns3/drop-tail-queue.h"
+#include "ns3/enum.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/uinteger.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PieQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (PieQueueDisc);
 
-TypeId PieQueueDisc::GetTypeId (void)
+TypeId
+PieQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::PieQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<PieQueueDisc> ()
-    .AddAttribute ("MeanPktSize",
-                   "Average of packet size",
-                   UintegerValue (1000),
-                   MakeUintegerAccessor (&PieQueueDisc::m_meanPktSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("A",
-                   "Value of alpha",
-                   DoubleValue (0.125),
-                   MakeDoubleAccessor (&PieQueueDisc::m_a),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("B",
-                   "Value of beta",
-                   DoubleValue (1.25),
-                   MakeDoubleAccessor (&PieQueueDisc::m_b),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Tupdate",
-                   "Time period to calculate drop probability",
-                   TimeValue (MilliSeconds (15)),
-                   MakeTimeAccessor (&PieQueueDisc::m_tUpdate),
-                   MakeTimeChecker ())
-    .AddAttribute ("Supdate",
-                   "Start time of the update timer",
-                   TimeValue (Seconds (0)),
-                   MakeTimeAccessor (&PieQueueDisc::m_sUpdate),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxSize",
-                   "The maximum number of packets accepted by this queue disc",
-                   QueueSizeValue (QueueSize ("25p")),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-    .AddAttribute ("DequeueThreshold",
-                   "Minimum queue size in bytes before dequeue rate is measured",
-                   UintegerValue (16384),
-                   MakeUintegerAccessor (&PieQueueDisc::m_dqThreshold),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("QueueDelayReference",
-                   "Desired queue delay",
-                   TimeValue (MilliSeconds (15)),
-                   MakeTimeAccessor (&PieQueueDisc::m_qDelayRef),
-                   MakeTimeChecker ())
-    .AddAttribute ("MaxBurstAllowance",
-                   "Current max burst allowance before random drop",
-                   TimeValue (MilliSeconds (150)),
-                   MakeTimeAccessor (&PieQueueDisc::m_maxBurst),
-                   MakeTimeChecker ())
-    .AddAttribute ("UseDequeueRateEstimator",
-                   "Enable/Disable usage of Dequeue Rate Estimator",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&PieQueueDisc::m_useDqRateEstimator),
-                   MakeBooleanChecker ())
-    .AddAttribute ("UseCapDropAdjustment",
-                   "Enable/Disable Cap Drop Adjustment feature mentioned in RFC 8033",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&PieQueueDisc::m_isCapDropAdjustment),
-                   MakeBooleanChecker ())
-    .AddAttribute ("UseEcn",
-                   "True to use ECN (packets are marked instead of being dropped)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&PieQueueDisc::m_useEcn),
-                   MakeBooleanChecker ())
-    .AddAttribute ("MarkEcnThreshold",
-                   "ECN marking threshold (RFC 8033 suggests 0.1 (i.e., 10%) default)",
-                   DoubleValue (0.1),
-                   MakeDoubleAccessor (&PieQueueDisc::m_markEcnTh),
-                   MakeDoubleChecker<double> (0,1))
-    .AddAttribute ("UseDerandomization",
-                   "Enable/Disable Derandomization feature mentioned in RFC 8033",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&PieQueueDisc::m_useDerandomization),
-                   MakeBooleanChecker ())
-    .AddAttribute ("ActiveThreshold",
-                   "Threshold for activating PIE (disabled by default)",
-                   TimeValue (Time::Max ()),
-                   MakeTimeAccessor (&PieQueueDisc::m_activeThreshold),
-                   MakeTimeChecker ())
-    .AddAttribute ("CeThreshold",
-                   "The FqPie CE threshold for marking packets",
-                   TimeValue (Time::Max ()),
-                   MakeTimeAccessor (&PieQueueDisc::m_ceThreshold),
-                   MakeTimeChecker ())
-    .AddAttribute ("UseL4s",
-                   "True to use L4S (only ECT1 packets are marked at CE threshold)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&PieQueueDisc::m_useL4s),
-                   MakeBooleanChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::PieQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<PieQueueDisc> ()
+            .AddAttribute ("MeanPktSize",
+                           "Average of packet size",
+                           UintegerValue (1000),
+                           MakeUintegerAccessor (&PieQueueDisc::m_meanPktSize),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("A",
+                           "Value of alpha",
+                           DoubleValue (0.125),
+                           MakeDoubleAccessor (&PieQueueDisc::m_a),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("B",
+                           "Value of beta",
+                           DoubleValue (1.25),
+                           MakeDoubleAccessor (&PieQueueDisc::m_b),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Tupdate",
+                           "Time period to calculate drop probability",
+                           TimeValue (MilliSeconds (15)),
+                           MakeTimeAccessor (&PieQueueDisc::m_tUpdate),
+                           MakeTimeChecker ())
+            .AddAttribute ("Supdate",
+                           "Start time of the update timer",
+                           TimeValue (Seconds (0)),
+                           MakeTimeAccessor (&PieQueueDisc::m_sUpdate),
+                           MakeTimeChecker ())
+            .AddAttribute ("MaxSize",
+                           "The maximum number of packets accepted by this queue disc",
+                           QueueSizeValue (QueueSize ("25p")),
+                           MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                           MakeQueueSizeChecker ())
+            .AddAttribute ("DequeueThreshold",
+                           "Minimum queue size in bytes before dequeue rate is measured",
+                           UintegerValue (16384),
+                           MakeUintegerAccessor (&PieQueueDisc::m_dqThreshold),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("QueueDelayReference",
+                           "Desired queue delay",
+                           TimeValue (MilliSeconds (15)),
+                           MakeTimeAccessor (&PieQueueDisc::m_qDelayRef),
+                           MakeTimeChecker ())
+            .AddAttribute ("MaxBurstAllowance",
+                           "Current max burst allowance before random drop",
+                           TimeValue (MilliSeconds (150)),
+                           MakeTimeAccessor (&PieQueueDisc::m_maxBurst),
+                           MakeTimeChecker ())
+            .AddAttribute ("UseDequeueRateEstimator",
+                           "Enable/Disable usage of Dequeue Rate Estimator",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&PieQueueDisc::m_useDqRateEstimator),
+                           MakeBooleanChecker ())
+            .AddAttribute ("UseCapDropAdjustment",
+                           "Enable/Disable Cap Drop Adjustment feature mentioned in RFC 8033",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&PieQueueDisc::m_isCapDropAdjustment),
+                           MakeBooleanChecker ())
+            .AddAttribute ("UseEcn",
+                           "True to use ECN (packets are marked instead of being dropped)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&PieQueueDisc::m_useEcn),
+                           MakeBooleanChecker ())
+            .AddAttribute ("MarkEcnThreshold",
+                           "ECN marking threshold (RFC 8033 suggests 0.1 (i.e., 10%) default)",
+                           DoubleValue (0.1),
+                           MakeDoubleAccessor (&PieQueueDisc::m_markEcnTh),
+                           MakeDoubleChecker<double> (0, 1))
+            .AddAttribute ("UseDerandomization",
+                           "Enable/Disable Derandomization feature mentioned in RFC 8033",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&PieQueueDisc::m_useDerandomization),
+                           MakeBooleanChecker ())
+            .AddAttribute ("ActiveThreshold",
+                           "Threshold for activating PIE (disabled by default)",
+                           TimeValue (Time::Max ()),
+                           MakeTimeAccessor (&PieQueueDisc::m_activeThreshold),
+                           MakeTimeChecker ())
+            .AddAttribute ("CeThreshold",
+                           "The FqPie CE threshold for marking packets",
+                           TimeValue (Time::Max ()),
+                           MakeTimeAccessor (&PieQueueDisc::m_ceThreshold),
+                           MakeTimeChecker ())
+            .AddAttribute ("UseL4s",
+                           "True to use L4S (only ECT1 packets are marked at CE threshold)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&PieQueueDisc::m_useL4s),
+                           MakeBooleanChecker ());
 
   return tid;
 }
 
 PieQueueDisc::PieQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE)
+    : QueueDisc (QueueDiscSizePolicy::SINGLE_INTERNAL_QUEUE)
 {
   NS_LOG_FUNCTION (this);
   m_uv = CreateObject<UniformRandomVariable> ();
@@ -184,7 +186,8 @@ PieQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
   if (item && m_useL4s)
     {
       uint8_t tosByte = 0;
-      if (item->GetUint8Value (QueueItem::IP_DSFIELD, tosByte) && (((tosByte & 0x3) == 1) || (tosByte & 0x3) == 3))
+      if (item->GetUint8Value (QueueItem::IP_DSFIELD, tosByte)
+          && (((tosByte & 0x3) == 1) || (tosByte & 0x3) == 3))
         {
           if ((tosByte & 0x3) == 1)
             {
@@ -207,7 +210,8 @@ PieQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
     }
   // isEct1 will be true only if L4S enabled as well as the packet is ECT1.
   // If L4S is enabled and packet is ECT1 then directly enqueue the packet.
-  else if ((m_activeThreshold == Time::Max () || m_active) && !isEct1 && DropEarly (item, nQueued.GetValue ()))
+  else if ((m_activeThreshold == Time::Max () || m_active) && !isEct1
+           && DropEarly (item, nQueued.GetValue ()))
     {
       if (!m_useEcn || m_dropProb >= m_markEcnTh || !Mark (item, UNFORCED_MARK))
         {
@@ -237,7 +241,8 @@ PieQueueDisc::DoEnqueue (Ptr<QueueDiscItem> item)
 
   // If queue has been Idle for a while, Turn OFF PIE
   // Reset Counters when accessing the queue after some idle period if PIE was active before
-  if (m_activeThreshold != Time::Max () && m_dropProb == 0 && m_qDelayOld.GetMilliSeconds () == 0 && m_qDelay.GetMilliSeconds () == 0)
+  if (m_activeThreshold != Time::Max () && m_dropProb == 0 && m_qDelayOld.GetMilliSeconds () == 0
+      && m_qDelay.GetMilliSeconds () == 0)
     {
       m_active = false;
       m_inMeasurement = false;
@@ -267,7 +272,8 @@ PieQueueDisc::InitializeParams (void)
   m_active = false;
 }
 
-bool PieQueueDisc::DropEarly (Ptr<QueueDiscItem> item, uint32_t qSize)
+bool
+PieQueueDisc::DropEarly (Ptr<QueueDiscItem> item, uint32_t qSize)
 {
   NS_LOG_FUNCTION (this << item << qSize);
   if (m_burstAllowance.GetSeconds () > 0)
@@ -322,7 +328,7 @@ bool PieQueueDisc::DropEarly (Ptr<QueueDiscItem> item, uint32_t qSize)
         }
     }
 
-  double u =  m_uv->GetValue ();
+  double u = m_uv->GetValue ();
   if (u > p)
     {
       return false;
@@ -331,7 +337,8 @@ bool PieQueueDisc::DropEarly (Ptr<QueueDiscItem> item, uint32_t qSize)
   return true;
 }
 
-void PieQueueDisc::CalculateP ()
+void
+PieQueueDisc::CalculateP ()
 {
   NS_LOG_FUNCTION (this);
   Time qDelay;
@@ -363,7 +370,8 @@ void PieQueueDisc::CalculateP ()
     }
   else
     {
-      p = m_a * (qDelay.GetSeconds () - m_qDelayRef.GetSeconds ()) + m_b * (qDelay.GetSeconds () - m_qDelayOld.GetSeconds ());
+      p = m_a * (qDelay.GetSeconds () - m_qDelayRef.GetSeconds ())
+          + m_b * (qDelay.GetSeconds () - m_qDelayOld.GetSeconds ());
       if (m_dropProb < 0.000001)
         {
           p /= 2048;
@@ -428,7 +436,7 @@ void PieQueueDisc::CalculateP ()
   // Section 4.4 #2
   if (m_burstAllowance < m_tUpdate)
     {
-      m_burstAllowance =  Seconds (0);
+      m_burstAllowance = Seconds (0);
     }
   else
     {
@@ -436,12 +444,16 @@ void PieQueueDisc::CalculateP ()
     }
 
   uint32_t burstResetLimit = static_cast<uint32_t> (BURST_RESET_TIMEOUT / m_tUpdate.GetSeconds ());
-  if ( (qDelay.GetSeconds () < 0.5 * m_qDelayRef.GetSeconds ()) && (m_qDelayOld.GetSeconds () < (0.5 * m_qDelayRef.GetSeconds ())) && (m_dropProb == 0) && !missingInitFlag )
+  if ((qDelay.GetSeconds () < 0.5 * m_qDelayRef.GetSeconds ())
+      && (m_qDelayOld.GetSeconds () < (0.5 * m_qDelayRef.GetSeconds ())) && (m_dropProb == 0)
+      && !missingInitFlag)
     {
       m_dqCount = DQCOUNT_INVALID;
       m_avgDqRate = 0.0;
     }
-  if ( (qDelay.GetSeconds () < 0.5 * m_qDelayRef.GetSeconds ()) && (m_qDelayOld.GetSeconds () < (0.5 * m_qDelayRef.GetSeconds ())) && (m_dropProb == 0) && (m_burstAllowance.GetSeconds () == 0))
+  if ((qDelay.GetSeconds () < 0.5 * m_qDelayRef.GetSeconds ())
+      && (m_qDelayOld.GetSeconds () < (0.5 * m_qDelayRef.GetSeconds ())) && (m_dropProb == 0)
+      && (m_burstAllowance.GetSeconds () == 0))
     {
       if (m_burstState == IN_BURST_PROTECTING)
         {
@@ -487,7 +499,8 @@ PieQueueDisc::DoDequeue ()
   if (m_useL4s)
     {
       uint8_t tosByte = 0;
-      if (item->GetUint8Value (QueueItem::IP_DSFIELD, tosByte) && (((tosByte & 0x3) == 1) || (tosByte & 0x3) == 3))
+      if (item->GetUint8Value (QueueItem::IP_DSFIELD, tosByte)
+          && (((tosByte & 0x3) == 1) || (tosByte & 0x3) == 3))
         {
           if ((tosByte & 0x3) == 1)
             {
@@ -497,7 +510,8 @@ PieQueueDisc::DoDequeue ()
             {
               NS_LOG_DEBUG ("CE packet " << static_cast<uint16_t> (tosByte & 0x3));
             }
-          if ((Now () - item->GetTimeStamp () > m_ceThreshold) && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
+          if ((Now () - item->GetTimeStamp () > m_ceThreshold)
+              && Mark (item, CE_THRESHOLD_EXCEEDED_MARK))
             {
               NS_LOG_LOGIC ("Marking due to CeThreshold " << m_ceThreshold.GetSeconds ());
             }
@@ -509,7 +523,7 @@ PieQueueDisc::DoDequeue ()
   // start the measurement cycle
   if (m_useDqRateEstimator)
     {
-      if ( (GetInternalQueue (0)->GetNBytes () >= m_dqThreshold) && (!m_inMeasurement) )
+      if ((GetInternalQueue (0)->GetNBytes () >= m_dqThreshold) && (!m_inMeasurement))
         {
           m_dqStart = Now ();
           m_dqCount = 0;
@@ -532,7 +546,8 @@ PieQueueDisc::DoDequeue ()
                     }
                   else
                     {
-                      m_avgDqRate = (0.5 * m_avgDqRate) + (0.5 * (m_dqCount / dqTime.GetSeconds ()));
+                      m_avgDqRate
+                          = (0.5 * m_avgDqRate) + (0.5 * (m_dqCount / dqTime.GetSeconds ()));
                     }
                 }
               NS_LOG_DEBUG ("Average Dequeue Rate after Dequeue: " << m_avgDqRate);
@@ -583,8 +598,9 @@ PieQueueDisc::CheckConfig (void)
   if (GetNInternalQueues () == 0)
     {
       // add  a DropTail queue
-      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem> >
-                          ("MaxSize", QueueSizeValue (GetMaxSize ())));
+      AddInternalQueue (CreateObjectWithAttributes<DropTailQueue<QueueDiscItem>> (
+          "MaxSize",
+          QueueSizeValue (GetMaxSize ())));
     }
 
   if (GetNInternalQueues () != 1)
@@ -596,4 +612,4 @@ PieQueueDisc::CheckConfig (void)
   return true;
 }
 
-} //namespace ns3
+} // namespace ns3

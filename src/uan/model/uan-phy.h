@@ -19,19 +19,18 @@
  *         Andrea Sacco <andrea.sacco85@gmail.com>
  */
 
-
 #ifndef UAN_PHY_H
 #define UAN_PHY_H
 
+#include "ns3/device-energy-model.h"
 #include "ns3/object.h"
 #include "ns3/uan-mac.h"
-#include "ns3/uan-tx-mode.h"
 #include "ns3/uan-prop-model.h"
 #include "ns3/uan-transducer.h"
-#include "ns3/device-energy-model.h"
+#include "ns3/uan-tx-mode.h"
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \ingroup uan
@@ -62,8 +61,7 @@ public:
                              double ambNoiseDb,
                              UanTxMode mode,
                              UanPdp pdp,
-                             const UanTransducer::ArrivalList &arrivalList
-                             ) const = 0;
+                             const UanTransducer::ArrivalList& arrivalList) const = 0;
   /**
    * Register this type.
    * \return The object TypeId.
@@ -79,17 +77,20 @@ public:
    * \param db dB value.
    * \return Value in kilopascals.
    */
-  inline double DbToKp (double db) const
+  inline double
+  DbToKp (double db) const
   {
     return std::pow (10, db / 10.0);
   }
+
   /**
    * Convert kilopascals to dB re 1 uPa.
    *
    * \param kp Value in kilopascals.
    * \return Valeu in dB re 1 uPa
    */
-  inline double KpToDb (double kp) const
+  inline double
+  KpToDb (double kp) const
   {
     return 10 * std::log10 (kp);
   }
@@ -97,7 +98,7 @@ public:
 protected:
   virtual void DoDispose (void);
 
-};  // class UanPhyCalcSinr
+}; // class UanPhyCalcSinr
 
 /**
  * \ingroup uan
@@ -132,8 +133,7 @@ public:
 protected:
   virtual void DoDispose (void);
 
-};  // class UanPhyPer
-
+}; // class UanPhyPer
 
 /**
  * \ingroup uan
@@ -148,7 +148,9 @@ class UanPhyListener
 public:
   /** Default destructor */
   virtual ~UanPhyListener ()
-  {}
+  {
+  }
+
   /** Called when UanPhy begins receiving packet. */
   virtual void NotifyRxStart (void) = 0;
   /** Called when UanPhy finishes receiving packet without error. */
@@ -167,7 +169,7 @@ public:
   virtual void NotifyTxStart (Time duration) = 0;
   /** Function called when Phy object finishes transmitting packet */
   virtual void NotifyTxEnd (void) = 0;
-};  // class UanPhyListener
+}; // class UanPhyListener
 
 /**
  * \ingroup uan
@@ -180,12 +182,12 @@ public:
   /// Enum defining possible Phy states.
   enum State
   {
-    IDLE,     //!< Idle state.
-    CCABUSY,  //!< Channel busy.
-    RX,       //!< Receiving.
-    TX,       //!< Transmitting.
-    SLEEP,    //!< Sleeping.
-    DISABLED  //!< Disabled.
+    IDLE,    //!< Idle state.
+    CCABUSY, //!< Channel busy.
+    RX,      //!< Receiving.
+    TX,      //!< Transmitting.
+    SLEEP,   //!< Sleeping.
+    DISABLED //!< Disabled.
   };
 
   /**
@@ -203,7 +205,7 @@ public:
    * \pname{arg1} Packet received successfully.
    * \pname{arg2} SNIR of packet.
    */
-  typedef Callback<void, Ptr<Packet>, double > RxErrCallback;
+  typedef Callback<void, Ptr<Packet>, double> RxErrCallback;
 
   /**
    * TracedCallback signature for UanPhy packet send/receive events.
@@ -212,8 +214,7 @@ public:
    * \param [in] sinr The SINR.
    * \param [in] mode The channel mode.
    */
-  typedef void (* TracedCallback)(Ptr<const Packet> pkt, double sinr, UanTxMode mode);
-
+  typedef void (*TracedCallback) (Ptr<const Packet> pkt, double sinr, UanTxMode mode);
 
   /**
    * Set the DeviceEnergyModel callback for UanPhy device.
@@ -242,7 +243,7 @@ public:
    *
    * \param listener New listener to register.
    */
-  virtual void RegisterListener (UanPhyListener *listener) = 0;
+  virtual void RegisterListener (UanPhyListener* listener) = 0;
 
   /**
    * Packet arriving from channel:  i.e.  leading bit of packet has arrived.
@@ -268,7 +269,6 @@ public:
    */
   virtual void SetReceiveErrorCallback (RxErrCallback cb) = 0;
 
-
   /**
    * Set the transmit power.
    *
@@ -291,7 +291,6 @@ public:
    * \param thresh Signal power threshold at receiver.
    */
   virtual void SetCcaThresholdDb (double thresh) = 0;
-
 
   /**
    * Get the current transmit power, in dB.
@@ -426,7 +425,6 @@ public:
    */
   virtual void SetSleepMode (bool sleep) = 0;
 
-
   /**
    * Called when the transducer begins transmitting a packet.
    *
@@ -511,7 +509,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  ns3::TracedCallback<Ptr<const Packet> > m_phyTxBeginTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_phyTxBeginTrace;
 
   /**
    * Trace source indicating a packet has been completely transmitted
@@ -519,7 +517,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  ns3::TracedCallback<Ptr<const Packet> > m_phyTxEndTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_phyTxEndTrace;
 
   /**
    * Trace source indicating a packet has been dropped by the device
@@ -527,7 +525,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  ns3::TracedCallback<Ptr<const Packet> > m_phyTxDropTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_phyTxDropTrace;
 
   /**
    * Trace source indicating a packet has begun being received
@@ -535,7 +533,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  ns3::TracedCallback<Ptr<const Packet> > m_phyRxBeginTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_phyRxBeginTrace;
 
   /**
    * Trace source indicating a packet has been completely received
@@ -543,7 +541,7 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  ns3::TracedCallback<Ptr<const Packet> > m_phyRxEndTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_phyRxEndTrace;
 
   /**
    * Trace source indicating a packet has been dropped by the device
@@ -551,9 +549,9 @@ private:
    *
    * \see class CallBackTraceSource
    */
-  ns3::TracedCallback<Ptr<const Packet> > m_phyRxDropTrace;
+  ns3::TracedCallback<Ptr<const Packet>> m_phyRxDropTrace;
 
-};  // class UanPhy
+}; // class UanPhy
 
 } // namespace ns3
 

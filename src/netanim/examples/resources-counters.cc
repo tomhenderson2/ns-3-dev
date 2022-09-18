@@ -16,19 +16,19 @@
  * Author: John Abraham <john.abraham.in@gmail.com>
  */
 
-#include <iostream>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
-#include "ns3/netanim-module.h"
 #include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/netanim-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-layout-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <iostream>
 
 using namespace ns3;
 
-AnimationInterface * pAnim = 0;
+AnimationInterface* pAnim = 0;
 
 /// RGB struture
 struct rgb
@@ -38,12 +38,10 @@ struct rgb
   uint8_t b; ///< blue
 };
 
-struct rgb colors [] = {
-  {
-    255, 0, 0
-  },                                   // Red
-  { 0, 255, 0 },                       // Blue
-  { 0, 0, 255 }                        // Green
+struct rgb colors[] = {
+  { 255, 0, 0 }, // Red
+  { 0, 255, 0 }, // Blue
+  { 0, 0, 255 }  // Green
 };
 
 uint32_t resourceId1;
@@ -52,7 +50,8 @@ uint32_t nodeCounterIdUint32;
 uint32_t nodeCounterIdDouble1;
 uint32_t nodeCounterIdDouble2;
 
-void modify ()
+void
+modify ()
 {
   std::ostringstream oss;
   oss << "Update:" << Simulator::Now ().GetSeconds ();
@@ -105,7 +104,7 @@ void modify ()
     }
 
   // Update Node Counter for node 0 and node 5, use some random number between 0 to 1000 for value
-  Ptr <UniformRandomVariable> rv = CreateObject<UniformRandomVariable> ();
+  Ptr<UniformRandomVariable> rv = CreateObject<UniformRandomVariable> ();
   pAnim->UpdateNodeCounter (nodeCounterIdUint32, 0, rv->GetValue (0, 1000));
   pAnim->UpdateNodeCounter (nodeCounterIdDouble1, 0, rv->GetValue (100.0, 200.0));
   pAnim->UpdateNodeCounter (nodeCounterIdDouble2, 0, rv->GetValue (300.0, 400.0));
@@ -114,29 +113,29 @@ void modify ()
   pAnim->UpdateNodeCounter (nodeCounterIdDouble2, 5, rv->GetValue (300.0, 400.0));
 
   if (Simulator::Now ().GetSeconds () < 10) // This is important or the simulation
-    {// will run endlessly
+    {                                       // will run endlessly
       Simulator::Schedule (Seconds (0.1), modify);
     }
-
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   Config::SetDefault ("ns3::OnOffApplication::PacketSize", UintegerValue (512));
   Config::SetDefault ("ns3::OnOffApplication::DataRate", StringValue ("500kb/s"));
 
-  uint32_t    nLeftLeaf = 5;
-  uint32_t    nRightLeaf = 5;
-  uint32_t    nLeaf = 0; // If non-zero, number of both left and right
-  std::string animFile = "resources_demo.xml";   // Name of file for animation output
+  uint32_t nLeftLeaf = 5;
+  uint32_t nRightLeaf = 5;
+  uint32_t nLeaf = 0;                          // If non-zero, number of both left and right
+  std::string animFile = "resources_demo.xml"; // Name of file for animation output
 
   CommandLine cmd (__FILE__);
   cmd.AddValue ("nLeftLeaf", "Number of left side leaf nodes", nLeftLeaf);
-  cmd.AddValue ("nRightLeaf","Number of right side leaf nodes", nRightLeaf);
-  cmd.AddValue ("nLeaf",     "Number of left and right side leaf nodes", nLeaf);
-  cmd.AddValue ("animFile",  "File Name for Animation Output", animFile);
+  cmd.AddValue ("nRightLeaf", "Number of right side leaf nodes", nRightLeaf);
+  cmd.AddValue ("nLeaf", "Number of left and right side leaf nodes", nLeaf);
+  cmd.AddValue ("animFile", "File Name for Animation Output", animFile);
 
-  cmd.Parse (argc,argv);
+  cmd.Parse (argc, argv);
   if (nLeaf > 0)
     {
       nLeftLeaf = nLeaf;
@@ -145,14 +144,16 @@ int main (int argc, char *argv[])
 
   // Create the point-to-point link helpers
   PointToPointHelper pointToPointRouter;
-  pointToPointRouter.SetDeviceAttribute  ("DataRate", StringValue ("10Mbps"));
+  pointToPointRouter.SetDeviceAttribute ("DataRate", StringValue ("10Mbps"));
   pointToPointRouter.SetChannelAttribute ("Delay", StringValue ("1ms"));
   PointToPointHelper pointToPointLeaf;
-  pointToPointLeaf.SetDeviceAttribute    ("DataRate", StringValue ("10Mbps"));
-  pointToPointLeaf.SetChannelAttribute   ("Delay", StringValue ("1ms"));
+  pointToPointLeaf.SetDeviceAttribute ("DataRate", StringValue ("10Mbps"));
+  pointToPointLeaf.SetChannelAttribute ("Delay", StringValue ("1ms"));
 
-  PointToPointDumbbellHelper d (nLeftLeaf, pointToPointLeaf,
-                                nRightLeaf, pointToPointLeaf,
+  PointToPointDumbbellHelper d (nLeftLeaf,
+                                pointToPointLeaf,
+                                nRightLeaf,
+                                pointToPointLeaf,
                                 pointToPointRouter);
 
   // Install Stack
@@ -167,10 +168,8 @@ int main (int argc, char *argv[])
   d.BoundingBox (1, 1, 100, 100);
   // Install on/off app on all right side nodes
   OnOffHelper clientHelper ("ns3::UdpSocketFactory", Address ());
-  clientHelper.SetAttribute
-    ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max=1.]"));
-  clientHelper.SetAttribute
-    ("OffTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max=1.]"));
+  clientHelper.SetAttribute ("OnTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max=1.]"));
+  clientHelper.SetAttribute ("OffTime", StringValue ("ns3::UniformRandomVariable[Min=0.|Max=1.]"));
   ApplicationContainer clientApps;
 
   for (uint32_t i = 0; i < d.RightCount (); ++i)
@@ -186,19 +185,25 @@ int main (int argc, char *argv[])
 
   // Set the bounding box for animation
 
-
   // Create the animation object and configure for specified output
   pAnim = new AnimationInterface (animFile);
   // Provide the absolute path to the resource
   resourceId1 = pAnim->AddResource ("/Users/john/ns3/netanim-3.105/ns-3-logo1.png");
   resourceId2 = pAnim->AddResource ("/Users/john/ns3/netanim-3.105/ns-3-logo2.png");
-  pAnim->SetBackgroundImage ("/Users/john/ns3/netanim-3.105/ns-3-background.png", 0, 0, 0.2, 0.2, 0.1);
-
+  pAnim->SetBackgroundImage ("/Users/john/ns3/netanim-3.105/ns-3-background.png",
+                             0,
+                             0,
+                             0.2,
+                             0.2,
+                             0.1);
 
   // Add a node counter
-  nodeCounterIdUint32 = pAnim->AddNodeCounter ("Uint32 Counter", AnimationInterface::UINT32_COUNTER);
-  nodeCounterIdDouble1 = pAnim->AddNodeCounter ("Double Counter 1", AnimationInterface::DOUBLE_COUNTER);
-  nodeCounterIdDouble2 = pAnim->AddNodeCounter ("Double Counter 2", AnimationInterface::DOUBLE_COUNTER);
+  nodeCounterIdUint32
+      = pAnim->AddNodeCounter ("Uint32 Counter", AnimationInterface::UINT32_COUNTER);
+  nodeCounterIdDouble1
+      = pAnim->AddNodeCounter ("Double Counter 1", AnimationInterface::DOUBLE_COUNTER);
+  nodeCounterIdDouble2
+      = pAnim->AddNodeCounter ("Double Counter 2", AnimationInterface::DOUBLE_COUNTER);
 
   Simulator::Schedule (Seconds (0.1), modify);
 
@@ -211,4 +216,3 @@ int main (int argc, char *argv[])
   delete pAnim;
   return 0;
 }
-

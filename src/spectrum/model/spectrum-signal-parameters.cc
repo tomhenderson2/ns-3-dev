@@ -18,15 +18,14 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include <ns3/spectrum-signal-parameters.h>
-#include <ns3/spectrum-phy.h>
-#include <ns3/spectrum-value.h>
-#include <ns3/log.h>
 #include <ns3/antenna-model.h>
+#include <ns3/log.h>
+#include <ns3/spectrum-phy.h>
+#include <ns3/spectrum-signal-parameters.h>
+#include <ns3/spectrum-value.h>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SpectrumSignalParameters");
 
@@ -55,7 +54,5 @@ SpectrumSignalParameters::Copy () const
   NS_LOG_FUNCTION (this);
   return Create<SpectrumSignalParameters> (*this);
 }
-
-
 
 } // namespace ns3

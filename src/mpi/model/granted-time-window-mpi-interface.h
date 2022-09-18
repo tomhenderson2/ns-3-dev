@@ -28,17 +28,17 @@
 #ifndef NS3_GRANTED_TIME_WINDOW_MPI_INTERFACE_H
 #define NS3_GRANTED_TIME_WINDOW_MPI_INTERFACE_H
 
-#include <stdint.h>
-#include <list>
-
-#include "ns3/nstime.h"
-#include "ns3/buffer.h"
-
+#include "mpi.h"
 #include "parallel-communication-interface.h"
 
-#include "mpi.h"
+#include "ns3/buffer.h"
+#include "ns3/nstime.h"
 
-namespace ns3 {
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * maximum MPI message size for easy
@@ -74,8 +74,8 @@ public:
   MPI_Request* GetRequest ();
 
 private:
-  uint8_t* m_buffer;      /**< The buffer. */
-  MPI_Request m_request;  /**< The MPI request handle. */
+  uint8_t* m_buffer;     /**< The buffer. */
+  MPI_Request m_request; /**< The MPI request handle. */
 };
 
 class Packet;
@@ -90,8 +90,7 @@ class DistributedSimulatorImpl;
  * to interface between NS3 and the communications layer being
  * used for inter-task packet transfers.
  */
-class GrantedTimeWindowMpiInterface : public ParallelCommunicationInterface,
-                                             Object
+class GrantedTimeWindowMpiInterface : public ParallelCommunicationInterface, Object
 {
 public:
   /**
@@ -108,11 +107,10 @@ public:
   virtual void Enable (int* pargc, char*** pargv);
   virtual void Enable (MPI_Comm communicator);
   virtual void Disable ();
-  virtual void SendPacket (Ptr<Packet> p, const Time &rxTime, uint32_t node, uint32_t dev);
+  virtual void SendPacket (Ptr<Packet> p, const Time& rxTime, uint32_t node, uint32_t dev);
   virtual MPI_Comm GetCommunicator ();
 
 private:
-
   /*
    * The granted time window implementation is a collaboration of several
    * classes.  Methods that should be invoked only by the
@@ -150,19 +148,19 @@ private:
   static uint32_t g_txCount;
 
   /** Has this interface been enabled. */
-  static bool     g_enabled;
+  static bool g_enabled;
 
   /**
    * Has MPI Init been called by this interface.
    * Alternatively user supplies a communicator.
    */
-  static bool     g_mpiInitCalled;
+  static bool g_mpiInitCalled;
 
   /** Pending non-blocking receives. */
   static MPI_Request* g_requests;
 
   /** Data buffers for non-blocking reads. */
-  static char**   g_pRxBuffers;
+  static char** g_pRxBuffers;
 
   /** List of pending non-blocking sends. */
   static std::list<SentBuffer> g_pendingTx;

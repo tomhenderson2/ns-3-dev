@@ -58,20 +58,20 @@
 // Note that certain mobility patterns may cause packet forwarding
 // to fail (if nodes become disconnected)
 
+#include "ns3/animation-interface.h"
 #include "ns3/command-line.h"
-#include "ns3/string.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/ssid.h"
-#include "ns3/mobility-helper.h"
+#include "ns3/csma-helper.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/on-off-helper.h"
-#include "ns3/yans-wifi-channel.h"
-#include "ns3/qos-txop.h"
-#include "ns3/packet-sink-helper.h"
+#include "ns3/mobility-helper.h"
 #include "ns3/olsr-helper.h"
-#include "ns3/csma-helper.h"
-#include "ns3/animation-interface.h"
+#include "ns3/on-off-helper.h"
+#include "ns3/packet-sink-helper.h"
+#include "ns3/qos-txop.h"
+#include "ns3/ssid.h"
+#include "ns3/string.h"
+#include "ns3/yans-wifi-channel.h"
+#include "ns3/yans-wifi-helper.h"
 
 using namespace ns3;
 
@@ -88,11 +88,12 @@ static void
 CourseChangeCallback (std::string path, Ptr<const MobilityModel> model)
 {
   Vector position = model->GetPosition ();
-  std::cout << "CourseChange " << path << " x=" << position.x << ", y=" << position.y << ", z=" << position.z << std::endl;
+  std::cout << "CourseChange " << path << " x=" << position.x << ", y=" << position.y
+            << ", z=" << position.z << std::endl;
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   //
   // First, we declare and initialize a few local variables that control some
@@ -121,7 +122,9 @@ main (int argc, char *argv[])
   cmd.AddValue ("infraNodes", "number of leaf nodes", infraNodes);
   cmd.AddValue ("lanNodes", "number of LAN nodes", lanNodes);
   cmd.AddValue ("stopTime", "simulation stop time (seconds)", stopTime);
-  cmd.AddValue ("useCourseChangeCallback", "whether to enable course change tracing", useCourseChangeCallback);
+  cmd.AddValue ("useCourseChangeCallback",
+                "whether to enable course change tracing",
+                useCourseChangeCallback);
 
   //
   // The system global variables and the local values added to the argument
@@ -154,7 +157,8 @@ main (int argc, char *argv[])
   WifiMacHelper mac;
   mac.SetType ("ns3::AdhocWifiMac");
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode", StringValue ("OfdmRate54Mbps"));
+                                "DataMode",
+                                StringValue ("OfdmRate54Mbps"));
   YansWifiPhyHelper wifiPhy;
   wifiPhy.SetPcapDataLinkType (WifiPhyHelper::DLT_IEEE802_11_RADIO);
   YansWifiChannelHelper wifiChannel = YansWifiChannelHelper::Default ();
@@ -186,16 +190,25 @@ main (int argc, char *argv[])
   //
   MobilityHelper mobility;
   mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (20.0),
-                                 "MinY", DoubleValue (20.0),
-                                 "DeltaX", DoubleValue (20.0),
-                                 "DeltaY", DoubleValue (20.0),
-                                 "GridWidth", UintegerValue (5),
-                                 "LayoutType", StringValue ("RowFirst"));
+                                 "MinX",
+                                 DoubleValue (20.0),
+                                 "MinY",
+                                 DoubleValue (20.0),
+                                 "DeltaX",
+                                 DoubleValue (20.0),
+                                 "DeltaY",
+                                 DoubleValue (20.0),
+                                 "GridWidth",
+                                 UintegerValue (5),
+                                 "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::RandomDirection2dMobilityModel",
-                             "Bounds", RectangleValue (Rectangle (-500, 500, -500, 500)),
-                             "Speed", StringValue ("ns3::ConstantRandomVariable[Constant=2]"),
-                             "Pause", StringValue ("ns3::ConstantRandomVariable[Constant=0.2]"));
+                             "Bounds",
+                             RectangleValue (Rectangle (-500, 500, -500, 500)),
+                             "Speed",
+                             StringValue ("ns3::ConstantRandomVariable[Constant=2]"),
+                             "Pause",
+                             StringValue ("ns3::ConstantRandomVariable[Constant=0.2]"));
   mobility.Install (backbone);
 
   ///////////////////////////////////////////////////////////////////////////
@@ -207,7 +220,6 @@ main (int argc, char *argv[])
   // Reset the address base-- all of the CSMA networks will be in
   // the "172.16 address space
   ipAddrs.SetBase ("172.16.0.0", "255.255.255.0");
-
 
   for (uint32_t i = 0; i < backboneNodes; ++i)
     {
@@ -226,8 +238,7 @@ main (int argc, char *argv[])
       // collection.
       //
       CsmaHelper csma;
-      csma.SetChannelAttribute ("DataRate",
-                                DataRateValue (DataRate (5000000)));
+      csma.SetChannelAttribute ("DataRate", DataRateValue (DataRate (5000000)));
       csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
       NetDeviceContainer lanDevices = csma.Install (lan);
       //
@@ -249,8 +260,7 @@ main (int argc, char *argv[])
       // to each of the nodes we just finished building.
       //
       MobilityHelper mobilityLan;
-      Ptr<ListPositionAllocator> subnetAlloc =
-        CreateObject<ListPositionAllocator> ();
+      Ptr<ListPositionAllocator> subnetAlloc = CreateObject<ListPositionAllocator> ();
       for (uint32_t j = 0; j < newLanNodes.GetN (); ++j)
         {
           subnetAlloc->Add (Vector (0.0, j * 10 + 10, 0.0));
@@ -296,12 +306,10 @@ main (int argc, char *argv[])
       ssidString += ss.str ();
       Ssid ssid = Ssid (ssidString);
       // setup stas
-      macInfra.SetType ("ns3::StaWifiMac",
-                        "Ssid", SsidValue (ssid));
+      macInfra.SetType ("ns3::StaWifiMac", "Ssid", SsidValue (ssid));
       NetDeviceContainer staDevices = wifiInfra.Install (wifiPhy, macInfra, stas);
       // setup ap.
-      macInfra.SetType ("ns3::ApWifiMac",
-                        "Ssid", SsidValue (ssid));
+      macInfra.SetType ("ns3::ApWifiMac", "Ssid", SsidValue (ssid));
       NetDeviceContainer apDevices = wifiInfra.Install (wifiPhy, macInfra, backbone.Get (i));
       // Collect all of these new devices
       NetDeviceContainer infraDevices (apDevices, staDevices);
@@ -323,8 +331,7 @@ main (int argc, char *argv[])
       // The new wireless nodes need a mobility model so we aggregate one
       // to each of the nodes we just finished building.
       //
-      Ptr<ListPositionAllocator> subnetAlloc =
-        CreateObject<ListPositionAllocator> ();
+      Ptr<ListPositionAllocator> subnetAlloc = CreateObject<ListPositionAllocator> ();
       for (uint32_t j = 0; j < infra.GetN (); ++j)
         {
           subnetAlloc->Add (Vector (0.0, j, 0.0));
@@ -332,9 +339,12 @@ main (int argc, char *argv[])
       mobility.PushReferenceMobilityModel (backbone.Get (i));
       mobility.SetPositionAllocator (subnetAlloc);
       mobility.SetMobilityModel ("ns3::RandomDirection2dMobilityModel",
-                                 "Bounds", RectangleValue (Rectangle (-10, 10, -10, 10)),
-                                 "Speed", StringValue ("ns3::ConstantRandomVariable[Constant=3]"),
-                                 "Pause", StringValue ("ns3::ConstantRandomVariable[Constant=0.4]"));
+                                 "Bounds",
+                                 RectangleValue (Rectangle (-10, 10, -10, 10)),
+                                 "Speed",
+                                 StringValue ("ns3::ConstantRandomVariable[Constant=3]"),
+                                 "Pause",
+                                 StringValue ("ns3::ConstantRandomVariable[Constant=0.4]"));
       mobility.Install (stas);
     }
 
@@ -351,7 +361,7 @@ main (int argc, char *argv[])
   // causing packets to traverse CSMA to adhoc to infrastructure links
 
   NS_LOG_INFO ("Create Applications.");
-  uint16_t port = 9;   // Discard port (RFC 863)
+  uint16_t port = 9; // Discard port (RFC 863)
 
   // Let's make sure that the user does not define too few nodes
   // to make this example work.  We need lanNodes > 1  and infraNodes > 1
@@ -360,21 +370,20 @@ main (int argc, char *argv[])
   // Conveniently, the variable "backboneNodes" holds this node index value
   Ptr<Node> appSource = NodeList::GetNode (backboneNodes);
   // We want the sink to be the last node created in the topology.
-  uint32_t lastNodeIndex = backboneNodes + backboneNodes * (lanNodes - 1) + backboneNodes * (infraNodes - 1) - 1;
+  uint32_t lastNodeIndex
+      = backboneNodes + backboneNodes * (lanNodes - 1) + backboneNodes * (infraNodes - 1) - 1;
   Ptr<Node> appSink = NodeList::GetNode (lastNodeIndex);
   // Let's fetch the IP address of the last node, which is on Ipv4Interface 1
   Ipv4Address remoteAddr = appSink->GetObject<Ipv4> ()->GetAddress (1, 0).GetLocal ();
 
-  OnOffHelper onoff ("ns3::UdpSocketFactory",
-                     Address (InetSocketAddress (remoteAddr, port)));
+  OnOffHelper onoff ("ns3::UdpSocketFactory", Address (InetSocketAddress (remoteAddr, port)));
 
   ApplicationContainer apps = onoff.Install (appSource);
   apps.Start (Seconds (3));
   apps.Stop (Seconds (stopTime - 1));
 
   // Create a packet sink to receive these packets
-  PacketSinkHelper sink ("ns3::UdpSocketFactory",
-                         InetSocketAddress (Ipv4Address::GetAny (), port));
+  PacketSinkHelper sink ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), port));
   apps = sink.Install (appSink);
   apps.Start (Seconds (3));
 
@@ -405,7 +414,8 @@ main (int argc, char *argv[])
 
   if (useCourseChangeCallback == true)
     {
-      Config::Connect ("/NodeList/*/$ns3::MobilityModel/CourseChange", MakeCallback (&CourseChangeCallback));
+      Config::Connect ("/NodeList/*/$ns3::MobilityModel/CourseChange",
+                       MakeCallback (&CourseChangeCallback));
     }
 
   AnimationInterface anim ("mixed-wireless.xml");

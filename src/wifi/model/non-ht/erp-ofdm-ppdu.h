@@ -30,7 +30,8 @@
  * Declaration of ns3::ErpOfdmPpdu class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiPsdu;
 
@@ -53,8 +54,11 @@ public:
    * \param band the WifiPhyBand used for the transmission of this PPDU
    * \param uid the unique ID of this PPDU
    */
-  ErpOfdmPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector,
-               uint16_t txCenterFreq, WifiPhyBand band, uint64_t uid);
+  ErpOfdmPpdu (Ptr<const WifiPsdu> psdu,
+               const WifiTxVector& txVector,
+               uint16_t txCenterFreq,
+               WifiPhyBand band,
+               uint64_t uid);
   /**
    * Destructor for ErpOfdmPpdu.
    */
@@ -64,8 +68,8 @@ public:
 
 private:
   WifiTxVector DoGetTxVector (void) const override;
-}; //class ErpOfdmPpdu
+}; // class ErpOfdmPpdu
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* ERP_OFDM_PPDU_H */

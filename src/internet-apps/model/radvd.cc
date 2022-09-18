@@ -21,27 +21,27 @@
  */
 
 #include "radvd.h"
-#include "ns3/log.h"
+
 #include "ns3/abort.h"
-#include "ns3/ipv6-address.h"
-#include "ns3/nstime.h"
-#include "ns3/simulator.h"
-#include "ns3/packet.h"
-#include "ns3/net-device.h"
-#include "ns3/uinteger.h"
-#include "ns3/inet6-socket-address.h"
-#include "ns3/ipv6.h"
-#include "ns3/ipv6-l3-protocol.h"
-#include "ns3/ipv6-interface.h"
-#include "ns3/ipv6-raw-socket-factory.h"
-#include "ns3/ipv6-packet-info-tag.h"
-#include "ns3/ipv6-header.h"
 #include "ns3/icmpv6-header.h"
-#include "ns3/string.h"
+#include "ns3/inet6-socket-address.h"
+#include "ns3/ipv6-address.h"
+#include "ns3/ipv6-header.h"
+#include "ns3/ipv6-interface.h"
+#include "ns3/ipv6-l3-protocol.h"
+#include "ns3/ipv6-packet-info-tag.h"
+#include "ns3/ipv6-raw-socket-factory.h"
+#include "ns3/ipv6.h"
+#include "ns3/log.h"
+#include "ns3/net-device.h"
+#include "ns3/nstime.h"
+#include "ns3/packet.h"
 #include "ns3/pointer.h"
 #include "ns3/random-variable-stream.h"
+#include "ns3/simulator.h"
 #include "ns3/socket.h"
-
+#include "ns3/string.h"
+#include "ns3/uinteger.h"
 
 namespace ns3
 {
@@ -50,17 +50,20 @@ NS_LOG_COMPONENT_DEFINE ("RadvdApplication");
 
 NS_OBJECT_ENSURE_REGISTERED (Radvd);
 
-TypeId Radvd::GetTypeId ()
+TypeId
+Radvd::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::Radvd")
-    .SetParent<Application> ()
-    .SetGroupName ("Internet-Apps")
-    .AddConstructor<Radvd> ()
-    .AddAttribute ("AdvertisementJitter",
-                   "Uniform variable to provide jitter between min and max values of AdvInterval",
-                   StringValue ("ns3::UniformRandomVariable"),
-                   MakePointerAccessor (&Radvd::m_jitter),
-                   MakePointerChecker<UniformRandomVariable> ());
+  static TypeId tid
+      = TypeId ("ns3::Radvd")
+            .SetParent<Application> ()
+            .SetGroupName ("Internet-Apps")
+            .AddConstructor<Radvd> ()
+            .AddAttribute (
+                "AdvertisementJitter",
+                "Uniform variable to provide jitter between min and max values of AdvInterval",
+                StringValue ("ns3::UniformRandomVariable"),
+                MakePointerAccessor (&Radvd::m_jitter),
+                MakePointerChecker<UniformRandomVariable> ());
   return tid;
 }
 
@@ -80,7 +83,8 @@ Radvd::~Radvd ()
   m_recvSocket = 0;
 }
 
-void Radvd::DoDispose ()
+void
+Radvd::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -96,7 +100,8 @@ void Radvd::DoDispose ()
   Application::DoDispose ();
 }
 
-void Radvd::StartApplication ()
+void
+Radvd::StartApplication ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -119,8 +124,13 @@ void Radvd::StartApplication ()
     {
       if ((*it)->IsSendAdvert ())
         {
-          m_unsolicitedEventIds[(*it)->GetInterface ()] = Simulator::Schedule (Seconds (0.), &Radvd::Send,
-                                                                               this, (*it), Ipv6Address::GetAllNodesMulticast (), true);
+          m_unsolicitedEventIds[(*it)->GetInterface ()]
+              = Simulator::Schedule (Seconds (0.),
+                                     &Radvd::Send,
+                                     this,
+                                     (*it),
+                                     Ipv6Address::GetAllNodesMulticast (),
+                                     true);
         }
 
       if (m_sendSockets.find ((*it)->GetInterface ()) == m_sendSockets.end ())
@@ -129,20 +139,24 @@ void Radvd::StartApplication ()
           Ptr<Ipv6Interface> iFace = ipv6->GetInterface ((*it)->GetInterface ());
 
           m_sendSockets[(*it)->GetInterface ()] = Socket::CreateSocket (GetNode (), tid);
-          m_sendSockets[(*it)->GetInterface ()]->Bind (Inet6SocketAddress (iFace->GetLinkLocalAddress ().GetAddress (), 0));
-          m_sendSockets[(*it)->GetInterface ()]->SetAttribute ("Protocol", UintegerValue (Ipv6Header::IPV6_ICMPV6));
+          m_sendSockets[(*it)->GetInterface ()]->Bind (
+              Inet6SocketAddress (iFace->GetLinkLocalAddress ().GetAddress (), 0));
+          m_sendSockets[(*it)->GetInterface ()]->SetAttribute (
+              "Protocol",
+              UintegerValue (Ipv6Header::IPV6_ICMPV6));
           m_sendSockets[(*it)->GetInterface ()]->ShutdownRecv ();
         }
     }
 }
 
-void Radvd::StopApplication ()
+void
+Radvd::StopApplication ()
 {
   NS_LOG_FUNCTION (this);
 
   if (m_recvSocket)
     {
-      m_recvSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+      m_recvSocket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
     }
 
   for (EventIdMapI it = m_unsolicitedEventIds.begin (); it != m_unsolicitedEventIds.end (); ++it)
@@ -158,21 +172,23 @@ void Radvd::StopApplication ()
   m_solicitedEventIds.clear ();
 }
 
-void Radvd::AddConfiguration (Ptr<RadvdInterface> routerInterface)
+void
+Radvd::AddConfiguration (Ptr<RadvdInterface> routerInterface)
 {
   NS_LOG_FUNCTION (this << routerInterface);
   m_configurations.push_back (routerInterface);
 }
 
 int64_t
-Radvd:: AssignStreams (int64_t stream)
+Radvd::AssignStreams (int64_t stream)
 {
   NS_LOG_FUNCTION (this << stream);
   m_jitter->SetStream (stream);
   return 1;
 }
 
-void Radvd::Send (Ptr<RadvdInterface> config, Ipv6Address dst, bool reschedule)
+void
+Radvd::Send (Ptr<RadvdInterface> config, Ipv6Address dst, bool reschedule)
 {
   NS_LOG_FUNCTION (this << dst << reschedule);
 
@@ -186,7 +202,7 @@ void Radvd::Send (Ptr<RadvdInterface> config, Ipv6Address dst, bool reschedule)
   Icmpv6OptionMtu mtuHdr;
   Icmpv6OptionPrefixInformation prefixHdr;
 
-  std::list<Ptr<RadvdPrefix> > prefixes = config->GetPrefixes ();
+  std::list<Ptr<RadvdPrefix>> prefixes = config->GetPrefixes ();
   Ptr<Packet> p = Create<Packet> ();
   Ptr<Ipv6> ipv6 = GetNode ()->GetObject<Ipv6> ();
 
@@ -215,7 +231,8 @@ void Radvd::Send (Ptr<RadvdInterface> config, Ipv6Address dst, bool reschedule)
     }
 
   /* add list of prefixes */
-  for (std::list<Ptr<RadvdPrefix> >::const_iterator jt = prefixes.begin (); jt != prefixes.end (); jt++)
+  for (std::list<Ptr<RadvdPrefix>>::const_iterator jt = prefixes.begin (); jt != prefixes.end ();
+       jt++)
     {
       uint8_t flags = 0;
       prefixHdr = Icmpv6OptionPrefixInformation ();
@@ -252,7 +269,10 @@ void Radvd::Send (Ptr<RadvdInterface> config, Ipv6Address dst, bool reschedule)
    * we always send RA with router's link-local address, we can
    * calculate checksum here.
    */
-  raHdr.CalculatePseudoHeaderChecksum (src, dst, p->GetSize () + raHdr.GetSerializedSize (), 58 /* ICMPv6 */);
+  raHdr.CalculatePseudoHeaderChecksum (src,
+                                       dst,
+                                       p->GetSize () + raHdr.GetSerializedSize (),
+                                       58 /* ICMPv6 */);
   p->AddHeader (raHdr);
 
   /* Router advertisements MUST always have a ttl of 255
@@ -268,7 +288,9 @@ void Radvd::Send (Ptr<RadvdInterface> config, Ipv6Address dst, bool reschedule)
 
   if (reschedule)
     {
-      uint64_t delay = static_cast<uint64_t> (m_jitter->GetValue (config->GetMinRtrAdvInterval (), config->GetMaxRtrAdvInterval ()) + 0.5);
+      uint64_t delay = static_cast<uint64_t> (
+          m_jitter->GetValue (config->GetMinRtrAdvInterval (), config->GetMaxRtrAdvInterval ())
+          + 0.5);
       if (config->IsInitialRtrAdv ())
         {
           if (delay > MAX_INITIAL_RTR_ADVERT_INTERVAL)
@@ -279,11 +301,18 @@ void Radvd::Send (Ptr<RadvdInterface> config, Ipv6Address dst, bool reschedule)
 
       NS_LOG_INFO ("Reschedule in " << delay << " milliseconds");
       Time t = MilliSeconds (delay);
-      m_unsolicitedEventIds[config->GetInterface ()] = Simulator::Schedule (t, &Radvd::Send, this, config, Ipv6Address::GetAllNodesMulticast (), true);
+      m_unsolicitedEventIds[config->GetInterface ()]
+          = Simulator::Schedule (t,
+                                 &Radvd::Send,
+                                 this,
+                                 config,
+                                 Ipv6Address::GetAllNodesMulticast (),
+                                 true);
     }
 }
 
-void Radvd::HandleRead (Ptr<Socket> socket)
+void
+Radvd::HandleRead (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);
   Ptr<Packet> packet = 0;
@@ -310,61 +339,74 @@ void Radvd::HandleRead (Ptr<Socket> socket)
 
           packet->RemoveHeader (hdr);
           uint8_t type;
-          packet->CopyData (&type, sizeof(type));
+          packet->CopyData (&type, sizeof (type));
 
           switch (type)
             {
-              case Icmpv6Header::ICMPV6_ND_ROUTER_SOLICITATION:
-                packet->RemoveHeader (rsHdr);
-                NS_LOG_INFO ("Received ICMPv6 Router Solicitation from " << hdr.GetSource () << " code = " << (uint32_t)rsHdr.GetCode ());
+            case Icmpv6Header::ICMPV6_ND_ROUTER_SOLICITATION:
+              packet->RemoveHeader (rsHdr);
+              NS_LOG_INFO ("Received ICMPv6 Router Solicitation from "
+                           << hdr.GetSource () << " code = " << (uint32_t)rsHdr.GetCode ());
 
-                for (RadvdInterfaceListCI it = m_configurations.begin (); it != m_configurations.end (); it++)
-                  {
-                    if (ipInterfaceIndex == (*it)->GetInterface ())
-                      {
-                        /* calculate minimum delay between RA */
-                        delay = static_cast<uint64_t> (m_jitter->GetValue (0, MAX_RA_DELAY_TIME) + 0.5);
-                        t = Simulator::Now () + MilliSeconds (delay); /* absolute time of solicited RA */
+              for (RadvdInterfaceListCI it = m_configurations.begin ();
+                   it != m_configurations.end ();
+                   it++)
+                {
+                  if (ipInterfaceIndex == (*it)->GetInterface ())
+                    {
+                      /* calculate minimum delay between RA */
+                      delay
+                          = static_cast<uint64_t> (m_jitter->GetValue (0, MAX_RA_DELAY_TIME) + 0.5);
+                      t = Simulator::Now ()
+                          + MilliSeconds (delay); /* absolute time of solicited RA */
 
-                        if (Simulator::Now () < (*it)->GetLastRaTxTime () + MilliSeconds (MIN_DELAY_BETWEEN_RAS) )
-                          {
-                            t += MilliSeconds (MIN_DELAY_BETWEEN_RAS);
-                          }
+                      if (Simulator::Now ()
+                          < (*it)->GetLastRaTxTime () + MilliSeconds (MIN_DELAY_BETWEEN_RAS))
+                        {
+                          t += MilliSeconds (MIN_DELAY_BETWEEN_RAS);
+                        }
 
-                        /* if our solicited RA is before the next periodic RA, we schedule it */
-                        bool scheduleSingle = true;
+                      /* if our solicited RA is before the next periodic RA, we schedule it */
+                      bool scheduleSingle = true;
 
-                        if (m_solicitedEventIds.find ((*it)->GetInterface ()) != m_solicitedEventIds.end ())
-                          {
-                            if (m_solicitedEventIds[(*it)->GetInterface ()].IsRunning ())
-                              {
-                                scheduleSingle = false;
-                              }
-                          }
+                      if (m_solicitedEventIds.find ((*it)->GetInterface ())
+                          != m_solicitedEventIds.end ())
+                        {
+                          if (m_solicitedEventIds[(*it)->GetInterface ()].IsRunning ())
+                            {
+                              scheduleSingle = false;
+                            }
+                        }
 
-                        if (m_unsolicitedEventIds.find ((*it)->GetInterface ()) != m_unsolicitedEventIds.end ())
-                          {
-                            if (t.GetTimeStep () > static_cast<int64_t> (m_unsolicitedEventIds[(*it)->GetInterface ()].GetTs ()))
-                              {
-                                scheduleSingle = false;
-                              }
-                          }
+                      if (m_unsolicitedEventIds.find ((*it)->GetInterface ())
+                          != m_unsolicitedEventIds.end ())
+                        {
+                          if (t.GetTimeStep () > static_cast<int64_t> (
+                                  m_unsolicitedEventIds[(*it)->GetInterface ()].GetTs ()))
+                            {
+                              scheduleSingle = false;
+                            }
+                        }
 
-                        if (scheduleSingle)
-                          {
-                            NS_LOG_INFO ("schedule new RA");
-                            m_solicitedEventIds[(*it)->GetInterface ()] = Simulator::Schedule (MilliSeconds (delay), &Radvd::Send,
-                                                                                               this, (*it), Ipv6Address::GetAllNodesMulticast (), false);
-                          }
-                      }
-                  }
-                break;
-              default:
-                break;
+                      if (scheduleSingle)
+                        {
+                          NS_LOG_INFO ("schedule new RA");
+                          m_solicitedEventIds[(*it)->GetInterface ()]
+                              = Simulator::Schedule (MilliSeconds (delay),
+                                                     &Radvd::Send,
+                                                     this,
+                                                     (*it),
+                                                     Ipv6Address::GetAllNodesMulticast (),
+                                                     false);
+                        }
+                    }
+                }
+              break;
+            default:
+              break;
             }
         }
     }
 }
 
 } /* namespace ns3 */
-

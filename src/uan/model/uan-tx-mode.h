@@ -22,9 +22,11 @@
 #define UAN_TX_MODE_H
 
 #include "ns3/object.h"
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 class UanTxModeFactory;
 class UanTxMode;
@@ -41,19 +43,20 @@ class UanTxMode;
 class UanTxMode
 {
 public:
-  UanTxMode ();   //!< Constructor.
-  ~UanTxMode ();  //!< Destructor.
+  UanTxMode ();  //!< Constructor.
+  ~UanTxMode (); //!< Destructor.
 
   /**
    * Modulation type.
    */
   typedef enum
   {
-    PSK,   //!< Phase shift keying.
-    QAM,   //!< Quadrature amplitude modulation.
-    FSK,   //!< Frequency shift keying.
-    OTHER  //!< Unspecified/undefined.
+    PSK,  //!< Phase shift keying.
+    QAM,  //!< Quadrature amplitude modulation.
+    FSK,  //!< Frequency shift keying.
+    OTHER //!< Unspecified/undefined.
   } ModulationType;
+
   /**
    * Get the modulation type of the mode.
    *
@@ -105,14 +108,12 @@ public:
 
 private:
   friend class UanTxModeFactory;
-  friend std::ostream &operator<< (std::ostream & os, const UanTxMode &mode);
-  friend std::istream &operator>> (std::istream & is, UanTxMode &mode);
+  friend std::ostream& operator<< (std::ostream& os, const UanTxMode& mode);
+  friend std::istream& operator>> (std::istream& is, UanTxMode& mode);
 
+  uint32_t m_uid; //!< Mode id
 
-  uint32_t m_uid;  //!< Mode id
-
-};  // class UanTxMode
-
+}; // class UanTxMode
 
 /**
  * Writes tx mode entry to stream os.
@@ -121,7 +122,7 @@ private:
  * \param mode The mode.
  * \return The stream.
  */
-std::ostream & operator << (std::ostream & os, const UanTxMode &mode);
+std::ostream& operator<< (std::ostream& os, const UanTxMode& mode);
 /**
  * Reads tx mode entry from stream is
  *
@@ -129,7 +130,7 @@ std::ostream & operator << (std::ostream & os, const UanTxMode &mode);
  * \param mode The mode.
  * \return The stream.
  */
-std::istream & operator >> (std::istream & is, UanTxMode &mode);
+std::istream& operator>> (std::istream& is, UanTxMode& mode);
 
 /**
  * \ingroup uan
@@ -139,8 +140,8 @@ std::istream & operator >> (std::istream & is, UanTxMode &mode);
 class UanTxModeFactory
 {
 public:
-  UanTxModeFactory ();   //!< Constructor.
-  ~UanTxModeFactory ();  //!< Destructor.
+  UanTxModeFactory ();  //!< Constructor.
+  ~UanTxModeFactory (); //!< Destructor.
 
   /**
    *
@@ -179,7 +180,7 @@ public:
 
 private:
   friend class UanTxMode;
-  uint32_t m_nextUid;                  //!< next id number
+  uint32_t m_nextUid; //!< next id number
 
   /**
    * \ingroup uan
@@ -187,14 +188,14 @@ private:
    */
   struct UanTxModeItem
   {
-    UanTxMode::ModulationType m_type;  //!< Modulation type.
-    uint32_t m_cfHz;                   //!< Center frequency in Hz.
-    uint32_t m_bwHz;                   //!< Bandwidth in Hz.
-    uint32_t m_dataRateBps;            //!< Data rate in BPS.
-    uint32_t m_phyRateSps;             //!< Symbol rate in symbols per second.
-    uint32_t m_constSize;              //!< Modulation constellation size (2 for BPSK, 4 for QPSK).
-    uint32_t m_uid;                    //!< Unique id.
-    std::string m_name;                //!< Unique string name for this transmission mode.
+    UanTxMode::ModulationType m_type; //!< Modulation type.
+    uint32_t m_cfHz;                  //!< Center frequency in Hz.
+    uint32_t m_bwHz;                  //!< Bandwidth in Hz.
+    uint32_t m_dataRateBps;           //!< Data rate in BPS.
+    uint32_t m_phyRateSps;            //!< Symbol rate in symbols per second.
+    uint32_t m_constSize;             //!< Modulation constellation size (2 for BPSK, 4 for QPSK).
+    uint32_t m_uid;                   //!< Unique id.
+    std::string m_name;               //!< Unique string name for this transmission mode.
   };
 
   /**
@@ -221,7 +222,7 @@ private:
    *
    * \return The global instance.
    */
-  static UanTxModeFactory &GetFactory (void);
+  static UanTxModeFactory& GetFactory (void);
 
   /**
    * Get a mode by id.
@@ -229,14 +230,14 @@ private:
    * \param uid The unique id to find.
    * \return The corresponding mode.
    */
-  UanTxModeItem &GetModeItem (uint32_t uid);
+  UanTxModeItem& GetModeItem (uint32_t uid);
 
   /**
    * Get a mode by name.
    * \param name The mode name to find.
    * \return The corresponding mode.
    */
-  UanTxModeItem &GetModeItem (std::string name);
+  UanTxModeItem& GetModeItem (std::string name);
 
   /**
    * Create a public UanTxMode from an internal UanTxModeItem.
@@ -244,9 +245,9 @@ private:
    * \param item The UanTxModeItem to reference.
    * \return A public UanTxMode.
    */
-  UanTxMode MakeModeFromItem (const UanTxModeItem &item);
+  UanTxMode MakeModeFromItem (const UanTxModeItem& item);
 
-};  // class UanTxModeFactory
+}; // class UanTxModeFactory
 
 /**
  * \ingroup uan
@@ -258,8 +259,8 @@ private:
 class UanModesList
 {
 public:
-  UanModesList ();           //!< Constructor
-  virtual ~UanModesList ();  //!< Destructor
+  UanModesList ();          //!< Constructor
+  virtual ~UanModesList (); //!< Destructor
 
   /**
    * Add mode to this list.
@@ -289,10 +290,10 @@ private:
   /** The vector of modes in this list. */
   std::vector<UanTxMode> m_modes;
 
-  friend std::ostream &operator << (std::ostream &os, const UanModesList &ml);
-  friend std::istream &operator >> (std::istream &is, UanModesList &ml);
+  friend std::ostream& operator<< (std::ostream& os, const UanModesList& ml);
+  friend std::istream& operator>> (std::istream& is, UanModesList& ml);
 
-};  // class UanModesList
+}; // class UanModesList
 
 /**
  * Write UanModesList to stream os
@@ -301,7 +302,7 @@ private:
  * \param ml The mode list.
  * \return The stream.
  */
-std::ostream &operator << (std::ostream &os, const UanModesList &ml);
+std::ostream& operator<< (std::ostream& os, const UanModesList& ml);
 /**
  * Read UanModesList from stream is.
  *
@@ -309,7 +310,7 @@ std::ostream &operator << (std::ostream &os, const UanModesList &ml);
  * \param ml The mode list to fill.
  * \return The stream.
  */
-std::istream &operator >> (std::istream &is, UanModesList &ml);
+std::istream& operator>> (std::istream& is, UanModesList& ml);
 
 ATTRIBUTE_HELPER_HEADER (UanModesList);
 

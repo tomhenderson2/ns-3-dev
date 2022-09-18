@@ -17,17 +17,17 @@
  */
 
 #include "ns3/command-line.h"
-#include "ns3/simulator.h"
-#include "ns3/realtime-simulator-impl.h"
-#include "ns3/nstime.h"
-#include "ns3/log.h"
-#include "ns3/string.h"
 #include "ns3/config.h"
 #include "ns3/global-value.h"
+#include "ns3/log.h"
+#include "ns3/nstime.h"
 #include "ns3/ptr.h"
+#include "ns3/realtime-simulator-impl.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
 
-#include <chrono>  // seconds, milliseconds
-#include <thread>  // sleep_for
+#include <chrono> // seconds, milliseconds
+#include <thread> // sleep_for
 
 /**
  * \file
@@ -40,10 +40,10 @@
 
 using namespace ns3;
 
-
 NS_LOG_COMPONENT_DEFINE ("TestSync");
 
-namespace {
+namespace
+{
 
 /** Check that the event functions run in the intended order. */
 bool gFirstRun = false;
@@ -53,8 +53,7 @@ void
 inserted_function (void)
 {
   NS_ASSERT (gFirstRun);
-  NS_LOG_UNCOND ("inserted_function() called at " <<
-                 Simulator::Now ().GetSeconds () << " s");
+  NS_LOG_UNCOND ("inserted_function() called at " << Simulator::Now ().GetSeconds () << " s");
 }
 
 /** An event method called many times from the main thread. */
@@ -62,16 +61,14 @@ void
 background_function (void)
 {
   NS_ASSERT (gFirstRun);
-  NS_LOG_UNCOND ("background_function() called at " <<
-                 Simulator::Now ().GetSeconds () << " s");
+  NS_LOG_UNCOND ("background_function() called at " << Simulator::Now ().GetSeconds () << " s");
 }
 
 /** An event method called once from the main thread. */
 void
 first_function (void)
 {
-  NS_LOG_UNCOND ("first_function() called at " <<
-                 Simulator::Now ().GetSeconds () << " s");
+  NS_LOG_UNCOND ("first_function() called at " << Simulator::Now ().GetSeconds () << " s");
   gFirstRun = true;
 }
 
@@ -101,7 +98,9 @@ FakeNetDevice::Doit3 (void)
       //
       // Exercise the realtime relative now path
       //
-      Simulator::ScheduleWithContext (Simulator::NO_CONTEXT, Seconds (0.0), MakeEvent (&inserted_function));
+      Simulator::ScheduleWithContext (Simulator::NO_CONTEXT,
+                                      Seconds (0.0),
+                                      MakeEvent (&inserted_function));
       std::this_thread::sleep_for (std::chrono::milliseconds (1));
     }
 }
@@ -118,8 +117,7 @@ FakeNetDevice::Doit3 (void)
 void
 test (void)
 {
-  GlobalValue::Bind ("SimulatorImplementationType",
-                     StringValue ("ns3::RealtimeSimulatorImpl"));
+  GlobalValue::Bind ("SimulatorImplementationType", StringValue ("ns3::RealtimeSimulatorImpl"));
 
   FakeNetDevice fnd;
 
@@ -149,11 +147,10 @@ test (void)
   Simulator::Destroy ();
 }
 
-}  // unnamed namespace
-
+} // unnamed namespace
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -163,4 +160,3 @@ main (int argc, char *argv[])
       test ();
     }
 }
-

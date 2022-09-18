@@ -21,12 +21,15 @@
 #ifndef WIFI_NET_DEVICE_H
 #define WIFI_NET_DEVICE_H
 
+#include "wifi-standards.h"
+
 #include "ns3/net-device.h"
 #include "ns3/traced-callback.h"
-#include "wifi-standards.h"
+
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiRemoteStationManager;
 class WifiPhy;
@@ -42,9 +45,9 @@ static const uint16_t MAX_MSDU_SIZE = 2304;
 /**
  * \defgroup wifi Wifi Models
  *
- * This section documents the API of the ns-3 Wifi module. For a generic functional description, please refer to the ns-3 manual.
+ * This section documents the API of the ns-3 Wifi module. For a generic functional description,
+ * please refer to the ns-3 manual.
  */
-
 
 /**
  * \brief Hold together all Wifi-related objects.
@@ -66,8 +69,8 @@ public:
   virtual ~WifiNetDevice ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  WifiNetDevice (const WifiNetDevice &o) = delete;
-  WifiNetDevice &operator = (const WifiNetDevice &) = delete;
+  WifiNetDevice (const WifiNetDevice& o) = delete;
+  WifiNetDevice& operator= (const WifiNetDevice&) = delete;
 
   /**
    * Set the Wifi standard.
@@ -93,7 +96,7 @@ public:
   /**
    * \param phys the PHY layers to use (for 11be multi-link devices only)
    */
-  void SetPhys (const std::vector<Ptr<WifiPhy> >& phys);
+  void SetPhys (const std::vector<Ptr<WifiPhy>>& phys);
   /**
    * \param manager the manager to use.
    */
@@ -101,7 +104,7 @@ public:
   /**
    * \param managers the managers to use (for 11be multi-link devices only)
    */
-  void SetRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager> >& managers);
+  void SetRemoteStationManagers (const std::vector<Ptr<WifiRemoteStationManager>>& managers);
   /**
    * \returns the MAC we are currently using.
    */
@@ -120,7 +123,7 @@ public:
   /**
    * \returns a const reference to the vector of PHY objects
    */
-  virtual const std::vector<Ptr<WifiPhy> >& GetPhys (void) const;
+  virtual const std::vector<Ptr<WifiPhy>>& GetPhys (void) const;
   /**
    * \returns the number of PHY objects
    */
@@ -141,7 +144,7 @@ public:
   /**
    * \returns a const reference to the vector of remote station managers
    */
-  virtual const std::vector<Ptr<WifiRemoteStationManager> >& GetRemoteStationManagers (void) const;
+  virtual const std::vector<Ptr<WifiRemoteStationManager>>& GetRemoteStationManagers (void) const;
   /**
    * \returns the number of remote station managers
    */
@@ -201,7 +204,10 @@ public:
   bool NeedsArp (void) const override;
   void SetReceiveCallback (NetDevice::ReceiveCallback cb) override;
   Address GetMulticast (Ipv6Address addr) const override;
-  bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber) override;
+  bool SendFrom (Ptr<Packet> packet,
+                 const Address& source,
+                 const Address& dest,
+                 uint16_t protocolNumber) override;
   void SetPromiscReceiveCallback (PromiscReceiveCallback cb) override;
   bool SupportsSendFrom (void) const override;
 
@@ -234,28 +240,28 @@ private:
    */
   void CompleteConfig (void);
 
-  Ptr<Node> m_node; //!< the node
-  std::vector<Ptr<WifiPhy> > m_phys; //!< the phy objects
-  Ptr<WifiMac> m_mac; //!< the MAC
-  std::vector<Ptr<WifiRemoteStationManager> > m_stationManagers; //!< the station managers
-  Ptr<HtConfiguration> m_htConfiguration; //!< the HtConfiguration
-  Ptr<VhtConfiguration> m_vhtConfiguration; //!< the VhtConfiguration
-  Ptr<HeConfiguration> m_heConfiguration; //!< the HeConfiguration
-  Ptr<EhtConfiguration> m_ehtConfiguration; //!< the EhtConfiguration
-  NetDevice::ReceiveCallback m_forwardUp; //!< forward up callback
-  NetDevice::PromiscReceiveCallback m_promiscRx; //!< promiscuous receive callback
+  Ptr<Node> m_node;                                             //!< the node
+  std::vector<Ptr<WifiPhy>> m_phys;                             //!< the phy objects
+  Ptr<WifiMac> m_mac;                                           //!< the MAC
+  std::vector<Ptr<WifiRemoteStationManager>> m_stationManagers; //!< the station managers
+  Ptr<HtConfiguration> m_htConfiguration;                       //!< the HtConfiguration
+  Ptr<VhtConfiguration> m_vhtConfiguration;                     //!< the VhtConfiguration
+  Ptr<HeConfiguration> m_heConfiguration;                       //!< the HeConfiguration
+  Ptr<EhtConfiguration> m_ehtConfiguration;                     //!< the EhtConfiguration
+  NetDevice::ReceiveCallback m_forwardUp;                       //!< forward up callback
+  NetDevice::PromiscReceiveCallback m_promiscRx;                //!< promiscuous receive callback
 
   TracedCallback<Ptr<const Packet>, Mac48Address> m_rxLogger; //!< receive trace callback
   TracedCallback<Ptr<const Packet>, Mac48Address> m_txLogger; //!< transmit trace callback
 
-  WifiStandard m_standard; //!< Wifi standard
-  uint32_t m_ifIndex; //!< IF index
-  bool m_linkUp; //!< link up
+  WifiStandard m_standard;        //!< Wifi standard
+  uint32_t m_ifIndex;             //!< IF index
+  bool m_linkUp;                  //!< link up
   TracedCallback<> m_linkChanges; //!< link change callback
-  mutable uint16_t m_mtu; //!< MTU
-  bool m_configComplete; //!< configuration complete
+  mutable uint16_t m_mtu;         //!< MTU
+  bool m_configComplete;          //!< configuration complete
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* WIFI_NET_DEVICE_H */

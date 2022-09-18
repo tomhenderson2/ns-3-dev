@@ -18,20 +18,23 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
+#include "aloha-noack-net-device.h"
+
+#include "aloha-noack-mac-header.h"
+
+#include "ns3/boolean.h"
+#include "ns3/channel.h"
+#include "ns3/enum.h"
+#include "ns3/llc-snap-header.h"
 #include "ns3/log.h"
+#include "ns3/pointer.h"
 #include "ns3/queue.h"
 #include "ns3/simulator.h"
-#include "ns3/enum.h"
-#include "ns3/boolean.h"
-#include "ns3/uinteger.h"
-#include "ns3/pointer.h"
-#include "ns3/channel.h"
 #include "ns3/trace-source-accessor.h"
-#include "aloha-noack-mac-header.h"
-#include "aloha-noack-net-device.h"
-#include "ns3/llc-snap-header.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("AlohaNoackNetDevice");
 
@@ -41,83 +44,85 @@ NS_LOG_COMPONENT_DEFINE ("AlohaNoackNetDevice");
  * \param state the state to print
  * \return an output stream
  */
-std::ostream& operator<< (std::ostream& os, AlohaNoackNetDevice::State state)
+std::ostream&
+operator<< (std::ostream& os, AlohaNoackNetDevice::State state)
 {
   switch (state)
     {
-      case AlohaNoackNetDevice::IDLE:
-        os << "IDLE";
-        break;
-      case AlohaNoackNetDevice::TX:
-        os << "TX";
-        break;
-      case AlohaNoackNetDevice::RX:
-        os << "RX";
-        break;
+    case AlohaNoackNetDevice::IDLE:
+      os << "IDLE";
+      break;
+    case AlohaNoackNetDevice::TX:
+      os << "TX";
+      break;
+    case AlohaNoackNetDevice::RX:
+      os << "RX";
+      break;
     }
   return os;
 }
-
 
 NS_OBJECT_ENSURE_REGISTERED (AlohaNoackNetDevice);
 
 TypeId
 AlohaNoackNetDevice::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::AlohaNoackNetDevice")
-    .SetParent<NetDevice> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<AlohaNoackNetDevice> ()
-    .AddAttribute ("Address",
-                   "The MAC address of this device.",
-                   Mac48AddressValue (Mac48Address ("12:34:56:78:90:12")),
-                   MakeMac48AddressAccessor (&AlohaNoackNetDevice::m_address),
-                   MakeMac48AddressChecker ())
-    .AddAttribute ("Queue",
-                   "packets being transmitted get queued here",
-                   PointerValue (),
-                   MakePointerAccessor (&AlohaNoackNetDevice::m_queue),
-                   MakePointerChecker<Queue<Packet> > ())
-    .AddAttribute ("Mtu", "The Maximum Transmission Unit",
-                   UintegerValue (1500),
-                   MakeUintegerAccessor (&AlohaNoackNetDevice::SetMtu,
-                                         &AlohaNoackNetDevice::GetMtu),
-                   MakeUintegerChecker<uint16_t> (1,65535))
-    .AddAttribute ("Phy", "The PHY layer attached to this device.",
-                   PointerValue (),
-                   MakePointerAccessor (&AlohaNoackNetDevice::GetPhy,
-                                        &AlohaNoackNetDevice::SetPhy),
-                   MakePointerChecker<Object> ())
-    .AddTraceSource ("MacTx",
-                     "Trace source indicating a packet has arrived "
-                     "for transmission by this device",
-                     MakeTraceSourceAccessor (&AlohaNoackNetDevice::m_macTxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacTxDrop",
-                     "Trace source indicating a packet has been dropped "
-                     "by the device before transmission",
-                     MakeTraceSourceAccessor (&AlohaNoackNetDevice::m_macTxDropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacPromiscRx",
-                     "A packet has been received by this device, has been "
-                     "passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a promiscuous trace,",
-                     MakeTraceSourceAccessor (&AlohaNoackNetDevice::m_macPromiscRxTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("MacRx",
-                     "A packet has been received by this device, "
-                     "has been passed up from the physical layer "
-                     "and is being forwarded up the local protocol stack.  "
-                     "This is a non-promiscuous trace,",
-                     MakeTraceSourceAccessor (&AlohaNoackNetDevice::m_macRxTrace),
-                     "ns3::Packet::TracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::AlohaNoackNetDevice")
+            .SetParent<NetDevice> ()
+            .SetGroupName ("Spectrum")
+            .AddConstructor<AlohaNoackNetDevice> ()
+            .AddAttribute ("Address",
+                           "The MAC address of this device.",
+                           Mac48AddressValue (Mac48Address ("12:34:56:78:90:12")),
+                           MakeMac48AddressAccessor (&AlohaNoackNetDevice::m_address),
+                           MakeMac48AddressChecker ())
+            .AddAttribute ("Queue",
+                           "packets being transmitted get queued here",
+                           PointerValue (),
+                           MakePointerAccessor (&AlohaNoackNetDevice::m_queue),
+                           MakePointerChecker<Queue<Packet>> ())
+            .AddAttribute (
+                "Mtu",
+                "The Maximum Transmission Unit",
+                UintegerValue (1500),
+                MakeUintegerAccessor (&AlohaNoackNetDevice::SetMtu, &AlohaNoackNetDevice::GetMtu),
+                MakeUintegerChecker<uint16_t> (1, 65535))
+            .AddAttribute (
+                "Phy",
+                "The PHY layer attached to this device.",
+                PointerValue (),
+                MakePointerAccessor (&AlohaNoackNetDevice::GetPhy, &AlohaNoackNetDevice::SetPhy),
+                MakePointerChecker<Object> ())
+            .AddTraceSource ("MacTx",
+                             "Trace source indicating a packet has arrived "
+                             "for transmission by this device",
+                             MakeTraceSourceAccessor (&AlohaNoackNetDevice::m_macTxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacTxDrop",
+                             "Trace source indicating a packet has been dropped "
+                             "by the device before transmission",
+                             MakeTraceSourceAccessor (&AlohaNoackNetDevice::m_macTxDropTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacPromiscRx",
+                             "A packet has been received by this device, has been "
+                             "passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a promiscuous trace,",
+                             MakeTraceSourceAccessor (&AlohaNoackNetDevice::m_macPromiscRxTrace),
+                             "ns3::Packet::TracedCallback")
+            .AddTraceSource ("MacRx",
+                             "A packet has been received by this device, "
+                             "has been passed up from the physical layer "
+                             "and is being forwarded up the local protocol stack.  "
+                             "This is a non-promiscuous trace,",
+                             MakeTraceSourceAccessor (&AlohaNoackNetDevice::m_macRxTrace),
+                             "ns3::Packet::TracedCallback");
   return tid;
 }
 
 AlohaNoackNetDevice::AlohaNoackNetDevice ()
-  : m_state (IDLE)
+    : m_state (IDLE)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -137,10 +142,9 @@ AlohaNoackNetDevice::DoDispose ()
   m_channel = 0;
   m_currentPkt = 0;
   m_phy = 0;
-  m_phyMacTxStartCallback = MakeNullCallback< bool, Ptr<Packet> > ();
+  m_phyMacTxStartCallback = MakeNullCallback<bool, Ptr<Packet>> ();
   NetDevice::DoDispose ();
 }
-
 
 void
 AlohaNoackNetDevice::SetIfIndex (const uint32_t index)
@@ -171,14 +175,12 @@ AlohaNoackNetDevice::GetMtu (void) const
   return m_mtu;
 }
 
-
 void
-AlohaNoackNetDevice::SetQueue (Ptr<Queue<Packet> > q)
+AlohaNoackNetDevice::SetQueue (Ptr<Queue<Packet>> q)
 {
   NS_LOG_FUNCTION (q);
   m_queue = q;
 }
-
 
 void
 AlohaNoackNetDevice::SetAddress (Address address)
@@ -223,14 +225,13 @@ AlohaNoackNetDevice::GetMulticast (Ipv4Address addr) const
   return ad;
 }
 
-
-Address AlohaNoackNetDevice::GetMulticast (Ipv6Address addr) const
+Address
+AlohaNoackNetDevice::GetMulticast (Ipv6Address addr) const
 {
   NS_LOG_FUNCTION (addr);
   Mac48Address ad = Mac48Address::GetMulticast (addr);
   return ad;
 }
-
 
 bool
 AlohaNoackNetDevice::IsPointToPoint (void) const
@@ -245,7 +246,6 @@ AlohaNoackNetDevice::IsBridge (void) const
   NS_LOG_FUNCTION (this);
   return false;
 }
-
 
 Ptr<Node>
 AlohaNoackNetDevice::GetNode (void) const
@@ -269,14 +269,12 @@ AlohaNoackNetDevice::SetPhy (Ptr<Object> phy)
   m_phy = phy;
 }
 
-
 Ptr<Object>
 AlohaNoackNetDevice::GetPhy () const
 {
   NS_LOG_FUNCTION (this);
   return m_phy;
 }
-
 
 void
 AlohaNoackNetDevice::SetChannel (Ptr<Channel> c)
@@ -285,14 +283,12 @@ AlohaNoackNetDevice::SetChannel (Ptr<Channel> c)
   m_channel = c;
 }
 
-
 Ptr<Channel>
 AlohaNoackNetDevice::GetChannel (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_channel;
 }
-
 
 bool
 AlohaNoackNetDevice::NeedsArp (void) const
@@ -336,16 +332,18 @@ AlohaNoackNetDevice::SupportsSendFrom () const
   return true;
 }
 
-
 bool
-AlohaNoackNetDevice::Send (Ptr<Packet> packet,const Address& dest, uint16_t protocolNumber)
+AlohaNoackNetDevice::Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (packet << dest << protocolNumber);
   return SendFrom (packet, m_address, dest, protocolNumber);
 }
 
 bool
-AlohaNoackNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Address& dest, uint16_t protocolNumber)
+AlohaNoackNetDevice::SendFrom (Ptr<Packet> packet,
+                               const Address& src,
+                               const Address& dest,
+                               uint16_t protocolNumber)
 {
   NS_LOG_FUNCTION (packet << src << dest << protocolNumber);
 
@@ -359,7 +357,6 @@ AlohaNoackNetDevice::SendFrom (Ptr<Packet> packet, const Address& src, const Add
   packet->AddHeader (header);
 
   m_macTxTrace (packet);
-
 
   bool sendOk = true;
   //
@@ -423,8 +420,6 @@ AlohaNoackNetDevice::StartTransmission ()
     }
 }
 
-
-
 void
 AlohaNoackNetDevice::NotifyTransmissionEnd (Ptr<const Packet>)
 {
@@ -442,14 +437,11 @@ AlohaNoackNetDevice::NotifyTransmissionEnd (Ptr<const Packet>)
     }
 }
 
-
 void
 AlohaNoackNetDevice::NotifyReceptionStart ()
 {
   NS_LOG_FUNCTION (this);
 }
-
-
 
 void
 AlohaNoackNetDevice::NotifyReceptionEndError ()
@@ -457,17 +449,14 @@ AlohaNoackNetDevice::NotifyReceptionEndError ()
   NS_LOG_FUNCTION (this);
 }
 
-
-
-
-
 void
 AlohaNoackNetDevice::NotifyReceptionEndOk (Ptr<Packet> packet)
 {
   NS_LOG_FUNCTION (this << packet);
   AlohaNoackMacHeader header;
   packet->RemoveHeader (header);
-  NS_LOG_LOGIC ("packet " << header.GetSource () << " --> " << header.GetDestination () << " (here: " << m_address << ")");
+  NS_LOG_LOGIC ("packet " << header.GetSource () << " --> " << header.GetDestination ()
+                          << " (here: " << m_address << ")");
 
   LlcSnapHeader llc;
   packet->RemoveHeader (llc);
@@ -494,15 +483,18 @@ AlohaNoackNetDevice::NotifyReceptionEndOk (Ptr<Packet> packet)
 
   if (!m_promiscRxCallback.IsNull ())
     {
-      m_promiscRxCallback (this, packet->Copy (), llc.GetType (), header.GetSource (), header.GetDestination (), packetType);
+      m_promiscRxCallback (this,
+                           packet->Copy (),
+                           llc.GetType (),
+                           header.GetSource (),
+                           header.GetDestination (),
+                           packetType);
     }
 
   if (packetType != PACKET_OTHERHOST)
     {
-      m_rxCallback (this, packet, llc.GetType (), header.GetSource () );
+      m_rxCallback (this, packet, llc.GetType (), header.GetSource ());
     }
 }
-
-
 
 } // namespace ns3

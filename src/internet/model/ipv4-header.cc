@@ -18,31 +18,34 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/assert.h"
-#include "ns3/abort.h"
-#include "ns3/log.h"
-#include "ns3/header.h"
 #include "ipv4-header.h"
 
-namespace ns3 {
+#include "ns3/abort.h"
+#include "ns3/assert.h"
+#include "ns3/header.h"
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4Header");
 
 NS_OBJECT_ENSURE_REGISTERED (Ipv4Header);
 
 Ipv4Header::Ipv4Header ()
-  : m_calcChecksum (false),
-    m_payloadSize (0),
-    m_identification (0),
-    m_tos (0),
-    m_ttl (0),
-    m_protocol (0),
-    m_flags (0),
-    m_fragmentOffset (0),
-    m_checksum (0),
-    m_goodChecksum (true),
-    m_headerSize (5 * 4)
-{}
+    : m_calcChecksum (false),
+      m_payloadSize (0),
+      m_identification (0),
+      m_tos (0),
+      m_ttl (0),
+      m_protocol (0),
+      m_flags (0),
+      m_fragmentOffset (0),
+      m_checksum (0),
+      m_goodChecksum (true),
+      m_headerSize (5 * 4)
+{
+}
 
 void
 Ipv4Header::EnableChecksum (void)
@@ -57,6 +60,7 @@ Ipv4Header::SetPayloadSize (uint16_t size)
   NS_LOG_FUNCTION (this << size);
   m_payloadSize = size;
 }
+
 uint16_t
 Ipv4Header::GetPayloadSize (void) const
 {
@@ -70,6 +74,7 @@ Ipv4Header::GetIdentification (void) const
   NS_LOG_FUNCTION (this);
   return m_identification;
 }
+
 void
 Ipv4Header::SetIdentification (uint16_t identification)
 {
@@ -114,53 +119,52 @@ Ipv4Header::DscpTypeToString (DscpType dscp) const
   NS_LOG_FUNCTION (this << dscp);
   switch (dscp)
     {
-      case DscpDefault:
-        return "Default";
-      case DSCP_CS1:
-        return "CS1";
-      case DSCP_AF11:
-        return "AF11";
-      case DSCP_AF12:
-        return "AF12";
-      case DSCP_AF13:
-        return "AF13";
-      case DSCP_CS2:
-        return "CS2";
-      case DSCP_AF21:
-        return "AF21";
-      case DSCP_AF22:
-        return "AF22";
-      case DSCP_AF23:
-        return "AF23";
-      case DSCP_CS3:
-        return "CS3";
-      case DSCP_AF31:
-        return "AF31";
-      case DSCP_AF32:
-        return "AF32";
-      case DSCP_AF33:
-        return "AF33";
-      case DSCP_CS4:
-        return "CS4";
-      case DSCP_AF41:
-        return "AF41";
-      case DSCP_AF42:
-        return "AF42";
-      case DSCP_AF43:
-        return "AF43";
-      case DSCP_CS5:
-        return "CS5";
-      case DSCP_EF:
-        return "EF";
-      case DSCP_CS6:
-        return "CS6";
-      case DSCP_CS7:
-        return "CS7";
-      default:
-        return "Unrecognized DSCP";
+    case DscpDefault:
+      return "Default";
+    case DSCP_CS1:
+      return "CS1";
+    case DSCP_AF11:
+      return "AF11";
+    case DSCP_AF12:
+      return "AF12";
+    case DSCP_AF13:
+      return "AF13";
+    case DSCP_CS2:
+      return "CS2";
+    case DSCP_AF21:
+      return "AF21";
+    case DSCP_AF22:
+      return "AF22";
+    case DSCP_AF23:
+      return "AF23";
+    case DSCP_CS3:
+      return "CS3";
+    case DSCP_AF31:
+      return "AF31";
+    case DSCP_AF32:
+      return "AF32";
+    case DSCP_AF33:
+      return "AF33";
+    case DSCP_CS4:
+      return "CS4";
+    case DSCP_AF41:
+      return "AF41";
+    case DSCP_AF42:
+      return "AF42";
+    case DSCP_AF43:
+      return "AF43";
+    case DSCP_CS5:
+      return "CS5";
+    case DSCP_EF:
+      return "EF";
+    case DSCP_CS6:
+      return "CS6";
+    case DSCP_CS7:
+      return "CS7";
+    default:
+      return "Unrecognized DSCP";
     }
 }
-
 
 Ipv4Header::EcnType
 Ipv4Header::GetEcn (void) const
@@ -176,16 +180,16 @@ Ipv4Header::EcnTypeToString (EcnType ecn) const
   NS_LOG_FUNCTION (this << ecn);
   switch (ecn)
     {
-      case ECN_NotECT:
-        return "Not-ECT";
-      case ECN_ECT1:
-        return "ECT (1)";
-      case ECN_ECT0:
-        return "ECT (0)";
-      case ECN_CE:
-        return "CE";
-      default:
-        return "Unknown ECN";
+    case ECN_NotECT:
+      return "Not-ECT";
+    case ECN_ECT1:
+      return "ECT (1)";
+    case ECN_ECT0:
+      return "ECT (0)";
+    case ECN_CE:
+      return "CE";
+    default:
+      return "Unknown ECN";
     }
 }
 
@@ -195,18 +199,21 @@ Ipv4Header::GetTos (void) const
   NS_LOG_FUNCTION (this);
   return m_tos;
 }
+
 void
 Ipv4Header::SetMoreFragments (void)
 {
   NS_LOG_FUNCTION (this);
   m_flags |= MORE_FRAGMENTS;
 }
+
 void
 Ipv4Header::SetLastFragment (void)
 {
   NS_LOG_FUNCTION (this);
   m_flags &= ~MORE_FRAGMENTS;
 }
+
 bool
 Ipv4Header::IsLastFragment (void) const
 {
@@ -220,12 +227,14 @@ Ipv4Header::SetDontFragment (void)
   NS_LOG_FUNCTION (this);
   m_flags |= DONT_FRAGMENT;
 }
+
 void
 Ipv4Header::SetMayFragment (void)
 {
   NS_LOG_FUNCTION (this);
   m_flags &= ~DONT_FRAGMENT;
 }
+
 bool
 Ipv4Header::IsDontFragment (void) const
 {
@@ -241,12 +250,13 @@ Ipv4Header::SetFragmentOffset (uint16_t offsetBytes)
   NS_ABORT_MSG_IF ((offsetBytes & 0x7), "offsetBytes must be multiple of 8 bytes");
   m_fragmentOffset = offsetBytes;
 }
+
 uint16_t
 Ipv4Header::GetFragmentOffset (void) const
 {
   NS_LOG_FUNCTION (this);
   // -fstrict-overflow sensitive, see bug 1868
-  if ( m_fragmentOffset + m_payloadSize > 65535 - 5 * 4 )
+  if (m_fragmentOffset + m_payloadSize > 65535 - 5 * 4)
     {
       NS_LOG_WARN ("Fragment will exceed the maximum packet size once reassembled");
     }
@@ -260,6 +270,7 @@ Ipv4Header::SetTtl (uint8_t ttl)
   NS_LOG_FUNCTION (this << static_cast<uint32_t> (ttl));
   m_ttl = ttl;
 }
+
 uint8_t
 Ipv4Header::GetTtl (void) const
 {
@@ -273,6 +284,7 @@ Ipv4Header::GetProtocol (void) const
   NS_LOG_FUNCTION (this);
   return m_protocol;
 }
+
 void
 Ipv4Header::SetProtocol (uint8_t protocol)
 {
@@ -286,6 +298,7 @@ Ipv4Header::SetSource (Ipv4Address source)
   NS_LOG_FUNCTION (this << source);
   m_source = source;
 }
+
 Ipv4Address
 Ipv4Header::GetSource (void) const
 {
@@ -299,13 +312,13 @@ Ipv4Header::SetDestination (Ipv4Address dst)
   NS_LOG_FUNCTION (this << dst);
   m_destination = dst;
 }
+
 Ipv4Address
 Ipv4Header::GetDestination (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_destination;
 }
-
 
 bool
 Ipv4Header::IsChecksumOk (void) const
@@ -318,20 +331,21 @@ TypeId
 Ipv4Header::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ipv4Header")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv4Header> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv4Header> ();
   return tid;
 }
+
 TypeId
 Ipv4Header::GetInstanceTypeId (void) const
 {
   NS_LOG_FUNCTION (this);
   return GetTypeId ();
 }
+
 void
-Ipv4Header::Print (std::ostream &os) const
+Ipv4Header::Print (std::ostream& os) const
 {
   NS_LOG_FUNCTION (this << &os);
   // ipv4, right ?
@@ -340,8 +354,7 @@ Ipv4Header::Print (std::ostream &os) const
     {
       flags = "none";
     }
-  else if ((m_flags & MORE_FRAGMENTS)
-           && (m_flags & DONT_FRAGMENT))
+  else if ((m_flags & MORE_FRAGMENTS) && (m_flags & DONT_FRAGMENT))
     {
       flags = "MF|DF";
     }
@@ -365,16 +378,14 @@ Ipv4Header::Print (std::ostream &os) const
      << "protocol " << m_protocol << " "
      << "offset (bytes) " << m_fragmentOffset << " "
      << "flags [" << flags << "] "
-     << "length: " << (m_payloadSize + 5 * 4)
-     << " "
-     << m_source << " > " << m_destination
-  ;
+     << "length: " << (m_payloadSize + 5 * 4) << " " << m_source << " > " << m_destination;
 }
+
 uint32_t
 Ipv4Header::GetSerializedSize (void) const
 {
   NS_LOG_FUNCTION (this);
-  //return 5 * 4;
+  // return 5 * 4;
   return m_headerSize;
 }
 
@@ -418,6 +429,7 @@ Ipv4Header::Serialize (Buffer::Iterator start) const
       i.WriteU16 (checksum);
     }
 }
+
 uint32_t
 Ipv4Header::Deserialize (Buffer::Iterator start)
 {

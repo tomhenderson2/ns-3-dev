@@ -18,25 +18,31 @@
 // Author: George F. Riley<riley@ece.gatech.edu>
 //         Gustavo Carneiro <gjc@inescporto.pt>
 
-#define NS_LOG_APPEND_CONTEXT                                   \
-  if (m_ipv4 && m_ipv4->GetObject<Node> ()) { \
-      std::clog << Simulator::Now ().GetSeconds () \
-                << " [node " << m_ipv4->GetObject<Node> ()->GetId () << "] "; }
+#define NS_LOG_APPEND_CONTEXT                                                                      \
+  if (m_ipv4 && m_ipv4->GetObject<Node> ())                                                        \
+    {                                                                                              \
+      std::clog << Simulator::Now ().GetSeconds () << " [node "                                    \
+                << m_ipv4->GetObject<Node> ()->GetId () << "] ";                                   \
+    }
 
-#include <iomanip>
+#include "ipv4-static-routing.h"
+
+#include "ipv4-routing-table-entry.h"
+
+#include "ns3/ipv4-route.h"
 #include "ns3/log.h"
 #include "ns3/names.h"
-#include "ns3/packet.h"
 #include "ns3/node.h"
-#include "ns3/simulator.h"
-#include "ns3/ipv4-route.h"
 #include "ns3/output-stream-wrapper.h"
-#include "ipv4-static-routing.h"
-#include "ipv4-routing-table-entry.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
+
+#include <iomanip>
 
 using std::make_pair;
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4StaticRouting");
 
@@ -46,15 +52,14 @@ TypeId
 Ipv4StaticRouting::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ipv4StaticRouting")
-    .SetParent<Ipv4RoutingProtocol> ()
-    .SetGroupName ("Internet")
-    .AddConstructor<Ipv4StaticRouting> ()
-  ;
+                          .SetParent<Ipv4RoutingProtocol> ()
+                          .SetGroupName ("Internet")
+                          .AddConstructor<Ipv4StaticRouting> ();
   return tid;
 }
 
 Ipv4StaticRouting::Ipv4StaticRouting ()
-  : m_ipv4 (0)
+    : m_ipv4 (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -66,16 +71,15 @@ Ipv4StaticRouting::AddNetworkRouteTo (Ipv4Address network,
                                       uint32_t interface,
                                       uint32_t metric)
 {
-  NS_LOG_FUNCTION (this << network << " " << networkMask << " " << nextHop << " " << interface << " " << metric);
+  NS_LOG_FUNCTION (this << network << " " << networkMask << " " << nextHop << " "
+                        << interface << " " << metric);
 
-  Ipv4RoutingTableEntry route = Ipv4RoutingTableEntry::CreateNetworkRouteTo (network,
-                                                                             networkMask,
-                                                                             nextHop,
-                                                                             interface);
+  Ipv4RoutingTableEntry route
+      = Ipv4RoutingTableEntry::CreateNetworkRouteTo (network, networkMask, nextHop, interface);
 
   if (!LookupRoute (route, metric))
     {
-      Ipv4RoutingTableEntry *routePtr = new Ipv4RoutingTableEntry (route);
+      Ipv4RoutingTableEntry* routePtr = new Ipv4RoutingTableEntry (route);
       m_networkRoutes.push_back (make_pair (routePtr, metric));
     }
 }
@@ -88,12 +92,11 @@ Ipv4StaticRouting::AddNetworkRouteTo (Ipv4Address network,
 {
   NS_LOG_FUNCTION (this << network << " " << networkMask << " " << interface << " " << metric);
 
-  Ipv4RoutingTableEntry route = Ipv4RoutingTableEntry::CreateNetworkRouteTo (network,
-                                                                             networkMask,
-                                                                             interface);
+  Ipv4RoutingTableEntry route
+      = Ipv4RoutingTableEntry::CreateNetworkRouteTo (network, networkMask, interface);
   if (!LookupRoute (route, metric))
     {
-      Ipv4RoutingTableEntry *routePtr = new Ipv4RoutingTableEntry (route);
+      Ipv4RoutingTableEntry* routePtr = new Ipv4RoutingTableEntry (route);
 
       m_networkRoutes.push_back (make_pair (routePtr, metric));
     }
@@ -110,18 +113,14 @@ Ipv4StaticRouting::AddHostRouteTo (Ipv4Address dest,
 }
 
 void
-Ipv4StaticRouting::AddHostRouteTo (Ipv4Address dest,
-                                   uint32_t interface,
-                                   uint32_t metric)
+Ipv4StaticRouting::AddHostRouteTo (Ipv4Address dest, uint32_t interface, uint32_t metric)
 {
   NS_LOG_FUNCTION (this << dest << " " << interface << " " << metric);
   AddNetworkRouteTo (dest, Ipv4Mask::GetOnes (), interface, metric);
 }
 
 void
-Ipv4StaticRouting::SetDefaultRoute (Ipv4Address nextHop,
-                                    uint32_t interface,
-                                    uint32_t metric)
+Ipv4StaticRouting::SetDefaultRoute (Ipv4Address nextHop, uint32_t interface, uint32_t metric)
 {
   NS_LOG_FUNCTION (this << nextHop << " " << interface << " " << metric);
   AddNetworkRouteTo (Ipv4Address ("0.0.0.0"), Ipv4Mask::GetZero (), nextHop, interface, metric);
@@ -133,10 +132,13 @@ Ipv4StaticRouting::AddMulticastRoute (Ipv4Address origin,
                                       uint32_t inputInterface,
                                       std::vector<uint32_t> outputInterfaces)
 {
-  NS_LOG_FUNCTION (this << origin << " " << group << " " << inputInterface << " " << &outputInterfaces);
-  Ipv4MulticastRoutingTableEntry *route = new Ipv4MulticastRoutingTableEntry ();
-  *route = Ipv4MulticastRoutingTableEntry::CreateMulticastRoute (origin, group,
-                                                                 inputInterface, outputInterfaces);
+  NS_LOG_FUNCTION (this << origin << " " << group << " " << inputInterface << " "
+                        << &outputInterfaces);
+  Ipv4MulticastRoutingTableEntry* route = new Ipv4MulticastRoutingTableEntry ();
+  *route = Ipv4MulticastRoutingTableEntry::CreateMulticastRoute (origin,
+                                                                 group,
+                                                                 inputInterface,
+                                                                 outputInterfaces);
   m_multicastRoutes.push_back (route);
 }
 
@@ -147,13 +149,11 @@ void
 Ipv4StaticRouting::SetDefaultMulticastRoute (uint32_t outputInterface)
 {
   NS_LOG_FUNCTION (this << outputInterface);
-  Ipv4RoutingTableEntry *route = new Ipv4RoutingTableEntry ();
+  Ipv4RoutingTableEntry* route = new Ipv4RoutingTableEntry ();
   Ipv4Address network = Ipv4Address ("224.0.0.0");
   Ipv4Mask networkMask = Ipv4Mask ("240.0.0.0");
-  *route = Ipv4RoutingTableEntry::CreateNetworkRouteTo (network,
-                                                        networkMask,
-                                                        outputInterface);
-  m_networkRoutes.push_back (make_pair (route,0));
+  *route = Ipv4RoutingTableEntry::CreateNetworkRouteTo (network, networkMask, outputInterface);
+  m_networkRoutes.push_back (make_pair (route, 0));
 }
 
 uint32_t
@@ -173,11 +173,9 @@ Ipv4StaticRouting::GetMulticastRoute (uint32_t index) const
   if (index < m_multicastRoutes.size ())
     {
       uint32_t tmp = 0;
-      for (MulticastRoutesCI i = m_multicastRoutes.begin ();
-           i != m_multicastRoutes.end ();
-           i++)
+      for (MulticastRoutesCI i = m_multicastRoutes.begin (); i != m_multicastRoutes.end (); i++)
         {
-          if (tmp  == index)
+          if (tmp == index)
             {
               return *i;
             }
@@ -193,13 +191,10 @@ Ipv4StaticRouting::RemoveMulticastRoute (Ipv4Address origin,
                                          uint32_t inputInterface)
 {
   NS_LOG_FUNCTION (this << origin << " " << group << " " << inputInterface);
-  for (MulticastRoutesI i = m_multicastRoutes.begin ();
-       i != m_multicastRoutes.end ();
-       i++)
+  for (MulticastRoutesI i = m_multicastRoutes.begin (); i != m_multicastRoutes.end (); i++)
     {
-      Ipv4MulticastRoutingTableEntry *route = *i;
-      if (origin == route->GetOrigin ()
-          && group == route->GetGroup ()
+      Ipv4MulticastRoutingTableEntry* route = *i;
+      if (origin == route->GetOrigin () && group == route->GetGroup ()
           && inputInterface == route->GetInputInterface ())
         {
           delete *i;
@@ -215,11 +210,9 @@ Ipv4StaticRouting::RemoveMulticastRoute (uint32_t index)
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t tmp = 0;
-  for (MulticastRoutesI i = m_multicastRoutes.begin ();
-       i != m_multicastRoutes.end ();
-       i++)
+  for (MulticastRoutesI i = m_multicastRoutes.begin (); i != m_multicastRoutes.end (); i++)
     {
-      if (tmp  == index)
+      if (tmp == index)
         {
           delete *i;
           m_multicastRoutes.erase (i);
@@ -230,7 +223,7 @@ Ipv4StaticRouting::RemoveMulticastRoute (uint32_t index)
 }
 
 bool
-Ipv4StaticRouting::LookupRoute (const Ipv4RoutingTableEntry &route, uint32_t metric)
+Ipv4StaticRouting::LookupRoute (const Ipv4RoutingTableEntry& route, uint32_t metric)
 {
   for (NetworkRoutesI j = m_networkRoutes.begin (); j != m_networkRoutes.end (); j++)
     {
@@ -239,8 +232,7 @@ Ipv4StaticRouting::LookupRoute (const Ipv4RoutingTableEntry &route, uint32_t met
       if (rtentry->GetDest () == route.GetDest ()
           && rtentry->GetDestNetworkMask () == route.GetDestNetworkMask ()
           && rtentry->GetGateway () == route.GetGateway ()
-          && rtentry->GetInterface () == route.GetInterface ()
-          && j->second == metric)
+          && rtentry->GetInterface () == route.GetInterface () && j->second == metric)
         {
           return true;
         }
@@ -258,7 +250,9 @@ Ipv4StaticRouting::LookupStatic (Ipv4Address dest, Ptr<NetDevice> oif)
   /* when sending on local multicast, there have to be interface specified */
   if (dest.IsLocalMulticast ())
     {
-      NS_ASSERT_MSG (oif, "Try to send on link-local multicast address, and no interface index is given!");
+      NS_ASSERT_MSG (
+          oif,
+          "Try to send on link-local multicast address, and no interface index is given!");
 
       rtentry = Create<Ipv4Route> ();
       rtentry->SetDestination (dest);
@@ -268,20 +262,19 @@ Ipv4StaticRouting::LookupStatic (Ipv4Address dest, Ptr<NetDevice> oif)
       return rtentry;
     }
 
-
-  for (NetworkRoutesI i = m_networkRoutes.begin ();
-       i != m_networkRoutes.end ();
-       i++)
+  for (NetworkRoutesI i = m_networkRoutes.begin (); i != m_networkRoutes.end (); i++)
     {
-      Ipv4RoutingTableEntry *j = i->first;
+      Ipv4RoutingTableEntry* j = i->first;
       uint32_t metric = i->second;
       Ipv4Mask mask = (j)->GetDestNetworkMask ();
       uint16_t masklen = mask.GetPrefixLength ();
       Ipv4Address entry = (j)->GetDestNetwork ();
-      NS_LOG_LOGIC ("Searching for route to " << dest << ", checking against route to " << entry << "/" << masklen);
+      NS_LOG_LOGIC ("Searching for route to " << dest << ", checking against route to " << entry
+                                              << "/" << masklen);
       if (mask.IsMatch (dest, entry))
         {
-          NS_LOG_LOGIC ("Found global network route " << j << ", mask length " << masklen << ", metric " << metric);
+          NS_LOG_LOGIC ("Found global network route " << j << ", mask length " << masklen
+                                                      << ", metric " << metric);
           if (oif)
             {
               if (oif != m_ipv4->GetNetDevice (j->GetInterface ()))
@@ -331,27 +324,22 @@ Ipv4StaticRouting::LookupStatic (Ipv4Address dest, Ptr<NetDevice> oif)
 }
 
 Ptr<Ipv4MulticastRoute>
-Ipv4StaticRouting::LookupStatic (
-  Ipv4Address origin,
-  Ipv4Address group,
-  uint32_t    interface)
+Ipv4StaticRouting::LookupStatic (Ipv4Address origin, Ipv4Address group, uint32_t interface)
 {
   NS_LOG_FUNCTION (this << origin << " " << group << " " << interface);
   Ptr<Ipv4MulticastRoute> mrtentry = 0;
 
-  for (MulticastRoutesI i = m_multicastRoutes.begin ();
-       i != m_multicastRoutes.end ();
-       i++)
+  for (MulticastRoutesI i = m_multicastRoutes.begin (); i != m_multicastRoutes.end (); i++)
     {
-      Ipv4MulticastRoutingTableEntry *route = *i;
-//
-// We've been passed an origin address, a multicast group address and an
-// interface index.  We have to decide if the current route in the list is
-// a match.
-//
-// The first case is the restrictive case where the origin, group and index
-// matches.
-//
+      Ipv4MulticastRoutingTableEntry* route = *i;
+      //
+      // We've been passed an origin address, a multicast group address and an
+      // interface index.  We have to decide if the current route in the list is
+      // a match.
+      //
+      // The first case is the restrictive case where the origin, group and index
+      // matches.
+      //
       if (origin == route->GetOrigin () && group == route->GetGroup ())
         {
           // Skipping this case (SSM) for now
@@ -359,8 +347,7 @@ Ipv4StaticRouting::LookupStatic (
         }
       if (group == route->GetGroup ())
         {
-          if (interface == Ipv4::IF_ANY
-              || interface == route->GetInputInterface ())
+          if (interface == Ipv4::IF_ANY || interface == route->GetInputInterface ())
             {
               NS_LOG_LOGIC ("Found multicast route" << *i);
               mrtentry = Create<Ipv4MulticastRoute> ();
@@ -371,8 +358,10 @@ Ipv4StaticRouting::LookupStatic (
                 {
                   if (route->GetOutputInterface (j))
                     {
-                      NS_LOG_LOGIC ("Setting output interface index " << route->GetOutputInterface (j));
-                      mrtentry->SetOutputTtl (route->GetOutputInterface (j), Ipv4MulticastRoute::MAX_TTL - 1);
+                      NS_LOG_LOGIC ("Setting output interface index "
+                                    << route->GetOutputInterface (j));
+                      mrtentry->SetOutputTtl (route->GetOutputInterface (j),
+                                              Ipv4MulticastRoute::MAX_TTL - 1);
                     }
                 }
               return mrtentry;
@@ -396,12 +385,10 @@ Ipv4StaticRouting::GetDefaultRoute ()
   // Basically a repeat of LookupStatic, retained for backward compatibility
   Ipv4Address dest ("0.0.0.0");
   uint32_t shortest_metric = 0xffffffff;
-  Ipv4RoutingTableEntry *result = 0;
-  for (NetworkRoutesI i = m_networkRoutes.begin ();
-       i != m_networkRoutes.end ();
-       i++)
+  Ipv4RoutingTableEntry* result = 0;
+  for (NetworkRoutesI i = m_networkRoutes.begin (); i != m_networkRoutes.end (); i++)
     {
-      Ipv4RoutingTableEntry *j = i->first;
+      Ipv4RoutingTableEntry* j = i->first;
       uint32_t metric = i->second;
       Ipv4Mask mask = (j)->GetDestNetworkMask ();
       uint16_t masklen = mask.GetPrefixLength ();
@@ -431,11 +418,9 @@ Ipv4StaticRouting::GetRoute (uint32_t index) const
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t tmp = 0;
-  for (NetworkRoutesCI j = m_networkRoutes.begin ();
-       j != m_networkRoutes.end ();
-       j++)
+  for (NetworkRoutesCI j = m_networkRoutes.begin (); j != m_networkRoutes.end (); j++)
     {
-      if (tmp  == index)
+      if (tmp == index)
         {
           return j->first;
         }
@@ -451,9 +436,7 @@ Ipv4StaticRouting::GetMetric (uint32_t index) const
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t tmp = 0;
-  for (NetworkRoutesCI j = m_networkRoutes.begin ();
-       j != m_networkRoutes.end ();
-       j++)
+  for (NetworkRoutesCI j = m_networkRoutes.begin (); j != m_networkRoutes.end (); j++)
     {
       if (tmp == index)
         {
@@ -465,14 +448,13 @@ Ipv4StaticRouting::GetMetric (uint32_t index) const
   // quiet compiler.
   return 0;
 }
+
 void
 Ipv4StaticRouting::RemoveRoute (uint32_t index)
 {
   NS_LOG_FUNCTION (this << index);
   uint32_t tmp = 0;
-  for (NetworkRoutesI j = m_networkRoutes.begin ();
-       j != m_networkRoutes.end ();
-       j++)
+  for (NetworkRoutesI j = m_networkRoutes.begin (); j != m_networkRoutes.end (); j++)
     {
       if (tmp == index)
         {
@@ -486,7 +468,10 @@ Ipv4StaticRouting::RemoveRoute (uint32_t index)
 }
 
 Ptr<Ipv4Route>
-Ipv4StaticRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<NetDevice> oif, Socket::SocketErrno &sockerr)
+Ipv4StaticRouting::RouteOutput (Ptr<Packet> p,
+                                const Ipv4Header& header,
+                                Ptr<NetDevice> oif,
+                                Socket::SocketErrno& sockerr)
 {
   NS_LOG_FUNCTION (this << p << header << oif << sockerr);
   Ipv4Address destination = header.GetDestination ();
@@ -516,11 +501,16 @@ Ipv4StaticRouting::RouteOutput (Ptr<Packet> p, const Ipv4Header &header, Ptr<Net
 }
 
 bool
-Ipv4StaticRouting::RouteInput  (Ptr<const Packet> p, const Ipv4Header &ipHeader, Ptr<const NetDevice> idev,
-                                UnicastForwardCallback ucb, MulticastForwardCallback mcb,
-                                LocalDeliverCallback lcb, ErrorCallback ecb)
+Ipv4StaticRouting::RouteInput (Ptr<const Packet> p,
+                               const Ipv4Header& ipHeader,
+                               Ptr<const NetDevice> idev,
+                               UnicastForwardCallback ucb,
+                               MulticastForwardCallback mcb,
+                               LocalDeliverCallback lcb,
+                               ErrorCallback ecb)
 {
-  NS_LOG_FUNCTION (this << p << ipHeader << ipHeader.GetSource () << ipHeader.GetDestination () << idev << &ucb << &mcb << &lcb << &ecb);
+  NS_LOG_FUNCTION (this << p << ipHeader << ipHeader.GetSource () << ipHeader.GetDestination ()
+                        << idev << &ucb << &mcb << &lcb << &ecb);
 
   NS_ASSERT (m_ipv4);
   // Check if input device supports IP
@@ -532,8 +522,9 @@ Ipv4StaticRouting::RouteInput  (Ptr<const Packet> p, const Ipv4Header &ipHeader,
   if (ipHeader.GetDestination ().IsMulticast ())
     {
       NS_LOG_LOGIC ("Multicast destination");
-      Ptr<Ipv4MulticastRoute> mrtentry =  LookupStatic (ipHeader.GetSource (),
-                                                        ipHeader.GetDestination (), m_ipv4->GetInterfaceForDevice (idev));
+      Ptr<Ipv4MulticastRoute> mrtentry = LookupStatic (ipHeader.GetSource (),
+                                                       ipHeader.GetDestination (),
+                                                       m_ipv4->GetInterfaceForDevice (idev));
 
       if (mrtentry)
         {
@@ -579,7 +570,7 @@ Ipv4StaticRouting::RouteInput  (Ptr<const Packet> p, const Ipv4Header &ipHeader,
   if (rtentry)
     {
       NS_LOG_LOGIC ("Found unicast destination- calling unicast callback");
-      ucb (rtentry, p, ipHeader);  // unicast forwarding callback
+      ucb (rtentry, p, ipHeader); // unicast forwarding callback
       return true;
     }
   else
@@ -598,14 +589,12 @@ void
 Ipv4StaticRouting::DoDispose (void)
 {
   NS_LOG_FUNCTION (this);
-  for (NetworkRoutesI j = m_networkRoutes.begin ();
-       j != m_networkRoutes.end ();
+  for (NetworkRoutesI j = m_networkRoutes.begin (); j != m_networkRoutes.end ();
        j = m_networkRoutes.erase (j))
     {
       delete (j->first);
     }
-  for (MulticastRoutesI i = m_multicastRoutes.begin ();
-       i != m_multicastRoutes.end ();
+  for (MulticastRoutesI i = m_multicastRoutes.begin (); i != m_multicastRoutes.end ();
        i = m_multicastRoutes.erase (i))
     {
       delete (*i);
@@ -623,12 +612,14 @@ Ipv4StaticRouting::NotifyInterfaceUp (uint32_t i)
   // Linux box)
   for (uint32_t j = 0; j < m_ipv4->GetNAddresses (i); j++)
     {
-      if (m_ipv4->GetAddress (i,j).GetLocal () != Ipv4Address ()
-          && m_ipv4->GetAddress (i,j).GetMask () != Ipv4Mask ()
-          && m_ipv4->GetAddress (i,j).GetMask () != Ipv4Mask::GetOnes ())
+      if (m_ipv4->GetAddress (i, j).GetLocal () != Ipv4Address ()
+          && m_ipv4->GetAddress (i, j).GetMask () != Ipv4Mask ()
+          && m_ipv4->GetAddress (i, j).GetMask () != Ipv4Mask::GetOnes ())
         {
-          AddNetworkRouteTo (m_ipv4->GetAddress (i,j).GetLocal ().CombineMask (m_ipv4->GetAddress (i,j).GetMask ()),
-                             m_ipv4->GetAddress (i,j).GetMask (), i);
+          AddNetworkRouteTo (m_ipv4->GetAddress (i, j).GetLocal ().CombineMask (
+                                 m_ipv4->GetAddress (i, j).GetMask ()),
+                             m_ipv4->GetAddress (i, j).GetMask (),
+                             i);
         }
     }
 }
@@ -638,7 +629,7 @@ Ipv4StaticRouting::NotifyInterfaceDown (uint32_t i)
 {
   NS_LOG_FUNCTION (this << i);
   // Remove all static routes that are going through this interface
-  for (NetworkRoutesI it = m_networkRoutes.begin (); it != m_networkRoutes.end (); )
+  for (NetworkRoutesI it = m_networkRoutes.begin (); it != m_networkRoutes.end ();)
     {
       if (it->first->GetInterface () == i)
         {
@@ -663,13 +654,12 @@ Ipv4StaticRouting::NotifyAddAddress (uint32_t interface, Ipv4InterfaceAddress ad
 
   Ipv4Address networkAddress = address.GetLocal ().CombineMask (address.GetMask ());
   Ipv4Mask networkMask = address.GetMask ();
-  if (address.GetLocal () != Ipv4Address ()
-      && address.GetMask () != Ipv4Mask ())
+  if (address.GetLocal () != Ipv4Address () && address.GetMask () != Ipv4Mask ())
     {
-      AddNetworkRouteTo (networkAddress,
-                         networkMask, interface);
+      AddNetworkRouteTo (networkAddress, networkMask, interface);
     }
 }
+
 void
 Ipv4StaticRouting::NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress address)
 {
@@ -682,10 +672,9 @@ Ipv4StaticRouting::NotifyRemoveAddress (uint32_t interface, Ipv4InterfaceAddress
   Ipv4Mask networkMask = address.GetMask ();
   // Remove all static routes that are going through this interface
   // which reference this network
-  for (NetworkRoutesI it = m_networkRoutes.begin (); it != m_networkRoutes.end (); )
+  for (NetworkRoutesI it = m_networkRoutes.begin (); it != m_networkRoutes.end ();)
     {
-      if (it->first->GetInterface () == interface
-          && it->first->IsNetwork ()
+      if (it->first->GetInterface () == interface && it->first->IsNetwork ()
           && it->first->GetDestNetwork () == networkAddress
           && it->first->GetDestNetworkMask () == networkMask)
         {
@@ -717,6 +706,7 @@ Ipv4StaticRouting::SetIpv4 (Ptr<Ipv4> ipv4)
         }
     }
 }
+
 // Formatted like output of "route -n" command
 void
 Ipv4StaticRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Unit unit) const
@@ -729,14 +719,14 @@ Ipv4StaticRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Uni
 
   *os << std::resetiosflags (std::ios::adjustfield) << std::setiosflags (std::ios::left);
 
-  *os << "Node: " << m_ipv4->GetObject<Node> ()->GetId ()
-      << ", Time: " << Now ().As (unit)
+  *os << "Node: " << m_ipv4->GetObject<Node> ()->GetId () << ", Time: " << Now ().As (unit)
       << ", Local time: " << m_ipv4->GetObject<Node> ()->GetLocalTime ().As (unit)
       << ", Ipv4StaticRouting table" << std::endl;
 
   if (GetNRoutes () > 0)
     {
-      *os << "Destination     Gateway         Genmask         Flags Metric Ref    Use Iface" << std::endl;
+      *os << "Destination     Gateway         Genmask         Flags Metric Ref    Use Iface"
+          << std::endl;
       for (uint32_t j = 0; j < GetNRoutes (); j++)
         {
           std::ostringstream dest, gw, mask, flags;
@@ -759,9 +749,11 @@ Ipv4StaticRouting::PrintRoutingTable (Ptr<OutputStreamWrapper> stream, Time::Uni
           *os << std::setw (6) << flags.str ();
           *os << std::setw (7) << GetMetric (j);
           // Ref ct not implemented
-          *os << "-" << "      ";
+          *os << "-"
+              << "      ";
           // Use not implemented
-          *os << "-" << "   ";
+          *os << "-"
+              << "   ";
           if (Names::FindName (m_ipv4->GetNetDevice (route.GetInterface ())) != "")
             {
               *os << Names::FindName (m_ipv4->GetNetDevice (route.GetInterface ()));

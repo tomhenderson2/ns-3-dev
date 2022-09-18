@@ -17,15 +17,15 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/log.h"
 #include "ns3/abort.h"
-#include "ns3/test.h"
-#include "ns3/config.h"
-#include "ns3/double.h"
 #include "ns3/channel-condition-model.h"
+#include "ns3/config.h"
 #include "ns3/constant-position-mobility-model.h"
-#include "ns3/simulator.h"
+#include "ns3/double.h"
+#include "ns3/log.h"
 #include "ns3/node-container.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -74,27 +74,30 @@ private:
   {
     Vector m_positionA; //!< the position of the first node
     Vector m_positionB; //!< the position of the second node
-    double m_pLos;  //!< LOS probability
-    TypeId m_typeId; //!< the type ID of the channel condition model to be used
+    double m_pLos;      //!< LOS probability
+    TypeId m_typeId;    //!< the type ID of the channel condition model to be used
   } TestVector;
 
-  TestVectors<TestVector> m_testVectors; //!< array containing all the test vectors
+  TestVectors<TestVector> m_testVectors;          //!< array containing all the test vectors
   Ptr<ThreeGppChannelConditionModel> m_condModel; //!< the channel condition model
-  uint64_t m_numLos; //!< the number of LOS occurrences
-  double m_tolerance; //!< tolerance
+  uint64_t m_numLos;                              //!< the number of LOS occurrences
+  double m_tolerance;                             //!< tolerance
 };
 
 ThreeGppChannelConditionModelTestCase::ThreeGppChannelConditionModelTestCase ()
-  : TestCase ("Test case for the child classes of ThreeGppChannelConditionModel"),
-    m_testVectors (),
-    m_tolerance (2e-3)
-{}
+    : TestCase ("Test case for the child classes of ThreeGppChannelConditionModel"),
+      m_testVectors (),
+      m_tolerance (2e-3)
+{
+}
 
 ThreeGppChannelConditionModelTestCase::~ThreeGppChannelConditionModelTestCase ()
-{}
+{
+}
 
 void
-ThreeGppChannelConditionModelTestCase::EvaluateChannelCondition (Ptr<MobilityModel> a, Ptr<MobilityModel> b)
+ThreeGppChannelConditionModelTestCase::EvaluateChannelCondition (Ptr<MobilityModel> a,
+                                                                 Ptr<MobilityModel> b)
 {
   Ptr<ChannelCondition> cond = m_condModel->GetChannelCondition (a, b);
   if (cond->GetLosCondition () == ChannelCondition::LosConditionValue::LOS)
@@ -143,7 +146,9 @@ ThreeGppChannelConditionModelTestCase::DoRun (void)
 
   testVector.m_positionA = Vector (0, 0, 25.0);
   testVector.m_positionB = Vector (50, 0, 15);
-  testVector.m_pLos = (18.0 / 50.0 + exp (-50.0 / 63.0) * (1.0 - 18.0 / 50.0)) * (1.0 + pow (2.0 / 10.0, 1.5) * 5.0 / 4.0 * pow (50.0 / 100.0, 3) * exp (-50.0 / 150.0));
+  testVector.m_pLos
+      = (18.0 / 50.0 + exp (-50.0 / 63.0) * (1.0 - 18.0 / 50.0))
+        * (1.0 + pow (2.0 / 10.0, 1.5) * 5.0 / 4.0 * pow (50.0 / 100.0, 3) * exp (-50.0 / 150.0));
   testVector.m_typeId = ThreeGppUmaChannelConditionModel::GetTypeId ();
   m_testVectors.Add (testVector);
 
@@ -155,7 +160,8 @@ ThreeGppChannelConditionModelTestCase::DoRun (void)
 
   testVector.m_positionA = Vector (0, 0, 25.0);
   testVector.m_positionB = Vector (100, 0, 15);
-  testVector.m_pLos = (18.0 / 100.0 + exp (-100.0 / 63.0) * (1.0 - 18.0 / 100.0)) * (1.0 + pow (2.0 / 10.0, 1.5) * 5.0 / 4.0 * 1.0 * exp (-100.0 / 150.0));
+  testVector.m_pLos = (18.0 / 100.0 + exp (-100.0 / 63.0) * (1.0 - 18.0 / 100.0))
+                      * (1.0 + pow (2.0 / 10.0, 1.5) * 5.0 / 4.0 * 1.0 * exp (-100.0 / 150.0));
   testVector.m_typeId = ThreeGppUmaChannelConditionModel::GetTypeId ();
   m_testVectors.Add (testVector);
 
@@ -250,15 +256,25 @@ ThreeGppChannelConditionModelTestCase::DoRun (void)
       m_numLos = 0;
       for (uint32_t j = 0; j < numberOfReps; j++)
         {
-          Simulator::Schedule (MilliSeconds (10 * j), &ThreeGppChannelConditionModelTestCase::EvaluateChannelCondition, this, a, b);
+          Simulator::Schedule (MilliSeconds (10 * j),
+                               &ThreeGppChannelConditionModelTestCase::EvaluateChannelCondition,
+                               this,
+                               a,
+                               b);
         }
 
       Simulator::Run ();
       Simulator::Destroy ();
 
       double resultPlos = double (m_numLos) / double (numberOfReps);
-      NS_LOG_DEBUG (testVector.m_typeId << "  a pos " << testVector.m_positionA << " b pos " << testVector.m_positionB << " numLos " << m_numLos << " numberOfReps " << numberOfReps << " resultPlos " << resultPlos << " ref " << testVector.m_pLos);
-      NS_TEST_EXPECT_MSG_EQ_TOL (resultPlos, testVector.m_pLos, m_tolerance, "Got unexpected LOS probability");
+      NS_LOG_DEBUG (testVector.m_typeId << "  a pos " << testVector.m_positionA << " b pos "
+                                        << testVector.m_positionB << " numLos " << m_numLos
+                                        << " numberOfReps " << numberOfReps << " resultPlos "
+                                        << resultPlos << " ref " << testVector.m_pLos);
+      NS_TEST_EXPECT_MSG_EQ_TOL (resultPlos,
+                                 testVector.m_pLos,
+                                 m_tolerance,
+                                 "Got unexpected LOS probability");
     }
 }
 
@@ -274,7 +290,7 @@ public:
 };
 
 ChannelConditionModelsTestSuite::ChannelConditionModelsTestSuite ()
-  : TestSuite ("propagation-channel-condition-model", UNIT)
+    : TestSuite ("propagation-channel-condition-model", UNIT)
 {
   AddTestCase (new ThreeGppChannelConditionModelTestCase, TestCase::QUICK);
 }

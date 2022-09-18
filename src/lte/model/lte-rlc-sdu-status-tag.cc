@@ -20,12 +20,14 @@
 
 #include "ns3/lte-rlc-sdu-status-tag.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (LteRlcSduStatusTag);
 
 LteRlcSduStatusTag::LteRlcSduStatusTag ()
-{}
+{
+}
 
 void
 LteRlcSduStatusTag::SetStatus (uint8_t status)
@@ -43,12 +45,12 @@ TypeId
 LteRlcSduStatusTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LteRlcSduStatusTag")
-    .SetParent<Tag> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<LteRlcSduStatusTag> ()
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Lte")
+                          .AddConstructor<LteRlcSduStatusTag> ();
   return tid;
 }
+
 TypeId
 LteRlcSduStatusTag::GetInstanceTypeId (void) const
 {
@@ -60,20 +62,23 @@ LteRlcSduStatusTag::GetSerializedSize (void) const
 {
   return 1;
 }
+
 void
 LteRlcSduStatusTag::Serialize (TagBuffer i) const
 {
   i.WriteU8 (m_sduStatus);
 }
+
 void
 LteRlcSduStatusTag::Deserialize (TagBuffer i)
 {
   m_sduStatus = i.ReadU8 ();
 }
+
 void
-LteRlcSduStatusTag::Print (std::ostream &os) const
+LteRlcSduStatusTag::Print (std::ostream& os) const
 {
-  os << "SDU Status=" << (uint32_t) m_sduStatus;
+  os << "SDU Status=" << (uint32_t)m_sduStatus;
 }
 
-}  // namespace ns3
+} // namespace ns3

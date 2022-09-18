@@ -26,7 +26,8 @@
 
 class OriginatorBlockAckWindowTest;
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiMacQueueItem;
 
@@ -42,13 +43,11 @@ class WifiMacQueueItem;
           ^            receive     /        |                \
           |        ADDBAResponse  /         |                 \
           |          (failure)   v          |                  \
-          |        ---------------          |                   --------------------->  ----------------
-          |        |  REJECTED   |          |          receive ADDBAResponse (success)  |  ESTABLISHED |
-          |        ---------------          |      no            -------------------->  ----------------
-          |           receive    ^          | ADDBAResponse     /
-          |        ADDBAResponse  \         |                  /
-          |          (failure)     \        v                 /
-          |                         ----------------         /
+          |        ---------------          |                   --------------------->
+ ---------------- |        |  REJECTED   |          |          receive ADDBAResponse (success)  |
+ ESTABLISHED | |        ---------------          |      no            -------------------->
+ ---------------- |           receive    ^          | ADDBAResponse     / |        ADDBAResponse \
+ |                  / |          (failure)     \        v                 / | ---------------- /
           |-------------------------|   NO_REPLY   |---------
             Reset after timeout     ----------------
    \endverbatim
@@ -71,31 +70,32 @@ public:
    */
   OriginatorBlockAckAgreement (Mac48Address recipient, uint8_t tid);
   ~OriginatorBlockAckAgreement ();
+
   /**
-  * Represents the state for this agreement.
-  *
-  *  PENDING:
-  *    If an agreement is in PENDING state it means that an ADDBARequest frame was sent to
-  *    recipient in order to setup the block ack and the originator is waiting for the relative
-  *    ADDBAResponse frame.
-  *
-  *  ESTABLISHED:
-  *    The block ack is active and all packets relative to this agreement are transmitted
-  *    with Ack Policy set to Block Ack.
-  *
-  *  NO_REPLY
-  *    No reply after an ADDBA request. In this state the originator will send the rest of packets
-  *    in queue using normal MPDU.
-  *
-  *  RESET
-  *    A transient state to mark the agreement for reinitialization after failed ADDBA request.
-  *    Since it is a temporary state, it is not included in the state diagram above. In this
-  *    state the next transmission will be treated as if the BA agreement is not created yet.
-  *
-  *  REJECTED (not used for now):
-  *    The agreement's state becomes REJECTED if an ADDBAResponse frame is received from recipient
-  *    and the Status Code field is set to failure.
-  */
+   * Represents the state for this agreement.
+   *
+   *  PENDING:
+   *    If an agreement is in PENDING state it means that an ADDBARequest frame was sent to
+   *    recipient in order to setup the block ack and the originator is waiting for the relative
+   *    ADDBAResponse frame.
+   *
+   *  ESTABLISHED:
+   *    The block ack is active and all packets relative to this agreement are transmitted
+   *    with Ack Policy set to Block Ack.
+   *
+   *  NO_REPLY
+   *    No reply after an ADDBA request. In this state the originator will send the rest of packets
+   *    in queue using normal MPDU.
+   *
+   *  RESET
+   *    A transient state to mark the agreement for reinitialization after failed ADDBA request.
+   *    Since it is a temporary state, it is not included in the state diagram above. In this
+   *    state the next transmission will be treated as if the BA agreement is not created yet.
+   *
+   *  REJECTED (not used for now):
+   *    The agreement's state becomes REJECTED if an ADDBAResponse frame is received from recipient
+   *    and the Status Code field is set to failure.
+   */
   /// State enumeration
   enum State
   {
@@ -105,6 +105,7 @@ public:
     RESET,
     REJECTED
   };
+
   /**
    * Set the current state.
    *
@@ -200,10 +201,10 @@ private:
    */
   void AdvanceTxWindow (void);
 
-  State m_state;                 ///< state
-  BlockAckWindow m_txWindow;     ///< originator's transmit window
+  State m_state;             ///< state
+  BlockAckWindow m_txWindow; ///< originator's transmit window
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* ORIGINATOR_BLOCK_ACK_AGREEMENT_H */

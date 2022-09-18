@@ -18,23 +18,30 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
+#include "txop.h"
+
+#include "channel-access-manager.h"
+#include "mac-tx-middle.h"
+#include "wifi-mac-queue.h"
+#include "wifi-mac-trailer.h"
+#include "wifi-mac.h"
+
+#include "ns3/attribute-container.h"
 #include "ns3/log.h"
 #include "ns3/pointer.h"
-#include "ns3/attribute-container.h"
-#include "ns3/simulator.h"
 #include "ns3/random-variable-stream.h"
+#include "ns3/simulator.h"
 #include "ns3/socket.h"
-#include "txop.h"
-#include "channel-access-manager.h"
-#include "wifi-mac.h"
-#include "wifi-mac-queue.h"
-#include "mac-tx-middle.h"
-#include "wifi-mac-trailer.h"
 
 #undef NS_LOG_APPEND_CONTEXT
-#define NS_LOG_APPEND_CONTEXT if (m_mac) { std::clog << "[mac=" << m_mac->GetAddress () << "] "; }
+#define NS_LOG_APPEND_CONTEXT                                                                      \
+  if (m_mac)                                                                                       \
+    {                                                                                              \
+      std::clog << "[mac=" << m_mac->GetAddress () << "] ";                                        \
+    }
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Txop");
 
@@ -43,89 +50,101 @@ NS_OBJECT_ENSURE_REGISTERED (Txop);
 TypeId
 Txop::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::Txop")
-    .SetParent<ns3::Object> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<Txop> ()
-    .AddAttribute ("MinCw",
-                   "The minimum value of the contention window (just for the first link, "
-                   "in case of 11be multi-link devices).",
-                   TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
-                   UintegerValue (15),
-                   MakeUintegerAccessor ((void (Txop::*)(uint32_t)) & Txop::SetMinCw,
-                                         (uint32_t (Txop::*)(void) const) & Txop::GetMinCw),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MinCws",
-                   "The minimum values of the contention window for all the links",
-                   TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
-                   AttributeContainerValue <UintegerValue> (),
-                   MakeAttributeContainerAccessor <IntegerValue, std::list> (&Txop::SetMinCws,
-                                                                             &Txop::GetMinCws),
-                   MakeAttributeContainerChecker<UintegerValue> (MakeUintegerChecker<uint32_t> ()))
-    .AddAttribute ("MaxCw", "The maximum value of the contention window (just for the first link, "
-                   "in case of 11be multi-link devices).",
-                   TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
-                   UintegerValue (1023),
-                   MakeUintegerAccessor ((void (Txop::*)(uint32_t)) & Txop::SetMaxCw,
-                                         (uint32_t (Txop::*)(void) const) & Txop::GetMaxCw),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("MaxCws",
-                   "The maximum values of the contention window for all the links",
-                   TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
-                   AttributeContainerValue <UintegerValue> (),
-                   MakeAttributeContainerAccessor <IntegerValue, std::list> (&Txop::SetMaxCws,
-                                                                             &Txop::GetMaxCws),
-                   MakeAttributeContainerChecker<UintegerValue> (MakeUintegerChecker<uint32_t> ()))
-    .AddAttribute ("Aifsn", "The AIFSN: the default value conforms to non-QOS (just for the first link, "
-                   "in case of 11be multi-link devices).",
-                   TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
-                   UintegerValue (2),
-                   MakeUintegerAccessor ((void (Txop::*)(uint8_t)) & Txop::SetAifsn,
-                                         (uint8_t (Txop::*)(void) const) & Txop::GetAifsn),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("Aifsns",
-                   "The values of AIFSN for all the links",
-                   TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
-                   AttributeContainerValue <UintegerValue> (),
-                   MakeAttributeContainerAccessor <IntegerValue, std::list> (&Txop::SetAifsns,
-                                                                             &Txop::GetAifsns),
-                   MakeAttributeContainerChecker<UintegerValue> (MakeUintegerChecker<uint8_t> ()))
-    .AddAttribute ("TxopLimit", "The TXOP limit: the default value conforms to non-QoS "
-                   "(just for the first link, in case of 11be multi-link devices).",
-                   TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
-                   TimeValue (MilliSeconds (0)),
-                   MakeTimeAccessor ((void (Txop::*)(Time)) & Txop::SetTxopLimit,
-                                     (Time (Txop::*)(void) const) & Txop::GetTxopLimit),
-                   MakeTimeChecker ())
-    .AddAttribute ("TxopLimits",
-                   "The values of TXOP limit for all the links",
-                   TypeId::ATTR_GET | TypeId::ATTR_SET,  // do not set at construction time
-                   AttributeContainerValue <TimeValue> (),
-                   MakeAttributeContainerAccessor <TimeValue, std::list> (&Txop::SetTxopLimits,
-                                                                          &Txop::GetTxopLimits),
-                   MakeAttributeContainerChecker<TimeValue> (MakeTimeChecker ()))
-    .AddAttribute ("Queue", "The WifiMacQueue object",
-                   PointerValue (),
-                   MakePointerAccessor (&Txop::GetWifiMacQueue),
-                   MakePointerChecker<WifiMacQueue> ())
-    .AddTraceSource ("BackoffTrace",
-                     "Trace source for backoff values",
-                     MakeTraceSourceAccessor (&Txop::m_backoffTrace),
-                     "ns3::Txop::BackoffValueTracedCallback")
-    .AddTraceSource ("CwTrace",
-                     "Trace source for contention window values",
-                     MakeTraceSourceAccessor (&Txop::m_cwTrace),
-                     "ns3::Txop::CwValueTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::Txop")
+            .SetParent<ns3::Object> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<Txop> ()
+            .AddAttribute (
+                "MinCw",
+                "The minimum value of the contention window (just for the first link, "
+                "in case of 11be multi-link devices).",
+                TypeId::ATTR_GET | TypeId::ATTR_SET, // do not set at construction time
+                UintegerValue (15),
+                MakeUintegerAccessor ((void (Txop::*) (uint32_t)) & Txop::SetMinCw,
+                                      (uint32_t (Txop::*) (void) const) & Txop::GetMinCw),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "MinCws",
+                "The minimum values of the contention window for all the links",
+                TypeId::ATTR_GET | TypeId::ATTR_SET, // do not set at construction time
+                AttributeContainerValue<UintegerValue> (),
+                MakeAttributeContainerAccessor<IntegerValue, std::list> (&Txop::SetMinCws,
+                                                                         &Txop::GetMinCws),
+                MakeAttributeContainerChecker<UintegerValue> (MakeUintegerChecker<uint32_t> ()))
+            .AddAttribute (
+                "MaxCw",
+                "The maximum value of the contention window (just for the first link, "
+                "in case of 11be multi-link devices).",
+                TypeId::ATTR_GET | TypeId::ATTR_SET, // do not set at construction time
+                UintegerValue (1023),
+                MakeUintegerAccessor ((void (Txop::*) (uint32_t)) & Txop::SetMaxCw,
+                                      (uint32_t (Txop::*) (void) const) & Txop::GetMaxCw),
+                MakeUintegerChecker<uint32_t> ())
+            .AddAttribute (
+                "MaxCws",
+                "The maximum values of the contention window for all the links",
+                TypeId::ATTR_GET | TypeId::ATTR_SET, // do not set at construction time
+                AttributeContainerValue<UintegerValue> (),
+                MakeAttributeContainerAccessor<IntegerValue, std::list> (&Txop::SetMaxCws,
+                                                                         &Txop::GetMaxCws),
+                MakeAttributeContainerChecker<UintegerValue> (MakeUintegerChecker<uint32_t> ()))
+            .AddAttribute (
+                "Aifsn",
+                "The AIFSN: the default value conforms to non-QOS (just for the first link, "
+                "in case of 11be multi-link devices).",
+                TypeId::ATTR_GET | TypeId::ATTR_SET, // do not set at construction time
+                UintegerValue (2),
+                MakeUintegerAccessor ((void (Txop::*) (uint8_t)) & Txop::SetAifsn,
+                                      (uint8_t (Txop::*) (void) const) & Txop::GetAifsn),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "Aifsns",
+                "The values of AIFSN for all the links",
+                TypeId::ATTR_GET | TypeId::ATTR_SET, // do not set at construction time
+                AttributeContainerValue<UintegerValue> (),
+                MakeAttributeContainerAccessor<IntegerValue, std::list> (&Txop::SetAifsns,
+                                                                         &Txop::GetAifsns),
+                MakeAttributeContainerChecker<UintegerValue> (MakeUintegerChecker<uint8_t> ()))
+            .AddAttribute ("TxopLimit",
+                           "The TXOP limit: the default value conforms to non-QoS "
+                           "(just for the first link, in case of 11be multi-link devices).",
+                           TypeId::ATTR_GET | TypeId::ATTR_SET, // do not set at construction time
+                           TimeValue (MilliSeconds (0)),
+                           MakeTimeAccessor ((void (Txop::*) (Time)) & Txop::SetTxopLimit,
+                                             (Time (Txop::*) (void) const) & Txop::GetTxopLimit),
+                           MakeTimeChecker ())
+            .AddAttribute (
+                "TxopLimits",
+                "The values of TXOP limit for all the links",
+                TypeId::ATTR_GET | TypeId::ATTR_SET, // do not set at construction time
+                AttributeContainerValue<TimeValue> (),
+                MakeAttributeContainerAccessor<TimeValue, std::list> (&Txop::SetTxopLimits,
+                                                                      &Txop::GetTxopLimits),
+                MakeAttributeContainerChecker<TimeValue> (MakeTimeChecker ()))
+            .AddAttribute ("Queue",
+                           "The WifiMacQueue object",
+                           PointerValue (),
+                           MakePointerAccessor (&Txop::GetWifiMacQueue),
+                           MakePointerChecker<WifiMacQueue> ())
+            .AddTraceSource ("BackoffTrace",
+                             "Trace source for backoff values",
+                             MakeTraceSourceAccessor (&Txop::m_backoffTrace),
+                             "ns3::Txop::BackoffValueTracedCallback")
+            .AddTraceSource ("CwTrace",
+                             "Trace source for contention window values",
+                             MakeTraceSourceAccessor (&Txop::m_cwTrace),
+                             "ns3::Txop::CwValueTracedCallback");
   return tid;
 }
 
 Txop::Txop ()
-  : Txop (CreateObject<WifiMacQueue> (AC_BE_NQOS))
-{}
+    : Txop (CreateObject<WifiMacQueue> (AC_BE_NQOS))
+{
+}
 
 Txop::Txop (Ptr<WifiMacQueue> queue)
-  : m_queue (queue)
+    : m_queue (queue)
 {
   NS_LOG_FUNCTION (this);
   m_rng = CreateObject<UniformRandomVariable> ();
@@ -157,7 +176,7 @@ Txop::LinkEntity&
 Txop::GetLink (uint8_t linkId) const
 {
   NS_ASSERT (linkId < m_links.size ());
-  NS_ASSERT (m_links.at (linkId));  // check that the pointer owns an object
+  NS_ASSERT (m_links.at (linkId)); // check that the pointer owns an object
   return *m_links.at (linkId);
 }
 
@@ -167,7 +186,8 @@ Txop::GetNLinks (void) const
   return m_links.size ();
 }
 
-void Txop::SetTxMiddle (const Ptr<MacTxMiddle> txMiddle)
+void
+Txop::SetTxMiddle (const Ptr<MacTxMiddle> txMiddle)
 {
   NS_LOG_FUNCTION (this);
   m_txMiddle = txMiddle;
@@ -198,7 +218,7 @@ Txop::SetDroppedMpduCallback (DroppedMpdu callback)
                                        m_droppedMpduCallback.Bind (WIFI_MAC_DROP_EXPIRED_LIFETIME));
 }
 
-Ptr<WifiMacQueue >
+Ptr<WifiMacQueue>
 Txop::GetWifiMacQueue () const
 {
   NS_LOG_FUNCTION (this);
@@ -283,8 +303,8 @@ Txop::UpdateFailedCw (uint8_t linkId)
 {
   NS_LOG_FUNCTION (this);
   auto& link = GetLink (linkId);
-  //see 802.11-2012, section 9.19.2.5
-  link.cw = std::min ( 2 * (link.cw + 1) - 1, GetMaxCw (linkId));
+  // see 802.11-2012, section 9.19.2.5
+  link.cw = std::min (2 * (link.cw + 1) - 1, GetMaxCw (linkId));
   // if the MU EDCA timer is running, CW cannot be less than MU CW min
   link.cw = std::max (link.cw, GetMinCw (linkId));
   m_cwTrace (link.cw, linkId);
@@ -364,8 +384,9 @@ void
 Txop::SetTxopLimits (const std::vector<Time>& txopLimits)
 {
   NS_ABORT_MSG_IF (txopLimits.size () != m_links.size (),
-                   "The size of the given vector (" << txopLimits.size () <<
-                   ") does not match the number of links (" << m_links.size () << ")");
+                   "The size of the given vector (" << txopLimits.size ()
+                                                    << ") does not match the number of links ("
+                                                    << m_links.size () << ")");
   for (uint8_t linkId = 0; linkId < txopLimits.size (); linkId++)
     {
       SetTxopLimit (txopLimits[linkId], linkId);
@@ -376,7 +397,8 @@ void
 Txop::SetTxopLimit (Time txopLimit, uint8_t linkId)
 {
   NS_LOG_FUNCTION (this << txopLimit << +linkId);
-  NS_ASSERT_MSG ((txopLimit.GetMicroSeconds () % 32 == 0), "The TXOP limit must be expressed in multiple of 32 microseconds!");
+  NS_ASSERT_MSG ((txopLimit.GetMicroSeconds () % 32 == 0),
+                 "The TXOP limit must be expressed in multiple of 32 microseconds!");
   GetLink (linkId).txopLimit = txopLimit;
 }
 
@@ -481,7 +503,7 @@ Txop::HasFramesToTransmit (void)
 }
 
 void
-Txop::Queue (Ptr<Packet> packet, const WifiMacHeader &hdr)
+Txop::Queue (Ptr<Packet> packet, const WifiMacHeader& hdr)
 {
   NS_LOG_FUNCTION (this << packet << &hdr);
   // remove the priority tag attached, if any
@@ -492,7 +514,7 @@ Txop::Queue (Ptr<Packet> packet, const WifiMacHeader &hdr)
       GenerateBackoff (SINGLE_LINK_OP_ID);
     }
   m_queue->Enqueue (Create<WifiMacQueueItem> (packet, hdr));
-  StartAccessIfNeeded (0);  // TODO use appropriate linkId
+  StartAccessIfNeeded (0); // TODO use appropriate linkId
 }
 
 int64_t
@@ -611,4 +633,4 @@ Txop::IsQosTxop () const
   return false;
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -21,10 +21,12 @@
 #define IPV4_LIST_ROUTING_HELPER_H
 
 #include "ns3/ipv4-routing-helper.h"
-#include <stdint.h>
-#include <list>
 
-namespace ns3 {
+#include <list>
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup ipv4Helpers
@@ -53,10 +55,10 @@ public:
    * initialized instance (Copy Constructor).
    * \param o object to be copied
    */
-  Ipv4ListRoutingHelper (const Ipv4ListRoutingHelper &o);
+  Ipv4ListRoutingHelper (const Ipv4ListRoutingHelper& o);
 
   // Delete assignment operator to avoid misuse
-  Ipv4ListRoutingHelper &operator= (const Ipv4ListRoutingHelper &) = delete;
+  Ipv4ListRoutingHelper& operator= (const Ipv4ListRoutingHelper&) = delete;
 
   /**
    * \returns pointer to clone of this Ipv4ListRoutingHelper
@@ -76,7 +78,7 @@ public:
    * an ns3::Ipv4ListRouting object and add in it routing protocols
    * created with the helpers.
    */
-  void Add (const Ipv4RoutingHelper &routing, int16_t priority);
+  void Add (const Ipv4RoutingHelper& routing, int16_t priority);
   /**
    * \param node the node on which the routing protocol will run
    * \returns a newly-created routing protocol
@@ -89,7 +91,7 @@ private:
   /**
    * \brief Container for pairs of Ipv4RoutingHelper pointer / priority.
    */
-  std::list<std::pair<const Ipv4RoutingHelper *,int16_t> > m_list;
+  std::list<std::pair<const Ipv4RoutingHelper*, int16_t>> m_list;
 };
 
 } // namespace ns3

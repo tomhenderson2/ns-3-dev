@@ -22,14 +22,16 @@
 #ifndef WIFI_RADIO_ENERGY_MODEL_H
 #define WIFI_RADIO_ENERGY_MODEL_H
 
-#include "ns3/device-energy-model.h"
-#include "ns3/traced-value.h"
-#include "ns3/event-id.h"
-#include "ns3/nstime.h"
 #include "wifi-phy-listener.h"
 #include "wifi-phy-state.h"
 
-namespace ns3 {
+#include "ns3/device-energy-model.h"
+#include "ns3/event-id.h"
+#include "ns3/nstime.h"
+#include "ns3/traced-value.h"
+
+namespace ns3
+{
 
 class WifiTxCurrentModel;
 
@@ -68,7 +70,8 @@ public:
   void NotifyRxEndOk (void) override;
   void NotifyRxEndError (void) override;
   void NotifyTxStart (Time duration, double txPowerDbm) override;
-  void NotifyCcaBusyStart (Time duration, WifiChannelListType channelType,
+  void NotifyCcaBusyStart (Time duration,
+                           WifiChannelListType channelType,
                            const std::vector<Time>& per20MhzDurations) override;
   void NotifySwitchingStart (Time duration) override;
   void NotifySleep (void) override;
@@ -96,7 +99,6 @@ private:
 
   EventId m_switchToIdleEvent; ///< switch to idle event
 };
-
 
 /**
  * \ingroup energy
@@ -330,7 +332,7 @@ public:
   /**
    * \returns Pointer to the PHY listener.
    */
-  WifiRadioEnergyModelPhyListener * GetPhyListener (void);
+  WifiRadioEnergyModelPhyListener* GetPhyListener (void);
 
 private:
   void DoDispose (void);
@@ -359,20 +361,20 @@ private:
   Ptr<EnergySource> m_source; ///< energy source
 
   // Member variables for current draw in different radio modes.
-  double m_txCurrentA; ///< transmit current in Amperes
-  double m_rxCurrentA; ///< receive current in Amperes
-  double m_idleCurrentA; ///< idle current in Amperes
-  double m_ccaBusyCurrentA; ///< CCA busy current in Amperes
-  double m_switchingCurrentA; ///< switching current in Amperes
-  double m_sleepCurrentA; ///< sleep current in Amperes
+  double m_txCurrentA;                      ///< transmit current in Amperes
+  double m_rxCurrentA;                      ///< receive current in Amperes
+  double m_idleCurrentA;                    ///< idle current in Amperes
+  double m_ccaBusyCurrentA;                 ///< CCA busy current in Amperes
+  double m_switchingCurrentA;               ///< switching current in Amperes
+  double m_sleepCurrentA;                   ///< sleep current in Amperes
   Ptr<WifiTxCurrentModel> m_txCurrentModel; ///< current model
 
   /// This variable keeps track of the total energy consumed by this model in watts.
   TracedValue<double> m_totalEnergyConsumption;
 
   // State variables.
-  WifiPhyState m_currentState;  ///< current state the radio is in
-  Time m_lastUpdateTime;          ///< time stamp of previous energy update
+  WifiPhyState m_currentState; ///< current state the radio is in
+  Time m_lastUpdateTime;       ///< time stamp of previous energy update
 
   uint8_t m_nPendingChangeState; ///< pending state change
 
@@ -383,7 +385,7 @@ private:
   WifiRadioEnergyRechargedCallback m_energyRechargedCallback;
 
   /// WifiPhy listener
-  WifiRadioEnergyModelPhyListener *m_listener;
+  WifiRadioEnergyModelPhyListener* m_listener;
 
   EventId m_switchToOffEvent; ///< switch to off event
 };

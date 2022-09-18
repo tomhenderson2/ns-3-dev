@@ -18,10 +18,12 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 #include "packet-socket-address.h"
-#include "ns3/net-device.h"
-#include "ns3/log.h"
 
-namespace ns3 {
+#include "ns3/log.h"
+#include "ns3/net-device.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("PacketSocketAddress");
 
@@ -29,12 +31,14 @@ PacketSocketAddress::PacketSocketAddress ()
 {
   NS_LOG_FUNCTION (this);
 }
+
 void
 PacketSocketAddress::SetProtocol (uint16_t protocol)
 {
   NS_LOG_FUNCTION (this << protocol);
   m_protocol = protocol;
 }
+
 void
 PacketSocketAddress::SetAllDevices (void)
 {
@@ -42,6 +46,7 @@ PacketSocketAddress::SetAllDevices (void)
   m_isSingleDevice = false;
   m_device = 0;
 }
+
 void
 PacketSocketAddress::SetSingleDevice (uint32_t index)
 {
@@ -49,6 +54,7 @@ PacketSocketAddress::SetSingleDevice (uint32_t index)
   m_isSingleDevice = true;
   m_device = index;
 }
+
 void
 PacketSocketAddress::SetPhysicalAddress (const Address address)
 {
@@ -62,18 +68,21 @@ PacketSocketAddress::GetProtocol (void) const
   NS_LOG_FUNCTION (this);
   return m_protocol;
 }
+
 bool
 PacketSocketAddress::IsSingleDevice (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_isSingleDevice;
 }
+
 uint32_t
 PacketSocketAddress::GetSingleDevice (void) const
 {
   NS_LOG_FUNCTION (this);
   return m_device;
 }
+
 Address
 PacketSocketAddress::GetPhysicalAddress (void) const
 {
@@ -102,8 +111,9 @@ PacketSocketAddress::ConvertTo (void) const
   uint32_t copied = m_address.CopyAllTo (buffer + 7, Address::MAX_SIZE - 7);
   return Address (GetType (), buffer, 7 + copied);
 }
+
 PacketSocketAddress
-PacketSocketAddress::ConvertFrom (const Address &address)
+PacketSocketAddress::ConvertFrom (const Address& address)
 {
   NS_LOG_FUNCTION (address);
   NS_ASSERT (IsMatchingType (address));
@@ -134,12 +144,14 @@ PacketSocketAddress::ConvertFrom (const Address &address)
   ad.SetPhysicalAddress (physical);
   return ad;
 }
+
 bool
-PacketSocketAddress::IsMatchingType (const Address &address)
+PacketSocketAddress::IsMatchingType (const Address& address)
 {
   NS_LOG_FUNCTION (address);
   return address.IsMatchingType (GetType ());
 }
+
 uint8_t
 PacketSocketAddress::GetType (void)
 {

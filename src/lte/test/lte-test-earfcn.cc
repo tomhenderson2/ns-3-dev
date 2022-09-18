@@ -18,12 +18,9 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-
-#include "ns3/test.h"
 #include "ns3/log.h"
-
 #include "ns3/lte-spectrum-value-helper.h"
+#include "ns3/test.h"
 
 using namespace ns3;
 
@@ -52,14 +49,14 @@ public:
 
 protected:
   uint32_t m_earfcn; ///< the EARFCN
-  double m_f; ///< the frequency
+  double m_f;        ///< the frequency
 
 private:
   virtual void DoRun (void);
 };
 
 LteEarfcnTestCase::LteEarfcnTestCase (const char* str, uint32_t earfcn, double f)
-  :   TestCase (str),
+    : TestCase (str),
       m_earfcn (earfcn),
       m_f (f)
 {
@@ -67,7 +64,8 @@ LteEarfcnTestCase::LteEarfcnTestCase (const char* str, uint32_t earfcn, double f
 }
 
 LteEarfcnTestCase::~LteEarfcnTestCase ()
-{}
+{
+}
 
 void
 LteEarfcnTestCase::DoRun (void)
@@ -102,20 +100,20 @@ private:
 };
 
 LteEarfcnDlTestCase::LteEarfcnDlTestCase (const char* str, uint32_t earfcn, double f)
-  : LteEarfcnTestCase (str, earfcn, f)
-{}
+    : LteEarfcnTestCase (str, earfcn, f)
+{
+}
 
 void
 LteEarfcnDlTestCase::DoRun (void)
 {
-//   LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
-//   LogComponentEnable ("LteSpectrumValueHelper", logLevel);
-//   LogComponentEnable ("LteTestEarfcn", logLevel);
+  //   LogLevel logLevel = (LogLevel)(LOG_PREFIX_FUNC | LOG_PREFIX_TIME | LOG_LEVEL_ALL);
+  //   LogComponentEnable ("LteSpectrumValueHelper", logLevel);
+  //   LogComponentEnable ("LteTestEarfcn", logLevel);
 
   double f = LteSpectrumValueHelper::GetDownlinkCarrierFrequency (m_earfcn);
   NS_TEST_ASSERT_MSG_EQ_TOL (f, m_f, 0.0000001, "wrong frequency");
 }
-
 
 /**
  * \ingroup lte-test
@@ -142,8 +140,9 @@ private:
 };
 
 LteEarfcnUlTestCase::LteEarfcnUlTestCase (const char* str, uint32_t earfcn, double f)
-  : LteEarfcnTestCase (str, earfcn, f)
-{}
+    : LteEarfcnTestCase (str, earfcn, f)
+{
+}
 
 void
 LteEarfcnUlTestCase::DoRun (void)
@@ -151,7 +150,6 @@ LteEarfcnUlTestCase::DoRun (void)
   double f = LteSpectrumValueHelper::GetUplinkCarrierFrequency (m_earfcn);
   NS_TEST_ASSERT_MSG_EQ_TOL (f, m_f, 0.0000001, "wrong frequency");
 }
-
 
 /**
  * \ingroup lte-test
@@ -169,7 +167,7 @@ public:
 static LteEarfcnTestSuite g_lteEarfcnTestSuite;
 
 LteEarfcnTestSuite::LteEarfcnTestSuite ()
-  : TestSuite ("lte-earfcn", UNIT)
+    : TestSuite ("lte-earfcn", UNIT)
 {
   NS_LOG_FUNCTION (this);
 

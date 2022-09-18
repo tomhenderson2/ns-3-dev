@@ -21,12 +21,15 @@
 #ifndef MESH_ID_H
 #define MESH_ID_H
 
-#include <stdint.h>
 #include "ns3/buffer.h"
 #include "ns3/mesh-information-element-vector.h"
 
-namespace ns3 {
-namespace dot11s {
+#include <stdint.h>
+
+namespace ns3
+{
+namespace dot11s
+{
 
 /**
  * \brief a IEEE 802.11 Mesh ID element (Section 8.4.2.101 of IEEE 802.11-2012)
@@ -49,18 +52,18 @@ public:
    * \param o another IeMeshId
    * \returns true if equal
    */
-  bool IsEqual (IeMeshId const &o) const;
+  bool IsEqual (const IeMeshId& o) const;
   /**
    * Return true if broadcast (if first octet of Mesh ID is zero)
    * \returns true if broadcast
    */
   bool IsBroadcast (void) const;
-  //uint32_t GetLength (void) const;
+  // uint32_t GetLength (void) const;
   /**
    * Peek the IeMeshId as a string value
    * \returns the mesh ID as a string
    */
-  char * PeekString (void) const;
+  char* PeekString (void) const;
 
   // Inherited from WifiInformationElement
   virtual WifiInformationElementId ElementId () const;
@@ -78,8 +81,7 @@ private:
    * \param b lhs
    * \returns true if equal
    */
-  friend bool operator== (const IeMeshId & a, const IeMeshId & b);
-
+  friend bool operator== (const IeMeshId& a, const IeMeshId& b);
 };
 
 /**
@@ -89,8 +91,7 @@ private:
  * \param [in] meshId The IeMeshId object.
  * \returns The reference to the output stream.
  */
-std::ostream &operator << (std::ostream &os, const IeMeshId &meshId);
-
+std::ostream& operator<< (std::ostream& os, const IeMeshId& meshId);
 
 } // namespace dot11s
 } // namespace ns3

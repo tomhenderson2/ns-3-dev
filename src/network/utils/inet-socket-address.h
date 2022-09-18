@@ -21,12 +21,14 @@
 #ifndef INET_SOCKET_ADDRESS_H
 #define INET_SOCKET_ADDRESS_H
 
-#include "ns3/address.h"
 #include "ipv4-address.h"
+
+#include "ns3/address.h"
+
 #include <stdint.h>
 
-namespace ns3 {
-
+namespace ns3
+{
 
 /**
  * \ingroup address
@@ -61,13 +63,13 @@ public:
    * \param ipv4 string which represents an ipv4 address
    * \param port the port number
    */
-  InetSocketAddress (const char *ipv4, uint16_t port);
+  InetSocketAddress (const char* ipv4, uint16_t port);
   /**
    * \param ipv4 string which represents an ipv4 address
    *
    * The port number is set to zero.
    */
-  InetSocketAddress (const char *ipv4);
+  InetSocketAddress (const char* ipv4);
   /**
    * \returns the port number
    */
@@ -98,7 +100,7 @@ public:
    * \param address address to test
    * \returns true if the address matches, false otherwise.
    */
-  static bool IsMatchingType (const Address &address);
+  static bool IsMatchingType (const Address& address);
 
   /**
    * \returns an Address instance which represents this
@@ -113,7 +115,7 @@ public:
    * \param address the Address instance to convert from.
    * \returns an InetSocketAddress
    */
-  static InetSocketAddress ConvertFrom (const Address &address);
+  static InetSocketAddress ConvertFrom (const Address& address);
 
 private:
   /**
@@ -134,6 +136,5 @@ private:
 };
 
 } // namespace ns3
-
 
 #endif /* INET_SOCKET_ADDRESS_H */

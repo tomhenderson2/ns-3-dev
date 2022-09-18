@@ -19,14 +19,14 @@
  * Author: Valerio Sartini (Valesar@gmail.com)
  */
 
-#include <fstream>
-#include <cstdlib>
-#include <sstream>
-#include "ns3/node-container.h"
-#include "ns3/log.h"
-
 #include "inet-topology-reader.h"
 
+#include "ns3/log.h"
+#include "ns3/node-container.h"
+
+#include <cstdlib>
+#include <fstream>
+#include <sstream>
 
 /**
  * \file
@@ -34,19 +34,20 @@
  * ns3::InetTopologyReader implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("InetTopologyReader");
 
 NS_OBJECT_ENSURE_REGISTERED (InetTopologyReader);
 
-TypeId InetTopologyReader::GetTypeId (void)
+TypeId
+InetTopologyReader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::InetTopologyReader")
-    .SetParent<TopologyReader> ()
-    .SetGroupName ("TopologyReader")
-    .AddConstructor<InetTopologyReader> ()
-  ;
+                          .SetParent<TopologyReader> ()
+                          .SetGroupName ("TopologyReader")
+                          .AddConstructor<InetTopologyReader> ();
   return tid;
 }
 
@@ -65,10 +66,10 @@ InetTopologyReader::Read (void)
 {
   std::ifstream topgen;
   topgen.open (GetFileName ().c_str ());
-  std::map<std::string, Ptr<Node> > nodeMap;
+  std::map<std::string, Ptr<Node>> nodeMap;
   NodeContainer nodes;
 
-  if ( !topgen.is_open () )
+  if (!topgen.is_open ())
     {
       NS_LOG_WARN ("Inet topology file object is not open, check file name and permissions");
       return nodes;
@@ -87,7 +88,7 @@ InetTopologyReader::Read (void)
   std::istringstream lineBuffer;
   std::string line;
 
-  getline (topgen,line);
+  getline (topgen, line);
   lineBuffer.str (line);
 
   lineBuffer >> totnode;
@@ -96,12 +97,12 @@ InetTopologyReader::Read (void)
 
   for (int i = 0; i < totnode && !topgen.eof (); i++)
     {
-      getline (topgen,line);
+      getline (topgen, line);
     }
 
   for (int i = 0; i < totlink && !topgen.eof (); i++)
     {
-      getline (topgen,line);
+      getline (topgen, line);
       lineBuffer.clear ();
       lineBuffer.str (line);
 
@@ -109,13 +110,13 @@ InetTopologyReader::Read (void)
       lineBuffer >> to;
       lineBuffer >> linkAttr;
 
-      if ( (!from.empty ()) && (!to.empty ()) )
+      if ((!from.empty ()) && (!to.empty ()))
         {
-          NS_LOG_INFO ( "Link " << linksNumber << " from: " << from << " to: " << to);
+          NS_LOG_INFO ("Link " << linksNumber << " from: " << from << " to: " << to);
 
-          if ( !nodeMap[from] )
+          if (!nodeMap[from])
             {
-              NS_LOG_INFO ( "Node " << nodesNumber << " name: " << from);
+              NS_LOG_INFO ("Node " << nodesNumber << " name: " << from);
               Ptr<Node> tmpNode = CreateObject<Node> ();
               nodeMap[from] = tmpNode;
               nodes.Add (tmpNode);
@@ -124,17 +125,17 @@ InetTopologyReader::Read (void)
 
           if (!nodeMap[to])
             {
-              NS_LOG_INFO ( "Node " << nodesNumber << " name: " << to);
+              NS_LOG_INFO ("Node " << nodesNumber << " name: " << to);
               Ptr<Node> tmpNode = CreateObject<Node> ();
               nodeMap[to] = tmpNode;
               nodes.Add (tmpNode);
               nodesNumber++;
             }
 
-          Link link ( nodeMap[from], from, nodeMap[to], to );
-          if ( !linkAttr.empty () )
+          Link link (nodeMap[from], from, nodeMap[to], to);
+          if (!linkAttr.empty ())
             {
-              NS_LOG_INFO ( "Link " << linksNumber << " weight: " << linkAttr);
+              NS_LOG_INFO ("Link " << linksNumber << " weight: " << linkAttr);
               link.SetAttribute ("Weight", linkAttr);
             }
           AddLink (link);
@@ -143,7 +144,8 @@ InetTopologyReader::Read (void)
         }
     }
 
-  NS_LOG_INFO ("Inet topology created with " << nodesNumber << " nodes and " << linksNumber << " links");
+  NS_LOG_INFO ("Inet topology created with " << nodesNumber << " nodes and " << linksNumber
+                                             << " links");
   topgen.close ();
 
   return nodes;

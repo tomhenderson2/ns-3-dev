@@ -18,35 +18,32 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
-
-#include <ns3/log.h>
-#include <ns3/double.h>
-
-#include "antenna-model.h"
 #include "isotropic-antenna-model.h"
 
+#include "antenna-model.h"
 
+#include <ns3/double.h>
+#include <ns3/log.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("IsotropicAntennaModel");
 
 NS_OBJECT_ENSURE_REGISTERED (IsotropicAntennaModel);
 
-
 TypeId
 IsotropicAntennaModel::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::IsotropicAntennaModel")
-    .SetParent<AntennaModel> ()
-    .SetGroupName ("Antenna")
-    .AddConstructor<IsotropicAntennaModel> ()
-    .AddAttribute ("Gain",
-                   "The gain of the antenna in dB",
-                   DoubleValue (0),
-                   MakeDoubleAccessor (&IsotropicAntennaModel::m_gainDb),
-                   MakeDoubleChecker<double> ())
-  ;
+                          .SetParent<AntennaModel> ()
+                          .SetGroupName ("Antenna")
+                          .AddConstructor<IsotropicAntennaModel> ()
+                          .AddAttribute ("Gain",
+                                         "The gain of the antenna in dB",
+                                         DoubleValue (0),
+                                         MakeDoubleAccessor (&IsotropicAntennaModel::m_gainDb),
+                                         MakeDoubleChecker<double> ());
   return tid;
 }
 
@@ -62,5 +59,4 @@ IsotropicAntennaModel::GetGainDb (Angles a)
   return m_gainDb;
 }
 
-}
-
+} // namespace ns3

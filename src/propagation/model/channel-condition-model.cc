@@ -18,15 +18,18 @@
  */
 
 #include "channel-condition-model.h"
-#include "ns3/log.h"
+
 #include "ns3/double.h"
+#include "ns3/log.h"
 #include "ns3/mobility-model.h"
-#include <cmath>
 #include "ns3/node.h"
 #include "ns3/simulator.h"
 #include "ns3/string.h"
 
-namespace ns3 {
+#include <cmath>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ChannelConditionModel");
 
@@ -35,26 +38,27 @@ NS_OBJECT_ENSURE_REGISTERED (ChannelCondition);
 TypeId
 ChannelCondition::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ChannelCondition")
-    .SetParent<Object> ()
-    .SetGroupName ("Propagation")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ChannelCondition").SetParent<Object> ().SetGroupName ("Propagation");
   return tid;
 }
 
 ChannelCondition::ChannelCondition ()
-  : m_losCondition (LosConditionValue::LC_ND),
-    m_o2iCondition (O2iConditionValue::O2I_ND)
-{}
+    : m_losCondition (LosConditionValue::LC_ND),
+      m_o2iCondition (O2iConditionValue::O2I_ND)
+{
+}
 
-ChannelCondition::ChannelCondition (ChannelCondition::LosConditionValue losCondition, ChannelCondition::O2iConditionValue o2iCondition)
+ChannelCondition::ChannelCondition (ChannelCondition::LosConditionValue losCondition,
+                                    ChannelCondition::O2iConditionValue o2iCondition)
 {
   m_losCondition = losCondition;
   m_o2iCondition = o2iCondition;
 }
 
 ChannelCondition::~ChannelCondition ()
-{}
+{
+}
 
 ChannelCondition::LosConditionValue
 ChannelCondition::GetLosCondition () const
@@ -122,7 +126,8 @@ ChannelCondition::IsEqual (LosConditionValue losCondition, O2iConditionValue o2i
   return (m_losCondition == losCondition && m_o2iCondition == o2iCondition);
 }
 
-std::ostream& operator<< (std::ostream& os, ChannelCondition::LosConditionValue cond)
+std::ostream&
+operator<< (std::ostream& os, ChannelCondition::LosConditionValue cond)
 {
   if (cond == ChannelCondition::LosConditionValue::LOS)
     {
@@ -139,6 +144,7 @@ std::ostream& operator<< (std::ostream& os, ChannelCondition::LosConditionValue 
 
   return os;
 }
+
 // ------------------------------------------------------------------------- //
 
 NS_OBJECT_ENSURE_REGISTERED (ChannelConditionModel);
@@ -146,18 +152,18 @@ NS_OBJECT_ENSURE_REGISTERED (ChannelConditionModel);
 TypeId
 ChannelConditionModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ChannelConditionModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Propagation")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ChannelConditionModel").SetParent<Object> ().SetGroupName ("Propagation");
   return tid;
 }
 
 ChannelConditionModel::ChannelConditionModel ()
-{}
+{
+}
 
 ChannelConditionModel::~ChannelConditionModel ()
-{}
+{
+}
 
 // ------------------------------------------------------------------------- //
 
@@ -167,22 +173,24 @@ TypeId
 AlwaysLosChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::AlwaysLosChannelConditionModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<AlwaysLosChannelConditionModel> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<AlwaysLosChannelConditionModel> ();
   return tid;
 }
 
 AlwaysLosChannelConditionModel::AlwaysLosChannelConditionModel ()
-{}
+{
+}
 
 AlwaysLosChannelConditionModel::~AlwaysLosChannelConditionModel ()
-{}
+{
+}
 
 Ptr<ChannelCondition>
-AlwaysLosChannelConditionModel::GetChannelCondition ([[maybe_unused]] Ptr<const MobilityModel> a,
-                                                     [[maybe_unused]] Ptr<const MobilityModel> b) const
+AlwaysLosChannelConditionModel::GetChannelCondition (
+    [[maybe_unused]] Ptr<const MobilityModel> a,
+    [[maybe_unused]] Ptr<const MobilityModel> b) const
 {
   Ptr<ChannelCondition> c = CreateObject<ChannelCondition> (ChannelCondition::LOS);
 
@@ -203,22 +211,24 @@ TypeId
 NeverLosChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NeverLosChannelConditionModel")
-    .SetParent<Object> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<NeverLosChannelConditionModel> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<NeverLosChannelConditionModel> ();
   return tid;
 }
 
 NeverLosChannelConditionModel::NeverLosChannelConditionModel ()
-{}
+{
+}
 
 NeverLosChannelConditionModel::~NeverLosChannelConditionModel ()
-{}
+{
+}
 
 Ptr<ChannelCondition>
-NeverLosChannelConditionModel::GetChannelCondition ([[maybe_unused]] Ptr<const MobilityModel> a,
-                                                    [[maybe_unused]] Ptr<const MobilityModel> b) const
+NeverLosChannelConditionModel::GetChannelCondition (
+    [[maybe_unused]] Ptr<const MobilityModel> a,
+    [[maybe_unused]] Ptr<const MobilityModel> b) const
 {
   Ptr<ChannelCondition> c = CreateObject<ChannelCondition> (ChannelCondition::NLOS);
 
@@ -239,24 +249,24 @@ TypeId
 NeverLosVehicleChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::NeverLosVehicleChannelConditionModel")
-    .SetParent<ChannelConditionModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<NeverLosVehicleChannelConditionModel> ()
-  ;
+                          .SetParent<ChannelConditionModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<NeverLosVehicleChannelConditionModel> ();
   return tid;
 }
 
 NeverLosVehicleChannelConditionModel::NeverLosVehicleChannelConditionModel ()
-{}
+{
+}
 
 NeverLosVehicleChannelConditionModel::~NeverLosVehicleChannelConditionModel ()
-{}
+{
+}
 
 Ptr<ChannelCondition>
 NeverLosVehicleChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> /* a */,
                                                            Ptr<const MobilityModel> /* b */) const
 {
-
   Ptr<ChannelCondition> c = CreateObject<ChannelCondition> (ChannelCondition::NLOSv);
 
   return c;
@@ -275,19 +285,21 @@ NS_OBJECT_ENSURE_REGISTERED (ThreeGppChannelConditionModel);
 TypeId
 ThreeGppChannelConditionModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ThreeGppChannelConditionModel")
-    .SetParent<ChannelConditionModel> ()
-    .SetGroupName ("Propagation")
-    .AddAttribute ("UpdatePeriod", "Specifies the time period after which the channel condition is recomputed. If set to 0, the channel condition is never updated.",
-                   TimeValue (MilliSeconds (0)),
-                   MakeTimeAccessor (&ThreeGppChannelConditionModel::m_updatePeriod),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ThreeGppChannelConditionModel")
+            .SetParent<ChannelConditionModel> ()
+            .SetGroupName ("Propagation")
+            .AddAttribute ("UpdatePeriod",
+                           "Specifies the time period after which the channel condition is "
+                           "recomputed. If set to 0, the channel condition is never updated.",
+                           TimeValue (MilliSeconds (0)),
+                           MakeTimeAccessor (&ThreeGppChannelConditionModel::m_updatePeriod),
+                           MakeTimeChecker ());
   return tid;
 }
 
 ThreeGppChannelConditionModel::ThreeGppChannelConditionModel ()
-  : ChannelConditionModel ()
+    : ChannelConditionModel ()
 {
   m_uniformVar = CreateObject<UniformRandomVariable> ();
   m_uniformVar->SetAttribute ("Min", DoubleValue (0));
@@ -295,9 +307,11 @@ ThreeGppChannelConditionModel::ThreeGppChannelConditionModel ()
 }
 
 ThreeGppChannelConditionModel::~ThreeGppChannelConditionModel ()
-{}
+{
+}
 
-void ThreeGppChannelConditionModel::DoDispose ()
+void
+ThreeGppChannelConditionModel::DoDispose ()
 {
   m_channelConditionMap.clear ();
   m_updatePeriod = Seconds (0.0);
@@ -313,7 +327,7 @@ ThreeGppChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
   uint32_t key = GetKey (a, b);
 
   bool notFound = false; // indicates if the channel condition is not present in the map
-  bool update = false; // indicates if the channel condition has to be updated
+  bool update = false;   // indicates if the channel condition has to be updated
 
   // look for the channel condition in m_channelConditionMap
   auto mapItem = m_channelConditionMap.find (key);
@@ -323,7 +337,8 @@ ThreeGppChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
       cond = mapItem->second.m_condition;
 
       // check if it has to be updated
-      if (!m_updatePeriod.IsZero () && Simulator::Now () - mapItem->second.m_generatedTime > m_updatePeriod)
+      if (!m_updatePeriod.IsZero ()
+          && Simulator::Now () - mapItem->second.m_generatedTime > m_updatePeriod)
         {
           NS_LOG_DEBUG ("it has to be updated");
           update = true;
@@ -345,7 +360,7 @@ ThreeGppChannelConditionModel::GetChannelCondition (Ptr<const MobilityModel> a,
       Item mapItem;
       mapItem.m_condition = cond;
       mapItem.m_generatedTime = Simulator::Now ();
-      const_cast<ThreeGppChannelConditionModel*> (this)->m_channelConditionMap [key] = mapItem;
+      const_cast<ThreeGppChannelConditionModel*> (this)->m_channelConditionMap[key] = mapItem;
     }
 
   return cond;
@@ -404,7 +419,7 @@ ThreeGppChannelConditionModel::AssignStreams (int64_t stream)
 }
 
 double
-ThreeGppChannelConditionModel::Calculate2dDistance (const Vector &a, const Vector &b)
+ThreeGppChannelConditionModel::Calculate2dDistance (const Vector& a, const Vector& b)
 {
   double x = a.x - b.x;
   double y = a.y - b.y;
@@ -435,19 +450,20 @@ TypeId
 ThreeGppRmaChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppRmaChannelConditionModel")
-    .SetParent<ThreeGppChannelConditionModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppRmaChannelConditionModel> ()
-  ;
+                          .SetParent<ThreeGppChannelConditionModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<ThreeGppRmaChannelConditionModel> ();
   return tid;
 }
 
 ThreeGppRmaChannelConditionModel::ThreeGppRmaChannelConditionModel ()
-  : ThreeGppChannelConditionModel ()
-{}
+    : ThreeGppChannelConditionModel ()
+{
+}
 
 ThreeGppRmaChannelConditionModel::~ThreeGppRmaChannelConditionModel ()
-{}
+{
+}
 
 double
 ThreeGppRmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -481,19 +497,20 @@ TypeId
 ThreeGppUmaChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppUmaChannelConditionModel")
-    .SetParent<ThreeGppChannelConditionModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppUmaChannelConditionModel> ()
-  ;
+                          .SetParent<ThreeGppChannelConditionModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<ThreeGppUmaChannelConditionModel> ();
   return tid;
 }
 
 ThreeGppUmaChannelConditionModel::ThreeGppUmaChannelConditionModel ()
-  : ThreeGppChannelConditionModel ()
-{}
+    : ThreeGppChannelConditionModel ()
+{
+}
 
 ThreeGppUmaChannelConditionModel::~ThreeGppUmaChannelConditionModel ()
-{}
+{
+}
 
 double
 ThreeGppUmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -506,14 +523,16 @@ ThreeGppUmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
   double h_UT = std::min (a->GetPosition ().z, b->GetPosition ().z);
   if (h_UT > 23.0)
     {
-      NS_LOG_WARN ("The height of the UT should be smaller than 23 m (see TR 38.901, Table 7.4.2-1)");
+      NS_LOG_WARN (
+          "The height of the UT should be smaller than 23 m (see TR 38.901, Table 7.4.2-1)");
     }
 
   // retrieve h_BS, it should be equal to 25 m
   double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (h_BS != 25.0)
     {
-      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 25 m (see TR 38.901, Table 7.4.2-1)");
+      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 25 m (see TR "
+                   "38.901, Table 7.4.2-1)");
     }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
@@ -535,7 +554,8 @@ ThreeGppUmaChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
           c = pow ((h_UT - 13.0) / 10.0, 1.5);
         }
 
-      pLos = (18.0 / distance2D + exp (-distance2D / 63.0) * (1.0 - 18.0 / distance2D)) * (1.0 + c * 5.0 / 4.0 * pow (distance2D / 100.0, 3.0) * exp (-distance2D / 150.0));
+      pLos = (18.0 / distance2D + exp (-distance2D / 63.0) * (1.0 - 18.0 / distance2D))
+             * (1.0 + c * 5.0 / 4.0 * pow (distance2D / 100.0, 3.0) * exp (-distance2D / 150.0));
     }
 
   return pLos;
@@ -549,19 +569,20 @@ TypeId
 ThreeGppUmiStreetCanyonChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppUmiStreetCanyonChannelConditionModel")
-    .SetParent<ThreeGppChannelConditionModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppUmiStreetCanyonChannelConditionModel> ()
-  ;
+                          .SetParent<ThreeGppChannelConditionModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<ThreeGppUmiStreetCanyonChannelConditionModel> ();
   return tid;
 }
 
 ThreeGppUmiStreetCanyonChannelConditionModel::ThreeGppUmiStreetCanyonChannelConditionModel ()
-  : ThreeGppChannelConditionModel ()
-{}
+    : ThreeGppChannelConditionModel ()
+{
+}
 
 ThreeGppUmiStreetCanyonChannelConditionModel::~ThreeGppUmiStreetCanyonChannelConditionModel ()
-{}
+{
+}
 
 double
 ThreeGppUmiStreetCanyonChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -577,7 +598,8 @@ ThreeGppUmiStreetCanyonChannelConditionModel::ComputePlos (Ptr<const MobilityMod
   // nodes has height equal to 10 m
   if (a->GetPosition ().z != 10.0 && b->GetPosition ().z != 10.0)
     {
-      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 10 m (see TR 38.901, Table 7.4.2-1)");
+      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 10 m (see TR "
+                   "38.901, Table 7.4.2-1)");
     }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
@@ -602,19 +624,20 @@ TypeId
 ThreeGppIndoorMixedOfficeChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppIndoorMixedOfficeChannelConditionModel")
-    .SetParent<ThreeGppChannelConditionModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppIndoorMixedOfficeChannelConditionModel> ()
-  ;
+                          .SetParent<ThreeGppChannelConditionModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<ThreeGppIndoorMixedOfficeChannelConditionModel> ();
   return tid;
 }
 
 ThreeGppIndoorMixedOfficeChannelConditionModel::ThreeGppIndoorMixedOfficeChannelConditionModel ()
-  : ThreeGppChannelConditionModel ()
-{}
+    : ThreeGppChannelConditionModel ()
+{
+}
 
 ThreeGppIndoorMixedOfficeChannelConditionModel::~ThreeGppIndoorMixedOfficeChannelConditionModel ()
-{}
+{
+}
 
 double
 ThreeGppIndoorMixedOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -630,7 +653,8 @@ ThreeGppIndoorMixedOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityM
   double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (h_BS != 3.0)
     {
-      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR 38.901, Table 7.4.2-1)");
+      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR "
+                   "38.901, Table 7.4.2-1)");
     }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)
@@ -659,19 +683,20 @@ TypeId
 ThreeGppIndoorOpenOfficeChannelConditionModel::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::ThreeGppIndoorOpenOfficeChannelConditionModel")
-    .SetParent<ThreeGppChannelConditionModel> ()
-    .SetGroupName ("Propagation")
-    .AddConstructor<ThreeGppIndoorOpenOfficeChannelConditionModel> ()
-  ;
+                          .SetParent<ThreeGppChannelConditionModel> ()
+                          .SetGroupName ("Propagation")
+                          .AddConstructor<ThreeGppIndoorOpenOfficeChannelConditionModel> ();
   return tid;
 }
 
 ThreeGppIndoorOpenOfficeChannelConditionModel::ThreeGppIndoorOpenOfficeChannelConditionModel ()
-  : ThreeGppChannelConditionModel ()
-{}
+    : ThreeGppChannelConditionModel ()
+{
+}
 
 ThreeGppIndoorOpenOfficeChannelConditionModel::~ThreeGppIndoorOpenOfficeChannelConditionModel ()
-{}
+{
+}
 
 double
 ThreeGppIndoorOpenOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityModel> a,
@@ -687,7 +712,8 @@ ThreeGppIndoorOpenOfficeChannelConditionModel::ComputePlos (Ptr<const MobilityMo
   double h_BS = std::max (a->GetPosition ().z, b->GetPosition ().z);
   if (h_BS != 3.0)
     {
-      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR 38.901, Table 7.4.2-1)");
+      NS_LOG_WARN ("The LOS probability was derived assuming BS antenna heights of 3 m (see TR "
+                   "38.901, Table 7.4.2-1)");
     }
 
   // compute the LOS probability (see 3GPP TR 38.901, Sec. 7.4.2)

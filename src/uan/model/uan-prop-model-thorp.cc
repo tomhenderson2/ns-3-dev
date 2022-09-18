@@ -18,35 +18,40 @@
  * Author: Leonard Tracy <lentracy@gmail.com>
  */
 #include "uan-prop-model-thorp.h"
+
 #include "uan-tx-mode.h"
+
 #include "ns3/double.h"
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("UanPropModelThorp");
 
 NS_OBJECT_ENSURE_REGISTERED (UanPropModelThorp);
 
 UanPropModelThorp::UanPropModelThorp ()
-{}
+{
+}
 
 UanPropModelThorp::~UanPropModelThorp ()
-{}
+{
+}
 
 TypeId
 UanPropModelThorp::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::UanPropModelThorp")
-    .SetParent<UanPropModel> ()
-    .SetGroupName ("Uan")
-    .AddConstructor<UanPropModelThorp> ()
-    .AddAttribute ("SpreadCoef",
-                   "Spreading coefficient used in calculation of Thorp's approximation.",
-                   DoubleValue (1.5),
-                   MakeDoubleAccessor (&UanPropModelThorp::m_SpreadCoef),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::UanPropModelThorp")
+            .SetParent<UanPropModel> ()
+            .SetGroupName ("Uan")
+            .AddConstructor<UanPropModelThorp> ()
+            .AddAttribute ("SpreadCoef",
+                           "Spreading coefficient used in calculation of Thorp's approximation.",
+                           DoubleValue (1.5),
+                           MakeDoubleAccessor (&UanPropModelThorp::m_SpreadCoef),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
 
@@ -74,21 +79,18 @@ UanPropModelThorp::GetDelay (Ptr<MobilityModel> a, Ptr<MobilityModel> b, UanTxMo
 double
 UanPropModelThorp::GetAttenDbKyd (double freqKhz)
 {
-
   return GetAttenDbKm (freqKhz) / 1.093613298;
 }
 
 double
 UanPropModelThorp::GetAttenDbKm (double freqKhz)
 {
-
   double fsq = freqKhz * freqKhz;
   double atten;
 
   if (freqKhz >= 0.4)
     {
-      atten = 0.11 * fsq / (1 + fsq) + 44 * fsq / (4100 + fsq)
-        + 2.75 * 0.0001 * fsq + 0.003;
+      atten = 0.11 * fsq / (1 + fsq) + 44 * fsq / (4100 + fsq) + 2.75 * 0.0001 * fsq + 0.003;
     }
   else
     {

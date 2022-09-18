@@ -31,7 +31,8 @@
  * Declaration of ns3::VhtPpdu class.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class WifiPsdu;
 
@@ -44,7 +45,6 @@ class WifiPsdu;
 class VhtPpdu : public OfdmPpdu
 {
 public:
-
   /**
    * VHT PHY header (VHT-SIG-A1/A2/B).
    * See section 21.3.8 in IEEE 802.11-2016.
@@ -62,7 +62,7 @@ public:
     static TypeId GetTypeId (void);
 
     TypeId GetInstanceTypeId (void) const override;
-    void Print (std::ostream &os) const override;
+    void Print (std::ostream& os) const override;
     uint32_t GetSerializedSize (void) const override;
     void Serialize (Buffer::Iterator start) const override;
     uint32_t Deserialize (Buffer::Iterator start) override;
@@ -137,18 +137,18 @@ public:
     uint8_t GetSuMcs (void) const;
 
   private:
-    //VHT-SIG-A1 fields
+    // VHT-SIG-A1 fields
     uint8_t m_bw;   ///< BW
     uint8_t m_nsts; ///< NSTS
 
-    //VHT-SIG-A2 fields
+    // VHT-SIG-A2 fields
     uint8_t m_sgi;                ///< Short GI
     uint8_t m_sgi_disambiguation; ///< Short GI NSYM Disambiguation
     uint8_t m_suMcs;              ///< SU VHT MCS
 
     /// This is used to decide whether MU SIG-B should be added or not
     bool m_mu;
-  }; //class VhtSigHeader
+  }; // class VhtSigHeader
 
   /**
    * Create a VHT PPDU.
@@ -160,8 +160,12 @@ public:
    * \param band the WifiPhyBand used for the transmission of this PPDU
    * \param uid the unique ID of this PPDU
    */
-  VhtPpdu (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector, uint16_t txCenterFreq,
-           Time ppduDuration, WifiPhyBand band, uint64_t uid);
+  VhtPpdu (Ptr<const WifiPsdu> psdu,
+           const WifiTxVector& txVector,
+           uint16_t txCenterFreq,
+           Time ppduDuration,
+           WifiPhyBand band,
+           uint64_t uid);
   /**
    * Destructor for VhtPpdu.
    */
@@ -174,9 +178,9 @@ public:
 private:
   WifiTxVector DoGetTxVector (void) const override;
 
-  VhtSigHeader m_vhtSig;  //!< the VHT-SIG PHY header
-}; //class VhtPpdu
+  VhtSigHeader m_vhtSig; //!< the VHT-SIG PHY header
+};                       // class VhtPpdu
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* VHT_PPDU_H */

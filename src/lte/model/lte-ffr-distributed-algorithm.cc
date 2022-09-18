@@ -20,30 +20,29 @@
  */
 
 #include "lte-ffr-distributed-algorithm.h"
+
 #include <ns3/log.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteFfrDistributedAlgorithm");
 
 NS_OBJECT_ENSURE_REGISTERED (LteFfrDistributedAlgorithm);
 
-
 LteFfrDistributedAlgorithm::LteFfrDistributedAlgorithm ()
-  : m_ffrSapUser (0),
-    m_ffrRrcSapUser (0)
+    : m_ffrSapUser (0),
+      m_ffrRrcSapUser (0)
 {
   NS_LOG_FUNCTION (this);
   m_ffrSapProvider = new MemberLteFfrSapProvider<LteFfrDistributedAlgorithm> (this);
   m_ffrRrcSapProvider = new MemberLteFfrRrcSapProvider<LteFfrDistributedAlgorithm> (this);
 }
 
-
 LteFfrDistributedAlgorithm::~LteFfrDistributedAlgorithm ()
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 void
 LteFfrDistributedAlgorithm::DoDispose ()
@@ -53,65 +52,68 @@ LteFfrDistributedAlgorithm::DoDispose ()
   delete m_ffrRrcSapProvider;
 }
 
-
 TypeId
 LteFfrDistributedAlgorithm::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::LteFfrDistributedAlgorithm")
-    .SetParent<LteFfrAlgorithm> ()
-    .SetGroupName ("Lte")
-    .AddConstructor<LteFfrDistributedAlgorithm> ()
-    .AddAttribute ("CalculationInterval",
-                   "Time interval between calculation of Edge sub-band, Default value 1 second",
-                   TimeValue (Seconds (1)),
-                   MakeTimeAccessor (&LteFfrDistributedAlgorithm::m_calculationInterval),
-                   MakeTimeChecker ())
-    .AddAttribute ("RsrqThreshold",
-                   "If the RSRQ of is worse than this threshold, UE should be served in Edge sub-band",
-                   UintegerValue (20),
-                   MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_edgeSubBandRsrqThreshold),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("RsrpDifferenceThreshold",
-                   "If the difference between the power of the signal received by UE from "
-                   "the serving cell and the power of the signal received from the adjacent cell is less "
-                   "than a RsrpDifferenceThreshold value, the cell weight is incremented",
-                   UintegerValue (20),
-                   MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_rsrpDifferenceThreshold),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("CenterPowerOffset",
-                   "PdschConfigDedicated::Pa value for Edge Sub-band, default value dB0",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_centerPowerOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("EdgePowerOffset",
-                   "PdschConfigDedicated::Pa value for Edge Sub-band, default value dB0",
-                   UintegerValue (5),
-                   MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_edgePowerOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("EdgeRbNum",
-                   "Number of RB that can be used in edge Sub-band",
-                   UintegerValue (8),
-                   MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_edgeRbNum),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("CenterAreaTpc",
-                   "TPC value which will be set in DL-DCI for UEs in center area"
-                   "Absolute mode is used, default value 1 is mapped to -1 according to"
-                   "TS36.213 Table 5.1.1.1-2",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_centerAreaTpc),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("EdgeAreaTpc",
-                   "TPC value which will be set in DL-DCI for UEs in edge area"
-                   "Absolute mode is used, default value 1 is mapped to -1 according to"
-                   "TS36.213 Table 5.1.1.1-2",
-                   UintegerValue (1),
-                   MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_edgeAreaTpc),
-                   MakeUintegerChecker<uint8_t> ())
+  static TypeId tid
+      = TypeId ("ns3::LteFfrDistributedAlgorithm")
+            .SetParent<LteFfrAlgorithm> ()
+            .SetGroupName ("Lte")
+            .AddConstructor<LteFfrDistributedAlgorithm> ()
+            .AddAttribute (
+                "CalculationInterval",
+                "Time interval between calculation of Edge sub-band, Default value 1 second",
+                TimeValue (Seconds (1)),
+                MakeTimeAccessor (&LteFfrDistributedAlgorithm::m_calculationInterval),
+                MakeTimeChecker ())
+            .AddAttribute (
+                "RsrqThreshold",
+                "If the RSRQ of is worse than this threshold, UE should be served in Edge sub-band",
+                UintegerValue (20),
+                MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_edgeSubBandRsrqThreshold),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "RsrpDifferenceThreshold",
+                "If the difference between the power of the signal received by UE from "
+                "the serving cell and the power of the signal received from the adjacent cell is "
+                "less "
+                "than a RsrpDifferenceThreshold value, the cell weight is incremented",
+                UintegerValue (20),
+                MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_rsrpDifferenceThreshold),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("CenterPowerOffset",
+                           "PdschConfigDedicated::Pa value for Edge Sub-band, default value dB0",
+                           UintegerValue (5),
+                           MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_centerPowerOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("EdgePowerOffset",
+                           "PdschConfigDedicated::Pa value for Edge Sub-band, default value dB0",
+                           UintegerValue (5),
+                           MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_edgePowerOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("EdgeRbNum",
+                           "Number of RB that can be used in edge Sub-band",
+                           UintegerValue (8),
+                           MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_edgeRbNum),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("CenterAreaTpc",
+                           "TPC value which will be set in DL-DCI for UEs in center area"
+                           "Absolute mode is used, default value 1 is mapped to -1 according to"
+                           "TS36.213 Table 5.1.1.1-2",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_centerAreaTpc),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("EdgeAreaTpc",
+                           "TPC value which will be set in DL-DCI for UEs in edge area"
+                           "Absolute mode is used, default value 1 is mapped to -1 according to"
+                           "TS36.213 Table 5.1.1.1-2",
+                           UintegerValue (1),
+                           MakeUintegerAccessor (&LteFfrDistributedAlgorithm::m_edgeAreaTpc),
+                           MakeUintegerChecker<uint8_t> ())
 
-  ;
+      ;
   return tid;
 }
-
 
 void
 LteFfrDistributedAlgorithm::SetLteFfrSapUser (LteFfrSapUser* s)
@@ -119,7 +121,6 @@ LteFfrDistributedAlgorithm::SetLteFfrSapUser (LteFfrSapUser* s)
   NS_LOG_FUNCTION (this << s);
   m_ffrSapUser = s;
 }
-
 
 LteFfrSapProvider*
 LteFfrDistributedAlgorithm::GetLteFfrSapProvider ()
@@ -135,14 +136,12 @@ LteFfrDistributedAlgorithm::SetLteFfrRrcSapUser (LteFfrRrcSapUser* s)
   m_ffrRrcSapUser = s;
 }
 
-
 LteFfrRrcSapProvider*
 LteFfrDistributedAlgorithm::GetLteFfrRrcSapProvider ()
 {
   NS_LOG_FUNCTION (this);
   return m_ffrRrcSapProvider;
 }
-
 
 void
 LteFfrDistributedAlgorithm::DoInitialize ()
@@ -157,7 +156,8 @@ LteFfrDistributedAlgorithm::DoInitialize ()
     }
 
   NS_LOG_LOGIC (this << " requesting Event A1 and A4 measurements"
-                     << " (threshold = 0" << ")");
+                     << " (threshold = 0"
+                     << ")");
   LteRrcSap::ReportConfigEutra reportConfig;
   reportConfig.eventId = LteRrcSap::ReportConfigEutra::EVENT_A1;
   reportConfig.threshold1.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
@@ -178,7 +178,6 @@ LteFfrDistributedAlgorithm::DoInitialize ()
   m_dlEdgeRbgMap.resize (m_dlBandwidth / rbgSize, false);
   m_ulEdgeRbgMap.resize (m_ulBandwidth, false);
   m_calculationEvent = Simulator::ScheduleNow (&LteFfrDistributedAlgorithm::Calculate, this);
-
 }
 
 void
@@ -224,7 +223,7 @@ LteFfrDistributedAlgorithm::InitializeUplinkRbgMaps ()
   m_ulRbgMap.resize (m_ulBandwidth, false);
 }
 
-std::vector <bool>
+std::vector<bool>
 LteFfrDistributedAlgorithm::DoGetAvailableDlRbg ()
 {
   NS_LOG_FUNCTION (this);
@@ -249,15 +248,15 @@ LteFfrDistributedAlgorithm::DoIsDlRbgAvailableForUe (int rbgId, uint16_t rnti)
 
   bool edgeRbg = m_dlEdgeRbgMap[rbgId];
 
-  std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+  std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
   if (it == m_ues.end ())
     {
-      m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+      m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
       return !edgeRbg;
     }
 
   bool edgeUe = false;
-  if (it->second == EdgeArea )
+  if (it->second == EdgeArea)
     {
       edgeUe = true;
     }
@@ -265,7 +264,7 @@ LteFfrDistributedAlgorithm::DoIsDlRbgAvailableForUe (int rbgId, uint16_t rnti)
   return (edgeRbg && edgeUe) || (!edgeRbg && !edgeUe);
 }
 
-std::vector <bool>
+std::vector<bool>
 LteFfrDistributedAlgorithm::DoGetAvailableUlRbg ()
 {
   NS_LOG_FUNCTION (this);
@@ -290,15 +289,15 @@ LteFfrDistributedAlgorithm::DoIsUlRbgAvailableForUe (int rbId, uint16_t rnti)
 
   bool edgeRbg = m_ulEdgeRbgMap[rbId];
 
-  std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+  std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
   if (it == m_ues.end ())
     {
-      m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+      m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
       return !edgeRbg;
     }
 
   bool edgeUe = false;
-  if (it->second == EdgeArea )
+  if (it->second == EdgeArea)
     {
       edgeUe = true;
     }
@@ -307,21 +306,23 @@ LteFfrDistributedAlgorithm::DoIsUlRbgAvailableForUe (int rbId, uint16_t rnti)
 }
 
 void
-LteFfrDistributedAlgorithm::DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
+LteFfrDistributedAlgorithm::DoReportDlCqiInfo (
+    const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_WARN ("Method should not be called, because it is empty");
 }
 
 void
-LteFfrDistributedAlgorithm::DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
+LteFfrDistributedAlgorithm::DoReportUlCqiInfo (
+    const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_WARN ("Method should not be called, because it is empty");
 }
 
 void
-LteFfrDistributedAlgorithm::DoReportUlCqiInfo (std::map <uint16_t, std::vector <double> > ulCqiMap)
+LteFfrDistributedAlgorithm::DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap)
 {
   NS_LOG_FUNCTION (this);
   NS_LOG_WARN ("Method should not be called, because it is empty");
@@ -334,26 +335,27 @@ LteFfrDistributedAlgorithm::DoGetTpc (uint16_t rnti)
 
   if (!m_enabledInUplink)
     {
-      return 1;     // 1 is mapped to 0 for Accumulated mode, and to -1 in Absolute mode TS36.213 Table 5.1.1.1-2
+      return 1; // 1 is mapped to 0 for Accumulated mode, and to -1 in Absolute mode TS36.213
+                // Table 5.1.1.1-2
     }
 
-  //TS36.213 Table 5.1.1.1-2
-  //   TPC   |   Accumulated Mode  |  Absolute Mode
+  // TS36.213 Table 5.1.1.1-2
+  //    TPC   |   Accumulated Mode  |  Absolute Mode
   //------------------------------------------------
-  //    0    |         -1          |      -4
-  //    1    |          0          |      -1
-  //    2    |          1          |       1
-  //    3    |          3          |       4
+  //     0    |         -1          |      -4
+  //     1    |          0          |      -1
+  //     2    |          1          |       1
+  //     3    |          3          |       4
   //------------------------------------------------
-  // here Absolute mode is used
+  //  here Absolute mode is used
 
-  std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+  std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
   if (it == m_ues.end ())
     {
       return 1;
     }
 
-  if (it->second == EdgeArea )
+  if (it->second == EdgeArea)
     {
       return m_edgeAreaTpc;
     }
@@ -377,28 +379,29 @@ LteFfrDistributedAlgorithm::DoGetMinContinuousUlBandwidth ()
       return minContinuousUlBandwidth;
     }
 
-  minContinuousUlBandwidth =
-    ((m_edgeRbNum > 0 ) && (m_edgeRbNum < minContinuousUlBandwidth)) ? m_edgeRbNum : minContinuousUlBandwidth;
+  minContinuousUlBandwidth = ((m_edgeRbNum > 0) && (m_edgeRbNum < minContinuousUlBandwidth))
+                                 ? m_edgeRbNum
+                                 : minContinuousUlBandwidth;
 
   return minContinuousUlBandwidth;
 }
 
 void
-LteFfrDistributedAlgorithm::DoReportUeMeas (uint16_t rnti,
-                                            LteRrcSap::MeasResults measResults)
+LteFfrDistributedAlgorithm::DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults)
 {
-  NS_LOG_FUNCTION (this << rnti << (uint16_t) measResults.measId);
-  NS_LOG_INFO ("CellId: " << m_cellId << " RNTI :" << rnti << " MeasId: " << (uint16_t) measResults.measId
+  NS_LOG_FUNCTION (this << rnti << (uint16_t)measResults.measId);
+  NS_LOG_INFO ("CellId: " << m_cellId << " RNTI :" << rnti
+                          << " MeasId: " << (uint16_t)measResults.measId
                           << " RSRP: " << (uint16_t)measResults.measResultPCell.rsrpResult
                           << " RSRQ: " << (uint16_t)measResults.measResultPCell.rsrqResult);
 
   if (measResults.measId == m_rsrqMeasId)
     {
-      //check if it is center or edge UE
-      std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+      // check if it is center or edge UE
+      std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
       if (it == m_ues.end ())
         {
-          m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+          m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
         }
 
       it = m_ues.find (rnti);
@@ -416,7 +419,7 @@ LteFfrDistributedAlgorithm::DoReportUeMeas (uint16_t rnti,
         }
       else
         {
-          if (it->second != EdgeArea )
+          if (it->second != EdgeArea)
             {
               NS_LOG_INFO ("UE RNTI: " << rnti << " will be served in Edge sub-band");
               it->second = EdgeArea;
@@ -429,18 +432,21 @@ LteFfrDistributedAlgorithm::DoReportUeMeas (uint16_t rnti,
     }
   else if (measResults.measId == m_rsrpMeasId)
     {
-      std::map< uint16_t, uint8_t >::iterator it = m_ues.find (rnti);
+      std::map<uint16_t, uint8_t>::iterator it = m_ues.find (rnti);
       if (it == m_ues.end ())
         {
-          m_ues.insert (std::pair< uint16_t, uint8_t > (rnti, AreaUnset));
+          m_ues.insert (std::pair<uint16_t, uint8_t> (rnti, AreaUnset));
         }
 
-      UpdateNeighbourMeasurements (rnti, m_cellId, measResults.measResultPCell.rsrpResult, measResults.measResultPCell.rsrqResult);
+      UpdateNeighbourMeasurements (rnti,
+                                   m_cellId,
+                                   measResults.measResultPCell.rsrpResult,
+                                   measResults.measResultPCell.rsrqResult);
 
-      if (measResults.haveMeasResultNeighCells
-          && !measResults.measResultListEutra.empty ())
+      if (measResults.haveMeasResultNeighCells && !measResults.measResultListEutra.empty ())
         {
-          for (std::list <LteRrcSap::MeasResultEutra>::iterator it = measResults.measResultListEutra.begin ();
+          for (std::list<LteRrcSap::MeasResultEutra>::iterator it
+               = measResults.measResultListEutra.begin ();
                it != measResults.measResultListEutra.end ();
                ++it)
             {
@@ -451,7 +457,9 @@ LteFfrDistributedAlgorithm::DoReportUeMeas (uint16_t rnti,
               UpdateNeighbourMeasurements (rnti, it->physCellId, it->rsrpResult, it->rsrqResult);
 
               bool found = false;
-              for (std::vector<uint16_t>::iterator ncIt = m_neigborCell.begin (); ncIt != m_neigborCell.end (); ncIt++)
+              for (std::vector<uint16_t>::iterator ncIt = m_neigborCell.begin ();
+                   ncIt != m_neigborCell.end ();
+                   ncIt++)
                 {
                   if ((*ncIt) == it->physCellId)
                     {
@@ -466,12 +474,13 @@ LteFfrDistributedAlgorithm::DoReportUeMeas (uint16_t rnti,
         }
       else
         {
-          NS_LOG_WARN (this << " Event A4 received without measurement results from neighbouring cells");
+          NS_LOG_WARN (
+              this << " Event A4 received without measurement results from neighbouring cells");
         }
     }
   else
     {
-      NS_LOG_WARN ("Ignoring measId " << (uint16_t) measResults.measId);
+      NS_LOG_WARN ("Ignoring measId " << (uint16_t)measResults.measId);
     }
 }
 
@@ -479,7 +488,8 @@ void
 LteFfrDistributedAlgorithm::Calculate ()
 {
   NS_LOG_FUNCTION (this);
-  m_calculationEvent = Simulator::Schedule (m_calculationInterval, &LteFfrDistributedAlgorithm::Calculate, this);
+  m_calculationEvent
+      = Simulator::Schedule (m_calculationInterval, &LteFfrDistributedAlgorithm::Calculate, this);
 
   int rbgSize = GetRbgSize (m_dlBandwidth);
   uint16_t rbgNum = m_dlBandwidth / rbgSize;
@@ -496,7 +506,7 @@ LteFfrDistributedAlgorithm::Calculate ()
   Ptr<UeMeasure> neighbourCellMeasures;
 
   uint32_t edgeUeNum = 0;
-  std::map< uint16_t, uint8_t >::iterator areaIt;
+  std::map<uint16_t, uint8_t>::iterator areaIt;
   for (areaIt = m_ues.begin (); areaIt != m_ues.end (); areaIt++)
     {
       if (areaIt->second == EdgeArea)
@@ -509,7 +519,7 @@ LteFfrDistributedAlgorithm::Calculate ()
     {
       for (it1 = m_ueMeasures.begin (); it1 != m_ueMeasures.end (); it1++)
         {
-          std::map< uint16_t, uint8_t >::iterator areaIt = m_ues.find (it1->first);
+          std::map<uint16_t, uint8_t>::iterator areaIt = m_ues.find (it1->first);
           if (areaIt->second != EdgeArea)
             {
               continue;
@@ -541,11 +551,13 @@ LteFfrDistributedAlgorithm::Calculate ()
 
               if (servingCellMeasures && neighbourCellMeasures)
                 {
-                  int16_t rsrpDifference = servingCellMeasures->m_rsrp - neighbourCellMeasures->m_rsrp;
+                  int16_t rsrpDifference
+                      = servingCellMeasures->m_rsrp - neighbourCellMeasures->m_rsrp;
                   NS_LOG_INFO ("CellId: " << m_cellId << " UE RNTI: " << it1->first
                                           << " NeighborCellId: " << neighbourCellMeasures->m_cellId
                                           << " RSRP Serving: " << (int)servingCellMeasures->m_rsrp
-                                          << " RSRP Neighbor: " << (int)neighbourCellMeasures->m_rsrp
+                                          << " RSRP Neighbor: "
+                                          << (int)neighbourCellMeasures->m_rsrp
                                           << " RSRP Difference: " << (int)rsrpDifference);
 
                   if (rsrpDifference < m_rsrpDifferenceThreshold)
@@ -556,7 +568,7 @@ LteFfrDistributedAlgorithm::Calculate ()
             }
         }
 
-      std::map< uint16_t, uint64_t > metricA;
+      std::map<uint16_t, uint64_t> metricA;
       for (uint16_t i = 0; i < rbgNum; i++)
         {
           metricA[i] = 0;
@@ -565,9 +577,10 @@ LteFfrDistributedAlgorithm::Calculate ()
       std::map<uint16_t, uint32_t>::iterator cellIt;
       for (cellIt = m_cellWeightMap.begin (); cellIt != m_cellWeightMap.end (); cellIt++)
         {
-          NS_LOG_INFO ("CellId: " << m_cellId << " NeighborCellId: " << cellIt->first << " Weight: " << cellIt->second);
+          NS_LOG_INFO ("CellId: " << m_cellId << " NeighborCellId: " << cellIt->first
+                                  << " Weight: " << cellIt->second);
 
-          std::map<uint16_t, std::vector <bool> >::iterator rntpIt = m_rntp.find (cellIt->first);
+          std::map<uint16_t, std::vector<bool>>::iterator rntpIt = m_rntp.find (cellIt->first);
           if (rntpIt == m_rntp.end ())
             {
               continue;
@@ -580,21 +593,23 @@ LteFfrDistributedAlgorithm::Calculate ()
         }
 
       std::vector<uint16_t> sortedRbgByMetric;
-      std::multimap< uint64_t, uint16_t > sortedMetricA;
-      for (std::map<uint16_t, uint64_t>::const_iterator it = metricA.begin (); it != metricA.end (); ++it)
+      std::multimap<uint64_t, uint16_t> sortedMetricA;
+      for (std::map<uint16_t, uint64_t>::const_iterator it = metricA.begin (); it != metricA.end ();
+           ++it)
         {
           sortedMetricA.insert (std::pair<uint64_t, uint16_t> (it->second, it->first));
         }
 
-      for (std::multimap< uint64_t, uint16_t >::const_iterator it = sortedMetricA.begin ();
-           it != sortedMetricA.end (); ++it)
+      for (std::multimap<uint64_t, uint16_t>::const_iterator it = sortedMetricA.begin ();
+           it != sortedMetricA.end ();
+           ++it)
         {
           sortedRbgByMetric.push_back (it->second);
         }
 
       for (int i = 0; i < m_edgeRbNum / rbgSize; i++)
         {
-          m_dlEdgeRbgMap[ sortedRbgByMetric[i] ] = true;
+          m_dlEdgeRbgMap[sortedRbgByMetric[i]] = true;
         }
 
       for (int i = 0; i < m_edgeRbNum / rbgSize; i++)
@@ -603,12 +618,13 @@ LteFfrDistributedAlgorithm::Calculate ()
           for (int k = 0; k < rbgSize; k++)
             {
               uint32_t rbIndex = rbgSize * rbgIndex + k;
-              m_ulEdgeRbgMap[ rbIndex ] = true;
+              m_ulEdgeRbgMap[rbIndex] = true;
             }
         }
     }
 
-  for (std::vector<uint16_t>::iterator ncIt = m_neigborCell.begin (); ncIt != m_neigborCell.end (); ncIt++)
+  for (std::vector<uint16_t>::iterator ncIt = m_neigborCell.begin (); ncIt != m_neigborCell.end ();
+       ncIt++)
     {
       SendLoadInformation ((*ncIt));
     }
@@ -619,10 +635,12 @@ LteFfrDistributedAlgorithm::SendLoadInformation (uint16_t targetCellId)
 {
   NS_LOG_FUNCTION (this);
 
-  NS_LOG_INFO ("SendLoadInformation to CellId : " << targetCellId );
+  NS_LOG_INFO ("SendLoadInformation to CellId : " << targetCellId);
 
-  std::vector<EpcX2Sap::UlInterferenceOverloadIndicationItem> m_currentUlInterferenceOverloadIndicationList;
-  std::vector <EpcX2Sap::UlHighInterferenceInformationItem>  m_currentUlHighInterferenceInformationList;
+  std::vector<EpcX2Sap::UlInterferenceOverloadIndicationItem>
+      m_currentUlInterferenceOverloadIndicationList;
+  std::vector<EpcX2Sap::UlHighInterferenceInformationItem>
+      m_currentUlHighInterferenceInformationList;
   EpcX2Sap::RelativeNarrowbandTxBand m_currentRelativeNarrowbandTxBand;
 
   m_currentRelativeNarrowbandTxBand.rntpPerPrbList = m_dlEdgeRbgMap;
@@ -644,8 +662,8 @@ void
 LteFfrDistributedAlgorithm::DoRecvLoadInformation (EpcX2Sap::LoadInformationParams params)
 {
   NS_LOG_FUNCTION (this);
-  NS_LOG_INFO ("CellId: " << m_cellId
-                          << " Recv X2 message: LOAD INFORMATION from CellId:" << params.cellInformationList[0].sourceCellId);
+  NS_LOG_INFO ("CellId: " << m_cellId << " Recv X2 message: LOAD INFORMATION from CellId:"
+                          << params.cellInformationList[0].sourceCellId);
 
   if (params.cellInformationList[0].sourceCellId > m_cellId)
     {
@@ -653,14 +671,16 @@ LteFfrDistributedAlgorithm::DoRecvLoadInformation (EpcX2Sap::LoadInformationPara
     }
 
   uint16_t neighborCellId = params.cellInformationList[0].sourceCellId;
-  std::map<uint16_t, std::vector <bool> >::iterator it = m_rntp.find (neighborCellId);
+  std::map<uint16_t, std::vector<bool>>::iterator it = m_rntp.find (neighborCellId);
   if (it != m_rntp.end ())
     {
       it->second = params.cellInformationList[0].relativeNarrowbandTxBand.rntpPerPrbList;
     }
   else
     {
-      m_rntp.insert (std::pair<uint16_t, std::vector <bool> > (neighborCellId, params.cellInformationList[0].relativeNarrowbandTxBand.rntpPerPrbList));
+      m_rntp.insert (std::pair<uint16_t, std::vector<bool>> (
+          neighborCellId,
+          params.cellInformationList[0].relativeNarrowbandTxBand.rntpPerPrbList));
     }
 }
 
@@ -670,7 +690,7 @@ LteFfrDistributedAlgorithm::UpdateNeighbourMeasurements (uint16_t rnti,
                                                          uint8_t rsrp,
                                                          uint8_t rsrq)
 {
-  NS_LOG_FUNCTION (this << rnti << cellId << (uint16_t) rsrq);
+  NS_LOG_FUNCTION (this << rnti << cellId << (uint16_t)rsrq);
 
   MeasurementTable_t::iterator it1;
   it1 = m_ueMeasures.find (rnti);
@@ -687,7 +707,7 @@ LteFfrDistributedAlgorithm::UpdateNeighbourMeasurements (uint16_t rnti,
 
   NS_ASSERT (it1 != m_ueMeasures.end ());
   Ptr<UeMeasure> cellMeasures;
-  std::map<uint16_t, Ptr<UeMeasure> >::iterator it2;
+  std::map<uint16_t, Ptr<UeMeasure>>::iterator it2;
   it2 = it1->second.find (cellId);
 
   if (it2 != it1->second.end ())

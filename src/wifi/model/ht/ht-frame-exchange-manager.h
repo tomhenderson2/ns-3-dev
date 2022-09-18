@@ -21,16 +21,17 @@
 #ifndef HT_FRAME_EXCHANGE_MANAGER_H
 #define HT_FRAME_EXCHANGE_MANAGER_H
 
-#include "ns3/qos-frame-exchange-manager.h"
 #include "ns3/mpdu-aggregator.h"
 #include "ns3/msdu-aggregator.h"
+#include "ns3/qos-frame-exchange-manager.h"
 #include "ns3/wifi-psdu.h"
 
 class AmpduAggregationTest;
 class TwoLevelAggregationTest;
 class HeAggregationTest;
 
-namespace ns3 {
+namespace ns3
+{
 
 class MgtAddBaResponseHeader;
 class RecipientBlockAckAgreement;
@@ -102,7 +103,9 @@ public:
    * \param modulation the modulation class used to transmit the A-MPDU
    * \return true if the constraint on the max A-MPDU size is met.
    */
-  virtual bool IsWithinAmpduSizeLimit (uint32_t ampduSize, Mac48Address receiver, uint8_t tid,
+  virtual bool IsWithinAmpduSizeLimit (uint32_t ampduSize,
+                                       Mac48Address receiver,
+                                       uint8_t tid,
                                        WifiModulationClass modulation) const;
 
   /**
@@ -119,7 +122,8 @@ public:
    * \return true if aggregating an MSDU to the current PSDU does not violate the
    *         size and time constraints
    */
-  virtual bool TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu, WifiTxParameters& txParams,
+  virtual bool TryAggregateMsdu (Ptr<const WifiMacQueueItem> msdu,
+                                 WifiTxParameters& txParams,
                                  Time availableTime) const;
 
   /**
@@ -152,8 +156,9 @@ public:
    * allocate buffers to collect all correctly received packets belonging
    * to the category for which block ack was negotiated.
    */
-  void CreateBlockAckAgreement (const MgtAddBaResponseHeader *respHdr,
-                                Mac48Address originator, uint16_t startingSeq);
+  void CreateBlockAckAgreement (const MgtAddBaResponseHeader* respHdr,
+                                Mac48Address originator,
+                                uint16_t startingSeq);
   /**
    * Destroy a Block Ack agreement.
    *
@@ -168,8 +173,7 @@ public:
    * \param reqHdr a pointer to the received ADDBA Request header.
    * \param originator the MAC address of the originator.
    */
-  void SendAddBaResponse (const MgtAddBaRequestHeader *reqHdr,
-                          Mac48Address originator);
+  void SendAddBaResponse (const MgtAddBaRequestHeader* reqHdr, Mac48Address originator);
   /**
    * Get the maximum supported buffer size for a Block Ack agreement. This value
    * is typically included in ADDBA Response frames.
@@ -211,10 +215,14 @@ public:
 protected:
   void DoDispose () override;
 
-  void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rxSignalInfo,
-                    const WifiTxVector& txVector, bool inAmpdu) override;
-  void EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSignalInfo& rxSignalInfo,
-                        const WifiTxVector& txVector, const std::vector<bool>& perMpduStatus) override;
+  void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu,
+                    RxSignalInfo rxSignalInfo,
+                    const WifiTxVector& txVector,
+                    bool inAmpdu) override;
+  void EndReceiveAmpdu (Ptr<const WifiPsdu> psdu,
+                        const RxSignalInfo& rxSignalInfo,
+                        const WifiTxVector& txVector,
+                        const std::vector<bool>& perMpduStatus) override;
   void NotifyReceivedNormalAck (Ptr<WifiMacQueueItem> mpdu) override;
   void NotifyPacketDiscarded (Ptr<const WifiMacQueueItem> mpdu) override;
   void RetransmitMpduAfterMissedAck (Ptr<WifiMacQueueItem> mpdu) const override;
@@ -230,7 +238,8 @@ protected:
    * \param txVector the TXVECTOR to use to send the MPDU
    * \return a PSDU containing the given MPDU
    */
-  virtual Ptr<WifiPsdu> GetWifiPsdu (Ptr<WifiMacQueueItem> mpdu, const WifiTxVector& txVector) const;
+  virtual Ptr<WifiPsdu> GetWifiPsdu (Ptr<WifiMacQueueItem> mpdu,
+                                     const WifiTxVector& txVector) const;
 
   /**
    * Get the Block Ack Manager handling the given TID.
@@ -314,8 +323,8 @@ protected:
    *                     limit can be exceeded
    * \return true if frame is transmitted, false otherwise
    */
-  virtual bool SendDataFrame (Ptr<const WifiMacQueueItem> peekedItem,
-                              Time availableTime, bool initialFrame);
+  virtual bool
+  SendDataFrame (Ptr<const WifiMacQueueItem> peekedItem, Time availableTime, bool initialFrame);
 
   /**
    * A Block Ack agreement needs to be established with the given recipient for the
@@ -341,8 +350,11 @@ protected:
    * \param timeout timeout value.
    * \param immediateBAck flag to indicate whether immediate BlockAck is used.
    */
-  void SendAddBaRequest (Mac48Address recipient, uint8_t tid, uint16_t startingSeq,
-                         uint16_t timeout, bool immediateBAck);
+  void SendAddBaRequest (Mac48Address recipient,
+                         uint8_t tid,
+                         uint16_t startingSeq,
+                         uint16_t timeout,
+                         bool immediateBAck);
 
   /**
    * Create a BlockAck frame with header equal to <i>blockAck</i> and start its transmission.
@@ -352,8 +364,10 @@ protected:
    * \param blockAckTxVector the transmit vector for the Block Ack response
    * \param rxSnr the receive SNR
    */
-  void SendBlockAck (const RecipientBlockAckAgreement& agreement, Time durationId,
-                     WifiTxVector& blockAckTxVector, double rxSnr);
+  void SendBlockAck (const RecipientBlockAckAgreement& agreement,
+                     Time durationId,
+                     WifiTxVector& blockAckTxVector,
+                     double rxSnr);
 
   /**
    * Called when the BlockAck timeout expires.
@@ -387,10 +401,10 @@ private:
    */
   void SendPsdu (void);
 
-  Ptr<WifiPsdu> m_psdu;                               //!< the A-MPDU being transmitted
-  WifiTxParameters m_txParams;                        //!< the TX parameters for the current frame
+  Ptr<WifiPsdu> m_psdu;        //!< the A-MPDU being transmitted
+  WifiTxParameters m_txParams; //!< the TX parameters for the current frame
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* HT_FRAME_EXCHANGE_MANAGER_H */

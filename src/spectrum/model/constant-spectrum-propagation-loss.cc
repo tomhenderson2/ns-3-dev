@@ -18,16 +18,17 @@
  * Author: Manuel Requena <manuel.requena@cttc.es>
  */
 
-#include <cmath>
+#include "ns3/constant-spectrum-propagation-loss.h"
 
+#include "spectrum-signal-parameters.h"
+
+#include "ns3/double.h"
 #include "ns3/log.h"
 
-#include "ns3/constant-spectrum-propagation-loss.h"
-#include "spectrum-signal-parameters.h"
-#include "ns3/double.h"
+#include <cmath>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ConstantSpectrumPropagationLossModel");
 
@@ -46,20 +47,19 @@ ConstantSpectrumPropagationLossModel::~ConstantSpectrumPropagationLossModel ()
 TypeId
 ConstantSpectrumPropagationLossModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::ConstantSpectrumPropagationLossModel")
-    .SetParent<SpectrumPropagationLossModel> ()
-    .SetGroupName ("Spectrum")
-    .AddConstructor<ConstantSpectrumPropagationLossModel> ()
-    .AddAttribute ("Loss",
-                   "Path loss (dB) between transmitter and receiver",
-                   DoubleValue (1.0),
-                   MakeDoubleAccessor (&ConstantSpectrumPropagationLossModel::SetLossDb,
-                                       &ConstantSpectrumPropagationLossModel::GetLossDb),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::ConstantSpectrumPropagationLossModel")
+            .SetParent<SpectrumPropagationLossModel> ()
+            .SetGroupName ("Spectrum")
+            .AddConstructor<ConstantSpectrumPropagationLossModel> ()
+            .AddAttribute ("Loss",
+                           "Path loss (dB) between transmitter and receiver",
+                           DoubleValue (1.0),
+                           MakeDoubleAccessor (&ConstantSpectrumPropagationLossModel::SetLossDb,
+                                               &ConstantSpectrumPropagationLossModel::GetLossDb),
+                           MakeDoubleChecker<double> ());
   return tid;
 }
-
 
 void
 ConstantSpectrumPropagationLossModel::SetLossDb (double lossDb)
@@ -69,7 +69,6 @@ ConstantSpectrumPropagationLossModel::SetLossDb (double lossDb)
   m_lossLinear = std::pow (10, m_lossDb / 10);
 }
 
-
 double
 ConstantSpectrumPropagationLossModel::GetLossDb () const
 {
@@ -77,11 +76,11 @@ ConstantSpectrumPropagationLossModel::GetLossDb () const
   return m_lossDb;
 }
 
-
 Ptr<SpectrumValue>
-ConstantSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (Ptr<const SpectrumSignalParameters> params,
-                                                                    Ptr<const MobilityModel> a,
-                                                                    Ptr<const MobilityModel> b) const
+ConstantSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (
+    Ptr<const SpectrumSignalParameters> params,
+    Ptr<const MobilityModel> a,
+    Ptr<const MobilityModel> b) const
 {
   NS_LOG_FUNCTION (this);
 
@@ -101,5 +100,4 @@ ConstantSpectrumPropagationLossModel::DoCalcRxPowerSpectralDensity (Ptr<const Sp
   return rxPsd;
 }
 
-
-}  // namespace ns3
+} // namespace ns3

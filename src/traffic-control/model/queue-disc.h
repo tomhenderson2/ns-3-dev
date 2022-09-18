@@ -20,19 +20,22 @@
 #ifndef QUEUE_DISC_H
 #define QUEUE_DISC_H
 
-#include "ns3/object.h"
-#include "ns3/traced-value.h"
-#include "ns3/traced-callback.h"
-#include "ns3/queue-item.h"
-#include "ns3/queue-size.h"
-#include "ns3/queue-fwd.h"
-#include <vector>
-#include <map>
-#include <functional>
-#include <string>
 #include "packet-filter.h"
 
-namespace ns3 {
+#include "ns3/object.h"
+#include "ns3/queue-fwd.h"
+#include "ns3/queue-item.h"
+#include "ns3/queue-size.h"
+#include "ns3/traced-callback.h"
+#include "ns3/traced-value.h"
+
+#include <functional>
+#include <map>
+#include <string>
+#include <vector>
+
+namespace ns3
+{
 
 class QueueDisc;
 class NetDeviceQueueInterface;
@@ -77,7 +80,7 @@ protected:
   virtual void DoDispose (void);
 
 private:
-  Ptr<QueueDisc> m_queueDisc;        //!< Queue disc attached to this class
+  Ptr<QueueDisc> m_queueDisc; //!< Queue disc attached to this class
 };
 
 /**
@@ -103,12 +106,11 @@ private:
  */
 enum QueueDiscSizePolicy
 {
-  SINGLE_INTERNAL_QUEUE,       /**< Used by queue discs with single internal queue */
-  SINGLE_CHILD_QUEUE_DISC,     /**< Used by queue discs with single child queue disc */
-  MULTIPLE_QUEUES,             /**< Used by queue discs with multiple internal queues/child queue discs */
-  NO_LIMITS                    /**< Used by queue discs with unlimited size */
+  SINGLE_INTERNAL_QUEUE,   /**< Used by queue discs with single internal queue */
+  SINGLE_CHILD_QUEUE_DISC, /**< Used by queue discs with single child queue disc */
+  MULTIPLE_QUEUES, /**< Used by queue discs with multiple internal queues/child queue discs */
+  NO_LIMITS        /**< Used by queue discs with unlimited size */
 };
-
 
 /**
  * \ingroup traffic-control
@@ -182,7 +184,6 @@ enum QueueDiscSizePolicy
 class QueueDisc : public Object
 {
 public:
-
   /// \brief Structure that keeps the queue disc statistics
   struct Stats
   {
@@ -207,21 +208,21 @@ public:
     /// Total packets dropped before enqueue
     uint32_t nTotalDroppedPacketsBeforeEnqueue;
     /// Packets dropped before enqueue, for each reason
-    std::map<std::string, uint32_t, std::less<> > nDroppedPacketsBeforeEnqueue;
+    std::map<std::string, uint32_t, std::less<>> nDroppedPacketsBeforeEnqueue;
     /// Total packets dropped after dequeue
     uint32_t nTotalDroppedPacketsAfterDequeue;
     /// Packets dropped after dequeue, for each reason
-    std::map<std::string, uint32_t, std::less<> > nDroppedPacketsAfterDequeue;
+    std::map<std::string, uint32_t, std::less<>> nDroppedPacketsAfterDequeue;
     /// Total dropped bytes
     uint64_t nTotalDroppedBytes;
     /// Total bytes dropped before enqueue
     uint64_t nTotalDroppedBytesBeforeEnqueue;
     /// Bytes dropped before enqueue, for each reason
-    std::map<std::string, uint64_t, std::less<> > nDroppedBytesBeforeEnqueue;
+    std::map<std::string, uint64_t, std::less<>> nDroppedBytesBeforeEnqueue;
     /// Total bytes dropped after dequeue
     uint64_t nTotalDroppedBytesAfterDequeue;
     /// Bytes dropped after dequeue, for each reason
-    std::map<std::string, uint64_t, std::less<> > nDroppedBytesAfterDequeue;
+    std::map<std::string, uint64_t, std::less<>> nDroppedBytesAfterDequeue;
     /// Total requeued packets
     uint32_t nTotalRequeuedPackets;
     /// Total requeued bytes
@@ -229,11 +230,11 @@ public:
     /// Total marked packets
     uint32_t nTotalMarkedPackets;
     /// Marked packets, for each reason
-    std::map<std::string, uint32_t, std::less<> > nMarkedPackets;
+    std::map<std::string, uint32_t, std::less<>> nMarkedPackets;
     /// Total marked bytes
     uint32_t nTotalMarkedBytes;
     /// Marked bytes, for each reason
-    std::map<std::string, uint64_t, std::less<> > nMarkedBytes;
+    std::map<std::string, uint64_t, std::less<>> nMarkedBytes;
 
     /// constructor
     Stats ();
@@ -266,7 +267,7 @@ public:
      * \brief Print the statistics.
      * \param os output stream in which the data should be printed.
      */
-    void Print (std::ostream &os) const;
+    void Print (std::ostream& os) const;
   };
 
   /**
@@ -291,8 +292,8 @@ public:
   virtual ~QueueDisc ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  QueueDisc (const QueueDisc &) = delete;
-  QueueDisc & operator = (const QueueDisc &) = delete;
+  QueueDisc (const QueueDisc&) = delete;
+  QueueDisc& operator= (const QueueDisc&) = delete;
 
   /**
    * \brief Get the number of packets stored by the queue disc
@@ -519,9 +520,12 @@ public:
   virtual WakeMode GetWakeMode (void) const;
 
   // Reasons for dropping packets
-  static constexpr const char* INTERNAL_QUEUE_DROP = "Dropped by internal queue";    //!< Packet dropped by an internal queue
-  static constexpr const char* CHILD_QUEUE_DISC_DROP = "(Dropped by child queue disc) "; //!< Packet dropped by a child queue disc
-  static constexpr const char* CHILD_QUEUE_DISC_MARK = "(Marked by child queue disc) "; //!< Packet marked by a child queue disc
+  static constexpr const char* INTERNAL_QUEUE_DROP
+      = "Dropped by internal queue"; //!< Packet dropped by an internal queue
+  static constexpr const char* CHILD_QUEUE_DISC_DROP
+      = "(Dropped by child queue disc) "; //!< Packet dropped by a child queue disc
+  static constexpr const char* CHILD_QUEUE_DISC_MARK
+      = "(Marked by child queue disc) "; //!< Packet marked by a child queue disc
 
 protected:
   /**
@@ -627,7 +631,8 @@ private:
 
   /**
    * Modelled after the Linux function qdisc_run_begin (include/net/sch_generic.h).
-   * \return false if the qdisc is already running; otherwise, set the qdisc as running and return true.
+   * \return false if the qdisc is already running; otherwise, set the qdisc as running and return
+   * true.
    */
   bool RunBegin (void);
 
@@ -682,41 +687,41 @@ private:
 
   static const uint32_t DEFAULT_QUOTA = 64; //!< Default quota (as in /proc/sys/net/core/dev_weight)
 
-  std::vector<Ptr<InternalQueue> > m_queues;    //!< Internal queues
-  std::vector<Ptr<PacketFilter> > m_filters;    //!< Packet filters
-  std::vector<Ptr<QueueDiscClass> > m_classes;  //!< Classes
+  std::vector<Ptr<InternalQueue>> m_queues;   //!< Internal queues
+  std::vector<Ptr<PacketFilter>> m_filters;   //!< Packet filters
+  std::vector<Ptr<QueueDiscClass>> m_classes; //!< Classes
 
   TracedValue<uint32_t> m_nPackets; //!< Number of packets in the queue
   TracedValue<uint32_t> m_nBytes;   //!< Number of bytes in the queue
   TracedCallback<Time> m_sojourn;   //!< Sojourn time of the latest dequeued packet
   QueueSize m_maxSize;              //!< max queue size
 
-  Stats m_stats;                    //!< The collected statistics
-  uint32_t m_quota;                 //!< Maximum number of packets dequeued in a qdisc run
-  Ptr<NetDeviceQueueInterface> m_devQueueIface;   //!< NetDevice queue interface
-  SendCallback m_send;              //!< Callback used to send a packet to the receiving object
-  bool m_running;                   //!< The queue disc is performing multiple dequeue operations
-  Ptr<QueueDiscItem> m_requeued;    //!< The last packet that failed to be transmitted
-  bool m_peeked;                    //!< A packet was dequeued because Peek was called
-  std::string m_childQueueDiscDropMsg;  //!< Reason why a packet was dropped by a child queue disc
-  std::string m_childQueueDiscMarkMsg;  //!< Reason why a packet was marked by a child queue disc
-  QueueDiscSizePolicy m_sizePolicy;     //!< The queue disc size policy
-  bool m_prohibitChangeMode;            //!< True if changing mode is prohibited
+  Stats m_stats;    //!< The collected statistics
+  uint32_t m_quota; //!< Maximum number of packets dequeued in a qdisc run
+  Ptr<NetDeviceQueueInterface> m_devQueueIface; //!< NetDevice queue interface
+  SendCallback m_send;                 //!< Callback used to send a packet to the receiving object
+  bool m_running;                      //!< The queue disc is performing multiple dequeue operations
+  Ptr<QueueDiscItem> m_requeued;       //!< The last packet that failed to be transmitted
+  bool m_peeked;                       //!< A packet was dequeued because Peek was called
+  std::string m_childQueueDiscDropMsg; //!< Reason why a packet was dropped by a child queue disc
+  std::string m_childQueueDiscMarkMsg; //!< Reason why a packet was marked by a child queue disc
+  QueueDiscSizePolicy m_sizePolicy;    //!< The queue disc size policy
+  bool m_prohibitChangeMode;           //!< True if changing mode is prohibited
 
   /// Traced callback: fired when a packet is enqueued
-  TracedCallback<Ptr<const QueueDiscItem> > m_traceEnqueue;
+  TracedCallback<Ptr<const QueueDiscItem>> m_traceEnqueue;
   /// Traced callback: fired when a packet is dequeued
-  TracedCallback<Ptr<const QueueDiscItem> > m_traceDequeue;
+  TracedCallback<Ptr<const QueueDiscItem>> m_traceDequeue;
   /// Traced callback: fired when a packet is requeued
-  TracedCallback<Ptr<const QueueDiscItem> > m_traceRequeue;
+  TracedCallback<Ptr<const QueueDiscItem>> m_traceRequeue;
   /// Traced callback: fired when a packet is dropped
-  TracedCallback<Ptr<const QueueDiscItem> > m_traceDrop;
+  TracedCallback<Ptr<const QueueDiscItem>> m_traceDrop;
   /// Traced callback: fired when a packet is dropped before enqueue
-  TracedCallback<Ptr<const QueueDiscItem>, const char* > m_traceDropBeforeEnqueue;
+  TracedCallback<Ptr<const QueueDiscItem>, const char*> m_traceDropBeforeEnqueue;
   /// Traced callback: fired when a packet is dropped after dequeue
-  TracedCallback<Ptr<const QueueDiscItem>, const char* > m_traceDropAfterDequeue;
+  TracedCallback<Ptr<const QueueDiscItem>, const char*> m_traceDropAfterDequeue;
   /// Traced callback: fired when a packet is marked
-  TracedCallback<Ptr<const QueueDiscItem>, const char* > m_traceMark;
+  TracedCallback<Ptr<const QueueDiscItem>, const char*> m_traceMark;
 
   /// Type for the function objects notifying that a packet has been dropped by an internal queue
   typedef std::function<void (Ptr<const QueueDiscItem>)> InternalQueueDropFunctor;
@@ -744,7 +749,7 @@ private:
  * \param stats the queue disc statistics
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const QueueDisc::Stats &stats);
+std::ostream& operator<< (std::ostream& os, const QueueDisc::Stats& stats);
 
 } // namespace ns3
 

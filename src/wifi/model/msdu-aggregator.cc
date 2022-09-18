@@ -19,20 +19,24 @@
  *         Stefano Avallone <stavallo@unina.it>
  */
 
-#include "ns3/log.h"
-#include "ns3/packet.h"
 #include "msdu-aggregator.h"
+
 #include "qos-txop.h"
-#include "wifi-remote-station-manager.h"
-#include "ns3/ht-capabilities.h"
-#include "wifi-mac.h"
 #include "wifi-mac-queue.h"
 #include "wifi-mac-trailer.h"
-#include "ns3/ht-frame-exchange-manager.h"
+#include "wifi-mac.h"
+#include "wifi-remote-station-manager.h"
 #include "wifi-tx-parameters.h"
+
+#include "ns3/ht-capabilities.h"
+#include "ns3/ht-frame-exchange-manager.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+
 #include <algorithm>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("MsduAggregator");
 
@@ -42,18 +46,19 @@ TypeId
 MsduAggregator::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::MsduAggregator")
-    .SetParent<Object> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<MsduAggregator> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<MsduAggregator> ();
   return tid;
 }
 
 MsduAggregator::MsduAggregator ()
-{}
+{
+}
 
 MsduAggregator::~MsduAggregator ()
-{}
+{
+}
 
 void
 MsduAggregator::DoDispose ()
@@ -81,7 +86,8 @@ MsduAggregator::GetSizeIfAggregated (uint16_t msduSize, uint16_t amsduSize)
 }
 
 Ptr<WifiMacQueueItem>
-MsduAggregator::GetNextAmsdu (Ptr<const WifiMacQueueItem> peekedItem, WifiTxParameters& txParams,
+MsduAggregator::GetNextAmsdu (Ptr<const WifiMacQueueItem> peekedItem,
+                              WifiTxParameters& txParams,
                               Time availableTime) const
 {
   NS_LOG_FUNCTION (this << *peekedItem << &txParams << availableTime);
@@ -115,12 +121,12 @@ MsduAggregator::GetNextAmsdu (Ptr<const WifiMacQueueItem> peekedItem, WifiTxPara
       return nullptr;
     }
 
-  Ptr<WifiMacQueueItem> amsdu = peekedItem->GetItem ();  // amsdu points to the peeked MPDU, but it's non-const
+  Ptr<WifiMacQueueItem> amsdu
+      = peekedItem->GetItem (); // amsdu points to the peeked MPDU, but it's non-const
   uint8_t nMsdu = 1;
   peekedItem = queue->PeekByTidAndAddress (tid, recipient, peekedItem);
 
-  while (peekedItem
-         && m_htFem->TryAggregateMsdu (peekedItem, txParams, availableTime))
+  while (peekedItem && m_htFem->TryAggregateMsdu (peekedItem, txParams, availableTime))
     {
       // find the next MPDU before dequeuing the current one
       Ptr<const WifiMacQueueItem> msdu = peekedItem;
@@ -128,10 +134,7 @@ MsduAggregator::GetNextAmsdu (Ptr<const WifiMacQueueItem> peekedItem, WifiTxPara
       queue->DequeueIfQueued (msdu);
 
       // perform A-MSDU aggregation
-      queue->Transform (amsdu, [&msdu](Ptr<WifiMacQueueItem> amsdu)
-      {
-        amsdu->Aggregate (msdu);
-      });
+      queue->Transform (amsdu, [&msdu] (Ptr<WifiMacQueueItem> amsdu) { amsdu->Aggregate (msdu); });
 
       nMsdu++;
     }
@@ -149,11 +152,12 @@ MsduAggregator::GetNextAmsdu (Ptr<const WifiMacQueueItem> peekedItem, WifiTxPara
 uint8_t
 MsduAggregator::CalculatePadding (uint16_t amsduSize)
 {
-  return (4 - (amsduSize % 4 )) % 4;
+  return (4 - (amsduSize % 4)) % 4;
 }
 
 uint16_t
-MsduAggregator::GetMaxAmsduSize (Mac48Address recipient, uint8_t tid,
+MsduAggregator::GetMaxAmsduSize (Mac48Address recipient,
+                                 uint8_t tid,
                                  WifiModulationClass modulation) const
 {
   NS_LOG_FUNCTION (this << recipient << +tid << modulation);
@@ -173,7 +177,8 @@ MsduAggregator::GetMaxAmsduSize (Mac48Address recipient, uint8_t tid,
   NS_ASSERT (stationManager);
 
   // Retrieve the Capabilities elements advertised by the recipient
-  Ptr<const VhtCapabilities> vhtCapabilities = stationManager->GetStationVhtCapabilities (recipient);
+  Ptr<const VhtCapabilities> vhtCapabilities
+      = stationManager->GetStationVhtCapabilities (recipient);
   Ptr<const HtCapabilities> htCapabilities = stationManager->GetStationHtCapabilities (recipient);
 
   if (!htCapabilities)
@@ -196,7 +201,8 @@ MsduAggregator::GetMaxAmsduSize (Mac48Address recipient, uint8_t tid,
       // element (see Table 9-19 of 802.11-2016 as amended by 802.11ax)
       NS_ABORT_MSG_IF (!vhtCapabilities, "VHT Capabilities element not received");
 
-      maxAmsduSize = std::min (maxAmsduSize, static_cast<uint16_t> (vhtCapabilities->GetMaxMpduLength () - 56));
+      maxAmsduSize = std::min (maxAmsduSize,
+                               static_cast<uint16_t> (vhtCapabilities->GetMaxMpduLength () - 56));
     }
   else if (modulation == WIFI_MOD_CLASS_HT)
     {
@@ -206,7 +212,7 @@ MsduAggregator::GetMaxAmsduSize (Mac48Address recipient, uint8_t tid,
 
       maxAmsduSize = std::min (maxAmsduSize, htCapabilities->GetMaxAmsduLength ());
     }
-  else  // non-HT PPDU
+  else // non-HT PPDU
     {
       // the maximum A-MSDU size is indirectly constrained by the maximum PSDU size
       // supported by the recipient (see Table 9-19 of 802.11-2016)
@@ -238,7 +244,7 @@ MsduAggregator::Deaggregate (Ptr<Packet> aggregatedPacket)
       aggregatedPacket->RemoveAtStart (extractedLength);
       deserialized += extractedLength;
 
-      padding = (4 - ((extractedLength + 14) % 4 )) % 4;
+      padding = (4 - ((extractedLength + 14) % 4)) % 4;
 
       if (padding > 0 && deserialized < maxSize)
         {
@@ -253,4 +259,4 @@ MsduAggregator::Deaggregate (Ptr<Packet> aggregatedPacket)
   return set;
 }
 
-} //namespace ns3
+} // namespace ns3

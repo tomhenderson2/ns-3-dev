@@ -24,7 +24,8 @@
 
 #include "ns3/wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -81,7 +82,7 @@ public:
    */
   uint64_t GetSupportedMcsAndNssSet () const;
 
-  //Capabilities Info fields
+  // Capabilities Info fields
   /**
    * Set the maximum MPDU length.
    *
@@ -223,7 +224,7 @@ public:
   uint32_t GetMaxAmpduLength (void) const;
 
 private:
-  //Capabilities Info fields
+  // Capabilities Info fields
   uint8_t m_maxMpduLength;               ///< maximum MPDU length
   uint8_t m_supportedChannelWidthSet;    ///< supported channel width set
   uint8_t m_rxLdpc;                      ///< receive LDPC
@@ -244,11 +245,13 @@ private:
   uint8_t m_rxAntennaPatternConsistency; ///< receive antenna pattern consistency
   uint8_t m_txAntennaPatternConsistency; ///< transmit antenna pattern consistency
 
-  //MCS and NSS field information
+  // MCS and NSS field information
   std::vector<uint8_t> m_rxMcsMap;                        ///< receive MCS map
-  uint16_t m_rxHighestSupportedLongGuardIntervalDataRate; ///< receive highest supported long guard interval data rate
+  uint16_t m_rxHighestSupportedLongGuardIntervalDataRate; ///< receive highest supported long guard
+                                                          ///< interval data rate
   std::vector<uint8_t> m_txMcsMap;                        ///< transmit MCS map
-  uint16_t m_txHighestSupportedLongGuardIntervalDataRate; ///< transmit highest supported long guard interval data rate
+  uint16_t m_txHighestSupportedLongGuardIntervalDataRate; ///< transmit highest supported long guard
+                                                          ///< interval data rate
 
   /// This is used to decide if this element should be added to the frame or not
   uint8_t m_vhtSupported;
@@ -262,8 +265,8 @@ private:
  *
  * \returns output stream
  */
-std::ostream &operator << (std::ostream &os, const VhtCapabilities &vhtCapabilities);
+std::ostream& operator<< (std::ostream& os, const VhtCapabilities& vhtCapabilities);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* VHT_CAPABILITY_H */

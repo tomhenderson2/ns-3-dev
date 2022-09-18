@@ -20,15 +20,13 @@
  */
 
 // An essential include is test.h
-#include "ns3/test.h"
-
-#include "ns3/openflow-switch-net-device.h"
 #include "ns3/openflow-interface.h"
+#include "ns3/openflow-switch-net-device.h"
+#include "ns3/test.h"
 
 // Do not put your test classes in namespace ns3.  You may find it useful
 // to use the using directive to access the ns3 namespace directly
 using namespace ns3;
-
 
 /**
  * \ingroup openflow-tests
@@ -38,7 +36,8 @@ using namespace ns3;
 class SwitchFlowTableTestCase : public TestCase
 {
 public:
-  SwitchFlowTableTestCase () : TestCase ("Switch test case")
+  SwitchFlowTableTestCase ()
+      : TestCase ("Switch test case")
   {
     m_chain = chain_create ();
   }
@@ -64,7 +63,7 @@ SwitchFlowTableTestCase::DoRun (void)
   time_init (); // OFSI requires this, otherwise we crash before we can do anything.
 
   size_t actions_len = 0; // Flow is created with 0 actions.
-  int output_port = 0; // Flow will be modified later with an action to output on port 0.
+  int output_port = 0;    // Flow will be modified later with an action to output on port 0.
 
   Mac48Address dl_src ("00:00:00:00:00:00"), dl_dst ("00:00:00:00:00:01");
   Ipv4Address nw_src ("192.168.1.1"), nw_dst ("192.168.1.2");
@@ -110,19 +109,21 @@ SwitchFlowTableTestCase::DoRun (void)
   ofm.match.wildcards = key.wildcards;                                 // Wildcard fields
   ofm.match.in_port = key.flow.in_port;                                // Input switch port
   memcpy (ofm.match.dl_src, key.flow.dl_src, sizeof ofm.match.dl_src); // Ethernet source address.
-  memcpy (ofm.match.dl_dst, key.flow.dl_dst, sizeof ofm.match.dl_dst); // Ethernet destination address.
-  ofm.match.dl_vlan = key.flow.dl_vlan;                                // Input VLAN OFP_VLAN_NONE;
-  ofm.match.dl_type = key.flow.dl_type;                                // Ethernet frame type ETH_TYPE_IP;
-  ofm.match.nw_proto = key.flow.nw_proto;                              // IP Protocol
-  ofm.match.nw_src = key.flow.nw_src;                                  // IP source address
-  ofm.match.nw_dst = key.flow.nw_dst;                                  // IP destination address
-  ofm.match.tp_src = key.flow.tp_src;                                  // TCP/UDP source port
-  ofm.match.tp_dst = key.flow.tp_dst;                                  // TCP/UDP destination port
-  ofm.match.mpls_label1 = key.flow.mpls_label1;                        // Top of label stack
-  ofm.match.mpls_label2 = key.flow.mpls_label1;                        // Second label (if available)
+  memcpy (ofm.match.dl_dst,
+          key.flow.dl_dst,
+          sizeof ofm.match.dl_dst);             // Ethernet destination address.
+  ofm.match.dl_vlan = key.flow.dl_vlan;         // Input VLAN OFP_VLAN_NONE;
+  ofm.match.dl_type = key.flow.dl_type;         // Ethernet frame type ETH_TYPE_IP;
+  ofm.match.nw_proto = key.flow.nw_proto;       // IP Protocol
+  ofm.match.nw_src = key.flow.nw_src;           // IP source address
+  ofm.match.nw_dst = key.flow.nw_dst;           // IP destination address
+  ofm.match.tp_src = key.flow.tp_src;           // TCP/UDP source port
+  ofm.match.tp_dst = key.flow.tp_dst;           // TCP/UDP destination port
+  ofm.match.mpls_label1 = key.flow.mpls_label1; // Top of label stack
+  ofm.match.mpls_label2 = key.flow.mpls_label1; // Second label (if available)
 
   // Build a sw_flow from the ofp_flow_mod
-  sw_flow *flow = flow_alloc (actions_len);
+  sw_flow* flow = flow_alloc (actions_len);
   NS_TEST_ASSERT_MSG_NE (flow, 0, "Cannot allocate memory for the flow.");
 
   flow_extract_match (&flow->key, &ofm.match);
@@ -141,7 +142,9 @@ SwitchFlowTableTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (chain_insert (m_chain, flow), 0, "Flow table failed to insert Flow.");
 
   // Use key to match the flow to verify we created it correctly.
-  NS_TEST_ASSERT_MSG_NE (chain_lookup (m_chain, &key), 0, "Key provided doesn't match to the flow that was created from it.");
+  NS_TEST_ASSERT_MSG_NE (chain_lookup (m_chain, &key),
+                         0,
+                         "Key provided doesn't match to the flow that was created from it.");
 
   // Modify key to make sure the flow doesn't match it.
   dl_dst.CopyTo (key.flow.dl_src);
@@ -151,7 +154,9 @@ SwitchFlowTableTestCase::DoRun (void)
   key.flow.tp_src = htonl (tp_dst);
   key.flow.tp_dst = htonl (tp_src);
 
-  NS_TEST_ASSERT_MSG_EQ (chain_lookup (m_chain, &key), 0, "Key provided shouldn't match the flow but it does.");
+  NS_TEST_ASSERT_MSG_EQ (chain_lookup (m_chain, &key),
+                         0,
+                         "Key provided shouldn't match the flow but it does.");
 
   // Modify key back to matching the flow so we can test flow modification.
   dl_dst.CopyTo (key.flow.dl_dst);
@@ -169,13 +174,21 @@ SwitchFlowTableTestCase::DoRun (void)
   acts[0].port = output_port;
 
   uint16_t priority = key.wildcards ? ntohs (ofm.priority) : -1;
-  NS_TEST_ASSERT_MSG_EQ (chain_modify (m_chain, &key, priority, false, (const ofp_action_header*)acts, sizeof (acts)), 1, "Flow table failed to modify Flow.");
+  NS_TEST_ASSERT_MSG_EQ (
+      chain_modify (m_chain, &key, priority, false, (const ofp_action_header*)acts, sizeof (acts)),
+      1,
+      "Flow table failed to modify Flow.");
 
   // Testing Flow Deletion; chain_delete should return 1, for 1 flow deleted.
-  // Note: By providing chain_delete with output_port, the flow must have an action that outputs on that port in order to delete the flow.
-  // This is how we verify that our action was truly added via the flow modification.
-  NS_TEST_ASSERT_MSG_EQ (chain_delete (m_chain, &key, output_port, 0, 0), 1, "Flow table failed to delete Flow.");
-  NS_TEST_ASSERT_MSG_EQ (chain_lookup (m_chain, &key), 0, "Key provided shouldn't match the flow but it does.");
+  // Note: By providing chain_delete with output_port, the flow must have an action that outputs on
+  // that port in order to delete the flow. This is how we verify that our action was truly added
+  // via the flow modification.
+  NS_TEST_ASSERT_MSG_EQ (chain_delete (m_chain, &key, output_port, 0, 0),
+                         1,
+                         "Flow table failed to delete Flow.");
+  NS_TEST_ASSERT_MSG_EQ (chain_lookup (m_chain, &key),
+                         0,
+                         "Key provided shouldn't match the flow but it does.");
 }
 
 /**
@@ -189,11 +202,11 @@ public:
   SwitchTestSuite ();
 };
 
-SwitchTestSuite::SwitchTestSuite () : TestSuite ("openflow", UNIT)
+SwitchTestSuite::SwitchTestSuite ()
+    : TestSuite ("openflow", UNIT)
 {
   AddTestCase (new SwitchFlowTableTestCase, TestCase::QUICK);
 }
 
 /// Do not forget to allocate an instance of this TestSuite
 static SwitchTestSuite switchTestSuite;
-

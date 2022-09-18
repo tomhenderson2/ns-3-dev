@@ -22,17 +22,19 @@
 #ifndef MAC_HEADER_TYPE_H
 #define MAC_HEADER_TYPE_H
 
-#include <stdint.h>
 #include "ns3/header.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
  * This class Represents the HT (Header Type) field of generic MAC and bandwidth request headers
  * \see GenericMacHeader
  * \see BandwidthRequestHeader
-*/
+ */
 class MacHeaderType : public Header
 {
 public:
@@ -76,7 +78,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -94,17 +96,20 @@ private:
 #ifndef GENERIC_MAC_HEADER_H
 #define GENERIC_MAC_HEADER_H
 
-#include <stdint.h>
-#include "ns3/header.h"
 #include "cid.h"
 
-namespace ns3 {
+#include "ns3/header.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
  * This class implements the Generic mac Header as described by IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems
- * 6.3.2.1.1 Generic MAC header, page 36
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems 6.3.2.1.1 Generic MAC header, page 36
  */
 class GenericMacHeader : public Header
 {
@@ -204,7 +209,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -215,19 +220,18 @@ public:
   bool check_hcs (void) const;
 
 private:
-  uint8_t m_ht; ///< Header type
-  uint8_t m_ec; ///< Encryption Control
+  uint8_t m_ht;   ///< Header type
+  uint8_t m_ec;   ///< Encryption Control
   uint8_t m_type; ///< type
-  uint8_t m_esf; ///< ESF
-  uint8_t m_ci; ///< CRC Indicator
-  uint8_t m_eks; ///< Encryption Key Sequence
+  uint8_t m_esf;  ///< ESF
+  uint8_t m_ci;   ///< CRC Indicator
+  uint8_t m_eks;  ///< Encryption Key Sequence
   uint8_t m_rsv1; ///< RSV
   uint16_t m_len; ///< length
-  Cid m_cid; ///< CID
-  uint8_t m_hcs; ///< Header Check Sequence
-  uint8_t c_hcs; ///< calculated header check sequence; this is used to check if the received header is correct or not
-
-
+  Cid m_cid;      ///< CID
+  uint8_t m_hcs;  ///< Header Check Sequence
+  uint8_t c_hcs; ///< calculated header check sequence; this is used to check if the received header
+                 ///< is correct or not
 };
 
 } // namespace ns3
@@ -239,16 +243,19 @@ private:
 #ifndef BANDWIDTH_REQUEST_HEADER_H
 #define BANDWIDTH_REQUEST_HEADER_H
 
-#include <stdint.h>
-#include "ns3/header.h"
 #include "cid.h"
 
-namespace ns3 {
+#include "ns3/header.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 /**
  * \ingroup wimax
  * This class implements the bandwidth-request mac Header as described by IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems
- * 6.3.2.1.2 Bandwidth request header, page 38
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems 6.3.2.1.2 Bandwidth request header, page 38
  */
 class BandwidthRequestHeader : public Header
 {
@@ -256,7 +263,8 @@ public:
   /// Header type enumeration
   enum HeaderType
   {
-    HEADER_TYPE_INCREMENTAL, HEADER_TYPE_AGGREGATE
+    HEADER_TYPE_INCREMENTAL,
+    HEADER_TYPE_AGGREGATE
   };
 
   BandwidthRequestHeader (void);
@@ -335,7 +343,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -346,14 +354,14 @@ public:
   bool check_hcs (void) const;
 
 private:
-  uint8_t m_ht; ///< Header type
-  uint8_t m_ec; ///< Encryption Control
+  uint8_t m_ht;   ///< Header type
+  uint8_t m_ec;   ///< Encryption Control
   uint8_t m_type; ///< type
-  uint32_t m_br; ///< Bandwidth Request
-  Cid m_cid; ///< Connection identifier
-  uint8_t m_hcs; ///< Header Check Sequence
-  uint8_t c_hcs; ///< calculated header check sequence; this is used to check if the received header is correct or not
-
+  uint32_t m_br;  ///< Bandwidth Request
+  Cid m_cid;      ///< Connection identifier
+  uint8_t m_hcs;  ///< Header Check Sequence
+  uint8_t c_hcs; ///< calculated header check sequence; this is used to check if the received header
+                 ///< is correct or not
 };
 
 } // namespace ns3
@@ -365,16 +373,18 @@ private:
 #ifndef GRANT_MANAGEMENT_SUBHEADER_H
 #define GRANT_MANAGEMENT_SUBHEADER_H
 
-#include <stdint.h>
 #include "ns3/header.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
  * This class implements the grant management sub-header as described by IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems
- * 6.3.2.2.2 Grant Management subheader, page 40
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems 6.3.2.2.2 Grant Management subheader, page 40
  */
 class GrantManagementSubheader : public Header
 {
@@ -425,7 +435,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);
@@ -433,8 +443,8 @@ public:
 private:
   // size of the Grant Management Subheader shall actually be 2 bytes
 
-  uint8_t m_si; ///< Slip Indicator
-  uint8_t m_pm; ///< Poll-Me bit (byte in this case)
+  uint8_t m_si;   ///< Slip Indicator
+  uint8_t m_pm;   ///< Poll-Me bit (byte in this case)
   uint16_t m_pbr; ///< PiggyBack Request
 };
 
@@ -447,15 +457,17 @@ private:
 #ifndef FRAGMENTATION_SUBHEADER_H
 #define FRAGMENTATION_SUBHEADER_H
 
-#include <stdint.h>
 #include "ns3/header.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 /**
  * \ingroup wimax
  * This class implements the fragmentation sub-header as described by IEEE Standard for
- * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access Systems
- * 6.3.2.2.1 Fragmentation subheader, page 39
+ * Local and metropolitan area networks Part 16: Air Interface for Fixed Broadband Wireless Access
+ * Systems 6.3.2.2.1 Fragmentation subheader, page 39
  */
 class FragmentationSubheader : public Header
 {
@@ -496,7 +508,7 @@ public:
    */
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
-  void Print (std::ostream &os) const;
+  void Print (std::ostream& os) const;
   uint32_t GetSerializedSize (void) const;
   void Serialize (Buffer::Iterator start) const;
   uint32_t Deserialize (Buffer::Iterator start);

@@ -17,16 +17,17 @@
  *
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
-#include "log.h"  // NS_ASSERT and NS_LOG
-#include "hash.h"
 #include "type-id.h"
+
+#include "hash.h"
+#include "log.h" // NS_ASSERT and NS_LOG
 #include "singleton.h"
 #include "trace-source-accessor.h"
 
-#include <map>
-#include <vector>
-#include <sstream>
 #include <iomanip>
+#include <map>
+#include <sstream>
+#include <vector>
 
 /**
  * \file
@@ -34,12 +35,12 @@
  * ns3::TypeId and ns3::IidManager implementations.
  */
 
-
 /*********************************************************************
  *         Helper code
  *********************************************************************/
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TypeId");
 
@@ -107,7 +108,7 @@ public:
    * \param [in] uid The id.
    * \param [in] callback The Callback for the constructor.
    */
-  void AddConstructor (uint16_t uid, Callback<ObjectBase *> callback);
+  void AddConstructor (uint16_t uid, Callback<ObjectBase*> callback);
   /**
    * Mark this type id to be excluded from documentation.
    * \param [in] uid The id.
@@ -160,7 +161,7 @@ public:
    * \param [in] uid The id.
    * \returns The constructor Callback of the type id.
    */
-  Callback<ObjectBase *> GetConstructor (uint16_t uid) const;
+  Callback<ObjectBase*> GetConstructor (uint16_t uid) const;
   /**
    * Check if a type id has a constructor Callback.
    * \param [in] uid The id.
@@ -206,16 +207,15 @@ public:
                      Ptr<const AttributeAccessor> accessor,
                      Ptr<const AttributeChecker> checker,
                      TypeId::SupportLevel supportLevel = TypeId::SUPPORTED,
-                     const std::string &supportMsg = "");
+                     const std::string& supportMsg = "");
   /**
    * Set the initial value of an Attribute.
    * \param [in] uid The id.
    * \param [in] i The attribute to manipulate
    * \param [in] initialValue The new initial value to use for this attribute.
    */
-  void SetAttributeInitialValue (uint16_t uid,
-                                 std::size_t i,
-                                 Ptr<const AttributeValue> initialValue);
+  void
+  SetAttributeInitialValue (uint16_t uid, std::size_t i, Ptr<const AttributeValue> initialValue);
   /**
    * Get the number of attributes.
    * \param [in] uid The id.
@@ -249,7 +249,7 @@ public:
                        Ptr<const TraceSourceAccessor> accessor,
                        std::string callback,
                        TypeId::SupportLevel supportLevel = TypeId::SUPPORTED,
-                       const std::string &supportMsg = "");
+                       const std::string& supportMsg = "");
   /**
    * Get the number of Trace sources.
    * \param [in] uid The id.
@@ -308,7 +308,7 @@ private:
     /** \c true if a constructor Callback has been registered. */
     bool hasConstructor;
     /** The constructor Callback. */
-    Callback<ObjectBase *> constructor;
+    Callback<ObjectBase*> constructor;
     /** \c true if this type should be omitted from documentation. */
     bool mustHideFromDocumentation;
     /** The container of Attributes. */
@@ -328,7 +328,7 @@ private:
    * \param [in] uid The id.
    * \returns The information record.
    */
-  struct IidManager::IidInformation * LookupInformation (uint16_t uid) const;
+  struct IidManager::IidInformation* LookupInformation (uint16_t uid) const;
 
   /** The container of all type id records. */
   std::vector<struct IidInformation> m_information;
@@ -343,7 +343,6 @@ private:
   /** The by-hash index. */
   hashmap_t m_hashmap;
 
-
   /** IidManager constants. */
   enum
   {
@@ -357,12 +356,11 @@ private:
   };
 };
 
-
-//static
+// static
 TypeId::hash_t
 IidManager::Hasher (const std::string name)
 {
-  static ns3::Hasher hasher ( Create<Hash::Function::Murmur3> () );
+  static ns3::Hasher hasher (Create<Hash::Function::Murmur3> ());
   return hasher.clear ().GetHash32 (name);
 }
 
@@ -384,15 +382,15 @@ IidManager::AllocateUid (std::string name)
 {
   NS_LOG_FUNCTION (IID << name);
   // Type names are definitive: equal names are equal types
-  NS_ASSERT_MSG (m_namemap.count (name) == 0,
-                 "Trying to allocate twice the same uid: " << name);
+  NS_ASSERT_MSG (m_namemap.count (name) == 0, "Trying to allocate twice the same uid: " << name);
 
   TypeId::hash_t hash = Hasher (name) & (~HashChainFlag);
   if (m_hashmap.count (hash) == 1)
     {
-      NS_LOG_ERROR ("Hash chaining TypeId for '" << name << "'.  "
-                                                 << "This is not a bug, but is extremely unlikely.  "
-                                                 << "Please contact the ns3 developers.");
+      NS_LOG_ERROR ("Hash chaining TypeId for '"
+                    << name << "'.  "
+                    << "This is not a bug, but is extremely unlikely.  "
+                    << "Please contact the ns3 developers.");
       // ns3 developer contacted about this message:
       // You have four options (in order of difficulty):
       //   1. Let it ride, and play the odds that a third collision
@@ -407,8 +405,7 @@ IidManager::AllocateUid (std::string name)
 
       NS_ASSERT_MSG (m_hashmap.count (hash | HashChainFlag) == 0,
                      "Triplicate hash detected while chaining TypeId for '"
-                     << name
-                     << "'. Please contact the ns3 developers for assistance.");
+                         << name << "'. Please contact the ns3 developers for assistance.");
       // ns3 developer contacted about this message:
       // You have three options: #2-4 above.
       //
@@ -416,7 +413,7 @@ IidManager::AllocateUid (std::string name)
       // into ns3.  -- Peter Barnes, LLNL
 
       // Alphabetize the two types, so it's deterministic
-      struct IidInformation * hinfo = LookupInformation (GetUid (hash));
+      struct IidInformation* hinfo = LookupInformation (GetUid (hash));
       if (name > hinfo->name)
         { // new type gets chained
           NS_LOG_LOGIC (IIDL << "New TypeId '" << name << "' getting chained.");
@@ -438,7 +435,7 @@ IidManager::AllocateUid (std::string name)
   information.hash = hash;
   information.parent = 0;
   information.groupName = "";
-  information.size = (std::size_t)(-1);
+  information.size = (std::size_t) (-1);
   information.hasConstructor = false;
   information.mustHideFromDocumentation = false;
   information.supportLevel = TypeId::SUPPORTED;
@@ -454,13 +451,13 @@ IidManager::AllocateUid (std::string name)
   return uid;
 }
 
-struct IidManager::IidInformation *
+struct IidManager::IidInformation*
 IidManager::LookupInformation (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
   NS_ASSERT (uid <= m_information.size () && uid != 0);
   NS_LOG_LOGIC (IIDL << m_information[uid - 1].name);
-  return const_cast<struct IidInformation *> (&m_information[uid - 1]);
+  return const_cast<struct IidInformation*> (&m_information[uid - 1]);
 }
 
 void
@@ -468,36 +465,39 @@ IidManager::SetParent (uint16_t uid, uint16_t parent)
 {
   NS_LOG_FUNCTION (IID << uid << parent);
   NS_ASSERT (parent <= m_information.size ());
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   information->parent = parent;
 }
+
 void
 IidManager::SetGroupName (uint16_t uid, std::string groupName)
 {
   NS_LOG_FUNCTION (IID << uid << groupName);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   information->groupName = groupName;
 }
+
 void
 IidManager::SetSize (uint16_t uid, std::size_t size)
 {
   NS_LOG_FUNCTION (IID << uid << size);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   information->size = size;
 }
+
 void
 IidManager::HideFromDocumentation (uint16_t uid)
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   information->mustHideFromDocumentation = true;
 }
 
 void
-IidManager::AddConstructor (uint16_t uid, Callback<ObjectBase *> callback)
+IidManager::AddConstructor (uint16_t uid, Callback<ObjectBase*> callback)
 {
   NS_LOG_FUNCTION (IID << uid << &callback);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   if (information->hasConstructor)
     {
       NS_FATAL_ERROR (information->name << " already has a constructor.");
@@ -519,6 +519,7 @@ IidManager::GetUid (std::string name) const
   NS_LOG_LOGIC (IIDL << uid);
   return uid;
 }
+
 uint16_t
 IidManager::GetUid (TypeId::hash_t hash) const
 {
@@ -532,58 +533,64 @@ IidManager::GetUid (TypeId::hash_t hash) const
   NS_LOG_LOGIC (IIDL << uid);
   return uid;
 }
+
 std::string
 IidManager::GetName (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   NS_LOG_LOGIC (IIDL << information->name);
   return information->name;
 }
+
 TypeId::hash_t
 IidManager::GetHash (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   TypeId::hash_t hash = information->hash;
   NS_LOG_LOGIC (IIDL << hash);
   return hash;
 }
+
 uint16_t
 IidManager::GetParent (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   uint16_t pid = information->parent;
   NS_LOG_LOGIC (IIDL << pid);
   return pid;
 }
+
 std::string
 IidManager::GetGroupName (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   NS_LOG_LOGIC (IIDL << information->groupName);
   return information->groupName;
 }
+
 std::size_t
 IidManager::GetSize (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   std::size_t size = information->size;
   NS_LOG_LOGIC (IIDL << size);
   return size;
 }
 
-Callback<ObjectBase *>
+Callback<ObjectBase*>
 IidManager::GetConstructor (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   if (!information->hasConstructor)
     {
-      NS_FATAL_ERROR ("Requested constructor for " << information->name << " but it does not have one.");
+      NS_FATAL_ERROR ("Requested constructor for " << information->name
+                                                   << " but it does not have one.");
     }
   return information->constructor;
 }
@@ -592,7 +599,7 @@ bool
 IidManager::HasConstructor (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   bool hasC = information->hasConstructor;
   NS_LOG_LOGIC (IIDL << hasC);
   return hasC;
@@ -604,6 +611,7 @@ IidManager::GetRegisteredN (void) const
   NS_LOG_FUNCTION (IID << m_information.size ());
   return static_cast<uint16_t> (m_information.size ());
 }
+
 uint16_t
 IidManager::GetRegistered (uint16_t i) const
 {
@@ -612,15 +620,16 @@ IidManager::GetRegistered (uint16_t i) const
 }
 
 bool
-IidManager::HasAttribute (uint16_t uid,
-                          std::string name)
+IidManager::HasAttribute (uint16_t uid, std::string name)
 {
   NS_LOG_FUNCTION (IID << uid << name);
-  struct IidInformation *information  = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   while (true)
     {
-      for (std::vector<struct TypeId::AttributeInformation>::const_iterator i = information->attributes.begin ();
-           i != information->attributes.end (); ++i)
+      for (std::vector<struct TypeId::AttributeInformation>::const_iterator i
+           = information->attributes.begin ();
+           i != information->attributes.end ();
+           ++i)
         {
           if (i->name == name)
             {
@@ -628,7 +637,7 @@ IidManager::HasAttribute (uint16_t uid,
               return true;
             }
         }
-      struct IidInformation *parent = LookupInformation (information->parent);
+      struct IidInformation* parent = LookupInformation (information->parent);
       if (parent == information)
         {
           // top of inheritance tree
@@ -651,23 +660,21 @@ IidManager::AddAttribute (uint16_t uid,
                           Ptr<const AttributeAccessor> accessor,
                           Ptr<const AttributeChecker> checker,
                           TypeId::SupportLevel supportLevel,
-                          const std::string &supportMsg)
+                          const std::string& supportMsg)
 {
-  NS_LOG_FUNCTION (IID << uid << name << help << flags <<
-                   initialValue << accessor << checker <<
-                   supportLevel << supportMsg);
-  struct IidInformation *information = LookupInformation (uid);
+  NS_LOG_FUNCTION (IID << uid << name << help << flags << initialValue << accessor << checker
+                       << supportLevel << supportMsg);
+  struct IidInformation* information = LookupInformation (uid);
   if (name.find (' ') != std::string::npos)
     {
-      NS_FATAL_ERROR ("Attribute name \"" << name << "\" may not contain spaces ' ', " <<
-                      "encountered when registering TypeId \"" <<
-                      information->name << "\"");
+      NS_FATAL_ERROR ("Attribute name \"" << name << "\" may not contain spaces ' ', "
+                                          << "encountered when registering TypeId \""
+                                          << information->name << "\"");
     }
   if (HasAttribute (uid, name))
     {
-      NS_FATAL_ERROR ("Attribute \"" << name <<
-                      "\" already registered on tid=\"" <<
-                      information->name << "\"");
+      NS_FATAL_ERROR ("Attribute \"" << name << "\" already registered on tid=\""
+                                     << information->name << "\"");
     }
   struct TypeId::AttributeInformation info;
   info.name = name;
@@ -682,48 +689,49 @@ IidManager::AddAttribute (uint16_t uid,
   information->attributes.push_back (info);
   NS_LOG_LOGIC (IIDL << information->attributes.size () - 1);
 }
+
 void
 IidManager::SetAttributeInitialValue (uint16_t uid,
                                       std::size_t i,
                                       Ptr<const AttributeValue> initialValue)
 {
   NS_LOG_FUNCTION (IID << uid << i << initialValue);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   NS_ASSERT (i < information->attributes.size ());
   information->attributes[i].initialValue = initialValue;
 }
-
-
 
 std::size_t
 IidManager::GetAttributeN (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   std::size_t size = information->attributes.size ();
   NS_LOG_LOGIC (IIDL << size);
   return size;
 }
+
 struct TypeId::AttributeInformation
 IidManager::GetAttribute (uint16_t uid, std::size_t i) const
 {
   NS_LOG_FUNCTION (IID << uid << i);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   NS_ASSERT (i < information->attributes.size ());
   NS_LOG_LOGIC (IIDL << information->name);
   return information->attributes[i];
 }
 
 bool
-IidManager::HasTraceSource (uint16_t uid,
-                            std::string name)
+IidManager::HasTraceSource (uint16_t uid, std::string name)
 {
   NS_LOG_FUNCTION (IID << uid << name);
-  struct IidInformation *information  = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   while (true)
     {
-      for (std::vector<struct TypeId::TraceSourceInformation>::const_iterator i = information->traceSources.begin ();
-           i != information->traceSources.end (); ++i)
+      for (std::vector<struct TypeId::TraceSourceInformation>::const_iterator i
+           = information->traceSources.begin ();
+           i != information->traceSources.end ();
+           ++i)
         {
           if (i->name == name)
             {
@@ -731,7 +739,7 @@ IidManager::HasTraceSource (uint16_t uid,
               return true;
             }
         }
-      struct IidInformation *parent = LookupInformation (information->parent);
+      struct IidInformation* parent = LookupInformation (information->parent);
       if (parent == information)
         {
           // top of inheritance tree
@@ -752,17 +760,15 @@ IidManager::AddTraceSource (uint16_t uid,
                             Ptr<const TraceSourceAccessor> accessor,
                             std::string callback,
                             TypeId::SupportLevel supportLevel,
-                            const std::string &supportMsg)
+                            const std::string& supportMsg)
 {
-  NS_LOG_FUNCTION (IID << uid << name << help <<
-                   accessor << callback <<
-                   supportLevel << supportMsg);
-  struct IidInformation *information  = LookupInformation (uid);
+  NS_LOG_FUNCTION (IID << uid << name << help << accessor << callback << supportLevel
+                       << supportMsg);
+  struct IidInformation* information = LookupInformation (uid);
   if (HasTraceSource (uid, name))
     {
-      NS_FATAL_ERROR ("Trace source \"" << name <<
-                      "\" already registered on tid=\"" <<
-                      information->name << "\"");
+      NS_FATAL_ERROR ("Trace source \"" << name << "\" already registered on tid=\""
+                                        << information->name << "\"");
     }
   struct TypeId::TraceSourceInformation source;
   source.name = name;
@@ -774,29 +780,32 @@ IidManager::AddTraceSource (uint16_t uid,
   information->traceSources.push_back (source);
   NS_LOG_LOGIC (IIDL << information->traceSources.size () - 1);
 }
+
 std::size_t
 IidManager::GetTraceSourceN (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   std::size_t size = information->traceSources.size ();
   NS_LOG_LOGIC (IIDL << size);
   return size;
 }
+
 struct TypeId::TraceSourceInformation
 IidManager::GetTraceSource (uint16_t uid, std::size_t i) const
 {
   NS_LOG_FUNCTION (IID << uid << i);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   NS_ASSERT (i < information->traceSources.size ());
   NS_LOG_LOGIC (IIDL << information->name);
   return information->traceSources[i];
 }
+
 bool
 IidManager::MustHideFromDocumentation (uint16_t uid) const
 {
   NS_LOG_FUNCTION (IID << uid);
-  struct IidInformation *information = LookupInformation (uid);
+  struct IidInformation* information = LookupInformation (uid);
   bool hide = information->mustHideFromDocumentation;
   NS_LOG_LOGIC (IIDL << hide);
   return hide;
@@ -804,13 +813,14 @@ IidManager::MustHideFromDocumentation (uint16_t uid) const
 
 } // namespace ns3
 
-namespace ns3 {
+namespace ns3
+{
 
 /*********************************************************************
  *         The TypeId class
  *********************************************************************/
 
-TypeId::TypeId (const std::string &name)
+TypeId::TypeId (const std::string& name)
 {
   NS_LOG_FUNCTION (this << name);
   uint16_t uid = IidManager::Get ()->AllocateUid (name);
@@ -819,12 +829,12 @@ TypeId::TypeId (const std::string &name)
   m_tid = uid;
 }
 
-
 TypeId::TypeId (uint16_t tid)
-  : m_tid (tid)
+    : m_tid (tid)
 {
   NS_LOG_FUNCTION (this << tid);
 }
+
 TypeId
 TypeId::LookupByName (std::string name)
 {
@@ -833,8 +843,9 @@ TypeId::LookupByName (std::string name)
   NS_ASSERT_MSG (uid != 0, "Assert in TypeId::LookupByName: " << name << " not found");
   return TypeId (uid);
 }
+
 bool
-TypeId::LookupByNameFailSafe (std::string name, TypeId *tid)
+TypeId::LookupByNameFailSafe (std::string name, TypeId* tid)
 {
   NS_LOG_FUNCTION (name << tid->GetUid ());
   uint16_t uid = IidManager::Get ()->GetUid (name);
@@ -845,16 +856,19 @@ TypeId::LookupByNameFailSafe (std::string name, TypeId *tid)
   *tid = TypeId (uid);
   return true;
 }
+
 TypeId
 TypeId::LookupByHash (hash_t hash)
 {
   uint16_t uid = IidManager::Get ()->GetUid (hash);
-  NS_ASSERT_MSG (uid != 0, "Assert in TypeId::LookupByHash: 0x"
-                 << std::hex << hash << std::dec << " not found");
+  NS_ASSERT_MSG (uid != 0,
+                 "Assert in TypeId::LookupByHash: 0x" << std::hex << hash << std::dec
+                                                      << " not found");
   return TypeId (uid);
 }
+
 bool
-TypeId::LookupByHashFailSafe (hash_t hash, TypeId *tid)
+TypeId::LookupByHashFailSafe (hash_t hash, TypeId* tid)
 {
   uint16_t uid = IidManager::Get ()->GetUid (hash);
   if (uid == 0)
@@ -871,6 +885,7 @@ TypeId::GetRegisteredN (void)
   NS_LOG_FUNCTION_NOARGS ();
   return IidManager::Get ()->GetRegisteredN ();
 }
+
 TypeId
 TypeId::GetRegistered (uint16_t i)
 {
@@ -879,7 +894,7 @@ TypeId::GetRegistered (uint16_t i)
 }
 
 bool
-TypeId::LookupAttributeByName (std::string name, struct TypeId::AttributeInformation *info) const
+TypeId::LookupAttributeByName (std::string name, struct TypeId::AttributeInformation* info) const
 {
   NS_LOG_FUNCTION (this << name << info);
   TypeId tid;
@@ -899,16 +914,15 @@ TypeId::LookupAttributeByName (std::string name, struct TypeId::AttributeInforma
                 }
               else if (tmp.supportLevel == TypeId::DEPRECATED)
                 {
-                  std::cerr << "Attribute '" << name << "' is deprecated: "
-                            << tmp.supportMsg << std::endl;
+                  std::cerr << "Attribute '" << name << "' is deprecated: " << tmp.supportMsg
+                            << std::endl;
                   *info = tmp;
                   return true;
                 }
               else if (tmp.supportLevel == TypeId::OBSOLETE)
                 {
-                  NS_FATAL_ERROR ("Attribute '" << name <<
-                                  "' is obsolete, with no fallback: " <<
-                                  tmp.supportMsg);
+                  NS_FATAL_ERROR ("Attribute '"
+                                  << name << "' is obsolete, with no fallback: " << tmp.supportMsg);
                 }
             }
         }
@@ -925,6 +939,7 @@ TypeId::SetParent (TypeId tid)
   IidManager::Get ()->SetParent (m_tid, tid.m_tid);
   return *this;
 }
+
 TypeId
 TypeId::SetGroupName (std::string groupName)
 {
@@ -932,6 +947,7 @@ TypeId::SetGroupName (std::string groupName)
   IidManager::Get ()->SetGroupName (m_tid, groupName);
   return *this;
 }
+
 TypeId
 TypeId::SetSize (std::size_t size)
 {
@@ -939,6 +955,7 @@ TypeId::SetSize (std::size_t size)
   IidManager::Get ()->SetSize (m_tid, size);
   return *this;
 }
+
 TypeId
 TypeId::GetParent (void) const
 {
@@ -946,6 +963,7 @@ TypeId::GetParent (void) const
   uint16_t parent = IidManager::Get ()->GetParent (m_tid);
   return TypeId (parent);
 }
+
 bool
 TypeId::HasParent (void) const
 {
@@ -953,6 +971,7 @@ TypeId::HasParent (void) const
   uint16_t parent = IidManager::Get ()->GetParent (m_tid);
   return parent != m_tid;
 }
+
 bool
 TypeId::IsChildOf (TypeId other) const
 {
@@ -964,6 +983,7 @@ TypeId::IsChildOf (TypeId other) const
     }
   return tmp == other && *this != other;
 }
+
 std::string
 TypeId::GetGroupName (void) const
 {
@@ -986,6 +1006,7 @@ TypeId::GetHash (void) const
   hash_t hash = IidManager::Get ()->GetHash (m_tid);
   return hash;
 }
+
 std::size_t
 TypeId::GetSize (void) const
 {
@@ -1003,7 +1024,7 @@ TypeId::HasConstructor (void) const
 }
 
 void
-TypeId::DoAddConstructor (Callback<ObjectBase *> cb)
+TypeId::DoAddConstructor (Callback<ObjectBase*> cb)
 {
   NS_LOG_FUNCTION (this << &cb);
   IidManager::Get ()->AddConstructor (m_tid, cb);
@@ -1012,18 +1033,23 @@ TypeId::DoAddConstructor (Callback<ObjectBase *> cb)
 TypeId
 TypeId::AddAttribute (std::string name,
                       std::string help,
-                      const AttributeValue &initialValue,
+                      const AttributeValue& initialValue,
                       Ptr<const AttributeAccessor> accessor,
                       Ptr<const AttributeChecker> checker,
                       SupportLevel supportLevel,
-                      const std::string &supportMsg)
+                      const std::string& supportMsg)
 {
-  NS_LOG_FUNCTION (this << name << help <<
-                   &initialValue << accessor << checker <<
-                   supportLevel << supportMsg);
-  IidManager::Get ()->AddAttribute (m_tid, name, help, ATTR_SGC,
-                                    initialValue.Copy (), accessor, checker,
-                                    supportLevel, supportMsg);
+  NS_LOG_FUNCTION (this << name << help << &initialValue << accessor << checker << supportLevel
+                        << supportMsg);
+  IidManager::Get ()->AddAttribute (m_tid,
+                                    name,
+                                    help,
+                                    ATTR_SGC,
+                                    initialValue.Copy (),
+                                    accessor,
+                                    checker,
+                                    supportLevel,
+                                    supportMsg);
   return *this;
 }
 
@@ -1031,36 +1057,39 @@ TypeId
 TypeId::AddAttribute (std::string name,
                       std::string help,
                       uint32_t flags,
-                      const AttributeValue &initialValue,
+                      const AttributeValue& initialValue,
                       Ptr<const AttributeAccessor> accessor,
                       Ptr<const AttributeChecker> checker,
                       SupportLevel supportLevel,
-                      const std::string &supportMsg)
+                      const std::string& supportMsg)
 {
-  NS_LOG_FUNCTION (this << name << help << flags <<
-                   &initialValue << accessor << checker <<
-                   supportLevel << supportMsg);
-  IidManager::Get ()->AddAttribute (m_tid, name, help, flags,
-                                    initialValue.Copy (), accessor, checker,
-                                    supportLevel, supportMsg);
+  NS_LOG_FUNCTION (this << name << help << flags << &initialValue << accessor << checker
+                        << supportLevel << supportMsg);
+  IidManager::Get ()->AddAttribute (m_tid,
+                                    name,
+                                    help,
+                                    flags,
+                                    initialValue.Copy (),
+                                    accessor,
+                                    checker,
+                                    supportLevel,
+                                    supportMsg);
   return *this;
 }
 
 bool
-TypeId::SetAttributeInitialValue (std::size_t i,
-                                  Ptr<const AttributeValue> initialValue)
+TypeId::SetAttributeInitialValue (std::size_t i, Ptr<const AttributeValue> initialValue)
 {
   NS_LOG_FUNCTION (this << i << initialValue);
   IidManager::Get ()->SetAttributeInitialValue (m_tid, i, initialValue);
   return true;
 }
 
-
-Callback<ObjectBase *>
+Callback<ObjectBase*>
 TypeId::GetConstructor (void) const
 {
   NS_LOG_FUNCTION (this);
-  Callback<ObjectBase *>  cb = IidManager::Get ()->GetConstructor (m_tid);
+  Callback<ObjectBase*> cb = IidManager::Get ()->GetConstructor (m_tid);
   return cb;
 }
 
@@ -1079,12 +1108,14 @@ TypeId::GetAttributeN (void) const
   std::size_t n = IidManager::Get ()->GetAttributeN (m_tid);
   return n;
 }
+
 struct TypeId::AttributeInformation
 TypeId::GetAttribute (std::size_t i) const
 {
   NS_LOG_FUNCTION (this << i);
   return IidManager::Get ()->GetAttribute (m_tid, i);
 }
+
 std::string
 TypeId::GetAttributeFullName (std::size_t i) const
 {
@@ -1099,6 +1130,7 @@ TypeId::GetTraceSourceN (void) const
   NS_LOG_FUNCTION (this);
   return IidManager::Get ()->GetTraceSourceN (m_tid);
 }
+
 struct TypeId::TraceSourceInformation
 TypeId::GetTraceSource (std::size_t i) const
 {
@@ -1112,14 +1144,11 @@ TypeId::AddTraceSource (std::string name,
                         Ptr<const TraceSourceAccessor> accessor,
                         std::string callback,
                         SupportLevel supportLevel,
-                        const std::string &supportMsg)
+                        const std::string& supportMsg)
 {
-  NS_LOG_FUNCTION (this << name << help <<
-                   accessor << callback <<
-                   supportLevel << supportMsg);
-  IidManager::Get ()->AddTraceSource (m_tid, name, help,
-                                      accessor, callback,
-                                      supportLevel, supportMsg);
+  NS_LOG_FUNCTION (this << name << help << accessor << callback << supportLevel << supportMsg);
+  IidManager::Get ()
+      ->AddTraceSource (m_tid, name, help, accessor, callback, supportLevel, supportMsg);
   return *this;
 }
 
@@ -1132,8 +1161,7 @@ TypeId::HideFromDocumentation (void)
 }
 
 Ptr<const TraceSourceAccessor>
-TypeId::LookupTraceSourceByName (std::string name,
-                                 struct TraceSourceInformation *info) const
+TypeId::LookupTraceSourceByName (std::string name, struct TraceSourceInformation* info) const
 {
   NS_LOG_FUNCTION (this << name);
   TypeId tid;
@@ -1154,16 +1182,15 @@ TypeId::LookupTraceSourceByName (std::string name,
                 }
               else if (tmp.supportLevel == TypeId::DEPRECATED)
                 {
-                  std::cerr << "TraceSource '" << name << "' is deprecated: "
-                            << tmp.supportMsg << std::endl;
+                  std::cerr << "TraceSource '" << name << "' is deprecated: " << tmp.supportMsg
+                            << std::endl;
                   *info = tmp;
                   return tmp.accessor;
                 }
               else if (tmp.supportLevel == TypeId::OBSOLETE)
                 {
-                  NS_FATAL_ERROR ("TraceSource '" << name <<
-                                  "' is obsolete, with no fallback: " <<
-                                  tmp.supportMsg);
+                  NS_FATAL_ERROR ("TraceSource '"
+                                  << name << "' is obsolete, with no fallback: " << tmp.supportMsg);
                 }
             }
         }
@@ -1186,6 +1213,7 @@ TypeId::GetUid (void) const
   NS_LOG_FUNCTION (this);
   return m_tid;
 }
+
 void
 TypeId::SetUid (uint16_t uid)
 {
@@ -1199,18 +1227,21 @@ TypeId::SetUid (uint16_t uid)
  *  \param [in] tid the TypeId
  *  \returns the updated output stream.
  */
-std::ostream & operator << (std::ostream &os, TypeId tid)
+std::ostream&
+operator<< (std::ostream& os, TypeId tid)
 {
   os << tid.GetName ();
   return os;
 }
+
 /**
  *  \brief Extraction operator for TypeId
  *  \param [in] is the input stream
  *  \param [out] tid the TypeId value
  *  \returns the updated input stream.
  */
-std::istream & operator >> (std::istream &is, TypeId &tid)
+std::istream&
+operator>> (std::istream& is, TypeId& tid)
 {
   std::string tidString;
   is >> tidString;
@@ -1222,10 +1253,10 @@ std::istream & operator >> (std::istream &is, TypeId &tid)
   return is;
 }
 
-
 ATTRIBUTE_HELPER_CPP (TypeId);
 
-bool operator < (TypeId a, TypeId b)
+bool
+operator<(TypeId a, TypeId b)
 {
   return a.m_tid < b.m_tid;
 }

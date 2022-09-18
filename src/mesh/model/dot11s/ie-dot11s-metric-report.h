@@ -21,12 +21,15 @@
 #ifndef METRIC_REPORT_H
 #define METRIC_REPORT_H
 
-#include <stdint.h>
 #include "ns3/buffer.h"
 #include "ns3/mesh-information-element-vector.h"
 
-namespace ns3 {
-namespace dot11s {
+#include <stdint.h>
+
+namespace ns3
+{
+namespace dot11s
+{
 /**
  * \brief a IEEE 802.11s Mesh ID 7.3.2.88 of 802.11s draft 3.0
  *
@@ -68,7 +71,7 @@ private:
    * \param b lhs
    * \returns true if equal
    */
-  friend bool operator== (const IeLinkMetricReport & a, const IeLinkMetricReport & b);
+  friend bool operator== (const IeLinkMetricReport& a, const IeLinkMetricReport& b);
   /**
    * greater than operator
    *
@@ -76,7 +79,7 @@ private:
    * \param b lhs
    * \returns true if equal
    */
-  friend bool operator>  (const IeLinkMetricReport & a, const IeLinkMetricReport & b);
+  friend bool operator> (const IeLinkMetricReport& a, const IeLinkMetricReport& b);
   /**
    * less than operator
    *
@@ -84,13 +87,13 @@ private:
    * \param b lhs
    * \returns true if equal
    */
-  friend bool operator<  (const IeLinkMetricReport & a, const IeLinkMetricReport & b);
+  friend bool operator<(const IeLinkMetricReport& a, const IeLinkMetricReport& b);
 };
 
-bool operator== (const IeLinkMetricReport & a, const IeLinkMetricReport & b);
-bool operator>  (const IeLinkMetricReport & a, const IeLinkMetricReport & b);
-bool operator<  (const IeLinkMetricReport & a, const IeLinkMetricReport & b);
-std::ostream &operator << (std::ostream &os, const IeLinkMetricReport &linkMetricReport);
+bool operator== (const IeLinkMetricReport& a, const IeLinkMetricReport& b);
+bool operator> (const IeLinkMetricReport& a, const IeLinkMetricReport& b);
+bool operator<(const IeLinkMetricReport& a, const IeLinkMetricReport& b);
+std::ostream& operator<< (std::ostream& os, const IeLinkMetricReport& linkMetricReport);
 } // namespace dot11s
 } // namespace ns3
 #endif /* METRIC_REPORT_H */

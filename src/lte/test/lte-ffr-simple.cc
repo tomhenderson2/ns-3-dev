@@ -20,40 +20,39 @@
  */
 
 #include "lte-ffr-simple.h"
-#include <ns3/log.h>
-#include "ns3/lte-rrc-sap.h"
 
-namespace ns3 {
+#include "ns3/lte-rrc-sap.h"
+#include <ns3/log.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("LteFfrSimple");
 
 NS_OBJECT_ENSURE_REGISTERED (LteFfrSimple);
 
-
 LteFfrSimple::LteFfrSimple ()
-  : m_ffrSapUser (0),
-    m_ffrRrcSapUser (0),
-    m_dlOffset (0),
-    m_dlSubBand (0),
-    m_ulOffset (0),
-    m_ulSubBand (0),
-    m_measId (0),
-    m_changePdschConfigDedicated (false),
-    m_tpc (1),
-    m_tpcNum (0),
-    m_accumulatedMode (false)
+    : m_ffrSapUser (0),
+      m_ffrRrcSapUser (0),
+      m_dlOffset (0),
+      m_dlSubBand (0),
+      m_ulOffset (0),
+      m_ulSubBand (0),
+      m_measId (0),
+      m_changePdschConfigDedicated (false),
+      m_tpc (1),
+      m_tpcNum (0),
+      m_accumulatedMode (false)
 {
   NS_LOG_FUNCTION (this);
   m_ffrSapProvider = new MemberLteFfrSapProvider<LteFfrSimple> (this);
   m_ffrRrcSapProvider = new MemberLteFfrRrcSapProvider<LteFfrSimple> (this);
 }
 
-
 LteFfrSimple::~LteFfrSimple ()
 {
   NS_LOG_FUNCTION (this);
 }
-
 
 void
 LteFfrSimple::DoDispose ()
@@ -63,41 +62,42 @@ LteFfrSimple::DoDispose ()
   delete m_ffrRrcSapProvider;
 }
 
-
 TypeId
 LteFfrSimple::GetTypeId ()
 {
-  static TypeId tid = TypeId ("ns3::LteFfrSimple")
-    .SetParent<LteFfrAlgorithm> ()
-    .AddConstructor<LteFfrSimple> ()
-    .AddAttribute ("UlSubBandOffset",
-                   "Uplink Offset in number of Resource Block Groups",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteFfrSimple::m_ulOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("UlSubBandwidth",
-                   "Uplink Transmission SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (25),
-                   MakeUintegerAccessor (&LteFfrSimple::m_ulSubBand),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlSubBandOffset",
-                   "Downlink Offset in number of Resource Block Groups",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&LteFfrSimple::m_dlOffset),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddAttribute ("DlSubBandwidth",
-                   "Downlink Transmission SubBandwidth Configuration in number of Resource Block Groups",
-                   UintegerValue (12),
-                   MakeUintegerAccessor (&LteFfrSimple::m_dlSubBand),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddTraceSource ("ChangePdschConfigDedicated",
-                     "trace fired upon change of PdschConfigDedicated",
-                     MakeTraceSourceAccessor (&LteFfrSimple::m_changePdschConfigDedicatedTrace),
-                     "ns3::LteFfrSimple::PdschTracedCallback")
-  ;
+  static TypeId tid
+      = TypeId ("ns3::LteFfrSimple")
+            .SetParent<LteFfrAlgorithm> ()
+            .AddConstructor<LteFfrSimple> ()
+            .AddAttribute ("UlSubBandOffset",
+                           "Uplink Offset in number of Resource Block Groups",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&LteFfrSimple::m_ulOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute (
+                "UlSubBandwidth",
+                "Uplink Transmission SubBandwidth Configuration in number of Resource Block Groups",
+                UintegerValue (25),
+                MakeUintegerAccessor (&LteFfrSimple::m_ulSubBand),
+                MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("DlSubBandOffset",
+                           "Downlink Offset in number of Resource Block Groups",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&LteFfrSimple::m_dlOffset),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddAttribute ("DlSubBandwidth",
+                           "Downlink Transmission SubBandwidth Configuration in number of Resource "
+                           "Block Groups",
+                           UintegerValue (12),
+                           MakeUintegerAccessor (&LteFfrSimple::m_dlSubBand),
+                           MakeUintegerChecker<uint8_t> ())
+            .AddTraceSource (
+                "ChangePdschConfigDedicated",
+                "trace fired upon change of PdschConfigDedicated",
+                MakeTraceSourceAccessor (&LteFfrSimple::m_changePdschConfigDedicatedTrace),
+                "ns3::LteFfrSimple::PdschTracedCallback");
   return tid;
 }
-
 
 void
 LteFfrSimple::SetLteFfrSapUser (LteFfrSapUser* s)
@@ -105,7 +105,6 @@ LteFfrSimple::SetLteFfrSapUser (LteFfrSapUser* s)
   NS_LOG_FUNCTION (this << s);
   m_ffrSapUser = s;
 }
-
 
 LteFfrSapProvider*
 LteFfrSimple::GetLteFfrSapProvider ()
@@ -121,14 +120,12 @@ LteFfrSimple::SetLteFfrRrcSapUser (LteFfrRrcSapUser* s)
   m_ffrRrcSapUser = s;
 }
 
-
 LteFfrRrcSapProvider*
 LteFfrSimple::GetLteFfrRrcSapProvider ()
 {
   NS_LOG_FUNCTION (this);
   return m_ffrRrcSapProvider;
 }
-
 
 void
 LteFfrSimple::DoInitialize ()
@@ -137,7 +134,8 @@ LteFfrSimple::DoInitialize ()
   LteFfrAlgorithm::DoInitialize ();
 
   NS_LOG_LOGIC (this << " requesting Event A4 measurements"
-                     << " (threshold = 0" << ")");
+                     << " (threshold = 0"
+                     << ")");
   LteRrcSap::ReportConfigEutra reportConfig;
   reportConfig.eventId = LteRrcSap::ReportConfigEutra::EVENT_A1;
   reportConfig.threshold1.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRQ;
@@ -175,7 +173,7 @@ LteFfrSimple::SetTpc (uint32_t tpc, uint32_t num, bool acculumatedMode)
   m_accumulatedMode = acculumatedMode;
 }
 
-std::vector <bool>
+std::vector<bool>
 LteFfrSimple::DoGetAvailableDlRbg ()
 {
   NS_LOG_FUNCTION (this);
@@ -188,7 +186,6 @@ LteFfrSimple::DoGetAvailableDlRbg ()
       for (uint8_t i = m_dlOffset; i < (m_dlOffset + m_dlSubBand); i++)
         {
           m_dlRbgMap[i] = false;
-
         }
     }
 
@@ -202,7 +199,7 @@ LteFfrSimple::DoIsDlRbgAvailableForUe (int i, uint16_t rnti)
   return true;
 }
 
-std::vector <bool>
+std::vector<bool>
 LteFfrSimple::DoGetAvailableUlRbg ()
 {
   NS_LOG_FUNCTION (this);
@@ -228,19 +225,21 @@ LteFfrSimple::DoIsUlRbgAvailableForUe (int i, uint16_t rnti)
 }
 
 void
-LteFfrSimple::DoReportDlCqiInfo (const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
+LteFfrSimple::DoReportDlCqiInfo (
+    const struct FfMacSchedSapProvider::SchedDlCqiInfoReqParameters& params)
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-LteFfrSimple::DoReportUlCqiInfo (const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
+LteFfrSimple::DoReportUlCqiInfo (
+    const struct FfMacSchedSapProvider::SchedUlCqiInfoReqParameters& params)
 {
   NS_LOG_FUNCTION (this);
 }
 
 void
-LteFfrSimple::DoReportUlCqiInfo (std::map <uint16_t, std::vector <double> > ulCqiMap)
+LteFfrSimple::DoReportUlCqiInfo (std::map<uint16_t, std::vector<double>> ulCqiMap)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -267,7 +266,8 @@ LteFfrSimple::DoGetTpc (uint16_t rnti)
       return m_tpc;
     }
 
-  return 1; // 1 is mapped to 0 for Accumulated mode, and to -1 in Absolute mode TS36.213 Table 5.1.1.1-2
+  return 1; // 1 is mapped to 0 for Accumulated mode, and to -1 in Absolute mode TS36.213
+            // Table 5.1.1.1-2
 }
 
 uint16_t
@@ -278,10 +278,9 @@ LteFfrSimple::DoGetMinContinuousUlBandwidth ()
 }
 
 void
-LteFfrSimple::DoReportUeMeas (uint16_t rnti,
-                              LteRrcSap::MeasResults measResults)
+LteFfrSimple::DoReportUeMeas (uint16_t rnti, LteRrcSap::MeasResults measResults)
 {
-  NS_LOG_FUNCTION (this << rnti << (uint16_t) measResults.measId);
+  NS_LOG_FUNCTION (this << rnti << (uint16_t)measResults.measId);
 
   std::map<uint16_t, LteRrcSap::PdschConfigDedicated>::iterator it;
 
@@ -291,8 +290,8 @@ LteFfrSimple::DoReportUeMeas (uint16_t rnti,
     {
       LteRrcSap::PdschConfigDedicated pdschConfigDedicated;
       pdschConfigDedicated.pa = LteRrcSap::PdschConfigDedicated::dB0;
-      m_ues.insert (std::pair<uint16_t, LteRrcSap::PdschConfigDedicated> (rnti,
-                                                                          pdschConfigDedicated));
+      m_ues.insert (
+          std::pair<uint16_t, LteRrcSap::PdschConfigDedicated> (rnti, pdschConfigDedicated));
     }
 
   if (m_changePdschConfigDedicated)
@@ -313,7 +312,7 @@ LteFfrSimple::UpdatePdschConfigDedicated ()
         {
           m_changePdschConfigDedicatedTrace (it->first, m_pdschConfigDedicated.pa);
           LteRrcSap::PdschConfigDedicated pdschConfigDedicated = m_pdschConfigDedicated;
-          m_ffrRrcSapUser->SetPdschConfigDedicated (it->first, pdschConfigDedicated );
+          m_ffrRrcSapUser->SetPdschConfigDedicated (it->first, pdschConfigDedicated);
         }
     }
 }

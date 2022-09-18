@@ -15,7 +15,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Authors: Hemanth Narra <hemanth@ittc.ku.com>, written after OlsrHelper by Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
+ * Authors: Hemanth Narra <hemanth@ittc.ku.com>, written after OlsrHelper by Mathieu Lacage
+ * <mathieu.lacage@sophia.inria.fr>
  *
  * James P.G. Sterbenz <jpgs@ittc.ku.edu>, director
  * ResiliNets Research Group  https://resilinets.org/
@@ -32,12 +33,13 @@
 #ifndef DSDV_HELPER_H
 #define DSDV_HELPER_H
 
-#include "ns3/object-factory.h"
-#include "ns3/node.h"
-#include "ns3/node-container.h"
 #include "ns3/ipv4-routing-helper.h"
+#include "ns3/node-container.h"
+#include "ns3/node.h"
+#include "ns3/object-factory.h"
 
-namespace ns3 {
+namespace ns3
+{
 /**
  * \ingroup dsdv
  * \brief Helper class that adds DSDV routing to nodes.
@@ -69,12 +71,12 @@ public:
    *
    * This method controls the attributes of ns3::dsdv::RoutingProtocol
    */
-  void Set (std::string name, const AttributeValue &value);
+  void Set (std::string name, const AttributeValue& value);
 
 private:
   ObjectFactory m_agentFactory; //!< Object factory
 };
 
-}
+} // namespace ns3
 
 #endif /* DSDV_HELPER_H */

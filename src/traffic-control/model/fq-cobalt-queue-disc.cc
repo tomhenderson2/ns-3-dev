@@ -25,33 +25,36 @@
  *          Ankit Deepak <adadeepak8@gmail.com>
  */
 
-#include "ns3/log.h"
-#include "ns3/string.h"
-#include "ns3/queue.h"
 #include "fq-cobalt-queue-disc.h"
-#include "cobalt-queue-disc.h"
-#include "ns3/net-device-queue-interface.h"
 
-namespace ns3 {
+#include "cobalt-queue-disc.h"
+
+#include "ns3/log.h"
+#include "ns3/net-device-queue-interface.h"
+#include "ns3/queue.h"
+#include "ns3/string.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("FqCobaltQueueDisc");
 
 NS_OBJECT_ENSURE_REGISTERED (FqCobaltFlow);
 
-TypeId FqCobaltFlow::GetTypeId (void)
+TypeId
+FqCobaltFlow::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::FqCobaltFlow")
-    .SetParent<QueueDiscClass> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<FqCobaltFlow> ()
-  ;
+                          .SetParent<QueueDiscClass> ()
+                          .SetGroupName ("TrafficControl")
+                          .AddConstructor<FqCobaltFlow> ();
   return tid;
 }
 
 FqCobaltFlow::FqCobaltFlow ()
-  : m_deficit (0),
-    m_status (INACTIVE),
-    m_index (0)
+    : m_deficit (0),
+      m_status (INACTIVE),
+      m_index (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -109,98 +112,98 @@ FqCobaltFlow::GetIndex (void) const
   return m_index;
 }
 
-
 NS_OBJECT_ENSURE_REGISTERED (FqCobaltQueueDisc);
 
-TypeId FqCobaltQueueDisc::GetTypeId (void)
+TypeId
+FqCobaltQueueDisc::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::FqCobaltQueueDisc")
-    .SetParent<QueueDisc> ()
-    .SetGroupName ("TrafficControl")
-    .AddConstructor<FqCobaltQueueDisc> ()
-    .AddAttribute ("UseEcn",
-                   "True to use ECN (packets are marked instead of being dropped)",
-                   BooleanValue (true),
-                   MakeBooleanAccessor (&FqCobaltQueueDisc::m_useEcn),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Interval",
-                   "The CoDel algorithm interval for each FqCobalt queue",
-                   StringValue ("100ms"),
-                   MakeStringAccessor (&FqCobaltQueueDisc::m_interval),
-                   MakeStringChecker ())
-    .AddAttribute ("Target",
-                   "The CoDel algorithm target queue delay for each FqCobalt queue",
-                   StringValue ("5ms"),
-                   MakeStringAccessor (&FqCobaltQueueDisc::m_target),
-                   MakeStringChecker ())
-    .AddAttribute ("MaxSize",
-                   "The maximum number of packets accepted by this queue disc",
-                   QueueSizeValue (QueueSize ("10240p")),
-                   MakeQueueSizeAccessor (&QueueDisc::SetMaxSize,
-                                          &QueueDisc::GetMaxSize),
-                   MakeQueueSizeChecker ())
-    .AddAttribute ("Flows",
-                   "The number of queues into which the incoming packets are classified",
-                   UintegerValue (1024),
-                   MakeUintegerAccessor (&FqCobaltQueueDisc::m_flows),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("DropBatchSize",
-                   "The maximum number of packets dropped from the fat flow",
-                   UintegerValue (64),
-                   MakeUintegerAccessor (&FqCobaltQueueDisc::m_dropBatchSize),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("Perturbation",
-                   "The salt used as an additional input to the hash function used to classify packets",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&FqCobaltQueueDisc::m_perturbation),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("CeThreshold",
-                   "The FqCobalt CE threshold for marking packets",
-                   TimeValue (Time::Max ()),
-                   MakeTimeAccessor (&FqCobaltQueueDisc::m_ceThreshold),
-                   MakeTimeChecker ())
-    .AddAttribute ("EnableSetAssociativeHash",
-                   "Enable/Disable Set Associative Hash",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&FqCobaltQueueDisc::m_enableSetAssociativeHash),
-                   MakeBooleanChecker ())
-    .AddAttribute ("SetWays",
-                   "The size of a set of queues (used by set associative hash)",
-                   UintegerValue (8),
-                   MakeUintegerAccessor (&FqCobaltQueueDisc::m_setWays),
-                   MakeUintegerChecker<uint32_t> ())
-    .AddAttribute ("UseL4s",
-                   "True to use L4S (only ECT1 packets are marked at CE threshold)",
-                   BooleanValue (false),
-                   MakeBooleanAccessor (&FqCobaltQueueDisc::m_useL4s),
-                   MakeBooleanChecker ())
-    .AddAttribute ("Pdrop",
-                   "Marking Probability",
-                   DoubleValue (0),
-                   MakeDoubleAccessor (&FqCobaltQueueDisc::m_Pdrop),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Increment",
-                   "Pdrop increment value",
-                   DoubleValue (1. / 256),
-                   MakeDoubleAccessor (&FqCobaltQueueDisc::m_increment),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("Decrement",
-                   "Pdrop decrement Value",
-                   DoubleValue (1. / 4096),
-                   MakeDoubleAccessor (&FqCobaltQueueDisc::m_decrement),
-                   MakeDoubleChecker<double> ())
-    .AddAttribute ("BlueThreshold",
-                   "The Threshold after which Blue is enabled",
-                   TimeValue (MilliSeconds (400)),
-                   MakeTimeAccessor (&FqCobaltQueueDisc::m_blueThreshold),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::FqCobaltQueueDisc")
+            .SetParent<QueueDisc> ()
+            .SetGroupName ("TrafficControl")
+            .AddConstructor<FqCobaltQueueDisc> ()
+            .AddAttribute ("UseEcn",
+                           "True to use ECN (packets are marked instead of being dropped)",
+                           BooleanValue (true),
+                           MakeBooleanAccessor (&FqCobaltQueueDisc::m_useEcn),
+                           MakeBooleanChecker ())
+            .AddAttribute ("Interval",
+                           "The CoDel algorithm interval for each FqCobalt queue",
+                           StringValue ("100ms"),
+                           MakeStringAccessor (&FqCobaltQueueDisc::m_interval),
+                           MakeStringChecker ())
+            .AddAttribute ("Target",
+                           "The CoDel algorithm target queue delay for each FqCobalt queue",
+                           StringValue ("5ms"),
+                           MakeStringAccessor (&FqCobaltQueueDisc::m_target),
+                           MakeStringChecker ())
+            .AddAttribute ("MaxSize",
+                           "The maximum number of packets accepted by this queue disc",
+                           QueueSizeValue (QueueSize ("10240p")),
+                           MakeQueueSizeAccessor (&QueueDisc::SetMaxSize, &QueueDisc::GetMaxSize),
+                           MakeQueueSizeChecker ())
+            .AddAttribute ("Flows",
+                           "The number of queues into which the incoming packets are classified",
+                           UintegerValue (1024),
+                           MakeUintegerAccessor (&FqCobaltQueueDisc::m_flows),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("DropBatchSize",
+                           "The maximum number of packets dropped from the fat flow",
+                           UintegerValue (64),
+                           MakeUintegerAccessor (&FqCobaltQueueDisc::m_dropBatchSize),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("Perturbation",
+                           "The salt used as an additional input to the hash function used to "
+                           "classify packets",
+                           UintegerValue (0),
+                           MakeUintegerAccessor (&FqCobaltQueueDisc::m_perturbation),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("CeThreshold",
+                           "The FqCobalt CE threshold for marking packets",
+                           TimeValue (Time::Max ()),
+                           MakeTimeAccessor (&FqCobaltQueueDisc::m_ceThreshold),
+                           MakeTimeChecker ())
+            .AddAttribute ("EnableSetAssociativeHash",
+                           "Enable/Disable Set Associative Hash",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&FqCobaltQueueDisc::m_enableSetAssociativeHash),
+                           MakeBooleanChecker ())
+            .AddAttribute ("SetWays",
+                           "The size of a set of queues (used by set associative hash)",
+                           UintegerValue (8),
+                           MakeUintegerAccessor (&FqCobaltQueueDisc::m_setWays),
+                           MakeUintegerChecker<uint32_t> ())
+            .AddAttribute ("UseL4s",
+                           "True to use L4S (only ECT1 packets are marked at CE threshold)",
+                           BooleanValue (false),
+                           MakeBooleanAccessor (&FqCobaltQueueDisc::m_useL4s),
+                           MakeBooleanChecker ())
+            .AddAttribute ("Pdrop",
+                           "Marking Probability",
+                           DoubleValue (0),
+                           MakeDoubleAccessor (&FqCobaltQueueDisc::m_Pdrop),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Increment",
+                           "Pdrop increment value",
+                           DoubleValue (1. / 256),
+                           MakeDoubleAccessor (&FqCobaltQueueDisc::m_increment),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("Decrement",
+                           "Pdrop decrement Value",
+                           DoubleValue (1. / 4096),
+                           MakeDoubleAccessor (&FqCobaltQueueDisc::m_decrement),
+                           MakeDoubleChecker<double> ())
+            .AddAttribute ("BlueThreshold",
+                           "The Threshold after which Blue is enabled",
+                           TimeValue (MilliSeconds (400)),
+                           MakeTimeAccessor (&FqCobaltQueueDisc::m_blueThreshold),
+                           MakeTimeChecker ());
   return tid;
 }
 
 FqCobaltQueueDisc::FqCobaltQueueDisc ()
-  : QueueDisc (QueueDiscSizePolicy::MULTIPLE_QUEUES, QueueSizeUnit::PACKETS),
-    m_quantum (0)
+    : QueueDisc (QueueDiscSizePolicy::MULTIPLE_QUEUES, QueueSizeUnit::PACKETS),
+      m_quantum (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -236,9 +239,9 @@ FqCobaltQueueDisc::SetAssociativeHash (uint32_t flowHash)
     {
       auto it = m_flowsIndices.find (i);
 
-      if (it == m_flowsIndices.end ()
-          || (m_tags.find (i) != m_tags.end () && m_tags[i] == flowHash)
-          || StaticCast<FqCobaltFlow> (GetQueueDiscClass (it->second))->GetStatus () == FqCobaltFlow::INACTIVE)
+      if (it == m_flowsIndices.end () || (m_tags.find (i) != m_tags.end () && m_tags[i] == flowHash)
+          || StaticCast<FqCobaltFlow> (GetQueueDiscClass (it->second))->GetStatus ()
+                 == FqCobaltFlow::INACTIVE)
         {
           // this queue has not been created yet or is associated with this flow
           // or is inactive, hence we can use it
@@ -517,7 +520,8 @@ FqCobaltQueueDisc::FqCobaltDrop (void)
 
   do
     {
-      NS_LOG_DEBUG ("Drop packet (overflow); count: " << count << " len: " << len << " threshold: " << threshold);
+      NS_LOG_DEBUG ("Drop packet (overflow); count: " << count << " len: " << len
+                                                      << " threshold: " << threshold);
       item = qd->GetInternalQueue (0)->Dequeue ();
       DropAfterDequeue (item, OVERLIMIT_DROP);
       len += item->GetSize ();
@@ -528,4 +532,3 @@ FqCobaltQueueDisc::FqCobaltDrop (void)
 }
 
 } // namespace ns3
-

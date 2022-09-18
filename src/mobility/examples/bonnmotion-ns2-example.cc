@@ -45,21 +45,22 @@
 
 using namespace ns3;
 
-void showPosition (Ptr<Node> node, double deltaTime)
+void
+showPosition (Ptr<Node> node, double deltaTime)
 {
   uint32_t nodeId = node->GetId ();
   Ptr<MobilityModel> mobModel = node->GetObject<MobilityModel> ();
   Vector3D pos = mobModel->GetPosition ();
   Vector3D speed = mobModel->GetVelocity ();
-  std::cout << "At " << Simulator::Now ().GetSeconds () << " node " << nodeId
-            << ": Position(" << pos.x << ", " << pos.y << ", " << pos.z
-            << ");   Speed(" << speed.x << ", " << speed.y << ", " << speed.z
-            << ")" << std::endl;
+  std::cout << "At " << Simulator::Now ().GetSeconds () << " node " << nodeId << ": Position("
+            << pos.x << ", " << pos.y << ", " << pos.z << ");   Speed(" << speed.x << ", "
+            << speed.y << ", " << speed.z << ")" << std::endl;
 
   Simulator::Schedule (Seconds (deltaTime), &showPosition, node, deltaTime);
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::cout.precision (2);
   std::cout.setf (std::ios::fixed);
@@ -84,5 +85,3 @@ int main (int argc, char *argv[])
   Simulator::Destroy ();
   return 0;
 }
-
-

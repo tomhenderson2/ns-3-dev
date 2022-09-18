@@ -22,10 +22,12 @@
  *          Konstantinos Katsaros <dinos.katsaros@gmail.com>
  */
 
-#include "ns3/double.h"
 #include "snr-tag.h"
 
-namespace ns3 {
+#include "ns3/double.h"
+
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (SnrTag);
 
@@ -33,14 +35,14 @@ TypeId
 SnrTag::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::SnrTag")
-    .SetParent<Tag> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<SnrTag> ()
-    .AddAttribute ("Snr", "The SNR of the last packet received",
-                   DoubleValue (0.0),
-                   MakeDoubleAccessor (&SnrTag::Get),
-                   MakeDoubleChecker<double> ())
-  ;
+                          .SetParent<Tag> ()
+                          .SetGroupName ("Wifi")
+                          .AddConstructor<SnrTag> ()
+                          .AddAttribute ("Snr",
+                                         "The SNR of the last packet received",
+                                         DoubleValue (0.0),
+                                         MakeDoubleAccessor (&SnrTag::Get),
+                                         MakeDoubleChecker<double> ());
   return tid;
 }
 
@@ -51,8 +53,9 @@ SnrTag::GetInstanceTypeId (void) const
 }
 
 SnrTag::SnrTag ()
-  : m_snr (0)
-{}
+    : m_snr (0)
+{
+}
 
 uint32_t
 SnrTag::GetSerializedSize (void) const
@@ -73,7 +76,7 @@ SnrTag::Deserialize (TagBuffer i)
 }
 
 void
-SnrTag::Print (std::ostream &os) const
+SnrTag::Print (std::ostream& os) const
 {
   os << "Snr=" << m_snr;
 }
@@ -90,4 +93,4 @@ SnrTag::Get (void) const
   return m_snr;
 }
 
-}
+} // namespace ns3

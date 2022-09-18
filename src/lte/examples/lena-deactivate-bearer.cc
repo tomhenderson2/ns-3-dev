@@ -18,17 +18,17 @@
  * Author: Gaurav Sathe <gaurav.sathe@tcs.com>
  */
 
-#include "ns3/lte-helper.h"
-#include "ns3/epc-helper.h"
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/ipv4-global-routing-helper.h"
-#include "ns3/internet-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/point-to-point-helper.h"
 #include "ns3/config-store.h"
+#include "ns3/core-module.h"
+#include "ns3/epc-helper.h"
+#include "ns3/internet-module.h"
+#include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/lte-helper.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-helper.h"
 //#include "ns3/gtk-config-store.h"
 
 using namespace ns3;
@@ -39,10 +39,10 @@ using namespace ns3;
  * It also instantiates one dedicated bearer per UE
  */
 NS_LOG_COMPONENT_DEFINE ("BearerDeactivateExample");
-int
-main (int argc, char *argv[])
-{
 
+int
+main (int argc, char* argv[])
+{
   uint16_t numberOfNodes = 1;
   uint16_t numberOfUeNodes = 3;
   double simTime = 1.1;
@@ -58,7 +58,7 @@ main (int argc, char *argv[])
   cmd.Parse (argc, argv);
 
   Ptr<LteHelper> lteHelper = CreateObject<LteHelper> ();
-  Ptr<PointToPointEpcHelper>  epcHelper = CreateObject<PointToPointEpcHelper> ();
+  Ptr<PointToPointEpcHelper> epcHelper = CreateObject<PointToPointEpcHelper> ();
   lteHelper->SetEpcHelper (epcHelper);
 
   ConfigStore inputConfig;
@@ -81,7 +81,6 @@ main (int argc, char *argv[])
   LogComponentEnable ("EpcSgwApplication", logLevel);
   LogComponentEnable ("LteEnbRrc", logLevel);
 
-
   // Create a single RemoteHost
   NodeContainer remoteHostContainer;
   remoteHostContainer.Create (1);
@@ -102,7 +101,8 @@ main (int argc, char *argv[])
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
 
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
   NodeContainer ueNodes;
@@ -135,7 +135,8 @@ main (int argc, char *argv[])
     {
       Ptr<Node> ueNode = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ueNode->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
     }
 
@@ -148,7 +149,7 @@ main (int argc, char *argv[])
     {
       Ptr<NetDevice> ueDevice = ueLteDevs.Get (u);
       GbrQosInformation qos;
-      qos.gbrDl = 132;  // bit/s, considering IP, UDP, RLC, PDCP header size
+      qos.gbrDl = 132; // bit/s, considering IP, UDP, RLC, PDCP header size
       qos.gbrUl = 132;
       qos.mbrDl = qos.gbrDl;
       qos.mbrUl = qos.gbrUl;
@@ -161,7 +162,6 @@ main (int argc, char *argv[])
       lteHelper->ActivateDedicatedEpsBearer (ueDevice, bearer, EpcTft::Default ());
     }
 
-
   // Install and start applications on UEs and remote host
   uint16_t dlPort = 1234;
   uint16_t ulPort = 2000;
@@ -172,9 +172,12 @@ main (int argc, char *argv[])
     {
       ++ulPort;
       ++otherPort;
-      PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
-      PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
-      PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), otherPort));
+      PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
+                                           InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+      PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory",
+                                           InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+      PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory",
+                                         InetSocketAddress (Ipv4Address::GetAny (), otherPort));
       serverApps.Add (dlPacketSinkHelper.Install (ueNodes.Get (u)));
       serverApps.Add (ulPacketSinkHelper.Install (remoteHost));
       serverApps.Add (packetSinkHelper.Install (ueNodes.Get (u)));
@@ -214,18 +217,24 @@ main (int argc, char *argv[])
   rlcStats->SetAttribute ("StartTime", TimeValue (Seconds (statsStartTime)));
   rlcStats->SetAttribute ("EpochDuration", TimeValue (Seconds (statsDuration)));
 
-  //get ue device pointer for UE-ID 0 IMSI 1 and enb device pointer
+  // get ue device pointer for UE-ID 0 IMSI 1 and enb device pointer
   Ptr<NetDevice> ueDevice = ueLteDevs.Get (0);
   Ptr<NetDevice> enbDevice = enbLteDevs.Get (0);
 
   /*
-   *   Instantiate De-activation using Simulator::Schedule() method which will initiate bearer de-activation after deActivateTime
-   *   Instantiate De-activation in sequence (Time const &time, MEM mem_ptr, OBJ obj, T1 a1, T2 a2, T3 a3)
+   *   Instantiate De-activation using Simulator::Schedule() method which will initiate bearer
+   * de-activation after deActivateTime Instantiate De-activation in sequence (Time const &time, MEM
+   * mem_ptr, OBJ obj, T1 a1, T2 a2, T3 a3)
    */
   Time deActivateTime (Seconds (1.5));
-  Simulator::Schedule (deActivateTime, &LteHelper::DeActivateDedicatedEpsBearer, lteHelper, ueDevice, enbDevice, 2);
+  Simulator::Schedule (deActivateTime,
+                       &LteHelper::DeActivateDedicatedEpsBearer,
+                       lteHelper,
+                       ueDevice,
+                       enbDevice,
+                       2);
 
-  //stop simulation after 3 seconds
+  // stop simulation after 3 seconds
   Simulator::Stop (Seconds (3.0));
 
   Simulator::Run ();
@@ -234,5 +243,4 @@ main (int argc, char *argv[])
 
   Simulator::Destroy ();
   return 0;
-
 }

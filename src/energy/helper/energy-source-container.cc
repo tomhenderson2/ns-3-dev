@@ -21,9 +21,11 @@
  */
 
 #include "energy-source-container.h"
+
 #include "ns3/names.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (EnergySourceContainer);
 
@@ -31,18 +33,19 @@ TypeId
 EnergySourceContainer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::EnergySourceContainer")
-    .SetParent<Object> ()
-    .SetGroupName ("Energy")
-    .AddConstructor<EnergySourceContainer> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Energy")
+                          .AddConstructor<EnergySourceContainer> ();
   return tid;
 }
 
 EnergySourceContainer::EnergySourceContainer ()
-{}
+{
+}
 
 EnergySourceContainer::~EnergySourceContainer ()
-{}
+{
+}
 
 EnergySourceContainer::EnergySourceContainer (Ptr<EnergySource> source)
 {
@@ -57,8 +60,8 @@ EnergySourceContainer::EnergySourceContainer (std::string sourceName)
   m_sources.push_back (source);
 }
 
-EnergySourceContainer::EnergySourceContainer (const EnergySourceContainer &a,
-                                              const EnergySourceContainer &b)
+EnergySourceContainer::EnergySourceContainer (const EnergySourceContainer& a,
+                                              const EnergySourceContainer& b)
 {
   *this = a;
   Add (b);
@@ -120,8 +123,7 @@ void
 EnergySourceContainer::DoDispose (void)
 {
   // call Object::Dispose for all EnergySource objects
-  for (std::vector< Ptr<EnergySource> >::iterator i = m_sources.begin ();
-       i != m_sources.end (); i++)
+  for (std::vector<Ptr<EnergySource>>::iterator i = m_sources.begin (); i != m_sources.end (); i++)
     {
       (*i)->DisposeDeviceModels ();
       (*i)->Dispose ();
@@ -133,8 +135,7 @@ void
 EnergySourceContainer::DoInitialize (void)
 {
   // call Object::Start for all EnergySource objects
-  for (std::vector< Ptr<EnergySource> >::iterator i = m_sources.begin ();
-       i != m_sources.end (); i++)
+  for (std::vector<Ptr<EnergySource>>::iterator i = m_sources.begin (); i != m_sources.end (); i++)
     {
       (*i)->Initialize ();
       (*i)->InitializeDeviceModels ();

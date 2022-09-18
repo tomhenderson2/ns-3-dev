@@ -19,14 +19,17 @@
  *          Cecchi Niccolò <insa@igeek.it>
  */
 
-#include "ns3/socket.h"
-#include "ns3/queue-item.h"
 #include "qos-utils.h"
-#include "wifi-mac-header.h"
-#include "mgt-headers.h"
-#include "ctrl-headers.h"
 
-namespace ns3 {
+#include "ctrl-headers.h"
+#include "mgt-headers.h"
+#include "wifi-mac-header.h"
+
+#include "ns3/queue-item.h"
+#include "ns3/socket.h"
+
+namespace ns3
+{
 
 std::size_t
 WifiAddressTidHash::operator() (const WifiAddressTidPair& addressTidPair) const
@@ -36,7 +39,7 @@ WifiAddressTidHash::operator() (const WifiAddressTidPair& addressTidPair) const
   buffer[6] = addressTidPair.second;
 
   std::string s (buffer, buffer + 7);
-  return std::hash<std::string>{} (s);
+  return std::hash<std::string>{}(s);
 }
 
 std::size_t
@@ -46,13 +49,14 @@ WifiAddressHash::operator() (const Mac48Address& address) const
   address.CopyTo (buffer);
 
   std::string s (buffer, buffer + 6);
-  return std::hash<std::string>{} (s);
+  return std::hash<std::string>{}(s);
 }
 
 WifiAc::WifiAc (uint8_t lowTid, uint8_t highTid)
-  : m_lowTid (lowTid),
-    m_highTid (highTid)
-{}
+    : m_lowTid (lowTid),
+      m_highTid (highTid)
+{
+}
 
 uint8_t
 WifiAc::GetLowTid (void) const
@@ -80,7 +84,8 @@ WifiAc::GetOtherTid (uint8_t tid) const
   NS_ABORT_MSG ("TID " << tid << " does not belong to this AC");
 }
 
-bool operator> (enum AcIndex left, enum AcIndex right)
+bool
+operator> (enum AcIndex left, enum AcIndex right)
 {
   NS_ABORT_MSG_IF (left > 3 || right > 3, "Cannot compare non-QoS ACs");
 
@@ -99,27 +104,28 @@ bool operator> (enum AcIndex left, enum AcIndex right)
   return static_cast<uint8_t> (left) > static_cast<uint8_t> (right);
 }
 
-bool operator>= (enum AcIndex left, enum AcIndex right)
+bool
+operator>= (enum AcIndex left, enum AcIndex right)
 {
   NS_ABORT_MSG_IF (left > 3 || right > 3, "Cannot compare non-QoS ACs");
 
   return (left == right || left > right);
 }
 
-bool operator< (enum AcIndex left, enum AcIndex right)
+bool
+operator<(enum AcIndex left, enum AcIndex right)
 {
   return !(left >= right);
 }
 
-bool operator<= (enum AcIndex left, enum AcIndex right)
+bool
+operator<= (enum AcIndex left, enum AcIndex right)
 {
   return !(left > right);
 }
 
-const std::map<AcIndex, WifiAc> wifiAcList = { {AC_BE, {0, 3}},
-  {AC_BK, {1, 2}},
-  {AC_VI, {4, 5}},
-  {AC_VO, {6, 7}} };
+const std::map<AcIndex, WifiAc> wifiAcList
+    = { { AC_BE, { 0, 3 } }, { AC_BK, { 1, 2 } }, { AC_VI, { 4, 5 } }, { AC_VO, { 6, 7 } } };
 
 AcIndex
 QosUtilsMapTidToAc (uint8_t tid)
@@ -127,22 +133,22 @@ QosUtilsMapTidToAc (uint8_t tid)
   NS_ASSERT_MSG (tid < 8, "Tid " << +tid << " out of range");
   switch (tid)
     {
-      case 0:
-      case 3:
-        return AC_BE;
-        break;
-      case 1:
-      case 2:
-        return AC_BK;
-        break;
-      case 4:
-      case 5:
-        return AC_VI;
-        break;
-      case 6:
-      case 7:
-        return AC_VO;
-        break;
+    case 0:
+    case 3:
+      return AC_BE;
+      break;
+    case 1:
+    case 2:
+      return AC_BK;
+      break;
+    case 4:
+    case 5:
+      return AC_VI;
+      break;
+    case 6:
+    case 7:
+      return AC_VO;
+      break;
     }
   return AC_UNDEF;
 }
@@ -212,28 +218,28 @@ GetTid (Ptr<const Packet> packet, const WifiMacHeader hdr)
         {
           switch (actionHdr.GetAction ().blockAck)
             {
-              case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
-                {
-                  MgtAddBaRequestHeader reqHdr;
-                  pkt->RemoveHeader (reqHdr);
-                  return reqHdr.GetTid ();
-                }
-              case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
-                {
-                  MgtAddBaResponseHeader respHdr;
-                  pkt->RemoveHeader (respHdr);
-                  return respHdr.GetTid ();
-                }
-              case WifiActionHeader::BLOCK_ACK_DELBA:
-                {
-                  MgtDelBaHeader delHdr;
-                  pkt->RemoveHeader (delHdr);
-                  return delHdr.GetTid ();
-                }
-              default:
-                {
-                  NS_FATAL_ERROR ("Cannot extract Traffic ID from this BA action frame");
-                }
+            case WifiActionHeader::BLOCK_ACK_ADDBA_REQUEST:
+              {
+                MgtAddBaRequestHeader reqHdr;
+                pkt->RemoveHeader (reqHdr);
+                return reqHdr.GetTid ();
+              }
+            case WifiActionHeader::BLOCK_ACK_ADDBA_RESPONSE:
+              {
+                MgtAddBaResponseHeader respHdr;
+                pkt->RemoveHeader (respHdr);
+                return respHdr.GetTid ();
+              }
+            case WifiActionHeader::BLOCK_ACK_DELBA:
+              {
+                MgtDelBaHeader delHdr;
+                pkt->RemoveHeader (delHdr);
+                return delHdr.GetTid ();
+              }
+            default:
+              {
+                NS_FATAL_ERROR ("Cannot extract Traffic ID from this BA action frame");
+              }
             }
         }
       else
@@ -271,5 +277,4 @@ SelectQueueByDSField (Ptr<QueueItem> item)
   return static_cast<uint8_t> (QosUtilsMapTidToAc (priority));
 }
 
-
-} //namespace ns3
+} // namespace ns3

@@ -26,10 +26,11 @@
 #ifndef TCP_OPTION_SACK_H
 #define TCP_OPTION_SACK_H
 
-#include "ns3/tcp-option.h"
 #include "ns3/sequence-number.h"
+#include "ns3/tcp-option.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief Defines the TCP option of kind 5 (selective acknowledgment option) as
@@ -62,7 +63,7 @@ public:
   TcpOptionSack ();
   virtual ~TcpOptionSack ();
 
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
 
@@ -92,7 +93,7 @@ public:
    */
   SackList GetSackList (void) const;
 
-  friend std::ostream & operator<< (std::ostream & os, TcpOptionSack const & sackOption);
+  friend std::ostream& operator<< (std::ostream& os, const TcpOptionSack& sackOption);
 
 protected:
   SackList m_sackList; //!< the list of SACK blocks
@@ -104,8 +105,7 @@ protected:
  * \param sackOption the option to print.
  * \returns The output stream.
  */
-std::ostream & operator<< (std::ostream & os,
-                           TcpOptionSack const & sackOption);
+std::ostream& operator<< (std::ostream& os, const TcpOptionSack& sackOption);
 
 /**
  * \brief Output operator.
@@ -113,8 +113,7 @@ std::ostream & operator<< (std::ostream & os,
  * \param sackBlock the block to print.
  * \returns The output stream.
  */
-std::ostream & operator<< (std::ostream & os,
-                           TcpOptionSack::SackBlock const & sackBlock);
+std::ostream& operator<< (std::ostream& os, const TcpOptionSack::SackBlock& sackBlock);
 
 } // namespace ns3
 

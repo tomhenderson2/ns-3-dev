@@ -25,19 +25,20 @@
 
 #include "lte-test-radio-link-failure.h"
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/mobility-module.h"
-#include "ns3/lte-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/config-store-module.h"
 #include "ns3/config-store.h"
-#include <iostream>
-#include <vector>
-#include <stdio.h>
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
 #include <iomanip>
+#include <iostream>
+#include <stdio.h>
+#include <vector>
 
 using namespace ns3;
 
@@ -47,7 +48,7 @@ NS_LOG_COMPONENT_DEFINE ("LteRadioLinkFailureTest");
  * Test Suite
  */
 LteRadioLinkFailureTestSuite::LteRadioLinkFailureTestSuite ()
-  : TestSuite ("lte-radio-link-failure", SYSTEM)
+    : TestSuite ("lte-radio-link-failure", SYSTEM)
 {
   std::vector<Vector> uePositionList;
   std::vector<Vector> enbPositionList;
@@ -66,15 +67,23 @@ LteRadioLinkFailureTestSuite::LteRadioLinkFailureTestSuite ()
 
   // One eNB: Ideal RRC PROTOCOL
   //
-  AddTestCase (new LteRadioLinkFailureTestCase (1, 1, Seconds (2), true,
-                                                uePositionList, enbPositionList,
+  AddTestCase (new LteRadioLinkFailureTestCase (1,
+                                                1,
+                                                Seconds (2),
+                                                true,
+                                                uePositionList,
+                                                enbPositionList,
                                                 ueJumpAwayPosition,
                                                 checkConnectedList),
                TestCase::QUICK);
 
   // One eNB: Real RRC PROTOCOL
-  AddTestCase (new LteRadioLinkFailureTestCase (1, 1, Seconds (2), false,
-                                                uePositionList, enbPositionList,
+  AddTestCase (new LteRadioLinkFailureTestCase (1,
+                                                1,
+                                                Seconds (2),
+                                                false,
+                                                uePositionList,
+                                                enbPositionList,
                                                 ueJumpAwayPosition,
                                                 checkConnectedList),
                TestCase::QUICK);
@@ -84,21 +93,28 @@ LteRadioLinkFailureTestSuite::LteRadioLinkFailureTestSuite ()
   // We place the second eNB close to the position where the UE will jump
   enbPositionList.push_back (Vector (7020, 0, 0));
 
-  AddTestCase (new LteRadioLinkFailureTestCase (2, 1, Seconds (2), true,
-                                                uePositionList, enbPositionList,
+  AddTestCase (new LteRadioLinkFailureTestCase (2,
+                                                1,
+                                                Seconds (2),
+                                                true,
+                                                uePositionList,
+                                                enbPositionList,
                                                 ueJumpAwayPosition,
                                                 checkConnectedList),
                TestCase::QUICK);
 
   // Two eNBs: Ideal RRC PROTOCOL
-  AddTestCase (new LteRadioLinkFailureTestCase (2, 1, Seconds (2), false,
-                                                uePositionList, enbPositionList,
+  AddTestCase (new LteRadioLinkFailureTestCase (2,
+                                                1,
+                                                Seconds (2),
+                                                false,
+                                                uePositionList,
+                                                enbPositionList,
                                                 ueJumpAwayPosition,
                                                 checkConnectedList),
                TestCase::QUICK);
 
 } // end of LteRadioLinkFailureTestSuite::LteRadioLinkFailureTestSuite ()
-
 
 static LteRadioLinkFailureTestSuite g_lteRadioLinkFailureTestSuite;
 
@@ -123,19 +139,23 @@ LteRadioLinkFailureTestCase::BuildNameString (uint32_t numEnbs, uint32_t numUes,
   return oss.str ();
 }
 
-LteRadioLinkFailureTestCase::LteRadioLinkFailureTestCase (
-  uint32_t numEnbs, uint32_t numUes, Time simTime, bool isIdealRrc,
-  std::vector<Vector> uePositionList, std::vector<Vector> enbPositionList,
-  Vector ueJumpAwayPosition, std::vector<Time> checkConnectedList)
-  : TestCase (BuildNameString (numEnbs, numUes, isIdealRrc)),
-    m_numEnbs (numEnbs),
-    m_numUes (numUes),
-    m_simTime (simTime),
-    m_isIdealRrc (isIdealRrc),
-    m_uePositionList (uePositionList),
-    m_enbPositionList (enbPositionList),
-    m_checkConnectedList (checkConnectedList),
-    m_ueJumpAwayPosition (ueJumpAwayPosition)
+LteRadioLinkFailureTestCase::LteRadioLinkFailureTestCase (uint32_t numEnbs,
+                                                          uint32_t numUes,
+                                                          Time simTime,
+                                                          bool isIdealRrc,
+                                                          std::vector<Vector> uePositionList,
+                                                          std::vector<Vector> enbPositionList,
+                                                          Vector ueJumpAwayPosition,
+                                                          std::vector<Time> checkConnectedList)
+    : TestCase (BuildNameString (numEnbs, numUes, isIdealRrc)),
+      m_numEnbs (numEnbs),
+      m_numUes (numUes),
+      m_simTime (simTime),
+      m_isIdealRrc (isIdealRrc),
+      m_uePositionList (uePositionList),
+      m_enbPositionList (enbPositionList),
+      m_checkConnectedList (checkConnectedList),
+      m_ueJumpAwayPosition (ueJumpAwayPosition)
 {
   NS_LOG_FUNCTION (this << GetName ());
   m_lastState = LteUeRrc::NUM_STATES;
@@ -144,12 +164,10 @@ LteRadioLinkFailureTestCase::LteRadioLinkFailureTestCase (
   m_numOfOutOfSyncIndications = 0;
 }
 
-
 LteRadioLinkFailureTestCase::~LteRadioLinkFailureTestCase ()
 {
   NS_LOG_FUNCTION (this << GetName ());
 }
-
 
 void
 LteRadioLinkFailureTestCase::DoRun ()
@@ -159,19 +177,32 @@ LteRadioLinkFailureTestCase::DoRun ()
   // LogComponentEnable ("LteEnbRrc", logLevel);
   // LogComponentEnable ("LteRadioLinkFailureTest", logLevel);
 
-  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename", StringValue (CreateTempDirFilename ("DlMacStats.txt")));
-  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename", StringValue (CreateTempDirFilename ("UlMacStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename", StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename", StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlPdcpOutputFilename", StringValue (CreateTempDirFilename ("DlPdcpStats.txt")));
-  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlPdcpOutputFilename", StringValue (CreateTempDirFilename ("UlPdcpStats.txt")));
-  Config::SetDefault ("ns3::PhyStatsCalculator::DlRsrpSinrFilename", StringValue (CreateTempDirFilename ("DlRsrpSinrStats.txt")));
-  Config::SetDefault ("ns3::PhyStatsCalculator::UlSinrFilename", StringValue (CreateTempDirFilename ("UlSinrStats.txt")));
-  Config::SetDefault ("ns3::PhyStatsCalculator::UlInterferenceFilename", StringValue (CreateTempDirFilename ("UlInterferenceStats.txt")));
-  Config::SetDefault ("ns3::PhyRxStatsCalculator::DlRxOutputFilename", StringValue (CreateTempDirFilename ("DlRxPhyStats.txt")));
-  Config::SetDefault ("ns3::PhyRxStatsCalculator::UlRxOutputFilename", StringValue (CreateTempDirFilename ("UlRxPhyStats.txt")));
-  Config::SetDefault ("ns3::PhyTxStatsCalculator::DlTxOutputFilename", StringValue (CreateTempDirFilename ("DlTxPhyStats.txt")));
-  Config::SetDefault ("ns3::PhyTxStatsCalculator::UlTxOutputFilename", StringValue (CreateTempDirFilename ("UlTxPhyStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::DlOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlMacStats.txt")));
+  Config::SetDefault ("ns3::MacStatsCalculator::UlOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlMacStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlRlcStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlRlcOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlRlcStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::DlPdcpOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlPdcpStats.txt")));
+  Config::SetDefault ("ns3::RadioBearerStatsCalculator::UlPdcpOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlPdcpStats.txt")));
+  Config::SetDefault ("ns3::PhyStatsCalculator::DlRsrpSinrFilename",
+                      StringValue (CreateTempDirFilename ("DlRsrpSinrStats.txt")));
+  Config::SetDefault ("ns3::PhyStatsCalculator::UlSinrFilename",
+                      StringValue (CreateTempDirFilename ("UlSinrStats.txt")));
+  Config::SetDefault ("ns3::PhyStatsCalculator::UlInterferenceFilename",
+                      StringValue (CreateTempDirFilename ("UlInterferenceStats.txt")));
+  Config::SetDefault ("ns3::PhyRxStatsCalculator::DlRxOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlRxPhyStats.txt")));
+  Config::SetDefault ("ns3::PhyRxStatsCalculator::UlRxOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlRxPhyStats.txt")));
+  Config::SetDefault ("ns3::PhyTxStatsCalculator::DlTxOutputFilename",
+                      StringValue (CreateTempDirFilename ("DlTxPhyStats.txt")));
+  Config::SetDefault ("ns3::PhyTxStatsCalculator::UlTxOutputFilename",
+                      StringValue (CreateTempDirFilename ("UlTxPhyStats.txt")));
 
   NS_LOG_FUNCTION (this << GetName ());
   uint16_t numBearersPerUe = 1;
@@ -186,7 +217,8 @@ LteRadioLinkFailureTestCase::DoRun ()
 
   lteHelper->SetPathlossModelType (TypeId::LookupByName ("ns3::LogDistancePropagationLossModel"));
   lteHelper->SetPathlossModelAttribute ("Exponent", DoubleValue (3.9));
-  lteHelper->SetPathlossModelAttribute ("ReferenceLoss", DoubleValue (38.57)); //ref. loss in dB at 1m for 2.025GHz
+  lteHelper->SetPathlossModelAttribute ("ReferenceLoss",
+                                        DoubleValue (38.57)); // ref. loss in dB at 1m for 2.025GHz
   lteHelper->SetPathlossModelAttribute ("ReferenceDistance", DoubleValue (1));
 
   //----power related (equal for all base stations)----
@@ -199,10 +231,10 @@ LteRadioLinkFailureTestCase::DoRun ()
   Config::SetDefault ("ns3::LteUePowerControl::AccumulationEnabled", BooleanValue (true));
 
   //----frequency related----
-  lteHelper->SetEnbDeviceAttribute ("DlEarfcn", UintegerValue (100)); //2120MHz
-  lteHelper->SetEnbDeviceAttribute ("UlEarfcn", UintegerValue (18100)); //1930MHz
-  lteHelper->SetEnbDeviceAttribute ("DlBandwidth", UintegerValue (25)); //5MHz
-  lteHelper->SetEnbDeviceAttribute ("UlBandwidth", UintegerValue (25)); //5MHz
+  lteHelper->SetEnbDeviceAttribute ("DlEarfcn", UintegerValue (100));   // 2120MHz
+  lteHelper->SetEnbDeviceAttribute ("UlEarfcn", UintegerValue (18100)); // 1930MHz
+  lteHelper->SetEnbDeviceAttribute ("DlBandwidth", UintegerValue (25)); // 5MHz
+  lteHelper->SetEnbDeviceAttribute ("UlBandwidth", UintegerValue (25)); // 5MHz
 
   //----others----
   lteHelper->SetSchedulerType ("ns3::PfFfMacScheduler");
@@ -210,7 +242,7 @@ LteRadioLinkFailureTestCase::DoRun ()
   Config::SetDefault ("ns3::LteAmc::Ber", DoubleValue (0.01));
   Config::SetDefault ("ns3::PfFfMacScheduler::HarqEnabled", BooleanValue (true));
 
-  //Radio link failure detection parameters
+  // Radio link failure detection parameters
   Config::SetDefault ("ns3::LteUeRrc::N310", UintegerValue (1));
   Config::SetDefault ("ns3::LteUeRrc::N311", UintegerValue (1));
   Config::SetDefault ("ns3::LteUeRrc::T310", TimeValue (Seconds (1)));
@@ -233,7 +265,8 @@ LteRadioLinkFailureTestCase::DoRun ()
   Ipv4InterfaceContainer internetIpIfaces = ipv4h.Assign (internetDevices);
   Ipv4Address remoteHostAddr = internetIpIfaces.GetAddress (1);
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject <Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
   remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.0.0.0"), 1);
 
   // Create Nodes: eNodeB and UE
@@ -242,11 +275,12 @@ LteRadioLinkFailureTestCase::DoRun ()
   enbNodes.Create (m_numEnbs);
   ueNodes.Create (m_numUes);
 
-  //Mobility
+  // Mobility
   Ptr<ListPositionAllocator> positionAllocEnb = CreateObject<ListPositionAllocator> ();
 
   for (std::vector<Vector>::iterator enbPosIt = m_enbPositionList.begin ();
-       enbPosIt != m_enbPositionList.end (); ++enbPosIt)
+       enbPosIt != m_enbPositionList.end ();
+       ++enbPosIt)
     {
       positionAllocEnb->Add (*enbPosIt);
     }
@@ -258,7 +292,8 @@ LteRadioLinkFailureTestCase::DoRun ()
   Ptr<ListPositionAllocator> positionAllocUe = CreateObject<ListPositionAllocator> ();
 
   for (std::vector<Vector>::iterator uePosIt = m_uePositionList.begin ();
-       uePosIt != m_uePositionList.end (); ++uePosIt)
+       uePosIt != m_uePositionList.end ();
+       ++uePosIt)
     {
       positionAllocUe->Add (*uePosIt);
     }
@@ -292,7 +327,7 @@ LteRadioLinkFailureTestCase::DoRun ()
 
   DataRateValue dataRateValue = DataRate ("18.6Mbps");
   uint64_t bitRate = dataRateValue.Get ().GetBitRate ();
-  uint32_t packetSize = 1024; //bytes
+  uint32_t packetSize = 1024; // bytes
   NS_LOG_DEBUG ("bit rate " << bitRate);
   double interPacketInterval = static_cast<double> (packetSize * 8) / bitRate;
   Time udpInterval = Seconds (interPacketInterval);
@@ -303,7 +338,8 @@ LteRadioLinkFailureTestCase::DoRun ()
     {
       Ptr<Node> ue = ueNodes.Get (u);
       // Set the default gateway for the UE
-      Ptr<Ipv4StaticRouting> ueStaticRouting = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
+      Ptr<Ipv4StaticRouting> ueStaticRouting
+          = ipv4RoutingHelper.GetStaticRouting (ue->GetObject<Ipv4> ());
       ueStaticRouting->SetDefaultRoute (epcHelper->GetUeDefaultGatewayAddress (), 1);
 
       for (uint32_t b = 0; b < numBearersPerUe; ++b)
@@ -322,7 +358,8 @@ LteRadioLinkFailureTestCase::DoRun ()
           dlClientHelper.SetAttribute ("MaxPackets", UintegerValue (1000000));
           dlClientApps.Add (dlClientHelper.Install (remoteHost));
 
-          PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), dlPort));
+          PacketSinkHelper dlPacketSinkHelper ("ns3::UdpSocketFactory",
+                                               InetSocketAddress (Ipv4Address::GetAny (), dlPort));
           dlServerApps.Add (dlPacketSinkHelper.Install (ue));
 
           NS_LOG_LOGIC ("installing UDP UL app for UE " << u + 1);
@@ -331,7 +368,8 @@ LteRadioLinkFailureTestCase::DoRun ()
           ulClientHelper.SetAttribute ("MaxPackets", UintegerValue (1000000));
           ulClientApps.Add (ulClientHelper.Install (ue));
 
-          PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), ulPort));
+          PacketSinkHelper ulPacketSinkHelper ("ns3::UdpSocketFactory",
+                                               InetSocketAddress (Ipv4Address::GetAny (), ulPort));
           ulServerApps.Add (ulPacketSinkHelper.Install (remoteHost));
 
           Ptr<EpcTft> tft = Create<EpcTft> ();
@@ -358,20 +396,30 @@ LteRadioLinkFailureTestCase::DoRun ()
 
   for (uint32_t u = 0; u < m_numUes; ++u)
     {
-      Simulator::Schedule (m_checkConnectedList.at (u), &LteRadioLinkFailureTestCase::CheckConnected, this, ueDevs.Get (u), enbDevs);
+      Simulator::Schedule (m_checkConnectedList.at (u),
+                           &LteRadioLinkFailureTestCase::CheckConnected,
+                           this,
+                           ueDevs.Get (u),
+                           enbDevs);
     }
 
-  Simulator::Schedule (Seconds (0.4), &LteRadioLinkFailureTestCase::JumpAway, this, m_ueJumpAwayPosition);
+  Simulator::Schedule (Seconds (0.4),
+                       &LteRadioLinkFailureTestCase::JumpAway,
+                       this,
+                       m_ueJumpAwayPosition);
 
   // connect custom trace sinks
-  Config::Connect ("/NodeList/*/DeviceList/*/LteEnbRrc/ConnectionEstablished",
-                   MakeCallback (&LteRadioLinkFailureTestCase::ConnectionEstablishedEnbCallback, this));
-  Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
-                   MakeCallback (&LteRadioLinkFailureTestCase::ConnectionEstablishedUeCallback, this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteEnbRrc/ConnectionEstablished",
+      MakeCallback (&LteRadioLinkFailureTestCase::ConnectionEstablishedEnbCallback, this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteUeRrc/ConnectionEstablished",
+      MakeCallback (&LteRadioLinkFailureTestCase::ConnectionEstablishedUeCallback, this));
   Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/StateTransition",
                    MakeCallback (&LteRadioLinkFailureTestCase::UeStateTransitionCallback, this));
-  Config::Connect ("/NodeList/*/DeviceList/*/LteEnbRrc/NotifyConnectionRelease",
-                   MakeCallback (&LteRadioLinkFailureTestCase::ConnectionReleaseAtEnbCallback, this));
+  Config::Connect (
+      "/NodeList/*/DeviceList/*/LteEnbRrc/NotifyConnectionRelease",
+      MakeCallback (&LteRadioLinkFailureTestCase::ConnectionReleaseAtEnbCallback, this));
   Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/PhySyncDetection",
                    MakeCallback (&LteRadioLinkFailureTestCase::PhySyncDetectionCallback, this));
   Config::Connect ("/NodeList/*/DeviceList/*/LteUeRrc/RadioLinkFailure",
@@ -382,8 +430,10 @@ LteRadioLinkFailureTestCase::DoRun ()
   Simulator::Run ();
   for (uint32_t u = 0; u < m_numUes; ++u)
     {
-      NS_TEST_ASSERT_MSG_EQ (m_radioLinkFailureDetected, true,
-                             "Error, UE transitions to idle state for other than radio link failure");
+      NS_TEST_ASSERT_MSG_EQ (
+          m_radioLinkFailureDetected,
+          true,
+          "Error, UE transitions to idle state for other than radio link failure");
       CheckIdle (ueDevs.Get (u), enbDevs);
     }
   Simulator::Destroy ();
@@ -410,8 +460,9 @@ LteRadioLinkFailureTestCase::CheckConnected (Ptr<NetDevice> ueDevice, NetDeviceC
 
   Ptr<LteEnbNetDevice> enbLteDevice;
 
-  for (std::vector<Ptr<NetDevice> >::const_iterator enbDevIt = enbDevices.Begin ();
-       enbDevIt != enbDevices.End (); ++enbDevIt)
+  for (std::vector<Ptr<NetDevice>>::const_iterator enbDevIt = enbDevices.Begin ();
+       enbDevIt != enbDevices.End ();
+       ++enbDevIt)
     {
       if (((*enbDevIt)->GetObject<LteEnbNetDevice> ())->HasCellId (cellId))
         {
@@ -462,11 +513,19 @@ LteRadioLinkFailureTestCase::CheckConnected (Ptr<NetDevice> ueDevice, NetDeviceC
   while (enbBearerIt != enbDataRadioBearerMapValue.End ()
          && ueBearerIt != ueDataRadioBearerMapValue.End ())
     {
-      Ptr<LteDataRadioBearerInfo> enbDrbInfo = enbBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
-      Ptr<LteDataRadioBearerInfo> ueDrbInfo = ueBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
-      NS_TEST_ASSERT_MSG_EQ ((uint32_t) enbDrbInfo->m_epsBearerIdentity, (uint32_t) ueDrbInfo->m_epsBearerIdentity, "epsBearerIdentity differs");
-      NS_TEST_ASSERT_MSG_EQ ((uint32_t) enbDrbInfo->m_drbIdentity, (uint32_t) ueDrbInfo->m_drbIdentity, "drbIdentity differs");
-      NS_TEST_ASSERT_MSG_EQ ((uint32_t) enbDrbInfo->m_logicalChannelIdentity, (uint32_t) ueDrbInfo->m_logicalChannelIdentity, "logicalChannelIdentity differs");
+      Ptr<LteDataRadioBearerInfo> enbDrbInfo
+          = enbBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
+      Ptr<LteDataRadioBearerInfo> ueDrbInfo
+          = ueBearerIt->second->GetObject<LteDataRadioBearerInfo> ();
+      NS_TEST_ASSERT_MSG_EQ ((uint32_t)enbDrbInfo->m_epsBearerIdentity,
+                             (uint32_t)ueDrbInfo->m_epsBearerIdentity,
+                             "epsBearerIdentity differs");
+      NS_TEST_ASSERT_MSG_EQ ((uint32_t)enbDrbInfo->m_drbIdentity,
+                             (uint32_t)ueDrbInfo->m_drbIdentity,
+                             "drbIdentity differs");
+      NS_TEST_ASSERT_MSG_EQ ((uint32_t)enbDrbInfo->m_logicalChannelIdentity,
+                             (uint32_t)ueDrbInfo->m_logicalChannelIdentity,
+                             "logicalChannelIdentity differs");
 
       ++enbBearerIt;
       ++ueBearerIt;
@@ -488,21 +547,30 @@ LteRadioLinkFailureTestCase::CheckIdle (Ptr<NetDevice> ueDevice, NetDeviceContai
 
   switch (numEnbDevices)
     {
-      // 1 eNB
-      case 1:
-        NS_TEST_ASSERT_MSG_EQ (ueRrc->GetState (), LteUeRrc::IDLE_CELL_SEARCH, "Wrong LteUeRrc state!");
-        ueManagerFound = CheckUeExistAtEnb (rnti, enbDevices.Get (0));
-        NS_TEST_ASSERT_MSG_EQ (ueManagerFound, false, "Unexpected RNTI with value " << rnti << " found in eNB");
-        break;
-      // 2 eNBs
-      case 2:
-        NS_TEST_ASSERT_MSG_EQ (ueRrc->GetState (), LteUeRrc::CONNECTED_NORMALLY, "Wrong LteUeRrc state!");
-        ueManagerFound = CheckUeExistAtEnb (rnti, enbDevices.Get (1));
-        NS_TEST_ASSERT_MSG_EQ (ueManagerFound, true, "RNTI " << rnti << " is not attached to the eNB");
-        break;
-      default:
-        NS_FATAL_ERROR ("The RRC state of the UE in more then 2 eNB scenario is not defined. Consider creating more cases");
-        break;
+    // 1 eNB
+    case 1:
+      NS_TEST_ASSERT_MSG_EQ (ueRrc->GetState (),
+                             LteUeRrc::IDLE_CELL_SEARCH,
+                             "Wrong LteUeRrc state!");
+      ueManagerFound = CheckUeExistAtEnb (rnti, enbDevices.Get (0));
+      NS_TEST_ASSERT_MSG_EQ (ueManagerFound,
+                             false,
+                             "Unexpected RNTI with value " << rnti << " found in eNB");
+      break;
+    // 2 eNBs
+    case 2:
+      NS_TEST_ASSERT_MSG_EQ (ueRrc->GetState (),
+                             LteUeRrc::CONNECTED_NORMALLY,
+                             "Wrong LteUeRrc state!");
+      ueManagerFound = CheckUeExistAtEnb (rnti, enbDevices.Get (1));
+      NS_TEST_ASSERT_MSG_EQ (ueManagerFound,
+                             true,
+                             "RNTI " << rnti << " is not attached to the eNB");
+      break;
+    default:
+      NS_FATAL_ERROR ("The RRC state of the UE in more then 2 eNB scenario is not defined. "
+                      "Consider creating more cases");
+      break;
     }
 }
 
@@ -519,8 +587,10 @@ LteRadioLinkFailureTestCase::CheckUeExistAtEnb (uint16_t rnti, Ptr<NetDevice> en
 
 void
 LteRadioLinkFailureTestCase::UeStateTransitionCallback (std::string context,
-                                                        uint64_t imsi, uint16_t cellId,
-                                                        uint16_t rnti, LteUeRrc::State oldState,
+                                                        uint64_t imsi,
+                                                        uint16_t cellId,
+                                                        uint16_t rnti,
+                                                        LteUeRrc::State oldState,
                                                         LteUeRrc::State newState)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti << oldState << newState);
@@ -528,32 +598,45 @@ LteRadioLinkFailureTestCase::UeStateTransitionCallback (std::string context,
 }
 
 void
-LteRadioLinkFailureTestCase::ConnectionEstablishedEnbCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+LteRadioLinkFailureTestCase::ConnectionEstablishedEnbCallback (std::string context,
+                                                               uint64_t imsi,
+                                                               uint16_t cellId,
+                                                               uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti);
 }
 
 void
-LteRadioLinkFailureTestCase::ConnectionEstablishedUeCallback (
-  std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+LteRadioLinkFailureTestCase::ConnectionEstablishedUeCallback (std::string context,
+                                                              uint64_t imsi,
+                                                              uint16_t cellId,
+                                                              uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti);
-  NS_TEST_ASSERT_MSG_EQ (m_numOfOutOfSyncIndications, 0,
+  NS_TEST_ASSERT_MSG_EQ (m_numOfOutOfSyncIndications,
+                         0,
                          "radio link failure detection should start only in RRC CONNECTED state");
-  NS_TEST_ASSERT_MSG_EQ (m_numOfInSyncIndications, 0,
+  NS_TEST_ASSERT_MSG_EQ (m_numOfInSyncIndications,
+                         0,
                          "radio link failure detection should start only in RRC CONNECTED state");
 }
 
 void
-LteRadioLinkFailureTestCase::ConnectionReleaseAtEnbCallback (std::string context, uint64_t imsi,
-                                                             uint16_t cellId, uint16_t rnti)
+LteRadioLinkFailureTestCase::ConnectionReleaseAtEnbCallback (std::string context,
+                                                             uint64_t imsi,
+                                                             uint16_t cellId,
+                                                             uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti);
 }
 
 void
-LteRadioLinkFailureTestCase::PhySyncDetectionCallback (std::string context, uint64_t imsi, uint16_t rnti, uint16_t cellId, std::string type, uint8_t count)
+LteRadioLinkFailureTestCase::PhySyncDetectionCallback (std::string context,
+                                                       uint64_t imsi,
+                                                       uint16_t rnti,
+                                                       uint16_t cellId,
+                                                       std::string type,
+                                                       uint8_t count)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti);
   if (type == "Notify out of sync")
@@ -567,17 +650,24 @@ LteRadioLinkFailureTestCase::PhySyncDetectionCallback (std::string context, uint
 }
 
 void
-LteRadioLinkFailureTestCase::RadioLinkFailureCallback (std::string context, uint64_t imsi, uint16_t cellId, uint16_t rnti)
+LteRadioLinkFailureTestCase::RadioLinkFailureCallback (std::string context,
+                                                       uint64_t imsi,
+                                                       uint16_t cellId,
+                                                       uint16_t rnti)
 {
   NS_LOG_FUNCTION (this << imsi << cellId << rnti);
   NS_LOG_DEBUG ("RLF at " << Simulator::Now ());
   m_radioLinkFailureDetected = true;
-  //The value of N310 is hard coded to the default value 1
-  NS_TEST_ASSERT_MSG_EQ (m_numOfOutOfSyncIndications, 1,
-                         "wrong number of out-of-sync indications detected, check configured value for N310");
-  //The value of N311 is hard coded to the default value 1
-  NS_TEST_ASSERT_MSG_LT (m_numOfInSyncIndications, 1,
-                         "wrong number of out-of-sync indications detected, check configured value for N311");
+  // The value of N310 is hard coded to the default value 1
+  NS_TEST_ASSERT_MSG_EQ (
+      m_numOfOutOfSyncIndications,
+      1,
+      "wrong number of out-of-sync indications detected, check configured value for N310");
+  // The value of N311 is hard coded to the default value 1
+  NS_TEST_ASSERT_MSG_LT (
+      m_numOfInSyncIndications,
+      1,
+      "wrong number of out-of-sync indications detected, check configured value for N311");
   // Reset the counter for the next RRC connection establishment.
   m_numOfOutOfSyncIndications = 0;
 }

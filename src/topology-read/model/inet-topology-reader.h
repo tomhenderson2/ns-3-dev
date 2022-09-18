@@ -30,8 +30,8 @@
  * ns3::InetTopologyReader declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 
 // ------------------------------------------------------------
 // --------------------------------------------
@@ -62,8 +62,8 @@ public:
   virtual ~InetTopologyReader ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  InetTopologyReader (const InetTopologyReader &) = delete;
-  InetTopologyReader & operator = (const InetTopologyReader &) = delete;
+  InetTopologyReader (const InetTopologyReader&) = delete;
+  InetTopologyReader& operator= (const InetTopologyReader&) = delete;
 
   /**
    * \brief Main topology reading function.
@@ -83,7 +83,6 @@ public:
 };
 
 // end namespace ns3
-}
-
+} // namespace ns3
 
 #endif /* INET_TOPOLOGY_READER_H */

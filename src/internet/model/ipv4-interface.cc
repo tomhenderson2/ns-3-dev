@@ -19,20 +19,22 @@
  */
 
 #include "ipv4-interface.h"
-#include "loopback-net-device.h"
+
+#include "arp-cache.h"
+#include "arp-l3-protocol.h"
 #include "ipv4-l3-protocol.h"
 #include "ipv4-queue-disc-item.h"
-#include "arp-l3-protocol.h"
-#include "arp-cache.h"
-#include "ns3/net-device.h"
+#include "loopback-net-device.h"
+
 #include "ns3/log.h"
-#include "ns3/packet.h"
+#include "ns3/net-device.h"
 #include "ns3/node.h"
+#include "ns3/packet.h"
 #include "ns3/pointer.h"
 #include "ns3/traffic-control-layer.h"
 
-
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4Interface");
 
@@ -42,15 +44,14 @@ TypeId
 Ipv4Interface::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::Ipv4Interface")
-    .SetParent<Object> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("ArpCache",
-                   "The arp cache for this ipv4 interface",
-                   PointerValue (0),
-                   MakePointerAccessor (&Ipv4Interface::SetArpCache,
-                                        &Ipv4Interface::GetArpCache),
-                   MakePointerChecker<ArpCache> ())
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Internet")
+                          .AddAttribute ("ArpCache",
+                                         "The arp cache for this ipv4 interface",
+                                         PointerValue (0),
+                                         MakePointerAccessor (&Ipv4Interface::SetArpCache,
+                                                              &Ipv4Interface::GetArpCache),
+                                         MakePointerChecker<ArpCache> ());
   return tid;
 }
 
@@ -60,13 +61,13 @@ Ipv4Interface::GetTypeId (void)
  * invoke SetUp on them once an Ipv4 address and mask have been set.
  */
 Ipv4Interface::Ipv4Interface ()
-  : m_ifup (false),
-    m_forwarding (true),
-    m_metric (1),
-    m_node (0),
-    m_device (0),
-    m_tc (0),
-    m_cache (0)
+    : m_ifup (false),
+      m_forwarding (true),
+      m_metric (1),
+      m_node (0),
+      m_device (0),
+      m_tc (0),
+      m_cache (0)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -209,7 +210,7 @@ Ipv4Interface::SetForwarding (bool val)
 }
 
 void
-Ipv4Interface::Send (Ptr<Packet> p, const Ipv4Header & hdr, Ipv4Address dest)
+Ipv4Interface::Send (Ptr<Packet> p, const Ipv4Header& hdr, Ipv4Address dest)
 {
   NS_LOG_FUNCTION (this << *p << dest);
   if (!IsUp ())
@@ -236,7 +237,9 @@ Ipv4Interface::Send (Ptr<Packet> p, const Ipv4Header & hdr, Ipv4Address dest)
       if (dest == (*i).GetLocal ())
         {
           p->AddHeader (hdr);
-          m_tc->Receive (m_device, p, Ipv4L3Protocol::PROT_NUMBER,
+          m_tc->Receive (m_device,
+                         p,
+                         Ipv4L3Protocol::PROT_NUMBER,
                          m_device->GetBroadcast (),
                          m_device->GetBroadcast (),
                          NetDevice::PACKET_HOST);
@@ -245,7 +248,8 @@ Ipv4Interface::Send (Ptr<Packet> p, const Ipv4Header & hdr, Ipv4Address dest)
     }
   if (m_device->NeedsArp ())
     {
-      NS_LOG_LOGIC ("Needs ARP" << " " << dest);
+      NS_LOG_LOGIC ("Needs ARP"
+                    << " " << dest);
       Ptr<ArpL3Protocol> arp = m_node->GetObject<ArpL3Protocol> ();
       Address hardwareDestination;
       bool found = false;
@@ -287,13 +291,19 @@ Ipv4Interface::Send (Ptr<Packet> p, const Ipv4Header & hdr, Ipv4Address dest)
       if (found)
         {
           NS_LOG_LOGIC ("Address Resolved.  Send.");
-          m_tc->Send (m_device, Create<Ipv4QueueDiscItem> (p, hardwareDestination, Ipv4L3Protocol::PROT_NUMBER, hdr));
+          m_tc->Send (
+              m_device,
+              Create<Ipv4QueueDiscItem> (p, hardwareDestination, Ipv4L3Protocol::PROT_NUMBER, hdr));
         }
     }
   else
     {
       NS_LOG_LOGIC ("Doesn't need ARP");
-      m_tc->Send (m_device, Create<Ipv4QueueDiscItem> (p, m_device->GetBroadcast (), Ipv4L3Protocol::PROT_NUMBER, hdr));
+      m_tc->Send (m_device,
+                  Create<Ipv4QueueDiscItem> (p,
+                                             m_device->GetBroadcast (),
+                                             Ipv4L3Protocol::PROT_NUMBER,
+                                             hdr));
     }
 }
 
@@ -321,7 +331,7 @@ Ipv4Interface::GetAddress (uint32_t index) const
       uint32_t tmp = 0;
       for (Ipv4InterfaceAddressListCI i = m_ifaddrs.begin (); i != m_ifaddrs.end (); i++)
         {
-          if (tmp  == index)
+          if (tmp == index)
             {
               return *i;
             }
@@ -333,7 +343,7 @@ Ipv4Interface::GetAddress (uint32_t index) const
       NS_FATAL_ERROR ("index " << index << " out of bounds");
     }
   Ipv4InterfaceAddress addr;
-  return (addr);  // quiet compiler
+  return (addr); // quiet compiler
 }
 
 Ipv4InterfaceAddress
@@ -348,7 +358,7 @@ Ipv4Interface::RemoveAddress (uint32_t index)
   uint32_t tmp = 0;
   while (i != m_ifaddrs.end ())
     {
-      if (tmp  == index)
+      if (tmp == index)
         {
           Ipv4InterfaceAddress addr = *i;
           m_ifaddrs.erase (i);
@@ -359,7 +369,7 @@ Ipv4Interface::RemoveAddress (uint32_t index)
     }
   NS_FATAL_ERROR ("Address " << index << " not found");
   Ipv4InterfaceAddress addr;
-  return (addr);  // quiet compiler
+  return (addr); // quiet compiler
 }
 
 Ipv4InterfaceAddress
@@ -386,4 +396,3 @@ Ipv4Interface::RemoveAddress (Ipv4Address address)
 }
 
 } // namespace ns3
-

@@ -21,11 +21,11 @@
 #ifndef SIMULATOR_IMPL_H
 #define SIMULATOR_IMPL_H
 
-#include "event-impl.h"
 #include "event-id.h"
+#include "event-impl.h"
 #include "nstime.h"
-#include "object.h"
 #include "object-factory.h"
+#include "object.h"
 #include "ptr.h"
 
 /**
@@ -34,7 +34,8 @@
  * ns3::SimulatorImpl declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class Scheduler;
 
@@ -48,7 +49,6 @@ class Scheduler;
 class SimulatorImpl : public Object
 {
 public:
-
   /**
    * Get the registered TypeId for this class.
    * \return The object TypeId.
@@ -62,27 +62,27 @@ public:
   /** \copydoc Simulator::Stop(void) */
   virtual void Stop (void) = 0;
   /** \copydoc Simulator::Stop(const Time&) */
-  virtual void Stop (const Time &delay) = 0;
+  virtual void Stop (const Time& delay) = 0;
   /** \copydoc Simulator::Schedule(const Time&,const Ptr<EventImpl>&) */
-  virtual EventId Schedule (const Time &delay, EventImpl *event) = 0;
+  virtual EventId Schedule (const Time& delay, EventImpl* event) = 0;
   /** \copydoc Simulator::ScheduleWithContext(uint32_t,const Time&,EventImpl*) */
-  virtual void ScheduleWithContext (uint32_t context, const Time &delay, EventImpl *event) = 0;
+  virtual void ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* event) = 0;
   /** \copydoc Simulator::ScheduleNow(const Ptr<EventImpl>&) */
-  virtual EventId ScheduleNow (EventImpl *event) = 0;
+  virtual EventId ScheduleNow (EventImpl* event) = 0;
   /** \copydoc Simulator::ScheduleDestroy(const Ptr<EventImpl>&) */
-  virtual EventId ScheduleDestroy (EventImpl *event) = 0;
+  virtual EventId ScheduleDestroy (EventImpl* event) = 0;
   /** \copydoc Simulator::Remove */
-  virtual void Remove (const EventId &id) = 0;
+  virtual void Remove (const EventId& id) = 0;
   /** \copydoc Simulator::Cancel */
-  virtual void Cancel (const EventId &id) = 0;
+  virtual void Cancel (const EventId& id) = 0;
   /** \copydoc Simulator::IsExpired */
-  virtual bool IsExpired (const EventId &id) const = 0;
+  virtual bool IsExpired (const EventId& id) const = 0;
   /** \copydoc Simulator::Run */
   virtual void Run (void) = 0;
   /** \copydoc Simulator::Now */
   virtual Time Now (void) const = 0;
   /** \copydoc Simulator::GetDelayLeft */
-  virtual Time GetDelayLeft (const EventId &id) const = 0;
+  virtual Time GetDelayLeft (const EventId& id) const = 0;
   /** \copydoc Simulator::GetMaximumSimulationTime */
   virtual Time GetMaximumSimulationTime (void) const = 0;
   /**
@@ -107,9 +107,10 @@ public:
    *
    * \param [in] id The event about to be processed.
    */
-  virtual void PreEventHook (const EventId & id)
-  {}
-
+  virtual void
+  PreEventHook (const EventId& id)
+  {
+  }
 };
 
 } // namespace ns3

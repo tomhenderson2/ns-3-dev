@@ -18,35 +18,43 @@
  * Authors: Pavel Boyko <boyko@iitp.ru>
  */
 
-#include <vector>
 #include "hello-regression-test.h"
-#include "ns3/simulator.h"
+
+#include "ns3/abort.h"
+#include "ns3/double.h"
+#include "ns3/internet-stack-helper.h"
+#include "ns3/ipv4-address-helper.h"
+#include "ns3/ipv4-raw-socket-factory.h"
+#include "ns3/olsr-header.h"
+#include "ns3/olsr-helper.h"
 #include "ns3/random-variable-stream.h"
 #include "ns3/rng-seed-manager.h"
-#include "ns3/double.h"
-#include "ns3/uinteger.h"
-#include "ns3/string.h"
-#include "ns3/olsr-helper.h"
-#include "ns3/internet-stack-helper.h"
 #include "ns3/simple-net-device-helper.h"
-#include "ns3/ipv4-address-helper.h"
-#include "ns3/abort.h"
+#include "ns3/simulator.h"
 #include "ns3/socket-factory.h"
-#include "ns3/ipv4-raw-socket-factory.h"
-#include "ns3/udp-l4-protocol.h"
+#include "ns3/string.h"
 #include "ns3/udp-header.h"
-#include "ns3/olsr-header.h"
+#include "ns3/udp-l4-protocol.h"
+#include "ns3/uinteger.h"
 
-namespace ns3 {
-namespace olsr {
+#include <vector>
 
-HelloRegressionTest::HelloRegressionTest () :
-  TestCase ("Test OLSR Hello messages generation"),
-  m_time (Seconds (5)), m_countA (0), m_countB (0)
-{}
+namespace ns3
+{
+namespace olsr
+{
+
+HelloRegressionTest::HelloRegressionTest ()
+    : TestCase ("Test OLSR Hello messages generation"),
+      m_time (Seconds (5)),
+      m_countA (0),
+      m_countB (0)
+{
+}
 
 HelloRegressionTest::~HelloRegressionTest ()
-{}
+{
+}
 
 void
 HelloRegressionTest::DoRun ()
@@ -116,8 +124,10 @@ HelloRegressionTest::ReceivePktProbeA (Ptr<Socket> socket)
   MessageHeader msgHdr;
   receivedPacketProbe->RemoveHeader (msgHdr);
 
-  const olsr::MessageHeader::Hello &hello = msgHdr.GetHello ();
-  NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.2"), "Originator address.");
+  const olsr::MessageHeader::Hello& hello = msgHdr.GetHello ();
+  NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (),
+                         Ipv4Address ("10.1.1.2"),
+                         "Originator address.");
 
   if (m_countA == 0)
     {
@@ -125,7 +135,9 @@ HelloRegressionTest::ReceivePktProbeA (Ptr<Socket> socket)
     }
   else
     {
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 1, "One Link message on the second and third Hello.");
+      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (),
+                             1,
+                             "One Link message on the second and third Hello.");
     }
 
   std::vector<olsr::MessageHeader::Hello::LinkMessage>::const_iterator iter;
@@ -141,7 +153,9 @@ HelloRegressionTest::ReceivePktProbeA (Ptr<Socket> socket)
         }
 
       NS_TEST_EXPECT_MSG_EQ (iter->neighborInterfaceAddresses.size (), 1, "Only one neighbor.");
-      NS_TEST_EXPECT_MSG_EQ (iter->neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.1"), "Only one neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (iter->neighborInterfaceAddresses[0],
+                             Ipv4Address ("10.1.1.1"),
+                             "Only one neighbor.");
     }
 
   m_countA++;
@@ -164,8 +178,10 @@ HelloRegressionTest::ReceivePktProbeB (Ptr<Socket> socket)
   MessageHeader msgHdr;
   receivedPacketProbe->RemoveHeader (msgHdr);
 
-  const olsr::MessageHeader::Hello &hello = msgHdr.GetHello ();
-  NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (), Ipv4Address ("10.1.1.1"), "Originator address.");
+  const olsr::MessageHeader::Hello& hello = msgHdr.GetHello ();
+  NS_TEST_EXPECT_MSG_EQ (msgHdr.GetOriginatorAddress (),
+                         Ipv4Address ("10.1.1.1"),
+                         "Originator address.");
 
   if (m_countA == 0)
     {
@@ -173,7 +189,9 @@ HelloRegressionTest::ReceivePktProbeB (Ptr<Socket> socket)
     }
   else
     {
-      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (), 1, "One Link message on the second and third Hello.");
+      NS_TEST_EXPECT_MSG_EQ (hello.linkMessages.size (),
+                             1,
+                             "One Link message on the second and third Hello.");
     }
 
   std::vector<olsr::MessageHeader::Hello::LinkMessage>::const_iterator iter;
@@ -189,11 +207,13 @@ HelloRegressionTest::ReceivePktProbeB (Ptr<Socket> socket)
         }
 
       NS_TEST_EXPECT_MSG_EQ (iter->neighborInterfaceAddresses.size (), 1, "Only one neighbor.");
-      NS_TEST_EXPECT_MSG_EQ (iter->neighborInterfaceAddresses[0], Ipv4Address ("10.1.1.2"), "Only one neighbor.");
+      NS_TEST_EXPECT_MSG_EQ (iter->neighborInterfaceAddresses[0],
+                             Ipv4Address ("10.1.1.2"),
+                             "Only one neighbor.");
     }
 
   m_countB++;
 }
 
-}
-}
+} // namespace olsr
+} // namespace ns3

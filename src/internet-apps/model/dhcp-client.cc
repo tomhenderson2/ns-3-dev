@@ -23,17 +23,20 @@
  *
  */
 
-#include "ns3/ipv4.h"
-#include "ns3/log.h"
-#include "ns3/ipv4-static-routing-helper.h"
-#include "ns3/random-variable-stream.h"
-#include "ns3/pointer.h"
-#include "ns3/string.h"
-#include "ns3/ipv4-routing-table-entry.h"
 #include "dhcp-client.h"
+
 #include "dhcp-header.h"
 
-namespace ns3 {
+#include "ns3/ipv4-routing-table-entry.h"
+#include "ns3/ipv4-static-routing-helper.h"
+#include "ns3/ipv4.h"
+#include "ns3/log.h"
+#include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/string.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DhcpClient");
 NS_OBJECT_ENSURE_REGISTERED (DhcpClient);
@@ -41,35 +44,39 @@ NS_OBJECT_ENSURE_REGISTERED (DhcpClient);
 TypeId
 DhcpClient::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::DhcpClient")
-    .SetParent<Application> ()
-    .AddConstructor<DhcpClient> ()
-    .SetGroupName ("Internet-Apps")
-    .AddAttribute ("RTRS", "Time for retransmission of Discover message",
-                   TimeValue (Seconds (5)),
-                   MakeTimeAccessor (&DhcpClient::m_rtrs),
-                   MakeTimeChecker ())
-    .AddAttribute ("Collect", "Time for which offer collection starts",
-                   TimeValue (Seconds (5)),
-                   MakeTimeAccessor (&DhcpClient::m_collect),
-                   MakeTimeChecker ())
-    .AddAttribute ("ReRequest", "Time after which request will be resent to next server",
-                   TimeValue (Seconds (10)),
-                   MakeTimeAccessor (&DhcpClient::m_nextoffer),
-                   MakeTimeChecker ())
-    .AddAttribute ("Transactions",
-                   "The possible value of transaction numbers ",
-                   StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1000000.0]"),
-                   MakePointerAccessor (&DhcpClient::m_ran),
-                   MakePointerChecker<RandomVariableStream> ())
-    .AddTraceSource ("NewLease",
-                     "Get a NewLease",
-                     MakeTraceSourceAccessor (&DhcpClient::m_newLease),
-                     "ns3::Ipv4Address::TracedCallback")
-    .AddTraceSource ("ExpireLease",
-                     "A lease expires",
-                     MakeTraceSourceAccessor (&DhcpClient::m_expiry),
-                     "ns3::Ipv4Address::TracedCallback");
+  static TypeId tid
+      = TypeId ("ns3::DhcpClient")
+            .SetParent<Application> ()
+            .AddConstructor<DhcpClient> ()
+            .SetGroupName ("Internet-Apps")
+            .AddAttribute ("RTRS",
+                           "Time for retransmission of Discover message",
+                           TimeValue (Seconds (5)),
+                           MakeTimeAccessor (&DhcpClient::m_rtrs),
+                           MakeTimeChecker ())
+            .AddAttribute ("Collect",
+                           "Time for which offer collection starts",
+                           TimeValue (Seconds (5)),
+                           MakeTimeAccessor (&DhcpClient::m_collect),
+                           MakeTimeChecker ())
+            .AddAttribute ("ReRequest",
+                           "Time after which request will be resent to next server",
+                           TimeValue (Seconds (10)),
+                           MakeTimeAccessor (&DhcpClient::m_nextoffer),
+                           MakeTimeChecker ())
+            .AddAttribute ("Transactions",
+                           "The possible value of transaction numbers ",
+                           StringValue ("ns3::UniformRandomVariable[Min=0.0|Max=1000000.0]"),
+                           MakePointerAccessor (&DhcpClient::m_ran),
+                           MakePointerChecker<RandomVariableStream> ())
+            .AddTraceSource ("NewLease",
+                             "Get a NewLease",
+                             MakeTraceSourceAccessor (&DhcpClient::m_newLease),
+                             "ns3::Ipv4Address::TracedCallback")
+            .AddTraceSource ("ExpireLease",
+                             "A lease expires",
+                             MakeTraceSourceAccessor (&DhcpClient::m_expiry),
+                             "ns3::Ipv4Address::TracedCallback");
   return tid;
 }
 
@@ -109,18 +116,20 @@ DhcpClient::~DhcpClient ()
   NS_LOG_FUNCTION (this);
 }
 
-Ptr<NetDevice> DhcpClient::GetDhcpClientNetDevice (void)
+Ptr<NetDevice>
+DhcpClient::GetDhcpClientNetDevice (void)
 {
   return m_device;
 }
 
-
-void DhcpClient::SetDhcpClientNetDevice (Ptr<NetDevice> netDevice)
+void
+DhcpClient::SetDhcpClientNetDevice (Ptr<NetDevice> netDevice)
 {
   m_device = netDevice;
 }
 
-Ipv4Address DhcpClient::GetDhcpServer (void)
+Ipv4Address
+DhcpClient::GetDhcpServer (void)
 {
   return m_server;
 }
@@ -184,7 +193,7 @@ DhcpClient::StartApplication (void)
     }
   if (!found)
     {
-      ipv4->AddAddress (ifIndex, Ipv4InterfaceAddress (Ipv4Address ("0.0.0.0"),Ipv4Mask ("/0")));
+      ipv4->AddAddress (ifIndex, Ipv4InterfaceAddress (Ipv4Address ("0.0.0.0"), Ipv4Mask ("/0")));
     }
   if (!m_socket)
     {
@@ -203,7 +212,6 @@ DhcpClient::StartApplication (void)
       m_firstBoot = false;
     }
   Boot ();
-
 }
 
 void
@@ -225,18 +233,19 @@ DhcpClient::StopApplication ()
   int32_t ifIndex = ipv4->GetInterfaceForDevice (m_device);
   for (uint32_t i = 0; i < ipv4->GetNAddresses (ifIndex); i++)
     {
-      if (ipv4->GetAddress (ifIndex,i).GetLocal () == m_myAddress)
+      if (ipv4->GetAddress (ifIndex, i).GetLocal () == m_myAddress)
         {
           ipv4->RemoveAddress (ifIndex, i);
           break;
         }
     }
 
-  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());
+  m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket>> ());
   m_socket->Close ();
 }
 
-void DhcpClient::LinkStateHandler (void)
+void
+DhcpClient::LinkStateHandler (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -248,7 +257,7 @@ void DhcpClient::LinkStateHandler (void)
     }
   else
     {
-      NS_LOG_INFO ("Link down at " << Simulator::Now ().As (Time::S)); //reinitialization
+      NS_LOG_INFO ("Link down at " << Simulator::Now ().As (Time::S)); // reinitialization
 
       // Stop all the timers
       m_refreshEvent.Cancel ();
@@ -259,14 +268,15 @@ void DhcpClient::LinkStateHandler (void)
       m_timeout.Cancel ();
       m_collectEvent.Cancel ();
 
-      m_socket->SetRecvCallback (MakeNullCallback<void, Ptr<Socket> > ());  //stop receiving on this socket !!!
+      m_socket->SetRecvCallback (
+          MakeNullCallback<void, Ptr<Socket>> ()); // stop receiving on this socket !!!
 
       Ptr<Ipv4> ipv4MN = GetNode ()->GetObject<Ipv4> ();
       int32_t ifIndex = ipv4MN->GetInterfaceForDevice (m_device);
 
       for (uint32_t i = 0; i < ipv4MN->GetNAddresses (ifIndex); i++)
         {
-          if (ipv4MN->GetAddress (ifIndex,i).GetLocal () == m_myAddress)
+          if (ipv4MN->GetAddress (ifIndex, i).GetLocal () == m_myAddress)
             {
               ipv4MN->RemoveAddress (ifIndex, i);
               break;
@@ -291,7 +301,8 @@ void DhcpClient::LinkStateHandler (void)
     }
 }
 
-void DhcpClient::NetHandler (Ptr<Socket> socket)
+void
+DhcpClient::NetHandler (Ptr<Socket> socket)
 {
   NS_LOG_FUNCTION (this << socket);
 
@@ -313,7 +324,7 @@ void DhcpClient::NetHandler (Ptr<Socket> socket)
   if (m_state == WAIT_ACK && header.GetType () == DhcpHeader::DHCPACK)
     {
       m_nextOfferEvent.Cancel ();
-      AcceptAck (header,from);
+      AcceptAck (header, from);
     }
   if (m_state == WAIT_ACK && header.GetType () == DhcpHeader::DHCPNACK)
     {
@@ -322,7 +333,8 @@ void DhcpClient::NetHandler (Ptr<Socket> socket)
     }
 }
 
-void DhcpClient::Boot (void)
+void
+DhcpClient::Boot (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -330,16 +342,19 @@ void DhcpClient::Boot (void)
   Ptr<Packet> packet;
   packet = Create<Packet> ();
   header.ResetOpt ();
-  m_tran = (uint32_t) (m_ran->GetValue ());
+  m_tran = (uint32_t)(m_ran->GetValue ());
   header.SetTran (m_tran);
   header.SetType (DhcpHeader::DHCPDISCOVER);
   header.SetTime ();
   header.SetChaddr (m_chaddr);
   packet->AddHeader (header);
 
-  if ((m_socket->SendTo (packet, 0, InetSocketAddress (Ipv4Address ("255.255.255.255"), DHCP_PEER_PORT))) >= 0)
+  if ((m_socket->SendTo (packet,
+                         0,
+                         InetSocketAddress (Ipv4Address ("255.255.255.255"), DHCP_PEER_PORT)))
+      >= 0)
     {
-      NS_LOG_INFO ("DHCP DISCOVER sent" );
+      NS_LOG_INFO ("DHCP DISCOVER sent");
     }
   else
     {
@@ -350,7 +365,8 @@ void DhcpClient::Boot (void)
   m_discoverEvent = Simulator::Schedule (m_rtrs, &DhcpClient::Boot, this);
 }
 
-void DhcpClient::OfferHandler (DhcpHeader header)
+void
+DhcpClient::OfferHandler (DhcpHeader header)
 {
   NS_LOG_FUNCTION (this << header);
 
@@ -363,7 +379,8 @@ void DhcpClient::OfferHandler (DhcpHeader header)
     }
 }
 
-void DhcpClient::Select (void)
+void
+DhcpClient::Select (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -387,7 +404,8 @@ void DhcpClient::Select (void)
   Request ();
 }
 
-void DhcpClient::Request (void)
+void
+DhcpClient::Request (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -403,16 +421,18 @@ void DhcpClient::Request (void)
       header.SetReq (m_offeredAddress);
       header.SetChaddr (m_chaddr);
       packet->AddHeader (header);
-      m_socket->SendTo (packet, 0, InetSocketAddress (Ipv4Address ("255.255.255.255"), DHCP_PEER_PORT));
+      m_socket->SendTo (packet,
+                        0,
+                        InetSocketAddress (Ipv4Address ("255.255.255.255"), DHCP_PEER_PORT));
       m_state = WAIT_ACK;
       m_nextOfferEvent = Simulator::Schedule (m_nextoffer, &DhcpClient::Select, this);
     }
   else
     {
       uint32_t addr = m_myAddress.Get ();
-      packet = Create<Packet> ((uint8_t*)&addr, sizeof(addr));
+      packet = Create<Packet> ((uint8_t*)&addr, sizeof (addr));
       header.ResetOpt ();
-      m_tran = (uint32_t) (m_ran->GetValue ());
+      m_tran = (uint32_t)(m_ran->GetValue ());
       header.SetTran (m_tran);
       header.SetTime ();
       header.SetType (DhcpHeader::DHCPREQ);
@@ -432,7 +452,8 @@ void DhcpClient::Request (void)
     }
 }
 
-void DhcpClient::AcceptAck (DhcpHeader header, Address from)
+void
+DhcpClient::AcceptAck (DhcpHeader header, Address from)
 {
   NS_LOG_FUNCTION (this << header << from);
 
@@ -448,9 +469,10 @@ void DhcpClient::AcceptAck (DhcpHeader header, Address from)
     {
       for (uint32_t i = 0; i < ipv4->GetNAddresses (ifIndex); i++)
         {
-          if (ipv4->GetAddress (ifIndex,i).GetLocal () == m_myAddress)
+          if (ipv4->GetAddress (ifIndex, i).GetLocal () == m_myAddress)
             {
-              NS_LOG_LOGIC ("Got a new address (" << m_offeredAddress << "), removing old one: " << m_myAddress);
+              NS_LOG_LOGIC ("Got a new address (" << m_offeredAddress
+                                                  << "), removing old one: " << m_myAddress);
               ipv4->RemoveAddress (ifIndex, i);
               break;
             }
@@ -460,7 +482,8 @@ void DhcpClient::AcceptAck (DhcpHeader header, Address from)
       ipv4->SetUp (ifIndex);
     }
 
-  InetSocketAddress remote = InetSocketAddress (InetSocketAddress::ConvertFrom (from).GetIpv4 (), DHCP_PEER_PORT);
+  InetSocketAddress remote
+      = InetSocketAddress (InetSocketAddress::ConvertFrom (from).GetIpv4 (), DHCP_PEER_PORT);
   m_socket->Connect (remote);
   if (m_myAddress != m_offeredAddress)
     {
@@ -486,11 +509,12 @@ void DhcpClient::AcceptAck (DhcpHeader header, Address from)
   m_offerList.clear ();
   m_refreshEvent = Simulator::Schedule (m_renew, &DhcpClient::Request, this);
   m_rebindEvent = Simulator::Schedule (m_rebind, &DhcpClient::Request, this);
-  m_timeout =  Simulator::Schedule (m_lease, &DhcpClient::RemoveAndStart, this);
+  m_timeout = Simulator::Schedule (m_lease, &DhcpClient::RemoveAndStart, this);
   m_state = REFRESH_LEASE;
 }
 
-void DhcpClient::RemoveAndStart ()
+void
+DhcpClient::RemoveAndStart ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -504,7 +528,7 @@ void DhcpClient::RemoveAndStart ()
 
   for (uint32_t i = 0; i < ipv4MN->GetNAddresses (ifIndex); i++)
     {
-      if (ipv4MN->GetAddress (ifIndex,i).GetLocal () == m_myAddress)
+      if (ipv4MN->GetAddress (ifIndex, i).GetLocal () == m_myAddress)
         {
           ipv4MN->RemoveAddress (ifIndex, i);
           break;

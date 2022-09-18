@@ -26,11 +26,13 @@
 #ifndef MINSTREL_HT_WIFI_MANAGER_H
 #define MINSTREL_HT_WIFI_MANAGER_H
 
-#include "ns3/wifi-remote-station-manager.h"
 #include "minstrel-wifi-manager.h"
-#include "ns3/wifi-mpdu-type.h"
 
-namespace ns3 {
+#include "ns3/wifi-mpdu-type.h"
+#include "ns3/wifi-remote-station-manager.h"
+
+namespace ns3
+{
 
 /**
  * Data structure to save transmission time calculations per rate.
@@ -49,24 +51,25 @@ enum McsGroupType
 };
 
 /**
-* \brief Stream insertion operator.
-*
-* \param os the stream
-* \param type the MCS group type
-* \returns a reference to the stream
-*/
-inline std::ostream& operator<< (std::ostream& os, McsGroupType type)
+ * \brief Stream insertion operator.
+ *
+ * \param os the stream
+ * \param type the MCS group type
+ * \returns a reference to the stream
+ */
+inline std::ostream&
+operator<< (std::ostream& os, McsGroupType type)
 {
   switch (type)
     {
-      case WIFI_MINSTREL_GROUP_HT:
-        return (os << "HT");
-      case WIFI_MINSTREL_GROUP_VHT:
-        return (os << "VHT");
-      case WIFI_MINSTREL_GROUP_HE:
-        return (os << "HE");
-      default:
-        return (os << "INVALID");
+    case WIFI_MINSTREL_GROUP_HT:
+      return (os << "HT");
+    case WIFI_MINSTREL_GROUP_VHT:
+      return (os << "VHT");
+    case WIFI_MINSTREL_GROUP_HE:
+      return (os << "HE");
+    default:
+      return (os << "INVALID");
     }
 }
 
@@ -96,6 +99,7 @@ struct McsGroup
 typedef std::vector<McsGroup> MinstrelMcsGroups;
 
 struct MinstrelHtWifiRemoteStation;
+
 /**
  * A struct to contain all statistics information related to a data rate.
  */
@@ -106,27 +110,29 @@ struct MinstrelHtRateInfo
    * Given a bit rate and a packet length n bytes.
    */
   Time perfectTxTime;
-  bool supported;               //!< If the rate is supported.
-  uint8_t mcsIndex;             //!< The index in the operationalMcsSet of the WifiRemoteStationManager.
-  uint32_t retryCount;          //!< Retry limit.
-  uint32_t adjustedRetryCount;  //!< Adjust the retry limit for this rate.
-  uint32_t numRateAttempt;      //!< Number of transmission attempts so far.
-  uint32_t numRateSuccess;      //!< Number of successful frames transmitted so far.
-  double prob;                  //!< Current probability within last time interval. (# frame success )/(# total frames)
-  bool retryUpdated;            //!< If number of retries was updated already.
+  bool supported;      //!< If the rate is supported.
+  uint8_t mcsIndex;    //!< The index in the operationalMcsSet of the WifiRemoteStationManager.
+  uint32_t retryCount; //!< Retry limit.
+  uint32_t adjustedRetryCount; //!< Adjust the retry limit for this rate.
+  uint32_t numRateAttempt;     //!< Number of transmission attempts so far.
+  uint32_t numRateSuccess;     //!< Number of successful frames transmitted so far.
+  double
+      prob; //!< Current probability within last time interval. (# frame success )/(# total frames)
+  bool retryUpdated; //!< If number of retries was updated already.
   /**
    * Exponential weighted moving average of probability.
    * EWMA calculation:
    * ewma_prob =[prob *(100 - ewma_level) + (ewma_prob_old * ewma_level)]/100
    */
   double ewmaProb;
-  double ewmsdProb;             //!< Exponential weighted moving standard deviation of probability.
-  uint32_t prevNumRateAttempt;  //!< Number of transmission attempts with previous rate.
-  uint32_t prevNumRateSuccess;  //!< Number of successful frames transmitted with previous rate.
-  uint32_t numSamplesSkipped;   //!< Number of times this rate statistics were not updated because no attempts have been made.
-  uint64_t successHist;         //!< Aggregate of all transmission successes.
-  uint64_t attemptHist;         //!< Aggregate of all transmission attempts.
-  double throughput;            //!< Throughput of this rate (in packets per second).
+  double ewmsdProb;            //!< Exponential weighted moving standard deviation of probability.
+  uint32_t prevNumRateAttempt; //!< Number of transmission attempts with previous rate.
+  uint32_t prevNumRateSuccess; //!< Number of successful frames transmitted with previous rate.
+  uint32_t numSamplesSkipped;  //!< Number of times this rate statistics were not updated because no
+                               //!< attempts have been made.
+  uint64_t successHist;        //!< Aggregate of all transmission successes.
+  uint64_t attemptHist;        //!< Aggregate of all transmission attempts.
+  double throughput;           //!< Throughput of this rate (in packets per second).
 };
 
 /**
@@ -143,13 +149,13 @@ struct GroupInfo
   /**
    * MCS rates are divided into groups based on the number of streams and flags that they use.
    */
-  uint8_t m_col;                  //!< Sample table column.
-  uint8_t m_index;                //!< Sample table index.
-  bool m_supported;               //!< If the rates of this group are supported by the station.
-  uint16_t m_maxTpRate;           //!< The max throughput rate of this group in bps.
-  uint16_t m_maxTpRate2;          //!< The second max throughput rate of this group in bps.
-  uint16_t m_maxProbRate;         //!< The highest success probability rate of this group in bps.
-  MinstrelHtRate m_ratesTable;    //!< Information about rates of this group.
+  uint8_t m_col;               //!< Sample table column.
+  uint8_t m_index;             //!< Sample table index.
+  bool m_supported;            //!< If the rates of this group are supported by the station.
+  uint16_t m_maxTpRate;        //!< The max throughput rate of this group in bps.
+  uint16_t m_maxTpRate2;       //!< The second max throughput rate of this group in bps.
+  uint16_t m_maxProbRate;      //!< The highest success probability rate of this group in bps.
+  MinstrelHtRate m_ratesTable; //!< Information about rates of this group.
 };
 
 /**
@@ -162,18 +168,27 @@ typedef std::vector<struct GroupInfo> McsGroupData;
  * Constants for maximum values.
  */
 
-static const uint8_t MAX_HT_SUPPORTED_STREAMS = 4;  //!< Maximal number of streams supported by the HT PHY layer.
-static const uint8_t MAX_VHT_SUPPORTED_STREAMS = 8; //!< Maximal number of streams supported by the VHT PHY layer.
-static const uint8_t MAX_HE_SUPPORTED_STREAMS = 8;  //!< Maximal number of streams supported by the HE PHY layer.
-static const uint8_t MAX_HT_STREAM_GROUPS = 4;      //!< Maximal number of groups per stream in HT (2 possible channel widths and 2 possible GI configurations).
-static const uint8_t MAX_VHT_STREAM_GROUPS = 8;     //!< Maximal number of groups per stream in VHT (4 possible channel widths and 2 possible GI configurations).
-static const uint8_t MAX_HE_STREAM_GROUPS = 12;     //!< Maximal number of groups per stream in HE (4 possible channel widths and 3 possible GI configurations).
-static const uint8_t MAX_HT_GROUP_RATES = 8;        //!< Number of rates (or MCS) per HT group.
-static const uint8_t MAX_VHT_GROUP_RATES = 10;      //!< Number of rates (or MCS) per VHT group.
-static const uint8_t MAX_HE_GROUP_RATES = 12;       //!< Number of rates (or MCS) per HE group.
-static const uint8_t MAX_HT_WIDTH = 40;             //!< Maximal channel width in MHz.
-static const uint8_t MAX_VHT_WIDTH = 160;           //!< Maximal channel width in MHz.
-static const uint8_t MAX_HE_WIDTH = 160;            //!< Maximal channel width in MHz.
+static const uint8_t MAX_HT_SUPPORTED_STREAMS
+    = 4; //!< Maximal number of streams supported by the HT PHY layer.
+static const uint8_t MAX_VHT_SUPPORTED_STREAMS
+    = 8; //!< Maximal number of streams supported by the VHT PHY layer.
+static const uint8_t MAX_HE_SUPPORTED_STREAMS
+    = 8; //!< Maximal number of streams supported by the HE PHY layer.
+static const uint8_t MAX_HT_STREAM_GROUPS
+    = 4; //!< Maximal number of groups per stream in HT (2 possible channel widths and 2 possible GI
+         //!< configurations).
+static const uint8_t MAX_VHT_STREAM_GROUPS
+    = 8; //!< Maximal number of groups per stream in VHT (4 possible channel widths and 2 possible
+         //!< GI configurations).
+static const uint8_t MAX_HE_STREAM_GROUPS
+    = 12; //!< Maximal number of groups per stream in HE (4 possible channel widths and 3 possible
+          //!< GI configurations).
+static const uint8_t MAX_HT_GROUP_RATES = 8;   //!< Number of rates (or MCS) per HT group.
+static const uint8_t MAX_VHT_GROUP_RATES = 10; //!< Number of rates (or MCS) per VHT group.
+static const uint8_t MAX_HE_GROUP_RATES = 12;  //!< Number of rates (or MCS) per HE group.
+static const uint8_t MAX_HT_WIDTH = 40;        //!< Maximal channel width in MHz.
+static const uint8_t MAX_VHT_WIDTH = 160;      //!< Maximal channel width in MHz.
+static const uint8_t MAX_HE_WIDTH = 160;       //!< Maximal channel width in MHz.
 
 /**
  * \brief Implementation of Minstrel-HT Rate Control Algorithm
@@ -240,26 +255,37 @@ public:
    * \param [in] rate The new rate.
    * \param [in] address The remote station MAC address.
    */
-  typedef void (*RateChangeTracedCallback)(const uint64_t rate, const Mac48Address remoteAddress);
+  typedef void (*RateChangeTracedCallback) (const uint64_t rate, const Mac48Address remoteAddress);
 
 private:
   void DoInitialize (void) override;
-  WifiRemoteStation * DoCreateStation (void) const override;
-  void DoReportRxOk (WifiRemoteStation *station,
-                     double rxSnr, WifiMode txMode) override;
-  void DoReportRtsFailed (WifiRemoteStation *station) override;
-  void DoReportDataFailed (WifiRemoteStation *station) override;
-  void DoReportRtsOk (WifiRemoteStation *station,
-                      double ctsSnr, WifiMode ctsMode, double rtsSnr) override;
-  void DoReportDataOk (WifiRemoteStation *station, double ackSnr, WifiMode ackMode,
-                       double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss) override;
-  void DoReportFinalRtsFailed (WifiRemoteStation *station) override;
-  void DoReportFinalDataFailed (WifiRemoteStation *station) override;
-  WifiTxVector DoGetDataTxVector (WifiRemoteStation *station, uint16_t allowedWidth) override;
-  WifiTxVector DoGetRtsTxVector (WifiRemoteStation *station) override;
-  void DoReportAmpduTxStatus (WifiRemoteStation *station, uint16_t nSuccessfulMpdus, uint16_t nFailedMpdus,
-                              double rxSnr, double dataSnr, uint16_t dataChannelWidth, uint8_t dataNss) override;
-  bool DoNeedRetransmission (WifiRemoteStation *st, Ptr<const Packet> packet, bool normally) override;
+  WifiRemoteStation* DoCreateStation (void) const override;
+  void DoReportRxOk (WifiRemoteStation* station, double rxSnr, WifiMode txMode) override;
+  void DoReportRtsFailed (WifiRemoteStation* station) override;
+  void DoReportDataFailed (WifiRemoteStation* station) override;
+  void DoReportRtsOk (WifiRemoteStation* station,
+                      double ctsSnr,
+                      WifiMode ctsMode,
+                      double rtsSnr) override;
+  void DoReportDataOk (WifiRemoteStation* station,
+                       double ackSnr,
+                       WifiMode ackMode,
+                       double dataSnr,
+                       uint16_t dataChannelWidth,
+                       uint8_t dataNss) override;
+  void DoReportFinalRtsFailed (WifiRemoteStation* station) override;
+  void DoReportFinalDataFailed (WifiRemoteStation* station) override;
+  WifiTxVector DoGetDataTxVector (WifiRemoteStation* station, uint16_t allowedWidth) override;
+  WifiTxVector DoGetRtsTxVector (WifiRemoteStation* station) override;
+  void DoReportAmpduTxStatus (WifiRemoteStation* station,
+                              uint16_t nSuccessfulMpdus,
+                              uint16_t nFailedMpdus,
+                              double rxSnr,
+                              double dataSnr,
+                              uint16_t dataChannelWidth,
+                              uint8_t dataNss) override;
+  bool
+  DoNeedRetransmission (WifiRemoteStation* st, Ptr<const Packet> packet, bool normally) override;
 
   /**
    * Check the validity of a combination of number of streams, chWidth and mode.
@@ -273,7 +299,8 @@ private:
   bool IsValidMcs (Ptr<WifiPhy> phy, uint8_t streams, uint16_t chWidth, WifiMode mode);
 
   /**
-   * Estimates the TxTime of a frame with a given mode and group (stream, guard interval and channel width).
+   * Estimates the TxTime of a frame with a given mode and group (stream, guard interval and channel
+   * width).
    *
    * \param phy pointer to the wifi PHY
    * \param streams the number of streams
@@ -283,8 +310,12 @@ private:
    * \param mpduType the type of the MPDU
    * \returns the transmit time
    */
-  Time CalculateMpduTxDuration (Ptr<WifiPhy> phy, uint8_t streams, uint16_t gi,
-                                uint16_t chWidth, WifiMode mode, MpduType mpduType);
+  Time CalculateMpduTxDuration (Ptr<WifiPhy> phy,
+                                uint8_t streams,
+                                uint16_t gi,
+                                uint16_t chWidth,
+                                WifiMode mode,
+                                MpduType mpduType);
 
   /**
    * Obtain the TxTime saved in the group information.
@@ -326,7 +357,7 @@ private:
    * Update the number of retries and reset accordingly.
    * \param station the wifi remote station
    */
-  void UpdateRetry (MinstrelHtWifiRemoteStation *station);
+  void UpdateRetry (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Update the number of sample count variables.
@@ -335,7 +366,9 @@ private:
    * \param nSuccessfulMpdus the number of successfully received MPDUs
    * \param nFailedMpdus the number of failed MPDUs
    */
-  void UpdatePacketCounters (MinstrelHtWifiRemoteStation *station, uint16_t nSuccessfulMpdus, uint16_t nFailedMpdus);
+  void UpdatePacketCounters (MinstrelHtWifiRemoteStation* station,
+                             uint16_t nSuccessfulMpdus,
+                             uint16_t nFailedMpdus);
 
   /**
    * Getting the next sample from Sample Table.
@@ -343,14 +376,14 @@ private:
    * \param station the wifi remote station
    * \returns the next sample
    */
-  uint16_t GetNextSample (MinstrelHtWifiRemoteStation *station);
+  uint16_t GetNextSample (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Set the next sample from Sample Table.
    *
    * \param station the wifi remote station
    */
-  void SetNextSample (MinstrelHtWifiRemoteStation *station);
+  void SetNextSample (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Find a rate to use from Minstrel Table.
@@ -358,21 +391,21 @@ private:
    * \param station the Minstrel-HT wifi remote station
    * \returns the rate in bps
    */
-  uint16_t FindRate (MinstrelHtWifiRemoteStation *station);
+  uint16_t FindRate (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Update the Minstrel Table.
    *
    * \param station the Minstrel-HT wifi remote station
    */
-  void UpdateStats (MinstrelHtWifiRemoteStation *station);
+  void UpdateStats (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Initialize Minstrel Table.
    *
    * \param station the Minstrel-HT wifi remote station
    */
-  void RateInit (MinstrelHtWifiRemoteStation *station);
+  void RateInit (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Return the average throughput of the MCS defined by groupId and rateId.
@@ -383,7 +416,10 @@ private:
    * \param ewmaProb the EWMA probability
    * \returns the throughput in bps
    */
-  double CalculateThroughput (MinstrelHtWifiRemoteStation *station, uint8_t groupId, uint8_t rateId, double ewmaProb);
+  double CalculateThroughput (MinstrelHtWifiRemoteStation* station,
+                              uint8_t groupId,
+                              uint8_t rateId,
+                              double ewmaProb);
 
   /**
    * Set index rate as maxTpRate or maxTp2Rate if is better than current values.
@@ -391,7 +427,7 @@ private:
    * \param station the Minstrel-HT wifi remote station
    * \param index the index
    */
-  void SetBestStationThRates (MinstrelHtWifiRemoteStation *station, uint16_t index);
+  void SetBestStationThRates (MinstrelHtWifiRemoteStation* station, uint16_t index);
 
   /**
    * Set index rate as maxProbRate if it is better than current value.
@@ -399,7 +435,7 @@ private:
    * \param station the Minstrel-HT wifi remote station
    * \param index the index
    */
-  void SetBestProbabilityRate (MinstrelHtWifiRemoteStation *station, uint16_t index);
+  void SetBestProbabilityRate (MinstrelHtWifiRemoteStation* station, uint16_t index);
 
   /**
    * Calculate the number of retransmissions to set for the index rate.
@@ -407,7 +443,7 @@ private:
    * \param station the Minstrel-HT wifi remote station
    * \param index the index
    */
-  void CalculateRetransmits (MinstrelHtWifiRemoteStation *station, uint16_t index);
+  void CalculateRetransmits (MinstrelHtWifiRemoteStation* station, uint16_t index);
 
   /**
    * Calculate the number of retransmissions to set for the (groupId, rateId) rate.
@@ -416,7 +452,7 @@ private:
    * \param groupId the group ID
    * \param rateId the rate ID
    */
-  void CalculateRetransmits (MinstrelHtWifiRemoteStation *station, uint8_t groupId, uint8_t rateId);
+  void CalculateRetransmits (MinstrelHtWifiRemoteStation* station, uint8_t groupId, uint8_t rateId);
 
   /**
    * Estimate the time to transmit the given packet with the given number of retries.
@@ -439,7 +475,9 @@ private:
    * \param longRetries the long retries
    * \returns the unicast packet time
    */
-  Time CalculateTimeUnicastPacket (Time dataTransmissionTime, uint32_t shortRetries, uint32_t longRetries);
+  Time CalculateTimeUnicastPacket (Time dataTransmissionTime,
+                                   uint32_t shortRetries,
+                                   uint32_t longRetries);
 
   /**
    * Perform EWMSD (Exponentially Weighted Moving Standard Deviation) calculation.
@@ -457,21 +495,21 @@ private:
    *
    * \param station the Minstrel-HT wifi remote station
    */
-  void InitSampleTable (MinstrelHtWifiRemoteStation *station);
+  void InitSampleTable (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Printing Sample Table.
    *
    * \param station the Minstrel-HT wifi remote station
    */
-  void PrintSampleTable (MinstrelHtWifiRemoteStation *station);
+  void PrintSampleTable (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Printing Minstrel Table.
    *
    * \param station the Minstrel-HT wifi remote station
    */
-  void PrintTable (MinstrelHtWifiRemoteStation *station);
+  void PrintTable (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Print group statistics.
@@ -480,14 +518,14 @@ private:
    * \param groupId the group ID
    * \param of the output file stream
    */
-  void StatsDump (MinstrelHtWifiRemoteStation *station, uint8_t groupId, std::ofstream &of);
+  void StatsDump (MinstrelHtWifiRemoteStation* station, uint8_t groupId, std::ofstream& of);
 
   /**
    * Check for initializations.
    *
    * \param station the Minstrel-HT wifi remote station
    */
-  void CheckInit (MinstrelHtWifiRemoteStation *station);
+  void CheckInit (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Count retries.
@@ -495,14 +533,14 @@ private:
    * \param station the Minstrel-HT wifi remote station
    * \returns the count of retries
    */
-  uint32_t CountRetries (MinstrelHtWifiRemoteStation * station);
+  uint32_t CountRetries (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Update rate.
    *
    * \param station the Minstrel-HT wifi remote station
    */
-  void UpdateRate (MinstrelHtWifiRemoteStation *station);
+  void UpdateRate (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Return the rateId inside a group, from the global index.
@@ -569,7 +607,7 @@ private:
    * \param station the Minstrel-HT wifi remote station
    * \returns the lowest global index
    */
-  uint16_t GetLowestIndex (MinstrelHtWifiRemoteStation *station);
+  uint16_t GetLowestIndex (MinstrelHtWifiRemoteStation* station);
 
   /**
    * Returns the lowest global index of the rates supported by in the group.
@@ -578,7 +616,7 @@ private:
    * \param groupId the group ID
    * \returns the lowest global index
    */
-  uint16_t GetLowestIndex (MinstrelHtWifiRemoteStation *station, uint8_t groupId);
+  uint16_t GetLowestIndex (MinstrelHtWifiRemoteStation* station, uint8_t groupId);
 
   /**
    * Returns a list of only the HE MCS supported by the device.
@@ -615,19 +653,22 @@ private:
   uint16_t UpdateRateAfterAllowedWidth (uint16_t txRate, uint16_t allowedWidth);
 
   Time m_updateStats;            //!< How frequent do we calculate the stats.
-  Time m_legacyUpdateStats;      //!< How frequent do we calculate the stats for legacy MinstrelWifiManager.
+  Time m_legacyUpdateStats;      //!< How frequent do we calculate the stats for legacy
+                                 //!< MinstrelWifiManager.
   uint8_t m_lookAroundRate;      //!< The % to try other rates than our current rate.
   uint8_t m_ewmaLevel;           //!< Exponential weighted moving average level (or coefficient).
   uint8_t m_nSampleCol;          //!< Number of sample columns.
   uint32_t m_frameLength;        //!< Frame length used for calculate modes TxTime in bytes.
   uint8_t m_numGroups;           //!< Number of groups Minstrel should consider.
   uint8_t m_numRates;            //!< Number of rates per group Minstrel should consider.
-  bool m_useLatestAmendmentOnly; //!< Flag if only the latest supported amendment by both peers should be used.
+  bool m_useLatestAmendmentOnly; //!< Flag if only the latest supported amendment by both peers
+                                 //!< should be used.
   bool m_printStats;             //!< If statistics table should be printed.
 
-  MinstrelMcsGroups m_minstrelGroups;                 //!< Global array for groups information.
+  MinstrelMcsGroups m_minstrelGroups; //!< Global array for groups information.
 
-  Ptr<MinstrelWifiManager> m_legacyManager;           //!< Pointer to an instance of MinstrelWifiManager. Used when 802.11n/ac/ax not supported.
+  Ptr<MinstrelWifiManager> m_legacyManager; //!< Pointer to an instance of MinstrelWifiManager. Used
+                                            //!< when 802.11n/ac/ax not supported.
 
   Ptr<UniformRandomVariable> m_uniformRandomVariable; //!< Provides uniform random variables.
 

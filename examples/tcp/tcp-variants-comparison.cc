@@ -15,7 +15,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
- * Authors: Justin P. Rohrer, Truc Anh N. Nguyen <annguyen@ittc.ku.edu>, Siddharth Gangadhar <siddharth@ittc.ku.edu>
+ * Authors: Justin P. Rohrer, Truc Anh N. Nguyen <annguyen@ittc.ku.edu>, Siddharth Gangadhar
+ * <siddharth@ittc.ku.edu>
  *
  * James P.G. Sterbenz <jpgs@ittc.ku.edu>, director
  * ResiliNets Research Group  https://resilinets.org/
@@ -33,23 +34,23 @@
  * ICST SIMUTools Workshop on ns-3 (WNS3), Cannes, France, March 2013
  */
 
-#include <iostream>
-#include <fstream>
-#include <string>
-
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/point-to-point-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/error-model.h"
-#include "ns3/tcp-header.h"
-#include "ns3/udp-header.h"
+#include "ns3/core-module.h"
 #include "ns3/enum.h"
+#include "ns3/error-model.h"
 #include "ns3/event-id.h"
 #include "ns3/flow-monitor-helper.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipv4-global-routing-helper.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+#include "ns3/tcp-header.h"
 #include "ns3/traffic-control-module.h"
+#include "ns3/udp-header.h"
+
+#include <fstream>
+#include <iostream>
+#include <string>
 
 using namespace ns3;
 
@@ -59,13 +60,13 @@ static std::map<uint32_t, bool> firstCwnd;
 static std::map<uint32_t, bool> firstSshThr;
 static std::map<uint32_t, bool> firstRtt;
 static std::map<uint32_t, bool> firstRto;
-static std::map<uint32_t, Ptr<OutputStreamWrapper> > cWndStream;
-static std::map<uint32_t, Ptr<OutputStreamWrapper> > ssThreshStream;
-static std::map<uint32_t, Ptr<OutputStreamWrapper> > rttStream;
-static std::map<uint32_t, Ptr<OutputStreamWrapper> > rtoStream;
-static std::map<uint32_t, Ptr<OutputStreamWrapper> > nextTxStream;
-static std::map<uint32_t, Ptr<OutputStreamWrapper> > nextRxStream;
-static std::map<uint32_t, Ptr<OutputStreamWrapper> > inFlightStream;
+static std::map<uint32_t, Ptr<OutputStreamWrapper>> cWndStream;
+static std::map<uint32_t, Ptr<OutputStreamWrapper>> ssThreshStream;
+static std::map<uint32_t, Ptr<OutputStreamWrapper>> rttStream;
+static std::map<uint32_t, Ptr<OutputStreamWrapper>> rtoStream;
+static std::map<uint32_t, Ptr<OutputStreamWrapper>> nextTxStream;
+static std::map<uint32_t, Ptr<OutputStreamWrapper>> nextRxStream;
+static std::map<uint32_t, Ptr<OutputStreamWrapper>> inFlightStream;
 static std::map<uint32_t, uint32_t> cWndValue;
 static std::map<uint32_t, uint32_t> ssThreshValue;
 
@@ -78,7 +79,7 @@ GetNodeIdFromContext (std::string context)
 }
 
 static void
-CwndTracer (std::string context,  uint32_t oldval, uint32_t newval)
+CwndTracer (std::string context, uint32_t oldval, uint32_t newval)
 {
   uint32_t nodeId = GetNodeIdFromContext (context);
 
@@ -87,13 +88,14 @@ CwndTracer (std::string context,  uint32_t oldval, uint32_t newval)
       *cWndStream[nodeId]->GetStream () << "0.0 " << oldval << std::endl;
       firstCwnd[nodeId] = false;
     }
-  *cWndStream[nodeId]->GetStream () << Simulator::Now ().GetSeconds () << " " << newval << std::endl;
+  *cWndStream[nodeId]->GetStream ()
+      << Simulator::Now ().GetSeconds () << " " << newval << std::endl;
   cWndValue[nodeId] = newval;
 
   if (!firstSshThr[nodeId])
     {
       *ssThreshStream[nodeId]->GetStream ()
-        << Simulator::Now ().GetSeconds () << " " << ssThreshValue[nodeId] << std::endl;
+          << Simulator::Now ().GetSeconds () << " " << ssThreshValue[nodeId] << std::endl;
     }
 }
 
@@ -107,12 +109,14 @@ SsThreshTracer (std::string context, uint32_t oldval, uint32_t newval)
       *ssThreshStream[nodeId]->GetStream () << "0.0 " << oldval << std::endl;
       firstSshThr[nodeId] = false;
     }
-  *ssThreshStream[nodeId]->GetStream () << Simulator::Now ().GetSeconds () << " " << newval << std::endl;
+  *ssThreshStream[nodeId]->GetStream ()
+      << Simulator::Now ().GetSeconds () << " " << newval << std::endl;
   ssThreshValue[nodeId] = newval;
 
   if (!firstCwnd[nodeId])
     {
-      *cWndStream[nodeId]->GetStream () << Simulator::Now ().GetSeconds () << " " << cWndValue[nodeId] << std::endl;
+      *cWndStream[nodeId]->GetStream ()
+          << Simulator::Now ().GetSeconds () << " " << cWndValue[nodeId] << std::endl;
     }
 }
 
@@ -126,7 +130,8 @@ RttTracer (std::string context, Time oldval, Time newval)
       *rttStream[nodeId]->GetStream () << "0.0 " << oldval.GetSeconds () << std::endl;
       firstRtt[nodeId] = false;
     }
-  *rttStream[nodeId]->GetStream () << Simulator::Now ().GetSeconds () << " " << newval.GetSeconds () << std::endl;
+  *rttStream[nodeId]->GetStream ()
+      << Simulator::Now ().GetSeconds () << " " << newval.GetSeconds () << std::endl;
 }
 
 static void
@@ -139,7 +144,8 @@ RtoTracer (std::string context, Time oldval, Time newval)
       *rtoStream[nodeId]->GetStream () << "0.0 " << oldval.GetSeconds () << std::endl;
       firstRto[nodeId] = false;
     }
-  *rtoStream[nodeId]->GetStream () << Simulator::Now ().GetSeconds () << " " << newval.GetSeconds () << std::endl;
+  *rtoStream[nodeId]->GetStream ()
+      << Simulator::Now ().GetSeconds () << " " << newval.GetSeconds () << std::endl;
 }
 
 static void
@@ -147,7 +153,8 @@ NextTxTracer (std::string context, [[maybe_unused]] SequenceNumber32 old, Sequen
 {
   uint32_t nodeId = GetNodeIdFromContext (context);
 
-  *nextTxStream[nodeId]->GetStream () << Simulator::Now ().GetSeconds () << " " << nextTx << std::endl;
+  *nextTxStream[nodeId]->GetStream ()
+      << Simulator::Now ().GetSeconds () << " " << nextTx << std::endl;
 }
 
 static void
@@ -155,7 +162,8 @@ InFlightTracer (std::string context, [[maybe_unused]] uint32_t old, uint32_t inF
 {
   uint32_t nodeId = GetNodeIdFromContext (context);
 
-  *inFlightStream[nodeId]->GetStream () << Simulator::Now ().GetSeconds () << " " << inFlight << std::endl;
+  *inFlightStream[nodeId]->GetStream ()
+      << Simulator::Now ().GetSeconds () << " " << inFlight << std::endl;
 }
 
 static void
@@ -163,7 +171,8 @@ NextRxTracer (std::string context, [[maybe_unused]] SequenceNumber32 old, Sequen
 {
   uint32_t nodeId = GetNodeIdFromContext (context);
 
-  *nextRxStream[nodeId]->GetStream () << Simulator::Now ().GetSeconds () << " " << nextRx << std::endl;
+  *nextRxStream[nodeId]->GetStream ()
+      << Simulator::Now ().GetSeconds () << " " << nextRx << std::endl;
 }
 
 static void
@@ -171,7 +180,8 @@ TraceCwnd (std::string cwnd_tr_file_name, uint32_t nodeId)
 {
   AsciiTraceHelper ascii;
   cWndStream[nodeId] = ascii.CreateFileStream (cwnd_tr_file_name.c_str ());
-  Config::Connect ("/NodeList/" + std::to_string (nodeId) + "/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
+  Config::Connect ("/NodeList/" + std::to_string (nodeId)
+                       + "/$ns3::TcpL4Protocol/SocketList/0/CongestionWindow",
                    MakeCallback (&CwndTracer));
 }
 
@@ -180,7 +190,8 @@ TraceSsThresh (std::string ssthresh_tr_file_name, uint32_t nodeId)
 {
   AsciiTraceHelper ascii;
   ssThreshStream[nodeId] = ascii.CreateFileStream (ssthresh_tr_file_name.c_str ());
-  Config::Connect ("/NodeList/" + std::to_string (nodeId) + "/$ns3::TcpL4Protocol/SocketList/0/SlowStartThreshold",
+  Config::Connect ("/NodeList/" + std::to_string (nodeId)
+                       + "/$ns3::TcpL4Protocol/SocketList/0/SlowStartThreshold",
                    MakeCallback (&SsThreshTracer));
 }
 
@@ -203,34 +214,37 @@ TraceRto (std::string rto_tr_file_name, uint32_t nodeId)
 }
 
 static void
-TraceNextTx (std::string &next_tx_seq_file_name, uint32_t nodeId)
+TraceNextTx (std::string& next_tx_seq_file_name, uint32_t nodeId)
 {
   AsciiTraceHelper ascii;
   nextTxStream[nodeId] = ascii.CreateFileStream (next_tx_seq_file_name.c_str ());
-  Config::Connect ("/NodeList/" + std::to_string (nodeId) + "/$ns3::TcpL4Protocol/SocketList/0/NextTxSequence",
+  Config::Connect ("/NodeList/" + std::to_string (nodeId)
+                       + "/$ns3::TcpL4Protocol/SocketList/0/NextTxSequence",
                    MakeCallback (&NextTxTracer));
 }
 
 static void
-TraceInFlight (std::string &in_flight_file_name, uint32_t nodeId)
+TraceInFlight (std::string& in_flight_file_name, uint32_t nodeId)
 {
   AsciiTraceHelper ascii;
   inFlightStream[nodeId] = ascii.CreateFileStream (in_flight_file_name.c_str ());
-  Config::Connect ("/NodeList/" + std::to_string (nodeId) + "/$ns3::TcpL4Protocol/SocketList/0/BytesInFlight",
+  Config::Connect ("/NodeList/" + std::to_string (nodeId)
+                       + "/$ns3::TcpL4Protocol/SocketList/0/BytesInFlight",
                    MakeCallback (&InFlightTracer));
 }
 
 static void
-TraceNextRx (std::string &next_rx_seq_file_name, uint32_t nodeId)
+TraceNextRx (std::string& next_rx_seq_file_name, uint32_t nodeId)
 {
   AsciiTraceHelper ascii;
   nextRxStream[nodeId] = ascii.CreateFileStream (next_rx_seq_file_name.c_str ());
-  Config::Connect ("/NodeList/" + std::to_string (nodeId) +
-                   "/$ns3::TcpL4Protocol/SocketList/1/RxBuffer/NextRxSequence",
+  Config::Connect ("/NodeList/" + std::to_string (nodeId)
+                       + "/$ns3::TcpL4Protocol/SocketList/1/RxBuffer/NextRxSequence",
                    MakeCallback (&NextRxTracer));
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   std::string transport_prot = "TcpWestwood";
   double error_p = 0.0;
@@ -251,12 +265,13 @@ int main (int argc, char *argv[])
   std::string queue_disc_type = "ns3::PfifoFastQueueDisc";
   std::string recovery = "ns3::TcpClassicRecovery";
 
-
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("transport_prot", "Transport protocol to use: TcpNewReno, TcpLinuxReno, "
+  cmd.AddValue ("transport_prot",
+                "Transport protocol to use: TcpNewReno, TcpLinuxReno, "
                 "TcpHybla, TcpHighSpeed, TcpHtcp, TcpVegas, TcpScalable, TcpVeno, "
                 "TcpBic, TcpYeah, TcpIllinois, TcpWestwood, TcpWestwoodPlus, TcpLedbat, "
-                "TcpLp, TcpDctcp, TcpCubic, TcpBbr", transport_prot);
+                "TcpLp, TcpDctcp, TcpCubic, TcpBbr",
+                transport_prot);
   cmd.AddValue ("error_p", "Packet error rate", error_p);
   cmd.AddValue ("bandwidth", "Bottleneck bandwidth", bandwidth);
   cmd.AddValue ("delay", "Bottleneck delay", delay);
@@ -271,7 +286,9 @@ int main (int argc, char *argv[])
   cmd.AddValue ("run", "Run index (for setting repeatable seeds)", run);
   cmd.AddValue ("flow_monitor", "Enable flow monitor", flow_monitor);
   cmd.AddValue ("pcap_tracing", "Enable or disable PCAP tracing", pcap);
-  cmd.AddValue ("queue_disc_type", "Queue disc type for gateway (e.g. ns3::CoDelQueueDisc)", queue_disc_type);
+  cmd.AddValue ("queue_disc_type",
+                "Queue disc type for gateway (e.g. ns3::CoDelQueueDisc)",
+                queue_disc_type);
   cmd.AddValue ("sack", "Enable or disable SACK option", sack);
   cmd.AddValue ("recovery", "Recovery algorithm type to use (e.g., ns3::TcpPrrRecovery", recovery);
   cmd.Parse (argc, argv);
@@ -282,9 +299,9 @@ int main (int argc, char *argv[])
   SeedManager::SetRun (run);
 
   // User may find it convenient to enable logging
-  //LogComponentEnable("TcpVariantsComparison", LOG_LEVEL_ALL);
-  //LogComponentEnable("BulkSendApplication", LOG_LEVEL_INFO);
-  //LogComponentEnable("PfifoFastQueueDisc", LOG_LEVEL_ALL);
+  // LogComponentEnable("TcpVariantsComparison", LOG_LEVEL_ALL);
+  // LogComponentEnable("BulkSendApplication", LOG_LEVEL_INFO);
+  // LogComponentEnable("PfifoFastQueueDisc", LOG_LEVEL_ALL);
 
   // Calculate the ADU size
   Header* temp_header = new Ipv4Header ();
@@ -313,15 +330,18 @@ int main (int argc, char *argv[])
   if (transport_prot.compare ("ns3::TcpWestwoodPlus") == 0)
     {
       // TcpWestwoodPlus is not an actual TypeId name; we need TcpWestwood here
-      Config::SetDefault ("ns3::TcpL4Protocol::SocketType", TypeIdValue (TcpWestwood::GetTypeId ()));
+      Config::SetDefault ("ns3::TcpL4Protocol::SocketType",
+                          TypeIdValue (TcpWestwood::GetTypeId ()));
       // the default protocol type in ns3::TcpWestwood is WESTWOOD
       Config::SetDefault ("ns3::TcpWestwood::ProtocolType", EnumValue (TcpWestwood::WESTWOODPLUS));
     }
   else
     {
       TypeId tcpTid;
-      NS_ABORT_MSG_UNLESS (TypeId::LookupByNameFailSafe (transport_prot, &tcpTid), "TypeId " << transport_prot << " not found");
-      Config::SetDefault ("ns3::TcpL4Protocol::SocketType", TypeIdValue (TypeId::LookupByName (transport_prot)));
+      NS_ABORT_MSG_UNLESS (TypeId::LookupByNameFailSafe (transport_prot, &tcpTid),
+                           "TypeId " << transport_prot << " not found");
+      Config::SetDefault ("ns3::TcpL4Protocol::SocketType",
+                          TypeIdValue (TypeId::LookupByName (transport_prot)));
     }
 
   // Create gateways, sources, and sinks
@@ -345,7 +365,6 @@ int main (int argc, char *argv[])
   UnReLink.SetDeviceAttribute ("DataRate", StringValue (bandwidth));
   UnReLink.SetChannelAttribute ("Delay", StringValue (delay));
   UnReLink.SetDeviceAttribute ("ReceiveErrorModel", PointerValue (&error_model));
-
 
   InternetStackHelper stack;
   stack.InstallAll ();
@@ -372,8 +391,8 @@ int main (int argc, char *argv[])
   Time access_d (access_delay);
   Time bottle_d (delay);
 
-  uint32_t size = static_cast<uint32_t> ((std::min (access_b, bottle_b).GetBitRate () / 8) *
-                                         ((access_d + bottle_d) * 2).GetSeconds ());
+  uint32_t size = static_cast<uint32_t> ((std::min (access_b, bottle_b).GetBitRate () / 8)
+                                         * ((access_d + bottle_d) * 2).GetSeconds ());
 
   Config::SetDefault ("ns3::PfifoFastQueueDisc::MaxSize",
                       QueueSizeValue (QueueSize (QueueSizeUnit::PACKETS, size / mtu_bytes)));
@@ -399,7 +418,8 @@ int main (int argc, char *argv[])
         }
       else
         {
-          NS_FATAL_ERROR ("Queue not recognized. Allowed values are ns3::CoDelQueueDisc or ns3::PfifoFastQueueDisc");
+          NS_FATAL_ERROR ("Queue not recognized. Allowed values are ns3::CoDelQueueDisc or "
+                          "ns3::PfifoFastQueueDisc");
         }
       address.NewNetwork ();
       interfaces = address.Assign (devices);
@@ -438,8 +458,7 @@ int main (int argc, char *argv[])
       std::ofstream ascii;
       Ptr<OutputStreamWrapper> ascii_wrap;
       ascii.open ((prefix_file_name + "-ascii").c_str ());
-      ascii_wrap = new OutputStreamWrapper ((prefix_file_name + "-ascii").c_str (),
-                                            std::ios::out);
+      ascii_wrap = new OutputStreamWrapper ((prefix_file_name + "-ascii").c_str (), std::ios::out);
       stack.EnableAsciiIpv4All (ascii_wrap);
 
       for (uint16_t index = 0; index < num_flows; index++)
@@ -455,20 +474,34 @@ int main (int argc, char *argv[])
           firstRtt[index + 1] = true;
           firstRto[index + 1] = true;
 
-          Simulator::Schedule (Seconds (start_time * index + 0.00001), &TraceCwnd,
-                               prefix_file_name + flowString + "-cwnd.data", index + 1);
-          Simulator::Schedule (Seconds (start_time * index + 0.00001), &TraceSsThresh,
-                               prefix_file_name + flowString + "-ssth.data", index + 1);
-          Simulator::Schedule (Seconds (start_time * index + 0.00001), &TraceRtt,
-                               prefix_file_name + flowString + "-rtt.data", index + 1);
-          Simulator::Schedule (Seconds (start_time * index + 0.00001), &TraceRto,
-                               prefix_file_name + flowString + "-rto.data", index + 1);
-          Simulator::Schedule (Seconds (start_time * index + 0.00001), &TraceNextTx,
-                               prefix_file_name + flowString + "-next-tx.data", index + 1);
-          Simulator::Schedule (Seconds (start_time * index + 0.00001), &TraceInFlight,
-                               prefix_file_name + flowString + "-inflight.data", index + 1);
-          Simulator::Schedule (Seconds (start_time * index + 0.1), &TraceNextRx,
-                               prefix_file_name + flowString + "-next-rx.data", num_flows + index + 1);
+          Simulator::Schedule (Seconds (start_time * index + 0.00001),
+                               &TraceCwnd,
+                               prefix_file_name + flowString + "-cwnd.data",
+                               index + 1);
+          Simulator::Schedule (Seconds (start_time * index + 0.00001),
+                               &TraceSsThresh,
+                               prefix_file_name + flowString + "-ssth.data",
+                               index + 1);
+          Simulator::Schedule (Seconds (start_time * index + 0.00001),
+                               &TraceRtt,
+                               prefix_file_name + flowString + "-rtt.data",
+                               index + 1);
+          Simulator::Schedule (Seconds (start_time * index + 0.00001),
+                               &TraceRto,
+                               prefix_file_name + flowString + "-rto.data",
+                               index + 1);
+          Simulator::Schedule (Seconds (start_time * index + 0.00001),
+                               &TraceNextTx,
+                               prefix_file_name + flowString + "-next-tx.data",
+                               index + 1);
+          Simulator::Schedule (Seconds (start_time * index + 0.00001),
+                               &TraceInFlight,
+                               prefix_file_name + flowString + "-inflight.data",
+                               index + 1);
+          Simulator::Schedule (Seconds (start_time * index + 0.1),
+                               &TraceNextRx,
+                               prefix_file_name + flowString + "-next-rx.data",
+                               num_flows + index + 1);
         }
     }
 

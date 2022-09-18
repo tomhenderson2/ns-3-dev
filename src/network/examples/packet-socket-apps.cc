@@ -35,8 +35,8 @@
 
 using namespace ns3;
 
-
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   bool verbose = false;
 
@@ -74,7 +74,6 @@ int main (int argc, char *argv[])
   rxDev->SetChannel (channel);
   txDev->SetNode (nodes.Get (0));
   rxDev->SetNode (nodes.Get (1));
-
 
   PacketSocketAddress socketAddr;
   socketAddr.SetSingleDevice (txDev->GetIfIndex ());

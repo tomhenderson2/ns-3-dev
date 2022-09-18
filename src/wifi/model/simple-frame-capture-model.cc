@@ -18,14 +18,17 @@
  * Author: Sébastien Deronne <sebastien.deronne@gmail.com>
  */
 
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/double.h"
 #include "simple-frame-capture-model.h"
-#include "wifi-utils.h"
-#include "interference-helper.h"
 
-namespace ns3 {
+#include "interference-helper.h"
+#include "wifi-utils.h"
+
+#include "ns3/double.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("SimpleFrameCaptureModel");
 
@@ -34,18 +37,19 @@ NS_OBJECT_ENSURE_REGISTERED (SimpleFrameCaptureModel);
 TypeId
 SimpleFrameCaptureModel::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::SimpleFrameCaptureModel")
-    .SetParent<FrameCaptureModel> ()
-    .SetGroupName ("Wifi")
-    .AddConstructor<SimpleFrameCaptureModel> ()
-    .AddAttribute ("Margin",
-                   "Reception is switched if the newly arrived frame has a power higher than "
-                   "this value above the frame currently being received (expressed in dB).",
-                   DoubleValue (5),
-                   MakeDoubleAccessor (&SimpleFrameCaptureModel::GetMargin,
-                                       &SimpleFrameCaptureModel::SetMargin),
-                   MakeDoubleChecker<double> ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::SimpleFrameCaptureModel")
+            .SetParent<FrameCaptureModel> ()
+            .SetGroupName ("Wifi")
+            .AddConstructor<SimpleFrameCaptureModel> ()
+            .AddAttribute (
+                "Margin",
+                "Reception is switched if the newly arrived frame has a power higher than "
+                "this value above the frame currently being received (expressed in dB).",
+                DoubleValue (5),
+                MakeDoubleAccessor (&SimpleFrameCaptureModel::GetMargin,
+                                    &SimpleFrameCaptureModel::SetMargin),
+                MakeDoubleChecker<double> ());
   return tid;
 }
 
@@ -84,4 +88,4 @@ SimpleFrameCaptureModel::CaptureNewFrame (Ptr<Event> currentEvent, Ptr<Event> ne
   return false;
 }
 
-} //namespace ns3
+} // namespace ns3

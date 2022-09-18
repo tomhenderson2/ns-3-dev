@@ -21,14 +21,15 @@
 #ifndef RIPNG_HEADER_H
 #define RIPNG_HEADER_H
 
-#include <list>
 #include "ns3/header.h"
 #include "ns3/ipv6-address.h"
-#include "ns3/packet.h"
 #include "ns3/ipv6-header.h"
+#include "ns3/packet.h"
 
+#include <list>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup ripng
@@ -123,9 +124,9 @@ public:
 
 private:
   Ipv6Address m_prefix; //!< prefix
-  uint16_t m_tag; //!< route tag
-  uint8_t m_prefixLen; //!< prefix length
-  uint8_t m_metric; //!< route metric
+  uint16_t m_tag;       //!< route tag
+  uint8_t m_prefixLen;  //!< prefix length
+  uint8_t m_metric;     //!< route metric
 };
 
 /**
@@ -135,7 +136,7 @@ private:
  * \param h the Routing Table Entry
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream & os, const RipNgRte & h);
+std::ostream& operator<< (std::ostream& os, const RipNgRte& h);
 
 /**
  * \ingroup ripng
@@ -225,7 +226,7 @@ public:
   std::list<RipNgRte> GetRteList (void) const;
 
 private:
-  uint8_t m_command; //!< command type
+  uint8_t m_command;             //!< command type
   std::list<RipNgRte> m_rteList; //!< list of the RTEs in the message
 };
 
@@ -236,9 +237,8 @@ private:
  * \param h the RIPng header
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream & os, const RipNgHeader & h);
+std::ostream& operator<< (std::ostream& os, const RipNgHeader& h);
 
-}
+} // namespace ns3
 
 #endif /* RIPNG_HEADER_H */
-

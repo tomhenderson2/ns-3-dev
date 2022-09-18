@@ -16,28 +16,34 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "ns3/log.h"
 #include "ipv4-queue-disc-item.h"
+
+#include "ns3/log.h"
 #include "ns3/tcp-header.h"
 #include "ns3/udp-header.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4QueueDiscItem");
 
-Ipv4QueueDiscItem::Ipv4QueueDiscItem (Ptr<Packet> p, const Address& addr,
-                                      uint16_t protocol, const Ipv4Header & header)
-  : QueueDiscItem (p, addr, protocol),
-    m_header (header),
-    m_headerAdded (false)
-{}
+Ipv4QueueDiscItem::Ipv4QueueDiscItem (Ptr<Packet> p,
+                                      const Address& addr,
+                                      uint16_t protocol,
+                                      const Ipv4Header& header)
+    : QueueDiscItem (p, addr, protocol),
+      m_header (header),
+      m_headerAdded (false)
+{
+}
 
 Ipv4QueueDiscItem::~Ipv4QueueDiscItem ()
 {
   NS_LOG_FUNCTION (this);
 }
 
-uint32_t Ipv4QueueDiscItem::GetSize (void) const
+uint32_t
+Ipv4QueueDiscItem::GetSize (void) const
 {
   NS_LOG_FUNCTION (this);
   Ptr<Packet> p = GetPacket ();
@@ -56,7 +62,8 @@ Ipv4QueueDiscItem::GetHeader (void) const
   return m_header;
 }
 
-void Ipv4QueueDiscItem::AddHeader (void)
+void
+Ipv4QueueDiscItem::AddHeader (void)
 {
   NS_LOG_FUNCTION (this);
 
@@ -76,9 +83,8 @@ Ipv4QueueDiscItem::Print (std::ostream& os) const
     }
   os << GetPacket () << " "
      << "Dst addr " << GetAddress () << " "
-     << "proto " << (uint16_t) GetProtocol () << " "
-     << "txq " << (uint16_t) GetTxQueueIndex ()
-  ;
+     << "proto " << (uint16_t)GetProtocol () << " "
+     << "txq " << (uint16_t)GetTxQueueIndex ();
 }
 
 bool
@@ -93,7 +99,6 @@ Ipv4QueueDiscItem::Mark (void)
   return false;
 }
 
-
 bool
 Ipv4QueueDiscItem::GetUint8Value (QueueItem::Uint8Values field, uint8_t& value) const
 {
@@ -101,10 +106,10 @@ Ipv4QueueDiscItem::GetUint8Value (QueueItem::Uint8Values field, uint8_t& value) 
 
   switch (field)
     {
-      case IP_DSFIELD:
-        value = m_header.GetTos ();
-        ret = true;
-        break;
+    case IP_DSFIELD:
+      value = m_header.GetTos ();
+      ret = true;
+      break;
     }
 
   return ret;
@@ -158,7 +163,7 @@ Ipv4QueueDiscItem::Hash (uint32_t perturbation) const
 
   // Linux calculates jhash2 (jenkins hash), we calculate murmur3 because it is
   // already available in ns-3
-  uint32_t hash = Hash32 ((char*) buf, 17);
+  uint32_t hash = Hash32 ((char*)buf, 17);
 
   NS_LOG_DEBUG ("Hash value " << hash);
 

@@ -17,13 +17,15 @@
  *
  */
 
-#include "tcp-general-test.h"
 #include "tcp-error-model.h"
-#include "ns3/node.h"
-#include "ns3/log.h"
-#include "ns3/config.h"
+#include "tcp-general-test.h"
 
-namespace ns3 {
+#include "ns3/config.h"
+#include "ns3/log.h"
+#include "ns3/node.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpCloseTestSuite");
 
@@ -43,11 +45,12 @@ public:
 protected:
   Ptr<ErrorModel> CreateReceiverErrorModel ();
   virtual void ConfigureProperties ();
-  void Tx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
-  void Rx (const Ptr<const Packet> p, const TcpHeader&h, SocketWho who);
+  void Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
+  void Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who);
   void FinalChecks ();
 
-  virtual void NormalClose (SocketWho who)
+  virtual void
+  NormalClose (SocketWho who)
   {
     if (who == SENDER)
       {
@@ -65,7 +68,7 @@ protected:
    * \param tcpH TCP header
    * \param pkt packet
    */
-  void PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> pkt);
+  void PktDropped (const Ipv4Header& ipH, const TcpHeader& tcpH, Ptr<const Packet> pkt);
 
 private:
   Ptr<TcpSeqErrorModel> m_errorModel; //!< The error model
@@ -76,7 +79,7 @@ private:
 };
 
 TcpCloseWithLossTestCase::TcpCloseWithLossTestCase (bool sackEnabled)
-  : TcpGeneralTest ("Testing connection closing with retransmissions")
+    : TcpGeneralTest ("Testing connection closing with retransmissions")
 {
   m_sendClose = false;
   m_recvClose = false;
@@ -118,13 +121,15 @@ TcpCloseWithLossTestCase::CreateReceiverErrorModel ()
 }
 
 void
-TcpCloseWithLossTestCase::PktDropped (const Ipv4Header &ipH, const TcpHeader& tcpH, Ptr<const Packet> pkt)
+TcpCloseWithLossTestCase::PktDropped (const Ipv4Header& ipH,
+                                      const TcpHeader& tcpH,
+                                      Ptr<const Packet> pkt)
 {
   NS_LOG_INFO ("Dropped " << tcpH);
 }
 
 void
-TcpCloseWithLossTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpCloseWithLossTestCase::Tx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
     {
@@ -137,7 +142,7 @@ TcpCloseWithLossTestCase::Tx (const Ptr<const Packet> p, const TcpHeader &h, Soc
 }
 
 void
-TcpCloseWithLossTestCase::Rx (const Ptr<const Packet> p, const TcpHeader &h, SocketWho who)
+TcpCloseWithLossTestCase::Rx (const Ptr<const Packet> p, const TcpHeader& h, SocketWho who)
 {
   if (who == SENDER)
     {
@@ -156,12 +161,11 @@ class TcpTcpCloseTestSuite : public TestSuite
 {
 public:
   TcpTcpCloseTestSuite ()
-    : TestSuite ("tcp-close", UNIT)
+      : TestSuite ("tcp-close", UNIT)
   {
     AddTestCase (new TcpCloseWithLossTestCase (true), TestCase::QUICK);
     AddTestCase (new TcpCloseWithLossTestCase (false), TestCase::QUICK);
   }
-
 };
 
 static TcpTcpCloseTestSuite g_tcpTcpCloseTestSuite; //!< Static variable for test initialization

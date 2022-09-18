@@ -18,24 +18,26 @@
  * Author: Mathieu Lacage <mathieu.lacage@sophia.inria.fr>
  */
 
-#include "ns3/log.h"
-#include "ns3/assert.h"
 #include "ipv4-interface-address.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/log.h"
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4InterfaceAddress");
 
 Ipv4InterfaceAddress::Ipv4InterfaceAddress ()
-  : m_scope (GLOBAL),
-    m_secondary (false)
+    : m_scope (GLOBAL),
+      m_secondary (false)
 {
   NS_LOG_FUNCTION (this);
 }
 
 Ipv4InterfaceAddress::Ipv4InterfaceAddress (Ipv4Address local, Ipv4Mask mask)
-  : m_scope (GLOBAL),
-    m_secondary (false)
+    : m_scope (GLOBAL),
+      m_secondary (false)
 {
   NS_LOG_FUNCTION (this << local << mask);
   m_local = local;
@@ -47,12 +49,12 @@ Ipv4InterfaceAddress::Ipv4InterfaceAddress (Ipv4Address local, Ipv4Mask mask)
   m_broadcast = Ipv4Address (local.Get () | (~mask.Get ()));
 }
 
-Ipv4InterfaceAddress::Ipv4InterfaceAddress (const Ipv4InterfaceAddress &o)
-  : m_local (o.m_local),
-    m_mask (o.m_mask),
-    m_broadcast (o.m_broadcast),
-    m_scope (o.m_scope),
-    m_secondary (o.m_secondary)
+Ipv4InterfaceAddress::Ipv4InterfaceAddress (const Ipv4InterfaceAddress& o)
+    : m_local (o.m_local),
+      m_mask (o.m_mask),
+      m_broadcast (o.m_broadcast),
+      m_scope (o.m_scope),
+      m_secondary (o.m_secondary)
 {
   NS_LOG_FUNCTION (this << &o);
 }
@@ -125,7 +127,8 @@ Ipv4InterfaceAddress::GetScope (void) const
   return m_scope;
 }
 
-bool Ipv4InterfaceAddress::IsInSameSubnet (const Ipv4Address b) const
+bool
+Ipv4InterfaceAddress::IsInSameSubnet (const Ipv4Address b) const
 {
   Ipv4Address aAddr = m_local;
   aAddr = aAddr.CombineMask (m_mask);
@@ -156,11 +159,12 @@ Ipv4InterfaceAddress::SetPrimary (void)
   m_secondary = false;
 }
 
-std::ostream& operator<< (std::ostream& os, const Ipv4InterfaceAddress &addr)
+std::ostream&
+operator<< (std::ostream& os, const Ipv4InterfaceAddress& addr)
 {
-  os << "m_local=" << addr.GetLocal () << "; m_mask=" <<
-    addr.GetMask () << "; m_broadcast=" << addr.GetBroadcast () << "; m_scope=" << addr.GetScope () <<
-    "; m_secondary=" << addr.IsSecondary ();
+  os << "m_local=" << addr.GetLocal () << "; m_mask=" << addr.GetMask ()
+     << "; m_broadcast=" << addr.GetBroadcast () << "; m_scope=" << addr.GetScope ()
+     << "; m_secondary=" << addr.IsSecondary ();
   return os;
 }
 

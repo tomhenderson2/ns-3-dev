@@ -22,9 +22,11 @@
 #define SPECTRUM_MODEL_H
 
 #include <ns3/simple-ref-count.h>
+
 #include <vector>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \defgroup spectrum Spectrum Models
@@ -53,7 +55,6 @@ struct BandInfo
   double fc; //!< center frequency
   double fh; //!< upper limit of subband
 };
-
 
 /// Container of BandInfo
 typedef std::vector<BandInfo> Bands;
@@ -90,7 +91,6 @@ public:
    */
   SpectrumModel (const std::vector<double>& centerFreqs);
 
-
   /**
    * This constructs a SpectrumModel based on the explicit values of
    * center frequencies and boundaries of each subband.
@@ -113,7 +113,6 @@ public:
    * @return the number of frequencies in this SpectrumModel
    */
   size_t GetNumBands () const;
-
 
   /**
    *
@@ -140,14 +139,13 @@ public:
    * \param other another SpectrumModel
    * \returns true if bands are orthogonal
    */
-  bool IsOrthogonal (const SpectrumModel &other) const;
+  bool IsOrthogonal (const SpectrumModel& other) const;
 
 private:
-  Bands m_bands;         //!< Actual definition of frequency bands within this SpectrumModel
-  SpectrumModelUid_t m_uid;        //!< unique id for a given set of frequencies
-  static SpectrumModelUid_t m_uidCount;    //!< counter to assign m_uids
+  Bands m_bands;            //!< Actual definition of frequency bands within this SpectrumModel
+  SpectrumModelUid_t m_uid; //!< unique id for a given set of frequencies
+  static SpectrumModelUid_t m_uidCount; //!< counter to assign m_uids
 };
-
 
 } // namespace ns3
 

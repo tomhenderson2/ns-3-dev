@@ -42,23 +42,25 @@
 //       | SS1 |
 //       +-----+
 
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/config-store-module.h"
-#include "ns3/wimax-module.h"
-#include "ns3/internet-module.h"
+#include "ns3/core-module.h"
 #include "ns3/global-route-manager.h"
+#include "ns3/internet-module.h"
 #include "ns3/ipcs-classifier-record.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/service-flow.h"
+#include "ns3/wimax-module.h"
+
 #include <iostream>
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("WimaxSimpleExample");
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   bool verbose = false;
 
@@ -74,17 +76,17 @@ int main (int argc, char *argv[])
   LogComponentEnable ("UdpServer", LOG_LEVEL_INFO);
   switch (schedType)
     {
-      case 0:
-        scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
-        break;
-      case 1:
-        scheduler = WimaxHelper::SCHED_TYPE_MBQOS;
-        break;
-      case 2:
-        scheduler = WimaxHelper::SCHED_TYPE_RTPS;
-        break;
-      default:
-        scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
+    case 0:
+      scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
+      break;
+    case 1:
+      scheduler = WimaxHelper::SCHED_TYPE_MBQOS;
+      break;
+    case 2:
+      scheduler = WimaxHelper::SCHED_TYPE_RTPS;
+      break;
+    default:
+      scheduler = WimaxHelper::SCHED_TYPE_SIMPLE;
     }
 
   NodeContainer ssNodes;
@@ -101,7 +103,10 @@ int main (int argc, char *argv[])
                           WimaxHelper::DEVICE_TYPE_SUBSCRIBER_STATION,
                           WimaxHelper::SIMPLE_PHY_TYPE_OFDM,
                           scheduler);
-  bsDevs = wimax.Install (bsNodes, WimaxHelper::DEVICE_TYPE_BASE_STATION, WimaxHelper::SIMPLE_PHY_TYPE_OFDM, scheduler);
+  bsDevs = wimax.Install (bsNodes,
+                          WimaxHelper::DEVICE_TYPE_BASE_STATION,
+                          WimaxHelper::SIMPLE_PHY_TYPE_OFDM,
+                          scheduler);
 
   wimax.EnableAscii ("bs-devices", bsDevs);
   wimax.EnableAscii ("ss-devices", ssDevs);
@@ -130,7 +135,7 @@ int main (int argc, char *argv[])
 
   if (verbose)
     {
-      wimax.EnableLogComponents ();  // Turn on all wimax logging
+      wimax.EnableLogComponents (); // Turn on all wimax logging
     }
   /*------------------------------*/
   UdpServerHelper udpServer;

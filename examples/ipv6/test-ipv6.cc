@@ -19,10 +19,10 @@
  * <chatzipa@ceid.upatras.gr>
  */
 
-#include "ns3/log.h"
 #include "ns3/ipv6-address.h"
-#include "ns3/node.h"
+#include "ns3/log.h"
 #include "ns3/mac48-address.h"
+#include "ns3/node.h"
 #include "ns3/simulator.h"
 
 using namespace ns3;
@@ -30,7 +30,7 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("TestIpv6");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   LogComponentEnable ("TestIpv6", LOG_LEVEL_ALL);
 
@@ -67,4 +67,3 @@ main (int argc, char *argv[])
       NS_LOG_INFO ("address = " << ipv6address);
     }
 }
-

@@ -23,8 +23,8 @@
 
 #include <ns3/spectrum-value.h>
 
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup spectrum
@@ -50,11 +50,10 @@ public:
    * @param fromSpectrumModel the SpectrumModel to convert from
    * @param toSpectrumModel the SpectrumModel to convert to
    */
-  SpectrumConverter (Ptr<const SpectrumModel> fromSpectrumModel, Ptr<const SpectrumModel> toSpectrumModel);
+  SpectrumConverter (Ptr<const SpectrumModel> fromSpectrumModel,
+                     Ptr<const SpectrumModel> toSpectrumModel);
 
   SpectrumConverter ();
-
-
 
   /**
    * Convert a particular ValueVsFreq instance to
@@ -77,21 +76,17 @@ private:
    */
   double GetCoefficient (const BandInfo& from, const BandInfo& to) const;
 
-  std::vector<double> m_conversionMatrix; //!< matrix of conversion coefficients stored in Compressed Row Storage format
+  std::vector<double> m_conversionMatrix; //!< matrix of conversion coefficients stored in
+                                          //!< Compressed Row Storage format
   std::vector<size_t> m_conversionRowPtr; //!< offset of rows in m_conversionMatrix
   std::vector<size_t> m_conversionColInd; //!< column of each non-zero element in m_conversionMatrix
 
-  Ptr<const SpectrumModel> m_fromSpectrumModel;  //!<  the SpectrumModel this SpectrumConverter instance can convert from
-  Ptr<const SpectrumModel> m_toSpectrumModel;    //!<  the SpectrumModel this SpectrumConverter instance can convert to
-
+  Ptr<const SpectrumModel>
+      m_fromSpectrumModel; //!<  the SpectrumModel this SpectrumConverter instance can convert from
+  Ptr<const SpectrumModel>
+      m_toSpectrumModel; //!<  the SpectrumModel this SpectrumConverter instance can convert to
 };
-
-
 
 } // namespace ns3
 
-
-
 #endif /*  SPECTRUM_CONVERTER_H */
-
-

@@ -19,27 +19,31 @@
  */
 
 #include "raw-text-config.h"
-#include "attribute-iterator.h"
-#include "attribute-default-iterator.h"
-#include "ns3/global-value.h"
-#include "ns3/string.h"
-#include "ns3/log.h"
-#include "ns3/config.h"
 
-#include <istream>
-#include <sstream>
+#include "attribute-default-iterator.h"
+#include "attribute-iterator.h"
+
+#include "ns3/config.h"
+#include "ns3/global-value.h"
+#include "ns3/log.h"
+#include "ns3/string.h"
+
 #include <algorithm>
 #include <functional>
+#include <istream>
+#include <sstream>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RawTextConfig");
 
 RawTextConfigSave::RawTextConfigSave ()
-  : m_os (0)
+    : m_os (0)
 {
   NS_LOG_FUNCTION (this);
 }
+
 RawTextConfigSave::~RawTextConfigSave ()
 {
   NS_LOG_FUNCTION (this);
@@ -50,6 +54,7 @@ RawTextConfigSave::~RawTextConfigSave ()
   delete m_os;
   m_os = 0;
 }
+
 void
 RawTextConfigSave::SetFilename (std::string filename)
 {
@@ -57,28 +62,35 @@ RawTextConfigSave::SetFilename (std::string filename)
   m_os = new std::ofstream ();
   m_os->open (filename.c_str (), std::ios::out);
 }
+
 void
 RawTextConfigSave::Default (void)
 {
   NS_LOG_FUNCTION (this);
+
   class RawTextDefaultIterator : public AttributeDefaultIterator
   {
   public:
-    RawTextDefaultIterator (std::ostream *os)
+    RawTextDefaultIterator (std::ostream* os)
     {
       m_os = os;
     }
-    void SetSaveDeprecated (bool saveDeprecated)
+
+    void
+    SetSaveDeprecated (bool saveDeprecated)
     {
       m_saveDeprecated = saveDeprecated;
     }
 
   private:
-    virtual void StartVisitTypeId (std::string name)
+    virtual void
+    StartVisitTypeId (std::string name)
     {
       m_typeId = name;
     }
-    virtual void DoVisitAttribute (std::string name, std::string defaultValue)
+
+    virtual void
+    DoVisitAttribute (std::string name, std::string defaultValue)
     {
       NS_LOG_DEBUG ("Saving " << m_typeId << "::" << name);
       TypeId tid = TypeId::LookupByName (m_typeId);
@@ -94,9 +106,8 @@ RawTextConfigSave::Default (void)
         }
       if (supportLevel == TypeId::SupportLevel::OBSOLETE)
         {
-          NS_LOG_WARN ("Global attribute "
-                       << m_typeId << "::" << name
-                       << " was not saved because it is OBSOLETE");
+          NS_LOG_WARN ("Global attribute " << m_typeId << "::" << name
+                                           << " was not saved because it is OBSOLETE");
         }
       else if ((supportLevel == TypeId::SupportLevel::DEPRECATED) && (m_saveDeprecated == false))
         {
@@ -109,8 +120,9 @@ RawTextConfigSave::Default (void)
                 << std::endl;
         }
     }
+
     std::string m_typeId;
-    std::ostream *m_os;
+    std::ostream* m_os;
     bool m_saveDeprecated;
   };
 
@@ -118,6 +130,7 @@ RawTextConfigSave::Default (void)
   iterator.SetSaveDeprecated (m_saveDeprecated);
   iterator.Iterate ();
 }
+
 void
 RawTextConfigSave::Global (void)
 {
@@ -130,16 +143,20 @@ RawTextConfigSave::Global (void)
       *m_os << "global " << (*i)->GetName () << " \"" << value.Get () << "\"" << std::endl;
     }
 }
+
 void
 RawTextConfigSave::Attributes (void)
 {
   NS_LOG_FUNCTION (this);
+
   class RawTextAttributeIterator : public AttributeIterator
   {
   public:
-    RawTextAttributeIterator (std::ostream *os)
-      : m_os (os)
-    {}
+    RawTextAttributeIterator (std::ostream* os)
+        : m_os (os)
+    {
+    }
+
     void
     SetSaveDeprecated (bool saveDeprecated)
     {
@@ -147,7 +164,8 @@ RawTextConfigSave::Attributes (void)
     }
 
   private:
-    virtual void DoVisitAttribute (Ptr<Object> object, std::string name)
+    virtual void
+    DoVisitAttribute (Ptr<Object> object, std::string name)
     {
       StringValue str;
 
@@ -180,7 +198,8 @@ RawTextConfigSave::Attributes (void)
           *m_os << "value " << GetCurrentPath () << " \"" << str.Get () << "\"" << std::endl;
         }
     }
-    std::ostream *m_os;
+
+    std::ostream* m_os;
     bool m_saveDeprecated;
   };
 
@@ -190,10 +209,11 @@ RawTextConfigSave::Attributes (void)
 }
 
 RawTextConfigLoad::RawTextConfigLoad ()
-  : m_is (0)
+    : m_is (0)
 {
   NS_LOG_FUNCTION (this);
 }
+
 RawTextConfigLoad::~RawTextConfigLoad ()
 {
   NS_LOG_FUNCTION (this);
@@ -204,6 +224,7 @@ RawTextConfigLoad::~RawTextConfigLoad ()
       m_is = 0;
     }
 }
+
 void
 RawTextConfigLoad::SetFilename (std::string filename)
 {
@@ -211,6 +232,7 @@ RawTextConfigLoad::SetFilename (std::string filename)
   m_is = new std::ifstream ();
   m_is->open (filename.c_str (), std::ios::in);
 }
+
 std::string
 RawTextConfigLoad::Strip (std::string value)
 {
@@ -247,6 +269,7 @@ RawTextConfigLoad::Default (void)
       value.clear ();
     }
 }
+
 void
 RawTextConfigLoad::Global (void)
 {
@@ -272,6 +295,7 @@ RawTextConfigLoad::Global (void)
       value.clear ();
     }
 }
+
 void
 RawTextConfigLoad::Attributes (void)
 {
@@ -299,15 +323,18 @@ RawTextConfigLoad::Attributes (void)
 }
 
 bool
-RawTextConfigLoad::ParseLine (const std::string &line, std::string &type, std::string &name, std::string &value)
+RawTextConfigLoad::ParseLine (const std::string& line,
+                              std::string& type,
+                              std::string& name,
+                              std::string& value)
 {
   NS_LOG_FUNCTION (this << line << type << name << value);
 
   // check for blank line
   {
     std::istringstream iss (line);
-    iss >> std::ws;     // remove all blanks line
-    if (!iss.good ())   // eofbit set if no non-blanks
+    iss >> std::ws;   // remove all blanks line
+    if (!iss.good ()) // eofbit set if no non-blanks
       {
         return false;
       }
@@ -315,7 +342,7 @@ RawTextConfigLoad::ParseLine (const std::string &line, std::string &type, std::s
 
   if (line.front () == '#')
     {
-      return false;     // comment line
+      return false; // comment line
     }
 
   // for multiline values, append line to value if type and name not empty
@@ -323,7 +350,7 @@ RawTextConfigLoad::ParseLine (const std::string &line, std::string &type, std::s
     {
       std::istringstream iss (line);
       iss >> type >> name >> std::ws;
-      std::getline (iss, value);   // remaining line, includes embedded spaces
+      std::getline (iss, value); // remaining line, includes embedded spaces
     }
   else
     {
@@ -335,6 +362,5 @@ RawTextConfigLoad::ParseLine (const std::string &line, std::string &type, std::s
   // validate value (see Strip method) and set attribute
   return std::count (value.begin (), value.end (), '"') == 2;
 }
-
 
 } // namespace ns3

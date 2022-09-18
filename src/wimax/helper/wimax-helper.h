@@ -22,30 +22,31 @@
 #ifndef WIMAX_HELPER_H
 #define WIMAX_HELPER_H
 
-#include <string>
-#include "ns3/object-factory.h"
-#include "ns3/node-container.h"
-#include "ns3/net-device-container.h"
 #include "ns3/bs-net-device.h"
-#include "ns3/ss-net-device.h"
-#include "ns3/service-flow.h"
-#include "ns3/propagation-loss-model.h"
-#include "ns3/simple-ofdm-wimax-channel.h"
-#include "ns3/bs-uplink-scheduler.h"
-#include "ns3/bs-uplink-scheduler-mbqos.h"
-#include "ns3/bs-uplink-scheduler-simple.h"
-#include "ns3/bs-uplink-scheduler-rtps.h"
-#include "ns3/bs-scheduler.h"
-#include "ns3/bs-scheduler-simple.h"
 #include "ns3/bs-scheduler-rtps.h"
+#include "ns3/bs-scheduler-simple.h"
+#include "ns3/bs-scheduler.h"
+#include "ns3/bs-uplink-scheduler-mbqos.h"
+#include "ns3/bs-uplink-scheduler-rtps.h"
+#include "ns3/bs-uplink-scheduler-simple.h"
+#include "ns3/bs-uplink-scheduler.h"
+#include "ns3/net-device-container.h"
+#include "ns3/node-container.h"
+#include "ns3/object-factory.h"
+#include "ns3/propagation-loss-model.h"
+#include "ns3/service-flow.h"
+#include "ns3/simple-ofdm-wimax-channel.h"
+#include "ns3/ss-net-device.h"
 #include "ns3/trace-helper.h"
 
-namespace ns3 {
+#include <string>
+
+namespace ns3
+{
 
 class WimaxChannel;
 class WimaxPhy;
 class UplinkScheduler;
-
 
 /**
  * \brief helps to manage and create WimaxNetDevice objects
@@ -55,8 +56,7 @@ class UplinkScheduler;
  * during creation.
  */
 
-class WimaxHelper : public PcapHelperForDevice,
-                    public AsciiTraceHelperForDevice
+class WimaxHelper : public PcapHelperForDevice, public AsciiTraceHelperForDevice
 {
 public:
   /**
@@ -86,11 +86,12 @@ public:
   enum SchedulerType
   {
     SCHED_TYPE_SIMPLE, /**< A simple priority-based FCFS scheduler */
-    SCHED_TYPE_RTPS, /**< A simple scheduler - rtPS based scheduler */
+    SCHED_TYPE_RTPS,   /**< A simple scheduler - rtPS based scheduler */
     SCHED_TYPE_MBQOS
     /**< An migration-based uplink scheduler */
 
   };
+
   /**
    * \brief Create a Wimax helper in an empty state.
    */
@@ -101,16 +102,16 @@ public:
    *  \param oss The output stream object to use when logging ascii traces.
    *  \param nodeid the id of the node for which you want to enable tracing.
    *  \param deviceid the id of the net device for which you want to enable tracing.
-   *  \param netdevice the type of net device for which you want to enable tracing (SubscriberStationNetDevice,
-   *   BaseStationNetDevice or WimaxNetDevice)
-   *  \param connection the connection for which you want to enable tracing (InitialRangingConnection,
-   *   BroadcastConnection, BasicConnection, PrimaryConnection).
+   *  \param netdevice the type of net device for which you want to enable tracing
+   * (SubscriberStationNetDevice, BaseStationNetDevice or WimaxNetDevice) \param connection the
+   * connection for which you want to enable tracing (InitialRangingConnection, BroadcastConnection,
+   * BasicConnection, PrimaryConnection).
    */
   static void EnableAsciiForConnection (Ptr<OutputStreamWrapper> oss,
                                         uint32_t nodeid,
                                         uint32_t deviceid,
-                                        char *netdevice,
-                                        char *connection);
+                                        char* netdevice,
+                                        char* connection);
 
   /**
    * \param phyType WiMAX Physical layer type
@@ -149,7 +150,8 @@ public:
    * ns3::SubscriberStationNetDevice or ns3::BaseStationNetDevice
    * depending on the type parameter) is attached to the shared input channel.
    */
-  NetDeviceContainer Install (NodeContainer c, NetDeviceType type, PhyType phyType, SchedulerType schedulerType);
+  NetDeviceContainer
+  Install (NodeContainer c, NetDeviceType type, PhyType phyType, SchedulerType schedulerType);
 
   /**
    * \param c A set of nodes.
@@ -209,7 +211,8 @@ public:
    *
    * Creates a physical layer without creating a channel
    */
-  Ptr<WimaxPhy> CreatePhyWithoutChannel (PhyType phyType, char * SNRTraceFilePath, bool activateLoss);
+  Ptr<WimaxPhy>
+  CreatePhyWithoutChannel (PhyType phyType, char* SNRTraceFilePath, bool activateLoss);
 
   /**
    * \param phyType WiMAX Physical layer type
@@ -219,7 +222,7 @@ public:
    *
    * Creates a physical layer
    */
-  Ptr<WimaxPhy> CreatePhy (PhyType phyType, char * SNRTraceFilePath, bool activateLoss);
+  Ptr<WimaxPhy> CreatePhy (PhyType phyType, char* SNRTraceFilePath, bool activateLoss);
   /**
    * \param node Node to be installed.
    * \param deviceType Device type to create.
@@ -266,16 +269,16 @@ public:
   int64_t AssignStreams (int64_t stream);
 
   /**
-  * Assign a fixed random variable stream number to the random variables
-  * used by this model. Return the number of streams (possibly zero) that
-  * have been assigned. The Install() method should have previously been
-  * called by the user.
-  *
-  * \param c NetDeviceContainer of the set of net devices for which the
-  *          WimaxNetDevice should be modified to use a fixed stream
-  * \param stream first stream index to use
-  * \return the number of stream indices assigned by this helper
-  */
+   * Assign a fixed random variable stream number to the random variables
+   * used by this model. Return the number of streams (possibly zero) that
+   * have been assigned. The Install() method should have previously been
+   * called by the user.
+   *
+   * \param c NetDeviceContainer of the set of net devices for which the
+   *          WimaxNetDevice should be modified to use a fixed stream
+   * \param stream first stream index to use
+   * \return the number of stream indices assigned by this helper
+   */
   int64_t AssignStreams (NetDeviceContainer c, int64_t stream);
 
 private:
@@ -286,7 +289,10 @@ private:
    * \param packet the packet
    * \param source the source MAC address
    */
-  static void AsciiRxEvent (Ptr<OutputStreamWrapper> stream, std::string path, Ptr<const Packet> packet, const Mac48Address &source);
+  static void AsciiRxEvent (Ptr<OutputStreamWrapper> stream,
+                            std::string path,
+                            Ptr<const Packet> packet,
+                            const Mac48Address& source);
   /**
    * ASCII trace transmit event
    * \param stream the output stream
@@ -294,7 +300,10 @@ private:
    * \param packet the packet
    * \param dest the destination MAC address
    */
-  static void AsciiTxEvent (Ptr<OutputStreamWrapper> stream, std::string path, Ptr<const Packet> packet, const Mac48Address &dest);
+  static void AsciiTxEvent (Ptr<OutputStreamWrapper> stream,
+                            std::string path,
+                            Ptr<const Packet> packet,
+                            const Mac48Address& dest);
   /**
    * \brief Enable pcap output on the indicated net device.
    *
@@ -306,7 +315,10 @@ private:
    * \param explicitFilename Treat the prefix as an explicit filename if true
    * \param promiscuous If true capture all possible packets available at the device.
    */
-  virtual void EnablePcapInternal (std::string prefix, Ptr<NetDevice> nd, bool explicitFilename, bool promiscuous);
+  virtual void EnablePcapInternal (std::string prefix,
+                                   Ptr<NetDevice> nd,
+                                   bool explicitFilename,
+                                   bool promiscuous);
 
   /**
    * \brief Enable ascii trace output on the indicated net device.

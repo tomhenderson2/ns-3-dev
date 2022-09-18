@@ -20,10 +20,11 @@
 #ifndef INTEGER_H
 #define INTEGER_H
 
-#include "attribute.h"
 #include "attribute-helper.h"
-#include <stdint.h>
+#include "attribute.h"
+
 #include <limits>
+#include <stdint.h>
 
 /**
  * \file
@@ -31,7 +32,8 @@
  * ns3::IntegerValue attribute value declarations and template implementations.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 //  Additional docs for class IntegerValue:
 /**
@@ -74,36 +76,34 @@ Ptr<const AttributeChecker> MakeIntegerChecker (int64_t min, int64_t max);
 
 } // namespace ns3
 
-
 /***************************************************************
  *  Implementation of the templates declared above.
  ***************************************************************/
 
 #include "type-name.h"
 
-namespace ns3 {
+namespace ns3
+{
 
-namespace internal {
+namespace internal
+{
 
 Ptr<const AttributeChecker> MakeIntegerChecker (int64_t min, int64_t max, std::string name);
 
-} // internal
+} // namespace internal
 
 template <typename T>
 Ptr<const AttributeChecker>
 MakeIntegerChecker (int64_t min, int64_t max)
 {
-  return internal::MakeIntegerChecker (min,
-                                       max, TypeNameGet<T> ());
+  return internal::MakeIntegerChecker (min, max, TypeNameGet<T> ());
 }
 
 template <typename T>
 Ptr<const AttributeChecker>
 MakeIntegerChecker (int64_t min)
 {
-  return internal::MakeIntegerChecker (min,
-                                       std::numeric_limits<T>::max (),
-                                       TypeNameGet<T> ());
+  return internal::MakeIntegerChecker (min, std::numeric_limits<T>::max (), TypeNameGet<T> ());
 }
 
 template <typename T>

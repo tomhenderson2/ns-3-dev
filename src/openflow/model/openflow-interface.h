@@ -22,22 +22,22 @@
 #include <errno.h>
 
 // Include OFSI code
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/net-device.h"
-#include "ns3/packet.h"
 #include "ns3/address.h"
-#include "ns3/nstime.h"
+#include "ns3/log.h"
 #include "ns3/mac48-address.h"
+#include "ns3/net-device.h"
+#include "ns3/nstime.h"
+#include "ns3/packet.h"
+#include "ns3/simulator.h"
 
-#include <set>
-#include <map>
 #include <limits>
+#include <map>
+#include <set>
 
 // Include main header and Vendor Extension files
-#include "openflow/openflow.h"
-#include "openflow/nicira-ext.h"
 #include "openflow/ericsson-ext.h"
+#include "openflow/nicira-ext.h"
+#include "openflow/openflow.h"
 
 extern "C"
 {
@@ -56,20 +56,20 @@ extern "C"
 
 // Include OFSI Switch files
 #include "openflow/private/chain.h"
-#include "openflow/private/table.h"
 #include "openflow/private/datapath.h" // The functions below are defined in datapath.c
-uint32_t save_buffer (ofpbuf *);
-ofpbuf * retrieve_buffer (uint32_t id);
-void discard_buffer (uint32_t id);
+#include "openflow/private/table.h"
+  uint32_t save_buffer (ofpbuf*);
+  ofpbuf* retrieve_buffer (uint32_t id);
+  void discard_buffer (uint32_t id);
 #include "openflow/private/dp_act.h" // The functions below are defined in dp_act.c
-void set_vlan_vid (ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah);
-void set_vlan_pcp (ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah);
-void strip_vlan (ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah);
-void set_dl_addr (ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah);
-void set_nw_addr (ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah);
-void set_tp_port (ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah);
-void set_mpls_label (ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah);
-void set_mpls_exp (ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah);
+  void set_vlan_vid (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_vlan_pcp (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void strip_vlan (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_dl_addr (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_nw_addr (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_tp_port (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_mpls_label (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
+  void set_mpls_exp (ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
 #include "openflow/private/pt_act.h"
 
 #undef list
@@ -78,37 +78,27 @@ void set_mpls_exp (ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah
 }
 
 // Capabilities supported by this implementation.
-#define OFP_SUPPORTED_CAPABILITIES ( OFPC_FLOW_STATS            \
-                                     | OFPC_TABLE_STATS         \
-                                     | OFPC_PORT_STATS          \
-                                     | OFPC_MULTI_PHY_TX        \
-                                     | OFPC_VPORT_TABLE)
+#define OFP_SUPPORTED_CAPABILITIES                                                                 \
+  (OFPC_FLOW_STATS | OFPC_TABLE_STATS | OFPC_PORT_STATS | OFPC_MULTI_PHY_TX | OFPC_VPORT_TABLE)
 
 // Actions supported by this implementation.
-#define OFP_SUPPORTED_ACTIONS ( (1 << OFPAT_OUTPUT)             \
-                                | (1 << OFPAT_SET_VLAN_VID)     \
-                                | (1 << OFPAT_SET_VLAN_PCP)     \
-                                | (1 << OFPAT_STRIP_VLAN)       \
-                                | (1 << OFPAT_SET_DL_SRC)       \
-                                | (1 << OFPAT_SET_DL_DST)       \
-                                | (1 << OFPAT_SET_NW_SRC)       \
-                                | (1 << OFPAT_SET_NW_DST)       \
-                                | (1 << OFPAT_SET_TP_SRC)       \
-                                | (1 << OFPAT_SET_TP_DST)       \
-                                | (1 << OFPAT_SET_MPLS_LABEL)   \
-                                | (1 << OFPAT_SET_MPLS_EXP) )
+#define OFP_SUPPORTED_ACTIONS                                                                      \
+  ((1 << OFPAT_OUTPUT) | (1 << OFPAT_SET_VLAN_VID) | (1 << OFPAT_SET_VLAN_PCP)                     \
+   | (1 << OFPAT_STRIP_VLAN) | (1 << OFPAT_SET_DL_SRC) | (1 << OFPAT_SET_DL_DST)                   \
+   | (1 << OFPAT_SET_NW_SRC) | (1 << OFPAT_SET_NW_DST) | (1 << OFPAT_SET_TP_SRC)                   \
+   | (1 << OFPAT_SET_TP_DST) | (1 << OFPAT_SET_MPLS_LABEL) | (1 << OFPAT_SET_MPLS_EXP))
 
-#define OFP_SUPPORTED_VPORT_TABLE_ACTIONS ( (1 << OFPPAT_OUTPUT)                \
-                                            | (1 << OFPPAT_POP_MPLS)            \
-                                            | (1 << OFPPAT_PUSH_MPLS)           \
-                                            | (1 << OFPPAT_SET_MPLS_LABEL)      \
-                                            | (1 << OFPPAT_SET_MPLS_EXP) )      \
+#define OFP_SUPPORTED_VPORT_TABLE_ACTIONS                                                          \
+  ((1 << OFPPAT_OUTPUT) | (1 << OFPPAT_POP_MPLS) | (1 << OFPPAT_PUSH_MPLS)                         \
+   | (1 << OFPPAT_SET_MPLS_LABEL) | (1 << OFPPAT_SET_MPLS_EXP))
 
-namespace ns3 {
+namespace ns3
+{
 
 class OpenFlowSwitchNetDevice;
 
-namespace ofi {
+namespace ofi
+{
 
 /**
  * \ingroup openflow
@@ -121,25 +111,27 @@ namespace ofi {
  */
 struct Port
 {
-  Port () : config (0),
-            state (0),
-            netdev (0),
-            rx_packets (0),
-            tx_packets (0),
-            rx_bytes (0),
-            tx_bytes (0),
-            tx_dropped (0),
-            mpls_ttl0_dropped (0)
-  {}
+  Port ()
+      : config (0),
+        state (0),
+        netdev (0),
+        rx_packets (0),
+        tx_packets (0),
+        rx_bytes (0),
+        tx_bytes (0),
+        tx_dropped (0),
+        mpls_ttl0_dropped (0)
+  {
+  }
 
-  uint32_t config;            ///< Some subset of OFPPC_* flags.
-  uint32_t state;             ///< Some subset of OFPPS_* flags.
-  Ptr<NetDevice> netdev;      ///< NetDevice pointer
-  unsigned long long int rx_packets;  //!< Counter of Rx packets
-  unsigned long long int tx_packets;  //!< Counter of Tx packets
-  unsigned long long int rx_bytes;    //!< Counter of Rx bytes
-  unsigned long long int tx_bytes;    //!< Counter of Tx bytes
-  unsigned long long int tx_dropped;  //!< Counter of Tx dropped packets
+  uint32_t config;                          ///< Some subset of OFPPC_* flags.
+  uint32_t state;                           ///< Some subset of OFPPS_* flags.
+  Ptr<NetDevice> netdev;                    ///< NetDevice pointer
+  unsigned long long int rx_packets;        //!< Counter of Rx packets
+  unsigned long long int tx_packets;        //!< Counter of Tx packets
+  unsigned long long int rx_bytes;          //!< Counter of Rx bytes
+  unsigned long long int tx_bytes;          //!< Counter of Tx bytes
+  unsigned long long int tx_dropped;        //!< Counter of Tx dropped packets
   unsigned long long int mpls_ttl0_dropped; //!< Counter of packets dropped due to MPLS TTL
 };
 
@@ -165,7 +157,7 @@ public:
    * \param state State information.
    * \return 0 if successful, otherwise a negative error code.
    */
-  int DoInit (const void *body, int body_len, void **state);
+  int DoInit (const void* body, int body_len, void** state);
 
   /**
    * \brief Appends statistics for OpenFlowSwitchNetDevice to 'buffer'.
@@ -173,9 +165,10 @@ public:
    * \param swtch The OpenFlowSwitchNetDevice this callback is associated with.
    * \param state State information.
    * \param buffer Buffer to append stats reply to.
-   * \return 1 if it should be called again later with another buffer, 0 if it is done, or a negative errno value on failure.
+   * \return 1 if it should be called again later with another buffer, 0 if it is done, or a
+   * negative errno value on failure.
    */
-  int DoDump (Ptr<OpenFlowSwitchNetDevice> swtch, void *state, ofpbuf *buffer);
+  int DoDump (Ptr<OpenFlowSwitchNetDevice> swtch, void* state, ofpbuf* buffer);
 
   /**
    * \brief Cleans any state created by the init or dump functions.
@@ -184,19 +177,19 @@ public:
    *
    * \param state State information to clear.
    */
-  void DoCleanup (void *state);
+  void DoCleanup (void* state);
 
   /**
    * \brief State of the FlowStats request/reply.
    */
   struct FlowStatsState
   {
-    int table_idx;      //!< Table index
+    int table_idx;              //!< Table index
     sw_table_position position; //!< Table position
     ofp_flow_stats_request rq;  //!< Stats requests
-    time_t now; //!< Actual time
+    time_t now;                 //!< Actual time
 
-    ofpbuf *buffer; //!< Buffer
+    ofpbuf* buffer; //!< Buffer
   };
 
   /**
@@ -206,7 +199,7 @@ public:
   struct PortStatsState
   {
     uint32_t num_ports; ///< Number of ports in host byte order
-    uint32_t *ports;    ///< Array of ports in network byte order
+    uint32_t* ports;    ///< Array of ports in network byte order
   };
 
   ofp_stats_types type; //!< Status type
@@ -218,7 +211,7 @@ private:
    * \param [out] buffer Output buffer.
    * \return zero on success
    */
-  int DescStatsDump (void *state, ofpbuf *buffer);
+  int DescStatsDump (void* state, ofpbuf* buffer);
 
   /**
    * @{
@@ -228,15 +221,15 @@ private:
    * \param state State information.
    * \return 0 if successful, otherwise a negative error code.
    */
-  int FlowStatsInit (const void *body, int body_len, void **state);
-  int AggregateStatsInit (const void *body, int body_len, void **state);
-  int PortStatsInit (const void *body, int body_len, void **state);
+  int FlowStatsInit (const void* body, int body_len, void** state);
+  int AggregateStatsInit (const void* body, int body_len, void** state);
+  int PortStatsInit (const void* body, int body_len, void** state);
   /** @} */
 
   /// Flow dump callback functor
-  int (*FlowDumpCallback)(sw_flow *flow, void *state);
+  int (*FlowDumpCallback) (sw_flow* flow, void* state);
   /// Aggregate dump callback functor
-  int (*AggregateDumpCallback)(sw_flow *flow, void *state);
+  int (*AggregateDumpCallback) (sw_flow* flow, void* state);
 
   /**
    * @{
@@ -246,11 +239,13 @@ private:
    * \param [out] buffer output buffer.
    * \return 0 if successful
    */
-  int FlowStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, FlowStatsState *state, ofpbuf *buffer);
-  int AggregateStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, ofp_aggregate_stats_request *state, ofpbuf *buffer);
-  int TableStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, void *state, ofpbuf *buffer);
-  int PortStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, PortStatsState *state, ofpbuf *buffer);
-  int PortTableStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, void *state, ofpbuf *buffer);
+  int FlowStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, FlowStatsState* state, ofpbuf* buffer);
+  int AggregateStatsDump (Ptr<OpenFlowSwitchNetDevice> dp,
+                          ofp_aggregate_stats_request* state,
+                          ofpbuf* buffer);
+  int TableStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, void* state, ofpbuf* buffer);
+  int PortStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, PortStatsState* state, ofpbuf* buffer);
+  int PortTableStatsDump (Ptr<OpenFlowSwitchNetDevice> dp, void* state, ofpbuf* buffer);
   /** @} */
 };
 
@@ -275,7 +270,8 @@ struct Action
    * \param ah Action's data header.
    * \return ACT_VALIDATION_OK if the action checks out, otherwise an error type.
    */
-  static uint16_t Validate (ofp_action_type type, size_t len, const sw_flow_key *key, const ofp_action_header *ah);
+  static uint16_t
+  Validate (ofp_action_type type, size_t len, const sw_flow_key* key, const ofp_action_header* ah);
 
   /**
    * \brief Executes the action.
@@ -285,7 +281,8 @@ struct Action
    * \param key Matching key for the flow that is tied to this action.
    * \param ah Action's data header.
    */
-  static void Execute (ofp_action_type type, ofpbuf *buffer, sw_flow_key *key, const ofp_action_header *ah);
+  static void
+  Execute (ofp_action_type type, ofpbuf* buffer, sw_flow_key* key, const ofp_action_header* ah);
 };
 
 /**
@@ -308,7 +305,7 @@ struct VPortAction
    * \param ah Action's data header.
    * \return ACT_VALIDATION_OK if the action checks out, otherwise an error type.
    */
-  static uint16_t Validate (ofp_vport_action_type type, size_t len, const ofp_action_header *ah);
+  static uint16_t Validate (ofp_vport_action_type type, size_t len, const ofp_action_header* ah);
 
   /**
    * \brief Executes the action.
@@ -318,7 +315,10 @@ struct VPortAction
    * \param key Matching key for the flow that is tied to this action.
    * \param ah Action's data header.
    */
-  static void Execute (ofp_vport_action_type type, ofpbuf *buffer, const sw_flow_key *key, const ofp_action_header *ah);
+  static void Execute (ofp_vport_action_type type,
+                       ofpbuf* buffer,
+                       const sw_flow_key* key,
+                       const ofp_action_header* ah);
 };
 
 /**
@@ -350,7 +350,8 @@ struct EricssonAction
    * \param key Matching key for the flow that is tied to this action.
    * \param ah Action's data header.
    */
-  static void Execute (er_action_type type, ofpbuf *buffer, const sw_flow_key *key, const er_action_header *ah);
+  static void
+  Execute (er_action_type type, ofpbuf* buffer, const sw_flow_key* key, const er_action_header* ah);
 };
 
 /**
@@ -359,11 +360,11 @@ struct EricssonAction
  */
 struct StatsDumpCallback
 {
-  bool done;                            ///< Whether we are done requesting stats.
-  ofp_stats_request *rq;                ///< Current stats request.
-  Stats *s;                             ///< Handler of the stats request.
-  void *state;                          ///< Stats request state data.
-  Ptr<OpenFlowSwitchNetDevice> swtch;   ///< The switch that we're requesting data from.
+  bool done;                          ///< Whether we are done requesting stats.
+  ofp_stats_request* rq;              ///< Current stats request.
+  Stats* s;                           ///< Handler of the stats request.
+  void* state;                        ///< Stats request state data.
+  Ptr<OpenFlowSwitchNetDevice> swtch; ///< The switch that we're requesting data from.
 };
 
 /**
@@ -373,8 +374,8 @@ struct StatsDumpCallback
 struct SwitchPacketMetadata
 {
   Ptr<Packet> packet; ///< The Packet itself.
-  ofpbuf* buffer;               ///< The OpenFlow buffer as created from the Packet, with its data and headers.
-  uint16_t protocolNumber;      ///< Protocol type of the Packet when the Packet is received
+  ofpbuf* buffer; ///< The OpenFlow buffer as created from the Packet, with its data and headers.
+  uint16_t protocolNumber; ///< Protocol type of the Packet when the Packet is received
   Address src;             ///< Source Address of the Packet when the Packet is received
   Address dst;             ///< Destination Address of the Packet when the Packet is received.
 };
@@ -409,11 +410,14 @@ public:
    * \param swtch The switch the message was received from.
    * \param buffer The message.
    */
-  virtual void ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer)
-  {}
+  virtual void
+  ReceiveFromSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, ofpbuf* buffer)
+  {
+  }
 
   /**
-   * \brief Starts a callback-based, reliable, possibly multi-message reply to a request made by the controller.
+   * \brief Starts a callback-based, reliable, possibly multi-message reply to a request made by the
+   * controller.
    *
    * If an incoming request needs to have a reliable reply that might
    * require multiple messages, it can use StartDump() to set up
@@ -440,22 +444,28 @@ protected:
    * \param msg The message to send.
    * \param length The length of the message.
    */
-  virtual void SendToSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, void * msg, size_t length);
+  virtual void SendToSwitch (Ptr<OpenFlowSwitchNetDevice> swtch, void* msg, size_t length);
 
   /**
    * Construct flow data from a matching key to build a flow
    * entry for adding, modifying, or deleting a flow.
    *
    * \param key The matching key data; used to create a flow that matches the packet.
-   * \param buffer_id The OpenFlow Buffer ID; used to run the actions on the packet if we add or modify the flow.
-   * \param command Whether to add, modify, or delete this flow.
-   * \param acts List of actions to execute.
-   * \param actions_len Length of the actions buffer.
-   * \param idle_timeout Flow expires if left inactive for this amount of time (specify OFP_FLOW_PERMANENT to disable feature).
-   * \param hard_timeout Flow expires after this amount of time (specify OFP_FLOW_PERMANENT to disable feature).
-   * \return Flow data that when passed to SetFlow will add, modify, or delete a flow it defines.
+   * \param buffer_id The OpenFlow Buffer ID; used to run the actions on the packet if we add or
+   * modify the flow. \param command Whether to add, modify, or delete this flow. \param acts List
+   * of actions to execute. \param actions_len Length of the actions buffer. \param idle_timeout
+   * Flow expires if left inactive for this amount of time (specify OFP_FLOW_PERMANENT to disable
+   * feature). \param hard_timeout Flow expires after this amount of time (specify
+   * OFP_FLOW_PERMANENT to disable feature). \return Flow data that when passed to SetFlow will add,
+   * modify, or delete a flow it defines.
    */
-  ofp_flow_mod* BuildFlow (sw_flow_key key, uint32_t buffer_id, uint16_t command, void* acts, size_t actions_len, int idle_timeout, int hard_timeout);
+  ofp_flow_mod* BuildFlow (sw_flow_key key,
+                           uint32_t buffer_id,
+                           uint16_t command,
+                           void* acts,
+                           size_t actions_len,
+                           int idle_timeout,
+                           int hard_timeout);
 
   /**
    * Get the packet type on the buffer, which can then be used
@@ -467,8 +477,8 @@ protected:
   uint8_t GetPacketType (ofpbuf* buffer);
 
   /// OpenFlowSwitchNetDevice container type
-  typedef std::set<Ptr<OpenFlowSwitchNetDevice> > Switches_t;
-  Switches_t m_switches;  ///< The collection of switches registered to this controller.
+  typedef std::set<Ptr<OpenFlowSwitchNetDevice>> Switches_t;
+  Switches_t m_switches; ///< The collection of switches registered to this controller.
 };
 
 /**
@@ -517,12 +527,13 @@ protected:
   /// Learned state
   struct LearnedState
   {
-    uint32_t port;                      ///< Learned port.
+    uint32_t port; ///< Learned port.
   };
-  Time m_expirationTime;                ///< Time it takes for learned MAC state entry/created flow to expire.
+
+  Time m_expirationTime; ///< Time it takes for learned MAC state entry/created flow to expire.
   /// Learned state type
   typedef std::map<Mac48Address, LearnedState> LearnState_t;
-  LearnState_t m_learnState;            ///< Learned state data.
+  LearnState_t m_learnState; ///< Learned state data.
 };
 
 /**
@@ -534,9 +545,16 @@ protected:
  * \param key The matching key for the flow tied to this list of actions.
  * \param actions A buffer of actions.
  * \param actions_len Length of actions buffer.
- * \param ignore_no_fwd If true, during port forwarding actions, ports that are set to not forward are forced to forward.
+ * \param ignore_no_fwd If true, during port forwarding actions, ports that are set to not forward
+ * are forced to forward.
  */
-void ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf* buffer, sw_flow_key *key, const ofp_action_header *actions, size_t actions_len, int ignore_no_fwd);
+void ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch,
+                     uint64_t packet_uid,
+                     ofpbuf* buffer,
+                     sw_flow_key* key,
+                     const ofp_action_header* actions,
+                     size_t actions_len,
+                     int ignore_no_fwd);
 
 /**
  * \brief Validates a list of flow table actions.
@@ -544,9 +562,11 @@ void ExecuteActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, of
  * \param key The matching key for the flow tied to this list of actions.
  * \param actions A buffer of actions.
  * \param actions_len Length of actions buffer.
- * \return If the action list validates, ACT_VALIDATION_OK is returned. Otherwise, a code for the OFPET_BAD_ACTION error type is returned.
+ * \return If the action list validates, ACT_VALIDATION_OK is returned. Otherwise, a code for the
+ * OFPET_BAD_ACTION error type is returned.
  */
-uint16_t ValidateActions (const sw_flow_key *key, const ofp_action_header *actions, size_t actions_len);
+uint16_t
+ValidateActions (const sw_flow_key* key, const ofp_action_header* actions, size_t actions_len);
 
 /**
  * \brief Executes a list of virtual port table entry actions.
@@ -558,16 +578,22 @@ uint16_t ValidateActions (const sw_flow_key *key, const ofp_action_header *actio
  * \param actions A buffer of actions.
  * \param actions_len Length of actions buffer.
  */
-void ExecuteVPortActions (Ptr<OpenFlowSwitchNetDevice> swtch, uint64_t packet_uid, ofpbuf* buffer, sw_flow_key *key, const ofp_action_header *actions, size_t actions_len);
+void ExecuteVPortActions (Ptr<OpenFlowSwitchNetDevice> swtch,
+                          uint64_t packet_uid,
+                          ofpbuf* buffer,
+                          sw_flow_key* key,
+                          const ofp_action_header* actions,
+                          size_t actions_len);
 
 /**
  * \brief Validates a list of virtual port table entry actions.
  *
  * \param actions A buffer of actions.
  * \param actions_len Length of actions buffer.
- * \return If the action list validates, ACT_VALIDATION_OK is returned. Otherwise, a code for the OFPET_BAD_ACTION error type is returned.
+ * \return If the action list validates, ACT_VALIDATION_OK is returned. Otherwise, a code for the
+ * OFPET_BAD_ACTION error type is returned.
  */
-uint16_t ValidateVPortActions (const ofp_action_header *actions, size_t actions_len);
+uint16_t ValidateVPortActions (const ofp_action_header* actions, size_t actions_len);
 
 /**
  * \brief Executes a vendor-defined action.
@@ -576,7 +602,7 @@ uint16_t ValidateVPortActions (const ofp_action_header *actions, size_t actions_
  * \param key The matching key for the flow tied to this list of actions.
  * \param ah Header of the action.
  */
-void ExecuteVendor (ofpbuf *buffer, const sw_flow_key *key, const ofp_action_header *ah);
+void ExecuteVendor (ofpbuf* buffer, const sw_flow_key* key, const ofp_action_header* ah);
 
 /**
  * \brief Validates a vendor-defined action.
@@ -584,9 +610,10 @@ void ExecuteVendor (ofpbuf *buffer, const sw_flow_key *key, const ofp_action_hea
  * \param key The matching key for the flow tied to this list of actions.
  * \param ah Header of the action.
  * \param len Length of the action.
- * \return If the action list validates, ACT_VALIDATION_OK is returned. Otherwise, a code for the OFPET_BAD_ACTION error type is returned.
+ * \return If the action list validates, ACT_VALIDATION_OK is returned. Otherwise, a code for the
+ * OFPET_BAD_ACTION error type is returned.
  */
-uint16_t ValidateVendor (const sw_flow_key *key, const ofp_action_header *ah, uint16_t len);
+uint16_t ValidateVendor (const sw_flow_key* key, const ofp_action_header* ah, uint16_t len);
 
 /*
  * From datapath.c
@@ -601,8 +628,8 @@ uint16_t ValidateVendor (const sw_flow_key *key, const ofp_action_header *ah, ui
 #define PKT_BUFFER_MASK (N_PKT_BUFFERS - 1)
 #define PKT_COOKIE_BITS (32 - PKT_BUFFER_BITS)
 
-}
+} // namespace ofi
 
-}
+} // namespace ns3
 
 #endif /* OPENFLOW_INTERFACE_H */

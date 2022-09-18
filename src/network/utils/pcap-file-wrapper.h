@@ -19,16 +19,19 @@
 #ifndef PCAP_FILE_WRAPPER_H
 #define PCAP_FILE_WRAPPER_H
 
-#include <cstring>
-#include <limits>
-#include <fstream>
-#include "ns3/ptr.h"
-#include "ns3/packet.h"
-#include "ns3/object.h"
-#include "ns3/nstime.h"
 #include "pcap-file.h"
 
-namespace ns3 {
+#include "ns3/nstime.h"
+#include "ns3/object.h"
+#include "ns3/packet.h"
+#include "ns3/ptr.h"
+
+#include <cstring>
+#include <fstream>
+#include <limits>
+
+namespace ns3
+{
 
 /**
  * A class that wraps a PcapFile as an ns3::Object and provides a higher-layer
@@ -47,7 +50,6 @@ public:
 
   PcapFileWrapper ();
   ~PcapFileWrapper ();
-
 
   /**
    * \return true if the 'fail' bit is set in the underlying iostream, false otherwise.
@@ -75,7 +77,7 @@ public:
    * \param mode String containing the access mode for the file.
    *
    */
-  void Open (std::string const &filename, std::ios::openmode mode);
+  void Open (const std::string& filename, std::ios::openmode mode);
 
   /**
    * Close the underlying pcap file.
@@ -130,7 +132,7 @@ public:
    * \param p Packet to write to the pcap file.
    *
    */
-  void Write (Time t, const Header &header, Ptr<const Packet> p);
+  void Write (Time t, const Header& header, Ptr<const Packet> p);
 
   /**
    * \brief Write the provided data buffer to the pcap file.
@@ -140,7 +142,7 @@ public:
    * \param length The size of the buffer.
    *
    */
-  void Write (Time t, uint8_t const *buffer, uint32_t length);
+  void Write (Time t, const uint8_t* buffer, uint32_t length);
 
   /**
    * \brief Read the next packet from the file.
@@ -148,9 +150,9 @@ public:
    * \param t Reference to packet timestamp as ns3::Time.
    * \returns a pointer to ns3::Packet.
    */
-  Ptr<Packet> Read (Time &t);
+  Ptr<Packet> Read (Time& t);
 
-/**
+  /**
    * \brief Returns the magic number of the pcap file as defined by the magic_number
    * field in the pcap global header.
    *
@@ -221,9 +223,9 @@ public:
   uint32_t GetDataLinkType (void);
 
 private:
-  PcapFile m_file; //!< Pcap file
+  PcapFile m_file;    //!< Pcap file
   uint32_t m_snapLen; //!< max length of saved packets
-  bool     m_nanosecMode; //!< Timestamps in nanosecond mode
+  bool m_nanosecMode; //!< Timestamps in nanosecond mode
 };
 
 } // namespace ns3

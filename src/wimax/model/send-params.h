@@ -18,14 +18,13 @@
  * Author: Jahanzeb Farooq <jahanzeb.farooq@sophia.inria.fr>
  */
 
-
-
 #ifndef SEND_PARAMS_H
 #define SEND_PARAMS_H
 
 #include <stdint.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 class WimaxPhy;
 
@@ -56,10 +55,12 @@ private:
 #ifndef OFDM_SEND_PARAMS_H
 #define OFDM_SEND_PARAMS_H
 
-#include <stdint.h>
 #include "ns3/packet-burst.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * OfdmSendParams class
@@ -76,10 +77,12 @@ public:
    */
   OfdmSendParams (Ptr<PacketBurst> burst, uint8_t modulationType, uint8_t direction);
   ~OfdmSendParams ();
+
   /**
    * \return the packet burst
    */
-  Ptr<PacketBurst> GetBurst () const
+  Ptr<PacketBurst>
+  GetBurst () const
   {
     return m_burst;
   }
@@ -87,7 +90,8 @@ public:
   /**
    * \return the modulation type
    */
-  uint8_t GetModulationType () const
+  uint8_t
+  GetModulationType () const
   {
     return m_modulationType;
   }
@@ -95,7 +99,8 @@ public:
   /**
    * \return the direction
    */
-  uint8_t GetDirection () const
+  uint8_t
+  GetDirection () const
   {
     return m_direction;
   }
@@ -103,7 +108,7 @@ public:
 private:
   Ptr<PacketBurst> m_burst; ///< packet burst
   uint8_t m_modulationType; ///< modulation type
-  uint8_t m_direction; ///< direction
+  uint8_t m_direction;      ///< direction
 };
 
 } // namespace ns3

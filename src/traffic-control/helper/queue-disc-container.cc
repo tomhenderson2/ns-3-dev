@@ -20,10 +20,12 @@
 
 #include "queue-disc-container.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 QueueDiscContainer::QueueDiscContainer ()
-{}
+{
+}
 
 QueueDiscContainer::QueueDiscContainer (Ptr<QueueDisc> qDisc)
 {

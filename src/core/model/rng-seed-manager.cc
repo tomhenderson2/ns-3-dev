@@ -18,11 +18,12 @@
  */
 
 #include "rng-seed-manager.h"
-#include "global-value.h"
+
 #include "attribute-helper.h"
-#include "uinteger.h"
 #include "config.h"
+#include "global-value.h"
 #include "log.h"
+#include "uinteger.h"
 
 /**
  * \file
@@ -30,7 +31,8 @@
  * ns3::RngSeedManager implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("RngSeedManager");
 
@@ -69,14 +71,15 @@ static ns3::GlobalValue g_rngRun ("RngRun",
                                   ns3::UintegerValue (1),
                                   ns3::MakeUintegerChecker<uint64_t> ());
 
-
-uint32_t RngSeedManager::GetSeed (void)
+uint32_t
+RngSeedManager::GetSeed (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
   UintegerValue seedValue;
   g_rngSeed.GetValue (seedValue);
   return static_cast<uint32_t> (seedValue.Get ());
 }
+
 void
 RngSeedManager::SetSeed (uint32_t seed)
 {
@@ -84,13 +87,15 @@ RngSeedManager::SetSeed (uint32_t seed)
   Config::SetGlobal ("RngSeed", UintegerValue (seed));
 }
 
-void RngSeedManager::SetRun (uint64_t run)
+void
+RngSeedManager::SetRun (uint64_t run)
 {
   NS_LOG_FUNCTION (run);
   Config::SetGlobal ("RngRun", UintegerValue (run));
 }
 
-uint64_t RngSeedManager::GetRun ()
+uint64_t
+RngSeedManager::GetRun ()
 {
   NS_LOG_FUNCTION_NOARGS ();
   UintegerValue value;
@@ -99,7 +104,8 @@ uint64_t RngSeedManager::GetRun ()
   return run;
 }
 
-uint64_t RngSeedManager::GetNextStreamIndex (void)
+uint64_t
+RngSeedManager::GetNextStreamIndex (void)
 {
   NS_LOG_FUNCTION_NOARGS ();
   uint64_t next = g_nextStreamIndex;

@@ -21,14 +21,15 @@
 #ifndef RIP_HEADER_H
 #define RIP_HEADER_H
 
-#include <list>
 #include "ns3/header.h"
 #include "ns3/ipv4-address.h"
-#include "ns3/packet.h"
 #include "ns3/ipv4-header.h"
+#include "ns3/packet.h"
 
+#include <list>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup rip
@@ -133,11 +134,11 @@ public:
   Ipv4Address GetNextHop (void) const;
 
 private:
-  uint16_t m_tag; //!< Route tag.
-  Ipv4Address m_prefix; //!< Advertised prefix.
+  uint16_t m_tag;        //!< Route tag.
+  Ipv4Address m_prefix;  //!< Advertised prefix.
   Ipv4Mask m_subnetMask; //!< Subnet mask.
   Ipv4Address m_nextHop; //!< Next hop.
-  uint32_t m_metric; //!< Route metric.
+  uint32_t m_metric;     //!< Route metric.
 };
 
 /**
@@ -147,7 +148,7 @@ private:
  * \param h the Routing Table Entry
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream & os, const RipRte & h);
+std::ostream& operator<< (std::ostream& os, const RipRte& h);
 
 /**
  * \ingroup rip
@@ -236,7 +237,7 @@ public:
   std::list<RipRte> GetRteList (void) const;
 
 private:
-  uint8_t m_command; //!< command type
+  uint8_t m_command;           //!< command type
   std::list<RipRte> m_rteList; //!< list of the RTEs in the message
 };
 
@@ -247,9 +248,8 @@ private:
  * \param h the Rip header
  * \returns the reference to the output stream
  */
-std::ostream & operator << (std::ostream & os, const RipHeader & h);
+std::ostream& operator<< (std::ostream& os, const RipHeader& h);
 
-}
+} // namespace ns3
 
 #endif /* Rip_HEADER_H */
-

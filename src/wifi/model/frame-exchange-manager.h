@@ -21,22 +21,25 @@
 #ifndef FRAME_EXCHANGE_MANAGER_H
 #define FRAME_EXCHANGE_MANAGER_H
 
-#include "ns3/object.h"
-#include "qos-txop.h"
-#include "wifi-tx-vector.h"
-#include "wifi-psdu.h"
-#include "wifi-mac.h"
 #include "mac-rx-middle.h"
 #include "mac-tx-middle.h"
+#include "qos-txop.h"
+#include "wifi-mac.h"
 #include "wifi-phy.h"
-#include "wifi-tx-timer.h"
+#include "wifi-psdu.h"
 #include "wifi-tx-parameters.h"
+#include "wifi-tx-timer.h"
+#include "wifi-tx-vector.h"
+
+#include "ns3/object.h"
 // Needed to compile wave bindings
-#include "ns3/wifi-protection-manager.h"
-#include "ns3/wifi-ack-manager.h"
 #include "channel-access-manager.h"
 
-namespace ns3 {
+#include "ns3/wifi-ack-manager.h"
+#include "ns3/wifi-protection-manager.h"
+
+namespace ns3
+{
 
 struct RxSignalInfo;
 struct WifiProtection;
@@ -62,11 +65,11 @@ public:
   /**
    * typedef for a callback to invoke when an MPDU is dropped.
    */
-  typedef Callback <void, WifiMacDropReason, Ptr<const WifiMacQueueItem> > DroppedMpdu;
+  typedef Callback<void, WifiMacDropReason, Ptr<const WifiMacQueueItem>> DroppedMpdu;
   /**
    * typedef for a callback to invoke when an MPDU is successfully acknowledged.
    */
-  typedef Callback <void, Ptr<const WifiMacQueueItem> > AckedMpdu;
+  typedef Callback<void, Ptr<const WifiMacQueueItem>> AckedMpdu;
 
   /**
    * Request the FrameExchangeManager to start a frame exchange sequence.
@@ -89,8 +92,10 @@ public:
    * \param txVector TxVector of the received PSDU
    * \param perMpduStatus per MPDU reception status
    */
-  void Receive (Ptr<WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                WifiTxVector txVector, std::vector<bool> perMpduStatus);
+  void Receive (Ptr<WifiPsdu> psdu,
+                RxSignalInfo rxSignalInfo,
+                WifiTxVector txVector,
+                std::vector<bool> perMpduStatus);
 
   /**
    * Set the ID of the link this Frame Exchange Manager is associated with.
@@ -300,8 +305,10 @@ protected:
    * \param txVector TxVector of the received PSDU
    * \param inAmpdu true if the MPDU is part of an A-MPDU
    */
-  virtual void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu, RxSignalInfo rxSignalInfo,
-                            const WifiTxVector& txVector, bool inAmpdu);
+  virtual void ReceiveMpdu (Ptr<WifiMacQueueItem> mpdu,
+                            RxSignalInfo rxSignalInfo,
+                            const WifiTxVector& txVector,
+                            bool inAmpdu);
 
   /**
    * This method is called when the reception of an A-MPDU including multiple
@@ -312,8 +319,10 @@ protected:
    * \param txVector TxVector of the received PSDU
    * \param perMpduStatus per MPDU reception status
    */
-  virtual void EndReceiveAmpdu (Ptr<const WifiPsdu> psdu, const RxSignalInfo& rxSignalInfo,
-                                const WifiTxVector& txVector, const std::vector<bool>& perMpduStatus);
+  virtual void EndReceiveAmpdu (Ptr<const WifiPsdu> psdu,
+                                const RxSignalInfo& rxSignalInfo,
+                                const WifiTxVector& txVector,
+                                const std::vector<bool>& perMpduStatus);
 
   /**
    * Perform the actions needed when a Normal Ack is received.
@@ -324,8 +333,11 @@ protected:
    * \param rxInfo the info on the received signal (\see RxSignalInfo)
    * \param snr the SNR at the receiver for the MPDU that was acknowledged
    */
-  virtual void ReceivedNormalAck (Ptr<WifiMacQueueItem> mpdu, const WifiTxVector& txVector,
-                                  const WifiTxVector& ackTxVector, const RxSignalInfo& rxInfo, double snr);
+  virtual void ReceivedNormalAck (Ptr<WifiMacQueueItem> mpdu,
+                                  const WifiTxVector& txVector,
+                                  const WifiTxVector& ackTxVector,
+                                  const RxSignalInfo& rxInfo,
+                                  double snr);
 
   /**
    * Notify other components that an MPDU was acknowledged.
@@ -377,7 +389,8 @@ protected:
    * \param txParams the TX parameters
    * \return the updated TX duration
    */
-  virtual Time GetTxDuration (uint32_t ppduPayloadSize, Mac48Address receiver,
+  virtual Time GetTxDuration (uint32_t ppduPayloadSize,
+                              Mac48Address receiver,
                               const WifiTxParameters& txParams) const;
 
   /**
@@ -398,7 +411,8 @@ protected:
    * \param txVector the given TXVECTOR
    * \return the size of the MPDU
    */
-  virtual uint32_t GetPsduSize (Ptr<const WifiMacQueueItem> mpdu, const WifiTxVector& txVector) const;
+  virtual uint32_t GetPsduSize (Ptr<const WifiMacQueueItem> mpdu,
+                                const WifiTxVector& txVector) const;
 
   Ptr<Txop> m_dcf;                                  //!< the DCF/EDCAF that gained channel access
   WifiTxTimer m_txTimer;                            //!< the timer set upon frame transmission
@@ -411,11 +425,11 @@ protected:
   Mac48Address m_self;                              //!< the MAC address of this device
   Mac48Address m_bssid;                             //!< BSSID address (Mac48Address)
   Time m_navEnd;                                    //!< NAV expiration time
-  uint8_t m_linkId;                                 //!< the ID of the link this object is associated with
-  uint16_t m_allowedWidth;                          //!< the allowed width in MHz for the current transmission
-  bool m_promisc;                                   //!< Flag if the device is operating in promiscuous mode
-  DroppedMpdu m_droppedMpduCallback;                //!< the dropped MPDU callback
-  AckedMpdu m_ackedMpduCallback;                    //!< the acknowledged MPDU callback
+  uint8_t m_linkId;                  //!< the ID of the link this object is associated with
+  uint16_t m_allowedWidth;           //!< the allowed width in MHz for the current transmission
+  bool m_promisc;                    //!< Flag if the device is operating in promiscuous mode
+  DroppedMpdu m_droppedMpduCallback; //!< the dropped MPDU callback
+  AckedMpdu m_ackedMpduCallback;     //!< the acknowledged MPDU callback
 
   /**
    * Forward an MPDU down to the PHY layer.
@@ -443,7 +457,8 @@ protected:
    *                         the latter is a fragment
    * \return the computed Duration/ID value
    */
-  virtual Time GetFrameDurationId (const WifiMacHeader& header, uint32_t size,
+  virtual Time GetFrameDurationId (const WifiMacHeader& header,
+                                   uint32_t size,
                                    const WifiTxParameters& txParams,
                                    Ptr<Packet> fragmentedPacket) const;
 
@@ -456,7 +471,8 @@ protected:
    * \param response the time taken by the response (acknowledgment) to the data frame
    * \return the computed Duration/ID value for the RTS frame
    */
-  virtual Time GetRtsDurationId (const WifiTxVector& rtsTxVector, Time txDuration, Time response) const;
+  virtual Time
+  GetRtsDurationId (const WifiTxVector& rtsTxVector, Time txDuration, Time response) const;
 
   /**
    * Send RTS to begin RTS-CTS-Data-Ack transaction.
@@ -492,8 +508,8 @@ protected:
    * \param response the time taken by the response (acknowledgment) to the data frame
    * \return the computed Duration/ID value for the CTS-to-self frame
    */
-  virtual Time GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector, Time txDuration,
-                                       Time response) const;
+  virtual Time
+  GetCtsToSelfDurationId (const WifiTxVector& ctsTxVector, Time txDuration, Time response) const;
 
   /**
    * Send CTS for a CTS-to-self mechanism.
@@ -577,14 +593,14 @@ private:
    */
   virtual void Reset (void);
 
-  Ptr<WifiMacQueueItem> m_mpdu;                   //!< the MPDU being transmitted
-  WifiTxParameters m_txParams;                    //!< the TX parameters for the current frame
-  Ptr<Packet> m_fragmentedPacket;                 //!< the MSDU being fragmented
-  bool m_moreFragments;                           //!< true if a fragment has to be sent after a SIFS
+  Ptr<WifiMacQueueItem> m_mpdu;   //!< the MPDU being transmitted
+  WifiTxParameters m_txParams;    //!< the TX parameters for the current frame
+  Ptr<Packet> m_fragmentedPacket; //!< the MSDU being fragmented
+  bool m_moreFragments;           //!< true if a fragment has to be sent after a SIFS
   Ptr<WifiProtectionManager> m_protectionManager; //!< Protection manager
   Ptr<WifiAckManager> m_ackManager;               //!< Acknowledgment manager
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* FRAME_EXCHANGE_MANAGER_H */

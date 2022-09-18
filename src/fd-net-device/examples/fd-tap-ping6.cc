@@ -44,21 +44,21 @@
 //
 //
 
+#include "ns3/core-module.h"
+#include "ns3/csma-module.h"
+#include "ns3/fd-net-device-module.h"
+#include "ns3/internet-apps-module.h"
+#include "ns3/internet-module.h"
+
 #include <sstream>
 #include <string>
-
-#include "ns3/core-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/csma-module.h"
-#include "ns3/internet-apps-module.h"
-#include "ns3/fd-net-device-module.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("TAPPing6Example");
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);

@@ -16,28 +16,29 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  * Authors: Rediet <getachew.redieteab@orange.com>
- *          Sébastien Deronne <sebastien.deronne@gmail.com> (for logic ported from wifi-phy and spectrum-wifi-phy)
- *          Mathieu Lacage <mathieu.lacage@sophia.inria.fr> (for logic ported from wifi-phy)
+ *          Sébastien Deronne <sebastien.deronne@gmail.com> (for logic ported from wifi-phy and
+ * spectrum-wifi-phy) Mathieu Lacage <mathieu.lacage@sophia.inria.fr> (for logic ported from
+ * wifi-phy)
  */
 
 #ifndef PHY_ENTITY_H
 #define PHY_ENTITY_H
 
-#include <list>
-#include <map>
-#include <tuple>
-#include <optional>
-#include <utility>
 #include "wifi-mpdu-type.h"
-#include "wifi-tx-vector.h"
 #include "wifi-phy-band.h"
 #include "wifi-ppdu.h"
-#include "wifi-mpdu-type.h"
-#include "wifi-ppdu.h"
+#include "wifi-tx-vector.h"
+
 #include "ns3/event-id.h"
-#include "ns3/simple-ref-count.h"
 #include "ns3/nstime.h"
+#include "ns3/simple-ref-count.h"
 #include "ns3/wifi-spectrum-value-helper.h"
+
+#include <list>
+#include <map>
+#include <optional>
+#include <tuple>
+#include <utility>
 
 /**
  * \file
@@ -48,7 +49,8 @@
  * - ns3::RxPowerWattPerChannelBand typedef
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 /// SignalNoiseDbm structure
 struct SignalNoiseDbm
@@ -74,7 +76,7 @@ struct RxSignalInfo
 /**
  * A map of the received power (Watts) for each band
  */
-typedef std::map <WifiSpectrumBand, double> RxPowerWattPerChannelBand;
+typedef std::map<WifiSpectrumBand, double> RxPowerWattPerChannelBand;
 
 class WifiPsdu;
 class WifiPhy;
@@ -95,7 +97,6 @@ class WifiPpdu;
 class PhyEntity : public SimpleRefCount<PhyEntity>
 {
 public:
-
   /**
    * Action to perform in case of RX failure.
    */
@@ -112,15 +113,18 @@ public:
   struct PhyFieldRxStatus
   {
     /* *NS_CHECK_STYLE_OFF* */
-    bool isSuccess {true}; //!< outcome (\c true if success) of the reception
-    WifiPhyRxfailureReason reason {UNKNOWN}; //!< failure reason
-    PhyRxFailureAction actionIfFailure {DROP}; //!< action to perform in case of failure \see PhyRxFailureAction
+    bool isSuccess{ true };                   //!< outcome (\c true if success) of the reception
+    WifiPhyRxfailureReason reason{ UNKNOWN }; //!< failure reason
+    PhyRxFailureAction actionIfFailure{
+      DROP
+    }; //!< action to perform in case of failure \see PhyRxFailureAction
     /**
      * Constructor setting outcome of reception.
      *
      * \param s \c true if success
      */
-    PhyFieldRxStatus (bool s) : isSuccess (s) {};
+    PhyFieldRxStatus (bool s)
+        : isSuccess (s){};
     /**
      * Constructor.
      *
@@ -128,7 +132,10 @@ public:
      * \param r reason of failure
      * \param a action to perform in case of failure
      */
-    PhyFieldRxStatus (bool s, WifiPhyRxfailureReason r, PhyRxFailureAction a) : isSuccess (s), reason (r), actionIfFailure (a) {};
+    PhyFieldRxStatus (bool s, WifiPhyRxfailureReason r, PhyRxFailureAction a)
+        : isSuccess (s),
+          reason (r),
+          actionIfFailure (a){};
     /* *NS_CHECK_STYLE_ON* */
   };
 
@@ -137,21 +144,27 @@ public:
    */
   struct SnrPer
   {
-    double snr {0.0}; ///< SNR in linear scale
-    double per {1.0}; ///< PER
+    double snr{ 0.0 }; ///< SNR in linear scale
+    double per{ 1.0 }; ///< PER
+
     /**
      * Default constructor.
      */
     SnrPer ()
-    {}
+    {
+    }
+
     /**
      * Constructor for SnrPer.
      *
      * \param s the SNR in linear scale
      * \param p the PER
      */
-    SnrPer (double s, double p) : snr (s), per (p)
-    {}
+    SnrPer (double s, double p)
+        : snr (s),
+          per (p)
+    {
+    }
   };
 
   /**
@@ -261,18 +274,23 @@ public:
    * \param band the frequency band
    * \param mpdutype the type of the MPDU as defined in WifiPhy::MpduType.
    * \param incFlag this flag is used to indicate that the variables need to be update or not
-   * This function is called a couple of times for the same packet so variables should not be increased each time.
-   * \param totalAmpduSize the total size of the previously transmitted MPDUs for the concerned A-MPDU.
-   * If incFlag is set, this parameter will be updated.
-   * \param totalAmpduNumSymbols the number of symbols previously transmitted for the MPDUs in the concerned A-MPDU,
-   * used for the computation of the number of symbols needed for the last MPDU.
+   * This function is called a couple of times for the same packet so variables should not be
+   * increased each time. \param totalAmpduSize the total size of the previously transmitted MPDUs
+   * for the concerned A-MPDU. If incFlag is set, this parameter will be updated. \param
+   * totalAmpduNumSymbols the number of symbols previously transmitted for the MPDUs in the
+   * concerned A-MPDU, used for the computation of the number of symbols needed for the last MPDU.
    * If incFlag is set, this parameter will be updated.
    * \param staId the STA-ID of the PSDU (only used for MU PPDUs)
    *
    * \return the duration of the PSDU
    */
-  virtual Time GetPayloadDuration (uint32_t size, const WifiTxVector& txVector, WifiPhyBand band, MpduType mpdutype,
-                                   bool incFlag, uint32_t &totalAmpduSize, double &totalAmpduNumSymbols,
+  virtual Time GetPayloadDuration (uint32_t size,
+                                   const WifiTxVector& txVector,
+                                   WifiPhyBand band,
+                                   MpduType mpdutype,
+                                   bool incFlag,
+                                   uint32_t& totalAmpduSize,
+                                   double& totalAmpduNumSymbols,
                                    uint16_t staId) const = 0;
 
   /**
@@ -284,7 +302,8 @@ public:
    * \param txVector the TXVECTOR to use to send the PSDU
    * \return a WifiConstPsduMap built from the given PSDU and the given TXVECTOR
    */
-  virtual WifiConstPsduMap GetWifiConstPsduMap (Ptr<const WifiPsdu> psdu, const WifiTxVector& txVector) const;
+  virtual WifiConstPsduMap GetWifiConstPsduMap (Ptr<const WifiPsdu> psdu,
+                                                const WifiTxVector& txVector) const;
 
   /**
    * Get the maximum PSDU size in bytes.
@@ -325,7 +344,8 @@ public:
    *
    * \return the amendment-specific WifiPpdu
    */
-  virtual Ptr<WifiPpdu> BuildPpdu (const WifiConstPsduMap & psdus, const WifiTxVector& txVector, Time ppduDuration);
+  virtual Ptr<WifiPpdu>
+  BuildPpdu (const WifiConstPsduMap& psdus, const WifiTxVector& txVector, Time ppduDuration);
 
   /**
    * Get the duration of the PPDU up to (but excluding) the given field.
@@ -362,7 +382,8 @@ public:
    * \param rxPowersW the receive power in W per band
    * \param rxDuration the duration of the PPDU
    */
-  virtual void StartReceivePreamble (Ptr<const WifiPpdu> ppdu, RxPowerWattPerChannelBand& rxPowersW,
+  virtual void StartReceivePreamble (Ptr<const WifiPpdu> ppdu,
+                                     RxPowerWattPerChannelBand& rxPowersW,
                                      Time rxDuration);
   /**
    * Start receiving a given field.
@@ -442,7 +463,8 @@ public:
    * \param duration the duration of the CCA state
    * \param channelType the channel type for which the CCA busy state is reported.
    */
-  virtual void NotifyCcaBusy (const Ptr<const WifiPpdu> ppdu, Time duration, WifiChannelListType channelType);
+  virtual void
+  NotifyCcaBusy (const Ptr<const WifiPpdu> ppdu, Time duration, WifiChannelListType channelType);
   /**
    * This function is called by SpectrumWifiPhy to send
    * the PPDU while performing amendment-specific actions.
@@ -470,7 +492,9 @@ public:
    *
    * \return the total amount of time this PHY will stay busy for the transmission of the PPDU
    */
-  virtual Time CalculateTxDuration (WifiConstPsduMap psduMap, const WifiTxVector& txVector, WifiPhyBand band) const;
+  virtual Time CalculateTxDuration (WifiConstPsduMap psduMap,
+                                    const WifiTxVector& txVector,
+                                    WifiPhyBand band) const;
   /**
    * Return the CCA threshold in dBm for a given channel type.
    * If the channel type is not provided, the default CCA threshold is returned.
@@ -479,14 +503,15 @@ public:
    * \param channelType the channel type
    * \return the CCA threshold in dBm
    */
-  virtual double GetCcaThreshold (const Ptr<const WifiPpdu> ppdu, WifiChannelListType channelType) const;
+  virtual double GetCcaThreshold (const Ptr<const WifiPpdu> ppdu,
+                                  WifiChannelListType channelType) const;
 
 protected:
   /**
    * A map of PPDU field elements per preamble type.
    * This corresponds to the different PPDU formats introduced by each amendment.
    */
-  typedef std::map<WifiPreamble, std::vector<WifiPpduField> > PpduFormats;
+  typedef std::map<WifiPreamble, std::vector<WifiPpduField>> PpduFormats;
 
   /**
    * A pair to hold modulation information: code rate and constellation size.
@@ -503,7 +528,7 @@ protected:
    *
    * \return the PPDU formats of the PHY
    */
-  virtual const PpduFormats & GetPpduFormats (void) const = 0;
+  virtual const PpduFormats& GetPpduFormats (void) const = 0;
 
   /**
    * Start receiving a given field, perform amendment-specific actions, and
@@ -626,13 +651,14 @@ protected:
    * \param psdu the arriving MPDU formatted as a PSDU
    * \param event the event holding incoming PPDU's information
    * \param staId the station ID of the PSDU (only used for MU)
-   * \param relativeMpduStart the relative start time of the MPDU within the A-MPDU. 0 for normal MPDUs
-   * \param mpduDuration the duration of the MPDU
+   * \param relativeMpduStart the relative start time of the MPDU within the A-MPDU. 0 for normal
+   * MPDUs \param mpduDuration the duration of the MPDU
    *
    * \return information on MPDU reception: status, signal power (dBm), and noise power (in dBm)
    */
   std::pair<bool, SignalNoiseDbm> GetReceptionStatus (Ptr<const WifiPsdu> psdu,
-                                                      Ptr<Event> event, uint16_t staId,
+                                                      Ptr<Event> event,
+                                                      uint16_t staId,
                                                       Time relativeMpduStart,
                                                       Time mpduDuration);
   /**
@@ -644,7 +670,11 @@ protected:
    * \param relativeStart the relative start time of the MPDU within the A-MPDU.
    * \param mpduDuration the duration of the MPDU
    */
-  void EndOfMpdu (Ptr<Event> event, Ptr<const WifiPsdu> psdu, size_t mpduIndex, Time relativeStart, Time mpduDuration);
+  void EndOfMpdu (Ptr<Event> event,
+                  Ptr<const WifiPsdu> psdu,
+                  size_t mpduIndex,
+                  Time relativeStart,
+                  Time mpduDuration);
 
   /**
    * Schedule end of MPDUs events.
@@ -662,8 +692,10 @@ protected:
    * \param staId the station ID of the PSDU (only used for MU)
    * \param statusPerMpdu reception status per MPDU
    */
-  virtual void RxPayloadSucceeded (Ptr<const WifiPsdu> psdu, RxSignalInfo rxSignalInfo,
-                                   const WifiTxVector& txVector, uint16_t staId,
+  virtual void RxPayloadSucceeded (Ptr<const WifiPsdu> psdu,
+                                   RxSignalInfo rxSignalInfo,
+                                   const WifiTxVector& txVector,
+                                   uint16_t staId,
                                    const std::vector<bool>& statusPerMpdu);
   /**
    * Perform amendment-specific actions when the payload is unsuccessfully received.
@@ -689,7 +721,8 @@ protected:
    * \param staId the station ID of the PSDU
    * \return a pair of channel width (MHz) and band
    */
-  virtual std::pair<uint16_t, WifiSpectrumBand> GetChannelWidthAndBand (const WifiTxVector& txVector, uint16_t staId) const;
+  virtual std::pair<uint16_t, WifiSpectrumBand>
+  GetChannelWidthAndBand (const WifiTxVector& txVector, uint16_t staId) const;
 
   /**
    * Abort the current reception.
@@ -735,7 +768,8 @@ protected:
    *
    * \return the reference to the map of current preamble events
    */
-  const std::map <std::pair<uint64_t, WifiPreamble>, Ptr<Event> > & GetCurrentPreambleEvents (void) const;
+  const std::map<std::pair<uint64_t, WifiPreamble>, Ptr<Event>>&
+  GetCurrentPreambleEvents (void) const;
   /**
    * Add an entry to the map of current preamble events (stored in WifiPhy).
    * Wrapper used by child classes.
@@ -750,7 +784,11 @@ protected:
    *
    * \copydoc InterferenceHelper::Add
    */
-  Ptr<Event> CreateInterferenceEvent (Ptr<const WifiPpdu> ppdu, const WifiTxVector& txVector, Time duration, RxPowerWattPerChannelBand& rxPower, bool isStartOfdmaRxing = false);
+  Ptr<Event> CreateInterferenceEvent (Ptr<const WifiPpdu> ppdu,
+                                      const WifiTxVector& txVector,
+                                      Time duration,
+                                      RxPowerWattPerChannelBand& rxPower,
+                                      bool isStartOfdmaRxing = false);
   /**
    * Update an event in WifiPhy's InterferenceHelper class.
    * Wrapper used by child classes.
@@ -783,7 +821,8 @@ protected:
    * This is a helper function to create the right TX PSD corresponding
    * to the amendment of this PHY.
    */
-  virtual Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW, Ptr<const WifiPpdu> ppdu) const = 0;
+  virtual Ptr<SpectrumValue> GetTxPowerSpectralDensity (double txPowerW,
+                                                        Ptr<const WifiPpdu> ppdu) const = 0;
 
   /**
    * Get the center frequency of the channel corresponding the current TxVector rather than
@@ -843,7 +882,8 @@ protected:
   virtual uint16_t GetRxChannelWidth (const WifiTxVector& txVector) const;
 
   /**
-   * Return the delay until CCA busy is ended for a given sensitivity threshold (in dBm) and a given band.
+   * Return the delay until CCA busy is ended for a given sensitivity threshold (in dBm) and a given
+   * band.
    *
    * \param thresholdDbm the CCA sensitivity threshold in dBm
    * \param band identify the requested band
@@ -869,37 +909,47 @@ protected:
    */
   std::tuple<double, double, double> GetTxMaskRejectionParams (void) const;
 
-  using CcaIndication = std::optional<std::pair<Time, WifiChannelListType> >; //!< CCA end time and its corresponding channel list type (can be std::nullopt if IDLE)
+  using CcaIndication
+      = std::optional<std::pair<Time, WifiChannelListType>>; //!< CCA end time and its corresponding
+                                                             //!< channel list type (can be
+                                                             //!< std::nullopt if IDLE)
 
   /**
-   * Get CCA end time and its corresponding channel list type when a new signal has been received by the PHY.
+   * Get CCA end time and its corresponding channel list type when a new signal has been received by
+   * the PHY.
    *
    * \param ppdu the incoming PPDU or nullptr for any signal
-   * \return CCA end time and its corresponding channel list type when a new signal has been received by the PHY,
-   *         or std::nullopt if all channel list types are IDLE.
+   * \return CCA end time and its corresponding channel list type when a new signal has been
+   * received by the PHY, or std::nullopt if all channel list types are IDLE.
    */
   virtual CcaIndication GetCcaIndication (const Ptr<const WifiPpdu> ppdu);
 
   Ptr<WifiPhy> m_wifiPhy;          //!< Pointer to the owning WifiPhy
-  Ptr<WifiPhyStateHelper> m_state; //!< Pointer to WifiPhyStateHelper of the WifiPhy (to make it reachable for child classes)
+  Ptr<WifiPhyStateHelper> m_state; //!< Pointer to WifiPhyStateHelper of the WifiPhy (to make it
+                                   //!< reachable for child classes)
 
-  std::list<WifiMode> m_modeList;  //!< the list of supported modes
+  std::list<WifiMode> m_modeList; //!< the list of supported modes
 
-  std::vector <EventId> m_endPreambleDetectionEvents; //!< the end of preamble detection events
-  std::vector <EventId> m_endOfMpduEvents; //!< the end of MPDU events (only used for A-MPDUs)
+  std::vector<EventId> m_endPreambleDetectionEvents; //!< the end of preamble detection events
+  std::vector<EventId> m_endOfMpduEvents; //!< the end of MPDU events (only used for A-MPDUs)
 
-  std::vector <EventId> m_endRxPayloadEvents; //!< the end of receive events (only one unless UL MU reception)
+  std::vector<EventId>
+      m_endRxPayloadEvents; //!< the end of receive events (only one unless UL MU reception)
 
   /**
    * A pair of a UID and STA_ID
    */
-  typedef std::pair <uint64_t /* UID */, uint16_t /* STA-ID */> UidStaIdPair;
+  typedef std::pair<uint64_t /* UID */, uint16_t /* STA-ID */> UidStaIdPair;
 
-  std::map<UidStaIdPair, std::vector<bool> > m_statusPerMpduMap; //!< Map of the current reception status per MPDU that is filled in as long as MPDUs are being processed by the PHY in case of an A-MPDU
-  std::map<UidStaIdPair, SignalNoiseDbm> m_signalNoiseMap; //!< Map of the latest signal power and noise power in dBm (noise power includes the noise figure)
+  std::map<UidStaIdPair, std::vector<bool>>
+      m_statusPerMpduMap; //!< Map of the current reception status per MPDU that is filled in as
+                          //!< long as MPDUs are being processed by the PHY in case of an A-MPDU
+  std::map<UidStaIdPair, SignalNoiseDbm>
+      m_signalNoiseMap; //!< Map of the latest signal power and noise power in dBm (noise power
+                        //!< includes the noise figure)
 
   static uint64_t m_globalPpduUid; //!< Global counter of the PPDU UID
-}; //class PhyEntity
+};                                 // class PhyEntity
 
 /**
  * \brief Stream insertion operator.
@@ -908,7 +958,7 @@ protected:
  * \param action the action to perform in case of failure
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const PhyEntity::PhyRxFailureAction &action);
+std::ostream& operator<< (std::ostream& os, const PhyEntity::PhyRxFailureAction& action);
 /**
  * \brief Stream insertion operator.
  *
@@ -916,8 +966,8 @@ std::ostream& operator<< (std::ostream& os, const PhyEntity::PhyRxFailureAction 
  * \param status the status of the reception of a PPDU field
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const PhyEntity::PhyFieldRxStatus &status);
+std::ostream& operator<< (std::ostream& os, const PhyEntity::PhyFieldRxStatus& status);
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* PHY_ENTITY_H */

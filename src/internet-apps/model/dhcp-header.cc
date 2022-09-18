@@ -22,13 +22,15 @@
  *
  */
 
+#include "dhcp-header.h"
+
+#include "ns3/address-utils.h"
 #include "ns3/assert.h"
 #include "ns3/log.h"
 #include "ns3/simulator.h"
-#include "ns3/address-utils.h"
-#include "dhcp-header.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DhcpHeader");
 NS_OBJECT_ENSURE_REGISTERED (DhcpHeader);
@@ -68,9 +70,11 @@ DhcpHeader::DhcpHeader ()
 }
 
 DhcpHeader::~DhcpHeader ()
-{}
+{
+}
 
-void DhcpHeader::SetType (uint8_t type)
+void
+DhcpHeader::SetType (uint8_t type)
 {
   if (m_opt[OP_MSGTYPE] == false)
     {
@@ -78,67 +82,78 @@ void DhcpHeader::SetType (uint8_t type)
       m_opt[OP_MSGTYPE] = true;
     }
   m_op = type;
-  m_bootp = (m_op == 0||m_op == 2) ? 1 : 2;
+  m_bootp = (m_op == 0 || m_op == 2) ? 1 : 2;
 }
 
-uint8_t DhcpHeader::GetType (void) const
+uint8_t
+DhcpHeader::GetType (void) const
 {
   return m_op;
 }
 
-void DhcpHeader::SetHWType (uint8_t htype, uint8_t hlen)
+void
+DhcpHeader::SetHWType (uint8_t htype, uint8_t hlen)
 {
   m_hType = htype;
   m_hLen = hlen;
 }
 
-void DhcpHeader::SetTran (uint32_t tran)
+void
+DhcpHeader::SetTran (uint32_t tran)
 {
   m_xid = tran;
 }
 
-uint32_t DhcpHeader::GetTran (void) const
+uint32_t
+DhcpHeader::GetTran (void) const
 {
   return m_xid;
 }
 
-void DhcpHeader::SetTime ()
+void
+DhcpHeader::SetTime ()
 {
-  m_secs = (uint16_t) Simulator::Now ().GetSeconds ();
+  m_secs = (uint16_t)Simulator::Now ().GetSeconds ();
 }
 
-void DhcpHeader::SetChaddr (Address addr)
+void
+DhcpHeader::SetChaddr (Address addr)
 {
   std::memset (m_chaddr, 0, 16);
   NS_ASSERT_MSG (addr.GetLength () <= 16, "Address length too big");
   addr.CopyTo (m_chaddr);
 }
 
-void DhcpHeader::SetChaddr (uint8_t* addr, uint8_t len)
+void
+DhcpHeader::SetChaddr (uint8_t* addr, uint8_t len)
 {
   std::memset (m_chaddr, 0, 16);
   NS_ASSERT_MSG (len <= 16, "Address length too big");
   std::memcpy (m_chaddr, addr, len);
 }
 
-Address DhcpHeader::GetChaddr ()
+Address
+DhcpHeader::GetChaddr ()
 {
   Address addr;
   addr.CopyFrom (m_chaddr, 16);
   return addr;
 }
 
-void DhcpHeader::SetYiaddr (Ipv4Address addr)
+void
+DhcpHeader::SetYiaddr (Ipv4Address addr)
 {
   m_yiAddr = addr;
 }
 
-Ipv4Address DhcpHeader::GetYiaddr (void) const
+Ipv4Address
+DhcpHeader::GetYiaddr (void) const
 {
   return m_yiAddr;
 }
 
-void DhcpHeader::SetDhcps (Ipv4Address addr)
+void
+DhcpHeader::SetDhcps (Ipv4Address addr)
 {
   if (m_opt[OP_SERVID] == false)
     {
@@ -148,12 +163,14 @@ void DhcpHeader::SetDhcps (Ipv4Address addr)
   m_dhcps = addr;
 }
 
-Ipv4Address DhcpHeader::GetDhcps (void) const
+Ipv4Address
+DhcpHeader::GetDhcps (void) const
 {
   return m_dhcps;
 }
 
-void DhcpHeader::SetReq (Ipv4Address addr)
+void
+DhcpHeader::SetReq (Ipv4Address addr)
 {
   if (m_opt[OP_ADDREQ] == false)
     {
@@ -163,12 +180,14 @@ void DhcpHeader::SetReq (Ipv4Address addr)
   m_req = addr;
 }
 
-Ipv4Address DhcpHeader::GetReq (void) const
+Ipv4Address
+DhcpHeader::GetReq (void) const
 {
   return m_req;
 }
 
-void DhcpHeader::SetMask (uint32_t addr)
+void
+DhcpHeader::SetMask (uint32_t addr)
 {
   if (m_opt[OP_MASK] == false)
     {
@@ -178,12 +197,14 @@ void DhcpHeader::SetMask (uint32_t addr)
   m_mask = addr;
 }
 
-uint32_t DhcpHeader::GetMask (void) const
+uint32_t
+DhcpHeader::GetMask (void) const
 {
   return m_mask;
 }
 
-void DhcpHeader::SetRouter (Ipv4Address addr)
+void
+DhcpHeader::SetRouter (Ipv4Address addr)
 {
   if (m_opt[OP_ROUTE] == false)
     {
@@ -193,12 +214,14 @@ void DhcpHeader::SetRouter (Ipv4Address addr)
   m_route = addr;
 }
 
-Ipv4Address DhcpHeader::GetRouter (void) const
+Ipv4Address
+DhcpHeader::GetRouter (void) const
 {
   return m_route;
 }
 
-void DhcpHeader::SetLease (uint32_t time)
+void
+DhcpHeader::SetLease (uint32_t time)
 {
   if (m_opt[OP_LEASE] == false)
     {
@@ -208,12 +231,14 @@ void DhcpHeader::SetLease (uint32_t time)
   m_lease = time;
 }
 
-uint32_t DhcpHeader::GetLease (void) const
+uint32_t
+DhcpHeader::GetLease (void) const
 {
   return m_lease;
 }
 
-void DhcpHeader::SetRenew (uint32_t time)
+void
+DhcpHeader::SetRenew (uint32_t time)
 {
   if (m_opt[OP_RENEW] == false)
     {
@@ -223,12 +248,14 @@ void DhcpHeader::SetRenew (uint32_t time)
   m_renew = time;
 }
 
-uint32_t DhcpHeader::GetRenew (void) const
+uint32_t
+DhcpHeader::GetRenew (void) const
 {
   return m_renew;
 }
 
-void DhcpHeader::SetRebind (uint32_t time)
+void
+DhcpHeader::SetRebind (uint32_t time)
 {
   if (m_opt[OP_REBIND] == false)
     {
@@ -238,12 +265,14 @@ void DhcpHeader::SetRebind (uint32_t time)
   m_rebind = time;
 }
 
-uint32_t DhcpHeader::GetRebind (void) const
+uint32_t
+DhcpHeader::GetRebind (void) const
 {
   return m_rebind;
 }
 
-void DhcpHeader::ResetOpt ()
+void
+DhcpHeader::ResetOpt ()
 {
   m_len = 241;
   int i;
@@ -253,27 +282,30 @@ void DhcpHeader::ResetOpt ()
     }
 }
 
-uint32_t DhcpHeader::GetSerializedSize (void) const
+uint32_t
+DhcpHeader::GetSerializedSize (void) const
 {
   return m_len;
 }
 
-TypeId DhcpHeader::GetTypeId (void)
+TypeId
+DhcpHeader::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DhcpHeader")
-    .SetParent<Header> ()
-    .SetGroupName ("Internet-Apps")
-    .AddConstructor<DhcpHeader> ()
-  ;
+                          .SetParent<Header> ()
+                          .SetGroupName ("Internet-Apps")
+                          .AddConstructor<DhcpHeader> ();
   return tid;
 }
 
-TypeId DhcpHeader::GetInstanceTypeId (void) const
+TypeId
+DhcpHeader::GetInstanceTypeId (void) const
 {
   return GetTypeId ();
 }
 
-void DhcpHeader::Print (std::ostream &os) const
+void
+DhcpHeader::Print (std::ostream& os) const
 {
   os << "(type=" << m_op << ")";
 }
@@ -288,15 +320,15 @@ DhcpHeader::Serialize (Buffer::Iterator start) const
   i.WriteU8 (m_hops);
   i.WriteU32 (m_xid);
   i.WriteHtonU16 (m_secs);
-  i.WriteU16 ( m_flags);
+  i.WriteU16 (m_flags);
   WriteTo (i, m_ciAddr);
   WriteTo (i, m_yiAddr);
   WriteTo (i, m_siAddr);
   WriteTo (i, m_giAddr);
   i.Write (m_chaddr, 16);
-  i.Write (m_sname,64);
-  i.Write (m_file,128);
-  i.Write (m_magic_cookie,4);
+  i.Write (m_sname, 64);
+  i.Write (m_file, 128);
+  i.Write (m_magic_cookie, 4);
   if (m_opt[OP_MASK])
     {
       i.WriteU8 (OP_MASK);
@@ -348,7 +380,8 @@ DhcpHeader::Serialize (Buffer::Iterator start) const
   i.WriteU8 (OP_END);
 }
 
-uint32_t DhcpHeader::Deserialize (Buffer::Iterator start)
+uint32_t
+DhcpHeader::Deserialize (Buffer::Iterator start)
 {
   uint32_t len, clen = start.GetSize ();
   if (clen < 240)
@@ -372,7 +405,8 @@ uint32_t DhcpHeader::Deserialize (Buffer::Iterator start)
   i.Read (m_sname, 64);
   i.Read (m_file, 128);
   i.Read (m_magic_cookie, 4);
-  if ( m_magic_cookie[0] != 99 || m_magic_cookie[1] != 130 || m_magic_cookie[2] != 83 || m_magic_cookie[3] != 99)
+  if (m_magic_cookie[0] != 99 || m_magic_cookie[1] != 130 || m_magic_cookie[2] != 83
+      || m_magic_cookie[3] != 99)
     {
       NS_LOG_WARN ("Malformed Packet");
       return 0;
@@ -394,116 +428,116 @@ uint32_t DhcpHeader::Deserialize (Buffer::Iterator start)
         }
       switch (option)
         {
-          case OP_MASK:
-            if (len + 5 < clen)
-              {
-                i.ReadU8 ();
-                m_mask = i.ReadNtohU32 ();
-                len += 5;
-              }
-            else
-              {
-                NS_LOG_WARN ("Malformed Packet");
-                return 0;
-              }
-            break;
-          case OP_ROUTE:
-            if (len + 5 < clen)
-              {
-                i.ReadU8 ();
-                ReadFrom (i, m_route);
-                len += 5;
-              }
-            else
-              {
-                NS_LOG_WARN ("Malformed Packet");
-                return 0;
-              }
-            break;
-          case OP_MSGTYPE:
-            if (len + 2 < clen)
-              {
-                i.ReadU8 ();
-                m_op = (i.ReadU8 () - 1);
-                len += 2;
-              }
-            else
-              {
-                NS_LOG_WARN ("Malformed Packet");
-                return 0;
-              }
-            break;
-          case OP_SERVID:
-            if (len + 5 < clen)
-              {
-                i.ReadU8 ();
-                ReadFrom (i, m_dhcps);
-                len += 5;
-              }
-            else
-              {
-                NS_LOG_WARN ("Malformed Packet");
-                return 0;
-              }
-            break;
-          case OP_ADDREQ:
-            if (len + 5 < clen)
-              {
-                i.ReadU8 ();
-                ReadFrom (i, m_req);
-                len += 5;
-              }
-            else
-              {
-                NS_LOG_WARN ("Malformed Packet");
-                return 0;
-              }
-            break;
-          case OP_LEASE:
-            if (len + 5 < clen)
-              {
-                i.ReadU8 ();
-                m_lease = i.ReadNtohU32 ();
-                len += 5;
-              }
-            else
-              {
-                NS_LOG_WARN ("Malformed Packet");
-                return 0;
-              }
-            break;
-          case OP_RENEW:
-            if (len + 5 < clen)
-              {
-                i.ReadU8 ();
-                m_renew = i.ReadNtohU32 ();
-                len += 5;
-              }
-            else
-              {
-                NS_LOG_WARN ("Malformed Packet");
-                return 0;
-              }
-            break;
-          case OP_REBIND:
-            if (len + 5 < clen)
-              {
-                i.ReadU8 ();
-                m_rebind = i.ReadNtohU32 ();
-                len += 5;
-              }
-            else
-              {
-                NS_LOG_WARN ("Malformed Packet");
-                return 0;
-              }
-            break;
-          case OP_END:
-            loop = false;
-            break;
-          default:
-            NS_LOG_WARN ("Malformed Packet");
-            return 0;
+        case OP_MASK:
+          if (len + 5 < clen)
+            {
+              i.ReadU8 ();
+              m_mask = i.ReadNtohU32 ();
+              len += 5;
+            }
+          else
+            {
+              NS_LOG_WARN ("Malformed Packet");
+              return 0;
+            }
+          break;
+        case OP_ROUTE:
+          if (len + 5 < clen)
+            {
+              i.ReadU8 ();
+              ReadFrom (i, m_route);
+              len += 5;
+            }
+          else
+            {
+              NS_LOG_WARN ("Malformed Packet");
+              return 0;
+            }
+          break;
+        case OP_MSGTYPE:
+          if (len + 2 < clen)
+            {
+              i.ReadU8 ();
+              m_op = (i.ReadU8 () - 1);
+              len += 2;
+            }
+          else
+            {
+              NS_LOG_WARN ("Malformed Packet");
+              return 0;
+            }
+          break;
+        case OP_SERVID:
+          if (len + 5 < clen)
+            {
+              i.ReadU8 ();
+              ReadFrom (i, m_dhcps);
+              len += 5;
+            }
+          else
+            {
+              NS_LOG_WARN ("Malformed Packet");
+              return 0;
+            }
+          break;
+        case OP_ADDREQ:
+          if (len + 5 < clen)
+            {
+              i.ReadU8 ();
+              ReadFrom (i, m_req);
+              len += 5;
+            }
+          else
+            {
+              NS_LOG_WARN ("Malformed Packet");
+              return 0;
+            }
+          break;
+        case OP_LEASE:
+          if (len + 5 < clen)
+            {
+              i.ReadU8 ();
+              m_lease = i.ReadNtohU32 ();
+              len += 5;
+            }
+          else
+            {
+              NS_LOG_WARN ("Malformed Packet");
+              return 0;
+            }
+          break;
+        case OP_RENEW:
+          if (len + 5 < clen)
+            {
+              i.ReadU8 ();
+              m_renew = i.ReadNtohU32 ();
+              len += 5;
+            }
+          else
+            {
+              NS_LOG_WARN ("Malformed Packet");
+              return 0;
+            }
+          break;
+        case OP_REBIND:
+          if (len + 5 < clen)
+            {
+              i.ReadU8 ();
+              m_rebind = i.ReadNtohU32 ();
+              len += 5;
+            }
+          else
+            {
+              NS_LOG_WARN ("Malformed Packet");
+              return 0;
+            }
+          break;
+        case OP_END:
+          loop = false;
+          break;
+        default:
+          NS_LOG_WARN ("Malformed Packet");
+          return 0;
         }
     }
   while (loop);

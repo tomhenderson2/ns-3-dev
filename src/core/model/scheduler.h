@@ -21,8 +21,9 @@
 #ifndef SCHEDULER_H
 #define SCHEDULER_H
 
-#include <stdint.h>
 #include "object.h"
+
+#include <stdint.h>
 
 /**
  * \file
@@ -32,7 +33,8 @@
  * ns3::Scheduler::EventKey declarations.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class EventImpl;
 
@@ -167,10 +169,11 @@ public:
    */
   struct EventKey
   {
-    uint64_t m_ts;         /**< Event time stamp. */
-    uint32_t m_uid;        /**< Event unique id. */
-    uint32_t m_context;    /**< Event context. */
+    uint64_t m_ts;      /**< Event time stamp. */
+    uint32_t m_uid;     /**< Event unique id. */
+    uint32_t m_context; /**< Event context. */
   };
+
   /**
    * \ingroup events
    * Scheduler event.
@@ -180,8 +183,8 @@ public:
    */
   struct Event
   {
-    EventImpl *impl;       /**< Pointer to the event implementation. */
-    EventKey key;          /**< Key for sorting and ordering Events. */
+    EventImpl* impl; /**< Pointer to the event implementation. */
+    EventKey key;    /**< Key for sorting and ordering Events. */
   };
 
   /** Destructor. */
@@ -192,7 +195,7 @@ public:
    *
    * \param [in] ev Event to store in the event list
    */
-  virtual void Insert (const Event &ev) = 0;
+  virtual void Insert (const Event& ev) = 0;
   /**
    * Test if the schedule is empty.
    *
@@ -223,7 +226,7 @@ public:
    *
    * \param [in] ev The event to remove
    */
-  virtual void Remove (const Event &ev) = 0;
+  virtual void Remove (const Event& ev) = 0;
 };
 
 /**
@@ -234,8 +237,8 @@ public:
  * \param [in] b The second event.
  * \returns \c true if \c a != \c b
  */
-inline bool operator == (const Scheduler::EventKey &a,
-                         const Scheduler::EventKey &b)
+inline bool
+operator== (const Scheduler::EventKey& a, const Scheduler::EventKey& b)
 {
   return a.m_uid == b.m_uid;
 }
@@ -248,8 +251,8 @@ inline bool operator == (const Scheduler::EventKey &a,
  * \param [in] b The second event.
  * \returns \c true if \c a != \c b
  */
-inline bool operator != (const Scheduler::EventKey &a,
-                         const Scheduler::EventKey &b)
+inline bool
+operator!= (const Scheduler::EventKey& a, const Scheduler::EventKey& b)
 {
   return a.m_uid != b.m_uid;
 }
@@ -267,15 +270,14 @@ inline bool operator != (const Scheduler::EventKey &a,
  * \param [in] b The second event.
  * \returns \c true if \c a < \c b
  */
-inline bool operator < (const Scheduler::EventKey &a,
-                        const Scheduler::EventKey &b)
+inline bool
+operator<(const Scheduler::EventKey& a, const Scheduler::EventKey& b)
 {
   if (a.m_ts < b.m_ts)
     {
       return true;
     }
-  else if (a.m_ts == b.m_ts
-           && a.m_uid < b.m_uid)
+  else if (a.m_ts == b.m_ts && a.m_uid < b.m_uid)
     {
       return true;
     }
@@ -292,15 +294,14 @@ inline bool operator < (const Scheduler::EventKey &a,
  * \param [in] b The second event.
  * \returns \c true if \c a > \c b
  */
-inline bool operator > (const Scheduler::EventKey &a,
-                        const Scheduler::EventKey &b)
+inline bool
+operator> (const Scheduler::EventKey& a, const Scheduler::EventKey& b)
 {
   if (a.m_ts > b.m_ts)
     {
       return true;
     }
-  else if (a.m_ts == b.m_ts
-           && a.m_uid > b.m_uid)
+  else if (a.m_ts == b.m_ts && a.m_uid > b.m_uid)
     {
       return true;
     }
@@ -317,8 +318,8 @@ inline bool operator > (const Scheduler::EventKey &a,
  * \param [in] b The second event.
  * \returns \c true if \c a == \c b
  */
-inline bool operator == (const Scheduler::Event &a,
-                         const Scheduler::Event &b)
+inline bool
+operator== (const Scheduler::Event& a, const Scheduler::Event& b)
 {
   return a.key == b.key;
 }
@@ -330,8 +331,8 @@ inline bool operator == (const Scheduler::Event &a,
  * \param [in] b The second event.
  * \returns \c true if \c a != \c b
  */
-inline bool operator != (const Scheduler::Event &a,
-                         const Scheduler::Event &b)
+inline bool
+operator!= (const Scheduler::Event& a, const Scheduler::Event& b)
 {
   return a.key != b.key;
 }
@@ -343,8 +344,8 @@ inline bool operator != (const Scheduler::Event &a,
  * \param [in] b The second event.
  * \returns \c true if \c a < \c b
  */
-inline bool operator < (const Scheduler::Event &a,
-                        const Scheduler::Event &b)
+inline bool
+operator<(const Scheduler::Event& a, const Scheduler::Event& b)
 {
   return a.key < b.key;
 }
@@ -356,14 +357,12 @@ inline bool operator < (const Scheduler::Event &a,
  * \param [in] b The second event.
  * \returns \c true if \c a > \c b
  */
-inline bool operator > (const Scheduler::Event &a,
-                        const Scheduler::Event &b)
+inline bool
+operator> (const Scheduler::Event& a, const Scheduler::Event& b)
 {
   return a.key > b.key;
 }
 
-
 } // namespace ns3
-
 
 #endif /* SCHEDULER_H */

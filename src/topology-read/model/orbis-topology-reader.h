@@ -30,8 +30,8 @@
  * ns3::OrbisTopologyReader declaration.
  */
 
-namespace ns3 {
-
+namespace ns3
+{
 
 // ------------------------------------------------------------
 // --------------------------------------------
@@ -59,8 +59,8 @@ public:
   virtual ~OrbisTopologyReader ();
 
   // Delete copy constructor and assignment operator to avoid misuse
-  OrbisTopologyReader (const OrbisTopologyReader &) = delete;
-  OrbisTopologyReader & operator = (const OrbisTopologyReader &) = delete;
+  OrbisTopologyReader (const OrbisTopologyReader&) = delete;
+  OrbisTopologyReader& operator= (const OrbisTopologyReader&) = delete;
 
   /**
    * \brief Main topology reading function.
@@ -78,8 +78,6 @@ public:
 };
 
 // end namespace ns3
-}
-
+} // namespace ns3
 
 #endif /* ORBIS_TOPOLOGY_READER_H */
-

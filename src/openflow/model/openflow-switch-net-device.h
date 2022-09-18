@@ -18,37 +18,36 @@
 
 /**
  * \defgroup openflow OpenFlow Switch Device
- * This section documents the API of the ns-3 OpenFlow module. For a generic functional description, please refer to the ns-3 manual.
+ * This section documents the API of the ns-3 OpenFlow module. For a generic functional description,
+ * please refer to the ns-3 manual.
  */
 
 #ifndef OPENFLOW_SWITCH_NET_DEVICE_H
 #define OPENFLOW_SWITCH_NET_DEVICE_H
 
-#include "ns3/simulator.h"
+#include "openflow-interface.h"
+
+#include "ns3/arp-header.h"
+#include "ns3/arp-l3-protocol.h"
+#include "ns3/bridge-channel.h"
+#include "ns3/enum.h"
+#include "ns3/ethernet-header.h"
+#include "ns3/integer.h"
+#include "ns3/ipv4-l3-protocol.h"
 #include "ns3/log.h"
 #include "ns3/mac48-address.h"
-
-#include "ns3/ethernet-header.h"
-#include "ns3/arp-header.h"
+#include "ns3/node.h"
+#include "ns3/simulator.h"
+#include "ns3/string.h"
 #include "ns3/tcp-header.h"
 #include "ns3/udp-header.h"
-
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/arp-l3-protocol.h"
-
-#include "ns3/bridge-channel.h"
-#include "ns3/node.h"
-#include "ns3/enum.h"
-#include "ns3/string.h"
-#include "ns3/integer.h"
 #include "ns3/uinteger.h"
 
 #include <map>
 #include <set>
 
-#include "openflow-interface.h"
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup openflow
@@ -85,7 +84,6 @@ namespace ns3 {
  * \defgroup openflow-tests OpenFlow module tests
  */
 
-
 /**
  * \ingroup openflow
  * \brief A net device that switches multiple LAN segments via an OpenFlow-compatible flow table
@@ -113,10 +111,10 @@ public:
    * @{
    */
   /** \returns The descriptive string. */
-  static const char * GetManufacturerDescription ();
-  static const char * GetHardwareDescription ();
-  static const char * GetSoftwareDescription ();
-  static const char * GetSerialNumber ();
+  static const char* GetManufacturerDescription ();
+  static const char* GetHardwareDescription ();
+  static const char* GetSoftwareDescription ();
+  static const char* GetSerialNumber ();
   /**@}*/
 
   OpenFlowSwitchNetDevice ();
@@ -160,7 +158,7 @@ public:
    * \param ovpm The data for adding a virtual port.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int AddVPort (const ofp_vport_mod *ovpm);
+  int AddVPort (const ofp_vport_mod* ovpm);
 
   /**
    * \brief Stats callback is ready for a dump.
@@ -170,7 +168,7 @@ public:
    * \param cb_ The callback data.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int StatsDump (ofi::StatsDumpCallback *cb_);
+  int StatsDump (ofi::StatsDumpCallback* cb_);
 
   /**
    * \brief Stats callback is done.
@@ -179,18 +177,21 @@ public:
    *
    * \param cb_ The callback data.
    */
-  void StatsDone (ofi::StatsDumpCallback *cb_);
+  void StatsDone (ofi::StatsDumpCallback* cb_);
 
   /**
-   * \brief Called from the OpenFlow Interface to output the Packet on either a Port or the Controller
+   * \brief Called from the OpenFlow Interface to output the Packet on either a Port or the
+   * Controller
    *
    * \param packet_uid Packet UID; used to fetch the packet and its metadata.
    * \param in_port The index of the port the Packet was initially received on.
-   * \param max_len The maximum number of bytes the caller wants to be sent; a value of 0 indicates the entire packet should be sent. Used when outputting to controller.
-   * \param out_port The port we want to output on.
-   * \param ignore_no_fwd If true, Ports that are set to not forward are forced to forward.
+   * \param max_len The maximum number of bytes the caller wants to be sent; a value of 0 indicates
+   * the entire packet should be sent. Used when outputting to controller. \param out_port The port
+   * we want to output on. \param ignore_no_fwd If true, Ports that are set to not forward are
+   * forced to forward.
    */
-  void DoOutput (uint32_t packet_uid, int in_port, size_t max_len, int out_port, bool ignore_no_fwd);
+  void
+  DoOutput (uint32_t packet_uid, int in_port, size_t max_len, int out_port, bool ignore_no_fwd);
 
   /**
    * \brief The registered controller calls this method when sending a message to the switch.
@@ -199,7 +200,7 @@ public:
    * \param length Length of the message.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int ForwardControlInput (const void *msg, size_t length);
+  int ForwardControlInput (const void* msg, size_t length);
 
   /**
    * \return The flow table chain.
@@ -245,7 +246,10 @@ public:
   virtual bool IsPointToPoint (void) const;
   virtual bool IsBridge (void) const;
   virtual bool Send (Ptr<Packet> packet, const Address& dest, uint16_t protocolNumber);
-  virtual bool SendFrom (Ptr<Packet> packet, const Address& source, const Address& dest, uint16_t protocolNumber);
+  virtual bool SendFrom (Ptr<Packet> packet,
+                         const Address& source,
+                         const Address& dest,
+                         uint16_t protocolNumber);
   virtual Ptr<Node> GetNode (void) const;
   virtual void SetNode (Ptr<Node> node);
   virtual bool NeedsArp (void) const;
@@ -267,10 +271,16 @@ protected:
    * \param dst The destination address of the Packet.
    * \param packetType Type of the packet.
    */
-  void ReceiveFromDevice (Ptr<NetDevice> netdev, Ptr<const Packet> packet, uint16_t protocol, const Address& src, const Address& dst, PacketType packetType);
+  void ReceiveFromDevice (Ptr<NetDevice> netdev,
+                          Ptr<const Packet> packet,
+                          uint16_t protocol,
+                          const Address& src,
+                          const Address& dst,
+                          PacketType packetType);
 
   /**
-   * Takes a packet and generates an OpenFlow buffer from it, loading the packet data as well as its headers.
+   * Takes a packet and generates an OpenFlow buffer from it, loading the packet data as well as its
+   * headers.
    *
    * \param packet The packet.
    * \param src The source address.
@@ -279,7 +289,8 @@ protected:
    * \param protocol The protocol defining the packet.
    * \return The OpenFlow Buffer created from the packet.
    */
-  ofpbuf * BufferFromPacket (Ptr<const Packet> packet, Address src, Address dst, int mtu, uint16_t protocol);
+  ofpbuf*
+  BufferFromPacket (Ptr<const Packet> packet, Address src, Address dst, int mtu, uint16_t protocol);
 
 private:
   /**
@@ -290,7 +301,7 @@ private:
    * \param ofm The flow data to add.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int AddFlow (const ofp_flow_mod *ofm);
+  int AddFlow (const ofp_flow_mod* ofm);
 
   /**
    * Modify a flow.
@@ -298,15 +309,15 @@ private:
    * \param ofm The flow data to modify.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int ModFlow (const ofp_flow_mod *ofm);
+  int ModFlow (const ofp_flow_mod* ofm);
 
   /**
    * Send packets out all the ports except the originating one
    *
    * \param packet_uid Packet UID; used to fetch the packet and its metadata.
-   * \param in_port The index of the port the Packet was initially received on. This port doesn't forward when flooding.
-   * \param flood If true, don't send out on the ports with flooding disabled.
-   * \return 0 if everything's ok, otherwise an error number.
+   * \param in_port The index of the port the Packet was initially received on. This port doesn't
+   * forward when flooding. \param flood If true, don't send out on the ports with flooding
+   * disabled. \return 0 if everything's ok, otherwise an error number.
    */
   int OutputAll (uint32_t packet_uid, int in_port, bool flood);
 
@@ -338,8 +349,8 @@ private:
    *
    * \param packet_uid Packet UID; used to fetch the packet and its metadata.
    * \param in_port The index of the port the Packet was initially received on.
-   * \param max_len The maximum number of bytes that the caller wants to be sent; a value of 0 indicates the entire packet should be sent.
-   * \param reason Why the packet is being sent.
+   * \param max_len The maximum number of bytes that the caller wants to be sent; a value of 0
+   * indicates the entire packet should be sent. \param reason Why the packet is being sent.
    */
   void OutputControl (uint32_t packet_uid, int in_port, size_t max_len, int reason);
 
@@ -351,7 +362,7 @@ private:
    * \param data The faulty data that lead to the error.
    * \param len The length of the faulty data.
    */
-  void SendErrorMsg (uint16_t type, uint16_t code, const void *data, size_t len);
+  void SendErrorMsg (uint16_t type, uint16_t code, const void* data, size_t len);
 
   /**
    * Send a reply about this OpenFlow switch's features to the controller.
@@ -382,7 +393,7 @@ private:
    * \param flow The flow that expired.
    * \param reason The reason for sending this expiration notification.
    */
-  void SendFlowExpired (sw_flow *flow, enum ofp_flow_expired_reason reason);
+  void SendFlowExpired (sw_flow* flow, enum ofp_flow_expired_reason reason);
 
   /**
    * Send a reply about a Port's status to the controller.
@@ -406,7 +417,7 @@ private:
    * \param buffer Buffer of the message to send out.
    * \return 0 if successful, otherwise an error number.
    */
-  int SendOpenflowBuffer (ofpbuf *buffer);
+  int SendOpenflowBuffer (ofpbuf* buffer);
 
   /**
    * Run the packet through the flow table. Looks up in the flow table for a match.
@@ -439,14 +450,19 @@ private:
    * \param port The port the packet was received over.
    * \param send_to_controller
    */
-  void FlowTableLookup (sw_flow_key key, ofpbuf* buffer, uint32_t packet_uid, int port, bool send_to_controller);
+  void FlowTableLookup (sw_flow_key key,
+                        ofpbuf* buffer,
+                        uint32_t packet_uid,
+                        int port,
+                        bool send_to_controller);
 
   /**
    * Update the port status field of the switch port.
    * A non-zero return value indicates some field has changed.
    *
    * \param p A reference to a Port; used to change its config and flag fields.
-   * \return true if the status of the Port is changed, false if unchanged (was already the right status).
+   * \return true if the status of the Port is changed, false if unchanged (was already the right
+   * status).
    */
   int UpdatePortStatus (ofi::Port& p);
 
@@ -454,9 +470,10 @@ private:
    * Fill out a description of the switch port.
    *
    * \param p The port to get the description from.
-   * \param desc A pointer to the description message; used to fill the description message with the data from the port.
+   * \param desc A pointer to the description message; used to fill the description message with the
+   * data from the port.
    */
-  void FillPortDesc (ofi::Port p, ofp_phy_port *desc);
+  void FillPortDesc (ofi::Port p, ofp_phy_port* desc);
 
   /**
    * Generates an OpenFlow reply message based on the type.
@@ -466,7 +483,7 @@ private:
    * \param bufferp Message buffer; used to make the reply.
    * \return The OpenFlow reply message.
    */
-  void* MakeOpenflowReply (size_t openflow_len, uint8_t type, ofpbuf **bufferp);
+  void* MakeOpenflowReply (size_t openflow_len, uint8_t type, ofpbuf** bufferp);
 
   /**
    * \name Receive Methods
@@ -479,17 +496,17 @@ private:
    * \param msg The OpenFlow message received.
    * \return 0 if everything's ok, otherwise an error number.
    */
-  int ReceiveFeaturesRequest (const void *msg);
-  int ReceiveGetConfigRequest (const void *msg);
-  int ReceiveSetConfig (const void *msg);
-  int ReceivePacketOut (const void *msg);
-  int ReceiveFlow (const void *msg);
-  int ReceivePortMod (const void *msg);
-  int ReceiveStatsRequest (const void *msg);
-  int ReceiveEchoRequest (const void *msg);
-  int ReceiveEchoReply (const void *msg);
-  int ReceiveVPortMod (const void *msg);
-  int ReceiveVPortTableFeaturesRequest (const void *msg);
+  int ReceiveFeaturesRequest (const void* msg);
+  int ReceiveGetConfigRequest (const void* msg);
+  int ReceiveSetConfig (const void* msg);
+  int ReceivePacketOut (const void* msg);
+  int ReceiveFlow (const void* msg);
+  int ReceivePortMod (const void* msg);
+  int ReceiveStatsRequest (const void* msg);
+  int ReceiveEchoRequest (const void* msg);
+  int ReceiveEchoReply (const void* msg);
+  int ReceiveVPortMod (const void* msg);
+  int ReceiveVPortTableFeaturesRequest (const void* msg);
   /**@}*/
 
   /// Rx Callback
@@ -497,31 +514,31 @@ private:
   /// Promiscuopus Rx Callback
   NetDevice::PromiscReceiveCallback m_promiscRxCallback;
 
-  Mac48Address m_address;               ///< Address of this device.
-  Ptr<Node> m_node;                     ///< Node this device is installed on.
-  Ptr<BridgeChannel> m_channel;         ///< Collection of port channels into the Switch Channel.
-  uint32_t m_ifIndex;                   ///< Interface Index
-  uint16_t m_mtu;                       ///< Maximum Transmission Unit
+  Mac48Address m_address;       ///< Address of this device.
+  Ptr<Node> m_node;             ///< Node this device is installed on.
+  Ptr<BridgeChannel> m_channel; ///< Collection of port channels into the Switch Channel.
+  uint32_t m_ifIndex;           ///< Interface Index
+  uint16_t m_mtu;               ///< Maximum Transmission Unit
 
   /// PacketData type
-  typedef std::map<uint32_t,ofi::SwitchPacketMetadata> PacketData_t;
-  PacketData_t m_packetData;            ///< Packet data
+  typedef std::map<uint32_t, ofi::SwitchPacketMetadata> PacketData_t;
+  PacketData_t m_packetData; ///< Packet data
 
   /// Switch's port type
   typedef std::vector<ofi::Port> Ports_t;
-  Ports_t m_ports;                      ///< Switch's ports
+  Ports_t m_ports; ///< Switch's ports
 
-  Ptr<ofi::Controller> m_controller;    ///< Connection to controller.
+  Ptr<ofi::Controller> m_controller; ///< Connection to controller.
 
-  uint64_t m_id;                        ///< Unique identifier for this switch, needed for OpenFlow
-  Time m_lookupDelay;                   ///< Flow Table Lookup Delay [overhead].
+  uint64_t m_id;      ///< Unique identifier for this switch, needed for OpenFlow
+  Time m_lookupDelay; ///< Flow Table Lookup Delay [overhead].
 
-  Time m_lastExecute;                   ///< Last time the periodic execution occurred.
-  uint16_t m_flags;                     ///< Flags; configurable by the controller.
-  uint16_t m_missSendLen;               ///< Flow Table Miss Send Length; configurable by the controller.
+  Time m_lastExecute;     ///< Last time the periodic execution occurred.
+  uint16_t m_flags;       ///< Flags; configurable by the controller.
+  uint16_t m_missSendLen; ///< Flow Table Miss Send Length; configurable by the controller.
 
-  sw_chain *m_chain;             ///< Flow Table; forwarding rules.
-  vport_table_t m_vportTable;    ///< Virtual Port Table
+  sw_chain* m_chain;          ///< Flow Table; forwarding rules.
+  vport_table_t m_vportTable; ///< Virtual Port Table
 };
 
 } // namespace ns3

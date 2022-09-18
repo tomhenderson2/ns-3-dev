@@ -18,11 +18,11 @@
  * Author: Mathieu Lacage <mathieu.lacage@cutebugs.net>
  */
 
-#include <iostream>
-
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/network-module.h"
+
+#include <iostream>
 
 using namespace ns3;
 
@@ -60,11 +60,13 @@ SocketPrinter (Ptr<Socket> socket)
   Ptr<Packet> packet;
   while ((packet = socket->Recv ()))
     {
-      std::cout << "at=" << Simulator::Now ().GetSeconds () << "s, rx bytes=" << packet->GetSize () << std::endl;
+      std::cout << "at=" << Simulator::Now ().GetSeconds () << "s, rx bytes=" << packet->GetSize ()
+                << std::endl;
     }
 }
 
-int main (int argc, char *argv[])
+int
+main (int argc, char* argv[])
 {
   CommandLine cmd (__FILE__);
   cmd.Parse (argc, argv);
@@ -74,7 +76,6 @@ int main (int argc, char *argv[])
 
   InternetStackHelper internet;
   internet.Install (c);
-
 
   TypeId tid = TypeId::LookupByName ("ns3::UdpSocketFactory");
   Ptr<Socket> sink = Socket::CreateSocket (c.Get (0), tid);

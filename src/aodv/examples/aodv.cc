@@ -20,16 +20,17 @@
  * Authors: Pavel Boyko <boyko@iitp.ru>
  */
 
-#include <iostream>
-#include <cmath>
 #include "ns3/aodv-module.h"
 #include "ns3/core-module.h"
-#include "ns3/network-module.h"
 #include "ns3/internet-module.h"
 #include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
 #include "ns3/point-to-point-module.h"
 #include "ns3/v4ping-helper.h"
 #include "ns3/yans-wifi-helper.h"
+
+#include <cmath>
+#include <iostream>
 
 using namespace ns3;
 
@@ -58,18 +59,17 @@ public:
    * \param argc is the command line argument count
    * \param argv is the command line arguments
    * \return true on successful configuration
-  */
-  bool Configure (int argc, char **argv);
+   */
+  bool Configure (int argc, char** argv);
   /// Run simulation
   void Run ();
   /**
    * Report results
    * \param os the output stream
    */
-  void Report (std::ostream & os);
+  void Report (std::ostream& os);
 
 private:
-
   // parameters
   /// Number of nodes
   uint32_t size;
@@ -101,7 +101,8 @@ private:
   void InstallApplications ();
 };
 
-int main (int argc, char **argv)
+int
+main (int argc, char** argv)
 {
   AodvExample test;
   if (!test.Configure (argc, argv))
@@ -115,16 +116,17 @@ int main (int argc, char **argv)
 }
 
 //-----------------------------------------------------------------------------
-AodvExample::AodvExample () :
-  size (10),
-  step (50),
-  totalTime (100),
-  pcap (true),
-  printRoutes (true)
-{}
+AodvExample::AodvExample ()
+    : size (10),
+      step (50),
+      totalTime (100),
+      pcap (true),
+      printRoutes (true)
+{
+}
 
 bool
-AodvExample::Configure (int argc, char **argv)
+AodvExample::Configure (int argc, char** argv)
 {
   // Enable AODV logs by default. Comment this if too noisy
   // LogComponentEnable("AodvRoutingProtocol", LOG_LEVEL_ALL);
@@ -145,7 +147,8 @@ AodvExample::Configure (int argc, char **argv)
 void
 AodvExample::Run ()
 {
-//  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", UintegerValue (1)); // enable rts cts all the time.
+  //  Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", UintegerValue (1)); //
+  //  enable rts cts all the time.
   CreateNodes ();
   CreateDevices ();
   InstallInternetStack ();
@@ -159,8 +162,9 @@ AodvExample::Run ()
 }
 
 void
-AodvExample::Report (std::ostream &)
-{}
+AodvExample::Report (std::ostream&)
+{
+}
 
 void
 AodvExample::CreateNodes ()
@@ -177,12 +181,18 @@ AodvExample::CreateNodes ()
   // Create static grid
   MobilityHelper mobility;
   mobility.SetPositionAllocator ("ns3::GridPositionAllocator",
-                                 "MinX", DoubleValue (0.0),
-                                 "MinY", DoubleValue (0.0),
-                                 "DeltaX", DoubleValue (step),
-                                 "DeltaY", DoubleValue (0),
-                                 "GridWidth", UintegerValue (size),
-                                 "LayoutType", StringValue ("RowFirst"));
+                                 "MinX",
+                                 DoubleValue (0.0),
+                                 "MinY",
+                                 DoubleValue (0.0),
+                                 "DeltaX",
+                                 DoubleValue (step),
+                                 "DeltaY",
+                                 DoubleValue (0),
+                                 "GridWidth",
+                                 UintegerValue (size),
+                                 "LayoutType",
+                                 StringValue ("RowFirst"));
   mobility.SetMobilityModel ("ns3::ConstantPositionMobilityModel");
   mobility.Install (nodes);
 }
@@ -196,7 +206,11 @@ AodvExample::CreateDevices ()
   YansWifiChannelHelper wifiChannel = YansWifiChannelHelper::Default ();
   wifiPhy.SetChannel (wifiChannel.Create ());
   WifiHelper wifi;
-  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager", "DataMode", StringValue ("OfdmRate6Mbps"), "RtsCtsThreshold", UintegerValue (0));
+  wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
+                                "DataMode",
+                                StringValue ("OfdmRate6Mbps"),
+                                "RtsCtsThreshold",
+                                UintegerValue (0));
   devices = wifi.Install (wifiPhy, wifiMac, nodes);
 
   if (pcap)
@@ -219,7 +233,8 @@ AodvExample::InstallInternetStack ()
 
   if (printRoutes)
     {
-      Ptr<OutputStreamWrapper> routingStream = Create<OutputStreamWrapper> ("aodv.routes", std::ios::out);
+      Ptr<OutputStreamWrapper> routingStream
+          = Create<OutputStreamWrapper> ("aodv.routes", std::ios::out);
       aodv.PrintRoutingTableAllAt (Seconds (8), routingStream);
     }
 }
@@ -237,6 +252,8 @@ AodvExample::InstallApplications ()
   // move node away
   Ptr<Node> node = nodes.Get (size / 2);
   Ptr<MobilityModel> mob = node->GetObject<MobilityModel> ();
-  Simulator::Schedule (Seconds (totalTime / 3), &MobilityModel::SetPosition, mob, Vector (1e5, 1e5, 1e5));
+  Simulator::Schedule (Seconds (totalTime / 3),
+                       &MobilityModel::SetPosition,
+                       mob,
+                       Vector (1e5, 1e5, 1e5));
 }
-

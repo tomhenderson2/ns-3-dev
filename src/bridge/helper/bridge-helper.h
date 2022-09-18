@@ -23,6 +23,7 @@
 
 #include "ns3/net-device-container.h"
 #include "ns3/object-factory.h"
+
 #include <string>
 
 /**
@@ -31,7 +32,8 @@
  * ns3::BridgeHelper declaration.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 class Node;
 class AttributeValue;
@@ -54,7 +56,7 @@ public:
    * \param n1 the name of the attribute to set
    * \param v1 the value of the attribute to set
    */
-  void SetDeviceAttribute (std::string n1, const AttributeValue &v1);
+  void SetDeviceAttribute (std::string n1, const AttributeValue& v1);
   /**
    * This method creates an ns3::BridgeNetDevice with the attributes
    * configured by BridgeHelper::SetDeviceAttribute, adds the device
@@ -83,6 +85,5 @@ private:
 };
 
 } // namespace ns3
-
 
 #endif /* BRIDGE_HELPER_H */

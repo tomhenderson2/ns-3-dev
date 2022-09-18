@@ -29,60 +29,69 @@
  * US Department of Defense (DoD), and ITTC at The University of Kansas.
  */
 
-#define NS_LOG_APPEND_CONTEXT                                   \
-  if (GetObject<Node> ()) { std::clog << "[node " << GetObject<Node> ()->GetId () << "] "; }
+#define NS_LOG_APPEND_CONTEXT                                                                      \
+  if (GetObject<Node> ())                                                                          \
+    {                                                                                              \
+      std::clog << "[node " << GetObject<Node> ()->GetId () << "] ";                               \
+    }
 
-#include <list>
-#include <ctime>
-#include <map>
-#include "ns3/ptr.h"
-#include "ns3/log.h"
-#include "ns3/assert.h"
-#include "ns3/fatal-error.h"
-#include "ns3/node.h"
-#include "ns3/uinteger.h"
-#include "ns3/trace-source-accessor.h"
-#include "ns3/udp-header.h"
-#include "ns3/pointer.h"
-#include "ns3/node-list.h"
-#include "ns3/object-vector.h"
-#include "ns3/ipv4-l3-protocol.h"
-#include "ns3/ipv4-interface.h"
-#include "ns3/ipv4-header.h"
-#include "ns3/ipv4-address.h"
-#include "ns3/ipv4-route.h"
-#include "ns3/icmpv4-l4-protocol.h"
-#include "ns3/ip-l4-protocol.h"
-#include "dsr-option-header.h"
 #include "dsr-options.h"
+
+#include "dsr-option-header.h"
 #include "dsr-rcache.h"
 
-namespace ns3 {
+#include "ns3/assert.h"
+#include "ns3/fatal-error.h"
+#include "ns3/icmpv4-l4-protocol.h"
+#include "ns3/ip-l4-protocol.h"
+#include "ns3/ipv4-address.h"
+#include "ns3/ipv4-header.h"
+#include "ns3/ipv4-interface.h"
+#include "ns3/ipv4-l3-protocol.h"
+#include "ns3/ipv4-route.h"
+#include "ns3/log.h"
+#include "ns3/node-list.h"
+#include "ns3/node.h"
+#include "ns3/object-vector.h"
+#include "ns3/pointer.h"
+#include "ns3/ptr.h"
+#include "ns3/trace-source-accessor.h"
+#include "ns3/udp-header.h"
+#include "ns3/uinteger.h"
+
+#include <ctime>
+#include <list>
+#include <map>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DsrOptions");
 
-namespace dsr {
+namespace dsr
+{
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptions);
 
-TypeId DsrOptions::GetTypeId ()
+TypeId
+DsrOptions::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptions")
-    .SetParent<Object> ()
-    .SetGroupName ("Dsr")
-    .AddAttribute ("OptionNumber", "The Dsr option number.",
-                   UintegerValue (0),
-                   MakeUintegerAccessor (&DsrOptions::GetOptionNumber),
-                   MakeUintegerChecker<uint8_t> ())
-    .AddTraceSource ("Drop",
-                     "Packet dropped.",
-                     MakeTraceSourceAccessor (&DsrOptions::m_dropTrace),
-                     "ns3::Packet::TracedCallback")
-    .AddTraceSource ("Rx",
-                     "Receive DSR packet.",
-                     MakeTraceSourceAccessor (&DsrOptions::m_rxPacketTrace),
-                     "ns3::dsr::DsrOptionSRHeader::TracedCallback")
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Dsr")
+                          .AddAttribute ("OptionNumber",
+                                         "The Dsr option number.",
+                                         UintegerValue (0),
+                                         MakeUintegerAccessor (&DsrOptions::GetOptionNumber),
+                                         MakeUintegerChecker<uint8_t> ())
+                          .AddTraceSource ("Drop",
+                                           "Packet dropped.",
+                                           MakeTraceSourceAccessor (&DsrOptions::m_dropTrace),
+                                           "ns3::Packet::TracedCallback")
+                          .AddTraceSource ("Rx",
+                                           "Receive DSR packet.",
+                                           MakeTraceSourceAccessor (&DsrOptions::m_rxPacketTrace),
+                                           "ns3::dsr::DsrOptionSRHeader::TracedCallback");
   return tid;
 }
 
@@ -96,19 +105,24 @@ DsrOptions::~DsrOptions ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-void DsrOptions::SetNode (Ptr<Node> node)
+void
+DsrOptions::SetNode (Ptr<Node> node)
 {
   NS_LOG_FUNCTION (this << node);
   m_node = node;
 }
 
-Ptr<Node> DsrOptions::GetNode () const
+Ptr<Node>
+DsrOptions::GetNode () const
 {
   NS_LOG_FUNCTION_NOARGS ();
   return m_node;
 }
 
-bool DsrOptions::ContainAddressAfter (Ipv4Address ipv4Address, Ipv4Address destAddress, std::vector<Ipv4Address> &nodeList)
+bool
+DsrOptions::ContainAddressAfter (Ipv4Address ipv4Address,
+                                 Ipv4Address destAddress,
+                                 std::vector<Ipv4Address>& nodeList)
 {
   NS_LOG_FUNCTION (this << ipv4Address << destAddress);
   std::vector<Ipv4Address>::iterator it = find (nodeList.begin (), nodeList.end (), destAddress);
@@ -124,7 +138,7 @@ bool DsrOptions::ContainAddressAfter (Ipv4Address ipv4Address, Ipv4Address destA
 }
 
 std::vector<Ipv4Address>
-DsrOptions::CutRoute (Ipv4Address ipv4Address, std::vector<Ipv4Address> &nodeList)
+DsrOptions::CutRoute (Ipv4Address ipv4Address, std::vector<Ipv4Address>& nodeList)
 {
   NS_LOG_FUNCTION (this << ipv4Address);
   std::vector<Ipv4Address>::iterator it = find (nodeList.begin (), nodeList.end (), ipv4Address);
@@ -136,7 +150,8 @@ DsrOptions::CutRoute (Ipv4Address ipv4Address, std::vector<Ipv4Address> &nodeLis
   return cutRoute;
 }
 
-Ptr<Ipv4Route> DsrOptions::SetRoute (Ipv4Address nextHop, Ipv4Address srcAddress)
+Ptr<Ipv4Route>
+DsrOptions::SetRoute (Ipv4Address nextHop, Ipv4Address srcAddress)
 {
   NS_LOG_FUNCTION (this << nextHop << srcAddress);
   m_ipv4Route = Create<Ipv4Route> ();
@@ -146,13 +161,13 @@ Ptr<Ipv4Route> DsrOptions::SetRoute (Ipv4Address nextHop, Ipv4Address srcAddress
   return m_ipv4Route;
 }
 
-bool DsrOptions::ReverseRoutes (std::vector<Ipv4Address> & vec)
+bool
+DsrOptions::ReverseRoutes (std::vector<Ipv4Address>& vec)
 {
   NS_LOG_FUNCTION (this);
   std::vector<Ipv4Address> vec2 (vec);
-  vec.clear ();    // To ensure vec is empty before start
-  for (std::vector<Ipv4Address>::reverse_iterator ri = vec2.rbegin (); ri
-       != vec2.rend (); ++ri)
+  vec.clear (); // To ensure vec is empty before start
+  for (std::vector<Ipv4Address>::reverse_iterator ri = vec2.rbegin (); ri != vec2.rend (); ++ri)
     {
       vec.push_back (*ri);
     }
@@ -164,7 +179,8 @@ bool DsrOptions::ReverseRoutes (std::vector<Ipv4Address> & vec)
   return false;
 }
 
-Ipv4Address DsrOptions::SearchNextHop (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec)
+Ipv4Address
+DsrOptions::SearchNextHop (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec)
 {
   NS_LOG_FUNCTION (this << ipv4Address);
   Ipv4Address nextHop;
@@ -179,7 +195,8 @@ Ipv4Address DsrOptions::SearchNextHop (Ipv4Address ipv4Address, std::vector<Ipv4
     {
       if (ipv4Address == vec.back ())
         {
-          NS_LOG_DEBUG ("We have reached to the final destination " << ipv4Address << " " << vec.back ());
+          NS_LOG_DEBUG ("We have reached to the final destination " << ipv4Address << " "
+                                                                    << vec.back ());
           return ipv4Address;
         }
       for (std::vector<Ipv4Address>::const_iterator i = vec.begin (); i != vec.end (); ++i)
@@ -196,7 +213,8 @@ Ipv4Address DsrOptions::SearchNextHop (Ipv4Address ipv4Address, std::vector<Ipv4
   return none;
 }
 
-Ipv4Address DsrOptions::ReverseSearchNextHop (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec)
+Ipv4Address
+DsrOptions::ReverseSearchNextHop (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec)
 {
   NS_LOG_FUNCTION (this << ipv4Address);
   Ipv4Address nextHop;
@@ -222,7 +240,8 @@ Ipv4Address DsrOptions::ReverseSearchNextHop (Ipv4Address ipv4Address, std::vect
   return none;
 }
 
-Ipv4Address DsrOptions::ReverseSearchNextTwoHop  (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec)
+Ipv4Address
+DsrOptions::ReverseSearchNextTwoHop (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec)
 {
   NS_LOG_FUNCTION (this << ipv4Address);
   Ipv4Address nextTwoHop;
@@ -241,7 +260,8 @@ Ipv4Address DsrOptions::ReverseSearchNextTwoHop  (Ipv4Address ipv4Address, std::
   return none;
 }
 
-void DsrOptions::PrintVector (std::vector<Ipv4Address>& vec)
+void
+DsrOptions::PrintVector (std::vector<Ipv4Address>& vec)
 {
   NS_LOG_FUNCTION (this);
   /*
@@ -261,7 +281,8 @@ void DsrOptions::PrintVector (std::vector<Ipv4Address>& vec)
     }
 }
 
-bool DsrOptions::IfDuplicates (std::vector<Ipv4Address>& vec, std::vector<Ipv4Address>& vec2)
+bool
+DsrOptions::IfDuplicates (std::vector<Ipv4Address>& vec, std::vector<Ipv4Address>& vec2)
 {
   NS_LOG_FUNCTION (this);
   for (std::vector<Ipv4Address>::const_iterator i = vec.begin (); i != vec.end (); ++i)
@@ -281,7 +302,8 @@ bool DsrOptions::IfDuplicates (std::vector<Ipv4Address>& vec, std::vector<Ipv4Ad
   return false;
 }
 
-bool DsrOptions::CheckDuplicates (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec)
+bool
+DsrOptions::CheckDuplicates (Ipv4Address ipv4Address, std::vector<Ipv4Address>& vec)
 {
   NS_LOG_FUNCTION (this << ipv4Address);
   for (std::vector<Ipv4Address>::const_iterator i = vec.begin (); i != vec.end (); ++i)
@@ -298,13 +320,14 @@ bool DsrOptions::CheckDuplicates (Ipv4Address ipv4Address, std::vector<Ipv4Addre
   return false;
 }
 
-void DsrOptions::RemoveDuplicates (std::vector<Ipv4Address>& vec)
+void
+DsrOptions::RemoveDuplicates (std::vector<Ipv4Address>& vec)
 {
   NS_LOG_FUNCTION (this);
-  //Remove duplicate ip address from the route if any, should not happen with normal behavior nodes
+  // Remove duplicate ip address from the route if any, should not happen with normal behavior nodes
   std::vector<Ipv4Address> vec2 (vec); // declare vec2 as a copy of the vec
-  PrintVector (vec2); // Print all the ip address in the route
-  vec.clear (); // clear vec
+  PrintVector (vec2);                  // Print all the ip address in the route
+  vec.clear ();                        // clear vec
   for (std::vector<Ipv4Address>::const_iterator i = vec2.begin (); i != vec2.end (); ++i)
     {
       if (vec.empty ())
@@ -320,7 +343,7 @@ void DsrOptions::RemoveDuplicates (std::vector<Ipv4Address>& vec)
                 {
                   if ((j + 1) != vec.end ())
                     {
-                      vec.erase (j + 1, vec.end ());   // Automatic shorten the route
+                      vec.erase (j + 1, vec.end ()); // Automatic shorten the route
                       break;
                     }
                   else
@@ -359,7 +382,8 @@ DsrOptions::GetIDfromIP (Ipv4Address address)
   return 255;
 }
 
-Ptr<Node> DsrOptions::GetNodeWithAddress (Ipv4Address ipv4Address)
+Ptr<Node>
+DsrOptions::GetNodeWithAddress (Ipv4Address ipv4Address)
 {
   NS_LOG_FUNCTION (this << ipv4Address);
   int32_t nNodes = NodeList::GetNNodes ();
@@ -378,13 +402,13 @@ Ptr<Node> DsrOptions::GetNodeWithAddress (Ipv4Address ipv4Address)
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionPad1);
 
-TypeId DsrOptionPad1::GetTypeId ()
+TypeId
+DsrOptionPad1::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionPad1")
-    .SetParent<DsrOptions> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrOptionPad1> ()
-  ;
+                          .SetParent<DsrOptions> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrOptionPad1> ();
   return tid;
 }
 
@@ -398,16 +422,26 @@ DsrOptionPad1::~DsrOptionPad1 ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-uint8_t DsrOptionPad1::GetOptionNumber () const
+uint8_t
+DsrOptionPad1::GetOptionNumber () const
 {
   NS_LOG_FUNCTION_NOARGS ();
 
   return OPT_NUMBER;
 }
 
-uint8_t DsrOptionPad1::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource)
+uint8_t
+DsrOptionPad1::Process (Ptr<Packet> packet,
+                        Ptr<Packet> dsrP,
+                        Ipv4Address ipv4Address,
+                        Ipv4Address source,
+                        const Ipv4Header& ipv4Header,
+                        uint8_t protocol,
+                        bool& isPromisc,
+                        Ipv4Address promiscSource)
 {
-  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header << (uint32_t)protocol << isPromisc);
+  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header
+                        << (uint32_t)protocol << isPromisc);
   Ptr<Packet> p = packet->Copy ();
   DsrOptionPad1Header pad1Header;
   p->RemoveHeader (pad1Header);
@@ -419,13 +453,13 @@ uint8_t DsrOptionPad1::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionPadn);
 
-TypeId DsrOptionPadn::GetTypeId ()
+TypeId
+DsrOptionPadn::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionPadn")
-    .SetParent<DsrOptions> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrOptionPadn> ()
-  ;
+                          .SetParent<DsrOptions> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrOptionPadn> ();
   return tid;
 }
 
@@ -439,15 +473,25 @@ DsrOptionPadn::~DsrOptionPadn ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-uint8_t DsrOptionPadn::GetOptionNumber () const
+uint8_t
+DsrOptionPadn::GetOptionNumber () const
 {
   NS_LOG_FUNCTION_NOARGS ();
   return OPT_NUMBER;
 }
 
-uint8_t DsrOptionPadn::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource)
+uint8_t
+DsrOptionPadn::Process (Ptr<Packet> packet,
+                        Ptr<Packet> dsrP,
+                        Ipv4Address ipv4Address,
+                        Ipv4Address source,
+                        const Ipv4Header& ipv4Header,
+                        uint8_t protocol,
+                        bool& isPromisc,
+                        Ipv4Address promiscSource)
 {
-  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header << (uint32_t)protocol << isPromisc);
+  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header
+                        << (uint32_t)protocol << isPromisc);
 
   Ptr<Packet> p = packet->Copy ();
   DsrOptionPadnHeader padnHeader;
@@ -460,17 +504,18 @@ uint8_t DsrOptionPadn::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionRreq);
 
-TypeId DsrOptionRreq::GetTypeId ()
+TypeId
+DsrOptionRreq::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionRreq")
-    .SetParent<DsrOptions> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrOptionRreq> ()
-  ;
+                          .SetParent<DsrOptions> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrOptionRreq> ();
   return tid;
 }
 
-TypeId DsrOptionRreq::GetInstanceTypeId () const
+TypeId
+DsrOptionRreq::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
@@ -485,21 +530,31 @@ DsrOptionRreq::~DsrOptionRreq ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-uint8_t DsrOptionRreq::GetOptionNumber () const
+uint8_t
+DsrOptionRreq::GetOptionNumber () const
 {
   NS_LOG_FUNCTION_NOARGS ();
 
   return OPT_NUMBER;
 }
 
-uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource)
+uint8_t
+DsrOptionRreq::Process (Ptr<Packet> packet,
+                        Ptr<Packet> dsrP,
+                        Ipv4Address ipv4Address,
+                        Ipv4Address source,
+                        const Ipv4Header& ipv4Header,
+                        uint8_t protocol,
+                        bool& isPromisc,
+                        Ipv4Address promiscSource)
 {
-  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header << (uint32_t)protocol << isPromisc);
+  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header
+                        << (uint32_t)protocol << isPromisc);
   // Fields from IP header
   Ipv4Address srcAddress = ipv4Header.GetSource ();
   /*
-   * \ when the ip source address is equal to the address of our own, this is request packet originated
-   * \ by the node itself, discard it
+   * \ when the ip source address is equal to the address of our own, this is request packet
+   * originated \ by the node itself, discard it
    */
   if (source == ipv4Address)
     {
@@ -508,18 +563,20 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
       return 0;
     }
   /*
-   * Get the node associated with the ipv4 address and get several objects from the node and leave for further use
+   * Get the node associated with the ipv4 address and get several objects from the node and leave
+   * for further use
    */
   Ptr<Node> node = GetNodeWithAddress (ipv4Address);
   Ptr<dsr::DsrRouting> dsr = node->GetObject<dsr::DsrRouting> ();
 
-  Ptr<Packet> p = packet->Copy (); // Note: The packet here doesn't contain the fixed size dsr header
+  Ptr<Packet> p
+      = packet->Copy (); // Note: The packet here doesn't contain the fixed size dsr header
   /*
    * \brief Get the number of routers' address field before removing the header
    * \peek the packet and get the value
    */
   uint8_t buf[2];
-  p->CopyData (buf, sizeof(buf));
+  p->CopyData (buf, sizeof (buf));
   uint8_t numberAddress = (buf[1] - 6) / 4;
   NS_LOG_DEBUG ("The number of Ip addresses " << (uint32_t)numberAddress);
   if (numberAddress >= 255)
@@ -554,8 +611,8 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
   // Get the node list and source address from the route request header
   std::vector<Ipv4Address> mainVector = rreq.GetNodesAddresses ();
   std::vector<Ipv4Address> nodeList (mainVector);
-  // Get the real source address of this request, it will be used when checking if we have received the save
-  // route request before or not
+  // Get the real source address of this request, it will be used when checking if we have received
+  // the save route request before or not
   Ipv4Address sourceAddress = nodeList.front ();
   PrintVector (nodeList);
   /*
@@ -567,12 +624,13 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
   dsrRoutingHeader.SetSourceId (GetIDfromIP (source));
   dsrRoutingHeader.SetDestId (255);
 
-  // check whether we have received this request or not, if not, it will save the request in the table for
-  // later use, if not found, return false, and push the newly received source request entry in the cache
+  // check whether we have received this request or not, if not, it will save the request in the
+  // table for later use, if not found, return false, and push the newly received source request
+  // entry in the cache
 
   // Get the TTL value, this is used to test if the packet will be forwarded or not
   uint8_t ttl = ipv4Header.GetTtl ();
-  bool dupRequest = false;  // initialize the duplicate request check value
+  bool dupRequest = false; // initialize the duplicate request check value
   if (ttl)
     {
       // if the ttl value is not 0, then this request will be forwarded, then we need to
@@ -599,7 +657,7 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
       /*
        * if the route contains the node address already, drop the request packet
        */
-      m_dropTrace (packet);    // call drop trace
+      m_dropTrace (packet); // call drop trace
       NS_LOG_DEBUG ("Our node address is already seen in the route, drop the request");
       return 0;
     }
@@ -607,16 +665,16 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
     {
       // A node ignores all RREQs received from any node in its blacklist
       DsrRouteCacheEntry toPrev;
-      bool isRouteInCache = dsr->LookupRoute (targetAddress,
-                                              toPrev);
-      DsrRouteCacheEntry::IP_VECTOR ip = toPrev.GetVector (); // The route from our own route cache to dst
+      bool isRouteInCache = dsr->LookupRoute (targetAddress, toPrev);
+      DsrRouteCacheEntry::IP_VECTOR ip
+          = toPrev.GetVector (); // The route from our own route cache to dst
       PrintVector (ip);
       std::vector<Ipv4Address> saveRoute (nodeList);
       PrintVector (saveRoute);
-      bool areThereDuplicates = IfDuplicates (ip,
-                                              saveRoute);
+      bool areThereDuplicates = IfDuplicates (ip, saveRoute);
       /*
-       *  When the reverse route is created or updated, the following actions on the route are also carried out:
+       *  When the reverse route is created or updated, the following actions on the route are also
+       * carried out:
        *  3. the next hop in the routing table becomes the node from which the  RREQ was received
        *  4. the hop count is copied from the Hop Count in the RREQ message;
        */
@@ -626,7 +684,9 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
       /*
        * The target address equal to our own ip address
        */
-      NS_LOG_DEBUG ("The target address over here " << targetAddress << " and the ip address " << ipv4Address << " and the source address " << mainVector[0]);
+      NS_LOG_DEBUG ("The target address over here " << targetAddress << " and the ip address "
+                                                    << ipv4Address << " and the source address "
+                                                    << mainVector[0]);
       if (targetAddress == ipv4Address)
         {
           Ipv4Address nextHop; // Declare the next hop address to use
@@ -634,26 +694,29 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
             {
               NS_LOG_DEBUG ("These two nodes are neighbors");
               m_finalRoute.clear ();
-              /// TODO has changed the srcAddress to source, should not matter either way, check later
-              m_finalRoute.push_back (source);     // push back the request originator's address
-              m_finalRoute.push_back (ipv4Address);    // push back our own address
+              /// TODO has changed the srcAddress to source, should not matter either way, check
+              /// later
+              m_finalRoute.push_back (source);      // push back the request originator's address
+              m_finalRoute.push_back (ipv4Address); // push back our own address
               nextHop = srcAddress;
             }
           else
             {
               std::vector<Ipv4Address> changeRoute (nodeList);
-              changeRoute.push_back (ipv4Address);    // push back our own address
-              m_finalRoute.clear ();              // get a clear route vector
-              for (std::vector<Ipv4Address>::iterator i = changeRoute.begin (); i != changeRoute.end (); ++i)
+              changeRoute.push_back (ipv4Address); // push back our own address
+              m_finalRoute.clear ();               // get a clear route vector
+              for (std::vector<Ipv4Address>::iterator i = changeRoute.begin ();
+                   i != changeRoute.end ();
+                   ++i)
                 {
-                  m_finalRoute.push_back (*i);  // Get the full route from source to destination
+                  m_finalRoute.push_back (*i); // Get the full route from source to destination
                 }
               PrintVector (m_finalRoute);
               nextHop = ReverseSearchNextHop (ipv4Address, m_finalRoute); // get the next hop
             }
 
           DsrOptionRrepHeader rrep;
-          rrep.SetNodesAddress (m_finalRoute);     // Set the node addresses in the route reply header
+          rrep.SetNodesAddress (m_finalRoute); // Set the node addresses in the route reply header
           NS_LOG_DEBUG ("The nextHop address " << nextHop);
           Ipv4Address replyDst = m_finalRoute.front ();
           /*
@@ -667,14 +730,16 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
           // Set the route for route reply
           SetRoute (nextHop, ipv4Address);
 
-          uint8_t length = rrep.GetLength ();  // Get the length of the rrep header excluding the type header
+          uint8_t length
+              = rrep.GetLength (); // Get the length of the rrep header excluding the type header
           dsrRoutingHeader.SetPayloadLength (length + 2);
           dsrRoutingHeader.AddDsrOption (rrep);
           Ptr<Packet> newPacket = Create<Packet> ();
           newPacket->AddHeader (dsrRoutingHeader);
           dsr->ScheduleInitialReply (newPacket, ipv4Address, nextHop, m_ipv4Route);
           /*
-           * Create the route entry to the rreq originator and save it to route cache, also need to reverse the route
+           * Create the route entry to the rreq originator and save it to route cache, also need to
+           * reverse the route
            */
           PrintVector (m_finalRoute);
           if (ReverseRoutes (m_finalRoute))
@@ -684,8 +749,9 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
               bool addRoute = false;
               if (numberAddress > 0)
                 {
-                  DsrRouteCacheEntry toSource (/*IP_VECTOR=*/ m_finalRoute, /*dst=*/
-                                               dst, /*expire time=*/ ActiveRouteTimeout);
+                  DsrRouteCacheEntry toSource (/*IP_VECTOR=*/m_finalRoute, /*dst=*/
+                                               dst,
+                                               /*expire time=*/ActiveRouteTimeout);
                   if (dsr->IsLinkCache ())
                     {
                       addRoute = dsr->AddRoute_Link (m_finalRoute, ipv4Address);
@@ -720,7 +786,8 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
                   sourceRoute.SetSegmentsLeft ((m_finalRoute.size () - 2));
                   // The salvage value here is 0
                   sourceRoute.SetSalvage (0);
-                  Ipv4Address nextHop = SearchNextHop (ipv4Address, m_finalRoute); // Get the next hop address
+                  Ipv4Address nextHop
+                      = SearchNextHop (ipv4Address, m_finalRoute); // Get the next hop address
                   NS_LOG_DEBUG ("The nextHop address " << nextHop);
 
                   if (nextHop == "0.0.0.0")
@@ -752,31 +819,34 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
         }
 
       /*
-       * (ii) or it has an active route to the destination, send reply based on request header and route cache,
-       *      need to delay based on a random value from d = H * (h - 1 + r), which can avoid possible route
-       *      reply storm. Also, verify if two vectors do not contain duplicates (part of the route to the
-       *      destination from route cache and route collected so far). If so, do not use the route found
-       *      and forward the route request.
+       * (ii) or it has an active route to the destination, send reply based on request header and
+       * route cache, need to delay based on a random value from d = H * (h - 1 + r), which can
+       * avoid possible route reply storm. Also, verify if two vectors do not contain duplicates
+       * (part of the route to the destination from route cache and route collected so far). If so,
+       * do not use the route found and forward the route request.
        */
       else if (isRouteInCache && !areThereDuplicates)
         {
-          m_finalRoute.clear ();                // Clear the final route vector
+          m_finalRoute.clear (); // Clear the final route vector
           /**
            * push back the intermediate node address from the source to this node
            */
-          for (std::vector<Ipv4Address>::iterator i = saveRoute.begin (); i != saveRoute.end (); ++i)
+          for (std::vector<Ipv4Address>::iterator i = saveRoute.begin (); i != saveRoute.end ();
+               ++i)
             {
               m_finalRoute.push_back (*i);
             }
           /**
-           * push back the route vector we found in our route cache to destination, including this node's address
+           * push back the route vector we found in our route cache to destination, including this
+           * node's address
            */
           for (std::vector<Ipv4Address>::iterator j = ip.begin (); j != ip.end (); ++j)
             {
               m_finalRoute.push_back (*j);
             }
           /*
-           * Create the route entry to the rreq originator and save it to route cache, also need to reverse the route
+           * Create the route entry to the rreq originator and save it to route cache, also need to
+           * reverse the route
            */
           bool addRoute = false;
           std::vector<Ipv4Address> reverseRoute (m_finalRoute);
@@ -789,7 +859,9 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
               NS_LOG_DEBUG ("This is the route save in route cache");
               PrintVector (saveRoute);
 
-              DsrRouteCacheEntry toSource (/*IP_VECTOR=*/ saveRoute, /*dst=*/ dst, /*expire time=*/ ActiveRouteTimeout);
+              DsrRouteCacheEntry toSource (/*IP_VECTOR=*/saveRoute,
+                                           /*dst=*/dst,
+                                           /*expire time=*/ActiveRouteTimeout);
               NS_ASSERT (saveRoute.front () == ipv4Address);
               // Add the route entry in the route cache
               if (dsr->IsLinkCache ())
@@ -803,7 +875,9 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
 
               if (addRoute)
                 {
-                  NS_LOG_LOGIC ("We have added the route and search send buffer for packet with destination " << dst);
+                  NS_LOG_LOGIC (
+                      "We have added the route and search send buffer for packet with destination "
+                      << dst);
                   /*
                    * Found a route the dst, construct the source route option header
                    */
@@ -818,7 +892,8 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
                   sourceRoute.SetSegmentsLeft ((saveRoute.size () - 2));
                   uint8_t salvage = 0;
                   sourceRoute.SetSalvage (salvage);
-                  Ipv4Address nextHop = SearchNextHop (ipv4Address, saveRoute);     // Get the next hop address
+                  Ipv4Address nextHop
+                      = SearchNextHop (ipv4Address, saveRoute); // Get the next hop address
                   NS_LOG_DEBUG ("The nextHop address " << nextHop);
 
                   if (nextHop == "0.0.0.0")
@@ -851,19 +926,20 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
            */
           Ipv4Address nextHop = ReverseSearchNextHop (ipv4Address, m_finalRoute);
           /*
-           * First remove the duplicate ip address to automatically shorten the route, and then reversely
-           * search the next hop address
+           * First remove the duplicate ip address to automatically shorten the route, and then
+           * reversely search the next hop address
            */
           // Set the route
           SetRoute (nextHop, ipv4Address);
 
           uint16_t hops = m_finalRoute.size ();
           DsrOptionRrepHeader rrep;
-          rrep.SetNodesAddress (m_finalRoute);         // Set the node addresses in the route reply header
+          rrep.SetNodesAddress (m_finalRoute); // Set the node addresses in the route reply header
           // Get the real source of the reply
           Ipv4Address realSource = m_finalRoute.back ();
           PrintVector (m_finalRoute);
-          NS_LOG_DEBUG ("This is the full route from " << realSource << " to " << m_finalRoute.front ());
+          NS_LOG_DEBUG ("This is the full route from " << realSource << " to "
+                                                       << m_finalRoute.front ());
           /*
            * This part add dsr header to the packet and send route reply packet
            */
@@ -873,7 +949,8 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
           dsrRoutingHeader.SetSourceId (GetIDfromIP (realSource));
           dsrRoutingHeader.SetDestId (255);
 
-          uint8_t length = rrep.GetLength ();      // Get the length of the rrep header excluding the type header
+          uint8_t length
+              = rrep.GetLength (); // Get the length of the rrep header excluding the type header
           dsrRoutingHeader.SetPayloadLength (length + 2);
           dsrRoutingHeader.AddDsrOption (rrep);
           Ptr<Packet> newPacket = Create<Packet> ();
@@ -907,7 +984,7 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
                 {
                   NS_LOG_DEBUG ("The error link back to work again");
                   uint16_t length = rreq.GetLength ();
-                  NS_LOG_DEBUG ("The RREQ header length " <<  length);
+                  NS_LOG_DEBUG ("The RREQ header length " << length);
                   dsrRoutingHeader.AddDsrOption (rreq);
                   dsrRoutingHeader.SetPayloadLength (length + 2);
                 }
@@ -920,9 +997,10 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
                   newUnreach.SetErrorSrc (errorSrc);
                   newUnreach.SetUnreachNode (unreachNode);
                   newUnreach.SetErrorDst (errorDst);
-                  newUnreach.SetSalvage (rerr.GetSalvage ()); // Set the value about whether to salvage a packet or not
+                  newUnreach.SetSalvage (
+                      rerr.GetSalvage ()); // Set the value about whether to salvage a packet or not
                   uint16_t length = rreq.GetLength () + newUnreach.GetLength ();
-                  NS_LOG_DEBUG ("The RREQ and newUnreach header length " <<  length);
+                  NS_LOG_DEBUG ("The RREQ and newUnreach header length " << length);
                   dsrRoutingHeader.SetPayloadLength (length + 4);
                   dsrRoutingHeader.AddDsrOption (rreq);
                   dsrRoutingHeader.AddDsrOption (newUnreach);
@@ -931,16 +1009,16 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
           else
             {
               uint16_t length = rreq.GetLength ();
-              NS_LOG_DEBUG ("The RREQ header length " <<  length);
+              NS_LOG_DEBUG ("The RREQ header length " << length);
               dsrRoutingHeader.AddDsrOption (rreq);
               dsrRoutingHeader.SetPayloadLength (length + 2);
             }
           // Get the TTL value
           uint8_t ttl = ipv4Header.GetTtl ();
           /*
-          * Decrease the TTL value in the packet tag by one, this tag will go to ip layer 3 send function
-          * and drop packet when TTL value equals to 0
-          */
+           * Decrease the TTL value in the packet tag by one, this tag will go to ip layer 3 send
+           * function and drop packet when TTL value equals to 0
+           */
           NS_LOG_DEBUG ("The ttl value here " << (uint32_t)ttl);
           if (ttl)
             {
@@ -955,18 +1033,18 @@ uint8_t DsrOptionRreq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
           return rreq.GetSerializedSize ();
         }
     }
-  //unreachable:  return rreq.GetSerializedSize ();
+  // unreachable:  return rreq.GetSerializedSize ();
 }
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionRrep);
 
-TypeId DsrOptionRrep::GetTypeId ()
+TypeId
+DsrOptionRrep::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionRrep")
-    .SetParent<DsrOptions> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrOptionRrep> ()
-  ;
+                          .SetParent<DsrOptions> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrOptionRrep> ();
   return tid;
 }
 
@@ -980,31 +1058,43 @@ DsrOptionRrep::~DsrOptionRrep ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-TypeId DsrOptionRrep::GetInstanceTypeId () const
+TypeId
+DsrOptionRrep::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
-uint8_t DsrOptionRrep::GetOptionNumber () const
+uint8_t
+DsrOptionRrep::GetOptionNumber () const
 {
   NS_LOG_FUNCTION_NOARGS ();
 
   return OPT_NUMBER;
 }
 
-uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource)
+uint8_t
+DsrOptionRrep::Process (Ptr<Packet> packet,
+                        Ptr<Packet> dsrP,
+                        Ipv4Address ipv4Address,
+                        Ipv4Address source,
+                        const Ipv4Header& ipv4Header,
+                        uint8_t protocol,
+                        bool& isPromisc,
+                        Ipv4Address promiscSource)
 {
-  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header << (uint32_t)protocol << isPromisc);
+  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header
+                        << (uint32_t)protocol << isPromisc);
 
   Ptr<Packet> p = packet->Copy ();
 
   // Get the number of routers' address field
   uint8_t buf[2];
-  p->CopyData (buf, sizeof(buf));
+  p->CopyData (buf, sizeof (buf));
   uint8_t numberAddress = (buf[1] - 2) / 4;
 
   DsrOptionRrepHeader rrep;
-  rrep.SetNumberAddress (numberAddress);  // Set the number of ip address in the header to reserver space for deserialize header
+  rrep.SetNumberAddress (numberAddress); // Set the number of ip address in the header to reserver
+                                         // space for deserialize header
   p->RemoveHeader (rrep);
 
   Ptr<Node> node = GetNodeWithAddress (ipv4Address);
@@ -1020,8 +1110,8 @@ uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
   // If the RREP option has reached to the destination
   if (targetAddress == ipv4Address)
     {
-      RemoveDuplicates (nodeList); // This is for the route reply from intermediate node since we didn't remove
-                                   // duplicate there
+      RemoveDuplicates (nodeList); // This is for the route reply from intermediate node since we
+                                   // didn't remove duplicate there
       if (nodeList.size () == 0)
         {
           NS_LOG_DEBUG ("The route we have contains 0 entries");
@@ -1036,7 +1126,9 @@ uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
        * The route looks like:
        * \\ "srcAddress" + "intermediate node address" + "targetAddress"
        */
-      DsrRouteCacheEntry toDestination (/*IP_VECTOR=*/ nodeList, /*dst=*/ dst, /*expire time=*/ ActiveRouteTimeout);
+      DsrRouteCacheEntry toDestination (/*IP_VECTOR=*/nodeList,
+                                        /*dst=*/dst,
+                                        /*expire time=*/ActiveRouteTimeout);
       NS_ASSERT (nodeList.front () == ipv4Address);
       bool addRoute = false;
       if (dsr->IsLinkCache ())
@@ -1050,7 +1142,8 @@ uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
 
       if (addRoute)
         {
-          NS_LOG_DEBUG ("We have added the route and search send buffer for packet with destination " << dst);
+          NS_LOG_DEBUG (
+              "We have added the route and search send buffer for packet with destination " << dst);
           /**
            * Found a route the dst, construct the source route option header
            */
@@ -1083,7 +1176,8 @@ uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
     }
   else
     {
-      uint8_t length = rrep.GetLength () - 2; // The get length - 2 is to get aligned for the malformed header check
+      uint8_t length = rrep.GetLength ()
+                       - 2; // The get length - 2 is to get aligned for the malformed header check
       NS_LOG_DEBUG ("The length of rrep option " << (uint32_t)length);
 
       if (length % 2 != 0)
@@ -1094,7 +1188,8 @@ uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
         }
       PrintVector (nodeList);
       /*
-       * This node is only an intermediate node, but it needs to save the possible route to the destination when cutting the route
+       * This node is only an intermediate node, but it needs to save the possible route to the
+       * destination when cutting the route
        */
       std::vector<Ipv4Address> routeCopy = nodeList;
       std::vector<Ipv4Address> cutRoute = CutRoute (ipv4Address, nodeList);
@@ -1103,7 +1198,9 @@ uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
         {
           Ipv4Address dst = cutRoute.back ();
           NS_LOG_DEBUG ("The route destination after cut " << dst);
-          DsrRouteCacheEntry toDestination (/*IP_VECTOR=*/ cutRoute, /*dst=*/ dst, /*expire time=*/ ActiveRouteTimeout);
+          DsrRouteCacheEntry toDestination (/*IP_VECTOR=*/cutRoute,
+                                            /*dst=*/dst,
+                                            /*expire time=*/ActiveRouteTimeout);
           NS_ASSERT (cutRoute.front () == ipv4Address);
           bool addRoute = false;
           if (dsr->IsLinkCache ())
@@ -1133,7 +1230,8 @@ uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
       Ipv4Address nextHop = ReverseSearchNextHop (ipv4Address, routeCopy);
       NS_ASSERT (routeCopy.back () == source);
       PrintVector (routeCopy);
-      NS_LOG_DEBUG ("The nextHop address " << nextHop << " and the source in the route reply " << source);
+      NS_LOG_DEBUG ("The nextHop address " << nextHop << " and the source in the route reply "
+                                           << source);
       /*
        * Set the route entry we will use to send reply
        */
@@ -1144,7 +1242,7 @@ uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
       DsrRoutingHeader dsrRoutingHeader;
       dsrRoutingHeader.SetNextHeader (protocol);
 
-      length = rrep.GetLength ();    // Get the length of the rrep header excluding the type header
+      length = rrep.GetLength (); // Get the length of the rrep header excluding the type header
       NS_LOG_DEBUG ("The reply header length " << (uint32_t)length);
       dsrRoutingHeader.SetPayloadLength (length + 2);
       dsrRoutingHeader.SetMessageType (1);
@@ -1161,13 +1259,13 @@ uint8_t DsrOptionRrep::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionSR);
 
-TypeId DsrOptionSR::GetTypeId ()
+TypeId
+DsrOptionSR::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionSR")
-    .SetParent<DsrOptions> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrOptionSR> ()
-  ;
+                          .SetParent<DsrOptions> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrOptionSR> ();
   return tid;
 }
 
@@ -1181,24 +1279,35 @@ DsrOptionSR::~DsrOptionSR ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-TypeId DsrOptionSR::GetInstanceTypeId () const
+TypeId
+DsrOptionSR::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
-uint8_t DsrOptionSR::GetOptionNumber () const
+uint8_t
+DsrOptionSR::GetOptionNumber () const
 {
   NS_LOG_FUNCTION_NOARGS ();
   return OPT_NUMBER;
 }
 
-uint8_t DsrOptionSR::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource)
+uint8_t
+DsrOptionSR::Process (Ptr<Packet> packet,
+                      Ptr<Packet> dsrP,
+                      Ipv4Address ipv4Address,
+                      Ipv4Address source,
+                      const Ipv4Header& ipv4Header,
+                      uint8_t protocol,
+                      bool& isPromisc,
+                      Ipv4Address promiscSource)
 {
-  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Address << ipv4Header << (uint32_t)protocol << isPromisc);
+  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Address << ipv4Header
+                        << (uint32_t)protocol << isPromisc);
   Ptr<Packet> p = packet->Copy ();
   // Get the number of routers' address field
   uint8_t buf[2];
-  p->CopyData (buf, sizeof(buf));
+  p->CopyData (buf, sizeof (buf));
   uint8_t numberAddress = (buf[1] - 2) / 4;
   DsrOptionSRHeader sourceRoute;
   sourceRoute.SetNumberAddress (numberAddress);
@@ -1249,8 +1358,15 @@ uint8_t DsrOptionSR::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address 
 
               Ptr<Node> node = NodeList::GetNode (i);
               Ptr<dsr::DsrRouting> dsrNode = node->GetObject<dsr::DsrRouting> ();
-              // The source and destination addresses here are the real source and destination for the packet
-              findPassive = dsrNode->PassiveEntryCheck (packet, source, destination, segsLeft, fragmentOffset, identification, false);
+              // The source and destination addresses here are the real source and destination for
+              // the packet
+              findPassive = dsrNode->PassiveEntryCheck (packet,
+                                                        source,
+                                                        destination,
+                                                        segsLeft,
+                                                        fragmentOffset,
+                                                        identification,
+                                                        false);
               if (findPassive)
                 {
                   break;
@@ -1274,7 +1390,13 @@ uint8_t DsrOptionSR::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address 
           else
             {
               NS_LOG_DEBUG ("Saved the entry for further use");
-              dsr->PassiveEntryCheck (packet, source, destination, segsLeft, fragmentOffset, identification, true);
+              dsr->PassiveEntryCheck (packet,
+                                      source,
+                                      destination,
+                                      segsLeft,
+                                      fragmentOffset,
+                                      identification,
+                                      true);
             }
         }
       /// Safely terminate promiscuously received packet
@@ -1291,12 +1413,12 @@ uint8_t DsrOptionSR::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address 
 
       // Get the option type value
       uint32_t size = p->GetSize ();
-      uint8_t *data = new uint8_t[size];
+      uint8_t* data = new uint8_t[size];
       p->CopyData (data, size);
       uint8_t optionType = 0;
       optionType = *(data);
-      /// When the option type is 160, means there is ACK request header after the source route, we need
-      /// to send back acknowledgment
+      /// When the option type is 160, means there is ACK request header after the source route, we
+      /// need to send back acknowledgment
       if (optionType == 160)
         {
           NS_LOG_LOGIC ("Remove the ack request header and add ack header to the packet");
@@ -1312,14 +1434,15 @@ uint8_t DsrOptionSR::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address 
           Ipv4Address ackAddress = srcAddress;
           if (!nodeList.empty ())
             {
-              if (segsLeft > numberAddress)   // The segmentsLeft field should not be larger than the total number of ip addresses
+              if (segsLeft > numberAddress) // The segmentsLeft field should not be larger than the
+                                            // total number of ip addresses
                 {
                   NS_LOG_LOGIC ("Malformed header. Drop!");
                   m_dropTrace (packet);
                   return 0;
                 }
               // -fstrict-overflow sensitive, see bug 1868
-              if (numberAddress - segsLeft < 2)   // The index is invalid
+              if (numberAddress - segsLeft < 2) // The index is invalid
                 {
                   NS_LOG_LOGIC ("Malformed header. Drop!");
                   m_dropTrace (packet);
@@ -1328,12 +1451,13 @@ uint8_t DsrOptionSR::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address 
               ackAddress = nodeList[numberAddress - segsLeft - 2];
             }
           m_ipv4Route = SetRoute (ackAddress, ipv4Address);
-          NS_LOG_DEBUG ("Send back ACK to the earlier hop " << ackAddress << " from us " << ipv4Address);
+          NS_LOG_DEBUG ("Send back ACK to the earlier hop " << ackAddress << " from us "
+                                                            << ipv4Address);
           dsr->SendAck (ackId, ackAddress, source, destination, protocol, m_ipv4Route);
         }
       /*
-       * After send back ACK, check if the segments left value has turned to 0 or not, if yes, update the route entry
-       * and return header length
+       * After send back ACK, check if the segments left value has turned to 0 or not, if yes,
+       * update the route entry and return header length
        */
       if (segsLeft == 0)
         {
@@ -1349,7 +1473,8 @@ uint8_t DsrOptionSR::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address 
           return 0;
         }
 
-      if (segsLeft > numberAddress) // The segmentsLeft field should not be larger than the total number of ip addresses
+      if (segsLeft > numberAddress) // The segmentsLeft field should not be larger than the total
+                                    // number of ip addresses
         {
           NS_LOG_LOGIC ("Malformed header. Drop!");
           m_dropTrace (packet);
@@ -1362,7 +1487,9 @@ uint8_t DsrOptionSR::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address 
       newSourceRoute.SetNodesAddress (nodeList);
       nextAddressIndex = numberAddress - segsLeft;
       nextAddress = newSourceRoute.GetNodeAddress (nextAddressIndex);
-      NS_LOG_DEBUG ("The next address of source route option " << nextAddress << " and the nextAddressIndex: " << (uint32_t)nextAddressIndex << " and the segments left : " << (uint32_t)segsLeft);
+      NS_LOG_DEBUG ("The next address of source route option "
+                    << nextAddress << " and the nextAddressIndex: " << (uint32_t)nextAddressIndex
+                    << " and the segments left : " << (uint32_t)segsLeft);
       /*
        * Get the target Address in the node list
        */
@@ -1396,20 +1523,27 @@ uint8_t DsrOptionSR::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address 
       // Set the route and forward the data packet
       SetRoute (nextAddress, ipv4Address);
       NS_LOG_DEBUG ("dsr packet size " << dsrP->GetSize ());
-      dsr->ForwardPacket (dsrP, newSourceRoute, ipv4Header, realSource, nextAddress, targetAddress, protocol, m_ipv4Route);
+      dsr->ForwardPacket (dsrP,
+                          newSourceRoute,
+                          ipv4Header,
+                          realSource,
+                          nextAddress,
+                          targetAddress,
+                          protocol,
+                          m_ipv4Route);
     }
   return sourceRoute.GetSerializedSize ();
 }
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionRerr);
 
-TypeId DsrOptionRerr::GetTypeId ()
+TypeId
+DsrOptionRerr::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionRerr")
-    .SetParent<DsrOptions> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrOptionRerr> ()
-  ;
+                          .SetParent<DsrOptions> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrOptionRerr> ();
   return tid;
 }
 
@@ -1423,23 +1557,34 @@ DsrOptionRerr::~DsrOptionRerr ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-TypeId DsrOptionRerr::GetInstanceTypeId () const
+TypeId
+DsrOptionRerr::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
-uint8_t DsrOptionRerr::GetOptionNumber () const
+uint8_t
+DsrOptionRerr::GetOptionNumber () const
 {
   NS_LOG_FUNCTION_NOARGS ();
   return OPT_NUMBER;
 }
 
-uint8_t DsrOptionRerr::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource)
+uint8_t
+DsrOptionRerr::Process (Ptr<Packet> packet,
+                        Ptr<Packet> dsrP,
+                        Ipv4Address ipv4Address,
+                        Ipv4Address source,
+                        const Ipv4Header& ipv4Header,
+                        uint8_t protocol,
+                        bool& isPromisc,
+                        Ipv4Address promiscSource)
 {
-  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header << (uint32_t)protocol << isPromisc);
+  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header
+                        << (uint32_t)protocol << isPromisc);
   Ptr<Packet> p = packet->Copy ();
   uint32_t size = p->GetSize ();
-  uint8_t *data = new uint8_t[size];
+  uint8_t* data = new uint8_t[size];
   p->CopyData (data, size);
   uint8_t errorType = *(data + 2);
   /*
@@ -1465,7 +1610,8 @@ uint8_t DsrOptionRerr::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
       Ipv4Address unreachAddress = rerrUnreach.GetUnreachNode ();
       Ipv4Address errorSource = rerrUnreach.GetErrorSrc ();
 
-      NS_LOG_DEBUG ("The error source is " <<  rerrUnreach.GetErrorDst () << "and the unreachable node is " << unreachAddress);
+      NS_LOG_DEBUG ("The error source is " << rerrUnreach.GetErrorDst ()
+                                           << "and the unreachable node is " << unreachAddress);
       /*
        * Get the serialized size of the rerr header
        */
@@ -1501,11 +1647,16 @@ uint8_t DsrOptionRerr::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addres
     }
 }
 
-uint8_t DsrOptionRerr::DoSendError (Ptr<Packet> p, DsrOptionRerrUnreachHeader &rerr, uint32_t rerrSize, Ipv4Address ipv4Address, uint8_t protocol)
+uint8_t
+DsrOptionRerr::DoSendError (Ptr<Packet> p,
+                            DsrOptionRerrUnreachHeader& rerr,
+                            uint32_t rerrSize,
+                            Ipv4Address ipv4Address,
+                            uint8_t protocol)
 {
   // Get the number of routers' address field
   uint8_t buf[2];
-  p->CopyData (buf, sizeof(buf));
+  p->CopyData (buf, sizeof (buf));
   uint8_t numberAddress = (buf[1] - 2) / 4;
 
   // Here remove the source route header and schedule next hop error transmission
@@ -1583,13 +1734,13 @@ uint8_t DsrOptionRerr::DoSendError (Ptr<Packet> p, DsrOptionRerrUnreachHeader &r
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionAckReq);
 
-TypeId DsrOptionAckReq::GetTypeId ()
+TypeId
+DsrOptionAckReq::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionAckReq")
-    .SetParent<DsrOptions> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrOptionAckReq> ()
-  ;
+                          .SetParent<DsrOptions> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrOptionAckReq> ();
   return tid;
 }
 
@@ -1603,22 +1754,34 @@ DsrOptionAckReq::~DsrOptionAckReq ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-TypeId DsrOptionAckReq::GetInstanceTypeId () const
+TypeId
+DsrOptionAckReq::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
-uint8_t DsrOptionAckReq::GetOptionNumber () const
+uint8_t
+DsrOptionAckReq::GetOptionNumber () const
 {
   NS_LOG_FUNCTION_NOARGS ();
   return OPT_NUMBER;
 }
 
-uint8_t DsrOptionAckReq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource)
+uint8_t
+DsrOptionAckReq::Process (Ptr<Packet> packet,
+                          Ptr<Packet> dsrP,
+                          Ipv4Address ipv4Address,
+                          Ipv4Address source,
+                          const Ipv4Header& ipv4Header,
+                          uint8_t protocol,
+                          bool& isPromisc,
+                          Ipv4Address promiscSource)
 {
-  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header << (uint32_t)protocol << isPromisc);
+  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header
+                        << (uint32_t)protocol << isPromisc);
   /*
-   * Current implementation of the ack request header processing is coded in source route header processing
+   * Current implementation of the ack request header processing is coded in source route header
+   * processing
    */
   /*
    * Remove the ack request header
@@ -1639,13 +1802,13 @@ uint8_t DsrOptionAckReq::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Addr
 
 NS_OBJECT_ENSURE_REGISTERED (DsrOptionAck);
 
-TypeId DsrOptionAck::GetTypeId ()
+TypeId
+DsrOptionAck::GetTypeId ()
 {
   static TypeId tid = TypeId ("ns3::dsr::DsrOptionAck")
-    .SetParent<DsrOptions> ()
-    .SetGroupName ("Dsr")
-    .AddConstructor<DsrOptionAck> ()
-  ;
+                          .SetParent<DsrOptions> ()
+                          .SetGroupName ("Dsr")
+                          .AddConstructor<DsrOptionAck> ();
   return tid;
 }
 
@@ -1659,20 +1822,31 @@ DsrOptionAck::~DsrOptionAck ()
   NS_LOG_FUNCTION_NOARGS ();
 }
 
-TypeId DsrOptionAck::GetInstanceTypeId () const
+TypeId
+DsrOptionAck::GetInstanceTypeId () const
 {
   return GetTypeId ();
 }
 
-uint8_t DsrOptionAck::GetOptionNumber () const
+uint8_t
+DsrOptionAck::GetOptionNumber () const
 {
   NS_LOG_FUNCTION_NOARGS ();
   return OPT_NUMBER;
 }
 
-uint8_t DsrOptionAck::Process (Ptr<Packet> packet, Ptr<Packet> dsrP, Ipv4Address ipv4Address, Ipv4Address source, Ipv4Header const& ipv4Header, uint8_t protocol, bool& isPromisc, Ipv4Address promiscSource)
+uint8_t
+DsrOptionAck::Process (Ptr<Packet> packet,
+                       Ptr<Packet> dsrP,
+                       Ipv4Address ipv4Address,
+                       Ipv4Address source,
+                       const Ipv4Header& ipv4Header,
+                       uint8_t protocol,
+                       bool& isPromisc,
+                       Ipv4Address promiscSource)
 {
-  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header << (uint32_t)protocol << isPromisc);
+  NS_LOG_FUNCTION (this << packet << dsrP << ipv4Address << source << ipv4Header
+                        << (uint32_t)protocol << isPromisc);
   /*
    * Remove the ACK header
    */

@@ -17,12 +17,14 @@
 #ifndef NS3_CHANNEL_H
 #define NS3_CHANNEL_H
 
-#include <string>
-#include <stdint.h>
 #include "ns3/object.h"
 #include "ns3/ptr.h"
 
-namespace ns3 {
+#include <stdint.h>
+#include <string>
+
+namespace ns3
+{
 
 class NetDevice;
 

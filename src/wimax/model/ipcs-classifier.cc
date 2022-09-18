@@ -20,40 +20,46 @@
  */
 
 #include "ipcs-classifier.h"
-#include <stdint.h>
-#include "ns3/log.h"
-#include "service-flow.h"
-#include "ns3/packet.h"
-#include "ns3/ipv4-header.h"
-#include "ns3/udp-header.h"
-#include "ns3/tcp-header.h"
-#include "ns3/llc-snap-header.h"
-#include "ns3/udp-l4-protocol.h"
-#include "ns3/tcp-l4-protocol.h"
 
-namespace ns3 {
+#include "service-flow.h"
+
+#include "ns3/ipv4-header.h"
+#include "ns3/llc-snap-header.h"
+#include "ns3/log.h"
+#include "ns3/packet.h"
+#include "ns3/tcp-header.h"
+#include "ns3/tcp-l4-protocol.h"
+#include "ns3/udp-header.h"
+#include "ns3/udp-l4-protocol.h"
+
+#include <stdint.h>
+
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("IpcsClassifier");
 
 NS_OBJECT_ENSURE_REGISTERED (IpcsClassifier);
 
-TypeId IpcsClassifier::GetTypeId (void)
+TypeId
+IpcsClassifier::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::IpcsClassifier")
-    .SetParent<Object> ()
-    .SetGroupName ("Wimax");
+  static TypeId tid = TypeId ("ns3::IpcsClassifier").SetParent<Object> ().SetGroupName ("Wimax");
   return tid;
 }
 
 IpcsClassifier::IpcsClassifier (void)
-{}
+{
+}
 
 IpcsClassifier::~IpcsClassifier (void)
-{}
+{
+}
 
-ServiceFlow *
+ServiceFlow*
 IpcsClassifier::Classify (Ptr<const Packet> packet,
-                          Ptr<ServiceFlowManager> sfm, ServiceFlow::Direction dir)
+                          Ptr<ServiceFlowManager> sfm,
+                          ServiceFlow::Direction dir)
 {
   Ptr<Packet> C_Packet = packet->Copy ();
 
@@ -88,14 +94,10 @@ IpcsClassifier::Classify (Ptr<const Packet> packet,
       return 0;
     }
 
-  NS_LOG_INFO ("Classifing packet: src_addr=" << source_address << " dst_addr="
-                                              << dest_address << " src_port=" << sourcePort << " dst_port="
-                                              << destPort << " proto=" << (uint16_t) protocol);
-  return (sfm->DoClassify (source_address,
-                           dest_address,
-                           sourcePort,
-                           destPort,
-                           protocol,dir));
+  NS_LOG_INFO ("Classifing packet: src_addr=" << source_address << " dst_addr=" << dest_address
+                                              << " src_port=" << sourcePort << " dst_port="
+                                              << destPort << " proto=" << (uint16_t)protocol);
+  return (sfm->DoClassify (source_address, dest_address, sourcePort, destPort, protocol, dir));
 }
 
-}
+} // namespace ns3

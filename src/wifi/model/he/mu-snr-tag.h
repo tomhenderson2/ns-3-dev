@@ -22,9 +22,11 @@
 #define MU_SNR_TAG_H
 
 #include "ns3/tag.h"
+
 #include <map>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -50,7 +52,7 @@ public:
   uint32_t GetSerializedSize (void) const override;
   void Serialize (TagBuffer i) const override;
   void Deserialize (TagBuffer i) override;
-  void Print (std::ostream &os) const override;
+  void Print (std::ostream& os) const override;
 
   /**
    * Reset the content of the tag.
@@ -79,9 +81,9 @@ public:
   double Get (uint16_t staId) const;
 
 private:
-  std::map<uint16_t, double> m_snrMap;     //!< Map containing (STA-ID, SNR) pairs
+  std::map<uint16_t, double> m_snrMap; //!< Map containing (STA-ID, SNR) pairs
 };
 
-}
+} // namespace ns3
 
 #endif /* MU_SNR_TAG_H */

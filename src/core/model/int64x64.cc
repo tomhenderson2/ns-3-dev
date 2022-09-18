@@ -18,12 +18,14 @@
  */
 
 #include "int64x64.h"
-#include <stdint.h>
-#include <iostream>
-#include <iomanip>  // showpos
-#include <sstream>
+
 #include "assert.h"
 #include "log.h"
+
+#include <iomanip> // showpos
+#include <iostream>
+#include <sstream>
+#include <stdint.h>
 
 /**
  * \file
@@ -32,7 +34,8 @@
  * the ns3::int64x64_t type.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 // Note:  Logging in this file is largely avoided due to the
 // number of calls that are made to these functions and the possibility
@@ -46,12 +49,9 @@ NS_LOG_COMPONENT_DEFINE_MASK ("int64x64", LOG_PREFIX_TIME);
  * \param [in] hi The high (integer) word.
  * \param [in] lo The low (fractional) work.
  */
-#define HEXHILOW(hi, lo) \
-  std::hex << std::setfill ('0') << std::right << " (0x"                \
-           << std::setw (16) << hi << " "                               \
-           << std::setw (16) << lo                                      \
-           << std::dec << std::setfill (' ') << std::left << ")"
-
+#define HEXHILOW(hi, lo)                                                                           \
+  std::hex << std::setfill ('0') << std::right << " (0x" << std::setw (16) << hi << " "            \
+           << std::setw (16) << lo << std::dec << std::setfill (' ') << std::left << ")"
 
 /**
  * \internal
@@ -66,7 +66,8 @@ NS_LOG_COMPONENT_DEFINE_MASK ("int64x64", LOG_PREFIX_TIME);
  * We accumulate the output digits in a string, then carry out
  * the rounding in the string directly.
  */
-std::ostream &operator << (std::ostream &os, const int64x64_t &value)
+std::ostream&
+operator<< (std::ostream& os, const int64x64_t& value)
 {
   const bool negative = (value < 0);
   const int64x64_t absVal = (negative ? -value : value);
@@ -82,28 +83,24 @@ std::ostream &operator << (std::ostream &os, const int64x64_t &value)
   os << std::right << (negative ? "-" : "+");
 
   std::ostringstream oss;
-  oss << hi << ".";  // collect the digits here so we can round properly
-
+  oss << hi << "."; // collect the digits here so we can round properly
 
   int64x64_t low (0, absVal.GetLow ());
-  std::size_t places = 0;    // Number of decimal places printed so far
-  bool more = true;  // Should we print more digits?
+  std::size_t places = 0; // Number of decimal places printed so far
+  bool more = true;       // Should we print more digits?
 
   NS_LOG_LOGIC (std::endl
-                << (floatfield ? " f" : "  ")
-                << "[" << precision << "] " << hi << ". "
-                << HEXHILOW (hi, low.GetLow ())
-                );
+                << (floatfield ? " f" : "  ") << "[" << precision << "] " << hi << ". "
+                << HEXHILOW (hi, low.GetLow ()));
 
   int64_t digit;
   do
     {
       low *= 10;
       digit = low.GetHigh ();
-      NS_ASSERT_MSG ( (0 <= digit) && (digit <= 9),
-                      "digit " << digit << " out of range [0,9] " <<
-                      " streaming out " <<
-                      HEXHILOW (value.GetHigh (), value.GetLow ()) );
+      NS_ASSERT_MSG ((0 <= digit) && (digit <= 9),
+                     "digit " << digit << " out of range [0,9] "
+                              << " streaming out " << HEXHILOW (value.GetHigh (), value.GetLow ()));
       low -= digit;
 
       oss << std::setw (1) << digit;
@@ -113,18 +110,15 @@ std::ostream &operator << (std::ostream &os, const int64x64_t &value)
         {
           more = places < precision;
         }
-      else  // default
+      else // default
         {
           // Full resolution is 20 decimal digits
           more = low.GetLow () && (places < 20);
         }
 
-      NS_LOG_LOGIC ((more ? "+" : " ")
-                    << (floatfield ? "f" : " ")
-                    << "[" << places << "] " << digit
-                    << HEXHILOW (low.GetHigh (), low.GetLow ())
-                    << std::dec << std::setfill (' ' ) << std::left);
-
+      NS_LOG_LOGIC ((more ? "+" : " ") << (floatfield ? "f" : " ") << "[" << places << "] " << digit
+                                       << HEXHILOW (low.GetHigh (), low.GetLow ()) << std::dec
+                                       << std::setfill (' ') << std::left);
     }
   while (more);
 
@@ -133,38 +127,36 @@ std::ostream &operator << (std::ostream &os, const int64x64_t &value)
   std::string digits = oss.str ();
   low *= 10;
   int64_t nextDigit = low.GetHigh ();
-  if ( (nextDigit > 5) || ((nextDigit == 5) && (digit % 2 == 1)) )
+  if ((nextDigit > 5) || ((nextDigit == 5) && (digit % 2 == 1)))
     {
       // Walk backwards with the carry
       bool carry = true;
-      for (std::string::reverse_iterator rit = digits.rbegin ();
-           rit != digits.rend ();
-           ++rit)
+      for (std::string::reverse_iterator rit = digits.rbegin (); rit != digits.rend (); ++rit)
         {
-          if (*rit == '.')  // Skip over the decimal point
+          if (*rit == '.') // Skip over the decimal point
             {
               continue;
             }
 
-          ++(*rit);         // Add the carry
-          if (*rit <= '9')  // Relies on character order...
+          ++(*rit);        // Add the carry
+          if (*rit <= '9') // Relies on character order...
             {
               carry = false;
-              break;        // Carry complete
+              break; // Carry complete
             }
           else
             {
-              *rit = '0';     // Continue carry to next higher digit
+              *rit = '0'; // Continue carry to next higher digit
             }
         }
-      if (carry)            // If we still have a carry...
+      if (carry) // If we still have a carry...
         {
           digits.insert (digits.begin (), '1');
         }
     }
   os << digits;
 
-  os.flags (ff);  // Restore stream flags
+  os.flags (ff); // Restore stream flags
   return os;
 }
 
@@ -177,9 +169,10 @@ std::ostream &operator << (std::ostream &os, const int64x64_t &value)
  *             of a number, with no fractional part or decimal point.
  * \returns    The integer.
  */
-static uint64_t ReadHiDigits (std::string str)
+static uint64_t
+ReadHiDigits (std::string str)
 {
-  const char *buf = str.c_str ();
+  const char* buf = str.c_str ();
   uint64_t retval = 0;
   while (*buf != 0)
     {
@@ -200,26 +193,26 @@ static uint64_t ReadHiDigits (std::string str)
  *             of a number, without integral part or decimal point.
  * \returns    The decimal portion of the input number.
  */
-static uint64_t ReadLoDigits (std::string str)
+static uint64_t
+ReadLoDigits (std::string str)
 {
   int64x64_t low;
-  const int64x64_t round (0, 5);  // Round last place in division
+  const int64x64_t round (0, 5); // Round last place in division
 
-  for (std::string::const_reverse_iterator rit = str.rbegin ();
-       rit != str.rend ();
-       ++rit)
+  for (std::string::const_reverse_iterator rit = str.rbegin (); rit != str.rend (); ++rit)
     {
       int digit = *rit - '0';
-      NS_ASSERT_MSG ( (0 <= digit) && (digit <= 9),
-                      "digit " << digit << " out of range [0,9]" <<
-                      " streaming in low digits \"" << str << "\"");
+      NS_ASSERT_MSG ((0 <= digit) && (digit <= 9),
+                     "digit " << digit << " out of range [0,9]"
+                              << " streaming in low digits \"" << str << "\"");
       low = (low + digit + round) / 10;
     }
 
   return low.GetLow ();
 }
 
-std::istream &operator >> (std::istream &is, int64x64_t &value)
+std::istream&
+operator>> (std::istream& is, int64x64_t& value)
 {
   std::string str;
 

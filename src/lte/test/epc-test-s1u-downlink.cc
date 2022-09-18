@@ -18,33 +18,31 @@
  * Author: Nicola Baldo <nbaldo@cttc.es>
  */
 
+#include "lte-test-entities.h"
 
-
-#include "ns3/simulator.h"
-#include "ns3/log.h"
-#include "ns3/test.h"
-#include "ns3/point-to-point-epc-helper.h"
-#include "ns3/epc-enb-application.h"
-#include "ns3/packet-sink-helper.h"
-#include "ns3/udp-echo-helper.h"
-#include "ns3/point-to-point-helper.h"
+#include "ns3/boolean.h"
+#include "ns3/config.h"
 #include "ns3/csma-helper.h"
+#include "ns3/epc-enb-application.h"
+#include "ns3/eps-bearer.h"
+#include "ns3/inet-socket-address.h"
 #include "ns3/internet-stack-helper.h"
 #include "ns3/ipv4-address-helper.h"
-#include "ns3/inet-socket-address.h"
+#include "ns3/log.h"
+#include "ns3/packet-sink-helper.h"
 #include "ns3/packet-sink.h"
+#include "ns3/point-to-point-epc-helper.h"
+#include "ns3/point-to-point-helper.h"
+#include "ns3/simulator.h"
+#include "ns3/test.h"
+#include "ns3/udp-echo-helper.h"
+#include "ns3/uinteger.h"
 #include <ns3/ipv4-static-routing-helper.h>
 #include <ns3/ipv4-static-routing.h>
-#include "ns3/boolean.h"
-#include "ns3/uinteger.h"
-#include "ns3/config.h"
-#include "ns3/eps-bearer.h"
-#include "lte-test-entities.h"
 
 using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("EpcTestS1uDownlink");
-
 
 /**
  * \ingroup lte-test
@@ -65,14 +63,15 @@ struct UeDlTestData
   uint32_t numPkts; ///< number of packets
   uint32_t pktSize; ///< packet size
 
-  Ptr<PacketSink> serverApp; ///< Server application
+  Ptr<PacketSink> serverApp;  ///< Server application
   Ptr<Application> clientApp; ///< Client application
 };
 
 UeDlTestData::UeDlTestData (uint32_t n, uint32_t s)
-  : numPkts (n),
-    pktSize (s)
-{}
+    : numPkts (n),
+      pktSize (s)
+{
+}
 
 /**
  * \ingroup lte-test
@@ -85,8 +84,6 @@ struct EnbDlTestData
 {
   std::vector<UeDlTestData> ues; ///< list of data structure for different UEs
 };
-
-
 
 /**
  * \ingroup lte-test
@@ -111,14 +108,16 @@ private:
   std::vector<EnbDlTestData> m_enbDlTestData; ///< ENB DL test data
 };
 
-
 EpcS1uDlTestCase::EpcS1uDlTestCase (std::string name, std::vector<EnbDlTestData> v)
-  : TestCase (name),
-    m_enbDlTestData (v)
-{}
+    : TestCase (name),
+      m_enbDlTestData (v)
+{
+}
 
 EpcS1uDlTestCase::~EpcS1uDlTestCase ()
-{}
+{
+}
+
 void
 EpcS1uDlTestCase::DoRun ()
 {
@@ -139,7 +138,7 @@ EpcS1uDlTestCase::DoRun ()
 
   // Create the internet
   PointToPointHelper p2ph;
-  p2ph.SetDeviceAttribute ("DataRate",  DataRateValue (DataRate ("100Gb/s")));
+  p2ph.SetDeviceAttribute ("DataRate", DataRateValue (DataRate ("100Gb/s")));
   NetDeviceContainer internetDevices = p2ph.Install (pgw, remoteHost);
   Ipv4AddressHelper ipv4h;
   ipv4h.SetBase ("1.0.0.0", "255.0.0.0");
@@ -147,13 +146,13 @@ EpcS1uDlTestCase::DoRun ()
 
   // setup default gateway for the remote hosts
   Ipv4StaticRoutingHelper ipv4RoutingHelper;
-  Ptr<Ipv4StaticRouting> remoteHostStaticRouting = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
+  Ptr<Ipv4StaticRouting> remoteHostStaticRouting
+      = ipv4RoutingHelper.GetStaticRouting (remoteHost->GetObject<Ipv4> ());
 
   // hardcoded UE addresses for now
-  remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"), Ipv4Mask ("255.255.255.0"), 1);
-
-
-
+  remoteHostStaticRouting->AddNetworkRouteTo (Ipv4Address ("7.0.0.0"),
+                                              Ipv4Mask ("255.255.255.0"),
+                                              1);
 
   NodeContainer enbs;
   uint16_t cellIdCounter = 0;
@@ -206,7 +205,8 @@ EpcS1uDlTestCase::DoRun ()
       for (uint32_t u = 0; u < ues.GetN (); ++u)
         {
           Ptr<NetDevice> ueLteDevice = cellDevices.Get (u);
-          Ipv4InterfaceContainer ueIpIface = epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueLteDevice));
+          Ipv4InterfaceContainer ueIpIface
+              = epcHelper->AssignUeIpv4Address (NetDeviceContainer (ueLteDevice));
 
           Ptr<Node> ue = ues.Get (u);
 
@@ -216,7 +216,8 @@ EpcS1uDlTestCase::DoRun ()
           ue->GetObject<Ipv4> ()->SetAttribute ("IpForward", BooleanValue (false));
 
           uint16_t port = 1234;
-          PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory", InetSocketAddress (Ipv4Address::GetAny (), port));
+          PacketSinkHelper packetSinkHelper ("ns3::UdpSocketFactory",
+                                             InetSocketAddress (Ipv4Address::GetAny (), port));
           ApplicationContainer apps = packetSinkHelper.Install (ue);
           apps.Start (Seconds (1.0));
           apps.Stop (Seconds (10.0));
@@ -234,12 +235,16 @@ EpcS1uDlTestCase::DoRun ()
 
           uint64_t imsi = ++imsiCounter;
           epcHelper->AddUe (ueLteDevice, imsi);
-          epcHelper->ActivateEpsBearer (ueLteDevice, imsi, EpcTft::Default (), EpsBearer (EpsBearer::NGBR_VIDEO_TCP_DEFAULT));
+          epcHelper->ActivateEpsBearer (ueLteDevice,
+                                        imsi,
+                                        EpcTft::Default (),
+                                        EpsBearer (EpsBearer::NGBR_VIDEO_TCP_DEFAULT));
           Simulator::Schedule (MilliSeconds (10),
                                &EpcEnbS1SapProvider::InitialUeMessage,
-                               enbApp->GetS1SapProvider (), imsi, (uint16_t) imsi);
+                               enbApp->GetS1SapProvider (),
+                               imsi,
+                               (uint16_t)imsi);
         }
-
     }
 
   Simulator::Run ();
@@ -248,20 +253,17 @@ EpcS1uDlTestCase::DoRun ()
        enbit < m_enbDlTestData.end ();
        ++enbit)
     {
-      for (std::vector<UeDlTestData>::iterator ueit = enbit->ues.begin ();
-           ueit < enbit->ues.end ();
+      for (std::vector<UeDlTestData>::iterator ueit = enbit->ues.begin (); ueit < enbit->ues.end ();
            ++ueit)
         {
-          NS_TEST_ASSERT_MSG_EQ (ueit->serverApp->GetTotalRx (), (ueit->numPkts) * (ueit->pktSize), "wrong total received bytes");
+          NS_TEST_ASSERT_MSG_EQ (ueit->serverApp->GetTotalRx (),
+                                 (ueit->numPkts) * (ueit->pktSize),
+                                 "wrong total received bytes");
         }
     }
 
   Simulator::Destroy ();
 }
-
-
-
-
 
 /**
  * Test that the S1-U interface implementation works correctly
@@ -274,7 +276,7 @@ public:
 } g_epcS1uDlTestSuiteInstance;
 
 EpcS1uDlTestSuite::EpcS1uDlTestSuite ()
-  : TestSuite ("epc-s1u-downlink", SYSTEM)
+    : TestSuite ("epc-s1u-downlink", SYSTEM)
 {
   std::vector<EnbDlTestData> v1;
   EnbDlTestData e1;
@@ -282,7 +284,6 @@ EpcS1uDlTestSuite::EpcS1uDlTestSuite ()
   e1.ues.push_back (f1);
   v1.push_back (e1);
   AddTestCase (new EpcS1uDlTestCase ("1 eNB, 1UE", v1), TestCase::QUICK);
-
 
   std::vector<EnbDlTestData> v2;
   EnbDlTestData e2;
@@ -293,12 +294,10 @@ EpcS1uDlTestSuite::EpcS1uDlTestSuite ()
   v2.push_back (e2);
   AddTestCase (new EpcS1uDlTestCase ("1 eNB, 2UEs", v2), TestCase::QUICK);
 
-
   std::vector<EnbDlTestData> v3;
   v3.push_back (e1);
   v3.push_back (e2);
   AddTestCase (new EpcS1uDlTestCase ("2 eNBs", v3), TestCase::QUICK);
-
 
   EnbDlTestData e3;
   UeDlTestData f3_1 (3, 50);
@@ -341,4 +340,3 @@ EpcS1uDlTestSuite::EpcS1uDlTestSuite ()
   v8.push_back (e8);
   AddTestCase (new EpcS1uDlTestCase ("1 eNB, 100 pkts 15000 bytes each", v8), TestCase::QUICK);
 }
-

@@ -21,17 +21,21 @@
 #ifndef SERVICE_FLOW_RECORD_H
 #define SERVICE_FLOW_RECORD_H
 
-#include <stdint.h>
-#include "ns3/nstime.h"
-#include "bs-uplink-scheduler.h"
 #include "bs-net-device.h"
+#include "bs-uplink-scheduler.h"
+
+#include "ns3/nstime.h"
 #include "ns3/ptr.h"
 
-namespace ns3 {
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup wimax
- * \brief this class implements a structure to manage some parameters and statistics related to a service flow
+ * \brief this class implements a structure to manage some parameters and statistics related to a
+ * service flow
  */
 class ServiceFlowRecord
 {
@@ -49,13 +53,13 @@ public:
    */
   uint32_t GetGrantSize (void) const;
   /**
-   * \brief Set the grant time stamp. Used for data alocation for ugs flows, and unicast poll (bw request)
-   * for non-UGS flows
-   * \param grantTimeStamp the grant time stamp to set
+   * \brief Set the grant time stamp. Used for data alocation for ugs flows, and unicast poll (bw
+   * request) for non-UGS flows \param grantTimeStamp the grant time stamp to set
    */
   void SetGrantTimeStamp (Time grantTimeStamp);
   /**
-   * \return the grant time stamp. Used for data allocation for ugs flows, and unicast poll (bw request) for non-UGS flows
+   * \return the grant time stamp. Used for data allocation for ugs flows, and unicast poll (bw
+   * request) for non-UGS flows
    */
   Time GetGrantTimeStamp (void) const;
   /**
@@ -115,119 +119,120 @@ public:
    */
   void SetBytesRcvd (uint32_t bytesRcvd);
   /**
-    * \brief update the number of received bytes by adding bytesRcvd
-    * \param bytesRcvd the number of bytes to add
-    */
+   * \brief update the number of received bytes by adding bytesRcvd
+   * \param bytesRcvd the number of bytes to add
+   */
   void UpdateBytesRcvd (uint32_t bytesRcvd);
   /**
-    * \return The number of received bytes
-    */
+   * \return The number of received bytes
+   */
   uint32_t GetBytesRcvd (void) const;
 
   /**
-    * \brief set the requested bandwidth
-    * \param requestedBandwidth the requested bandwidth
-    */
+   * \brief set the requested bandwidth
+   * \param requestedBandwidth the requested bandwidth
+   */
   void SetRequestedBandwidth (uint32_t requestedBandwidth);
   /**
-    * \brief update the requested bandwidth
-    * \param requestedBandwidth the requested bandwidth update
-    */
+   * \brief update the requested bandwidth
+   * \param requestedBandwidth the requested bandwidth update
+   */
   void UpdateRequestedBandwidth (uint32_t requestedBandwidth);
   /**
-    * \return The requested bandwidth
-    */
+   * \return The requested bandwidth
+   */
   uint32_t GetRequestedBandwidth (void);
 
   /**
-    * \brief set the granted bandwidth
-    * \param grantedBandwidth the granted bandwidth
-    */
+   * \brief set the granted bandwidth
+   * \param grantedBandwidth the granted bandwidth
+   */
   void SetGrantedBandwidth (uint32_t grantedBandwidth);
   /**
-    * \brief update the granted bandwidth
-    * \param grantedBandwidth the granted bandwidth update
-    */
+   * \brief update the granted bandwidth
+   * \param grantedBandwidth the granted bandwidth update
+   */
   void UpdateGrantedBandwidth (uint32_t grantedBandwidth);
   /**
-    * \return The granted bandwidth
-    */
+   * \return The granted bandwidth
+   */
   uint32_t GetGrantedBandwidth (void);
 
   /**
-    * \brief set the temporary granted bandwidth
-    * \param grantedBandwidthTemp the temporary granted bandwidth
-    */
+   * \brief set the temporary granted bandwidth
+   * \param grantedBandwidthTemp the temporary granted bandwidth
+   */
   void SetGrantedBandwidthTemp (uint32_t grantedBandwidthTemp);
   /**
-    * \brief update the temporary granted bandwidth
-    * \param grantedBandwidthTemp the temporary granted bandwidth
-    */
+   * \brief update the temporary granted bandwidth
+   * \param grantedBandwidthTemp the temporary granted bandwidth
+   */
   void UpdateGrantedBandwidthTemp (uint32_t grantedBandwidthTemp);
   /**
-    * \return The temporary granted bandwidth
-    */
+   * \return The temporary granted bandwidth
+   */
   uint32_t GetGrantedBandwidthTemp (void);
 
   /**
-    * \brief set BW since last expiry
-    * \param bwSinceLastExpiry bandwidth since last expiry
-    */
+   * \brief set BW since last expiry
+   * \param bwSinceLastExpiry bandwidth since last expiry
+   */
   void SetBwSinceLastExpiry (uint32_t bwSinceLastExpiry);
   /**
-    * \brief update BW since last expiry
-    * \param bwSinceLastExpiry bandwidth since last expiry
-    */
+   * \brief update BW since last expiry
+   * \param bwSinceLastExpiry bandwidth since last expiry
+   */
   void UpdateBwSinceLastExpiry (uint32_t bwSinceLastExpiry);
   /**
-    * \return The bandwidth since last expiry
-    */
+   * \return The bandwidth since last expiry
+   */
   uint32_t GetBwSinceLastExpiry (void);
 
   /**
-    * \brief set last grant time
-    * \param grantTime  grant time to set
-    */
+   * \brief set last grant time
+   * \param grantTime  grant time to set
+   */
   void SetLastGrantTime (Time grantTime);
   /**
-    * \return The last grant time
-    */
+   * \return The last grant time
+   */
   Time GetLastGrantTime (void) const;
 
   /**
-    * \brief set backlogged
-    * \param backlogged number of backlogged
-    */
+   * \brief set backlogged
+   * \param backlogged number of backlogged
+   */
   void SetBacklogged (uint32_t backlogged);
   /**
-    * \brief increase backlogged
-    * \param backlogged the number of backlogged to update
-    */
+   * \brief increase backlogged
+   * \param backlogged the number of backlogged to update
+   */
   void IncreaseBacklogged (uint32_t backlogged);
   /**
-    * \return The number of backlogged
-    */
+   * \return The number of backlogged
+   */
   uint32_t GetBacklogged (void) const;
 
   /**
-    * \brief set temporary back logged
-    * \param backloggedTemp the temporary backlogged value
-    */
+   * \brief set temporary back logged
+   * \param backloggedTemp the temporary backlogged value
+   */
   void SetBackloggedTemp (uint32_t backloggedTemp);
   /**
-    * \brief increase temporary back logged
-    * \param backloggedTemp the temporary backlogged value
-    */
+   * \brief increase temporary back logged
+   * \param backloggedTemp the temporary backlogged value
+   */
   void IncreaseBackloggedTemp (uint32_t backloggedTemp);
   /**
-    * \return The value of temporary backlogged
-    */
+   * \return The value of temporary backlogged
+   */
   uint32_t GetBackloggedTemp (void) const;
 
 private:
-  uint32_t m_grantSize; ///< only used for UGS flow
-  Time m_grantTimeStamp; ///< allocation (for data) for UGS flows and unicast poll (for bandwidth requests) for non-UGS flows
-  Time m_dlTimeStamp; ///< time when this service flow's traffic was last sent
+  uint32_t m_grantSize;  ///< only used for UGS flow
+  Time m_grantTimeStamp; ///< allocation (for data) for UGS flows and unicast poll (for bandwidth
+                         ///< requests) for non-UGS flows
+  Time m_dlTimeStamp;    ///< time when this service flow's traffic was last sent
 
   // stats members
   uint32_t m_pktsSent; ///< packets sent
@@ -236,17 +241,17 @@ private:
   uint32_t m_bytesSent; ///< bytes sent
   uint32_t m_bytesRcvd; ///< bytes received
 
-  uint32_t m_requestedBandwidth; ///< requested bandwidth
-  uint32_t m_grantedBandwidth; ///< granted badnwidth
-  uint32_t m_grantedBandwidthTemp; ///< Temporary variable used to sort list. Necessary to keep original order
+  uint32_t m_requestedBandwidth;   ///< requested bandwidth
+  uint32_t m_grantedBandwidth;     ///< granted badnwidth
+  uint32_t m_grantedBandwidthTemp; ///< Temporary variable used to sort list. Necessary to keep
+                                   ///< original order
 
   /** bandwidth granted since last expiry of minimum reserved traffic rate interval,
    * only for nrtPS, to make sure minimum reserved traffic rate is maintained */
   uint32_t m_bwSinceLastExpiry;
-  Time m_lastGrantTime; ///< last grant time
-  int32_t m_backlogged; ///< back logged
+  Time m_lastGrantTime;     ///< last grant time
+  int32_t m_backlogged;     ///< back logged
   int32_t m_backloggedTemp; ///< back logged temp
-
 };
 
 } // namespace ns3

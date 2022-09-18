@@ -21,13 +21,13 @@
 #ifndef FF_MAC_SCHED_SAP_H
 #define FF_MAC_SCHED_SAP_H
 
+#include "ff-mac-common.h"
+
 #include <stdint.h>
 #include <vector>
 
-#include "ff-mac-common.h"
-
-
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup ff-api
@@ -58,15 +58,15 @@ public:
    */
   struct SchedDlRlcBufferReqParameters
   {
-    uint16_t  m_rnti; ///< RNTI
-    uint8_t   m_logicalChannelIdentity; ///< logical channel identity
-    uint32_t  m_rlcTransmissionQueueSize; ///< RLC transmission queue size
-    uint16_t  m_rlcTransmissionQueueHolDelay; ///< RLC transmission queue HOL delay
-    uint32_t  m_rlcRetransmissionQueueSize; ///< RLC retransmission queue size
-    uint16_t  m_rlcRetransmissionHolDelay; ///< RLC retransmission HOL delay
-    uint16_t  m_rlcStatusPduSize; ///< RLC status PDU size
+    uint16_t m_rnti;                         ///< RNTI
+    uint8_t m_logicalChannelIdentity;        ///< logical channel identity
+    uint32_t m_rlcTransmissionQueueSize;     ///< RLC transmission queue size
+    uint16_t m_rlcTransmissionQueueHolDelay; ///< RLC transmission queue HOL delay
+    uint32_t m_rlcRetransmissionQueueSize;   ///< RLC retransmission queue size
+    uint16_t m_rlcRetransmissionHolDelay;    ///< RLC retransmission HOL delay
+    uint16_t m_rlcStatusPduSize;             ///< RLC status PDU size
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -75,10 +75,10 @@ public:
    */
   struct SchedDlPagingBufferReqParameters
   {
-    uint16_t  m_rnti; ///< RNTI
-    std::vector <struct PagingInfoListElement_s> m_pagingInfoList; ///< paging info list
+    uint16_t m_rnti;                                              ///< RNTI
+    std::vector<struct PagingInfoListElement_s> m_pagingInfoList; ///< paging info list
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -87,10 +87,10 @@ public:
    */
   struct SchedDlMacBufferReqParameters
   {
-    uint16_t  m_rnti; ///< RNTI
+    uint16_t m_rnti;            ///< RNTI
     enum CeBitmap_e m_ceBitmap; ///< CE bitmap
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -99,10 +99,10 @@ public:
    */
   struct SchedDlTriggerReqParameters
   {
-    uint16_t  m_sfnSf; ///< sfn SF
-    std::vector <struct DlInfoListElement_s> m_dlInfoList; ///< DL info list
+    uint16_t m_sfnSf;                                     ///< sfn SF
+    std::vector<struct DlInfoListElement_s> m_dlInfoList; ///< DL info list
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -111,10 +111,10 @@ public:
    */
   struct SchedDlRachInfoReqParameters
   {
-    uint16_t  m_sfnSf; ///< sfn SF
-    std::vector <struct RachListElement_s> m_rachList; ///< RACH list
+    uint16_t m_sfnSf;                                 ///< sfn SF
+    std::vector<struct RachListElement_s> m_rachList; ///< RACH list
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -123,10 +123,10 @@ public:
    */
   struct SchedDlCqiInfoReqParameters
   {
-    uint16_t  m_sfnSf; ///< sfn SF
-    std::vector <struct CqiListElement_s> m_cqiList; ///< CQI list
+    uint16_t m_sfnSf;                               ///< sfn SF
+    std::vector<struct CqiListElement_s> m_cqiList; ///< CQI list
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -135,10 +135,10 @@ public:
    */
   struct SchedUlTriggerReqParameters
   {
-    uint16_t  m_sfnSf; ///< sfn SF
-    std::vector <struct UlInfoListElement_s> m_ulInfoList; ///< UL info list
+    uint16_t m_sfnSf;                                     ///< sfn SF
+    std::vector<struct UlInfoListElement_s> m_ulInfoList; ///< UL info list
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -147,11 +147,11 @@ public:
    */
   struct SchedUlNoiseInterferenceReqParameters
   {
-    uint16_t  m_sfnSf; ///< sfn SF
-    uint16_t  m_rip; ///< RIP
-    uint16_t  m_tnp; ///< TNP
+    uint16_t m_sfnSf; ///< sfn SF
+    uint16_t m_rip;   ///< RIP
+    uint16_t m_tnp;   ///< TNP
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -160,10 +160,10 @@ public:
    */
   struct SchedUlSrInfoReqParameters
   {
-    uint16_t  m_sfnSf; ///< sfn SF
-    std::vector <struct SrListElement_s> m_srList; ///< SR list
+    uint16_t m_sfnSf;                             ///< sfn SF
+    std::vector<struct SrListElement_s> m_srList; ///< SR list
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -172,10 +172,10 @@ public:
    */
   struct SchedUlMacCtrlInfoReqParameters
   {
-    uint16_t  m_sfnSf; ///< sfn SF
-    std::vector <struct MacCeListElement_s> m_macCeList; ///< MAC CE list
+    uint16_t m_sfnSf;                                   ///< sfn SF
+    std::vector<struct MacCeListElement_s> m_macCeList; ///< MAC CE list
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -184,10 +184,10 @@ public:
    */
   struct SchedUlCqiInfoReqParameters
   {
-    uint16_t  m_sfnSf; ///< sfn SF
+    uint16_t m_sfnSf;       ///< sfn SF
     struct UlCqi_s m_ulCqi; ///< UL CQI
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   //
@@ -249,7 +249,9 @@ public:
    *
    * \param params SchedUlNoiseInterferenceReqParameters
    */
-  virtual void SchedUlNoiseInterferenceReq (const struct SchedUlNoiseInterferenceReqParameters& params) = 0;
+  virtual void
+  SchedUlNoiseInterferenceReq (const struct SchedUlNoiseInterferenceReqParameters& params)
+      = 0;
 
   /**
    * \brief SCHED_UL_SR_INFO_REQ
@@ -275,7 +277,6 @@ public:
 private:
 };
 
-
 /// FfMacSchedSapUser class
 class FfMacSchedSapUser
 {
@@ -292,13 +293,13 @@ public:
    */
   struct SchedDlConfigIndParameters
   {
-    std::vector <struct BuildDataListElement_s>      m_buildDataList; ///< build data list
-    std::vector <struct BuildRarListElement_s>       m_buildRarList; ///< build rar list
-    std::vector <struct BuildBroadcastListElement_s> m_buildBroadcastList; ///< build broadcast list
+    std::vector<struct BuildDataListElement_s> m_buildDataList;           ///< build data list
+    std::vector<struct BuildRarListElement_s> m_buildRarList;             ///< build rar list
+    std::vector<struct BuildBroadcastListElement_s> m_buildBroadcastList; ///< build broadcast list
 
     uint8_t m_nrOfPdcchOfdmSymbols; ///< number of PDCCH OFDM symbols
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   /**
@@ -307,10 +308,10 @@ public:
    */
   struct SchedUlConfigIndParameters
   {
-    std::vector <struct UlDciListElement_s> m_dciList; ///< DCI list
-    std::vector <struct PhichListElement_s> m_phichList; ///< PHICH list
+    std::vector<struct UlDciListElement_s> m_dciList;   ///< DCI list
+    std::vector<struct PhichListElement_s> m_phichList; ///< PHICH list
 
-    std::vector <struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
+    std::vector<struct VendorSpecificListElement_s> m_vendorSpecificList; ///< vendor specific list
   };
 
   //
@@ -335,8 +336,6 @@ public:
 private:
 };
 
-
-
 /// MemberSchedSapProvider class
 template <class C>
 class MemberSchedSapProvider : public FfMacSchedSapProvider
@@ -357,7 +356,8 @@ public:
   virtual void SchedDlRachInfoReq (const struct SchedDlRachInfoReqParameters& params);
   virtual void SchedDlCqiInfoReq (const struct SchedDlCqiInfoReqParameters& params);
   virtual void SchedUlTriggerReq (const struct SchedUlTriggerReqParameters& params);
-  virtual void SchedUlNoiseInterferenceReq (const struct SchedUlNoiseInterferenceReqParameters& params);
+  virtual void
+  SchedUlNoiseInterferenceReq (const struct SchedUlNoiseInterferenceReqParameters& params);
   virtual void SchedUlSrInfoReq (const struct SchedUlSrInfoReqParameters& params);
   virtual void SchedUlMacCtrlInfoReq (const struct SchedUlMacCtrlInfoReqParameters& params);
   virtual void SchedUlCqiInfoReq (const struct SchedUlCqiInfoReqParameters& params);
@@ -367,16 +367,16 @@ private:
   C* m_scheduler; ///< the scheduler class
 };
 
-
 template <class C>
 MemberSchedSapProvider<C>::MemberSchedSapProvider ()
-{}
-
+{
+}
 
 template <class C>
 MemberSchedSapProvider<C>::MemberSchedSapProvider (C* scheduler)
-  : m_scheduler (scheduler)
-{}
+    : m_scheduler (scheduler)
+{
+}
 
 template <class C>
 void
@@ -387,7 +387,8 @@ MemberSchedSapProvider<C>::SchedDlRlcBufferReq (const struct SchedDlRlcBufferReq
 
 template <class C>
 void
-MemberSchedSapProvider<C>::SchedDlPagingBufferReq (const struct SchedDlPagingBufferReqParameters& params)
+MemberSchedSapProvider<C>::SchedDlPagingBufferReq (
+    const struct SchedDlPagingBufferReqParameters& params)
 {
   m_scheduler->DoSchedDlPagingBufferReq (params);
 }
@@ -429,7 +430,8 @@ MemberSchedSapProvider<C>::SchedUlTriggerReq (const struct SchedUlTriggerReqPara
 
 template <class C>
 void
-MemberSchedSapProvider<C>::SchedUlNoiseInterferenceReq (const struct SchedUlNoiseInterferenceReqParameters& params)
+MemberSchedSapProvider<C>::SchedUlNoiseInterferenceReq (
+    const struct SchedUlNoiseInterferenceReqParameters& params)
 {
   m_scheduler->DoSchedUlNoiseInterferenceReq (params);
 }
@@ -443,7 +445,8 @@ MemberSchedSapProvider<C>::SchedUlSrInfoReq (const struct SchedUlSrInfoReqParame
 
 template <class C>
 void
-MemberSchedSapProvider<C>::SchedUlMacCtrlInfoReq (const struct SchedUlMacCtrlInfoReqParameters& params)
+MemberSchedSapProvider<C>::SchedUlMacCtrlInfoReq (
+    const struct SchedUlMacCtrlInfoReqParameters& params)
 {
   m_scheduler->DoSchedUlMacCtrlInfoReq (params);
 }
@@ -454,10 +457,6 @@ MemberSchedSapProvider<C>::SchedUlCqiInfoReq (const struct SchedUlCqiInfoReqPara
 {
   m_scheduler->DoSchedUlCqiInfoReq (params);
 }
-
-
-
-
 
 } // namespace ns3
 

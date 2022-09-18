@@ -22,11 +22,13 @@
  */
 
 #include "tcp-prr-recovery.h"
+
 #include "tcp-socket-state.h"
 
 #include "ns3/log.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("TcpPrrRecovery");
 NS_OBJECT_ENSURE_REGISTERED (TcpPrrRecovery);
@@ -35,30 +37,29 @@ TypeId
 TcpPrrRecovery::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::TcpPrrRecovery")
-    .SetParent<TcpClassicRecovery> ()
-    .AddConstructor<TcpPrrRecovery> ()
-    .SetGroupName ("Internet")
-    .AddAttribute ("ReductionBound", "Type of Reduction Bound",
-                   EnumValue (SSRB),
-                   MakeEnumAccessor (&TcpPrrRecovery::m_reductionBoundMode),
-                   MakeEnumChecker (CRB, "CRB",
-                                    SSRB, "SSRB"))
-  ;
+                          .SetParent<TcpClassicRecovery> ()
+                          .AddConstructor<TcpPrrRecovery> ()
+                          .SetGroupName ("Internet")
+                          .AddAttribute ("ReductionBound",
+                                         "Type of Reduction Bound",
+                                         EnumValue (SSRB),
+                                         MakeEnumAccessor (&TcpPrrRecovery::m_reductionBoundMode),
+                                         MakeEnumChecker (CRB, "CRB", SSRB, "SSRB"));
   return tid;
 }
 
 TcpPrrRecovery::TcpPrrRecovery (void)
-  : TcpClassicRecovery ()
+    : TcpClassicRecovery ()
 {
   NS_LOG_FUNCTION (this);
 }
 
 TcpPrrRecovery::TcpPrrRecovery (const TcpPrrRecovery& recovery)
-  : TcpClassicRecovery (recovery),
-    m_prrDelivered (recovery.m_prrDelivered),
-    m_prrOut (recovery.m_prrOut),
-    m_recoveryFlightSize (recovery.m_recoveryFlightSize),
-    m_reductionBoundMode (recovery.m_reductionBoundMode)
+    : TcpClassicRecovery (recovery),
+      m_prrDelivered (recovery.m_prrDelivered),
+      m_prrOut (recovery.m_prrOut),
+      m_recoveryFlightSize (recovery.m_recoveryFlightSize),
+      m_reductionBoundMode (recovery.m_reductionBoundMode)
 {
   NS_LOG_FUNCTION (this);
 }
@@ -71,7 +72,8 @@ TcpPrrRecovery::~TcpPrrRecovery (void)
 void
 TcpPrrRecovery::EnterRecovery (Ptr<TcpSocketState> tcb,
                                [[maybe_unused]] uint32_t dupAckCount,
-                               uint32_t unAckDataCount, uint32_t deliveredBytes)
+                               uint32_t unAckDataCount,
+                               uint32_t deliveredBytes)
 {
   NS_LOG_FUNCTION (this << tcb << dupAckCount << unAckDataCount);
 
@@ -91,7 +93,8 @@ TcpPrrRecovery::DoRecovery (Ptr<TcpSocketState> tcb, uint32_t deliveredBytes)
   int sendCount;
   if (tcb->m_bytesInFlight > tcb->m_ssThresh)
     {
-      sendCount = std::ceil (m_prrDelivered * tcb->m_ssThresh * 1.0 / m_recoveryFlightSize) - m_prrOut;
+      sendCount
+          = std::ceil (m_prrDelivered * tcb->m_ssThresh * 1.0 / m_recoveryFlightSize) - m_prrOut;
     }
   else
     {

@@ -25,7 +25,8 @@
 
 #include "wifi-mac.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -53,6 +54,6 @@ private:
   void Receive (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId) override;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* ADHOC_WIFI_MAC_H */

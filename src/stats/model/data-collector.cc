@@ -18,11 +18,12 @@
  * Author: Joe Kopena (tjkopena@cs.drexel.edu)
  */
 
-#include "ns3/object.h"
-#include "ns3/log.h"
-
 #include "data-collector.h"
+
 #include "data-calculator.h"
+
+#include "ns3/log.h"
+#include "ns3/object.h"
 
 using namespace ns3;
 
@@ -47,14 +48,14 @@ TypeId
 DataCollector::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DataCollector")
-    .SetParent<Object> ()
-    .SetGroupName ("Stats")
-    .AddConstructor<DataCollector> ()
-  ;
+                          .SetParent<Object> ()
+                          .SetGroupName ("Stats")
+                          .AddConstructor<DataCollector> ();
   return tid;
 }
 
-void DataCollector::DoDispose ()
+void
+DataCollector::DoDispose ()
 {
   NS_LOG_FUNCTION (this);
 
@@ -99,6 +100,7 @@ DataCollector::DataCalculatorBegin ()
   return m_calcList.begin ();
   // end DataCollector::DataCalculatorBegin
 }
+
 DataCalculatorList::iterator
 DataCollector::DataCalculatorEnd ()
 {
@@ -115,6 +117,7 @@ DataCollector::AddMetadata (std::string key, std::string value)
   m_metadata.push_back (blob);
   // end DataCollector::AddMetadata
 }
+
 void
 DataCollector::AddMetadata (std::string key, uint32_t value)
 {
@@ -127,6 +130,7 @@ DataCollector::AddMetadata (std::string key, uint32_t value)
   m_metadata.push_back (blob);
   // end DataCollector::AddMetadata
 }
+
 void
 DataCollector::AddMetadata (std::string key, double value)
 {
@@ -146,6 +150,7 @@ DataCollector::MetadataBegin ()
   return m_metadata.begin ();
   // end DataCollector::MetadataBegin
 }
+
 MetadataList::iterator
 DataCollector::MetadataEnd ()
 {

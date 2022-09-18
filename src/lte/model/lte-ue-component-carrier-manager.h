@@ -22,25 +22,25 @@
 #ifndef LTE_UE_COMPONENT_CARRIER_MANAGER_H
 #define LTE_UE_COMPONENT_CARRIER_MANAGER_H
 
-#include <ns3/object.h>
+#include <ns3/lte-mac-sap.h>
 #include <ns3/lte-rrc-sap.h>
 #include <ns3/lte-ue-ccm-rrc-sap.h>
-#include <ns3/lte-mac-sap.h>
+#include <ns3/object.h>
+
 #include <map>
 #include <vector>
 
 #define MIN_NO_CC 1
 #define MAX_NO_CC 5 // this is the maximum number of carrier components allowed by 3GPP up to R13
 
-namespace ns3 {
-
+namespace ns3
+{
 
 class LteUeCcmRrcSapUser;
 class LteUeCcmRrcSapProvider;
 
 class LteMacSapUser;
 class LteMacSapProvider;
-
 
 /**
  * \brief The abstract base class of a Component Carrier Manager* for UE
@@ -49,7 +49,6 @@ class LteMacSapProvider;
  */
 class LteUeComponentCarrierManager : public Object
 {
-
 public:
   LteUeComponentCarrierManager ();
   virtual ~LteUeComponentCarrierManager ();
@@ -97,22 +96,23 @@ public:
   void SetNumberOfComponentCarriers (uint8_t noOfComponentCarriers);
 
 protected:
-
   // inherited from Object
   virtual void DoDispose ();
 
-  LteUeCcmRrcSapUser* m_ccmRrcSapUser;//!< Interface to the UE RRC instance.
+  LteUeCcmRrcSapUser* m_ccmRrcSapUser;         //!< Interface to the UE RRC instance.
   LteUeCcmRrcSapProvider* m_ccmRrcSapProvider; //!< Receive API calls from the UE RRC instance.
 
-  std::map<uint8_t, LteMacSapUser*> m_lcAttached; //!< Map of pointers to SAP interfaces of the RLC instance of the flows of this UE.
-  std::map<uint8_t, std::map<uint8_t, LteMacSapProvider*> > m_componentCarrierLcMap; //!< Flow configuration per flow Id of this UE.
+  std::map<uint8_t, LteMacSapUser*> m_lcAttached; //!< Map of pointers to SAP interfaces of the RLC
+                                                  //!< instance of the flows of this UE.
+  std::map<uint8_t, std::map<uint8_t, LteMacSapProvider*>>
+      m_componentCarrierLcMap;     //!< Flow configuration per flow Id of this UE.
   uint8_t m_noOfComponentCarriers; //!< The number of component carriers that this UE can support.
-  std::map <uint8_t, LteMacSapProvider*> m_macSapProvidersMap; //!< Map of pointers to SAP to interfaces of the MAC instance if the flows of this UE.
+  std::map<uint8_t, LteMacSapProvider*>
+      m_macSapProvidersMap; //!< Map of pointers to SAP to interfaces of the MAC instance if the
+                            //!< flows of this UE.
 
 }; // end of class LteUeComponentCarrierManager
 
-
 } // end of namespace ns3
-
 
 #endif /* LTE_UE_COMPONENT_CARRIER_MANAGER_H */

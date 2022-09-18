@@ -22,9 +22,11 @@
 #define RR_MULTI_USER_SCHEDULER_H
 
 #include "multi-user-scheduler.h"
+
 #include <list>
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup wifi
@@ -119,9 +121,9 @@ private:
    */
   struct MasterInfo
   {
-    uint16_t aid;                 //!< station's AID
-    Mac48Address address;         //!< station's MAC Address
-    double credits;               //!< credits accumulated by the station
+    uint16_t aid;         //!< station's AID
+    Mac48Address address; //!< station's MAC Address
+    double credits;       //!< credits accumulated by the station
   };
 
   /**
@@ -144,29 +146,31 @@ private:
    * \param txDuration the TX duration of the PPDU being transmitted or solicited
    * \param txVector the TXVECTOR for the PPDU being transmitted or solicited
    */
-  void UpdateCredits (std::list<MasterInfo>& staList, Time txDuration, const WifiTxVector& txVector);
+  void
+  UpdateCredits (std::list<MasterInfo>& staList, Time txDuration, const WifiTxVector& txVector);
 
   /**
    * Information stored for candidate stations
    */
-  typedef std::pair<std::list<MasterInfo>::iterator, Ptr<const WifiMacQueueItem> > CandidateInfo;
+  typedef std::pair<std::list<MasterInfo>::iterator, Ptr<const WifiMacQueueItem>> CandidateInfo;
 
-  uint8_t m_nStations;                                  //!< Number of stations/slots to fill
-  bool m_enableTxopSharing;                             //!< allow A-MPDUs of different TIDs in a DL MU PPDU
-  bool m_forceDlOfdma;                                  //!< return DL_OFDMA even if no DL MU PPDU was built
-  bool m_enableUlOfdma;                                 //!< enable the scheduler to also return UL_OFDMA
-  bool m_enableBsrp;                                    //!< send a BSRP before an UL MU transmission
-  bool m_useCentral26TonesRus;                          //!< whether to allocate central 26-tone RUs
-  uint32_t m_ulPsduSize;                                //!< the size in byte of the solicited PSDU
-  std::map<AcIndex, std::list<MasterInfo> > m_staListDl; //!< Per-AC list of stations (next to serve for DL first)
-  std::list<MasterInfo> m_staListUl;                    //!< List of stations to serve for UL
-  std::list<CandidateInfo> m_candidates;                //!< Candidate stations for MU TX
-  Time m_maxCredits;                                    //!< Max amount of credits a station can have
-  CtrlTriggerHeader m_trigger;                          //!< Trigger Frame to send
-  WifiMacHeader m_triggerMacHdr;                        //!< MAC header for Trigger Frame
-  WifiTxParameters m_txParams;                          //!< TX parameters
+  uint8_t m_nStations;         //!< Number of stations/slots to fill
+  bool m_enableTxopSharing;    //!< allow A-MPDUs of different TIDs in a DL MU PPDU
+  bool m_forceDlOfdma;         //!< return DL_OFDMA even if no DL MU PPDU was built
+  bool m_enableUlOfdma;        //!< enable the scheduler to also return UL_OFDMA
+  bool m_enableBsrp;           //!< send a BSRP before an UL MU transmission
+  bool m_useCentral26TonesRus; //!< whether to allocate central 26-tone RUs
+  uint32_t m_ulPsduSize;       //!< the size in byte of the solicited PSDU
+  std::map<AcIndex, std::list<MasterInfo>>
+      m_staListDl;                       //!< Per-AC list of stations (next to serve for DL first)
+  std::list<MasterInfo> m_staListUl;     //!< List of stations to serve for UL
+  std::list<CandidateInfo> m_candidates; //!< Candidate stations for MU TX
+  Time m_maxCredits;                     //!< Max amount of credits a station can have
+  CtrlTriggerHeader m_trigger;           //!< Trigger Frame to send
+  WifiMacHeader m_triggerMacHdr;         //!< MAC header for Trigger Frame
+  WifiTxParameters m_txParams;           //!< TX parameters
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* RR_MULTI_USER_SCHEDULER_H */

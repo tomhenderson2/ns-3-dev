@@ -20,11 +20,13 @@
 #ifndef IPV4_INTERFACE_ADDRESS_H
 #define IPV4_INTERFACE_ADDRESS_H
 
-#include <stdint.h>
-#include <ostream>
 #include "ns3/ipv4-address.h"
 
-namespace ns3 {
+#include <ostream>
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup address
@@ -66,7 +68,7 @@ public:
    * Copy constructor
    * \param o the object to copy
    */
-  Ipv4InterfaceAddress (const Ipv4InterfaceAddress &o);
+  Ipv4InterfaceAddress (const Ipv4InterfaceAddress& o);
 
   /**
    * \brief Set local address
@@ -164,15 +166,14 @@ public:
   void SetPrimary (void);
 
 private:
-
-  Ipv4Address m_local;     //!< Interface address
+  Ipv4Address m_local; //!< Interface address
   // Note:  m_peer may be added in future when necessary
   // Ipv4Address m_peer;   // Peer destination address (in Linux:  m_address)
   Ipv4Mask m_mask;         //!< Network mask
   Ipv4Address m_broadcast; //!< Broadcast address
 
   InterfaceAddressScope_e m_scope; //!< Address scope
-  bool m_secondary;        //!< For use in multihoming
+  bool m_secondary;                //!< For use in multihoming
 
   /**
    * \brief Equal to operator.
@@ -181,7 +182,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are equal
    */
-  friend bool operator == (Ipv4InterfaceAddress const &a, Ipv4InterfaceAddress const &b);
+  friend bool operator== (const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b);
 
   /**
    * \brief Not equal to operator.
@@ -190,7 +191,7 @@ private:
    * \param b the first operand
    * \returns true if the operands are not equal
    */
-  friend bool operator != (Ipv4InterfaceAddress const &a, Ipv4InterfaceAddress const &b);
+  friend bool operator!= (const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b);
 };
 
 /**
@@ -200,19 +201,21 @@ private:
  * \param addr the Ipv4InterfaceAddress
  * \returns the reference to the output stream
  */
-std::ostream& operator<< (std::ostream& os, const Ipv4InterfaceAddress &addr);
+std::ostream& operator<< (std::ostream& os, const Ipv4InterfaceAddress& addr);
 
-inline bool operator == (const Ipv4InterfaceAddress &a, const Ipv4InterfaceAddress &b)
+inline bool
+operator== (const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b)
 {
-  return (a.m_local == b.m_local && a.m_mask == b.m_mask
-          && a.m_broadcast == b.m_broadcast && a.m_scope == b.m_scope && a.m_secondary == b.m_secondary);
-}
-inline bool operator != (const Ipv4InterfaceAddress &a, const Ipv4InterfaceAddress &b)
-{
-  return (a.m_local != b.m_local || a.m_mask != b.m_mask
-          || a.m_broadcast != b.m_broadcast || a.m_scope != b.m_scope || a.m_secondary != b.m_secondary);
+  return (a.m_local == b.m_local && a.m_mask == b.m_mask && a.m_broadcast == b.m_broadcast
+          && a.m_scope == b.m_scope && a.m_secondary == b.m_secondary);
 }
 
+inline bool
+operator!= (const Ipv4InterfaceAddress& a, const Ipv4InterfaceAddress& b)
+{
+  return (a.m_local != b.m_local || a.m_mask != b.m_mask || a.m_broadcast != b.m_broadcast
+          || a.m_scope != b.m_scope || a.m_secondary != b.m_secondary);
+}
 
 } // namespace ns3
 

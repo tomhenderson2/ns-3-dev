@@ -20,20 +20,20 @@
 
 #include "uan-mac.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (UanMac);
 
 UanMac::UanMac ()
-  : m_txModeIndex (0)
-{}
-
-TypeId UanMac::GetTypeId (void)
+    : m_txModeIndex (0)
 {
-  static TypeId tid = TypeId ("ns3::UanMac")
-    .SetParent<Object> ()
-    .SetGroupName ("Uan")
-  ;
+}
+
+TypeId
+UanMac::GetTypeId (void)
+{
+  static TypeId tid = TypeId ("ns3::UanMac").SetParent<Object> ().SetGroupName ("Uan");
   return tid;
 }
 

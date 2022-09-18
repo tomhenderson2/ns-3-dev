@@ -19,14 +19,15 @@
  */
 
 #include "example-as-test.h"
-#include "ascii-test.h"
-#include "log.h"
-#include "assert.h"
 
-#include <string>
-#include <sstream>
-#include <cstdlib>  // itoa(), system (), getenv ()
+#include "ascii-test.h"
+#include "assert.h"
+#include "log.h"
+
+#include <cstdlib> // itoa(), system (), getenv ()
 #include <cstring>
+#include <sstream>
+#include <string>
 
 /**
  * \file
@@ -34,22 +35,23 @@
  * Implementation of classes ns3::ExampleAsTestSuite and ns3::ExampleTestCase.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("ExampleAsTestCase");
 
 // Running tests as examples currently requires bash shell; uses Unix
 // piping that does not work on Windows.
-#if defined(NS3_ENABLE_EXAMPLES) && !defined (__win32__)
+#if defined(NS3_ENABLE_EXAMPLES) && !defined(__win32__)
 
 ExampleAsTestCase::ExampleAsTestCase (const std::string name,
                                       const std::string program,
                                       const std::string dataDir,
                                       const std::string args /* = "" */)
-  : TestCase (name),
-    m_program (program),
-    m_dataDir (dataDir),
-    m_args (args)
+    : TestCase (name),
+      m_program (program),
+      m_dataDir (dataDir),
+      m_args (args)
 {
   NS_LOG_FUNCTION (this << name << program << dataDir << args);
 }
@@ -83,32 +85,32 @@ ExampleAsTestCase::DoRun (void)
   // Set up the output file names
   SetDataDir (m_dataDir);
   std::string refFile = CreateDataDirFilename (GetName () + ".reflog");
-  std::string testFile = CreateTempDirFilename  (GetName () + ".reflog");
+  std::string testFile = CreateTempDirFilename (GetName () + ".reflog");
 
   std::stringstream ss;
 
   // Use bash as shell to allow use of PIPESTATUS
-  ss << "bash -c './ns3 run " << m_program
-     << " --no-build --command-template=\"" << GetCommandTemplate () << "\""
+  ss << "bash -c './ns3 run " << m_program << " --no-build --command-template=\""
+     << GetCommandTemplate ()
+     << "\""
 
-    // redirect std::clog, std::cerr to std::cout
+     // redirect std::clog, std::cerr to std::cout
      << " 2>&1 "
 
-    // Suppress the waf lines from output; waf output contains directory paths which will
-    // obviously differ during a test run
-     << " | grep -v 'Waf:' "
-     << GetPostProcessingCommand ()
-     << " > " << testFile
+     // Suppress the waf lines from output; waf output contains directory paths which will
+     // obviously differ during a test run
+     << " | grep -v 'Waf:' " << GetPostProcessingCommand () << " > "
+     << testFile
 
-    // Get the status of ns3
+     // Get the status of ns3
      << "; exit ${PIPESTATUS[0]}'";
 
   int status = std::system (ss.str ().c_str ());
 
   std::cout << "command:  " << ss.str () << "\n"
             << "status:   " << status << "\n"
-            << "refFile:  " << refFile   << "\n"
-            << "testFile: " << testFile  << "\n"
+            << "refFile:  " << refFile << "\n"
+            << "testFile: " << testFile << "\n"
             << std::endl;
   std::cout << "testFile contents:" << std::endl;
 
@@ -124,7 +126,7 @@ ExampleAsTestCase::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (status, 0, "example " + m_program + " failed");
 
   // Check that we're not just introspecting the command-line
-  const char * envVar = std::getenv ("NS_COMMANDLINE_INTROSPECTION");
+  const char* envVar = std::getenv ("NS_COMMANDLINE_INTROSPECTION");
   if (envVar != 0 && std::strlen (envVar) != 0)
     {
       return;
@@ -139,7 +141,7 @@ ExampleAsTestSuite::ExampleAsTestSuite (const std::string name,
                                         const std::string dataDir,
                                         const std::string args /* = "" */,
                                         const TestDuration duration /* =QUICK */)
-  : TestSuite (name, EXAMPLE)
+    : TestSuite (name, EXAMPLE)
 {
   NS_LOG_FUNCTION (this << name << program << dataDir << args << duration);
   AddTestCase (new ExampleAsTestCase (name, program, dataDir, args), duration);
@@ -147,4 +149,4 @@ ExampleAsTestSuite::ExampleAsTestSuite (const std::string name,
 
 #endif // NS3_ENABLE_EXAMPLES && !defined (__win32__)
 
-}  // namespace ns3
+} // namespace ns3

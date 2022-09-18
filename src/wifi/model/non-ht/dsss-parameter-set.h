@@ -23,7 +23,8 @@
 
 #include "ns3/wifi-information-element.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \brief The DSSS Parameter Set
@@ -68,6 +69,6 @@ private:
   bool m_dsssSupported;
 };
 
-} //namespace ns3
+} // namespace ns3
 
 #endif /* DSSS_PARAMETER_SET_H */

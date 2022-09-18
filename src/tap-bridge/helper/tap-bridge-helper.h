@@ -22,9 +22,11 @@
 #include "ns3/net-device-container.h"
 #include "ns3/object-factory.h"
 #include "ns3/tap-bridge.h"
+
 #include <string>
 
-namespace ns3 {
+namespace ns3
+{
 
 class Node;
 class AttributeValue;
@@ -60,7 +62,7 @@ public:
    * \param n1 the name of the attribute to set
    * \param v1 the value of the attribute to set
    */
-  void SetAttribute (std::string n1, const AttributeValue &v1);
+  void SetAttribute (std::string n1, const AttributeValue& v1);
 
   /**
    * This method installs a TapBridge on the specified Node and forms the
@@ -124,13 +126,12 @@ public:
    *                   created.
    * \returns A pointer to the new TapBridge NetDevice.
    */
-  Ptr<NetDevice> Install (Ptr<Node> node, Ptr<NetDevice> nd, const AttributeValue &bridgeType);
+  Ptr<NetDevice> Install (Ptr<Node> node, Ptr<NetDevice> nd, const AttributeValue& bridgeType);
 
 private:
   ObjectFactory m_deviceFactory; //!< Object factory
 };
 
 } // namespace ns3
-
 
 #endif /* TAP_BRIDGE_HELPER_H */

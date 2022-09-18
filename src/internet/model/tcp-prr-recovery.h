@@ -25,7 +25,8 @@
 
 #include "ns3/tcp-recovery-ops.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup recoveryOps
@@ -66,14 +67,16 @@ public:
    */
   typedef enum
   {
-    CRB,                /**< Conservative Reduction Bound */
-    SSRB                /**< Slow Start Reduction Bound */
+    CRB, /**< Conservative Reduction Bound */
+    SSRB /**< Slow Start Reduction Bound */
   } ReductionBound_t;
 
   std::string GetName () const override;
 
-  virtual void EnterRecovery (Ptr<TcpSocketState> tcb, uint32_t dupAckCount,
-                              uint32_t unAckDataCount, uint32_t deliveredBytes) override;
+  virtual void EnterRecovery (Ptr<TcpSocketState> tcb,
+                              uint32_t dupAckCount,
+                              uint32_t unAckDataCount,
+                              uint32_t deliveredBytes) override;
 
   virtual void DoRecovery (Ptr<TcpSocketState> tcb, uint32_t deliveredBytes) override;
 
@@ -84,10 +87,10 @@ public:
   virtual Ptr<TcpRecoveryOps> Fork () override;
 
 private:
-  uint32_t m_prrDelivered                   {0};    //!< total bytes delivered during recovery phase
-  uint32_t m_prrOut                         {0};    //!< total bytes sent during recovery phase
-  uint32_t m_recoveryFlightSize             {0};    //!< value of bytesInFlight at the start of recovery phase
-  ReductionBound_t m_reductionBoundMode     {SSRB}; //!< mode of Reduction Bound to be used
+  uint32_t m_prrDelivered{ 0 };       //!< total bytes delivered during recovery phase
+  uint32_t m_prrOut{ 0 };             //!< total bytes sent during recovery phase
+  uint32_t m_recoveryFlightSize{ 0 }; //!< value of bytesInFlight at the start of recovery phase
+  ReductionBound_t m_reductionBoundMode{ SSRB }; //!< mode of Reduction Bound to be used
 };
 } // namespace ns3
 

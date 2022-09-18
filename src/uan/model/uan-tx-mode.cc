@@ -18,20 +18,24 @@
  * Author: Leonard Tracy <lentracy@gmail.com>
  */
 #include "uan-tx-mode.h"
+
 #include "ns3/log.h"
+
 #include <map>
 #include <utility>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("UanTxMode");
 
 UanTxMode::UanTxMode ()
-{}
+{
+}
 
 UanTxMode::~UanTxMode ()
-{}
-
+{
+}
 
 UanTxMode::ModulationType
 UanTxMode::GetModType (void) const
@@ -81,15 +85,15 @@ UanTxMode::GetUid (void) const
   return m_uid;
 }
 
-std::ostream &
-operator<< (std::ostream & os, const UanTxMode &mode)
+std::ostream&
+operator<< (std::ostream& os, const UanTxMode& mode)
 {
   os << mode.m_uid;
   return os;
 }
 
-std::istream &
-operator>> (std::istream & is, UanTxMode &mode)
+std::istream&
+operator>> (std::istream& is, UanTxMode& mode)
 {
   std::string name;
   uint32_t duh;
@@ -100,15 +104,16 @@ operator>> (std::istream & is, UanTxMode &mode)
   return is;
 }
 
-
-
 UanTxModeFactory::UanTxModeFactory ()
-  : m_nextUid (0)
-{}
+    : m_nextUid (0)
+{
+}
+
 UanTxModeFactory::~UanTxModeFactory ()
 {
   m_modes.clear ();
 }
+
 bool
 UanTxModeFactory::NameUsed (std::string name)
 {
@@ -133,10 +138,9 @@ UanTxModeFactory::CreateMode (UanTxMode::ModulationType type,
                               uint32_t constSize,
                               std::string name)
 {
-  UanTxModeFactory &factory = UanTxModeFactory::GetFactory ();
+  UanTxModeFactory& factory = UanTxModeFactory::GetFactory ();
 
-
-  UanTxModeItem *item;
+  UanTxModeItem* item;
 
   if (factory.NameUsed (name))
     {
@@ -159,19 +163,18 @@ UanTxModeFactory::CreateMode (UanTxMode::ModulationType type,
   return factory.MakeModeFromItem (*item);
 }
 
-UanTxModeFactory::UanTxModeItem &
+UanTxModeFactory::UanTxModeItem&
 UanTxModeFactory::GetModeItem (uint32_t uid)
 {
   if (uid >= m_nextUid)
     {
-      NS_FATAL_ERROR ("Attempting to retrieve UanTxMode with uid, "
-                      << uid << ", >= m_nextUid");
+      NS_FATAL_ERROR ("Attempting to retrieve UanTxMode with uid, " << uid << ", >= m_nextUid");
     }
 
   return m_modes[uid];
 }
 
-UanTxModeFactory::UanTxModeItem &
+UanTxModeFactory::UanTxModeItem&
 UanTxModeFactory::GetModeItem (std::string name)
 {
   std::map<uint32_t, UanTxModeItem>::iterator it = m_modes.begin ();
@@ -183,32 +186,32 @@ UanTxModeFactory::GetModeItem (std::string name)
         }
     }
   NS_FATAL_ERROR ("Unknown mode, \"" << name << "\", requested from mode factory");
-  return (*it).second;  // dummy to get rid of warning
+  return (*it).second; // dummy to get rid of warning
 }
 
 UanTxMode
 UanTxModeFactory::GetMode (std::string name)
 {
-  UanTxModeFactory &factory = UanTxModeFactory::GetFactory ();
+  UanTxModeFactory& factory = UanTxModeFactory::GetFactory ();
   return factory.MakeModeFromItem (factory.GetModeItem (name));
 }
 
 UanTxMode
 UanTxModeFactory::GetMode (uint32_t uid)
 {
-  UanTxModeFactory &factory = UanTxModeFactory::GetFactory ();
+  UanTxModeFactory& factory = UanTxModeFactory::GetFactory ();
   return factory.MakeModeFromItem (factory.GetModeItem (uid));
 }
 
 UanTxMode
-UanTxModeFactory::MakeModeFromItem (const UanTxModeItem &item)
+UanTxModeFactory::MakeModeFromItem (const UanTxModeItem& item)
 {
   UanTxMode mode;
   mode.m_uid = item.m_uid;
   return mode;
 }
 
-UanTxModeFactory &
+UanTxModeFactory&
 UanTxModeFactory::GetFactory (void)
 {
   static UanTxModeFactory factory;
@@ -216,7 +219,8 @@ UanTxModeFactory::GetFactory (void)
 }
 
 UanModesList::UanModesList (void)
-{}
+{
+}
 
 UanModesList::~UanModesList (void)
 {
@@ -233,7 +237,6 @@ void
 UanModesList::DeleteMode (uint32_t modeNum)
 {
   NS_ASSERT (modeNum < m_modes.size ());
-
 
   std::vector<UanTxMode>::iterator it = m_modes.begin ();
   for (uint32_t i = 0; i < modeNum; i++)
@@ -256,10 +259,9 @@ UanModesList::GetNModes (void) const
   return static_cast<uint32_t> (m_modes.size ());
 }
 
-std::ostream &
-operator << (std::ostream &os, const UanModesList &ml)
+std::ostream&
+operator<< (std::ostream& os, const UanModesList& ml)
 {
-
   os << ml.GetNModes () << "|";
 
   for (uint32_t i = 0; i < ml.m_modes.size (); i++)
@@ -268,8 +270,9 @@ operator << (std::ostream &os, const UanModesList &ml)
     }
   return os;
 }
-std::istream &
-operator >> (std::istream &is, UanModesList &ml)
+
+std::istream&
+operator>> (std::istream& is, UanModesList& ml)
 {
   char c;
 

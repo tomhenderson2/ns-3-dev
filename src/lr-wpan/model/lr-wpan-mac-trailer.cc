@@ -21,27 +21,29 @@
  *  Erwan Livolant <erwan.livolant@inria.fr>
  */
 #include "lr-wpan-mac-trailer.h"
+
 #include <ns3/packet.h>
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_OBJECT_ENSURE_REGISTERED (LrWpanMacTrailer);
 
 const uint16_t LrWpanMacTrailer::LR_WPAN_MAC_FCS_LENGTH = 2;
 
 LrWpanMacTrailer::LrWpanMacTrailer (void)
-  : m_fcs (0),
-    m_calcFcs (false)
-{}
+    : m_fcs (0),
+      m_calcFcs (false)
+{
+}
 
 TypeId
 LrWpanMacTrailer::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::LrWpanMacTrailer")
-    .SetParent<Trailer> ()
-    .SetGroupName ("LrWpan")
-    .AddConstructor<LrWpanMacTrailer> ()
-  ;
+                          .SetParent<Trailer> ()
+                          .SetGroupName ("LrWpan")
+                          .AddConstructor<LrWpanMacTrailer> ();
   return tid;
 }
 
@@ -52,7 +54,7 @@ LrWpanMacTrailer::GetInstanceTypeId (void) const
 }
 
 void
-LrWpanMacTrailer::Print (std::ostream &os) const
+LrWpanMacTrailer::Print (std::ostream& os) const
 {
   os << " FCS = " << m_fcs;
 }
@@ -91,7 +93,7 @@ LrWpanMacTrailer::SetFcs (Ptr<const Packet> p)
   if (m_calcFcs)
     {
       uint16_t size = p->GetSize ();
-      uint8_t *serial_packet = new uint8_t[size];
+      uint8_t* serial_packet = new uint8_t[size];
 
       p->CopyData (serial_packet, size);
 
@@ -113,7 +115,7 @@ LrWpanMacTrailer::CheckFcs (Ptr<const Packet> p)
     {
       uint16_t checkFcs;
       uint16_t size = p->GetSize ();
-      uint8_t *serial_packet = new uint8_t[size];
+      uint8_t* serial_packet = new uint8_t[size];
 
       p->CopyData (serial_packet, size);
 
@@ -140,7 +142,7 @@ LrWpanMacTrailer::IsFcsEnabled (void)
 }
 
 uint16_t
-LrWpanMacTrailer::GenerateCrc16 (uint8_t *data, int length)
+LrWpanMacTrailer::GenerateCrc16 (uint8_t* data, int length)
 {
   int i;
   uint16_t accumulator = 0;
@@ -148,7 +150,7 @@ LrWpanMacTrailer::GenerateCrc16 (uint8_t *data, int length)
   for (i = 0; i < length; ++i)
     {
       accumulator ^= *data;
-      accumulator  = (accumulator >> 8) | (accumulator << 8);
+      accumulator = (accumulator >> 8) | (accumulator << 8);
       accumulator ^= (accumulator & 0xff00) << 4;
       accumulator ^= (accumulator >> 8) >> 4;
       accumulator ^= (accumulator & 0xff00) >> 5;
@@ -157,4 +159,4 @@ LrWpanMacTrailer::GenerateCrc16 (uint8_t *data, int length)
   return accumulator;
 }
 
-} //namespace ns3
+} // namespace ns3

@@ -23,7 +23,8 @@
 
 #include "uan-prop-model.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class UanTxMode;
 
@@ -65,9 +66,9 @@ private:
    */
   double GetAttenDbKm (double freqKhz);
 
-  double m_SpreadCoef;  //!< Spreading coefficient used in calculation of Thorp's approximation.
+  double m_SpreadCoef; //!< Spreading coefficient used in calculation of Thorp's approximation.
 
-};  // class UanPropModelThorp
+}; // class UanPropModelThorp
 
 } // namespace ns3
 

@@ -16,11 +16,13 @@
  * Author: Junling Bu <linlinjavaer@gmail.com>
  */
 #include "default-channel-scheduler.h"
+
 #include "ns3/log.h"
 #include "ns3/simulator.h"
 #include "ns3/wifi-phy.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("DefaultChannelScheduler");
 
@@ -38,47 +40,54 @@ public:
    *
    * \param scheduler channel scheduler
    */
-  CoordinationListener (DefaultChannelScheduler * scheduler)
-    : m_scheduler (scheduler)
-  {}
-  virtual void NotifyCchSlotStart (Time duration)
+  CoordinationListener (DefaultChannelScheduler* scheduler)
+      : m_scheduler (scheduler)
+  {
+  }
+
+  virtual void
+  NotifyCchSlotStart (Time duration)
   {
     m_scheduler->NotifyCchSlotStart (duration);
   }
-  virtual void NotifySchSlotStart (Time duration)
+
+  virtual void
+  NotifySchSlotStart (Time duration)
   {
     m_scheduler->NotifySchSlotStart (duration);
   }
-  virtual void NotifyGuardSlotStart (Time duration, bool cchi)
+
+  virtual void
+  NotifyGuardSlotStart (Time duration, bool cchi)
   {
     m_scheduler->NotifyGuardSlotStart (duration, cchi);
   }
 
 private:
-  DefaultChannelScheduler * m_scheduler; ///< the scheduler
+  DefaultChannelScheduler* m_scheduler; ///< the scheduler
 };
 
 TypeId
 DefaultChannelScheduler::GetTypeId (void)
 {
   static TypeId tid = TypeId ("ns3::DefaultChannelScheduler")
-    .SetParent<ChannelScheduler> ()
-    .SetGroupName ("Wave")
-    .AddConstructor<DefaultChannelScheduler> ()
-  ;
+                          .SetParent<ChannelScheduler> ()
+                          .SetGroupName ("Wave")
+                          .AddConstructor<DefaultChannelScheduler> ();
   return tid;
 }
 
 DefaultChannelScheduler::DefaultChannelScheduler ()
-  : m_channelNumber (0),
-    m_extend (EXTENDED_CONTINUOUS),
-    m_channelAccess (NoAccess),
-    m_waitChannelNumber (0),
-    m_waitExtend (0),
-    m_coordinationListener (0)
+    : m_channelNumber (0),
+      m_extend (EXTENDED_CONTINUOUS),
+      m_channelAccess (NoAccess),
+      m_waitChannelNumber (0),
+      m_waitExtend (0),
+      m_coordinationListener (0)
 {
   NS_LOG_FUNCTION (this);
 }
+
 DefaultChannelScheduler::~DefaultChannelScheduler ()
 {
   NS_LOG_FUNCTION (this);
@@ -117,10 +126,11 @@ DefaultChannelScheduler::SetWaveNetDevice (Ptr<WaveNetDevice> device)
 {
   NS_LOG_FUNCTION (this << device);
   ChannelScheduler::SetWaveNetDevice (device);
-  std::vector<Ptr<WifiPhy> > phys = device->GetPhys ();
+  std::vector<Ptr<WifiPhy>> phys = device->GetPhys ();
   if (phys.size () > 1)
     {
-      NS_LOG_WARN ("The class is only in the context of single-PHY device, while there are more than one PHY devices");
+      NS_LOG_WARN ("The class is only in the context of single-PHY device, while there are more "
+                   "than one PHY devices");
     }
   // since default channel scheduler is in the context of single-PHY, we only use one phy object.
   m_phy = device->GetPhy (0);
@@ -139,7 +149,6 @@ DefaultChannelScheduler::GetAssignedAccessType (uint32_t channelNumber) const
     }
   return (m_channelNumber == channelNumber) ? m_channelAccess : NoAccess;
 }
-
 
 bool
 DefaultChannelScheduler::AssignAlternatingAccess (uint32_t channelNumber, bool immediate)
@@ -229,7 +238,11 @@ DefaultChannelScheduler::AssignContinuousAccess (uint32_t channelNumber, bool im
   else
     {
       Time wait = m_coordinator->NeedTimeToSchInterval ();
-      m_waitEvent = Simulator::Schedule (wait, &DefaultChannelScheduler::AssignContinuousAccess, this, sch, false);
+      m_waitEvent = Simulator::Schedule (wait,
+                                         &DefaultChannelScheduler::AssignContinuousAccess,
+                                         this,
+                                         sch,
+                                         false);
       m_waitChannelNumber = sch;
     }
 
@@ -237,7 +250,9 @@ DefaultChannelScheduler::AssignContinuousAccess (uint32_t channelNumber, bool im
 }
 
 bool
-DefaultChannelScheduler::AssignExtendedAccess (uint32_t channelNumber, uint32_t extends, bool immediate)
+DefaultChannelScheduler::AssignExtendedAccess (uint32_t channelNumber,
+                                               uint32_t extends,
+                                               bool immediate)
 {
   NS_LOG_FUNCTION (this << channelNumber << extends << immediate);
   NS_ASSERT (m_channelAccess != NoAccess && m_channelNumber != 0);
@@ -307,14 +322,23 @@ DefaultChannelScheduler::AssignExtendedAccess (uint32_t channelNumber, uint32_t 
 
       Time sync = m_coordinator->GetSyncInterval ();
       // the wait time to proper interval will not be calculated as extended time.
-      Time extendedDuration = m_coordinator->NeedTimeToCchInterval () + MilliSeconds (extends * sync.GetMilliSeconds ());
+      Time extendedDuration = m_coordinator->NeedTimeToCchInterval ()
+                              + MilliSeconds (extends * sync.GetMilliSeconds ());
       // after end_duration time, DefaultChannelScheduler will release channel access automatically
-      m_extendEvent = Simulator::Schedule (extendedDuration, &DefaultChannelScheduler::ReleaseAccess, this, sch);
+      m_extendEvent = Simulator::Schedule (extendedDuration,
+                                           &DefaultChannelScheduler::ReleaseAccess,
+                                           this,
+                                           sch);
     }
   else
     {
       Time wait = m_coordinator->NeedTimeToSchInterval ();
-      m_waitEvent = Simulator::Schedule (wait, &DefaultChannelScheduler::AssignExtendedAccess, this, sch, extends, false);
+      m_waitEvent = Simulator::Schedule (wait,
+                                         &DefaultChannelScheduler::AssignExtendedAccess,
+                                         this,
+                                         sch,
+                                         extends,
+                                         false);
       m_waitChannelNumber = sch;
       m_waitExtend = extends;
     }
@@ -332,14 +356,15 @@ DefaultChannelScheduler::AssignDefaultCchAccess (void)
   if (m_channelNumber != 0)
     {
       // This class does not support preemptive scheduling
-      NS_LOG_DEBUG ("channel access is already assigned for other SCHs, thus cannot assign default CCH access.");
+      NS_LOG_DEBUG ("channel access is already assigned for other SCHs, thus cannot assign default "
+                    "CCH access.");
       return false;
     }
   // CCH MAC is to attach single-PHY device and wake up for transmission.
   Ptr<OcbWifiMac> cchMacEntity = m_device->GetMac (CCH);
   if (Now ().GetMilliSeconds () != 0)
     {
-      m_phy->SetOperatingChannel (WifiPhy::ChannelTuple {CCH, 0, WIFI_PHY_BAND_5GHZ, 0});
+      m_phy->SetOperatingChannel (WifiPhy::ChannelTuple{ CCH, 0, WIFI_PHY_BAND_5GHZ, 0 });
       Time switchTime = m_phy->GetChannelSwitchDelay ();
       cchMacEntity->MakeVirtualBusy (switchTime);
     }
@@ -362,13 +387,13 @@ DefaultChannelScheduler::SwitchToNextChannel (uint32_t curChannelNumber, uint32_
     }
   Ptr<OcbWifiMac> curMacEntity = m_device->GetMac (curChannelNumber);
   Ptr<OcbWifiMac> nextMacEntity = m_device->GetMac (nextChannelNumber);
-  // Perfect channel switch operation among multiple MAC entities in the context of single PHY device.
-  // first make current MAC entity in sleep mode.
+  // Perfect channel switch operation among multiple MAC entities in the context of single PHY
+  // device. first make current MAC entity in sleep mode.
   curMacEntity->Suspend ();
   // second unattached current MAC entity from single PHY device
   curMacEntity->ResetWifiPhys ();
   // third switch PHY device from current channel to next channel;
-  m_phy->SetOperatingChannel (WifiPhy::ChannelTuple {nextChannelNumber, 0, WIFI_PHY_BAND_5GHZ, 0});
+  m_phy->SetOperatingChannel (WifiPhy::ChannelTuple{ nextChannelNumber, 0, WIFI_PHY_BAND_5GHZ, 0 });
   // four attach next MAC entity to single PHY device
   nextMacEntity->SetWifiPhy (m_phy);
   // Here channel switch time is required to notify next MAC entity

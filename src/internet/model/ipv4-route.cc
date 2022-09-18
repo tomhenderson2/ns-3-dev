@@ -18,11 +18,13 @@
  */
 
 #include "ipv4-route.h"
-#include "ns3/net-device.h"
+
 #include "ns3/assert.h"
 #include "ns3/log.h"
+#include "ns3/net-device.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 NS_LOG_COMPONENT_DEFINE ("Ipv4Route");
 
@@ -87,9 +89,11 @@ Ipv4Route::GetOutputDevice (void) const
   return m_outputDevice;
 }
 
-std::ostream& operator<< (std::ostream& os, Ipv4Route const& route)
+std::ostream&
+operator<< (std::ostream& os, const Ipv4Route& route)
 {
-  os << "source=" << route.GetSource () << " dest=" << route.GetDestination () << " gw=" << route.GetGateway ();
+  os << "source=" << route.GetSource () << " dest=" << route.GetDestination ()
+     << " gw=" << route.GetGateway ();
   return os;
 }
 
@@ -165,7 +169,7 @@ std::map<uint32_t, uint32_t>
 Ipv4MulticastRoute::GetOutputTtlMap () const
 {
   NS_LOG_FUNCTION (this);
-  return(m_ttls);
+  return (m_ttls);
 }
 
 } // namespace ns3

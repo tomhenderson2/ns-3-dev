@@ -21,7 +21,8 @@
 
 #include "ns3/header.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 /**
  * \ingroup point-to-point
@@ -48,7 +49,6 @@ namespace ns3 {
 class PppHeader : public Header
 {
 public:
-
   /**
    * \brief Construct a PPP header.
    */
@@ -73,8 +73,7 @@ public:
    */
   virtual TypeId GetInstanceTypeId (void) const;
 
-
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
   virtual void Serialize (Buffer::Iterator start) const;
   virtual uint32_t Deserialize (Buffer::Iterator start);
   virtual uint32_t GetSerializedSize (void) const;
@@ -98,7 +97,6 @@ public:
   uint16_t GetProtocol (void);
 
 private:
-
   /**
    * \brief The PPP protocol type of the payload packet
    */
@@ -106,6 +104,5 @@ private:
 };
 
 } // namespace ns3
-
 
 #endif /* PPP_HEADER_H */

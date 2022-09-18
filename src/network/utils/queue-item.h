@@ -20,12 +20,13 @@
 #ifndef QUEUE_ITEM_H
 #define QUEUE_ITEM_H
 
+#include "ns3/nstime.h"
 #include "ns3/ptr.h"
 #include "ns3/simple-ref-count.h"
 #include <ns3/address.h>
-#include "ns3/nstime.h"
 
-namespace ns3 {
+namespace ns3
+{
 
 class Packet;
 
@@ -56,8 +57,8 @@ public:
 
   // Delete default constructor, copy constructor and assignment operator to avoid misuse
   QueueItem () = delete;
-  QueueItem (const QueueItem &) = delete;
-  QueueItem & operator = (const QueueItem &) = delete;
+  QueueItem (const QueueItem&) = delete;
+  QueueItem& operator= (const QueueItem&) = delete;
 
   /**
    * \return the packet included in this item.
@@ -90,20 +91,20 @@ public:
    *
    * \return true if the requested field is present in the packet, false otherwise.
    */
-  virtual bool GetUint8Value (Uint8Values field, uint8_t &value) const;
+  virtual bool GetUint8Value (Uint8Values field, uint8_t& value) const;
 
   /**
    * \brief Print the item contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
    * TracedCallback signature for Ptr<QueueItem>
    *
    * \param [in] item The queue item.
    */
-  typedef void (* TracedCallback) (Ptr<const QueueItem> item);
+  typedef void (*TracedCallback) (Ptr<const QueueItem> item);
 
 private:
   /**
@@ -119,8 +120,7 @@ private:
  * \param item the item
  * \returns a reference to the stream
  */
-std::ostream& operator<< (std::ostream& os, const QueueItem &item);
-
+std::ostream& operator<< (std::ostream& os, const QueueItem& item);
 
 /**
  * \ingroup network
@@ -139,14 +139,14 @@ public:
    * \param addr the destination MAC address
    * \param protocol the L3 protocol number
    */
-  QueueDiscItem (Ptr<Packet> p, const Address & addr, uint16_t protocol);
+  QueueDiscItem (Ptr<Packet> p, const Address& addr, uint16_t protocol);
 
   virtual ~QueueDiscItem ();
 
   // Delete default constructor, copy constructor and assignment operator to avoid misuse
   QueueDiscItem () = delete;
-  QueueDiscItem (const QueueDiscItem &) = delete;
-  QueueDiscItem & operator = (const QueueDiscItem &) = delete;
+  QueueDiscItem (const QueueDiscItem&) = delete;
+  QueueDiscItem& operator= (const QueueDiscItem&) = delete;
 
   /**
    * \brief Get the MAC address included in this item
@@ -197,10 +197,11 @@ public:
    * \brief Print the item contents.
    * \param os output stream in which the data should be printed.
    */
-  virtual void Print (std::ostream &os) const;
+  virtual void Print (std::ostream& os) const;
 
   /**
-   * \brief Marks the packet as a substitute for dropping it, such as for Explicit Congestion Notification
+   * \brief Marks the packet as a substitute for dropping it, such as for Explicit Congestion
+   * Notification
    *
    * \return true if the packet is marked by this method or is already marked, false otherwise
    */
@@ -218,10 +219,10 @@ public:
   virtual uint32_t Hash (uint32_t perturbation = 0) const;
 
 private:
-  Address m_address;      //!< MAC destination address
-  uint16_t m_protocol;    //!< L3 Protocol number
-  uint8_t m_txq;          //!< Transmission queue index
-  Time m_tstamp;          //!< timestamp when the packet was enqueued
+  Address m_address;   //!< MAC destination address
+  uint16_t m_protocol; //!< L3 Protocol number
+  uint8_t m_txq;       //!< Transmission queue index
+  Time m_tstamp;       //!< timestamp when the packet was enqueued
 };
 
 } // namespace ns3

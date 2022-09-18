@@ -36,15 +36,16 @@
 //   the packets being exchanged between n0-n1 and n2-n1.
 //
 
-#include <fstream>
-#include "ns3/core-module.h"
-#include "ns3/network-module.h"
-#include "ns3/internet-module.h"
-#include "ns3/wifi-module.h"
-#include "ns3/mobility-module.h"
 #include "ns3/applications-module.h"
-#include "ns3/ipv4-click-routing.h"
 #include "ns3/click-internet-stack-helper.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/ipv4-click-routing.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/wifi-module.h"
+
+#include <fstream>
 
 using namespace ns3;
 
@@ -63,18 +64,21 @@ void
 WriteArp (Ptr<Ipv4ClickRouting> clickRouter)
 {
   // Access the handler
-  NS_LOG_INFO (clickRouter->WriteHandler ("wifi/arpquerier", "insert", "172.16.1.2 00:00:00:00:00:02"));
+  NS_LOG_INFO (
+      clickRouter->WriteHandler ("wifi/arpquerier", "insert", "172.16.1.2 00:00:00:00:00:02"));
 }
 #endif
 
 int
-main (int argc, char *argv[])
+main (int argc, char* argv[])
 {
 #ifdef NS3_CLICK
   std::string clickConfigFolder = "src/click/examples";
 
   CommandLine cmd (__FILE__);
-  cmd.AddValue ("clickConfigFolder", "Base folder for click configuration files", clickConfigFolder);
+  cmd.AddValue ("clickConfigFolder",
+                "Base folder for click configuration files",
+                clickConfigFolder);
   cmd.Parse (argc, argv);
 
   //
@@ -96,12 +100,12 @@ main (int argc, char *argv[])
   std::string phyMode ("DsssRate1Mbps");
 
   // disable fragmentation for frames below 2200 bytes
-  Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold", StringValue ("2200"));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::FragmentationThreshold",
+                      StringValue ("2200"));
   // turn off RTS/CTS for frames below 2200 bytes
   Config::SetDefault ("ns3::WifiRemoteStationManager::RtsCtsThreshold", StringValue ("2200"));
   // Fix non-unicast data rate to be the same as that of unicast
-  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode",
-                      StringValue (phyMode));
+  Config::SetDefault ("ns3::WifiRemoteStationManager::NonUnicastMode", StringValue (phyMode));
 
   WifiHelper wifi;
   wifi.SetStandard (WIFI_STANDARD_80211b);
@@ -109,7 +113,7 @@ main (int argc, char *argv[])
   YansWifiPhyHelper wifiPhy;
   // This is one parameter that matters when using FixedRssLossModel
   // set it to zero; otherwise, gain will be added
-  wifiPhy.Set ("RxGain", DoubleValue (0) );
+  wifiPhy.Set ("RxGain", DoubleValue (0));
   // ns-3 supports RadioTap and Prism tracing extensions for 802.11b
   wifiPhy.SetPcapDataLinkType (WifiPhyHelper::DLT_IEEE802_11_RADIO);
 
@@ -117,14 +121,16 @@ main (int argc, char *argv[])
   wifiChannel.SetPropagationDelay ("ns3::ConstantSpeedPropagationDelayModel");
   // The below FixedRssLossModel will cause the rss to be fixed regardless
   // of the distance between the two stations, and the transmit power
-  wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel","Rss",DoubleValue (-80));
+  wifiChannel.AddPropagationLoss ("ns3::FixedRssLossModel", "Rss", DoubleValue (-80));
   wifiPhy.SetChannel (wifiChannel.Create ());
 
   // Add an upper mac and disable rate control
   WifiMacHelper wifiMac;
   wifi.SetRemoteStationManager ("ns3::ConstantRateWifiManager",
-                                "DataMode",StringValue (phyMode),
-                                "ControlMode",StringValue (phyMode));
+                                "DataMode",
+                                StringValue (phyMode),
+                                "ControlMode",
+                                StringValue (phyMode));
   // Set it to adhoc mode
   wifiMac.SetType ("ns3::AdhocWifiMac");
   NetDeviceContainer d = wifi.Install (wifiPhy, wifiMac, n);
@@ -143,14 +149,18 @@ main (int argc, char *argv[])
   // Install Click on the nodes
   //
   ClickInternetStackHelper clickinternet;
-  clickinternet.SetClickFile (n.Get (0), clickConfigFolder + "/nsclick-wifi-single-interface.click");
-  clickinternet.SetClickFile (n.Get (1), clickConfigFolder + "/nsclick-wifi-single-interface.click");
-  clickinternet.SetClickFile (n.Get (2), clickConfigFolder + "/nsclick-wifi-single-interface.click");
+  clickinternet.SetClickFile (n.Get (0),
+                              clickConfigFolder + "/nsclick-wifi-single-interface.click");
+  clickinternet.SetClickFile (n.Get (1),
+                              clickConfigFolder + "/nsclick-wifi-single-interface.click");
+  clickinternet.SetClickFile (n.Get (2),
+                              clickConfigFolder + "/nsclick-wifi-single-interface.click");
 
   // Node 4 is to run in promiscuous mode. This can be verified
   // from the pcap trace Node4_in_eth0.pcap generated after running
   // this script.
-  clickinternet.SetClickFile (n.Get (3), clickConfigFolder + "/nsclick-wifi-single-interface-promisc.click");
+  clickinternet.SetClickFile (n.Get (3),
+                              clickConfigFolder + "/nsclick-wifi-single-interface-promisc.click");
   clickinternet.SetRoutingTableElement (n, "rt");
   clickinternet.Install (n);
   Ipv4AddressHelper ipv4;

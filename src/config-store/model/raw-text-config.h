@@ -21,11 +21,13 @@
 #ifndef RAW_TEXT_CONFIG_H
 #define RAW_TEXT_CONFIG_H
 
-#include <string>
-#include <fstream>
 #include "file-config.h"
 
-namespace ns3 {
+#include <fstream>
+#include <string>
+
+namespace ns3
+{
 
 /**
  * \ingroup configstore
@@ -35,7 +37,7 @@ namespace ns3 {
 class RawTextConfigSave : public FileConfig
 {
 public:
-  RawTextConfigSave (); //!< default constructor
+  RawTextConfigSave ();          //!< default constructor
   virtual ~RawTextConfigSave (); //!< destructor
   // Inherited
   virtual void SetFilename (std::string filename);
@@ -45,7 +47,7 @@ public:
 
 private:
   /// Config store output stream
-  std::ofstream *m_os;
+  std::ofstream* m_os;
 };
 
 /**
@@ -56,7 +58,7 @@ private:
 class RawTextConfigLoad : public FileConfig
 {
 public:
-  RawTextConfigLoad (); //!< default constructor
+  RawTextConfigLoad ();          //!< default constructor
   virtual ~RawTextConfigLoad (); //!< destructor
   // Inherited
   virtual void SetFilename (std::string filename);
@@ -77,7 +79,8 @@ private:
    * \returns true if all of type, name, and value parsed; false otherwise
    *
    */
-  virtual bool ParseLine (const std::string &line, std::string &type, std::string &name, std::string &value);
+  virtual bool
+  ParseLine (const std::string& line, std::string& type, std::string& name, std::string& value);
 
   /**
    * Strip out attribute value
@@ -86,7 +89,7 @@ private:
    */
   std::string Strip (std::string value);
   /// Config store input stream
-  std::ifstream *m_is;
+  std::ifstream* m_is;
 };
 
 } // namespace ns3

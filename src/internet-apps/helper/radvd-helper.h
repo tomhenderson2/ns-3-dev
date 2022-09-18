@@ -21,18 +21,18 @@
 #ifndef RADVD_HELPER_H
 #define RADVD_HELPER_H
 
-#include <stdint.h>
-#include <list>
-#include <map>
-
-#include "ns3/object-factory.h"
-#include "ns3/ipv6-address.h"
-
 #include "ns3/application-container.h"
+#include "ns3/ipv6-address.h"
 #include "ns3/node-container.h"
+#include "ns3/object-factory.h"
 #include "ns3/radvd-interface.h"
 
-namespace ns3 {
+#include <list>
+#include <map>
+#include <stdint.h>
+
+namespace ns3
+{
 
 /**
  * \ingroup radvd
@@ -102,9 +102,9 @@ private:
   ObjectFactory m_factory;
 
   /// Container: interface index, RadvdInterface
-  typedef std::map<uint32_t, Ptr<RadvdInterface> > RadvdInterfaceMap;
+  typedef std::map<uint32_t, Ptr<RadvdInterface>> RadvdInterfaceMap;
   /// Container Iterator: interface index, RadvdInterface
-  typedef std::map<uint32_t, Ptr<RadvdInterface> >::iterator RadvdInterfaceMapI;
+  typedef std::map<uint32_t, Ptr<RadvdInterface>>::iterator RadvdInterfaceMapI;
 
   RadvdInterfaceMap m_radvdInterfaces; //!< RadvdInterface(s)
 };
@@ -112,4 +112,3 @@ private:
 } /* namespace ns3 */
 
 #endif /* RADVD_HELPER_H */
-

@@ -21,10 +21,12 @@
 #ifndef DATA_COLLECTION_OBJECT_H
 #define DATA_COLLECTION_OBJECT_H
 
-#include <string>
 #include "ns3/object.h"
 
-namespace ns3 {
+#include <string>
+
+namespace ns3
+{
 
 /**
  * \ingroup aggregator
@@ -75,7 +77,6 @@ protected:
 
   /// Name of the object within the data collection framework
   std::string m_name;
-
 };
 
 } // namespace ns3

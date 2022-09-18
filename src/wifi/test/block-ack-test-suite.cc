@@ -18,28 +18,29 @@
  * Author: Mirko Banchi <mk.banchi@gmail.com>
  */
 
-#include "ns3/test.h"
-#include "ns3/double.h"
-#include "ns3/boolean.h"
-#include "ns3/string.h"
-#include "ns3/qos-utils.h"
-#include "ns3/ctrl-headers.h"
-#include "ns3/packet.h"
-#include "ns3/wifi-net-device.h"
 #include "ns3/ap-wifi-mac.h"
-#include "ns3/wifi-mac-header.h"
+#include "ns3/boolean.h"
+#include "ns3/config.h"
+#include "ns3/ctrl-headers.h"
+#include "ns3/double.h"
+#include "ns3/mac-rx-middle.h"
 #include "ns3/mobility-helper.h"
-#include "ns3/yans-wifi-helper.h"
-#include "ns3/packet-socket-server.h"
+#include "ns3/originator-block-ack-agreement.h"
 #include "ns3/packet-socket-client.h"
 #include "ns3/packet-socket-helper.h"
-#include "ns3/config.h"
+#include "ns3/packet-socket-server.h"
+#include "ns3/packet.h"
 #include "ns3/pointer.h"
-#include "ns3/recipient-block-ack-agreement.h"
-#include "ns3/mac-rx-middle.h"
 #include "ns3/qos-txop.h"
-#include "ns3/originator-block-ack-agreement.h"
+#include "ns3/qos-utils.h"
+#include "ns3/recipient-block-ack-agreement.h"
+#include "ns3/string.h"
+#include "ns3/test.h"
+#include "ns3/wifi-mac-header.h"
 #include "ns3/wifi-mac-queue-item.h"
+#include "ns3/wifi-net-device.h"
+#include "ns3/yans-wifi-helper.h"
+
 #include <list>
 
 using namespace ns3;
@@ -93,7 +94,7 @@ private:
 };
 
 PacketBufferingCaseA::PacketBufferingCaseA ()
-  : TestCase ("Check correct order of buffering when startSequence < endSeq")
+    : TestCase ("Check correct order of buffering when startSequence < endSeq")
 {
   m_expectedBuffer.push_back (64016);
   m_expectedBuffer.push_back (0);
@@ -103,13 +104,14 @@ PacketBufferingCaseA::PacketBufferingCaseA ()
 }
 
 PacketBufferingCaseA::~PacketBufferingCaseA ()
-{}
+{
+}
 
 void
 PacketBufferingCaseA::DoRun (void)
 {
   std::list<uint16_t> m_buffer;
-  std::list<uint16_t>::iterator i,j;
+  std::list<uint16_t>::iterator i, j;
   m_buffer.push_back (0);
   m_buffer.push_back (16);
   m_buffer.push_back (56000);
@@ -123,7 +125,7 @@ PacketBufferingCaseA::DoRun (void)
     {
       if (QosUtilsMapSeqControlToUniqueInteger ((*i), endSeq) >= mappedSeq)
         {
-          //position found
+          // position found
           break;
         }
     }
@@ -136,7 +138,7 @@ PacketBufferingCaseA::DoRun (void)
     {
       if (QosUtilsMapSeqControlToUniqueInteger ((*i), endSeq) >= mappedSeq)
         {
-          //position found
+          // position found
           break;
         }
     }
@@ -147,7 +149,6 @@ PacketBufferingCaseA::DoRun (void)
       NS_TEST_EXPECT_MSG_EQ (*i, *j, "error in buffer order");
     }
 }
-
 
 /**
  * \ingroup wifi-test
@@ -190,7 +191,7 @@ private:
 };
 
 PacketBufferingCaseB::PacketBufferingCaseB ()
-  : TestCase ("Check correct order of buffering when startSequence > endSeq")
+    : TestCase ("Check correct order of buffering when startSequence > endSeq")
 {
   m_expectedBuffer.push_back (240);
   m_expectedBuffer.push_back (241);
@@ -201,13 +202,14 @@ PacketBufferingCaseB::PacketBufferingCaseB ()
 }
 
 PacketBufferingCaseB::~PacketBufferingCaseB ()
-{}
+{
+}
 
 void
 PacketBufferingCaseB::DoRun (void)
 {
   std::list<uint16_t> m_buffer;
-  std::list<uint16_t>::iterator i,j;
+  std::list<uint16_t>::iterator i, j;
   m_buffer.push_back (256);
   m_buffer.push_back (64000);
   m_buffer.push_back (16);
@@ -221,7 +223,7 @@ PacketBufferingCaseB::DoRun (void)
     {
       if (QosUtilsMapSeqControlToUniqueInteger ((*i), endSeq) >= mappedSeq)
         {
-          //position found
+          // position found
           break;
         }
     }
@@ -234,7 +236,7 @@ PacketBufferingCaseB::DoRun (void)
     {
       if (QosUtilsMapSeqControlToUniqueInteger ((*i), endSeq) >= mappedSeq)
         {
-          //position found
+          // position found
           break;
         }
     }
@@ -247,7 +249,7 @@ PacketBufferingCaseB::DoRun (void)
     {
       if (QosUtilsMapSeqControlToUniqueInteger ((*i), endSeq) >= mappedSeq)
         {
-          //position found
+          // position found
           break;
         }
     }
@@ -275,8 +277,9 @@ private:
 };
 
 OriginatorBlockAckWindowTest::OriginatorBlockAckWindowTest ()
-  : TestCase ("Check the correctness of the originator block ack window")
-{}
+    : TestCase ("Check the correctness of the originator block ack window")
+{
+}
 
 void
 OriginatorBlockAckWindowTest::DoRun (void)
@@ -294,7 +297,9 @@ OriginatorBlockAckWindowTest::DoRun (void)
   // check that all the elements in the window are cleared
   for (uint16_t i = 0; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), false, "Not all flags are cleared after initialization");
+      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i),
+                             false,
+                             "Not all flags are cleared after initialization");
     }
 
   // Notify the acknowledgment of 5 packets
@@ -325,10 +330,14 @@ OriginatorBlockAckWindowTest::DoRun (void)
   //           HEAD
 
   startingSeq = (seqNumber + 1) % SEQNO_SPACE_SIZE;
-  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (), startingSeq, "Incorrect starting sequence after 5 acknowledgments");
+  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (),
+                         startingSeq,
+                         "Incorrect starting sequence after 5 acknowledgments");
   for (uint16_t i = 0; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), false, "Not all flags are cleared after 5 acknowledgments");
+      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i),
+                             false,
+                             "Not all flags are cleared after 5 acknowledgments");
     }
 
   // the next MPDU is not acknowledged, hence the window is blocked while the
@@ -353,15 +362,29 @@ OriginatorBlockAckWindowTest::DoRun (void)
   //            |
   //           HEAD
 
-  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (), startingSeq, "Incorrect starting sequence after 1 unacknowledged MPDU");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (0), false, "Incorrect flag after 1 unacknowledged MPDU");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (1), true, "Incorrect flag after 1 unacknowledged MPDU");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (2), true, "Incorrect flag after 1 unacknowledged MPDU");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (3), true, "Incorrect flag after 1 unacknowledged MPDU");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (4), true, "Incorrect flag after 1 unacknowledged MPDU");
+  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (),
+                         startingSeq,
+                         "Incorrect starting sequence after 1 unacknowledged MPDU");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (0),
+                         false,
+                         "Incorrect flag after 1 unacknowledged MPDU");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (1),
+                         true,
+                         "Incorrect flag after 1 unacknowledged MPDU");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (2),
+                         true,
+                         "Incorrect flag after 1 unacknowledged MPDU");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (3),
+                         true,
+                         "Incorrect flag after 1 unacknowledged MPDU");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (4),
+                         true,
+                         "Incorrect flag after 1 unacknowledged MPDU");
   for (uint16_t i = 5; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), false, "Incorrect flag after 1 unacknowledged MPDU");
+      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i),
+                             false,
+                             "Incorrect flag after 1 unacknowledged MPDU");
     }
 
   // the missing MPDU is now acknowledged; the window moves forward and the starting
@@ -377,13 +400,18 @@ OriginatorBlockAckWindowTest::DoRun (void)
   //                     HEAD
 
   startingSeq = (seqNumber + 1) % SEQNO_SPACE_SIZE;
-  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (), startingSeq, "Incorrect starting sequence after acknowledgment of missing MPDU");
+  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (),
+                         startingSeq,
+                         "Incorrect starting sequence after acknowledgment of missing MPDU");
   for (uint16_t i = 0; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), false, "Not all flags are cleared after acknowledgment of missing MPDU");
+      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i),
+                             false,
+                             "Not all flags are cleared after acknowledgment of missing MPDU");
     }
 
-  // Now, create a hole of 3 MPDUs before 4 acknowledged MPDUs, another hole of 2 MPDUs before 3 acknowledged MPDUs
+  // Now, create a hole of 3 MPDUs before 4 acknowledged MPDUs, another hole of 2 MPDUs before 3
+  // acknowledged MPDUs
   seqNumber = (seqNumber + 4) % SEQNO_SPACE_SIZE;
   mpdu->GetHeader ().SetSequenceNumber (seqNumber);
   agreement.NotifyAckedMpdu (mpdu);
@@ -414,22 +442,50 @@ OriginatorBlockAckWindowTest::DoRun (void)
   //                      |
   //                     HEAD
 
-  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (), startingSeq, "Incorrect starting sequence after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (0), false, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (1), false, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (2), false, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (3), true, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (4), true, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (5), true, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (6), true, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (7), false, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (8), false, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (9), true, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (10), true, "Incorrect flag after 3 unacknowledged MPDUs");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (11), true, "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (),
+                         startingSeq,
+                         "Incorrect starting sequence after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (0),
+                         false,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (1),
+                         false,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (2),
+                         false,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (3),
+                         true,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (4),
+                         true,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (5),
+                         true,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (6),
+                         true,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (7),
+                         false,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (8),
+                         false,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (9),
+                         true,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (10),
+                         true,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (11),
+                         true,
+                         "Incorrect flag after 3 unacknowledged MPDUs");
   for (uint16_t i = 12; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), false, "Incorrect flag after 3 unacknowledged MPDUs");
+      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i),
+                             false,
+                             "Incorrect flag after 3 unacknowledged MPDUs");
     }
 
   // the transmission of an MPDU beyond the current window (by 2 positions) is
@@ -446,21 +502,45 @@ OriginatorBlockAckWindowTest::DoRun (void)
   //                         HEAD
 
   startingSeq = (startingSeq + 2) % SEQNO_SPACE_SIZE;
-  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (), startingSeq,
-                         "Incorrect starting sequence after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (0), false, "Incorrect flag after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (1), true, "Incorrect flag after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (2), true, "Incorrect flag after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (3), true, "Incorrect flag after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (4), true, "Incorrect flag after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (5), false, "Incorrect flag after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (6), false, "Incorrect flag after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (7), true, "Incorrect flag after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (8), true, "Incorrect flag after transmitting an MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (9), true, "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (
+      agreement.GetStartingSequence (),
+      startingSeq,
+      "Incorrect starting sequence after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (0),
+                         false,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (1),
+                         true,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (2),
+                         true,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (3),
+                         true,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (4),
+                         true,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (5),
+                         false,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (6),
+                         false,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (7),
+                         true,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (8),
+                         true,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (9),
+                         true,
+                         "Incorrect flag after transmitting an MPDU beyond the current window");
   for (uint16_t i = 10; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), false, "Incorrect flag after transmitting an MPDU beyond the current window");
+      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i),
+                             false,
+                             "Incorrect flag after transmitting an MPDU beyond the current window");
     }
 
   // another MPDU is transmitted beyond the current window. Now, the window advances
@@ -477,16 +557,36 @@ OriginatorBlockAckWindowTest::DoRun (void)
   //   HEAD
 
   startingSeq = (startingSeq + 5) % SEQNO_SPACE_SIZE;
-  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (), startingSeq,
-                         "Incorrect starting sequence after transmitting another MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (0), false, "Incorrect flag after transmitting another MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (1), false, "Incorrect flag after transmitting another MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (2), true, "Incorrect flag after transmitting another MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (3), true, "Incorrect flag after transmitting another MPDU beyond the current window");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (4), true, "Incorrect flag after transmitting another MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (
+      agreement.GetStartingSequence (),
+      startingSeq,
+      "Incorrect starting sequence after transmitting another MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (
+      agreement.m_txWindow.At (0),
+      false,
+      "Incorrect flag after transmitting another MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (
+      agreement.m_txWindow.At (1),
+      false,
+      "Incorrect flag after transmitting another MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (
+      agreement.m_txWindow.At (2),
+      true,
+      "Incorrect flag after transmitting another MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (
+      agreement.m_txWindow.At (3),
+      true,
+      "Incorrect flag after transmitting another MPDU beyond the current window");
+  NS_TEST_EXPECT_MSG_EQ (
+      agreement.m_txWindow.At (4),
+      true,
+      "Incorrect flag after transmitting another MPDU beyond the current window");
   for (uint16_t i = 5; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), false, "Incorrect flag after transmitting another MPDU beyond the current window");
+      NS_TEST_EXPECT_MSG_EQ (
+          agreement.m_txWindow.At (i),
+          false,
+          "Incorrect flag after transmitting another MPDU beyond the current window");
     }
 
   // the MPDU next to winStart is discarded, hence the window advances to make it an old packet.
@@ -503,15 +603,18 @@ OriginatorBlockAckWindowTest::DoRun (void)
   //             HEAD
 
   startingSeq = (startingSeq + 5) % SEQNO_SPACE_SIZE;
-  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (), startingSeq,
+  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (),
+                         startingSeq,
                          "Incorrect starting sequence after discarding an MPDU");
   for (uint16_t i = 0; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), false, "Incorrect flag after discarding an MPDU");
+      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i),
+                             false,
+                             "Incorrect flag after discarding an MPDU");
     }
 
-  // Finally, check that the window correctly advances when the MPDU with the starting sequence number
-  // is acknowledged after being the only unacknowledged MPDU
+  // Finally, check that the window correctly advances when the MPDU with the starting sequence
+  // number is acknowledged after being the only unacknowledged MPDU
   for (uint16_t i = 1; i < winSize; i++)
     {
       mpdu->GetHeader ().SetSequenceNumber ((startingSeq + i) % SEQNO_SPACE_SIZE);
@@ -525,12 +628,17 @@ OriginatorBlockAckWindowTest::DoRun (void)
   //              |
   //             HEAD
 
-  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (), startingSeq,
+  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (),
+                         startingSeq,
                          "Incorrect starting sequence after acknowledging all but the first MPDU");
-  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (0), false, "Incorrect flag after acknowledging all but the first MPDU");
+  NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (0),
+                         false,
+                         "Incorrect flag after acknowledging all but the first MPDU");
   for (uint16_t i = 1; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), true, "Incorrect flag after acknowledging all but the first MPDU");
+      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i),
+                             true,
+                             "Incorrect flag after acknowledging all but the first MPDU");
     }
 
   // acknowledge the first MPDU
@@ -545,14 +653,16 @@ OriginatorBlockAckWindowTest::DoRun (void)
   //             HEAD
 
   startingSeq = (startingSeq + winSize) % SEQNO_SPACE_SIZE;
-  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (), startingSeq,
+  NS_TEST_EXPECT_MSG_EQ (agreement.GetStartingSequence (),
+                         startingSeq,
                          "Incorrect starting sequence after acknowledging the first MPDU");
   for (uint16_t i = 0; i < winSize; i++)
     {
-      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i), false, "Incorrect flag after acknowledging the first MPDU");
+      NS_TEST_EXPECT_MSG_EQ (agreement.m_txWindow.At (i),
+                             false,
+                             "Incorrect flag after acknowledging the first MPDU");
     }
 }
-
 
 /**
  * \ingroup wifi-test
@@ -571,16 +681,17 @@ private:
 };
 
 CtrlBAckResponseHeaderTest::CtrlBAckResponseHeaderTest ()
-  : TestCase ("Check the correctness of block ack compressed bitmap")
-{}
+    : TestCase ("Check the correctness of block ack compressed bitmap")
+{
+}
 
 void
 CtrlBAckResponseHeaderTest::DoRun (void)
 {
   m_blockAckHdr.SetType (BlockAckType::COMPRESSED);
 
-  //Case 1: startSeq < endSeq
-  //          179        242
+  // Case 1: startSeq < endSeq
+  //           179        242
   m_blockAckHdr.SetStartingSequence (179);
   for (uint16_t i = 179; i < 220; i++)
     {
@@ -609,12 +720,14 @@ CtrlBAckResponseHeaderTest::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (m_blockAckHdr.GetBitmap ()[7], 0xff, "error in compressed bitmap");
   NS_TEST_EXPECT_MSG_EQ (m_blockAckHdr.IsPacketReceived (220), false, "error in compressed bitmap");
   NS_TEST_EXPECT_MSG_EQ (m_blockAckHdr.IsPacketReceived (225), true, "error in compressed bitmap");
-  NS_TEST_EXPECT_MSG_EQ (m_blockAckHdr.IsPacketReceived (1500), false, "error in compressed bitmap");
+  NS_TEST_EXPECT_MSG_EQ (m_blockAckHdr.IsPacketReceived (1500),
+                         false,
+                         "error in compressed bitmap");
 
   m_blockAckHdr.ResetBitmap ();
 
-  //Case 2: startSeq > endSeq
-  //          4090       58
+  // Case 2: startSeq > endSeq
+  //           4090       58
   m_blockAckHdr.SetStartingSequence (4090);
   for (uint16_t i = 4090; i != 10; i = (i + 1) % 4096)
     {
@@ -648,7 +761,6 @@ CtrlBAckResponseHeaderTest::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (m_blockAckHdr.IsPacketReceived (80), false, "error in compressed bitmap");
 }
 
-
 /**
  * \ingroup wifi-test
  * \ingroup tests
@@ -676,17 +788,19 @@ public:
   void ForwardUp (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId);
 
 private:
-  uint16_t m_ssn;                          //!< the Starting Sequence Number used to initialize WinStartB
-  std::list<Ptr<WifiMacQueueItem> > m_fwup; //!< list of MPDUs that have been forwarded up
+  uint16_t m_ssn; //!< the Starting Sequence Number used to initialize WinStartB
+  std::list<Ptr<WifiMacQueueItem>> m_fwup; //!< list of MPDUs that have been forwarded up
 };
 
 BlockAckRecipientBufferTest::BlockAckRecipientBufferTest (uint16_t ssn)
-  : TestCase ("Test case for Block Ack recipient reordering buffer operations"),
-    m_ssn (ssn)
-{}
+    : TestCase ("Test case for Block Ack recipient reordering buffer operations"),
+      m_ssn (ssn)
+{
+}
 
 BlockAckRecipientBufferTest::~BlockAckRecipientBufferTest ()
-{}
+{
+}
 
 void
 BlockAckRecipientBufferTest::ForwardUp (Ptr<WifiMacQueueItem> mpdu, uint8_t linkId)
@@ -701,8 +815,12 @@ BlockAckRecipientBufferTest::DoRun (void)
   rxMiddle->SetForwardCallback (MakeCallback (&BlockAckRecipientBufferTest::ForwardUp, this));
 
   RecipientBlockAckAgreement agreement (Mac48Address::Allocate () /* originator */,
-                                        true /* amsduSupported */, 0 /* tid */, 10 /* bufferSize */,
-                                        0 /* timeout */, m_ssn, true /* htSupported */);
+                                        true /* amsduSupported */,
+                                        0 /* tid */,
+                                        10 /* bufferSize */,
+                                        0 /* timeout */,
+                                        m_ssn,
+                                        true /* htSupported */);
   agreement.SetMacRxMiddle (rxMiddle);
 
   WifiMacHeader hdr;
@@ -712,11 +830,12 @@ BlockAckRecipientBufferTest::DoRun (void)
 
   // Notify the reception of an MPDU with SN = SSN.
   hdr.SetSequenceNumber (m_ssn);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
 
   // This MPDU is forwarded up and WinStartB is set to SSN + 1.
   NS_TEST_ASSERT_MSG_EQ (m_fwup.size (), 1, "MPDU with SN=SSN must have been forwarded up");
-  NS_TEST_ASSERT_MSG_EQ (m_fwup.front ()->GetHeader ().GetSequenceNumber (), m_ssn,
+  NS_TEST_ASSERT_MSG_EQ (m_fwup.front ()->GetHeader ().GetSequenceNumber (),
+                         m_ssn,
                          "The MPDU forwarded up is not the expected one");
 
   m_fwup.clear ();
@@ -727,24 +846,24 @@ BlockAckRecipientBufferTest::DoRun (void)
   //                      |
   //                   SSN + 1
   hdr.SetSequenceNumber ((m_ssn + 4) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
   hdr.SetSequenceNumber ((m_ssn + 2) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
   hdr.SetSequenceNumber ((m_ssn + 5) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
   hdr.SetSequenceNumber ((m_ssn + 3) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
   hdr.SetSequenceNumber ((m_ssn + 10) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
   hdr.SetSequenceNumber ((m_ssn + 7) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
 
   // No MPDU is forwarded up because the one with SN = SSN + 1 is missing
   NS_TEST_ASSERT_MSG_EQ (m_fwup.empty (), true, "No MPDU must have been forwarded up");
 
   // Notify the reception of an "old" MPDU (SN = SSN)
   hdr.SetSequenceNumber (m_ssn);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
 
   // No MPDU is forwarded up
   NS_TEST_ASSERT_MSG_EQ (m_fwup.empty (), true, "No MPDU must have been forwarded up");
@@ -762,7 +881,7 @@ BlockAckRecipientBufferTest::DoRun (void)
   //                      |
   //                   SSN + 1
   hdr.SetSequenceNumber ((m_ssn + 1) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
 
   // All the MPDUs with SN = SSN + {1, 2, 3, 4, 5} must have been forwarded up in order
   NS_TEST_ASSERT_MSG_EQ (m_fwup.size (), 5, "5 MPDUs must have been forwarded up");
@@ -775,7 +894,8 @@ BlockAckRecipientBufferTest::DoRun (void)
   NS_TEST_ASSERT_MSG_EQ (m_fwup.front ()->GetHeader ().GetSequenceNumber (),
                          (m_ssn + 2) % SEQNO_SPACE_SIZE,
                          "The MPDU forwarded up is not the expected one");
-  NS_TEST_ASSERT_MSG_EQ (m_fwup.front ()->GetPacketSize (), 0,
+  NS_TEST_ASSERT_MSG_EQ (m_fwup.front ()->GetPacketSize (),
+                         0,
                          "The MPDU forwarded up is not the expected one");
   m_fwup.pop_front ();
 
@@ -800,7 +920,7 @@ BlockAckRecipientBufferTest::DoRun (void)
   //                   SSN + 6           SSN + 15
   // Notify the reception of an MPDU beyond the current window (SN = SSN + 17)
   hdr.SetSequenceNumber ((m_ssn + 17) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
 
   // WinStartB is set to SSN + 8 (so that WinEndB = SSN + 17). The MPDU with
   // SN = SSN + 7 is forwarded up, irrespective of the missed reception of the
@@ -834,9 +954,9 @@ BlockAckRecipientBufferTest::DoRun (void)
   //                      |                 |
   //                   SSN + 8           SSN + 17
   hdr.SetSequenceNumber ((m_ssn + 9) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
   hdr.SetSequenceNumber ((m_ssn + 11) % SEQNO_SPACE_SIZE);
-  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet>(), hdr));
+  agreement.NotifyReceivedMpdu (Create<WifiMacQueueItem> (Create<Packet> (), hdr));
 
   // No MPDU is forwarded up because the one with SN = SSN + 8 is missing
   NS_TEST_ASSERT_MSG_EQ (m_fwup.empty (), true, "No MPDU must have been forwarded up");
@@ -868,7 +988,6 @@ BlockAckRecipientBufferTest::DoRun (void)
   Simulator::Destroy ();
 }
 
-
 /**
  * \ingroup wifi-test
  * \ingroup tests
@@ -885,14 +1004,15 @@ private:
 };
 
 MultiStaCtrlBAckResponseHeaderTest::MultiStaCtrlBAckResponseHeaderTest ()
-  : TestCase ("Check the correctness of Multi-STA block ack")
-{}
+    : TestCase ("Check the correctness of Multi-STA block ack")
+{
+}
 
 void
 MultiStaCtrlBAckResponseHeaderTest::DoRun (void)
 {
   // Create a Multi-STA Block Ack with 6 Per AID TID Info subfields
-  BlockAckType baType (BlockAckType::MULTI_STA, {0, 4, 8, 16, 32, 8});
+  BlockAckType baType (BlockAckType::MULTI_STA, { 0, 4, 8, 16, 32, 8 });
 
   CtrlBAckResponseHeader blockAck;
   blockAck.SetType (baType);
@@ -1180,7 +1300,9 @@ MultiStaCtrlBAckResponseHeaderTest::DoRun (void)
   // Check that the header has been correctly deserialized
   BlockAckType baTypeCopy = blockAckCopy.GetType ();
 
-  NS_TEST_EXPECT_MSG_EQ (baTypeCopy.m_variant, BlockAckType::MULTI_STA, "Different block ack variant");
+  NS_TEST_EXPECT_MSG_EQ (baTypeCopy.m_variant,
+                         BlockAckType::MULTI_STA,
+                         "Different block ack variant");
   NS_TEST_EXPECT_MSG_EQ (baTypeCopy.m_bitmapLen.size (), 6, "Different number of bitmaps");
   NS_TEST_EXPECT_MSG_EQ (baTypeCopy.m_bitmapLen[0], 0, "Different length of the first bitmap");
   NS_TEST_EXPECT_MSG_EQ (baTypeCopy.m_bitmapLen[1], 4, "Different length of the second bitmap");
@@ -1190,113 +1312,351 @@ MultiStaCtrlBAckResponseHeaderTest::DoRun (void)
   NS_TEST_EXPECT_MSG_EQ (baTypeCopy.m_bitmapLen[5], 8, "Different length for the sixth bitmap");
 
   /* Check 1st Per AID TID Info subfield */
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (0), aid1, "Different AID for the first Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (0), ackType1, "Different Ack Type for the first Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (0), tid1, "Different TID for the first Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (0),
+                         aid1,
+                         "Different AID for the first Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (0),
+                         ackType1,
+                         "Different Ack Type for the first Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (0),
+                         tid1,
+                         "Different TID for the first Per AID TID Info subfield");
 
   /* Check 2nd Per AID TID Info subfield */
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (1), aid2, "Different AID for the second Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (1), ackType2, "Different Ack Type for the second Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (1), tid2, "Different TID for the second Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetStartingSequence (1), startSeq2, "Different starting sequence number for the second Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (1),
+                         aid2,
+                         "Different AID for the second Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (1),
+                         ackType2,
+                         "Different Ack Type for the second Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (1),
+                         tid2,
+                         "Different TID for the second Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      blockAckCopy.GetStartingSequence (1),
+      startSeq2,
+      "Different starting sequence number for the second Per AID TID Info subfield");
 
   auto& bitmap2 = blockAckCopy.GetBitmap (1);
-  NS_TEST_EXPECT_MSG_EQ (bitmap2.size (), 4, "Different bitmap length for the second Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap2[0], 0x55, "Error in the 1st byte of the bitmap for the second Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap2[1], 0xaa, "Error in the 2nd byte of the bitmap for the second Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap2[2], 0x00, "Error in the 3rd byte of the bitmap for the second Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap2[3], 0xff, "Error in the 4th byte of the bitmap for the second Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (bitmap2.size (),
+                         4,
+                         "Different bitmap length for the second Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap2[0],
+      0x55,
+      "Error in the 1st byte of the bitmap for the second Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap2[1],
+      0xaa,
+      "Error in the 2nd byte of the bitmap for the second Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap2[2],
+      0x00,
+      "Error in the 3rd byte of the bitmap for the second Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap2[3],
+      0xff,
+      "Error in the 4th byte of the bitmap for the second Per AID TID Info subfield");
 
   /* Check 3rd Per AID TID Info subfield */
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (2), aid3, "Different AID for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (2), ackType3, "Different Ack Type for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (2), tid3, "Different TID for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetStartingSequence (2), startSeq3, "Different starting sequence number for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (2),
+                         aid3,
+                         "Different AID for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (2),
+                         ackType3,
+                         "Different Ack Type for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (2),
+                         tid3,
+                         "Different TID for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      blockAckCopy.GetStartingSequence (2),
+      startSeq3,
+      "Different starting sequence number for the third Per AID TID Info subfield");
 
   auto& bitmap3 = blockAckCopy.GetBitmap (2);
-  NS_TEST_EXPECT_MSG_EQ (bitmap3.size (), 8, "Different bitmap length for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap3[0], 0x55, "Error in the 1st byte of the bitmap for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap3[1], 0xaa, "Error in the 2nd byte of the bitmap for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap3[2], 0x00, "Error in the 3rd byte of the bitmap for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap3[3], 0xff, "Error in the 4th byte of the bitmap for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap3[4], 0x0f, "Error in the 5th byte of the bitmap for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap3[5], 0xf0, "Error in the 6th byte of the bitmap for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap3[6], 0x00, "Error in the 7th byte of the bitmap for the third Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap3[7], 0xff, "Error in the 8th byte of the bitmap for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (bitmap3.size (),
+                         8,
+                         "Different bitmap length for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap3[0],
+      0x55,
+      "Error in the 1st byte of the bitmap for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap3[1],
+      0xaa,
+      "Error in the 2nd byte of the bitmap for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap3[2],
+      0x00,
+      "Error in the 3rd byte of the bitmap for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap3[3],
+      0xff,
+      "Error in the 4th byte of the bitmap for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap3[4],
+      0x0f,
+      "Error in the 5th byte of the bitmap for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap3[5],
+      0xf0,
+      "Error in the 6th byte of the bitmap for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap3[6],
+      0x00,
+      "Error in the 7th byte of the bitmap for the third Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap3[7],
+      0xff,
+      "Error in the 8th byte of the bitmap for the third Per AID TID Info subfield");
 
   /* Check 4th Per AID TID Info subfield */
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (3), aid4, "Different AID for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (3), ackType4, "Different Ack Type for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (3), tid4, "Different TID for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetStartingSequence (3), startSeq4, "Different starting sequence number for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (3),
+                         aid4,
+                         "Different AID for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (3),
+                         ackType4,
+                         "Different Ack Type for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (3),
+                         tid4,
+                         "Different TID for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      blockAckCopy.GetStartingSequence (3),
+      startSeq4,
+      "Different starting sequence number for the fourth Per AID TID Info subfield");
 
   auto& bitmap4 = blockAckCopy.GetBitmap (3);
-  NS_TEST_EXPECT_MSG_EQ (bitmap4.size (), 16, "Different bitmap length for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[0], 0x55, "Error in the 1st byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[1], 0xaa, "Error in the 2nd byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[2], 0x00, "Error in the 3rd byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[3], 0xff, "Error in the 4th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[4], 0x0f, "Error in the 5th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[5], 0xf0, "Error in the 6th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[6], 0x00, "Error in the 7th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[7], 0xff, "Error in the 8th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[8], 0x00, "Error in the 9th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[9], 0xff, "Error in the 10th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[10], 0x00, "Error in the 11th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[11], 0xff, "Error in the 12th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[12], 0x00, "Error in the 13th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[13], 0xff, "Error in the 14th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[14], 0x00, "Error in the 15th byte of the bitmap for the fourth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap4[15], 0xff, "Error in the 16th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (bitmap4.size (),
+                         16,
+                         "Different bitmap length for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[0],
+      0x55,
+      "Error in the 1st byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[1],
+      0xaa,
+      "Error in the 2nd byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[2],
+      0x00,
+      "Error in the 3rd byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[3],
+      0xff,
+      "Error in the 4th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[4],
+      0x0f,
+      "Error in the 5th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[5],
+      0xf0,
+      "Error in the 6th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[6],
+      0x00,
+      "Error in the 7th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[7],
+      0xff,
+      "Error in the 8th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[8],
+      0x00,
+      "Error in the 9th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[9],
+      0xff,
+      "Error in the 10th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[10],
+      0x00,
+      "Error in the 11th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[11],
+      0xff,
+      "Error in the 12th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[12],
+      0x00,
+      "Error in the 13th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[13],
+      0xff,
+      "Error in the 14th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[14],
+      0x00,
+      "Error in the 15th byte of the bitmap for the fourth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap4[15],
+      0xff,
+      "Error in the 16th byte of the bitmap for the fourth Per AID TID Info subfield");
 
   /* Check 5th Per AID TID Info subfield */
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (4), aid5, "Different AID for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (4), ackType5, "Different Ack Type for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (4), tid5, "Different TID for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetStartingSequence (4), startSeq5, "Different starting sequence number for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (4),
+                         aid5,
+                         "Different AID for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (4),
+                         ackType5,
+                         "Different Ack Type for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (4),
+                         tid5,
+                         "Different TID for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      blockAckCopy.GetStartingSequence (4),
+      startSeq5,
+      "Different starting sequence number for the fifth Per AID TID Info subfield");
 
   auto& bitmap5 = blockAckCopy.GetBitmap (4);
-  NS_TEST_EXPECT_MSG_EQ (bitmap5.size (), 32, "Different bitmap length for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[0], 0x55, "Error in the 1st byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[1], 0xaa, "Error in the 2nd byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[2], 0x00, "Error in the 3rd byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[3], 0xff, "Error in the 4th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[4], 0x0f, "Error in the 5th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[5], 0xf0, "Error in the 6th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[6], 0x00, "Error in the 7th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[7], 0xff, "Error in the 8th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[8], 0x00, "Error in the 9th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[9], 0xff, "Error in the 10th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[10], 0x00, "Error in the 11th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[11], 0xff, "Error in the 12th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[12], 0x00, "Error in the 13th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[13], 0xff, "Error in the 14th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[14], 0x00, "Error in the 15th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[15], 0xff, "Error in the 16th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[16], 0x00, "Error in the 17th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[17], 0xff, "Error in the 18th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[18], 0x00, "Error in the 19th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[19], 0xff, "Error in the 20th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[20], 0x00, "Error in the 21th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[21], 0xff, "Error in the 22th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[22], 0x00, "Error in the 23th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[23], 0xff, "Error in the 24th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[24], 0x00, "Error in the 25th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[25], 0xff, "Error in the 26th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[26], 0x00, "Error in the 27th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[27], 0xff, "Error in the 28th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[28], 0x00, "Error in the 29th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[29], 0xff, "Error in the 30th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[30], 0x00, "Error in the 31th byte of the bitmap for the fifth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (bitmap5[31], 0xff, "Error in the 32th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (bitmap5.size (),
+                         32,
+                         "Different bitmap length for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[0],
+      0x55,
+      "Error in the 1st byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[1],
+      0xaa,
+      "Error in the 2nd byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[2],
+      0x00,
+      "Error in the 3rd byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[3],
+      0xff,
+      "Error in the 4th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[4],
+      0x0f,
+      "Error in the 5th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[5],
+      0xf0,
+      "Error in the 6th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[6],
+      0x00,
+      "Error in the 7th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[7],
+      0xff,
+      "Error in the 8th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[8],
+      0x00,
+      "Error in the 9th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[9],
+      0xff,
+      "Error in the 10th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[10],
+      0x00,
+      "Error in the 11th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[11],
+      0xff,
+      "Error in the 12th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[12],
+      0x00,
+      "Error in the 13th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[13],
+      0xff,
+      "Error in the 14th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[14],
+      0x00,
+      "Error in the 15th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[15],
+      0xff,
+      "Error in the 16th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[16],
+      0x00,
+      "Error in the 17th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[17],
+      0xff,
+      "Error in the 18th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[18],
+      0x00,
+      "Error in the 19th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[19],
+      0xff,
+      "Error in the 20th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[20],
+      0x00,
+      "Error in the 21th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[21],
+      0xff,
+      "Error in the 22th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[22],
+      0x00,
+      "Error in the 23th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[23],
+      0xff,
+      "Error in the 24th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[24],
+      0x00,
+      "Error in the 25th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[25],
+      0xff,
+      "Error in the 26th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[26],
+      0x00,
+      "Error in the 27th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[27],
+      0xff,
+      "Error in the 28th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[28],
+      0x00,
+      "Error in the 29th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[29],
+      0xff,
+      "Error in the 30th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[30],
+      0x00,
+      "Error in the 31th byte of the bitmap for the fifth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      bitmap5[31],
+      0xff,
+      "Error in the 32th byte of the bitmap for the fifth Per AID TID Info subfield");
 
   /* Check 6th Per AID TID Info subfield */
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (5), aid6, "Different AID for the sixth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (5), ackType6, "Different Ack Type for the sixth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (5), tid6, "Different TID for the sixth Per AID TID Info subfield");
-  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetUnassociatedStaAddress (5), address6, "Different starting sequence number for the sixth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAid11 (5),
+                         aid6,
+                         "Different AID for the sixth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetAckType (5),
+                         ackType6,
+                         "Different Ack Type for the sixth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (blockAckCopy.GetTidInfo (5),
+                         tid6,
+                         "Different TID for the sixth Per AID TID Info subfield");
+  NS_TEST_EXPECT_MSG_EQ (
+      blockAckCopy.GetUnassociatedStaAddress (5),
+      address6,
+      "Different starting sequence number for the sixth Per AID TID Info subfield");
 }
-
 
 /**
  * \ingroup wifi-test
@@ -1345,8 +1705,8 @@ MultiStaCtrlBAckResponseHeaderTest::DoRun (void)
 class BlockAckAggregationDisabledTest : public TestCase
 {
   /**
-  * Keeps the maximum duration among all TXOPs
-  */
+   * Keeps the maximum duration among all TXOPs
+   */
   struct TxopDurationTracer
   {
     /**
@@ -1356,7 +1716,7 @@ class BlockAckAggregationDisabledTest : public TestCase
      * \param linkId the ID of the link
      */
     void Trace (Time startTime, Time duration, uint8_t linkId);
-    Time m_max {Seconds (0)};  ///< max TXOP duration
+    Time m_max{ Seconds (0) }; ///< max TXOP duration
   };
 
 public:
@@ -1370,13 +1730,13 @@ public:
   void DoRun (void) override;
 
 private:
-  bool m_txop; ///< true for non-null TXOP limit
-  uint32_t m_received; ///< received packets
-  uint16_t m_txTotal; ///< transmitted data packets
+  bool m_txop;           ///< true for non-null TXOP limit
+  uint32_t m_received;   ///< received packets
+  uint16_t m_txTotal;    ///< transmitted data packets
   uint16_t m_txSinceBar; ///< packets transmitted since the agreement was established
                          ///< or the last block ack was received
-  uint16_t m_nBar; ///< transmitted BlockAckReq frames
-  uint16_t m_nBa; ///< received BlockAck frames
+  uint16_t m_nBar;       ///< transmitted BlockAckReq frames
+  uint16_t m_nBa;        ///< received BlockAck frames
 
   /**
    * Function to trace packets received by the server application
@@ -1384,7 +1744,7 @@ private:
    * \param p the packet
    * \param adr the address
    */
-  void L7Receive (std::string context, Ptr<const Packet> p, const Address &adr);
+  void L7Receive (std::string context, Ptr<const Packet> p, const Address& adr);
   /**
    * Callback invoked when PHY transmits a packet
    * \param context the context
@@ -1402,7 +1762,8 @@ private:
 };
 
 void
-BlockAckAggregationDisabledTest::TxopDurationTracer::Trace (Time startTime, Time duration,
+BlockAckAggregationDisabledTest::TxopDurationTracer::Trace (Time startTime,
+                                                            Time duration,
                                                             uint8_t linkId)
 {
   if (duration > m_max)
@@ -1412,20 +1773,24 @@ BlockAckAggregationDisabledTest::TxopDurationTracer::Trace (Time startTime, Time
 }
 
 BlockAckAggregationDisabledTest::BlockAckAggregationDisabledTest (bool txop)
-  : TestCase ("Test case for Block Ack Policy with aggregation disabled"),
-    m_txop (txop),
-    m_received (0),
-    m_txTotal (0),
-    m_txSinceBar (0),
-    m_nBar (0),
-    m_nBa (0)
-{}
+    : TestCase ("Test case for Block Ack Policy with aggregation disabled"),
+      m_txop (txop),
+      m_received (0),
+      m_txTotal (0),
+      m_txSinceBar (0),
+      m_nBar (0),
+      m_nBa (0)
+{
+}
 
 BlockAckAggregationDisabledTest::~BlockAckAggregationDisabledTest ()
-{}
+{
+}
 
 void
-BlockAckAggregationDisabledTest::L7Receive (std::string context, Ptr<const Packet> p, const Address &adr)
+BlockAckAggregationDisabledTest::L7Receive (std::string context,
+                                            Ptr<const Packet> p,
+                                            const Address& adr)
 {
   if (p->GetSize () == 1400)
     {
@@ -1458,11 +1823,15 @@ BlockAckAggregationDisabledTest::Transmit (std::string context, Ptr<const Packet
 
       if (!m_txop)
         {
-          NS_TEST_EXPECT_MSG_EQ ((m_txTotal == 1 || hdr.IsQosBlockAck ()), true, "Unexpected QoS ack policy");
+          NS_TEST_EXPECT_MSG_EQ ((m_txTotal == 1 || hdr.IsQosBlockAck ()),
+                                 true,
+                                 "Unexpected QoS ack policy");
         }
       else
         {
-          NS_TEST_EXPECT_MSG_EQ ((m_txTotal <= 2 || hdr.IsQosBlockAck ()), true, "Unexpected QoS ack policy");
+          NS_TEST_EXPECT_MSG_EQ ((m_txTotal <= 2 || hdr.IsQosBlockAck ()),
+                                 true,
+                                 "Unexpected QoS ack policy");
         }
     }
   else if (hdr.IsBlockAckReq ())
@@ -1473,7 +1842,9 @@ BlockAckAggregationDisabledTest::Transmit (std::string context, Ptr<const Packet
 }
 
 void
-BlockAckAggregationDisabledTest::Receive (std::string context, Ptr<const Packet> p, RxPowerWattPerChannelBand rxPowersW)
+BlockAckAggregationDisabledTest::Receive (std::string context,
+                                          Ptr<const Packet> p,
+                                          RxPowerWattPerChannelBand rxPowersW)
 {
   WifiMacHeader hdr;
   p->PeekHeader (hdr);
@@ -1505,21 +1876,30 @@ BlockAckAggregationDisabledTest::DoRun (void)
   WifiMacHelper mac;
   Ssid ssid = Ssid ("ns-3-ssid");
   mac.SetType ("ns3::StaWifiMac",
-               "BE_MaxAmsduSize", UintegerValue (0),
-               "BE_MaxAmpduSize", UintegerValue (0),
-               "Ssid", SsidValue (ssid),
+               "BE_MaxAmsduSize",
+               UintegerValue (0),
+               "BE_MaxAmpduSize",
+               UintegerValue (0),
+               "Ssid",
+               SsidValue (ssid),
                /* setting blockack threshold for sta's BE queue */
-               "BE_BlockAckThreshold", UintegerValue (2),
-               "ActiveProbing", BooleanValue (false));
+               "BE_BlockAckThreshold",
+               UintegerValue (2),
+               "ActiveProbing",
+               BooleanValue (false));
 
   NetDeviceContainer staDevices;
   staDevices = wifi.Install (phy, mac, wifiStaNode);
 
   mac.SetType ("ns3::ApWifiMac",
-               "BE_MaxAmsduSize", UintegerValue (0),
-               "BE_MaxAmpduSize", UintegerValue (0),
-               "Ssid", SsidValue (ssid),
-               "BeaconGeneration", BooleanValue (true));
+               "BE_MaxAmsduSize",
+               UintegerValue (0),
+               "BE_MaxAmpduSize",
+               UintegerValue (0),
+               "Ssid",
+               SsidValue (ssid),
+               "BeaconGeneration",
+               BooleanValue (true));
 
   NetDeviceContainer apDevices;
   apDevices = wifi.Install (phy, mac, wifiApNode);
@@ -1546,7 +1926,9 @@ BlockAckAggregationDisabledTest::DoRun (void)
     {
       PointerValue ptr;
       sta_device->GetMac ()->GetAttribute ("BE_Txop", ptr);
-      ptr.Get<QosTxop> ()->TraceConnectWithoutContext ("TxopTrace", MakeCallback (&TxopDurationTracer::Trace, &txopTracer));
+      ptr.Get<QosTxop> ()->TraceConnectWithoutContext (
+          "TxopTrace",
+          MakeCallback (&TxopDurationTracer::Trace, &txopTracer));
 
       // set the TXOP limit on BE AC
       ap_device->GetMac ()->GetAttribute ("BE_Txop", ptr);
@@ -1593,9 +1975,12 @@ BlockAckAggregationDisabledTest::DoRun (void)
   server->SetStartTime (Seconds (0.0));
   server->SetStopTime (Seconds (4.0));
 
-  Config::Connect ("/NodeList/*/ApplicationList/0/$ns3::PacketSocketServer/Rx", MakeCallback (&BlockAckAggregationDisabledTest::L7Receive, this));
-  Config::Connect ("/NodeList/0/DeviceList/0/Phy/PhyTxBegin", MakeCallback (&BlockAckAggregationDisabledTest::Transmit, this));
-  Config::Connect ("/NodeList/0/DeviceList/0/Phy/PhyRxBegin", MakeCallback (&BlockAckAggregationDisabledTest::Receive, this));
+  Config::Connect ("/NodeList/*/ApplicationList/0/$ns3::PacketSocketServer/Rx",
+                   MakeCallback (&BlockAckAggregationDisabledTest::L7Receive, this));
+  Config::Connect ("/NodeList/0/DeviceList/0/Phy/PhyTxBegin",
+                   MakeCallback (&BlockAckAggregationDisabledTest::Transmit, this));
+  Config::Connect ("/NodeList/0/DeviceList/0/Phy/PhyRxBegin",
+                   MakeCallback (&BlockAckAggregationDisabledTest::Receive, this));
 
   Simulator::Stop (Seconds (5));
   Simulator::Run ();
@@ -1612,7 +1997,9 @@ BlockAckAggregationDisabledTest::DoRun (void)
   if (m_txop)
     {
       NS_TEST_EXPECT_MSG_LT (txopTracer.m_max, MicroSeconds (4800), "TXOP duration exceeded!");
-      NS_TEST_EXPECT_MSG_GT (txopTracer.m_max, MicroSeconds (3008), "The maximum TXOP duration is too short!");
+      NS_TEST_EXPECT_MSG_GT (txopTracer.m_max,
+                             MicroSeconds (3008),
+                             "The maximum TXOP duration is too short!");
     }
 }
 
@@ -1629,7 +2016,7 @@ public:
 };
 
 BlockAckTestSuite::BlockAckTestSuite ()
-  : TestSuite ("wifi-block-ack", UNIT)
+    : TestSuite ("wifi-block-ack", UNIT)
 {
   AddTestCase (new PacketBufferingCaseA, TestCase::QUICK);
   AddTestCase (new PacketBufferingCaseB, TestCase::QUICK);

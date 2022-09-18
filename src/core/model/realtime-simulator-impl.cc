@@ -16,20 +16,20 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#include "simulator.h"
 #include "realtime-simulator-impl.h"
-#include "wall-clock-synchronizer.h"
-#include "scheduler.h"
-#include "event-impl.h"
-#include "synchronizer.h"
 
-#include "ptr.h"
-#include "pointer.h"
 #include "assert.h"
-#include "fatal-error.h"
-#include "log.h"
 #include "boolean.h"
 #include "enum.h"
+#include "event-impl.h"
+#include "fatal-error.h"
+#include "log.h"
+#include "pointer.h"
+#include "ptr.h"
+#include "scheduler.h"
+#include "simulator.h"
+#include "synchronizer.h"
+#include "wall-clock-synchronizer.h"
 
 #include <cmath>
 #include <mutex>
@@ -41,7 +41,8 @@
  * ns3::RealTimeSimulatorImpl implementation.
  */
 
-namespace ns3 {
+namespace ns3
+{
 
 // Note:  Logging in this file is largely avoided due to the
 // number of calls that are made to these functions and the possibility
@@ -53,25 +54,25 @@ NS_OBJECT_ENSURE_REGISTERED (RealtimeSimulatorImpl);
 TypeId
 RealtimeSimulatorImpl::GetTypeId (void)
 {
-  static TypeId tid = TypeId ("ns3::RealtimeSimulatorImpl")
-    .SetParent<SimulatorImpl> ()
-    .SetGroupName ("Core")
-    .AddConstructor<RealtimeSimulatorImpl> ()
-    .AddAttribute ("SynchronizationMode",
-                   "What to do if the simulation cannot keep up with real time.",
-                   EnumValue (SYNC_BEST_EFFORT),
-                   MakeEnumAccessor (&RealtimeSimulatorImpl::SetSynchronizationMode),
-                   MakeEnumChecker (SYNC_BEST_EFFORT, "BestEffort",
-                                    SYNC_HARD_LIMIT, "HardLimit"))
-    .AddAttribute ("HardLimit",
-                   "Maximum acceptable real-time jitter (used in conjunction with SynchronizationMode=HardLimit)",
-                   TimeValue (Seconds (0.1)),
-                   MakeTimeAccessor (&RealtimeSimulatorImpl::m_hardLimit),
-                   MakeTimeChecker ())
-  ;
+  static TypeId tid
+      = TypeId ("ns3::RealtimeSimulatorImpl")
+            .SetParent<SimulatorImpl> ()
+            .SetGroupName ("Core")
+            .AddConstructor<RealtimeSimulatorImpl> ()
+            .AddAttribute (
+                "SynchronizationMode",
+                "What to do if the simulation cannot keep up with real time.",
+                EnumValue (SYNC_BEST_EFFORT),
+                MakeEnumAccessor (&RealtimeSimulatorImpl::SetSynchronizationMode),
+                MakeEnumChecker (SYNC_BEST_EFFORT, "BestEffort", SYNC_HARD_LIMIT, "HardLimit"))
+            .AddAttribute ("HardLimit",
+                           "Maximum acceptable real-time jitter (used in conjunction with "
+                           "SynchronizationMode=HardLimit)",
+                           TimeValue (Seconds (0.1)),
+                           MakeTimeAccessor (&RealtimeSimulatorImpl::m_hardLimit),
+                           MakeTimeChecker ());
   return tid;
 }
-
 
 RealtimeSimulatorImpl::RealtimeSimulatorImpl ()
 {
@@ -145,7 +146,7 @@ RealtimeSimulatorImpl::SetScheduler (ObjectFactory schedulerFactory)
   Ptr<Scheduler> scheduler = schedulerFactory.Create<Scheduler> ();
 
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
 
     if (m_events)
       {
@@ -202,7 +203,7 @@ RealtimeSimulatorImpl::ProcessOneEvent (void)
       uint64_t tsNow;
 
       {
-        std::unique_lock lock {m_mutex};
+        std::unique_lock lock{ m_mutex };
         //
         // Since we are in realtime mode, the time to delay has got to be the
         // difference between the current realtime and the timestamp of the next
@@ -213,8 +214,9 @@ RealtimeSimulatorImpl::ProcessOneEvent (void)
         // It is possible that the current realtime has drifted past the next event
         // time so we need to be careful about that and not delay in that case.
         //
-        NS_ASSERT_MSG (m_synchronizer->Realtime (),
-                       "RealtimeSimulatorImpl::ProcessOneEvent (): Synchronizer reports not Realtime ()");
+        NS_ASSERT_MSG (
+            m_synchronizer->Realtime (),
+            "RealtimeSimulatorImpl::ProcessOneEvent (): Synchronizer reports not Realtime ()");
 
         //
         // tsNow is set to the normalized current real time.  When the simulation was
@@ -313,7 +315,7 @@ RealtimeSimulatorImpl::ProcessOneEvent (void)
   Scheduler::Event next;
 
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
 
     //
     // We do know we're waiting for an event, so there had better be an event on the
@@ -325,8 +327,7 @@ RealtimeSimulatorImpl::ProcessOneEvent (void)
                    "RealtimeSimulatorImpl::ProcessOneEvent(): event queue is empty");
     next = m_events->RemoveNext ();
 
-    PreEventHook (EventId (next.impl, next.key.m_ts,
-                           next.key.m_context, next.key.m_uid));
+    PreEventHook (EventId (next.impl, next.key.m_ts, next.key.m_context, next.key.m_uid));
 
     m_unscheduledEvents--;
     m_eventCount++;
@@ -376,7 +377,8 @@ RealtimeSimulatorImpl::ProcessOneEvent (void)
         if (tsJitter > static_cast<uint64_t> (m_hardLimit.GetTimeStep ()))
           {
             NS_FATAL_ERROR ("RealtimeSimulatorImpl::ProcessOneEvent (): "
-                            "Hard real-time limit exceeded (jitter = " << tsJitter << ")");
+                            "Hard real-time limit exceeded (jitter = "
+                            << tsJitter << ")");
           }
       }
   }
@@ -386,7 +388,7 @@ RealtimeSimulatorImpl::ProcessOneEvent (void)
   // event list so we can execute it outside a critical section without fear of someone
   // changing things out from under us.
 
-  EventImpl *event = next.impl;
+  EventImpl* event = next.impl;
   m_synchronizer->EventStart ();
   event->Invoke ();
   m_synchronizer->EventEnd ();
@@ -398,7 +400,7 @@ RealtimeSimulatorImpl::IsFinished (void) const
 {
   bool rc;
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
     rc = m_events->IsEmpty () || m_stop;
   }
 
@@ -422,8 +424,7 @@ RealtimeSimulatorImpl::Run (void)
 {
   NS_LOG_FUNCTION (this);
 
-  NS_ASSERT_MSG (m_running == false,
-                 "RealtimeSimulatorImpl::Run(): Simulator already running");
+  NS_ASSERT_MSG (m_running == false, "RealtimeSimulatorImpl::Run(): Simulator already running");
 
   // Set the current threadId as the main threadId
   m_main = std::this_thread::get_id ();
@@ -440,7 +441,7 @@ RealtimeSimulatorImpl::Run (void)
     {
       bool process = false;
       {
-        std::unique_lock lock {m_mutex};
+        std::unique_lock lock{ m_mutex };
 
         if (!m_events->IsEmpty ())
           {
@@ -470,7 +471,7 @@ RealtimeSimulatorImpl::Run (void)
   // consistency test to check that we didn't lose any events along the way.
   //
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
 
     NS_ASSERT_MSG (m_events->IsEmpty () == false || m_unscheduledEvents == 0,
                    "RealtimeSimulatorImpl::Run(): Empty queue and unprocessed events");
@@ -499,7 +500,7 @@ RealtimeSimulatorImpl::Stop (void)
 }
 
 void
-RealtimeSimulatorImpl::Stop (Time const &delay)
+RealtimeSimulatorImpl::Stop (const Time& delay)
 {
   NS_LOG_FUNCTION (this << delay);
   Simulator::Schedule (delay, &Simulator::Stop);
@@ -509,13 +510,13 @@ RealtimeSimulatorImpl::Stop (Time const &delay)
 // Schedule an event for a _relative_ time in the future.
 //
 EventId
-RealtimeSimulatorImpl::Schedule (Time const &delay, EventImpl *impl)
+RealtimeSimulatorImpl::Schedule (const Time& delay, EventImpl* impl)
 {
   NS_LOG_FUNCTION (this << delay << impl);
 
   Scheduler::Event ev;
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
     //
     // This is the reason we had to bring the absolute time calculation in from the
     // simulator.h into the implementation.  Since the implementations may be
@@ -525,7 +526,7 @@ RealtimeSimulatorImpl::Schedule (Time const &delay, EventImpl *impl)
     Time tAbsolute = Simulator::Now () + delay;
     NS_ASSERT_MSG (delay.IsPositive (), "RealtimeSimulatorImpl::Schedule(): Negative delay");
     ev.impl = impl;
-    ev.key.m_ts = (uint64_t) tAbsolute.GetTimeStep ();
+    ev.key.m_ts = (uint64_t)tAbsolute.GetTimeStep ();
     ev.key.m_context = GetContext ();
     ev.key.m_uid = m_uid;
     m_uid++;
@@ -538,12 +539,12 @@ RealtimeSimulatorImpl::Schedule (Time const &delay, EventImpl *impl)
 }
 
 void
-RealtimeSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay, EventImpl *impl)
+RealtimeSimulatorImpl::ScheduleWithContext (uint32_t context, const Time& delay, EventImpl* impl)
 {
   NS_LOG_FUNCTION (this << context << delay << impl);
 
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
     uint64_t ts;
 
     if (m_main == std::this_thread::get_id ())
@@ -560,7 +561,8 @@ RealtimeSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay,
         ts += delay.GetTimeStep ();
       }
 
-    NS_ASSERT_MSG (ts >= m_currentTs, "RealtimeSimulatorImpl::ScheduleRealtime(): schedule for time < m_currentTs");
+    NS_ASSERT_MSG (ts >= m_currentTs,
+                   "RealtimeSimulatorImpl::ScheduleRealtime(): schedule for time < m_currentTs");
     Scheduler::Event ev;
     ev.impl = impl;
     ev.key.m_ts = ts;
@@ -574,7 +576,7 @@ RealtimeSimulatorImpl::ScheduleWithContext (uint32_t context, Time const &delay,
 }
 
 EventId
-RealtimeSimulatorImpl::ScheduleNow (EventImpl *impl)
+RealtimeSimulatorImpl::ScheduleNow (EventImpl* impl)
 {
   NS_LOG_FUNCTION (this << impl);
   return Schedule (Time (0), impl);
@@ -590,15 +592,18 @@ RealtimeSimulatorImpl::Now (void) const
 // Schedule an event for a _relative_ time in the future.
 //
 void
-RealtimeSimulatorImpl::ScheduleRealtimeWithContext (uint32_t context, Time const &time, EventImpl *impl)
+RealtimeSimulatorImpl::ScheduleRealtimeWithContext (uint32_t context,
+                                                    const Time& time,
+                                                    EventImpl* impl)
 {
   NS_LOG_FUNCTION (this << context << time << impl);
 
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
 
     uint64_t ts = m_synchronizer->GetCurrentRealtime () + time.GetTimeStep ();
-    NS_ASSERT_MSG (ts >= m_currentTs, "RealtimeSimulatorImpl::ScheduleRealtime(): schedule for time < m_currentTs");
+    NS_ASSERT_MSG (ts >= m_currentTs,
+                   "RealtimeSimulatorImpl::ScheduleRealtime(): schedule for time < m_currentTs");
     Scheduler::Event ev;
     ev.impl = impl;
     ev.key.m_ts = ts;
@@ -611,26 +616,27 @@ RealtimeSimulatorImpl::ScheduleRealtimeWithContext (uint32_t context, Time const
 }
 
 void
-RealtimeSimulatorImpl::ScheduleRealtime (Time const &time, EventImpl *impl)
+RealtimeSimulatorImpl::ScheduleRealtime (const Time& time, EventImpl* impl)
 {
   NS_LOG_FUNCTION (this << time << impl);
   ScheduleRealtimeWithContext (GetContext (), time, impl);
 }
 
 void
-RealtimeSimulatorImpl::ScheduleRealtimeNowWithContext (uint32_t context, EventImpl *impl)
+RealtimeSimulatorImpl::ScheduleRealtimeNowWithContext (uint32_t context, EventImpl* impl)
 {
   NS_LOG_FUNCTION (this << context << impl);
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
 
     //
     // If the simulator is running, we're pacing and have a meaningful
     // realtime clock.  If we're not, then m_currentTs is were we stopped.
     //
     uint64_t ts = m_running ? m_synchronizer->GetCurrentRealtime () : m_currentTs;
-    NS_ASSERT_MSG (ts >= m_currentTs,
-                   "RealtimeSimulatorImpl::ScheduleRealtimeNowWithContext(): schedule for time < m_currentTs");
+    NS_ASSERT_MSG (
+        ts >= m_currentTs,
+        "RealtimeSimulatorImpl::ScheduleRealtimeNowWithContext(): schedule for time < m_currentTs");
     Scheduler::Event ev;
     ev.impl = impl;
     ev.key.m_ts = ts;
@@ -644,7 +650,7 @@ RealtimeSimulatorImpl::ScheduleRealtimeNowWithContext (uint32_t context, EventIm
 }
 
 void
-RealtimeSimulatorImpl::ScheduleRealtimeNow (EventImpl *impl)
+RealtimeSimulatorImpl::ScheduleRealtimeNow (EventImpl* impl)
 {
   NS_LOG_FUNCTION (this << impl);
   ScheduleRealtimeNowWithContext (GetContext (), impl);
@@ -657,21 +663,20 @@ RealtimeSimulatorImpl::RealtimeNow (void) const
 }
 
 EventId
-RealtimeSimulatorImpl::ScheduleDestroy (EventImpl *impl)
+RealtimeSimulatorImpl::ScheduleDestroy (EventImpl* impl)
 {
   NS_LOG_FUNCTION (this << impl);
 
   EventId id;
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
 
     //
     // Time doesn't really matter here (especially in realtime mode).  It is
     // overridden by the uid of DESTROY which identifies this as an event to be
     // executed at Simulator::Destroy time.
     //
-    id = EventId (Ptr<EventImpl> (impl, false), m_currentTs, 0xffffffff,
-                  EventId::UID::DESTROY);
+    id = EventId (Ptr<EventImpl> (impl, false), m_currentTs, 0xffffffff, EventId::UID::DESTROY);
     m_destroyEvents.push_back (id);
     m_uid++;
   }
@@ -680,7 +685,7 @@ RealtimeSimulatorImpl::ScheduleDestroy (EventImpl *impl)
 }
 
 Time
-RealtimeSimulatorImpl::GetDelayLeft (const EventId &id) const
+RealtimeSimulatorImpl::GetDelayLeft (const EventId& id) const
 {
   //
   // If the event has expired, there is no delay until it runs.  It is not the
@@ -695,14 +700,12 @@ RealtimeSimulatorImpl::GetDelayLeft (const EventId &id) const
 }
 
 void
-RealtimeSimulatorImpl::Remove (const EventId &id)
+RealtimeSimulatorImpl::Remove (const EventId& id)
 {
   if (id.GetUid () == EventId::UID::DESTROY)
     {
       // destroy events.
-      for (DestroyEvents::iterator i = m_destroyEvents.begin ();
-           i != m_destroyEvents.end ();
-           i++)
+      for (DestroyEvents::iterator i = m_destroyEvents.begin (); i != m_destroyEvents.end (); i++)
         {
           if (*i == id)
             {
@@ -718,7 +721,7 @@ RealtimeSimulatorImpl::Remove (const EventId &id)
     }
 
   {
-    std::unique_lock lock {m_mutex};
+    std::unique_lock lock{ m_mutex };
 
     Scheduler::Event event;
     event.impl = id.PeekEventImpl ();
@@ -734,7 +737,7 @@ RealtimeSimulatorImpl::Remove (const EventId &id)
 }
 
 void
-RealtimeSimulatorImpl::Cancel (const EventId &id)
+RealtimeSimulatorImpl::Cancel (const EventId& id)
 {
   if (IsExpired (id) == false)
     {
@@ -743,18 +746,17 @@ RealtimeSimulatorImpl::Cancel (const EventId &id)
 }
 
 bool
-RealtimeSimulatorImpl::IsExpired (const EventId &id) const
+RealtimeSimulatorImpl::IsExpired (const EventId& id) const
 {
   if (id.GetUid () == EventId::UID::DESTROY)
     {
-      if (id.PeekEventImpl () == 0
-          || id.PeekEventImpl ()->IsCancelled ())
+      if (id.PeekEventImpl () == 0 || id.PeekEventImpl ()->IsCancelled ())
         {
           return true;
         }
       // destroy events.
-      for (DestroyEvents::const_iterator i = m_destroyEvents.begin ();
-           i != m_destroyEvents.end (); i++)
+      for (DestroyEvents::const_iterator i = m_destroyEvents.begin (); i != m_destroyEvents.end ();
+           i++)
         {
           if (*i == id)
             {
@@ -772,8 +774,7 @@ RealtimeSimulatorImpl::IsExpired (const EventId &id) const
   //
   // The same is true for the next line involving the m_currentUid.
   //
-  if (id.PeekEventImpl () == 0
-      || id.GetTs () < m_currentTs
+  if (id.PeekEventImpl () == 0 || id.GetTs () < m_currentTs
       || (id.GetTs () == m_currentTs && id.GetUid () <= m_currentUid)
       || id.PeekEventImpl ()->IsCancelled ())
     {
